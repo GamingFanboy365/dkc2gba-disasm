@@ -125,6 +125,8 @@ Also different:
   two shouldn't link up. Europe doesn't contain names of this kind; it has a version check with a message for the player
   (`LinkLobby_CompareVersions`).
 * **Only in USA**: `Racer_SaveState` and `Racer_LoadState`, the `RaceSync_*` functions, `Race_SetAllInputModes`, `Expresso_ApplyDrag`.
+* **Object layouts**: Expresso's race data and the cargo in Funky's Flights are 8 bytes longer in Europe and Japan, and
+  Europe has longer menus. The offsets are in [`symbols/structs.txt`](../symbols/structs.txt) under `shift`.
 * **Japan**: its own kana drawing and name-entry keyboard.
 
 The bugs repaired by `make fixed` ([`fixes.md`](fixes.md)) are in all three versions, except Klubba's missing introduction, which is a USA bug.

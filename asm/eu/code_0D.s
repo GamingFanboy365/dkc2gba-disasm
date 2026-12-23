@@ -206,7 +206,7 @@ SpotlightFx_Init:
 	bl AllocA
 	ldr r1, _080D0190 @ =gRoomFxState
 	ldr r1, [r1]
-	str r0, [r1, #0xc]
+	str r0, [r1, #0xc] @ RoomFxState.spotlight
 	ldr r2, _080D0194 @ =REG_WIN0H
 	movs r0, #1
 	str r0, [sp]
@@ -228,7 +228,7 @@ DustFx_StartShake:
 	ldr r5, [sp, #0xc]
 	ldr r4, _080D01C4 @ =gRoomFxState
 	ldr r4, [r4]
-	ldr r4, [r4, #0xc]
+	ldr r4, [r4, #0xc] @ RoomFxState.spotlight
 	asrs r0, r0, #8
 	str r0, [r4]
 	asrs r1, r1, #8
@@ -273,7 +273,7 @@ DustFx_Spawn:
 	muls r4, r2, r4
 	adds r1, #0x58
 	adds r1, r1, r4
-	ldr r1, [r1]
+	ldr r1, [r1] @ BackgroundLayer.scrollX
 	adds r7, r1, r0
 	adds r0, r6, #0
 	movs r1, #0xaa
@@ -281,7 +281,7 @@ DustFx_Spawn:
 	ldr r1, [r5]
 	adds r1, #0x5c
 	adds r1, r1, r4
-	ldr r1, [r1]
+	ldr r1, [r1] @ BackgroundLayer.scrollY
 	adds r5, r1, r0
 	movs r0, #0xcd
 	bl Effect_Spawn
@@ -289,22 +289,22 @@ DustFx_Spawn:
 	cmp r4, #0
 	beq _080D023E
 	lsls r0, r7, #8
-	str r0, [r4, #0x2c]
+	str r0, [r4, #0x2c] @ Effect.x
 	lsls r0, r5, #8
-	str r0, [r4, #0x30]
+	str r0, [r4, #0x30] @ Effect.y
 	movs r0, #0x82
 	lsls r0, r0, #7
-	str r0, [r4, #0x14]
+	str r0, [r4, #0x14] @ Effect.flags
 	movs r0, #0x20
 	movs r1, #0x30
 	bl RandomRange
-	strh r0, [r4, #0x24]
+	strh r0, [r4, #0x24] @ Effect.frameSpeed
 	mov r0, sb
-	strb r0, [r4, #1]
+	strb r0, [r4, #1] @ Effect.priority
 	movs r0, #0xfc
-	strb r0, [r4]
+	strb r0, [r4] @ Effect.order
 	mov r0, r8
-	strb r0, [r4, #8]
+	strb r0, [r4, #8] @ Effect.layer
 _080D023E:
 	pop {r3, r4}
 	mov r8, r3
@@ -875,7 +875,7 @@ SeaFx_Draw:
 	bl SeaFx_CyclePalette
 	ldr r4, _080D0684 @ =gBackground
 	ldr r0, [r4]
-	ldr r1, [r0, #0x58]
+	ldr r1, [r0, #0x58] @ BackgroundLayer.scrollX
 	movs r0, #0xa0
 	lsls r0, r0, #1
 	str r0, [sp]
@@ -894,8 +894,8 @@ SeaFx_Draw:
 	ldr r0, [r4]
 	adds r1, r0, #0
 	adds r1, #0xa8
-	ldr r0, [r0, #0x54]
-	str r0, [r1]
+	ldr r0, [r0, #0x54] @ BackgroundLayer.autoY
+	str r0, [r1] @ BackgroundLayer.autoY
 	add sp, #8
 	pop {r4}
 	pop {r0}
@@ -919,7 +919,7 @@ RoomFx_StateGalleySea:
 	bl SeaFx_CyclePalette
 	ldr r0, _080D06C0 @ =gBackground
 	ldr r0, [r0]
-	ldr r1, [r0, #0x58]
+	ldr r1, [r0, #0x58] @ BackgroundLayer.scrollX
 	movs r0, #0xa0
 	lsls r0, r0, #1
 	str r0, [sp]
@@ -946,7 +946,7 @@ GalleySeaFx_Init:
 	adds r6, r0, #0
 	ldr r0, _080D0744 @ =gRoomFxState
 	ldr r0, [r0]
-	str r6, [r0, #0x28]
+	str r6, [r0, #0x28] @ RoomFxState.galleySea
 	movs r0, #0xab
 	lsls r0, r0, #1
 	bl BgPalette_StartCrossFade
@@ -956,14 +956,14 @@ GalleySeaFx_Init:
 	str r0, [r6, #0xc]
 	ldr r4, _080D0748 @ =gBackground
 	ldr r0, [r4]
-	ldr r0, [r0, #0xc]
+	ldr r0, [r0, #0xc] @ Background.width
 	movs r5, #0xf0
 	lsls r5, r5, #0xe
 	adds r1, r5, #0
 	bl Divide
 	str r0, [r6, #0x10]
 	ldr r0, [r4]
-	ldr r0, [r0, #0xc]
+	ldr r0, [r0, #0xc] @ Background.width
 	adds r1, r5, #0
 	bl Divide
 	str r0, [r6, #0x14]
@@ -971,7 +971,7 @@ GalleySeaFx_Init:
 	bl Sprite_CreateDefault
 	strh r0, [r6, #0x1c]
 	ldr r0, [r4]
-	ldr r0, [r0, #0xc]
+	ldr r0, [r0, #0xc] @ Background.width
 	rsbs r0, r0, #0
 	cmp r0, #0
 	bge _080D0718
@@ -1009,7 +1009,7 @@ GalleySeaFx_Draw:
 	push {r4, r5, lr}
 	ldr r0, _080D07CC @ =gRoomFxState
 	ldr r0, [r0]
-	ldr r4, [r0, #0x28]
+	ldr r4, [r0, #0x28] @ RoomFxState.galleySea
 	ldr r2, _080D07D0 @ =gActors
 	ldr r0, _080D07D4 @ =gPlayerActorIndex
 	ldr r1, [r0]
@@ -1017,13 +1017,13 @@ GalleySeaFx_Draw:
 	muls r1, r0, r1
 	ldr r0, [r2]
 	adds r0, r0, r1
-	ldr r0, [r0]
+	ldr r0, [r0] @ Actor.x
 	asrs r5, r0, #8
 	ldr r0, [r4]
 	subs r2, r5, r0
 	ldr r0, _080D07D8 @ =gBackground
 	ldr r0, [r0]
-	ldr r1, [r0, #0xc]
+	ldr r1, [r0, #0xc] @ Background.width
 	adds r0, r1, #0
 	cmp r1, #0
 	bge _080D077C
@@ -1105,7 +1105,7 @@ KRoolsIslandMapFx_BuildLines:
 	push {r4, r5, lr}
 	ldr r0, _080D0880 @ =gBackground
 	ldr r0, [r0]
-	ldr r1, [r0, #0x5c]
+	ldr r1, [r0, #0x5c] @ BackgroundLayer.scrollY
 	movs r0, #0x96
 	lsls r0, r0, #1
 	subs r2, r0, r1
@@ -1198,7 +1198,7 @@ MapFx_BuildScroll:
 	movs r2, #0xac
 	lsls r2, r2, #1
 	adds r1, r1, r2
-	ldr r1, [r1]
+	ldr r1, [r1] @ BackgroundLayer.scrollY
 	mov r6, r8
 	subs r3, r6, r1
 	mov sb, r0
@@ -1255,7 +1255,7 @@ _080D0906:
 	movs r6, #0xac
 	lsls r6, r6, #1
 	adds r0, r0, r6
-	ldr r0, [r0]
+	ldr r0, [r0] @ BackgroundLayer.scrollY
 	mov r7, r8
 	subs r3, r7, r0
 	cmp r3, #0
@@ -1333,7 +1333,7 @@ KRoolsIslandMapFx_Update:
 	push {r7}
 	ldr r0, _080D0A50 @ =gRoomFxState
 	ldr r0, [r0]
-	ldr r4, [r0, #0x1c]
+	ldr r4, [r0, #0x1c] @ RoomFxState.islandMap
 	ldr r0, _080D0A54 @ =gHDma
 	ldr r3, [r0, #0xc]
 	ldr r2, _080D0A58 @ =gBackground
@@ -1341,7 +1341,7 @@ KRoolsIslandMapFx_Update:
 	movs r6, #0xac
 	lsls r6, r6, #1
 	adds r0, r0, r6
-	ldr r1, [r0]
+	ldr r1, [r0] @ BackgroundLayer.scrollY
 	movs r0, #0xa2
 	lsls r0, r0, #2
 	subs r5, r0, r1
@@ -1365,13 +1365,13 @@ _080D09C2:
 _080D09DA:
 	ldr r0, [r2]
 	adds r0, r0, r7
-	ldr r0, [r0]
+	ldr r0, [r0] @ BackgroundLayer.scrollX
 	adds r0, r0, r4
 	strh r0, [r3]
 	adds r3, #2
 	ldr r0, [r2]
 	adds r0, r0, r6
-	ldr r0, [r0]
+	ldr r0, [r0] @ BackgroundLayer.scrollY
 	strh r0, [r3]
 	adds r3, #2
 	subs r1, #1
@@ -1389,12 +1389,12 @@ _080D09F8:
 _080D0A06:
 	ldr r0, [r2]
 	adds r0, r0, r5
-	ldr r0, [r0]
+	ldr r0, [r0] @ BackgroundLayer.scrollX
 	strh r0, [r3]
 	adds r3, #2
 	ldr r0, [r2]
 	adds r0, r0, r4
-	ldr r0, [r0]
+	ldr r0, [r0] @ BackgroundLayer.scrollY
 	strh r0, [r3]
 	adds r3, #2
 	adds r1, #1
@@ -1409,9 +1409,9 @@ _080D0A20:
 	mov r0, r8
 	ldr r1, [r0]
 	adds r1, #0xf8
-	ldr r0, [r1]
+	ldr r0, [r1] @ BackgroundLayer.autoX
 	adds r0, #0x40
-	str r0, [r1]
+	str r0, [r1] @ BackgroundLayer.autoX
 	bl KRoolsIslandMapFx_BuildLines
 	movs r0, #0xa2
 	lsls r0, r0, #2
@@ -1451,7 +1451,7 @@ KRoolsIslandMapFx_Init:
 	bl AllocA
 	ldr r1, _080D0AA8 @ =gRoomFxState
 	ldr r1, [r1]
-	str r0, [r1, #0x1c]
+	str r0, [r1, #0x1c] @ RoomFxState.islandMap
 	adds r0, #4
 	movs r1, #0x10
 	movs r2, #0x20
@@ -1473,7 +1473,7 @@ KRoolsIslandMapFx_Free:
 	push {lr}
 	ldr r0, _080D0ABC @ =gRoomFxState
 	ldr r0, [r0]
-	ldr r0, [r0, #0x1c]
+	ldr r0, [r0, #0x1c] @ RoomFxState.islandMap
 	bl Free
 	pop {r0}
 	bx r0
@@ -1502,7 +1502,7 @@ GalleonMapFx_Init:
 	bl AllocA
 	ldr r1, _080D0B00 @ =gRoomFxState
 	ldr r1, [r1]
-	str r0, [r1, #0x1c]
+	str r0, [r1, #0x1c] @ RoomFxState.islandMap
 	add sp, #4
 	pop {r4}
 	pop {r0}
@@ -1519,7 +1519,7 @@ GalleonMapFx_Free:
 	push {lr}
 	ldr r0, _080D0B14 @ =gRoomFxState
 	ldr r0, [r0]
-	ldr r0, [r0, #0x1c]
+	ldr r0, [r0, #0x1c] @ RoomFxState.islandMap
 	bl Free
 	pop {r0}
 	bx r0
@@ -1531,7 +1531,7 @@ GalleonMapFx_Update:
 	push {r4, r5, r6, r7, lr}
 	ldr r0, _080D0BA8 @ =gRoomFxState
 	ldr r0, [r0]
-	ldr r4, [r0, #0x1c]
+	ldr r4, [r0, #0x1c] @ RoomFxState.islandMap
 	ldr r0, _080D0BAC @ =gHDma
 	ldr r2, [r0, #0xc]
 	ldr r5, _080D0BB0 @ =gBackground
@@ -1539,7 +1539,7 @@ GalleonMapFx_Update:
 	movs r6, #0xac
 	lsls r6, r6, #1
 	adds r0, r0, r6
-	ldr r1, [r0]
+	ldr r1, [r0] @ BackgroundLayer.scrollY
 	movs r0, #0x48
 	subs r3, r0, r1
 	cmp r3, #0xa0
@@ -1560,13 +1560,13 @@ _080D0B3A:
 _080D0B50:
 	ldr r0, [r4]
 	adds r0, r0, r7
-	ldr r0, [r0]
+	ldr r0, [r0] @ BackgroundLayer.scrollX
 	adds r0, r0, r5
 	strh r0, [r2]
 	adds r2, #2
 	ldr r0, [r4]
 	adds r0, r0, r6
-	ldr r0, [r0]
+	ldr r0, [r0] @ BackgroundLayer.scrollY
 	strh r0, [r2]
 	adds r2, #2
 	subs r1, #1
@@ -1584,12 +1584,12 @@ _080D0B6E:
 _080D0B7C:
 	ldr r0, [r3]
 	adds r0, r0, r5
-	ldr r0, [r0]
+	ldr r0, [r0] @ BackgroundLayer.scrollX
 	strh r0, [r2]
 	adds r2, #2
 	ldr r0, [r3]
 	adds r0, r0, r4
-	ldr r0, [r0]
+	ldr r0, [r0] @ BackgroundLayer.scrollY
 	strh r0, [r2]
 	adds r2, #2
 	adds r1, #1
@@ -1759,8 +1759,8 @@ _080D0CAE:
 	adds r2, #1
 	mov r0, sl
 	str r2, [r0]
-	str r7, [r4]
-	str r6, [r4, #4]
+	str r7, [r4] @ CameraLineSegments+0x0
+	str r6, [r4, #4] @ CameraLineSegments+0x4
 	movs r0, #0
 	ldrsb r0, [r5, r0]
 	lsls r0, r0, #9
@@ -1769,13 +1769,13 @@ _080D0CAE:
 	ldrsb r0, [r5, r0]
 	lsls r0, r0, #9
 	adds r6, r6, r0
-	str r7, [r4, #8]
-	str r6, [r4, #0xc]
+	str r7, [r4, #8] @ CameraLineSegments+0x8
+	str r6, [r4, #0xc] @ CameraLineSegments+0xC
 	movs r0, #0
 	ldrsb r0, [r5, r0]
 	cmp r0, #0
 	bne _080D0CFC
-	str r0, [r4, #0x10]
+	str r0, [r4, #0x10] @ CameraLineSegments+0x10
 	b _080D0D10
 	.hword 0x0000 @ alignment padding
 _080D0CEC:
@@ -1794,15 +1794,15 @@ _080D0CFC:
 	lsls r1, r1, #0x10
 	str r3, [sp]
 	bl Divide
-	str r0, [r4, #0x10]
+	str r0, [r4, #0x10] @ CameraLineSegments+0x10
 	ldr r3, [sp]
 _080D0D10:
 	movs r1, #2
 	ldrsh r0, [r3, r1]
-	str r0, [r4, #0x14]
+	str r0, [r4, #0x14] @ CameraLineSegments+0x14
 	movs r2, #4
 	ldrsh r0, [r3, r2]
-	str r0, [r4, #0x18]
+	str r0, [r4, #0x18] @ CameraLineSegments+0x18
 	ldr r1, _080D0D48 @ =gObjectTypeSizes
 	mov r3, r8
 	ldrh r0, [r3]
@@ -1842,12 +1842,12 @@ CameraLines_BuildGrid:
 	ldr r1, _080D0DE8 @ =0xFFFF8000
 	ldr r0, _080D0DEC @ =gBackground
 	ldr r3, [r0]
-	ldr r2, [r3, #0xc]
+	ldr r2, [r3, #0xc] @ Background.width
 	lsls r2, r2, #8
 	movs r0, #0x80
 	lsls r0, r0, #8
 	adds r2, r2, r0
-	ldr r3, [r3, #0x10]
+	ldr r3, [r3, #0x10] @ Background.height
 	lsls r3, r3, #8
 	adds r3, r3, r0
 	movs r0, #0xf
@@ -2164,8 +2164,8 @@ _080D0F94:
 	adds r1, #1
 	str r1, [r3]
 	mov r3, r8
-	str r3, [r4]
-	str r7, [r4, #4]
+	str r3, [r4] @ TerrainSegments+0x0
+	str r7, [r4, #4] @ TerrainSegments+0x4
 	movs r0, #0
 	ldrsb r0, [r5, r0]
 	lsls r0, r0, #9
@@ -2175,8 +2175,8 @@ _080D0F94:
 	lsls r0, r0, #9
 	adds r7, r7, r0
 	mov r0, r8
-	str r0, [r4, #8]
-	str r7, [r4, #0xc]
+	str r0, [r4, #8] @ TerrainSegments+0x8
+	str r7, [r4, #0xc] @ TerrainSegments+0xC
 	movs r0, #0
 	ldrsb r0, [r5, r0]
 	cmp r0, #0
@@ -2188,22 +2188,22 @@ _080D0F94:
 	lsls r1, r1, #0x10
 	bl Divide
 _080D0FF4:
-	str r0, [r4, #0x10]
+	str r0, [r4, #0x10] @ TerrainSegments+0x10
 	movs r1, #2
 	ldrsh r0, [r6, r1]
-	str r0, [r4, #0x14]
+	str r0, [r4, #0x14] @ TerrainSegments+0x14
 	movs r2, #4
 	ldrsh r0, [r6, r2]
-	str r0, [r4, #0x18]
+	str r0, [r4, #0x18] @ TerrainSegments+0x18
 	movs r0, #0
 	ldrsb r0, [r6, r0]
 	movs r1, #1
 	ldrsb r1, [r6, r1]
 	bl Bios_ArcTan2
-	strh r0, [r4, #0x1e]
-	ldrh r0, [r4, #0x1e]
+	strh r0, [r4, #0x1e] @ TerrainSegments+0x1E
+	ldrh r0, [r4, #0x1e] @ TerrainSegments+0x1E
 	bl Segment_FlagsFromAngle
-	strh r0, [r4, #0x1c]
+	strh r0, [r4, #0x1c] @ TerrainSegments+0x1C
 	mov r3, sb
 	ldrh r1, [r3, #8]
 	movs r3, #0xe0
@@ -2211,7 +2211,7 @@ _080D0FF4:
 	adds r2, r3, #0
 	ands r1, r2
 	orrs r1, r0
-	strh r1, [r4, #0x1c]
+	strh r1, [r4, #0x1c] @ TerrainSegments+0x1C
 	b _080D1054
 	.hword 0x0000 @ alignment padding
 _080D102C:
@@ -2275,12 +2275,12 @@ TerrainList_BuildGrid:
 	ldr r1, _080D1120 @ =0xFFFF8000
 	ldr r0, _080D1124 @ =gBackground
 	ldr r3, [r0]
-	ldr r2, [r3, #0xc]
+	ldr r2, [r3, #0xc] @ Background.width
 	lsls r2, r2, #8
 	movs r0, #0x80
 	lsls r0, r0, #8
 	adds r2, r2, r0
-	ldr r3, [r3, #0x10]
+	ldr r3, [r3, #0x10] @ Background.height
 	lsls r3, r3, #8
 	adds r3, r3, r0
 	movs r0, #0xf
@@ -2733,8 +2733,8 @@ _080D13B8:
 	adds r4, r0, r2
 	adds r1, #1
 	str r1, [r3]
-	str r7, [r4]
-	str r6, [r4, #4]
+	str r7, [r4] @ ObjGroup4Segments+0x0
+	str r6, [r4, #4] @ ObjGroup4Segments+0x4
 	movs r0, #0
 	ldrsb r0, [r5, r0]
 	lsls r0, r0, #9
@@ -2743,8 +2743,8 @@ _080D13B8:
 	ldrsb r0, [r5, r0]
 	lsls r0, r0, #9
 	adds r6, r6, r0
-	str r7, [r4, #8]
-	str r6, [r4, #0xc]
+	str r7, [r4, #8] @ ObjGroup4Segments+0x8
+	str r6, [r4, #0xc] @ ObjGroup4Segments+0xC
 	movs r0, #0
 	ldrsb r0, [r5, r0]
 	cmp r0, #0
@@ -2756,19 +2756,19 @@ _080D13B8:
 	lsls r1, r1, #0x10
 	bl Divide
 _080D1416:
-	str r0, [r4, #0x10]
+	str r0, [r4, #0x10] @ ObjGroup4Segments+0x10
 	mov r1, sl
 	movs r2, #2
 	ldrsh r0, [r1, r2]
-	str r0, [r4, #0x14]
+	str r0, [r4, #0x14] @ ObjGroup4Segments+0x14
 	movs r3, #4
 	ldrsh r0, [r1, r3]
-	str r0, [r4, #0x18]
+	str r0, [r4, #0x18] @ ObjGroup4Segments+0x18
 	mov r0, sb
-	strh r0, [r4, #0x1e]
-	ldrh r0, [r4, #0x1e]
+	strh r0, [r4, #0x1e] @ ObjGroup4Segments+0x1E
+	ldrh r0, [r4, #0x1e] @ ObjGroup4Segments+0x1E
 	bl Segment_FlagsFromAngle
-	strh r0, [r4, #0x1c]
+	strh r0, [r4, #0x1c] @ ObjGroup4Segments+0x1C
 	mov r2, r8
 	ldrh r1, [r2, #8]
 	movs r3, #0xe0
@@ -2776,7 +2776,7 @@ _080D1416:
 	adds r2, r3, #0
 	ands r1, r2
 	orrs r1, r0
-	strh r1, [r4, #0x1c]
+	strh r1, [r4, #0x1c] @ ObjGroup4Segments+0x1C
 	b _080D145C
 _080D1444:
 	.word gObjGroup4Segments
@@ -2831,12 +2831,12 @@ ObjGroup4_BuildGrid:
 	ldr r1, _080D1528 @ =0xFFFF8000
 	ldr r0, _080D152C @ =gBackground
 	ldr r3, [r0]
-	ldr r2, [r3, #0xc]
+	ldr r2, [r3, #0xc] @ Background.width
 	lsls r2, r2, #8
 	movs r0, #0x80
 	lsls r0, r0, #8
 	adds r2, r2, r0
-	ldr r3, [r3, #0x10]
+	ldr r3, [r3, #0x10] @ Background.height
 	lsls r3, r3, #8
 	adds r3, r3, r0
 	movs r0, #0xf
@@ -3094,8 +3094,8 @@ _080D167E:
 	adds r2, #1
 	mov r0, sb
 	str r2, [r0]
-	str r6, [r4]
-	str r5, [r4, #4]
+	str r6, [r4] @ ZoneEdges+0x0
+	str r5, [r4, #4] @ ZoneEdges+0x4
 	mov r1, r8
 	movs r0, #0
 	ldrsb r0, [r1, r0]
@@ -3105,13 +3105,13 @@ _080D167E:
 	ldrsb r0, [r1, r0]
 	lsls r0, r0, #9
 	adds r5, r5, r0
-	str r6, [r4, #8]
-	str r5, [r4, #0xc]
+	str r6, [r4, #8] @ ZoneEdges+0x8
+	str r5, [r4, #0xc] @ ZoneEdges+0xC
 	movs r0, #0
 	ldrsb r0, [r1, r0]
 	cmp r0, #0
 	bne _080D16CC
-	str r0, [r4, #0x10]
+	str r0, [r4, #0x10] @ ZoneEdges+0x10
 	b _080D16E2
 	.hword 0x0000 @ alignment padding
 _080D16BC:
@@ -3131,7 +3131,7 @@ _080D16CC:
 	lsls r1, r1, #0x10
 	str r3, [sp]
 	bl Divide
-	str r0, [r4, #0x10]
+	str r0, [r4, #0x10] @ ZoneEdges+0x10
 	ldr r3, [sp]
 _080D16E2:
 	ldr r1, _080D1708 @ =gObjectTypeSizes
@@ -3683,7 +3683,7 @@ _080D1A64:
 	subs r3, #2
 	movs r4, #0
 _080D1A7A:
-	ldrh r2, [r5]
+	ldrh r2, [r5] @ GlobalSaveBuffer.magic
 	adds r5, #2
 	movs r0, #0
 _080D1A80:
@@ -3875,7 +3875,7 @@ _080D1BD2:
 	cmp r3, #3
 	bhi _080D1BEC
 _080D1BDC:
-	ldrh r1, [r4]
+	ldrh r1, [r4] @ GlobalSaveBuffer.magic
 	ldrh r0, [r2]
 	adds r2, #2
 	adds r4, #2

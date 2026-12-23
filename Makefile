@@ -31,7 +31,7 @@ regen: $(VERSIONS:%=regen-%)
 	python3 tools/symbols.py progress --write
 
 regen-%:
-	python3 tools/gen_asm.py $*
+	python3 tools/gen_asm.py $* --no-fields
 	python3 tools/auto_names.py $*
 	python3 tools/gen_asm.py $*
 
@@ -40,6 +40,7 @@ progress:
 
 check:
 	python3 tools/symbols.py check
+	python3 tools/fields.py check
 	python3 tools/wiki_check.py
 
 clean:

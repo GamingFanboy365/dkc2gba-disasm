@@ -9,22 +9,22 @@
 	lsls r1, r1, #0x10
 	bl Divide
 _080D0014:
-	str r0, [r4, #0x10]
+	str r0, [r4, #0x10] @ TerrainSegments+0x10
 	movs r1, #2
 	ldrsh r0, [r6, r1]
-	str r0, [r4, #0x14]
+	str r0, [r4, #0x14] @ TerrainSegments+0x14
 	movs r2, #4
 	ldrsh r0, [r6, r2]
-	str r0, [r4, #0x18]
+	str r0, [r4, #0x18] @ TerrainSegments+0x18
 	movs r0, #0
 	ldrsb r0, [r6, r0]
 	movs r1, #1
 	ldrsb r1, [r6, r1]
 	bl Bios_ArcTan2
-	strh r0, [r4, #0x1e]
-	ldrh r0, [r4, #0x1e]
+	strh r0, [r4, #0x1e] @ TerrainSegments+0x1E
+	ldrh r0, [r4, #0x1e] @ TerrainSegments+0x1E
 	bl Segment_FlagsFromAngle
-	strh r0, [r4, #0x1c]
+	strh r0, [r4, #0x1c] @ TerrainSegments+0x1C
 	mov r3, sb
 	ldrh r1, [r3, #8]
 	movs r3, #0xe0
@@ -32,7 +32,7 @@ _080D0014:
 	adds r2, r3, #0
 	ands r1, r2
 	orrs r1, r0
-	strh r1, [r4, #0x1c]
+	strh r1, [r4, #0x1c] @ TerrainSegments+0x1C
 	b _080D0074
 	.hword 0x0000 @ alignment padding
 _080D004C:
@@ -96,12 +96,12 @@ TerrainList_BuildGrid:
 	ldr r1, _080D0140 @ =0xFFFF8000
 	ldr r0, _080D0144 @ =gBackground
 	ldr r3, [r0]
-	ldr r2, [r3, #0xc]
+	ldr r2, [r3, #0xc] @ Background.width
 	lsls r2, r2, #8
 	movs r0, #0x80
 	lsls r0, r0, #8
 	adds r2, r2, r0
-	ldr r3, [r3, #0x10]
+	ldr r3, [r3, #0x10] @ Background.height
 	lsls r3, r3, #8
 	adds r3, r3, r0
 	movs r0, #0xf
@@ -554,8 +554,8 @@ _080D03D8:
 	adds r4, r0, r2
 	adds r1, #1
 	str r1, [r3]
-	str r7, [r4]
-	str r6, [r4, #4]
+	str r7, [r4] @ ObjGroup4Segments+0x0
+	str r6, [r4, #4] @ ObjGroup4Segments+0x4
 	movs r0, #0
 	ldrsb r0, [r5, r0]
 	lsls r0, r0, #9
@@ -564,8 +564,8 @@ _080D03D8:
 	ldrsb r0, [r5, r0]
 	lsls r0, r0, #9
 	adds r6, r6, r0
-	str r7, [r4, #8]
-	str r6, [r4, #0xc]
+	str r7, [r4, #8] @ ObjGroup4Segments+0x8
+	str r6, [r4, #0xc] @ ObjGroup4Segments+0xC
 	movs r0, #0
 	ldrsb r0, [r5, r0]
 	cmp r0, #0
@@ -577,19 +577,19 @@ _080D03D8:
 	lsls r1, r1, #0x10
 	bl Divide
 _080D0436:
-	str r0, [r4, #0x10]
+	str r0, [r4, #0x10] @ ObjGroup4Segments+0x10
 	mov r1, sl
 	movs r2, #2
 	ldrsh r0, [r1, r2]
-	str r0, [r4, #0x14]
+	str r0, [r4, #0x14] @ ObjGroup4Segments+0x14
 	movs r3, #4
 	ldrsh r0, [r1, r3]
-	str r0, [r4, #0x18]
+	str r0, [r4, #0x18] @ ObjGroup4Segments+0x18
 	mov r0, sb
-	strh r0, [r4, #0x1e]
-	ldrh r0, [r4, #0x1e]
+	strh r0, [r4, #0x1e] @ ObjGroup4Segments+0x1E
+	ldrh r0, [r4, #0x1e] @ ObjGroup4Segments+0x1E
 	bl Segment_FlagsFromAngle
-	strh r0, [r4, #0x1c]
+	strh r0, [r4, #0x1c] @ ObjGroup4Segments+0x1C
 	mov r2, r8
 	ldrh r1, [r2, #8]
 	movs r3, #0xe0
@@ -597,7 +597,7 @@ _080D0436:
 	adds r2, r3, #0
 	ands r1, r2
 	orrs r1, r0
-	strh r1, [r4, #0x1c]
+	strh r1, [r4, #0x1c] @ ObjGroup4Segments+0x1C
 	b _080D047C
 _080D0464:
 	.word gObjGroup4Segments
@@ -652,12 +652,12 @@ ObjGroup4_BuildGrid:
 	ldr r1, _080D0548 @ =0xFFFF8000
 	ldr r0, _080D054C @ =gBackground
 	ldr r3, [r0]
-	ldr r2, [r3, #0xc]
+	ldr r2, [r3, #0xc] @ Background.width
 	lsls r2, r2, #8
 	movs r0, #0x80
 	lsls r0, r0, #8
 	adds r2, r2, r0
-	ldr r3, [r3, #0x10]
+	ldr r3, [r3, #0x10] @ Background.height
 	lsls r3, r3, #8
 	adds r3, r3, r0
 	movs r0, #0xf
@@ -915,8 +915,8 @@ _080D069E:
 	adds r2, #1
 	mov r0, sb
 	str r2, [r0]
-	str r6, [r4]
-	str r5, [r4, #4]
+	str r6, [r4] @ ZoneEdges+0x0
+	str r5, [r4, #4] @ ZoneEdges+0x4
 	mov r1, r8
 	movs r0, #0
 	ldrsb r0, [r1, r0]
@@ -926,13 +926,13 @@ _080D069E:
 	ldrsb r0, [r1, r0]
 	lsls r0, r0, #9
 	adds r5, r5, r0
-	str r6, [r4, #8]
-	str r5, [r4, #0xc]
+	str r6, [r4, #8] @ ZoneEdges+0x8
+	str r5, [r4, #0xc] @ ZoneEdges+0xC
 	movs r0, #0
 	ldrsb r0, [r1, r0]
 	cmp r0, #0
 	bne _080D06EC
-	str r0, [r4, #0x10]
+	str r0, [r4, #0x10] @ ZoneEdges+0x10
 	b _080D0702
 	.hword 0x0000 @ alignment padding
 _080D06DC:
@@ -952,7 +952,7 @@ _080D06EC:
 	lsls r1, r1, #0x10
 	str r3, [sp]
 	bl Divide
-	str r0, [r4, #0x10]
+	str r0, [r4, #0x10] @ ZoneEdges+0x10
 	ldr r3, [sp]
 _080D0702:
 	ldr r1, _080D0728 @ =gObjectTypeSizes
@@ -1504,7 +1504,7 @@ _080D0A84:
 	subs r3, #2
 	movs r4, #0
 _080D0A9A:
-	ldrh r2, [r5]
+	ldrh r2, [r5] @ GlobalSaveBuffer.magic
 	adds r5, #2
 	movs r0, #0
 _080D0AA0:
@@ -1696,7 +1696,7 @@ _080D0BF2:
 	cmp r3, #3
 	bhi _080D0C0C
 _080D0BFC:
-	ldrh r1, [r4]
+	ldrh r1, [r4] @ GlobalSaveBuffer.magic
 	ldrh r0, [r2]
 	adds r2, #2
 	adds r4, #2

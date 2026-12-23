@@ -34,7 +34,7 @@ def load(root, ver):
             m=re.match(r"_([0-9A-F]{8}):",l)
             if m: labels[m[1]]=1;continue
             if cur is None or not l.startswith("\t") or l.startswith("\t."):continue
-            t=l.strip()
+            t=re.sub(r" @ [^=].*$","",l.strip())      # drop field names
             m=re.match(r"(ldr\w*) (\w+), _\w+ @ =(\S+)",t)
             if m:
                 v=m[3]; cur["lits"].append(v)

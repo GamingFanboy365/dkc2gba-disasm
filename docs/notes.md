@@ -80,7 +80,8 @@ Classes with a number in the name (`KRoolShot317`) are only partly identified.
 Placement entry: u16 flags, u16 class, then u16 fields; x and y are the first two for the classes checked. Bonus barrels
 and room warps hold the target room in the next field.
 
-Known actor fields: `+0x10` placement, `+0x18` sprite, `+0x20` state function, `+0x7C` private data.
+Every field of an actor, and of the data each kind keeps at `Actor.data`, is listed in `symbols/structs.txt` (see
+[Object fields](#object-fields)).
 
 ## Game state (`gGameState`, `0x030005D0`)
 
@@ -137,8 +138,44 @@ tables move.
 Names marked `[read]` come from reading the code that uses the address. Europe and Japan were filled in by pairing the
 constants of each function with the same function in the USA version, then comparing the contents.
 
-Still plain numbers: fields inside objects (`+0x24` from a register), which need structures to be worked out one by one,
-and ordinary constants that only look like addresses, such as the copy lengths passed to `Bios_CpuSet` (`0x04000027`).
+Ordinary constants that only look like addresses, such as the copy lengths passed to `Bios_CpuSet` (`0x04000027`), stay
+plain numbers.
+
+## Object fields
+
+`symbols/structs.txt` describes 185 kinds of objects (actors, the Kongs, sprites, effects, the camera, rooms, menus,
+bosses, the saved game and so on) and about 2,100 fields. `tools/fields.py` follows which object each register points to
+and `gen_asm.py` prints the field as a comment:
+
+    ldr r1, [r5, #0xc] @ Actor.flags
+    str r0, [r5, #0x24] @ Actor.contactGroup
+
+To rename a field, edit `structs.txt` and run `make regen`; never edit `asm/`. The comments cannot change the ROM.
+`python3 tools/fields.py us use Actor` lists every field of an object with the functions that use it.
+
+| | USA | Europe | Japan |
+|---|---|---|---|
+| loads and stores (stack left out) | 73,906 | 74,171 | 74,150 |
+| with a field name | 52,157 | 52,239 | 52,262 |
+| object known, field not named (`Link+0x4C`) | 2,531 | 2,589 | 2,571 |
+
+In the USA version, 11,340 of the others need no field name because they read or write a variable directly. The last 7,878
+are still bare numbers, mainly in the scrolling, memory and decompression code and in helpers that work on any kind of data.
+
+How sure they are:
+
+* **Which object** was checked in an emulator (USA version): while playing a few seconds in each of 162 rooms, 13,823 of
+  the labelled instructions ran. For 12,893 of them the object could be identified, and it was always the kind the
+  comment says. The other 930 use objects the check could not recognise, or empty pointers. Instructions that did not run are unchecked.
+* **What a field is for** comes from reading the code, not from watching it, so some names may be a little off.
+* 269 fields marked `auto` in `structs.txt` are named by a rule, after what the code stores there, with the offset at the
+  end: `text0A` holds a text sprite, `sfx58` a playing sound.
+
+Three kinds of objects are laid out differently between versions, and are listed as `shift` in `structs.txt`:
+
+* The menu inside Cranky's, Wrinkly's and Klubba's rooms is 4 bytes longer in Europe, and the options screen up to 8.
+* Expresso's race data and the cargo in Funky's Flights are 8 bytes longer in Europe and Japan than in the USA.
+* The link lobby is longer in Europe and Japan.
 
 ## How sure are the names?
 

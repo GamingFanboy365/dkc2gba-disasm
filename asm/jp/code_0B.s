@@ -36,7 +36,7 @@ _080B000C: @ jump table
 _080B0078:
 	ldr r4, _080B00A4 @ =gIntro
 	ldr r0, [r4]
-	ldrb r0, [r0]
+	ldrb r0, [r0] @ Intro.stepChanged
 	cmp r0, #0
 	beq _080B0092
 	movs r0, #2
@@ -45,7 +45,7 @@ _080B0078:
 	ldr r1, [r4]
 	movs r0, #0x80
 	lsls r0, r0, #1
-	strh r0, [r1, #0x18]
+	strh r0, [r1, #0x18] @ Intro.blend
 _080B0092:
 	bl IrisWipe_Update
 	cmp r0, #0
@@ -54,7 +54,7 @@ _080B0092:
 _080B009C:
 	ldr r1, [r4]
 	movs r0, #0x15
-	str r0, [r1, #0x10]
+	str r0, [r1, #0x10] @ Intro.step
 	b _080B0290
 _080B00A4:
 	.word gIntro
@@ -65,11 +65,11 @@ _080B00A8:
 	movs r1, #0
 	movs r2, #0x20
 	bl Player_SetScriptedInput
-	ldr r0, [r4]
+	ldr r0, [r4] @ Actor.x
 	movs r1, #0x80
 	lsls r1, r1, #6
 	adds r0, r0, r1
-	ldr r1, [r5]
+	ldr r1, [r5] @ Actor.x
 	cmp r1, r0
 	blt _080B00C8
 	b _080B0290
@@ -77,7 +77,7 @@ _080B00C8:
 	ldr r0, _080B00D4 @ =gIntro
 	ldr r1, [r0]
 	movs r0, #0x16
-	str r0, [r1, #0x10]
+	str r0, [r1, #0x10] @ Intro.step
 	b _080B0290
 	.hword 0x0000 @ alignment padding
 _080B00D4:
@@ -85,7 +85,7 @@ _080B00D4:
 _080B00D8:
 	ldr r6, _080B0120 @ =gIntro
 	ldr r0, [r6]
-	ldrb r0, [r0]
+	ldrb r0, [r0] @ Intro.stepChanged
 	cmp r0, #0
 	beq _080B00EA
 	movs r0, #0
@@ -94,10 +94,10 @@ _080B00D8:
 _080B00EA:
 	bl NpcCranky_Find
 	adds r4, r0, #0
-	ldr r0, [r5]
+	ldr r0, [r5] @ Actor.x
 	ldr r1, _080B0124 @ =0xFFFFC000
 	adds r0, r0, r1
-	ldr r1, [r4]
+	ldr r1, [r4] @ Actor.x
 	cmp r1, r0
 	bgt _080B00FE
 	b _080B0290
@@ -107,16 +107,16 @@ _080B00FE:
 	bl NpcCranky_SetKeys
 	adds r0, r4, #0
 	adds r0, #0x80
-	ldr r0, [r0]
+	ldr r0, [r0] @ Actor.motion
 	movs r1, #0x2c
-	ldrsh r0, [r0, r1]
+	ldrsh r0, [r0, r1] @ Motion.velX
 	cmp r0, #0
 	beq _080B0116
 	b _080B0290
 _080B0116:
 	ldr r1, [r6]
 	movs r0, #0x17
-	str r0, [r1, #0x10]
+	str r0, [r1, #0x10] @ Intro.step
 	b _080B0290
 	.hword 0x0000 @ alignment padding
 _080B0120:
@@ -126,17 +126,17 @@ _080B0124:
 _080B0128:
 	ldr r4, _080B016C @ =gIntro
 	ldr r0, [r4]
-	ldrb r0, [r0]
+	ldrb r0, [r0] @ Intro.stepChanged
 	cmp r0, #0
 	beq _080B0156
 	bl NpcCranky_Find
 	ldr r3, _080B0170 @ =gCamera
-	ldr r1, [r0]
-	ldr r2, [r3]
+	ldr r1, [r0] @ Actor.x
+	ldr r2, [r3] @ Camera.x
 	subs r1, r1, r2
 	asrs r1, r1, #8
-	ldr r2, [r0, #4]
-	ldr r0, [r3, #4]
+	ldr r2, [r0, #4] @ Actor.y
+	ldr r0, [r3, #4] @ Camera.y
 	subs r2, r2, r0
 	asrs r2, r2, #8
 	subs r2, #0x20
@@ -144,10 +144,10 @@ _080B0128:
 	movs r3, #0
 	bl DialogBox_CreateFromId
 	ldr r1, [r4]
-	str r0, [r1, #0x28]
+	str r0, [r1, #0x28] @ Intro.dialog
 _080B0156:
 	ldr r0, [r4]
-	ldr r0, [r0, #0x28]
+	ldr r0, [r0, #0x28] @ Intro.dialog
 	bl DialogBox_Update
 	cmp r0, #0
 	bne _080B0164
@@ -155,7 +155,7 @@ _080B0156:
 _080B0164:
 	ldr r1, [r4]
 	movs r0, #0x18
-	str r0, [r1, #0x10]
+	str r0, [r1, #0x10] @ Intro.step
 	b _080B0290
 _080B016C:
 	.word gIntro
@@ -164,16 +164,16 @@ _080B0170:
 _080B0174:
 	ldr r4, _080B01B4 @ =gIntro
 	ldr r0, [r4]
-	ldrb r0, [r0]
+	ldrb r0, [r0] @ Intro.stepChanged
 	cmp r0, #0
 	beq _080B019E
 	ldr r3, _080B01B8 @ =gCamera
-	ldr r1, [r5]
-	ldr r0, [r3]
+	ldr r1, [r5] @ Actor.x
+	ldr r0, [r3] @ Camera.x
 	subs r1, r1, r0
 	asrs r1, r1, #8
-	ldr r2, [r5, #4]
-	ldr r0, [r3, #4]
+	ldr r2, [r5, #4] @ Actor.y
+	ldr r0, [r3, #4] @ Camera.y
 	subs r2, r2, r0
 	asrs r2, r2, #8
 	subs r2, #0x20
@@ -181,16 +181,16 @@ _080B0174:
 	movs r3, #1
 	bl DialogBox_CreateFromId
 	ldr r1, [r4]
-	str r0, [r1, #0x28]
+	str r0, [r1, #0x28] @ Intro.dialog
 _080B019E:
 	ldr r0, [r4]
-	ldr r0, [r0, #0x28]
+	ldr r0, [r0, #0x28] @ Intro.dialog
 	bl DialogBox_Update
 	cmp r0, #0
 	beq _080B0290
 	ldr r1, [r4]
 	movs r0, #0x19
-	str r0, [r1, #0x10]
+	str r0, [r1, #0x10] @ Intro.step
 	b _080B0290
 	.hword 0x0000 @ alignment padding
 _080B01B4:
@@ -200,7 +200,7 @@ _080B01B8:
 _080B01BC:
 	ldr r5, _080B020C @ =gIntro
 	ldr r0, [r5]
-	ldrb r0, [r0]
+	ldrb r0, [r0] @ Intro.stepChanged
 	cmp r0, #0
 	beq _080B01F6
 	ldr r2, _080B0210 @ =gActors
@@ -213,28 +213,28 @@ _080B01BC:
 	movs r0, #0x80
 	lsls r0, r0, #1
 	ldr r4, _080B0218 @ =gCamera
-	ldr r1, [r3]
-	ldr r2, [r4]
+	ldr r1, [r3] @ Actor.x
+	ldr r2, [r4] @ Camera.x
 	subs r1, r1, r2
 	asrs r1, r1, #8
-	ldr r2, [r3, #4]
-	ldr r3, [r4, #4]
+	ldr r2, [r3, #4] @ Actor.y
+	ldr r3, [r4, #4] @ Camera.y
 	subs r2, r2, r3
 	asrs r2, r2, #8
 	subs r2, #0x20
 	movs r3, #1
 	bl DialogBox_CreateFromId
 	ldr r1, [r5]
-	str r0, [r1, #0x28]
+	str r0, [r1, #0x28] @ Intro.dialog
 _080B01F6:
 	ldr r0, [r5]
-	ldr r0, [r0, #0x28]
+	ldr r0, [r0, #0x28] @ Intro.dialog
 	bl DialogBox_Update
 	cmp r0, #0
 	beq _080B0290
 	ldr r1, [r5]
 	movs r0, #0x1a
-	str r0, [r1, #0x10]
+	str r0, [r1, #0x10] @ Intro.step
 	b _080B0290
 	.hword 0x0000 @ alignment padding
 _080B020C:
@@ -248,18 +248,18 @@ _080B0218:
 _080B021C:
 	ldr r5, _080B0260 @ =gIntro
 	ldr r0, [r5]
-	ldrb r0, [r0]
+	ldrb r0, [r0] @ Intro.stepChanged
 	cmp r0, #0
 	beq _080B024C
 	bl NpcCranky_Find
 	ldr r4, _080B0264 @ =0x00000101
 	ldr r3, _080B0268 @ =gCamera
-	ldr r1, [r0]
-	ldr r2, [r3]
+	ldr r1, [r0] @ Actor.x
+	ldr r2, [r3] @ Camera.x
 	subs r1, r1, r2
 	asrs r1, r1, #8
-	ldr r2, [r0, #4]
-	ldr r0, [r3, #4]
+	ldr r2, [r0, #4] @ Actor.y
+	ldr r0, [r3, #4] @ Camera.y
 	subs r2, r2, r0
 	asrs r2, r2, #8
 	subs r2, #0x20
@@ -267,16 +267,16 @@ _080B021C:
 	movs r3, #0
 	bl DialogBox_CreateFromId
 	ldr r1, [r5]
-	str r0, [r1, #0x28]
+	str r0, [r1, #0x28] @ Intro.dialog
 _080B024C:
 	ldr r0, [r5]
-	ldr r0, [r0, #0x28]
+	ldr r0, [r0, #0x28] @ Intro.dialog
 	bl DialogBox_Update
 	cmp r0, #0
 	beq _080B0290
 	ldr r1, [r5]
 	movs r0, #1
-	str r0, [r1, #0x10]
+	str r0, [r1, #0x10] @ Intro.step
 	b _080B0290
 _080B0260:
 	.word gIntro
@@ -287,7 +287,7 @@ _080B0268:
 _080B026C:
 	ldr r4, _080B0298 @ =gIntro
 	ldr r0, [r4]
-	ldrb r0, [r0]
+	ldrb r0, [r0] @ Intro.stepChanged
 	cmp r0, #0
 	beq _080B027E
 	movs r0, #0
@@ -299,9 +299,9 @@ _080B027E:
 	beq _080B0290
 	ldr r0, [r4]
 	movs r1, #5
-	str r1, [r0, #8]
+	str r1, [r0, #8] @ Intro.scene
 	movs r1, #0
-	strh r1, [r0, #0x18]
+	strh r1, [r0, #0x18] @ Intro.blend
 _080B0290:
 	pop {r4, r5, r6}
 	pop {r0}
@@ -323,11 +323,11 @@ Intro_InitScene6:
 	ldr r0, _080B0318 @ =gBackground
 	ldr r0, [r0]
 	movs r3, #6
-	ldrsh r1, [r0, r3]
+	ldrsh r1, [r0, r3] @ Background.room
 	movs r0, #0x64
 	muls r0, r1, r0
 	adds r0, r0, r2
-	ldrh r0, [r0, #0xc]
+	ldrh r0, [r0, #0xc] @ RoomRecord.placements
 	bl Placements_Load
 	movs r0, #0
 	movs r1, #0
@@ -345,19 +345,19 @@ Intro_InitScene6:
 	ldr r1, _080B031C @ =gIntro
 	ldr r1, [r1]
 	movs r3, #0
-	strh r0, [r1, #0x3c]
+	strh r0, [r1, #0x3c] @ Intro.titleText
 	ldr r0, _080B0320 @ =gTextWidth
 	ldrh r0, [r0]
-	strh r0, [r1, #0x3e]
+	strh r0, [r1, #0x3e] @ Intro.titleWidth
 	ldr r0, _080B0324 @ =gTextHeight
 	ldrh r2, [r0]
 	adds r0, r1, #0
 	adds r0, #0x40
-	strh r2, [r0]
-	str r3, [r1, #0x10]
+	strh r2, [r0] @ Intro.titleHeight
+	str r3, [r1, #0x10] @ Intro.step
 	movs r0, #1
 	rsbs r0, r0, #0
-	str r0, [r1, #0xc]
+	str r0, [r1, #0xc] @ Intro.lastStep
 	pop {r0}
 	bx r0
 	.hword 0x0000 @ alignment padding
@@ -377,7 +377,7 @@ Intro_UpdateScene6:
 	push {r4, lr}
 	ldr r0, _080B0340 @ =gIntro
 	ldr r2, [r0]
-	ldr r1, [r2, #0x10]
+	ldr r1, [r2, #0x10] @ Intro.step
 	adds r4, r0, #0
 	cmp r1, #1
 	beq _080B0380
@@ -389,25 +389,25 @@ Intro_UpdateScene6:
 _080B0340:
 	.word gIntro
 _080B0344:
-	ldrb r0, [r2]
+	ldrb r0, [r2] @ Intro.stepChanged
 	cmp r0, #0
 	beq _080B034E
 	movs r0, #0
-	strh r0, [r2, #0x18]
+	strh r0, [r2, #0x18] @ Intro.blend
 _080B034E:
 	ldr r1, [r4]
-	ldrh r0, [r1, #0x18]
+	ldrh r0, [r1, #0x18] @ Intro.blend
 	adds r0, #8
-	strh r0, [r1, #0x18]
+	strh r0, [r1, #0x18] @ Intro.blend
 	lsls r0, r0, #0x10
 	asrs r0, r0, #0x10
 	cmp r0, #0xff
 	ble _080B03A2
 	movs r0, #0x80
 	lsls r0, r0, #1
-	strh r0, [r1, #0x18]
+	strh r0, [r1, #0x18] @ Intro.blend
 	movs r0, #0x1b
-	str r0, [r1, #0x10]
+	str r0, [r1, #0x10] @ Intro.step
 	b _080B03A2
 _080B036A:
 	ldr r0, _080B037C @ =gKeysNew
@@ -417,35 +417,35 @@ _080B036A:
 	ands r0, r1
 	cmp r0, #0
 	beq _080B03A2
-	str r3, [r2, #0x10]
+	str r3, [r2, #0x10] @ Intro.step
 	b _080B03A2
 _080B037C:
 	.word gKeysNew
 _080B0380:
-	ldrb r0, [r2]
+	ldrb r0, [r2] @ Intro.stepChanged
 	cmp r0, #0
 	beq _080B038C
 	movs r0, #0x80
 	lsls r0, r0, #1
-	strh r0, [r2, #0x18]
+	strh r0, [r2, #0x18] @ Intro.blend
 _080B038C:
 	ldr r1, [r4]
-	ldrh r0, [r1, #0x18]
+	ldrh r0, [r1, #0x18] @ Intro.blend
 	subs r0, #8
-	strh r0, [r1, #0x18]
+	strh r0, [r1, #0x18] @ Intro.blend
 	lsls r0, r0, #0x10
 	cmp r0, #0
 	bgt _080B03A2
 	movs r0, #6
-	str r0, [r1, #8]
+	str r0, [r1, #8] @ Intro.scene
 	movs r0, #0
-	strh r0, [r1, #0x18]
+	strh r0, [r1, #0x18] @ Intro.blend
 _080B03A2:
 	ldr r3, [r4]
 	movs r1, #0x3c
-	ldrsh r0, [r3, r1]
+	ldrsh r0, [r3, r1] @ Intro.titleText
 	movs r1, #0x3e
-	ldrsh r2, [r3, r1]
+	ldrsh r2, [r3, r1] @ Intro.titleWidth
 	lsrs r1, r2, #0x1f
 	adds r2, r2, r1
 	asrs r2, r2, #1
@@ -453,7 +453,7 @@ _080B03A2:
 	subs r1, r1, r2
 	adds r3, #0x40
 	movs r2, #0
-	ldrsh r3, [r3, r2]
+	ldrsh r3, [r3, r2] @ Intro.titleHeight
 	lsrs r2, r3, #0x1f
 	adds r3, r3, r2
 	asrs r3, r3, #1
@@ -481,28 +481,28 @@ Intro_InitScene7:
 	ldr r0, _080B04C8 @ =gBackground
 	ldr r0, [r0]
 	movs r1, #6
-	ldrsh r0, [r0, r1]
+	ldrsh r0, [r0, r1] @ Background.room
 	bl Room_LoadObjectList
 	bl RoomFx_Init
 	ldr r1, _080B04CC @ =gGameState
 	adds r2, r1, #0
 	adds r2, #0x80
 	movs r0, #2
-	str r0, [r2]
+	str r0, [r2] @ GameState.leadKong
 	adds r1, #0x22
 	movs r6, #0
 	movs r4, #1
-	strb r4, [r1]
+	strb r4, [r1] @ GameState.hasPartner
 	movs r0, #0
 	bl Placements_FindEntry
 	movs r2, #4
-	ldrsh r5, [r0, r2]
+	ldrsh r5, [r0, r2] @ Placement.x
 	movs r3, #6
-	ldrsh r1, [r0, r3]
+	ldrsh r1, [r0, r3] @ Placement.y
 	movs r7, #0x10
-	ldrsh r2, [r0, r7]
+	ldrsh r2, [r0, r7] @ Placement.param4
 	movs r7, #0x12
-	ldrsh r3, [r0, r7]
+	ldrsh r3, [r0, r7] @ Placement.param5
 	str r4, [sp]
 	str r0, [sp, #4]
 	adds r0, r5, #0
@@ -523,10 +523,10 @@ Intro_InitScene7:
 	bl IntroDonkeyKong_StartCaptured
 	ldr r0, _080B04D0 @ =gIntro
 	ldr r1, [r0]
-	str r6, [r1, #0x10]
+	str r6, [r1, #0x10] @ Intro.step
 	movs r0, #1
 	rsbs r0, r0, #0
-	str r0, [r1, #0xc]
+	str r0, [r1, #0xc] @ Intro.lastStep
 	ldr r1, _080B04D4 @ =REG_BLDCNT
 	ldr r0, _080B04D8 @ =0x00001748
 	strh r0, [r1]
@@ -589,7 +589,7 @@ Intro_UpdateScene7:
 	bl Player_SetScriptedInput
 	ldr r0, _080B0518 @ =gIntro
 	ldr r0, [r0]
-	ldr r0, [r0, #0x10]
+	ldr r0, [r0, #0x10] @ Intro.step
 	cmp r0, #0x25
 	bls _080B0506
 	b _080B08BC
@@ -649,7 +649,7 @@ _080B0520: @ jump table
 _080B05B8:
 	ldr r4, _080B05E4 @ =gIntro
 	ldr r0, [r4]
-	ldrb r0, [r0]
+	ldrb r0, [r0] @ Intro.stepChanged
 	cmp r0, #0
 	beq _080B05D2
 	movs r0, #0
@@ -658,7 +658,7 @@ _080B05B8:
 	ldr r1, [r4]
 	movs r0, #0x80
 	lsls r0, r0, #1
-	strh r0, [r1, #0x18]
+	strh r0, [r1, #0x18] @ Intro.blend
 _080B05D2:
 	bl IrisWipe_Update
 	cmp r0, #0
@@ -667,26 +667,26 @@ _080B05D2:
 _080B05DC:
 	ldr r1, [r4]
 	movs r0, #0x1d
-	str r0, [r1, #0x10]
+	str r0, [r1, #0x10] @ Intro.step
 	b _080B08BC
 _080B05E4:
 	.word gIntro
 _080B05E8:
 	ldr r5, _080B0630 @ =gIntro
 	ldr r0, [r5]
-	ldrb r0, [r0]
+	ldrb r0, [r0] @ Intro.stepChanged
 	cmp r0, #0
 	beq _080B061A
 	bl NpcWrinkly_Find
 	movs r4, #0x81
 	lsls r4, r4, #1
 	ldr r3, _080B0634 @ =gCamera
-	ldr r1, [r0]
-	ldr r2, [r3]
+	ldr r1, [r0] @ Actor.x
+	ldr r2, [r3] @ Camera.x
 	subs r1, r1, r2
 	asrs r1, r1, #8
-	ldr r2, [r0, #4]
-	ldr r0, [r3, #4]
+	ldr r2, [r0, #4] @ Actor.y
+	ldr r0, [r3, #4] @ Camera.y
 	subs r2, r2, r0
 	asrs r2, r2, #8
 	subs r2, #0x20
@@ -694,10 +694,10 @@ _080B05E8:
 	movs r3, #0
 	bl DialogBox_CreateFromId
 	ldr r1, [r5]
-	str r0, [r1, #0x28]
+	str r0, [r1, #0x28] @ Intro.dialog
 _080B061A:
 	ldr r0, [r5]
-	ldr r0, [r0, #0x28]
+	ldr r0, [r0, #0x28] @ Intro.dialog
 	bl DialogBox_Update
 	cmp r0, #0
 	bne _080B0628
@@ -705,7 +705,7 @@ _080B061A:
 _080B0628:
 	ldr r1, [r5]
 	movs r0, #0x1e
-	str r0, [r1, #0x10]
+	str r0, [r1, #0x10] @ Intro.step
 	b _080B08BC
 _080B0630:
 	.word gIntro
@@ -714,18 +714,18 @@ _080B0634:
 _080B0638:
 	ldr r5, _080B0680 @ =gIntro
 	ldr r0, [r5]
-	ldrb r0, [r0]
+	ldrb r0, [r0] @ Intro.stepChanged
 	cmp r0, #0
 	beq _080B0668
 	bl NpcCranky_Find
 	ldr r4, _080B0684 @ =0x00000103
 	ldr r3, _080B0688 @ =gCamera
-	ldr r1, [r0]
-	ldr r2, [r3]
+	ldr r1, [r0] @ Actor.x
+	ldr r2, [r3] @ Camera.x
 	subs r1, r1, r2
 	asrs r1, r1, #8
-	ldr r2, [r0, #4]
-	ldr r0, [r3, #4]
+	ldr r2, [r0, #4] @ Actor.y
+	ldr r0, [r3, #4] @ Camera.y
 	subs r2, r2, r0
 	asrs r2, r2, #8
 	subs r2, #0x20
@@ -733,10 +733,10 @@ _080B0638:
 	movs r3, #0
 	bl DialogBox_CreateFromId
 	ldr r1, [r5]
-	str r0, [r1, #0x28]
+	str r0, [r1, #0x28] @ Intro.dialog
 _080B0668:
 	ldr r0, [r5]
-	ldr r0, [r0, #0x28]
+	ldr r0, [r0, #0x28] @ Intro.dialog
 	bl DialogBox_Update
 	cmp r0, #0
 	bne _080B0676
@@ -744,7 +744,7 @@ _080B0668:
 _080B0676:
 	ldr r1, [r5]
 	movs r0, #0x1f
-	str r0, [r1, #0x10]
+	str r0, [r1, #0x10] @ Intro.step
 	b _080B08BC
 	.hword 0x0000 @ alignment padding
 _080B0680:
@@ -756,28 +756,28 @@ _080B0688:
 _080B068C:
 	ldr r5, _080B06D0 @ =gIntro
 	ldr r0, [r5]
-	ldrb r0, [r0]
+	ldrb r0, [r0] @ Intro.stepChanged
 	cmp r0, #0
 	beq _080B06B8
 	movs r0, #0x82
 	lsls r0, r0, #1
 	ldr r3, _080B06D4 @ =gCamera
-	ldr r1, [r4]
-	ldr r2, [r3]
+	ldr r1, [r4] @ Actor.x
+	ldr r2, [r3] @ Camera.x
 	subs r1, r1, r2
 	asrs r1, r1, #8
-	ldr r2, [r4, #4]
-	ldr r3, [r3, #4]
+	ldr r2, [r4, #4] @ Actor.y
+	ldr r3, [r3, #4] @ Camera.y
 	subs r2, r2, r3
 	asrs r2, r2, #8
 	subs r2, #0x20
 	movs r3, #0
 	bl DialogBox_CreateFromId
 	ldr r1, [r5]
-	str r0, [r1, #0x28]
+	str r0, [r1, #0x28] @ Intro.dialog
 _080B06B8:
 	ldr r0, [r5]
-	ldr r0, [r0, #0x28]
+	ldr r0, [r0, #0x28] @ Intro.dialog
 	bl DialogBox_Update
 	cmp r0, #0
 	bne _080B06C6
@@ -785,7 +785,7 @@ _080B06B8:
 _080B06C6:
 	ldr r1, [r5]
 	movs r0, #0x20
-	str r0, [r1, #0x10]
+	str r0, [r1, #0x10] @ Intro.step
 	b _080B08BC
 	.hword 0x0000 @ alignment padding
 _080B06D0:
@@ -795,18 +795,18 @@ _080B06D4:
 _080B06D8:
 	ldr r5, _080B0720 @ =gIntro
 	ldr r0, [r5]
-	ldrb r0, [r0]
+	ldrb r0, [r0] @ Intro.stepChanged
 	cmp r0, #0
 	beq _080B0708
 	bl NpcCranky_Find
 	ldr r4, _080B0724 @ =0x00000105
 	ldr r3, _080B0728 @ =gCamera
-	ldr r1, [r0]
-	ldr r2, [r3]
+	ldr r1, [r0] @ Actor.x
+	ldr r2, [r3] @ Camera.x
 	subs r1, r1, r2
 	asrs r1, r1, #8
-	ldr r2, [r0, #4]
-	ldr r0, [r3, #4]
+	ldr r2, [r0, #4] @ Actor.y
+	ldr r0, [r3, #4] @ Camera.y
 	subs r2, r2, r0
 	asrs r2, r2, #8
 	subs r2, #0x20
@@ -814,10 +814,10 @@ _080B06D8:
 	movs r3, #0
 	bl DialogBox_CreateFromId
 	ldr r1, [r5]
-	str r0, [r1, #0x28]
+	str r0, [r1, #0x28] @ Intro.dialog
 _080B0708:
 	ldr r0, [r5]
-	ldr r0, [r0, #0x28]
+	ldr r0, [r0, #0x28] @ Intro.dialog
 	bl DialogBox_Update
 	cmp r0, #0
 	bne _080B0716
@@ -825,7 +825,7 @@ _080B0708:
 _080B0716:
 	ldr r1, [r5]
 	movs r0, #0x21
-	str r0, [r1, #0x10]
+	str r0, [r1, #0x10] @ Intro.step
 	b _080B08BC
 	.hword 0x0000 @ alignment padding
 _080B0720:
@@ -837,7 +837,7 @@ _080B0728:
 _080B072C:
 	ldr r5, _080B077C @ =gIntro
 	ldr r0, [r5]
-	ldrb r0, [r0]
+	ldrb r0, [r0] @ Intro.stepChanged
 	cmp r0, #0
 	beq _080B0766
 	ldr r2, _080B0780 @ =gActors
@@ -850,22 +850,22 @@ _080B072C:
 	movs r0, #0x83
 	lsls r0, r0, #1
 	ldr r4, _080B0788 @ =gCamera
-	ldr r1, [r3]
-	ldr r2, [r4]
+	ldr r1, [r3] @ Actor.x
+	ldr r2, [r4] @ Camera.x
 	subs r1, r1, r2
 	asrs r1, r1, #8
-	ldr r2, [r3, #4]
-	ldr r3, [r4, #4]
+	ldr r2, [r3, #4] @ Actor.y
+	ldr r3, [r4, #4] @ Camera.y
 	subs r2, r2, r3
 	asrs r2, r2, #8
 	subs r2, #0x20
 	movs r3, #0
 	bl DialogBox_CreateFromId
 	ldr r1, [r5]
-	str r0, [r1, #0x28]
+	str r0, [r1, #0x28] @ Intro.dialog
 _080B0766:
 	ldr r0, [r5]
-	ldr r0, [r0, #0x28]
+	ldr r0, [r0, #0x28] @ Intro.dialog
 	bl DialogBox_Update
 	cmp r0, #0
 	bne _080B0774
@@ -873,7 +873,7 @@ _080B0766:
 _080B0774:
 	ldr r1, [r5]
 	movs r0, #0x22
-	str r0, [r1, #0x10]
+	str r0, [r1, #0x10] @ Intro.step
 	b _080B08BC
 _080B077C:
 	.word gIntro
@@ -886,18 +886,18 @@ _080B0788:
 _080B078C:
 	ldr r5, _080B07D0 @ =gIntro
 	ldr r0, [r5]
-	ldrb r0, [r0]
+	ldrb r0, [r0] @ Intro.stepChanged
 	cmp r0, #0
 	beq _080B07BC
 	bl NpcCranky_Find
 	ldr r4, _080B07D4 @ =0x00000107
 	ldr r3, _080B07D8 @ =gCamera
-	ldr r1, [r0]
-	ldr r2, [r3]
+	ldr r1, [r0] @ Actor.x
+	ldr r2, [r3] @ Camera.x
 	subs r1, r1, r2
 	asrs r1, r1, #8
-	ldr r2, [r0, #4]
-	ldr r0, [r3, #4]
+	ldr r2, [r0, #4] @ Actor.y
+	ldr r0, [r3, #4] @ Camera.y
 	subs r2, r2, r0
 	asrs r2, r2, #8
 	subs r2, #0x20
@@ -905,16 +905,16 @@ _080B078C:
 	movs r3, #0
 	bl DialogBox_CreateFromId
 	ldr r1, [r5]
-	str r0, [r1, #0x28]
+	str r0, [r1, #0x28] @ Intro.dialog
 _080B07BC:
 	ldr r0, [r5]
-	ldr r0, [r0, #0x28]
+	ldr r0, [r0, #0x28] @ Intro.dialog
 	bl DialogBox_Update
 	cmp r0, #0
 	beq _080B08BC
 	ldr r1, [r5]
 	movs r0, #0x23
-	str r0, [r1, #0x10]
+	str r0, [r1, #0x10] @ Intro.step
 	b _080B08BC
 _080B07D0:
 	.word gIntro
@@ -925,19 +925,19 @@ _080B07D8:
 _080B07DC:
 	ldr r5, _080B0824 @ =gIntro
 	ldr r0, [r5]
-	ldrb r0, [r0]
+	ldrb r0, [r0] @ Intro.stepChanged
 	cmp r0, #0
 	beq _080B080E
 	bl NpcFunky_Find
 	movs r4, #0x84
 	lsls r4, r4, #1
 	ldr r3, _080B0828 @ =gCamera
-	ldr r1, [r0]
-	ldr r2, [r3]
+	ldr r1, [r0] @ Actor.x
+	ldr r2, [r3] @ Camera.x
 	subs r1, r1, r2
 	asrs r1, r1, #8
-	ldr r2, [r0, #4]
-	ldr r0, [r3, #4]
+	ldr r2, [r0, #4] @ Actor.y
+	ldr r0, [r3, #4] @ Camera.y
 	subs r2, r2, r0
 	asrs r2, r2, #8
 	subs r2, #0x20
@@ -945,16 +945,16 @@ _080B07DC:
 	movs r3, #0
 	bl DialogBox_CreateFromId
 	ldr r1, [r5]
-	str r0, [r1, #0x28]
+	str r0, [r1, #0x28] @ Intro.dialog
 _080B080E:
 	ldr r0, [r5]
-	ldr r0, [r0, #0x28]
+	ldr r0, [r0, #0x28] @ Intro.dialog
 	bl DialogBox_Update
 	cmp r0, #0
 	beq _080B08BC
 	ldr r1, [r5]
 	movs r0, #0x24
-	str r0, [r1, #0x10]
+	str r0, [r1, #0x10] @ Intro.step
 	b _080B08BC
 	.hword 0x0000 @ alignment padding
 _080B0824:
@@ -964,33 +964,33 @@ _080B0828:
 _080B082C:
 	ldr r5, _080B086C @ =gIntro
 	ldr r0, [r5]
-	ldrb r0, [r0]
+	ldrb r0, [r0] @ Intro.stepChanged
 	cmp r0, #0
 	beq _080B0856
 	ldr r0, _080B0870 @ =0x00000109
 	ldr r3, _080B0874 @ =gCamera
-	ldr r1, [r4]
-	ldr r2, [r3]
+	ldr r1, [r4] @ Actor.x
+	ldr r2, [r3] @ Camera.x
 	subs r1, r1, r2
 	asrs r1, r1, #8
-	ldr r2, [r4, #4]
-	ldr r3, [r3, #4]
+	ldr r2, [r4, #4] @ Actor.y
+	ldr r3, [r3, #4] @ Camera.y
 	subs r2, r2, r3
 	asrs r2, r2, #8
 	subs r2, #0x20
 	movs r3, #0
 	bl DialogBox_CreateFromId
 	ldr r1, [r5]
-	str r0, [r1, #0x28]
+	str r0, [r1, #0x28] @ Intro.dialog
 _080B0856:
 	ldr r0, [r5]
-	ldr r0, [r0, #0x28]
+	ldr r0, [r0, #0x28] @ Intro.dialog
 	bl DialogBox_Update
 	cmp r0, #0
 	beq _080B08BC
 	ldr r1, [r5]
 	movs r0, #0x25
-	str r0, [r1, #0x10]
+	str r0, [r1, #0x10] @ Intro.step
 	b _080B08BC
 	.hword 0x0000 @ alignment padding
 _080B086C:
@@ -1002,19 +1002,19 @@ _080B0874:
 _080B0878:
 	ldr r5, _080B08C4 @ =gIntro
 	ldr r0, [r5]
-	ldrb r0, [r0]
+	ldrb r0, [r0] @ Intro.stepChanged
 	cmp r0, #0
 	beq _080B08AA
 	bl NpcCranky_Find
 	movs r4, #0x85
 	lsls r4, r4, #1
 	ldr r3, _080B08C8 @ =gCamera
-	ldr r1, [r0]
-	ldr r2, [r3]
+	ldr r1, [r0] @ Actor.x
+	ldr r2, [r3] @ Camera.x
 	subs r1, r1, r2
 	asrs r1, r1, #8
-	ldr r2, [r0, #4]
-	ldr r0, [r3, #4]
+	ldr r2, [r0, #4] @ Actor.y
+	ldr r0, [r3, #4] @ Camera.y
 	subs r2, r2, r0
 	asrs r2, r2, #8
 	subs r2, #0x20
@@ -1022,16 +1022,16 @@ _080B0878:
 	movs r3, #0
 	bl DialogBox_CreateFromId
 	ldr r1, [r5]
-	str r0, [r1, #0x28]
+	str r0, [r1, #0x28] @ Intro.dialog
 _080B08AA:
 	ldr r0, [r5]
-	ldr r0, [r0, #0x28]
+	ldr r0, [r0, #0x28] @ Intro.dialog
 	bl DialogBox_Update
 	cmp r0, #0
 	beq _080B08BC
 	ldr r1, [r5]
 	movs r0, #7
-	str r0, [r1, #8]
+	str r0, [r1, #8] @ Intro.scene
 _080B08BC:
 	pop {r4, r5}
 	pop {r0}
@@ -1061,7 +1061,7 @@ Intro_UpdateFadeOut:
 	ldr r0, _080B08F8 @ =gIntro
 	ldr r1, [r0]
 	movs r0, #0
-	strh r0, [r1, #0x18]
+	strh r0, [r1, #0x18] @ Intro.blend
 	ldr r1, _080B08FC @ =gNextGameMode
 	movs r0, #3
 	str r0, [r1]
@@ -1076,31 +1076,31 @@ _080B08FC:
 	thumb_func_start IntroKaboing_Init
 IntroKaboing_Init:
 	push {r4, lr}
-	ldr r1, [r0, #0x18]
+	ldr r1, [r0, #0x18] @ Actor.anim
 	movs r4, #0
 	ldr r3, _080B093C @ =0x0000FFD8
-	strh r3, [r1, #0x30]
-	ldr r1, [r0, #0x18]
+	strh r3, [r1, #0x30] @ AnimChannel.marginLeft
+	ldr r1, [r0, #0x18] @ Actor.anim
 	movs r2, #0x28
-	strh r2, [r1, #0x32]
-	ldr r1, [r0, #0x18]
-	strh r3, [r1, #0x2c]
-	ldr r1, [r0, #0x18]
-	strh r2, [r1, #0x2e]
-	ldr r2, [r0, #0x18]
+	strh r2, [r1, #0x32] @ AnimChannel.marginRight
+	ldr r1, [r0, #0x18] @ Actor.anim
+	strh r3, [r1, #0x2c] @ AnimChannel.marginTop
+	ldr r1, [r0, #0x18] @ Actor.anim
+	strh r2, [r1, #0x2e] @ AnimChannel.marginBottom
+	ldr r2, [r0, #0x18] @ Actor.anim
 	movs r1, #2
-	strb r1, [r2, #0x14]
-	ldr r1, [r0, #0x18]
-	strh r4, [r1, #0x16]
-	ldr r2, [r0, #0x18]
+	strb r1, [r2, #0x14] @ AnimChannel.anim
+	ldr r1, [r0, #0x18] @ Actor.anim
+	strh r4, [r1, #0x16] @ AnimChannel.frame
+	ldr r2, [r0, #0x18] @ Actor.anim
 	ldr r1, _080B0940 @ =gSpritePriority
 	ldr r1, [r1]
-	strb r1, [r2, #0x11]
-	ldr r2, [r0, #0x18]
+	strb r1, [r2, #0x11] @ AnimChannel.priority
+	ldr r2, [r0, #0x18] @ Actor.anim
 	movs r1, #0x80
-	strb r1, [r2, #0x10]
+	strb r1, [r2, #0x10] @ AnimChannel.order
 	ldr r1, _080B0944 @ =IntroKaboing_StateIdle+1
-	str r1, [r0, #0x20]
+	str r1, [r0, #0x20] @ Actor.state
 	pop {r4}
 	pop {r0}
 	bx r0
@@ -1115,7 +1115,7 @@ _080B0944:
 	thumb_func_start IntroKaboing_Update
 IntroKaboing_Update:
 	push {lr}
-	ldr r1, [r0, #0x20]
+	ldr r1, [r0, #0x20] @ Actor.state
 	bl CallViaR1
 	pop {r0}
 	bx r0
@@ -1139,7 +1139,7 @@ IntroKaboing_Find:
 	adds r3, r0, #0
 _080B096C:
 	movs r4, #0x14
-	ldrsh r0, [r1, r4]
+	ldrsh r0, [r1, r4] @ Actor.class
 	cmp r0, #0xdb
 	bne _080B0980
 	adds r0, r1, #0
@@ -1164,17 +1164,17 @@ _080B098A:
 IntroKaboing_StateIdle:
 	push {lr}
 	adds r2, r0, #0
-	ldr r0, [r2, #0xc]
+	ldr r0, [r2, #0xc] @ Actor.flags
 	movs r1, #0x80
 	lsls r1, r1, #9
 	ands r0, r1
 	cmp r0, #0
 	beq _080B09A6
-	ldr r1, [r2, #0x18]
+	ldr r1, [r2, #0x18] @ Actor.anim
 	movs r0, #0
-	str r0, [r1, #0x1c]
+	str r0, [r1, #0x1c] @ AnimChannel.time
 _080B09A6:
-	ldr r0, [r2, #0x18]
+	ldr r0, [r2, #0x18] @ Actor.anim
 	ldr r1, _080B09B4 @ =gAnim_Kaboing_Wait
 	movs r2, #0x28
 	bl AnimChannel_SetScriptKeepTime
@@ -1186,31 +1186,31 @@ _080B09B4:
 	thumb_func_start IntroKannon_Init
 IntroKannon_Init:
 	push {r4, r5, lr}
-	ldr r1, [r0, #0x18]
+	ldr r1, [r0, #0x18] @ Actor.anim
 	movs r4, #0
 	movs r5, #0
 	ldr r3, _080B09F4 @ =0x0000FFD8
-	strh r3, [r1, #0x30]
-	ldr r1, [r0, #0x18]
+	strh r3, [r1, #0x30] @ AnimChannel.marginLeft
+	ldr r1, [r0, #0x18] @ Actor.anim
 	movs r2, #0x28
-	strh r2, [r1, #0x32]
-	ldr r1, [r0, #0x18]
-	strh r3, [r1, #0x2c]
-	ldr r1, [r0, #0x18]
-	strh r2, [r1, #0x2e]
-	ldr r1, [r0, #0x18]
-	strb r4, [r1, #0x14]
-	ldr r1, [r0, #0x18]
-	strh r5, [r1, #0x16]
-	ldr r2, [r0, #0x18]
+	strh r2, [r1, #0x32] @ AnimChannel.marginRight
+	ldr r1, [r0, #0x18] @ Actor.anim
+	strh r3, [r1, #0x2c] @ AnimChannel.marginTop
+	ldr r1, [r0, #0x18] @ Actor.anim
+	strh r2, [r1, #0x2e] @ AnimChannel.marginBottom
+	ldr r1, [r0, #0x18] @ Actor.anim
+	strb r4, [r1, #0x14] @ AnimChannel.anim
+	ldr r1, [r0, #0x18] @ Actor.anim
+	strh r5, [r1, #0x16] @ AnimChannel.frame
+	ldr r2, [r0, #0x18] @ Actor.anim
 	ldr r1, _080B09F8 @ =gSpritePriority
 	ldr r1, [r1]
-	strb r1, [r2, #0x11]
-	ldr r2, [r0, #0x18]
+	strb r1, [r2, #0x11] @ AnimChannel.priority
+	ldr r2, [r0, #0x18] @ Actor.anim
 	movs r1, #0x81
-	strb r1, [r2, #0x10]
+	strb r1, [r2, #0x10] @ AnimChannel.order
 	ldr r1, _080B09FC @ =IntroKannon_StateIdle+1
-	str r1, [r0, #0x20]
+	str r1, [r0, #0x20] @ Actor.state
 	pop {r4, r5}
 	pop {r0}
 	bx r0
@@ -1225,7 +1225,7 @@ _080B09FC:
 	thumb_func_start IntroKannon_Update
 IntroKannon_Update:
 	push {lr}
-	ldr r1, [r0, #0x20]
+	ldr r1, [r0, #0x20] @ Actor.state
 	bl CallViaR1
 	pop {r0}
 	bx r0
@@ -1249,7 +1249,7 @@ IntroKannon_Find:
 	adds r3, r0, #0
 _080B0A24:
 	movs r4, #0x14
-	ldrsh r0, [r1, r4]
+	ldrsh r0, [r1, r4] @ Actor.class
 	cmp r0, #0xda
 	bne _080B0A38
 	adds r0, r1, #0
@@ -1274,17 +1274,17 @@ _080B0A42:
 IntroKannon_StateIdle:
 	push {lr}
 	adds r2, r0, #0
-	ldr r0, [r2, #0xc]
+	ldr r0, [r2, #0xc] @ Actor.flags
 	movs r1, #0x80
 	lsls r1, r1, #9
 	ands r0, r1
 	cmp r0, #0
 	beq _080B0A5E
-	ldr r1, [r2, #0x18]
+	ldr r1, [r2, #0x18] @ Actor.anim
 	movs r0, #0
-	str r0, [r1, #0x1c]
+	str r0, [r1, #0x1c] @ AnimChannel.time
 _080B0A5E:
-	ldr r0, [r2, #0x18]
+	ldr r0, [r2, #0x18] @ Actor.anim
 	ldr r1, _080B0A6C @ =gAnim_Kannon_IdleBall
 	movs r2, #0x18
 	bl AnimChannel_SetScriptKeepTime
@@ -1298,37 +1298,37 @@ IntroKlinger_Init:
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r0, #0x80
-	ldr r0, [r0]
+	ldr r0, [r0] @ Actor.motion
 	bl Motion_Reset
-	ldr r0, [r4, #0x18]
+	ldr r0, [r4, #0x18] @ Actor.anim
 	movs r3, #0
 	ldr r2, _080B0ABC @ =0x0000FFD8
-	strh r2, [r0, #0x30]
-	ldr r0, [r4, #0x18]
+	strh r2, [r0, #0x30] @ AnimChannel.marginLeft
+	ldr r0, [r4, #0x18] @ Actor.anim
 	movs r1, #0x28
-	strh r1, [r0, #0x32]
-	ldr r0, [r4, #0x18]
-	strh r2, [r0, #0x2c]
-	ldr r0, [r4, #0x18]
-	strh r1, [r0, #0x2e]
-	ldr r0, [r4, #0x18]
+	strh r1, [r0, #0x32] @ AnimChannel.marginRight
+	ldr r0, [r4, #0x18] @ Actor.anim
+	strh r2, [r0, #0x2c] @ AnimChannel.marginTop
+	ldr r0, [r4, #0x18] @ Actor.anim
+	strh r1, [r0, #0x2e] @ AnimChannel.marginBottom
+	ldr r0, [r4, #0x18] @ Actor.anim
 	movs r2, #2
-	strb r2, [r0, #0x14]
-	ldr r0, [r4, #0x18]
-	strh r3, [r0, #0x16]
-	ldr r0, [r4, #0x18]
-	strb r2, [r0, #0x11]
-	ldr r1, [r4, #0x18]
+	strb r2, [r0, #0x14] @ AnimChannel.anim
+	ldr r0, [r4, #0x18] @ Actor.anim
+	strh r3, [r0, #0x16] @ AnimChannel.frame
+	ldr r0, [r4, #0x18] @ Actor.anim
+	strb r2, [r0, #0x11] @ AnimChannel.priority
+	ldr r1, [r4, #0x18] @ Actor.anim
 	movs r0, #0x82
-	strb r0, [r1, #0x10]
-	ldr r0, [r4, #0x18]
+	strb r0, [r1, #0x10] @ AnimChannel.order
+	ldr r0, [r4, #0x18] @ Actor.anim
 	movs r1, #0xa0
-	strh r1, [r0, #0x18]
-	ldr r0, [r4, #0x18]
-	strh r1, [r0, #0x1a]
-	strb r2, [r4, #0x16]
+	strh r1, [r0, #0x18] @ AnimChannel.scaleX
+	ldr r0, [r4, #0x18] @ Actor.anim
+	strh r1, [r0, #0x1a] @ AnimChannel.scaleY
+	strb r2, [r4, #0x16] @ Actor.despawnShape
 	ldr r0, _080B0AC0 @ =IntroKlinger_StateSlide+1
-	str r0, [r4, #0x20]
+	str r0, [r4, #0x20] @ Actor.state
 	pop {r4}
 	pop {r0}
 	bx r0
@@ -1340,7 +1340,7 @@ _080B0AC0:
 	thumb_func_start IntroKlinger_Update
 IntroKlinger_Update:
 	push {lr}
-	ldr r1, [r0, #0x20]
+	ldr r1, [r0, #0x20] @ Actor.state
 	bl CallViaR1
 	pop {r0}
 	bx r0
@@ -1354,7 +1354,7 @@ IntroKlinger_Destroy:
 IntroKlinger_StateSlide:
 	push {r4, r5, lr}
 	adds r5, r0, #0
-	ldr r0, [r5, #0xc]
+	ldr r0, [r5, #0xc] @ Actor.flags
 	movs r1, #0x80
 	lsls r1, r1, #9
 	ands r0, r1
@@ -1370,30 +1370,30 @@ IntroKlinger_StateSlide:
 	movs r0, #1
 	movs r1, #0x46
 	bl PlaySfx
-	ldr r1, [r5, #0x18]
+	ldr r1, [r5, #0x18] @ Actor.anim
 	movs r0, #0
-	str r0, [r1, #0x1c]
+	str r0, [r1, #0x1c] @ AnimChannel.time
 	adds r4, r5, #0
 	adds r4, #0x80
-	ldr r0, [r4]
+	ldr r0, [r4] @ Actor.motion
 	movs r1, #0x80
 	lsls r1, r1, #2
 	bl Motion_SetTargetVelY
-	ldr r0, [r4]
+	ldr r0, [r4] @ Actor.motion
 	movs r1, #4
 	bl Motion_SetDecelY
 _080B0B18:
 	adds r1, r5, #4
 	adds r0, r5, #0
 	adds r0, #0x80
-	ldr r2, [r0]
+	ldr r2, [r0] @ Actor.motion
 	adds r0, r5, #0
 	bl Motion_Apply
-	ldr r0, [r5, #0x18]
+	ldr r0, [r5, #0x18] @ Actor.anim
 	ldr r1, _080B0B48 @ =gAnim_Klinger_SlideDown
 	movs r2, #0x40
 	bl AnimChannel_SetScriptKeepTime
-	ldr r0, [r5, #4]
+	ldr r0, [r5, #4] @ Actor.y
 	asrs r0, r0, #8
 	movs r1, #0x82
 	lsls r1, r1, #1
@@ -1411,31 +1411,31 @@ _080B0B48:
 	thumb_func_start IntroKrook_Init
 IntroKrook_Init:
 	push {r4, lr}
-	ldr r1, [r0, #0x18]
+	ldr r1, [r0, #0x18] @ Actor.anim
 	movs r4, #0
 	ldr r3, _080B0B88 @ =0x0000FFD8
-	strh r3, [r1, #0x30]
-	ldr r1, [r0, #0x18]
+	strh r3, [r1, #0x30] @ AnimChannel.marginLeft
+	ldr r1, [r0, #0x18] @ Actor.anim
 	movs r2, #0x28
-	strh r2, [r1, #0x32]
-	ldr r1, [r0, #0x18]
-	strh r3, [r1, #0x2c]
-	ldr r1, [r0, #0x18]
-	strh r2, [r1, #0x2e]
-	ldr r2, [r0, #0x18]
+	strh r2, [r1, #0x32] @ AnimChannel.marginRight
+	ldr r1, [r0, #0x18] @ Actor.anim
+	strh r3, [r1, #0x2c] @ AnimChannel.marginTop
+	ldr r1, [r0, #0x18] @ Actor.anim
+	strh r2, [r1, #0x2e] @ AnimChannel.marginBottom
+	ldr r2, [r0, #0x18] @ Actor.anim
 	movs r1, #6
-	strb r1, [r2, #0x14]
-	ldr r1, [r0, #0x18]
-	strh r4, [r1, #0x16]
-	ldr r2, [r0, #0x18]
+	strb r1, [r2, #0x14] @ AnimChannel.anim
+	ldr r1, [r0, #0x18] @ Actor.anim
+	strh r4, [r1, #0x16] @ AnimChannel.frame
+	ldr r2, [r0, #0x18] @ Actor.anim
 	ldr r1, _080B0B8C @ =gSpritePriority
 	ldr r1, [r1]
-	strb r1, [r2, #0x11]
-	ldr r2, [r0, #0x18]
+	strb r1, [r2, #0x11] @ AnimChannel.priority
+	ldr r2, [r0, #0x18] @ Actor.anim
 	movs r1, #0x80
-	strb r1, [r2, #0x10]
+	strb r1, [r2, #0x10] @ AnimChannel.order
 	ldr r1, _080B0B90 @ =IntroKrook_StateIdle+1
-	str r1, [r0, #0x20]
+	str r1, [r0, #0x20] @ Actor.state
 	pop {r4}
 	pop {r0}
 	bx r0
@@ -1450,7 +1450,7 @@ _080B0B90:
 	thumb_func_start IntroKrook_Update
 IntroKrook_Update:
 	push {lr}
-	ldr r1, [r0, #0x20]
+	ldr r1, [r0, #0x20] @ Actor.state
 	bl CallViaR1
 	pop {r0}
 	bx r0
@@ -1474,7 +1474,7 @@ IntroKrook_Find:
 	adds r3, r0, #0
 _080B0BB8:
 	movs r4, #0x14
-	ldrsh r0, [r1, r4]
+	ldrsh r0, [r1, r4] @ Actor.class
 	cmp r0, #0xdc
 	bne _080B0BCC
 	adds r0, r1, #0
@@ -1499,17 +1499,17 @@ _080B0BD6:
 IntroKrook_StateIdle:
 	push {lr}
 	adds r2, r0, #0
-	ldr r0, [r2, #0xc]
+	ldr r0, [r2, #0xc] @ Actor.flags
 	movs r1, #0x80
 	lsls r1, r1, #9
 	ands r0, r1
 	cmp r0, #0
 	beq _080B0BF2
-	ldr r1, [r2, #0x18]
+	ldr r1, [r2, #0x18] @ Actor.anim
 	movs r0, #0
-	str r0, [r1, #0x1c]
+	str r0, [r1, #0x1c] @ AnimChannel.time
 _080B0BF2:
-	ldr r0, [r2, #0x18]
+	ldr r0, [r2, #0x18] @ Actor.anim
 	ldr r1, _080B0C00 @ =gAnim_Krook_AfterCatch
 	movs r2, #0x24
 	bl AnimChannel_SetScriptKeepTime
@@ -1526,46 +1526,46 @@ IntroKRool_Init:
 	ldr r1, _080B0C68 @ =0x00000157
 	movs r2, #8
 	bl AnimChannel_New
-	ldr r0, [r4, #0x18]
+	ldr r0, [r4, #0x18] @ Actor.anim
 	movs r3, #0
 	movs r5, #0
 	ldr r2, _080B0C6C @ =0x0000FFD8
-	strh r2, [r0, #0x30]
-	ldr r0, [r4, #0x18]
+	strh r2, [r0, #0x30] @ AnimChannel.marginLeft
+	ldr r0, [r4, #0x18] @ Actor.anim
 	movs r1, #0x28
-	strh r1, [r0, #0x32]
-	ldr r0, [r4, #0x18]
-	strh r2, [r0, #0x2c]
-	ldr r0, [r4, #0x18]
-	strh r1, [r0, #0x2e]
-	ldr r0, [r4, #0x18]
-	strb r3, [r0, #0x14]
-	ldr r0, [r4, #0x18]
-	strh r5, [r0, #0x16]
-	ldr r0, [r4, #0x18]
+	strh r1, [r0, #0x32] @ AnimChannel.marginRight
+	ldr r0, [r4, #0x18] @ Actor.anim
+	strh r2, [r0, #0x2c] @ AnimChannel.marginTop
+	ldr r0, [r4, #0x18] @ Actor.anim
+	strh r1, [r0, #0x2e] @ AnimChannel.marginBottom
+	ldr r0, [r4, #0x18] @ Actor.anim
+	strb r3, [r0, #0x14] @ AnimChannel.anim
+	ldr r0, [r4, #0x18] @ Actor.anim
+	strh r5, [r0, #0x16] @ AnimChannel.frame
+	ldr r0, [r4, #0x18] @ Actor.anim
 	movs r2, #1
-	strb r2, [r0, #0x11]
-	ldr r1, [r4, #0x18]
+	strb r2, [r0, #0x11] @ AnimChannel.priority
+	ldr r1, [r4, #0x18] @ Actor.anim
 	movs r0, #0x1e
-	strb r0, [r1, #0x10]
-	ldr r0, [r4, #0xc]
+	strb r0, [r1, #0x10] @ AnimChannel.order
+	ldr r0, [r4, #0xc] @ Actor.flags
 	orrs r0, r2
-	str r0, [r4, #0xc]
-	ldr r0, [r4, #0x18]
-	ldr r0, [r0, #0x34]
-	strb r3, [r0, #0x14]
-	ldr r0, [r4, #0x18]
-	ldr r0, [r0, #0x34]
-	strh r5, [r0, #0x16]
-	ldr r0, [r4, #0x18]
-	ldr r0, [r0, #0x34]
-	strb r2, [r0, #0x11]
-	ldr r0, [r4, #0x18]
-	ldr r1, [r0, #0x34]
+	str r0, [r4, #0xc] @ Actor.flags
+	ldr r0, [r4, #0x18] @ Actor.anim
+	ldr r0, [r0, #0x34] @ AnimChannel.next
+	strb r3, [r0, #0x14] @ AnimChannel.anim
+	ldr r0, [r4, #0x18] @ Actor.anim
+	ldr r0, [r0, #0x34] @ AnimChannel.next
+	strh r5, [r0, #0x16] @ AnimChannel.frame
+	ldr r0, [r4, #0x18] @ Actor.anim
+	ldr r0, [r0, #0x34] @ AnimChannel.next
+	strb r2, [r0, #0x11] @ AnimChannel.priority
+	ldr r0, [r4, #0x18] @ Actor.anim
+	ldr r1, [r0, #0x34] @ AnimChannel.next
 	movs r0, #0x1f
-	strb r0, [r1, #0x10]
+	strb r0, [r1, #0x10] @ AnimChannel.order
 	ldr r0, _080B0C70 @ =IntroKRool_StateIdle+1
-	str r0, [r4, #0x20]
+	str r0, [r4, #0x20] @ Actor.state
 	pop {r4, r5}
 	pop {r0}
 	bx r0
@@ -1580,16 +1580,16 @@ _080B0C70:
 IntroKRool_Update:
 	push {r4, lr}
 	adds r4, r0, #0
-	ldr r1, [r4, #0x20]
+	ldr r1, [r4, #0x20] @ Actor.state
 	bl CallViaR1
-	ldr r0, [r4, #0x18]
-	ldr r1, [r0, #0x34]
-	ldrb r0, [r0, #0x14]
-	strb r0, [r1, #0x14]
-	ldr r0, [r4, #0x18]
-	ldr r1, [r0, #0x34]
-	ldrh r0, [r0, #0x16]
-	strh r0, [r1, #0x16]
+	ldr r0, [r4, #0x18] @ Actor.anim
+	ldr r1, [r0, #0x34] @ AnimChannel.next
+	ldrb r0, [r0, #0x14] @ AnimChannel.anim
+	strb r0, [r1, #0x14] @ AnimChannel.anim
+	ldr r0, [r4, #0x18] @ Actor.anim
+	ldr r1, [r0, #0x34] @ AnimChannel.next
+	ldrh r0, [r0, #0x16] @ AnimChannel.frame
+	strh r0, [r1, #0x16] @ AnimChannel.frame
 	pop {r4}
 	pop {r0}
 	bx r0
@@ -1599,8 +1599,8 @@ IntroKRool_Destroy:
 	push {lr}
 	adds r2, r0, #0
 	adds r2, #0x18
-	ldr r0, [r0, #0x18]
-	ldr r1, [r0, #0x34]
+	ldr r0, [r0, #0x18] @ Actor.anim
+	ldr r1, [r0, #0x34] @ AnimChannel.next
 	adds r0, r2, #0
 	bl ActorList_RemoveAndFree
 	pop {r0}
@@ -1620,7 +1620,7 @@ IntroKRool_Find:
 	adds r3, r0, #0
 _080B0CBC:
 	movs r4, #0x14
-	ldrsh r0, [r1, r4]
+	ldrsh r0, [r1, r4] @ Actor.class
 	cmp r0, #0xd9
 	bne _080B0CD0
 	adds r0, r1, #0
@@ -1645,17 +1645,17 @@ _080B0CDA:
 IntroKRool_StateIdle:
 	push {lr}
 	adds r2, r0, #0
-	ldr r0, [r2, #0xc]
+	ldr r0, [r2, #0xc] @ Actor.flags
 	movs r1, #0x80
 	lsls r1, r1, #9
 	ands r0, r1
 	cmp r0, #0
 	beq _080B0CF6
-	ldr r1, [r2, #0x18]
+	ldr r1, [r2, #0x18] @ Actor.anim
 	movs r0, #0
-	str r0, [r1, #0x1c]
+	str r0, [r1, #0x1c] @ AnimChannel.time
 _080B0CF6:
-	ldr r0, [r2, #0x18]
+	ldr r0, [r2, #0x18] @ Actor.anim
 	ldr r1, _080B0D04 @ =gAnim_IntroKRool_Idle
 	movs r2, #0x18
 	bl AnimChannel_SetScriptKeepTime
@@ -1670,53 +1670,53 @@ IntroKutlass_Init:
 	adds r5, r0, #0
 	adds r4, r5, #0
 	adds r4, #0x80
-	ldr r0, [r4]
+	ldr r0, [r4] @ Actor.motion
 	bl Motion_Reset
-	ldr r1, [r4]
+	ldr r1, [r4] @ Actor.motion
 	movs r0, #0x20
-	strh r0, [r1, #0x24]
+	strh r0, [r1, #0x24] @ Motion.gravity
 	movs r0, #4
 	movs r1, #8
 	bl AllocA
-	str r0, [r5, #0x7c]
-	ldr r0, [r5, #0x10]
-	ldrh r1, [r0]
+	str r0, [r5, #0x7c] @ Actor.data
+	ldr r0, [r5, #0x10] @ Actor.placement
+	ldrh r1, [r0] @ Placement.flags
 	movs r2, #1
 	adds r0, r2, #0
 	ands r0, r1
 	cmp r0, #0
 	bne _080B0D3A
-	ldr r0, [r5, #0xc]
+	ldr r0, [r5, #0xc] @ Actor.flags
 	orrs r0, r2
-	str r0, [r5, #0xc]
+	str r0, [r5, #0xc] @ Actor.flags
 _080B0D3A:
-	ldr r0, [r5, #0x18]
+	ldr r0, [r5, #0x18] @ Actor.anim
 	ldr r2, _080B0D78 @ =0x0000FFD8
-	strh r2, [r0, #0x30]
-	ldr r0, [r5, #0x18]
+	strh r2, [r0, #0x30] @ AnimChannel.marginLeft
+	ldr r0, [r5, #0x18] @ Actor.anim
 	movs r1, #0x28
-	strh r1, [r0, #0x32]
-	ldr r0, [r5, #0x18]
-	strh r2, [r0, #0x2c]
-	ldr r0, [r5, #0x18]
-	strh r1, [r0, #0x2e]
-	ldr r1, [r5, #0x18]
+	strh r1, [r0, #0x32] @ AnimChannel.marginRight
+	ldr r0, [r5, #0x18] @ Actor.anim
+	strh r2, [r0, #0x2c] @ AnimChannel.marginTop
+	ldr r0, [r5, #0x18] @ Actor.anim
+	strh r1, [r0, #0x2e] @ AnimChannel.marginBottom
+	ldr r1, [r5, #0x18] @ Actor.anim
 	movs r0, #2
-	strb r0, [r1, #0x14]
-	ldr r1, [r5, #0x18]
+	strb r0, [r1, #0x14] @ AnimChannel.anim
+	ldr r1, [r5, #0x18] @ Actor.anim
 	movs r0, #0
-	strh r0, [r1, #0x16]
-	ldr r1, [r5, #0x18]
+	strh r0, [r1, #0x16] @ AnimChannel.frame
+	ldr r1, [r5, #0x18] @ Actor.anim
 	ldr r0, _080B0D7C @ =gSpritePriority
 	ldr r0, [r0]
-	strb r0, [r1, #0x11]
-	ldr r1, [r5, #0x18]
+	strb r0, [r1, #0x11] @ AnimChannel.priority
+	ldr r1, [r5, #0x18] @ Actor.anim
 	movs r0, #0x1e
-	strb r0, [r1, #0x10]
+	strb r0, [r1, #0x10] @ AnimChannel.order
 	ldr r0, _080B0D80 @ =0x000400FF
-	str r0, [r5, #0x6c]
+	str r0, [r5, #0x6c] @ Actor.collisionMask
 	ldr r0, _080B0D84 @ =IntroKutlass_StateNone+1
-	str r0, [r5, #0x20]
+	str r0, [r5, #0x20] @ Actor.state
 	pop {r4, r5}
 	pop {r0}
 	bx r0
@@ -1734,8 +1734,8 @@ _080B0D84:
 IntroKutlass_Update:
 	push {r4, lr}
 	adds r4, r0, #0
-	ldr r2, [r4, #0x20]
-	ldr r1, [r4, #0x7c]
+	ldr r2, [r4, #0x20] @ Actor.state
+	ldr r1, [r4, #0x7c] @ Actor.data
 	bl CallViaR2
 	adds r0, r4, #0
 	bl Mover_Move
@@ -1777,10 +1777,10 @@ _080B0DC2:
 
 	thumb_func_start IntroDiddy_SetRunState
 IntroDiddy_SetRunState:
-	ldr r2, [r0, #0x7c]
+	ldr r2, [r0, #0x7c] @ Actor.data
 	str r1, [r2]
 	ldr r1, _080B0DE0 @ =IntroDiddy_StateRunToDoor+1
-	str r1, [r0, #0x20]
+	str r1, [r0, #0x20] @ Actor.state
 	bx lr
 	.hword 0x0000 @ alignment padding
 _080B0DE0:
@@ -1822,7 +1822,7 @@ _080B0E16:
 	thumb_func_start IntroDiddy_IsAtDoor
 IntroDiddy_IsAtDoor:
 	push {lr}
-	ldr r1, [r0, #0x20]
+	ldr r1, [r0, #0x20] @ Actor.state
 	ldr r0, _080B0E2C @ =IntroDiddy_StatePullHandle+1
 	cmp r1, r0
 	beq _080B0E30
@@ -1848,7 +1848,7 @@ IntroDiddy_StateRunToDoor:
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	adds r6, r1, #0
-	ldr r1, [r5, #0xc]
+	ldr r1, [r5, #0xc] @ Actor.flags
 	movs r0, #0x80
 	lsls r0, r0, #9
 	ands r0, r1
@@ -1860,7 +1860,7 @@ IntroDiddy_StateRunToDoor:
 	beq _080B0E68
 	adds r0, r5, #0
 	adds r0, #0x80
-	ldr r0, [r0]
+	ldr r0, [r0] @ Actor.motion
 	ldr r1, _080B0E64 @ =0xFFFFFF00
 	bl Motion_SetVelX
 	b _080B0E76
@@ -1869,40 +1869,40 @@ _080B0E64:
 _080B0E68:
 	adds r0, r5, #0
 	adds r0, #0x80
-	ldr r0, [r0]
+	ldr r0, [r0] @ Actor.motion
 	movs r1, #0x80
 	lsls r1, r1, #1
 	bl Motion_SetVelX
 _080B0E76:
-	ldr r1, [r5, #0x18]
+	ldr r1, [r5, #0x18] @ Actor.anim
 	movs r0, #0
-	str r0, [r1, #0x1c]
+	str r0, [r1, #0x1c] @ AnimChannel.time
 _080B0E7C:
 	adds r1, r5, #4
 	adds r4, r5, #0
 	adds r4, #0x80
-	ldr r2, [r4]
+	ldr r2, [r4] @ Actor.motion
 	adds r0, r5, #0
 	bl Motion_Apply
-	ldr r0, [r4]
+	ldr r0, [r4] @ Actor.motion
 	bl Motion_ApplyGravity
-	ldr r0, [r5, #0x18]
+	ldr r0, [r5, #0x18] @ Actor.anim
 	ldr r1, _080B0EC4 @ =gAnim_Kutlass_Charge
 	movs r2, #0x80
 	bl AnimChannel_SetScriptKeepTime
-	ldr r0, [r5, #0x18]
-	ldrb r0, [r0, #0x12]
+	ldr r0, [r5, #0x18] @ Actor.anim
+	ldrb r0, [r0, #0x12] @ AnimChannel.newFrame
 	lsls r0, r0, #0x18
 	asrs r0, r0, #0x18
 	cmp r0, #3
 	bne _080B0ED8
-	ldr r0, [r5, #0xc]
+	ldr r0, [r5, #0xc] @ Actor.flags
 	movs r1, #1
 	ands r0, r1
 	cmp r0, #0
 	beq _080B0EC8
-	ldr r1, [r5]
-	ldr r2, [r5, #4]
+	ldr r1, [r5] @ Actor.x
+	ldr r2, [r5, #4] @ Actor.y
 	movs r0, #0x80
 	lsls r0, r0, #2
 	adds r2, r2, r0
@@ -1913,22 +1913,22 @@ _080B0E7C:
 _080B0EC4:
 	.word gAnim_Kutlass_Charge
 _080B0EC8:
-	ldr r1, [r5]
-	ldr r2, [r5, #4]
+	ldr r1, [r5] @ Actor.x
+	ldr r2, [r5, #4] @ Actor.y
 	movs r0, #0x80
 	lsls r0, r0, #2
 	adds r2, r2, r0
 	movs r0, #1
 	bl IntroFrame227_Spawn
 _080B0ED8:
-	ldr r0, [r5, #0x18]
-	ldrb r0, [r0, #0x12]
+	ldr r0, [r5, #0x18] @ Actor.anim
+	ldrb r0, [r0, #0x12] @ AnimChannel.newFrame
 	lsls r0, r0, #0x18
 	asrs r0, r0, #0x18
 	cmp r0, #0xb
 	bne _080B0F2A
-	ldr r0, [r5]
-	ldr r1, [r5, #4]
+	ldr r0, [r5] @ Actor.x
+	ldr r1, [r5, #4] @ Actor.y
 	movs r2, #0x7f
 	movs r3, #0xf0
 	bl GetPositionalVolume
@@ -1937,13 +1937,13 @@ _080B0ED8:
 	lsls r2, r2, #9
 	movs r0, #0x67
 	bl PlaySfx
-	ldr r0, [r5, #0xc]
+	ldr r0, [r5, #0xc] @ Actor.flags
 	movs r1, #1
 	ands r0, r1
 	cmp r0, #0
 	beq _080B0F1C
-	ldr r1, [r5]
-	ldr r2, [r5, #4]
+	ldr r1, [r5] @ Actor.x
+	ldr r2, [r5, #4] @ Actor.y
 	ldr r0, _080B0F18 @ =0xFFFFFE00
 	adds r2, r2, r0
 	movs r0, #0
@@ -1953,21 +1953,21 @@ _080B0ED8:
 _080B0F18:
 	.word 0xFFFFFE00
 _080B0F1C:
-	ldr r1, [r5]
-	ldr r2, [r5, #4]
+	ldr r1, [r5] @ Actor.x
+	ldr r2, [r5, #4] @ Actor.y
 	ldr r0, _080B0F6C @ =0xFFFFFE00
 	adds r2, r2, r0
 	movs r0, #2
 	bl IntroFrame227_Spawn
 _080B0F2A:
-	ldr r0, [r5, #0x18]
-	ldrb r0, [r0, #0x12]
+	ldr r0, [r5, #0x18] @ Actor.anim
+	ldrb r0, [r0, #0x12] @ AnimChannel.newFrame
 	lsls r0, r0, #0x18
 	asrs r0, r0, #0x18
 	cmp r0, #0xe
 	bne _080B0F4E
-	ldr r0, [r5]
-	ldr r1, [r5, #4]
+	ldr r0, [r5] @ Actor.x
+	ldr r1, [r5, #4] @ Actor.y
 	movs r2, #0x7f
 	movs r3, #0xf0
 	bl GetPositionalVolume
@@ -1977,7 +1977,7 @@ _080B0F2A:
 	movs r0, #0x68
 	bl PlaySfx
 _080B0F4E:
-	ldr r0, [r5, #0xc]
+	ldr r0, [r5, #0xc] @ Actor.flags
 	movs r1, #1
 	ands r0, r1
 	cmp r0, #0
@@ -1987,7 +1987,7 @@ _080B0F4E:
 	movs r1, #0xc0
 	lsls r1, r1, #5
 	adds r0, r0, r1
-	ldr r1, [r5]
+	ldr r1, [r5] @ Actor.x
 	cmp r1, r0
 	bgt _080B0F82
 	b _080B0F7E
@@ -1999,12 +1999,12 @@ _080B0F70:
 	ldr r0, [r0]
 	ldr r1, _080B0F88 @ =0xFFFFE800
 	adds r0, r0, r1
-	ldr r1, [r5]
+	ldr r1, [r5] @ Actor.x
 	cmp r1, r0
 	blt _080B0F82
 _080B0F7E:
 	ldr r0, _080B0F8C @ =IntroDiddy_StatePullHandle+1
-	str r0, [r5, #0x20]
+	str r0, [r5, #0x20] @ Actor.state
 _080B0F82:
 	pop {r4, r5, r6}
 	pop {r0}
@@ -2018,17 +2018,17 @@ _080B0F8C:
 IntroDiddy_StatePullHandle:
 	push {lr}
 	adds r2, r0, #0
-	ldr r0, [r2, #0xc]
+	ldr r0, [r2, #0xc] @ Actor.flags
 	movs r1, #0x80
 	lsls r1, r1, #9
 	ands r0, r1
 	cmp r0, #0
 	beq _080B0FA6
-	ldr r1, [r2, #0x18]
+	ldr r1, [r2, #0x18] @ Actor.anim
 	movs r0, #0
-	str r0, [r1, #0x1c]
+	str r0, [r1, #0x1c] @ AnimChannel.time
 _080B0FA6:
-	ldr r0, [r2, #0x18]
+	ldr r0, [r2, #0x18] @ Actor.anim
 	ldr r1, _080B0FB4 @ =gAnim_IntroDiddy_PullHandle
 	movs r2, #0x20
 	bl AnimChannel_SetScriptKeepTime
@@ -2040,25 +2040,25 @@ _080B0FB4:
 	thumb_func_start IntroRadio_Init
 IntroRadio_Init:
 	push {r4, r5, lr}
-	ldr r1, [r0, #0x18]
+	ldr r1, [r0, #0x18] @ Actor.anim
 	movs r4, #0
 	movs r5, #0
 	ldr r3, _080B0FE8 @ =0x0000FFD8
-	strh r3, [r1, #0x30]
-	ldr r1, [r0, #0x18]
+	strh r3, [r1, #0x30] @ AnimChannel.marginLeft
+	ldr r1, [r0, #0x18] @ Actor.anim
 	movs r2, #0x28
-	strh r2, [r1, #0x32]
-	ldr r1, [r0, #0x18]
-	strh r3, [r1, #0x2c]
-	ldr r1, [r0, #0x18]
-	strh r2, [r1, #0x2e]
-	ldr r1, [r0, #0x18]
-	strb r4, [r1, #0x14]
-	ldr r1, [r0, #0x18]
-	strh r5, [r1, #0x16]
-	ldr r1, [r0, #0x18]
+	strh r2, [r1, #0x32] @ AnimChannel.marginRight
+	ldr r1, [r0, #0x18] @ Actor.anim
+	strh r3, [r1, #0x2c] @ AnimChannel.marginTop
+	ldr r1, [r0, #0x18] @ Actor.anim
+	strh r2, [r1, #0x2e] @ AnimChannel.marginBottom
+	ldr r1, [r0, #0x18] @ Actor.anim
+	strb r4, [r1, #0x14] @ AnimChannel.anim
+	ldr r1, [r0, #0x18] @ Actor.anim
+	strh r5, [r1, #0x16] @ AnimChannel.frame
+	ldr r1, [r0, #0x18] @ Actor.anim
 	movs r0, #0x80
-	strb r0, [r1, #0x10]
+	strb r0, [r1, #0x10] @ AnimChannel.order
 	pop {r4, r5}
 	pop {r0}
 	bx r0
@@ -2083,7 +2083,7 @@ IntroRadio_Destroy:
 EndingFlyingKrock_SetPosition:
 	ldr r0, _080B1004 @ =gEnding
 	ldr r0, [r0]
-	ldr r0, [r0, #8]
+	ldr r0, [r0, #8] @ Ending.scene
 	bx lr
 _080B1004:
 	.word gEnding
@@ -2092,7 +2092,7 @@ _080B1004:
 Ending_GetStep:
 	ldr r0, _080B1010 @ =gEnding
 	ldr r0, [r0]
-	ldr r0, [r0, #0xc]
+	ldr r0, [r0, #0xc] @ Ending.step
 	bx lr
 _080B1010:
 	.word gEnding
@@ -2117,11 +2117,11 @@ Ending_Main:
 	ldr r0, _080B106C @ =gBackground
 	ldr r0, [r0]
 	movs r3, #6
-	ldrsh r1, [r0, r3]
+	ldrsh r1, [r0, r3] @ Background.room
 	movs r0, #0x64
 	muls r0, r1, r0
 	adds r0, r0, r2
-	ldrh r0, [r0, #0xc]
+	ldrh r0, [r0, #0xc] @ RoomRecord.placements
 	bl Placements_Load
 	bl Level_AllocState
 	bl RoomFx_Init
@@ -2197,7 +2197,7 @@ Ending_IsAtStep1:
 	push {lr}
 	ldr r0, _080B111C @ =gEnding
 	ldr r0, [r0]
-	ldr r0, [r0, #0xc]
+	ldr r0, [r0, #0xc] @ Ending.step
 	cmp r0, #1
 	beq _080B1120
 	movs r0, #0
@@ -2216,9 +2216,9 @@ Ending_StartFadeOut:
 	push {lr}
 	ldr r1, _080B1140 @ =gEnding
 	ldr r2, [r1]
-	ldrh r1, [r2, #0x14]
+	ldrh r1, [r2, #0x14] @ Ending.blend
 	subs r1, r1, r0
-	strh r1, [r2, #0x14]
+	strh r1, [r2, #0x14] @ Ending.blend
 	lsls r1, r1, #0x10
 	cmp r1, #0
 	ble _080B1144
@@ -2229,7 +2229,7 @@ _080B1140:
 	.word gEnding
 _080B1144:
 	movs r0, #0
-	strh r0, [r2, #0x14]
+	strh r0, [r2, #0x14] @ Ending.blend
 	movs r0, #1
 _080B114A:
 	pop {r1}
@@ -2241,9 +2241,9 @@ Ending_FadeIn:
 	push {lr}
 	ldr r1, _080B1168 @ =gEnding
 	ldr r2, [r1]
-	ldrh r1, [r2, #0x14]
+	ldrh r1, [r2, #0x14] @ Ending.blend
 	adds r1, r1, r0
-	strh r1, [r2, #0x14]
+	strh r1, [r2, #0x14] @ Ending.blend
 	lsls r1, r1, #0x10
 	asrs r1, r1, #0x10
 	cmp r1, #0xff
@@ -2255,7 +2255,7 @@ _080B1168:
 _080B116C:
 	movs r0, #0x80
 	lsls r0, r0, #1
-	strh r0, [r2, #0x14]
+	strh r0, [r2, #0x14] @ Ending.blend
 	movs r0, #1
 _080B1174:
 	pop {r1}
@@ -2270,10 +2270,10 @@ Ending_Init:
 	bl AllocA
 	str r0, [r6]
 	movs r4, #0
-	str r4, [r0, #8]
+	str r4, [r0, #8] @ Ending.scene
 	movs r5, #1
 	rsbs r5, r5, #0
-	str r5, [r0, #4]
+	str r5, [r0, #4] @ Ending.lastScene
 	bl AdvanceFrame
 	movs r0, #0x27
 	bl Snd_RequestSong
@@ -2281,9 +2281,9 @@ Ending_Init:
 	bl Snd_SetMusicVolume
 	bl AdvanceFrame
 	ldr r0, [r6]
-	str r5, [r0, #0x3c]
-	str r4, [r0, #0x40]
-	str r4, [r0, #0x44]
+	str r5, [r0, #0x3c] @ Ending.islandSfx
+	str r4, [r0, #0x40] @ Ending.islandVolume
+	str r4, [r0, #0x44] @ Ending.islandPitch
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
@@ -2295,13 +2295,13 @@ Ending_RunScene:
 	push {lr}
 	ldr r0, _080B11DC @ =gEnding
 	ldr r1, [r0]
-	ldr r2, [r1, #8]
-	ldr r0, [r1, #4]
+	ldr r2, [r1, #8] @ Ending.scene
+	ldr r0, [r1, #4] @ Ending.lastScene
 	cmp r2, r0
 	beq _080B1220
 	movs r0, #1
-	str r0, [r1]
-	str r2, [r1, #4]
+	str r0, [r1] @ Ending.stepChanged
+	str r2, [r1, #4] @ Ending.lastScene
 	cmp r2, #5
 	bhi _080B1224
 	lsls r0, r2, #2
@@ -2341,11 +2341,11 @@ _080B121A:
 	b _080B1224
 _080B1220:
 	movs r0, #0
-	str r0, [r1]
+	str r0, [r1] @ Ending.stepChanged
 _080B1224:
 	ldr r0, _080B1238 @ =gEnding
 	ldr r0, [r0]
-	ldr r0, [r0, #8]
+	ldr r0, [r0, #8] @ Ending.scene
 	cmp r0, #5
 	bhi _080B127A
 	lsls r0, r0, #2
@@ -2396,9 +2396,9 @@ Ending_SpawnActors:
 	movs r1, #0x9c
 	muls r1, r0, r1
 	adds r1, r1, r2
-	ldr r1, [r1, #0x18]
-	strh r4, [r1, #0x18]
-	strh r4, [r1, #0x1a]
+	ldr r1, [r1, #0x18] @ Actor.anim
+	strh r4, [r1, #0x18] @ AnimChannel.scaleX
+	strh r4, [r1, #0x1a] @ AnimChannel.scaleY
 	pop {r4}
 	pop {r1}
 	bx r1
@@ -2435,7 +2435,7 @@ Ending_InitScene1:
 	ldr r0, _080B12FC @ =gEnding
 	ldr r1, [r0]
 	movs r0, #0
-	str r0, [r1, #0xc]
+	str r0, [r1, #0xc] @ Ending.step
 	pop {r0}
 	bx r0
 	.hword 0x0000 @ alignment padding
@@ -2455,7 +2455,7 @@ Ending_UpdateScene1:
 	push {r4, r5, lr}
 	ldr r5, _080B1330 @ =gEnding
 	ldr r0, [r5]
-	ldr r0, [r0]
+	ldr r0, [r0] @ Ending.stepChanged
 	cmp r0, #0
 	beq _080B131C
 	movs r0, #3
@@ -2464,10 +2464,10 @@ Ending_UpdateScene1:
 	ldr r1, [r5]
 	movs r0, #0x80
 	lsls r0, r0, #1
-	strh r0, [r1, #0x14]
+	strh r0, [r1, #0x14] @ Ending.blend
 _080B131C:
 	ldr r1, [r5]
-	ldr r4, [r1, #0xc]
+	ldr r4, [r1, #0xc] @ Ending.step
 	cmp r4, #1
 	beq _080B1362
 	cmp r4, #1
@@ -2484,24 +2484,24 @@ _080B1334:
 	beq _080B1376
 	ldr r0, [r5]
 	movs r1, #2
-	str r1, [r0, #0xc]
+	str r1, [r0, #0xc] @ Ending.step
 	movs r1, #0x96
 	lsls r1, r1, #1
-	str r1, [r0, #0x24]
+	str r1, [r0, #0x24] @ Ending.timer
 	b _080B1376
 _080B134A:
-	ldr r0, [r1, #0x24]
+	ldr r0, [r1, #0x24] @ Ending.timer
 	cmp r0, #0
 	bne _080B135C
 	movs r0, #0x80
 	lsls r0, r0, #1
-	strh r0, [r1, #0x14]
+	strh r0, [r1, #0x14] @ Ending.blend
 	movs r0, #1
-	str r0, [r1, #0xc]
+	str r0, [r1, #0xc] @ Ending.step
 	b _080B1376
 _080B135C:
 	subs r0, #1
-	str r0, [r1, #0x24]
+	str r0, [r1, #0x24] @ Ending.timer
 	b _080B1376
 _080B1362:
 	movs r0, #0x10
@@ -2511,7 +2511,7 @@ _080B1362:
 	ldr r0, _080B137C @ =0x00000105
 	bl LoopSfx_Release
 	ldr r0, [r5]
-	str r4, [r0, #8]
+	str r4, [r0, #8] @ Ending.scene
 _080B1376:
 	pop {r4, r5}
 	pop {r0}
@@ -2533,17 +2533,17 @@ Ending_InitScene2:
 	ldr r4, _080B1424 @ =gBackground
 	ldr r0, [r4]
 	movs r3, #6
-	ldrsh r1, [r0, r3]
+	ldrsh r1, [r0, r3] @ Background.room
 	movs r0, #0x64
 	muls r0, r1, r0
 	adds r0, r0, r2
-	ldrh r0, [r0, #0xc]
+	ldrh r0, [r0, #0xc] @ RoomRecord.placements
 	bl Placements_Load
 	bl RoomFx_Init
 	movs r0, #0x87
 	lsls r0, r0, #9
 	ldr r1, [r4]
-	ldr r1, [r1, #0x10]
+	ldr r1, [r1, #0x10] @ Background.height
 	lsls r1, r1, #8
 	asrs r1, r1, #1
 	bl Camera_SetTarget
@@ -2572,15 +2572,15 @@ Ending_InitScene2:
 	ldr r0, [r4]
 	movs r2, #0x80
 	lsls r2, r2, #9
-	str r2, [r0, #0x30]
-	str r2, [r0, #0x34]
+	str r2, [r0, #0x30] @ Ending.krockPitch
+	str r2, [r0, #0x34] @ Ending.krockPitchTarget
 	movs r0, #0x4d
 	movs r1, #0x46
 	bl PlaySfx
 	ldr r1, [r4]
-	str r0, [r1, #0x2c]
+	str r0, [r1, #0x2c] @ Ending.krockSfx
 	movs r0, #0
-	str r0, [r1, #0xc]
+	str r0, [r1, #0xc] @ Ending.step
 	pop {r4}
 	pop {r0}
 	bx r0
@@ -2603,18 +2603,18 @@ Ending_UpdateScene2:
 	push {r4, r5, lr}
 	ldr r4, _080B1478 @ =gEnding
 	ldr r1, [r4]
-	ldr r0, [r1]
+	ldr r0, [r1] @ Ending.stepChanged
 	cmp r0, #0
 	beq _080B144E
 	movs r0, #0
-	strh r0, [r1, #0x14]
-	str r0, [r1, #0x24]
+	strh r0, [r1, #0x14] @ Ending.blend
+	str r0, [r1, #0x24] @ Ending.timer
 	movs r0, #0xf
-	str r0, [r1, #0x28]
+	str r0, [r1, #0x28] @ Ending.krockChangeTime
 _080B144E:
 	ldr r1, [r4]
-	ldr r2, [r1, #0x30]
-	ldr r3, [r1, #0x34]
+	ldr r2, [r1, #0x30] @ Ending.krockPitch
+	ldr r3, [r1, #0x34] @ Ending.krockPitchTarget
 	cmp r2, r3
 	bne _080B147C
 	movs r0, #0xe8
@@ -2623,41 +2623,41 @@ _080B144E:
 	lsls r1, r1, #9
 	bl RandomRange
 	ldr r1, [r4]
-	str r0, [r1, #0x34]
+	str r0, [r1, #0x34] @ Ending.krockPitchTarget
 	movs r1, #0x80
 	lsls r1, r1, #1
 	movs r0, #0x80
 	bl RandomRange
 	ldr r1, [r4]
-	str r0, [r1, #0x38]
+	str r0, [r1, #0x38] @ Ending.krockPitchStep
 	b _080B1498
 _080B1478:
 	.word gEnding
 _080B147C:
 	cmp r2, r3
 	bge _080B148C
-	ldr r0, [r1, #0x38]
+	ldr r0, [r1, #0x38] @ Ending.krockPitchStep
 	adds r0, r2, r0
-	str r0, [r1, #0x30]
+	str r0, [r1, #0x30] @ Ending.krockPitch
 	cmp r0, r3
 	ble _080B1498
 	b _080B1496
 _080B148C:
-	ldr r0, [r1, #0x38]
+	ldr r0, [r1, #0x38] @ Ending.krockPitchStep
 	subs r0, r2, r0
-	str r0, [r1, #0x30]
+	str r0, [r1, #0x30] @ Ending.krockPitch
 	cmp r0, r3
 	bge _080B1498
 _080B1496:
-	str r3, [r1, #0x30]
+	str r3, [r1, #0x30] @ Ending.krockPitch
 _080B1498:
 	ldr r5, _080B14BC @ =gEnding
 	ldr r1, [r5]
-	ldr r0, [r1, #0x2c]
-	ldr r1, [r1, #0x30]
+	ldr r0, [r1, #0x2c] @ Ending.krockSfx
+	ldr r1, [r1, #0x30] @ Ending.krockPitch
 	bl Sfx_SetPitch
 	ldr r1, [r5]
-	ldr r0, [r1, #0xc]
+	ldr r0, [r1, #0xc] @ Ending.step
 	cmp r0, #1
 	beq _080B154C
 	cmp r0, #1
@@ -2680,12 +2680,12 @@ _080B14C0:
 	bl NpcCranky_SetKeys
 	ldr r1, [r5]
 	movs r0, #3
-	str r0, [r1, #0xc]
+	str r0, [r1, #0xc] @ Ending.step
 	b _080B1570
 _080B14DA:
 	bl NpcCranky_Find
 	adds r4, r0, #0
-	ldr r1, [r4]
+	ldr r1, [r4] @ Actor.x
 	movs r0, #0x96
 	lsls r0, r0, #8
 	cmp r1, r0
@@ -2695,29 +2695,29 @@ _080B14DA:
 	bl NpcCranky_SetKeys
 	adds r0, r4, #0
 	adds r0, #0x80
-	ldr r0, [r0]
+	ldr r0, [r0] @ Actor.motion
 	movs r1, #0x2c
-	ldrsh r0, [r0, r1]
+	ldrsh r0, [r0, r1] @ Motion.velX
 	cmp r0, #0
 	bne _080B1570
 	bl NpcCranky_StartAnim
 	ldr r0, _080B152C @ =0x00000183
 	ldr r3, _080B1530 @ =gCamera
-	ldr r1, [r4]
-	ldr r2, [r3]
+	ldr r1, [r4] @ Actor.x
+	ldr r2, [r3] @ Camera.x
 	subs r1, r1, r2
 	asrs r1, r1, #8
-	ldr r2, [r4, #4]
-	ldr r3, [r3, #4]
+	ldr r2, [r4, #4] @ Actor.y
+	ldr r3, [r3, #4] @ Camera.y
 	subs r2, r2, r3
 	asrs r2, r2, #8
 	subs r2, #0x20
 	movs r3, #0
 	bl DialogBox_CreateFromId
 	ldr r1, [r5]
-	str r0, [r1, #0x48]
+	str r0, [r1, #0x48] @ Ending.dialog
 	movs r0, #4
-	str r0, [r1, #0xc]
+	str r0, [r1, #0xc] @ Ending.step
 	b _080B1570
 	.hword 0x0000 @ alignment padding
 _080B152C:
@@ -2725,16 +2725,16 @@ _080B152C:
 _080B1530:
 	.word gCamera
 _080B1534:
-	ldr r0, [r1, #0x48]
+	ldr r0, [r1, #0x48] @ Ending.dialog
 	bl DialogBox_Update
 	cmp r0, #0
 	beq _080B1570
 	ldr r0, [r5]
 	movs r1, #0x80
 	lsls r1, r1, #1
-	strh r1, [r0, #0x14]
+	strh r1, [r0, #0x14] @ Ending.blend
 	movs r1, #1
-	str r1, [r0, #0xc]
+	str r1, [r0, #0xc] @ Ending.step
 	b _080B1570
 _080B154C:
 	movs r0, #0x10
@@ -2742,22 +2742,22 @@ _080B154C:
 	cmp r0, #0
 	beq _080B1570
 	ldr r0, [r5]
-	ldr r0, [r0, #0x2c]
+	ldr r0, [r0, #0x2c] @ Ending.krockSfx
 	bl Sfx_IsPlaying
 	cmp r0, #0
 	beq _080B156A
 	ldr r0, [r5]
-	ldr r0, [r0, #0x2c]
+	ldr r0, [r0, #0x2c] @ Ending.krockSfx
 	bl Sfx_Stop
 _080B156A:
 	ldr r1, [r5]
 	movs r0, #2
-	str r0, [r1, #8]
+	str r0, [r1, #8] @ Ending.scene
 _080B1570:
 	ldr r0, _080B15A8 @ =gEnding
 	ldr r0, [r0]
-	ldr r1, [r0, #0x24]
-	ldr r0, [r0, #0x28]
+	ldr r1, [r0, #0x24] @ Ending.timer
+	ldr r0, [r0, #0x28] @ Ending.krockChangeTime
 	cmp r1, r0
 	bne _080B15CE
 	movs r0, #2
@@ -2794,15 +2794,15 @@ _080B15BC:
 	bl RandomRange
 	ldr r1, _080B15E0 @ =gEnding
 	ldr r2, [r1]
-	ldr r1, [r2, #0x28]
+	ldr r1, [r2, #0x28] @ Ending.krockChangeTime
 	adds r1, r1, r0
-	str r1, [r2, #0x28]
+	str r1, [r2, #0x28] @ Ending.krockChangeTime
 _080B15CE:
 	ldr r0, _080B15E0 @ =gEnding
 	ldr r1, [r0]
-	ldr r0, [r1, #0x24]
+	ldr r0, [r1, #0x24] @ Ending.timer
 	adds r0, #1
-	str r0, [r1, #0x24]
+	str r0, [r1, #0x24] @ Ending.timer
 	pop {r4, r5}
 	pop {r0}
 	bx r0
@@ -2824,11 +2824,11 @@ Ending_InitScene3:
 	ldr r0, _080B16B0 @ =gBackground
 	ldr r0, [r0]
 	movs r3, #6
-	ldrsh r1, [r0, r3]
+	ldrsh r1, [r0, r3] @ Background.room
 	movs r0, #0x64
 	muls r0, r1, r0
 	adds r0, r0, r2
-	ldrh r0, [r0, #0xc]
+	ldrh r0, [r0, #0xc] @ RoomRecord.placements
 	bl Placements_Load
 	bl RoomFx_Init
 	movs r0, #0xd2
@@ -2887,9 +2887,9 @@ Ending_InitScene3:
 	muls r1, r0, r1
 	ldr r0, [r2]
 	adds r0, r0, r1
-	str r0, [r3, #0x4c]
+	str r0, [r3, #0x4c] @ Ending.sceneActor
 	movs r0, #0
-	str r0, [r3, #0xc]
+	str r0, [r3, #0xc] @ Ending.step
 	pop {r0}
 	bx r0
 _080B16AC:
@@ -2912,14 +2912,14 @@ Ending_UpdateScene3:
 	push {r4, r5, lr}
 	ldr r4, _080B16F0 @ =gEnding
 	ldr r1, [r4]
-	ldr r0, [r1]
+	ldr r0, [r1] @ Ending.stepChanged
 	cmp r0, #0
 	beq _080B16D8
 	movs r0, #0
-	strh r0, [r1, #0x14]
+	strh r0, [r1, #0x14] @ Ending.blend
 _080B16D8:
 	ldr r2, [r4]
-	ldr r0, [r2, #0xc]
+	ldr r0, [r2, #0xc] @ Ending.step
 	cmp r0, #1
 	beq _080B1780
 	cmp r0, #1
@@ -2939,11 +2939,11 @@ _080B16F4:
 	beq _080B17A6
 	ldr r1, [r4]
 	movs r0, #5
-	str r0, [r1, #0xc]
+	str r0, [r1, #0xc] @ Ending.step
 	b _080B17A6
 _080B1706:
-	ldr r0, [r2, #0x4c]
-	ldr r1, [r0]
+	ldr r0, [r2, #0x4c] @ Ending.sceneActor
+	ldr r1, [r0] @ Actor.x
 	ldr r0, _080B173C @ =0x0000BDFF
 	cmp r1, r0
 	bgt _080B17A6
@@ -2953,24 +2953,24 @@ _080B1706:
 	movs r1, #0x7f
 	bl PlaySfx
 	ldr r1, [r4]
-	str r0, [r1, #0x3c]
+	str r0, [r1, #0x3c] @ Ending.islandSfx
 	movs r0, #0x80
 	lsls r0, r0, #1
-	str r0, [r1, #0x40]
+	str r0, [r1, #0x40] @ Ending.islandVolume
 	movs r0, #0x80
 	lsls r0, r0, #8
-	str r0, [r1, #0x44]
+	str r0, [r1, #0x44] @ Ending.islandPitch
 	bl EndingFlyingKrock_StartSinking
 	ldr r1, [r4]
 	movs r0, #0xb4
-	str r0, [r1, #0x24]
+	str r0, [r1, #0x24] @ Ending.timer
 	movs r0, #6
-	str r0, [r1, #0xc]
+	str r0, [r1, #0xc] @ Ending.step
 	b _080B17A6
 _080B173C:
 	.word 0x0000BDFF
 _080B1740:
-	ldr r0, [r2, #0x24]
+	ldr r0, [r2, #0x24] @ Ending.timer
 	cmp r0, #0
 	bne _080B1756
 	movs r0, #0
@@ -2978,47 +2978,47 @@ _080B1740:
 	bl IrisWipe_Start
 	ldr r1, [r4]
 	movs r0, #1
-	str r0, [r1, #0xc]
+	str r0, [r1, #0xc] @ Ending.step
 	b _080B17A6
 _080B1756:
-	ldr r1, [r2, #0x40]
+	ldr r1, [r2, #0x40] @ Ending.islandVolume
 	movs r0, #0x80
 	lsls r0, r0, #1
 	adds r1, r1, r0
-	str r1, [r2, #0x40]
-	ldr r0, [r2, #0x3c]
+	str r1, [r2, #0x40] @ Ending.islandVolume
+	ldr r0, [r2, #0x3c] @ Ending.islandSfx
 	asrs r1, r1, #8
 	bl Sfx_SetVolume
 	ldr r0, [r4]
-	ldr r1, [r0, #0x44]
+	ldr r1, [r0, #0x44] @ Ending.islandPitch
 	adds r1, #0x40
-	str r1, [r0, #0x44]
-	ldr r0, [r0, #0x3c]
+	str r1, [r0, #0x44] @ Ending.islandPitch
+	ldr r0, [r0, #0x3c] @ Ending.islandSfx
 	bl Sfx_SetPitch
 	ldr r1, [r4]
-	ldr r0, [r1, #0x24]
+	ldr r0, [r1, #0x24] @ Ending.timer
 	subs r0, #1
-	str r0, [r1, #0x24]
+	str r0, [r1, #0x24] @ Ending.timer
 	b _080B17A6
 _080B1780:
 	bl IrisWipe_Update
 	cmp r0, #0
 	beq _080B17A6
 	ldr r0, [r4]
-	ldr r0, [r0, #0x3c]
+	ldr r0, [r0, #0x3c] @ Ending.islandSfx
 	movs r5, #1
 	rsbs r5, r5, #0
 	cmp r0, r5
 	beq _080B179C
 	bl Sfx_Stop
 	ldr r0, [r4]
-	str r5, [r0, #0x3c]
+	str r5, [r0, #0x3c] @ Ending.islandSfx
 _080B179C:
 	ldr r0, [r4]
 	movs r1, #0
-	strh r1, [r0, #0x14]
+	strh r1, [r0, #0x14] @ Ending.blend
 	movs r1, #3
-	str r1, [r0, #8]
+	str r1, [r0, #8] @ Ending.scene
 _080B17A6:
 	pop {r4, r5}
 	pop {r0}
@@ -3038,11 +3038,11 @@ Ending_InitScene4:
 	ldr r0, _080B1828 @ =gBackground
 	ldr r0, [r0]
 	movs r3, #6
-	ldrsh r1, [r0, r3]
+	ldrsh r1, [r0, r3] @ Background.room
 	movs r0, #0x64
 	muls r0, r1, r0
 	adds r0, r0, r2
-	ldrh r0, [r0, #0xc]
+	ldrh r0, [r0, #0xc] @ RoomRecord.placements
 	bl Placements_Load
 	bl RoomFx_Init
 	movs r2, #0xf
@@ -3070,7 +3070,7 @@ Ending_InitScene4:
 	ldr r0, _080B183C @ =gEnding
 	ldr r1, [r0]
 	movs r0, #0
-	str r0, [r1, #0xc]
+	str r0, [r1, #0xc] @ Ending.step
 	pop {r0}
 	bx r0
 	.hword 0x0000 @ alignment padding
@@ -3094,7 +3094,7 @@ Ending_UpdateScene4:
 	push {r4, lr}
 	ldr r4, _080B1874 @ =gEnding
 	ldr r0, [r4]
-	ldr r0, [r0]
+	ldr r0, [r0] @ Ending.stepChanged
 	cmp r0, #0
 	beq _080B185C
 	movs r0, #2
@@ -3103,10 +3103,10 @@ Ending_UpdateScene4:
 	ldr r1, [r4]
 	movs r0, #0x80
 	lsls r0, r0, #1
-	strh r0, [r1, #0x14]
+	strh r0, [r1, #0x14] @ Ending.blend
 _080B185C:
 	ldr r1, [r4]
-	ldr r0, [r1, #0xc]
+	ldr r0, [r1, #0xc] @ Ending.step
 	cmp r0, #1
 	beq _080B18C0
 	cmp r0, #1
@@ -3125,7 +3125,7 @@ _080B1878:
 	beq _080B18D0
 	ldr r1, [r4]
 	movs r0, #7
-	str r0, [r1, #0xc]
+	str r0, [r1, #0xc] @ Ending.step
 	b _080B18D0
 _080B1888:
 	ldr r0, _080B18A4 @ =gActors
@@ -3136,26 +3136,26 @@ _080B1888:
 	bne _080B18D0
 	ldr r0, [r4]
 	movs r1, #0x64
-	str r1, [r0, #0x24]
+	str r1, [r0, #0x24] @ Ending.timer
 	movs r1, #8
-	str r1, [r0, #0xc]
+	str r1, [r0, #0xc] @ Ending.step
 	b _080B18D0
 	.hword 0x0000 @ alignment padding
 _080B18A4:
 	.word gActors
 _080B18A8:
-	ldr r0, [r1, #0x24]
+	ldr r0, [r1, #0x24] @ Ending.timer
 	cmp r0, #0
 	bne _080B18BA
 	movs r0, #0x80
 	lsls r0, r0, #1
-	strh r0, [r1, #0x14]
+	strh r0, [r1, #0x14] @ Ending.blend
 	movs r0, #1
-	str r0, [r1, #0xc]
+	str r0, [r1, #0xc] @ Ending.step
 	b _080B18D0
 _080B18BA:
 	subs r0, #1
-	str r0, [r1, #0x24]
+	str r0, [r1, #0x24] @ Ending.timer
 	b _080B18D0
 _080B18C0:
 	movs r0, #0x10
@@ -3164,7 +3164,7 @@ _080B18C0:
 	beq _080B18D0
 	ldr r1, [r4]
 	movs r0, #4
-	str r0, [r1, #8]
+	str r0, [r1, #8] @ Ending.scene
 _080B18D0:
 	pop {r4}
 	pop {r0}
@@ -3192,16 +3192,16 @@ Ending_InitScene5:
 	ldr r4, _080B1974 @ =gBackground
 	ldr r0, [r4]
 	movs r1, #6
-	ldrsh r0, [r0, r1]
+	ldrsh r0, [r0, r1] @ Background.room
 	bl Room_LoadObjectList
 	ldr r2, _080B1978 @ =gRoomTable
 	ldr r0, [r4]
 	movs r3, #6
-	ldrsh r1, [r0, r3]
+	ldrsh r1, [r0, r3] @ Background.room
 	movs r0, #0x64
 	muls r0, r1, r0
 	adds r0, r0, r2
-	ldrh r0, [r0, #0xc]
+	ldrh r0, [r0, #0xc] @ RoomRecord.placements
 	bl Placements_Load
 	bl RoomFx_Init
 	bl Actors_UpdateStreaming
@@ -3210,7 +3210,7 @@ Ending_InitScene5:
 	movs r0, #0xd3
 	bl Actor_FindByClass
 	ldr r1, _080B1980 @ =EndingKRool_StateSharks+1
-	str r1, [r0, #0x20]
+	str r1, [r0, #0x20] @ Actor.state
 	bl Camera_SetTargetObject
 	movs r0, #1
 	bl Camera_SetStyle
@@ -3227,7 +3227,7 @@ Ending_InitScene5:
 	ldr r0, _080B1990 @ =gEnding
 	ldr r1, [r0]
 	movs r0, #0
-	str r0, [r1, #0xc]
+	str r0, [r1, #0xc] @ Ending.step
 	pop {r4}
 	pop {r0}
 	bx r0
@@ -3254,14 +3254,14 @@ Ending_UpdateScene5:
 	push {r4, r5, lr}
 	ldr r5, _080B19B8 @ =gEnding
 	ldr r1, [r5]
-	ldr r0, [r1]
+	ldr r0, [r1] @ Ending.stepChanged
 	cmp r0, #0
 	beq _080B19A4
 	movs r0, #0
-	strh r0, [r1, #0x14]
+	strh r0, [r1, #0x14] @ Ending.blend
 _080B19A4:
 	ldr r1, [r5]
-	ldr r0, [r1, #0xc]
+	ldr r0, [r1, #0xc] @ Ending.step
 	cmp r0, #1
 	beq _080B1A1E
 	cmp r0, #1
@@ -3284,12 +3284,12 @@ _080B19BC:
 	movs r4, #0xc2
 	lsls r4, r4, #1
 	ldr r3, _080B1A00 @ =gCamera
-	ldr r1, [r0]
-	ldr r2, [r3]
+	ldr r1, [r0] @ Actor.x
+	ldr r2, [r3] @ Camera.x
 	subs r1, r1, r2
 	asrs r1, r1, #8
-	ldr r2, [r0, #4]
-	ldr r0, [r3, #4]
+	ldr r2, [r0, #4] @ Actor.y
+	ldr r0, [r3, #4] @ Camera.y
 	subs r2, r2, r0
 	asrs r2, r2, #8
 	subs r2, #0x30
@@ -3297,9 +3297,9 @@ _080B19BC:
 	movs r3, #1
 	bl DialogBox_CreateFromId
 	ldr r1, [r5]
-	str r0, [r1, #0x48]
+	str r0, [r1, #0x48] @ Ending.dialog
 	movs r0, #9
-	str r0, [r1, #0xc]
+	str r0, [r1, #0xc] @ Ending.step
 	b _080B1A30
 	.hword 0x0000 @ alignment padding
 _080B19FC:
@@ -3307,7 +3307,7 @@ _080B19FC:
 _080B1A00:
 	.word gCamera
 _080B1A04:
-	ldr r0, [r1, #0x48]
+	ldr r0, [r1, #0x48] @ Ending.dialog
 	bl DialogBox_Update
 	cmp r0, #0
 	beq _080B1A30
@@ -3316,7 +3316,7 @@ _080B1A04:
 	bl IrisWipe_Start
 	ldr r1, [r5]
 	movs r0, #1
-	str r0, [r1, #0xc]
+	str r0, [r1, #0xc] @ Ending.step
 	b _080B1A30
 _080B1A1E:
 	bl IrisWipe_Update
@@ -3324,9 +3324,9 @@ _080B1A1E:
 	beq _080B1A30
 	ldr r0, [r5]
 	movs r1, #0
-	strh r1, [r0, #0x14]
+	strh r1, [r0, #0x14] @ Ending.blend
 	movs r1, #5
-	str r1, [r0, #8]
+	str r1, [r0, #8] @ Ending.scene
 _080B1A30:
 	pop {r4, r5}
 	pop {r0}
@@ -3347,11 +3347,11 @@ Ending_InitScene6:
 	ldr r4, _080B1B20 @ =gBackground
 	ldr r0, [r4]
 	movs r3, #6
-	ldrsh r1, [r0, r3]
+	ldrsh r1, [r0, r3] @ Background.room
 	movs r0, #0x64
 	muls r0, r1, r0
 	adds r0, r0, r2
-	ldrh r0, [r0, #0xc]
+	ldrh r0, [r0, #0xc] @ RoomRecord.placements
 	bl Placements_Load
 	bl RoomFx_Init
 	bl AdvanceFrame
@@ -3362,7 +3362,7 @@ Ending_InitScene6:
 	bl AdvanceFrame
 	ldr r0, [r4]
 	movs r1, #6
-	ldrsh r0, [r0, r1]
+	ldrsh r0, [r0, r1] @ Background.room
 	bl Room_LoadObjectList
 	movs r0, #0xf0
 	lsls r0, r0, #7
@@ -3391,11 +3391,11 @@ Ending_InitScene6:
 	movs r5, #0x9c
 	muls r1, r5, r1
 	adds r1, r1, r0
-	ldr r0, [r1, #0xc]
+	ldr r0, [r1, #0xc] @ Actor.flags
 	movs r4, #2
 	rsbs r4, r4, #0
 	ands r0, r4
-	str r0, [r1, #0xc]
+	str r0, [r1, #0xc] @ Actor.flags
 	movs r0, #0xe9
 	movs r1, #0x4b
 	movs r2, #0x8d
@@ -3404,9 +3404,9 @@ Ending_InitScene6:
 	ldr r0, [r6]
 	muls r1, r5, r1
 	adds r1, r1, r0
-	ldr r0, [r1, #0xc]
+	ldr r0, [r1, #0xc] @ Actor.flags
 	ands r0, r4
-	str r0, [r1, #0xc]
+	str r0, [r1, #0xc] @ Actor.flags
 	bl CrankyRoom_SpawnTrophies
 	ldr r1, _080B1B28 @ =REG_BLDCNT
 	ldr r0, _080B1B2C @ =0x00001748
@@ -3419,7 +3419,7 @@ Ending_InitScene6:
 	ldr r0, _080B1B34 @ =gEnding
 	ldr r1, [r0]
 	movs r0, #0
-	str r0, [r1, #0xc]
+	str r0, [r1, #0xc] @ Ending.step
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
@@ -3444,7 +3444,7 @@ Ending_UpdateScene6:
 	push {r4, r5, lr}
 	ldr r5, _080B1B68 @ =gEnding
 	ldr r0, [r5]
-	ldr r0, [r0]
+	ldr r0, [r0] @ Ending.stepChanged
 	cmp r0, #0
 	beq _080B1B54
 	movs r0, #1
@@ -3453,10 +3453,10 @@ Ending_UpdateScene6:
 	ldr r1, [r5]
 	movs r0, #0x80
 	lsls r0, r0, #1
-	strh r0, [r1, #0x14]
+	strh r0, [r1, #0x14] @ Ending.blend
 _080B1B54:
 	ldr r0, [r5]
-	ldr r4, [r0, #0xc]
+	ldr r4, [r0, #0xc] @ Ending.step
 	cmp r4, #1
 	beq _080B1BCE
 	cmp r4, #1
@@ -3477,12 +3477,12 @@ _080B1B6C:
 	bl Actor_FindByClass
 	ldr r4, _080B1BAC @ =0x00000185
 	ldr r3, _080B1BB0 @ =gCamera
-	ldr r1, [r0]
-	ldr r2, [r3]
+	ldr r1, [r0] @ Actor.x
+	ldr r2, [r3] @ Camera.x
 	subs r1, r1, r2
 	asrs r1, r1, #8
-	ldr r2, [r0, #4]
-	ldr r0, [r3, #4]
+	ldr r2, [r0, #4] @ Actor.y
+	ldr r0, [r3, #4] @ Camera.y
 	subs r2, r2, r0
 	asrs r2, r2, #8
 	subs r2, #0x20
@@ -3490,9 +3490,9 @@ _080B1B6C:
 	movs r3, #1
 	bl DialogBox_CreateFromId
 	ldr r1, [r5]
-	str r0, [r1, #0x48]
+	str r0, [r1, #0x48] @ Ending.dialog
 	movs r0, #0xa
-	str r0, [r1, #0xc]
+	str r0, [r1, #0xc] @ Ending.step
 	b _080B1BF0
 	.hword 0x0000 @ alignment padding
 _080B1BA8:
@@ -3502,7 +3502,7 @@ _080B1BAC:
 _080B1BB0:
 	.word gCamera
 _080B1BB4:
-	ldr r0, [r0, #0x48]
+	ldr r0, [r0, #0x48] @ Ending.dialog
 	bl DialogBox_Update
 	cmp r0, #0
 	beq _080B1BF0
@@ -3511,7 +3511,7 @@ _080B1BB4:
 	bl IrisWipe_Start
 	ldr r1, [r5]
 	movs r0, #1
-	str r0, [r1, #0xc]
+	str r0, [r1, #0xc] @ Ending.step
 	b _080B1BF0
 _080B1BCE:
 	bl IrisWipe_Update
@@ -3519,17 +3519,17 @@ _080B1BCE:
 	beq _080B1BF0
 	ldr r0, [r5]
 	movs r1, #0
-	strh r1, [r0, #0x14]
+	strh r1, [r0, #0x14] @ Ending.blend
 	ldr r0, _080B1BF8 @ =gNextGameMode
 	str r1, [r0]
 	ldr r0, _080B1BFC @ =gGameState
 	movs r2, #0xeb
 	lsls r2, r2, #2
 	adds r1, r0, r2
-	strb r4, [r1]
+	strb r4, [r1] @ GameState.showVideoHeroes
 	adds r0, #0xe6
 	movs r1, #0x23
-	strh r1, [r0]
+	strh r1, [r0] @ GameState.nextScreen
 _080B1BF0:
 	pop {r4, r5}
 	pop {r0}
@@ -3582,34 +3582,34 @@ EndingFlyingKrock_Init:
 	lsls r0, r0, #6
 	strh r0, [r4, #0x18]
 	str r5, [r4, #0x34]
-	ldr r0, [r7, #4]
+	ldr r0, [r7, #4] @ Actor.y
 	str r0, [r4, #0x10]
-	str r4, [r7, #0x7c]
+	str r4, [r7, #0x7c] @ Actor.data
 	adds r0, r7, #0
 	adds r0, #0x80
-	ldr r0, [r0]
+	ldr r0, [r0] @ Actor.motion
 	bl Motion_Reset
-	ldr r0, [r7, #0x18]
+	ldr r0, [r7, #0x18] @ Actor.anim
 	ldr r2, _080B1CA4 @ =0x0000FFD8
-	strh r2, [r0, #0x30]
-	ldr r0, [r7, #0x18]
+	strh r2, [r0, #0x30] @ AnimChannel.marginLeft
+	ldr r0, [r7, #0x18] @ Actor.anim
 	movs r1, #0x28
-	strh r1, [r0, #0x32]
-	ldr r0, [r7, #0x18]
-	strh r2, [r0, #0x2c]
-	ldr r0, [r7, #0x18]
-	strh r1, [r0, #0x2e]
-	ldr r0, [r7, #0x18]
-	strb r6, [r0, #0x14]
-	ldr r0, [r7, #0x18]
-	strh r5, [r0, #0x16]
-	ldr r1, [r7, #0x18]
+	strh r1, [r0, #0x32] @ AnimChannel.marginRight
+	ldr r0, [r7, #0x18] @ Actor.anim
+	strh r2, [r0, #0x2c] @ AnimChannel.marginTop
+	ldr r0, [r7, #0x18] @ Actor.anim
+	strh r1, [r0, #0x2e] @ AnimChannel.marginBottom
+	ldr r0, [r7, #0x18] @ Actor.anim
+	strb r6, [r0, #0x14] @ AnimChannel.anim
+	ldr r0, [r7, #0x18] @ Actor.anim
+	strh r5, [r0, #0x16] @ AnimChannel.frame
+	ldr r1, [r7, #0x18] @ Actor.anim
 	movs r0, #2
-	strb r0, [r1, #0x11]
-	ldr r1, [r7, #0x18]
+	strb r0, [r1, #0x11] @ AnimChannel.priority
+	ldr r1, [r7, #0x18] @ Actor.anim
 	movs r0, #0xfc
-	strb r0, [r1, #0x10]
-	str r5, [r7, #0x78]
+	strb r0, [r1, #0x10] @ AnimChannel.order
+	str r5, [r7, #0x78] @ Actor.timer
 	bl EndingFlyingKrock_SetPosition
 	cmp r0, #0
 	beq _080B1CAC
@@ -3629,7 +3629,7 @@ _080B1CB0:
 _080B1CB4:
 	ldr r0, _080B1CC0 @ =EndingFlyingKrock_UpdateHover+1
 _080B1CB6:
-	str r0, [r7, #0x20]
+	str r0, [r7, #0x20] @ Actor.state
 	pop {r4, r5, r6, r7}
 	pop {r0}
 	bx r0
@@ -3641,12 +3641,12 @@ _080B1CC0:
 EndingFlyingKrock_Update:
 	push {r4, lr}
 	adds r4, r0, #0
-	ldr r1, [r4, #0x7c]
-	ldr r2, [r4, #0x20]
+	ldr r1, [r4, #0x7c] @ Actor.data
+	ldr r2, [r4, #0x20] @ Actor.state
 	bl CallViaR2
-	ldr r0, [r4, #0x78]
+	ldr r0, [r4, #0x78] @ Actor.timer
 	adds r0, #1
-	str r0, [r4, #0x78]
+	str r0, [r4, #0x78] @ Actor.timer
 	pop {r4}
 	pop {r0}
 	bx r0
@@ -3656,10 +3656,10 @@ EndingFlyingKrock_Destroy:
 	push {r4, lr}
 	adds r4, r0, #0
 	bl Effects_DestroyAll
-	ldr r0, [r4, #0x7c]
+	ldr r0, [r4, #0x7c] @ Actor.data
 	bl Free
 	movs r0, #0
-	str r0, [r4, #0x7c]
+	str r0, [r4, #0x7c] @ Actor.data
 	pop {r4}
 	pop {r0}
 	bx r0
@@ -3726,8 +3726,8 @@ EndingFlyingKrock_FollowWith:
 	bl Actor_FindByClass
 	cmp r0, #0
 	beq _080B1D74
-	ldr r1, [r0, #0x7c]
-	ldr r0, [r0, #4]
+	ldr r1, [r0, #0x7c] @ Actor.data
+	ldr r0, [r0, #4] @ Actor.y
 	ldr r1, [r1, #0x10]
 	subs r0, r0, r1
 	b _080B1D76
@@ -3749,7 +3749,7 @@ EndingFlyingKrock_StartSinking:
 	movs r0, #0xe7
 	bl Actor_FindByClass
 	ldr r1, _080B1D94 @ =EndingFlyingKrock_StateSink+1
-	str r1, [r0, #0x20]
+	str r1, [r0, #0x20] @ Actor.state
 	pop {r0}
 	bx r0
 _080B1D90:
@@ -3762,14 +3762,14 @@ EndingFlyingKrock_SpawnExplosion:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	adds r5, r1, #0
-	ldr r0, [r5, #0x38]
+	ldr r0, [r5, #0x38] @ EndingFlyingKrockData+0x38
 	cmp r0, #0
 	bne _080B1DD0
-	ldr r0, [r5, #0x40]
+	ldr r0, [r5, #0x40] @ EndingFlyingKrockData+0x40
 	bl Sfx_IsPlaying
 	cmp r0, #0
 	beq _080B1DB4
-	ldr r0, [r5, #0x40]
+	ldr r0, [r5, #0x40] @ EndingFlyingKrockData+0x40
 	bl Sfx_Stop
 _080B1DB4:
 	movs r2, #0xf0
@@ -3779,7 +3779,7 @@ _080B1DB4:
 	movs r0, #0x50
 	movs r1, #0x7f
 	bl EndingFlyingKrock_PlayBlastSfx
-	str r0, [r5, #0x40]
+	str r0, [r5, #0x40] @ EndingFlyingKrockData+0x40
 	movs r0, #0x1e
 	movs r1, #0x3c
 	bl RandomRange
@@ -3787,18 +3787,18 @@ _080B1DB4:
 _080B1DD0:
 	subs r0, #1
 _080B1DD2:
-	str r0, [r5, #0x38]
-	ldr r0, [r5, #0x3c]
+	str r0, [r5, #0x38] @ EndingFlyingKrockData+0x38
+	ldr r0, [r5, #0x3c] @ EndingFlyingKrockData+0x3C
 	cmp r0, #0
 	bne _080B1E38
-	ldr r0, [r5, #0x44]
+	ldr r0, [r5, #0x44] @ EndingFlyingKrockData.sfx44
 	bl Sfx_IsPlaying
 	cmp r0, #0
 	beq _080B1DEA
-	ldr r0, [r5, #0x44]
+	ldr r0, [r5, #0x44] @ EndingFlyingKrockData.sfx44
 	bl Sfx_Stop
 _080B1DEA:
-	ldr r0, [r4, #0x78]
+	ldr r0, [r4, #0x78] @ Actor.timer
 	cmp r0, #0x1e
 	ble _080B1E1C
 	movs r0, #3
@@ -3828,7 +3828,7 @@ _080B1E1C:
 	movs r1, #0x64
 	bl EndingFlyingKrock_PlayBlastSfx
 _080B1E2C:
-	str r0, [r5, #0x44]
+	str r0, [r5, #0x44] @ EndingFlyingKrockData.sfx44
 	movs r0, #0x14
 	movs r1, #0x28
 	bl RandomRange
@@ -3836,7 +3836,7 @@ _080B1E2C:
 _080B1E38:
 	subs r0, #1
 _080B1E3A:
-	str r0, [r5, #0x3c]
+	str r0, [r5, #0x3c] @ EndingFlyingKrockData+0x3C
 	pop {r4, r5}
 	pop {r0}
 	bx r0
@@ -3847,16 +3847,16 @@ EndingFlyingKrock_SpawnExplosions:
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	adds r6, r1, #0
-	ldr r0, [r5, #0xc]
+	ldr r0, [r5, #0xc] @ Actor.flags
 	movs r1, #0x80
 	lsls r1, r1, #9
 	ands r0, r1
 	cmp r0, #0
 	beq _080B1E5A
 	movs r0, #0
-	str r0, [r5, #0x78]
+	str r0, [r5, #0x78] @ Actor.timer
 _080B1E5A:
-	ldr r0, [r6, #0x34]
+	ldr r0, [r6, #0x34] @ EndingFlyingKrockData+0x34
 	cmp r0, #0
 	bne _080B1ECC
 	bl IrisWipe_IsActive
@@ -3866,22 +3866,22 @@ _080B1E5A:
 	lsls r0, r0, #1
 	bl Effect_Spawn
 	adds r4, r0, #0
-	ldr r0, [r4, #0x14]
+	ldr r0, [r4, #0x14] @ Effect.flags
 	movs r1, #0x90
 	lsls r1, r1, #4
 	orrs r0, r1
-	str r0, [r4, #0x14]
+	str r0, [r4, #0x14] @ Effect.flags
 	bl EndingFlyingKrock_SetPosition
 	cmp r0, #2
 	bne _080B1E90
-	ldr r1, [r5]
+	ldr r1, [r5] @ Actor.x
 	ldr r2, _080B1E8C @ =0xFFFFB000
 	b _080B1E94
 	.hword 0x0000 @ alignment padding
 _080B1E8C:
 	.word 0xFFFFB000
 _080B1E90:
-	ldr r1, [r5]
+	ldr r1, [r5] @ Actor.x
 	ldr r2, _080B1EC8 @ =0xFFFF5600
 _080B1E94:
 	adds r0, r1, r2
@@ -3889,19 +3889,19 @@ _080B1E94:
 	lsls r2, r2, #6
 	adds r1, r1, r2
 	bl RandomRange
-	str r0, [r4, #0x2c]
-	ldr r0, [r5, #4]
+	str r0, [r4, #0x2c] @ Effect.x
+	ldr r0, [r5, #4] @ Actor.y
 	movs r2, #0xf0
 	lsls r2, r2, #5
 	adds r1, r0, r2
 	bl RandomRange
-	str r0, [r4, #0x30]
+	str r0, [r4, #0x30] @ Effect.y
 	movs r0, #0x90
-	strh r0, [r4, #0x24]
+	strh r0, [r4, #0x24] @ Effect.frameSpeed
 	movs r0, #1
-	strb r0, [r4, #1]
+	strb r0, [r4, #1] @ Effect.priority
 	movs r0, #0x46
-	strb r0, [r4]
+	strb r0, [r4] @ Effect.order
 	movs r0, #0x14
 	movs r1, #0x32
 	bl RandomRange
@@ -3912,7 +3912,7 @@ _080B1EC8:
 _080B1ECC:
 	subs r0, #1
 _080B1ECE:
-	str r0, [r6, #0x34]
+	str r0, [r6, #0x34] @ EndingFlyingKrockData+0x34
 _080B1ED0:
 	bl EndingFlyingKrock_SetPosition
 	cmp r0, #0
@@ -3930,10 +3930,10 @@ _080B1EE8:
 	movs r0, #0xa6
 	lsls r0, r0, #1
 	adds r1, r1, r0
-	ldr r0, [r1]
+	ldr r0, [r1] @ BackgroundLayer.autoX
 	ldr r2, _080B1F04 @ =0xFFFFFF00
 	adds r0, r0, r2
-	str r0, [r1]
+	str r0, [r1] @ BackgroundLayer.autoX
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
@@ -3976,10 +3976,10 @@ EndingFlyingKrock_StateHover:
 	bl IrisWipe_IsActive
 	cmp r0, #0
 	bne _080B1F56
-	ldr r1, [r5, #0x18]
-	ldr r0, [r4, #0x24]
+	ldr r1, [r5, #0x18] @ Actor.anim
+	ldr r0, [r4, #0x24] @ EndingFlyingKrockData+0x24
 	asrs r0, r0, #8
-	strb r0, [r1, #0x13]
+	strb r0, [r1, #0x13] @ AnimChannel.angle
 _080B1F56:
 	adds r0, r4, #0
 	adds r0, #0x1c
@@ -3991,11 +3991,11 @@ _080B1F56:
 	movs r0, #0xa8
 	lsls r0, r0, #1
 	adds r2, r2, r0
-	ldr r1, [r4, #0x28]
+	ldr r1, [r4, #0x28] @ EndingFlyingKrockData+0x28
 	asrs r1, r1, #1
-	ldr r0, [r2]
+	ldr r0, [r2] @ BackgroundLayer.autoY
 	subs r0, r0, r1
-	str r0, [r2]
+	str r0, [r2] @ BackgroundLayer.autoY
 	pop {r4, r5}
 	pop {r0}
 	bx r0
@@ -4012,7 +4012,7 @@ EndingFlyingKrock_StateSink:
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	adds r6, r1, #0
-	ldr r0, [r5, #0xc]
+	ldr r0, [r5, #0xc] @ Actor.flags
 	movs r1, #0x80
 	lsls r1, r1, #9
 	ands r0, r1
@@ -4020,13 +4020,13 @@ EndingFlyingKrock_StateSink:
 	beq _080B1FB2
 	adds r4, r5, #0
 	adds r4, #0x80
-	ldr r0, [r4]
+	ldr r0, [r4] @ Actor.motion
 	movs r1, #0
 	bl Motion_SetVelY
-	ldr r0, [r4]
+	ldr r0, [r4] @ Actor.motion
 	movs r1, #0x80
 	bl Motion_SetTargetVelY
-	ldr r0, [r4]
+	ldr r0, [r4] @ Actor.motion
 	movs r1, #2
 	bl Motion_SetDecelY
 _080B1FB2:
@@ -4036,19 +4036,19 @@ _080B1FB2:
 	adds r1, r5, #4
 	adds r0, r5, #0
 	adds r0, #0x80
-	ldr r2, [r0]
+	ldr r2, [r0] @ Actor.motion
 	adds r0, r5, #0
 	bl Motion_Apply
-	ldr r1, [r6, #0x24]
+	ldr r1, [r6, #0x24] @ EndingFlyingKrockData+0x24
 	ldr r0, _080B1FE4 @ =0xFFFFF000
 	cmp r1, r0
 	ble _080B1FDC
 	adds r0, r1, #0
 	subs r0, #0x10
-	str r0, [r6, #0x24]
-	ldr r1, [r5, #0x18]
+	str r0, [r6, #0x24] @ EndingFlyingKrockData+0x24
+	ldr r1, [r5, #0x18] @ Actor.anim
 	asrs r0, r0, #8
-	strb r0, [r1, #0x13]
+	strb r0, [r1, #0x13] @ AnimChannel.angle
 _080B1FDC:
 	pop {r4, r5, r6}
 	pop {r0}
@@ -4061,7 +4061,7 @@ _080B1FE4:
 EndingFinale_GetFieldC:
 	ldr r0, _080B1FF0 @ =gEndingFinale
 	ldr r0, [r0]
-	ldr r0, [r0, #0xc]
+	ldr r0, [r0, #0xc] @ EndingFinale+0xC
 	bx lr
 _080B1FF0:
 	.word gEndingFinale
@@ -4070,7 +4070,7 @@ _080B1FF0:
 EndingFinale_GetStep:
 	ldr r0, _080B1FFC @ =gEndingFinale
 	ldr r0, [r0]
-	ldr r0, [r0, #0x10]
+	ldr r0, [r0, #0x10] @ EndingFinale+0x10
 	bx lr
 _080B1FFC:
 	.word gEndingFinale
@@ -4079,7 +4079,7 @@ _080B1FFC:
 EndingFinale_GetField4:
 	ldr r0, _080B2008 @ =gEndingFinale
 	ldr r0, [r0]
-	ldr r0, [r0, #4]
+	ldr r0, [r0, #4] @ EndingFinale+0x4
 	bx lr
 _080B2008:
 	.word gEndingFinale
@@ -4089,7 +4089,7 @@ EndingFinale_IsField2CSet:
 	push {lr}
 	ldr r0, _080B2020 @ =gEndingFinale
 	ldr r0, [r0]
-	ldr r0, [r0, #0x2c]
+	ldr r0, [r0, #0x2c] @ EndingFinale.dialog2C
 	cmp r0, #0
 	beq _080B201A
 	movs r0, #1
@@ -4120,11 +4120,11 @@ EndingFinale_Main:
 	ldr r0, _080B207C @ =gBackground
 	ldr r0, [r0]
 	movs r3, #6
-	ldrsh r1, [r0, r3]
+	ldrsh r1, [r0, r3] @ Background.room
 	movs r0, #0x64
 	muls r0, r1, r0
 	adds r0, r0, r2
-	ldrh r0, [r0, #0xc]
+	ldrh r0, [r0, #0xc] @ RoomRecord.placements
 	bl Placements_Load
 	bl Level_AllocState
 	bl RoomFx_Init
@@ -4200,7 +4200,7 @@ EndingFinale_IsAtStep1:
 	push {lr}
 	ldr r0, _080B212C @ =gEndingFinale
 	ldr r0, [r0]
-	ldr r0, [r0, #0x10]
+	ldr r0, [r0, #0x10] @ EndingFinale+0x10
 	cmp r0, #1
 	beq _080B2130
 	movs r0, #0
@@ -4223,9 +4223,9 @@ EndingFinale_Init:
 	bl AllocA
 	str r0, [r4]
 	movs r1, #0
-	str r1, [r0, #0xc]
+	str r1, [r0, #0xc] @ EndingFinale+0xC
 	subs r1, #1
-	str r1, [r0, #8]
+	str r1, [r0, #8] @ EndingFinale+0x8
 	bl DkCoin_CountCollected
 	ldr r4, [r4]
 	movs r1, #0
@@ -4233,7 +4233,7 @@ EndingFinale_Init:
 	bne _080B215C
 	movs r1, #1
 _080B215C:
-	str r1, [r4, #4]
+	str r1, [r4, #4] @ EndingFinale+0x4
 	bl AdvanceFrame
 	movs r0, #0x27
 	bl Snd_RequestSong
@@ -4252,13 +4252,13 @@ EndingFinale_RunScene:
 	push {lr}
 	ldr r0, _080B21A0 @ =gEndingFinale
 	ldr r1, [r0]
-	ldr r2, [r1, #0xc]
-	ldr r0, [r1, #8]
+	ldr r2, [r1, #0xc] @ EndingFinale+0xC
+	ldr r0, [r1, #8] @ EndingFinale+0x8
 	cmp r2, r0
 	beq _080B21B0
 	movs r0, #1
-	str r0, [r1]
-	str r2, [r1, #8]
+	str r0, [r1] @ EndingFinale+0x0
+	str r2, [r1, #8] @ EndingFinale+0x8
 	cmp r2, #0
 	beq _080B21A4
 	cmp r2, #1
@@ -4275,11 +4275,11 @@ _080B21AA:
 	b _080B21B4
 _080B21B0:
 	movs r0, #0
-	str r0, [r1]
+	str r0, [r1] @ EndingFinale+0x0
 _080B21B4:
 	ldr r0, _080B21C4 @ =gEndingFinale
 	ldr r0, [r0]
-	ldr r0, [r0, #0xc]
+	ldr r0, [r0, #0xc] @ EndingFinale+0xC
 	cmp r0, #0
 	beq _080B21C8
 	cmp r0, #1
@@ -4329,14 +4329,14 @@ EndingFinale_InitScene1:
 	ldr r0, [r6]
 	adds r1, r0, r1
 	ldr r0, _080B2298 @ =EndingKongs_StateAnimC+1
-	str r0, [r1, #0x20]
-	ldr r0, [r1, #0x18]
+	str r0, [r1, #0x20] @ Actor.state
+	ldr r0, [r1, #0x18] @ Actor.anim
 	movs r2, #0
 	mov r8, r2
 	movs r4, #0xc0
-	strh r4, [r0, #0x18]
-	ldr r0, [r1, #0x18]
-	strh r4, [r0, #0x1a]
+	strh r4, [r0, #0x18] @ AnimChannel.scaleX
+	ldr r0, [r1, #0x18] @ Actor.anim
+	strh r4, [r0, #0x1a] @ AnimChannel.scaleY
 	movs r2, #0xa1
 	lsls r2, r2, #1
 	movs r0, #0xe8
@@ -4347,11 +4347,11 @@ EndingFinale_InitScene1:
 	ldr r0, [r6]
 	adds r1, r0, r1
 	ldr r0, _080B229C @ =EndingKongs_StateAnimB+1
-	str r0, [r1, #0x20]
-	ldr r0, [r1, #0x18]
-	strh r4, [r0, #0x18]
-	ldr r0, [r1, #0x18]
-	strh r4, [r0, #0x1a]
+	str r0, [r1, #0x20] @ Actor.state
+	ldr r0, [r1, #0x18] @ Actor.anim
+	strh r4, [r0, #0x18] @ AnimChannel.scaleX
+	ldr r0, [r1, #0x18] @ Actor.anim
+	strh r4, [r0, #0x1a] @ AnimChannel.scaleY
 	movs r2, #0xa9
 	lsls r2, r2, #1
 	movs r0, #0xe9
@@ -4362,11 +4362,11 @@ EndingFinale_InitScene1:
 	ldr r0, [r6]
 	adds r1, r0, r1
 	ldr r0, _080B22A0 @ =EndingKongs_StateAnimD+1
-	str r0, [r1, #0x20]
-	ldr r0, [r1, #0x18]
-	strh r4, [r0, #0x18]
-	ldr r0, [r1, #0x18]
-	strh r4, [r0, #0x1a]
+	str r0, [r1, #0x20] @ Actor.state
+	ldr r0, [r1, #0x18] @ Actor.anim
+	strh r4, [r0, #0x18] @ AnimChannel.scaleX
+	ldr r0, [r1, #0x18] @ Actor.anim
+	strh r4, [r0, #0x1a] @ AnimChannel.scaleY
 	ldr r1, _080B22A4 @ =REG_BLDCNT
 	ldr r0, _080B22A8 @ =0x00001748
 	strh r0, [r1]
@@ -4377,7 +4377,7 @@ EndingFinale_InitScene1:
 	ldr r0, _080B22B0 @ =gEndingFinale
 	ldr r0, [r0]
 	mov r1, r8
-	str r1, [r0, #0x10]
+	str r1, [r0, #0x10] @ EndingFinale+0x10
 	pop {r3}
 	mov r8, r3
 	pop {r4, r5, r6}
@@ -4406,7 +4406,7 @@ EndingFinale_UpdateScene1:
 	push {r4, r5, lr}
 	ldr r5, _080B22E4 @ =gEndingFinale
 	ldr r0, [r5]
-	ldr r0, [r0]
+	ldr r0, [r0] @ EndingFinale+0x0
 	cmp r0, #0
 	beq _080B22D0
 	movs r0, #0
@@ -4415,10 +4415,10 @@ EndingFinale_UpdateScene1:
 	ldr r1, [r5]
 	movs r0, #0x80
 	lsls r0, r0, #1
-	strh r0, [r1, #0x18]
+	strh r0, [r1, #0x18] @ EndingFinale+0x18
 _080B22D0:
 	ldr r1, [r5]
-	ldr r4, [r1, #0x10]
+	ldr r4, [r1, #0x10] @ EndingFinale+0x10
 	cmp r4, #1
 	beq _080B231A
 	cmp r4, #1
@@ -4435,13 +4435,13 @@ _080B22E8:
 	beq _080B232A
 	ldr r0, [r5]
 	movs r1, #2
-	str r1, [r0, #0x10]
+	str r1, [r0, #0x10] @ EndingFinale+0x10
 	movs r1, #0xc8
 	lsls r1, r1, #1
-	str r1, [r0, #0x28]
+	str r1, [r0, #0x28] @ EndingFinale.timer28
 	b _080B232A
 _080B22FE:
-	ldr r0, [r1, #0x28]
+	ldr r0, [r1, #0x28] @ EndingFinale.timer28
 	cmp r0, #0
 	bne _080B2314
 	movs r0, #0
@@ -4449,11 +4449,11 @@ _080B22FE:
 	bl IrisWipe_Start
 	ldr r1, [r5]
 	movs r0, #1
-	str r0, [r1, #0x10]
+	str r0, [r1, #0x10] @ EndingFinale+0x10
 	b _080B232A
 _080B2314:
 	subs r0, #1
-	str r0, [r1, #0x28]
+	str r0, [r1, #0x28] @ EndingFinale.timer28
 	b _080B232A
 _080B231A:
 	bl IrisWipe_Update
@@ -4461,8 +4461,8 @@ _080B231A:
 	beq _080B232A
 	ldr r1, [r5]
 	movs r0, #0
-	strh r0, [r1, #0x18]
-	str r4, [r1, #0xc]
+	strh r0, [r1, #0x18] @ EndingFinale+0x18
+	str r4, [r1, #0xc] @ EndingFinale+0xC
 _080B232A:
 	pop {r4, r5}
 	pop {r0}
@@ -4483,11 +4483,11 @@ EndingFinale_InitScene2:
 	ldr r0, _080B2458 @ =gBackground
 	ldr r0, [r0]
 	movs r3, #6
-	ldrsh r1, [r0, r3]
+	ldrsh r1, [r0, r3] @ Background.room
 	movs r0, #0x64
 	muls r0, r1, r0
 	adds r0, r0, r2
-	ldrh r0, [r0, #0xc]
+	ldrh r0, [r0, #0xc] @ RoomRecord.placements
 	bl Placements_Load
 	bl RoomFx_Init
 	movs r2, #0x80
@@ -4537,16 +4537,16 @@ EndingFinale_InitScene2:
 	bl Effect_Spawn
 	movs r1, #0xa5
 	lsls r1, r1, #8
-	str r1, [r0, #0x2c]
+	str r1, [r0, #0x2c] @ Effect.x
 	movs r1, #0xb0
 	lsls r1, r1, #7
-	str r1, [r0, #0x30]
+	str r1, [r0, #0x30] @ Effect.y
 	movs r1, #0
-	strb r1, [r0, #1]
+	strb r1, [r0, #1] @ Effect.priority
 	movs r1, #0xa
-	strb r1, [r0]
+	strb r1, [r0] @ Effect.order
 	movs r1, #0x28
-	strh r1, [r0, #0x24]
+	strh r1, [r0, #0x24] @ Effect.frameSpeed
 	ldr r1, _080B2468 @ =REG_BLDCNT
 	ldr r0, _080B246C @ =0x00001748
 	strh r0, [r1]
@@ -4580,13 +4580,13 @@ _080B2430:
 	bl Sprite_CreateDefault
 	ldr r4, _080B2478 @ =gEndingFinale
 	ldr r1, [r4]
-	str r0, [r1, #0x30]
+	str r0, [r1, #0x30] @ EndingFinale.sprite30
 	movs r1, #0x7f
 	movs r2, #1
 	bl Sprite_CopyAttributes
 	ldr r1, [r4]
 	movs r0, #0
-	str r0, [r1, #0x10]
+	str r0, [r1, #0x10] @ EndingFinale+0x10
 	add sp, #4
 	pop {r4}
 	pop {r0}
@@ -4621,7 +4621,7 @@ EndingFinale_UpdateScroll:
 	movs r2, #0
 	ldr r4, _080B24B0 @ =gEndingFinale
 	ldr r0, [r4]
-	ldr r0, [r0, #0x2c]
+	ldr r0, [r0, #0x2c] @ EndingFinale.dialog2C
 	cmp r0, #0
 	beq _080B24B4
 	adds r5, r4, #0
@@ -4630,7 +4630,7 @@ EndingFinale_UpdateScroll:
 	movs r2, #0x59
 _080B2498:
 	ldr r0, [r5]
-	ldr r0, [r0, #0x2c]
+	ldr r0, [r0, #0x2c] @ EndingFinale.dialog2C
 	ldrh r0, [r0, #0x24]
 	strh r0, [r1]
 	adds r1, r1, r4
@@ -4678,7 +4678,7 @@ EndingFinale_UpdateScene2:
 	push {r4, r5, lr}
 	ldr r4, _080B2530 @ =gEndingFinale
 	ldr r0, [r4]
-	ldr r0, [r0]
+	ldr r0, [r0] @ EndingFinale+0x0
 	cmp r0, #0
 	beq _080B2504
 	movs r0, #0
@@ -4688,11 +4688,11 @@ EndingFinale_UpdateScene2:
 	movs r2, #0
 	movs r1, #0x80
 	lsls r1, r1, #1
-	strh r1, [r0, #0x18]
-	str r2, [r0, #0x2c]
+	strh r1, [r0, #0x18] @ EndingFinale+0x18
+	str r2, [r0, #0x2c] @ EndingFinale.dialog2C
 _080B2504:
 	ldr r0, [r4]
-	ldr r0, [r0, #0x30]
+	ldr r0, [r0, #0x30] @ EndingFinale.sprite30
 	movs r1, #0xac
 	lsls r1, r1, #6
 	movs r2, #0x9f
@@ -4701,7 +4701,7 @@ _080B2504:
 	bl Sprite_Draw
 	bl EndingFinale_UpdateScroll
 	ldr r0, [r4]
-	ldr r0, [r0, #0x10]
+	ldr r0, [r0, #0x10] @ EndingFinale+0x10
 	cmp r0, #7
 	bls _080B2524
 	b _080B2714
@@ -4747,10 +4747,10 @@ _080B2578:
 	movs r0, #0xc8
 	lsls r0, r0, #1
 _080B2580:
-	str r0, [r1, #0x28]
+	str r0, [r1, #0x28] @ EndingFinale.timer28
 	ldr r1, [r2]
 	movs r0, #3
-	str r0, [r1, #0x10]
+	str r0, [r1, #0x10] @ EndingFinale+0x10
 	b _080B2714
 	.hword 0x0000 @ alignment padding
 _080B258C:
@@ -4758,7 +4758,7 @@ _080B258C:
 _080B2590:
 	ldr r4, _080B25B4 @ =gEndingFinale
 	ldr r1, [r4]
-	ldr r0, [r1, #0x28]
+	ldr r0, [r1, #0x28] @ EndingFinale.timer28
 	cmp r0, #0
 	bne _080B25B8
 	movs r0, #0xc3
@@ -4768,22 +4768,22 @@ _080B2590:
 	movs r3, #0
 	bl DialogBox_CreateFromId
 	ldr r1, [r4]
-	str r0, [r1, #0x2c]
+	str r0, [r1, #0x2c] @ EndingFinale.dialog2C
 	movs r0, #4
-	str r0, [r1, #0x10]
+	str r0, [r1, #0x10] @ EndingFinale+0x10
 	b _080B2714
 	.hword 0x0000 @ alignment padding
 _080B25B4:
 	.word gEndingFinale
 _080B25B8:
 	subs r0, #1
-	str r0, [r1, #0x28]
+	str r0, [r1, #0x28] @ EndingFinale.timer28
 	b _080B2714
 _080B25BE:
 	movs r4, #1
 	ldr r5, _080B2600 @ =gEndingFinale
 	ldr r0, [r5]
-	ldr r0, [r0, #0x2c]
+	ldr r0, [r0, #0x2c] @ EndingFinale.dialog2C
 	cmp r0, #0
 	beq _080B25DA
 	bl DialogBox_Update
@@ -4792,7 +4792,7 @@ _080B25BE:
 	beq _080B25DA
 	ldr r1, [r5]
 	movs r0, #0
-	str r0, [r1, #0x2c]
+	str r0, [r1, #0x2c] @ EndingFinale.dialog2C
 _080B25DA:
 	bl EndingFinale_GetField4
 	cmp r0, #0
@@ -4808,9 +4808,9 @@ _080B25E8:
 	bl DialogBox_CreateFromId
 	ldr r1, _080B2600 @ =gEndingFinale
 	ldr r1, [r1]
-	str r0, [r1, #0x2c]
+	str r0, [r1, #0x2c] @ EndingFinale.dialog2C
 	movs r0, #5
-	str r0, [r1, #0x10]
+	str r0, [r1, #0x10] @ EndingFinale+0x10
 	b _080B2714
 _080B2600:
 	.word gEndingFinale
@@ -4843,7 +4843,7 @@ _080B2634:
 	movs r2, #1
 	ldr r4, _080B2668 @ =gEndingFinale
 	ldr r0, [r4]
-	ldr r0, [r0, #0x2c]
+	ldr r0, [r0, #0x2c] @ EndingFinale.dialog2C
 	cmp r0, #0
 	beq _080B2650
 	bl DialogBox_Update
@@ -4852,7 +4852,7 @@ _080B2634:
 	beq _080B2714
 	ldr r1, [r4]
 	movs r0, #0
-	str r0, [r1, #0x2c]
+	str r0, [r1, #0x2c] @ EndingFinale.dialog2C
 _080B2650:
 	cmp r2, #0
 	beq _080B2714
@@ -4863,7 +4863,7 @@ _080B2650:
 	bl Actor_Spawn
 	ldr r1, [r4]
 	movs r0, #6
-	str r0, [r1, #0x10]
+	str r0, [r1, #0x10] @ EndingFinale+0x10
 	b _080B2714
 _080B2668:
 	.word gEndingFinale
@@ -4882,9 +4882,9 @@ _080B266C:
 	bl DialogBox_CreateFromId
 	ldr r1, _080B2698 @ =gEndingFinale
 	ldr r1, [r1]
-	str r0, [r1, #0x2c]
+	str r0, [r1, #0x2c] @ EndingFinale.dialog2C
 	movs r0, #7
-	str r0, [r1, #0x10]
+	str r0, [r1, #0x10] @ EndingFinale+0x10
 	b _080B2714
 _080B2694:
 	.word gActors
@@ -4894,7 +4894,7 @@ _080B269C:
 	movs r2, #1
 	ldr r4, _080B26DC @ =gEndingFinale
 	ldr r0, [r4]
-	ldr r0, [r0, #0x2c]
+	ldr r0, [r0, #0x2c] @ EndingFinale.dialog2C
 	cmp r0, #0
 	beq _080B26B8
 	bl DialogBox_Update
@@ -4903,7 +4903,7 @@ _080B269C:
 	beq _080B2714
 	ldr r1, [r4]
 	movs r0, #0
-	str r0, [r1, #0x2c]
+	str r0, [r1, #0x2c] @ EndingFinale.dialog2C
 _080B26B8:
 	cmp r2, #0
 	beq _080B2714
@@ -4919,7 +4919,7 @@ _080B26B8:
 	ldr r1, [r4]
 _080B26D4:
 	movs r0, #1
-	str r0, [r1, #0x10]
+	str r0, [r1, #0x10] @ EndingFinale+0x10
 	b _080B2714
 	.hword 0x0000 @ alignment padding
 _080B26DC:
@@ -4933,23 +4933,23 @@ _080B26E4:
 	ldr r0, _080B271C @ =gEndingFinale
 	ldr r0, [r0]
 	movs r2, #0
-	strh r2, [r0, #0x18]
+	strh r2, [r0, #0x18] @ EndingFinale+0x18
 	ldr r0, _080B2720 @ =gNextGameMode
 	str r2, [r0]
 	ldr r3, _080B2724 @ =gGameState
 	adds r0, r3, #0
 	adds r0, #0xf0
-	str r2, [r0]
+	str r2, [r0] @ GameState.afterSaveExit
 	adds r1, r3, #0
 	adds r1, #0xe6
 	movs r0, #0x30
-	strh r0, [r1]
+	strh r0, [r1] @ GameState.nextScreen
 	adds r1, #2
 	movs r0, #1
-	strh r0, [r1]
+	strh r0, [r1] @ GameState.saveMessage
 	adds r0, r3, #0
 	adds r0, #0xec
-	strh r2, [r0]
+	strh r2, [r0] @ GameState.afterSaveScreen
 _080B2714:
 	pop {r4, r5}
 	pop {r0}
@@ -4968,38 +4968,38 @@ EndingActor_InitCommon:
 	adds r4, r0, #0
 	adds r6, r1, #0
 	adds r0, #0x80
-	ldr r0, [r0]
+	ldr r0, [r0] @ Actor.motion
 	bl Motion_Reset
-	ldr r0, [r4, #0x18]
+	ldr r0, [r4, #0x18] @ Actor.anim
 	movs r3, #0
 	movs r5, #0
 	ldr r2, _080B277C @ =0x0000FFD8
-	strh r2, [r0, #0x30]
-	ldr r0, [r4, #0x18]
+	strh r2, [r0, #0x30] @ AnimChannel.marginLeft
+	ldr r0, [r4, #0x18] @ Actor.anim
 	movs r1, #0x28
-	strh r1, [r0, #0x32]
-	ldr r0, [r4, #0x18]
-	strh r2, [r0, #0x2c]
-	ldr r0, [r4, #0x18]
-	strh r1, [r0, #0x2e]
-	ldr r0, [r4, #0x18]
-	strb r3, [r0, #0x14]
-	ldr r0, [r4, #0x18]
-	strh r5, [r0, #0x16]
-	ldr r0, [r4, #0x18]
+	strh r1, [r0, #0x32] @ AnimChannel.marginRight
+	ldr r0, [r4, #0x18] @ Actor.anim
+	strh r2, [r0, #0x2c] @ AnimChannel.marginTop
+	ldr r0, [r4, #0x18] @ Actor.anim
+	strh r1, [r0, #0x2e] @ AnimChannel.marginBottom
+	ldr r0, [r4, #0x18] @ Actor.anim
+	strb r3, [r0, #0x14] @ AnimChannel.anim
+	ldr r0, [r4, #0x18] @ Actor.anim
+	strh r5, [r0, #0x16] @ AnimChannel.frame
+	ldr r0, [r4, #0x18] @ Actor.anim
 	movs r2, #1
-	strb r2, [r0, #0x11]
-	ldr r1, [r4, #0x18]
+	strb r2, [r0, #0x11] @ AnimChannel.priority
+	ldr r1, [r4, #0x18] @ Actor.anim
 	movs r0, #0x1e
-	strb r0, [r1, #0x10]
-	ldr r0, [r4, #0xc]
+	strb r0, [r1, #0x10] @ AnimChannel.order
+	ldr r0, [r4, #0xc] @ Actor.flags
 	orrs r0, r2
-	str r0, [r4, #0xc]
+	str r0, [r4, #0xc] @ Actor.flags
 	adds r0, r4, #0
 	movs r1, #1
 	bl Actor_SetDespawnShape
-	str r5, [r4, #0x78]
-	str r6, [r4, #0x20]
+	str r5, [r4, #0x78] @ Actor.timer
+	str r6, [r4, #0x20] @ Actor.state
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
@@ -5010,7 +5010,7 @@ _080B277C:
 	thumb_func_start EndingActor_RunState
 EndingActor_RunState:
 	push {lr}
-	ldr r1, [r0, #0x20]
+	ldr r1, [r0, #0x20] @ Actor.state
 	bl CallViaR1
 	pop {r0}
 	bx r0
@@ -5114,9 +5114,9 @@ EndingDonkeyKong_Init:
 	ldr r1, _080B283C @ =EndingKongs_StateOnKrock+1
 	adds r0, r4, #0
 	bl EndingActor_InitCommon
-	ldr r1, [r4, #0x18]
+	ldr r1, [r4, #0x18] @ Actor.anim
 	movs r0, #5
-	strb r0, [r1, #0x14]
+	strb r0, [r1, #0x14] @ AnimChannel.anim
 	b _080B2848
 _080B283C:
 	.word EndingKongs_StateOnKrock+1
@@ -5178,69 +5178,69 @@ _080B28A4:
 	ldr r1, _080B2990 @ =EndingBiplane_StateFly+1
 	adds r0, r6, #0
 	bl EndingActor_InitCommon
-	ldr r1, [r6, #0x18]
+	ldr r1, [r6, #0x18] @ Actor.anim
 	movs r0, #0
 	mov r8, r0
 	movs r0, #0x1d
-	strb r0, [r1, #0x10]
+	strb r0, [r1, #0x10] @ AnimChannel.order
 	adds r4, r6, #0
 	adds r4, #0x18
 	adds r0, r4, #0
 	movs r1, #0x58
 	movs r2, #0
 	bl AnimChannel_New
-	ldr r0, [r6, #0x18]
-	ldr r0, [r0, #0x34]
+	ldr r0, [r6, #0x18] @ Actor.anim
+	ldr r0, [r0, #0x34] @ AnimChannel.next
 	mov r1, r8
-	strb r1, [r0, #0x14]
-	ldr r0, [r6, #0x18]
-	ldr r0, [r0, #0x34]
+	strb r1, [r0, #0x14] @ AnimChannel.anim
+	ldr r0, [r6, #0x18] @ Actor.anim
+	ldr r0, [r0, #0x34] @ AnimChannel.next
 	movs r5, #0
 	mov r1, r8
-	strh r1, [r0, #0x16]
-	ldr r0, [r6, #0x18]
-	ldr r1, [r0, #0x34]
-	ldrb r0, [r0, #0x11]
-	strb r0, [r1, #0x11]
-	ldr r0, [r6, #0x18]
-	ldr r1, [r0, #0x34]
-	ldrb r0, [r0, #0x10]
+	strh r1, [r0, #0x16] @ AnimChannel.frame
+	ldr r0, [r6, #0x18] @ Actor.anim
+	ldr r1, [r0, #0x34] @ AnimChannel.next
+	ldrb r0, [r0, #0x11] @ AnimChannel.priority
+	strb r0, [r1, #0x11] @ AnimChannel.priority
+	ldr r0, [r6, #0x18] @ Actor.anim
+	ldr r1, [r0, #0x34] @ AnimChannel.next
+	ldrb r0, [r0, #0x10] @ AnimChannel.order
 	subs r0, #1
-	strb r0, [r1, #0x10]
-	ldr r0, [r6, #0x18]
-	ldr r0, [r0, #0x34]
+	strb r0, [r1, #0x10] @ AnimChannel.order
+	ldr r0, [r6, #0x18] @ Actor.anim
+	ldr r0, [r0, #0x34] @ AnimChannel.next
 	mov r1, r8
-	str r1, [r0, #0x1c]
+	str r1, [r0, #0x1c] @ AnimChannel.time
 	adds r0, r4, #0
 	movs r1, #0x5b
 	movs r2, #0
 	bl AnimChannel_New
-	ldr r0, [r6, #0x18]
-	ldr r0, [r0, #0x34]
-	ldr r0, [r0, #0x34]
-	strb r5, [r0, #0x14]
-	ldr r0, [r6, #0x18]
-	ldr r0, [r0, #0x34]
-	ldr r0, [r0, #0x34]
+	ldr r0, [r6, #0x18] @ Actor.anim
+	ldr r0, [r0, #0x34] @ AnimChannel.next
+	ldr r0, [r0, #0x34] @ AnimChannel.next
+	strb r5, [r0, #0x14] @ AnimChannel.anim
+	ldr r0, [r6, #0x18] @ Actor.anim
+	ldr r0, [r0, #0x34] @ AnimChannel.next
+	ldr r0, [r0, #0x34] @ AnimChannel.next
 	mov r1, r8
-	strh r1, [r0, #0x16]
-	ldr r1, [r6, #0x18]
-	ldr r0, [r1, #0x34]
-	ldr r2, [r0, #0x34]
-	ldrb r0, [r1, #0x11]
-	strb r0, [r2, #0x11]
-	ldr r1, [r6, #0x18]
-	ldr r0, [r1, #0x34]
-	ldr r2, [r0, #0x34]
-	ldrb r0, [r1, #0x10]
-	strb r0, [r2, #0x10]
-	ldr r0, [r6, #0x18]
-	ldr r0, [r0, #0x34]
-	ldr r1, [r0, #0x34]
+	strh r1, [r0, #0x16] @ AnimChannel.frame
+	ldr r1, [r6, #0x18] @ Actor.anim
+	ldr r0, [r1, #0x34] @ AnimChannel.next
+	ldr r2, [r0, #0x34] @ AnimChannel.next
+	ldrb r0, [r1, #0x11] @ AnimChannel.priority
+	strb r0, [r2, #0x11] @ AnimChannel.priority
+	ldr r1, [r6, #0x18] @ Actor.anim
+	ldr r0, [r1, #0x34] @ AnimChannel.next
+	ldr r2, [r0, #0x34] @ AnimChannel.next
+	ldrb r0, [r1, #0x10] @ AnimChannel.order
+	strb r0, [r2, #0x10] @ AnimChannel.order
+	ldr r0, [r6, #0x18] @ Actor.anim
+	ldr r0, [r0, #0x34] @ AnimChannel.next
+	ldr r1, [r0, #0x34] @ AnimChannel.next
 	mov r0, r8
-	str r0, [r1, #0x1c]
+	str r0, [r1, #0x1c] @ AnimChannel.time
 	movs r0, #1
-	str r0, [r1, #4]
+	str r0, [r1, #4] @ AnimChannel.drawFlags
 	movs r0, #0x24
 	movs r1, #8
 	bl AllocA
@@ -5269,14 +5269,14 @@ _080B28A4:
 	str r1, [r5, #0x20]
 	adds r4, r6, #0
 	adds r4, #0x80
-	ldr r0, [r4]
+	ldr r0, [r4] @ Actor.motion
 	bl Motion_Reset
 	movs r7, #0x80
 	lsls r7, r7, #1
 	ldr r0, _080B2998 @ =gBackground
 	ldr r0, [r0]
 	movs r1, #6
-	ldrsh r0, [r0, r1]
+	ldrsh r0, [r0, r1] @ Background.room
 	cmp r0, #0xd8
 	beq _080B29A2
 	cmp r0, #0xd8
@@ -5296,7 +5296,7 @@ _080B299C:
 	b _080B2A24
 _080B29A2:
 	movs r7, #0x30
-	ldr r0, [r4]
+	ldr r0, [r4] @ Actor.motion
 	movs r1, #0x50
 	rsbs r1, r1, #0
 	bl Motion_SetVelX
@@ -5307,22 +5307,22 @@ _080B29A2:
 	bl SineOffset_Init
 	movs r0, #0xc
 	str r0, [r5, #0x18]
-	ldr r1, [r6, #0x18]
+	ldr r1, [r6, #0x18] @ Actor.anim
 	movs r0, #2
-	strb r0, [r1, #0x11]
-	ldr r0, [r6, #0x18]
-	ldr r1, [r0, #0x34]
-	ldrb r0, [r0, #0x11]
-	strb r0, [r1, #0x11]
-	ldr r1, [r6, #0x18]
-	ldr r0, [r1, #0x34]
-	ldr r2, [r0, #0x34]
-	ldrb r0, [r1, #0x11]
-	strb r0, [r2, #0x11]
+	strb r0, [r1, #0x11] @ AnimChannel.priority
+	ldr r0, [r6, #0x18] @ Actor.anim
+	ldr r1, [r0, #0x34] @ AnimChannel.next
+	ldrb r0, [r0, #0x11] @ AnimChannel.priority
+	strb r0, [r1, #0x11] @ AnimChannel.priority
+	ldr r1, [r6, #0x18] @ Actor.anim
+	ldr r0, [r1, #0x34] @ AnimChannel.next
+	ldr r2, [r0, #0x34] @ AnimChannel.next
+	ldrb r0, [r1, #0x11] @ AnimChannel.priority
+	strb r0, [r2, #0x11] @ AnimChannel.priority
 	b _080B2A24
 _080B29D8:
 	movs r7, #0x80
-	ldr r0, [r4]
+	ldr r0, [r4] @ Actor.motion
 	ldr r1, _080B29F4 @ =0xFFFFFF00
 	bl Motion_SetVelX
 	movs r2, #0xc0
@@ -5337,7 +5337,7 @@ _080B29F4:
 	.word 0xFFFFFF00
 _080B29F8:
 	movs r7, #0x80
-	ldr r0, [r4]
+	ldr r0, [r4] @ Actor.motion
 	movs r1, #0x80
 	rsbs r1, r1, #0
 	bl Motion_SetVelX
@@ -5357,25 +5357,25 @@ _080B2A12:
 	bl PlaySfx
 	str r0, [r5, #0x1c]
 _080B2A24:
-	ldr r0, [r6, #0x18]
-	strh r7, [r0, #0x18]
-	ldr r0, [r6, #0x18]
-	strh r7, [r0, #0x1a]
-	ldr r0, [r6, #0x18]
-	ldr r0, [r0, #0x34]
-	strh r7, [r0, #0x18]
-	ldr r0, [r6, #0x18]
-	ldr r0, [r0, #0x34]
-	strh r7, [r0, #0x1a]
-	ldr r0, [r6, #0x18]
-	ldr r0, [r0, #0x34]
-	ldr r0, [r0, #0x34]
-	strh r7, [r0, #0x18]
-	ldr r0, [r6, #0x18]
-	ldr r0, [r0, #0x34]
-	ldr r0, [r0, #0x34]
-	strh r7, [r0, #0x1a]
-	str r5, [r6, #0x7c]
+	ldr r0, [r6, #0x18] @ Actor.anim
+	strh r7, [r0, #0x18] @ AnimChannel.scaleX
+	ldr r0, [r6, #0x18] @ Actor.anim
+	strh r7, [r0, #0x1a] @ AnimChannel.scaleY
+	ldr r0, [r6, #0x18] @ Actor.anim
+	ldr r0, [r0, #0x34] @ AnimChannel.next
+	strh r7, [r0, #0x18] @ AnimChannel.scaleX
+	ldr r0, [r6, #0x18] @ Actor.anim
+	ldr r0, [r0, #0x34] @ AnimChannel.next
+	strh r7, [r0, #0x1a] @ AnimChannel.scaleY
+	ldr r0, [r6, #0x18] @ Actor.anim
+	ldr r0, [r0, #0x34] @ AnimChannel.next
+	ldr r0, [r0, #0x34] @ AnimChannel.next
+	strh r7, [r0, #0x18] @ AnimChannel.scaleX
+	ldr r0, [r6, #0x18] @ Actor.anim
+	ldr r0, [r0, #0x34] @ AnimChannel.next
+	ldr r0, [r0, #0x34] @ AnimChannel.next
+	strh r7, [r0, #0x1a] @ AnimChannel.scaleY
+	str r5, [r6, #0x7c] @ Actor.data
 	pop {r3}
 	mov r8, r3
 	pop {r4, r5, r6, r7}
@@ -5386,25 +5386,25 @@ _080B2A24:
 EndingBiplane_Update:
 	push {r4, r5, lr}
 	adds r4, r0, #0
-	ldr r5, [r4, #0x7c]
+	ldr r5, [r4, #0x7c] @ Actor.data
 	bl EndingActor_RunState
 	ldr r0, _080B2A84 @ =gBackground
 	ldr r0, [r0]
 	movs r1, #6
-	ldrsh r0, [r0, r1]
+	ldrsh r0, [r0, r1] @ Background.room
 	cmp r0, #0xd8
 	bne _080B2A8C
-	ldr r0, [r5, #0x20]
+	ldr r0, [r5, #0x20] @ EndingBiplaneData+0x20
 	cmp r0, #0
 	bne _080B2A88
-	ldr r1, [r4, #0x18]
-	ldrh r0, [r1, #0x18]
+	ldr r1, [r4, #0x18] @ Actor.anim
+	ldrh r0, [r1, #0x18] @ AnimChannel.scaleX
 	adds r0, #1
-	strh r0, [r1, #0x18]
-	ldr r1, [r4, #0x18]
-	ldrh r0, [r1, #0x1a]
+	strh r0, [r1, #0x18] @ AnimChannel.scaleX
+	ldr r1, [r4, #0x18] @ Actor.anim
+	ldrh r0, [r1, #0x1a] @ AnimChannel.scaleY
 	adds r0, #1
-	strh r0, [r1, #0x1a]
+	strh r0, [r1, #0x1a] @ AnimChannel.scaleY
 	movs r0, #0xa
 	b _080B2A8A
 _080B2A84:
@@ -5412,25 +5412,25 @@ _080B2A84:
 _080B2A88:
 	subs r0, #1
 _080B2A8A:
-	str r0, [r5, #0x20]
+	str r0, [r5, #0x20] @ EndingBiplaneData+0x20
 _080B2A8C:
-	ldr r0, [r4, #0x18]
-	ldr r0, [r0, #0x34]
+	ldr r0, [r4, #0x18] @ Actor.anim
+	ldr r0, [r0, #0x34] @ AnimChannel.next
 	movs r1, #0x60
 	bl AnimChannel_AdvanceLooped
-	ldr r0, [r4, #0x18]
-	ldr r0, [r0, #0x34]
-	ldr r0, [r0, #0x34]
+	ldr r0, [r4, #0x18] @ Actor.anim
+	ldr r0, [r0, #0x34] @ AnimChannel.next
+	ldr r0, [r0, #0x34] @ AnimChannel.next
 	movs r1, #0x18
 	bl AnimChannel_AdvancePingPong
-	ldr r3, [r5, #0x1c]
+	ldr r3, [r5, #0x1c] @ EndingBiplaneData.sfx1C
 	movs r0, #1
 	rsbs r0, r0, #0
 	cmp r3, r0
 	beq _080B2AC0
 	ldr r0, _080B2AC8 @ =gCamera
-	ldr r2, [r4, #4]
-	ldr r1, [r0, #4]
+	ldr r2, [r4, #4] @ Actor.y
+	ldr r1, [r0, #4] @ Camera.y
 	subs r1, r1, r2
 	movs r0, #0xe8
 	lsls r0, r0, #9
@@ -5449,30 +5449,30 @@ _080B2AC8:
 EndingBiplane_Destroy:
 	push {r4, r5, lr}
 	adds r5, r0, #0
-	ldr r4, [r5, #0x7c]
+	ldr r4, [r5, #0x7c] @ Actor.data
 	bl EndingActor_Destroy
-	ldr r0, [r4, #0x1c]
+	ldr r0, [r4, #0x1c] @ EndingBiplaneData.sfx1C
 	bl Sfx_IsPlaying
 	cmp r0, #0
 	beq _080B2AE6
-	ldr r0, [r4, #0x1c]
+	ldr r0, [r4, #0x1c] @ EndingBiplaneData.sfx1C
 	bl Sfx_Stop
 _080B2AE6:
 	adds r4, r5, #0
 	adds r4, #0x18
-	ldr r0, [r5, #0x18]
-	ldr r0, [r0, #0x34]
-	ldr r1, [r0, #0x34]
+	ldr r0, [r5, #0x18] @ Actor.anim
+	ldr r0, [r0, #0x34] @ AnimChannel.next
+	ldr r1, [r0, #0x34] @ AnimChannel.next
 	adds r0, r4, #0
 	bl ActorList_RemoveAndFree
-	ldr r0, [r5, #0x18]
-	ldr r1, [r0, #0x34]
+	ldr r0, [r5, #0x18] @ Actor.anim
+	ldr r1, [r0, #0x34] @ AnimChannel.next
 	adds r0, r4, #0
 	bl ActorList_RemoveAndFree
-	ldr r0, [r5, #0x7c]
+	ldr r0, [r5, #0x7c] @ Actor.data
 	bl Free
 	movs r0, #0
-	str r0, [r5, #0x7c]
+	str r0, [r5, #0x7c] @ Actor.data
 	pop {r4, r5}
 	pop {r0}
 	bx r0
@@ -5483,32 +5483,32 @@ EndingCannonball_Init:
 	adds r4, r0, #0
 	ldr r1, _080B2B64 @ =EndingCannonball_StateFly+1
 	bl EndingActor_InitCommon
-	ldr r1, [r4, #0x18]
+	ldr r1, [r4, #0x18] @ Actor.anim
 	movs r0, #0x1c
-	strb r0, [r1, #0x10]
-	ldr r0, [r4, #0x18]
+	strb r0, [r1, #0x10] @ AnimChannel.order
+	ldr r0, [r4, #0x18] @ Actor.anim
 	movs r1, #0x40
-	strh r1, [r0, #0x18]
-	ldr r0, [r4, #0x18]
-	strh r1, [r0, #0x1a]
+	strh r1, [r0, #0x18] @ AnimChannel.scaleX
+	ldr r0, [r4, #0x18] @ Actor.anim
+	strh r1, [r0, #0x1a] @ AnimChannel.scaleY
 	adds r4, #0x80
-	ldr r0, [r4]
+	ldr r0, [r4] @ Actor.motion
 	bl Motion_Reset
-	ldr r0, [r4]
+	ldr r0, [r4] @ Actor.motion
 	movs r1, #0x80
 	lsls r1, r1, #3
 	bl Motion_SetTargetVelY
-	ldr r0, [r4]
+	ldr r0, [r4] @ Actor.motion
 	movs r1, #8
 	bl Motion_SetDecelY
-	ldr r0, [r4]
+	ldr r0, [r4] @ Actor.motion
 	movs r1, #0x80
 	rsbs r1, r1, #0
 	bl Motion_SetVelX
-	ldr r0, [r4]
+	ldr r0, [r4] @ Actor.motion
 	movs r1, #0
 	bl Motion_SetTargetVelX
-	ldr r0, [r4]
+	ldr r0, [r4] @ Actor.motion
 	movs r1, #2
 	bl Motion_SetDecelX
 	pop {r4}
@@ -5531,7 +5531,7 @@ EndingCannonball_Destroy:
 	adds r4, r0, #0
 	bl EndingActor_Destroy
 	movs r0, #0
-	str r0, [r4, #0x7c]
+	str r0, [r4, #0x7c] @ Actor.data
 	pop {r4}
 	pop {r0}
 	bx r0
@@ -5582,7 +5582,7 @@ EndingCranky_Destroy:
 	thumb_func_start EndingDiddy_StateIdle
 EndingDiddy_StateIdle:
 	push {lr}
-	ldr r0, [r0, #0x18]
+	ldr r0, [r0, #0x18] @ Actor.anim
 	ldr r1, _080B2BE0 @ =gAnim_EndingDiddy_Idle
 	movs r2, #0x30
 	bl AnimChannel_SetScriptKeepTime
@@ -5594,7 +5594,7 @@ _080B2BE0:
 	thumb_func_start EndingDixie_StateIdle
 EndingDixie_StateIdle:
 	push {lr}
-	ldr r0, [r0, #0x18]
+	ldr r0, [r0, #0x18] @ Actor.anim
 	ldr r1, _080B2BF4 @ =gAnim_EndingDixie_Idle
 	movs r2, #0x30
 	bl AnimChannel_SetScriptKeepTime
@@ -5606,7 +5606,7 @@ _080B2BF4:
 	thumb_func_start EndingDonkeyKong_StateIdle
 EndingDonkeyKong_StateIdle:
 	push {lr}
-	ldr r0, [r0, #0x18]
+	ldr r0, [r0, #0x18] @ Actor.anim
 	ldr r1, _080B2C08 @ =gAnim_CapturedDonkeyKong_WaveBack
 	movs r2, #0x30
 	bl AnimChannel_SetScriptKeepTime
@@ -5621,15 +5621,15 @@ EndingBiplane_StateFly:
 	adds r5, r0, #0
 	adds r4, r5, #4
 	adds r0, #0x80
-	ldr r2, [r0]
+	ldr r2, [r0] @ Actor.motion
 	adds r0, r5, #0
 	adds r1, r4, #0
 	bl Motion_Apply
-	ldr r6, [r5, #0x7c]
+	ldr r6, [r5, #0x7c] @ Actor.data
 	adds r0, r6, #0
 	adds r1, r4, #0
 	bl SineOffset_Apply
-	ldr r0, [r6, #0x18]
+	ldr r0, [r6, #0x18] @ EndingBiplaneData.counter18
 	cmp r0, #0xc
 	bls _080B2C30
 	b _080B2F26
@@ -5657,7 +5657,7 @@ _080B2C40: @ jump table
 	.word _080B2EFC
 	.word _080B2F18
 _080B2C74:
-	ldr r1, [r5]
+	ldr r1, [r5] @ Actor.x
 	ldr r0, _080B2C9C @ =0x000153FF
 	cmp r1, r0
 	ble _080B2C7E
@@ -5665,38 +5665,38 @@ _080B2C74:
 _080B2C7E:
 	adds r4, r5, #0
 	adds r4, #0x80
-	ldr r0, [r4]
+	ldr r0, [r4] @ Actor.motion
 	movs r5, #0x40
 	rsbs r5, r5, #0
 	adds r1, r5, #0
 	bl Motion_SetTargetVelX
-	ldr r0, [r4]
+	ldr r0, [r4] @ Actor.motion
 	movs r1, #2
 	bl Motion_SetDecelX
-	ldr r0, [r4]
+	ldr r0, [r4] @ Actor.motion
 	adds r1, r5, #0
 	b _080B2E94
 _080B2C9C:
 	.word 0x000153FF
 _080B2CA0:
-	ldr r1, [r5, #4]
+	ldr r1, [r5, #4] @ Actor.y
 	ldr r0, _080B2D00 @ =0x0000D1FF
 	cmp r1, r0
 	bgt _080B2CBC
 	adds r4, r5, #0
 	adds r4, #0x80
-	ldr r0, [r4]
+	ldr r0, [r4] @ Actor.motion
 	movs r1, #0
 	bl Motion_SetTargetVelY
-	ldr r0, [r4]
+	ldr r0, [r4] @ Actor.motion
 	movs r1, #2
 	bl Motion_SetDecelY
 _080B2CBC:
-	ldr r0, [r6, #8]
+	ldr r0, [r6, #8] @ EndingBiplaneData+0x8
 	ldr r0, [r0]
 	ldr r1, _080B2D04 @ =0xFFFFFC00
 	adds r0, r0, r1
-	ldr r1, [r5]
+	ldr r1, [r5] @ Actor.x
 	cmp r1, r0
 	blt _080B2CCC
 	b _080B2F26
@@ -5708,15 +5708,15 @@ _080B2CCC:
 	bl PlaySfx
 	adds r0, r5, #0
 	adds r0, #0x80
-	ldr r0, [r0]
+	ldr r0, [r0] @ Actor.motion
 	movs r1, #0
 	bl Motion_SetVelX
-	ldr r0, [r6, #8]
+	ldr r0, [r6, #8] @ EndingBiplaneData+0x8
 	adds r0, #0x80
 	ldr r0, [r0]
 	movs r1, #0x20
 	bl Motion_SetDecelY
-	ldr r0, [r6, #8]
+	ldr r0, [r6, #8] @ EndingBiplaneData+0x8
 	adds r0, #0x80
 	ldr r0, [r0]
 	movs r1, #0x80
@@ -5728,8 +5728,8 @@ _080B2D00:
 _080B2D04:
 	.word 0xFFFFFC00
 _080B2D08:
-	ldr r2, [r6, #8]
-	ldr r0, [r5, #4]
+	ldr r2, [r6, #8] @ EndingBiplaneData+0x8
+	ldr r0, [r5, #4] @ Actor.y
 	ldr r1, _080B2D3C @ =0xFFFFF800
 	adds r0, r0, r1
 	ldr r1, [r2, #4]
@@ -5740,14 +5740,14 @@ _080B2D18:
 	adds r0, r2, #0
 	bl Actor_Destroy
 	movs r0, #0
-	str r0, [r6, #8]
+	str r0, [r6, #8] @ EndingBiplaneData+0x8
 	adds r4, r5, #0
 	adds r4, #0x80
-	ldr r0, [r4]
+	ldr r0, [r4] @ Actor.motion
 	movs r1, #0x40
 	rsbs r1, r1, #0
 	bl Motion_SetTargetVelX
-	ldr r0, [r4]
+	ldr r0, [r4] @ Actor.motion
 	movs r1, #2
 	bl Motion_SetDecelX
 	b _080B2EA0
@@ -5755,26 +5755,26 @@ _080B2D18:
 _080B2D3C:
 	.word 0xFFFFF800
 _080B2D40:
-	ldr r0, [r6, #0xc]
+	ldr r0, [r6, #0xc] @ EndingBiplaneData+0xC
 	ldr r0, [r0]
 	ldr r1, _080B2D78 @ =0xFFFFFC00
 	adds r0, r0, r1
-	ldr r1, [r5]
+	ldr r1, [r5] @ Actor.x
 	cmp r1, r0
 	blt _080B2D50
 	b _080B2F26
 _080B2D50:
 	adds r0, r5, #0
 	adds r0, #0x80
-	ldr r0, [r0]
+	ldr r0, [r0] @ Actor.motion
 	movs r1, #0
 	bl Motion_SetVelX
-	ldr r0, [r6, #0xc]
+	ldr r0, [r6, #0xc] @ EndingBiplaneData+0xC
 	adds r0, #0x80
 	ldr r0, [r0]
 	movs r1, #0x20
 	bl Motion_SetDecelY
-	ldr r0, [r6, #0xc]
+	ldr r0, [r6, #0xc] @ EndingBiplaneData+0xC
 	adds r0, #0x80
 	ldr r0, [r0]
 	movs r1, #0x80
@@ -5784,8 +5784,8 @@ _080B2D50:
 _080B2D78:
 	.word 0xFFFFFC00
 _080B2D7C:
-	ldr r2, [r6, #0xc]
-	ldr r0, [r5, #4]
+	ldr r2, [r6, #0xc] @ EndingBiplaneData+0xC
+	ldr r0, [r5, #4] @ Actor.y
 	ldr r1, _080B2DB0 @ =0xFFFFF800
 	adds r0, r0, r1
 	ldr r1, [r2, #4]
@@ -5796,14 +5796,14 @@ _080B2D8C:
 	adds r0, r2, #0
 	bl Actor_Destroy
 	movs r0, #0
-	str r0, [r6, #0xc]
+	str r0, [r6, #0xc] @ EndingBiplaneData+0xC
 	adds r4, r5, #0
 	adds r4, #0x80
-	ldr r0, [r4]
+	ldr r0, [r4] @ Actor.motion
 	movs r1, #0x40
 	rsbs r1, r1, #0
 	bl Motion_SetTargetVelX
-	ldr r0, [r4]
+	ldr r0, [r4] @ Actor.motion
 	movs r1, #2
 	bl Motion_SetDecelX
 	b _080B2EA0
@@ -5811,26 +5811,26 @@ _080B2D8C:
 _080B2DB0:
 	.word 0xFFFFF800
 _080B2DB4:
-	ldr r0, [r6, #0x10]
+	ldr r0, [r6, #0x10] @ EndingBiplaneData+0x10
 	ldr r0, [r0]
 	ldr r1, _080B2DEC @ =0xFFFFFC00
 	adds r0, r0, r1
-	ldr r1, [r5]
+	ldr r1, [r5] @ Actor.x
 	cmp r1, r0
 	blt _080B2DC4
 	b _080B2F26
 _080B2DC4:
 	adds r0, r5, #0
 	adds r0, #0x80
-	ldr r0, [r0]
+	ldr r0, [r0] @ Actor.motion
 	movs r1, #0
 	bl Motion_SetVelX
-	ldr r0, [r6, #0x10]
+	ldr r0, [r6, #0x10] @ EndingBiplaneData+0x10
 	adds r0, #0x80
 	ldr r0, [r0]
 	movs r1, #0x20
 	bl Motion_SetDecelY
-	ldr r0, [r6, #0x10]
+	ldr r0, [r6, #0x10] @ EndingBiplaneData+0x10
 	adds r0, #0x80
 	ldr r0, [r0]
 	movs r1, #0x80
@@ -5840,8 +5840,8 @@ _080B2DC4:
 _080B2DEC:
 	.word 0xFFFFFC00
 _080B2DF0:
-	ldr r2, [r6, #0x10]
-	ldr r0, [r5, #4]
+	ldr r2, [r6, #0x10] @ EndingBiplaneData+0x10
+	ldr r0, [r5, #4] @ Actor.y
 	ldr r1, _080B2E24 @ =0xFFFFF800
 	adds r0, r0, r1
 	ldr r1, [r2, #4]
@@ -5852,14 +5852,14 @@ _080B2E00:
 	adds r0, r2, #0
 	bl Actor_Destroy
 	movs r0, #0
-	str r0, [r6, #0x10]
+	str r0, [r6, #0x10] @ EndingBiplaneData+0x10
 	adds r4, r5, #0
 	adds r4, #0x80
-	ldr r0, [r4]
+	ldr r0, [r4] @ Actor.motion
 	movs r1, #0x40
 	rsbs r1, r1, #0
 	bl Motion_SetTargetVelX
-	ldr r0, [r4]
+	ldr r0, [r4] @ Actor.motion
 	movs r1, #2
 	bl Motion_SetDecelX
 	b _080B2EA0
@@ -5867,24 +5867,24 @@ _080B2E00:
 _080B2E24:
 	.word 0xFFFFF800
 _080B2E28:
-	ldr r0, [r6, #0x14]
+	ldr r0, [r6, #0x14] @ EndingBiplaneData+0x14
 	ldr r0, [r0]
 	ldr r1, _080B2E60 @ =0xFFFFFC00
 	adds r0, r0, r1
-	ldr r1, [r5]
+	ldr r1, [r5] @ Actor.x
 	cmp r1, r0
 	bge _080B2F26
 	adds r0, r5, #0
 	adds r0, #0x80
-	ldr r0, [r0]
+	ldr r0, [r0] @ Actor.motion
 	movs r1, #0
 	bl Motion_SetVelX
-	ldr r0, [r6, #0x14]
+	ldr r0, [r6, #0x14] @ EndingBiplaneData+0x14
 	adds r0, #0x80
 	ldr r0, [r0]
 	movs r1, #0x20
 	bl Motion_SetDecelY
-	ldr r0, [r6, #0x14]
+	ldr r0, [r6, #0x14] @ EndingBiplaneData+0x14
 	adds r0, #0x80
 	ldr r0, [r0]
 	movs r1, #0x80
@@ -5895,8 +5895,8 @@ _080B2E28:
 _080B2E60:
 	.word 0xFFFFFC00
 _080B2E64:
-	ldr r2, [r6, #0x14]
-	ldr r0, [r5, #4]
+	ldr r2, [r6, #0x14] @ EndingBiplaneData+0x14
+	ldr r0, [r5, #4] @ Actor.y
 	ldr r1, _080B2EA8 @ =0xFFFFF800
 	adds r0, r0, r1
 	ldr r1, [r2, #4]
@@ -5905,26 +5905,26 @@ _080B2E64:
 	adds r0, r2, #0
 	bl Actor_Destroy
 	movs r0, #0
-	str r0, [r6, #0x14]
+	str r0, [r6, #0x14] @ EndingBiplaneData+0x14
 	adds r4, r5, #0
 	adds r4, #0x80
-	ldr r0, [r4]
+	ldr r0, [r4] @ Actor.motion
 	ldr r1, _080B2EAC @ =0xFFFFFF00
 	bl Motion_SetTargetVelX
-	ldr r0, [r4]
+	ldr r0, [r4] @ Actor.motion
 	movs r1, #2
 	bl Motion_SetDecelX
-	ldr r0, [r4]
+	ldr r0, [r4] @ Actor.motion
 	ldr r1, _080B2EB0 @ =0xFFFFF700
 _080B2E94:
 	bl Motion_SetTargetVelY
-	ldr r0, [r4]
+	ldr r0, [r4] @ Actor.motion
 	movs r1, #2
 	bl Motion_SetDecelY
 _080B2EA0:
-	ldr r0, [r6, #0x18]
+	ldr r0, [r6, #0x18] @ EndingBiplaneData.counter18
 	adds r0, #1
-	str r0, [r6, #0x18]
+	str r0, [r6, #0x18] @ EndingBiplaneData.counter18
 	b _080B2F26
 _080B2EA8:
 	.word 0xFFFFF800
@@ -5937,28 +5937,28 @@ _080B2EB4:
 	ldr r1, [r0]
 	movs r0, #0xee
 	bl Actor_FindByClass
-	ldr r0, [r0]
+	ldr r0, [r0] @ Actor.x
 	movs r1, #0x80
 	lsls r1, r1, #5
 	adds r0, r0, r1
-	ldr r1, [r5]
+	ldr r1, [r5] @ Actor.x
 	cmp r1, r0
 	bge _080B2F26
 	asrs r1, r1, #8
-	ldr r2, [r5, #4]
+	ldr r2, [r5, #4] @ Actor.y
 	asrs r2, r2, #8
 	movs r0, #0xef
 	bl Actor_Spawn
 	adds r4, r5, #0
 	adds r4, #0x80
-	ldr r0, [r4]
+	ldr r0, [r4] @ Actor.motion
 	ldr r1, _080B2EF8 @ =0xFFFFF700
 	bl Motion_SetTargetVelY
-	ldr r0, [r4]
+	ldr r0, [r4] @ Actor.motion
 	movs r1, #2
 	bl Motion_SetDecelY
 	movs r0, #0xb
-	str r0, [r6, #0x18]
+	str r0, [r6, #0x18] @ EndingBiplaneData.counter18
 	b _080B2F26
 	.hword 0x0000 @ alignment padding
 _080B2EF4:
@@ -5966,11 +5966,11 @@ _080B2EF4:
 _080B2EF8:
 	.word 0xFFFFF700
 _080B2EFC:
-	ldr r0, [r5, #4]
+	ldr r0, [r5, #4] @ Actor.y
 	ldr r1, _080B2F14 @ =0xFFFFFB00
 	cmp r0, r1
 	blt _080B2F0A
-	ldr r0, [r5]
+	ldr r0, [r5] @ Actor.x
 	cmp r0, r1
 	bge _080B2F26
 _080B2F0A:
@@ -5981,7 +5981,7 @@ _080B2F0A:
 _080B2F14:
 	.word 0xFFFFFB00
 _080B2F18:
-	ldr r1, [r5]
+	ldr r1, [r5] @ Actor.x
 	ldr r0, _080B2F2C @ =0x00012BFF
 	cmp r1, r0
 	bgt _080B2F26
@@ -5997,7 +5997,7 @@ _080B2F2C:
 	thumb_func_start EndingCranky_StateIdle
 EndingCranky_StateIdle:
 	push {lr}
-	ldr r0, [r0, #0x18]
+	ldr r0, [r0, #0x18] @ Actor.anim
 	ldr r1, _080B2F40 @ =gAnim_NpcCranky_Idle
 	movs r2, #0x30
 	bl AnimChannel_SetScriptKeepTime
@@ -6045,7 +6045,7 @@ _080B2F80:
 	thumb_func_start EndingKongs_StateAnimB
 EndingKongs_StateAnimB:
 	push {lr}
-	ldr r0, [r0, #0x18]
+	ldr r0, [r0, #0x18] @ Actor.anim
 	ldr r1, _080B2F94 @ =gAnim_EndingKongs_AnimB
 	movs r2, #0x40
 	bl AnimChannel_PlayScriptLooped
@@ -6058,31 +6058,31 @@ _080B2F94:
 EndingKongs_StateAnimC:
 	push {r4, lr}
 	adds r4, r0, #0
-	ldr r0, [r4, #0xc]
+	ldr r0, [r4, #0xc] @ Actor.flags
 	movs r1, #0x80
 	lsls r1, r1, #9
 	ands r0, r1
 	cmp r0, #0
 	beq _080B2FB2
-	ldr r0, [r4, #0x18]
+	ldr r0, [r4, #0x18] @ Actor.anim
 	movs r1, #0
-	strb r1, [r0, #0x14]
-	ldr r0, [r4, #0x18]
-	str r1, [r0, #0x1c]
+	strb r1, [r0, #0x14] @ AnimChannel.anim
+	ldr r0, [r4, #0x18] @ Actor.anim
+	str r1, [r0, #0x1c] @ AnimChannel.time
 _080B2FB2:
-	ldr r0, [r4, #0x18]
+	ldr r0, [r4, #0x18] @ Actor.anim
 	ldr r1, _080B2FD4 @ =gAnim_EndingKongs_AnimC
 	movs r2, #0x50
 	bl AnimChannel_SetScript
 	cmp r0, #0
 	beq _080B2FCE
-	ldr r0, [r4, #0xc]
+	ldr r0, [r4, #0xc] @ Actor.flags
 	movs r1, #1
 	eors r0, r1
-	str r0, [r4, #0xc]
-	ldr r1, [r4, #0x18]
+	str r0, [r4, #0xc] @ Actor.flags
+	ldr r1, [r4, #0x18] @ Actor.anim
 	movs r0, #0
-	str r0, [r1, #0x1c]
+	str r0, [r1, #0x1c] @ AnimChannel.time
 _080B2FCE:
 	pop {r4}
 	pop {r0}
@@ -6094,31 +6094,31 @@ _080B2FD4:
 EndingKongs_StateAnimD:
 	push {r4, lr}
 	adds r4, r0, #0
-	ldr r0, [r4, #0xc]
+	ldr r0, [r4, #0xc] @ Actor.flags
 	movs r1, #0x80
 	lsls r1, r1, #9
 	ands r0, r1
 	cmp r0, #0
 	beq _080B2FF2
-	ldr r0, [r4, #0x18]
+	ldr r0, [r4, #0x18] @ Actor.anim
 	movs r1, #0
-	strb r1, [r0, #0x14]
-	ldr r0, [r4, #0x18]
-	str r1, [r0, #0x1c]
+	strb r1, [r0, #0x14] @ AnimChannel.anim
+	ldr r0, [r4, #0x18] @ Actor.anim
+	str r1, [r0, #0x1c] @ AnimChannel.time
 _080B2FF2:
-	ldr r0, [r4, #0x18]
+	ldr r0, [r4, #0x18] @ Actor.anim
 	ldr r1, _080B3014 @ =gAnim_EndingKongs_AnimD
 	movs r2, #0x40
 	bl AnimChannel_SetScript
 	cmp r0, #0
 	beq _080B300E
-	ldr r0, [r4, #0xc]
+	ldr r0, [r4, #0xc] @ Actor.flags
 	movs r1, #1
 	eors r0, r1
-	str r0, [r4, #0xc]
-	ldr r1, [r4, #0x18]
+	str r0, [r4, #0xc] @ Actor.flags
+	ldr r1, [r4, #0x18] @ Actor.anim
 	movs r0, #0
-	str r0, [r1, #0x1c]
+	str r0, [r1, #0x1c] @ AnimChannel.time
 _080B300E:
 	pop {r4}
 	pop {r0}
@@ -6132,7 +6132,7 @@ EndingCannonball_StateFly:
 	mov r7, r8
 	push {r7}
 	adds r7, r0, #0
-	ldr r0, [r7, #0xc]
+	ldr r0, [r7, #0xc] @ Actor.flags
 	movs r4, #0x80
 	lsls r4, r4, #9
 	ands r0, r4
@@ -6146,7 +6146,7 @@ _080B3036:
 	adds r1, r7, #4
 	adds r0, r7, #0
 	adds r0, #0x80
-	ldr r2, [r0]
+	ldr r2, [r0] @ Actor.motion
 	adds r0, r7, #0
 	bl Motion_Apply
 	ldr r0, _080B30C8 @ =gActors
@@ -6154,8 +6154,8 @@ _080B3036:
 	movs r0, #0xee
 	bl Actor_FindByClass
 	mov r8, r0
-	ldr r1, [r7, #4]
-	ldr r0, [r0, #4]
+	ldr r1, [r7, #4] @ Actor.y
+	ldr r0, [r0, #4] @ Actor.y
 	cmp r1, r0
 	ble _080B30BE
 	movs r0, #0xf
@@ -6165,41 +6165,41 @@ _080B3036:
 	movs r0, #0xaa
 	lsls r0, r0, #1
 	bl Effect_Spawn
-	ldr r1, [r0, #0x14]
+	ldr r1, [r0, #0x14] @ Effect.flags
 	movs r6, #0x90
 	lsls r6, r6, #4
 	orrs r1, r6
-	str r1, [r0, #0x14]
-	ldr r1, [r7]
-	str r1, [r0, #0x2c]
-	ldr r1, [r7, #4]
-	str r1, [r0, #0x30]
+	str r1, [r0, #0x14] @ Effect.flags
+	ldr r1, [r7] @ Actor.x
+	str r1, [r0, #0x2c] @ Effect.x
+	ldr r1, [r7, #4] @ Actor.y
+	str r1, [r0, #0x30] @ Effect.y
 	movs r1, #0x80
 	lsls r1, r1, #1
-	strh r1, [r0, #0x24]
+	strh r1, [r0, #0x24] @ Effect.frameSpeed
 	movs r5, #1
-	strb r5, [r0, #1]
+	strb r5, [r0, #1] @ Effect.priority
 	movs r1, #0xa
-	strb r1, [r0]
+	strb r1, [r0] @ Effect.order
 	movs r4, #0x80
-	strh r4, [r0, #0xe]
-	strh r4, [r0, #0x10]
+	strh r4, [r0, #0xe] @ Effect.scaleX
+	strh r4, [r0, #0x10] @ Effect.scaleY
 	movs r0, #0xb6
 	lsls r0, r0, #1
 	bl Effect_Spawn
-	ldr r1, [r0, #0x14]
+	ldr r1, [r0, #0x14] @ Effect.flags
 	orrs r1, r6
-	str r1, [r0, #0x14]
-	ldr r1, [r7]
-	str r1, [r0, #0x2c]
-	ldr r1, [r7, #4]
-	str r1, [r0, #0x30]
-	strh r4, [r0, #0x24]
-	strb r5, [r0, #1]
+	str r1, [r0, #0x14] @ Effect.flags
+	ldr r1, [r7] @ Actor.x
+	str r1, [r0, #0x2c] @ Effect.x
+	ldr r1, [r7, #4] @ Actor.y
+	str r1, [r0, #0x30] @ Effect.y
+	strh r4, [r0, #0x24] @ Effect.frameSpeed
+	strb r5, [r0, #1] @ Effect.priority
 	movs r1, #9
-	strb r1, [r0]
-	strh r4, [r0, #0xe]
-	strh r4, [r0, #0x10]
+	strb r1, [r0] @ Effect.order
+	strh r4, [r0, #0xe] @ Effect.scaleX
+	strh r4, [r0, #0x10] @ Effect.scaleY
 	adds r0, r7, #0
 	bl Actor_Destroy
 	mov r0, r8
@@ -6224,67 +6224,67 @@ EndingKRool_Init:
 	movs r1, #8
 	bl AllocA
 	movs r5, #0x80
-	str r5, [r0]
-	str r0, [r4, #0x7c]
+	str r5, [r0] @ EndingKRoolData+0x0
+	str r0, [r4, #0x7c] @ Actor.data
 	adds r0, r4, #0
 	adds r0, #0x80
-	ldr r0, [r0]
+	ldr r0, [r0] @ Actor.motion
 	bl Motion_Reset
-	ldr r0, [r4, #0x18]
+	ldr r0, [r4, #0x18] @ Actor.anim
 	movs r1, #0
 	mov sb, r1
 	ldr r2, _080B316C @ =0x0000FFD8
-	strh r2, [r0, #0x30]
-	ldr r0, [r4, #0x18]
+	strh r2, [r0, #0x30] @ AnimChannel.marginLeft
+	ldr r0, [r4, #0x18] @ Actor.anim
 	movs r1, #0x28
-	strh r1, [r0, #0x32]
-	ldr r0, [r4, #0x18]
-	strh r2, [r0, #0x2c]
-	ldr r0, [r4, #0x18]
-	strh r1, [r0, #0x2e]
-	ldr r1, [r4, #0x18]
+	strh r1, [r0, #0x32] @ AnimChannel.marginRight
+	ldr r0, [r4, #0x18] @ Actor.anim
+	strh r2, [r0, #0x2c] @ AnimChannel.marginTop
+	ldr r0, [r4, #0x18] @ Actor.anim
+	strh r1, [r0, #0x2e] @ AnimChannel.marginBottom
+	ldr r1, [r4, #0x18] @ Actor.anim
 	movs r0, #5
-	strb r0, [r1, #0x14]
-	ldr r0, [r4, #0x18]
+	strb r0, [r1, #0x14] @ AnimChannel.anim
+	ldr r0, [r4, #0x18] @ Actor.anim
 	mov r1, sb
-	strh r1, [r0, #0x16]
-	ldr r0, [r4, #0x18]
+	strh r1, [r0, #0x16] @ AnimChannel.frame
+	ldr r0, [r4, #0x18] @ Actor.anim
 	movs r6, #2
-	strb r6, [r0, #0x11]
-	ldr r0, [r4, #0x18]
+	strb r6, [r0, #0x11] @ AnimChannel.priority
+	ldr r0, [r4, #0x18] @ Actor.anim
 	movs r1, #0x1e
 	mov r8, r1
 	mov r1, r8
-	strb r1, [r0, #0x10]
-	ldr r0, [r4, #0x18]
-	strh r5, [r0, #0x18]
-	ldr r0, [r4, #0x18]
-	strh r5, [r0, #0x1a]
+	strb r1, [r0, #0x10] @ AnimChannel.order
+	ldr r0, [r4, #0x18] @ Actor.anim
+	strh r5, [r0, #0x18] @ AnimChannel.scaleX
+	ldr r0, [r4, #0x18] @ Actor.anim
+	strh r5, [r0, #0x1a] @ AnimChannel.scaleY
 	adds r0, r4, #0
 	adds r0, #0x18
 	ldr r1, _080B3170 @ =0x00000157
 	movs r2, #0
 	bl AnimChannel_New
-	ldr r0, [r4, #0x18]
-	ldr r0, [r0, #0x34]
-	strb r6, [r0, #0x11]
-	ldr r0, [r4, #0x18]
-	ldr r0, [r0, #0x34]
+	ldr r0, [r4, #0x18] @ Actor.anim
+	ldr r0, [r0, #0x34] @ AnimChannel.next
+	strb r6, [r0, #0x11] @ AnimChannel.priority
+	ldr r0, [r4, #0x18] @ Actor.anim
+	ldr r0, [r0, #0x34] @ AnimChannel.next
 	mov r1, r8
-	strb r1, [r0, #0x10]
-	ldr r0, [r4, #0x18]
-	ldr r0, [r0, #0x34]
-	strh r5, [r0, #0x18]
-	ldr r0, [r4, #0x18]
-	ldr r0, [r0, #0x34]
-	strh r5, [r0, #0x1a]
+	strb r1, [r0, #0x10] @ AnimChannel.order
+	ldr r0, [r4, #0x18] @ Actor.anim
+	ldr r0, [r0, #0x34] @ AnimChannel.next
+	strh r5, [r0, #0x18] @ AnimChannel.scaleX
+	ldr r0, [r4, #0x18] @ Actor.anim
+	ldr r0, [r0, #0x34] @ AnimChannel.next
+	strh r5, [r0, #0x1a] @ AnimChannel.scaleY
 	adds r0, r4, #0
 	movs r1, #1
 	bl Actor_SetDespawnShape
 	mov r0, sb
-	str r0, [r4, #0x78]
+	str r0, [r4, #0x78] @ Actor.timer
 	ldr r0, _080B3174 @ =EndingKRool_StateRun+1
-	str r0, [r4, #0x20]
+	str r0, [r4, #0x20] @ Actor.state
 	pop {r3, r4}
 	mov r8, r3
 	mov sb, r4
@@ -6302,17 +6302,17 @@ _080B3174:
 EndingKRool_Update:
 	push {r4, lr}
 	adds r4, r0, #0
-	ldr r1, [r4, #0x7c]
-	ldr r2, [r4, #0x20]
+	ldr r1, [r4, #0x7c] @ Actor.data
+	ldr r2, [r4, #0x20] @ Actor.state
 	bl CallViaR2
-	ldr r0, [r4, #0x18]
-	ldr r1, [r0, #0x34]
-	ldrb r0, [r0, #0x14]
-	strb r0, [r1, #0x14]
-	ldr r0, [r4, #0x18]
-	ldr r1, [r0, #0x34]
-	ldrh r0, [r0, #0x16]
-	strh r0, [r1, #0x16]
+	ldr r0, [r4, #0x18] @ Actor.anim
+	ldr r1, [r0, #0x34] @ AnimChannel.next
+	ldrb r0, [r0, #0x14] @ AnimChannel.anim
+	strb r0, [r1, #0x14] @ AnimChannel.anim
+	ldr r0, [r4, #0x18] @ Actor.anim
+	ldr r1, [r0, #0x34] @ AnimChannel.next
+	ldrh r0, [r0, #0x16] @ AnimChannel.frame
+	strh r0, [r1, #0x16] @ AnimChannel.frame
 	pop {r4}
 	pop {r0}
 	bx r0
@@ -6323,13 +6323,13 @@ EndingKRool_Destroy:
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r0, #0x18
-	ldr r1, [r4, #0x18]
-	ldr r1, [r1, #0x34]
+	ldr r1, [r4, #0x18] @ Actor.anim
+	ldr r1, [r1, #0x34] @ AnimChannel.next
 	bl ActorList_RemoveAndFree
-	ldr r0, [r4, #0x7c]
+	ldr r0, [r4, #0x7c] @ Actor.data
 	bl Free
 	movs r0, #0
-	str r0, [r4, #0x7c]
+	str r0, [r4, #0x7c] @ Actor.data
 	pop {r4}
 	pop {r0}
 	bx r0
@@ -6340,36 +6340,36 @@ EndingShip_Init:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	adds r0, #0x80
-	ldr r0, [r0]
+	ldr r0, [r0] @ Actor.motion
 	bl Motion_Reset
-	ldr r0, [r4, #0x18]
+	ldr r0, [r4, #0x18] @ Actor.anim
 	movs r3, #0
 	movs r5, #0
 	ldr r2, _080B3208 @ =0x0000FFD8
-	strh r2, [r0, #0x30]
-	ldr r0, [r4, #0x18]
+	strh r2, [r0, #0x30] @ AnimChannel.marginLeft
+	ldr r0, [r4, #0x18] @ Actor.anim
 	movs r1, #0x28
-	strh r1, [r0, #0x32]
-	ldr r0, [r4, #0x18]
-	strh r2, [r0, #0x2c]
-	ldr r0, [r4, #0x18]
-	strh r1, [r0, #0x2e]
-	ldr r0, [r4, #0x18]
-	strb r3, [r0, #0x14]
-	ldr r0, [r4, #0x18]
-	strh r5, [r0, #0x16]
-	ldr r1, [r4, #0x18]
+	strh r1, [r0, #0x32] @ AnimChannel.marginRight
+	ldr r0, [r4, #0x18] @ Actor.anim
+	strh r2, [r0, #0x2c] @ AnimChannel.marginTop
+	ldr r0, [r4, #0x18] @ Actor.anim
+	strh r1, [r0, #0x2e] @ AnimChannel.marginBottom
+	ldr r0, [r4, #0x18] @ Actor.anim
+	strb r3, [r0, #0x14] @ AnimChannel.anim
+	ldr r0, [r4, #0x18] @ Actor.anim
+	strh r5, [r0, #0x16] @ AnimChannel.frame
+	ldr r1, [r4, #0x18] @ Actor.anim
 	movs r0, #1
-	strb r0, [r1, #0x11]
-	ldr r1, [r4, #0x18]
+	strb r0, [r1, #0x11] @ AnimChannel.priority
+	ldr r1, [r4, #0x18] @ Actor.anim
 	movs r0, #0x1e
-	strb r0, [r1, #0x10]
+	strb r0, [r1, #0x10] @ AnimChannel.order
 	adds r0, r4, #0
 	movs r1, #1
 	bl Actor_SetDespawnShape
-	str r5, [r4, #0x78]
+	str r5, [r4, #0x78] @ Actor.timer
 	ldr r0, _080B320C @ =EndingShip_StateSailAway+1
-	str r0, [r4, #0x20]
+	str r0, [r4, #0x20] @ Actor.state
 	pop {r4, r5}
 	pop {r0}
 	bx r0
@@ -6381,7 +6381,7 @@ _080B320C:
 	thumb_func_start EndingShip_Update
 EndingShip_Update:
 	push {lr}
-	ldr r1, [r0, #0x20]
+	ldr r1, [r0, #0x20] @ Actor.state
 	bl CallViaR1
 	pop {r0}
 	bx r0
@@ -6396,30 +6396,30 @@ EndingKRoolIsland_Init:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	adds r0, #0x80
-	ldr r0, [r0]
+	ldr r0, [r0] @ Actor.motion
 	bl Motion_Reset
-	ldr r0, [r4, #0x18]
+	ldr r0, [r4, #0x18] @ Actor.anim
 	movs r3, #0
 	movs r5, #0
 	ldr r2, _080B3284 @ =0x0000FFD8
-	strh r2, [r0, #0x30]
-	ldr r0, [r4, #0x18]
+	strh r2, [r0, #0x30] @ AnimChannel.marginLeft
+	ldr r0, [r4, #0x18] @ Actor.anim
 	movs r1, #0x28
-	strh r1, [r0, #0x32]
-	ldr r0, [r4, #0x18]
-	strh r2, [r0, #0x2c]
-	ldr r0, [r4, #0x18]
-	strh r1, [r0, #0x2e]
-	ldr r0, [r4, #0x18]
-	strb r3, [r0, #0x14]
-	ldr r0, [r4, #0x18]
-	strh r5, [r0, #0x16]
-	ldr r1, [r4, #0x18]
+	strh r1, [r0, #0x32] @ AnimChannel.marginRight
+	ldr r0, [r4, #0x18] @ Actor.anim
+	strh r2, [r0, #0x2c] @ AnimChannel.marginTop
+	ldr r0, [r4, #0x18] @ Actor.anim
+	strh r1, [r0, #0x2e] @ AnimChannel.marginBottom
+	ldr r0, [r4, #0x18] @ Actor.anim
+	strb r3, [r0, #0x14] @ AnimChannel.anim
+	ldr r0, [r4, #0x18] @ Actor.anim
+	strh r5, [r0, #0x16] @ AnimChannel.frame
+	ldr r1, [r4, #0x18] @ Actor.anim
 	movs r0, #1
-	strb r0, [r1, #0x11]
-	ldr r1, [r4, #0x18]
+	strb r0, [r1, #0x11] @ AnimChannel.priority
+	ldr r1, [r4, #0x18] @ Actor.anim
 	movs r0, #0x80
-	strb r0, [r1, #0x10]
+	strb r0, [r1, #0x10] @ AnimChannel.order
 	adds r0, r4, #0
 	movs r1, #1
 	bl Actor_SetDespawnShape
@@ -6433,9 +6433,9 @@ EndingKRoolIsland_Init:
 	movs r0, #0xd4
 	movs r1, #0xc8
 	bl LoopSfx_Acquire
-	str r5, [r4, #0x78]
+	str r5, [r4, #0x78] @ Actor.timer
 	ldr r0, _080B328C @ =EndingKRoolIsland_StateSink+1
-	str r0, [r4, #0x20]
+	str r0, [r4, #0x20] @ Actor.state
 	pop {r4, r5}
 	pop {r0}
 	bx r0
@@ -6449,7 +6449,7 @@ _080B328C:
 	thumb_func_start EndingKRoolIsland_Update
 EndingKRoolIsland_Update:
 	push {lr}
-	ldr r1, [r0, #0x20]
+	ldr r1, [r0, #0x20] @ Actor.state
 	bl CallViaR1
 	pop {r0}
 	bx r0
@@ -6474,21 +6474,21 @@ EndingKRool_StartHop:
 	adds r5, r1, #0
 	adds r6, r2, #0
 	adds r4, #0x80
-	ldr r0, [r4]
+	ldr r0, [r4] @ Actor.motion
 	ldr r1, _080B32E8 @ =0xFFFFFD80
 	bl Motion_SetVelY
-	ldr r0, [r4]
+	ldr r0, [r4] @ Actor.motion
 	movs r1, #0x80
 	lsls r1, r1, #3
 	bl Motion_SetTargetVelY
-	ldr r0, [r4]
+	ldr r0, [r4] @ Actor.motion
 	adds r1, r6, #0
 	bl Motion_SetVelX
 	movs r0, #1
-	str r0, [r5, #8]
-	ldr r0, [r5, #4]
+	str r0, [r5, #8] @ EndingKRoolData+0x8
+	ldr r0, [r5, #4] @ EndingKRoolData.counter04
 	adds r0, #1
-	str r0, [r5, #4]
+	str r0, [r5, #4] @ EndingKRoolData.counter04
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
@@ -6500,7 +6500,7 @@ EndingKRool_StateRun:
 	push {r4, r5, r6, lr}
 	adds r6, r0, #0
 	adds r5, r1, #0
-	ldr r0, [r6, #0xc]
+	ldr r0, [r6, #0xc] @ Actor.flags
 	movs r1, #0x80
 	lsls r1, r1, #9
 	ands r0, r1
@@ -6508,63 +6508,63 @@ EndingKRool_StateRun:
 	beq _080B3348
 	movs r0, #0xf0
 	lsls r0, r0, #5
-	str r0, [r5, #0x10]
+	str r0, [r5, #0x10] @ EndingKRoolData+0x10
 	movs r2, #0xe0
 	lsls r2, r2, #8
-	str r2, [r5, #0x14]
-	str r2, [r5, #0x18]
+	str r2, [r5, #0x14] @ EndingKRoolData+0x14
+	str r2, [r5, #0x18] @ EndingKRoolData+0x18
 	movs r0, #0xf5
 	movs r1, #0x1e
 	bl PlaySfx
-	str r0, [r5, #0xc]
+	str r0, [r5, #0xc] @ EndingKRoolData.sfx0C
 	adds r4, r6, #0
 	adds r4, #0x80
-	ldr r0, [r4]
+	ldr r0, [r4] @ Actor.motion
 	bl Motion_Reset
-	ldr r0, [r4]
+	ldr r0, [r4] @ Actor.motion
 	movs r1, #0x40
 	bl Motion_SetDecelY
-	ldr r0, [r4]
+	ldr r0, [r4] @ Actor.motion
 	movs r1, #0x80
 	lsls r1, r1, #3
 	bl Motion_SetVelY
-	ldr r0, [r4]
+	ldr r0, [r4] @ Actor.motion
 	movs r1, #1
 	bl Motion_SetVelX
 	movs r1, #0
-	str r1, [r5, #4]
-	ldr r0, [r6, #0x18]
-	str r1, [r0, #0x1c]
-	ldr r0, [r0, #0x34]
-	str r1, [r0, #0x1c]
-	str r1, [r5, #8]
+	str r1, [r5, #4] @ EndingKRoolData.counter04
+	ldr r0, [r6, #0x18] @ Actor.anim
+	str r1, [r0, #0x1c] @ AnimChannel.time
+	ldr r0, [r0, #0x34] @ AnimChannel.next
+	str r1, [r0, #0x1c] @ AnimChannel.time
+	str r1, [r5, #8] @ EndingKRoolData+0x8
 _080B3348:
-	ldr r0, [r5, #0xc]
+	ldr r0, [r5, #0xc] @ EndingKRoolData.sfx0C
 	bl Sfx_IsPlaying
 	cmp r0, #0
 	beq _080B337C
-	ldr r1, [r5, #0x10]
+	ldr r1, [r5, #0x10] @ EndingKRoolData+0x10
 	ldr r0, _080B3390 @ =0x000063FF
 	cmp r1, r0
 	bgt _080B336A
 	movs r0, #0x80
 	lsls r0, r0, #1
 	adds r1, r1, r0
-	str r1, [r5, #0x10]
-	ldr r0, [r5, #0xc]
+	str r1, [r5, #0x10] @ EndingKRoolData+0x10
+	ldr r0, [r5, #0xc] @ EndingKRoolData.sfx0C
 	asrs r1, r1, #8
 	bl Sfx_SetVolume
 _080B336A:
-	ldr r1, [r5, #0x14]
-	ldr r0, [r5, #0x18]
+	ldr r1, [r5, #0x14] @ EndingKRoolData+0x14
+	ldr r0, [r5, #0x18] @ EndingKRoolData+0x18
 	cmp r1, r0
 	ble _080B337C
 	subs r1, #0x80
-	str r1, [r5, #0x14]
-	ldr r0, [r5, #0xc]
+	str r1, [r5, #0x14] @ EndingKRoolData+0x14
+	ldr r0, [r5, #0xc] @ EndingKRoolData.sfx0C
 	bl Sfx_SetPitch
 _080B337C:
-	ldr r0, [r5, #4]
+	ldr r0, [r5, #4] @ EndingKRoolData.counter04
 	cmp r0, #6
 	bls _080B3384
 	b _080B34CC
@@ -6588,90 +6588,90 @@ _080B3398: @ jump table
 	.word _080B3468
 	.word _080B34A0
 _080B33B4:
-	ldr r1, [r6, #4]
+	ldr r1, [r6, #4] @ Actor.y
 	movs r0, #0xa0
 	lsls r0, r0, #7
 	cmp r1, r0
 	bgt _080B33C0
 	b _080B34CC
 _080B33C0:
-	ldr r0, [r5, #0x18]
+	ldr r0, [r5, #0x18] @ EndingKRoolData+0x18
 	movs r1, #0xc0
 	lsls r1, r1, #4
 	adds r0, r0, r1
-	str r0, [r5, #0x14]
+	str r0, [r5, #0x14] @ EndingKRoolData+0x14
 	movs r2, #0x80
 	rsbs r2, r2, #0
 	b _080B3490
 _080B33D0:
-	ldr r1, [r6, #4]
+	ldr r1, [r6, #4] @ Actor.y
 	movs r0, #0xbe
 	lsls r0, r0, #8
 	cmp r1, r0
 	ble _080B34CC
-	ldr r0, [r5, #0xc]
+	ldr r0, [r5, #0xc] @ EndingKRoolData.sfx0C
 	bl Sfx_Stop
 	movs r0, #0xa0
 	lsls r0, r0, #7
-	str r0, [r5, #0x10]
+	str r0, [r5, #0x10] @ EndingKRoolData+0x10
 	movs r2, #0xcc
 	lsls r2, r2, #8
-	str r2, [r5, #0x18]
-	str r2, [r5, #0x14]
+	str r2, [r5, #0x18] @ EndingKRoolData+0x18
+	str r2, [r5, #0x14] @ EndingKRoolData+0x14
 	movs r0, #0xf5
 	movs r1, #0x50
 	bl PlaySfx
-	str r0, [r5, #0xc]
-	ldr r0, [r5, #0x18]
+	str r0, [r5, #0xc] @ EndingKRoolData.sfx0C
+	ldr r0, [r5, #0x18] @ EndingKRoolData+0x18
 	movs r1, #0xc0
 	lsls r1, r1, #4
 	adds r0, r0, r1
-	str r0, [r5, #0x14]
+	str r0, [r5, #0x14] @ EndingKRoolData+0x14
 	adds r0, r6, #0
 	adds r1, r5, #0
 	movs r2, #0xa0
 	bl EndingKRool_StartHop
 	b _080B34CC
 _080B340E:
-	ldr r1, [r6, #4]
+	ldr r1, [r6, #4] @ Actor.y
 	movs r0, #0x96
 	lsls r0, r0, #9
 	cmp r1, r0
 	ble _080B34CC
-	ldr r0, [r5, #0x18]
+	ldr r0, [r5, #0x18] @ EndingKRoolData+0x18
 	movs r1, #0xc0
 	lsls r1, r1, #4
 	adds r0, r0, r1
-	str r0, [r5, #0x14]
+	str r0, [r5, #0x14] @ EndingKRoolData+0x14
 	movs r2, #0x80
 	rsbs r2, r2, #0
 	b _080B3490
 _080B3428:
-	ldr r1, [r6, #4]
+	ldr r1, [r6, #4] @ Actor.y
 	movs r0, #0xd2
 	lsls r0, r0, #9
 	cmp r1, r0
 	ble _080B34CC
-	ldr r0, [r5, #0x18]
+	ldr r0, [r5, #0x18] @ EndingKRoolData+0x18
 	movs r1, #0xc0
 	lsls r1, r1, #4
 	adds r0, r0, r1
-	str r0, [r5, #0x14]
+	str r0, [r5, #0x14] @ EndingKRoolData+0x14
 	adds r0, r6, #0
 	adds r1, r5, #0
 	movs r2, #0xc0
 	bl EndingKRool_StartHop
 	b _080B34CC
 _080B3448:
-	ldr r1, [r6, #4]
+	ldr r1, [r6, #4] @ Actor.y
 	ldr r0, _080B3460 @ =0x00023A00
 	cmp r1, r0
 	ble _080B34CC
-	ldr r0, [r5, #0x18]
+	ldr r0, [r5, #0x18] @ EndingKRoolData+0x18
 	movs r1, #0xc0
 	lsls r1, r1, #4
 	adds r0, r0, r1
-	str r0, [r5, #0x14]
+	str r0, [r5, #0x14] @ EndingKRoolData+0x14
 	ldr r2, _080B3464 @ =0xFFFFFF00
 	b _080B3490
 	.hword 0x0000 @ alignment padding
@@ -6680,15 +6680,15 @@ _080B3460:
 _080B3464:
 	.word 0xFFFFFF00
 _080B3468:
-	ldr r1, [r6, #4]
+	ldr r1, [r6, #4] @ Actor.y
 	ldr r0, _080B349C @ =0x0002DA00
 	cmp r1, r0
 	ble _080B34CC
-	ldr r0, [r5, #0xc]
+	ldr r0, [r5, #0xc] @ EndingKRoolData.sfx0C
 	bl Sfx_IsPlaying
 	cmp r0, #0
 	beq _080B3480
-	ldr r0, [r5, #0xc]
+	ldr r0, [r5, #0xc] @ EndingKRoolData.sfx0C
 	bl Sfx_Stop
 _080B3480:
 	movs r2, #0x80
@@ -6709,18 +6709,18 @@ _080B349C:
 _080B34A0:
 	ldr r0, _080B350C @ =gBackground
 	ldr r0, [r0]
-	ldr r0, [r0, #0x10]
+	ldr r0, [r0, #0x10] @ Background.height
 	lsls r0, r0, #8
-	ldr r1, [r6, #4]
+	ldr r1, [r6, #4] @ Actor.y
 	cmp r1, r0
 	ble _080B34CC
 	ldr r2, _080B3510 @ =0x00014100
 	movs r0, #0x96
 	movs r1, #0x64
 	bl PlaySfx
-	ldr r1, [r6]
+	ldr r1, [r6] @ Actor.x
 	asrs r1, r1, #8
-	ldr r2, [r6, #4]
+	ldr r2, [r6, #4] @ Actor.y
 	asrs r2, r2, #8
 	movs r0, #0x94
 	bl Actor_Spawn
@@ -6730,30 +6730,30 @@ _080B34CC:
 	adds r1, r6, #4
 	adds r0, r6, #0
 	adds r0, #0x80
-	ldr r2, [r0]
+	ldr r2, [r0] @ Actor.motion
 	adds r0, r6, #0
 	bl Motion_Apply
-	ldr r0, [r5, #8]
+	ldr r0, [r5, #8] @ EndingKRoolData+0x8
 	cmp r0, #0
 	beq _080B3518
-	ldr r0, [r6, #0x18]
-	ldr r0, [r0, #0x34]
+	ldr r0, [r6, #0x18] @ Actor.anim
+	ldr r0, [r0, #0x34] @ AnimChannel.next
 	ldr r4, _080B3514 @ =gAnim_EndingKRool_Run_2
 	adds r1, r4, #0
 	movs r2, #0x28
 	bl AnimChannel_SetScript
-	ldr r0, [r6, #0x18]
+	ldr r0, [r6, #0x18] @ Actor.anim
 	adds r1, r4, #0
 	movs r2, #0x28
 	bl AnimChannel_SetScript
 	cmp r0, #0
 	beq _080B3530
 	movs r0, #0
-	str r0, [r5, #8]
-	ldr r1, [r6, #0x18]
-	str r0, [r1, #0x1c]
-	ldr r1, [r1, #0x34]
-	str r0, [r1, #0x1c]
+	str r0, [r5, #8] @ EndingKRoolData+0x8
+	ldr r1, [r6, #0x18] @ Actor.anim
+	str r0, [r1, #0x1c] @ AnimChannel.time
+	ldr r1, [r1, #0x34] @ AnimChannel.next
+	str r0, [r1, #0x1c] @ AnimChannel.time
 	b _080B3530
 	.hword 0x0000 @ alignment padding
 _080B350C:
@@ -6763,13 +6763,13 @@ _080B3510:
 _080B3514:
 	.word gAnim_EndingKRool_Run_2
 _080B3518:
-	ldr r0, [r6, #0x18]
-	ldr r0, [r0, #0x34]
+	ldr r0, [r6, #0x18] @ Actor.anim
+	ldr r0, [r0, #0x34] @ AnimChannel.next
 	ldr r4, _080B3538 @ =gAnim_EndingKRool_Run_1
 	adds r1, r4, #0
 	movs r2, #0x40
 	bl AnimChannel_SetScriptKeepTime
-	ldr r0, [r6, #0x18]
+	ldr r0, [r6, #0x18] @ Actor.anim
 	adds r1, r4, #0
 	movs r2, #0x40
 	bl AnimChannel_SetScriptKeepTime
@@ -6785,7 +6785,7 @@ _080B3538:
 EndingShip_StateSailAway:
 	push {r4, r5, lr}
 	adds r5, r0, #0
-	ldr r0, [r5, #0xc]
+	ldr r0, [r5, #0xc] @ Actor.flags
 	movs r1, #0x80
 	lsls r1, r1, #9
 	ands r0, r1
@@ -6793,14 +6793,14 @@ EndingShip_StateSailAway:
 	beq _080B3564
 	adds r4, r5, #0
 	adds r4, #0x80
-	ldr r0, [r4]
+	ldr r0, [r4] @ Actor.motion
 	bl Motion_Reset
-	ldr r0, [r4]
+	ldr r0, [r4] @ Actor.motion
 	movs r1, #0x10
 	bl Motion_SetVelX
-	ldr r1, [r5, #0x18]
+	ldr r1, [r5, #0x18] @ Actor.anim
 	movs r0, #0
-	str r0, [r1, #0x1c]
+	str r0, [r1, #0x1c] @ AnimChannel.time
 _080B3564:
 	bl EndingFinale_GetField4
 	cmp r0, #0
@@ -6812,27 +6812,27 @@ _080B3574:
 	adds r1, r5, #4
 	adds r0, r5, #0
 	adds r0, #0x80
-	ldr r2, [r0]
+	ldr r2, [r0] @ Actor.motion
 	adds r0, r5, #0
 	bl Motion_Apply
 _080B3582:
-	ldr r1, [r5]
+	ldr r1, [r5] @ Actor.x
 	movs r0, #0xc8
 	lsls r0, r0, #7
 	cmp r1, r0
 	ble _080B35BA
-	ldr r1, [r5, #4]
+	ldr r1, [r5, #4] @ Actor.y
 	movs r0, #0xb6
 	lsls r0, r0, #7
 	cmp r1, r0
 	ble _080B35B4
 	adds r0, r5, #0
 	adds r0, #0x80
-	ldr r0, [r0]
+	ldr r0, [r0] @ Actor.motion
 	movs r1, #4
 	rsbs r1, r1, #0
 	bl Motion_SetVelY
-	ldr r0, [r5, #0x18]
+	ldr r0, [r5, #0x18] @ Actor.anim
 	ldr r1, _080B35B0 @ =gAnim_EndingShip_SailAway
 	movs r2, #8
 	bl AnimChannel_SetScript
@@ -6851,7 +6851,7 @@ _080B35BA:
 EndingKRoolIsland_StateSink:
 	push {r4, r5, r6, r7, lr}
 	adds r5, r0, #0
-	ldr r0, [r5, #0xc]
+	ldr r0, [r5, #0xc] @ Actor.flags
 	movs r1, #0x80
 	lsls r1, r1, #9
 	ands r0, r1
@@ -6859,40 +6859,40 @@ EndingKRoolIsland_StateSink:
 	beq _080B35EA
 	adds r4, r5, #0
 	adds r4, #0x80
-	ldr r0, [r4]
+	ldr r0, [r4] @ Actor.motion
 	bl Motion_Reset
-	ldr r0, [r4]
+	ldr r0, [r4] @ Actor.motion
 	movs r1, #0x20
 	bl Motion_SetVelY
-	ldr r1, [r4]
+	ldr r1, [r4] @ Actor.motion
 	movs r0, #0
-	strh r0, [r1, #0x14]
-	str r0, [r5, #0x78]
+	strh r0, [r1, #0x14] @ Motion.phase
+	str r0, [r5, #0x78] @ Actor.timer
 _080B35EA:
 	adds r1, r5, #4
 	adds r4, r5, #0
 	adds r4, #0x80
-	ldr r2, [r4]
+	ldr r2, [r4] @ Actor.motion
 	adds r0, r5, #0
 	bl Motion_Apply
-	ldr r0, [r4]
-	ldrh r0, [r0, #0x14]
+	ldr r0, [r4] @ Actor.motion
+	ldrh r0, [r0, #0x14] @ Motion.phase
 	bl Sin
-	ldr r1, [r5, #0x18]
+	ldr r1, [r5, #0x18] @ Actor.anim
 	lsls r0, r0, #0x10
 	asrs r0, r0, #0x18
-	strh r0, [r1, #0x26]
-	ldr r1, [r4]
+	strh r0, [r1, #0x26] @ AnimChannel.offsetY
+	ldr r1, [r4] @ Actor.motion
 	movs r2, #0x80
 	lsls r2, r2, #6
 	adds r0, r2, #0
-	ldrh r2, [r1, #0x14]
+	ldrh r2, [r1, #0x14] @ Motion.phase
 	adds r0, r0, r2
-	strh r0, [r1, #0x14]
-	ldr r0, [r5, #0x78]
+	strh r0, [r1, #0x14] @ Motion.phase
+	ldr r0, [r5, #0x78] @ Actor.timer
 	cmp r0, #0
 	bne _080B36E4
-	ldr r2, [r5, #4]
+	ldr r2, [r5, #4] @ Actor.y
 	ldr r0, _080B3638 @ =0x00009FFF
 	cmp r2, r0
 	bgt _080B363C
@@ -6902,15 +6902,15 @@ _080B35EA:
 	asrs r1, r1, #1
 	rsbs r0, r1, #0
 	bl RandomRange
-	ldr r1, [r5]
+	ldr r1, [r5] @ Actor.x
 	adds r7, r1, r0
 	b _080B363E
 _080B3638:
 	.word 0x00009FFF
 _080B363C:
-	ldr r7, [r5]
+	ldr r7, [r5] @ Actor.x
 _080B363E:
-	ldr r1, [r5, #4]
+	ldr r1, [r5, #4] @ Actor.y
 	ldr r0, _080B3650 @ =0x000037FF
 	cmp r1, r0
 	bgt _080B3654
@@ -6925,7 +6925,7 @@ _080B3654:
 	movs r6, #0xea
 	lsls r6, r6, #7
 _080B3658:
-	ldr r0, [r5]
+	ldr r0, [r5] @ Actor.x
 	subs r0, r7, r0
 	bl Abs
 	ldr r1, _080B366C @ =0x00001DFF
@@ -6947,44 +6947,44 @@ _080B3676:
 	movs r0, #0x60
 	bl Effect_Spawn
 	adds r4, r0, #0
-	ldr r0, [r4, #0x14]
+	ldr r0, [r4, #0x14] @ Effect.flags
 	movs r1, #0x90
 	lsls r1, r1, #4
 	orrs r0, r1
-	str r0, [r4, #0x14]
-	str r7, [r4, #0x2c]
-	str r6, [r4, #0x30]
+	str r0, [r4, #0x14] @ Effect.flags
+	str r7, [r4, #0x2c] @ Effect.x
+	str r6, [r4, #0x30] @ Effect.y
 	movs r0, #0x18
 	movs r1, #0x60
 	bl RandomRange
-	strh r0, [r4, #0x24]
+	strh r0, [r4, #0x24] @ Effect.frameSpeed
 	movs r6, #1
-	strb r6, [r4, #1]
+	strb r6, [r4, #1] @ Effect.priority
 	movs r0, #0xa
-	strb r0, [r4]
+	strb r0, [r4] @ Effect.order
 	movs r0, #0xcb
-	strh r0, [r4, #0x1a]
+	strh r0, [r4, #0x1a] @ Effect.palette
 	movs r0, #2
 	bl RandomBelow
 	cmp r0, #0
 	bne _080B36BA
-	ldr r0, [r4, #0x14]
+	ldr r0, [r4, #0x14] @ Effect.flags
 	orrs r0, r6
-	str r0, [r4, #0x14]
+	str r0, [r4, #0x14] @ Effect.flags
 _080B36BA:
 	movs r0, #2
 	bl RandomBelow
 	cmp r0, #0
 	bne _080B36CC
-	ldr r0, [r4, #0x14]
+	ldr r0, [r4, #0x14] @ Effect.flags
 	movs r1, #2
 	orrs r0, r1
-	str r0, [r4, #0x14]
+	str r0, [r4, #0x14] @ Effect.flags
 _080B36CC:
 	movs r0, #1
 	bl RandomBelow
-	str r0, [r5, #0x78]
-	ldr r1, [r5, #4]
+	str r0, [r5, #0x78] @ Actor.timer
+	ldr r1, [r5, #4] @ Actor.y
 	ldr r0, _080B36E0 @ =0x00002EFF
 	cmp r1, r0
 	bgt _080B36E8
@@ -6995,9 +6995,9 @@ _080B36E0:
 _080B36E4:
 	subs r0, #1
 _080B36E6:
-	str r0, [r5, #0x78]
+	str r0, [r5, #0x78] @ Actor.timer
 _080B36E8:
-	ldr r1, [r5, #4]
+	ldr r1, [r5, #4] @ Actor.y
 	movs r0, #0xa0
 	lsls r0, r0, #8
 	cmp r1, r0
@@ -7037,11 +7037,11 @@ Parade_Main:
 	ldr r0, _080B3768 @ =gBackground
 	ldr r0, [r0]
 	movs r3, #6
-	ldrsh r1, [r0, r3]
+	ldrsh r1, [r0, r3] @ Background.room
 	movs r0, #0x64
 	muls r0, r1, r0
 	adds r0, r0, r2
-	ldrh r0, [r0, #0xc]
+	ldrh r0, [r0, #0xc] @ RoomRecord.placements
 	bl Placements_Load
 	bl Level_AllocState
 	bl RoomFx_Init
@@ -7120,9 +7120,9 @@ Parade_StartFadeOut:
 	push {lr}
 	ldr r1, _080B382C @ =gParade
 	ldr r2, [r1]
-	ldrh r1, [r2, #0x10]
+	ldrh r1, [r2, #0x10] @ Parade.blend
 	subs r1, r1, r0
-	strh r1, [r2, #0x10]
+	strh r1, [r2, #0x10] @ Parade.blend
 	lsls r1, r1, #0x10
 	cmp r1, #0
 	ble _080B3830
@@ -7133,7 +7133,7 @@ _080B382C:
 	.word gParade
 _080B3830:
 	movs r0, #0
-	strh r0, [r2, #0x10]
+	strh r0, [r2, #0x10] @ Parade.blend
 	movs r0, #1
 _080B3836:
 	pop {r1}
@@ -7145,9 +7145,9 @@ Parade_FadeIn:
 	push {lr}
 	ldr r1, _080B3854 @ =gParade
 	ldr r2, [r1]
-	ldrh r1, [r2, #0x10]
+	ldrh r1, [r2, #0x10] @ Parade.blend
 	adds r1, r1, r0
-	strh r1, [r2, #0x10]
+	strh r1, [r2, #0x10] @ Parade.blend
 	lsls r1, r1, #0x10
 	asrs r1, r1, #0x10
 	cmp r1, #0xff
@@ -7159,7 +7159,7 @@ _080B3854:
 _080B3858:
 	movs r0, #0x80
 	lsls r0, r0, #1
-	strh r0, [r2, #0x10]
+	strh r0, [r2, #0x10] @ Parade.blend
 	movs r0, #1
 _080B3860:
 	pop {r1}
@@ -7175,7 +7175,7 @@ Parade_CreateNameText:
 	ldr r1, _080B38AC @ =gParadeNameTexts
 	ldr r0, _080B38B0 @ =gParade
 	ldr r0, [r0]
-	ldr r0, [r0, #8]
+	ldr r0, [r0, #8] @ Parade.nameIndex
 	lsls r0, r0, #2
 	adds r0, r0, r1
 	ldr r1, [r0]
@@ -7269,18 +7269,18 @@ _080B3924:
 	bne _080B398A
 	movs r0, #0x28
 	bl Effect_Spawn
-	ldr r1, [r0, #0x14]
+	ldr r1, [r0, #0x14] @ Effect.flags
 	movs r2, #0x90
 	lsls r2, r2, #4
 	orrs r1, r2
-	str r1, [r0, #0x14]
-	str r4, [r0, #0x2c]
-	str r5, [r0, #0x30]
+	str r1, [r0, #0x14] @ Effect.flags
+	str r4, [r0, #0x2c] @ Effect.x
+	str r5, [r0, #0x30] @ Effect.y
 	movs r1, #0x80
-	strh r1, [r0, #0x24]
+	strh r1, [r0, #0x24] @ Effect.frameSpeed
 	ldr r1, _080B394C @ =gSpritePriority
 	ldr r1, [r1]
-	strb r1, [r0, #1]
+	strb r1, [r0, #1] @ Effect.priority
 	movs r1, #0xa
 	b _080B3988
 	.hword 0x0000 @ alignment padding
@@ -7289,34 +7289,34 @@ _080B394C:
 _080B3950:
 	movs r0, #0x1c
 	bl Effect_Spawn
-	ldr r1, [r0, #0x14]
+	ldr r1, [r0, #0x14] @ Effect.flags
 	movs r2, #0x90
 	lsls r2, r2, #4
 	orrs r1, r2
-	str r1, [r0, #0x14]
-	str r4, [r0, #0x2c]
-	str r5, [r0, #0x30]
+	str r1, [r0, #0x14] @ Effect.flags
+	str r4, [r0, #0x2c] @ Effect.x
+	str r5, [r0, #0x30] @ Effect.y
 	movs r1, #0x40
 	b _080B397E
 _080B3968:
 	movs r0, #0x26
 	bl Effect_Spawn
-	ldr r1, [r0, #0x14]
+	ldr r1, [r0, #0x14] @ Effect.flags
 	movs r2, #0x90
 	lsls r2, r2, #4
 	orrs r1, r2
-	str r1, [r0, #0x14]
-	str r4, [r0, #0x2c]
-	str r5, [r0, #0x30]
+	str r1, [r0, #0x14] @ Effect.flags
+	str r4, [r0, #0x2c] @ Effect.x
+	str r5, [r0, #0x30] @ Effect.y
 	movs r1, #0x48
 _080B397E:
-	strh r1, [r0, #0x24]
+	strh r1, [r0, #0x24] @ Effect.frameSpeed
 	ldr r1, _080B3990 @ =gSpritePriority
 	ldr r1, [r1]
-	strb r1, [r0, #1]
+	strb r1, [r0, #1] @ Effect.priority
 	movs r1, #5
 _080B3988:
-	strb r1, [r0]
+	strb r1, [r0] @ Effect.order
 _080B398A:
 	pop {r4, r5}
 	pop {r0}
@@ -7332,7 +7332,7 @@ Parade_SpawnActor:
 	movs r4, #0
 	ldr r3, _080B39F0 @ =gParade
 	ldr r0, [r3]
-	ldr r0, [r0, #0x64]
+	ldr r0, [r0, #0x64] @ Parade.actors[0]
 	cmp r0, #0
 	beq _080B39BA
 _080B39A6:
@@ -7343,7 +7343,7 @@ _080B39A6:
 	lsls r1, r4, #2
 	adds r0, #0x64
 	adds r0, r0, r1
-	ldr r0, [r0]
+	ldr r0, [r0] @ Parade.actors[1]
 	cmp r0, #0
 	bne _080B39A6
 _080B39BA:
@@ -7362,14 +7362,14 @@ _080B39BA:
 	adds r1, r2, #0
 	adds r1, #0x64
 	adds r1, r1, r3
-	str r0, [r1]
+	str r0, [r1] @ Parade.actors[i]
 	adds r2, #0x88
 	adds r2, r2, r3
-	ldr r1, [r0, #8]
-	str r1, [r2]
-	str r6, [r0, #0x20]
+	ldr r1, [r0, #8] @ Actor.serial
+	str r1, [r2] @ Parade.actorSerials[i]
+	str r6, [r0, #0x20] @ Actor.state
 	movs r1, #0
-	str r1, [r0, #0x78]
+	str r1, [r0, #0x78] @ Actor.timer
 	pop {r4, r5, r6}
 	pop {r1}
 	bx r1
@@ -7385,7 +7385,7 @@ Parade_SpawnScene:
 	push {r7}
 	ldr r1, _080B3A18 @ =gParade
 	ldr r0, [r1]
-	ldr r0, [r0, #8]
+	ldr r0, [r0, #8] @ Parade.nameIndex
 	adds r5, r1, #0
 	cmp r0, #0x27
 	bls _080B3A0C
@@ -7539,7 +7539,7 @@ _080B3B74:
 	ldr r4, _080B3BF0 @ =gParade
 	ldr r1, [r4]
 	adds r1, #0xac
-	str r0, [r1]
+	str r0, [r1] @ Parade.sfxA
 	movs r2, #0xb8
 	lsls r2, r2, #9
 	movs r0, #0x58
@@ -7547,7 +7547,7 @@ _080B3B74:
 	bl PlaySfx
 	ldr r1, [r4]
 	adds r1, #0xb0
-	str r0, [r1]
+	str r0, [r1] @ Parade.sfxB
 	ldr r4, _080B3BF4 @ =ParadeActor_StateZinger+1
 	movs r1, #0x14
 	rsbs r1, r1, #0
@@ -7559,9 +7559,9 @@ _080B3B74:
 	adds r0, r4, #0
 	movs r2, #0x6e
 	bl Parade_SpawnActor
-	ldr r0, [r0, #0x18]
+	ldr r0, [r0, #0x18] @ Actor.anim
 	movs r5, #0x88
-	strh r5, [r0, #2]
+	strh r5, [r0, #2] @ AnimChannel.palette
 	movs r1, #0x64
 	rsbs r1, r1, #0
 	adds r0, r4, #0
@@ -7577,8 +7577,8 @@ _080B3B74:
 	adds r0, r4, #0
 	movs r2, #0x78
 	bl Parade_SpawnActor
-	ldr r0, [r0, #0x18]
-	strh r5, [r0, #2]
+	ldr r0, [r0, #0x18] @ Actor.anim
+	strh r5, [r0, #2] @ AnimChannel.palette
 	movs r1, #0xdc
 	rsbs r1, r1, #0
 	adds r0, r4, #0
@@ -7592,20 +7592,20 @@ _080B3BF4:
 _080B3BF8:
 	ldr r0, [r5]
 	adds r0, #0xac
-	ldr r0, [r0]
+	ldr r0, [r0] @ Parade.sfxA
 	bl Sfx_Stop
 	ldr r0, [r5]
 	adds r1, r0, #0
 	adds r1, #0xac
 	movs r4, #1
 	rsbs r4, r4, #0
-	str r4, [r1]
+	str r4, [r1] @ Parade.sfxA
 	adds r0, #0xb0
-	ldr r0, [r0]
+	ldr r0, [r0] @ Parade.sfxB
 	bl Sfx_Stop
 	ldr r0, [r5]
 	adds r0, #0xb0
-	str r4, [r0]
+	str r4, [r0] @ Parade.sfxB
 	ldr r0, _080B3C20 @ =ParadeActor_StateScreech+1
 	b _080B3EC2
 _080B3C20:
@@ -7646,7 +7646,7 @@ _080B3C60:
 	ldr r4, _080B3CA4 @ =gParade
 	ldr r1, [r4]
 	adds r1, #0xac
-	str r0, [r1]
+	str r0, [r1] @ Parade.sfxA
 	movs r2, #0x88
 	lsls r2, r2, #9
 	movs r0, #0x51
@@ -7654,7 +7654,7 @@ _080B3C60:
 	bl PlaySfx
 	ldr r1, [r4]
 	adds r1, #0xb0
-	str r0, [r1]
+	str r0, [r1] @ Parade.sfxB
 	ldr r4, _080B3CA8 @ =ParadeActor_StateShuri+1
 	movs r1, #0x82
 	lsls r1, r1, #1
@@ -7675,20 +7675,20 @@ _080B3CA8:
 _080B3CAC:
 	ldr r0, [r5]
 	adds r0, #0xac
-	ldr r0, [r0]
+	ldr r0, [r0] @ Parade.sfxA
 	bl Sfx_Stop
 	ldr r0, [r5]
 	adds r1, r0, #0
 	adds r1, #0xac
 	movs r4, #1
 	rsbs r4, r4, #0
-	str r4, [r1]
+	str r4, [r1] @ Parade.sfxA
 	adds r0, #0xb0
-	ldr r0, [r0]
+	ldr r0, [r0] @ Parade.sfxB
 	bl Sfx_Stop
 	ldr r0, [r5]
 	adds r0, #0xb0
-	str r4, [r0]
+	str r4, [r0] @ Parade.sfxB
 	ldr r4, _080B3D14 @ =ParadeActor_StatePuftup+1
 	movs r1, #0x14
 	rsbs r1, r1, #0
@@ -7812,28 +7812,28 @@ _080B3DBC:
 	adds r2, r5, #0
 	bl Parade_SpawnActor
 	adds r2, r0, #0
-	ldr r0, [r2, #0xc]
+	ldr r0, [r2, #0xc] @ Actor.flags
 	movs r1, #1
 	orrs r0, r1
-	str r0, [r2, #0xc]
-	ldr r1, [r2, #0x18]
+	str r0, [r2, #0xc] @ Actor.flags
+	ldr r1, [r2, #0x18] @ Actor.anim
 	movs r0, #0x71
-	strh r0, [r1, #2]
+	strh r0, [r1, #2] @ AnimChannel.palette
 	movs r0, #0x5a
-	str r0, [r2, #0x78]
+	str r0, [r2, #0x78] @ Actor.timer
 	adds r0, r4, #0
 	movs r1, #0x78
 	adds r2, r5, #0
 	bl Parade_SpawnActor
 	adds r2, r0, #0
-	ldr r1, [r2, #0x18]
+	ldr r1, [r2, #0x18] @ Actor.anim
 	ldr r0, _080B3E0C @ =0x00000131
-	strh r0, [r1]
-	ldr r1, [r2, #0x18]
+	strh r0, [r1] @ AnimChannel.bank
+	ldr r1, [r2, #0x18] @ Actor.anim
 	movs r0, #0xff
-	strb r0, [r1, #8]
+	strb r0, [r1, #8] @ AnimChannel.spriteIndex
 	movs r0, #0xb4
-	str r0, [r2, #0x78]
+	str r0, [r2, #0x78] @ Actor.timer
 	b _080B40A2
 _080B3E08:
 	.word ParadeActor_StateKlobber+1
@@ -7865,9 +7865,9 @@ _080B3E2C:
 	adds r0, r4, #0
 	movs r2, #0x96
 	bl Parade_SpawnActor
-	ldr r1, [r0, #0x18]
+	ldr r1, [r0, #0x18] @ Actor.anim
 	movs r0, #0x7b
-	strh r0, [r1, #2]
+	strh r0, [r1, #2] @ AnimChannel.palette
 	b _080B40A2
 	.hword 0x0000 @ alignment padding
 _080B3E50:
@@ -7995,18 +7995,18 @@ _080B3F28:
 	bl Parade_SpawnActor
 	adds r7, r0, #0
 	adds r0, #0x80
-	ldr r0, [r0]
+	ldr r0, [r0] @ Actor.motion
 	movs r1, #0xd0
 	rsbs r1, r1, #0
 	bl Motion_SetVelX
-	ldr r0, [r7, #0xc]
+	ldr r0, [r7, #0xc] @ Actor.flags
 	movs r1, #4
 	mov r8, r1
 	orrs r0, r1
-	str r0, [r7, #0xc]
-	ldr r0, [r7, #0x18]
+	str r0, [r7, #0xc] @ Actor.flags
+	ldr r0, [r7, #0x18] @ Actor.anim
 	movs r6, #0x7f
-	strh r6, [r0, #2]
+	strh r6, [r0, #2] @ AnimChannel.palette
 	movs r5, #0xcd
 	lsls r5, r5, #1
 	adds r0, r4, #0
@@ -8015,7 +8015,7 @@ _080B3F28:
 	bl Parade_SpawnActor
 	adds r7, r0, #0
 	adds r0, #0x80
-	ldr r0, [r0]
+	ldr r0, [r0] @ Actor.motion
 	ldr r1, _080B3FA8 @ =0xFFFFFEC0
 	bl Motion_SetVelX
 	adds r0, r4, #0
@@ -8024,15 +8024,15 @@ _080B3F28:
 	bl Parade_SpawnActor
 	adds r7, r0, #0
 	adds r0, #0x80
-	ldr r0, [r0]
+	ldr r0, [r0] @ Actor.motion
 	ldr r1, _080B3FAC @ =0xFFFFFF00
 	bl Motion_SetVelX
-	ldr r0, [r7, #0xc]
+	ldr r0, [r7, #0xc] @ Actor.flags
 	mov r1, r8
 	orrs r0, r1
-	str r0, [r7, #0xc]
-	ldr r0, [r7, #0x18]
-	strh r6, [r0, #2]
+	str r0, [r7, #0xc] @ Actor.flags
+	ldr r0, [r7, #0x18] @ Actor.anim
+	strh r6, [r0, #2] @ AnimChannel.palette
 	b _080B40A2
 	.hword 0x0000 @ alignment padding
 _080B3FA0:
@@ -8198,7 +8198,7 @@ Parade_SkipToNext:
 	adds r1, #0x64
 	movs r2, #8
 _080B40DE:
-	ldr r0, [r1]
+	ldr r0, [r1] @ Parade.actors[i]
 	cmp r0, #0
 	beq _080B40E6
 	movs r3, #1
@@ -8234,17 +8234,17 @@ _080B410E:
 	adds r0, r3, #0
 	adds r0, #0x64
 	adds r4, r0, r1
-	ldr r2, [r4]
+	ldr r2, [r4] @ Parade.actors[i]
 	cmp r2, #0
 	beq _080B4130
 	adds r0, #0x24
 	adds r3, r0, r1
-	ldr r1, [r3]
-	ldr r0, [r2, #8]
+	ldr r1, [r3] @ Parade.actorSerials[i]
+	ldr r0, [r2, #8] @ Actor.serial
 	cmp r1, r0
 	beq _080B4130
-	str r7, [r4]
-	str r6, [r3]
+	str r7, [r4] @ Parade.actors[i]
+	str r6, [r3] @ Parade.actorSerials[i]
 _080B4130:
 	adds r5, #1
 	cmp r5, #8
@@ -8260,7 +8260,7 @@ Parade_UpdateAmbientSfx:
 	push {r4, r5, lr}
 	ldr r5, _080B4158 @ =gParade
 	ldr r0, [r5]
-	ldr r1, [r0, #8]
+	ldr r1, [r0, #8] @ Parade.nameIndex
 	cmp r1, #6
 	beq _080B41AE
 	cmp r1, #6
@@ -8312,11 +8312,11 @@ _080B41A6:
 	bl Parade_PlaySfx
 	b _080B41E4
 _080B41AE:
-	ldr r1, [r0, #0x6c]
+	ldr r1, [r0, #0x6c] @ Parade.actors[2]
 	adds r0, #0xac
-	ldr r4, [r0]
-	ldr r0, [r1]
-	ldr r1, [r1, #4]
+	ldr r4, [r0] @ Parade.sfxA
+	ldr r0, [r1] @ Actor.x
+	ldr r1, [r1, #4] @ Actor.y
 	movs r2, #0x7f
 	movs r3, #0xc8
 	bl GetPositionalVolume
@@ -8324,11 +8324,11 @@ _080B41AE:
 	adds r0, r4, #0
 	bl Sfx_SetVolume
 	ldr r0, [r5]
-	ldr r1, [r0, #0x70]
+	ldr r1, [r0, #0x70] @ Parade.actors[3]
 	adds r0, #0xb0
-	ldr r4, [r0]
-	ldr r0, [r1]
-	ldr r1, [r1, #4]
+	ldr r4, [r0] @ Parade.sfxB
+	ldr r0, [r1] @ Actor.x
+	ldr r1, [r1, #4] @ Actor.y
 	movs r2, #0x7f
 	movs r3, #0xc8
 	bl GetPositionalVolume
@@ -8346,40 +8346,40 @@ ParadeActor_Init:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	adds r0, #0x80
-	ldr r0, [r0]
+	ldr r0, [r0] @ Actor.motion
 	bl Motion_Reset
-	ldr r0, [r4, #0x18]
+	ldr r0, [r4, #0x18] @ Actor.anim
 	movs r3, #0
 	movs r5, #0
 	ldr r2, _080B4244 @ =0x0000FFD8
-	strh r2, [r0, #0x30]
-	ldr r0, [r4, #0x18]
+	strh r2, [r0, #0x30] @ AnimChannel.marginLeft
+	ldr r0, [r4, #0x18] @ Actor.anim
 	movs r1, #0x28
-	strh r1, [r0, #0x32]
-	ldr r0, [r4, #0x18]
-	strh r2, [r0, #0x2c]
-	ldr r0, [r4, #0x18]
-	strh r1, [r0, #0x2e]
-	ldr r0, [r4, #0x18]
-	strb r3, [r0, #0x14]
-	ldr r0, [r4, #0x18]
-	str r5, [r0, #0x1c]
-	strh r5, [r0, #0x16]
-	ldr r1, [r4, #0x18]
+	strh r1, [r0, #0x32] @ AnimChannel.marginRight
+	ldr r0, [r4, #0x18] @ Actor.anim
+	strh r2, [r0, #0x2c] @ AnimChannel.marginTop
+	ldr r0, [r4, #0x18] @ Actor.anim
+	strh r1, [r0, #0x2e] @ AnimChannel.marginBottom
+	ldr r0, [r4, #0x18] @ Actor.anim
+	strb r3, [r0, #0x14] @ AnimChannel.anim
+	ldr r0, [r4, #0x18] @ Actor.anim
+	str r5, [r0, #0x1c] @ AnimChannel.time
+	strh r5, [r0, #0x16] @ AnimChannel.frame
+	ldr r1, [r4, #0x18] @ Actor.anim
 	ldr r0, _080B4248 @ =gSpritePriority
 	ldr r0, [r0]
-	strb r0, [r1, #0x11]
-	ldr r1, [r4, #0x18]
+	strb r0, [r1, #0x11] @ AnimChannel.priority
+	ldr r1, [r4, #0x18] @ Actor.anim
 	movs r0, #0x80
-	strb r0, [r1, #0x10]
+	strb r0, [r1, #0x10] @ AnimChannel.order
 	movs r0, #0x14
 	movs r1, #8
 	bl AllocA
-	str r0, [r4, #0x7c]
+	str r0, [r4, #0x7c] @ Actor.data
 	adds r0, r4, #0
 	movs r1, #1
 	bl Actor_SetDespawnShape
-	str r5, [r4, #0x78]
+	str r5, [r4, #0x78] @ Actor.timer
 	pop {r4, r5}
 	pop {r0}
 	bx r0
@@ -8392,12 +8392,12 @@ _080B4248:
 	thumb_func_start ParadeActor_Update
 ParadeActor_Update:
 	push {r4, r5, lr}
-	ldr r5, [r0, #0x7c]
-	ldr r4, [r5]
-	ldr r2, [r0, #0x20]
+	ldr r5, [r0, #0x7c] @ Actor.data
+	ldr r4, [r5] @ ParadeActorData.step
+	ldr r2, [r0, #0x20] @ Actor.state
 	adds r1, r5, #0
 	bl CallViaR2
-	ldr r0, [r5]
+	ldr r0, [r5] @ ParadeActorData.step
 	cmp r4, r0
 	bne _080B4264
 	movs r0, #0
@@ -8405,7 +8405,7 @@ ParadeActor_Update:
 _080B4264:
 	movs r0, #1
 _080B4266:
-	str r0, [r5, #4]
+	str r0, [r5, #4] @ ParadeActorData.stepTimer
 	pop {r4, r5}
 	pop {r0}
 	bx r0
@@ -8415,9 +8415,9 @@ _080B4266:
 ParadeActor_Destroy:
 	push {r4, r5, r6, r7, lr}
 	adds r5, r0, #0
-	ldr r0, [r5, #0x18]
+	ldr r0, [r5, #0x18] @ Actor.anim
 	movs r1, #0
-	ldrsh r0, [r0, r1]
+	ldrsh r0, [r0, r1] @ AnimChannel.bank
 	bl AnimBank_IsLoaded
 	cmp r0, #0
 	beq _080B42CA
@@ -8435,15 +8435,15 @@ ParadeActor_Destroy:
 	adds r4, r0, #0
 _080B429A:
 	movs r7, #0x14
-	ldrsh r0, [r3, r7]
+	ldrsh r0, [r3, r7] @ Actor.class
 	cmp r0, ip
 	beq _080B42B4
-	ldr r0, [r5, #0x18]
-	ldr r1, [r3, #0x18]
+	ldr r0, [r5, #0x18] @ Actor.anim
+	ldr r1, [r3, #0x18] @ Actor.anim
 	movs r7, #0
-	ldrsh r2, [r0, r7]
+	ldrsh r2, [r0, r7] @ AnimChannel.bank
 	movs r7, #0
-	ldrsh r0, [r1, r7]
+	ldrsh r0, [r1, r7] @ AnimChannel.bank
 	cmp r2, r0
 	bne _080B42B4
 	adds r6, #1
@@ -8455,15 +8455,15 @@ _080B42B4:
 _080B42BC:
 	cmp r6, #1
 	bgt _080B42CA
-	ldr r0, [r5, #0x18]
+	ldr r0, [r5, #0x18] @ Actor.anim
 	movs r1, #0
-	ldrsh r0, [r0, r1]
+	ldrsh r0, [r0, r1] @ AnimChannel.bank
 	bl AnimBank_Unload
 _080B42CA:
 	ldr r0, _080B42E0 @ =gGameState
 	adds r0, #0x66
 	movs r1, #0
-	strb r1, [r0]
+	strb r1, [r0] @ GameState.animalForm
 	pop {r4, r5, r6, r7}
 	pop {r0}
 	bx r0
@@ -8483,21 +8483,21 @@ Parade_PlaySfx:
 	ldr r0, [r6]
 	adds r3, r0, #0
 	adds r3, #0xb4
-	ldr r0, [r3]
+	ldr r0, [r3] @ Parade.sfxDelay
 	cmp r0, #0
 	bne _080B430C
 	adds r0, r4, #0
 	bl PlaySfx
 	ldr r0, [r6]
 	adds r0, #0xb4
-	str r5, [r0]
+	str r5, [r0] @ Parade.sfxDelay
 	b _080B4310
 	.hword 0x0000 @ alignment padding
 _080B4308:
 	.word gParade
 _080B430C:
 	subs r0, #1
-	str r0, [r3]
+	str r0, [r3] @ Parade.sfxDelay
 _080B4310:
 	pop {r4, r5, r6}
 	pop {r0}
@@ -8508,25 +8508,25 @@ _080B4310:
 ParadeActor_StateNeek:
 	push {r4, r5, lr}
 	adds r5, r0, #0
-	ldr r0, [r5, #0xc]
+	ldr r0, [r5, #0xc] @ Actor.flags
 	movs r1, #0x80
 	lsls r1, r1, #9
 	ands r0, r1
 	cmp r0, #0
 	beq _080B4348
-	ldr r1, [r5, #0x18]
+	ldr r1, [r5, #0x18] @ Actor.anim
 	movs r0, #0x9d
 	lsls r0, r0, #1
-	strh r0, [r1]
-	ldr r1, [r5, #0x18]
+	strh r0, [r1] @ AnimChannel.bank
+	ldr r1, [r5, #0x18] @ Actor.anim
 	movs r0, #0xff
-	strb r0, [r1, #8]
-	ldr r1, [r5, #0x18]
+	strb r0, [r1, #8] @ AnimChannel.spriteIndex
+	ldr r1, [r5, #0x18] @ Actor.anim
 	movs r0, #2
-	strb r0, [r1, #0x14]
+	strb r0, [r1, #0x14] @ AnimChannel.anim
 	adds r0, r5, #0
 	adds r0, #0x80
-	ldr r0, [r0]
+	ldr r0, [r0] @ Actor.motion
 	movs r1, #0xa0
 	bl Motion_SetVelX
 _080B4348:
@@ -8545,17 +8545,17 @@ _080B4348:
 	movs r1, #0x7f
 	adds r2, r4, #0
 	bl Parade_PlaySfx
-	ldr r0, [r5, #0x18]
+	ldr r0, [r5, #0x18] @ Actor.anim
 	ldr r1, _080B439C @ =gAnim_Neek_Walk
 	movs r2, #0x40
 	bl AnimChannel_SetScriptKeepTime
 	adds r1, r5, #4
 	adds r0, r5, #0
 	adds r0, #0x80
-	ldr r2, [r0]
+	ldr r2, [r0] @ Actor.motion
 	adds r0, r5, #0
 	bl Motion_Apply
-	ldr r1, [r5]
+	ldr r1, [r5] @ Actor.x
 	movs r0, #0x82
 	lsls r0, r0, #9
 	cmp r1, r0
@@ -8574,42 +8574,42 @@ _080B439C:
 ParadeActor_StateClickClack:
 	push {r4, r5, lr}
 	adds r4, r0, #0
-	ldr r0, [r4, #0xc]
+	ldr r0, [r4, #0xc] @ Actor.flags
 	movs r5, #0x80
 	lsls r5, r5, #9
 	ands r0, r5
 	cmp r0, #0
 	beq _080B43D8
-	ldr r1, [r4, #0x18]
+	ldr r1, [r4, #0x18] @ Actor.anim
 	movs r0, #0x94
 	lsls r0, r0, #1
-	strh r0, [r1]
-	ldr r1, [r4, #0x18]
+	strh r0, [r1] @ AnimChannel.bank
+	ldr r1, [r4, #0x18] @ Actor.anim
 	movs r0, #0xff
-	strb r0, [r1, #8]
-	ldr r1, [r4, #0x18]
+	strb r0, [r1, #8] @ AnimChannel.spriteIndex
+	ldr r1, [r4, #0x18] @ Actor.anim
 	movs r0, #3
-	strb r0, [r1, #0x14]
-	ldr r0, [r4, #0xc]
+	strb r0, [r1, #0x14] @ AnimChannel.anim
+	ldr r0, [r4, #0xc] @ Actor.flags
 	movs r1, #1
 	orrs r0, r1
-	str r0, [r4, #0xc]
+	str r0, [r4, #0xc] @ Actor.flags
 	adds r0, r4, #0
 	adds r0, #0x80
-	ldr r0, [r0]
+	ldr r0, [r0] @ Actor.motion
 	ldr r1, _080B4400 @ =0xFFFFFF00
 	bl Motion_SetVelX
 _080B43D8:
 	ldr r0, _080B4404 @ =gParade
 	ldr r0, [r0]
 	adds r0, #0xb4
-	ldr r1, [r0]
+	ldr r1, [r0] @ Parade.sfxDelay
 	movs r0, #0x1f
 	ands r1, r0
 	cmp r1, #0
 	bne _080B4408
-	ldr r0, [r4]
-	ldr r1, [r4, #4]
+	ldr r0, [r4] @ Actor.x
+	ldr r1, [r4, #4] @ Actor.y
 	movs r2, #0x7f
 	movs r3, #0xf0
 	bl GetPositionalVolume
@@ -8625,8 +8625,8 @@ _080B4404:
 _080B4408:
 	cmp r1, #0x10
 	bne _080B4422
-	ldr r0, [r4]
-	ldr r1, [r4, #4]
+	ldr r0, [r4] @ Actor.x
+	ldr r1, [r4, #4] @ Actor.y
 	movs r2, #0x61
 	movs r3, #0xf0
 	bl GetPositionalVolume
@@ -8638,20 +8638,20 @@ _080B4422:
 	ldr r0, _080B445C @ =gParade
 	ldr r1, [r0]
 	adds r1, #0xb4
-	ldr r0, [r1]
+	ldr r0, [r1] @ Parade.sfxDelay
 	adds r0, #1
-	str r0, [r1]
-	ldr r0, [r4, #0x18]
+	str r0, [r1] @ Parade.sfxDelay
+	ldr r0, [r4, #0x18] @ Actor.anim
 	ldr r1, _080B4460 @ =gAnim_ClickClack_Walk
 	movs r2, #0x40
 	bl AnimChannel_SetScriptKeepTime
 	adds r1, r4, #4
 	adds r0, r4, #0
 	adds r0, #0x80
-	ldr r2, [r0]
+	ldr r2, [r0] @ Actor.motion
 	adds r0, r4, #0
 	bl Motion_Apply
-	ldr r1, [r4]
+	ldr r1, [r4] @ Actor.x
 	ldr r0, _080B4464 @ =0xFFFFEC00
 	cmp r1, r0
 	bge _080B4454
@@ -8673,30 +8673,30 @@ _080B4464:
 ParadeActor_StateSpiny:
 	push {r4, r5, lr}
 	adds r5, r0, #0
-	ldr r0, [r5, #0xc]
+	ldr r0, [r5, #0xc] @ Actor.flags
 	movs r1, #0x80
 	lsls r1, r1, #9
 	ands r0, r1
 	cmp r0, #0
 	beq _080B449E
-	ldr r1, [r5, #0x18]
+	ldr r1, [r5, #0x18] @ Actor.anim
 	movs r4, #0
 	movs r0, #0x9f
 	lsls r0, r0, #1
-	strh r0, [r1]
-	ldr r1, [r5, #0x18]
+	strh r0, [r1] @ AnimChannel.bank
+	ldr r1, [r5, #0x18] @ Actor.anim
 	movs r0, #0xff
-	strb r0, [r1, #8]
-	ldr r1, [r5, #0x18]
+	strb r0, [r1, #8] @ AnimChannel.spriteIndex
+	ldr r1, [r5, #0x18] @ Actor.anim
 	movs r0, #2
-	strb r0, [r1, #0x14]
+	strb r0, [r1, #0x14] @ AnimChannel.anim
 	adds r0, r5, #0
 	adds r0, #0x80
-	ldr r0, [r0]
+	ldr r0, [r0] @ Actor.motion
 	movs r1, #0x80
 	lsls r1, r1, #1
 	bl Motion_SetVelX
-	str r4, [r5, #0x78]
+	str r4, [r5, #0x78] @ Actor.timer
 _080B449E:
 	ldr r4, _080B44E4 @ =0x00024DC0
 	movs r0, #0x82
@@ -8707,17 +8707,17 @@ _080B449E:
 	movs r1, #0x7f
 	adds r2, r4, #0
 	bl Parade_PlaySfx
-	ldr r0, [r5, #0x18]
+	ldr r0, [r5, #0x18] @ Actor.anim
 	ldr r1, _080B44E8 @ =gAnim_Spiny_Wait
 	movs r2, #0x40
 	bl AnimChannel_SetScriptKeepTime
 	adds r1, r5, #4
 	adds r0, r5, #0
 	adds r0, #0x80
-	ldr r2, [r0]
+	ldr r2, [r0] @ Actor.motion
 	adds r0, r5, #0
 	bl Motion_Apply
-	ldr r1, [r5]
+	ldr r1, [r5] @ Actor.x
 	movs r0, #0x82
 	lsls r0, r0, #9
 	cmp r1, r0
@@ -8739,48 +8739,48 @@ ParadeActor_StateCatO9Tails:
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	adds r6, r1, #0
-	ldr r0, [r5, #0xc]
+	ldr r0, [r5, #0xc] @ Actor.flags
 	movs r1, #0x80
 	lsls r1, r1, #9
 	ands r0, r1
 	cmp r0, #0
 	beq _080B452A
-	ldr r1, [r5, #0x18]
+	ldr r1, [r5, #0x18] @ Actor.anim
 	movs r2, #0
 	movs r0, #0x93
 	lsls r0, r0, #1
-	strh r0, [r1]
-	ldr r1, [r5, #0x18]
+	strh r0, [r1] @ AnimChannel.bank
+	ldr r1, [r5, #0x18] @ Actor.anim
 	movs r0, #0xff
-	strb r0, [r1, #8]
-	ldr r1, [r5, #0x18]
+	strb r0, [r1, #8] @ AnimChannel.spriteIndex
+	ldr r1, [r5, #0x18] @ Actor.anim
 	movs r0, #2
-	strb r0, [r1, #0x14]
-	ldr r0, [r5, #0xc]
+	strb r0, [r1, #0x14] @ AnimChannel.anim
+	ldr r0, [r5, #0xc] @ Actor.flags
 	movs r1, #1
 	orrs r0, r1
-	str r0, [r5, #0xc]
-	str r2, [r6]
+	str r0, [r5, #0xc] @ Actor.flags
+	str r2, [r6] @ ParadeActorData.step
 	adds r0, r5, #0
 	adds r0, #0x80
-	ldr r0, [r0]
+	ldr r0, [r0] @ Actor.motion
 	ldr r1, _080B45AC @ =0xFFFFFE80
 	bl Motion_SetVelX
 _080B452A:
-	ldr r0, [r6]
+	ldr r0, [r6] @ ParadeActorData.step
 	cmp r0, #0
 	beq _080B4534
 	cmp r0, #4
 	bne _080B4598
 _080B4534:
-	ldr r0, [r5, #0x18]
-	ldrb r0, [r0, #0x12]
+	ldr r0, [r5, #0x18] @ Actor.anim
+	ldrb r0, [r0, #0x12] @ AnimChannel.newFrame
 	lsls r0, r0, #0x18
 	asrs r0, r0, #0x18
 	cmp r0, #3
 	bne _080B4566
-	ldr r0, [r5]
-	ldr r1, [r5, #4]
+	ldr r0, [r5] @ Actor.x
+	ldr r1, [r5, #4] @ Actor.y
 	movs r2, #0x7f
 	movs r3, #0xf0
 	bl GetPositionalVolume
@@ -8796,14 +8796,14 @@ _080B4534:
 	adds r1, r4, #0
 	bl PlaySfx
 _080B4566:
-	ldr r0, [r5, #0x18]
-	ldrb r0, [r0, #0x12]
+	ldr r0, [r5, #0x18] @ Actor.anim
+	ldrb r0, [r0, #0x12] @ AnimChannel.newFrame
 	lsls r0, r0, #0x18
 	asrs r0, r0, #0x18
 	cmp r0, #7
 	bne _080B4598
-	ldr r0, [r5]
-	ldr r1, [r5, #4]
+	ldr r0, [r5] @ Actor.x
+	ldr r1, [r5, #4] @ Actor.y
 	movs r2, #0x7f
 	movs r3, #0xf0
 	bl GetPositionalVolume
@@ -8819,7 +8819,7 @@ _080B4566:
 	adds r1, r4, #0
 	bl PlaySfx
 _080B4598:
-	ldr r0, [r6]
+	ldr r0, [r6] @ ParadeActorData.step
 	cmp r0, #4
 	bls _080B45A0
 	b _080B469E
@@ -8841,17 +8841,17 @@ _080B45B4: @ jump table
 	.word _080B4652
 	.word _080B4678
 _080B45C8:
-	ldr r0, [r5, #0x18]
+	ldr r0, [r5, #0x18] @ Actor.anim
 	ldr r1, _080B4600 @ =gAnim_CatO9Tails_GrabKong
 	movs r2, #0x80
 	bl AnimChannel_SetScriptKeepTime
 	adds r1, r5, #4
 	adds r0, r5, #0
 	adds r0, #0x80
-	ldr r2, [r0]
+	ldr r2, [r0] @ Actor.motion
 	adds r0, r5, #0
 	bl Motion_Apply
-	ldr r1, [r5]
+	ldr r1, [r5] @ Actor.x
 	ldr r0, _080B4604 @ =0x000077FF
 	cmp r1, r0
 	bgt _080B469E
@@ -8860,86 +8860,86 @@ _080B45C8:
 	movs r0, #0x47
 	movs r1, #0x7f
 	bl PlaySfx
-	ldr r1, [r5, #0x18]
+	ldr r1, [r5, #0x18] @ Actor.anim
 	movs r0, #0
-	str r0, [r1, #0x1c]
+	str r0, [r1, #0x1c] @ AnimChannel.time
 	movs r0, #1
-	str r0, [r6]
+	str r0, [r6] @ ParadeActorData.step
 	b _080B469E
 _080B4600:
 	.word gAnim_CatO9Tails_GrabKong
 _080B4604:
 	.word 0x000077FF
 _080B4608:
-	ldr r0, [r5, #0x18]
+	ldr r0, [r5, #0x18] @ Actor.anim
 	ldr r1, _080B4628 @ =gAnim_CatO9Tails_DizzyStart
 	movs r2, #0x80
 	bl AnimChannel_SetScript
 	cmp r0, #0
 	beq _080B4670
 	movs r0, #0x5a
-	str r0, [r5, #0x78]
-	ldr r1, [r5, #0x18]
+	str r0, [r5, #0x78] @ Actor.timer
+	ldr r1, [r5, #0x18] @ Actor.anim
 	movs r0, #0
-	str r0, [r1, #0x1c]
+	str r0, [r1, #0x1c] @ AnimChannel.time
 	movs r0, #2
-	str r0, [r6]
+	str r0, [r6] @ ParadeActorData.step
 	b _080B469E
 	.hword 0x0000 @ alignment padding
 _080B4628:
 	.word gAnim_CatO9Tails_DizzyStart
 _080B462C:
-	ldr r0, [r5, #0x18]
+	ldr r0, [r5, #0x18] @ Actor.anim
 	ldr r1, _080B4648 @ =gAnim_CatO9Tails_Dizzy
 	movs r2, #0
 	bl AnimChannel_SetScriptKeepTime
-	ldr r2, [r5, #0x78]
+	ldr r2, [r5, #0x78] @ Actor.timer
 	cmp r2, #0
 	bne _080B464C
-	ldr r0, [r5, #0x18]
-	str r2, [r0, #0x1c]
+	ldr r0, [r5, #0x18] @ Actor.anim
+	str r2, [r0, #0x1c] @ AnimChannel.time
 	movs r0, #3
-	str r0, [r6]
+	str r0, [r6] @ ParadeActorData.step
 	b _080B469E
 	.hword 0x0000 @ alignment padding
 _080B4648:
 	.word gAnim_CatO9Tails_Dizzy
 _080B464C:
 	subs r0, r2, #1
-	str r0, [r5, #0x78]
+	str r0, [r5, #0x78] @ Actor.timer
 	b _080B469E
 _080B4652:
-	ldr r0, [r5, #0x18]
+	ldr r0, [r5, #0x18] @ Actor.anim
 	ldr r1, _080B466C @ =gAnim_CatO9Tails_SpinUp
 	movs r2, #0x80
 	bl AnimChannel_SetScript
 	cmp r0, #0
 	beq _080B4670
-	ldr r0, [r5, #0x18]
+	ldr r0, [r5, #0x18] @ Actor.anim
 	movs r1, #0
-	str r1, [r0, #0x1c]
+	str r1, [r0, #0x1c] @ AnimChannel.time
 	movs r0, #4
-	str r0, [r6]
+	str r0, [r6] @ ParadeActorData.step
 	b _080B469E
 _080B466C:
 	.word gAnim_CatO9Tails_SpinUp
 _080B4670:
-	ldr r0, [r5, #0x78]
+	ldr r0, [r5, #0x78] @ Actor.timer
 	subs r0, #1
-	str r0, [r5, #0x78]
+	str r0, [r5, #0x78] @ Actor.timer
 	b _080B469E
 _080B4678:
-	ldr r0, [r5, #0x18]
+	ldr r0, [r5, #0x18] @ Actor.anim
 	ldr r1, _080B46A4 @ =gAnim_CatO9Tails_GrabKong
 	movs r2, #0x80
 	bl AnimChannel_SetScriptKeepTime
 	adds r1, r5, #4
 	adds r0, r5, #0
 	adds r0, #0x80
-	ldr r2, [r0]
+	ldr r2, [r0] @ Actor.motion
 	adds r0, r5, #0
 	bl Motion_Apply
-	ldr r1, [r5]
+	ldr r1, [r5] @ Actor.x
 	ldr r0, _080B46A8 @ =0xFFFFEC00
 	cmp r1, r0
 	bge _080B469E
@@ -8958,7 +8958,7 @@ _080B46A8:
 ParadeActor_StateFlitter:
 	push {r4, r5, lr}
 	adds r5, r0, #0
-	ldr r0, [r5, #0xc]
+	ldr r0, [r5, #0xc] @ Actor.flags
 	movs r2, #0x80
 	lsls r2, r2, #9
 	ands r0, r2
@@ -8967,18 +8967,18 @@ ParadeActor_StateFlitter:
 	movs r0, #0x1c
 	movs r1, #0x7f
 	bl LoopSfx_Acquire
-	ldr r1, [r5, #0x18]
+	ldr r1, [r5, #0x18] @ Actor.anim
 	movs r2, #0
 	ldr r0, _080B4724 @ =0x00000127
-	strh r0, [r1]
-	ldr r1, [r5, #0x18]
+	strh r0, [r1] @ AnimChannel.bank
+	ldr r1, [r5, #0x18] @ Actor.anim
 	movs r0, #0xff
-	strb r0, [r1, #8]
-	ldr r0, [r5, #0x18]
-	strb r2, [r0, #0x14]
+	strb r0, [r1, #8] @ AnimChannel.spriteIndex
+	ldr r0, [r5, #0x18] @ Actor.anim
+	strb r2, [r0, #0x14] @ AnimChannel.anim
 	adds r0, r5, #0
 	adds r0, #0x80
-	ldr r4, [r0]
+	ldr r4, [r0] @ Actor.motion
 	movs r0, #0xb0
 	lsls r0, r0, #1
 	movs r1, #0xd0
@@ -8988,17 +8988,17 @@ ParadeActor_StateFlitter:
 	adds r0, r4, #0
 	bl Motion_SetVelX
 _080B46F0:
-	ldr r0, [r5, #0x18]
+	ldr r0, [r5, #0x18] @ Actor.anim
 	ldr r1, _080B4728 @ =gAnim_Flitter_Fly
 	movs r2, #0x80
 	bl AnimChannel_SetScriptKeepTime
 	adds r1, r5, #4
 	adds r0, r5, #0
 	adds r0, #0x80
-	ldr r2, [r0]
+	ldr r2, [r0] @ Actor.motion
 	adds r0, r5, #0
 	bl Motion_Apply
-	ldr r1, [r5]
+	ldr r1, [r5] @ Actor.x
 	movs r0, #0x82
 	lsls r0, r0, #9
 	cmp r1, r0
@@ -9020,27 +9020,27 @@ _080B4728:
 ParadeActor_StateMiniNecky:
 	push {r4, r5, lr}
 	adds r5, r0, #0
-	ldr r0, [r5, #0xc]
+	ldr r0, [r5, #0xc] @ Actor.flags
 	movs r1, #0x80
 	lsls r1, r1, #9
 	ands r0, r1
 	cmp r0, #0
 	beq _080B4770
-	ldr r1, [r5, #0x18]
+	ldr r1, [r5, #0x18] @ Actor.anim
 	ldr r0, _080B479C @ =0x00000139
-	strh r0, [r1]
-	ldr r1, [r5, #0x18]
+	strh r0, [r1] @ AnimChannel.bank
+	ldr r1, [r5, #0x18] @ Actor.anim
 	movs r0, #0xff
-	strb r0, [r1, #8]
-	ldr r0, [r5, #0x18]
+	strb r0, [r1, #8] @ AnimChannel.spriteIndex
+	ldr r0, [r5, #0x18] @ Actor.anim
 	movs r1, #1
-	strb r1, [r0, #0x14]
-	ldr r0, [r5, #0xc]
+	strb r1, [r0, #0x14] @ AnimChannel.anim
+	ldr r0, [r5, #0xc] @ Actor.flags
 	orrs r0, r1
-	str r0, [r5, #0xc]
+	str r0, [r5, #0xc] @ Actor.flags
 	adds r0, r5, #0
 	adds r0, #0x80
-	ldr r4, [r0]
+	ldr r4, [r0] @ Actor.motion
 	movs r0, #0x30
 	rsbs r0, r0, #0
 	movs r1, #0x30
@@ -9051,17 +9051,17 @@ ParadeActor_StateMiniNecky:
 	adds r0, r4, #0
 	bl Motion_SetVelX
 _080B4770:
-	ldr r0, [r5, #0x18]
+	ldr r0, [r5, #0x18] @ Actor.anim
 	ldr r1, _080B47A4 @ =gAnim_MiniNecky_FlyIn
 	movs r2, #0x80
 	bl AnimChannel_SetScriptKeepTime
 	adds r1, r5, #4
 	adds r0, r5, #0
 	adds r0, #0x80
-	ldr r2, [r0]
+	ldr r2, [r0] @ Actor.motion
 	adds r0, r5, #0
 	bl Motion_Apply
-	ldr r1, [r5]
+	ldr r1, [r5] @ Actor.x
 	ldr r0, _080B47A8 @ =0xFFFFEC00
 	cmp r1, r0
 	bge _080B4796
@@ -9084,39 +9084,39 @@ _080B47A8:
 ParadeActor_StateZinger:
 	push {r4, lr}
 	adds r4, r0, #0
-	ldr r0, [r4, #0xc]
+	ldr r0, [r4, #0xc] @ Actor.flags
 	movs r1, #0x80
 	lsls r1, r1, #9
 	ands r0, r1
 	cmp r0, #0
 	beq _080B47DC
-	ldr r1, [r4, #0x18]
+	ldr r1, [r4, #0x18] @ Actor.anim
 	ldr r0, _080B480C @ =0x0000013F
-	strh r0, [r1]
-	ldr r1, [r4, #0x18]
+	strh r0, [r1] @ AnimChannel.bank
+	ldr r1, [r4, #0x18] @ Actor.anim
 	movs r0, #0xff
-	strb r0, [r1, #8]
-	ldr r1, [r4, #0x18]
+	strb r0, [r1, #8] @ AnimChannel.spriteIndex
+	ldr r1, [r4, #0x18] @ Actor.anim
 	movs r0, #1
-	strb r0, [r1, #0x14]
+	strb r0, [r1, #0x14] @ AnimChannel.anim
 	adds r0, r4, #0
 	adds r0, #0x80
-	ldr r0, [r0]
+	ldr r0, [r0] @ Actor.motion
 	movs r1, #0x80
 	lsls r1, r1, #1
 	bl Motion_SetVelX
 _080B47DC:
-	ldr r0, [r4, #0x18]
+	ldr r0, [r4, #0x18] @ Actor.anim
 	ldr r1, _080B4810 @ =gAnim_Zinger_Flight_1
 	movs r2, #0x50
 	bl AnimChannel_SetScriptKeepTime
 	adds r1, r4, #4
 	adds r0, r4, #0
 	adds r0, #0x80
-	ldr r2, [r0]
+	ldr r2, [r0] @ Actor.motion
 	adds r0, r4, #0
 	bl Motion_Apply
-	ldr r1, [r4]
+	ldr r1, [r4] @ Actor.x
 	movs r0, #0x82
 	lsls r0, r0, #9
 	cmp r1, r0
@@ -9138,33 +9138,33 @@ ParadeActor_StateScreech:
 	push {r4, r5, r6, lr}
 	adds r4, r0, #0
 	adds r6, r1, #0
-	ldr r0, [r4, #0xc]
+	ldr r0, [r4, #0xc] @ Actor.flags
 	movs r5, #0x80
 	lsls r5, r5, #9
 	ands r0, r5
 	cmp r0, #0
 	beq _080B484C
-	ldr r1, [r4, #0x18]
+	ldr r1, [r4, #0x18] @ Actor.anim
 	movs r2, #0
 	movs r3, #0
 	movs r0, #0x9e
 	lsls r0, r0, #1
-	strh r0, [r1]
-	ldr r1, [r4, #0x18]
+	strh r0, [r1] @ AnimChannel.bank
+	ldr r1, [r4, #0x18] @ Actor.anim
 	movs r0, #0xff
-	strb r0, [r1, #8]
-	ldr r0, [r4, #0x18]
-	strb r2, [r0, #0x14]
-	str r3, [r6]
+	strb r0, [r1, #8] @ AnimChannel.spriteIndex
+	ldr r0, [r4, #0x18] @ Actor.anim
+	strb r2, [r0, #0x14] @ AnimChannel.anim
+	str r3, [r6] @ ParadeActorData.step
 	adds r0, r4, #0
 	adds r0, #0x80
-	ldr r0, [r0]
+	ldr r0, [r0] @ Actor.motion
 	movs r1, #0xc0
 	lsls r1, r1, #1
 	bl Motion_SetVelX
 _080B484C:
-	ldr r0, [r4, #0x18]
-	ldrb r0, [r0, #0x12]
+	ldr r0, [r4, #0x18] @ Actor.anim
+	ldrb r0, [r0, #0x12] @ AnimChannel.newFrame
 	lsls r0, r0, #0x18
 	asrs r0, r0, #0x18
 	cmp r0, #5
@@ -9174,7 +9174,7 @@ _080B484C:
 	adds r2, r5, #0
 	bl PlaySfx
 _080B4862:
-	ldr r5, [r6]
+	ldr r5, [r6] @ ParadeActorData.step
 	cmp r5, #1
 	beq _080B48AC
 	cmp r5, #1
@@ -9189,79 +9189,79 @@ _080B4872:
 	beq _080B48FC
 	b _080B4922
 _080B487C:
-	ldr r0, [r4, #0x18]
+	ldr r0, [r4, #0x18] @ Actor.anim
 	ldr r1, _080B48A8 @ =gAnim_Screech_Flight_1
 	movs r2, #0x40
 	bl AnimChannel_SetScriptKeepTime
 	adds r1, r4, #4
 	adds r0, r4, #0
 	adds r0, #0x80
-	ldr r2, [r0]
+	ldr r2, [r0] @ Actor.motion
 	adds r0, r4, #0
 	bl Motion_Apply
-	ldr r1, [r4]
+	ldr r1, [r4] @ Actor.x
 	movs r0, #0xc8
 	lsls r0, r0, #8
 	cmp r1, r0
 	ble _080B4922
-	ldr r0, [r4, #0x18]
-	str r5, [r0, #0x1c]
+	ldr r0, [r4, #0x18] @ Actor.anim
+	str r5, [r0, #0x1c] @ AnimChannel.time
 	movs r0, #1
-	str r0, [r6]
+	str r0, [r6] @ ParadeActorData.step
 	b _080B4922
 _080B48A8:
 	.word gAnim_Screech_Flight_1
 _080B48AC:
-	ldr r0, [r4, #0x18]
+	ldr r0, [r4, #0x18] @ Actor.anim
 	ldr r1, _080B48C8 @ =gAnim_Screech_Flight_2
 	movs r2, #0x40
 	bl AnimChannel_SetScript
 	cmp r0, #0
 	beq _080B4922
-	ldr r0, [r4, #0xc]
+	ldr r0, [r4, #0xc] @ Actor.flags
 	orrs r0, r5
-	str r0, [r4, #0xc]
+	str r0, [r4, #0xc] @ Actor.flags
 	movs r0, #2
-	str r0, [r6]
+	str r0, [r6] @ ParadeActorData.step
 	b _080B4922
 	.hword 0x0000 @ alignment padding
 _080B48C8:
 	.word gAnim_Screech_Flight_2
 _080B48CC:
-	ldr r0, [r4, #0x18]
+	ldr r0, [r4, #0x18] @ Actor.anim
 	ldr r1, _080B48F8 @ =gAnim_Screech_Flight_2
 	movs r2, #0x40
 	rsbs r2, r2, #0
 	bl AnimChannel_SetScript
 	cmp r0, #0
 	beq _080B4922
-	ldr r1, [r4, #0x18]
+	ldr r1, [r4, #0x18] @ Actor.anim
 	movs r0, #0
-	str r0, [r1, #0x1c]
+	str r0, [r1, #0x1c] @ AnimChannel.time
 	adds r0, r4, #0
 	adds r0, #0x80
-	ldr r0, [r0]
+	ldr r0, [r0] @ Actor.motion
 	movs r2, #0x2c
-	ldrsh r1, [r0, r2]
+	ldrsh r1, [r0, r2] @ Motion.velX
 	rsbs r1, r1, #0
 	bl Motion_SetVelX
 	movs r0, #3
-	str r0, [r6]
+	str r0, [r6] @ ParadeActorData.step
 	b _080B4922
 _080B48F8:
 	.word gAnim_Screech_Flight_2
 _080B48FC:
-	ldr r0, [r4, #0x18]
+	ldr r0, [r4, #0x18] @ Actor.anim
 	ldr r1, _080B4928 @ =gAnim_Screech_Flight_1
 	movs r2, #0x40
 	bl AnimChannel_SetScriptKeepTime
 	adds r1, r4, #4
 	adds r0, r4, #0
 	adds r0, #0x80
-	ldr r2, [r0]
+	ldr r2, [r0] @ Actor.motion
 	adds r0, r4, #0
 	bl Motion_Apply
-	ldr r1, [r4]
+	ldr r1, [r4] @ Actor.x
 	ldr r0, _080B492C @ =0xFFFFE700
 	cmp r1, r0
 	bge _080B4922
@@ -9280,32 +9280,32 @@ _080B492C:
 ParadeActor_StateFlotsam:
 	push {r4, r5, lr}
 	adds r5, r0, #0
-	ldr r0, [r5, #0xc]
+	ldr r0, [r5, #0xc] @ Actor.flags
 	movs r1, #0x80
 	lsls r1, r1, #9
 	ands r0, r1
 	cmp r0, #0
 	beq _080B4980
-	ldr r1, [r5, #0x18]
+	ldr r1, [r5, #0x18] @ Actor.anim
 	ldr r0, _080B49B0 @ =0x00000129
-	strh r0, [r1]
-	ldr r1, [r5, #0x18]
+	strh r0, [r1] @ AnimChannel.bank
+	ldr r1, [r5, #0x18] @ Actor.anim
 	movs r0, #0xff
-	strb r0, [r1, #8]
-	ldr r1, [r5, #0x18]
+	strb r0, [r1, #8] @ AnimChannel.spriteIndex
+	ldr r1, [r5, #0x18] @ Actor.anim
 	movs r0, #1
-	strb r0, [r1, #0x14]
+	strb r0, [r1, #0x14] @ AnimChannel.anim
 	movs r0, #2
 	bl RandomBelow
 	cmp r0, #0
 	bne _080B4962
-	ldr r1, [r5, #0x18]
+	ldr r1, [r5, #0x18] @ Actor.anim
 	movs r0, #0x66
-	strh r0, [r1, #2]
+	strh r0, [r1, #2] @ AnimChannel.palette
 _080B4962:
 	adds r0, r5, #0
 	adds r0, #0x80
-	ldr r4, [r0]
+	ldr r4, [r0] @ Actor.motion
 	movs r0, #0x18
 	rsbs r0, r0, #0
 	movs r1, #0x18
@@ -9317,17 +9317,17 @@ _080B4962:
 	adds r0, r4, #0
 	bl Motion_SetVelX
 _080B4980:
-	ldr r0, [r5, #0x18]
+	ldr r0, [r5, #0x18] @ Actor.anim
 	ldr r1, _080B49B4 @ =gAnim_Flotsam_Swim
 	movs r2, #0x40
 	bl AnimChannel_SetScriptKeepTime
 	adds r1, r5, #4
 	adds r0, r5, #0
 	adds r0, #0x80
-	ldr r2, [r0]
+	ldr r2, [r0] @ Actor.motion
 	adds r0, r5, #0
 	bl Motion_Apply
-	ldr r1, [r5]
+	ldr r1, [r5] @ Actor.x
 	movs r0, #0x82
 	lsls r0, r0, #9
 	cmp r1, r0
@@ -9348,36 +9348,36 @@ _080B49B4:
 ParadeActor_StateShuri:
 	push {r4, r5, lr}
 	adds r5, r0, #0
-	ldr r0, [r5, #0xc]
+	ldr r0, [r5, #0xc] @ Actor.flags
 	movs r1, #0x80
 	lsls r1, r1, #9
 	ands r0, r1
 	cmp r0, #0
 	beq _080B49F0
-	ldr r1, [r5, #0x18]
+	ldr r1, [r5, #0x18] @ Actor.anim
 	ldr r0, _080B4A0C @ =0x0000013D
-	strh r0, [r1]
-	ldr r1, [r5, #0x18]
+	strh r0, [r1] @ AnimChannel.bank
+	ldr r1, [r5, #0x18] @ Actor.anim
 	movs r0, #0xff
-	strb r0, [r1, #8]
-	ldr r1, [r5, #0x18]
+	strb r0, [r1, #8] @ AnimChannel.spriteIndex
+	ldr r1, [r5, #0x18] @ Actor.anim
 	movs r0, #2
-	strb r0, [r1, #0x14]
+	strb r0, [r1, #0x14] @ AnimChannel.anim
 	adds r4, r5, #0
 	adds r4, #0x80
-	ldr r0, [r4]
+	ldr r0, [r4] @ Actor.motion
 	movs r1, #0xaa
 	rsbs r1, r1, #0
 	bl Motion_SetVelX
-	ldr r0, [r4]
+	ldr r0, [r4] @ Actor.motion
 	ldr r1, _080B4A10 @ =0xFFFFFEAC
 	bl Motion_SetVelY
 _080B49F0:
-	ldr r0, [r5, #0x18]
+	ldr r0, [r5, #0x18] @ Actor.anim
 	ldr r1, _080B4A14 @ =gAnim_Shuri_Fly
 	movs r2, #0x40
 	bl AnimChannel_SetScriptKeepTime
-	ldr r1, [r5]
+	ldr r1, [r5] @ Actor.x
 	movs r0, #0xf0
 	lsls r0, r0, #7
 	cmp r1, r0
@@ -9403,37 +9403,37 @@ _080B4A24:
 	movs r3, #0x8c
 _080B4A26:
 	lsls r0, r2, #8
-	ldr r1, [r5, #4]
+	ldr r1, [r5, #4] @ Actor.y
 	adds r4, r5, #0
 	adds r4, #0x80
 	cmp r1, r0
 	bge _080B4A3C
-	ldr r0, [r4]
+	ldr r0, [r4] @ Actor.motion
 	movs r2, #0x2e
-	ldrsh r0, [r0, r2]
+	ldrsh r0, [r0, r2] @ Motion.velY
 	cmp r0, #0
 	blt _080B4A4C
 _080B4A3C:
 	lsls r0, r3, #8
 	cmp r1, r0
 	ble _080B4A58
-	ldr r0, [r4]
+	ldr r0, [r4] @ Actor.motion
 	movs r1, #0x2e
-	ldrsh r0, [r0, r1]
+	ldrsh r0, [r0, r1] @ Motion.velY
 	cmp r0, #0
 	ble _080B4A58
 _080B4A4C:
-	ldr r0, [r4]
+	ldr r0, [r4] @ Actor.motion
 	movs r2, #0x2e
-	ldrsh r1, [r0, r2]
+	ldrsh r1, [r0, r2] @ Motion.velY
 	rsbs r1, r1, #0
 	bl Motion_SetVelY
 _080B4A58:
 	adds r1, r5, #4
-	ldr r2, [r4]
+	ldr r2, [r4] @ Actor.motion
 	adds r0, r5, #0
 	bl Motion_Apply
-	ldr r1, [r5]
+	ldr r1, [r5] @ Actor.x
 	ldr r0, _080B4A78 @ =0xFFFFEC00
 	cmp r1, r0
 	bge _080B4A70
@@ -9452,35 +9452,35 @@ ParadeActor_StatePuftup:
 	push {r4, r5, r6, r7, lr}
 	adds r6, r0, #0
 	adds r7, r1, #0
-	ldr r0, [r6, #0xc]
+	ldr r0, [r6, #0xc] @ Actor.flags
 	movs r1, #0x80
 	lsls r1, r1, #9
 	ands r0, r1
 	cmp r0, #0
 	beq _080B4AE6
-	ldr r1, [r6, #0x18]
+	ldr r1, [r6, #0x18] @ Actor.anim
 	ldr r0, _080B4AC0 @ =0x0000013B
-	strh r0, [r1]
-	ldr r1, [r6, #0x18]
+	strh r0, [r1] @ AnimChannel.bank
+	ldr r1, [r6, #0x18] @ Actor.anim
 	movs r0, #0xff
-	strb r0, [r1, #8]
-	ldr r1, [r6, #0x18]
+	strb r0, [r1, #8] @ AnimChannel.spriteIndex
+	ldr r1, [r6, #0x18] @ Actor.anim
 	movs r0, #2
-	strb r0, [r1, #0x14]
-	ldr r1, [r6]
+	strb r0, [r1, #0x14] @ AnimChannel.anim
+	ldr r1, [r6] @ Actor.x
 	movs r0, #0xf0
 	lsls r0, r0, #7
 	cmp r1, r0
 	ble _080B4AC8
 	adds r0, r6, #0
 	adds r0, #0x80
-	ldr r0, [r0]
+	ldr r0, [r0] @ Actor.motion
 	ldr r1, _080B4AC4 @ =0xFFFFFF00
 	bl Motion_SetVelX
-	ldr r0, [r6, #0xc]
+	ldr r0, [r6, #0xc] @ Actor.flags
 	movs r1, #1
 	orrs r0, r1
-	str r0, [r6, #0xc]
+	str r0, [r6, #0xc] @ Actor.flags
 	b _080B4AD6
 _080B4AC0:
 	.word 0x0000013B
@@ -9489,7 +9489,7 @@ _080B4AC4:
 _080B4AC8:
 	adds r0, r6, #0
 	adds r0, #0x80
-	ldr r0, [r0]
+	ldr r0, [r0] @ Actor.motion
 	movs r1, #0x80
 	lsls r1, r1, #1
 	bl Motion_SetVelX
@@ -9498,17 +9498,17 @@ _080B4AD6:
 	movs r1, #0x19
 	bl RandomRange
 	adds r0, #0x5f
-	str r0, [r6, #0x78]
+	str r0, [r6, #0x78] @ Actor.timer
 	movs r0, #0
-	str r0, [r7]
+	str r0, [r7] @ ParadeActorData.step
 _080B4AE6:
 	adds r1, r6, #4
 	adds r5, r6, #0
 	adds r5, #0x80
-	ldr r2, [r5]
+	ldr r2, [r5] @ Actor.motion
 	adds r0, r6, #0
 	bl Motion_Apply
-	ldr r0, [r7]
+	ldr r0, [r7] @ ParadeActorData.step
 	cmp r0, #1
 	beq _080B4B4A
 	cmp r0, #1
@@ -9521,11 +9521,11 @@ _080B4B04:
 	beq _080B4BA4
 	b _080B4C50
 _080B4B0A:
-	ldr r0, [r6, #0x18]
+	ldr r0, [r6, #0x18] @ Actor.anim
 	ldr r1, _080B4B40 @ =gAnim_Puftup_Idle
 	movs r2, #0x30
 	bl AnimChannel_SetScriptKeepTime
-	ldr r4, [r6, #0x78]
+	ldr r4, [r6, #0x78] @ Actor.timer
 	cmp r4, #0
 	bne _080B4B44
 	movs r2, #0x80
@@ -9533,25 +9533,25 @@ _080B4B0A:
 	movs r0, #0x29
 	movs r1, #0x7f
 	bl LoopSfx_Acquire
-	ldr r0, [r5]
+	ldr r0, [r5] @ Actor.motion
 	movs r1, #0
 	bl Motion_SetTargetVelX
-	ldr r0, [r5]
+	ldr r0, [r5] @ Actor.motion
 	movs r1, #0x10
 	bl Motion_SetDecelX
-	ldr r0, [r6, #0x18]
-	str r4, [r0, #0x1c]
+	ldr r0, [r6, #0x18] @ Actor.anim
+	str r4, [r0, #0x1c] @ AnimChannel.time
 	movs r0, #1
-	str r0, [r7]
+	str r0, [r7] @ ParadeActorData.step
 	b _080B4C50
 _080B4B40:
 	.word gAnim_Puftup_Idle
 _080B4B44:
 	subs r0, r4, #1
-	str r0, [r6, #0x78]
+	str r0, [r6, #0x78] @ Actor.timer
 	b _080B4C50
 _080B4B4A:
-	ldr r0, [r6, #0x18]
+	ldr r0, [r6, #0x18] @ Actor.anim
 	ldr r1, _080B4BA0 @ =gAnim_Puftup_Inflate
 	movs r2, #0x50
 	bl AnimChannel_SetScript
@@ -9578,28 +9578,28 @@ _080B4B7C:
 	movs r0, #0x2b
 	movs r1, #0x7f
 	bl LoopSfx_Acquire
-	ldr r1, [r6]
-	ldr r2, [r6, #4]
+	ldr r1, [r6] @ Actor.x
+	ldr r2, [r6, #4] @ Actor.y
 	movs r0, #0x28
 	bl ParadeActor_Explode
-	ldr r1, [r6, #0x18]
+	ldr r1, [r6, #0x18] @ Actor.anim
 	movs r0, #0
-	str r0, [r1, #0x1c]
+	str r0, [r1, #0x1c] @ AnimChannel.time
 	movs r0, #2
-	str r0, [r7]
+	str r0, [r7] @ ParadeActorData.step
 	b _080B4C50
 	.hword 0x0000 @ alignment padding
 _080B4BA0:
 	.word gAnim_Puftup_Inflate
 _080B4BA4:
-	ldr r0, [r6, #0x18]
+	ldr r0, [r6, #0x18] @ Actor.anim
 	ldr r1, _080B4C0C @ =gAnim_Puftup_Defeated
 	movs r2, #0x30
 	bl AnimChannel_SetScript
 	cmp r0, #0
 	beq _080B4C50
-	ldr r0, [r6]
-	ldr r1, [r6, #4]
+	ldr r0, [r6] @ Actor.x
+	ldr r1, [r6, #4] @ Actor.y
 	movs r2, #0x7f
 	movs r3, #0xf0
 	bl GetPositionalVolume
@@ -9612,26 +9612,26 @@ _080B4BA4:
 	bl RandomBelow
 	cmp r0, #0
 	bne _080B4C14
-	ldr r0, [r6]
-	ldr r1, [r6, #4]
+	ldr r0, [r6] @ Actor.x
+	ldr r1, [r6, #4] @ Actor.y
 	movs r5, #0xa0
 	lsls r5, r5, #3
 	adds r2, r5, #0
 	movs r3, #0
 	bl PuftupSpine_Spawn
-	ldr r0, [r6]
-	ldr r1, [r6, #4]
+	ldr r0, [r6] @ Actor.x
+	ldr r1, [r6, #4] @ Actor.y
 	ldr r4, _080B4C10 @ =0xFFFFFB00
 	adds r2, r4, #0
 	movs r3, #0
 	bl PuftupSpine_Spawn
-	ldr r0, [r6]
-	ldr r1, [r6, #4]
+	ldr r0, [r6] @ Actor.x
+	ldr r1, [r6, #4] @ Actor.y
 	movs r2, #0
 	adds r3, r5, #0
 	bl PuftupSpine_Spawn
-	ldr r0, [r6]
-	ldr r1, [r6, #4]
+	ldr r0, [r6] @ Actor.x
+	ldr r1, [r6, #4] @ Actor.y
 	movs r2, #0
 	adds r3, r4, #0
 	bl PuftupSpine_Spawn
@@ -9641,26 +9641,26 @@ _080B4C0C:
 _080B4C10:
 	.word 0xFFFFFB00
 _080B4C14:
-	ldr r0, [r6]
-	ldr r1, [r6, #4]
+	ldr r0, [r6] @ Actor.x
+	ldr r1, [r6, #4] @ Actor.y
 	movs r5, #0xa0
 	lsls r5, r5, #3
 	adds r2, r5, #0
 	adds r3, r5, #0
 	bl PuftupSpine_Spawn
-	ldr r0, [r6]
-	ldr r1, [r6, #4]
+	ldr r0, [r6] @ Actor.x
+	ldr r1, [r6, #4] @ Actor.y
 	ldr r4, _080B4C58 @ =0xFFFFFB00
 	adds r2, r4, #0
 	adds r3, r4, #0
 	bl PuftupSpine_Spawn
-	ldr r0, [r6]
-	ldr r1, [r6, #4]
+	ldr r0, [r6] @ Actor.x
+	ldr r1, [r6, #4] @ Actor.y
 	adds r2, r4, #0
 	adds r3, r5, #0
 	bl PuftupSpine_Spawn
-	ldr r0, [r6]
-	ldr r1, [r6, #4]
+	ldr r0, [r6] @ Actor.x
+	ldr r1, [r6, #4] @ Actor.y
 	adds r2, r5, #0
 	adds r3, r4, #0
 	bl PuftupSpine_Spawn
@@ -9680,58 +9680,58 @@ ParadeActor_StateLockjaw:
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	adds r6, r1, #0
-	ldr r0, [r5, #0xc]
+	ldr r0, [r5, #0xc] @ Actor.flags
 	movs r1, #0x80
 	lsls r1, r1, #9
 	ands r0, r1
 	cmp r0, #0
 	beq _080B4CC4
-	ldr r1, [r5, #0x18]
+	ldr r1, [r5, #0x18] @ Actor.anim
 	movs r0, #0x9c
 	lsls r0, r0, #1
-	strh r0, [r1]
-	ldr r1, [r5, #0x18]
+	strh r0, [r1] @ AnimChannel.bank
+	ldr r1, [r5, #0x18] @ Actor.anim
 	movs r0, #0xff
-	strb r0, [r1, #8]
-	ldr r0, [r5, #0x18]
+	strb r0, [r1, #8] @ AnimChannel.spriteIndex
+	ldr r0, [r5, #0x18] @ Actor.anim
 	movs r4, #1
-	strb r4, [r0, #0x14]
-	ldr r1, [r5]
+	strb r4, [r0, #0x14] @ AnimChannel.anim
+	ldr r1, [r5] @ Actor.x
 	movs r0, #0xf0
 	lsls r0, r0, #7
 	cmp r1, r0
 	ble _080B4CAC
 	adds r0, r5, #0
 	adds r0, #0x80
-	ldr r0, [r0]
+	ldr r0, [r0] @ Actor.motion
 	ldr r1, _080B4CA8 @ =0xFFFFFE80
 	bl Motion_SetVelX
-	ldr r0, [r5, #0xc]
+	ldr r0, [r5, #0xc] @ Actor.flags
 	orrs r0, r4
-	str r0, [r5, #0xc]
-	ldr r1, [r5, #0x18]
+	str r0, [r5, #0xc] @ Actor.flags
+	ldr r1, [r5, #0x18] @ Actor.anim
 	movs r0, #0xc0
 	lsls r0, r0, #2
-	str r0, [r1, #0x1c]
+	str r0, [r1, #0x1c] @ AnimChannel.time
 	b _080B4CC0
 _080B4CA8:
 	.word 0xFFFFFE80
 _080B4CAC:
 	adds r0, r5, #0
 	adds r0, #0x80
-	ldr r0, [r0]
+	ldr r0, [r0] @ Actor.motion
 	movs r1, #0xc0
 	lsls r1, r1, #1
 	bl Motion_SetVelX
-	ldr r1, [r5, #0x18]
+	ldr r1, [r5, #0x18] @ Actor.anim
 	movs r0, #0x7d
-	strh r0, [r1, #2]
+	strh r0, [r1, #2] @ AnimChannel.palette
 _080B4CC0:
 	movs r0, #0
-	str r0, [r6]
+	str r0, [r6] @ ParadeActorData.step
 _080B4CC4:
-	ldr r0, [r5, #0x18]
-	ldrb r0, [r0, #0x12]
+	ldr r0, [r5, #0x18] @ Actor.anim
+	ldrb r0, [r0, #0x12] @ AnimChannel.newFrame
 	lsls r0, r0, #0x18
 	asrs r0, r0, #0x18
 	cmp r0, #7
@@ -9742,58 +9742,58 @@ _080B4CC4:
 	movs r1, #0x3c
 	bl PlaySfx
 _080B4CDC:
-	ldr r4, [r6]
+	ldr r4, [r6] @ ParadeActorData.step
 	cmp r4, #0
 	beq _080B4CE8
 	cmp r4, #1
 	beq _080B4D04
 	b _080B4D1A
 _080B4CE8:
-	ldr r0, [r5, #0x18]
+	ldr r0, [r5, #0x18] @ Actor.anim
 	ldr r1, _080B4D00 @ =gAnim_Lockjaw_Lunge_1
 	movs r2, #0x30
 	bl AnimChannel_SetScript
 	cmp r0, #0
 	beq _080B4D1A
-	ldr r0, [r5, #0x18]
-	str r4, [r0, #0x1c]
+	ldr r0, [r5, #0x18] @ Actor.anim
+	str r4, [r0, #0x1c] @ AnimChannel.time
 	movs r0, #1
 	b _080B4D18
 	.hword 0x0000 @ alignment padding
 _080B4D00:
 	.word gAnim_Lockjaw_Lunge_1
 _080B4D04:
-	ldr r0, [r5, #0x18]
+	ldr r0, [r5, #0x18] @ Actor.anim
 	ldr r1, _080B4D54 @ =gAnim_Lockjaw_Lunge_2
 	movs r2, #0x30
 	bl AnimChannel_SetScript
 	cmp r0, #0
 	beq _080B4D1A
-	ldr r1, [r5, #0x18]
+	ldr r1, [r5, #0x18] @ Actor.anim
 	movs r0, #0
-	str r0, [r1, #0x1c]
+	str r0, [r1, #0x1c] @ AnimChannel.time
 _080B4D18:
-	str r0, [r6]
+	str r0, [r6] @ ParadeActorData.step
 _080B4D1A:
 	adds r1, r5, #4
 	adds r4, r5, #0
 	adds r4, #0x80
-	ldr r2, [r4]
+	ldr r2, [r4] @ Actor.motion
 	adds r0, r5, #0
 	bl Motion_Apply
-	ldr r0, [r4]
+	ldr r0, [r4] @ Actor.motion
 	movs r1, #0x2c
-	ldrsh r2, [r0, r1]
+	ldrsh r2, [r0, r1] @ Motion.velX
 	cmp r2, #0
 	bge _080B4D3A
-	ldr r1, [r5]
+	ldr r1, [r5] @ Actor.x
 	ldr r0, _080B4D58 @ =0xFFFFEC00
 	cmp r1, r0
 	blt _080B4D48
 _080B4D3A:
 	cmp r2, #0
 	ble _080B4D4E
-	ldr r1, [r5]
+	ldr r1, [r5] @ Actor.x
 	movs r0, #0x82
 	lsls r0, r0, #9
 	cmp r1, r0
@@ -9814,34 +9814,34 @@ _080B4D58:
 ParadeActor_StateKlomp:
 	push {r4, r5, lr}
 	adds r4, r0, #0
-	ldr r0, [r4, #0xc]
+	ldr r0, [r4, #0xc] @ Actor.flags
 	movs r5, #0x80
 	lsls r5, r5, #9
 	ands r0, r5
 	cmp r0, #0
 	beq _080B4D94
-	ldr r1, [r4, #0x18]
+	ldr r1, [r4, #0x18] @ Actor.anim
 	movs r0, #0x99
 	lsls r0, r0, #1
-	strh r0, [r1]
-	ldr r1, [r4, #0x18]
+	strh r0, [r1] @ AnimChannel.bank
+	ldr r1, [r4, #0x18] @ Actor.anim
 	movs r0, #0xff
-	strb r0, [r1, #8]
-	ldr r1, [r4, #0x18]
+	strb r0, [r1, #8] @ AnimChannel.spriteIndex
+	ldr r1, [r4, #0x18] @ Actor.anim
 	movs r0, #2
-	strb r0, [r1, #0x14]
-	ldr r0, [r4, #0xc]
+	strb r0, [r1, #0x14] @ AnimChannel.anim
+	ldr r0, [r4, #0xc] @ Actor.flags
 	movs r1, #1
 	orrs r0, r1
-	str r0, [r4, #0xc]
+	str r0, [r4, #0xc] @ Actor.flags
 	adds r0, r4, #0
 	adds r0, #0x80
-	ldr r0, [r0]
+	ldr r0, [r0] @ Actor.motion
 	subs r1, #0xa1
 	bl Motion_SetVelX
 _080B4D94:
-	ldr r0, [r4, #0x18]
-	ldrb r0, [r0, #0x12]
+	ldr r0, [r4, #0x18] @ Actor.anim
+	ldrb r0, [r0, #0x12] @ AnimChannel.newFrame
 	lsls r0, r0, #0x18
 	asrs r0, r0, #0x18
 	cmp r0, #7
@@ -9852,8 +9852,8 @@ _080B4D94:
 	movs r1, #0x3c
 	bl PlaySfx
 _080B4DAC:
-	ldr r0, [r4, #0x18]
-	ldrb r0, [r0, #0x12]
+	ldr r0, [r4, #0x18] @ Actor.anim
+	ldrb r0, [r0, #0x12] @ AnimChannel.newFrame
 	lsls r0, r0, #0x18
 	asrs r0, r0, #0x18
 	cmp r0, #2
@@ -9863,17 +9863,17 @@ _080B4DAC:
 	adds r2, r5, #0
 	bl PlaySfx
 _080B4DC2:
-	ldr r0, [r4, #0x18]
+	ldr r0, [r4, #0x18] @ Actor.anim
 	ldr r1, _080B4DF0 @ =gAnim_Klomp_Walk
 	movs r2, #0x40
 	bl AnimChannel_SetScriptKeepTime
 	adds r1, r4, #4
 	adds r0, r4, #0
 	adds r0, #0x80
-	ldr r2, [r0]
+	ldr r2, [r0] @ Actor.motion
 	adds r0, r4, #0
 	bl Motion_Apply
-	ldr r1, [r4]
+	ldr r1, [r4] @ Actor.x
 	ldr r0, _080B4DF4 @ =0xFFFFEC00
 	cmp r1, r0
 	bge _080B4DE8
@@ -9894,7 +9894,7 @@ ParadeActor_StateKlingerRope:
 	push {r4, r5, r6, r7, lr}
 	adds r6, r0, #0
 	adds r7, r1, #0
-	ldr r0, [r6, #0xc]
+	ldr r0, [r6, #0xc] @ Actor.flags
 	movs r1, #0x80
 	lsls r1, r1, #9
 	ands r0, r1
@@ -9902,51 +9902,51 @@ ParadeActor_StateKlingerRope:
 	beq _080B4E60
 	movs r0, #0xa0
 	bl AnimBank_Load
-	ldr r1, [r6, #0x18]
+	ldr r1, [r6, #0x18] @ Actor.anim
 	movs r4, #0
 	movs r5, #0
 	movs r0, #0xa0
-	strh r0, [r1]
-	ldr r1, [r6, #0x18]
+	strh r0, [r1] @ AnimChannel.bank
+	ldr r1, [r6, #0x18] @ Actor.anim
 	movs r0, #0xff
-	strb r0, [r1, #8]
-	ldr r0, [r6, #0x18]
-	strb r4, [r0, #0x14]
-	ldr r1, [r6, #0x18]
-	ldrb r0, [r1, #0x10]
+	strb r0, [r1, #8] @ AnimChannel.spriteIndex
+	ldr r0, [r6, #0x18] @ Actor.anim
+	strb r4, [r0, #0x14] @ AnimChannel.anim
+	ldr r1, [r6, #0x18] @ Actor.anim
+	ldrb r0, [r1, #0x10] @ AnimChannel.order
 	adds r0, #1
-	strb r0, [r1, #0x10]
+	strb r0, [r1, #0x10] @ AnimChannel.order
 	adds r0, r6, #0
 	adds r0, #0x18
 	movs r1, #0xa0
 	movs r2, #0
 	bl AnimChannel_New
-	ldr r0, [r6, #0x18]
-	ldr r1, [r0, #0x34]
-	ldrb r0, [r0, #0x11]
-	strb r0, [r1, #0x11]
-	ldr r0, [r6, #0x18]
-	ldr r1, [r0, #0x34]
-	ldrb r0, [r0, #0x10]
-	strb r0, [r1, #0x10]
-	ldr r0, [r6, #0x18]
-	ldr r1, [r0, #0x34]
+	ldr r0, [r6, #0x18] @ Actor.anim
+	ldr r1, [r0, #0x34] @ AnimChannel.next
+	ldrb r0, [r0, #0x11] @ AnimChannel.priority
+	strb r0, [r1, #0x11] @ AnimChannel.priority
+	ldr r0, [r6, #0x18] @ Actor.anim
+	ldr r1, [r0, #0x34] @ AnimChannel.next
+	ldrb r0, [r0, #0x10] @ AnimChannel.order
+	strb r0, [r1, #0x10] @ AnimChannel.order
+	ldr r0, [r6, #0x18] @ Actor.anim
+	ldr r1, [r0, #0x34] @ AnimChannel.next
 	ldr r0, _080B4E74 @ =0x0000FFC0
-	strh r0, [r1, #0x26]
-	str r5, [r7]
+	strh r0, [r1, #0x26] @ AnimChannel.offsetY
+	str r5, [r7] @ ParadeActorData.step
 	adds r0, r6, #0
 	adds r0, #0x80
-	ldr r0, [r0]
+	ldr r0, [r0] @ Actor.motion
 	movs r1, #0x80
 	lsls r1, r1, #3
 	bl Motion_SetVelY
 _080B4E60:
-	ldr r0, [r6, #4]
+	ldr r0, [r6, #4] @ Actor.y
 	cmp r0, #0x20
 	ble _080B4E78
-	ldr r0, [r6, #0x18]
-	ldr r2, [r0, #0x34]
-	ldr r0, [r2, #4]
+	ldr r0, [r6, #0x18] @ Actor.anim
+	ldr r2, [r0, #0x34] @ AnimChannel.next
+	ldr r0, [r2, #4] @ AnimChannel.drawFlags
 	movs r1, #0x41
 	rsbs r1, r1, #0
 	ands r0, r1
@@ -9954,14 +9954,14 @@ _080B4E60:
 _080B4E74:
 	.word 0x0000FFC0
 _080B4E78:
-	ldr r0, [r6, #0x18]
-	ldr r2, [r0, #0x34]
-	ldr r0, [r2, #4]
+	ldr r0, [r6, #0x18] @ Actor.anim
+	ldr r2, [r0, #0x34] @ AnimChannel.next
+	ldr r0, [r2, #4] @ AnimChannel.drawFlags
 	movs r1, #0x40
 	orrs r0, r1
 _080B4E82:
-	str r0, [r2, #4]
-	ldr r0, [r7]
+	str r0, [r2, #4] @ AnimChannel.drawFlags
+	ldr r0, [r7] @ ParadeActorData.step
 	cmp r0, #1
 	beq _080B4EC8
 	cmp r0, #1
@@ -9977,53 +9977,53 @@ _080B4E9A:
 	adds r1, r6, #4
 	adds r4, r6, #0
 	adds r4, #0x80
-	ldr r2, [r4]
+	ldr r2, [r4] @ Actor.motion
 	adds r0, r6, #0
 	bl Motion_Apply
-	ldr r1, [r6, #4]
+	ldr r1, [r6, #4] @ Actor.y
 	movs r0, #0xb4
 	lsls r0, r0, #7
 	cmp r1, r0
 	ble _080B4F0A
-	ldr r0, [r4]
+	ldr r0, [r4] @ Actor.motion
 	movs r1, #0
 	bl Motion_SetVelY
 	movs r0, #0x96
 	lsls r0, r0, #1
-	str r0, [r6, #0x78]
-	ldr r0, [r7]
+	str r0, [r6, #0x78] @ Actor.timer
+	ldr r0, [r7] @ ParadeActorData.step
 	adds r0, #1
-	str r0, [r7]
+	str r0, [r7] @ ParadeActorData.step
 	b _080B4F0A
 _080B4EC8:
-	ldr r0, [r6, #0x78]
+	ldr r0, [r6, #0x78] @ Actor.timer
 	cmp r0, #0
 	bne _080B4ED4
 	movs r0, #2
-	str r0, [r7]
+	str r0, [r7] @ ParadeActorData.step
 	b _080B4F0A
 _080B4ED4:
 	subs r0, #1
-	str r0, [r6, #0x78]
+	str r0, [r6, #0x78] @ Actor.timer
 	b _080B4F0A
 _080B4EDA:
 	adds r4, r6, #0
 	adds r4, #0x80
-	ldr r0, [r4]
+	ldr r0, [r4] @ Actor.motion
 	ldr r1, _080B4F10 @ =0xFFFFFC00
 	bl Motion_SetVelY
 	adds r1, r6, #4
-	ldr r2, [r4]
+	ldr r2, [r4] @ Actor.motion
 	adds r0, r6, #0
 	bl Motion_Apply
-	ldr r1, [r6, #4]
+	ldr r1, [r6, #4] @ Actor.y
 	ldr r0, _080B4F14 @ =0xFFFFE200
 	cmp r1, r0
 	bge _080B4F0A
 	adds r0, r6, #0
 	adds r0, #0x18
-	ldr r1, [r6, #0x18]
-	ldr r1, [r1, #0x34]
+	ldr r1, [r6, #0x18] @ Actor.anim
+	ldr r1, [r1, #0x34] @ AnimChannel.next
 	bl ActorList_RemoveAndFree
 	adds r0, r6, #0
 	bl Actor_Destroy
@@ -10041,7 +10041,7 @@ ParadeActor_StateKlinger:
 	push {r4, r5, r6, lr}
 	adds r4, r0, #0
 	adds r6, r1, #0
-	ldr r0, [r4, #0xc]
+	ldr r0, [r4, #0xc] @ Actor.flags
 	movs r2, #0x80
 	lsls r2, r2, #9
 	ands r0, r2
@@ -10055,80 +10055,80 @@ ParadeActor_StateKlinger:
 	movs r0, #1
 	movs r1, #0x7f
 	bl PlaySfx
-	ldr r1, [r4, #0x18]
+	ldr r1, [r4, #0x18] @ Actor.anim
 	movs r2, #0
 	movs r0, #0x97
 	lsls r0, r0, #1
-	strh r0, [r1]
-	ldr r1, [r4, #0x18]
+	strh r0, [r1] @ AnimChannel.bank
+	ldr r1, [r4, #0x18] @ Actor.anim
 	movs r0, #0xff
-	strb r0, [r1, #8]
-	ldr r1, [r4, #0x18]
+	strb r0, [r1, #8] @ AnimChannel.spriteIndex
+	ldr r1, [r4, #0x18] @ Actor.anim
 	movs r0, #2
-	strb r0, [r1, #0x14]
-	ldr r0, [r4, #0xc]
+	strb r0, [r1, #0x14] @ AnimChannel.anim
+	ldr r0, [r4, #0xc] @ Actor.flags
 	movs r1, #1
 	orrs r0, r1
-	str r0, [r4, #0xc]
-	str r2, [r6]
+	str r0, [r4, #0xc] @ Actor.flags
+	str r2, [r6] @ ParadeActorData.step
 	adds r0, r4, #0
 	adds r0, #0x80
-	ldr r0, [r0]
+	ldr r0, [r0] @ Actor.motion
 	movs r1, #0x80
 	lsls r1, r1, #2
 	bl Motion_SetVelY
 _080B4F6C:
-	ldr r0, [r6]
+	ldr r0, [r6] @ ParadeActorData.step
 	cmp r0, #0
 	beq _080B4F78
 	cmp r0, #1
 	beq _080B4FCC
 	b _080B500E
 _080B4F78:
-	ldr r0, [r4, #0x18]
+	ldr r0, [r4, #0x18] @ Actor.anim
 	ldr r1, _080B4FC8 @ =gAnim_Klinger_SlideDown
 	movs r2, #0x40
 	bl AnimChannel_SetScriptKeepTime
 	adds r1, r4, #4
 	adds r5, r4, #0
 	adds r5, #0x80
-	ldr r2, [r5]
+	ldr r2, [r5] @ Actor.motion
 	adds r0, r4, #0
 	bl Motion_Apply
-	ldr r1, [r4, #4]
+	ldr r1, [r4, #4] @ Actor.y
 	movs r0, #0xbe
 	lsls r0, r0, #7
 	cmp r1, r0
 	ble _080B500E
-	ldr r0, [r5]
+	ldr r0, [r5] @ Actor.motion
 	movs r1, #0
 	bl Motion_SetTargetVelY
-	ldr r0, [r5]
+	ldr r0, [r5] @ Actor.motion
 	movs r1, #0x10
 	bl Motion_SetDecelY
-	ldr r0, [r5]
+	ldr r0, [r5] @ Actor.motion
 	movs r1, #0x2e
-	ldrsh r5, [r0, r1]
+	ldrsh r5, [r0, r1] @ Motion.velY
 	cmp r5, #0
 	bne _080B500E
 	movs r1, #0xa0
 	rsbs r1, r1, #0
 	bl Motion_SetTargetVelY
-	ldr r0, [r4, #0x18]
-	str r5, [r0, #0x1c]
+	ldr r0, [r4, #0x18] @ Actor.anim
+	str r5, [r0, #0x1c] @ AnimChannel.time
 	movs r0, #1
-	str r0, [r6]
+	str r0, [r6] @ ParadeActorData.step
 	b _080B500E
 	.hword 0x0000 @ alignment padding
 _080B4FC8:
 	.word gAnim_Klinger_SlideDown
 _080B4FCC:
-	ldr r0, [r4, #0x18]
+	ldr r0, [r4, #0x18] @ Actor.anim
 	ldr r1, _080B5014 @ =gAnim_Klinger_Climb
 	movs r2, #0x40
 	bl AnimChannel_SetScriptKeepTime
-	ldr r0, [r4, #0x18]
-	ldrb r0, [r0, #0x12]
+	ldr r0, [r4, #0x18] @ Actor.anim
+	ldrb r0, [r0, #0x12] @ AnimChannel.newFrame
 	lsls r0, r0, #0x18
 	asrs r0, r0, #0x18
 	cmp r0, #1
@@ -10145,10 +10145,10 @@ _080B4FF2:
 	adds r1, r4, #4
 	adds r0, r4, #0
 	adds r0, #0x80
-	ldr r2, [r0]
+	ldr r2, [r0] @ Actor.motion
 	adds r0, r4, #0
 	bl Motion_Apply
-	ldr r1, [r4, #4]
+	ldr r1, [r4, #4] @ Actor.y
 	ldr r0, _080B5018 @ =0xFFFFE200
 	cmp r1, r0
 	bge _080B500E
@@ -10170,41 +10170,41 @@ ParadeActor_StateKaboing:
 	push {r7}
 	adds r6, r0, #0
 	adds r7, r1, #0
-	ldr r0, [r6, #0xc]
+	ldr r0, [r6, #0xc] @ Actor.flags
 	movs r1, #0x80
 	lsls r1, r1, #9
 	ands r0, r1
 	cmp r0, #0
 	beq _080B50C8
-	ldr r1, [r6, #0x18]
+	ldr r1, [r6, #0x18] @ Actor.anim
 	movs r0, #0x95
 	lsls r0, r0, #1
-	strh r0, [r1]
-	ldr r1, [r6, #0x18]
+	strh r0, [r1] @ AnimChannel.bank
+	ldr r1, [r6, #0x18] @ Actor.anim
 	movs r0, #0xff
-	strb r0, [r1, #8]
-	ldr r0, [r6, #0x18]
+	strb r0, [r1, #8] @ AnimChannel.spriteIndex
+	ldr r0, [r6, #0x18] @ Actor.anim
 	movs r4, #1
-	strb r4, [r0, #0x14]
+	strb r4, [r0, #0x14] @ AnimChannel.anim
 	movs r0, #2
 	bl RandomBelow
 	cmp r0, #0
 	bne _080B5056
-	ldr r1, [r6, #0x18]
+	ldr r1, [r6, #0x18] @ Actor.anim
 	movs r0, #0x68
-	strh r0, [r1, #2]
+	strh r0, [r1, #2] @ AnimChannel.palette
 _080B5056:
-	ldr r1, [r6]
+	ldr r1, [r6] @ Actor.x
 	movs r0, #0xf0
 	lsls r0, r0, #7
 	cmp r1, r0
 	ble _080B5078
-	ldr r0, [r6, #0xc]
+	ldr r0, [r6, #0xc] @ Actor.flags
 	orrs r0, r4
-	str r0, [r6, #0xc]
+	str r0, [r6, #0xc] @ Actor.flags
 	adds r0, r6, #0
 	adds r0, #0x80
-	ldr r0, [r0]
+	ldr r0, [r0] @ Actor.motion
 	ldr r1, _080B5074 @ =0xFFFFFF00
 	bl Motion_SetVelX
 	b _080B5086
@@ -10213,14 +10213,14 @@ _080B5074:
 _080B5078:
 	adds r0, r6, #0
 	adds r0, #0x80
-	ldr r0, [r0]
+	ldr r0, [r0] @ Actor.motion
 	movs r1, #0x80
 	lsls r1, r1, #1
 	bl Motion_SetVelX
 _080B5086:
 	adds r4, r6, #0
 	adds r4, #0x80
-	ldr r5, [r4]
+	ldr r5, [r4] @ Actor.motion
 	movs r0, #0xc0
 	lsls r0, r0, #2
 	movs r1, #0xe0
@@ -10229,11 +10229,11 @@ _080B5086:
 	adds r1, r0, #0
 	adds r0, r5, #0
 	bl Motion_SetVelY
-	ldr r0, [r4]
+	ldr r0, [r4] @ Actor.motion
 	movs r1, #0x80
 	lsls r1, r1, #3
 	bl Motion_SetTargetVelY
-	ldr r4, [r4]
+	ldr r4, [r4] @ Actor.motion
 	movs r0, #0x20
 	movs r1, #0x28
 	bl RandomRange
@@ -10242,17 +10242,17 @@ _080B5086:
 	bl Motion_SetDecelY
 	movs r0, #0x3c
 	bl RandomBelow
-	str r0, [r6, #0x78]
+	str r0, [r6, #0x78] @ Actor.timer
 	movs r0, #0
-	str r0, [r7]
+	str r0, [r7] @ ParadeActorData.step
 _080B50C8:
-	ldr r0, [r6]
-	ldr r1, [r6, #4]
+	ldr r0, [r6] @ Actor.x
+	ldr r1, [r6, #4] @ Actor.y
 	movs r2, #0x7f
 	movs r3, #0xc8
 	bl GetPositionalVolume
 	mov r8, r0
-	ldr r0, [r7]
+	ldr r0, [r7] @ ParadeActorData.step
 	cmp r0, #1
 	beq _080B5102
 	cmp r0, #1
@@ -10265,33 +10265,33 @@ _080B50E6:
 	beq _080B516C
 	b _080B50FC
 _080B50EC:
-	ldr r0, [r6, #0x78]
+	ldr r0, [r6, #0x78] @ Actor.timer
 	cmp r0, #0
 	bne _080B50F8
 	movs r0, #1
-	str r0, [r7]
+	str r0, [r7] @ ParadeActorData.step
 	b _080B50FC
 _080B50F8:
 	subs r0, #1
-	str r0, [r6, #0x78]
+	str r0, [r6, #0x78] @ Actor.timer
 _080B50FC:
 	adds r4, r6, #0
 	adds r4, #0x80
 	b _080B51C2
 _080B5102:
-	ldr r0, [r7, #4]
-	ldr r2, [r6, #0x18]
+	ldr r0, [r7, #4] @ ParadeActorData.stepTimer
+	ldr r2, [r6, #0x18] @ Actor.anim
 	cmp r0, #0
 	beq _080B510E
 	movs r0, #0
-	str r0, [r2, #0x1c]
+	str r0, [r2, #0x1c] @ AnimChannel.time
 _080B510E:
 	ldr r1, _080B5168 @ =gAnim_Kaboing_Launch
 	adds r0, r2, #0
 	movs r2, #0x80
 	bl AnimChannel_SetScript
-	ldr r0, [r6, #0x18]
-	ldrb r0, [r0, #0x12]
+	ldr r0, [r6, #0x18] @ Actor.anim
+	ldrb r0, [r0, #0x12] @ AnimChannel.newFrame
 	lsls r0, r0, #0x18
 	asrs r0, r0, #0x18
 	cmp r0, #8
@@ -10309,12 +10309,12 @@ _080B513A:
 	adds r1, r6, #4
 	adds r4, r6, #0
 	adds r4, #0x80
-	ldr r2, [r4]
+	ldr r2, [r4] @ Actor.motion
 	adds r0, r6, #0
 	bl Motion_Apply
-	ldr r0, [r4]
+	ldr r0, [r4] @ Actor.motion
 	movs r1, #0x2e
-	ldrsh r0, [r0, r1]
+	ldrsh r0, [r0, r1] @ Motion.velY
 	cmp r0, #0
 	ble _080B51C2
 	movs r0, #0x94
@@ -10330,12 +10330,12 @@ _080B513A:
 _080B5168:
 	.word gAnim_Kaboing_Launch
 _080B516C:
-	ldr r0, [r7, #4]
-	ldr r2, [r6, #0x18]
+	ldr r0, [r7, #4] @ ParadeActorData.stepTimer
+	ldr r2, [r6, #0x18] @ Actor.anim
 	cmp r0, #0
 	beq _080B5178
 	movs r0, #0
-	str r0, [r2, #0x1c]
+	str r0, [r2, #0x1c] @ AnimChannel.time
 _080B5178:
 	ldr r1, _080B51F4 @ =gAnim_Kaboing_Land
 	adds r0, r2, #0
@@ -10344,10 +10344,10 @@ _080B5178:
 	adds r1, r6, #4
 	adds r4, r6, #0
 	adds r4, #0x80
-	ldr r2, [r4]
+	ldr r2, [r4] @ Actor.motion
 	adds r0, r6, #0
 	bl Motion_Apply
-	ldr r0, [r6, #4]
+	ldr r0, [r6, #4] @ Actor.y
 	movs r5, #0x96
 	lsls r5, r5, #8
 	cmp r0, r5
@@ -10357,33 +10357,33 @@ _080B5178:
 	movs r0, #0x22
 	mov r1, r8
 	bl PlaySfx
-	str r5, [r6, #4]
-	ldr r0, [r4]
+	str r5, [r6, #4] @ Actor.y
+	ldr r0, [r4] @ Actor.motion
 	movs r2, #0x2e
-	ldrsh r1, [r0, r2]
+	ldrsh r1, [r0, r2] @ Motion.velY
 	rsbs r1, r1, #0
 	bl Motion_SetVelY
-	ldr r0, [r4]
+	ldr r0, [r4] @ Actor.motion
 	movs r1, #0x80
 	lsls r1, r1, #3
 	bl Motion_SetTargetVelY
 	movs r0, #1
 _080B51C0:
-	str r0, [r7]
+	str r0, [r7] @ ParadeActorData.step
 _080B51C2:
-	ldr r0, [r4]
+	ldr r0, [r4] @ Actor.motion
 	movs r1, #0x2c
-	ldrsh r4, [r0, r1]
+	ldrsh r4, [r0, r1] @ Motion.velX
 	cmp r4, #0
 	bge _080B51D4
-	ldr r1, [r6]
+	ldr r1, [r6] @ Actor.x
 	ldr r0, _080B51F8 @ =0xFFFFEC00
 	cmp r1, r0
 	blt _080B51E2
 _080B51D4:
 	cmp r4, #0
 	ble _080B51E8
-	ldr r1, [r6]
+	ldr r1, [r6] @ Actor.x
 	movs r0, #0x82
 	lsls r0, r0, #9
 	cmp r1, r0
@@ -10407,29 +10407,29 @@ _080B51F8:
 ParadeActor_StateKlampon:
 	push {r4, r5, lr}
 	adds r4, r0, #0
-	ldr r0, [r4, #0xc]
+	ldr r0, [r4, #0xc] @ Actor.flags
 	movs r5, #0x80
 	lsls r5, r5, #9
 	ands r0, r5
 	cmp r0, #0
 	beq _080B522A
-	ldr r1, [r4, #0x18]
+	ldr r1, [r4, #0x18] @ Actor.anim
 	ldr r0, _080B5270 @ =0x0000012D
-	strh r0, [r1]
-	ldr r1, [r4, #0x18]
+	strh r0, [r1] @ AnimChannel.bank
+	ldr r1, [r4, #0x18] @ Actor.anim
 	movs r0, #0xff
-	strb r0, [r1, #8]
-	ldr r1, [r4, #0x18]
+	strb r0, [r1, #8] @ AnimChannel.spriteIndex
+	ldr r1, [r4, #0x18] @ Actor.anim
 	movs r0, #2
-	strb r0, [r1, #0x14]
+	strb r0, [r1, #0x14] @ AnimChannel.anim
 	adds r0, r4, #0
 	adds r0, #0x80
-	ldr r0, [r0]
+	ldr r0, [r0] @ Actor.motion
 	movs r1, #0xa0
 	bl Motion_SetVelX
 _080B522A:
-	ldr r0, [r4, #0x18]
-	ldrb r0, [r0, #0x12]
+	ldr r0, [r4, #0x18] @ Actor.anim
+	ldrb r0, [r0, #0x12] @ AnimChannel.newFrame
 	lsls r0, r0, #0x18
 	asrs r0, r0, #0x18
 	cmp r0, #9
@@ -10439,17 +10439,17 @@ _080B522A:
 	adds r2, r5, #0
 	bl PlaySfx
 _080B5240:
-	ldr r0, [r4, #0x18]
+	ldr r0, [r4, #0x18] @ Actor.anim
 	ldr r1, _080B5274 @ =gAnim_Klampon_Wait
 	movs r2, #0x40
 	bl AnimChannel_SetScriptKeepTime
 	adds r1, r4, #4
 	adds r0, r4, #0
 	adds r0, #0x80
-	ldr r2, [r0]
+	ldr r2, [r0] @ Actor.motion
 	adds r0, r4, #0
 	bl Motion_Apply
-	ldr r1, [r4]
+	ldr r1, [r4] @ Actor.x
 	movs r0, #0x82
 	lsls r0, r0, #9
 	cmp r1, r0
@@ -10471,36 +10471,36 @@ ParadeActor_StateKlobber:
 	push {r4, r5, r6, r7, lr}
 	adds r4, r0, #0
 	adds r5, r1, #0
-	ldr r0, [r4, #0xc]
+	ldr r0, [r4, #0xc] @ Actor.flags
 	movs r1, #0x80
 	lsls r1, r1, #9
 	ands r0, r1
 	cmp r0, #0
 	beq _080B52B6
-	ldr r1, [r4, #0x18]
+	ldr r1, [r4, #0x18] @ Actor.anim
 	movs r2, #0
-	ldrsh r0, [r1, r2]
+	ldrsh r0, [r1, r2] @ AnimChannel.bank
 	cmp r0, #0
 	bne _080B52A0
 	movs r0, #0x98
 	lsls r0, r0, #1
-	strh r0, [r1]
-	ldr r1, [r4, #0x18]
+	strh r0, [r1] @ AnimChannel.bank
+	ldr r1, [r4, #0x18] @ Actor.anim
 	movs r0, #0xff
-	strb r0, [r1, #8]
+	strb r0, [r1, #8] @ AnimChannel.spriteIndex
 _080B52A0:
-	ldr r1, [r4, #0x18]
+	ldr r1, [r4, #0x18] @ Actor.anim
 	movs r0, #0
-	strb r0, [r1, #0x14]
-	str r0, [r5]
+	strb r0, [r1, #0x14] @ AnimChannel.anim
+	str r0, [r5] @ ParadeActorData.step
 	adds r0, r4, #0
 	adds r0, #0x80
-	ldr r0, [r0]
+	ldr r0, [r0] @ Actor.motion
 	movs r1, #0xc0
 	lsls r1, r1, #2
 	bl Motion_SetVelY
 _080B52B6:
-	ldr r0, [r5]
+	ldr r0, [r5] @ ParadeActorData.step
 	cmp r0, #1
 	beq _080B52F0
 	cmp r0, #1
@@ -10517,7 +10517,7 @@ _080B52C6:
 _080B52D0:
 	b _080B5434
 _080B52D2:
-	ldr r0, [r4, #0x78]
+	ldr r0, [r4, #0x78] @ Actor.timer
 	cmp r0, #0
 	bne _080B52EA
 	movs r2, #0x80
@@ -10526,33 +10526,33 @@ _080B52D2:
 	movs r1, #0x7f
 	bl PlaySfx
 	movs r0, #1
-	str r0, [r5]
+	str r0, [r5] @ ParadeActorData.step
 	b _080B5434
 _080B52EA:
 	subs r0, #1
-	str r0, [r4, #0x78]
+	str r0, [r4, #0x78] @ Actor.timer
 	b _080B5434
 _080B52F0:
-	ldr r0, [r4, #0x18]
+	ldr r0, [r4, #0x18] @ Actor.anim
 	ldr r1, _080B5350 @ =gAnim_Klobber_Withdraw
 	movs r2, #0x40
 	bl AnimChannel_SetScriptKeepTime
 	adds r1, r4, #4
 	adds r6, r4, #0
 	adds r6, #0x80
-	ldr r2, [r6]
+	ldr r2, [r6] @ Actor.motion
 	adds r0, r4, #0
 	bl Motion_Apply
-	ldr r0, [r4, #4]
+	ldr r0, [r4, #4] @ Actor.y
 	movs r7, #0x96
 	lsls r7, r7, #8
 	cmp r0, r7
 	bgt _080B5314
 	b _080B5434
 _080B5314:
-	ldr r0, [r4, #0x18]
+	ldr r0, [r4, #0x18] @ Actor.anim
 	movs r2, #0
-	ldrsh r1, [r0, r2]
+	ldrsh r1, [r0, r2] @ AnimChannel.bank
 	ldr r0, _080B5354 @ =0x00000131
 	cmp r1, r0
 	bne _080B535C
@@ -10561,8 +10561,8 @@ _080B5314:
 	movs r0, #0xf
 	movs r1, #0x7f
 	bl PlaySfx
-	ldr r1, [r4]
-	ldr r2, [r4, #4]
+	ldr r1, [r4] @ Actor.x
+	ldr r2, [r4, #4] @ Actor.y
 	ldr r0, _080B5358 @ =0xFFFFF800
 	adds r2, r2, r0
 	movs r0, #0x26
@@ -10588,20 +10588,20 @@ _080B535C:
 	movs r0, #0x21
 	movs r1, #0x7f
 	bl PlaySfx
-	str r7, [r4, #4]
-	ldr r0, [r6]
+	str r7, [r4, #4] @ Actor.y
+	ldr r0, [r6] @ Actor.motion
 	movs r1, #0
 	bl Motion_SetVelY
 	movs r0, #2
-	str r0, [r5]
+	str r0, [r5] @ ParadeActorData.step
 	b _080B5434
 _080B5378:
-	ldr r0, [r5, #4]
-	ldr r2, [r4, #0x18]
+	ldr r0, [r5, #4] @ ParadeActorData.stepTimer
+	ldr r2, [r4, #0x18] @ Actor.anim
 	cmp r0, #0
 	beq _080B5384
 	movs r0, #0
-	str r0, [r2, #0x1c]
+	str r0, [r2, #0x1c] @ AnimChannel.time
 _080B5384:
 	ldr r1, _080B53A8 @ =gAnim_Klobber_PopOut
 	adds r0, r2, #0
@@ -10609,13 +10609,13 @@ _080B5384:
 	bl AnimChannel_SetScript
 	cmp r0, #0
 	beq _080B5434
-	ldr r0, [r4, #0xc]
+	ldr r0, [r4, #0xc] @ Actor.flags
 	movs r1, #1
 	ands r0, r1
 	cmp r0, #0
 	beq _080B53B0
 	adds r4, #0x80
-	ldr r0, [r4]
+	ldr r0, [r4] @ Actor.motion
 	ldr r1, _080B53AC @ =0xFFFFFC00
 	bl Motion_SetTargetVelX
 	b _080B53BC
@@ -10625,20 +10625,20 @@ _080B53AC:
 	.word 0xFFFFFC00
 _080B53B0:
 	adds r4, #0x80
-	ldr r0, [r4]
+	ldr r0, [r4] @ Actor.motion
 	movs r1, #0x80
 	lsls r1, r1, #3
 	bl Motion_SetTargetVelX
 _080B53BC:
-	ldr r0, [r4]
+	ldr r0, [r4] @ Actor.motion
 	movs r1, #0x20
 	bl Motion_SetDecelX
 	movs r0, #3
-	str r0, [r5]
+	str r0, [r5] @ ParadeActorData.step
 	b _080B5434
 _080B53CA:
-	ldr r0, [r4, #0x18]
-	ldrb r0, [r0, #0x12]
+	ldr r0, [r4, #0x18] @ Actor.anim
+	ldrb r0, [r0, #0x12] @ AnimChannel.newFrame
 	lsls r0, r0, #0x18
 	asrs r0, r0, #0x18
 	cmp r0, #8
@@ -10649,8 +10649,8 @@ _080B53CA:
 	movs r1, #0x7f
 	bl PlaySfx
 _080B53E2:
-	ldr r0, [r4, #0x18]
-	ldrb r0, [r0, #0x12]
+	ldr r0, [r4, #0x18] @ Actor.anim
+	ldrb r0, [r0, #0x12] @ AnimChannel.newFrame
 	lsls r0, r0, #0x18
 	asrs r0, r0, #0x18
 	cmp r0, #3
@@ -10661,12 +10661,12 @@ _080B53E2:
 	movs r1, #0x7f
 	bl PlaySfx
 _080B53FA:
-	ldr r0, [r5, #4]
-	ldr r2, [r4, #0x18]
+	ldr r0, [r5, #4] @ ParadeActorData.stepTimer
+	ldr r2, [r4, #0x18] @ Actor.anim
 	cmp r0, #0
 	beq _080B5406
 	movs r0, #0
-	str r0, [r2, #0x1c]
+	str r0, [r2, #0x1c] @ AnimChannel.time
 _080B5406:
 	ldr r1, _080B543C @ =gAnim_Klobber_Run
 	adds r0, r2, #0
@@ -10675,10 +10675,10 @@ _080B5406:
 	adds r1, r4, #4
 	adds r0, r4, #0
 	adds r0, #0x80
-	ldr r2, [r0]
+	ldr r2, [r0] @ Actor.motion
 	adds r0, r4, #0
 	bl Motion_Apply
-	ldr r0, [r4]
+	ldr r0, [r4] @ Actor.x
 	movs r1, #0xa0
 	lsls r1, r1, #5
 	adds r0, r0, r1
@@ -10701,36 +10701,36 @@ ParadeActor_StateKrook:
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	adds r6, r1, #0
-	ldr r0, [r5, #0xc]
+	ldr r0, [r5, #0xc] @ Actor.flags
 	movs r1, #0x80
 	lsls r1, r1, #9
 	ands r0, r1
 	cmp r0, #0
 	beq _080B549A
-	ldr r1, [r5, #0x18]
+	ldr r1, [r5, #0x18] @ Actor.anim
 	movs r0, #0x9a
 	lsls r0, r0, #1
-	strh r0, [r1]
-	ldr r1, [r5, #0x18]
+	strh r0, [r1] @ AnimChannel.bank
+	ldr r1, [r5, #0x18] @ Actor.anim
 	movs r0, #0xff
-	strb r0, [r1, #8]
-	ldr r1, [r5, #0x18]
+	strb r0, [r1, #8] @ AnimChannel.spriteIndex
+	ldr r1, [r5, #0x18] @ Actor.anim
 	movs r0, #5
-	strb r0, [r1, #0x14]
-	ldr r1, [r5]
+	strb r0, [r1, #0x14] @ AnimChannel.anim
+	ldr r1, [r5] @ Actor.x
 	movs r0, #0xf0
 	lsls r0, r0, #7
 	cmp r1, r0
 	ble _080B548C
 	adds r0, r5, #0
 	adds r0, #0x80
-	ldr r0, [r0]
+	ldr r0, [r0] @ Actor.motion
 	ldr r1, _080B5488 @ =0xFFFFFF00
 	bl Motion_SetVelX
-	ldr r0, [r5, #0xc]
+	ldr r0, [r5, #0xc] @ Actor.flags
 	movs r1, #1
 	orrs r0, r1
-	str r0, [r5, #0xc]
+	str r0, [r5, #0xc] @ Actor.flags
 	b _080B549A
 	.hword 0x0000 @ alignment padding
 _080B5488:
@@ -10738,12 +10738,12 @@ _080B5488:
 _080B548C:
 	adds r0, r5, #0
 	adds r0, #0x80
-	ldr r0, [r0]
+	ldr r0, [r0] @ Actor.motion
 	movs r1, #0x80
 	lsls r1, r1, #1
 	bl Motion_SetVelX
 _080B549A:
-	ldr r4, [r6]
+	ldr r4, [r6] @ ParadeActorData.step
 	cmp r4, #1
 	beq _080B5510
 	cmp r4, #1
@@ -10760,31 +10760,31 @@ _080B54AA:
 _080B54B4:
 	b _080B56E6
 _080B54B6:
-	ldr r0, [r5, #0x18]
+	ldr r0, [r5, #0x18] @ Actor.anim
 	ldr r1, _080B550C @ =gAnim_Krook_Walk
 	movs r2, #0x40
 	bl AnimChannel_SetScriptKeepTime
 	adds r1, r5, #4
 	adds r4, r5, #0
 	adds r4, #0x80
-	ldr r2, [r4]
+	ldr r2, [r4] @ Actor.motion
 	adds r0, r5, #0
 	bl Motion_Apply
-	ldr r0, [r5]
+	ldr r0, [r5] @ Actor.x
 	asrs r0, r0, #8
 	subs r0, #0x78
 	bl Abs
 	cmp r0, #0x27
 	bgt _080B54EA
-	ldr r0, [r4]
+	ldr r0, [r4] @ Actor.motion
 	movs r1, #0
 	bl Motion_SetVelX
-	ldr r0, [r6]
+	ldr r0, [r6] @ ParadeActorData.step
 	adds r0, #1
-	str r0, [r6]
+	str r0, [r6] @ ParadeActorData.step
 _080B54EA:
-	ldr r0, [r5, #0x18]
-	ldrb r0, [r0, #0x12]
+	ldr r0, [r5, #0x18] @ Actor.anim
+	ldrb r0, [r0, #0x12] @ AnimChannel.newFrame
 	lsls r0, r0, #0x18
 	asrs r0, r0, #0x18
 	cmp r0, #3
@@ -10803,12 +10803,12 @@ _080B54FC:
 _080B550C:
 	.word gAnim_Krook_Walk
 _080B5510:
-	ldr r0, [r6, #4]
-	ldr r2, [r5, #0x18]
+	ldr r0, [r6, #4] @ ParadeActorData.stepTimer
+	ldr r2, [r5, #0x18] @ Actor.anim
 	cmp r0, #0
 	beq _080B551C
 	movs r0, #0
-	str r0, [r2, #0x1c]
+	str r0, [r2, #0x1c] @ AnimChannel.time
 _080B551C:
 	ldr r1, _080B5578 @ =gAnim_Krook_ThrowHook
 	adds r0, r2, #0
@@ -10832,24 +10832,24 @@ _080B552C:
 	lsls r1, r1, #1
 	movs r2, #0
 	bl AnimChannel_New
-	ldr r0, [r5, #0x18]
-	ldr r0, [r0, #0x34]
-	strb r4, [r0, #0x14]
-	ldr r0, [r5, #0x18]
-	ldr r1, [r0, #0x34]
-	ldrb r0, [r0, #0x11]
-	strb r0, [r1, #0x11]
-	ldr r0, [r5, #0x18]
-	ldr r1, [r0, #0x34]
-	ldrb r0, [r0, #0x10]
+	ldr r0, [r5, #0x18] @ Actor.anim
+	ldr r0, [r0, #0x34] @ AnimChannel.next
+	strb r4, [r0, #0x14] @ AnimChannel.anim
+	ldr r0, [r5, #0x18] @ Actor.anim
+	ldr r1, [r0, #0x34] @ AnimChannel.next
+	ldrb r0, [r0, #0x11] @ AnimChannel.priority
+	strb r0, [r1, #0x11] @ AnimChannel.priority
+	ldr r0, [r5, #0x18] @ Actor.anim
+	ldr r1, [r0, #0x34] @ AnimChannel.next
+	ldrb r0, [r0, #0x10] @ AnimChannel.order
 	subs r0, #1
-	strb r0, [r1, #0x10]
-	ldr r0, [r5, #0xc]
+	strb r0, [r1, #0x10] @ AnimChannel.order
+	ldr r0, [r5, #0xc] @ Actor.flags
 	ands r0, r4
 	cmp r0, #0
 	beq _080B5584
-	ldr r0, [r5, #0x18]
-	ldr r1, [r0, #0x34]
+	ldr r0, [r5, #0x18] @ Actor.anim
+	ldr r1, [r0, #0x34] @ AnimChannel.next
 	ldr r0, _080B5580 @ =0x0000FFF2
 	b _080B558A
 	.hword 0x0000 @ alignment padding
@@ -10860,23 +10860,23 @@ _080B557C:
 _080B5580:
 	.word 0x0000FFF2
 _080B5584:
-	ldr r0, [r5, #0x18]
-	ldr r1, [r0, #0x34]
+	ldr r0, [r5, #0x18] @ Actor.anim
+	ldr r1, [r0, #0x34] @ AnimChannel.next
 	movs r0, #0xe
 _080B558A:
-	strh r0, [r1, #0x24]
-	ldr r0, [r5, #0x18]
-	ldr r1, [r0, #0x34]
+	strh r0, [r1, #0x24] @ AnimChannel.offsetX
+	ldr r0, [r5, #0x18] @ Actor.anim
+	ldr r1, [r0, #0x34] @ AnimChannel.next
 	ldr r0, _080B5598 @ =0x0000FFF5
-	strh r0, [r1, #0x26]
+	strh r0, [r1, #0x26] @ AnimChannel.offsetY
 	b _080B569C
 	.hword 0x0000 @ alignment padding
 _080B5598:
 	.word 0x0000FFF5
 _080B559C:
-	ldr r0, [r5, #0x18]
-	ldr r0, [r0, #0x34]
-	ldrb r0, [r0, #0x12]
+	ldr r0, [r5, #0x18] @ Actor.anim
+	ldr r0, [r0, #0x34] @ AnimChannel.next
+	ldrb r0, [r0, #0x12] @ AnimChannel.newFrame
 	lsls r0, r0, #0x18
 	asrs r0, r0, #0x18
 	cmp r0, #0
@@ -10891,9 +10891,9 @@ _080B559C:
 	movs r2, #0x7f
 	bl PlaySfxDelayed
 _080B55C0:
-	ldr r0, [r5, #0x18]
-	ldr r0, [r0, #0x34]
-	ldrb r0, [r0, #0x12]
+	ldr r0, [r5, #0x18] @ Actor.anim
+	ldr r0, [r0, #0x34] @ AnimChannel.next
+	ldrb r0, [r0, #0x12] @ AnimChannel.newFrame
 	lsls r0, r0, #0x18
 	asrs r0, r0, #0x18
 	cmp r0, #6
@@ -10908,30 +10908,30 @@ _080B55C0:
 	movs r2, #0x7f
 	bl PlaySfxDelayed
 _080B55E4:
-	ldr r0, [r6, #4]
+	ldr r0, [r6, #4] @ ParadeActorData.stepTimer
 	cmp r0, #0
 	beq _080B55F0
-	ldr r1, [r5, #0x18]
+	ldr r1, [r5, #0x18] @ Actor.anim
 	movs r0, #0
-	str r0, [r1, #0x1c]
+	str r0, [r1, #0x1c] @ AnimChannel.time
 _080B55F0:
-	ldr r0, [r5, #0x18]
+	ldr r0, [r5, #0x18] @ Actor.anim
 	ldr r1, _080B561C @ =gAnim_Krook_WaitForHook
 	movs r2, #0x30
 	bl AnimChannel_SetScriptKeepTime
-	ldr r0, [r5, #0x18]
-	ldr r0, [r0, #0x34]
+	ldr r0, [r5, #0x18] @ Actor.anim
+	ldr r0, [r0, #0x34] @ AnimChannel.next
 	ldr r1, _080B5620 @ =gAnim_ParadeActor_Krook
 	movs r2, #0x60
 	bl AnimChannel_SetScriptKeepTime
-	ldr r0, [r5, #0xc]
+	ldr r0, [r5, #0xc] @ Actor.flags
 	movs r1, #1
 	ands r0, r1
 	cmp r0, #0
 	beq _080B5624
-	ldr r0, [r5, #0x18]
-	ldr r1, [r0, #0x34]
-	ldrh r0, [r1, #0x24]
+	ldr r0, [r5, #0x18] @ Actor.anim
+	ldr r1, [r0, #0x34] @ AnimChannel.next
+	ldrh r0, [r1, #0x24] @ AnimChannel.offsetX
 	subs r0, #3
 	b _080B562C
 	.hword 0x0000 @ alignment padding
@@ -10940,20 +10940,20 @@ _080B561C:
 _080B5620:
 	.word gAnim_ParadeActor_Krook
 _080B5624:
-	ldr r0, [r5, #0x18]
-	ldr r1, [r0, #0x34]
-	ldrh r0, [r1, #0x24]
+	ldr r0, [r5, #0x18] @ Actor.anim
+	ldr r1, [r0, #0x34] @ AnimChannel.next
+	ldrh r0, [r1, #0x24] @ AnimChannel.offsetX
 	adds r0, #3
 _080B562C:
-	strh r0, [r1, #0x24]
-	ldr r0, [r5, #0x18]
-	ldr r0, [r0, #0x34]
+	strh r0, [r1, #0x24] @ AnimChannel.offsetX
+	ldr r0, [r5, #0x18] @ Actor.anim
+	ldr r0, [r0, #0x34] @ AnimChannel.next
 	movs r1, #0x24
-	ldrsh r0, [r0, r1]
+	ldrsh r0, [r0, r1] @ AnimChannel.offsetX
 	bl Abs
 	adds r4, r0, #0
 	asrs r4, r4, #1
-	ldr r1, [r5]
+	ldr r1, [r5] @ Actor.x
 	asrs r1, r1, #8
 	movs r0, #0x78
 	subs r0, r0, r1
@@ -10971,43 +10971,43 @@ _080B562C:
 	bl PlaySfxDelayed
 	adds r0, r5, #0
 	adds r0, #0x18
-	ldr r1, [r5, #0x18]
-	ldr r1, [r1, #0x34]
+	ldr r1, [r5, #0x18] @ Actor.anim
+	ldr r1, [r1, #0x34] @ AnimChannel.next
 	bl ActorList_RemoveAndFree
-	ldr r1, [r5]
-	ldr r2, [r5, #4]
+	ldr r1, [r5] @ Actor.x
+	ldr r2, [r5, #4] @ Actor.y
 	ldr r0, _080B56A4 @ =0xFFFFF500
 	adds r2, r2, r0
 	movs r0, #0x28
 	bl ParadeActor_Explode
 	adds r4, r5, #0
 	adds r4, #0x80
-	ldr r0, [r4]
+	ldr r0, [r4] @ Actor.motion
 	ldr r1, _080B56A8 @ =0xFFFFFE00
 	bl Motion_SetVelY
-	ldr r0, [r4]
+	ldr r0, [r4] @ Actor.motion
 	movs r1, #0x80
 	lsls r1, r1, #3
 	bl Motion_SetTargetVelY
-	ldr r0, [r4]
+	ldr r0, [r4] @ Actor.motion
 	movs r1, #0x20
 	bl Motion_SetDecelY
 _080B569C:
-	ldr r0, [r6]
+	ldr r0, [r6] @ ParadeActorData.step
 	adds r0, #1
-	str r0, [r6]
+	str r0, [r6] @ ParadeActorData.step
 	b _080B56E6
 _080B56A4:
 	.word 0xFFFFF500
 _080B56A8:
 	.word 0xFFFFFE00
 _080B56AC:
-	ldr r0, [r6, #4]
-	ldr r2, [r5, #0x18]
+	ldr r0, [r6, #4] @ ParadeActorData.stepTimer
+	ldr r2, [r5, #0x18] @ Actor.anim
 	cmp r0, #0
 	beq _080B56B8
 	movs r0, #0
-	str r0, [r2, #0x1c]
+	str r0, [r2, #0x1c] @ AnimChannel.time
 _080B56B8:
 	ldr r1, _080B56EC @ =gAnim_Krook_Defeated
 	adds r0, r2, #0
@@ -11016,15 +11016,15 @@ _080B56B8:
 	adds r1, r5, #4
 	adds r0, r5, #0
 	adds r0, #0x80
-	ldr r2, [r0]
+	ldr r2, [r0] @ Actor.motion
 	adds r0, r5, #0
 	bl Motion_Apply
 	ldr r0, _080B56F0 @ =gBackground
 	ldr r0, [r0]
-	ldr r0, [r0, #0x10]
+	ldr r0, [r0, #0x10] @ Background.height
 	adds r0, #0x28
 	lsls r0, r0, #8
-	ldr r1, [r5, #4]
+	ldr r1, [r5, #4] @ Actor.y
 	cmp r1, r0
 	ble _080B56E6
 	adds r0, r5, #0
@@ -11043,64 +11043,64 @@ ParadeActor_StateKutlass:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	adds r5, r1, #0
-	ldr r0, [r4, #0xc]
+	ldr r0, [r4, #0xc] @ Actor.flags
 	movs r1, #0x80
 	lsls r1, r1, #9
 	ands r0, r1
 	cmp r0, #0
 	beq _080B575E
-	ldr r1, [r4, #0x18]
+	ldr r1, [r4, #0x18] @ Actor.anim
 	movs r0, #0x9b
 	lsls r0, r0, #1
-	strh r0, [r1]
-	ldr r1, [r4, #0x18]
+	strh r0, [r1] @ AnimChannel.bank
+	ldr r1, [r4, #0x18] @ Actor.anim
 	movs r0, #0xff
-	strb r0, [r1, #8]
-	ldr r1, [r4, #0x18]
+	strb r0, [r1, #8] @ AnimChannel.spriteIndex
+	ldr r1, [r4, #0x18] @ Actor.anim
 	movs r0, #2
-	strb r0, [r1, #0x14]
-	ldr r1, [r4]
+	strb r0, [r1, #0x14] @ AnimChannel.anim
+	ldr r1, [r4] @ Actor.x
 	movs r0, #0xf0
 	lsls r0, r0, #7
 	cmp r1, r0
 	ble _080B5744
 	adds r0, r4, #0
 	adds r0, #0x80
-	ldr r0, [r0]
+	ldr r0, [r0] @ Actor.motion
 	ldr r1, _080B5740 @ =0xFFFFFF00
 	bl Motion_SetVelX
-	ldr r0, [r4, #0xc]
+	ldr r0, [r4, #0xc] @ Actor.flags
 	movs r1, #1
 	orrs r0, r1
-	str r0, [r4, #0xc]
-	ldr r1, [r4, #0x18]
+	str r0, [r4, #0xc] @ Actor.flags
+	ldr r1, [r4, #0x18] @ Actor.anim
 	movs r0, #0x7a
-	strh r0, [r1, #2]
+	strh r0, [r1, #2] @ AnimChannel.palette
 	b _080B5752
 _080B5740:
 	.word 0xFFFFFF00
 _080B5744:
 	adds r0, r4, #0
 	adds r0, #0x80
-	ldr r0, [r0]
+	ldr r0, [r0] @ Actor.motion
 	movs r1, #0x80
 	lsls r1, r1, #1
 	bl Motion_SetVelX
 _080B5752:
 	movs r0, #0x1e
 	bl RandomBelow
-	str r0, [r4, #0x78]
+	str r0, [r4, #0x78] @ Actor.timer
 	movs r0, #0
-	str r0, [r5]
+	str r0, [r5] @ ParadeActorData.step
 _080B575E:
-	ldr r0, [r5]
+	ldr r0, [r5] @ ParadeActorData.step
 	cmp r0, #1
 	beq _080B5768
 	cmp r0, #4
 	bne _080B5780
 _080B5768:
-	ldr r0, [r4, #0x18]
-	ldrb r0, [r0, #0x12]
+	ldr r0, [r4, #0x18] @ Actor.anim
+	ldrb r0, [r0, #0x12] @ AnimChannel.newFrame
 	lsls r0, r0, #0x18
 	asrs r0, r0, #0x18
 	cmp r0, #0xa
@@ -11111,7 +11111,7 @@ _080B5768:
 	movs r1, #0x3c
 	bl PlaySfx
 _080B5780:
-	ldr r0, [r5]
+	ldr r0, [r5] @ ParadeActorData.step
 	cmp r0, #4
 	bhi _080B586E
 	lsls r0, r0, #2
@@ -11128,92 +11128,92 @@ _080B5794: @ jump table
 	.word _080B5810
 	.word _080B5840
 _080B57A8:
-	ldr r0, [r4, #0x78]
+	ldr r0, [r4, #0x78] @ Actor.timer
 	cmp r0, #0
 	bne _080B57B4
 	movs r0, #1
-	str r0, [r5]
+	str r0, [r5] @ ParadeActorData.step
 	b _080B586E
 _080B57B4:
 	subs r0, #1
-	str r0, [r4, #0x78]
+	str r0, [r4, #0x78] @ Actor.timer
 	b _080B586E
 _080B57BA:
-	ldr r0, [r4, #0x18]
+	ldr r0, [r4, #0x18] @ Actor.anim
 	ldr r1, _080B57EC @ =gAnim_Kutlass_Charge
 	movs r2, #0x40
 	bl AnimChannel_SetScriptKeepTime
 	adds r1, r4, #4
 	adds r0, r4, #0
 	adds r0, #0x80
-	ldr r2, [r0]
+	ldr r2, [r0] @ Actor.motion
 	adds r0, r4, #0
 	bl Motion_Apply
-	ldr r0, [r4]
+	ldr r0, [r4] @ Actor.x
 	asrs r0, r0, #8
 	subs r0, #0x78
 	bl Abs
 	cmp r0, #0x1d
 	bgt _080B586E
-	ldr r0, [r4, #0x18]
+	ldr r0, [r4, #0x18] @ Actor.anim
 	movs r1, #0
-	str r1, [r0, #0x1c]
+	str r1, [r0, #0x1c] @ AnimChannel.time
 	movs r0, #2
-	str r0, [r5]
+	str r0, [r5] @ ParadeActorData.step
 	b _080B586E
 _080B57EC:
 	.word gAnim_Kutlass_Charge
 _080B57F0:
-	ldr r0, [r4, #0x18]
+	ldr r0, [r4, #0x18] @ Actor.anim
 	ldr r1, _080B580C @ =gAnim_Kutlass_Turn
 	movs r2, #0x40
 	bl AnimChannel_SetScript
 	cmp r0, #0
 	beq _080B586E
-	ldr r0, [r4, #0xc]
+	ldr r0, [r4, #0xc] @ Actor.flags
 	movs r1, #1
 	eors r0, r1
-	str r0, [r4, #0xc]
+	str r0, [r4, #0xc] @ Actor.flags
 	movs r0, #3
-	str r0, [r5]
+	str r0, [r5] @ ParadeActorData.step
 	b _080B586E
 _080B580C:
 	.word gAnim_Kutlass_Turn
 _080B5810:
-	ldr r0, [r4, #0x18]
+	ldr r0, [r4, #0x18] @ Actor.anim
 	ldr r1, _080B583C @ =gAnim_Kutlass_Turn
 	movs r2, #0x40
 	rsbs r2, r2, #0
 	bl AnimChannel_SetScript
 	cmp r0, #0
 	beq _080B586E
-	ldr r1, [r4, #0x18]
+	ldr r1, [r4, #0x18] @ Actor.anim
 	movs r0, #0
-	str r0, [r1, #0x1c]
+	str r0, [r1, #0x1c] @ AnimChannel.time
 	adds r0, r4, #0
 	adds r0, #0x80
-	ldr r0, [r0]
+	ldr r0, [r0] @ Actor.motion
 	movs r2, #0x2c
-	ldrsh r1, [r0, r2]
+	ldrsh r1, [r0, r2] @ Motion.velX
 	rsbs r1, r1, #0
 	bl Motion_SetVelX
 	movs r0, #4
-	str r0, [r5]
+	str r0, [r5] @ ParadeActorData.step
 	b _080B586E
 _080B583C:
 	.word gAnim_Kutlass_Turn
 _080B5840:
-	ldr r0, [r4, #0x18]
+	ldr r0, [r4, #0x18] @ Actor.anim
 	ldr r1, _080B5874 @ =gAnim_Kutlass_Charge
 	movs r2, #0x40
 	bl AnimChannel_SetScriptKeepTime
 	adds r1, r4, #4
 	adds r0, r4, #0
 	adds r0, #0x80
-	ldr r2, [r0]
+	ldr r2, [r0] @ Actor.motion
 	adds r0, r4, #0
 	bl Motion_Apply
-	ldr r0, [r4]
+	ldr r0, [r4] @ Actor.x
 	movs r1, #0xa0
 	lsls r1, r1, #5
 	adds r0, r0, r1
@@ -11235,7 +11235,7 @@ ParadeActor_StateKloak:
 	push {r4, r5, r6, r7, lr}
 	adds r5, r0, #0
 	adds r6, r1, #0
-	ldr r0, [r5, #0xc]
+	ldr r0, [r5, #0xc] @ Actor.flags
 	movs r7, #0x80
 	lsls r7, r7, #9
 	ands r0, r7
@@ -11245,37 +11245,37 @@ ParadeActor_StateKloak:
 	movs r1, #0x7f
 	adds r2, r7, #0
 	bl PlaySfx
-	ldr r1, [r5, #0x18]
+	ldr r1, [r5, #0x18] @ Actor.anim
 	movs r4, #0
 	ldr r0, _080B58E0 @ =0x0000012F
-	strh r0, [r1]
-	ldr r1, [r5, #0x18]
+	strh r0, [r1] @ AnimChannel.bank
+	ldr r1, [r5, #0x18] @ Actor.anim
 	movs r0, #0xff
-	strb r0, [r1, #8]
-	ldr r0, [r5, #0x18]
+	strb r0, [r1, #8] @ AnimChannel.spriteIndex
+	ldr r0, [r5, #0x18] @ Actor.anim
 	movs r1, #1
-	strb r1, [r0, #0x14]
-	ldr r0, [r5, #0xc]
+	strb r1, [r0, #0x14] @ AnimChannel.anim
+	ldr r0, [r5, #0xc] @ Actor.flags
 	orrs r0, r1
-	str r0, [r5, #0xc]
+	str r0, [r5, #0xc] @ Actor.flags
 	adds r0, r5, #0
 	adds r0, #0x80
-	ldr r0, [r0]
+	ldr r0, [r0] @ Actor.motion
 	adds r1, #0xff
 	bl Motion_SetVelY
-	str r4, [r6]
+	str r4, [r6] @ ParadeActorData.step
 _080B58BC:
-	ldr r0, [r5, #0x18]
+	ldr r0, [r5, #0x18] @ Actor.anim
 	ldr r1, _080B58E4 @ =gAnim_Kloak_GlideDown
 	movs r2, #0x30
 	bl AnimChannel_SetScriptKeepTime
 	adds r1, r5, #4
 	adds r4, r5, #0
 	adds r4, #0x80
-	ldr r2, [r4]
+	ldr r2, [r4] @ Actor.motion
 	adds r0, r5, #0
 	bl Motion_Apply
-	ldr r0, [r6]
+	ldr r0, [r6] @ ParadeActorData.step
 	cmp r0, #0
 	beq _080B58E8
 	cmp r0, #1
@@ -11286,7 +11286,7 @@ _080B58E0:
 _080B58E4:
 	.word gAnim_Kloak_GlideDown
 _080B58E8:
-	ldr r1, [r5, #4]
+	ldr r1, [r5, #4] @ Actor.y
 	movs r0, #0x8c
 	lsls r0, r0, #7
 	cmp r1, r0
@@ -11296,27 +11296,27 @@ _080B58E8:
 	movs r2, #0x7f
 	adds r3, r7, #0
 	bl PlaySfxDelayed
-	ldr r0, [r4]
+	ldr r0, [r4] @ Actor.motion
 	movs r1, #0
 	bl Motion_SetTargetVelY
-	ldr r0, [r4]
+	ldr r0, [r4] @ Actor.motion
 	movs r1, #4
 	bl Motion_SetDecelY
-	ldr r0, [r4]
+	ldr r0, [r4] @ Actor.motion
 	ldr r1, _080B5928 @ =0xFFFFFE80
 	bl Motion_SetTargetVelX
-	ldr r0, [r4]
+	ldr r0, [r4] @ Actor.motion
 	movs r1, #8
 	bl Motion_SetDecelX
-	ldr r0, [r6]
+	ldr r0, [r6] @ ParadeActorData.step
 	adds r0, #1
-	str r0, [r6]
+	str r0, [r6] @ ParadeActorData.step
 	b _080B593A
 	.hword 0x0000 @ alignment padding
 _080B5928:
 	.word 0xFFFFFE80
 _080B592C:
-	ldr r1, [r5]
+	ldr r1, [r5] @ Actor.x
 	ldr r0, _080B5940 @ =0xFFFFEC00
 	cmp r1, r0
 	bge _080B593A
@@ -11336,7 +11336,7 @@ ParadeActor_StateKannon:
 	push {r7}
 	adds r5, r0, #0
 	adds r6, r1, #0
-	ldr r0, [r5, #0xc]
+	ldr r0, [r5, #0xc] @ Actor.flags
 	movs r1, #0x80
 	lsls r1, r1, #9
 	mov r8, r1
@@ -11347,26 +11347,26 @@ ParadeActor_StateKannon:
 	movs r1, #0x7f
 	mov r2, r8
 	bl PlaySfx
-	ldr r1, [r5, #0x18]
+	ldr r1, [r5, #0x18] @ Actor.anim
 	movs r4, #0
 	movs r0, #0x96
 	lsls r0, r0, #1
-	strh r0, [r1]
-	ldr r1, [r5, #0x18]
+	strh r0, [r1] @ AnimChannel.bank
+	ldr r1, [r5, #0x18] @ Actor.anim
 	movs r0, #0xff
-	strb r0, [r1, #8]
-	ldr r1, [r5, #0x18]
+	strb r0, [r1, #8] @ AnimChannel.spriteIndex
+	ldr r1, [r5, #0x18] @ Actor.anim
 	movs r0, #4
-	strb r0, [r1, #0x14]
+	strb r0, [r1, #0x14] @ AnimChannel.anim
 	adds r0, r5, #0
 	adds r0, #0x80
-	ldr r0, [r0]
+	ldr r0, [r0] @ Actor.motion
 	movs r1, #0x80
 	lsls r1, r1, #3
 	bl Motion_SetVelY
-	str r4, [r6]
+	str r4, [r6] @ ParadeActorData.step
 _080B598C:
-	ldr r0, [r6]
+	ldr r0, [r6] @ ParadeActorData.step
 	cmp r0, #1
 	beq _080B5A1A
 	cmp r0, #1
@@ -11385,17 +11385,17 @@ _080B59A2:
 _080B59A8:
 	b _080B5B52
 _080B59AA:
-	ldr r0, [r5, #0x18]
+	ldr r0, [r5, #0x18] @ Actor.anim
 	ldr r1, _080B59F4 @ =gAnim_Kannon_IdleBall
 	movs r2, #0x18
 	bl AnimChannel_SetScriptKeepTime
 	adds r1, r5, #4
 	adds r4, r5, #0
 	adds r4, #0x80
-	ldr r2, [r4]
+	ldr r2, [r4] @ Actor.motion
 	adds r0, r5, #0
 	bl Motion_Apply
-	ldr r0, [r5, #4]
+	ldr r0, [r5, #4] @ Actor.y
 	movs r7, #0x96
 	lsls r7, r7, #8
 	cmp r0, r7
@@ -11407,9 +11407,9 @@ _080B59CE:
 	movs r1, #0x7f
 	mov r2, r8
 	bl PlaySfx
-	str r7, [r5, #4]
-	ldr r2, [r4]
-	ldrh r0, [r2, #0x2e]
+	str r7, [r5, #4] @ Actor.y
+	ldr r2, [r4] @ Actor.motion
+	ldrh r0, [r2, #0x2e] @ Motion.velY
 	lsls r1, r0, #0x10
 	ldr r0, _080B59F8 @ =0x011F0000
 	cmp r1, r0
@@ -11428,21 +11428,21 @@ _080B59FC:
 	rsbs r1, r1, #0
 	adds r0, r2, #0
 	bl Motion_SetVelY
-	ldr r0, [r4]
+	ldr r0, [r4] @ Actor.motion
 	movs r1, #0x80
 	lsls r1, r1, #3
 	bl Motion_SetTargetVelY
-	ldr r0, [r4]
+	ldr r0, [r4] @ Actor.motion
 	movs r1, #0x20
 	bl Motion_SetDecelY
 	b _080B5B52
 _080B5A1A:
-	ldr r0, [r6, #4]
-	ldr r2, [r5, #0x18]
+	ldr r0, [r6, #4] @ ParadeActorData.stepTimer
+	ldr r2, [r5, #0x18] @ Actor.anim
 	cmp r0, #0
 	beq _080B5A26
 	movs r0, #0
-	str r0, [r2, #0x1c]
+	str r0, [r2, #0x1c] @ AnimChannel.time
 _080B5A26:
 	ldr r1, _080B5A9C @ =gAnim_Kannon_FireBall
 	adds r0, r2, #0
@@ -11462,11 +11462,11 @@ _080B5A36:
 	movs r0, #9
 	movs r2, #0x46
 	bl PlaySfxDelayed
-	ldr r1, [r5]
+	ldr r1, [r5] @ Actor.x
 	movs r2, #0x80
 	lsls r2, r2, #4
 	adds r1, r1, r2
-	ldr r2, [r5, #4]
+	ldr r2, [r5, #4] @ Actor.y
 	ldr r0, _080B5AA4 @ =0xFFFFF000
 	adds r2, r2, r0
 	movs r0, #0x1c
@@ -11476,27 +11476,27 @@ _080B5A36:
 	movs r1, #0xd5
 	movs r2, #0
 	bl AnimChannel_New
-	ldr r0, [r5, #0x18]
-	ldr r1, [r0, #0x34]
+	ldr r0, [r5, #0x18] @ Actor.anim
+	ldr r1, [r0, #0x34] @ AnimChannel.next
 	movs r0, #0
-	strb r0, [r1, #0x14]
-	ldr r0, [r5, #0x18]
-	ldr r1, [r0, #0x34]
-	ldrb r0, [r0, #0x11]
-	strb r0, [r1, #0x11]
-	ldr r0, [r5, #0x18]
-	ldr r1, [r0, #0x34]
-	ldrb r0, [r0, #0x10]
+	strb r0, [r1, #0x14] @ AnimChannel.anim
+	ldr r0, [r5, #0x18] @ Actor.anim
+	ldr r1, [r0, #0x34] @ AnimChannel.next
+	ldrb r0, [r0, #0x11] @ AnimChannel.priority
+	strb r0, [r1, #0x11] @ AnimChannel.priority
+	ldr r0, [r5, #0x18] @ Actor.anim
+	ldr r1, [r0, #0x34] @ AnimChannel.next
+	ldrb r0, [r0, #0x10] @ AnimChannel.order
 	subs r0, #1
-	strb r0, [r1, #0x10]
-	ldr r0, [r5, #0x18]
-	ldr r1, [r0, #0x34]
+	strb r0, [r1, #0x10] @ AnimChannel.order
+	ldr r0, [r5, #0x18] @ Actor.anim
+	ldr r1, [r0, #0x34] @ AnimChannel.next
 	movs r0, #8
-	strh r0, [r1, #0x24]
-	ldr r0, [r5, #0x18]
-	ldr r1, [r0, #0x34]
+	strh r0, [r1, #0x24] @ AnimChannel.offsetX
+	ldr r0, [r5, #0x18] @ Actor.anim
+	ldr r1, [r0, #0x34] @ AnimChannel.next
 	ldr r0, _080B5AA8 @ =0x0000FFF0
-	strh r0, [r1, #0x26]
+	strh r0, [r1, #0x26] @ AnimChannel.offsetY
 	b _080B5AEE
 	.hword 0x0000 @ alignment padding
 _080B5A9C:
@@ -11508,26 +11508,26 @@ _080B5AA4:
 _080B5AA8:
 	.word 0x0000FFF0
 _080B5AAC:
-	ldr r0, [r6, #4]
-	ldr r2, [r5, #0x18]
+	ldr r0, [r6, #4] @ ParadeActorData.stepTimer
+	ldr r2, [r5, #0x18] @ Actor.anim
 	cmp r0, #0
 	beq _080B5AB8
 	movs r0, #0
-	str r0, [r2, #0x1c]
+	str r0, [r2, #0x1c] @ AnimChannel.time
 _080B5AB8:
 	ldr r1, _080B5AF8 @ =gAnim_Kannon_IdleBall
 	adds r0, r2, #0
 	movs r2, #0x18
 	bl AnimChannel_SetScriptKeepTime
-	ldr r0, [r5, #0x18]
-	ldr r1, [r0, #0x34]
-	ldrh r0, [r1, #0x24]
+	ldr r0, [r5, #0x18] @ Actor.anim
+	ldr r1, [r0, #0x34] @ AnimChannel.next
+	ldrh r0, [r1, #0x24] @ AnimChannel.offsetX
 	adds r0, #3
-	strh r0, [r1, #0x24]
-	ldr r0, [r5, #0x18]
-	ldr r1, [r0, #0x34]
+	strh r0, [r1, #0x24] @ AnimChannel.offsetX
+	ldr r0, [r5, #0x18] @ Actor.anim
+	ldr r1, [r0, #0x34] @ AnimChannel.next
 	movs r2, #0x24
-	ldrsh r0, [r1, r2]
+	ldrsh r0, [r1, r2] @ AnimChannel.offsetX
 	cmp r0, #0x82
 	ble _080B5B52
 	adds r0, r5, #0
@@ -11535,21 +11535,21 @@ _080B5AB8:
 	bl ActorList_RemoveAndFree
 	adds r0, r5, #0
 	adds r0, #0x80
-	ldr r0, [r0]
+	ldr r0, [r0] @ Actor.motion
 	movs r1, #0xc0
 	lsls r1, r1, #1
 	bl Motion_SetVelX
 _080B5AEE:
-	ldr r0, [r6]
+	ldr r0, [r6] @ ParadeActorData.step
 	adds r0, #1
-	str r0, [r6]
+	str r0, [r6] @ ParadeActorData.step
 	b _080B5B52
 	.hword 0x0000 @ alignment padding
 _080B5AF8:
 	.word gAnim_Kannon_IdleBall
 _080B5AFC:
-	ldr r0, [r5, #0x18]
-	ldrb r0, [r0, #0x12]
+	ldr r0, [r5, #0x18] @ Actor.anim
+	ldrb r0, [r0, #0x12] @ AnimChannel.newFrame
 	lsls r0, r0, #0x18
 	asrs r0, r0, #0x18
 	cmp r0, #0
@@ -11560,8 +11560,8 @@ _080B5AFC:
 	mov r2, r8
 	bl PlaySfx
 _080B5B14:
-	ldr r0, [r5, #0x18]
-	ldrb r0, [r0, #0x12]
+	ldr r0, [r5, #0x18] @ Actor.anim
+	ldrb r0, [r0, #0x12] @ AnimChannel.newFrame
 	lsls r0, r0, #0x18
 	asrs r0, r0, #0x18
 	cmp r0, #1
@@ -11571,17 +11571,17 @@ _080B5B14:
 	mov r2, r8
 	bl PlaySfx
 _080B5B2A:
-	ldr r0, [r5, #0x18]
+	ldr r0, [r5, #0x18] @ Actor.anim
 	ldr r1, _080B5B60 @ =gAnim_Kannon_Recoil
 	movs r2, #0x30
 	bl AnimChannel_SetScriptKeepTime
 	adds r1, r5, #4
 	adds r0, r5, #0
 	adds r0, #0x80
-	ldr r2, [r0]
+	ldr r2, [r0] @ Actor.motion
 	adds r0, r5, #0
 	bl Motion_Apply
-	ldr r1, [r5]
+	ldr r1, [r5] @ Actor.x
 	movs r0, #0x82
 	lsls r0, r0, #9
 	cmp r1, r0
@@ -11604,7 +11604,7 @@ ParadeActor_StateKruncha:
 	push {r4, r5, r6, r7, lr}
 	adds r5, r0, #0
 	adds r7, r1, #0
-	ldr r0, [r5, #0xc]
+	ldr r0, [r5, #0xc] @ Actor.flags
 	movs r1, #0x80
 	lsls r1, r1, #9
 	ands r0, r1
@@ -11618,28 +11618,28 @@ ParadeActor_StateKruncha:
 	adds r0, r4, #0
 	bl AnimBank_Load
 _080B5B88:
-	ldr r0, [r5, #0x18]
-	strh r4, [r0]
-	ldr r1, [r5, #0x18]
+	ldr r0, [r5, #0x18] @ Actor.anim
+	strh r4, [r0] @ AnimChannel.bank
+	ldr r1, [r5, #0x18] @ Actor.anim
 	movs r0, #0xff
-	strb r0, [r1, #8]
-	ldr r1, [r5, #0x18]
+	strb r0, [r1, #8] @ AnimChannel.spriteIndex
+	ldr r1, [r5, #0x18] @ Actor.anim
 	movs r0, #3
-	strb r0, [r1, #0x14]
-	ldr r1, [r5]
+	strb r0, [r1, #0x14] @ AnimChannel.anim
+	ldr r1, [r5] @ Actor.x
 	movs r0, #0xf0
 	lsls r0, r0, #7
 	cmp r1, r0
 	ble _080B5BC0
 	adds r0, r5, #0
 	adds r0, #0x80
-	ldr r0, [r0]
+	ldr r0, [r0] @ Actor.motion
 	ldr r1, _080B5BBC @ =0xFFFFFF00
 	bl Motion_SetVelX
-	ldr r0, [r5, #0xc]
+	ldr r0, [r5, #0xc] @ Actor.flags
 	movs r1, #1
 	orrs r0, r1
-	str r0, [r5, #0xc]
+	str r0, [r5, #0xc] @ Actor.flags
 	b _080B5BD4
 _080B5BB8:
 	.word 0x00000135
@@ -11648,23 +11648,23 @@ _080B5BBC:
 _080B5BC0:
 	adds r0, r5, #0
 	adds r0, #0x80
-	ldr r0, [r0]
+	ldr r0, [r0] @ Actor.motion
 	movs r1, #0x80
 	lsls r1, r1, #1
 	bl Motion_SetVelX
-	ldr r1, [r5, #0x18]
+	ldr r1, [r5, #0x18] @ Actor.anim
 	movs r0, #0x79
-	strh r0, [r1, #2]
+	strh r0, [r1, #2] @ AnimChannel.palette
 _080B5BD4:
 	movs r0, #0
-	str r0, [r7]
+	str r0, [r7] @ ParadeActorData.step
 _080B5BD8:
-	ldr r1, [r5, #0x18]
-	ldrb r0, [r1, #0x14]
+	ldr r1, [r5, #0x18] @ Actor.anim
+	ldrb r0, [r1, #0x14] @ AnimChannel.anim
 	cmp r0, #3
 	bne _080B5C0E
 	movs r0, #0x12
-	ldrsb r0, [r1, r0]
+	ldrsb r0, [r1, r0] @ AnimChannel.newFrame
 	cmp r0, #7
 	bne _080B5BF6
 	movs r0, #0x97
@@ -11674,8 +11674,8 @@ _080B5BD8:
 	movs r1, #0x7f
 	bl PlaySfx
 _080B5BF6:
-	ldr r0, [r5, #0x18]
-	ldrb r0, [r0, #0x12]
+	ldr r0, [r5, #0x18] @ Actor.anim
+	ldrb r0, [r0, #0x12] @ AnimChannel.newFrame
 	lsls r0, r0, #0x18
 	asrs r0, r0, #0x18
 	cmp r0, #1
@@ -11686,7 +11686,7 @@ _080B5BF6:
 	movs r1, #0x7f
 	bl PlaySfx
 _080B5C0E:
-	ldr r6, [r7]
+	ldr r6, [r7] @ ParadeActorData.step
 	cmp r6, #1
 	beq _080B5CB4
 	cmp r6, #1
@@ -11705,14 +11705,14 @@ _080B5C2A:
 	adds r1, r5, #4
 	adds r0, r5, #0
 	adds r0, #0x80
-	ldr r2, [r0]
+	ldr r2, [r0] @ Actor.motion
 	adds r0, r5, #0
 	bl Motion_Apply
-	ldr r0, [r5, #0x18]
+	ldr r0, [r5, #0x18] @ Actor.anim
 	ldr r1, _080B5CA0 @ =gAnim_Kruncha_Angry
 	movs r2, #0x45
 	bl AnimChannel_SetScriptKeepTime
-	ldr r0, [r5]
+	ldr r0, [r5] @ Actor.x
 	ldr r1, _080B5CA4 @ =0xFFFF9BFF
 	adds r0, r0, r1
 	ldr r1, _080B5CA8 @ =0x000027FE
@@ -11743,16 +11743,16 @@ _080B5C2A:
 	bl PlaySfxDelayed
 	movs r1, #0xf0
 	lsls r1, r1, #7
-	ldr r2, [r5, #4]
+	ldr r2, [r5, #4] @ Actor.y
 	ldr r0, _080B5CB0 @ =0xFFFFE800
 	adds r2, r2, r0
 	movs r0, #0x28
 	bl ParadeActor_Explode
-	ldr r1, [r5, #0x18]
+	ldr r1, [r5, #0x18] @ Actor.anim
 	movs r0, #0x78
-	strh r0, [r1, #2]
-	ldr r0, [r5, #0x18]
-	str r6, [r0, #0x1c]
+	strh r0, [r1, #2] @ AnimChannel.palette
+	ldr r0, [r5, #0x18] @ Actor.anim
+	str r6, [r0, #0x1c] @ AnimChannel.time
 	b _080B5CFA
 _080B5CA0:
 	.word gAnim_Kruncha_Angry
@@ -11765,7 +11765,7 @@ _080B5CAC:
 _080B5CB0:
 	.word 0xFFFFE800
 _080B5CB4:
-	ldr r0, [r5, #0x18]
+	ldr r0, [r5, #0x18] @ Actor.anim
 	ldr r1, _080B5CE0 @ =gAnim_Kruncha_GetAngry
 	movs r2, #0x60
 	bl AnimChannel_SetScript
@@ -11773,9 +11773,9 @@ _080B5CB4:
 	beq _080B5D40
 	adds r0, r5, #0
 	adds r0, #0x80
-	ldr r2, [r0]
+	ldr r2, [r0] @ Actor.motion
 	movs r0, #0x2c
-	ldrsh r1, [r2, r0]
+	ldrsh r1, [r2, r0] @ Motion.velX
 	movs r0, #0x80
 	lsls r0, r0, #1
 	cmp r1, r0
@@ -11795,39 +11795,39 @@ _080B5CE8:
 	adds r0, r2, #0
 	bl Motion_SetVelX
 _080B5CF2:
-	ldr r0, [r5, #0xc]
+	ldr r0, [r5, #0xc] @ Actor.flags
 	movs r1, #1
 	eors r0, r1
-	str r0, [r5, #0xc]
+	str r0, [r5, #0xc] @ Actor.flags
 _080B5CFA:
-	ldr r0, [r7]
+	ldr r0, [r7] @ ParadeActorData.step
 	adds r0, #1
-	str r0, [r7]
+	str r0, [r7] @ ParadeActorData.step
 	b _080B5D40
 _080B5D02:
 	adds r1, r5, #4
 	adds r4, r5, #0
 	adds r4, #0x80
-	ldr r2, [r4]
+	ldr r2, [r4] @ Actor.motion
 	adds r0, r5, #0
 	bl Motion_Apply
-	ldr r0, [r5, #0x18]
+	ldr r0, [r5, #0x18] @ Actor.anim
 	ldr r1, _080B5D48 @ =gAnim_Kruncha_Angry
 	movs r2, #0x57
 	bl AnimChannel_SetScriptKeepTime
-	ldr r0, [r4]
+	ldr r0, [r4] @ Actor.motion
 	movs r1, #0x2c
-	ldrsh r2, [r0, r1]
+	ldrsh r2, [r0, r1] @ Motion.velX
 	cmp r2, #0
 	bge _080B5D2C
-	ldr r1, [r5]
+	ldr r1, [r5] @ Actor.x
 	ldr r0, _080B5D4C @ =0xFFFFEC00
 	cmp r1, r0
 	blt _080B5D3A
 _080B5D2C:
 	cmp r2, #0
 	ble _080B5D40
-	ldr r1, [r5]
+	ldr r1, [r5] @ Actor.x
 	movs r0, #0x82
 	lsls r0, r0, #9
 	cmp r1, r0
@@ -11852,7 +11852,7 @@ ParadeActor_StateKlank:
 	push {r7}
 	adds r6, r0, #0
 	adds r7, r1, #0
-	ldr r0, [r6, #0xc]
+	ldr r0, [r6, #0xc] @ Actor.flags
 	movs r4, #0x80
 	lsls r4, r4, #9
 	ands r0, r4
@@ -11877,48 +11877,48 @@ _080B5D88:
 	movs r1, #0x32
 	adds r2, r4, #0
 	bl LoopSfx_Acquire
-	ldr r0, [r6, #0x18]
+	ldr r0, [r6, #0x18] @ Actor.anim
 	movs r4, #0
 	movs r1, #0
 	mov r8, r1
-	strh r5, [r0]
-	ldr r1, [r6, #0x18]
+	strh r5, [r0] @ AnimChannel.bank
+	ldr r1, [r6, #0x18] @ Actor.anim
 	movs r0, #0xff
-	strb r0, [r1, #8]
-	ldr r1, [r6, #0x18]
+	strb r0, [r1, #8] @ AnimChannel.spriteIndex
+	ldr r1, [r6, #0x18] @ Actor.anim
 	movs r0, #3
-	strb r0, [r1, #0x14]
+	strb r0, [r1, #0x14] @ AnimChannel.anim
 	adds r0, r6, #0
 	adds r0, #0x18
 	movs r1, #2
 	movs r2, #0
 	bl AnimChannel_New
-	ldr r0, [r6, #0x18]
-	ldr r0, [r0, #0x34]
-	strb r4, [r0, #0x14]
-	ldr r0, [r6, #0x18]
-	ldr r0, [r0, #0x34]
+	ldr r0, [r6, #0x18] @ Actor.anim
+	ldr r0, [r0, #0x34] @ AnimChannel.next
+	strb r4, [r0, #0x14] @ AnimChannel.anim
+	ldr r0, [r6, #0x18] @ Actor.anim
+	ldr r0, [r0, #0x34] @ AnimChannel.next
 	mov r1, r8
-	strh r1, [r0, #0x16]
-	ldr r0, [r6, #0x18]
-	ldr r1, [r0, #0x34]
-	ldrb r0, [r0, #0x10]
+	strh r1, [r0, #0x16] @ AnimChannel.frame
+	ldr r0, [r6, #0x18] @ Actor.anim
+	ldr r1, [r0, #0x34] @ AnimChannel.next
+	ldrb r0, [r0, #0x10] @ AnimChannel.order
 	adds r0, #1
-	strb r0, [r1, #0x10]
-	ldr r0, [r6, #0x18]
-	ldr r1, [r0, #0x34]
-	ldrb r0, [r0, #0x11]
-	strb r0, [r1, #0x11]
+	strb r0, [r1, #0x10] @ AnimChannel.order
+	ldr r0, [r6, #0x18] @ Actor.anim
+	ldr r1, [r0, #0x34] @ AnimChannel.next
+	ldrb r0, [r0, #0x11] @ AnimChannel.priority
+	strb r0, [r1, #0x11] @ AnimChannel.priority
 	adds r0, r6, #0
 	adds r0, #0x80
-	ldr r0, [r0]
+	ldr r0, [r0] @ Actor.motion
 	movs r1, #0x80
 	lsls r1, r1, #1
 	bl Motion_SetVelX
 	mov r0, r8
-	str r0, [r7]
+	str r0, [r7] @ ParadeActorData.step
 _080B5DE6:
-	ldr r4, [r7]
+	ldr r4, [r7] @ ParadeActorData.step
 	cmp r4, #1
 	beq _080B5E2C
 	cmp r4, #1
@@ -11937,33 +11937,33 @@ _080B5E02:
 	adds r1, r6, #4
 	adds r0, r6, #0
 	adds r0, #0x80
-	ldr r2, [r0]
+	ldr r2, [r0] @ Actor.motion
 	adds r0, r6, #0
 	bl Motion_Apply
-	ldr r0, [r6, #0x18]
+	ldr r0, [r6, #0x18] @ Actor.anim
 	ldr r1, _080B5E28 @ =gAnim_SkullCartB_Rider_3
 	movs r2, #0x60
 	bl AnimChannel_SetScriptKeepTime
-	ldr r1, [r6]
+	ldr r1, [r6] @ Actor.x
 	movs r0, #0xa0
 	lsls r0, r0, #7
 	cmp r1, r0
 	ble _080B5EF8
-	str r4, [r6, #0x78]
+	str r4, [r6, #0x78] @ Actor.timer
 	b _080B5E8C
 _080B5E28:
 	.word gAnim_SkullCartB_Rider_3
 _080B5E2C:
-	ldr r0, [r7, #4]
+	ldr r0, [r7, #4] @ ParadeActorData.stepTimer
 	cmp r0, #0
 	beq _080B5E38
-	ldr r1, [r6, #0x18]
+	ldr r1, [r6, #0x18] @ Actor.anim
 	movs r0, #0
-	str r0, [r1, #0x1c]
+	str r0, [r1, #0x1c] @ AnimChannel.time
 _080B5E38:
-	ldr r0, [r6, #0x78]
+	ldr r0, [r6, #0x78] @ Actor.timer
 	adds r0, #1
-	str r0, [r6, #0x78]
+	str r0, [r6, #0x78] @ Actor.timer
 	cmp r0, #0xa
 	bne _080B5E5E
 	movs r2, #0xd0
@@ -11972,9 +11972,9 @@ _080B5E38:
 	movs r1, #0x7f
 	bl PlaySfx
 	ldr r0, _080B5E94 @ =ParadeActor_StateKlankBarrel+1
-	ldr r1, [r6]
+	ldr r1, [r6] @ Actor.x
 	asrs r1, r1, #8
-	ldr r2, [r6, #4]
+	ldr r2, [r6, #4] @ Actor.y
 	asrs r2, r2, #8
 	subs r2, #0x20
 	bl Parade_SpawnActor
@@ -11982,62 +11982,62 @@ _080B5E5E:
 	adds r1, r6, #4
 	adds r4, r6, #0
 	adds r4, #0x80
-	ldr r2, [r4]
+	ldr r2, [r4] @ Actor.motion
 	adds r0, r6, #0
 	bl Motion_Apply
-	ldr r0, [r6, #0x18]
+	ldr r0, [r6, #0x18] @ Actor.anim
 	ldr r1, _080B5E98 @ =gAnim_SkullCartB_Rider_2
 	movs r2, #0x80
 	bl AnimChannel_SetScript
 	cmp r0, #0
 	beq _080B5EF8
-	ldr r0, [r4]
+	ldr r0, [r4] @ Actor.motion
 	movs r1, #0x80
 	lsls r1, r1, #2
 	bl Motion_SetTargetVelX
-	ldr r0, [r4]
+	ldr r0, [r4] @ Actor.motion
 	movs r1, #2
 	bl Motion_SetDecelX
 _080B5E8C:
-	ldr r0, [r7]
+	ldr r0, [r7] @ ParadeActorData.step
 	adds r0, #1
-	str r0, [r7]
+	str r0, [r7] @ ParadeActorData.step
 	b _080B5EF8
 _080B5E94:
 	.word ParadeActor_StateKlankBarrel+1
 _080B5E98:
 	.word gAnim_SkullCartB_Rider_2
 _080B5E9C:
-	ldr r0, [r7, #4]
+	ldr r0, [r7, #4] @ ParadeActorData.stepTimer
 	cmp r0, #0
 	beq _080B5EA8
-	ldr r1, [r6, #0x18]
+	ldr r1, [r6, #0x18] @ Actor.anim
 	movs r0, #0
-	str r0, [r1, #0x1c]
+	str r0, [r1, #0x1c] @ AnimChannel.time
 _080B5EA8:
 	adds r1, r6, #4
 	adds r4, r6, #0
 	adds r4, #0x80
-	ldr r2, [r4]
+	ldr r2, [r4] @ Actor.motion
 	adds r0, r6, #0
 	bl Motion_Apply
-	ldr r0, [r6, #0x18]
+	ldr r0, [r6, #0x18] @ Actor.anim
 	ldr r1, _080B5F04 @ =gAnim_SkullCartB_Rider_3
 	movs r2, #0x60
 	bl AnimChannel_SetScriptKeepTime
-	ldr r0, [r4]
+	ldr r0, [r4] @ Actor.motion
 	movs r1, #0x2c
-	ldrsh r2, [r0, r1]
+	ldrsh r2, [r0, r1] @ Motion.velX
 	cmp r2, #0
 	bge _080B5ED2
-	ldr r1, [r6]
+	ldr r1, [r6] @ Actor.x
 	ldr r0, _080B5F08 @ =0xFFFFEC00
 	cmp r1, r0
 	blt _080B5EE0
 _080B5ED2:
 	cmp r2, #0
 	ble _080B5EF8
-	ldr r1, [r6]
+	ldr r1, [r6] @ Actor.x
 	movs r0, #0x82
 	lsls r0, r0, #9
 	cmp r1, r0
@@ -12047,8 +12047,8 @@ _080B5EE0:
 	bl LoopSfx_ReleaseAndStop
 	adds r0, r6, #0
 	adds r0, #0x18
-	ldr r1, [r6, #0x18]
-	ldr r1, [r1, #0x34]
+	ldr r1, [r6, #0x18] @ Actor.anim
+	ldr r1, [r1, #0x34] @ AnimChannel.next
 	bl ActorList_RemoveAndFree
 	adds r0, r6, #0
 	bl Actor_Destroy
@@ -12068,7 +12068,7 @@ _080B5F08:
 ParadeActor_StateKlankBarrel:
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
-	ldr r0, [r5, #0xc]
+	ldr r0, [r5, #0xc] @ Actor.flags
 	movs r1, #0x80
 	lsls r1, r1, #9
 	ands r0, r1
@@ -12089,41 +12089,41 @@ _080B5F2E:
 	movs r0, #2
 	bl AnimBank_Load
 _080B5F3E:
-	ldr r1, [r5, #0x18]
+	ldr r1, [r5, #0x18] @ Actor.anim
 	movs r2, #0x1f
 	movs r0, #0x1f
-	strh r0, [r1]
-	ldr r1, [r5, #0x18]
+	strh r0, [r1] @ AnimChannel.bank
+	ldr r1, [r5, #0x18] @ Actor.anim
 	movs r0, #0xff
-	strb r0, [r1, #8]
-	ldr r1, [r5, #0x18]
+	strb r0, [r1, #8] @ AnimChannel.spriteIndex
+	ldr r1, [r5, #0x18] @ Actor.anim
 	movs r0, #2
-	strb r0, [r1, #0x14]
-	ldr r0, [r5, #0x18]
-	strb r2, [r0, #0x10]
+	strb r0, [r1, #0x14] @ AnimChannel.anim
+	ldr r0, [r5, #0x18] @ Actor.anim
+	strb r2, [r0, #0x10] @ AnimChannel.order
 	adds r4, r5, #0
 	adds r4, #0x80
-	ldr r0, [r4]
+	ldr r0, [r4] @ Actor.motion
 	ldr r1, _080B5FC0 @ =0xFFFFFE80
 	bl Motion_SetVelX
-	ldr r0, [r4]
+	ldr r0, [r4] @ Actor.motion
 	ldr r1, _080B5FC4 @ =0xFFFFFD80
 	bl Motion_SetVelY
-	ldr r0, [r4]
+	ldr r0, [r4] @ Actor.motion
 	movs r1, #0x80
 	lsls r1, r1, #3
 	bl Motion_SetTargetVelY
-	ldr r0, [r4]
+	ldr r0, [r4] @ Actor.motion
 	movs r1, #0x30
 	bl Motion_SetDecelY
 _080B5F7C:
 	adds r1, r5, #4
 	adds r4, r5, #0
 	adds r4, #0x80
-	ldr r2, [r4]
+	ldr r2, [r4] @ Actor.motion
 	adds r0, r5, #0
 	bl Motion_Apply
-	ldr r0, [r5, #4]
+	ldr r0, [r5, #4] @ Actor.y
 	movs r6, #0x96
 	lsls r6, r6, #8
 	cmp r0, r6
@@ -12134,9 +12134,9 @@ _080B5F7C:
 	lsls r2, r2, #9
 	movs r1, #0x7f
 	bl PlaySfx
-	str r6, [r5, #4]
-	ldr r2, [r4]
-	ldrh r0, [r2, #0x2e]
+	str r6, [r5, #4] @ Actor.y
+	ldr r2, [r4] @ Actor.motion
+	ldrh r0, [r2, #0x2e] @ Motion.velY
 	lsls r1, r0, #0x10
 	asrs r0, r1, #0x10
 	cmp r0, #0xff
@@ -12157,15 +12157,15 @@ _080B5FC8:
 	rsbs r1, r1, #0
 	adds r0, r2, #0
 	bl Motion_SetVelY
-	ldr r0, [r4]
+	ldr r0, [r4] @ Actor.motion
 	movs r1, #0x80
 	lsls r1, r1, #3
 	bl Motion_SetTargetVelY
 _080B5FDC:
-	ldr r0, [r5, #0x18]
+	ldr r0, [r5, #0x18] @ Actor.anim
 	movs r1, #0x40
 	bl AnimChannel_AdvanceLooped
-	ldr r1, [r5]
+	ldr r1, [r5] @ Actor.x
 	ldr r0, _080B5FF8 @ =0xFFFFEC00
 	cmp r1, r0
 	bge _080B5FF2
@@ -12186,7 +12186,7 @@ ParadeActor_StateKackle:
 	push {r6, r7}
 	adds r7, r0, #0
 	adds r6, r1, #0
-	ldr r0, [r7, #0xc]
+	ldr r0, [r7, #0xc] @ Actor.flags
 	movs r1, #0x80
 	lsls r1, r1, #9
 	ands r0, r1
@@ -12200,99 +12200,99 @@ ParadeActor_StateKackle:
 	mov r0, r8
 	bl AnimBank_Load
 _080B6026:
-	ldr r0, [r7, #0x18]
+	ldr r0, [r7, #0x18] @ Actor.anim
 	movs r1, #0
 	mov sb, r1
 	movs r5, #0
 	mov r1, r8
-	strh r1, [r0]
-	ldr r1, [r7, #0x18]
+	strh r1, [r0] @ AnimChannel.bank
+	ldr r1, [r7, #0x18] @ Actor.anim
 	movs r0, #0xff
-	strb r0, [r1, #8]
-	ldr r1, [r7, #0x18]
+	strb r0, [r1, #8] @ AnimChannel.spriteIndex
+	ldr r1, [r7, #0x18] @ Actor.anim
 	movs r0, #2
-	strb r0, [r1, #0x14]
+	strb r0, [r1, #0x14] @ AnimChannel.anim
 	adds r4, r7, #0
 	adds r4, #0x18
 	adds r0, r4, #0
 	mov r1, r8
 	movs r2, #0
 	bl AnimChannel_New
-	ldr r0, [r7, #0x18]
-	ldr r0, [r0, #0x34]
+	ldr r0, [r7, #0x18] @ Actor.anim
+	ldr r0, [r0, #0x34] @ AnimChannel.next
 	mov r1, sb
-	strb r1, [r0, #0x14]
-	ldr r0, [r7, #0x18]
-	ldr r0, [r0, #0x34]
-	strh r5, [r0, #0x16]
-	ldr r0, [r7, #0x18]
-	ldr r1, [r0, #0x34]
-	ldrb r0, [r0, #0x10]
+	strb r1, [r0, #0x14] @ AnimChannel.anim
+	ldr r0, [r7, #0x18] @ Actor.anim
+	ldr r0, [r0, #0x34] @ AnimChannel.next
+	strh r5, [r0, #0x16] @ AnimChannel.frame
+	ldr r0, [r7, #0x18] @ Actor.anim
+	ldr r1, [r0, #0x34] @ AnimChannel.next
+	ldrb r0, [r0, #0x10] @ AnimChannel.order
 	adds r0, #1
-	strb r0, [r1, #0x10]
-	ldr r0, [r7, #0x18]
-	ldr r1, [r0, #0x34]
-	ldrb r0, [r0, #0x11]
-	strb r0, [r1, #0x11]
+	strb r0, [r1, #0x10] @ AnimChannel.order
+	ldr r0, [r7, #0x18] @ Actor.anim
+	ldr r1, [r0, #0x34] @ AnimChannel.next
+	ldrb r0, [r0, #0x11] @ AnimChannel.priority
+	strb r0, [r1, #0x11] @ AnimChannel.priority
 	adds r0, r4, #0
 	mov r1, r8
 	movs r2, #0
 	bl AnimChannel_New
-	ldr r0, [r7, #0x18]
-	ldr r0, [r0, #0x34]
-	ldr r0, [r0, #0x34]
+	ldr r0, [r7, #0x18] @ Actor.anim
+	ldr r0, [r0, #0x34] @ AnimChannel.next
+	ldr r0, [r0, #0x34] @ AnimChannel.next
 	movs r4, #1
-	strb r4, [r0, #0x14]
-	ldr r0, [r7, #0x18]
-	ldr r0, [r0, #0x34]
-	ldr r0, [r0, #0x34]
-	strh r5, [r0, #0x16]
-	ldr r1, [r7, #0x18]
-	ldr r0, [r1, #0x34]
-	ldr r2, [r0, #0x34]
-	ldrb r0, [r1, #0x10]
+	strb r4, [r0, #0x14] @ AnimChannel.anim
+	ldr r0, [r7, #0x18] @ Actor.anim
+	ldr r0, [r0, #0x34] @ AnimChannel.next
+	ldr r0, [r0, #0x34] @ AnimChannel.next
+	strh r5, [r0, #0x16] @ AnimChannel.frame
+	ldr r1, [r7, #0x18] @ Actor.anim
+	ldr r0, [r1, #0x34] @ AnimChannel.next
+	ldr r2, [r0, #0x34] @ AnimChannel.next
+	ldrb r0, [r1, #0x10] @ AnimChannel.order
 	subs r0, #1
-	strb r0, [r2, #0x10]
-	ldr r1, [r7, #0x18]
-	ldr r0, [r1, #0x34]
-	ldr r2, [r0, #0x34]
-	ldrb r0, [r1, #0x11]
-	strb r0, [r2, #0x11]
-	ldr r0, [r7, #0xc]
+	strb r0, [r2, #0x10] @ AnimChannel.order
+	ldr r1, [r7, #0x18] @ Actor.anim
+	ldr r0, [r1, #0x34] @ AnimChannel.next
+	ldr r2, [r0, #0x34] @ AnimChannel.next
+	ldrb r0, [r1, #0x11] @ AnimChannel.priority
+	strb r0, [r2, #0x11] @ AnimChannel.priority
+	ldr r0, [r7, #0xc] @ Actor.flags
 	movs r1, #4
 	orrs r0, r1
-	str r0, [r7, #0xc]
+	str r0, [r7, #0xc] @ Actor.flags
 	adds r0, r7, #0
 	adds r0, #0x80
-	ldr r0, [r0]
+	ldr r0, [r0] @ Actor.motion
 	movs r1, #0xc0
 	lsls r1, r1, #1
 	bl Motion_SetVelX
-	strh r5, [r6, #8]
-	ldr r0, [r7, #4]
-	str r0, [r6, #0x10]
-	str r4, [r6]
+	strh r5, [r6, #8] @ ParadeActorData.angle
+	ldr r0, [r7, #4] @ Actor.y
+	str r0, [r6, #0x10] @ ParadeActorData.baseY
+	str r4, [r6] @ ParadeActorData.step
 _080B60BC:
 	adds r1, r7, #4
 	adds r4, r7, #0
 	adds r4, #0x80
-	ldr r2, [r4]
+	ldr r2, [r4] @ Actor.motion
 	adds r0, r7, #0
 	bl Motion_Apply
 	movs r1, #0x80
 	lsls r1, r1, #3
 	adds r0, r1, #0
-	ldrh r1, [r6, #8]
+	ldrh r1, [r6, #8] @ ParadeActorData.angle
 	adds r0, r0, r1
-	strh r0, [r6, #8]
-	ldrh r0, [r6, #8]
+	strh r0, [r6, #8] @ ParadeActorData.angle
+	ldrh r0, [r6, #8] @ ParadeActorData.angle
 	bl Sin
 	lsls r0, r0, #0x10
 	asrs r0, r0, #0xe
-	ldr r1, [r6, #0x10]
+	ldr r1, [r6, #0x10] @ ParadeActorData.baseY
 	adds r1, r1, r0
-	str r1, [r7, #4]
-	ldr r5, [r6]
+	str r1, [r7, #4] @ Actor.y
+	ldr r5, [r6] @ ParadeActorData.step
 	cmp r5, #0
 	beq _080B60F8
 	cmp r5, #1
@@ -12302,11 +12302,11 @@ _080B60BC:
 _080B60F4:
 	.word 0x0000012B
 _080B60F8:
-	ldr r0, [r6, #4]
-	ldr r2, [r7, #0x18]
+	ldr r0, [r6, #4] @ ParadeActorData.stepTimer
+	ldr r2, [r7, #0x18] @ Actor.anim
 	cmp r0, #0
 	beq _080B6102
-	str r5, [r2, #0x1c]
+	str r5, [r2, #0x1c] @ AnimChannel.time
 _080B6102:
 	ldr r1, _080B6124 @ =gAnim_Kackle_Update
 	adds r0, r2, #0
@@ -12314,19 +12314,19 @@ _080B6102:
 	bl AnimChannel_SetScript
 	cmp r0, #0
 	beq _080B614C
-	ldr r0, [r7, #0x18]
-	str r5, [r0, #0x1c]
-	strh r5, [r0, #0x16]
+	ldr r0, [r7, #0x18] @ Actor.anim
+	str r5, [r0, #0x1c] @ AnimChannel.time
+	strh r5, [r0, #0x16] @ AnimChannel.frame
 	movs r0, #0x64
 	bl RandomBelow
-	str r0, [r7, #0x78]
+	str r0, [r7, #0x78] @ Actor.timer
 	movs r0, #1
-	str r0, [r6]
+	str r0, [r6] @ ParadeActorData.step
 	b _080B614C
 _080B6124:
 	.word gAnim_Kackle_Update
 _080B6128:
-	ldr r5, [r7, #0x78]
+	ldr r5, [r7, #0x78] @ Actor.timer
 	cmp r5, #0
 	bne _080B6148
 	movs r0, #0xa7
@@ -12338,25 +12338,25 @@ _080B6128:
 	movs r0, #0x44
 	movs r1, #0x7f
 	bl PlaySfx
-	str r5, [r6]
+	str r5, [r6] @ ParadeActorData.step
 	b _080B614C
 _080B6148:
 	subs r0, r5, #1
-	str r0, [r7, #0x78]
+	str r0, [r7, #0x78] @ Actor.timer
 _080B614C:
-	ldr r0, [r4]
+	ldr r0, [r4] @ Actor.motion
 	movs r1, #0x2c
-	ldrsh r4, [r0, r1]
+	ldrsh r4, [r0, r1] @ Motion.velX
 	cmp r4, #0
 	bge _080B615E
-	ldr r1, [r7]
+	ldr r1, [r7] @ Actor.x
 	ldr r0, _080B6198 @ =0xFFFFEC00
 	cmp r1, r0
 	blt _080B616C
 _080B615E:
 	cmp r4, #0
 	ble _080B618C
-	ldr r1, [r7]
+	ldr r1, [r7] @ Actor.x
 	movs r0, #0x82
 	lsls r0, r0, #9
 	cmp r1, r0
@@ -12364,13 +12364,13 @@ _080B615E:
 _080B616C:
 	adds r4, r7, #0
 	adds r4, #0x18
-	ldr r0, [r7, #0x18]
-	ldr r0, [r0, #0x34]
-	ldr r1, [r0, #0x34]
+	ldr r0, [r7, #0x18] @ Actor.anim
+	ldr r0, [r0, #0x34] @ AnimChannel.next
+	ldr r1, [r0, #0x34] @ AnimChannel.next
 	adds r0, r4, #0
 	bl ActorList_RemoveAndFree
-	ldr r0, [r7, #0x18]
-	ldr r1, [r0, #0x34]
+	ldr r0, [r7, #0x18] @ Actor.anim
+	ldr r1, [r0, #0x34] @ AnimChannel.next
 	adds r0, r4, #0
 	bl ActorList_RemoveAndFree
 	adds r0, r7, #0
@@ -12390,7 +12390,7 @@ ParadeActor_StateKlubba:
 	push {r4, r5, r6, r7, lr}
 	adds r5, r0, #0
 	adds r6, r1, #0
-	ldr r0, [r5, #0xc]
+	ldr r0, [r5, #0xc] @ Actor.flags
 	movs r7, #0x80
 	lsls r7, r7, #9
 	ands r0, r7
@@ -12405,41 +12405,41 @@ ParadeActor_StateKlubba:
 	movs r0, #0xdc
 	movs r1, #0x7f
 	bl PlaySfx
-	ldr r1, [r5, #0x18]
+	ldr r1, [r5, #0x18] @ Actor.anim
 	movs r4, #0
 	movs r0, #0xe4
-	strh r0, [r1]
-	ldr r1, [r5, #0x18]
+	strh r0, [r1] @ AnimChannel.bank
+	ldr r1, [r5, #0x18] @ Actor.anim
 	movs r0, #0xff
-	strb r0, [r1, #8]
-	ldr r0, [r5, #0x18]
-	str r4, [r0, #0x1c]
-	ldr r0, [r5, #0xc]
+	strb r0, [r1, #8] @ AnimChannel.spriteIndex
+	ldr r0, [r5, #0x18] @ Actor.anim
+	str r4, [r0, #0x1c] @ AnimChannel.time
+	ldr r0, [r5, #0xc] @ Actor.flags
 	movs r1, #1
 	orrs r0, r1
-	str r0, [r5, #0xc]
+	str r0, [r5, #0xc] @ Actor.flags
 	adds r0, r5, #0
 	adds r0, #0x18
 	movs r1, #0xe5
 	movs r2, #0
 	bl AnimChannel_New
-	ldr r0, [r5, #0x18]
-	ldr r1, [r0, #0x34]
-	ldrb r0, [r0, #0x10]
-	strb r0, [r1, #0x10]
-	ldr r0, [r5, #0x18]
-	ldr r1, [r0, #0x34]
-	ldrb r0, [r0, #0x11]
-	strb r0, [r1, #0x11]
+	ldr r0, [r5, #0x18] @ Actor.anim
+	ldr r1, [r0, #0x34] @ AnimChannel.next
+	ldrb r0, [r0, #0x10] @ AnimChannel.order
+	strb r0, [r1, #0x10] @ AnimChannel.order
+	ldr r0, [r5, #0x18] @ Actor.anim
+	ldr r1, [r0, #0x34] @ AnimChannel.next
+	ldrb r0, [r0, #0x11] @ AnimChannel.priority
+	strb r0, [r1, #0x11] @ AnimChannel.priority
 	adds r0, r5, #0
 	adds r0, #0x80
-	ldr r0, [r0]
+	ldr r0, [r0] @ Actor.motion
 	movs r1, #0x80
 	lsls r1, r1, #3
 	bl Motion_SetVelY
-	str r4, [r6]
+	str r4, [r6] @ ParadeActorData.step
 _080B620C:
-	ldr r0, [r6]
+	ldr r0, [r6] @ ParadeActorData.step
 	cmp r0, #1
 	beq _080B624C
 	cmp r0, #1
@@ -12455,10 +12455,10 @@ _080B6222:
 	adds r1, r5, #4
 	adds r0, r5, #0
 	adds r0, #0x80
-	ldr r2, [r0]
+	ldr r2, [r0] @ Actor.motion
 	adds r0, r5, #0
 	bl Motion_Apply
-	ldr r1, [r5, #4]
+	ldr r1, [r5, #4] @ Actor.y
 	movs r0, #0x92
 	lsls r0, r0, #8
 	cmp r1, r0
@@ -12469,15 +12469,15 @@ _080B6222:
 	movs r1, #0x50
 	bl PlaySfx
 	movs r0, #0x5a
-	str r0, [r5, #0x78]
+	str r0, [r5, #0x78] @ Actor.timer
 	b _080B6290
 _080B624C:
-	ldr r0, [r5, #0x18]
+	ldr r0, [r5, #0x18] @ Actor.anim
 	ldr r1, _080B6298 @ =gAnim_Kudgel_RaiseClub
 	movs r2, #0x30
 	bl AnimChannel_SetScriptKeepTime
-	ldr r0, [r5, #0x18]
-	ldrb r0, [r0, #0x12]
+	ldr r0, [r5, #0x18] @ Actor.anim
+	ldrb r0, [r0, #0x12] @ AnimChannel.newFrame
 	lsls r0, r0, #0x18
 	asrs r0, r0, #0x18
 	cmp r0, #2
@@ -12487,25 +12487,25 @@ _080B624C:
 	adds r2, r7, #0
 	bl PlaySfx
 _080B626C:
-	ldr r0, [r5, #0x78]
+	ldr r0, [r5, #0x78] @ Actor.timer
 	cmp r0, #0
 	bne _080B62A0
 	adds r4, r5, #0
 	adds r4, #0x80
-	ldr r0, [r4]
+	ldr r0, [r4] @ Actor.motion
 	ldr r1, _080B629C @ =0xFFFFFE00
 	bl Motion_SetVelY
-	ldr r0, [r4]
+	ldr r0, [r4] @ Actor.motion
 	movs r1, #0x80
 	lsls r1, r1, #3
 	bl Motion_SetTargetVelY
-	ldr r0, [r4]
+	ldr r0, [r4] @ Actor.motion
 	movs r1, #0x20
 	bl Motion_SetDecelY
 _080B6290:
-	ldr r0, [r6]
+	ldr r0, [r6] @ ParadeActorData.step
 	adds r0, #1
-	str r0, [r6]
+	str r0, [r6] @ ParadeActorData.step
 	b _080B62D6
 _080B6298:
 	.word gAnim_Kudgel_RaiseClub
@@ -12513,21 +12513,21 @@ _080B629C:
 	.word 0xFFFFFE00
 _080B62A0:
 	subs r0, #1
-	str r0, [r5, #0x78]
+	str r0, [r5, #0x78] @ Actor.timer
 	b _080B62D6
 _080B62A6:
 	adds r1, r5, #4
 	adds r0, r5, #0
 	adds r0, #0x80
-	ldr r2, [r0]
+	ldr r2, [r0] @ Actor.motion
 	adds r0, r5, #0
 	bl Motion_Apply
 	ldr r0, _080B62EC @ =gBackground
 	ldr r0, [r0]
-	ldr r0, [r0, #0x10]
+	ldr r0, [r0, #0x10] @ Background.height
 	adds r0, #0x1e
 	lsls r0, r0, #8
-	ldr r1, [r5, #4]
+	ldr r1, [r5, #4] @ Actor.y
 	cmp r1, r0
 	ble _080B62D6
 	adds r0, r5, #0
@@ -12537,14 +12537,14 @@ _080B62A6:
 	movs r0, #0xe5
 	bl AnimBank_Unload
 _080B62D6:
-	ldr r0, [r5, #0x18]
-	ldr r1, [r0, #0x34]
-	ldrb r0, [r0, #0x14]
-	strb r0, [r1, #0x14]
-	ldr r0, [r5, #0x18]
-	ldr r1, [r0, #0x34]
-	ldrh r0, [r0, #0x16]
-	strh r0, [r1, #0x16]
+	ldr r0, [r5, #0x18] @ Actor.anim
+	ldr r1, [r0, #0x34] @ AnimChannel.next
+	ldrb r0, [r0, #0x14] @ AnimChannel.anim
+	strb r0, [r1, #0x14] @ AnimChannel.anim
+	ldr r0, [r5, #0x18] @ Actor.anim
+	ldr r1, [r0, #0x34] @ AnimChannel.next
+	ldrh r0, [r0, #0x16] @ AnimChannel.frame
+	strh r0, [r1, #0x16] @ AnimChannel.frame
 	pop {r4, r5, r6, r7}
 	pop {r0}
 	bx r0
@@ -12559,7 +12559,7 @@ ParadeActor_StateKrow:
 	push {r6, r7}
 	adds r7, r0, #0
 	adds r6, r1, #0
-	ldr r0, [r7, #0xc]
+	ldr r0, [r7, #0xc] @ Actor.flags
 	movs r1, #0x80
 	lsls r1, r1, #9
 	mov sb, r1
@@ -12579,50 +12579,50 @@ ParadeActor_StateKrow:
 	lsls r2, r2, #8
 	movs r1, #0x7f
 	bl PlaySfx
-	ldr r0, [r7, #0x18]
+	ldr r0, [r7, #0x18] @ Actor.anim
 	movs r1, #0
 	mov r8, r1
-	strh r4, [r0]
-	ldr r1, [r7, #0x18]
+	strh r4, [r0] @ AnimChannel.bank
+	ldr r1, [r7, #0x18] @ Actor.anim
 	movs r0, #0xff
-	strb r0, [r1, #8]
-	ldr r0, [r7, #0x18]
+	strb r0, [r1, #8] @ AnimChannel.spriteIndex
+	ldr r0, [r7, #0x18] @ Actor.anim
 	movs r4, #1
-	strb r4, [r0, #0x14]
-	ldr r1, [r7, #0x18]
+	strb r4, [r0, #0x14] @ AnimChannel.anim
+	ldr r1, [r7, #0x18] @ Actor.anim
 	movs r0, #2
-	strb r0, [r1, #0x11]
+	strb r0, [r1, #0x11] @ AnimChannel.priority
 	adds r0, r7, #0
 	adds r0, #0x18
 	adds r1, r5, #0
 	movs r2, #0
 	bl AnimChannel_New
-	ldr r0, [r7, #0x18]
-	ldr r1, [r0, #0x34]
-	ldrb r0, [r0, #0x10]
+	ldr r0, [r7, #0x18] @ Actor.anim
+	ldr r1, [r0, #0x34] @ AnimChannel.next
+	ldrb r0, [r0, #0x10] @ AnimChannel.order
 	subs r0, #1
-	strb r0, [r1, #0x10]
-	ldr r0, [r7, #0x18]
-	ldr r1, [r0, #0x34]
-	ldrb r0, [r0, #0x11]
-	strb r0, [r1, #0x11]
-	ldr r0, [r7, #0x18]
-	ldr r0, [r0, #0x34]
-	strb r4, [r0, #0x14]
-	ldr r0, [r7, #0x18]
-	ldr r0, [r0, #0x34]
+	strb r0, [r1, #0x10] @ AnimChannel.order
+	ldr r0, [r7, #0x18] @ Actor.anim
+	ldr r1, [r0, #0x34] @ AnimChannel.next
+	ldrb r0, [r0, #0x11] @ AnimChannel.priority
+	strb r0, [r1, #0x11] @ AnimChannel.priority
+	ldr r0, [r7, #0x18] @ Actor.anim
+	ldr r0, [r0, #0x34] @ AnimChannel.next
+	strb r4, [r0, #0x14] @ AnimChannel.anim
+	ldr r0, [r7, #0x18] @ Actor.anim
+	ldr r0, [r0, #0x34] @ AnimChannel.next
 	mov r1, r8
-	strh r1, [r0, #0x16]
+	strh r1, [r0, #0x16] @ AnimChannel.frame
 	adds r0, r7, #0
 	adds r0, #0x80
-	ldr r0, [r0]
+	ldr r0, [r0] @ Actor.motion
 	movs r1, #0x80
 	lsls r1, r1, #1
 	bl Motion_SetVelX
 	mov r0, r8
-	str r0, [r6]
+	str r0, [r6] @ ParadeActorData.step
 _080B6382:
-	ldr r0, [r7, #0x18]
+	ldr r0, [r7, #0x18] @ Actor.anim
 	ldr r1, _080B63B4 @ =gAnim_KrowGhost_Rise
 	movs r2, #0x60
 	bl AnimChannel_SetScript
@@ -12632,11 +12632,11 @@ _080B6382:
 	movs r1, #0x7f
 	mov r2, sb
 	bl PlaySfx
-	ldr r1, [r7, #0x18]
+	ldr r1, [r7, #0x18] @ Actor.anim
 	movs r0, #0
-	str r0, [r1, #0x1c]
+	str r0, [r1, #0x1c] @ AnimChannel.time
 _080B63A0:
-	ldr r4, [r6]
+	ldr r4, [r6] @ ParadeActorData.step
 	cmp r4, #1
 	beq _080B63E8
 	cmp r4, #1
@@ -12656,20 +12656,20 @@ _080B63BE:
 	adds r1, r7, #4
 	adds r0, r7, #0
 	adds r0, #0x80
-	ldr r2, [r0]
+	ldr r2, [r0] @ Actor.motion
 	adds r0, r7, #0
 	bl Motion_Apply
-	ldr r1, [r7]
+	ldr r1, [r7] @ Actor.x
 	movs r0, #0xf0
 	lsls r0, r0, #7
 	cmp r1, r0
 	ble _080B64C0
-	strh r4, [r6, #8]
-	str r1, [r6, #0xc]
-	ldr r0, [r7, #4]
+	strh r4, [r6, #8] @ ParadeActorData.angle
+	str r1, [r6, #0xc] @ ParadeActorData.baseX
+	ldr r0, [r7, #4] @ Actor.y
 	ldr r1, _080B63E4 @ =0xFFFFEC00
 	adds r0, r0, r1
-	str r0, [r6, #0x10]
+	str r0, [r6, #0x10] @ ParadeActorData.baseY
 	b _080B6470
 _080B63E4:
 	.word 0xFFFFEC00
@@ -12677,38 +12677,38 @@ _080B63E8:
 	movs r1, #0x80
 	lsls r1, r1, #2
 	adds r0, r1, #0
-	ldrh r1, [r6, #8]
+	ldrh r1, [r6, #8] @ ParadeActorData.angle
 	adds r0, r0, r1
-	strh r0, [r6, #8]
-	ldrh r0, [r6, #8]
+	strh r0, [r6, #8] @ ParadeActorData.angle
+	ldrh r0, [r6, #8] @ ParadeActorData.angle
 	bl Cos
 	lsls r0, r0, #0x10
 	asrs r0, r0, #0x10
 	lsls r1, r0, #2
 	adds r1, r1, r0
 	lsls r1, r1, #2
-	ldr r0, [r6, #0x10]
+	ldr r0, [r6, #0x10] @ ParadeActorData.baseY
 	adds r0, r0, r1
-	str r0, [r7, #4]
-	ldrh r0, [r6, #8]
+	str r0, [r7, #4] @ Actor.y
+	ldrh r0, [r6, #8] @ ParadeActorData.angle
 	bl Sin
 	lsls r0, r0, #0x10
 	asrs r0, r0, #0x10
 	lsls r1, r0, #2
 	adds r1, r1, r0
 	lsls r1, r1, #2
-	ldr r0, [r6, #0xc]
+	ldr r0, [r6, #0xc] @ ParadeActorData.baseX
 	adds r0, r0, r1
-	str r0, [r7]
+	str r0, [r7] @ Actor.x
 	ldr r1, _080B6438 @ =0xFFFFBFFF
 	adds r0, r1, #0
-	ldrh r1, [r6, #8]
+	ldrh r1, [r6, #8] @ ParadeActorData.angle
 	adds r0, r0, r1
 	lsls r0, r0, #0x10
 	ldr r1, _080B643C @ =0x7FFE0000
 	cmp r0, r1
 	bhi _080B6440
-	ldr r0, [r7, #0xc]
+	ldr r0, [r7, #0xc] @ Actor.flags
 	orrs r0, r4
 	b _080B6448
 	.hword 0x0000 @ alignment padding
@@ -12717,13 +12717,13 @@ _080B6438:
 _080B643C:
 	.word 0x7FFE0000
 _080B6440:
-	ldr r0, [r7, #0xc]
+	ldr r0, [r7, #0xc] @ Actor.flags
 	movs r1, #2
 	rsbs r1, r1, #0
 	ands r0, r1
 _080B6448:
-	str r0, [r7, #0xc]
-	ldrh r1, [r6, #8]
+	str r0, [r7, #0xc] @ Actor.flags
+	ldrh r1, [r6, #8] @ ParadeActorData.angle
 	ldr r0, _080B6478 @ =0x0000FDFF
 	cmp r1, r0
 	bls _080B64C0
@@ -12734,41 +12734,41 @@ _080B6448:
 	movs r0, #0xa
 	movs r2, #0x7f
 	bl PlaySfxDelayed
-	ldr r0, [r6, #0xc]
-	str r0, [r7]
-	ldr r0, [r6, #0x10]
+	ldr r0, [r6, #0xc] @ ParadeActorData.baseX
+	str r0, [r7] @ Actor.x
+	ldr r0, [r6, #0x10] @ ParadeActorData.baseY
 	movs r1, #0xa0
 	lsls r1, r1, #5
 	adds r0, r0, r1
-	str r0, [r7, #4]
+	str r0, [r7, #4] @ Actor.y
 _080B6470:
-	ldr r0, [r6]
+	ldr r0, [r6] @ ParadeActorData.step
 	adds r0, #1
-	str r0, [r6]
+	str r0, [r6] @ ParadeActorData.step
 	b _080B64C0
 _080B6478:
 	.word 0x0000FDFF
 _080B647C:
-	ldr r0, [r7, #0x18]
-	ldr r0, [r0, #0x34]
+	ldr r0, [r7, #0x18] @ Actor.anim
+	ldr r0, [r0, #0x34] @ AnimChannel.next
 	ldr r1, _080B64CC @ =gAnim_Krow_Defeated
 	movs r2, #0x50
 	bl AnimChannel_SetScript
 	adds r1, r7, #4
 	adds r0, r7, #0
 	adds r0, #0x80
-	ldr r2, [r0]
+	ldr r2, [r0] @ Actor.motion
 	adds r0, r7, #0
 	bl Motion_Apply
-	ldr r1, [r7]
+	ldr r1, [r7] @ Actor.x
 	movs r0, #0x82
 	lsls r0, r0, #9
 	cmp r1, r0
 	ble _080B64C0
 	adds r0, r7, #0
 	adds r0, #0x18
-	ldr r1, [r7, #0x18]
-	ldr r1, [r1, #0x34]
+	ldr r1, [r7, #0x18] @ Actor.anim
+	ldr r1, [r1, #0x34] @ AnimChannel.next
 	bl ActorList_RemoveAndFree
 	adds r0, r7, #0
 	bl Actor_Destroy
@@ -12793,7 +12793,7 @@ _080B64D0:
 ParadeActor_StateKleever:
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
-	ldr r0, [r5, #0xc]
+	ldr r0, [r5, #0xc] @ Actor.flags
 	movs r6, #0x80
 	lsls r6, r6, #9
 	ands r0, r6
@@ -12802,30 +12802,30 @@ ParadeActor_StateKleever:
 	ldr r4, _080B6558 @ =0x0000014F
 	adds r0, r4, #0
 	bl AnimBank_Load
-	ldr r0, [r5, #0x18]
+	ldr r0, [r5, #0x18] @ Actor.anim
 	movs r2, #0
-	strh r4, [r0]
-	ldr r1, [r5, #0x18]
+	strh r4, [r0] @ AnimChannel.bank
+	ldr r1, [r5, #0x18] @ Actor.anim
 	movs r0, #0xff
-	strb r0, [r1, #8]
-	ldr r0, [r5, #0x18]
-	strb r2, [r0, #0x14]
-	ldr r1, [r5, #0x18]
+	strb r0, [r1, #8] @ AnimChannel.spriteIndex
+	ldr r0, [r5, #0x18] @ Actor.anim
+	strb r2, [r0, #0x14] @ AnimChannel.anim
+	ldr r1, [r5, #0x18] @ Actor.anim
 	movs r0, #2
-	strb r0, [r1, #0x11]
+	strb r0, [r1, #0x11] @ AnimChannel.priority
 	adds r0, r5, #0
 	adds r0, #0x80
-	ldr r0, [r0]
+	ldr r0, [r0] @ Actor.motion
 	ldr r1, _080B655C @ =0xFFFFFE80
 	bl Motion_SetVelX
 _080B650E:
 	adds r1, r5, #4
 	adds r0, r5, #0
 	adds r0, #0x80
-	ldr r2, [r0]
+	ldr r2, [r0] @ Actor.motion
 	adds r0, r5, #0
 	bl Motion_Apply
-	ldr r0, [r5, #0x18]
+	ldr r0, [r5, #0x18] @ Actor.anim
 	ldr r1, _080B6560 @ =gAnim_Kleever_Thrown
 	movs r2, #0xc0
 	lsls r2, r2, #1
@@ -12837,11 +12837,11 @@ _080B650E:
 	movs r2, #0x7f
 	adds r3, r6, #0
 	bl PlaySfxDelayed
-	ldr r1, [r5, #0x18]
+	ldr r1, [r5, #0x18] @ Actor.anim
 	movs r0, #0
-	str r0, [r1, #0x1c]
+	str r0, [r1, #0x1c] @ AnimChannel.time
 _080B653E:
-	ldr r1, [r5]
+	ldr r1, [r5] @ Actor.x
 	ldr r0, _080B6564 @ =0xFFFFEC00
 	cmp r1, r0
 	bge _080B6552
@@ -12867,7 +12867,7 @@ ParadeActor_StateKudgel:
 	push {r4, r5, r6, r7, lr}
 	adds r6, r0, #0
 	adds r7, r1, #0
-	ldr r0, [r6, #0xc]
+	ldr r0, [r6, #0xc] @ Actor.flags
 	movs r4, #0x80
 	lsls r4, r4, #9
 	ands r0, r4
@@ -12881,55 +12881,55 @@ ParadeActor_StateKudgel:
 	movs r1, #0x7f
 	adds r2, r4, #0
 	bl PlaySfx
-	ldr r1, [r6, #0x18]
+	ldr r1, [r6, #0x18] @ Actor.anim
 	movs r5, #0
 	movs r0, #0xe4
-	strh r0, [r1]
-	ldr r1, [r6, #0x18]
+	strh r0, [r1] @ AnimChannel.bank
+	ldr r1, [r6, #0x18] @ Actor.anim
 	movs r0, #0xff
-	strb r0, [r1, #8]
-	ldr r0, [r6, #0x18]
+	strb r0, [r1, #8] @ AnimChannel.spriteIndex
+	ldr r0, [r6, #0x18] @ Actor.anim
 	ldr r1, _080B660C @ =gAnim_Kudgel_Landed
 	movs r2, #0x60
 	bl AnimChannel_SetScript
-	ldr r0, [r6, #0xc]
+	ldr r0, [r6, #0xc] @ Actor.flags
 	movs r1, #1
 	orrs r0, r1
-	str r0, [r6, #0xc]
-	ldr r1, [r6, #0x18]
+	str r0, [r6, #0xc] @ Actor.flags
+	ldr r1, [r6, #0x18] @ Actor.anim
 	movs r0, #0xac
-	strh r0, [r1, #2]
+	strh r0, [r1, #2] @ AnimChannel.palette
 	adds r0, r6, #0
 	adds r0, #0x18
 	movs r1, #0xe5
 	movs r2, #0
 	bl AnimChannel_New
-	ldr r0, [r6, #0x18]
-	ldr r1, [r0, #0x34]
-	ldrb r0, [r0, #0x10]
-	strb r0, [r1, #0x10]
-	ldr r0, [r6, #0x18]
-	ldr r1, [r0, #0x34]
-	ldrb r0, [r0, #0x11]
-	strb r0, [r1, #0x11]
+	ldr r0, [r6, #0x18] @ Actor.anim
+	ldr r1, [r0, #0x34] @ AnimChannel.next
+	ldrb r0, [r0, #0x10] @ AnimChannel.order
+	strb r0, [r1, #0x10] @ AnimChannel.order
+	ldr r0, [r6, #0x18] @ Actor.anim
+	ldr r1, [r0, #0x34] @ AnimChannel.next
+	ldrb r0, [r0, #0x11] @ AnimChannel.priority
+	strb r0, [r1, #0x11] @ AnimChannel.priority
 	adds r4, r6, #0
 	adds r4, #0x80
-	ldr r0, [r4]
+	ldr r0, [r4] @ Actor.motion
 	ldr r1, _080B6610 @ =0xFFFFFE00
 	bl Motion_SetVelX
-	ldr r0, [r4]
+	ldr r0, [r4] @ Actor.motion
 	movs r1, #0
 	bl Motion_SetVelY
-	ldr r0, [r4]
+	ldr r0, [r4] @ Actor.motion
 	movs r1, #0x80
 	lsls r1, r1, #3
 	bl Motion_SetTargetVelY
-	ldr r0, [r4]
+	ldr r0, [r4] @ Actor.motion
 	movs r1, #0x20
 	bl Motion_SetDecelY
-	str r5, [r7]
+	str r5, [r7] @ ParadeActorData.step
 _080B65FA:
-	ldr r0, [r7]
+	ldr r0, [r7] @ ParadeActorData.step
 	cmp r0, #5
 	bls _080B6602
 	b _080B67CA
@@ -12956,10 +12956,10 @@ _080B6630:
 	adds r1, r6, #4
 	adds r0, r6, #0
 	adds r0, #0x80
-	ldr r2, [r0]
+	ldr r2, [r0] @ Actor.motion
 	adds r0, r6, #0
 	bl Motion_Apply
-	ldr r0, [r6, #4]
+	ldr r0, [r6, #4] @ Actor.y
 	movs r4, #0x96
 	lsls r4, r4, #8
 	cmp r0, r4
@@ -12971,10 +12971,10 @@ _080B664A:
 	movs r0, #0xf
 	movs r1, #0x50
 	bl PlaySfx
-	str r4, [r6, #4]
+	str r4, [r6, #4] @ Actor.y
 	b _080B676A
 _080B665A:
-	ldr r0, [r6, #0x18]
+	ldr r0, [r6, #0x18] @ Actor.anim
 	ldr r1, _080B6678 @ =gAnim_Kudgel_Landed
 	movs r2, #0x60
 	bl AnimChannel_SetScript
@@ -12985,25 +12985,25 @@ _080B666A:
 	movs r0, #0x20
 	bl ScreenShake_Start
 	movs r0, #0x3c
-	str r0, [r6, #0x78]
+	str r0, [r6, #0x78] @ Actor.timer
 	b _080B676A
 	.hword 0x0000 @ alignment padding
 _080B6678:
 	.word gAnim_Kudgel_Landed
 _080B667C:
-	ldr r0, [r7, #4]
+	ldr r0, [r7, #4] @ ParadeActorData.stepTimer
 	cmp r0, #0
 	beq _080B6688
-	ldr r1, [r6, #0x18]
+	ldr r1, [r6, #0x18] @ Actor.anim
 	movs r0, #0
-	str r0, [r1, #0x1c]
+	str r0, [r1, #0x1c] @ AnimChannel.time
 _080B6688:
-	ldr r0, [r6, #0x18]
+	ldr r0, [r6, #0x18] @ Actor.anim
 	ldr r1, _080B66B4 @ =gAnim_Kudgel_RaiseClub
 	movs r2, #0x30
 	bl AnimChannel_SetScriptKeepTime
-	ldr r0, [r6, #0x18]
-	ldrb r0, [r0, #0x12]
+	ldr r0, [r6, #0x18] @ Actor.anim
+	ldrb r0, [r0, #0x12] @ AnimChannel.newFrame
 	lsls r0, r0, #0x18
 	asrs r0, r0, #0x18
 	cmp r0, #2
@@ -13014,7 +13014,7 @@ _080B6688:
 	movs r1, #0x7f
 	bl PlaySfx
 _080B66AA:
-	ldr r0, [r6, #0x78]
+	ldr r0, [r6, #0x78] @ Actor.timer
 	cmp r0, #0
 	beq _080B676A
 	b _080B677C
@@ -13022,8 +13022,8 @@ _080B66AA:
 _080B66B4:
 	.word gAnim_Kudgel_RaiseClub
 _080B66B8:
-	ldr r0, [r6, #0x18]
-	ldrb r0, [r0, #0x12]
+	ldr r0, [r6, #0x18] @ Actor.anim
+	ldrb r0, [r0, #0x12] @ AnimChannel.newFrame
 	lsls r0, r0, #0x18
 	asrs r0, r0, #0x18
 	cmp r0, #2
@@ -13034,8 +13034,8 @@ _080B66B8:
 	movs r1, #0x7f
 	bl PlaySfx
 _080B66D0:
-	ldr r0, [r6, #0x18]
-	ldrb r0, [r0, #0x12]
+	ldr r0, [r6, #0x18] @ Actor.anim
+	ldrb r0, [r0, #0x12] @ AnimChannel.newFrame
 	lsls r0, r0, #0x18
 	asrs r0, r0, #0x18
 	cmp r0, #6
@@ -13046,38 +13046,38 @@ _080B66D0:
 	movs r1, #0x7f
 	bl PlaySfx
 _080B66E8:
-	ldr r0, [r7, #4]
+	ldr r0, [r7, #4] @ ParadeActorData.stepTimer
 	cmp r0, #0
 	beq _080B66F4
-	ldr r1, [r6, #0x18]
+	ldr r1, [r6, #0x18] @ Actor.anim
 	movs r0, #0
-	str r0, [r1, #0x1c]
+	str r0, [r1, #0x1c] @ AnimChannel.time
 _080B66F4:
-	ldr r0, [r6, #0x18]
+	ldr r0, [r6, #0x18] @ Actor.anim
 	ldr r1, _080B6708 @ =gAnim_NpcKlubba_Club
 	movs r2, #0x40
 	bl AnimChannel_SetScript
 	cmp r0, #0
 	beq _080B67CA
 	movs r0, #0x3c
-	str r0, [r6, #0x78]
+	str r0, [r6, #0x78] @ Actor.timer
 	b _080B676A
 _080B6708:
 	.word gAnim_NpcKlubba_Club
 _080B670C:
-	ldr r0, [r7, #4]
+	ldr r0, [r7, #4] @ ParadeActorData.stepTimer
 	cmp r0, #0
 	beq _080B6718
-	ldr r1, [r6, #0x18]
+	ldr r1, [r6, #0x18] @ Actor.anim
 	movs r0, #0
-	str r0, [r1, #0x1c]
+	str r0, [r1, #0x1c] @ AnimChannel.time
 _080B6718:
-	ldr r0, [r6, #0x18]
+	ldr r0, [r6, #0x18] @ Actor.anim
 	ldr r1, _080B6774 @ =gAnim_Kudgel_RaiseClub
 	movs r2, #0x30
 	bl AnimChannel_SetScriptKeepTime
-	ldr r0, [r6, #0x18]
-	ldrb r0, [r0, #0x12]
+	ldr r0, [r6, #0x18] @ Actor.anim
+	ldrb r0, [r0, #0x12] @ AnimChannel.newFrame
 	lsls r0, r0, #0x18
 	asrs r0, r0, #0x18
 	cmp r0, #2
@@ -13088,7 +13088,7 @@ _080B6718:
 	movs r1, #0x7f
 	bl PlaySfx
 _080B673A:
-	ldr r0, [r6, #0x78]
+	ldr r0, [r6, #0x78] @ Actor.timer
 	cmp r0, #0
 	bne _080B677C
 	movs r2, #0x90
@@ -13098,20 +13098,20 @@ _080B673A:
 	bl PlaySfx
 	adds r4, r6, #0
 	adds r4, #0x80
-	ldr r0, [r4]
+	ldr r0, [r4] @ Actor.motion
 	ldr r1, _080B6778 @ =0xFFFFFB80
 	bl Motion_SetVelY
-	ldr r0, [r4]
+	ldr r0, [r4] @ Actor.motion
 	movs r1, #0x80
 	lsls r1, r1, #3
 	bl Motion_SetTargetVelY
-	ldr r0, [r4]
+	ldr r0, [r4] @ Actor.motion
 	movs r1, #0x10
 	bl Motion_SetDecelY
 _080B676A:
-	ldr r0, [r7]
+	ldr r0, [r7] @ ParadeActorData.step
 	adds r0, #1
-	str r0, [r7]
+	str r0, [r7] @ ParadeActorData.step
 	b _080B67CA
 	.hword 0x0000 @ alignment padding
 _080B6774:
@@ -13120,33 +13120,33 @@ _080B6778:
 	.word 0xFFFFFB80
 _080B677C:
 	subs r0, #1
-	str r0, [r6, #0x78]
+	str r0, [r6, #0x78] @ Actor.timer
 	b _080B67CA
 _080B6782:
-	ldr r0, [r7, #4]
+	ldr r0, [r7, #4] @ ParadeActorData.stepTimer
 	cmp r0, #0
 	beq _080B678E
-	ldr r1, [r6, #0x18]
+	ldr r1, [r6, #0x18] @ Actor.anim
 	movs r0, #0
-	str r0, [r1, #0x1c]
+	str r0, [r1, #0x1c] @ AnimChannel.time
 _080B678E:
-	ldr r0, [r6, #0x18]
+	ldr r0, [r6, #0x18] @ Actor.anim
 	ldr r1, _080B67E0 @ =gAnim_Kudgel_Hop
 	movs r2, #0x30
 	bl AnimChannel_SetScript
 	adds r1, r6, #4
 	adds r0, r6, #0
 	adds r0, #0x80
-	ldr r2, [r0]
+	ldr r2, [r0] @ Actor.motion
 	adds r0, r6, #0
 	bl Motion_Apply
-	ldr r0, [r6, #4]
+	ldr r0, [r6, #4] @ Actor.y
 	cmp r0, #0
 	bge _080B67CA
 	adds r0, r6, #0
 	adds r0, #0x18
-	ldr r1, [r6, #0x18]
-	ldr r1, [r1, #0x34]
+	ldr r1, [r6, #0x18] @ Actor.anim
+	ldr r1, [r1, #0x34] @ AnimChannel.next
 	bl ActorList_RemoveAndFree
 	adds r0, r6, #0
 	bl Actor_Destroy
@@ -13155,14 +13155,14 @@ _080B678E:
 	movs r0, #0xe5
 	bl AnimBank_Load
 _080B67CA:
-	ldr r0, [r6, #0x18]
-	ldr r1, [r0, #0x34]
-	ldrb r0, [r0, #0x14]
-	strb r0, [r1, #0x14]
-	ldr r0, [r6, #0x18]
-	ldr r1, [r0, #0x34]
-	ldrh r0, [r0, #0x16]
-	strh r0, [r1, #0x16]
+	ldr r0, [r6, #0x18] @ Actor.anim
+	ldr r1, [r0, #0x34] @ AnimChannel.next
+	ldrb r0, [r0, #0x14] @ AnimChannel.anim
+	strb r0, [r1, #0x14] @ AnimChannel.anim
+	ldr r0, [r6, #0x18] @ Actor.anim
+	ldr r1, [r0, #0x34] @ AnimChannel.next
+	ldrh r0, [r0, #0x16] @ AnimChannel.frame
+	strh r0, [r1, #0x16] @ AnimChannel.frame
 	pop {r4, r5, r6, r7}
 	pop {r0}
 	bx r0
@@ -13173,7 +13173,7 @@ _080B67E0:
 ParadeActor_StateKingZing:
 	push {r4, r5, r6, lr}
 	adds r6, r0, #0
-	ldr r0, [r6, #0xc]
+	ldr r0, [r6, #0xc] @ Actor.flags
 	movs r4, #0x80
 	lsls r4, r4, #9
 	ands r0, r4
@@ -13190,7 +13190,7 @@ ParadeActor_StateKingZing:
 	ldr r4, _080B6914 @ =gParade
 	ldr r1, [r4]
 	adds r1, #0xac
-	str r0, [r1]
+	str r0, [r1] @ Parade.sfxA
 	movs r2, #0xb8
 	lsls r2, r2, #9
 	movs r0, #0x58
@@ -13198,34 +13198,34 @@ ParadeActor_StateKingZing:
 	bl PlaySfx
 	ldr r1, [r4]
 	adds r1, #0xb0
-	str r0, [r1]
-	ldr r0, [r6, #0x18]
+	str r0, [r1] @ Parade.sfxB
+	ldr r0, [r6, #0x18] @ Actor.anim
 	movs r2, #0
-	strh r5, [r0]
-	ldr r1, [r6, #0x18]
+	strh r5, [r0] @ AnimChannel.bank
+	ldr r1, [r6, #0x18] @ Actor.anim
 	movs r0, #0xff
-	strb r0, [r1, #8]
-	ldr r0, [r6, #0x18]
-	strb r2, [r0, #0x14]
-	ldr r1, [r6, #0x18]
+	strb r0, [r1, #8] @ AnimChannel.spriteIndex
+	ldr r0, [r6, #0x18] @ Actor.anim
+	strb r2, [r0, #0x14] @ AnimChannel.anim
+	ldr r1, [r6, #0x18] @ Actor.anim
 	movs r0, #2
-	strb r0, [r1, #0x11]
+	strb r0, [r1, #0x11] @ AnimChannel.priority
 	adds r0, r6, #0
 	adds r0, #0x18
 	adds r1, r5, #0
 	movs r2, #0
 	bl AnimChannel_New
-	ldr r0, [r6, #0x18]
-	ldr r1, [r0, #0x34]
-	ldrb r0, [r0, #0x10]
-	strb r0, [r1, #0x10]
-	ldr r0, [r6, #0x18]
-	ldr r1, [r0, #0x34]
-	ldrb r0, [r0, #0x11]
-	strb r0, [r1, #0x11]
+	ldr r0, [r6, #0x18] @ Actor.anim
+	ldr r1, [r0, #0x34] @ AnimChannel.next
+	ldrb r0, [r0, #0x10] @ AnimChannel.order
+	strb r0, [r1, #0x10] @ AnimChannel.order
+	ldr r0, [r6, #0x18] @ Actor.anim
+	ldr r1, [r0, #0x34] @ AnimChannel.next
+	ldrb r0, [r0, #0x11] @ AnimChannel.priority
+	strb r0, [r1, #0x11] @ AnimChannel.priority
 	adds r0, r6, #0
 	adds r0, #0x80
-	ldr r0, [r0]
+	ldr r0, [r0] @ Actor.motion
 	movs r1, #0x80
 	lsls r1, r1, #1
 	bl Motion_SetVelX
@@ -13233,19 +13233,19 @@ _080B6862:
 	adds r1, r6, #4
 	adds r0, r6, #0
 	adds r0, #0x80
-	ldr r2, [r0]
+	ldr r2, [r0] @ Actor.motion
 	adds r0, r6, #0
 	bl Motion_Apply
-	ldr r0, [r6, #0x18]
+	ldr r0, [r6, #0x18] @ Actor.anim
 	ldr r1, _080B6918 @ =gAnim_KingZing_ReturnToPath
 	movs r2, #0x50
 	bl AnimChannel_SetScriptKeepTime
 	ldr r5, _080B6914 @ =gParade
 	ldr r0, [r5]
 	adds r0, #0xac
-	ldr r4, [r0]
-	ldr r0, [r6]
-	ldr r1, [r6, #4]
+	ldr r4, [r0] @ Parade.sfxA
+	ldr r0, [r6] @ Actor.x
+	ldr r1, [r6, #4] @ Actor.y
 	movs r2, #0x7f
 	movs r3, #0xa0
 	bl GetPositionalVolume
@@ -13254,42 +13254,42 @@ _080B6862:
 	bl Sfx_SetVolume
 	ldr r0, [r5]
 	adds r0, #0xb0
-	ldr r4, [r0]
-	ldr r0, [r6]
+	ldr r4, [r0] @ Parade.sfxB
+	ldr r0, [r6] @ Actor.x
 	ldr r1, _080B691C @ =0xFFFFB000
 	adds r0, r0, r1
-	ldr r1, [r6, #4]
+	ldr r1, [r6, #4] @ Actor.y
 	movs r2, #0x64
 	movs r3, #0xa0
 	bl GetPositionalVolume
 	adds r1, r0, #0
 	adds r0, r4, #0
 	bl Sfx_SetVolume
-	ldr r1, [r6]
+	ldr r1, [r6] @ Actor.x
 	movs r0, #0xa0
 	lsls r0, r0, #9
 	cmp r1, r0
 	ble _080B68FC
 	ldr r0, [r5]
 	adds r0, #0xac
-	ldr r0, [r0]
+	ldr r0, [r0] @ Parade.sfxA
 	bl Sfx_Stop
 	ldr r0, [r5]
 	adds r1, r0, #0
 	adds r1, #0xac
 	movs r4, #1
 	rsbs r4, r4, #0
-	str r4, [r1]
+	str r4, [r1] @ Parade.sfxA
 	adds r0, #0xb0
-	ldr r0, [r0]
+	ldr r0, [r0] @ Parade.sfxB
 	bl Sfx_Stop
 	ldr r0, [r5]
 	adds r0, #0xb0
-	str r4, [r0]
+	str r4, [r0] @ Parade.sfxB
 	adds r0, r6, #0
 	adds r0, #0x18
-	ldr r1, [r6, #0x18]
-	ldr r1, [r1, #0x34]
+	ldr r1, [r6, #0x18] @ Actor.anim
+	ldr r1, [r1, #0x34] @ AnimChannel.next
 	bl ActorList_RemoveAndFree
 	adds r0, r6, #0
 	bl Actor_Destroy
@@ -13297,15 +13297,15 @@ _080B6862:
 	lsls r0, r0, #1
 	bl AnimBank_Unload
 _080B68FC:
-	ldr r0, [r6, #0x18]
-	ldr r1, [r0, #0x34]
-	ldrb r0, [r0, #0x14]
+	ldr r0, [r6, #0x18] @ Actor.anim
+	ldr r1, [r0, #0x34] @ AnimChannel.next
+	ldrb r0, [r0, #0x14] @ AnimChannel.anim
 	adds r0, #1
-	strb r0, [r1, #0x14]
-	ldr r0, [r6, #0x18]
-	ldr r1, [r0, #0x34]
-	ldrh r0, [r0, #0x16]
-	strh r0, [r1, #0x16]
+	strb r0, [r1, #0x14] @ AnimChannel.anim
+	ldr r0, [r6, #0x18] @ Actor.anim
+	ldr r1, [r0, #0x34] @ AnimChannel.next
+	ldrh r0, [r0, #0x16] @ AnimChannel.frame
+	strh r0, [r1, #0x16] @ AnimChannel.frame
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
@@ -13322,7 +13322,7 @@ ParadeActor_StateKreepyKrow:
 	mov r7, r8
 	push {r7}
 	adds r7, r0, #0
-	ldr r0, [r7, #0xc]
+	ldr r0, [r7, #0xc] @ Actor.flags
 	movs r1, #0x80
 	lsls r1, r1, #9
 	ands r0, r1
@@ -13380,57 +13380,57 @@ _080B6946:
 	movs r2, #0x28
 	adds r3, r4, #0
 	bl PlaySfxDelayed
-	ldr r0, [r7, #0x18]
+	ldr r0, [r7, #0x18] @ Actor.anim
 	movs r5, #0
-	strh r6, [r0]
-	ldr r1, [r7, #0x18]
+	strh r6, [r0] @ AnimChannel.bank
+	ldr r1, [r7, #0x18] @ Actor.anim
 	movs r0, #0xff
-	strb r0, [r1, #8]
-	ldr r0, [r7, #0x18]
+	strb r0, [r1, #8] @ AnimChannel.spriteIndex
+	ldr r0, [r7, #0x18] @ Actor.anim
 	movs r4, #1
-	strb r4, [r0, #0x14]
-	ldr r1, [r7, #0x18]
+	strb r4, [r0, #0x14] @ AnimChannel.anim
+	ldr r1, [r7, #0x18] @ Actor.anim
 	movs r0, #2
-	strb r0, [r1, #0x11]
-	ldr r1, [r7, #0x18]
+	strb r0, [r1, #0x11] @ AnimChannel.priority
+	ldr r1, [r7, #0x18] @ Actor.anim
 	movs r0, #0xa9
-	strh r0, [r1, #2]
+	strh r0, [r1, #2] @ AnimChannel.palette
 	adds r0, r7, #0
 	adds r0, #0x18
 	mov r1, r8
 	movs r2, #0
 	bl AnimChannel_New
-	ldr r0, [r7, #0x18]
-	ldr r1, [r0, #0x34]
-	ldrb r0, [r0, #0x10]
+	ldr r0, [r7, #0x18] @ Actor.anim
+	ldr r1, [r0, #0x34] @ AnimChannel.next
+	ldrb r0, [r0, #0x10] @ AnimChannel.order
 	subs r0, #1
-	strb r0, [r1, #0x10]
-	ldr r0, [r7, #0x18]
-	ldr r1, [r0, #0x34]
-	ldrb r0, [r0, #0x11]
-	strb r0, [r1, #0x11]
-	ldr r0, [r7, #0x18]
-	ldr r0, [r0, #0x34]
-	strb r4, [r0, #0x14]
-	ldr r0, [r7, #0x18]
-	ldr r0, [r0, #0x34]
-	strh r5, [r0, #0x16]
-	ldr r0, [r7, #0x18]
-	ldr r1, [r0, #0x34]
+	strb r0, [r1, #0x10] @ AnimChannel.order
+	ldr r0, [r7, #0x18] @ Actor.anim
+	ldr r1, [r0, #0x34] @ AnimChannel.next
+	ldrb r0, [r0, #0x11] @ AnimChannel.priority
+	strb r0, [r1, #0x11] @ AnimChannel.priority
+	ldr r0, [r7, #0x18] @ Actor.anim
+	ldr r0, [r0, #0x34] @ AnimChannel.next
+	strb r4, [r0, #0x14] @ AnimChannel.anim
+	ldr r0, [r7, #0x18] @ Actor.anim
+	ldr r0, [r0, #0x34] @ AnimChannel.next
+	strh r5, [r0, #0x16] @ AnimChannel.frame
+	ldr r0, [r7, #0x18] @ Actor.anim
+	ldr r1, [r0, #0x34] @ AnimChannel.next
 	movs r0, #0xaa
-	strh r0, [r1, #2]
-	ldr r0, [r7, #0xc]
+	strh r0, [r1, #2] @ AnimChannel.palette
+	ldr r0, [r7, #0xc] @ Actor.flags
 	orrs r0, r4
 	movs r1, #4
 	orrs r0, r1
-	str r0, [r7, #0xc]
+	str r0, [r7, #0xc] @ Actor.flags
 	adds r0, r7, #0
 	adds r0, #0x80
-	ldr r0, [r0]
+	ldr r0, [r0] @ Actor.motion
 	ldr r1, _080B6A7C @ =0xFFFFFF00
 	bl Motion_SetVelX
 _080B6A14:
-	ldr r0, [r7, #0x18]
+	ldr r0, [r7, #0x18] @ Actor.anim
 	ldr r1, _080B6A80 @ =gAnim_KrowGhost_Rise
 	movs r2, #0x60
 	bl AnimChannel_SetScript
@@ -13441,24 +13441,24 @@ _080B6A14:
 	movs r0, #0x1e
 	movs r1, #0x7f
 	bl PlaySfx
-	ldr r1, [r7, #0x18]
+	ldr r1, [r7, #0x18] @ Actor.anim
 	movs r0, #0
-	str r0, [r1, #0x1c]
+	str r0, [r1, #0x1c] @ AnimChannel.time
 _080B6A34:
 	adds r1, r7, #4
 	adds r0, r7, #0
 	adds r0, #0x80
-	ldr r2, [r0]
+	ldr r2, [r0] @ Actor.motion
 	adds r0, r7, #0
 	bl Motion_Apply
-	ldr r1, [r7]
+	ldr r1, [r7] @ Actor.x
 	ldr r0, _080B6A84 @ =0xFFFFC400
 	cmp r1, r0
 	bge _080B6A6A
 	adds r0, r7, #0
 	adds r0, #0x18
-	ldr r1, [r7, #0x18]
-	ldr r1, [r1, #0x34]
+	ldr r1, [r7, #0x18] @ Actor.anim
+	ldr r1, [r1, #0x34] @ AnimChannel.next
 	bl ActorList_RemoveAndFree
 	adds r0, r7, #0
 	bl Actor_Destroy
@@ -13493,7 +13493,7 @@ ParadeActor_StateKerozene:
 	push {r5, r6, r7}
 	adds r7, r0, #0
 	adds r6, r1, #0
-	ldr r0, [r7, #0xc]
+	ldr r0, [r7, #0xc] @ Actor.flags
 	movs r1, #0x80
 	lsls r1, r1, #9
 	ands r0, r1
@@ -13514,136 +13514,136 @@ _080B6AA4:
 	lsls r2, r2, #8
 	movs r1, #0xb4
 	bl PlaySfx
-	ldr r0, [r7, #0x18]
+	ldr r0, [r7, #0x18] @ Actor.anim
 	movs r1, #0
 	mov r8, r1
-	strh r4, [r0]
-	ldr r1, [r7, #0x18]
+	strh r4, [r0] @ AnimChannel.bank
+	ldr r1, [r7, #0x18] @ Actor.anim
 	movs r0, #0xff
-	strb r0, [r1, #8]
-	ldr r0, [r7, #0x18]
+	strb r0, [r1, #8] @ AnimChannel.spriteIndex
+	ldr r0, [r7, #0x18] @ Actor.anim
 	movs r2, #0
-	strb r2, [r0, #0x14]
-	ldr r1, [r7, #0x18]
+	strb r2, [r0, #0x14] @ AnimChannel.anim
+	ldr r1, [r7, #0x18] @ Actor.anim
 	movs r0, #4
-	strh r0, [r1, #0x16]
-	ldr r1, [r7, #0x18]
+	strh r0, [r1, #0x16] @ AnimChannel.frame
+	ldr r1, [r7, #0x18] @ Actor.anim
 	movs r0, #2
-	strb r0, [r1, #0x11]
-	ldr r0, [r7, #0x18]
+	strb r0, [r1, #0x11] @ AnimChannel.priority
+	ldr r0, [r7, #0x18] @ Actor.anim
 	mov r1, r8
-	strh r1, [r0, #0x24]
-	ldr r1, [r7, #0x18]
+	strh r1, [r0, #0x24] @ AnimChannel.offsetX
+	ldr r1, [r7, #0x18] @ Actor.anim
 	ldr r0, _080B6BE0 @ =0x0000FFCC
-	strh r0, [r1, #0x26]
+	strh r0, [r1, #0x26] @ AnimChannel.offsetY
 	adds r4, r7, #0
 	adds r4, #0x18
 	adds r0, r4, #0
 	adds r1, r5, #0
 	movs r2, #0
 	bl AnimChannel_New
-	ldr r0, [r7, #0x18]
-	ldr r1, [r0, #0x34]
-	ldrb r0, [r0, #0x10]
-	strb r0, [r1, #0x10]
-	ldr r0, [r7, #0x18]
-	ldr r1, [r0, #0x34]
-	ldrb r0, [r0, #0x11]
-	strb r0, [r1, #0x11]
-	ldr r0, [r7, #0x18]
-	ldr r0, [r0, #0x34]
+	ldr r0, [r7, #0x18] @ Actor.anim
+	ldr r1, [r0, #0x34] @ AnimChannel.next
+	ldrb r0, [r0, #0x10] @ AnimChannel.order
+	strb r0, [r1, #0x10] @ AnimChannel.order
+	ldr r0, [r7, #0x18] @ Actor.anim
+	ldr r1, [r0, #0x34] @ AnimChannel.next
+	ldrb r0, [r0, #0x11] @ AnimChannel.priority
+	strb r0, [r1, #0x11] @ AnimChannel.priority
+	ldr r0, [r7, #0x18] @ Actor.anim
+	ldr r0, [r0, #0x34] @ AnimChannel.next
 	movs r2, #0
-	strb r2, [r0, #0x14]
-	ldr r0, [r7, #0x18]
-	ldr r0, [r0, #0x34]
+	strb r2, [r0, #0x14] @ AnimChannel.anim
+	ldr r0, [r7, #0x18] @ Actor.anim
+	ldr r0, [r0, #0x34] @ AnimChannel.next
 	mov r1, r8
-	strh r1, [r0, #0x16]
-	ldr r0, [r7, #0x18]
-	ldr r1, [r0, #0x34]
+	strh r1, [r0, #0x16] @ AnimChannel.frame
+	ldr r0, [r7, #0x18] @ Actor.anim
+	ldr r1, [r0, #0x34] @ AnimChannel.next
 	movs r0, #0x54
-	strh r0, [r1, #0x24]
-	ldr r0, [r7, #0x18]
-	ldr r0, [r0, #0x34]
+	strh r0, [r1, #0x24] @ AnimChannel.offsetX
+	ldr r0, [r7, #0x18] @ Actor.anim
+	ldr r0, [r0, #0x34] @ AnimChannel.next
 	movs r2, #0x37
 	mov sb, r2
 	mov r1, sb
-	strh r1, [r0, #0x26]
-	ldr r0, [r7, #0x18]
-	ldr r1, [r0, #0x34]
-	ldr r0, [r1, #4]
+	strh r1, [r0, #0x26] @ AnimChannel.offsetY
+	ldr r0, [r7, #0x18] @ Actor.anim
+	ldr r1, [r0, #0x34] @ AnimChannel.next
+	ldr r0, [r1, #4] @ AnimChannel.drawFlags
 	movs r2, #0x40
 	mov sl, r2
 	orrs r0, r2
-	str r0, [r1, #4]
+	str r0, [r1, #4] @ AnimChannel.drawFlags
 	adds r0, r4, #0
 	adds r1, r5, #0
 	movs r2, #0
 	bl AnimChannel_New
-	ldr r1, [r7, #0x18]
-	ldr r0, [r1, #0x34]
-	ldr r2, [r0, #0x34]
-	ldrb r0, [r1, #0x10]
-	strb r0, [r2, #0x10]
-	ldr r1, [r7, #0x18]
-	ldr r0, [r1, #0x34]
-	ldr r2, [r0, #0x34]
-	ldrb r0, [r1, #0x11]
-	strb r0, [r2, #0x11]
-	ldr r0, [r7, #0x18]
-	ldr r0, [r0, #0x34]
-	ldr r0, [r0, #0x34]
+	ldr r1, [r7, #0x18] @ Actor.anim
+	ldr r0, [r1, #0x34] @ AnimChannel.next
+	ldr r2, [r0, #0x34] @ AnimChannel.next
+	ldrb r0, [r1, #0x10] @ AnimChannel.order
+	strb r0, [r2, #0x10] @ AnimChannel.order
+	ldr r1, [r7, #0x18] @ Actor.anim
+	ldr r0, [r1, #0x34] @ AnimChannel.next
+	ldr r2, [r0, #0x34] @ AnimChannel.next
+	ldrb r0, [r1, #0x11] @ AnimChannel.priority
+	strb r0, [r2, #0x11] @ AnimChannel.priority
+	ldr r0, [r7, #0x18] @ Actor.anim
+	ldr r0, [r0, #0x34] @ AnimChannel.next
+	ldr r0, [r0, #0x34] @ AnimChannel.next
 	movs r1, #0
-	strb r1, [r0, #0x14]
-	ldr r0, [r7, #0x18]
-	ldr r0, [r0, #0x34]
-	ldr r0, [r0, #0x34]
+	strb r1, [r0, #0x14] @ AnimChannel.anim
+	ldr r0, [r7, #0x18] @ Actor.anim
+	ldr r0, [r0, #0x34] @ AnimChannel.next
+	ldr r0, [r0, #0x34] @ AnimChannel.next
 	mov r2, r8
-	strh r2, [r0, #0x16]
-	ldr r0, [r7, #0x18]
-	ldr r0, [r0, #0x34]
-	ldr r2, [r0, #0x34]
-	ldr r0, [r2, #4]
+	strh r2, [r0, #0x16] @ AnimChannel.frame
+	ldr r0, [r7, #0x18] @ Actor.anim
+	ldr r0, [r0, #0x34] @ AnimChannel.next
+	ldr r2, [r0, #0x34] @ AnimChannel.next
+	ldr r0, [r2, #4] @ AnimChannel.drawFlags
 	movs r1, #1
 	orrs r0, r1
-	str r0, [r2, #4]
+	str r0, [r2, #4] @ AnimChannel.drawFlags
 	ldr r0, _080B6BE4 @ =0x0000FFAE
-	strh r0, [r2, #0x24]
-	ldr r0, [r7, #0x18]
-	ldr r0, [r0, #0x34]
-	ldr r0, [r0, #0x34]
+	strh r0, [r2, #0x24] @ AnimChannel.offsetX
+	ldr r0, [r7, #0x18] @ Actor.anim
+	ldr r0, [r0, #0x34] @ AnimChannel.next
+	ldr r0, [r0, #0x34] @ AnimChannel.next
 	mov r1, sb
-	strh r1, [r0, #0x26]
-	ldr r0, [r7, #0x18]
-	ldr r0, [r0, #0x34]
-	ldr r1, [r0, #0x34]
-	ldr r0, [r1, #4]
+	strh r1, [r0, #0x26] @ AnimChannel.offsetY
+	ldr r0, [r7, #0x18] @ Actor.anim
+	ldr r0, [r0, #0x34] @ AnimChannel.next
+	ldr r1, [r0, #0x34] @ AnimChannel.next
+	ldr r0, [r1, #4] @ AnimChannel.drawFlags
 	mov r2, sl
 	orrs r0, r2
-	str r0, [r1, #4]
+	str r0, [r1, #4] @ AnimChannel.drawFlags
 	adds r0, r7, #0
 	adds r0, #0x80
-	ldr r0, [r0]
+	ldr r0, [r0] @ Actor.motion
 	ldr r1, _080B6BE8 @ =0xFFFFFE00
 	bl Motion_SetVelY
-	ldr r0, [r7, #4]
-	str r0, [r6, #0x10]
+	ldr r0, [r7, #4] @ Actor.y
+	str r0, [r6, #0x10] @ ParadeActorData.baseY
 	mov r0, r8
-	str r0, [r6]
+	str r0, [r6] @ ParadeActorData.step
 _080B6BB0:
 	adds r1, r7, #4
 	adds r4, r7, #0
 	adds r4, #0x80
-	ldr r2, [r4]
+	ldr r2, [r4] @ Actor.motion
 	adds r0, r7, #0
 	bl Motion_Apply
 	ldr r0, _080B6BEC @ =gBackground
 	ldr r2, [r0]
 	adds r2, #0xa8
-	ldr r0, [r6, #0x10]
-	ldr r1, [r7, #4]
+	ldr r0, [r6, #0x10] @ ParadeActorData.baseY
+	ldr r1, [r7, #4] @ Actor.y
 	subs r0, r0, r1
-	str r0, [r2]
-	ldr r0, [r6]
+	str r0, [r2] @ BackgroundLayer.autoY
+	ldr r0, [r6] @ ParadeActorData.step
 	cmp r0, #1
 	beq _080B6C40
 	cmp r0, #1
@@ -13666,36 +13666,36 @@ _080B6BF0:
 	beq _080B6C6E
 	b _080B6CC2
 _080B6BF6:
-	ldr r1, [r7, #4]
+	ldr r1, [r7, #4] @ Actor.y
 	ldr r0, _080B6C38 @ =0x00009FFF
 	cmp r1, r0
 	bgt _080B6C14
-	ldr r0, [r7, #0x18]
-	ldr r1, [r0, #0x34]
-	ldr r0, [r1, #4]
+	ldr r0, [r7, #0x18] @ Actor.anim
+	ldr r1, [r0, #0x34] @ AnimChannel.next
+	ldr r0, [r1, #4] @ AnimChannel.drawFlags
 	movs r2, #0x41
 	rsbs r2, r2, #0
 	ands r0, r2
-	str r0, [r1, #4]
-	ldr r1, [r1, #0x34]
-	ldr r0, [r1, #4]
+	str r0, [r1, #4] @ AnimChannel.drawFlags
+	ldr r1, [r1, #0x34] @ AnimChannel.next
+	ldr r0, [r1, #4] @ AnimChannel.drawFlags
 	ands r0, r2
-	str r0, [r1, #4]
+	str r0, [r1, #4] @ AnimChannel.drawFlags
 _080B6C14:
-	ldr r0, [r6, #0x10]
+	ldr r0, [r6, #0x10] @ ParadeActorData.baseY
 	ldr r1, _080B6C3C @ =0xFFFFB000
 	adds r0, r0, r1
-	ldr r1, [r7, #4]
+	ldr r1, [r7, #4] @ Actor.y
 	cmp r1, r0
 	bgt _080B6CC2
-	ldr r0, [r4]
+	ldr r0, [r4] @ Actor.motion
 	movs r1, #0
 	bl Motion_SetTargetVelY
-	ldr r0, [r4]
+	ldr r0, [r4] @ Actor.motion
 	movs r1, #0x20
 	bl Motion_SetDecelY
 	movs r0, #0x1e
-	str r0, [r7, #0x78]
+	str r0, [r7, #0x78] @ Actor.timer
 	b _080B6C5C
 	.hword 0x0000 @ alignment padding
 _080B6C38:
@@ -13703,7 +13703,7 @@ _080B6C38:
 _080B6C3C:
 	.word 0xFFFFB000
 _080B6C40:
-	ldr r0, [r7, #0x78]
+	ldr r0, [r7, #0x78] @ Actor.timer
 	cmp r0, #0
 	bne _080B6C68
 	ldr r0, _080B6C64 @ =0x00000127
@@ -13711,51 +13711,51 @@ _080B6C40:
 	lsls r2, r2, #8
 	movs r1, #0x91
 	bl PlaySfx
-	ldr r0, [r4]
+	ldr r0, [r4] @ Actor.motion
 	movs r1, #0x80
 	lsls r1, r1, #1
 	bl Motion_SetVelY
 _080B6C5C:
-	ldr r0, [r6]
+	ldr r0, [r6] @ ParadeActorData.step
 	adds r0, #1
-	str r0, [r6]
+	str r0, [r6] @ ParadeActorData.step
 	b _080B6CC2
 _080B6C64:
 	.word 0x00000127
 _080B6C68:
 	subs r0, #1
-	str r0, [r7, #0x78]
+	str r0, [r7, #0x78] @ Actor.timer
 	b _080B6CC2
 _080B6C6E:
-	ldr r1, [r7, #4]
+	ldr r1, [r7, #4] @ Actor.y
 	movs r0, #0xa0
 	lsls r0, r0, #8
 	cmp r1, r0
 	ble _080B6C8C
-	ldr r0, [r7, #0x18]
-	ldr r1, [r0, #0x34]
-	ldr r0, [r1, #4]
+	ldr r0, [r7, #0x18] @ Actor.anim
+	ldr r1, [r0, #0x34] @ AnimChannel.next
+	ldr r0, [r1, #4] @ AnimChannel.drawFlags
 	movs r2, #0x40
 	orrs r0, r2
-	str r0, [r1, #4]
-	ldr r1, [r1, #0x34]
-	ldr r0, [r1, #4]
+	str r0, [r1, #4] @ AnimChannel.drawFlags
+	ldr r1, [r1, #0x34] @ AnimChannel.next
+	ldr r0, [r1, #4] @ AnimChannel.drawFlags
 	orrs r0, r2
-	str r0, [r1, #4]
+	str r0, [r1, #4] @ AnimChannel.drawFlags
 _080B6C8C:
-	ldr r1, [r7, #4]
-	ldr r0, [r6, #0x10]
+	ldr r1, [r7, #4] @ Actor.y
+	ldr r0, [r6, #0x10] @ ParadeActorData.baseY
 	cmp r1, r0
 	blt _080B6CC2
 	adds r4, r7, #0
 	adds r4, #0x18
-	ldr r0, [r7, #0x18]
-	ldr r0, [r0, #0x34]
-	ldr r1, [r0, #0x34]
+	ldr r0, [r7, #0x18] @ Actor.anim
+	ldr r0, [r0, #0x34] @ AnimChannel.next
+	ldr r1, [r0, #0x34] @ AnimChannel.next
 	adds r0, r4, #0
 	bl ActorList_RemoveAndFree
-	ldr r0, [r7, #0x18]
-	ldr r1, [r0, #0x34]
+	ldr r0, [r7, #0x18] @ Actor.anim
+	ldr r1, [r0, #0x34] @ AnimChannel.next
 	adds r0, r4, #0
 	bl ActorList_RemoveAndFree
 	adds r0, r7, #0
@@ -13780,7 +13780,7 @@ _080B6CD0:
 ParadeActor_StateKRool:
 	push {r4, r5, r6, r7, lr}
 	adds r7, r0, #0
-	ldr r0, [r7, #0xc]
+	ldr r0, [r7, #0xc] @ Actor.flags
 	movs r4, #0x80
 	lsls r4, r4, #9
 	ands r0, r4
@@ -13796,63 +13796,63 @@ ParadeActor_StateKRool:
 	ldr r1, _080B6DC8 @ =gParade
 	ldr r1, [r1]
 	adds r1, #0xac
-	str r0, [r1]
-	ldr r1, [r7, #0x18]
+	str r0, [r1] @ Parade.sfxA
+	ldr r1, [r7, #0x18] @ Actor.anim
 	movs r0, #0xab
 	lsls r0, r0, #1
-	strh r0, [r1]
-	ldr r1, [r7, #0x18]
+	strh r0, [r1] @ AnimChannel.bank
+	ldr r1, [r7, #0x18] @ Actor.anim
 	movs r0, #0xff
-	strb r0, [r1, #8]
-	ldr r0, [r7, #0x18]
+	strb r0, [r1, #8] @ AnimChannel.spriteIndex
+	ldr r0, [r7, #0x18] @ Actor.anim
 	movs r5, #1
-	strb r5, [r0, #0x14]
-	ldr r1, [r7, #0x18]
+	strb r5, [r0, #0x14] @ AnimChannel.anim
+	ldr r1, [r7, #0x18] @ Actor.anim
 	movs r0, #0xc0
 	lsls r0, r0, #2
-	strh r0, [r1, #0x16]
-	ldr r1, [r7, #0x18]
+	strh r0, [r1, #0x16] @ AnimChannel.frame
+	ldr r1, [r7, #0x18] @ Actor.anim
 	ldr r0, _080B6DCC @ =gSpritePriority
 	ldr r0, [r0]
-	strb r0, [r1, #0x11]
+	strb r0, [r1, #0x11] @ AnimChannel.priority
 	adds r4, r7, #0
 	adds r4, #0x18
 	ldr r1, _080B6DD0 @ =0x00000157
 	adds r0, r4, #0
 	movs r2, #0
 	bl AnimChannel_New
-	ldr r0, [r7, #0x18]
-	ldr r1, [r0, #0x34]
-	ldrb r0, [r0, #0x10]
-	strb r0, [r1, #0x10]
-	ldr r0, [r7, #0x18]
-	ldr r1, [r0, #0x34]
-	ldrb r0, [r0, #0x11]
-	strb r0, [r1, #0x11]
+	ldr r0, [r7, #0x18] @ Actor.anim
+	ldr r1, [r0, #0x34] @ AnimChannel.next
+	ldrb r0, [r0, #0x10] @ AnimChannel.order
+	strb r0, [r1, #0x10] @ AnimChannel.order
+	ldr r0, [r7, #0x18] @ Actor.anim
+	ldr r1, [r0, #0x34] @ AnimChannel.next
+	ldrb r0, [r0, #0x11] @ AnimChannel.priority
+	strb r0, [r1, #0x11] @ AnimChannel.priority
 	adds r0, r4, #0
 	adds r1, r6, #0
 	movs r2, #0
 	bl AnimChannel_New
-	ldr r1, [r7, #0x18]
-	ldr r0, [r1, #0x34]
-	ldr r2, [r0, #0x34]
-	ldrb r0, [r1, #0x10]
+	ldr r1, [r7, #0x18] @ Actor.anim
+	ldr r0, [r1, #0x34] @ AnimChannel.next
+	ldr r2, [r0, #0x34] @ AnimChannel.next
+	ldrb r0, [r1, #0x10] @ AnimChannel.order
 	subs r0, #1
-	strb r0, [r2, #0x10]
-	ldr r1, [r7, #0x18]
-	ldr r0, [r1, #0x34]
-	ldr r2, [r0, #0x34]
-	ldrb r0, [r1, #0x11]
-	strb r0, [r2, #0x11]
-	ldr r0, [r7, #0x18]
-	ldr r0, [r0, #0x34]
-	ldr r1, [r0, #0x34]
-	ldr r0, [r1, #4]
+	strb r0, [r2, #0x10] @ AnimChannel.order
+	ldr r1, [r7, #0x18] @ Actor.anim
+	ldr r0, [r1, #0x34] @ AnimChannel.next
+	ldr r2, [r0, #0x34] @ AnimChannel.next
+	ldrb r0, [r1, #0x11] @ AnimChannel.priority
+	strb r0, [r2, #0x11] @ AnimChannel.priority
+	ldr r0, [r7, #0x18] @ Actor.anim
+	ldr r0, [r0, #0x34] @ AnimChannel.next
+	ldr r1, [r0, #0x34] @ AnimChannel.next
+	ldr r0, [r1, #4] @ AnimChannel.drawFlags
 	orrs r0, r5
-	str r0, [r1, #4]
+	str r0, [r1, #4] @ AnimChannel.drawFlags
 	adds r0, r7, #0
 	adds r0, #0x80
-	ldr r0, [r0]
+	ldr r0, [r0] @ Actor.motion
 	movs r1, #0x80
 	lsls r1, r1, #1
 	bl Motion_SetVelX
@@ -13860,36 +13860,36 @@ _080B6D7A:
 	adds r1, r7, #4
 	adds r0, r7, #0
 	adds r0, #0x80
-	ldr r2, [r0]
+	ldr r2, [r0] @ Actor.motion
 	adds r0, r7, #0
 	bl Motion_Apply
-	ldr r0, [r7, #0x18]
-	ldr r0, [r0, #0x34]
-	ldr r0, [r0, #0x34]
+	ldr r0, [r7, #0x18] @ Actor.anim
+	ldr r0, [r0, #0x34] @ AnimChannel.next
+	ldr r0, [r0, #0x34] @ AnimChannel.next
 	movs r1, #0x30
 	bl AnimChannel_AdvanceLooped
-	ldr r0, [r7]
+	ldr r0, [r7] @ Actor.x
 	ldr r1, _080B6DD4 @ =0xFFFFC3FF
 	adds r0, r0, r1
 	ldr r1, _080B6DD8 @ =0x000077FE
 	cmp r0, r1
 	bhi _080B6DDC
-	ldr r0, [r7, #0x18]
+	ldr r0, [r7, #0x18] @ Actor.anim
 	movs r1, #0
 	movs r2, #6
-	strb r2, [r0, #0x14]
-	ldr r0, [r7, #0x18]
-	strh r1, [r0, #0x16]
-	ldr r0, [r7, #0x18]
-	str r1, [r0, #0x1c]
-	ldr r0, [r0, #0x34]
-	strb r2, [r0, #0x14]
-	ldr r0, [r7, #0x18]
-	ldr r0, [r0, #0x34]
-	strh r1, [r0, #0x16]
-	ldr r0, [r7, #0x18]
-	ldr r0, [r0, #0x34]
-	str r1, [r0, #0x1c]
+	strb r2, [r0, #0x14] @ AnimChannel.anim
+	ldr r0, [r7, #0x18] @ Actor.anim
+	strh r1, [r0, #0x16] @ AnimChannel.frame
+	ldr r0, [r7, #0x18] @ Actor.anim
+	str r1, [r0, #0x1c] @ AnimChannel.time
+	ldr r0, [r0, #0x34] @ AnimChannel.next
+	strb r2, [r0, #0x14] @ AnimChannel.anim
+	ldr r0, [r7, #0x18] @ Actor.anim
+	ldr r0, [r0, #0x34] @ AnimChannel.next
+	strh r1, [r0, #0x16] @ AnimChannel.frame
+	ldr r0, [r7, #0x18] @ Actor.anim
+	ldr r0, [r0, #0x34] @ AnimChannel.next
+	str r1, [r0, #0x1c] @ AnimChannel.time
 	b _080B6E2C
 	.hword 0x0000 @ alignment padding
 _080B6DC4:
@@ -13905,17 +13905,17 @@ _080B6DD4:
 _080B6DD8:
 	.word 0x000077FE
 _080B6DDC:
-	ldr r0, [r7, #0x18]
+	ldr r0, [r7, #0x18] @ Actor.anim
 	ldr r4, _080B6E34 @ =gAnim_KRool_RunAcross_2
 	adds r1, r4, #0
 	movs r2, #0x30
 	bl AnimChannel_SetScript
-	ldr r0, [r7, #0x18]
-	ldr r0, [r0, #0x34]
+	ldr r0, [r7, #0x18] @ Actor.anim
+	ldr r0, [r0, #0x34] @ AnimChannel.next
 	adds r1, r4, #0
 	movs r2, #0x30
 	bl AnimChannel_SetScript
-	ldr r1, [r7]
+	ldr r1, [r7] @ Actor.x
 	movs r0, #0x91
 	lsls r0, r0, #9
 	cmp r1, r0
@@ -13923,17 +13923,17 @@ _080B6DDC:
 	ldr r4, _080B6E38 @ =gParade
 	ldr r0, [r4]
 	adds r0, #0xac
-	ldr r0, [r0]
+	ldr r0, [r0] @ Parade.sfxA
 	bl Sfx_Stop
 	ldr r0, [r4]
 	adds r0, #0xac
 	movs r1, #1
 	rsbs r1, r1, #0
-	str r1, [r0]
+	str r1, [r0] @ Parade.sfxA
 	adds r0, r7, #0
 	adds r0, #0x18
-	ldr r1, [r7, #0x18]
-	ldr r1, [r1, #0x34]
+	ldr r1, [r7, #0x18] @ Actor.anim
+	ldr r1, [r1, #0x34] @ AnimChannel.next
 	bl ActorList_RemoveAndFree
 	adds r0, r7, #0
 	bl Actor_Destroy
@@ -13955,7 +13955,7 @@ _080B6E3C:
 ParadeActor_StateEnguarde:
 	push {r4, lr}
 	adds r4, r0, #0
-	ldr r0, [r4, #0xc]
+	ldr r0, [r4, #0xc] @ Actor.flags
 	movs r2, #0x80
 	lsls r2, r2, #9
 	ands r0, r2
@@ -13964,40 +13964,40 @@ ParadeActor_StateEnguarde:
 	movs r0, #0x3c
 	movs r1, #0x7f
 	bl PlaySfx
-	ldr r1, [r4, #0x18]
+	ldr r1, [r4, #0x18] @ Actor.anim
 	movs r2, #0
 	movs r0, #9
-	strh r0, [r1]
-	ldr r1, [r4, #0x18]
+	strh r0, [r1] @ AnimChannel.bank
+	ldr r1, [r4, #0x18] @ Actor.anim
 	movs r0, #0xff
-	strb r0, [r1, #8]
-	ldr r0, [r4, #0x18]
-	strb r2, [r0, #0x14]
-	ldr r1, [r4, #0x18]
+	strb r0, [r1, #8] @ AnimChannel.spriteIndex
+	ldr r0, [r4, #0x18] @ Actor.anim
+	strb r2, [r0, #0x14] @ AnimChannel.anim
+	ldr r1, [r4, #0x18] @ Actor.anim
 	ldr r0, _080B6EB4 @ =gSpritePriority
 	ldr r0, [r0]
-	strb r0, [r1, #0x11]
-	ldr r0, [r4, #0xc]
+	strb r0, [r1, #0x11] @ AnimChannel.priority
+	ldr r0, [r4, #0xc] @ Actor.flags
 	movs r1, #1
 	orrs r0, r1
-	str r0, [r4, #0xc]
+	str r0, [r4, #0xc] @ Actor.flags
 	adds r0, r4, #0
 	adds r0, #0x80
-	ldr r0, [r0]
+	ldr r0, [r0] @ Actor.motion
 	ldr r1, _080B6EB8 @ =0xFFFFFF00
 	bl Motion_SetVelX
 _080B6E86:
-	ldr r0, [r4, #0x18]
+	ldr r0, [r4, #0x18] @ Actor.anim
 	ldr r1, _080B6EBC @ =gAnim_Enguarde_Wait
 	movs r2, #0x60
 	bl AnimChannel_SetScriptKeepTime
 	adds r1, r4, #4
 	adds r0, r4, #0
 	adds r0, #0x80
-	ldr r2, [r0]
+	ldr r2, [r0] @ Actor.motion
 	adds r0, r4, #0
 	bl Motion_Apply
-	ldr r1, [r4]
+	ldr r1, [r4] @ Actor.x
 	ldr r0, _080B6EC0 @ =0xFFFFEC00
 	cmp r1, r0
 	bge _080B6EAC
@@ -14021,36 +14021,36 @@ _080B6EC0:
 ParadeActor_StateGlimmer:
 	push {r4, lr}
 	adds r4, r0, #0
-	ldr r0, [r4, #0xc]
+	ldr r0, [r4, #0xc] @ Actor.flags
 	movs r1, #0x80
 	lsls r1, r1, #9
 	ands r0, r1
 	cmp r0, #0
 	beq _080B6EFA
-	ldr r1, [r4, #0x18]
+	ldr r1, [r4, #0x18] @ Actor.anim
 	movs r2, #0
 	movs r0, #0xe
-	strh r0, [r1]
-	ldr r1, [r4, #0x18]
+	strh r0, [r1] @ AnimChannel.bank
+	ldr r1, [r4, #0x18] @ Actor.anim
 	movs r0, #0xff
-	strb r0, [r1, #8]
-	ldr r0, [r4, #0x18]
-	strb r2, [r0, #0x14]
-	ldr r1, [r4, #0x18]
+	strb r0, [r1, #8] @ AnimChannel.spriteIndex
+	ldr r0, [r4, #0x18] @ Actor.anim
+	strb r2, [r0, #0x14] @ AnimChannel.anim
+	ldr r1, [r4, #0x18] @ Actor.anim
 	ldr r0, _080B6F14 @ =gSpritePriority
 	ldr r0, [r0]
-	strb r0, [r1, #0x11]
+	strb r0, [r1, #0x11] @ AnimChannel.priority
 	adds r0, r4, #0
 	adds r0, #0x80
-	ldr r0, [r0]
+	ldr r0, [r0] @ Actor.motion
 	movs r1, #0xa0
 	bl Motion_SetVelX
 _080B6EFA:
-	ldr r0, [r4, #0x18]
+	ldr r0, [r4, #0x18] @ Actor.anim
 	movs r1, #0x60
 	bl AnimChannel_AdvanceLooped
-	ldr r0, [r4, #0x18]
-	ldrb r0, [r0, #0x12]
+	ldr r0, [r4, #0x18] @ Actor.anim
+	ldrb r0, [r0, #0x12] @ AnimChannel.newFrame
 	lsls r0, r0, #0x18
 	asrs r0, r0, #0x18
 	cmp r0, #5
@@ -14077,10 +14077,10 @@ _080B6F32:
 	adds r1, r4, #4
 	adds r0, r4, #0
 	adds r0, #0x80
-	ldr r2, [r0]
+	ldr r2, [r0] @ Actor.motion
 	adds r0, r4, #0
 	bl Motion_Apply
-	ldr r1, [r4]
+	ldr r1, [r4] @ Actor.x
 	movs r0, #0x82
 	lsls r0, r0, #9
 	cmp r1, r0
@@ -14098,36 +14098,36 @@ ParadeActor_StateClapper:
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	adds r6, r1, #0
-	ldr r0, [r5, #0xc]
+	ldr r0, [r5, #0xc] @ Actor.flags
 	movs r1, #0x80
 	lsls r1, r1, #9
 	ands r0, r1
 	cmp r0, #0
 	beq _080B6F98
-	ldr r1, [r5, #0x18]
+	ldr r1, [r5, #0x18] @ Actor.anim
 	movs r2, #0
 	movs r4, #0
 	ldr r0, _080B6FAC @ =0x00000145
-	strh r0, [r1]
-	ldr r1, [r5, #0x18]
+	strh r0, [r1] @ AnimChannel.bank
+	ldr r1, [r5, #0x18] @ Actor.anim
 	movs r0, #0xff
-	strb r0, [r1, #8]
-	ldr r0, [r5, #0x18]
-	strb r2, [r0, #0x14]
-	ldr r0, [r5, #0x18]
-	strb r2, [r0, #0x11]
-	ldr r0, [r5, #0xc]
+	strb r0, [r1, #8] @ AnimChannel.spriteIndex
+	ldr r0, [r5, #0x18] @ Actor.anim
+	strb r2, [r0, #0x14] @ AnimChannel.anim
+	ldr r0, [r5, #0x18] @ Actor.anim
+	strb r2, [r0, #0x11] @ AnimChannel.priority
+	ldr r0, [r5, #0xc] @ Actor.flags
 	movs r1, #1
 	orrs r0, r1
-	str r0, [r5, #0xc]
+	str r0, [r5, #0xc] @ Actor.flags
 	adds r0, r5, #0
 	adds r0, #0x80
-	ldr r0, [r0]
+	ldr r0, [r0] @ Actor.motion
 	subs r1, #0x81
 	bl Motion_SetVelX
-	str r4, [r6]
+	str r4, [r6] @ ParadeActorData.step
 _080B6F98:
-	ldr r0, [r6]
+	ldr r0, [r6] @ ParadeActorData.step
 	cmp r0, #4
 	bls _080B6FA0
 	b _080B71A2
@@ -14149,17 +14149,17 @@ _080B6FB4: @ jump table
 	.word _080B7148
 	.word _080B717A
 _080B6FC8:
-	ldr r0, [r5, #0x18]
+	ldr r0, [r5, #0x18] @ Actor.anim
 	ldr r1, _080B6FEC @ =gAnim_Clapper_Idle
 	movs r2, #0x40
 	bl AnimChannel_SetScriptKeepTime
 	adds r1, r5, #4
 	adds r0, r5, #0
 	adds r0, #0x80
-	ldr r2, [r0]
+	ldr r2, [r0] @ Actor.motion
 	adds r0, r5, #0
 	bl Motion_Apply
-	ldr r1, [r5]
+	ldr r1, [r5] @ Actor.x
 	ldr r0, _080B6FF0 @ =0x0000DBFF
 	cmp r1, r0
 	ble _080B6FEA
@@ -14171,13 +14171,13 @@ _080B6FEC:
 _080B6FF0:
 	.word 0x0000DBFF
 _080B6FF4:
-	ldr r2, [r5, #0x18]
+	ldr r2, [r5, #0x18] @ Actor.anim
 	movs r0, #0x12
-	ldrsb r0, [r2, r0]
+	ldrsb r0, [r2, r0] @ AnimChannel.newFrame
 	cmp r0, #6
 	bne _080B7028
 	ldr r1, _080B704C @ =gAnim_Clapper_Clap
-	ldr r0, [r2, #0x1c]
+	ldr r0, [r2, #0x1c] @ AnimChannel.time
 	asrs r0, r0, #8
 	ldr r1, [r1, #4]
 	adds r0, r0, r1
@@ -14196,7 +14196,7 @@ _080B6FF4:
 	movs r1, #0x7f
 	bl PlaySfx
 _080B7028:
-	ldr r0, [r5, #0x18]
+	ldr r0, [r5, #0x18] @ Actor.anim
 	ldr r1, _080B704C @ =gAnim_Clapper_Clap
 	movs r2, #0x40
 	bl AnimChannel_SetScript
@@ -14211,19 +14211,19 @@ _080B7038:
 	movs r3, #0x10
 	bl PlaySfxTimed
 	movs r0, #0
-	str r0, [r5, #0x78]
+	str r0, [r5, #0x78] @ Actor.timer
 	b _080B7168
 _080B704C:
 	.word gAnim_Clapper_Clap
 _080B7050:
-	ldr r0, [r6, #4]
+	ldr r0, [r6, #4] @ ParadeActorData.stepTimer
 	cmp r0, #0
 	beq _080B705C
-	ldr r1, [r5, #0x18]
+	ldr r1, [r5, #0x18] @ Actor.anim
 	movs r0, #0
-	str r0, [r1, #0x1c]
+	str r0, [r1, #0x1c] @ AnimChannel.time
 _080B705C:
-	ldr r0, [r5, #0x78]
+	ldr r0, [r5, #0x78] @ Actor.timer
 	cmp r0, #0x19
 	bhi _080B7110
 	lsls r0, r0, #2
@@ -14263,49 +14263,49 @@ _080B7070: @ jump table
 _080B70D8:
 	movs r0, #0x11
 	bl Effect_Spawn
-	ldr r1, [r5, #0x18]
-	ldrb r1, [r1, #0x11]
-	strb r1, [r0, #1]
-	ldr r1, [r5, #0x18]
-	ldrb r1, [r1, #0x10]
+	ldr r1, [r5, #0x18] @ Actor.anim
+	ldrb r1, [r1, #0x11] @ AnimChannel.priority
+	strb r1, [r0, #1] @ Effect.priority
+	ldr r1, [r5, #0x18] @ Actor.anim
+	ldrb r1, [r1, #0x10] @ AnimChannel.order
 	adds r1, #1
-	strb r1, [r0]
+	strb r1, [r0] @ Effect.order
 	movs r1, #0x40
-	strh r1, [r0, #0x24]
-	ldr r1, [r0, #0x14]
+	strh r1, [r0, #0x24] @ Effect.frameSpeed
+	ldr r1, [r0, #0x14] @ Effect.flags
 	movs r2, #0x90
 	lsls r2, r2, #4
 	orrs r1, r2
-	str r1, [r0, #0x14]
-	ldr r1, [r5, #4]
-	str r1, [r0, #0x30]
+	str r1, [r0, #0x14] @ Effect.flags
+	ldr r1, [r5, #4] @ Actor.y
+	str r1, [r0, #0x30] @ Effect.y
 	movs r1, #0xc0
 	lsls r1, r1, #1
-	strh r1, [r0, #0x28]
-	ldr r1, [r5]
+	strh r1, [r0, #0x28] @ Effect.velY
+	ldr r1, [r5] @ Actor.x
 	ldr r2, _080B7138 @ =0xFFFFF800
 	adds r1, r1, r2
-	str r1, [r0, #0x2c]
+	str r1, [r0, #0x2c] @ Effect.x
 	ldr r1, _080B713C @ =0x0000FE80
-	strh r1, [r0, #0x26]
+	strh r1, [r0, #0x26] @ Effect.velX
 _080B7110:
-	ldr r0, [r5, #0x78]
+	ldr r0, [r5, #0x78] @ Actor.timer
 	adds r0, #1
-	str r0, [r5, #0x78]
-	ldr r0, [r5, #0x18]
+	str r0, [r5, #0x78] @ Actor.timer
+	ldr r0, [r5, #0x18] @ Actor.anim
 	ldr r1, _080B7140 @ =gAnim_Clapper_FreezeWater
 	movs r2, #0x40
 	bl AnimChannel_SetScript
 	cmp r0, #0
 	beq _080B71A2
 	movs r0, #0x1e
-	str r0, [r5, #0x78]
+	str r0, [r5, #0x78] @ Actor.timer
 	ldr r0, _080B7144 @ =gLevelState
 	ldr r0, [r0]
 	adds r0, #0xc0
 	movs r1, #0xfa
 	lsls r1, r1, #7
-	str r1, [r0]
+	str r1, [r0] @ LevelState.waterEffect
 	b _080B7168
 	.hword 0x0000 @ alignment padding
 _080B7138:
@@ -14317,43 +14317,43 @@ _080B7140:
 _080B7144:
 	.word gLevelState
 _080B7148:
-	ldr r0, [r5, #0x18]
+	ldr r0, [r5, #0x18] @ Actor.anim
 	ldr r1, _080B7170 @ =gAnim_Clapper_Idle
 	movs r2, #0x40
 	bl AnimChannel_SetScriptKeepTime
-	ldr r0, [r5, #0x78]
+	ldr r0, [r5, #0x78] @ Actor.timer
 	cmp r0, #0
 	bne _080B7174
 	adds r0, r5, #0
 	adds r0, #0x80
-	ldr r0, [r0]
+	ldr r0, [r0] @ Actor.motion
 	movs r2, #0x2c
-	ldrsh r1, [r0, r2]
+	ldrsh r1, [r0, r2] @ Motion.velX
 	rsbs r1, r1, #0
 	bl Motion_SetVelX
 _080B7168:
-	ldr r0, [r6]
+	ldr r0, [r6] @ ParadeActorData.step
 	adds r0, #1
-	str r0, [r6]
+	str r0, [r6] @ ParadeActorData.step
 	b _080B71A2
 _080B7170:
 	.word gAnim_Clapper_Idle
 _080B7174:
 	subs r0, #1
-	str r0, [r5, #0x78]
+	str r0, [r5, #0x78] @ Actor.timer
 	b _080B71A2
 _080B717A:
-	ldr r0, [r5, #0x18]
+	ldr r0, [r5, #0x18] @ Actor.anim
 	ldr r1, _080B71A8 @ =gAnim_Clapper_Idle
 	movs r2, #0x40
 	bl AnimChannel_SetScriptKeepTime
 	adds r1, r5, #4
 	adds r0, r5, #0
 	adds r0, #0x80
-	ldr r2, [r0]
+	ldr r2, [r0] @ Actor.motion
 	adds r0, r5, #0
 	bl Motion_Apply
-	ldr r1, [r5]
+	ldr r1, [r5] @ Actor.x
 	movs r0, #0x82
 	lsls r0, r0, #9
 	cmp r1, r0
@@ -14371,15 +14371,15 @@ _080B71A8:
 ParadeActor_StateRambiRider:
 	push {r4, r5, lr}
 	adds r5, r0, #0
-	ldr r0, [r5, #0xc]
+	ldr r0, [r5, #0xc] @ Actor.flags
 	movs r1, #0x80
 	lsls r1, r1, #9
 	ands r0, r1
 	cmp r0, #0
 	beq _080B71FE
-	ldr r1, [r5]
+	ldr r1, [r5] @ Actor.x
 	asrs r1, r1, #8
-	ldr r2, [r5, #4]
+	ldr r2, [r5, #4] @ Actor.y
 	asrs r2, r2, #8
 	movs r0, #0x16
 	bl Actor_Spawn
@@ -14388,9 +14388,9 @@ ParadeActor_StateRambiRider:
 	muls r0, r1, r0
 	ldr r4, [r2]
 	adds r4, r4, r0
-	ldr r1, [r5]
+	ldr r1, [r5] @ Actor.x
 	asrs r1, r1, #8
-	ldr r2, [r5, #4]
+	ldr r2, [r5, #4] @ Actor.y
 	asrs r2, r2, #8
 	movs r0, #1
 	bl Actor_Spawn
@@ -14403,12 +14403,12 @@ ParadeActor_StateRambiRider:
 	adds r2, #0x84
 	movs r3, #0
 	movs r1, #1
-	strb r1, [r2]
+	strb r1, [r2] @ GameState.noHistory
 	adds r0, #0x66
-	strb r1, [r0]
-	str r3, [r5, #0x78]
+	strb r1, [r0] @ GameState.animalForm
+	str r3, [r5, #0x78] @ Actor.timer
 _080B71FE:
-	ldr r0, [r5, #0x78]
+	ldr r0, [r5, #0x78] @ Actor.timer
 	cmp r0, #0
 	bne _080B7228
 	ldr r0, _080B7224 @ =gPlayerActor
@@ -14417,7 +14417,7 @@ _080B71FE:
 	movs r2, #0x11
 	bl Player_SetScriptedInput
 	movs r0, #0x1e
-	str r0, [r5, #0x78]
+	str r0, [r5, #0x78] @ Actor.timer
 	b _080B7234
 	.hword 0x0000 @ alignment padding
 _080B7218:
@@ -14437,7 +14437,7 @@ _080B7228:
 _080B7234:
 	ldr r0, _080B7264 @ =gPlayerActor
 	ldr r2, [r0]
-	ldr r1, [r2]
+	ldr r1, [r2] @ Actor.x
 	movs r0, #0x82
 	lsls r0, r0, #9
 	cmp r1, r0
@@ -14465,15 +14465,15 @@ _080B7268:
 ParadeActor_StateSquawksRider:
 	push {r4, r5, lr}
 	adds r5, r0, #0
-	ldr r0, [r5, #0xc]
+	ldr r0, [r5, #0xc] @ Actor.flags
 	movs r1, #0x80
 	lsls r1, r1, #9
 	ands r0, r1
 	cmp r0, #0
 	beq _080B72BE
-	ldr r1, [r5]
+	ldr r1, [r5] @ Actor.x
 	asrs r1, r1, #8
-	ldr r2, [r5, #4]
+	ldr r2, [r5, #4] @ Actor.y
 	asrs r2, r2, #8
 	movs r0, #0x19
 	bl Actor_Spawn
@@ -14482,9 +14482,9 @@ ParadeActor_StateSquawksRider:
 	muls r0, r1, r0
 	ldr r4, [r2]
 	adds r4, r4, r0
-	ldr r1, [r5]
+	ldr r1, [r5] @ Actor.x
 	asrs r1, r1, #8
-	ldr r2, [r5, #4]
+	ldr r2, [r5, #4] @ Actor.y
 	asrs r2, r2, #8
 	movs r0, #1
 	bl Actor_Spawn
@@ -14497,12 +14497,12 @@ ParadeActor_StateSquawksRider:
 	adds r2, #0x84
 	movs r3, #0
 	movs r1, #1
-	strb r1, [r2]
+	strb r1, [r2] @ GameState.noHistory
 	adds r0, #0x66
-	strb r1, [r0]
-	str r3, [r5, #0x78]
+	strb r1, [r0] @ GameState.animalForm
+	str r3, [r5, #0x78] @ Actor.timer
 _080B72BE:
-	ldr r0, [r5, #0x78]
+	ldr r0, [r5, #0x78] @ Actor.timer
 	cmp r0, #0
 	bne _080B72E8
 	ldr r0, _080B72E4 @ =gPlayerActor
@@ -14511,7 +14511,7 @@ _080B72BE:
 	movs r2, #0x21
 	bl Player_SetScriptedInput
 	movs r0, #0x1e
-	str r0, [r5, #0x78]
+	str r0, [r5, #0x78] @ Actor.timer
 	b _080B72F4
 	.hword 0x0000 @ alignment padding
 _080B72D8:
@@ -14531,7 +14531,7 @@ _080B72E8:
 _080B72F4:
 	ldr r0, _080B7320 @ =gPlayerActor
 	ldr r1, [r0]
-	ldr r0, [r1]
+	ldr r0, [r1] @ Actor.x
 	cmp r0, #0
 	bge _080B7318
 	adds r0, r1, #0
@@ -14557,15 +14557,15 @@ _080B7324:
 ParadeActor_StateRattlyRider:
 	push {r4, r5, lr}
 	adds r5, r0, #0
-	ldr r0, [r5, #0xc]
+	ldr r0, [r5, #0xc] @ Actor.flags
 	movs r1, #0x80
 	lsls r1, r1, #9
 	ands r0, r1
 	cmp r0, #0
 	beq _080B737A
-	ldr r1, [r5]
+	ldr r1, [r5] @ Actor.x
 	asrs r1, r1, #8
-	ldr r2, [r5, #4]
+	ldr r2, [r5, #4] @ Actor.y
 	asrs r2, r2, #8
 	movs r0, #0x17
 	bl Actor_Spawn
@@ -14574,9 +14574,9 @@ ParadeActor_StateRattlyRider:
 	muls r0, r1, r0
 	ldr r4, [r2]
 	adds r4, r4, r0
-	ldr r1, [r5]
+	ldr r1, [r5] @ Actor.x
 	asrs r1, r1, #8
-	ldr r2, [r5, #4]
+	ldr r2, [r5, #4] @ Actor.y
 	asrs r2, r2, #8
 	movs r0, #1
 	bl Actor_Spawn
@@ -14589,12 +14589,12 @@ ParadeActor_StateRattlyRider:
 	adds r2, #0x84
 	movs r3, #0
 	movs r1, #1
-	strb r1, [r2]
+	strb r1, [r2] @ GameState.noHistory
 	adds r0, #0x66
-	strb r1, [r0]
-	str r3, [r5, #0x78]
+	strb r1, [r0] @ GameState.animalForm
+	str r3, [r5, #0x78] @ Actor.timer
 _080B737A:
-	ldr r0, [r5, #0x78]
+	ldr r0, [r5, #0x78] @ Actor.timer
 	cmp r0, #0x8b
 	bgt _080B73A0
 	ldr r0, _080B739C @ =gPlayerActor
@@ -14631,7 +14631,7 @@ _080B73B8:
 	movs r2, #0
 	bl Player_SetScriptedInput
 	ldr r4, [r4]
-	ldr r0, [r4, #4]
+	ldr r0, [r4, #4] @ Actor.y
 	cmp r0, #0
 	bge _080B73E6
 	adds r0, r4, #0
@@ -14644,9 +14644,9 @@ _080B73B8:
 	adds r0, r5, #0
 	bl Actor_Destroy
 _080B73E6:
-	ldr r0, [r5, #0x78]
+	ldr r0, [r5, #0x78] @ Actor.timer
 	adds r0, #1
-	str r0, [r5, #0x78]
+	str r0, [r5, #0x78] @ Actor.timer
 	pop {r4, r5}
 	pop {r0}
 	bx r0
@@ -14660,15 +14660,15 @@ _080B73F8:
 ParadeActor_StateSquitterRider:
 	push {r4, r5, lr}
 	adds r5, r0, #0
-	ldr r0, [r5, #0xc]
+	ldr r0, [r5, #0xc] @ Actor.flags
 	movs r1, #0x80
 	lsls r1, r1, #9
 	ands r0, r1
 	cmp r0, #0
 	beq _080B744A
-	ldr r1, [r5]
+	ldr r1, [r5] @ Actor.x
 	asrs r1, r1, #8
-	ldr r2, [r5, #4]
+	ldr r2, [r5, #4] @ Actor.y
 	asrs r2, r2, #8
 	movs r0, #0x1b
 	bl Actor_Spawn
@@ -14677,9 +14677,9 @@ ParadeActor_StateSquitterRider:
 	muls r0, r1, r0
 	ldr r4, [r2]
 	adds r4, r4, r0
-	ldr r1, [r5]
+	ldr r1, [r5] @ Actor.x
 	asrs r1, r1, #8
-	ldr r2, [r5, #4]
+	ldr r2, [r5, #4] @ Actor.y
 	asrs r2, r2, #8
 	movs r0, #1
 	bl Actor_Spawn
@@ -14691,9 +14691,9 @@ ParadeActor_StateSquitterRider:
 	adds r1, r0, #0
 	adds r1, #0x84
 	movs r2, #1
-	strb r2, [r1]
+	strb r2, [r1] @ GameState.noHistory
 	adds r0, #0x66
-	strb r2, [r0]
+	strb r2, [r0] @ GameState.animalForm
 _080B744A:
 	ldr r4, _080B748C @ =gPlayerActor
 	ldr r0, [r4]
@@ -14701,7 +14701,7 @@ _080B744A:
 	movs r2, #0x20
 	bl Player_SetScriptedInput
 	ldr r4, [r4]
-	ldr r0, [r4]
+	ldr r0, [r4] @ Actor.x
 	cmp r0, #0
 	bge _080B7478
 	adds r0, r4, #0
@@ -14731,37 +14731,37 @@ _080B748C:
 ParadeActor_StateKongAnimA:
 	push {r4, r5, lr}
 	adds r4, r0, #0
-	ldr r0, [r4, #0xc]
+	ldr r0, [r4, #0xc] @ Actor.flags
 	movs r1, #0x80
 	lsls r1, r1, #9
 	ands r0, r1
 	cmp r0, #0
 	beq _080B74C4
-	ldr r1, [r4, #0x18]
+	ldr r1, [r4, #0x18] @ Actor.anim
 	movs r0, #0
-	strh r0, [r1]
-	ldr r1, [r4, #0x18]
+	strh r0, [r1] @ AnimChannel.bank
+	ldr r1, [r4, #0x18] @ Actor.anim
 	movs r0, #0xff
-	strb r0, [r1, #8]
-	ldr r1, [r4, #0x18]
+	strb r0, [r1, #8] @ AnimChannel.spriteIndex
+	ldr r1, [r4, #0x18] @ Actor.anim
 	movs r0, #1
-	strb r0, [r1, #0x14]
-	ldr r1, [r4, #0x18]
+	strb r0, [r1, #0x14] @ AnimChannel.anim
+	ldr r1, [r4, #0x18] @ Actor.anim
 	ldr r0, _080B74E4 @ =gSpritePriority
 	ldr r0, [r0]
-	strb r0, [r1, #0x11]
+	strb r0, [r1, #0x11] @ AnimChannel.priority
 	ldr r0, _080B74E8 @ =gParade
 	ldr r1, [r0]
 	movs r0, #0x96
 	lsls r0, r0, #2
-	str r0, [r1, #0x20]
+	str r0, [r1, #0x20] @ Parade.waitTimer
 _080B74C4:
-	ldr r0, [r4, #0x18]
+	ldr r0, [r4, #0x18] @ Actor.anim
 	ldr r1, _080B74EC @ =gAnim_EndingKongs_AnimA
 	movs r2, #0x39
 	bl AnimChannel_SetScriptKeepTime
-	ldr r0, [r4, #0x18]
-	ldrb r0, [r0, #0x12]
+	ldr r0, [r4, #0x18] @ Actor.anim
+	ldrb r0, [r0, #0x12] @ AnimChannel.newFrame
 	lsls r0, r0, #0x18
 	asrs r0, r0, #0x18
 	cmp r0, #0x16
@@ -14812,7 +14812,7 @@ _080B7550:
 _080B755C:
 	ldr r5, _080B7578 @ =gParade
 	ldr r1, [r5]
-	ldr r0, [r1, #0x20]
+	ldr r0, [r1, #0x20] @ Parade.waitTimer
 	cmp r0, #1
 	bne _080B757C
 	movs r0, #0x10
@@ -14828,11 +14828,11 @@ _080B7578:
 _080B757C:
 	subs r0, #1
 _080B757E:
-	str r0, [r1, #0x20]
+	str r0, [r1, #0x20] @ Parade.waitTimer
 _080B7580:
 	ldr r0, _080B7598 @ =gParade
 	ldr r0, [r0]
-	ldr r0, [r0, #0x20]
+	ldr r0, [r0, #0x20] @ Parade.waitTimer
 	cmp r0, #0
 	bne _080B7590
 	adds r0, r4, #0
@@ -14849,43 +14849,43 @@ _080B7598:
 ParadeActor_StateKongAnimD:
 	push {r4, lr}
 	adds r4, r0, #0
-	ldr r0, [r4, #0xc]
+	ldr r0, [r4, #0xc] @ Actor.flags
 	movs r1, #0x80
 	lsls r1, r1, #9
 	ands r0, r1
 	cmp r0, #0
 	beq _080B75C8
-	ldr r0, [r4, #0x18]
+	ldr r0, [r4, #0x18] @ Actor.anim
 	movs r2, #0
 	movs r3, #1
-	strh r3, [r0]
-	ldr r1, [r4, #0x18]
+	strh r3, [r0] @ AnimChannel.bank
+	ldr r1, [r4, #0x18] @ Actor.anim
 	movs r0, #0xff
-	strb r0, [r1, #8]
-	ldr r0, [r4, #0x18]
-	strb r2, [r0, #0x14]
-	ldr r0, [r4, #0x18]
-	strb r2, [r0, #0x11]
-	ldr r0, [r4, #0xc]
+	strb r0, [r1, #8] @ AnimChannel.spriteIndex
+	ldr r0, [r4, #0x18] @ Actor.anim
+	strb r2, [r0, #0x14] @ AnimChannel.anim
+	ldr r0, [r4, #0x18] @ Actor.anim
+	strb r2, [r0, #0x11] @ AnimChannel.priority
+	ldr r0, [r4, #0xc] @ Actor.flags
 	orrs r0, r3
-	str r0, [r4, #0xc]
+	str r0, [r4, #0xc] @ Actor.flags
 _080B75C8:
-	ldr r0, [r4, #0x18]
+	ldr r0, [r4, #0x18] @ Actor.anim
 	ldr r1, _080B7614 @ =gAnim_EndingKongs_AnimD
 	movs r2, #0x40
 	bl AnimChannel_SetScript
 	cmp r0, #0
 	beq _080B75E4
-	ldr r0, [r4, #0xc]
+	ldr r0, [r4, #0xc] @ Actor.flags
 	movs r1, #1
 	eors r0, r1
-	str r0, [r4, #0xc]
-	ldr r1, [r4, #0x18]
+	str r0, [r4, #0xc] @ Actor.flags
+	ldr r1, [r4, #0x18] @ Actor.anim
 	movs r0, #0
-	str r0, [r1, #0x1c]
+	str r0, [r1, #0x1c] @ AnimChannel.time
 _080B75E4:
-	ldr r0, [r4, #0x18]
-	ldrb r0, [r0, #0x12]
+	ldr r0, [r4, #0x18] @ Actor.anim
+	ldrb r0, [r0, #0x12] @ AnimChannel.newFrame
 	lsls r0, r0, #0x18
 	asrs r0, r0, #0x18
 	cmp r0, #8
@@ -14898,7 +14898,7 @@ _080B75E4:
 _080B75FC:
 	ldr r0, _080B7618 @ =gParade
 	ldr r0, [r0]
-	ldr r0, [r0, #0x20]
+	ldr r0, [r0, #0x20] @ Parade.waitTimer
 	cmp r0, #0
 	bne _080B760C
 	adds r0, r4, #0
@@ -14917,35 +14917,35 @@ _080B7618:
 ParadeActor_StateCranky:
 	push {r4, lr}
 	adds r4, r0, #0
-	ldr r0, [r4, #0xc]
+	ldr r0, [r4, #0xc] @ Actor.flags
 	movs r1, #0x80
 	lsls r1, r1, #9
 	ands r0, r1
 	cmp r0, #0
 	beq _080B764A
-	ldr r1, [r4, #0x18]
+	ldr r1, [r4, #0x18] @ Actor.anim
 	movs r2, #0
 	movs r0, #0xd4
-	strh r0, [r1]
-	ldr r1, [r4, #0x18]
+	strh r0, [r1] @ AnimChannel.bank
+	ldr r1, [r4, #0x18] @ Actor.anim
 	movs r0, #0xff
-	strb r0, [r1, #8]
-	ldr r0, [r4, #0x18]
-	strb r2, [r0, #0x14]
-	ldr r0, [r4, #0x18]
-	strb r2, [r0, #0x11]
-	ldr r0, [r4, #0xc]
+	strb r0, [r1, #8] @ AnimChannel.spriteIndex
+	ldr r0, [r4, #0x18] @ Actor.anim
+	strb r2, [r0, #0x14] @ AnimChannel.anim
+	ldr r0, [r4, #0x18] @ Actor.anim
+	strb r2, [r0, #0x11] @ AnimChannel.priority
+	ldr r0, [r4, #0xc] @ Actor.flags
 	movs r1, #1
 	orrs r0, r1
-	str r0, [r4, #0xc]
+	str r0, [r4, #0xc] @ Actor.flags
 _080B764A:
-	ldr r0, [r4, #0x18]
+	ldr r0, [r4, #0x18] @ Actor.anim
 	ldr r1, _080B766C @ =gAnim_NpcCranky_Play
 	movs r2, #0x40
 	bl AnimChannel_SetScriptKeepTime
 	ldr r0, _080B7670 @ =gParade
 	ldr r0, [r0]
-	ldr r0, [r0, #0x20]
+	ldr r0, [r0, #0x20] @ Parade.waitTimer
 	cmp r0, #0
 	bne _080B7664
 	adds r0, r4, #0
@@ -14964,33 +14964,33 @@ _080B7670:
 ParadeActor_StateCrankyStand:
 	push {r4, r5, r6, lr}
 	adds r4, r0, #0
-	ldr r0, [r4, #0xc]
+	ldr r0, [r4, #0xc] @ Actor.flags
 	movs r6, #0x80
 	lsls r6, r6, #9
 	ands r0, r6
 	cmp r0, #0
 	beq _080B76AA
-	ldr r1, [r4, #0x18]
+	ldr r1, [r4, #0x18] @ Actor.anim
 	movs r2, #0
 	movs r3, #0
 	movs r0, #0xbb
-	strh r0, [r1]
-	ldr r1, [r4, #0x18]
+	strh r0, [r1] @ AnimChannel.bank
+	ldr r1, [r4, #0x18] @ Actor.anim
 	movs r0, #0xff
-	strb r0, [r1, #8]
-	ldr r0, [r4, #0x18]
-	strb r2, [r0, #0x14]
-	ldr r1, [r4, #0x18]
+	strb r0, [r1, #8] @ AnimChannel.spriteIndex
+	ldr r0, [r4, #0x18] @ Actor.anim
+	strb r2, [r0, #0x14] @ AnimChannel.anim
+	ldr r1, [r4, #0x18] @ Actor.anim
 	ldr r0, _080B76B8 @ =gSpritePriority
 	ldr r0, [r0]
-	strb r0, [r1, #0x11]
-	ldr r0, [r4, #0xc]
+	strb r0, [r1, #0x11] @ AnimChannel.priority
+	ldr r0, [r4, #0xc] @ Actor.flags
 	movs r1, #1
 	orrs r0, r1
-	str r0, [r4, #0xc]
-	str r3, [r4, #0x78]
+	str r0, [r4, #0xc] @ Actor.flags
+	str r3, [r4, #0x78] @ Actor.timer
 _080B76AA:
-	ldr r5, [r4, #0x78]
+	ldr r5, [r4, #0x78] @ Actor.timer
 	cmp r5, #0
 	beq _080B76BC
 	cmp r5, #1
@@ -15000,38 +15000,38 @@ _080B76AA:
 _080B76B8:
 	.word gSpritePriority
 _080B76BC:
-	ldr r0, [r4, #0x18]
+	ldr r0, [r4, #0x18] @ Actor.anim
 	ldr r1, _080B76E0 @ =gAnim_CrankyStand_Idle
 	movs r2, #0x30
 	bl AnimChannel_SetScript
 	cmp r0, #0
 	beq _080B7714
-	ldr r0, [r4, #0x18]
-	str r5, [r0, #0x1c]
+	ldr r0, [r4, #0x18] @ Actor.anim
+	str r5, [r0, #0x1c] @ AnimChannel.time
 	movs r0, #4
 	bl RandomBelow
 	cmp r0, #0
 	bne _080B7714
 	movs r0, #1
-	str r0, [r4, #0x78]
+	str r0, [r4, #0x78] @ Actor.timer
 	b _080B7714
 	.hword 0x0000 @ alignment padding
 _080B76E0:
 	.word gAnim_CrankyStand_Idle
 _080B76E4:
-	ldr r0, [r4, #0x18]
+	ldr r0, [r4, #0x18] @ Actor.anim
 	ldr r1, _080B772C @ =gAnim_CrankyStand_Move
 	movs r2, #0x30
 	bl AnimChannel_SetScript
 	cmp r0, #0
 	beq _080B76FA
-	ldr r1, [r4, #0x18]
+	ldr r1, [r4, #0x18] @ Actor.anim
 	movs r0, #0
-	str r0, [r1, #0x1c]
-	str r0, [r4, #0x78]
+	str r0, [r1, #0x1c] @ AnimChannel.time
+	str r0, [r4, #0x78] @ Actor.timer
 _080B76FA:
-	ldr r0, [r4, #0x18]
-	ldrb r0, [r0, #0x12]
+	ldr r0, [r4, #0x18] @ Actor.anim
+	ldrb r0, [r0, #0x12] @ AnimChannel.newFrame
 	lsls r0, r0, #0x18
 	asrs r0, r0, #0x18
 	cmp r0, #5
@@ -15046,7 +15046,7 @@ _080B770A:
 _080B7714:
 	ldr r0, _080B7730 @ =gParade
 	ldr r0, [r0]
-	ldr r0, [r0, #0x20]
+	ldr r0, [r0, #0x20] @ Parade.waitTimer
 	cmp r0, #0
 	bne _080B7724
 	adds r0, r4, #0
@@ -15065,51 +15065,51 @@ _080B7730:
 ParadeActor_StateWrinkly:
 	push {r4, r5, lr}
 	adds r5, r0, #0
-	ldr r0, [r5, #0xc]
+	ldr r0, [r5, #0xc] @ Actor.flags
 	movs r1, #0x80
 	lsls r1, r1, #9
 	ands r0, r1
 	cmp r0, #0
 	beq _080B7782
-	ldr r1, [r5, #0x18]
+	ldr r1, [r5, #0x18] @ Actor.anim
 	movs r2, #0
 	movs r4, #0
 	movs r0, #0xd8
-	strh r0, [r1]
-	ldr r1, [r5, #0x18]
+	strh r0, [r1] @ AnimChannel.bank
+	ldr r1, [r5, #0x18] @ Actor.anim
 	movs r0, #0xff
-	strb r0, [r1, #8]
-	ldr r0, [r5, #0x18]
-	strb r2, [r0, #0x14]
-	ldr r0, [r5, #0x18]
-	strb r2, [r0, #0x11]
+	strb r0, [r1, #8] @ AnimChannel.spriteIndex
+	ldr r0, [r5, #0x18] @ Actor.anim
+	strb r2, [r0, #0x14] @ AnimChannel.anim
+	ldr r0, [r5, #0x18] @ Actor.anim
+	strb r2, [r0, #0x11] @ AnimChannel.priority
 	adds r0, r5, #0
 	adds r0, #0x18
 	movs r1, #0xd9
 	movs r2, #8
 	bl AnimChannel_New
-	ldr r0, [r5, #0x18]
-	ldr r1, [r0, #0x34]
-	ldrb r0, [r0, #0x11]
-	strb r0, [r1, #0x11]
-	ldr r0, [r5, #0x18]
-	ldr r1, [r0, #0x34]
-	ldrb r0, [r0, #0x10]
-	strb r0, [r1, #0x10]
-	ldr r0, [r5, #0xc]
+	ldr r0, [r5, #0x18] @ Actor.anim
+	ldr r1, [r0, #0x34] @ AnimChannel.next
+	ldrb r0, [r0, #0x11] @ AnimChannel.priority
+	strb r0, [r1, #0x11] @ AnimChannel.priority
+	ldr r0, [r5, #0x18] @ Actor.anim
+	ldr r1, [r0, #0x34] @ AnimChannel.next
+	ldrb r0, [r0, #0x10] @ AnimChannel.order
+	strb r0, [r1, #0x10] @ AnimChannel.order
+	ldr r0, [r5, #0xc] @ Actor.flags
 	movs r1, #1
 	orrs r0, r1
-	str r0, [r5, #0xc]
-	str r4, [r5, #0x78]
+	str r0, [r5, #0xc] @ Actor.flags
+	str r4, [r5, #0x78] @ Actor.timer
 _080B7782:
-	ldr r4, [r5, #0x78]
+	ldr r4, [r5, #0x78] @ Actor.timer
 	cmp r4, #0
 	beq _080B778E
 	cmp r4, #1
 	beq _080B77B8
 	b _080B77CE
 _080B778E:
-	ldr r0, [r5, #0x18]
+	ldr r0, [r5, #0x18] @ Actor.anim
 	ldr r1, _080B77B0 @ =gAnim_NpcWrinkly_Idle_1
 	movs r2, #0x30
 	bl AnimChannel_SetScript
@@ -15120,8 +15120,8 @@ _080B778E:
 	lsls r2, r2, #9
 	movs r1, #0x50
 	bl PlaySfx
-	ldr r0, [r5, #0x18]
-	str r4, [r0, #0x1c]
+	ldr r0, [r5, #0x18] @ Actor.anim
+	str r4, [r0, #0x1c] @ AnimChannel.time
 	movs r0, #1
 	b _080B77CC
 _080B77B0:
@@ -15129,35 +15129,35 @@ _080B77B0:
 _080B77B4:
 	.word 0x00000101
 _080B77B8:
-	ldr r0, [r5, #0x18]
+	ldr r0, [r5, #0x18] @ Actor.anim
 	ldr r1, _080B7800 @ =gAnim_NpcWrinkly_Blink_1
 	movs r2, #0x30
 	bl AnimChannel_SetScript
 	cmp r0, #0
 	beq _080B77CE
-	ldr r1, [r5, #0x18]
+	ldr r1, [r5, #0x18] @ Actor.anim
 	movs r0, #0
-	str r0, [r1, #0x1c]
+	str r0, [r1, #0x1c] @ AnimChannel.time
 _080B77CC:
-	str r0, [r5, #0x78]
+	str r0, [r5, #0x78] @ Actor.timer
 _080B77CE:
-	ldr r0, [r5, #0x18]
-	ldr r1, [r0, #0x34]
-	ldrb r0, [r0, #0x14]
-	strb r0, [r1, #0x14]
-	ldr r0, [r5, #0x18]
-	ldr r1, [r0, #0x34]
-	ldrh r0, [r0, #0x16]
-	strh r0, [r1, #0x16]
+	ldr r0, [r5, #0x18] @ Actor.anim
+	ldr r1, [r0, #0x34] @ AnimChannel.next
+	ldrb r0, [r0, #0x14] @ AnimChannel.anim
+	strb r0, [r1, #0x14] @ AnimChannel.anim
+	ldr r0, [r5, #0x18] @ Actor.anim
+	ldr r1, [r0, #0x34] @ AnimChannel.next
+	ldrh r0, [r0, #0x16] @ AnimChannel.frame
+	strh r0, [r1, #0x16] @ AnimChannel.frame
 	ldr r0, _080B7804 @ =gParade
 	ldr r0, [r0]
-	ldr r0, [r0, #0x20]
+	ldr r0, [r0, #0x20] @ Parade.waitTimer
 	cmp r0, #0
 	bne _080B77FA
 	adds r0, r5, #0
 	adds r0, #0x18
-	ldr r1, [r5, #0x18]
-	ldr r1, [r1, #0x34]
+	ldr r1, [r5, #0x18] @ Actor.anim
+	ldr r1, [r1, #0x34] @ AnimChannel.next
 	bl ActorList_RemoveAndFree
 	adds r0, r5, #0
 	bl Actor_Destroy
@@ -15174,29 +15174,29 @@ _080B7804:
 ParadeActor_StateSwanky:
 	push {r4, r5, r6, lr}
 	adds r4, r0, #0
-	ldr r0, [r4, #0xc]
+	ldr r0, [r4, #0xc] @ Actor.flags
 	movs r6, #0x80
 	lsls r6, r6, #9
 	ands r0, r6
 	cmp r0, #0
 	beq _080B7836
-	ldr r1, [r4, #0x18]
+	ldr r1, [r4, #0x18] @ Actor.anim
 	movs r2, #0
 	movs r3, #0
 	movs r0, #0xdc
-	strh r0, [r1]
-	ldr r1, [r4, #0x18]
+	strh r0, [r1] @ AnimChannel.bank
+	ldr r1, [r4, #0x18] @ Actor.anim
 	movs r0, #0xff
-	strb r0, [r1, #8]
-	ldr r0, [r4, #0x18]
-	strb r2, [r0, #0x14]
-	ldr r1, [r4, #0x18]
+	strb r0, [r1, #8] @ AnimChannel.spriteIndex
+	ldr r0, [r4, #0x18] @ Actor.anim
+	strb r2, [r0, #0x14] @ AnimChannel.anim
+	ldr r1, [r4, #0x18] @ Actor.anim
 	ldr r0, _080B7844 @ =gSpritePriority
 	ldr r0, [r0]
-	strb r0, [r1, #0x11]
-	str r3, [r4, #0x78]
+	strb r0, [r1, #0x11] @ AnimChannel.priority
+	str r3, [r4, #0x78] @ Actor.timer
 _080B7836:
-	ldr r5, [r4, #0x78]
+	ldr r5, [r4, #0x78] @ Actor.timer
 	cmp r5, #0
 	beq _080B7848
 	cmp r5, #1
@@ -15206,38 +15206,38 @@ _080B7836:
 _080B7844:
 	.word gSpritePriority
 _080B7848:
-	ldr r0, [r4, #0x18]
+	ldr r0, [r4, #0x18] @ Actor.anim
 	ldr r1, _080B786C @ =gAnim_NpcSwanky_IdleC
 	movs r2, #0x28
 	bl AnimChannel_SetScript
 	cmp r0, #0
 	beq _080B789C
-	ldr r0, [r4, #0x18]
-	str r5, [r0, #0x1c]
+	ldr r0, [r4, #0x18] @ Actor.anim
+	str r5, [r0, #0x1c] @ AnimChannel.time
 	movs r0, #4
 	bl RandomBelow
 	cmp r0, #0
 	bne _080B789C
 	movs r0, #1
-	str r0, [r4, #0x78]
+	str r0, [r4, #0x78] @ Actor.timer
 	b _080B789C
 	.hword 0x0000 @ alignment padding
 _080B786C:
 	.word gAnim_NpcSwanky_IdleC
 _080B7870:
-	ldr r0, [r4, #0x18]
+	ldr r0, [r4, #0x18] @ Actor.anim
 	ldr r1, _080B78B4 @ =gAnim_NpcSwanky_IdleB
 	movs r2, #0x28
 	bl AnimChannel_SetScript
 	cmp r0, #0
 	beq _080B7886
-	ldr r1, [r4, #0x18]
+	ldr r1, [r4, #0x18] @ Actor.anim
 	movs r0, #0
-	str r0, [r1, #0x1c]
-	str r0, [r4, #0x78]
+	str r0, [r1, #0x1c] @ AnimChannel.time
+	str r0, [r4, #0x78] @ Actor.timer
 _080B7886:
-	ldr r0, [r4, #0x18]
-	ldrb r0, [r0, #0x12]
+	ldr r0, [r4, #0x18] @ Actor.anim
+	ldrb r0, [r0, #0x12] @ AnimChannel.newFrame
 	lsls r0, r0, #0x18
 	asrs r0, r0, #0x18
 	cmp r0, #5
@@ -15249,7 +15249,7 @@ _080B7886:
 _080B789C:
 	ldr r0, _080B78B8 @ =gParade
 	ldr r0, [r0]
-	ldr r0, [r0, #0x20]
+	ldr r0, [r0, #0x20] @ Parade.waitTimer
 	cmp r0, #0
 	bne _080B78AC
 	adds r0, r4, #0
@@ -15268,52 +15268,52 @@ _080B78B8:
 ParadeActor_StateFunky:
 	push {r4, r5, r6, lr}
 	adds r6, r0, #0
-	ldr r0, [r6, #0xc]
+	ldr r0, [r6, #0xc] @ Actor.flags
 	movs r1, #0x80
 	lsls r1, r1, #9
 	ands r0, r1
 	cmp r0, #0
 	beq _080B791A
-	ldr r1, [r6, #0x18]
+	ldr r1, [r6, #0x18] @ Actor.anim
 	movs r5, #0
 	movs r4, #0
 	movs r0, #0xed
-	strh r0, [r1]
-	ldr r1, [r6, #0x18]
+	strh r0, [r1] @ AnimChannel.bank
+	ldr r1, [r6, #0x18] @ Actor.anim
 	movs r0, #0xff
-	strb r0, [r1, #8]
-	ldr r0, [r6, #0x18]
-	strb r5, [r0, #0x14]
-	ldr r1, [r6, #0x18]
-	str r4, [r1, #0x1c]
+	strb r0, [r1, #8] @ AnimChannel.spriteIndex
+	ldr r0, [r6, #0x18] @ Actor.anim
+	strb r5, [r0, #0x14] @ AnimChannel.anim
+	ldr r1, [r6, #0x18] @ Actor.anim
+	str r4, [r1, #0x1c] @ AnimChannel.time
 	ldr r0, _080B7928 @ =gSpritePriority
 	ldr r0, [r0]
-	strb r0, [r1, #0x11]
+	strb r0, [r1, #0x11] @ AnimChannel.priority
 	adds r0, r6, #0
 	adds r0, #0x18
 	movs r1, #0xee
 	movs r2, #8
 	bl AnimChannel_New
-	ldr r0, [r6, #0x18]
-	ldr r0, [r0, #0x34]
-	strb r5, [r0, #0x14]
-	ldr r0, [r6, #0x18]
-	ldr r1, [r0, #0x34]
-	str r4, [r1, #0x1c]
-	ldrb r0, [r0, #0x11]
-	strb r0, [r1, #0x11]
-	ldr r0, [r6, #0x18]
-	ldr r1, [r0, #0x34]
-	ldrb r0, [r0, #0x10]
+	ldr r0, [r6, #0x18] @ Actor.anim
+	ldr r0, [r0, #0x34] @ AnimChannel.next
+	strb r5, [r0, #0x14] @ AnimChannel.anim
+	ldr r0, [r6, #0x18] @ Actor.anim
+	ldr r1, [r0, #0x34] @ AnimChannel.next
+	str r4, [r1, #0x1c] @ AnimChannel.time
+	ldrb r0, [r0, #0x11] @ AnimChannel.priority
+	strb r0, [r1, #0x11] @ AnimChannel.priority
+	ldr r0, [r6, #0x18] @ Actor.anim
+	ldr r1, [r0, #0x34] @ AnimChannel.next
+	ldrb r0, [r0, #0x10] @ AnimChannel.order
 	subs r0, #1
-	strb r0, [r1, #0x10]
-	ldr r0, [r6, #0xc]
+	strb r0, [r1, #0x10] @ AnimChannel.order
+	ldr r0, [r6, #0xc] @ Actor.flags
 	movs r1, #1
 	orrs r0, r1
-	str r0, [r6, #0xc]
-	str r4, [r6, #0x78]
+	str r0, [r6, #0xc] @ Actor.flags
+	str r4, [r6, #0x78] @ Actor.timer
 _080B791A:
-	ldr r4, [r6, #0x78]
+	ldr r4, [r6, #0x78] @ Actor.timer
 	cmp r4, #0
 	beq _080B792C
 	cmp r4, #1
@@ -15323,27 +15323,27 @@ _080B791A:
 _080B7928:
 	.word gSpritePriority
 _080B792C:
-	ldr r0, [r6, #0x18]
-	ldr r0, [r0, #0x34]
+	ldr r0, [r6, #0x18] @ Actor.anim
+	ldr r0, [r0, #0x34] @ AnimChannel.next
 	ldr r1, _080B7960 @ =gAnim_NpcFunky_Idle_2
 	movs r2, #0x30
 	bl AnimChannel_SetScript
-	ldr r0, [r6, #0x18]
+	ldr r0, [r6, #0x18] @ Actor.anim
 	ldr r1, _080B7964 @ =gAnim_NpcFunky_Idle_1
 	movs r2, #0x30
 	bl AnimChannel_SetScript
 	cmp r0, #0
 	beq _080B79A6
-	ldr r0, [r6, #0x18]
-	str r4, [r0, #0x1c]
-	ldr r0, [r0, #0x34]
-	str r4, [r0, #0x1c]
+	ldr r0, [r6, #0x18] @ Actor.anim
+	str r4, [r0, #0x1c] @ AnimChannel.time
+	ldr r0, [r0, #0x34] @ AnimChannel.next
+	str r4, [r0, #0x1c] @ AnimChannel.time
 	movs r0, #4
 	bl RandomBelow
 	cmp r0, #0
 	bne _080B79A6
 	movs r0, #1
-	str r0, [r6, #0x78]
+	str r0, [r6, #0x78] @ Actor.timer
 	b _080B79A6
 	.hword 0x0000 @ alignment padding
 _080B7960:
@@ -15351,26 +15351,26 @@ _080B7960:
 _080B7964:
 	.word gAnim_NpcFunky_Idle_1
 _080B7968:
-	ldr r0, [r6, #0x18]
-	ldr r0, [r0, #0x34]
+	ldr r0, [r6, #0x18] @ Actor.anim
+	ldr r0, [r0, #0x34] @ AnimChannel.next
 	ldr r1, _080B79C8 @ =gAnim_NpcFunky_Gesture_2
 	movs r2, #0x30
 	bl AnimChannel_SetScript
-	ldr r0, [r6, #0x18]
+	ldr r0, [r6, #0x18] @ Actor.anim
 	ldr r1, _080B79CC @ =gAnim_NpcFunky_Gesture_1
 	movs r2, #0x30
 	bl AnimChannel_SetScript
 	cmp r0, #0
 	beq _080B798E
-	ldr r0, [r6, #0x18]
+	ldr r0, [r6, #0x18] @ Actor.anim
 	movs r1, #0
-	str r1, [r0, #0x1c]
-	ldr r0, [r0, #0x34]
-	str r1, [r0, #0x1c]
-	str r1, [r6, #0x78]
+	str r1, [r0, #0x1c] @ AnimChannel.time
+	ldr r0, [r0, #0x34] @ AnimChannel.next
+	str r1, [r0, #0x1c] @ AnimChannel.time
+	str r1, [r6, #0x78] @ Actor.timer
 _080B798E:
-	ldr r0, [r6, #0x18]
-	ldrb r0, [r0, #0x12]
+	ldr r0, [r6, #0x18] @ Actor.anim
+	ldrb r0, [r0, #0x12] @ AnimChannel.newFrame
 	lsls r0, r0, #0x18
 	asrs r0, r0, #0x18
 	cmp r0, #0xd
@@ -15383,13 +15383,13 @@ _080B798E:
 _080B79A6:
 	ldr r0, _080B79D4 @ =gParade
 	ldr r0, [r0]
-	ldr r0, [r0, #0x20]
+	ldr r0, [r0, #0x20] @ Parade.waitTimer
 	cmp r0, #0
 	bne _080B79C2
 	adds r0, r6, #0
 	adds r0, #0x18
-	ldr r1, [r6, #0x18]
-	ldr r1, [r1, #0x34]
+	ldr r1, [r6, #0x18] @ Actor.anim
+	ldr r1, [r1, #0x34] @ AnimChannel.next
 	bl ActorList_RemoveAndFree
 	adds r0, r6, #0
 	bl Actor_Destroy
@@ -15410,33 +15410,33 @@ _080B79D4:
 ParadeActor_StateCandy:
 	push {r4, lr}
 	adds r4, r0, #0
-	ldr r0, [r4, #0xc]
+	ldr r0, [r4, #0xc] @ Actor.flags
 	movs r1, #0x80
 	lsls r1, r1, #9
 	ands r0, r1
 	cmp r0, #0
 	beq _080B7A0E
-	ldr r1, [r4, #0x18]
+	ldr r1, [r4, #0x18] @ Actor.anim
 	movs r2, #0
 	movs r3, #0
 	movs r0, #0xdd
-	strh r0, [r1]
-	ldr r1, [r4, #0x18]
+	strh r0, [r1] @ AnimChannel.bank
+	ldr r1, [r4, #0x18] @ Actor.anim
 	movs r0, #0xff
-	strb r0, [r1, #8]
-	ldr r0, [r4, #0x18]
-	strb r2, [r0, #0x14]
-	ldr r1, [r4, #0x18]
+	strb r0, [r1, #8] @ AnimChannel.spriteIndex
+	ldr r0, [r4, #0x18] @ Actor.anim
+	strb r2, [r0, #0x14] @ AnimChannel.anim
+	ldr r1, [r4, #0x18] @ Actor.anim
 	ldr r0, _080B7A1C @ =gSpritePriority
 	ldr r0, [r0]
-	strb r0, [r1, #0x11]
-	ldr r0, [r4, #0xc]
+	strb r0, [r1, #0x11] @ AnimChannel.priority
+	ldr r0, [r4, #0xc] @ Actor.flags
 	movs r1, #1
 	orrs r0, r1
-	str r0, [r4, #0xc]
-	str r3, [r4, #0x78]
+	str r0, [r4, #0xc] @ Actor.flags
+	str r3, [r4, #0x78] @ Actor.timer
 _080B7A0E:
-	ldr r0, [r4, #0x78]
+	ldr r0, [r4, #0x78] @ Actor.timer
 	cmp r0, #0
 	beq _080B7A20
 	cmp r0, #1
@@ -15446,7 +15446,7 @@ _080B7A0E:
 _080B7A1C:
 	.word gSpritePriority
 _080B7A20:
-	ldr r0, [r4, #0x18]
+	ldr r0, [r4, #0x18] @ Actor.anim
 	ldr r1, _080B7A3C @ =gAnim_NpcCandy_Gesture
 	movs r2, #0x30
 	bl AnimChannel_SetScript
@@ -15461,7 +15461,7 @@ _080B7A20:
 _080B7A3C:
 	.word gAnim_NpcCandy_Gesture
 _080B7A40:
-	ldr r0, [r4, #0x18]
+	ldr r0, [r4, #0x18] @ Actor.anim
 	ldr r1, _080B7A6C @ =gAnim_NpcCandy_Gesture
 	movs r2, #0x30
 	rsbs r2, r2, #0
@@ -15470,11 +15470,11 @@ _080B7A40:
 	beq _080B7A54
 	movs r0, #0
 _080B7A52:
-	str r0, [r4, #0x78]
+	str r0, [r4, #0x78] @ Actor.timer
 _080B7A54:
 	ldr r0, _080B7A70 @ =gParade
 	ldr r0, [r0]
-	ldr r0, [r0, #0x20]
+	ldr r0, [r0, #0x20] @ Parade.waitTimer
 	cmp r0, #0
 	bne _080B7A64
 	adds r0, r4, #0
@@ -15493,36 +15493,36 @@ _080B7A70:
 ParadeActor_StateDonkeyKong:
 	push {r4, r5, lr}
 	adds r4, r0, #0
-	ldr r0, [r4, #0xc]
+	ldr r0, [r4, #0xc] @ Actor.flags
 	movs r1, #0x80
 	lsls r1, r1, #9
 	ands r0, r1
 	cmp r0, #0
 	beq _080B7AB0
-	ldr r1, [r4, #0x18]
+	ldr r1, [r4, #0x18] @ Actor.anim
 	movs r2, #0
 	movs r3, #0
 	movs r0, #0xf0
-	strh r0, [r1]
-	ldr r1, [r4, #0x18]
+	strh r0, [r1] @ AnimChannel.bank
+	ldr r1, [r4, #0x18] @ Actor.anim
 	movs r0, #0xff
-	strb r0, [r1, #8]
-	ldr r0, [r4, #0x18]
-	strb r2, [r0, #0x14]
-	ldr r1, [r4, #0x18]
+	strb r0, [r1, #8] @ AnimChannel.spriteIndex
+	ldr r0, [r4, #0x18] @ Actor.anim
+	strb r2, [r0, #0x14] @ AnimChannel.anim
+	ldr r1, [r4, #0x18] @ Actor.anim
 	ldr r0, _080B7ABC @ =gSpritePriority
 	ldr r0, [r0]
-	strb r0, [r1, #0x11]
-	ldr r1, [r4, #0x18]
+	strb r0, [r1, #0x11] @ AnimChannel.priority
+	ldr r1, [r4, #0x18] @ Actor.anim
 	movs r0, #0x88
 	lsls r0, r0, #1
-	strh r0, [r1, #0x18]
-	ldr r1, [r4, #0x18]
-	ldrh r0, [r1, #0x18]
-	strh r0, [r1, #0x1a]
-	str r3, [r4, #0x78]
+	strh r0, [r1, #0x18] @ AnimChannel.scaleX
+	ldr r1, [r4, #0x18] @ Actor.anim
+	ldrh r0, [r1, #0x18] @ AnimChannel.scaleX
+	strh r0, [r1, #0x1a] @ AnimChannel.scaleY
+	str r3, [r4, #0x78] @ Actor.timer
 _080B7AB0:
-	ldr r5, [r4, #0x78]
+	ldr r5, [r4, #0x78] @ Actor.timer
 	cmp r5, #0
 	beq _080B7AC0
 	cmp r5, #1
@@ -15531,14 +15531,14 @@ _080B7AB0:
 _080B7ABC:
 	.word gSpritePriority
 _080B7AC0:
-	ldr r0, [r4, #0x18]
+	ldr r0, [r4, #0x18] @ Actor.anim
 	ldr r1, _080B7AEC @ =gAnim_IntroDonkeyKong_Idle
 	movs r2, #0x30
 	bl AnimChannel_SetScript
 	cmp r0, #0
 	beq _080B7B16
-	ldr r0, [r4, #0x18]
-	str r5, [r0, #0x1c]
+	ldr r0, [r4, #0x18] @ Actor.anim
+	str r5, [r0, #0x1c] @ AnimChannel.time
 	movs r0, #4
 	bl RandomBelow
 	cmp r0, #0
@@ -15555,7 +15555,7 @@ _080B7AEC:
 _080B7AF0:
 	.word 0x00011A40
 _080B7AF4:
-	ldr r0, [r4, #0x18]
+	ldr r0, [r4, #0x18] @ Actor.anim
 	ldr r1, _080B7B2C @ =gAnim_IntroDonkeyKong_Gesture
 	movs r2, #0x28
 	bl AnimChannel_SetScript
@@ -15566,15 +15566,15 @@ _080B7AF4:
 	movs r0, #0x7f
 	movs r1, #0x28
 	bl PlaySfx
-	ldr r1, [r4, #0x18]
+	ldr r1, [r4, #0x18] @ Actor.anim
 	movs r0, #0
-	str r0, [r1, #0x1c]
+	str r0, [r1, #0x1c] @ AnimChannel.time
 _080B7B14:
-	str r0, [r4, #0x78]
+	str r0, [r4, #0x78] @ Actor.timer
 _080B7B16:
 	ldr r0, _080B7B30 @ =gParade
 	ldr r0, [r0]
-	ldr r0, [r0, #0x20]
+	ldr r0, [r0, #0x20] @ Parade.waitTimer
 	cmp r0, #0
 	bne _080B7B26
 	adds r0, r4, #0
@@ -15619,10 +15619,10 @@ Parade_Init:
 	bl Palette_SetFadeExempt
 	ldr r1, [r4]
 	movs r0, #0
-	str r0, [r1, #0x24]
-	str r0, [r1, #0x34]
-	str r0, [r1, #0x44]
-	str r0, [r1, #0x54]
+	str r0, [r1, #0x24] @ Parade+0x24
+	str r0, [r1, #0x34] @ Parade+0x34
+	str r0, [r1, #0x44] @ Parade+0x44
+	str r0, [r1, #0x54] @ Parade+0x54
 	movs r3, #0
 	movs r6, #0
 	movs r5, #1
@@ -15634,10 +15634,10 @@ _080B7B92:
 	adds r1, r0, #0
 	adds r1, #0x64
 	adds r1, r1, r2
-	str r6, [r1]
+	str r6, [r1] @ Parade.actors[i]
 	adds r0, #0x88
 	adds r0, r0, r2
-	str r5, [r0]
+	str r5, [r0] @ Parade.actorSerials[i]
 	adds r3, #1
 	cmp r3, #8
 	ble _080B7B92
@@ -15646,16 +15646,16 @@ _080B7B92:
 	adds r0, #0xac
 	movs r2, #1
 	rsbs r2, r2, #0
-	str r2, [r0]
+	str r2, [r0] @ Parade.sfxA
 	adds r0, #4
-	str r2, [r0]
+	str r2, [r0] @ Parade.sfxB
 	adds r0, #4
 	movs r1, #0
-	str r1, [r0]
+	str r1, [r0] @ Parade.sfxDelay
 	adds r0, #4
-	str r2, [r0]
-	str r1, [r3]
-	str r1, [r3, #8]
+	str r2, [r0] @ Parade.ambientSfx
+	str r1, [r3] @ Parade.scene
+	str r1, [r3, #8] @ Parade.nameIndex
 	pop {r4, r5, r6, r7}
 	pop {r0}
 	bx r0
@@ -15676,7 +15676,7 @@ Parade_RunScene:
 	bl Parade_CountActive
 	ldr r0, _080B7C00 @ =gParade
 	ldr r0, [r0]
-	ldr r0, [r0, #4]
+	ldr r0, [r0, #4] @ Parade.state
 	cmp r0, #0xa
 	bls _080B7BF4
 	b _080B808C
@@ -15718,18 +15718,18 @@ _080B7C34:
 	ldr r1, [r4]
 	lsls r0, r0, #0x10
 	asrs r0, r0, #0x10
-	str r0, [r1, #0x30]
+	str r0, [r1, #0x30] @ Parade.sprite30
 	ldr r1, _080B7C9C @ =gSpritePriority
 	ldr r2, [r1]
 	movs r1, #2
 	bl Sprite_CopyAttributes
 	ldr r0, [r4]
-	ldr r0, [r0, #0x30]
+	ldr r0, [r0, #0x30] @ Parade.sprite30
 	movs r1, #0xc
 	bl Sprite_SetPalette
 	ldr r2, [r4]
 	movs r4, #1
-	str r4, [r2, #0x24]
+	str r4, [r2, #0x24] @ Parade+0x24
 	ldr r0, _080B7CA0 @ =gTextWidth
 	ldrh r0, [r0]
 	lsls r0, r0, #0x10
@@ -15737,7 +15737,7 @@ _080B7C34:
 	movs r3, #0x78
 	subs r0, r3, r0
 	lsls r0, r0, #8
-	str r0, [r2, #0x28]
+	str r0, [r2, #0x28] @ Parade+0x28
 	ldr r0, _080B7CA4 @ =gTextHeight
 	ldrh r1, [r0]
 	lsls r1, r1, #0x10
@@ -15745,9 +15745,9 @@ _080B7C34:
 	movs r0, #0x1e
 	subs r0, r0, r1
 	lsls r0, r0, #8
-	str r0, [r2, #0x2c]
-	str r3, [r2, #0x20]
-	str r4, [r2, #4]
+	str r0, [r2, #0x2c] @ Parade+0x2C
+	str r3, [r2, #0x20] @ Parade.waitTimer
+	str r4, [r2, #4] @ Parade.state
 	b _080B808C
 _080B7C98:
 	.word gParade
@@ -15760,12 +15760,12 @@ _080B7CA4:
 _080B7CA8:
 	ldr r0, _080B7CB8 @ =gParade
 	ldr r1, [r0]
-	ldr r0, [r1, #0x20]
+	ldr r0, [r1, #0x20] @ Parade.waitTimer
 	cmp r0, #0
 	beq _080B7CB4
 	b _080B7E40
 _080B7CB4:
-	str r0, [r1, #0x24]
+	str r0, [r1, #0x24] @ Parade+0x24
 	b _080B806A
 _080B7CB8:
 	.word gParade
@@ -15776,7 +15776,7 @@ _080B7CBC:
 	ldr r1, _080B7CF8 @ =gParadeSceneRooms
 	ldr r0, _080B7CFC @ =gParade
 	ldr r0, [r0]
-	ldr r0, [r0]
+	ldr r0, [r0] @ Parade.scene
 	lsls r0, r0, #2
 	adds r0, r0, r1
 	ldr r4, [r0]
@@ -15785,7 +15785,7 @@ _080B7CBC:
 	ldr r5, _080B7D00 @ =gBackground
 	ldr r0, [r5]
 	movs r1, #6
-	ldrsh r0, [r0, r1]
+	ldrsh r0, [r0, r1] @ Background.room
 	bl Room_LoadObjectList
 	cmp r4, #0xdc
 	beq _080B7D54
@@ -15835,10 +15835,10 @@ _080B7D34:
 	movs r0, #0xc4
 	lsls r0, r0, #7
 _080B7D44:
-	str r0, [r1, #0x3c]
-	str r0, [r1, #0x40]
+	str r0, [r1, #0x3c] @ LevelState.waterY
+	str r0, [r1, #0x40] @ LevelState.waterTargetY
 	movs r0, #0
-	str r0, [r1, #0x44]
+	str r0, [r1, #0x44] @ LevelState.waterSpeed
 	b _080B7D8C
 	.hword 0x0000 @ alignment padding
 _080B7D50:
@@ -15848,7 +15848,7 @@ _080B7D54:
 	adds r0, #0xa4
 	movs r1, #0xf0
 	lsls r1, r1, #7
-	str r1, [r0]
+	str r1, [r0] @ BackgroundLayer.autoX
 	movs r0, #0
 	bl Blend_SetEffect
 	movs r0, #1
@@ -15873,7 +15873,7 @@ _080B7D8C:
 	ldr r0, _080B7D9C @ =gParade
 	ldr r1, [r0]
 	movs r0, #3
-	str r0, [r1, #4]
+	str r0, [r1, #4] @ Parade.state
 	b _080B808C
 	.hword 0x0000 @ alignment padding
 _080B7D9C:
@@ -15886,7 +15886,7 @@ _080B7DA0:
 	ldr r1, _080B7E18 @ =gParadeSceneActorCounts
 	ldr r4, _080B7E1C @ =gParade
 	ldr r0, [r4]
-	ldr r0, [r0]
+	ldr r0, [r0] @ Parade.scene
 	lsls r0, r0, #2
 	adds r0, r0, r1
 	ldr r1, [r0]
@@ -15899,18 +15899,18 @@ _080B7DA0:
 	ldr r1, [r4]
 	lsls r0, r0, #0x10
 	asrs r0, r0, #0x10
-	str r0, [r1, #0x40]
+	str r0, [r1, #0x40] @ Parade.sprite40
 	ldr r1, _080B7E20 @ =gSpritePriority
 	ldr r2, [r1]
 	movs r1, #2
 	bl Sprite_CopyAttributes
 	ldr r0, [r4]
-	ldr r0, [r0, #0x40]
+	ldr r0, [r0, #0x40] @ Parade.sprite40
 	movs r1, #0xc
 	bl Sprite_SetPalette
 	ldr r2, [r4]
 	movs r0, #1
-	str r0, [r2, #0x34]
+	str r0, [r2, #0x34] @ Parade+0x34
 	ldr r0, _080B7E24 @ =gTextWidth
 	ldrh r0, [r0]
 	lsls r0, r0, #0x10
@@ -15918,7 +15918,7 @@ _080B7DA0:
 	movs r3, #0x78
 	subs r0, r3, r0
 	lsls r0, r0, #8
-	str r0, [r2, #0x38]
+	str r0, [r2, #0x38] @ Parade+0x38
 	ldr r0, _080B7E28 @ =gTextHeight
 	ldrh r1, [r0]
 	lsls r1, r1, #0x10
@@ -15926,12 +15926,12 @@ _080B7DA0:
 	movs r0, #0x50
 	subs r0, r0, r1
 	lsls r0, r0, #8
-	str r0, [r2, #0x3c]
-	str r3, [r2, #0x20]
+	str r0, [r2, #0x3c] @ Parade+0x3C
+	str r3, [r2, #0x20] @ Parade.waitTimer
 	bl Parade_LoadSceneGraphics
 	ldr r1, [r4]
 	movs r0, #4
-	str r0, [r1, #4]
+	str r0, [r1, #4] @ Parade.state
 	b _080B808C
 _080B7E18:
 	.word gParadeSceneActorCounts
@@ -15946,17 +15946,17 @@ _080B7E28:
 _080B7E2C:
 	ldr r0, _080B7E3C @ =gParade
 	ldr r1, [r0]
-	ldr r0, [r1, #0x20]
+	ldr r0, [r1, #0x20] @ Parade.waitTimer
 	cmp r0, #0
 	bne _080B7E40
-	str r0, [r1, #0x34]
-	strh r0, [r1, #0x10]
+	str r0, [r1, #0x34] @ Parade+0x34
+	strh r0, [r1, #0x10] @ Parade.blend
 	b _080B8050
 _080B7E3C:
 	.word gParade
 _080B7E40:
 	subs r0, #1
-	str r0, [r1, #0x20]
+	str r0, [r1, #0x20] @ Parade.waitTimer
 	b _080B808C
 _080B7E46:
 	movs r0, #0x10
@@ -15968,7 +15968,7 @@ _080B7E52:
 	ldr r4, _080B7EA4 @ =gParade
 	ldr r0, [r4]
 	adds r0, #0xb8
-	ldr r1, [r0]
+	ldr r1, [r0] @ Parade.ambientSfx
 	movs r0, #1
 	rsbs r0, r0, #0
 	cmp r1, r0
@@ -15983,25 +15983,25 @@ _080B7E68:
 	bl PlaySfx
 	ldr r1, [r4]
 	adds r1, #0xb8
-	str r0, [r1]
+	str r0, [r1] @ Parade.ambientSfx
 	movs r0, #0x4e
 	bl Sprite_CreateDefault
 	ldr r1, [r4]
-	str r0, [r1, #0x50]
+	str r0, [r1, #0x50] @ Parade.sprite50
 	movs r1, #3
 	movs r2, #0
 	bl Sprite_CopyAttributes
 	ldr r1, [r4]
 	movs r0, #1
-	str r0, [r1, #0x44]
+	str r0, [r1, #0x44] @ Parade+0x44
 	movs r0, #0xf0
 	lsls r0, r0, #7
-	str r0, [r1, #0x48]
+	str r0, [r1, #0x48] @ Parade+0x48
 	movs r0, #0xf0
 	lsls r0, r0, #5
-	str r0, [r1, #0x4c]
+	str r0, [r1, #0x4c] @ Parade+0x4C
 	movs r0, #6
-	str r0, [r1, #4]
+	str r0, [r1, #4] @ Parade.state
 	b _080B808C
 _080B7EA4:
 	.word gParade
@@ -16010,7 +16010,7 @@ _080B7EA8:
 _080B7EAC:
 	ldr r4, _080B7F00 @ =gParade
 	ldr r0, [r4]
-	ldr r0, [r0, #0x50]
+	ldr r0, [r0, #0x50] @ Parade.sprite50
 	movs r1, #0x80
 	lsls r1, r1, #1
 	bl Sprite_AdvanceFrame
@@ -16020,13 +16020,13 @@ _080B7EAC:
 _080B7EC0:
 	bl Parade_CreateNameText
 	ldr r1, [r4]
-	str r0, [r1, #0x60]
+	str r0, [r1, #0x60] @ Parade+0x60
 	movs r1, #2
 	movs r2, #0
 	bl Sprite_CopyAttributes
 	ldr r2, [r4]
 	movs r0, #1
-	str r0, [r2, #0x54]
+	str r0, [r2, #0x54] @ Parade+0x54
 	ldr r0, _080B7F04 @ =gTextWidth
 	ldrh r1, [r0]
 	lsls r1, r1, #0x10
@@ -16034,17 +16034,17 @@ _080B7EC0:
 	movs r0, #0x78
 	subs r0, r0, r1
 	lsls r0, r0, #8
-	str r0, [r2, #0x58]
+	str r0, [r2, #0x58] @ Parade+0x58
 	movs r0, #0xb8
 	lsls r0, r0, #5
-	str r0, [r2, #0x5c]
+	str r0, [r2, #0x5c] @ Parade+0x5C
 	adds r2, #0xb4
 	movs r0, #0
-	str r0, [r2]
+	str r0, [r2] @ Parade.sfxDelay
 	bl Parade_SpawnScene
 	ldr r1, [r4]
 	movs r0, #7
-	str r0, [r1, #4]
+	str r0, [r1, #4] @ Parade.state
 	b _080B808C
 	.hword 0x0000 @ alignment padding
 _080B7F00:
@@ -16061,7 +16061,7 @@ _080B7F16:
 	ldr r4, _080B7F4C @ =gParade
 	ldr r0, [r4]
 	adds r0, #0xb8
-	ldr r1, [r0]
+	ldr r1, [r0] @ Parade.ambientSfx
 	movs r0, #1
 	rsbs r0, r0, #0
 	cmp r1, r0
@@ -16078,18 +16078,18 @@ _080B7F2C:
 	ldr r2, [r4]
 	adds r1, r2, #0
 	adds r1, #0xb8
-	str r0, [r1]
+	str r0, [r1] @ Parade.ambientSfx
 	movs r0, #0
-	str r0, [r2, #0x54]
+	str r0, [r2, #0x54] @ Parade+0x54
 	movs r0, #8
-	str r0, [r2, #4]
+	str r0, [r2, #4] @ Parade.state
 	b _080B808C
 _080B7F4C:
 	.word gParade
 _080B7F50:
 	ldr r4, _080B7F78 @ =gParade
 	ldr r0, [r4]
-	ldr r0, [r0, #0x50]
+	ldr r0, [r0, #0x50] @ Parade.sprite50
 	ldr r1, _080B7F7C @ =0xFFFFFF00
 	bl Sprite_AdvanceFrame
 	cmp r0, #0
@@ -16097,9 +16097,9 @@ _080B7F50:
 	b _080B808C
 _080B7F62:
 	ldr r1, [r4]
-	ldr r0, [r1, #8]
+	ldr r0, [r1, #8] @ Parade.nameIndex
 	adds r0, #1
-	str r0, [r1, #8]
+	str r0, [r1, #8] @ Parade.nameIndex
 	cmp r0, #0x28
 	bhi _080B804C
 	lsls r0, r0, #2
@@ -16159,10 +16159,10 @@ _080B8028:
 	ldr r0, _080B8038 @ =gParade
 	ldr r1, [r0]
 	movs r0, #9
-	str r0, [r1, #4]
-	ldr r0, [r1]
+	str r0, [r1, #4] @ Parade.state
+	ldr r0, [r1] @ Parade.scene
 	adds r0, #1
-	str r0, [r1]
+	str r0, [r1] @ Parade.scene
 	b _080B808C
 _080B8038:
 	.word gParade
@@ -16170,7 +16170,7 @@ _080B803C:
 	ldr r0, _080B8048 @ =gParade
 	ldr r1, [r0]
 	movs r0, #0xa
-	str r0, [r1, #4]
+	str r0, [r1, #4] @ Parade.state
 	b _080B808C
 	.hword 0x0000 @ alignment padding
 _080B8048:
@@ -16180,7 +16180,7 @@ _080B804C:
 	ldr r1, [r0]
 _080B8050:
 	movs r0, #5
-	str r0, [r1, #4]
+	str r0, [r1, #4] @ Parade.state
 	b _080B808C
 	.hword 0x0000 @ alignment padding
 _080B8058:
@@ -16194,7 +16194,7 @@ _080B805C:
 	ldr r1, [r0]
 _080B806A:
 	movs r0, #2
-	str r0, [r1, #4]
+	str r0, [r1, #4] @ Parade.state
 	b _080B808C
 _080B8070:
 	.word gParade
@@ -16209,7 +16209,7 @@ _080B8074:
 	ldr r0, _080B80BC @ =gGameState
 	adds r0, #0xe6
 	movs r1, #0x24
-	strh r1, [r0]
+	strh r1, [r0] @ GameState.nextScreen
 _080B808C:
 	ldr r4, _080B80C0 @ =gParade
 	ldr r0, [r4]
@@ -16242,7 +16242,7 @@ Parade_LoadSceneGraphics:
 	ldr r4, _080B8104 @ =gParade
 	ldr r1, [r4]
 	movs r0, #0
-	str r0, [r1, #0x44]
+	str r0, [r1, #0x44] @ Parade+0x44
 	bl Effects_DestroyAll
 	bl AnimBanks_UnloadAll
 	movs r0, #0x4e
@@ -16250,14 +16250,14 @@ Parade_LoadSceneGraphics:
 	ldr r0, _080B8108 @ =gBackground
 	ldr r0, [r0]
 	movs r1, #6
-	ldrsh r0, [r0, r1]
+	ldrsh r0, [r0, r1] @ Background.room
 	cmp r0, #0xdb
 	bne _080B80EE
 	movs r0, #0xcd
 	bl AnimBank_Load
 _080B80EE:
 	ldr r0, [r4]
-	ldr r0, [r0]
+	ldr r0, [r0] @ Parade.scene
 	cmp r0, #5
 	bls _080B80F8
 	b _080B834C
@@ -16559,17 +16559,17 @@ _080B8370:
 	adds r1, r2, r0
 	adds r0, r2, r7
 	ldrb r0, [r0]
-	strb r0, [r1]
+	strb r0, [r1] @ VideoHero.name[0]
 	ldr r0, [r4]
 	ldrb r0, [r0]
-	strb r0, [r3]
+	strb r0, [r3] @ VideoHero.score+1
 	ldr r0, [r4]
 	ldrb r0, [r0, #1]
-	strb r0, [r3, #1]
+	strb r0, [r3, #1] @ VideoHero.name[0]
 	adds r1, r5, r6
 	ldm r4!, {r0}
 	ldrb r0, [r0, #2]
-	strb r0, [r1]
+	strb r0, [r1] @ VideoHero.name[1]
 	adds r3, #3
 	adds r5, #3
 	adds r2, #1
@@ -16598,7 +16598,7 @@ VideoHeroes_FindRank:
 	ldr r4, _080B83D4 @ =gGameState+0x398
 _080B83BC:
 	adds r0, r1, r4
-	ldrb r0, [r0]
+	ldrb r0, [r0] @ VideoHero.name[0]
 	cmp r0, r3
 	bge _080B83C6
 	adds r2, r1, #0
@@ -16640,18 +16640,18 @@ VideoHeroes_InsertScore:
 	add r0, r8
 	mov ip, r0
 _080B8408:
-	ldrb r0, [r4]
-	strb r0, [r4, #1]
-	ldrb r0, [r3]
-	strb r0, [r3, #3]
-	ldrb r0, [r3, #1]
-	strb r0, [r3, #4]
+	ldrb r0, [r4] @ VideoHero.name[3]
+	strb r0, [r4, #1] @ VideoHero.score
+	ldrb r0, [r3] @ VideoHero.name[2]
+	strb r0, [r3, #3] @ VideoHero.score+1
+	ldrb r0, [r3, #1] @ VideoHero.name[3]
+	strb r0, [r3, #4] @ GameState+0x3AA
 	mov r0, ip
 	adds r1, r6, r0
 	ldr r0, [sp]
 	add r0, ip
-	ldrb r0, [r0]
-	strb r0, [r1]
+	ldrb r0, [r0] @ VideoHero.name[1]
+	strb r0, [r1] @ VideoHero.name[1]
 	subs r3, #3
 	ldr r1, [sp]
 	subs r1, #3
@@ -16667,7 +16667,7 @@ _080B8432:
 	add r0, r8
 	adds r0, r5, r0
 	mov r3, sl
-	strb r3, [r0]
+	strb r3, [r0] @ VideoHero.name[0]
 	lsls r2, r5, #1
 	adds r2, r2, r5
 	ldr r0, _080B8484 @ =0x0000039D
@@ -16675,17 +16675,17 @@ _080B8432:
 	adds r0, r2, r0
 	mov r3, sb
 	ldrb r1, [r3]
-	strb r1, [r0]
+	strb r1, [r0] @ GameState.videoHeroes.score+1
 	ldr r0, _080B8488 @ =0x0000039E
 	add r0, r8
 	adds r0, r2, r0
 	ldrb r1, [r3, #1]
-	strb r1, [r0]
+	strb r1, [r0] @ GameState.videoHeroes.name[i]
 	ldr r0, _080B8480 @ =0x0000039F
 	add r0, r8
 	adds r2, r2, r0
 	ldrb r0, [r3, #2]
-	strb r0, [r2]
+	strb r0, [r2] @ GameState.videoHeroes.name[1]
 	add sp, #4
 	pop {r3, r4, r5}
 	mov r8, r3
@@ -16723,7 +16723,7 @@ BagABugResults_Init:
 	adds r6, r0, #0
 	ldr r0, _080B8594 @ =gFrontend
 	ldr r0, [r0]
-	str r6, [r0, #0x14]
+	str r6, [r0, #0x14] @ Frontend.screen
 	movs r0, #0xe4
 	bl AnimBank_Load
 	movs r0, #0xe5
@@ -16742,19 +16742,19 @@ BagABugResults_Init:
 	movs r0, #0x82
 	lsls r0, r0, #1
 	adds r2, r7, r0
-	ldrb r1, [r2]
+	ldrb r1, [r2] @ GameState.minigameFlags
 	movs r0, #4
 	ands r0, r1
 	cmp r0, #0
 	beq _080B84FE
 	movs r0, #4
 	eors r0, r1
-	strb r0, [r2]
+	strb r0, [r2] @ GameState.minigameFlags
 	movs r1, #0x8f
 	lsls r1, r1, #2
 	adds r0, r7, r1
 	movs r2, #0
-	ldrsh r0, [r0, r2]
+	ldrsh r0, [r0, r2] @ GameState.klubbaScore
 	bl VideoHeroes_FindRank
 	adds r5, r0, #0
 _080B84FE:
@@ -16763,16 +16763,16 @@ _080B84FE:
 	ldr r4, _080B859C @ =gBackground
 	ldr r0, [r4]
 	movs r3, #6
-	ldrsh r0, [r0, r3]
+	ldrsh r0, [r0, r3] @ Background.room
 	bl Room_LoadObjectList
 	ldr r2, _080B85A0 @ =gRoomTable
 	ldr r0, [r4]
 	movs r3, #6
-	ldrsh r1, [r0, r3]
+	ldrsh r1, [r0, r3] @ Background.room
 	movs r0, #0x64
 	muls r0, r1, r0
 	adds r0, r0, r2
-	ldrh r0, [r0, #0xc]
+	ldrh r0, [r0, #0xc] @ RoomRecord.placements
 	bl Placements_Load
 	movs r1, #1
 	rsbs r1, r1, #0
@@ -16879,7 +16879,7 @@ _080B85F0:
 	adds r0, r1, r2
 	ldr r3, [sp]
 	adds r0, r3, r0
-	ldrb r1, [r0]
+	ldrb r1, [r0] @ VideoHero.name[0]
 	adds r0, r5, #0
 	bl IntToStr
 	adds r0, r5, #0
@@ -16890,15 +16890,15 @@ _080B85F0:
 	ldr r2, _080B8720 @ =0x0000039D
 	adds r0, r1, r2
 	adds r0, r7, r0
-	ldrb r0, [r0]
+	ldrb r0, [r0] @ VideoHero.score+1
 	strb r0, [r5]
 	ldr r3, _080B8724 @ =0x0000039E
 	adds r0, r1, r3
 	adds r0, r7, r0
-	ldrb r0, [r0]
+	ldrb r0, [r0] @ VideoHero.name[0]
 	strb r0, [r5, #1]
 	ldr r1, [sp, #0x10]
-	ldrb r0, [r1]
+	ldrb r0, [r1] @ VideoHero.name[1]
 	strb r0, [r5, #2]
 	movs r2, #0
 	strb r2, [r5, #3]
@@ -17038,14 +17038,14 @@ BagABugResults_Update:
 	sub sp, #4
 	ldr r4, _080B8764 @ =gFrontend
 	ldr r0, [r4]
-	ldr r6, [r0, #0x14]
-	ldr r1, [r6]
-	ldr r0, [r6, #4]
+	ldr r6, [r0, #0x14] @ Frontend.screen
+	ldr r1, [r6] @ Screen_BagABugResults+0x0
+	ldr r0, [r6, #4] @ Screen_BagABugResults+0x4
 	cmp r1, r0
 	beq _080B8754
-	str r1, [r6, #4]
+	str r1, [r6, #4] @ Screen_BagABugResults+0x4
 _080B8754:
-	ldr r0, [r6]
+	ldr r0, [r6] @ Screen_BagABugResults+0x0
 	cmp r0, #1
 	beq _080B876E
 	cmp r0, #1
@@ -17077,7 +17077,7 @@ _080B8782:
 _080B8788:
 	adds r0, r6, #0
 	adds r0, #0x9f
-	ldrb r1, [r0]
+	ldrb r1, [r0] @ Screen_BagABugResults+0x9F
 	adds r2, r0, #0
 	adds r3, r6, #0
 	adds r3, #0xa1
@@ -17086,7 +17086,7 @@ _080B8788:
 	cmp r1, #0x5f
 	bne _080B87C6
 	adds r0, #1
-	ldr r0, [r0]
+	ldr r0, [r0] @ Screen_BagABugResults+0xA0
 	ldr r1, _080B8814 @ =0xFF00FF00
 	ands r0, r1
 	ldr r1, _080B8818 @ =0x5F005F00
@@ -17094,26 +17094,26 @@ _080B8788:
 	bne _080B87C6
 	movs r1, #0
 	movs r0, #0x44
-	strb r0, [r2]
+	strb r0, [r2] @ Screen_BagABugResults+0x9F
 	movs r0, #0x4b
-	strb r0, [r3]
+	strb r0, [r3] @ Screen_BagABugResults+0xA1
 	movs r0, #0x43
-	strb r0, [r4]
+	strb r0, [r4] @ Screen_BagABugResults+0xA3
 	adds r0, r6, #0
 	adds r0, #0xa4
-	strb r1, [r0]
+	strb r1, [r0] @ Screen_BagABugResults+0xA4
 	adds r1, r6, #0
 	adds r1, #0xaa
 	ldr r0, _080B881C @ =0x0000FFFF
-	strh r0, [r1]
+	strh r0, [r1] @ Screen_BagABugResults+0xAA
 _080B87C6:
 	mov r1, sp
-	ldrb r0, [r2]
+	ldrb r0, [r2] @ Screen_BagABugResults+0x9F
 	movs r2, #0
 	strb r0, [r1]
-	ldrb r0, [r3]
+	ldrb r0, [r3] @ Screen_BagABugResults+0xA1
 	strb r0, [r1, #1]
-	ldrb r0, [r4]
+	ldrb r0, [r4] @ Screen_BagABugResults+0xA3
 	strb r0, [r1, #2]
 	mov r0, sp
 	strb r2, [r0, #3]
@@ -17122,11 +17122,11 @@ _080B87C6:
 	lsls r0, r0, #2
 	adds r5, r4, r0
 	movs r1, #0
-	ldrsh r0, [r5, r1]
+	ldrsh r0, [r5, r1] @ GameState.klubbaScore
 	bl VideoHeroes_FindRank
 	adds r2, r0, #0
 	movs r1, #0
-	ldrsh r0, [r5, r1]
+	ldrsh r0, [r5, r1] @ GameState.klubbaScore
 	mov r1, sp
 	bl VideoHeroes_InsertScore
 	adds r4, #0x10
@@ -17140,7 +17140,7 @@ _080B87C6:
 	movs r1, #2
 	bl SaveMessage_Init
 	movs r0, #2
-	str r0, [r6]
+	str r0, [r6] @ Screen_BagABugResults+0x0
 	b _080B88A6
 _080B8814:
 	.word 0xFF00FF00
@@ -17160,11 +17160,11 @@ _080B8824:
 	adds r0, #0xe6
 	movs r2, #0
 	movs r1, #0x1b
-	strh r1, [r0]
+	strh r1, [r0] @ GameState.nextScreen
 	ldr r0, [r4]
-	strh r2, [r0, #0x10]
+	strh r2, [r0, #0x10] @ Frontend.nextScreen
 	movs r0, #3
-	str r0, [r6]
+	str r0, [r6] @ Screen_BagABugResults+0x0
 	b _080B88A6
 _080B8844:
 	.word gGameState
@@ -17179,25 +17179,25 @@ _080B8848:
 	movs r0, #0x82
 	lsls r0, r0, #1
 	adds r3, r2, r0
-	ldrb r1, [r3]
+	ldrb r1, [r3] @ GameState.minigameFlags
 	movs r0, #4
 	orrs r0, r1
-	strb r0, [r3]
+	strb r0, [r3] @ GameState.minigameFlags
 	movs r1, #0x8e
 	lsls r1, r1, #2
 	adds r3, r2, r1
-	ldrb r1, [r3]
+	ldrb r1, [r3] @ GameState.klubbaFlags
 	movs r0, #0xfe
 	ands r0, r1
-	strb r0, [r3]
+	strb r0, [r3] @ GameState.klubbaFlags
 	ldr r0, _080B888C @ =0x0000023A
 	adds r2, r2, r0
 	movs r0, #0xe1
 	lsls r0, r0, #4
-	strh r0, [r2]
+	strh r0, [r2] @ GameState.klubbaTime
 	ldr r1, [r4]
 	movs r0, #8
-	strh r0, [r1, #0x10]
+	strh r0, [r1, #0x10] @ Frontend.nextScreen
 	b _080B88A6
 _080B8884:
 	.word gKeysNew
@@ -17214,9 +17214,9 @@ _080B8890:
 	ldr r0, _080B88B0 @ =gGameState
 	adds r0, #0xe6
 	movs r1, #3
-	strh r1, [r0]
+	strh r1, [r0] @ GameState.nextScreen
 	ldr r0, [r4]
-	strh r2, [r0, #0x10]
+	strh r2, [r0, #0x10] @ Frontend.nextScreen
 _080B88A6:
 	add sp, #4
 	pop {r4, r5, r6}
@@ -17236,8 +17236,8 @@ BagABugResults_Draw:
 	sub sp, #8
 	ldr r0, _080B88D8 @ =gFrontend
 	ldr r0, [r0]
-	ldr r7, [r0, #0x14]
-	ldr r0, [r7]
+	ldr r7, [r0, #0x14] @ Frontend.screen
+	ldr r0, [r7] @ Screen_BagABugResults+0x0
 	cmp r0, #1
 	bne _080B88CE
 	b _080B8A00
@@ -17264,12 +17264,12 @@ _080B88EA:
 	lsls r0, r0, #1
 	adds r4, r7, r0
 	movs r1, #0
-	ldrsh r0, [r4, r1]
+	ldrsh r0, [r4, r1] @ Screen_BagABugResults+0x1B8
 	movs r2, #0xde
 	lsls r2, r2, #1
 	adds r1, r7, r2
 	movs r3, #0
-	ldrsh r2, [r1, r3]
+	ldrsh r2, [r1, r3] @ Screen_BagABugResults+0x1BC
 	lsrs r1, r2, #0x1f
 	adds r2, r2, r1
 	asrs r2, r2, #1
@@ -17279,7 +17279,7 @@ _080B88EA:
 	movs r3, #0
 	bl Sprite_Draw
 	movs r1, #0
-	ldrsh r0, [r4, r1]
+	ldrsh r0, [r4, r1] @ Screen_BagABugResults+0x1B8
 	bl TextSprite_Wave
 	movs r2, #0x14
 	adds r2, r2, r7
@@ -17301,54 +17301,54 @@ _080B88EA:
 	str r1, [sp]
 _080B893C:
 	ldr r2, [sp, #4]
-	ldr r4, [r2]
+	ldr r4, [r2] @ Screen_BagABugResults+0x20
 	asrs r4, r4, #8
 	mov r3, r8
 	movs r1, #2
-	ldrsh r0, [r3, r1]
-	ldr r1, [r5]
+	ldrsh r0, [r3, r1] @ Screen_BagABugResults.sprite0E
+	ldr r1, [r5] @ Screen_BagABugResults+0x18
 	asrs r1, r1, #8
 	adds r2, r4, #0
 	movs r3, #0
 	bl Sprite_Draw
 	mov r2, r8
 	movs r3, #0
-	ldrsh r0, [r2, r3]
-	ldr r1, [r6]
+	ldrsh r0, [r2, r3] @ Screen_BagABugResults.sprite0C
+	ldr r1, [r6] @ Screen_BagABugResults+0x1C
 	asrs r1, r1, #8
 	adds r2, r4, #0
 	movs r3, #0
 	bl Sprite_Draw
-	ldr r0, [r5]
+	ldr r0, [r5] @ Screen_BagABugResults+0x18
 	mov r4, sb
-	ldr r1, [r4]
+	ldr r1, [r4] @ Screen_BagABugResults+0x10
 	adds r0, r0, r1
-	str r0, [r5]
-	ldr r0, [r6]
+	str r0, [r5] @ Screen_BagABugResults+0x18
+	ldr r0, [r6] @ Screen_BagABugResults+0x1C
 	mov r2, sl
-	ldr r1, [r2]
+	ldr r1, [r2] @ Screen_BagABugResults+0x14
 	adds r0, r0, r1
-	str r0, [r6]
-	ldr r0, [r5]
+	str r0, [r6] @ Screen_BagABugResults+0x1C
+	ldr r0, [r5] @ Screen_BagABugResults+0x18
 	asrs r0, r0, #8
 	cmp r0, #0x13
 	ble _080B898C
 	movs r0, #0xa0
 	lsls r0, r0, #5
-	str r0, [r5]
+	str r0, [r5] @ Screen_BagABugResults+0x18
 	movs r3, #0
-	str r3, [r4]
+	str r3, [r4] @ Screen_BagABugResults+0x10
 _080B898C:
-	ldr r0, [r6]
+	ldr r0, [r6] @ Screen_BagABugResults+0x1C
 	asrs r0, r0, #8
 	cmp r0, #0x61
 	ble _080B89A0
 	movs r0, #0xc4
 	lsls r0, r0, #7
-	str r0, [r6]
+	str r0, [r6] @ Screen_BagABugResults+0x1C
 	movs r4, #0
 	mov r0, sl
-	str r4, [r0]
+	str r4, [r0] @ Screen_BagABugResults+0x14
 _080B89A0:
 	movs r1, #0x18
 	add sl, r1
@@ -17377,12 +17377,12 @@ _080B89CC:
 	lsls r4, r4, #1
 	adds r0, r7, r4
 	movs r1, #0
-	ldrsh r0, [r0, r1]
+	ldrsh r0, [r0, r1] @ Screen_BagABugResults.sprite1C0
 	movs r2, #0xe1
 	lsls r2, r2, #1
 	adds r1, r7, r2
 	movs r4, #0
-	ldrsh r2, [r1, r4]
+	ldrsh r2, [r1, r4] @ Screen_BagABugResults+0x1C2
 	lsrs r1, r2, #0x1f
 	adds r2, r2, r1
 	asrs r2, r2, #1
@@ -17412,12 +17412,12 @@ _080B8A00:
 	lsls r1, r1, #1
 	adds r0, r7, r1
 	movs r2, #0
-	ldrsh r0, [r0, r2]
+	ldrsh r0, [r0, r2] @ Screen_BagABugResults+0x1B8
 	movs r3, #0xde
 	lsls r3, r3, #1
 	adds r1, r7, r3
 	movs r4, #0
-	ldrsh r1, [r1, r4]
+	ldrsh r1, [r1, r4] @ Screen_BagABugResults+0x1BC
 	lsrs r2, r1, #0x1f
 	adds r1, r1, r2
 	asrs r1, r1, #1
@@ -17430,12 +17430,12 @@ _080B8A00:
 	lsls r1, r1, #1
 	adds r0, r7, r1
 	movs r2, #0
-	ldrsh r0, [r0, r2]
+	ldrsh r0, [r0, r2] @ Screen_BagABugResults.sprite1BA
 	movs r3, #0xdf
 	lsls r3, r3, #1
 	adds r1, r7, r3
 	movs r2, #0
-	ldrsh r1, [r1, r2]
+	ldrsh r1, [r1, r2] @ Screen_BagABugResults+0x1BE
 	lsrs r2, r1, #0x1f
 	adds r1, r1, r2
 	asrs r1, r1, #1
@@ -17453,12 +17453,12 @@ _080B8A68:
 	lsls r3, r3, #1
 	adds r0, r7, r3
 	movs r4, #0
-	ldrsh r0, [r0, r4]
+	ldrsh r0, [r0, r4] @ Screen_BagABugResults+0x1B8
 	movs r2, #0xde
 	lsls r2, r2, #1
 	adds r1, r7, r2
 	movs r3, #0
-	ldrsh r1, [r1, r3]
+	ldrsh r1, [r1, r3] @ Screen_BagABugResults+0x1BC
 	lsrs r2, r1, #0x1f
 	adds r1, r1, r2
 	asrs r1, r1, #1
@@ -17471,12 +17471,12 @@ _080B8A68:
 	lsls r1, r1, #1
 	adds r0, r7, r1
 	movs r2, #0
-	ldrsh r0, [r0, r2]
+	ldrsh r0, [r0, r2] @ Screen_BagABugResults.sprite1BA
 	movs r3, #0xdf
 	lsls r3, r3, #1
 	adds r1, r7, r3
 	movs r2, #0
-	ldrsh r1, [r1, r2]
+	ldrsh r1, [r1, r2] @ Screen_BagABugResults+0x1BE
 	lsrs r2, r1, #0x1f
 	adds r1, r1, r2
 	asrs r1, r1, #1
@@ -17510,7 +17510,7 @@ BagABugResults_Destroy:
 	bl HDma_Stop
 	ldr r0, _080B8AE8 @ =gFrontend
 	ldr r0, [r0]
-	ldr r0, [r0, #0x14]
+	ldr r0, [r0, #0x14] @ Frontend.screen
 	bl Free
 	pop {r0}
 	bx r0
@@ -17527,22 +17527,22 @@ EndPage_Init:
 	adds r5, r0, #0
 	ldr r0, _080B8B4C @ =gFrontend
 	ldr r0, [r0]
-	str r5, [r0, #0x14]
+	str r5, [r0, #0x14] @ Frontend.screen
 	movs r0, #0xa4
 	bl LoadBackground
 	ldr r2, _080B8B50 @ =gRoomTable
 	ldr r4, _080B8B54 @ =gBackground
 	ldr r0, [r4]
 	movs r3, #6
-	ldrsh r1, [r0, r3]
+	ldrsh r1, [r0, r3] @ Background.room
 	movs r0, #0x64
 	muls r0, r1, r0
 	adds r0, r0, r2
-	ldrh r0, [r0, #0xc]
+	ldrh r0, [r0, #0xc] @ RoomRecord.placements
 	bl Placements_Load
 	ldr r0, [r4]
 	movs r1, #6
-	ldrsh r0, [r0, r1]
+	ldrsh r0, [r0, r1] @ Background.room
 	bl Room_LoadObjectList
 	movs r0, #0
 	movs r1, #0
@@ -17575,21 +17575,21 @@ EndPage_Update:
 	push {r4, r5, r6, lr}
 	ldr r6, _080B8B88 @ =gFrontend
 	ldr r0, [r6]
-	ldr r5, [r0, #0x14]
-	ldr r1, [r5]
-	ldr r0, [r5, #4]
+	ldr r5, [r0, #0x14] @ Frontend.screen
+	ldr r1, [r5] @ Screen_EndPage+0x0
+	ldr r0, [r5, #4] @ Screen_EndPage+0x4
 	cmp r1, r0
 	beq _080B8B6E
-	str r1, [r5, #4]
+	str r1, [r5, #4] @ Screen_EndPage+0x4
 _080B8B6E:
-	ldr r2, [r5]
+	ldr r2, [r5] @ Screen_EndPage+0x0
 	cmp r2, #1
 	beq _080B8B8C
 	cmp r2, #1
 	bhs _080B8BDC
 	ldr r0, [r6]
 	movs r1, #0
-	ldrsh r0, [r0, r1]
+	ldrsh r0, [r0, r1] @ Frontend+0x0
 	cmp r0, #0xfe
 	ble _080B8BDC
 	movs r0, #1
@@ -17605,18 +17605,18 @@ _080B8B8C:
 	cmp r0, #0
 	beq _080B8BDC
 	ldr r4, _080B8BC0 @ =gGameState
-	ldrh r3, [r4, #2]
+	ldrh r3, [r4, #2] @ GameState.nextStart
 	ands r2, r3
 	lsls r0, r2, #0x10
 	asrs r1, r0, #0x10
 	cmp r1, #0
 	bne _080B8BC4
 	movs r2, #0
-	ldrsh r0, [r4, r2]
+	ldrsh r0, [r4, r2] @ GameState.mode
 	cmp r0, #1
 	bne _080B8BCC
 	ldr r0, [r6]
-	strh r1, [r0, #0x10]
+	strh r1, [r0, #0x10] @ Frontend.nextScreen
 	adds r1, r4, #0
 	adds r1, #0xe6
 	movs r0, #0x25
@@ -17630,18 +17630,18 @@ _080B8BC4:
 	movs r0, #1
 	eors r0, r3
 	movs r1, #0
-	strh r0, [r4, #2]
+	strh r0, [r4, #2] @ GameState.nextStart
 _080B8BCC:
 	ldr r0, [r6]
-	strh r1, [r0, #0x10]
+	strh r1, [r0, #0x10] @ Frontend.nextScreen
 	adds r1, r4, #0
 	adds r1, #0xe6
 	movs r0, #2
 _080B8BD6:
-	strh r0, [r1]
+	strh r0, [r1] @ GameState.nextScreen
 	movs r0, #2
 _080B8BDA:
-	str r0, [r5]
+	str r0, [r5] @ Screen_EndPage+0x0
 _080B8BDC:
 	pop {r4, r5, r6}
 	pop {r0}
@@ -17653,9 +17653,9 @@ EndPage_Draw:
 	push {r4, r5, lr}
 	ldr r0, _080B8C44 @ =gFrontend
 	ldr r0, [r0]
-	ldr r4, [r0, #0x14]
+	ldr r4, [r0, #0x14] @ Frontend.screen
 	movs r0, #8
-	ldrsh r5, [r4, r0]
+	ldrsh r5, [r4, r0] @ Screen_EndPage.text08
 	movs r0, #1
 	rsbs r0, r0, #0
 	cmp r5, r0
@@ -17663,29 +17663,29 @@ EndPage_Draw:
 	ldr r0, _080B8C48 @ =0x00002711
 	movs r1, #0
 	bl TextSprite_CreateFromId
-	strh r0, [r4, #8]
+	strh r0, [r4, #8] @ Screen_EndPage.text08
 	ldr r1, _080B8C4C @ =gTextWidth
 	ldrh r1, [r1]
-	strh r1, [r4, #0xa]
+	strh r1, [r4, #0xa] @ Screen_EndPage.textWidth0A
 	ldr r1, _080B8C50 @ =gTextHeight
 	ldrh r1, [r1]
-	strh r1, [r4, #0xc]
+	strh r1, [r4, #0xc] @ Screen_EndPage.textHeight0C
 	lsls r0, r0, #0x10
 	asrs r0, r0, #0x10
 	cmp r0, r5
 	beq _080B8C3C
 _080B8C16:
 	movs r1, #8
-	ldrsh r0, [r4, r1]
+	ldrsh r0, [r4, r1] @ Screen_EndPage.text08
 	movs r1, #0xa
-	ldrsh r2, [r4, r1]
+	ldrsh r2, [r4, r1] @ Screen_EndPage.textWidth0A
 	lsrs r1, r2, #0x1f
 	adds r2, r2, r1
 	asrs r2, r2, #1
 	movs r1, #0x78
 	subs r1, r1, r2
 	movs r2, #0xc
-	ldrsh r3, [r4, r2]
+	ldrsh r3, [r4, r2] @ Screen_EndPage.textHeight0C
 	lsrs r2, r3, #0x1f
 	adds r3, r3, r2
 	asrs r3, r3, #1
@@ -17720,7 +17720,7 @@ EndPage_Destroy:
 	push {lr}
 	ldr r0, _080B8C70 @ =gFrontend
 	ldr r0, [r0]
-	ldr r0, [r0, #0x14]
+	ldr r0, [r0, #0x14] @ Frontend.screen
 	bl Free
 	pop {r0}
 	bx r0
@@ -17736,28 +17736,28 @@ DashIntro_Init:
 	adds r5, r0, #0
 	ldr r0, _080B8D00 @ =gFrontend
 	ldr r0, [r0]
-	str r5, [r0, #0x14]
+	str r5, [r0, #0x14] @ Frontend.screen
 	movs r0, #0xaf
 	bl LoadBackground
 	ldr r2, _080B8D04 @ =gRoomTable
 	ldr r4, _080B8D08 @ =gBackground
 	ldr r0, [r4]
 	movs r3, #6
-	ldrsh r1, [r0, r3]
+	ldrsh r1, [r0, r3] @ Background.room
 	movs r0, #0x64
 	muls r0, r1, r0
 	adds r0, r0, r2
-	ldrh r0, [r0, #0xc]
+	ldrh r0, [r0, #0xc] @ RoomRecord.placements
 	bl Placements_Load
 	ldr r1, [r4]
 	adds r2, r1, #0
 	adds r2, #0xf8
 	ldr r0, _080B8D0C @ =0xFFFFE200
-	str r0, [r2]
+	str r0, [r2] @ BackgroundLayer.autoX
 	adds r1, #0xfc
 	movs r0, #0x80
 	lsls r0, r0, #6
-	str r0, [r1]
+	str r0, [r1] @ BackgroundLayer.autoY
 	ldr r1, _080B8D10 @ =REG_BLDCNT
 	ldr r0, _080B8D14 @ =0x00001748
 	strh r0, [r1]
@@ -17812,8 +17812,8 @@ DashIntro_Update:
 	push {r4, r5, lr}
 	ldr r5, _080B8D74 @ =gFrontend
 	ldr r0, [r5]
-	ldr r0, [r0, #0x14]
-	ldr r0, [r0, #4]
+	ldr r0, [r0, #0x14] @ Frontend.screen
+	ldr r0, [r0, #4] @ Screen_DashIntro+0x4
 	ldr r2, [r0, #0x18]
 	lsrs r1, r2, #0x1f
 	adds r2, r2, r1
@@ -17837,16 +17837,16 @@ DashIntro_Update:
 	movs r0, #0x97
 	lsls r0, r0, #2
 	adds r3, r1, r0
-	ldrb r2, [r3]
+	ldrb r2, [r3] @ GameState.optionBits
 	movs r0, #1
 	movs r4, #0
 	orrs r0, r2
-	strb r0, [r3]
+	strb r0, [r3] @ GameState.optionBits
 	adds r1, #0xe6
 	movs r0, #0x2b
-	strh r0, [r1]
+	strh r0, [r1] @ GameState.nextScreen
 	ldr r0, [r5]
-	strh r4, [r0, #0x10]
+	strh r4, [r0, #0x10] @ Frontend.nextScreen
 _080B8D6E:
 	pop {r4, r5}
 	pop {r0}
@@ -17863,9 +17863,9 @@ DashIntro_Draw:
 	push {lr}
 	ldr r0, _080B8D9C @ =gFrontend
 	ldr r0, [r0]
-	ldr r0, [r0, #0x14]
+	ldr r0, [r0, #0x14] @ Frontend.screen
 	movs r1, #0
-	ldrsh r0, [r0, r1]
+	ldrsh r0, [r0, r1] @ Screen_DashIntro.sprite00
 	movs r1, #0x18
 	movs r2, #0x58
 	movs r3, #0
@@ -17889,7 +17889,7 @@ DashIntro_Destroy:
 	push {lr}
 	ldr r0, _080B8DBC @ =gFrontend
 	ldr r0, [r0]
-	ldr r0, [r0, #0x14]
+	ldr r0, [r0, #0x14] @ Frontend.screen
 	bl Free
 	pop {r0}
 	bx r0
@@ -17906,43 +17906,43 @@ Credits_Init:
 	adds r6, r0, #0
 	ldr r5, _080B8EF4 @ =gFrontend
 	ldr r0, [r5]
-	str r6, [r0, #0x14]
+	str r6, [r0, #0x14] @ Frontend.screen
 	movs r0, #0xcd
 	bl LoadBackground
 	ldr r2, _080B8EF8 @ =gRoomTable
 	ldr r4, _080B8EFC @ =gBackground
 	ldr r0, [r4]
 	movs r3, #6
-	ldrsh r1, [r0, r3]
+	ldrsh r1, [r0, r3] @ Background.room
 	movs r0, #0x64
 	muls r0, r1, r0
 	adds r0, r0, r2
-	ldrh r0, [r0, #0xc]
+	ldrh r0, [r0, #0xc] @ RoomRecord.placements
 	bl Placements_Load
 	ldr r0, [r4]
 	movs r1, #6
-	ldrsh r0, [r0, r1]
+	ldrsh r0, [r0, r1] @ Background.room
 	bl Room_LoadObjectList
 	ldr r0, [r5]
-	ldr r6, [r0, #0x14]
+	ldr r6, [r0, #0x14] @ Frontend.screen
 	adds r1, r6, #0
 	adds r1, #0x18
 	ldr r3, _080B8F00 @ =0x0000FFFF
 	adds r2, r3, #0
 	movs r4, #0x1d
 _080B8E08:
-	ldrh r0, [r1, #0xc]
+	ldrh r0, [r1, #0xc] @ Screen_Credits.sprite24
 	orrs r0, r2
-	strh r0, [r1, #0xc]
+	strh r0, [r1, #0xc] @ Screen_Credits.sprite24
 	adds r1, #0x10
 	subs r4, #1
 	cmp r4, #0
 	bge _080B8E08
 	ldr r0, _080B8F04 @ =0x00002710
 	bl Text_CountLines
-	str r0, [r6, #0xc]
+	str r0, [r6, #0xc] @ Screen_Credits+0xC
 	movs r0, #0x28
-	str r0, [r6, #8]
+	str r0, [r6, #8] @ Screen_Credits.counter08
 	movs r4, #0
 	movs r7, #0x10
 	ldr r5, _080B8F08 @ =0xFFFFD800
@@ -17960,40 +17960,40 @@ _080B8E28:
 	cmp r2, #0
 	beq _080B8E88
 	ldr r0, _080B8F10 @ =0x00000139
-	str r0, [r2]
+	str r0, [r2] @ ParticleEmitter.flags
 	movs r0, #0xf0
 	lsls r0, r0, #7
-	str r0, [r2, #8]
-	str r5, [r2, #0xc]
+	str r0, [r2, #8] @ ParticleEmitter.x
+	str r5, [r2, #0xc] @ ParticleEmitter.y
 	adds r1, r2, #0
 	adds r1, #0x44
 	movs r0, #0x6e
-	strh r0, [r1]
+	strh r0, [r1] @ ParticleEmitter.radiusX
 	adds r1, #2
 	movs r0, #0x28
-	strh r0, [r1]
+	strh r0, [r1] @ ParticleEmitter.radiusY
 	movs r0, #0x58
-	strh r0, [r2, #0x20]
+	strh r0, [r2, #0x20] @ ParticleEmitter.angleMin
 	movs r0, #0xa8
-	strh r0, [r2, #0x22]
+	strh r0, [r2, #0x22] @ ParticleEmitter.angleMax
 	movs r0, #5
-	strh r0, [r2, #0x1e]
+	strh r0, [r2, #0x1e] @ ParticleEmitter.spawnRate
 	movs r0, #0x96
-	str r0, [r2, #0x10]
+	str r0, [r2, #0x10] @ ParticleEmitter.lifeMin
 	movs r0, #0xb4
-	str r0, [r2, #0x14]
-	strh r7, [r2, #0x24]
+	str r0, [r2, #0x14] @ ParticleEmitter.lifeMax
+	strh r7, [r2, #0x24] @ ParticleEmitter.speedMin
 	adds r0, #0xcc
-	strh r0, [r2, #0x26]
+	strh r0, [r2, #0x26] @ ParticleEmitter.speedMax
 	adds r0, r2, #0
 	adds r0, #0x40
-	strh r7, [r0]
+	strh r7, [r0] @ ParticleEmitter.frameSpeedMin
 	subs r1, #4
 	movs r0, #0x12
-	strh r0, [r1]
+	strh r0, [r1] @ ParticleEmitter.frameSpeedMax
 	movs r0, #0x80
 	lsls r0, r0, #8
-	str r0, [r2, #4]
+	str r0, [r2, #4] @ ParticleEmitter.lifetime
 _080B8E88:
 	ldr r1, _080B8F14 @ =0xFFFFF000
 	adds r5, r5, r1
@@ -18023,20 +18023,20 @@ _080B8E88:
 	movs r3, #0xfc
 	lsls r3, r3, #1
 	adds r2, r6, r3
-	str r0, [r2]
+	str r0, [r2] @ Screen_Credits.effect1F8
 	movs r1, #0xa5
 	lsls r1, r1, #8
-	str r1, [r0, #0x2c]
+	str r1, [r0, #0x2c] @ Effect.x
 	movs r1, #0xb0
 	lsls r1, r1, #7
-	str r1, [r0, #0x30]
-	strb r5, [r0, #1]
-	ldr r1, [r2]
+	str r1, [r0, #0x30] @ Effect.y
+	strb r5, [r0, #1] @ Effect.priority
+	ldr r1, [r2] @ Screen_Credits.effect1F8
 	movs r0, #0xa
-	strb r0, [r1]
-	ldr r1, [r2]
+	strb r0, [r1] @ Effect.order
+	ldr r1, [r2] @ Screen_Credits.effect1F8
 	movs r0, #0x28
-	strh r0, [r1, #0x24]
+	strh r0, [r1, #0x24] @ Effect.frameSpeed
 	pop {r4, r5, r6, r7}
 	pop {r0}
 	bx r0
@@ -18069,7 +18069,7 @@ Credits_FindFreeLine:
 	push {r4, lr}
 	ldr r0, _080B8F40 @ =gFrontend
 	ldr r0, [r0]
-	ldr r0, [r0, #0x14]
+	ldr r0, [r0, #0x14] @ Frontend.screen
 	adds r1, r0, #0
 	adds r1, #0x18
 	movs r2, #0
@@ -18077,7 +18077,7 @@ Credits_FindFreeLine:
 	rsbs r3, r3, #0
 _080B8F32:
 	movs r4, #0xc
-	ldrsh r0, [r1, r4]
+	ldrsh r0, [r1, r4] @ Screen_Credits.sprite24
 	cmp r0, r3
 	bne _080B8F44
 	adds r0, r1, #0
@@ -18105,7 +18105,7 @@ Credits_AddLines:
 	adds r5, r1, #0
 	ldr r0, _080B8F9C @ =gFrontend
 	ldr r0, [r0]
-	ldr r0, [r0, #0x14]
+	ldr r0, [r0, #0x14] @ Frontend.screen
 	mov r8, r0
 	bl Credits_FindFreeLine
 	adds r7, r0, #0
@@ -18169,9 +18169,9 @@ _080B8FC0:
 	rsbs r0, r0, #0
 	str r0, [r7, #8]
 	mov r1, r8
-	ldr r0, [r1, #0x14]
+	ldr r0, [r1, #0x14] @ Screen_Credits+0x14
 	adds r0, #1
-	str r0, [r1, #0x14]
+	str r0, [r1, #0x14] @ Screen_Credits+0x14
 	pop {r3}
 	mov r8, r3
 	pop {r4, r5, r6, r7}
@@ -18190,7 +18190,7 @@ Credits_DrawLines:
 	push {r6, r7}
 	ldr r0, _080B9078 @ =gFrontend
 	ldr r0, [r0]
-	ldr r5, [r0, #0x14]
+	ldr r5, [r0, #0x14] @ Frontend.screen
 	adds r4, r5, #0
 	adds r4, #0x18
 	movs r0, #1
@@ -18201,40 +18201,40 @@ Credits_DrawLines:
 	mov r8, r1
 _080B901E:
 	movs r1, #0xc
-	ldrsh r0, [r4, r1]
+	ldrsh r0, [r4, r1] @ Screen_Credits.sprite24
 	cmp r0, sb
 	beq _080B9064
 	mov r1, r8
 	asrs r6, r1, #0x10
 	cmp r0, r6
 	beq _080B903C
-	ldr r1, [r4]
+	ldr r1, [r4] @ Screen_Credits+0x18
 	asrs r1, r1, #8
-	ldr r2, [r4, #4]
+	ldr r2, [r4, #4] @ Screen_Credits+0x1C
 	asrs r2, r2, #8
 	movs r3, #0
 	bl Sprite_Draw
 _080B903C:
-	ldr r0, [r4, #4]
-	ldr r1, [r4, #8]
+	ldr r0, [r4, #4] @ Screen_Credits+0x1C
+	ldr r1, [r4, #8] @ Screen_Credits+0x20
 	adds r0, r0, r1
-	str r0, [r4, #4]
+	str r0, [r4, #4] @ Screen_Credits+0x1C
 	asrs r0, r0, #8
 	movs r1, #0x18
 	rsbs r1, r1, #0
 	cmp r0, r1
 	bgt _080B9064
 	movs r1, #0xc
-	ldrsh r0, [r4, r1]
+	ldrsh r0, [r4, r1] @ Screen_Credits.sprite24
 	cmp r0, r6
 	beq _080B905A
 	bl Sprite_DestroyByIndex
 _080B905A:
 	ldr r0, _080B9080 @ =0x0000FFFF
-	strh r0, [r4, #0xc]
-	ldr r0, [r5, #0x14]
+	strh r0, [r4, #0xc] @ Screen_Credits.sprite24
+	ldr r0, [r5, #0x14] @ Screen_Credits+0x14
 	subs r0, #1
-	str r0, [r5, #0x14]
+	str r0, [r5, #0x14] @ Screen_Credits+0x14
 _080B9064:
 	adds r4, #0x10
 	subs r7, #1
@@ -18263,12 +18263,12 @@ Credits_Draw:
 	push {r4, lr}
 	ldr r0, _080B90B4 @ =gFrontend
 	ldr r3, [r0]
-	ldr r4, [r3, #0x14]
-	ldr r0, [r4, #8]
+	ldr r4, [r3, #0x14] @ Frontend.screen
+	ldr r0, [r4, #8] @ Screen_Credits.counter08
 	adds r2, r0, #1
-	str r2, [r4, #8]
-	ldr r1, [r4, #0x10]
-	ldr r0, [r4, #0xc]
+	str r2, [r4, #8] @ Screen_Credits.counter08
+	ldr r1, [r4, #0x10] @ Screen_Credits.counter10
+	ldr r0, [r4, #0xc] @ Screen_Credits+0xC
 	cmp r1, r0
 	bge _080B90BC
 	cmp r2, #0x27
@@ -18276,24 +18276,24 @@ Credits_Draw:
 	ldr r0, _080B90B8 @ =0x00002710
 	bl Credits_AddLines
 	movs r0, #0
-	str r0, [r4, #8]
-	ldr r0, [r4, #0x10]
+	str r0, [r4, #8] @ Screen_Credits.counter08
+	ldr r0, [r4, #0x10] @ Screen_Credits.counter10
 	adds r0, #1
-	str r0, [r4, #0x10]
+	str r0, [r4, #0x10] @ Screen_Credits.counter10
 	b _080B90CC
 _080B90B4:
 	.word gFrontend
 _080B90B8:
 	.word 0x00002710
 _080B90BC:
-	ldr r0, [r4, #0x14]
+	ldr r0, [r4, #0x14] @ Screen_Credits+0x14
 	cmp r0, #0
 	bne _080B90CC
-	strh r0, [r3, #0x10]
+	strh r0, [r3, #0x10] @ Frontend.nextScreen
 	ldr r0, _080B90D8 @ =gGameState
 	adds r0, #0xe6
 	movs r1, #0x31
-	strh r1, [r0]
+	strh r1, [r0] @ GameState.nextScreen
 _080B90CC:
 	bl Credits_DrawLines
 	pop {r4}
@@ -18316,7 +18316,7 @@ Credits_Destroy:
 	push {lr}
 	ldr r0, _080B90F8 @ =gFrontend
 	ldr r0, [r0]
-	ldr r0, [r0, #0x14]
+	ldr r0, [r0, #0x14] @ Frontend.screen
 	bl Free
 	pop {r0}
 	bx r0
@@ -18340,7 +18340,7 @@ DashLinkResults_Init:
 	str r0, [r7]
 	ldr r0, _080B91F8 @ =gFrontend
 	ldr r0, [r0]
-	str r7, [r0, #0x14]
+	str r7, [r0, #0x14] @ Frontend.screen
 	movs r0, #0x11
 	bl PlaySong
 	bl Music_GetVolume
@@ -18351,21 +18351,21 @@ DashLinkResults_Init:
 	ldr r4, _080B9200 @ =gBackground
 	ldr r0, [r4]
 	movs r3, #6
-	ldrsh r1, [r0, r3]
+	ldrsh r1, [r0, r3] @ Background.room
 	movs r0, #0x64
 	muls r0, r1, r0
 	adds r0, r0, r2
-	ldrh r0, [r0, #0xc]
+	ldrh r0, [r0, #0xc] @ RoomRecord.placements
 	bl Placements_Load
 	ldr r1, [r4]
 	adds r2, r1, #0
 	adds r2, #0xf8
 	ldr r0, _080B9204 @ =0xFFFFE200
-	str r0, [r2]
+	str r0, [r2] @ BackgroundLayer.autoX
 	adds r1, #0xfc
 	movs r0, #0x80
 	lsls r0, r0, #6
-	str r0, [r1]
+	str r0, [r1] @ BackgroundLayer.autoY
 	movs r0, #0xaf
 	bl AnimBank_Load
 	movs r0, #0xae
@@ -18454,7 +18454,7 @@ DashLinkResults_Update:
 	push {r4, r5, r6, lr}
 	ldr r5, _080B9230 @ =gFrontend
 	ldr r0, [r5]
-	ldr r4, [r0, #0x14]
+	ldr r4, [r0, #0x14] @ Frontend.screen
 	adds r6, r4, #0
 	adds r6, #0x9c
 	bl Link_GetError
@@ -18462,18 +18462,18 @@ DashLinkResults_Update:
 	beq _080B9238
 	ldr r1, [r5]
 	movs r0, #0
-	strh r0, [r1, #0x10]
+	strh r0, [r1, #0x10] @ Frontend.nextScreen
 	ldr r0, _080B9234 @ =gGameState
 	adds r0, #0xe6
 	movs r1, #0x1c
-	strh r1, [r0]
+	strh r1, [r0] @ GameState.nextScreen
 	b _080B92C0
 _080B9230:
 	.word gFrontend
 _080B9234:
 	.word gGameState
 _080B9238:
-	ldr r0, [r4]
+	ldr r0, [r4] @ Screen_DashLinkResults+0x0
 	cmp r0, #0
 	beq _080B9244
 	cmp r0, #1
@@ -18485,7 +18485,7 @@ _080B9244:
 	movs r2, #0x92
 	lsls r2, r2, #2
 	adds r1, r1, r2
-	ldr r1, [r1]
+	ldr r1, [r1] @ GameState.dashTime
 	adds r2, r4, #0
 	adds r2, #8
 	bl Link_ExchangeName
@@ -18495,7 +18495,7 @@ _080B9244:
 	adds r1, r6, #0
 	bl DashLinkResults_CreateTexts
 	movs r0, #1
-	str r0, [r4]
+	str r0, [r4] @ Screen_DashLinkResults+0x0
 	b _080B92BA
 	.hword 0x0000 @ alignment padding
 _080B926C:
@@ -18505,9 +18505,9 @@ _080B9270:
 _080B9274:
 	ldr r0, _080B9290 @ =gGameState
 	adds r0, #0xfa
-	ldrb r0, [r0]
+	ldrb r0, [r0] @ GameState.linkPlayers
 	bl Link_ExchangeKeys
-	ldr r0, [r4, #0x18]
+	ldr r0, [r4, #0x18] @ Screen_DashLinkResults.timer18
 	cmp r0, #0
 	bne _080B929C
 	ldr r0, _080B9294 @ =gLinkKeysNew
@@ -18525,7 +18525,7 @@ _080B9298:
 _080B929C:
 	movs r1, #0
 	subs r0, #1
-	str r0, [r4, #0x18]
+	str r0, [r4, #0x18] @ Screen_DashLinkResults.timer18
 _080B92A2:
 	movs r0, #9
 	ands r1, r0
@@ -18534,11 +18534,11 @@ _080B92A2:
 	ldr r0, _080B92C8 @ =gFrontend
 	ldr r1, [r0]
 	movs r0, #0
-	strh r0, [r1, #0x10]
+	strh r0, [r1, #0x10] @ Frontend.nextScreen
 	ldr r0, _080B92CC @ =gGameState
 	adds r0, #0xe6
 	movs r1, #0x2e
-	strh r1, [r0]
+	strh r1, [r0] @ GameState.nextScreen
 _080B92BA:
 	adds r0, r6, #0
 	bl OptionMenu_StepScroll
@@ -18568,11 +18568,11 @@ DashLinkResults_CreateTexts:
 	movs r1, #0
 	bl AllocA
 	adds r4, r0, #0
-	ldr r1, [r6, #8]
+	ldr r1, [r6, #8] @ Screen_DashLinkResults+0x8
 	adds r0, r5, #0
 	movs r2, #0xe
 	bl FormatFrameTime
-	ldr r1, [r6, #0xc]
+	ldr r1, [r6, #0xc] @ Screen_DashLinkResults+0xC
 	adds r0, r4, #0
 	movs r2, #0xe
 	bl FormatFrameTime
@@ -18595,8 +18595,8 @@ DashLinkResults_CreateTexts:
 	bl Free
 	adds r0, r4, #0
 	bl Free
-	ldr r1, [r6, #8]
-	ldr r0, [r6, #0xc]
+	ldr r1, [r6, #8] @ Screen_DashLinkResults+0x8
+	ldr r0, [r6, #0xc] @ Screen_DashLinkResults+0xC
 	cmp r1, r0
 	bne _080B9340
 	movs r1, #0xd5
@@ -18613,8 +18613,8 @@ _080B9340:
 	subs r0, r4, r3
 	lsls r0, r0, #2
 	adds r1, r1, r0
-	ldr r2, [r2]
-	ldr r0, [r1]
+	ldr r2, [r2] @ Screen_DashLinkResults+0x8
+	ldr r0, [r1] @ Screen_DashLinkResults+0x8
 	cmp r2, r0
 	bhs _080B9390
 	cmp r3, #0
@@ -18630,9 +18630,9 @@ _080B936C:
 	lsls r0, r0, #1
 	adds r1, r1, r0
 _080B9374:
-	ldr r0, [r1]
+	ldr r0, [r1] @ GameState.dashLinkTimes[0]
 	adds r0, #1
-	str r0, [r1]
+	str r0, [r1] @ GameState.dashLinkTimes[0]
 	ldr r1, _080B938C @ =0x00000355
 _080B937C:
 	adds r0, r7, #0
@@ -18659,9 +18659,9 @@ _080B93A0:
 	lsls r4, r4, #1
 	adds r1, r1, r4
 _080B93A8:
-	ldr r0, [r1]
+	ldr r0, [r1] @ GameState.dashLinkTimes[0]
 	adds r0, #1
-	str r0, [r1]
+	str r0, [r1] @ GameState.dashLinkTimes[0]
 	ldr r1, _080B9458 @ =0x00000356
 	adds r0, r7, #0
 	movs r2, #0
@@ -18672,30 +18672,30 @@ _080B93BA:
 	bl Sprite_CreateDefault
 	adds r4, r6, #0
 	adds r4, #0x98
-	strh r0, [r4]
+	strh r0, [r4] @ Screen_DashLinkResults.sprite98
 	movs r0, #0xaf
 	bl Sprite_CreateDefault
 	adds r5, r6, #0
 	adds r5, #0x9a
-	strh r0, [r5]
+	strh r0, [r5] @ Screen_DashLinkResults.sprite9A
 	movs r1, #0
-	ldrsh r0, [r4, r1]
+	ldrsh r0, [r4, r1] @ Screen_DashLinkResults.sprite98
 	movs r1, #2
 	movs r2, #0
 	bl Sprite_CopyAttributes
 	movs r1, #0
-	ldrsh r0, [r5, r1]
+	ldrsh r0, [r5, r1] @ Screen_DashLinkResults.sprite9A
 	movs r1, #2
 	movs r2, #0
 	bl Sprite_CopyAttributes
 	movs r1, #0
-	ldrsh r0, [r4, r1]
+	ldrsh r0, [r4, r1] @ Screen_DashLinkResults.sprite98
 	movs r1, #0
 	movs r2, #0
 	movs r3, #0
 	bl Sprite_Draw
 	movs r4, #0
-	ldrsh r0, [r5, r4]
+	ldrsh r0, [r5, r4] @ Screen_DashLinkResults.sprite9A
 	movs r1, #0
 	movs r2, #0
 	movs r3, #0
@@ -18707,7 +18707,7 @@ _080B93BA:
 	ldr r4, _080B9454 @ =gGameState
 	adds r0, r4, #0
 	adds r0, #0xfc
-	ldr r1, [r0]
+	ldr r1, [r0] @ GameState.dashLinkTimes[0]
 	add r0, sp, #4
 	bl IntToStr
 	add r0, sp, #4
@@ -18715,11 +18715,11 @@ _080B93BA:
 	bl TextSprite_Create
 	adds r1, r6, #0
 	adds r1, #0x94
-	strh r0, [r1]
+	strh r0, [r1] @ Screen_DashLinkResults.text94
 	movs r1, #0x80
 	lsls r1, r1, #1
 	adds r0, r4, r1
-	ldr r1, [r0]
+	ldr r1, [r0] @ GameState.dashLinkTimes[1]
 	add r0, sp, #4
 	bl IntToStr
 	add r0, sp, #4
@@ -18727,7 +18727,7 @@ _080B93BA:
 	bl TextSprite_Create
 	adds r1, r6, #0
 	adds r1, #0x96
-	strh r0, [r1]
+	strh r0, [r1] @ Screen_DashLinkResults.text96
 	add sp, #0x10
 	pop {r3}
 	mov r8, r3
@@ -18749,14 +18749,14 @@ DashLinkResults_Draw:
 	push {r6, r7}
 	ldr r0, _080B9558 @ =gFrontend
 	ldr r0, [r0]
-	ldr r5, [r0, #0x14]
+	ldr r5, [r0, #0x14] @ Frontend.screen
 	movs r0, #0x9c
 	adds r0, r0, r5
 	mov sb, r0
 	adds r2, r5, #0
 	adds r2, #0x98
 	movs r0, #0
-	ldrsh r1, [r2, r0]
+	ldrsh r1, [r2, r0] @ Screen_DashLinkResults.sprite98
 	movs r0, #1
 	rsbs r0, r0, #0
 	cmp r1, r0
@@ -18769,7 +18769,7 @@ DashLinkResults_Draw:
 	adds r1, r5, #0
 	adds r1, #0x94
 	movs r2, #0
-	ldrsh r0, [r1, r2]
+	ldrsh r0, [r1, r2] @ Screen_DashLinkResults.text94
 	cmp r0, #0
 	beq _080B94A6
 	movs r1, #0x36
@@ -18780,7 +18780,7 @@ _080B94A6:
 	adds r2, r5, #0
 	adds r2, #0x9a
 	movs r0, #0
-	ldrsh r1, [r2, r0]
+	ldrsh r1, [r2, r0] @ Screen_DashLinkResults.sprite9A
 	movs r0, #1
 	rsbs r0, r0, #0
 	cmp r1, r0
@@ -18793,7 +18793,7 @@ _080B94A6:
 	adds r1, r5, #0
 	adds r1, #0x96
 	movs r2, #0
-	ldrsh r0, [r1, r2]
+	ldrsh r0, [r1, r2] @ Screen_DashLinkResults.text96
 	cmp r0, #0
 	beq _080B94D8
 	movs r1, #0xc2
@@ -18802,11 +18802,11 @@ _080B94A6:
 	bl Sprite_Draw
 _080B94D8:
 	bl Link_GetPlayerId
-	ldr r1, [r5, #8]
-	ldr r0, [r5, #0xc]
+	ldr r1, [r5, #8] @ Screen_DashLinkResults+0x8
+	ldr r0, [r5, #0xc] @ Screen_DashLinkResults+0xC
 	cmp r1, r0
 	bhs _080B9564
-	ldrh r0, [r5, #0x32]
+	ldrh r0, [r5, #0x32] @ Screen_DashLinkResults+0x32
 	lsls r0, r0, #0x10
 	asrs r6, r0, #0x18
 	adds r4, r5, #0
@@ -18817,11 +18817,11 @@ _080B94D8:
 	bl AnimChannel_PlayScriptLooped
 	adds r0, r5, #0
 	adds r0, #0x30
-	ldrb r0, [r0]
+	ldrb r0, [r0] @ Screen_DashLinkResults+0x30
 	adds r7, r4, #0
 	cmp r0, #1
 	bne _080B9546
-	ldrh r0, [r5, #0x32]
+	ldrh r0, [r5, #0x32] @ Screen_DashLinkResults+0x32
 	lsls r0, r0, #0x10
 	asrs r0, r0, #0x18
 	cmp r0, #2
@@ -18875,7 +18875,7 @@ _080B955C:
 _080B9560:
 	.word gAnim_Dixie_DieAlt_4
 _080B9564:
-	ldrh r0, [r5, #0x32]
+	ldrh r0, [r5, #0x32] @ Screen_DashLinkResults+0x32
 	lsls r0, r0, #0x10
 	asrs r6, r0, #0x18
 	adds r4, r5, #0
@@ -18886,13 +18886,13 @@ _080B9564:
 	bl AnimChannel_PlayScriptLooped
 	adds r0, r5, #0
 	adds r0, #0x6c
-	ldrb r1, [r0]
+	ldrb r1, [r0] @ Screen_DashLinkResults+0x6C
 	mov r8, r4
 	adds r4, r0, #0
 	cmp r1, #0x27
 	bne _080B95C4
 	adds r0, #2
-	ldrh r0, [r0]
+	ldrh r0, [r0] @ Screen_DashLinkResults+0x6E
 	lsls r0, r0, #0x10
 	asrs r0, r0, #0x18
 	cmp r0, #0x1b
@@ -18905,14 +18905,14 @@ _080B9564:
 	movs r1, #0x3c
 	bl PlaySfx
 _080B95A2:
-	ldrb r0, [r4]
+	ldrb r0, [r4] @ Screen_DashLinkResults+0x6C
 	cmp r0, #0x27
 	bne _080B95C4
-	ldr r0, [r5, #0x74]
+	ldr r0, [r5, #0x74] @ Screen_DashLinkResults+0x74
 	asrs r0, r0, #8
 	cmp r0, #0x8d
 	bne _080B95C4
-	ldr r0, [r5, #0x78]
+	ldr r0, [r5, #0x78] @ Screen_DashLinkResults+0x78
 	asrs r0, r0, #8
 	cmp r0, #0x8c
 	bne _080B95C4
@@ -18988,7 +18988,7 @@ DashLinkResults_VBlank:
 	push {r4, lr}
 	ldr r0, _080B9660 @ =gFrontend
 	ldr r0, [r0]
-	ldr r4, [r0, #0x14]
+	ldr r4, [r0, #0x14] @ Frontend.screen
 	bl IrqVBlank
 	adds r4, #0x9c
 	adds r0, r4, #0
@@ -19005,7 +19005,7 @@ DashLinkResults_Destroy:
 	push {lr}
 	ldr r0, _080B9674 @ =gFrontend
 	ldr r0, [r0]
-	ldr r0, [r0, #0x14]
+	ldr r0, [r0, #0x14] @ Frontend.screen
 	bl Free
 	pop {r0}
 	bx r0
@@ -19025,7 +19025,7 @@ DashResults_Init:
 	adds r7, r0, #0
 	ldr r0, _080B9768 @ =gFrontend
 	ldr r0, [r0]
-	str r7, [r0, #0x14]
+	str r7, [r0, #0x14] @ Frontend.screen
 	bl AdvanceFrame
 	movs r0, #0x11
 	bl Snd_RequestSong
@@ -19040,21 +19040,21 @@ DashResults_Init:
 	ldr r4, _080B9770 @ =gBackground
 	ldr r0, [r4]
 	movs r3, #6
-	ldrsh r1, [r0, r3]
+	ldrsh r1, [r0, r3] @ Background.room
 	movs r0, #0x64
 	muls r0, r1, r0
 	adds r0, r0, r2
-	ldrh r0, [r0, #0xc]
+	ldrh r0, [r0, #0xc] @ RoomRecord.placements
 	bl Placements_Load
 	ldr r1, [r4]
 	adds r2, r1, #0
 	adds r2, #0xf8
 	ldr r0, _080B9774 @ =0xFFFFE200
-	str r0, [r2]
+	str r0, [r2] @ BackgroundLayer.autoX
 	adds r1, #0xfc
 	movs r0, #0x80
 	lsls r0, r0, #6
-	str r0, [r1]
+	str r0, [r1] @ BackgroundLayer.autoY
 	ldr r1, _080B9778 @ =REG_BLDCNT
 	ldr r0, _080B977C @ =0x00001748
 	strh r0, [r1]
@@ -19095,7 +19095,7 @@ DashResults_Init:
 	movs r1, #0x97
 	lsls r1, r1, #2
 	adds r0, r2, r1
-	ldrb r1, [r0]
+	ldrb r1, [r0] @ GameState.optionBits
 	movs r0, #2
 	ands r0, r1
 	cmp r0, #0
@@ -19103,14 +19103,14 @@ DashResults_Init:
 	movs r3, #0x91
 	lsls r3, r3, #2
 	adds r4, r2, r3
-	ldr r0, [r4]
+	ldr r0, [r4] @ GameState.dashCombo
 	adds r3, #4
 	adds r1, r2, r3
-	ldr r1, [r1]
+	ldr r1, [r1] @ GameState.dashTime
 	bl DashRecords_BeatsSecondTime
 	cmp r0, #0
 	bne _080B9794
-	ldr r0, [r4]
+	ldr r0, [r4] @ GameState.dashCombo
 	bl DashRecords_BestBeatsSecondTarget
 	cmp r0, #0
 	bne _080B9794
@@ -19156,7 +19156,7 @@ _080B9796:
 	movs r0, #0x92
 	lsls r0, r0, #2
 	adds r5, r4, r0
-	ldr r1, [r5]
+	ldr r1, [r5] @ GameState.dashTime
 	mov r0, sb
 	movs r2, #0x2c
 	bl FormatFrameTime
@@ -19171,7 +19171,7 @@ _080B9796:
 	lsls r1, r1, #2
 	adds r1, r1, r4
 	mov r8, r1
-	ldrb r1, [r1]
+	ldrb r1, [r1] @ GameState.optionBits
 	movs r2, #2
 	mov sl, r2
 	mov r0, sl
@@ -19183,12 +19183,12 @@ _080B9796:
 	movs r3, #0x91
 	lsls r3, r3, #2
 	adds r4, r4, r3
-	ldr r0, [r4]
-	ldr r1, [r5]
+	ldr r0, [r4] @ GameState.dashCombo
+	ldr r1, [r5] @ GameState.dashTime
 	bl DashRecords_BeatsSecondTime
 	cmp r0, #0
 	beq _080B9860
-	ldr r0, [r4]
+	ldr r0, [r4] @ GameState.dashCombo
 	bl DashRecords_BestBeatsSecondTarget
 	cmp r0, #0
 	beq _080B9814
@@ -19208,13 +19208,13 @@ _080B9816:
 	movs r0, #0x91
 	lsls r0, r0, #2
 	adds r4, r5, r0
-	ldr r0, [r4]
+	ldr r0, [r4] @ GameState.dashCombo
 	movs r2, #0x92
 	lsls r2, r2, #2
 	adds r1, r5, r2
-	ldr r1, [r1]
+	ldr r1, [r1] @ GameState.dashTime
 	bl DashRecords_StoreBestTime
-	ldr r0, [r4]
+	ldr r0, [r4] @ GameState.dashCombo
 	ldr r1, _080B985C @ =gStrEmptyName
 	bl DashRecords_StoreName
 	bl DashRecords_AllBeatSecondTarget
@@ -19223,14 +19223,14 @@ _080B9816:
 	movs r3, #0x97
 	lsls r3, r3, #2
 	adds r1, r5, r3
-	ldrb r2, [r1]
+	ldrb r2, [r1] @ GameState.optionBits
 	movs r0, #4
 	ands r0, r2
 	cmp r0, #0
 	bne _080B9870
 	movs r0, #4
 	orrs r0, r2
-	strb r0, [r1]
+	strb r0, [r1] @ GameState.optionBits
 	movs r0, #3
 	b _080B986E
 _080B9858:
@@ -19240,7 +19240,7 @@ _080B985C:
 _080B9860:
 	movs r0, #7
 	str r0, [r7]
-	ldr r1, [r5]
+	ldr r1, [r5] @ GameState.dashTime
 	ldr r0, _080B98A0 @ =0x00008C9F
 	cmp r1, r0
 	bne _080B9870
@@ -19253,7 +19253,7 @@ _080B9870:
 	lsls r1, r1, #2
 	adds r1, r1, r0
 	mov r8, r1
-	ldr r0, [r1]
+	ldr r0, [r1] @ GameState.dashCombo
 	bl DashRecords_BestBeatsSecondTarget
 	cmp r0, #0
 	beq _080B98AC
@@ -19262,12 +19262,12 @@ _080B9870:
 	bl AllocA
 	adds r4, r0, #0
 	mov r2, r8
-	ldr r0, [r2]
+	ldr r0, [r2] @ GameState.dashCombo
 	bl DashRecords_GetBestTime
 	adds r6, r0, #0
 	ldr r5, _080B98A8 @ =gStrDashResultsName
 	mov r3, r8
-	ldr r0, [r3]
+	ldr r0, [r3] @ GameState.dashCombo
 	b _080B9966
 _080B98A0:
 	.word 0x00008C9F
@@ -19277,22 +19277,22 @@ _080B98A8:
 	.word gStrDashResultsName
 _080B98AC:
 	mov r1, r8
-	ldr r0, [r1]
+	ldr r0, [r1] @ GameState.dashCombo
 	bl DashRecords_GetSecondTimeToBeat
 	b _080B99A8
 _080B98B6:
 	movs r2, #0x91
 	lsls r2, r2, #2
 	adds r4, r4, r2
-	ldr r0, [r4]
-	ldr r1, [r5]
+	ldr r0, [r4] @ GameState.dashCombo
+	ldr r1, [r5] @ GameState.dashTime
 	bl DashRecords_BeatsFirstTime
 	cmp r0, #0
 	beq _080B9928
-	ldr r0, [r4]
-	ldr r1, [r5]
+	ldr r0, [r4] @ GameState.dashCombo
+	ldr r1, [r5] @ GameState.dashTime
 	bl DashRecords_SetBestTime
-	ldr r0, [r4]
+	ldr r0, [r4] @ GameState.dashCombo
 	ldr r1, _080B9920 @ =gStrEmptyName
 	bl DashRecords_SetName
 	str r6, [r7]
@@ -19300,14 +19300,14 @@ _080B98B6:
 	cmp r0, #0
 	beq _080B98F8
 	mov r3, r8
-	ldrb r1, [r3]
+	ldrb r1, [r3] @ GameState.optionBits
 	mov r0, sl
 	ands r0, r1
 	cmp r0, #0
 	bne _080B98F8
 	movs r0, #2
 	orrs r0, r1
-	strb r0, [r3]
+	strb r0, [r3] @ GameState.optionBits
 	mov r0, sl
 	str r0, [r7]
 _080B98F8:
@@ -19318,7 +19318,7 @@ _080B98F8:
 	movs r1, #0x97
 	lsls r1, r1, #2
 	adds r3, r0, r1
-	ldrb r1, [r3]
+	ldrb r1, [r3] @ GameState.optionBits
 	movs r2, #4
 	adds r0, r2, #0
 	ands r0, r1
@@ -19326,7 +19326,7 @@ _080B98F8:
 	bne _080B9938
 	movs r0, #4
 	orrs r0, r1
-	strb r0, [r3]
+	strb r0, [r3] @ GameState.optionBits
 	str r2, [r7]
 	b _080B9938
 	.hword 0x0000 @ alignment padding
@@ -19337,7 +19337,7 @@ _080B9924:
 _080B9928:
 	movs r0, #6
 	str r0, [r7]
-	ldr r1, [r5]
+	ldr r1, [r5] @ GameState.dashTime
 	ldr r0, _080B9994 @ =0x00008C9F
 	cmp r1, r0
 	bne _080B9938
@@ -19349,7 +19349,7 @@ _080B9938:
 	lsls r2, r2, #2
 	adds r2, r2, r0
 	mov r8, r2
-	ldr r0, [r2]
+	ldr r0, [r2] @ GameState.dashCombo
 	bl DashRecords_BestBeatsFirstTarget
 	cmp r0, #0
 	beq _080B99A0
@@ -19358,12 +19358,12 @@ _080B9938:
 	bl AllocA
 	adds r4, r0, #0
 	mov r3, r8
-	ldr r0, [r3]
+	ldr r0, [r3] @ GameState.dashCombo
 	bl DashRecords_GetBestTime
 	adds r6, r0, #0
 	ldr r5, _080B999C @ =gStrDashResultsName
 	mov r1, r8
-	ldr r0, [r1]
+	ldr r0, [r1] @ GameState.dashCombo
 _080B9966:
 	bl DashRecords_GetName
 	adds r2, r0, #0
@@ -19391,7 +19391,7 @@ _080B999C:
 	.word gStrDashResultsName
 _080B99A0:
 	mov r2, r8
-	ldr r0, [r2]
+	ldr r0, [r2] @ GameState.dashCombo
 	bl DashRecords_GetFirstTimeToBeat
 _080B99A8:
 	adds r6, r0, #0
@@ -19428,16 +19428,16 @@ DashResults_Update:
 	push {r4, r5, lr}
 	ldr r0, _080B9A0C @ =gFrontend
 	ldr r0, [r0]
-	ldr r4, [r0, #0x14]
+	ldr r4, [r0, #0x14] @ Frontend.screen
 	movs r2, #0
-	ldr r1, [r4]
-	ldr r0, [r4, #4]
+	ldr r1, [r4] @ Screen_DashResults+0x0
+	ldr r0, [r4, #4] @ Screen_DashResults+0x4
 	cmp r1, r0
 	beq _080B99FA
-	str r1, [r4, #4]
+	str r1, [r4, #4] @ Screen_DashResults+0x4
 	movs r2, #1
 _080B99FA:
-	ldr r0, [r4]
+	ldr r0, [r4] @ Screen_DashResults+0x0
 	cmp r0, #0xa
 	bls _080B9A02
 	b _080B9D9A
@@ -19470,23 +19470,23 @@ _080B9A40:
 	movs r1, #0x84
 	movs r2, #0x7c
 	bl TextBox_CreateFromId
-	str r0, [r4, #0x28]
+	str r0, [r4, #0x28] @ Screen_DashResults+0x28
 _080B9A50:
-	ldr r0, [r4, #0x28]
-	ldr r2, [r0, #0x18]
+	ldr r0, [r4, #0x28] @ Screen_DashResults+0x28
+	ldr r2, [r0, #0x18] @ TextBox.width
 	lsrs r1, r2, #0x1f
 	adds r2, r2, r1
 	asrs r2, r2, #1
 	movs r1, #0x84
 	subs r1, r1, r2
-	str r1, [r0, #8]
-	ldr r2, [r0, #0x1c]
+	str r1, [r0, #8] @ TextBox.x
+	ldr r2, [r0, #0x1c] @ TextBox.height
 	lsrs r1, r2, #0x1f
 	adds r2, r2, r1
 	asrs r2, r2, #1
 	movs r1, #0x7c
 	subs r1, r1, r2
-	str r1, [r0, #0xc]
+	str r1, [r0, #0xc] @ TextBox.y
 	ldr r1, _080B9A84 @ =gKeysNew
 	ldrh r1, [r1]
 	bl TextBox_Update
@@ -19606,23 +19606,23 @@ _080B9B32:
 	movs r1, #0x84
 	movs r2, #0x7c
 	bl TextBox_CreateFromId
-	str r0, [r4, #0x28]
+	str r0, [r4, #0x28] @ Screen_DashResults+0x28
 _080B9B3E:
-	ldr r0, [r4, #0x28]
-	ldr r2, [r0, #0x18]
+	ldr r0, [r4, #0x28] @ Screen_DashResults+0x28
+	ldr r2, [r0, #0x18] @ TextBox.width
 	lsrs r1, r2, #0x1f
 	adds r2, r2, r1
 	asrs r2, r2, #1
 	movs r1, #0x84
 	subs r1, r1, r2
-	str r1, [r0, #8]
-	ldr r2, [r0, #0x1c]
+	str r1, [r0, #8] @ TextBox.x
+	ldr r2, [r0, #0x1c] @ TextBox.height
 	lsrs r1, r2, #0x1f
 	adds r2, r2, r1
 	asrs r2, r2, #1
 	movs r1, #0x7c
 	subs r1, r1, r2
-	str r1, [r0, #0xc]
+	str r1, [r0, #0xc] @ TextBox.y
 	ldr r1, _080B9B74 @ =gKeysNew
 	ldrh r1, [r1]
 	bl TextBox_Update
@@ -19671,23 +19671,23 @@ _080B9BAA:
 	movs r1, #0x84
 	movs r2, #0x7c
 	bl TextBox_CreateFromId
-	str r0, [r4, #0x28]
+	str r0, [r4, #0x28] @ Screen_DashResults+0x28
 _080B9BB6:
-	ldr r0, [r4, #0x28]
-	ldr r2, [r0, #0x18]
+	ldr r0, [r4, #0x28] @ Screen_DashResults+0x28
+	ldr r2, [r0, #0x18] @ TextBox.width
 	lsrs r1, r2, #0x1f
 	adds r2, r2, r1
 	asrs r2, r2, #1
 	movs r1, #0x84
 	subs r1, r1, r2
-	str r1, [r0, #8]
-	ldr r2, [r0, #0x1c]
+	str r1, [r0, #8] @ TextBox.x
+	ldr r2, [r0, #0x1c] @ TextBox.height
 	lsrs r1, r2, #0x1f
 	adds r2, r2, r1
 	asrs r2, r2, #1
 	movs r1, #0x7c
 	subs r1, r1, r2
-	str r1, [r0, #0xc]
+	str r1, [r0, #0xc] @ TextBox.y
 	ldr r1, _080B9BEC @ =gKeysNew
 	ldrh r1, [r1]
 	bl TextBox_Update
@@ -19710,27 +19710,27 @@ _080B9BF0:
 	movs r1, #0x84
 	movs r2, #0x70
 	bl TextBox_CreateFromId
-	str r0, [r4, #0x28]
-	ldr r1, [r0, #0x18]
+	str r0, [r4, #0x28] @ Screen_DashResults+0x28
+	ldr r1, [r0, #0x18] @ TextBox.width
 	lsrs r2, r1, #0x1f
 	adds r1, r1, r2
 	asrs r1, r1, #1
-	ldr r3, [r0, #8]
+	ldr r3, [r0, #8] @ TextBox.x
 	subs r3, r3, r1
-	str r3, [r0, #8]
-	ldr r2, [r0, #0x1c]
+	str r3, [r0, #8] @ TextBox.x
+	ldr r2, [r0, #0x1c] @ TextBox.height
 	lsrs r1, r2, #0x1f
 	adds r2, r2, r1
 	asrs r2, r2, #1
-	ldr r1, [r0, #0xc]
+	ldr r1, [r0, #0xc] @ TextBox.y
 	subs r1, r1, r2
-	str r1, [r0, #0xc]
-	strh r3, [r4, #0x24]
-	ldr r0, [r0, #0xc]
-	strh r0, [r4, #0x26]
+	str r1, [r0, #0xc] @ TextBox.y
+	strh r3, [r4, #0x24] @ Screen_DashResults+0x24
+	ldr r0, [r0, #0xc] @ TextBox.y
+	strh r0, [r4, #0x26] @ Screen_DashResults+0x26
 _080B9C24:
-	ldr r3, [r4, #0x28]
-	ldrb r0, [r3, #1]
+	ldr r3, [r4, #0x28] @ Screen_DashResults+0x28
+	ldrb r0, [r3, #1] @ TextBox.finished
 	ldr r2, _080B9C54 @ =gKeysNew
 	cmp r0, #0
 	beq _080B9C36
@@ -19750,7 +19750,7 @@ _080B9C44:
 	lsls r0, r0, #2
 	movs r1, #0
 	bl TextSprite_CreateFromId
-	strh r0, [r4, #0x22]
+	strh r0, [r4, #0x22] @ Screen_DashResults.text22
 	movs r0, #8
 	b _080B9D98
 _080B9C54:
@@ -19760,35 +19760,35 @@ _080B9C58:
 	beq _080B9C98
 	movs r0, #0xc7
 	bl Sprite_CreateDefault
-	strh r0, [r4, #0x1a]
+	strh r0, [r4, #0x1a] @ Screen_DashResults.sprite1A
 	movs r0, #0xc8
 	bl Sprite_CreateDefault
-	strh r0, [r4, #0x1c]
+	strh r0, [r4, #0x1c] @ Screen_DashResults.sprite1C
 	ldr r0, _080B9D18 @ =0x00000351
 	movs r1, #0
 	bl TextSprite_CreateFromId
-	strh r0, [r4, #0x1e]
+	strh r0, [r4, #0x1e] @ Screen_DashResults.text1E
 	ldr r0, _080B9D1C @ =0x00000352
 	movs r1, #0
 	bl TextSprite_CreateFromId
-	strh r0, [r4, #0x20]
+	strh r0, [r4, #0x20] @ Screen_DashResults.text20
 	movs r1, #0x1a
-	ldrsh r0, [r4, r1]
+	ldrsh r0, [r4, r1] @ Screen_DashResults.sprite1A
 	movs r1, #2
 	movs r2, #0
 	bl Sprite_CopyAttributes
 	movs r5, #0x1c
-	ldrsh r0, [r4, r5]
+	ldrsh r0, [r4, r5] @ Screen_DashResults.sprite1C
 	movs r1, #2
 	movs r2, #0
 	bl Sprite_CopyAttributes
 _080B9C98:
 	movs r1, #0x1a
-	ldrsh r0, [r4, r1]
+	ldrsh r0, [r4, r1] @ Screen_DashResults.sprite1A
 	movs r1, #0x40
 	bl Sprite_AdvanceFramePingPong
 	movs r5, #0x1c
-	ldrsh r0, [r4, r5]
+	ldrsh r0, [r4, r5] @ Screen_DashResults.sprite1C
 	movs r1, #0x40
 	bl Sprite_AdvanceFramePingPong
 	ldr r3, _080B9D20 @ =gKeysNew
@@ -19798,13 +19798,13 @@ _080B9C98:
 	cmp r0, #0
 	beq _080B9D9A
 	ldr r0, _080B9D24 @ =0x0000FFFF
-	strh r0, [r4, #0x22]
+	strh r0, [r4, #0x22] @ Screen_DashResults.text22
 	movs r0, #1
 	rsbs r0, r0, #0
-	strh r0, [r4, #0x1a]
-	strh r0, [r4, #0x1c]
-	strh r0, [r4, #0x1e]
-	strh r0, [r4, #0x20]
+	strh r0, [r4, #0x1a] @ Screen_DashResults.sprite1A
+	strh r0, [r4, #0x1c] @ Screen_DashResults.sprite1C
+	strh r0, [r4, #0x1e] @ Screen_DashResults.text1E
+	strh r0, [r4, #0x20] @ Screen_DashResults.text20
 	ldrh r1, [r3]
 	movs r2, #1
 	adds r0, r2, #0
@@ -19814,24 +19814,24 @@ _080B9C98:
 	ldr r0, _080B9D28 @ =gFrontend
 	ldr r0, [r0]
 	movs r1, #0
-	strh r2, [r0, #0x10]
+	strh r2, [r0, #0x10] @ Frontend.nextScreen
 	ldr r2, _080B9D2C @ =gGameState
 	movs r0, #2
-	strh r0, [r2]
+	strh r0, [r2] @ GameState.mode
 	movs r5, #0x92
 	lsls r5, r5, #2
 	adds r0, r2, r5
-	str r1, [r0]
+	str r1, [r0] @ GameState.dashTime
 	adds r5, #4
 	adds r0, r2, r5
-	str r1, [r0]
+	str r1, [r0] @ GameState.dashBonusTime
 	ldr r1, _080B9D30 @ =gCurrentRoom
 	subs r5, #8
 	adds r0, r2, r5
-	ldr r0, [r0]
+	ldr r0, [r0] @ GameState.dashCombo
 	strh r0, [r1]
 	movs r0, #0xa
-	str r0, [r4]
+	str r0, [r4] @ Screen_DashResults+0x0
 _080B9CFE:
 	ldrh r1, [r3]
 	movs r0, #2
@@ -19841,7 +19841,7 @@ _080B9CFE:
 	ldr r0, _080B9D28 @ =gFrontend
 	ldr r1, [r0]
 	movs r0, #0
-	strh r0, [r1, #0x10]
+	strh r0, [r1, #0x10] @ Frontend.nextScreen
 	ldr r0, _080B9D2C @ =gGameState
 	adds r0, #0xe6
 	movs r1, #0x2d
@@ -19882,23 +19882,23 @@ _080B9D52:
 	movs r1, #0x84
 	movs r2, #0x7c
 	bl TextBox_CreateFromId
-	str r0, [r4, #0x28]
+	str r0, [r4, #0x28] @ Screen_DashResults+0x28
 _080B9D5C:
-	ldr r0, [r4, #0x28]
-	ldr r2, [r0, #0x18]
+	ldr r0, [r4, #0x28] @ Screen_DashResults+0x28
+	ldr r2, [r0, #0x18] @ TextBox.width
 	lsrs r1, r2, #0x1f
 	adds r2, r2, r1
 	asrs r2, r2, #1
 	movs r1, #0x84
 	subs r1, r1, r2
-	str r1, [r0, #8]
-	ldr r2, [r0, #0x1c]
+	str r1, [r0, #8] @ TextBox.x
+	ldr r2, [r0, #0x1c] @ TextBox.height
 	lsrs r1, r2, #0x1f
 	adds r2, r2, r1
 	asrs r2, r2, #1
 	movs r1, #0x7c
 	subs r1, r1, r2
-	str r1, [r0, #0xc]
+	str r1, [r0, #0xc] @ TextBox.y
 	ldr r1, _080B9DB0 @ =gKeysNew
 	ldrh r1, [r1]
 	bl TextBox_Update
@@ -19907,18 +19907,18 @@ _080B9D5C:
 	ldr r0, _080B9DB4 @ =gFrontend
 	ldr r1, [r0]
 	movs r0, #0
-	strh r0, [r1, #0x10]
+	strh r0, [r1, #0x10] @ Frontend.nextScreen
 	ldr r0, _080B9DB8 @ =gGameState
 	adds r0, #0xe6
 	movs r1, #0x29
 _080B9D94:
-	strh r1, [r0]
+	strh r1, [r0] @ GameState.nextScreen
 	movs r0, #0xa
 _080B9D98:
-	str r0, [r4]
+	str r0, [r4] @ Screen_DashResults+0x0
 _080B9D9A:
 	movs r1, #0x18
-	ldrsh r0, [r4, r1]
+	ldrsh r0, [r4, r1] @ Screen_DashResults+0x18
 	movs r1, #0x30
 	bl Sprite_AdvanceFramePingPong
 	pop {r4, r5}
@@ -19939,28 +19939,28 @@ DashResults_Draw:
 	push {r4, r5, lr}
 	ldr r0, _080B9EB8 @ =gFrontend
 	ldr r0, [r0]
-	ldr r5, [r0, #0x14]
+	ldr r5, [r0, #0x14] @ Frontend.screen
 	movs r1, #0x18
-	ldrsh r0, [r5, r1]
+	ldrsh r0, [r5, r1] @ Screen_DashResults+0x18
 	movs r1, #0x18
 	movs r2, #0x84
 	movs r3, #0
 	bl Sprite_Draw
 	movs r2, #0x22
-	ldrsh r0, [r5, r2]
+	ldrsh r0, [r5, r2] @ Screen_DashResults.text22
 	movs r4, #1
 	rsbs r4, r4, #0
 	cmp r0, r4
 	beq _080B9DEC
 	movs r2, #0x24
-	ldrsh r1, [r5, r2]
+	ldrsh r1, [r5, r2] @ Screen_DashResults+0x24
 	movs r3, #0x26
-	ldrsh r2, [r5, r3]
+	ldrsh r2, [r5, r3] @ Screen_DashResults+0x26
 	movs r3, #0
 	bl Sprite_Draw
 _080B9DEC:
 	movs r1, #0x1a
-	ldrsh r0, [r5, r1]
+	ldrsh r0, [r5, r1] @ Screen_DashResults.sprite1A
 	cmp r0, r4
 	beq _080B9DFE
 	movs r1, #0x96
@@ -19969,7 +19969,7 @@ _080B9DEC:
 	bl Sprite_Draw
 _080B9DFE:
 	movs r3, #0x1c
-	ldrsh r0, [r5, r3]
+	ldrsh r0, [r5, r3] @ Screen_DashResults.sprite1C
 	cmp r0, r4
 	beq _080B9E10
 	movs r1, #0x3c
@@ -19978,7 +19978,7 @@ _080B9DFE:
 	bl Sprite_Draw
 _080B9E10:
 	movs r2, #0x1e
-	ldrsh r0, [r5, r2]
+	ldrsh r0, [r5, r2] @ Screen_DashResults.text1E
 	cmp r0, r4
 	beq _080B9E22
 	movs r1, #0xaa
@@ -19987,7 +19987,7 @@ _080B9E10:
 	bl Sprite_Draw
 _080B9E22:
 	movs r1, #0x20
-	ldrsh r0, [r5, r1]
+	ldrsh r0, [r5, r1] @ Screen_DashResults.text20
 	cmp r0, r4
 	beq _080B9E34
 	movs r1, #0x50
@@ -19996,9 +19996,9 @@ _080B9E22:
 	bl Sprite_Draw
 _080B9E34:
 	movs r3, #8
-	ldrsh r0, [r5, r3]
+	ldrsh r0, [r5, r3] @ Screen_DashResults.sprite08
 	movs r2, #0xa
-	ldrsh r1, [r5, r2]
+	ldrsh r1, [r5, r2] @ Screen_DashResults+0xA
 	lsrs r2, r1, #0x1f
 	adds r1, r1, r2
 	asrs r1, r1, #1
@@ -20009,9 +20009,9 @@ _080B9E34:
 	movs r3, #0
 	bl Sprite_Draw
 	movs r3, #0xc
-	ldrsh r0, [r5, r3]
+	ldrsh r0, [r5, r3] @ Screen_DashResults.sprite0C
 	movs r2, #0xe
-	ldrsh r1, [r5, r2]
+	ldrsh r1, [r5, r2] @ Screen_DashResults+0xE
 	lsrs r2, r1, #0x1f
 	adds r1, r1, r2
 	asrs r1, r1, #1
@@ -20020,9 +20020,9 @@ _080B9E34:
 	movs r3, #0
 	bl Sprite_Draw
 	movs r3, #0x10
-	ldrsh r0, [r5, r3]
+	ldrsh r0, [r5, r3] @ Screen_DashResults.sprite10
 	movs r2, #0x12
-	ldrsh r1, [r5, r2]
+	ldrsh r1, [r5, r2] @ Screen_DashResults+0x12
 	lsrs r2, r1, #0x1f
 	adds r1, r1, r2
 	asrs r1, r1, #1
@@ -20038,15 +20038,15 @@ _080B9E34:
 	ands r0, r1
 	cmp r0, #0x14
 	ble _080B9E98
-	ldr r0, [r5]
+	ldr r0, [r5] @ Screen_DashResults+0x0
 	cmp r0, #3
 	bhi _080B9E98
 	movs r3, #0x40
 _080B9E98:
 	movs r1, #0x14
-	ldrsh r0, [r5, r1]
+	ldrsh r0, [r5, r1] @ Screen_DashResults.sprite14
 	movs r1, #0x16
-	ldrsh r2, [r5, r1]
+	ldrsh r2, [r5, r1] @ Screen_DashResults+0x16
 	lsrs r1, r2, #0x1f
 	adds r2, r2, r1
 	asrs r2, r2, #1
@@ -20076,7 +20076,7 @@ DashResults_Destroy:
 	push {lr}
 	ldr r0, _080B9EDC @ =gFrontend
 	ldr r0, [r0]
-	ldr r0, [r0, #0x14]
+	ldr r0, [r0, #0x14] @ Frontend.screen
 	bl Free
 	pop {r0}
 	bx r0
@@ -20093,7 +20093,7 @@ DashNameEntry_Init:
 	adds r5, r0, #0
 	ldr r0, _080B9F98 @ =gFrontend
 	ldr r0, [r0]
-	str r5, [r0, #0x14]
+	str r5, [r0, #0x14] @ Frontend.screen
 	movs r0, #0
 	str r0, [r5]
 	movs r0, #0xaf
@@ -20102,21 +20102,21 @@ DashNameEntry_Init:
 	ldr r4, _080B9FA0 @ =gBackground
 	ldr r0, [r4]
 	movs r3, #6
-	ldrsh r1, [r0, r3]
+	ldrsh r1, [r0, r3] @ Background.room
 	movs r0, #0x64
 	muls r0, r1, r0
 	adds r0, r0, r2
-	ldrh r0, [r0, #0xc]
+	ldrh r0, [r0, #0xc] @ RoomRecord.placements
 	bl Placements_Load
 	ldr r1, [r4]
 	adds r2, r1, #0
 	adds r2, #0xf8
 	ldr r0, _080B9FA4 @ =0xFFFFE200
-	str r0, [r2]
+	str r0, [r2] @ BackgroundLayer.autoX
 	adds r1, #0xfc
 	movs r0, #0x80
 	lsls r0, r0, #6
-	str r0, [r1]
+	str r0, [r1] @ BackgroundLayer.autoY
 	ldr r1, _080B9FA8 @ =REG_BLDCNT
 	ldr r0, _080B9FAC @ =0x00001748
 	strh r0, [r1]
@@ -20194,14 +20194,14 @@ DashNameEntry_Update:
 	sub sp, #4
 	ldr r4, _080BA058 @ =gFrontend
 	ldr r0, [r4]
-	ldr r5, [r0, #0x14]
-	ldr r1, [r5]
-	ldr r0, [r5, #4]
+	ldr r5, [r0, #0x14] @ Frontend.screen
+	ldr r1, [r5] @ Screen_DashNameEntry+0x0
+	ldr r0, [r5, #4] @ Screen_DashNameEntry+0x4
 	cmp r1, r0
 	beq _080B9FD0
-	str r1, [r5, #4]
+	str r1, [r5, #4] @ Screen_DashNameEntry+0x4
 _080B9FD0:
-	ldr r0, [r5]
+	ldr r0, [r5] @ Screen_DashNameEntry+0x0
 	cmp r0, #1
 	beq _080BA06C
 	cmp r0, #1
@@ -20215,10 +20215,10 @@ _080B9FD0:
 	ble _080BA08C
 	cmp r0, #2
 	bne _080BA08C
-	ldrb r0, [r5, #0xb]
+	ldrb r0, [r5, #0xb] @ Screen_DashNameEntry+0xB
 	cmp r0, #0x5f
 	bne _080BA014
-	ldr r0, [r5, #0xc]
+	ldr r0, [r5, #0xc] @ Screen_DashNameEntry+0xC
 	ldr r1, _080BA05C @ =0xFF00FF00
 	ands r0, r1
 	ldr r1, _080BA060 @ =0x5F005F00
@@ -20226,22 +20226,22 @@ _080B9FD0:
 	bne _080BA014
 	movs r1, #0
 	movs r0, #0x44
-	strb r0, [r5, #0xb]
+	strb r0, [r5, #0xb] @ Screen_DashNameEntry+0xB
 	movs r0, #0x4b
-	strb r0, [r5, #0xd]
+	strb r0, [r5, #0xd] @ Screen_DashNameEntry+0xD
 	movs r0, #0x43
-	strb r0, [r5, #0xf]
-	strb r1, [r5, #0x10]
+	strb r0, [r5, #0xf] @ Screen_DashNameEntry+0xF
+	strb r1, [r5, #0x10] @ Screen_DashNameEntry+0x10
 	ldr r0, _080BA064 @ =0x0000FFFF
-	strh r0, [r5, #0x16]
+	strh r0, [r5, #0x16] @ Screen_DashNameEntry+0x16
 _080BA014:
 	mov r1, sp
-	ldrb r0, [r5, #0xb]
+	ldrb r0, [r5, #0xb] @ Screen_DashNameEntry+0xB
 	movs r2, #0
 	strb r0, [r1]
-	ldrb r0, [r5, #0xd]
+	ldrb r0, [r5, #0xd] @ Screen_DashNameEntry+0xD
 	strb r0, [r1, #1]
-	ldrb r0, [r5, #0xf]
+	ldrb r0, [r5, #0xf] @ Screen_DashNameEntry+0xF
 	strb r0, [r1, #2]
 	mov r0, sp
 	strb r2, [r0, #3]
@@ -20249,7 +20249,7 @@ _080BA014:
 	movs r1, #0x91
 	lsls r1, r1, #2
 	adds r0, r4, r1
-	ldr r0, [r0]
+	ldr r0, [r0] @ GameState.dashCombo
 	mov r1, sp
 	bl DashRecords_SetName
 	adds r4, #0x10
@@ -20287,12 +20287,12 @@ _080BA06C:
 	adds r0, #0xe6
 	movs r2, #0
 	movs r1, #0x2d
-	strh r1, [r0]
+	strh r1, [r0] @ GameState.nextScreen
 	ldr r0, [r4]
-	strh r2, [r0, #0x10]
+	strh r2, [r0, #0x10] @ Frontend.nextScreen
 	movs r0, #2
 _080BA08A:
-	str r0, [r5]
+	str r0, [r5] @ Screen_DashNameEntry+0x0
 _080BA08C:
 	add sp, #4
 	pop {r4, r5}
@@ -20306,7 +20306,7 @@ DashNameEntry_Draw:
 	push {r4, r5, lr}
 	ldr r0, _080BA100 @ =gFrontend
 	ldr r0, [r0]
-	ldr r5, [r0, #0x14]
+	ldr r5, [r0, #0x14] @ Frontend.screen
 	adds r0, r5, #0
 	adds r0, #8
 	bl Keyboard_Draw
@@ -20319,12 +20319,12 @@ DashNameEntry_Draw:
 	adds r1, #0xfd
 	adds r0, r5, r1
 	movs r2, #0
-	ldrsh r0, [r0, r2]
+	ldrsh r0, [r0, r2] @ Screen_DashNameEntry.sprite13C
 	movs r2, #0xa0
 	lsls r2, r2, #1
 	adds r1, r5, r2
 	movs r2, #0
-	ldrsh r1, [r1, r2]
+	ldrsh r1, [r1, r2] @ Screen_DashNameEntry+0x140
 	lsrs r2, r1, #0x1f
 	adds r1, r1, r2
 	asrs r1, r1, #1
@@ -20337,12 +20337,12 @@ DashNameEntry_Draw:
 	lsls r1, r1, #1
 	adds r0, r5, r1
 	movs r2, #0
-	ldrsh r0, [r0, r2]
+	ldrsh r0, [r0, r2] @ Screen_DashNameEntry.sprite13E
 	movs r2, #0xa1
 	lsls r2, r2, #1
 	adds r1, r5, r2
 	movs r2, #0
-	ldrsh r1, [r1, r2]
+	ldrsh r1, [r1, r2] @ Screen_DashNameEntry+0x142
 	lsrs r2, r1, #0x1f
 	adds r1, r1, r2
 	asrs r1, r1, #1
@@ -20361,12 +20361,12 @@ _080BA108:
 	lsls r1, r1, #1
 	adds r0, r5, r1
 	movs r2, #0
-	ldrsh r0, [r0, r2]
+	ldrsh r0, [r0, r2] @ Screen_DashNameEntry.sprite13C
 	movs r2, #0xa0
 	lsls r2, r2, #1
 	adds r1, r5, r2
 	movs r2, #0
-	ldrsh r1, [r1, r2]
+	ldrsh r1, [r1, r2] @ Screen_DashNameEntry+0x140
 	lsrs r2, r1, #0x1f
 	adds r1, r1, r2
 	asrs r1, r1, #1
@@ -20379,12 +20379,12 @@ _080BA108:
 	lsls r1, r1, #1
 	adds r0, r5, r1
 	movs r2, #0
-	ldrsh r0, [r0, r2]
+	ldrsh r0, [r0, r2] @ Screen_DashNameEntry.sprite13E
 	movs r2, #0xa1
 	lsls r2, r2, #1
 	adds r1, r5, r2
 	movs r2, #0
-	ldrsh r1, [r1, r2]
+	ldrsh r1, [r1, r2] @ Screen_DashNameEntry+0x142
 	lsrs r2, r1, #0x1f
 	adds r1, r1, r2
 	asrs r1, r1, #1
@@ -20394,7 +20394,7 @@ _080BA108:
 	movs r3, #0
 	bl Sprite_Draw
 _080BA154:
-	ldr r0, [r5]
+	ldr r0, [r5] @ Screen_DashNameEntry+0x0
 	cmp r0, #1
 	bne _080BA164
 	movs r1, #0x92
@@ -20420,7 +20420,7 @@ DashNameEntry_Destroy:
 	push {lr}
 	ldr r0, _080BA188 @ =gFrontend
 	ldr r0, [r0]
-	ldr r0, [r0, #0x14]
+	ldr r0, [r0, #0x14] @ Frontend.screen
 	bl Free
 	pop {r0}
 	bx r0
@@ -20441,28 +20441,28 @@ DashLevelSelect_Init:
 	adds r5, r0, #0
 	ldr r0, _080BA270 @ =gFrontend
 	ldr r0, [r0]
-	str r5, [r0, #0x14]
+	str r5, [r0, #0x14] @ Frontend.screen
 	movs r0, #0xaf
 	bl LoadBackground
 	ldr r2, _080BA274 @ =gRoomTable
 	ldr r4, _080BA278 @ =gBackground
 	ldr r0, [r4]
 	movs r3, #6
-	ldrsh r1, [r0, r3]
+	ldrsh r1, [r0, r3] @ Background.room
 	movs r0, #0x64
 	muls r0, r1, r0
 	adds r0, r0, r2
-	ldrh r0, [r0, #0xc]
+	ldrh r0, [r0, #0xc] @ RoomRecord.placements
 	bl Placements_Load
 	ldr r1, [r4]
 	adds r2, r1, #0
 	adds r2, #0xf8
 	ldr r0, _080BA27C @ =0xFFFFE200
-	str r0, [r2]
+	str r0, [r2] @ BackgroundLayer.autoX
 	adds r1, #0xfc
 	movs r0, #0x80
 	lsls r0, r0, #6
-	str r0, [r1]
+	str r0, [r1] @ BackgroundLayer.autoY
 	bl Snd_GetCurrentSong
 	cmp r0, #0x11
 	beq _080BA1F4
@@ -20527,13 +20527,13 @@ _080BA226:
 	ldr r2, _080BA284 @ =gGameState
 	adds r2, #0xf6
 	movs r0, #0
-	ldrsh r1, [r2, r0]
+	ldrsh r1, [r2, r0] @ GameState.dashCursor
 	movs r0, #1
 	rsbs r0, r0, #0
 	cmp r1, r0
 	bne _080BA288
 	movs r0, #0
-	strh r0, [r2]
+	strh r0, [r2] @ GameState.dashCursor
 	movs r0, #2
 	b _080BA28A
 _080BA270:
@@ -20591,7 +20591,7 @@ DashLevelSelect_Update:
 	push {r4, r5, r6, r7, lr}
 	ldr r6, _080BA304 @ =gFrontend
 	ldr r0, [r6]
-	ldr r5, [r0, #0x14]
+	ldr r5, [r0, #0x14] @ Frontend.screen
 	ldr r0, _080BA308 @ =gLinkActive
 	ldrb r0, [r0]
 	cmp r0, #0
@@ -20599,18 +20599,18 @@ DashLevelSelect_Update:
 	ldr r4, _080BA30C @ =gGameState
 	adds r0, r4, #0
 	adds r0, #0xfa
-	ldrb r0, [r0]
+	ldrb r0, [r0] @ GameState.linkPlayers
 	bl Link_ExchangeKeys
 	bl Link_GetError
 	cmp r0, #0
 	beq _080BA310
 	ldr r1, [r6]
 	movs r0, #0
-	strh r0, [r1, #0x10]
+	strh r0, [r1, #0x10] @ Frontend.nextScreen
 	adds r1, r4, #0
 	adds r1, #0xe6
 	movs r0, #0x1c
-	strh r0, [r1]
+	strh r0, [r1] @ GameState.nextScreen
 	b _080BA546
 _080BA304:
 	.word gFrontend
@@ -20621,7 +20621,7 @@ _080BA30C:
 _080BA310:
 	adds r1, r5, #0
 	adds r1, #0x8c
-	ldr r0, [r1]
+	ldr r0, [r1] @ Screen_DashLevelSelect.linkWait
 	cmp r0, #0
 	bne _080BA334
 	ldr r0, _080BA328 @ =gLinkKeysNew
@@ -20640,7 +20640,7 @@ _080BA330:
 _080BA334:
 	movs r4, #0
 	subs r0, #1
-	str r0, [r1]
+	str r0, [r1] @ Screen_DashLevelSelect.linkWait
 	b _080BA348
 _080BA33C:
 	ldr r1, _080BA390 @ =gKeysNew
@@ -20651,7 +20651,7 @@ _080BA33C:
 _080BA346:
 	ldrh r0, [r0]
 _080BA348:
-	ldr r0, [r5]
+	ldr r0, [r5] @ Screen_DashLevelSelect.state
 	cmp r0, #1
 	ble _080BA350
 	b _080BA546
@@ -20664,24 +20664,24 @@ _080BA356:
 	ands r0, r4
 	cmp r0, #0
 	beq _080BA39C
-	ldr r0, [r5, #0x5c]
+	ldr r0, [r5, #0x5c] @ Screen_DashLevelSelect.itemCount
 	cmp r0, #1
 	ble _080BA3D2
 	adds r1, r5, #0
 	adds r1, #0x88
-	ldr r0, [r1]
+	ldr r0, [r1] @ Screen_DashLevelSelect.cursor
 	adds r0, #1
-	str r0, [r1]
-	ldr r2, [r5, #0x5c]
+	str r0, [r1] @ Screen_DashLevelSelect.cursor
+	ldr r2, [r5, #0x5c] @ Screen_DashLevelSelect.itemCount
 	cmp r0, r2
 	blt _080BA378
 	subs r0, r0, r2
-	str r0, [r1]
+	str r0, [r1] @ Screen_DashLevelSelect.cursor
 _080BA378:
 	adds r0, r5, #0
 	adds r0, #0x54
 	ldr r1, _080BA398 @ =0x0000FFFF
-	strh r1, [r0]
+	strh r1, [r0] @ Screen_DashLevelSelect.scoreText
 	movs r2, #0x80
 	lsls r2, r2, #9
 	movs r0, #0x9d
@@ -20700,24 +20700,24 @@ _080BA39C:
 	ands r0, r4
 	cmp r0, #0
 	beq _080BA3D2
-	ldr r0, [r5, #0x5c]
+	ldr r0, [r5, #0x5c] @ Screen_DashLevelSelect.itemCount
 	cmp r0, #1
 	ble _080BA3D2
 	adds r2, r5, #0
 	adds r2, #0x88
-	ldr r0, [r2]
+	ldr r0, [r2] @ Screen_DashLevelSelect.cursor
 	subs r1, r0, #1
-	str r1, [r2]
+	str r1, [r2] @ Screen_DashLevelSelect.cursor
 	cmp r1, #0
 	bge _080BA3BE
-	ldr r0, [r5, #0x5c]
+	ldr r0, [r5, #0x5c] @ Screen_DashLevelSelect.itemCount
 	adds r0, r1, r0
-	str r0, [r2]
+	str r0, [r2] @ Screen_DashLevelSelect.cursor
 _080BA3BE:
 	adds r0, r5, #0
 	adds r0, #0x54
 	ldr r1, _080BA3FC @ =0x0000FFFF
-	strh r1, [r0]
+	strh r1, [r0] @ Screen_DashLevelSelect.scoreText
 	movs r2, #0x80
 	lsls r2, r2, #9
 	movs r0, #0x9d
@@ -20728,21 +20728,21 @@ _080BA3D2:
 	ands r0, r4
 	cmp r0, #0
 	beq _080BA400
-	ldr r0, [r5, #0x5c]
+	ldr r0, [r5, #0x5c] @ Screen_DashLevelSelect.itemCount
 	cmp r0, #1
 	ble _080BA43C
 	adds r1, r5, #0
 	adds r1, #0x88
-	ldr r2, [r1]
-	ldr r0, [r5, #0x48]
+	ldr r2, [r1] @ Screen_DashLevelSelect.cursor
+	ldr r0, [r5, #0x48] @ Screen_DashLevelSelect.columnSize
 	cmp r2, r0
 	blt _080BA43C
 	subs r0, r2, r0
-	str r0, [r1]
+	str r0, [r1] @ Screen_DashLevelSelect.cursor
 	cmp r0, #0
 	bge _080BA428
 	movs r0, #0
-	str r0, [r1]
+	str r0, [r1] @ Screen_DashLevelSelect.cursor
 	b _080BA428
 	.hword 0x0000 @ alignment padding
 _080BA3FC:
@@ -20752,22 +20752,22 @@ _080BA400:
 	ands r0, r4
 	cmp r0, #0
 	beq _080BA43C
-	ldr r0, [r5, #0x5c]
+	ldr r0, [r5, #0x5c] @ Screen_DashLevelSelect.itemCount
 	cmp r0, #1
 	ble _080BA43C
 	adds r2, r5, #0
 	adds r2, #0x88
-	ldr r1, [r2]
-	ldr r0, [r5, #0x48]
+	ldr r1, [r2] @ Screen_DashLevelSelect.cursor
+	ldr r0, [r5, #0x48] @ Screen_DashLevelSelect.columnSize
 	cmp r1, r0
 	bge _080BA43C
 	adds r0, r1, r0
-	str r0, [r2]
-	ldr r1, [r5, #0x5c]
+	str r0, [r2] @ Screen_DashLevelSelect.cursor
+	ldr r1, [r5, #0x5c] @ Screen_DashLevelSelect.itemCount
 	cmp r0, r1
 	blt _080BA428
 	subs r0, r1, #1
-	str r0, [r2]
+	str r0, [r2] @ Screen_DashLevelSelect.cursor
 _080BA428:
 	movs r2, #0x80
 	lsls r2, r2, #9
@@ -20777,31 +20777,31 @@ _080BA428:
 	adds r1, r5, #0
 	adds r1, #0x54
 	ldr r0, _080BA4C0 @ =0x0000FFFF
-	strh r0, [r1]
+	strh r0, [r1] @ Screen_DashLevelSelect.scoreText
 _080BA43C:
 	movs r2, #9
 	ands r2, r4
 	cmp r2, #0
 	beq _080BA514
-	ldr r7, [r5]
+	ldr r7, [r5] @ Screen_DashLevelSelect.state
 	cmp r7, #1
 	bne _080BA4D4
 	adds r6, r5, #0
 	adds r6, #0x88
-	ldr r0, [r6]
+	ldr r0, [r6] @ Screen_DashLevelSelect.cursor
 	lsls r0, r0, #2
 	adds r1, r5, #0
 	adds r1, #0x60
 	adds r1, r1, r0
-	ldr r0, [r1]
+	ldr r0, [r1] @ Screen_DashLevelSelect.unlocked[i]
 	cmp r0, #0
 	beq _080BA546
 	bl SaveGame_StartWithoutSlot
 	ldr r4, _080BA4C4 @ =gCurrentRoom
-	ldr r0, [r6]
+	ldr r0, [r6] @ Screen_DashLevelSelect.cursor
 	adds r1, r5, #0
 	adds r1, #0x90
-	ldr r1, [r1]
+	ldr r1, [r1] @ Screen_DashLevelSelect.entries
 	lsls r0, r0, #2
 	adds r0, r0, r1
 	ldrh r0, [r0, #2]
@@ -20809,31 +20809,31 @@ _080BA43C:
 	ldr r0, _080BA4C8 @ =gFrontend
 	ldr r0, [r0]
 	movs r2, #0
-	strh r7, [r0, #0x10]
+	strh r7, [r0, #0x10] @ Frontend.nextScreen
 	ldr r0, _080BA4CC @ =gGameState
 	mov ip, r0
 	movs r3, #2
-	strh r3, [r0]
-	ldr r1, [r6]
+	strh r3, [r0] @ GameState.mode
+	ldr r1, [r6] @ Screen_DashLevelSelect.cursor
 	adds r0, #0xf8
-	strh r1, [r0]
+	strh r1, [r0] @ GameState.dashScroll
 	movs r0, #0x92
 	lsls r0, r0, #2
 	add r0, ip
-	str r2, [r0]
+	str r2, [r0] @ GameState.dashTime
 	movs r0, #0x93
 	lsls r0, r0, #2
 	add r0, ip
-	str r2, [r0]
+	str r2, [r0] @ GameState.dashBonusTime
 	movs r1, #0x91
 	lsls r1, r1, #2
 	add r1, ip
 	movs r2, #0
 	ldrsh r0, [r4, r2]
-	str r0, [r1]
+	str r0, [r1] @ GameState.dashCombo
 	mov r4, ip
 	adds r4, #0x80
-	str r3, [r4]
+	str r3, [r4] @ GameState.leadKong
 	ldr r0, _080BA4D0 @ =gLinkActive
 	ldrb r0, [r0]
 	cmp r0, #0
@@ -20841,7 +20841,7 @@ _080BA43C:
 	bl Link_GetPlayerId
 	cmp r0, #1
 	bne _080BA500
-	str r7, [r4]
+	str r7, [r4] @ GameState.leadKong
 	b _080BA500
 _080BA4C0:
 	.word 0x0000FFFF
@@ -20858,24 +20858,24 @@ _080BA4D4:
 	bne _080BA546
 	adds r2, r5, #0
 	adds r2, #0x88
-	ldr r0, [r2]
+	ldr r0, [r2] @ Screen_DashLevelSelect.cursor
 	lsls r0, r0, #2
 	adds r1, r5, #0
 	adds r1, #0x60
 	adds r1, r1, r0
-	ldr r0, [r1]
+	ldr r0, [r1] @ Screen_DashLevelSelect.unlocked[i]
 	cmp r0, #0
 	beq _080BA546
 	ldr r0, _080BA510 @ =gGameState
 	adds r1, r0, #0
 	adds r1, #0xf8
-	strh r7, [r1]
-	ldr r1, [r2]
+	strh r7, [r1] @ GameState.dashScroll
+	ldr r1, [r2] @ Screen_DashLevelSelect.cursor
 	adds r0, #0xf6
-	strh r1, [r0]
+	strh r1, [r0] @ GameState.dashCursor
 	movs r0, #4
-	str r0, [r5]
-	str r7, [r5, #4]
+	str r0, [r5] @ Screen_DashLevelSelect.state
+	str r7, [r5, #4] @ Screen_DashLevelSelect.drawn
 _080BA500:
 	movs r2, #0x80
 	lsls r2, r2, #9
@@ -20891,22 +20891,22 @@ _080BA514:
 	ands r4, r3
 	cmp r4, #0
 	beq _080BA546
-	ldr r1, [r5]
+	ldr r1, [r5] @ Screen_DashLevelSelect.state
 	cmp r1, #1
 	bne _080BA52A
 	movs r0, #5
-	str r0, [r5]
-	str r2, [r5, #4]
+	str r0, [r5] @ Screen_DashLevelSelect.state
+	str r2, [r5, #4] @ Screen_DashLevelSelect.drawn
 	b _080BA53A
 _080BA52A:
 	cmp r1, #0
 	bne _080BA53A
 	ldr r0, _080BA54C @ =gFrontend
 	ldr r0, [r0]
-	strh r1, [r0, #0x10]
+	strh r1, [r0, #0x10] @ Frontend.nextScreen
 	ldr r0, _080BA550 @ =gGameState
 	adds r0, #0xe6
-	strh r3, [r0]
+	strh r3, [r0] @ GameState.nextScreen
 _080BA53A:
 	movs r2, #0x80
 	lsls r2, r2, #9
@@ -20932,9 +20932,9 @@ DashLevelSelect_Draw:
 	sub sp, #0x14
 	ldr r0, _080BA578 @ =gFrontend
 	ldr r0, [r0]
-	ldr r7, [r0, #0x14]
-	ldr r4, [r0, #4]
-	ldr r0, [r7]
+	ldr r7, [r0, #0x14] @ Frontend.screen
+	ldr r4, [r0, #4] @ Frontend.fade
+	ldr r0, [r7] @ Screen_DashLevelSelect.state
 	cmp r0, #3
 	beq _080BA5AE
 	cmp r0, #3
@@ -20951,12 +20951,12 @@ _080BA57C:
 	beq _080BA5DA
 	b _080BA604
 _080BA586:
-	ldr r0, [r7, #4]
+	ldr r0, [r7, #4] @ Screen_DashLevelSelect.drawn
 	cmp r0, #0
 	bne _080BA594
 	bl DashLevelSelect_DrawWorlds
 	movs r0, #1
-	str r0, [r7, #4]
+	str r0, [r7, #4] @ Screen_DashLevelSelect.drawn
 _080BA594:
 	ldrh r0, [r4, #4]
 	adds r0, #8
@@ -20969,15 +20969,15 @@ _080BA594:
 	movs r0, #0x80
 	lsls r0, r0, #1
 	strh r0, [r4, #4]
-	str r1, [r7]
+	str r1, [r7] @ Screen_DashLevelSelect.state
 	b _080BA602
 _080BA5AE:
-	ldr r0, [r7, #4]
+	ldr r0, [r7, #4] @ Screen_DashLevelSelect.drawn
 	cmp r0, #0
 	bne _080BA5BC
 	bl DashLevelSelect_DrawLevels
 	movs r0, #1
-	str r0, [r7, #4]
+	str r0, [r7, #4] @ Screen_DashLevelSelect.drawn
 _080BA5BC:
 	ldrh r0, [r4, #4]
 	adds r0, #8
@@ -20990,9 +20990,9 @@ _080BA5BC:
 	lsls r0, r0, #1
 	strh r0, [r4, #4]
 	movs r0, #1
-	str r0, [r7]
+	str r0, [r7] @ Screen_DashLevelSelect.state
 	movs r0, #0
-	str r0, [r7, #4]
+	str r0, [r7, #4] @ Screen_DashLevelSelect.drawn
 	b _080BA604
 _080BA5DA:
 	ldrh r0, [r4, #4]
@@ -21016,14 +21016,14 @@ _080BA5EE:
 	strh r1, [r4, #4]
 	movs r0, #3
 _080BA600:
-	str r0, [r7]
+	str r0, [r7] @ Screen_DashLevelSelect.state
 _080BA602:
-	str r1, [r7, #4]
+	str r1, [r7, #4] @ Screen_DashLevelSelect.drawn
 _080BA604:
 	adds r0, r7, #0
 	adds r0, #0x54
 	movs r1, #0
-	ldrsh r2, [r0, r1]
+	ldrsh r2, [r0, r1] @ Screen_DashLevelSelect.scoreText
 	movs r1, #1
 	rsbs r1, r1, #0
 	str r0, [sp, #0xc]
@@ -21034,7 +21034,7 @@ _080BA604:
 	beq _080BA61E
 	b _080BA7C6
 _080BA61E:
-	ldr r0, [r7]
+	ldr r0, [r7] @ Screen_DashLevelSelect.state
 	cmp r0, #5
 	bls _080BA626
 	b _080BA7C6
@@ -21057,7 +21057,7 @@ _080BA64C:
 	ldr r2, _080BA68C @ =gDashSelectTexts
 	adds r0, r7, #0
 	adds r0, #0x88
-	ldr r1, [r0]
+	ldr r1, [r0] @ Screen_DashLevelSelect.cursor
 	lsls r0, r1, #1
 	adds r0, r0, r1
 	lsls r0, r0, #2
@@ -21068,7 +21068,7 @@ _080BA64C:
 	movs r0, #0
 	bl TextSprite_CreateFromLine
 	ldr r3, [sp, #0xc]
-	strh r0, [r3]
+	strh r0, [r3] @ Screen_DashLevelSelect.scoreText
 	ldr r0, _080BA694 @ =gTextWidth
 	movs r1, #0
 	ldrsh r0, [r0, r1]
@@ -21079,7 +21079,7 @@ _080BA64C:
 	subs r1, r1, r0
 	adds r0, r7, #0
 	adds r0, #0x56
-	strh r1, [r0]
+	strh r1, [r0] @ Screen_DashLevelSelect.scoreX
 	adds r2, r7, #0
 	adds r2, #0x58
 	str r2, [sp, #0x10]
@@ -21094,10 +21094,10 @@ _080BA694:
 _080BA698:
 	adds r0, r7, #0
 	adds r0, #0x88
-	ldr r0, [r0]
+	ldr r0, [r0] @ Screen_DashLevelSelect.cursor
 	adds r1, r7, #0
 	adds r1, #0x90
-	ldr r1, [r1]
+	ldr r1, [r1] @ Screen_DashLevelSelect.entries
 	lsls r0, r0, #2
 	adds r0, r0, r1
 	movs r1, #2
@@ -21118,7 +21118,7 @@ _080BA698:
 	movs r2, #0x97
 	lsls r2, r2, #2
 	adds r0, r0, r2
-	ldrb r1, [r0]
+	ldrb r1, [r0] @ GameState.optionBits
 	movs r0, #2
 	ands r0, r1
 	cmp r0, #0
@@ -21193,7 +21193,7 @@ _080BA752:
 	bl TextSprite_Create
 	adds r6, r7, #0
 	adds r6, #0x58
-	strh r0, [r6]
+	strh r0, [r6] @ Screen_DashLevelSelect.extraText
 	ldr r5, _080BA82C @ =gTextWidth
 	movs r3, #0
 	ldrsh r0, [r5, r3]
@@ -21204,7 +21204,7 @@ _080BA752:
 	subs r0, r4, r0
 	adds r1, r7, #0
 	adds r1, #0x5a
-	strh r0, [r1]
+	strh r0, [r1] @ Screen_DashLevelSelect.extraX
 	mov r0, sl
 	bl Free
 	mov r0, r8
@@ -21216,7 +21216,7 @@ _080BA752:
 	movs r0, #1
 	bl TextSprite_CreateFromLine
 	ldr r1, [sp, #0xc]
-	strh r0, [r1]
+	strh r0, [r1] @ Screen_DashLevelSelect.scoreText
 	movs r2, #0
 	ldrsh r0, [r5, r2]
 	lsrs r1, r0, #0x1f
@@ -21225,12 +21225,12 @@ _080BA752:
 	subs r4, r4, r0
 	adds r0, r7, #0
 	adds r0, #0x56
-	strh r4, [r0]
+	strh r4, [r0] @ Screen_DashLevelSelect.scoreX
 	str r6, [sp, #0x10]
 _080BA7C6:
 	movs r3, #0
 	mov sl, r3
-	ldr r0, [r7, #0x5c]
+	ldr r0, [r7, #0x5c] @ Screen_DashLevelSelect.itemCount
 	adds r1, r7, #0
 	adds r1, #0x50
 	str r1, [sp, #4]
@@ -21248,7 +21248,7 @@ _080BA7C6:
 _080BA7E8:
 	adds r0, r7, #0
 	adds r0, #0x88
-	ldr r0, [r0]
+	ldr r0, [r0] @ Screen_DashLevelSelect.cursor
 	cmp sl, r0
 	bne _080BA84A
 	adds r4, r7, #0
@@ -21256,7 +21256,7 @@ _080BA7E8:
 	mov r1, r8
 	adds r0, r4, r1
 	movs r2, #0
-	ldrsh r0, [r0, r2]
+	ldrsh r0, [r0, r2] @ Screen_DashLevelSelect.medals[i]
 	movs r1, #0x40
 	bl Sprite_AdvanceFrameLooped
 	ldr r0, _080BA834 @ =gFrameCount
@@ -21267,7 +21267,7 @@ _080BA7E8:
 	bgt _080BA838
 	mov r3, sb
 	movs r1, #0
-	ldrsh r0, [r3, r1]
+	ldrsh r0, [r3, r1] @ Screen_DashLevelSelect.icons[i]
 	movs r1, #0xff
 	bl Sprite_SetPalette
 	b _080BA86A
@@ -21288,7 +21288,7 @@ _080BA838:
 	ldr r0, [sp]
 	add r0, r8
 	movs r2, #0
-	ldrsh r0, [r0, r2]
+	ldrsh r0, [r0, r2] @ Screen_DashLevelSelect.icons[i]
 	movs r1, #0x80
 	lsls r1, r1, #1
 	bl Sprite_SetPalette
@@ -21299,12 +21299,12 @@ _080BA84A:
 	mov r3, r8
 	adds r0, r4, r3
 	movs r1, #0
-	ldrsh r0, [r0, r1]
+	ldrsh r0, [r0, r1] @ Screen_DashLevelSelect.medals[i]
 	movs r1, #0
 	bl Sprite_SetFrame
 	mov r2, sb
 	movs r3, #0
-	ldrsh r0, [r2, r3]
+	ldrsh r0, [r2, r3] @ Screen_DashLevelSelect.icons[i]
 	movs r1, #0x80
 	lsls r1, r1, #1
 	bl Sprite_SetPalette
@@ -21314,27 +21314,27 @@ _080BA86A:
 	mov r1, r8
 	adds r0, r4, r1
 	movs r2, #0
-	ldrsh r0, [r0, r2]
+	ldrsh r0, [r0, r2] @ Screen_DashLevelSelect.medals[i]
 	adds r5, r7, #0
 	adds r5, #0x28
 	add r5, r8
 	movs r3, #0
-	ldrsh r1, [r5, r3]
+	ldrsh r1, [r5, r3] @ Screen_DashLevelSelect.iconX[i]
 	adds r4, r7, #0
 	adds r4, #0x38
 	add r4, r8
 	movs r3, #0
-	ldrsh r2, [r4, r3]
+	ldrsh r2, [r4, r3] @ Screen_DashLevelSelect.iconY[i]
 	movs r3, #0
 	bl Sprite_Draw
 	mov r1, r8
 	adds r0, r6, r1
 	movs r2, #0
-	ldrsh r0, [r0, r2]
+	ldrsh r0, [r0, r2] @ Screen_DashLevelSelect.icons[i]
 	movs r3, #0
-	ldrsh r1, [r5, r3]
+	ldrsh r1, [r5, r3] @ Screen_DashLevelSelect.iconX[i]
 	movs r3, #0
-	ldrsh r2, [r4, r3]
+	ldrsh r2, [r4, r3] @ Screen_DashLevelSelect.iconY[i]
 	movs r3, #0
 	bl Sprite_Draw
 	movs r0, #2
@@ -21342,39 +21342,39 @@ _080BA86A:
 	add sb, r0
 	movs r1, #1
 	add sl, r1
-	ldr r0, [r7, #0x5c]
+	ldr r0, [r7, #0x5c] @ Screen_DashLevelSelect.itemCount
 	cmp sl, r0
 	blt _080BA7E8
 _080BA8B6:
 	ldr r2, [sp, #4]
 	movs r3, #0
-	ldrsh r0, [r2, r3]
+	ldrsh r0, [r2, r3] @ Screen_DashLevelSelect.titleText
 	ldr r2, [sp, #8]
 	movs r3, #0
-	ldrsh r1, [r2, r3]
+	ldrsh r1, [r2, r3] @ Screen_DashLevelSelect.titleX
 	movs r2, #4
 	movs r3, #0
 	bl Sprite_Draw
 	ldr r1, [sp, #4]
 	movs r2, #0
-	ldrsh r0, [r1, r2]
+	ldrsh r0, [r1, r2] @ Screen_DashLevelSelect.titleText
 	bl TextSprite_Wave
 	ldr r4, [sp, #0x10]
 	movs r3, #0
-	ldrsh r0, [r4, r3]
+	ldrsh r0, [r4, r3] @ Screen_DashLevelSelect.extraText
 	movs r5, #1
 	rsbs r5, r5, #0
 	cmp r0, r5
 	bne _080BA8FE
 	ldr r1, [sp, #0xc]
 	movs r2, #0
-	ldrsh r0, [r1, r2]
+	ldrsh r0, [r1, r2] @ Screen_DashLevelSelect.scoreText
 	cmp r0, r5
 	beq _080BA984
 	adds r1, r7, #0
 	adds r1, #0x56
 	movs r2, #0
-	ldrsh r1, [r1, r2]
+	ldrsh r1, [r1, r2] @ Screen_DashLevelSelect.scoreX
 	movs r2, #0x7e
 	movs r3, #0
 	bl Sprite_Draw
@@ -21393,25 +21393,25 @@ _080BA8FE:
 _080BA912:
 	ldr r3, [sp, #0xc]
 	movs r1, #0
-	ldrsh r0, [r3, r1]
+	ldrsh r0, [r3, r1] @ Screen_DashLevelSelect.scoreText
 	cmp r0, r5
 	beq _080BA92C
 	adds r1, r7, #0
 	adds r1, #0x56
 	movs r3, #0
-	ldrsh r1, [r1, r3]
+	ldrsh r1, [r1, r3] @ Screen_DashLevelSelect.scoreX
 	movs r2, #0x7e
 	movs r3, #0
 	bl Sprite_Draw
 _080BA92C:
 	movs r1, #0
-	ldrsh r0, [r4, r1]
+	ldrsh r0, [r4, r1] @ Screen_DashLevelSelect.extraText
 	cmp r0, r5
 	beq _080BA984
 	adds r1, r7, #0
 	adds r1, #0x5a
 	movs r3, #0
-	ldrsh r1, [r1, r3]
+	ldrsh r1, [r1, r3] @ Screen_DashLevelSelect.extraX
 	movs r2, #0x7e
 	movs r3, #0x40
 	bl Sprite_Draw
@@ -21424,26 +21424,26 @@ _080BA94C:
 _080BA950:
 	ldr r1, [sp, #0xc]
 	movs r2, #0
-	ldrsh r0, [r1, r2]
+	ldrsh r0, [r1, r2] @ Screen_DashLevelSelect.scoreText
 	cmp r0, r5
 	beq _080BA96A
 	adds r1, r7, #0
 	adds r1, #0x56
 	movs r2, #0
-	ldrsh r1, [r1, r2]
+	ldrsh r1, [r1, r2] @ Screen_DashLevelSelect.scoreX
 	movs r2, #0x7e
 	movs r3, #0x40
 	bl Sprite_Draw
 _080BA96A:
 	ldr r3, [sp, #0x10]
 	movs r1, #0
-	ldrsh r0, [r3, r1]
+	ldrsh r0, [r3, r1] @ Screen_DashLevelSelect.extraText
 	cmp r0, r5
 	beq _080BA984
 	adds r1, r7, #0
 	adds r1, #0x5a
 	movs r3, #0
-	ldrsh r1, [r1, r3]
+	ldrsh r1, [r1, r3] @ Screen_DashLevelSelect.extraX
 	movs r2, #0x7e
 	movs r3, #0
 	bl Sprite_Draw
@@ -21470,7 +21470,7 @@ DashLevelSelect_Destroy:
 	push {lr}
 	ldr r0, _080BA9B0 @ =gFrontend
 	ldr r0, [r0]
-	ldr r0, [r0, #0x14]
+	ldr r0, [r0, #0x14] @ Frontend.screen
 	bl Free
 	pop {r0}
 	bx r0
@@ -21485,22 +21485,22 @@ DashLevelSelect_DrawMedal:
 	push {r6, r7}
 	ldr r1, _080BAA0C @ =gFrontend
 	ldr r1, [r1]
-	ldr r7, [r1, #0x14]
+	ldr r7, [r1, #0x14] @ Frontend.screen
 	lsrs r1, r0, #0x1f
 	adds r1, r0, r1
 	asrs r2, r1, #1
-	str r2, [r7, #0x48]
-	str r2, [r7, #0x4c]
+	str r2, [r7, #0x48] @ Screen_DashLevelSelect.columnSize
+	str r2, [r7, #0x4c] @ Screen_DashLevelSelect+0x4C
 	movs r1, #1
 	ands r1, r0
 	cmp r1, #0
 	beq _080BA9D8
 	adds r0, r2, #1
-	str r0, [r7, #0x48]
+	str r0, [r7, #0x48] @ Screen_DashLevelSelect.columnSize
 _080BA9D8:
 	movs r0, #0x3a
 	mov r8, r0
-	ldr r0, [r7, #0x4c]
+	ldr r0, [r7, #0x4c] @ Screen_DashLevelSelect+0x4C
 	cmp r0, #0
 	bne _080BA9E6
 	movs r1, #0x57
@@ -21517,7 +21517,7 @@ _080BA9F4:
 	lsls r1, r3, #2
 	mov r2, sb
 	adds r0, r2, r1
-	ldr r0, [r0]
+	ldr r0, [r0] @ Screen_DashLevelSelect.columnSize
 	adds r2, r1, #0
 	cmp r0, #4
 	bhi _080BAA42
@@ -21556,7 +21556,7 @@ _080BAA40:
 _080BAA42:
 	mov r1, sb
 	adds r0, r1, r2
-	ldr r2, [r0]
+	ldr r2, [r0] @ Screen_DashLevelSelect.columnSize
 	mov r5, r8
 	adds r5, #0x2f
 	adds r6, r3, #1
@@ -21573,14 +21573,14 @@ _080BAA42:
 _080BAA62:
 	adds r0, r4, r3
 	ldrb r0, [r0]
-	strh r0, [r2]
+	strh r0, [r2] @ Screen_DashLevelSelect.iconX[i]
 	mov r0, r8
-	strh r0, [r2, #0x10]
+	strh r0, [r2, #0x10] @ Screen_DashLevelSelect.iconY[i]
 	adds r2, #2
 	movs r0, #1
 	add ip, r0
 	adds r3, #1
-	ldr r0, [r1]
+	ldr r0, [r1] @ Screen_DashLevelSelect.columnSize
 	cmp r3, r0
 	blt _080BAA62
 _080BAA7A:
@@ -21608,25 +21608,25 @@ DashLevelSelect_DrawLevels:
 	sub sp, #0x18
 	ldr r0, _080BABAC @ =gFrontend
 	ldr r0, [r0]
-	ldr r6, [r0, #0x14]
+	ldr r6, [r0, #0x14] @ Frontend.screen
 	adds r1, r6, #0
 	adds r1, #0x88
 	ldr r2, _080BABB0 @ =gGameState
 	adds r0, r2, #0
 	adds r0, #0xf8
 	movs r3, #0
-	ldrsh r0, [r0, r3]
-	str r0, [r1]
+	ldrsh r0, [r0, r3] @ GameState.dashScroll
+	str r0, [r1] @ Screen_DashLevelSelect.cursor
 	subs r1, #0x34
 	ldr r0, _080BABB4 @ =0x0000FFFF
-	strh r0, [r1]
+	strh r0, [r1] @ Screen_DashLevelSelect.scoreText
 	adds r1, #4
 	movs r0, #1
 	rsbs r0, r0, #0
-	strh r0, [r1]
+	strh r0, [r1] @ Screen_DashLevelSelect.extraText
 	adds r2, #0xf6
 	movs r0, #0
-	ldrsh r1, [r2, r0]
+	ldrsh r1, [r2, r0] @ GameState.dashCursor
 	lsls r0, r1, #1
 	adds r0, r0, r1
 	lsls r0, r0, #2
@@ -21642,7 +21642,7 @@ DashLevelSelect_DrawLevels:
 	cmp r0, #0
 	beq _080BAAF4
 	movs r3, #0
-	ldrsh r0, [r2, r3]
+	ldrsh r0, [r2, r3] @ GameState.dashCursor
 	cmp r0, #7
 	bne _080BAAF4
 	ldr r0, [sp]
@@ -21652,7 +21652,7 @@ _080BAAF4:
 	adds r0, r6, #0
 	adds r0, #0x90
 	mov r1, r8
-	str r1, [r0]
+	str r1, [r0] @ Screen_DashLevelSelect.entries
 	ldr r0, [sp]
 	bl DashLevelSelect_DrawMedal
 	adds r2, r6, #0
@@ -21678,28 +21678,28 @@ _080BAAF4:
 	mov sb, r0
 _080BAB2C:
 	movs r1, #0
-	ldrsh r0, [r4, r1]
+	ldrsh r0, [r4, r1] @ Screen_DashLevelSelect.medals[i]
 	movs r2, #1
 	rsbs r2, r2, #0
 	cmp r0, r2
 	beq _080BAB44
 	bl Sprite_DestroyByIndex
 	movs r1, #0
-	ldrsh r0, [r5, r1]
+	ldrsh r0, [r5, r1] @ Screen_DashLevelSelect.icons[i]
 	bl Sprite_DestroyByIndex
 _080BAB44:
-	ldrh r0, [r4]
+	ldrh r0, [r4] @ Screen_DashLevelSelect.medals[i]
 	orrs r0, r7
-	strh r0, [r4]
-	ldrh r0, [r5]
+	strh r0, [r4] @ Screen_DashLevelSelect.medals[i]
+	ldrh r0, [r5] @ Screen_DashLevelSelect.icons[i]
 	orrs r0, r7
-	strh r0, [r5]
+	strh r0, [r5] @ Screen_DashLevelSelect.icons[i]
 	movs r0, #0
 	mov r2, sl
 	adds r2, #4
 	mov sl, r2
 	subs r2, #4
-	stm r2!, {r0}
+	stm r2!, {r0} @ Screen_DashLevelSelect.unlocked[i]
 	adds r4, #2
 	adds r5, #2
 	movs r3, #1
@@ -21710,7 +21710,7 @@ _080BAB44:
 	bge _080BAB2C
 	ldr r2, [sp, #4]
 	movs r3, #0
-	ldrsh r1, [r2, r3]
+	ldrsh r1, [r2, r3] @ Screen_DashLevelSelect.titleText
 	movs r0, #1
 	rsbs r0, r0, #0
 	cmp r1, r0
@@ -21729,7 +21729,7 @@ _080BAB80:
 _080BAB90:
 	adds r0, r6, #0
 	adds r0, #0x94
-	ldr r0, [r0]
+	ldr r0, [r0] @ Screen_DashLevelSelect.unlockAll
 	cmp r0, #0
 	bne _080BABC0
 	mov r1, r8
@@ -21758,55 +21758,55 @@ _080BABC0:
 	bne _080BABCE
 _080BABCA:
 	mov r3, sl
-	str r0, [r3]
+	str r0, [r3] @ Screen_DashLevelSelect.unlocked[i]
 _080BABCE:
 	movs r0, #1
 	mov r1, sl
 	adds r1, #4
 	mov sl, r1
 	subs r1, #4
-	stm r1!, {r0}
+	stm r1!, {r0} @ Screen_DashLevelSelect.unlocked[i]
 	mov r2, r8
 	movs r3, #0
 	ldrsh r0, [r2, r3]
 	bl Sprite_CreateDefault
 	ldr r2, [sp, #0x14]
 	adds r1, r2, r7
-	strh r0, [r1]
+	strh r0, [r1] @ Screen_DashLevelSelect.medals[i]
 	adds r4, r6, #0
 	adds r4, #0x18
 	adds r4, r4, r7
 	movs r3, #0
-	ldrsh r0, [r4, r3]
+	ldrsh r0, [r4, r3] @ Screen_DashLevelSelect.medals[i]
 	movs r1, #0
 	movs r2, #1
 	bl Sprite_CopyAttributes
 	movs r1, #0
-	ldrsh r0, [r4, r1]
+	ldrsh r0, [r4, r1] @ Screen_DashLevelSelect.medals[i]
 	adds r4, r6, #0
 	adds r4, #0x28
 	adds r4, r4, r7
 	movs r2, #0
-	ldrsh r1, [r4, r2]
+	ldrsh r1, [r4, r2] @ Screen_DashLevelSelect.iconX[i]
 	adds r2, r6, #0
 	adds r2, #0x38
 	adds r2, r2, r7
 	movs r3, #0
-	ldrsh r2, [r2, r3]
+	ldrsh r2, [r2, r3] @ Screen_DashLevelSelect.iconY[i]
 	movs r3, #0
 	bl Sprite_Draw
 	movs r0, #0xc5
 	bl Sprite_CreateDefault
-	strh r0, [r5]
+	strh r0, [r5] @ Screen_DashLevelSelect.icons[i]
 	movs r1, #0
-	ldrsh r0, [r5, r1]
+	ldrsh r0, [r5, r1] @ Screen_DashLevelSelect.icons[i]
 	movs r1, #0
 	movs r2, #1
 	bl Sprite_CopyAttributes
 	movs r2, #0
-	ldrsh r0, [r5, r2]
+	ldrsh r0, [r5, r2] @ Screen_DashLevelSelect.icons[i]
 	movs r3, #0
-	ldrsh r2, [r4, r3]
+	ldrsh r2, [r4, r3] @ Screen_DashLevelSelect.iconX[i]
 	adds r1, r2, #0
 	movs r3, #0
 	bl Sprite_Draw
@@ -21822,12 +21822,12 @@ _080BABCE:
 	bne _080BAB90
 _080BAC52:
 	ldr r3, [sp]
-	str r3, [r6, #0x5c]
+	str r3, [r6, #0x5c] @ Screen_DashLevelSelect.itemCount
 	ldr r1, _080BAC88 @ =0x00001001
 	movs r0, #0xa0
 	bl TextSprite_CreateFromId
 	ldr r1, [sp, #4]
-	strh r0, [r1]
+	strh r0, [r1] @ Screen_DashLevelSelect.titleText
 	ldr r0, _080BAC8C @ =gTextWidth
 	movs r2, #0
 	ldrsh r1, [r0, r2]
@@ -21837,7 +21837,7 @@ _080BAC52:
 	movs r0, #0x78
 	subs r0, r0, r1
 	ldr r3, [sp, #8]
-	strh r0, [r3]
+	strh r0, [r3] @ Screen_DashLevelSelect.titleX
 	add sp, #0x18
 	pop {r3, r4, r5}
 	mov r8, r3
@@ -21862,24 +21862,24 @@ DashLevelSelect_DrawWorlds:
 	sub sp, #0x18
 	ldr r0, _080BAD80 @ =gFrontend
 	ldr r0, [r0]
-	ldr r6, [r0, #0x14]
+	ldr r6, [r0, #0x14] @ Frontend.screen
 	adds r1, r6, #0
 	adds r1, #0x88
 	ldr r0, _080BAD84 @ =gGameState
 	adds r0, #0xf6
 	movs r2, #0
-	ldrsh r0, [r0, r2]
-	str r0, [r1]
+	ldrsh r0, [r0, r2] @ GameState.dashCursor
+	str r0, [r1] @ Screen_DashLevelSelect.cursor
 	adds r1, #8
 	movs r0, #0
-	str r0, [r1]
+	str r0, [r1] @ Screen_DashLevelSelect.entries
 	subs r1, #0x3c
 	ldr r0, _080BAD88 @ =0x0000FFFF
-	strh r0, [r1]
+	strh r0, [r1] @ Screen_DashLevelSelect.scoreText
 	adds r1, #4
 	movs r0, #1
 	rsbs r0, r0, #0
-	strh r0, [r1]
+	strh r0, [r1] @ Screen_DashLevelSelect.extraText
 	movs r0, #8
 	bl DashLevelSelect_DrawMedal
 	movs r7, #0
@@ -21899,7 +21899,7 @@ _080BACE0:
 	adds r0, #0x18
 	adds r4, r0, r5
 	movs r1, #0
-	ldrsh r0, [r4, r1]
+	ldrsh r0, [r4, r1] @ Screen_DashLevelSelect.medals[i]
 	movs r2, #8
 	adds r2, r2, r6
 	mov r8, r2
@@ -21909,38 +21909,38 @@ _080BACE0:
 	mov r2, r8
 	adds r0, r2, r5
 	movs r1, #0
-	ldrsh r0, [r0, r1]
+	ldrsh r0, [r0, r1] @ Screen_DashLevelSelect.icons[i]
 	bl Sprite_DestroyByIndex
 _080BAD06:
-	ldrh r0, [r4]
+	ldrh r0, [r4] @ Screen_DashLevelSelect.medals[i]
 	mov r2, sb
 	orrs r0, r2
-	strh r0, [r4]
+	strh r0, [r4] @ Screen_DashLevelSelect.medals[i]
 	mov r0, r8
 	adds r1, r0, r5
-	ldrh r0, [r1]
+	ldrh r0, [r1] @ Screen_DashLevelSelect.icons[i]
 	orrs r0, r2
-	strh r0, [r1]
+	strh r0, [r1] @ Screen_DashLevelSelect.icons[i]
 	lsls r1, r7, #2
 	adds r0, r6, #0
 	adds r0, #0x60
 	adds r0, r0, r1
 	movs r1, #0
-	str r1, [r0]
+	str r1, [r0] @ Screen_DashLevelSelect.unlocked[i]
 	adds r7, #1
 	cmp r7, #7
 	ble _080BACE0
 	adds r0, r6, #0
 	adds r0, #0x50
 	movs r1, #0
-	ldrsh r2, [r0, r1]
+	ldrsh r2, [r0, r1] @ Screen_DashLevelSelect.titleText
 	movs r1, #1
 	rsbs r1, r1, #0
 	str r0, [sp, #4]
 	cmp r2, r1
 	beq _080BAD44
 	movs r2, #0
-	ldrsh r0, [r0, r2]
+	ldrsh r0, [r0, r2] @ Screen_DashLevelSelect.titleText
 	bl Sprite_DestroyByIndex
 _080BAD44:
 	movs r7, #0
@@ -21963,7 +21963,7 @@ _080BAD52:
 _080BAD64:
 	adds r0, r6, #0
 	adds r0, #0x94
-	ldr r0, [r0]
+	ldr r0, [r0] @ Screen_DashLevelSelect.unlockAll
 	cmp r0, #0
 	bne _080BAD8C
 	adds r0, r7, #0
@@ -21972,7 +21972,7 @@ _080BAD64:
 	beq _080BAD94
 	movs r1, #1
 	mov r2, r8
-	str r1, [r2]
+	str r1, [r2] @ Screen_DashLevelSelect.unlocked[i]
 	b _080BAD94
 _080BAD80:
 	.word gFrontend
@@ -21984,7 +21984,7 @@ _080BAD8C:
 	cmp r7, #0
 	bne _080BAD94
 	movs r0, #1
-	str r0, [r6, #0x60]
+	str r0, [r6, #0x60] @ Screen_DashLevelSelect.unlocked[0]
 _080BAD94:
 	ldr r0, _080BADB8 @ =gLinkActive
 	ldrb r0, [r0]
@@ -21992,10 +21992,10 @@ _080BAD94:
 	beq _080BADA2
 	movs r1, #1
 	mov r2, r8
-	str r1, [r2]
+	str r1, [r2] @ Screen_DashLevelSelect.unlocked[i]
 _080BADA2:
 	mov r1, r8
-	ldr r0, [r1]
+	ldr r0, [r1] @ Screen_DashLevelSelect.unlocked[i]
 	cmp r0, #0
 	beq _080BADC0
 	ldr r0, _080BADBC @ =gDashSelectTexts
@@ -22014,36 +22014,36 @@ _080BADC0:
 	lsls r0, r0, #1
 _080BADC4:
 	bl Sprite_CreateDefault
-	strh r0, [r4]
+	strh r0, [r4] @ Screen_DashLevelSelect.medals[i]
 	movs r2, #0
-	ldrsh r0, [r4, r2]
+	ldrsh r0, [r4, r2] @ Screen_DashLevelSelect.medals[i]
 	movs r1, #0
 	movs r2, #1
 	bl Sprite_CopyAttributes
 	movs r1, #0
-	ldrsh r0, [r4, r1]
+	ldrsh r0, [r4, r1] @ Screen_DashLevelSelect.medals[i]
 	adds r1, r6, #0
 	adds r1, #0x28
 	ldr r2, [sp, #0x10]
 	adds r5, r1, r2
 	movs r1, #0
-	ldrsh r2, [r5, r1]
+	ldrsh r2, [r5, r1] @ Screen_DashLevelSelect.iconX[i]
 	adds r1, r2, #0
 	movs r3, #0
 	bl Sprite_Draw
 	movs r0, #0xc5
 	bl Sprite_CreateDefault
 	mov r2, sb
-	strh r0, [r2]
+	strh r0, [r2] @ Screen_DashLevelSelect.icons[i]
 	movs r1, #0
-	ldrsh r0, [r2, r1]
+	ldrsh r0, [r2, r1] @ Screen_DashLevelSelect.icons[i]
 	movs r1, #0
 	movs r2, #1
 	bl Sprite_CopyAttributes
 	movs r3, #0
 	adds r0, r6, #0
 	adds r0, #0x88
-	ldr r0, [r0]
+	ldr r0, [r0] @ Screen_DashLevelSelect.cursor
 	cmp r7, r0
 	bne _080BAE20
 	ldr r0, _080BAE84 @ =gFrameCount
@@ -22057,9 +22057,9 @@ _080BADC4:
 _080BAE20:
 	mov r2, sl
 	movs r1, #0
-	ldrsh r0, [r2, r1]
+	ldrsh r0, [r2, r1] @ Screen_DashLevelSelect.icons[i]
 	movs r1, #0
-	ldrsh r2, [r5, r1]
+	ldrsh r2, [r5, r1] @ Screen_DashLevelSelect.iconX[i]
 	adds r1, r2, #0
 	bl Sprite_Draw
 	movs r2, #2
@@ -22079,12 +22079,12 @@ _080BAE20:
 	blt _080BAD64
 _080BAE4E:
 	movs r0, #8
-	str r0, [r6, #0x5c]
+	str r0, [r6, #0x5c] @ Screen_DashLevelSelect.itemCount
 	ldr r1, _080BAE88 @ =0x00001001
 	movs r0, #0x9f
 	bl TextSprite_CreateFromId
 	ldr r1, [sp, #4]
-	strh r0, [r1]
+	strh r0, [r1] @ Screen_DashLevelSelect.titleText
 	ldr r0, _080BAE8C @ =gTextWidth
 	movs r2, #0
 	ldrsh r1, [r0, r2]
@@ -22094,7 +22094,7 @@ _080BAE4E:
 	movs r0, #0x78
 	subs r0, r0, r1
 	ldr r1, [sp, #8]
-	strh r0, [r1]
+	strh r0, [r1] @ Screen_DashLevelSelect.titleX
 	add sp, #0x18
 	pop {r3, r4, r5}
 	mov r8, r3
@@ -22119,30 +22119,30 @@ DashLinkLobby_Init:
 	bl AllocA
 	ldr r1, _080BAEE8 @ =gFrontend
 	ldr r1, [r1]
-	str r0, [r1, #0x14]
+	str r0, [r1, #0x14] @ Frontend.screen
 	movs r0, #0xaf
 	bl LoadBackground
 	ldr r2, _080BAEEC @ =gRoomTable
 	ldr r4, _080BAEF0 @ =gBackground
 	ldr r0, [r4]
 	movs r3, #6
-	ldrsh r1, [r0, r3]
+	ldrsh r1, [r0, r3] @ Background.room
 	movs r0, #0x64
 	muls r0, r1, r0
 	adds r0, r0, r2
-	ldrh r0, [r0, #0xc]
+	ldrh r0, [r0, #0xc] @ RoomRecord.placements
 	bl Placements_Load
 	ldr r2, [r4]
 	adds r1, r2, #0
 	adds r1, #0xf8
 	ldr r0, _080BAEF4 @ =0xFFFFE200
-	str r0, [r1]
+	str r0, [r1] @ BackgroundLayer.autoX
 	adds r1, #4
 	movs r0, #0x80
 	lsls r0, r0, #6
-	str r0, [r1]
+	str r0, [r1] @ BackgroundLayer.autoY
 	movs r1, #6
-	ldrsh r0, [r2, r1]
+	ldrsh r0, [r2, r1] @ Background.room
 	bl Room_LoadObjectList
 	ldr r2, _080BAEF8 @ =gStrLinkGameDash
 	movs r0, #2
@@ -22175,11 +22175,11 @@ DashLinkLobby_Update:
 	cmp r0, #0
 	beq _080BAF1A
 	movs r0, #0
-	strh r0, [r2, #0x10]
+	strh r0, [r2, #0x10] @ Frontend.nextScreen
 	ldr r0, _080BAF28 @ =gGameState
 	adds r0, #0xe6
 	movs r1, #0x2b
-	strh r1, [r0]
+	strh r1, [r0] @ GameState.nextScreen
 _080BAF1A:
 	pop {r0}
 	bx r0
@@ -22201,20 +22201,20 @@ DashLinkLobby_Draw:
 	adds r3, r2, #0
 	adds r3, #0xfa
 	movs r1, #0
-	strb r0, [r3]
+	strb r0, [r3] @ GameState.linkPlayers
 	ldr r0, _080BAF64 @ =gFrontend
 	ldr r0, [r0]
-	strh r1, [r0, #0x10]
+	strh r1, [r0, #0x10] @ Frontend.nextScreen
 	subs r3, #0x14
 	movs r0, #0x2e
-	strh r0, [r3]
+	strh r0, [r3] @ GameState.nextScreen
 	adds r0, r2, #0
 	adds r0, #0xfc
-	str r1, [r0]
+	str r1, [r0] @ GameState.dashLinkTimes[0]
 	movs r3, #0x80
 	lsls r3, r3, #1
 	adds r0, r2, r3
-	str r1, [r0]
+	str r1, [r0] @ GameState.dashLinkTimes[1]
 _080BAF5A:
 	pop {r0}
 	bx r0
@@ -22230,7 +22230,7 @@ DashLinkLobby_Destroy:
 	bl LinkLobby_Free
 	ldr r0, _080BAF7C @ =gFrontend
 	ldr r0, [r0]
-	ldr r0, [r0, #0x14]
+	ldr r0, [r0, #0x14] @ Frontend.screen
 	bl Free
 	pop {r0}
 	bx r0
@@ -22255,18 +22255,18 @@ DashPlayersMenu_Init:
 	adds r5, r0, #0
 	ldr r0, _080BB00C @ =gFrontend
 	ldr r0, [r0]
-	str r5, [r0, #0x14]
+	str r5, [r0, #0x14] @ Frontend.screen
 	movs r0, #0xaf
 	bl LoadBackground
 	ldr r2, _080BB010 @ =gRoomTable
 	ldr r0, _080BB014 @ =gBackground
 	ldr r0, [r0]
 	movs r3, #6
-	ldrsh r1, [r0, r3]
+	ldrsh r1, [r0, r3] @ Background.room
 	movs r0, #0x64
 	muls r0, r1, r0
 	adds r0, r0, r2
-	ldrh r0, [r0, #0xc]
+	ldrh r0, [r0, #0xc] @ RoomRecord.placements
 	bl Placements_Load
 	adds r4, r5, #0
 	adds r4, #8
@@ -22318,7 +22318,7 @@ DashPlayersMenu_Update:
 	ldr r0, _080BB088 @ =gFrontend
 	mov r8, r0
 	ldr r0, [r0]
-	ldr r7, [r0, #0x14]
+	ldr r7, [r0, #0x14] @ Frontend.screen
 	adds r6, r7, #0
 	adds r6, #8
 	adds r0, r6, #0
@@ -22353,13 +22353,13 @@ _080BB05C:
 	movs r1, #0xb6
 	lsls r1, r1, #2
 	adds r0, r7, r1
-	ldr r1, [r0]
+	ldr r1, [r0] @ Screen_DashPlayersMenu+0x2D8
 	lsls r1, r1, #2
 	movs r2, #0xa4
 	lsls r2, r2, #1
 	adds r0, r7, r2
 	adds r0, r0, r1
-	ldr r2, [r0]
+	ldr r2, [r0] @ Screen_DashPlayersMenu+0x148
 	cmp r2, #0
 	beq _080BB094
 	cmp r2, #1
@@ -22375,7 +22375,7 @@ _080BB090:
 _080BB094:
 	mov r1, r8
 	ldr r0, [r1]
-	strh r2, [r0, #0x10]
+	strh r2, [r0, #0x10] @ Frontend.nextScreen
 	ldr r0, _080BB0A4 @ =gGameState
 	adds r0, #0xe6
 	movs r1, #0x2d
@@ -22387,12 +22387,12 @@ _080BB0A8:
 	mov r2, r8
 	ldr r1, [r2]
 	movs r0, #0
-	strh r0, [r1, #0x10]
+	strh r0, [r1, #0x10] @ Frontend.nextScreen
 	ldr r0, _080BB0C8 @ =gGameState
 	adds r0, #0xe6
 	movs r1, #0x2c
 _080BB0B6:
-	strh r1, [r0]
+	strh r1, [r0] @ GameState.nextScreen
 _080BB0B8:
 	movs r2, #0x80
 	lsls r2, r2, #9
@@ -22412,10 +22412,10 @@ _080BB0CC:
 	beq _080BB0F0
 	mov r1, r8
 	ldr r0, [r1]
-	strh r2, [r0, #0x10]
+	strh r2, [r0, #0x10] @ Frontend.nextScreen
 	ldr r0, _080BB0FC @ =gGameState
 	adds r0, #0xe6
-	strh r3, [r0]
+	strh r3, [r0] @ GameState.nextScreen
 	movs r2, #0x80
 	lsls r2, r2, #9
 	movs r0, #0xe9
@@ -22436,7 +22436,7 @@ DashPlayersMenu_Draw:
 	push {lr}
 	ldr r0, _080BB114 @ =gFrontend
 	ldr r0, [r0]
-	ldr r0, [r0, #0x14]
+	ldr r0, [r0, #0x14] @ Frontend.screen
 	adds r0, #8
 	bl OptionMenu_Draw
 	pop {r0}
@@ -22450,7 +22450,7 @@ DashPlayersMenu_VBlank:
 	push {r4, lr}
 	ldr r0, _080BB134 @ =gFrontend
 	ldr r0, [r0]
-	ldr r4, [r0, #0x14]
+	ldr r4, [r0, #0x14] @ Frontend.screen
 	bl IrqVBlank
 	adds r4, #8
 	adds r0, r4, #0
@@ -22467,7 +22467,7 @@ DashPlayersMenu_Destroy:
 	push {lr}
 	ldr r0, _080BB148 @ =gFrontend
 	ldr r0, [r0]
-	ldr r0, [r0, #0x14]
+	ldr r0, [r0, #0x14] @ Frontend.screen
 	bl Free
 	pop {r0}
 	bx r0
@@ -22485,7 +22485,7 @@ BonusMenu_InitCommon:
 	adds r5, r0, #0
 	ldr r0, _080BB1AC @ =gFrontend
 	ldr r0, [r0]
-	str r5, [r0, #0x14]
+	str r5, [r0, #0x14] @ Frontend.screen
 	bl AdvanceFrame
 	movs r0, #0x11
 	bl PlaySong
@@ -22498,15 +22498,15 @@ BonusMenu_InitCommon:
 	ldr r4, _080BB1B4 @ =gBackground
 	ldr r0, [r4]
 	movs r3, #6
-	ldrsh r1, [r0, r3]
+	ldrsh r1, [r0, r3] @ Background.room
 	movs r0, #0x64
 	muls r0, r1, r0
 	adds r0, r0, r2
-	ldrh r0, [r0, #0xc]
+	ldrh r0, [r0, #0xc] @ RoomRecord.placements
 	bl Placements_Load
 	ldr r0, [r4]
 	movs r1, #6
-	ldrsh r0, [r0, r1]
+	ldrsh r0, [r0, r1] @ Background.room
 	bl Room_LoadObjectList
 	adds r0, r5, #0
 	movs r1, #0
@@ -22526,7 +22526,7 @@ BonusMenu_Draw:
 	push {lr}
 	ldr r0, _080BB1C8 @ =gFrontend
 	ldr r0, [r0]
-	ldr r0, [r0, #0x14]
+	ldr r0, [r0, #0x14] @ Frontend.screen
 	bl OptionMenu_Draw
 	pop {r0}
 	bx r0
@@ -22538,7 +22538,7 @@ BonusMenu_VBlank:
 	push {r4, lr}
 	ldr r0, _080BB1E4 @ =gFrontend
 	ldr r0, [r0]
-	ldr r4, [r0, #0x14]
+	ldr r4, [r0, #0x14] @ Frontend.screen
 	bl IrqVBlank
 	adds r0, r4, #0
 	bl OptionMenu_VBlank
@@ -22553,7 +22553,7 @@ BonusMenu_Destroy:
 	push {lr}
 	ldr r0, _080BB200 @ =gFrontend
 	ldr r0, [r0]
-	ldr r0, [r0, #0x14]
+	ldr r0, [r0, #0x14] @ Frontend.screen
 	bl Free
 	ldr r1, _080BB204 @ =gNoDma
 	movs r0, #0
@@ -22573,17 +22573,17 @@ BonusGamesMenu_Init:
 	bl BonusMenu_InitCommon
 	ldr r0, _080BB264 @ =gFrontend
 	ldr r0, [r0]
-	ldr r4, [r0, #0x14]
+	ldr r4, [r0, #0x14] @ Frontend.screen
 	movs r0, #0xaf
 	lsls r0, r0, #2
 	adds r1, r4, r0
 	movs r0, #0x2d
-	str r0, [r1]
+	str r0, [r1] @ Screen_BonusGamesMenu+0x2BC
 	movs r0, #0xae
 	lsls r0, r0, #2
 	adds r1, r4, r0
 	movs r0, #0x19
-	str r0, [r1]
+	str r0, [r1] @ Screen_BonusGamesMenu+0x2B8
 	adds r0, r4, #0
 	bl OptionMenu_Init
 	adds r0, r4, #0
@@ -22618,7 +22618,7 @@ BonusGamesMenu_Update:
 	push {r7}
 	ldr r7, _080BB2CC @ =gFrontend
 	ldr r0, [r7]
-	ldr r6, [r0, #0x14]
+	ldr r6, [r0, #0x14] @ Frontend.screen
 	mov r8, r6
 	adds r0, r6, #0
 	bl OptionMenu_StepScroll
@@ -22652,7 +22652,7 @@ _080BB2A8:
 	movs r0, #0xb4
 	lsls r0, r0, #2
 	add r0, r8
-	ldr r2, [r0]
+	ldr r2, [r0] @ Screen_BonusGamesMenu+0x2D0
 	cmp r2, #1
 	beq _080BB2F0
 	cmp r2, #1
@@ -22673,7 +22673,7 @@ _080BB2D8:
 	b _080BB312
 _080BB2DE:
 	ldr r0, [r7]
-	strh r2, [r0, #0x10]
+	strh r2, [r0, #0x10] @ Frontend.nextScreen
 	ldr r0, _080BB2EC @ =gGameState
 	adds r0, #0xe6
 	movs r1, #4
@@ -22684,7 +22684,7 @@ _080BB2EC:
 _080BB2F0:
 	ldr r1, [r7]
 	movs r0, #0
-	strh r0, [r1, #0x10]
+	strh r0, [r1, #0x10] @ Frontend.nextScreen
 	ldr r0, _080BB300 @ =gGameState
 	adds r0, #0xe6
 	movs r1, #8
@@ -22695,12 +22695,12 @@ _080BB300:
 _080BB304:
 	ldr r1, [r7]
 	movs r0, #0
-	strh r0, [r1, #0x10]
+	strh r0, [r1, #0x10] @ Frontend.nextScreen
 	ldr r0, _080BB320 @ =gGameState
 	adds r0, #0xe6
 	movs r1, #0x1b
 _080BB310:
-	strh r1, [r0]
+	strh r1, [r0] @ GameState.nextScreen
 _080BB312:
 	movs r2, #0x80
 	lsls r2, r2, #9
@@ -22719,9 +22719,9 @@ _080BB324:
 	beq _080BB346
 	ldr r0, _080BB350 @ =gGameState
 	adds r0, #0xe6
-	strh r3, [r0]
+	strh r3, [r0] @ GameState.nextScreen
 	ldr r0, [r7]
-	strh r2, [r0, #0x10]
+	strh r2, [r0, #0x10] @ Frontend.nextScreen
 	movs r2, #0x80
 	lsls r2, r2, #9
 	movs r0, #0xe9
@@ -22743,17 +22743,17 @@ RacePlayersMenu_Init:
 	bl BonusMenu_InitCommon
 	ldr r0, _080BB3A4 @ =gFrontend
 	ldr r0, [r0]
-	ldr r4, [r0, #0x14]
+	ldr r4, [r0, #0x14] @ Frontend.screen
 	movs r0, #0xaf
 	lsls r0, r0, #2
 	adds r1, r4, r0
 	movs r0, #0x37
-	str r0, [r1]
+	str r0, [r1] @ Screen_RacePlayersMenu+0x2BC
 	movs r0, #0xae
 	lsls r0, r0, #2
 	adds r1, r4, r0
 	movs r0, #0x19
-	str r0, [r1]
+	str r0, [r1] @ Screen_RacePlayersMenu+0x2B8
 	adds r0, r4, #0
 	bl OptionMenu_Init
 	adds r0, r4, #0
@@ -22783,7 +22783,7 @@ RacePlayersMenu_Update:
 	push {r7}
 	ldr r7, _080BB408 @ =gFrontend
 	ldr r0, [r7]
-	ldr r6, [r0, #0x14]
+	ldr r6, [r0, #0x14] @ Frontend.screen
 	mov r8, r6
 	adds r0, r6, #0
 	bl OptionMenu_StepScroll
@@ -22817,7 +22817,7 @@ _080BB3E8:
 	movs r0, #0xb4
 	lsls r0, r0, #2
 	add r0, r8
-	ldr r2, [r0]
+	ldr r2, [r0] @ Screen_RacePlayersMenu+0x2D0
 	cmp r2, #0
 	beq _080BB414
 	cmp r2, #1
@@ -22832,7 +22832,7 @@ _080BB410:
 	.word gKeysHeld
 _080BB414:
 	ldr r0, [r7]
-	strh r2, [r0, #0x10]
+	strh r2, [r0, #0x10] @ Frontend.nextScreen
 	ldr r0, _080BB420 @ =gGameState
 	adds r0, #0xe6
 	movs r1, #0xb
@@ -22842,12 +22842,12 @@ _080BB420:
 _080BB424:
 	ldr r1, [r7]
 	movs r0, #0
-	strh r0, [r1, #0x10]
+	strh r0, [r1, #0x10] @ Frontend.nextScreen
 	ldr r0, _080BB440 @ =gGameState
 	adds r0, #0xe6
 	movs r1, #9
 _080BB430:
-	strh r1, [r0]
+	strh r1, [r0] @ GameState.nextScreen
 _080BB432:
 	movs r2, #0x80
 	lsls r2, r2, #9
@@ -22866,9 +22866,9 @@ _080BB444:
 	ldr r0, _080BB470 @ =gGameState
 	adds r0, #0xe6
 	movs r1, #3
-	strh r1, [r0]
+	strh r1, [r0] @ GameState.nextScreen
 	ldr r0, [r7]
-	strh r2, [r0, #0x10]
+	strh r2, [r0, #0x10] @ Frontend.nextScreen
 	movs r2, #0x80
 	lsls r2, r2, #9
 	movs r0, #0xe9
@@ -22890,17 +22890,17 @@ FlightsPlayersMenu_Init:
 	bl BonusMenu_InitCommon
 	ldr r0, _080BB4C4 @ =gFrontend
 	ldr r0, [r0]
-	ldr r4, [r0, #0x14]
+	ldr r4, [r0, #0x14] @ Frontend.screen
 	movs r0, #0xaf
 	lsls r0, r0, #2
 	adds r1, r4, r0
 	movs r0, #0x37
-	str r0, [r1]
+	str r0, [r1] @ Screen_FlightsPlayersMenu+0x2BC
 	movs r0, #0xae
 	lsls r0, r0, #2
 	adds r1, r4, r0
 	movs r0, #0x19
-	str r0, [r1]
+	str r0, [r1] @ Screen_FlightsPlayersMenu+0x2B8
 	adds r0, r4, #0
 	bl OptionMenu_Init
 	adds r0, r4, #0
@@ -22930,7 +22930,7 @@ FlightsPlayersMenu_Update:
 	push {r7}
 	ldr r7, _080BB528 @ =gFrontend
 	ldr r0, [r7]
-	ldr r6, [r0, #0x14]
+	ldr r6, [r0, #0x14] @ Frontend.screen
 	mov r8, r6
 	adds r0, r6, #0
 	bl OptionMenu_StepScroll
@@ -22964,7 +22964,7 @@ _080BB508:
 	movs r0, #0xb4
 	lsls r0, r0, #2
 	add r0, r8
-	ldr r2, [r0]
+	ldr r2, [r0] @ Screen_FlightsPlayersMenu+0x2D0
 	cmp r2, #0
 	beq _080BB534
 	cmp r2, #1
@@ -22979,7 +22979,7 @@ _080BB530:
 	.word gKeysHeld
 _080BB534:
 	ldr r0, [r7]
-	strh r2, [r0, #0x10]
+	strh r2, [r0, #0x10] @ Frontend.nextScreen
 	ldr r0, _080BB540 @ =gGameState
 	adds r0, #0xe6
 	movs r1, #0x14
@@ -22989,12 +22989,12 @@ _080BB540:
 _080BB544:
 	ldr r1, [r7]
 	movs r0, #0
-	strh r0, [r1, #0x10]
+	strh r0, [r1, #0x10] @ Frontend.nextScreen
 	ldr r0, _080BB560 @ =gGameState
 	adds r0, #0xe6
 	movs r1, #0xa
 _080BB550:
-	strh r1, [r0]
+	strh r1, [r0] @ GameState.nextScreen
 _080BB552:
 	movs r2, #0x80
 	lsls r2, r2, #9
@@ -23013,9 +23013,9 @@ _080BB564:
 	ldr r0, _080BB590 @ =gGameState
 	adds r0, #0xe6
 	movs r1, #3
-	strh r1, [r0]
+	strh r1, [r0] @ GameState.nextScreen
 	ldr r0, [r7]
-	strh r2, [r0, #0x10]
+	strh r2, [r0, #0x10] @ Frontend.nextScreen
 	movs r2, #0x80
 	lsls r2, r2, #9
 	movs r0, #0xe9
@@ -23040,7 +23040,7 @@ RaceLinkLobby_Init:
 	adds r0, #0xa8
 	movs r1, #0x80
 	lsls r1, r1, #6
-	str r1, [r0]
+	str r1, [r0] @ BackgroundLayer.autoY
 	ldr r2, _080BB5BC @ =gStrLinkGameRace
 	movs r0, #2
 	movs r1, #4
@@ -23063,7 +23063,7 @@ FlightsLinkLobby_Init:
 	adds r0, #0xa8
 	movs r1, #0x80
 	lsls r1, r1, #6
-	str r1, [r0]
+	str r1, [r0] @ BackgroundLayer.autoY
 	ldr r2, _080BB5E8 @ =gStrLinkGameFlights
 	movs r0, #2
 	movs r1, #4
@@ -23090,9 +23090,9 @@ RaceLinkLobby_Update:
 	adds r0, #0xe6
 	movs r2, #0
 	movs r1, #4
-	strh r1, [r0]
+	strh r1, [r0] @ GameState.nextScreen
 	ldr r0, [r3]
-	strh r2, [r0, #0x10]
+	strh r2, [r0, #0x10] @ Frontend.nextScreen
 _080BB60A:
 	pop {r0}
 	bx r0
@@ -23116,22 +23116,22 @@ RaceLinkLobby_Draw:
 	movs r2, #0x86
 	lsls r2, r2, #1
 	add r2, ip
-	ldrh r1, [r2]
+	ldrh r1, [r2] @ GameState.raceFlags
 	movs r0, #0x10
 	rsbs r0, r0, #0
 	ands r0, r1
 	movs r3, #0
-	strh r0, [r2]
+	strh r0, [r2] @ GameState.raceFlags
 	mov r0, ip
 	adds r0, #0xfa
-	strb r4, [r0]
+	strb r4, [r0] @ GameState.linkPlayers
 	mov r1, ip
 	adds r1, #0xe6
 	movs r0, #0xc
-	strh r0, [r1]
+	strh r0, [r1] @ GameState.nextScreen
 	ldr r0, _080BB65C @ =gFrontend
 	ldr r0, [r0]
-	strh r3, [r0, #0x10]
+	strh r3, [r0, #0x10] @ Frontend.nextScreen
 _080BB652:
 	pop {r4}
 	pop {r0}
@@ -23155,9 +23155,9 @@ FlightsLinkLobby_Update:
 	adds r0, #0xe6
 	movs r2, #0
 	movs r1, #8
-	strh r1, [r0]
+	strh r1, [r0] @ GameState.nextScreen
 	ldr r0, [r3]
-	strh r2, [r0, #0x10]
+	strh r2, [r0, #0x10] @ Frontend.nextScreen
 _080BB67E:
 	pop {r0}
 	bx r0
@@ -23179,13 +23179,13 @@ FlightsLinkLobby_Draw:
 	adds r3, r1, #0
 	adds r3, #0xfa
 	movs r2, #0
-	strb r0, [r3]
+	strb r0, [r3] @ GameState.linkPlayers
 	adds r1, #0xe6
 	movs r0, #0x15
-	strh r0, [r1]
+	strh r0, [r1] @ GameState.nextScreen
 	ldr r0, _080BB6B8 @ =gFrontend
 	ldr r0, [r0]
-	strh r2, [r0, #0x10]
+	strh r2, [r0, #0x10] @ Frontend.nextScreen
 _080BB6B0:
 	pop {r0}
 	bx r0
@@ -23208,7 +23208,7 @@ LinkLobby_Destroy:
 	bl LinkLobby_Free
 	ldr r0, _080BB6DC @ =gFrontend
 	ldr r0, [r0]
-	ldr r0, [r0, #0x14]
+	ldr r0, [r0, #0x14] @ Frontend.screen
 	bl Free
 	pop {r0}
 	bx r0
@@ -23223,32 +23223,32 @@ SaveScreen_Init:
 	bl AllocA
 	ldr r1, _080BB730 @ =gFrontend
 	ldr r1, [r1]
-	str r0, [r1, #0x14]
+	str r0, [r1, #0x14] @ Frontend.screen
 	movs r1, #1
-	str r1, [r0]
+	str r1, [r0] @ Screen_SaveScreen+0x0
 	movs r1, #0
-	str r1, [r0, #4]
+	str r1, [r0, #4] @ Screen_SaveScreen.counter04
 	movs r0, #0xaf
 	bl LoadBackground
 	ldr r2, _080BB734 @ =gRoomTable
 	ldr r4, _080BB738 @ =gBackground
 	ldr r0, [r4]
 	movs r3, #6
-	ldrsh r1, [r0, r3]
+	ldrsh r1, [r0, r3] @ Background.room
 	movs r0, #0x64
 	muls r0, r1, r0
 	adds r0, r0, r2
-	ldrh r0, [r0, #0xc]
+	ldrh r0, [r0, #0xc] @ RoomRecord.placements
 	bl Placements_Load
 	ldr r1, [r4]
 	adds r2, r1, #0
 	adds r2, #0xf8
 	ldr r0, _080BB73C @ =0xFFFFE200
-	str r0, [r2]
+	str r0, [r2] @ BackgroundLayer.autoX
 	adds r1, #0xfc
 	movs r0, #0x80
 	lsls r0, r0, #6
-	str r0, [r1]
+	str r0, [r1] @ BackgroundLayer.autoY
 	bl TextLayer_Init
 	pop {r4}
 	pop {r0}
@@ -23267,8 +23267,8 @@ SaveScreen_Update:
 	push {r4, r5, lr}
 	ldr r0, _080BB758 @ =gFrontend
 	ldr r1, [r0]
-	ldr r4, [r1, #0x14]
-	ldr r0, [r4]
+	ldr r4, [r1, #0x14] @ Frontend.screen
+	ldr r0, [r4] @ Screen_SaveScreen+0x0
 	cmp r0, #2
 	beq _080BB770
 	cmp r0, #2
@@ -23283,15 +23283,15 @@ _080BB75C:
 	beq _080BB7AC
 	b _080BB7C0
 _080BB762:
-	ldr r0, [r4, #4]
+	ldr r0, [r4, #4] @ Screen_SaveScreen.counter04
 	adds r0, #1
-	str r0, [r4, #4]
+	str r0, [r4, #4] @ Screen_SaveScreen.counter04
 	cmp r0, #0x1e
 	ble _080BB7C0
 	movs r0, #2
 	b _080BB7A0
 _080BB770:
-	ldr r0, [r4, #4]
+	ldr r0, [r4, #4] @ Screen_SaveScreen.counter04
 	adds r5, r4, #0
 	adds r5, #8
 	cmp r0, #0
@@ -23299,12 +23299,12 @@ _080BB770:
 	ldr r0, _080BB7A8 @ =gGameState
 	adds r0, #0xe8
 	movs r2, #0
-	ldrsh r1, [r0, r2]
+	ldrsh r1, [r0, r2] @ GameState.saveMessage
 	adds r0, r5, #0
 	bl SaveMessage_Init
-	ldr r0, [r4, #4]
+	ldr r0, [r4, #4] @ Screen_SaveScreen.counter04
 	adds r0, #1
-	str r0, [r4, #4]
+	str r0, [r4, #4] @ Screen_SaveScreen.counter04
 _080BB78E:
 	adds r0, r5, #0
 	bl SaveMessage_CenterText
@@ -23314,9 +23314,9 @@ _080BB78E:
 	beq _080BB7C0
 	movs r0, #3
 _080BB7A0:
-	str r0, [r4]
+	str r0, [r4] @ Screen_SaveScreen+0x0
 	movs r0, #0
-	str r0, [r4, #4]
+	str r0, [r4, #4] @ Screen_SaveScreen.counter04
 	b _080BB7C0
 _080BB7A8:
 	.word gGameState
@@ -23324,13 +23324,13 @@ _080BB7AC:
 	ldr r2, _080BB7C8 @ =gGameState
 	adds r0, r2, #0
 	adds r0, #0xf0
-	ldr r0, [r0]
-	strh r0, [r1, #0x10]
+	ldr r0, [r0] @ GameState.afterSaveExit
+	strh r0, [r1, #0x10] @ Frontend.nextScreen
 	adds r0, r2, #0
 	adds r0, #0xec
-	ldrh r1, [r0]
+	ldrh r1, [r0] @ GameState.afterSaveScreen
 	subs r0, #6
-	strh r1, [r0]
+	strh r1, [r0] @ GameState.nextScreen
 _080BB7C0:
 	pop {r4, r5}
 	pop {r0}
@@ -23357,7 +23357,7 @@ SaveScreen_Destroy:
 	push {lr}
 	ldr r0, _080BB7EC @ =gFrontend
 	ldr r0, [r0]
-	ldr r0, [r0, #0x14]
+	ldr r0, [r0, #0x14] @ Frontend.screen
 	bl Free
 	pop {r0}
 	bx r0
@@ -23376,7 +23376,7 @@ FlightsMenu_InitCommon:
 	adds r5, r0, #0
 	ldr r0, _080BB864 @ =gFrontend
 	ldr r0, [r0]
-	str r5, [r0, #0x14]
+	str r5, [r0, #0x14] @ Frontend.screen
 	bl AdvanceFrame
 	movs r0, #0xa
 	bl PlaySong
@@ -23388,16 +23388,16 @@ FlightsMenu_InitCommon:
 	ldr r4, _080BB868 @ =gBackground
 	ldr r0, [r4]
 	movs r1, #6
-	ldrsh r0, [r0, r1]
+	ldrsh r0, [r0, r1] @ Background.room
 	bl Room_LoadObjectList
 	ldr r2, _080BB86C @ =gRoomTable
 	ldr r0, [r4]
 	movs r3, #6
-	ldrsh r1, [r0, r3]
+	ldrsh r1, [r0, r3] @ Background.room
 	movs r0, #0x64
 	muls r0, r1, r0
 	adds r0, r0, r2
-	ldrh r0, [r0, #0xc]
+	ldrh r0, [r0, #0xc] @ RoomRecord.placements
 	bl Placements_Load
 	adds r0, r5, #0
 	adds r1, r6, #0
@@ -23406,10 +23406,10 @@ FlightsMenu_InitCommon:
 	movs r0, #0xce
 	lsls r0, r0, #1
 	adds r1, r1, r0
-	ldrb r2, [r1]
+	ldrb r2, [r1] @ GameState.flightsFlags
 	movs r0, #0xfe
 	ands r0, r2
-	strb r0, [r1]
+	strb r0, [r1] @ GameState.flightsFlags
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
@@ -23432,7 +23432,7 @@ FlightsLevelMenu_Init:
 	movs r0, #0x82
 	lsls r0, r0, #1
 	adds r2, r5, r0
-	ldrb r1, [r2]
+	ldrb r1, [r2] @ GameState.minigameFlags
 	movs r0, #2
 	ands r0, r1
 	cmp r0, #0
@@ -23440,28 +23440,28 @@ FlightsLevelMenu_Init:
 	movs r7, #1
 	movs r0, #2
 	eors r0, r1
-	strb r0, [r2]
+	strb r0, [r2] @ GameState.minigameFlags
 _080BB894:
 	movs r0, #0xe6
 	movs r1, #0
 	bl FlightsMenu_InitCommon
 	ldr r0, _080BB958 @ =gFrontend
 	ldr r0, [r0]
-	ldr r4, [r0, #0x14]
+	ldr r4, [r0, #0x14] @ Frontend.screen
 	ldr r1, _080BB95C @ =0x000002C6
 	adds r0, r4, r1
 	movs r6, #0
-	strh r6, [r0]
+	strh r6, [r0] @ Screen_FlightsLevelMenu+0x2C6
 	movs r2, #0xaf
 	lsls r2, r2, #2
 	adds r1, r4, r2
 	movs r0, #0x34
-	str r0, [r1]
+	str r0, [r1] @ Screen_FlightsLevelMenu+0x2BC
 	movs r0, #0xae
 	lsls r0, r0, #2
 	adds r1, r4, r0
 	movs r0, #0x23
-	str r0, [r1]
+	str r0, [r1] @ Screen_FlightsLevelMenu+0x2B8
 	adds r0, r4, #0
 	bl OptionMenu_Init
 	adds r0, r4, #0
@@ -23480,7 +23480,7 @@ _080BB894:
 	beq _080BB8F8
 	ldr r1, _080BB964 @ =0x0000019D
 	adds r0, r5, r1
-	ldrb r0, [r0]
+	ldrb r0, [r0] @ GameState.flightsMission
 	bl FlightsMissions_ToMenuIndex
 	adds r2, r0, #0
 	adds r0, r4, #0
@@ -23497,20 +23497,20 @@ _080BB8F8:
 	lsls r2, r2, #2
 	adds r1, r4, r2
 	ldr r0, _080BB968 @ =0x0000FFFF
-	strh r0, [r1]
+	strh r0, [r1] @ Screen_FlightsLevelMenu+0x31C
 	ldr r0, _080BB96C @ =0x0000031E
 	adds r1, r4, r0
 	movs r0, #1
 	rsbs r0, r0, #0
-	strh r0, [r1]
+	strh r0, [r1] @ Screen_FlightsLevelMenu+0x31E
 	movs r0, #0xc6
 	bl Sprite_CreateDefault
 	movs r2, #0xc2
 	lsls r2, r2, #2
 	adds r1, r4, r2
-	strh r0, [r1]
+	strh r0, [r1] @ Screen_FlightsLevelMenu.sprite308
 	movs r2, #0
-	ldrsh r0, [r1, r2]
+	ldrsh r0, [r1, r2] @ Screen_FlightsLevelMenu.sprite308
 	movs r1, #2
 	movs r2, #0
 	bl Sprite_CopyAttributes
@@ -23518,13 +23518,13 @@ _080BB8F8:
 	lsls r0, r0, #2
 	adds r4, r4, r0
 	movs r0, #1
-	str r0, [r4]
+	str r0, [r4] @ Screen_FlightsLevelMenu+0x304
 	bl SaveGame_LoadFurthestSlot
 	movs r1, #1
 	rsbs r1, r1, #0
 	cmp r0, r1
 	beq _080BB94C
-	str r6, [r4]
+	str r6, [r4] @ Screen_FlightsLevelMenu+0x304
 _080BB94C:
 	add sp, #8
 	pop {r4, r5, r6, r7}
@@ -23557,7 +23557,7 @@ FlightsLinkLevelMenu_Init:
 	movs r1, #0x82
 	lsls r1, r1, #1
 	adds r2, r7, r1
-	ldrb r1, [r2]
+	ldrb r1, [r2] @ GameState.minigameFlags
 	movs r6, #2
 	adds r0, r6, #0
 	ands r0, r1
@@ -23567,28 +23567,28 @@ FlightsLinkLevelMenu_Init:
 	mov r8, r0
 	movs r0, #2
 	eors r0, r1
-	strb r0, [r2]
+	strb r0, [r2] @ GameState.minigameFlags
 _080BB99A:
 	movs r0, #0xe6
 	movs r1, #0
 	bl FlightsMenu_InitCommon
 	ldr r0, _080BBA10 @ =gFrontend
 	ldr r0, [r0]
-	ldr r5, [r0, #0x14]
+	ldr r5, [r0, #0x14] @ Frontend.screen
 	ldr r1, _080BBA14 @ =0x000002C6
 	adds r0, r5, r1
 	movs r4, #0
-	strh r6, [r0]
+	strh r6, [r0] @ Screen_FlightsLinkLevelMenu+0x2C6
 	movs r0, #0xaf
 	lsls r0, r0, #2
 	adds r1, r5, r0
 	movs r0, #0x34
-	str r0, [r1]
+	str r0, [r1] @ Screen_FlightsLinkLevelMenu+0x2BC
 	movs r0, #0xae
 	lsls r0, r0, #2
 	adds r1, r5, r0
 	movs r0, #0x23
-	str r0, [r1]
+	str r0, [r1] @ Screen_FlightsLinkLevelMenu+0x2B8
 	adds r0, r5, #0
 	bl OptionMenu_Init
 	adds r0, r5, #0
@@ -23608,7 +23608,7 @@ _080BB99A:
 	beq _080BBA00
 	ldr r1, _080BBA20 @ =0x0000019D
 	adds r0, r7, r1
-	ldrb r0, [r0]
+	ldrb r0, [r0] @ GameState.flightsMission
 	bl FlightsLinkLevels_ToMenuIndex
 	adds r2, r0, #0
 	adds r0, r5, #0
@@ -23642,21 +23642,21 @@ FlightsTeamMenu_Init:
 	bl FlightsMenu_InitCommon
 	ldr r0, _080BBABC @ =gFrontend
 	ldr r0, [r0]
-	ldr r4, [r0, #0x14]
+	ldr r4, [r0, #0x14] @ Frontend.screen
 	ldr r0, _080BBAC0 @ =0x000002C6
 	adds r1, r4, r0
 	movs r0, #3
-	strh r0, [r1]
+	strh r0, [r1] @ Screen_FlightsTeamMenu+0x2C6
 	movs r2, #0xaf
 	lsls r2, r2, #2
 	adds r1, r4, r2
 	movs r0, #0x34
-	str r0, [r1]
+	str r0, [r1] @ Screen_FlightsTeamMenu+0x2BC
 	movs r0, #0xae
 	lsls r0, r0, #2
 	adds r1, r4, r0
 	movs r0, #0x23
-	str r0, [r1]
+	str r0, [r1] @ Screen_FlightsTeamMenu+0x2B8
 	adds r0, r4, #0
 	bl OptionMenu_Init
 	adds r0, r4, #0
@@ -23673,7 +23673,7 @@ FlightsTeamMenu_Init:
 	bl TextSprite_CreateFromId
 	ldr r2, _080BBAC4 @ =0x0000030A
 	adds r1, r4, r2
-	strh r0, [r1]
+	strh r0, [r1] @ Screen_FlightsTeamMenu.text30A
 	ldr r5, _080BBAC8 @ =gTextWidth
 	movs r1, #0
 	ldrsh r0, [r5, r1]
@@ -23684,14 +23684,14 @@ FlightsTeamMenu_Init:
 	subs r1, r1, r0
 	adds r2, #4
 	adds r0, r4, r2
-	strh r1, [r0]
+	strh r1, [r0] @ Screen_FlightsTeamMenu+0x30E
 	movs r0, #0xab
 	movs r1, #1
 	bl TextSprite_CreateFromId
 	movs r2, #0xc3
 	lsls r2, r2, #2
 	adds r1, r4, r2
-	strh r0, [r1]
+	strh r0, [r1] @ Screen_FlightsTeamMenu.text30C
 	movs r1, #0
 	ldrsh r0, [r5, r1]
 	lsrs r1, r0, #0x1f
@@ -23701,7 +23701,7 @@ FlightsTeamMenu_Init:
 	subs r1, r1, r0
 	adds r2, #4
 	adds r4, r4, r2
-	strh r1, [r4]
+	strh r1, [r4] @ Screen_FlightsTeamMenu+0x310
 	pop {r4, r5}
 	pop {r0}
 	bx r0
@@ -23728,36 +23728,36 @@ FlightsLinkResults_Init:
 	bl FlightsMenu_InitCommon
 	ldr r0, _080BBB98 @ =gFrontend
 	ldr r0, [r0]
-	ldr r5, [r0, #0x14]
+	ldr r5, [r0, #0x14] @ Frontend.screen
 	mov sb, r5
 	ldr r0, _080BBB9C @ =0x000002C6
 	adds r1, r5, r0
 	movs r4, #0
 	movs r0, #4
-	strh r0, [r1]
+	strh r0, [r1] @ Screen_FlightsLinkResults+0x2C6
 	movs r2, #0xaf
 	lsls r2, r2, #2
 	adds r1, r5, r2
 	movs r0, #0x32
-	str r0, [r1]
+	str r0, [r1] @ Screen_FlightsLinkResults+0x2BC
 	movs r3, #0xae
 	lsls r3, r3, #2
 	adds r1, r5, r3
 	movs r0, #0x10
-	str r0, [r1]
+	str r0, [r1] @ Screen_FlightsLinkResults+0x2B8
 	adds r0, r5, #0
 	bl OptionMenu_Init
 	movs r1, #0xba
 	lsls r1, r1, #1
 	adds r0, r5, r1
-	str r4, [r0]
+	str r4, [r0] @ Screen_FlightsLinkResults+0x174
 	adds r0, r5, #0
 	movs r1, #0xa4
 	movs r2, #4
 	bl OptionMenu_TitleIdWave
 	ldr r0, _080BBBA0 @ =gGameState
 	adds r0, #0xfa
-	ldrb r0, [r0]
+	ldrb r0, [r0] @ GameState.linkPlayers
 	str r0, [sp]
 	adds r0, r5, #0
 	bl FlightsLinkResults_SetPlayerName
@@ -23768,7 +23768,7 @@ FlightsLinkResults_Init:
 	lsls r2, r2, #2
 	adds r1, r5, r2
 	movs r0, #1
-	str r0, [r1]
+	str r0, [r1] @ Screen_FlightsLinkResults+0x324
 	mov r8, r4
 	movs r7, #4
 	movs r6, #3
@@ -23786,7 +23786,7 @@ _080BBB46:
 	lsls r3, r3, #2
 	adds r1, r5, r3
 	movs r0, #0
-	str r0, [r1]
+	str r0, [r1] @ Screen_FlightsLinkResults+0x324
 	ldr r0, _080BBBA4 @ =gFlightsResultIcons
 	add r0, sl
 	movs r2, #0
@@ -23865,12 +23865,12 @@ _080BBBDE:
 	ldr r3, _080BBC10 @ =0x00000312
 	adds r0, r5, r3
 	ldr r1, _080BBC14 @ =0x0000FFFF
-	strh r1, [r0]
+	strh r1, [r0] @ Screen_FlightsLinkResults.text312
 	ldr r0, _080BBC18 @ =gGameState
 	movs r1, #0xe1
 	lsls r1, r1, #1
 	adds r0, r0, r1
-	ldrb r0, [r0]
+	ldrb r0, [r0] @ GameState.flightsEnd
 	cmp r0, #8
 	bhi _080BBC7C
 	lsls r0, r0, #2
@@ -23932,7 +23932,7 @@ _080BBC7C:
 	movs r2, #0xe1
 	lsls r2, r2, #1
 	adds r1, r1, r2
-	ldrb r1, [r1]
+	ldrb r1, [r1] @ GameState.flightsEnd
 	asrs r1, r0
 	movs r0, #1
 	ands r1, r0
@@ -23958,11 +23958,11 @@ _080BBCB0:
 	ldr r2, _080BBD08 @ =0x00000312
 	adds r1, r5, r2
 _080BBCBA:
-	strh r0, [r1]
+	strh r0, [r1] @ Screen_FlightsLinkResults.text312
 	movs r3, #0xc9
 	lsls r3, r3, #2
 	adds r0, r5, r3
-	ldr r0, [r0]
+	ldr r0, [r0] @ Screen_FlightsLinkResults+0x324
 	cmp r0, #0
 	beq _080BBCD0
 	mov r0, sb
@@ -23972,7 +23972,7 @@ _080BBCD0:
 	ldr r0, _080BBD08 @ =0x00000312
 	adds r2, r5, r0
 	movs r3, #0
-	ldrsh r1, [r2, r3]
+	ldrsh r1, [r2, r3] @ Screen_FlightsLinkResults.text312
 	movs r0, #1
 	rsbs r0, r0, #0
 	cmp r1, r0
@@ -23982,9 +23982,9 @@ _080BBCD0:
 	movs r3, #0xc5
 	lsls r3, r3, #2
 	adds r0, r5, r3
-	strh r1, [r0]
+	strh r1, [r0] @ Screen_FlightsLinkResults.textWidth314
 	movs r1, #0
-	ldrsh r0, [r2, r1]
+	ldrsh r0, [r2, r1] @ Screen_FlightsLinkResults.text312
 	movs r1, #2
 	movs r2, #0
 	bl Sprite_CopyAttributes
@@ -24013,22 +24013,22 @@ FlightsResults_Init:
 	bl FlightsMenu_InitCommon
 	ldr r0, _080BBDE0 @ =gFrontend
 	ldr r0, [r0]
-	ldr r5, [r0, #0x14]
+	ldr r5, [r0, #0x14] @ Frontend.screen
 	ldr r0, _080BBDE4 @ =0x000002C6
 	adds r1, r5, r0
 	movs r4, #0
 	movs r0, #5
-	strh r0, [r1]
+	strh r0, [r1] @ Screen_FlightsResults+0x2C6
 	movs r2, #0xaf
 	lsls r2, r2, #2
 	adds r1, r5, r2
 	movs r0, #0x40
-	str r0, [r1]
+	str r0, [r1] @ Screen_FlightsResults+0x2BC
 	movs r0, #0xae
 	lsls r0, r0, #2
 	adds r1, r5, r0
 	movs r0, #0x1c
-	str r0, [r1]
+	str r0, [r1] @ Screen_FlightsResults+0x2B8
 	bl TextLayer_Init
 	movs r0, #0x10
 	movs r1, #0x38
@@ -24041,7 +24041,7 @@ FlightsResults_Init:
 	ldr r1, _080BBDEC @ =0x0000019D
 	adds r1, r1, r6
 	mov r8, r1
-	ldrb r0, [r1]
+	ldrb r0, [r1] @ GameState.flightsMission
 	bl FlightsMissions_ToMenuIndex
 	adds r2, r0, #0
 	lsls r2, r2, #2
@@ -24053,26 +24053,26 @@ FlightsResults_Init:
 	movs r2, #0xcc
 	lsls r2, r2, #2
 	adds r7, r5, r2
-	strb r4, [r7]
+	strb r4, [r7] @ Screen_FlightsResults+0x330
 	ldr r1, _080BBDF4 @ =0x000001C3
 	adds r0, r6, r1
-	ldrb r4, [r0]
+	ldrb r4, [r0] @ GameState.flightsResult
 	cmp r4, #1
 	bne _080BBDF8
 	movs r2, #0xe2
 	lsls r2, r2, #1
 	adds r6, r6, r2
-	ldr r0, [r6]
+	ldr r0, [r6] @ GameState.flightsTime
 	mov r2, r8
-	ldrb r1, [r2]
+	ldrb r1, [r2] @ GameState.flightsMission
 	bl FlightsMissions_IsNewGlobalBestTime
 	cmp r0, #0
 	beq _080BBDAA
-	ldr r0, [r6]
+	ldr r0, [r6] @ GameState.flightsTime
 	mov r2, r8
-	ldrb r1, [r2]
+	ldrb r1, [r2] @ GameState.flightsMission
 	bl SaveManager_StoreSlot
-	strb r4, [r7]
+	strb r4, [r7] @ Screen_FlightsResults+0x330
 _080BBDAA:
 	adds r0, r5, #0
 	movs r1, #0x80
@@ -24083,7 +24083,7 @@ _080BBDAA:
 	movs r1, #8
 	bl AllocA
 	adds r4, r0, #0
-	ldr r1, [r6]
+	ldr r1, [r6] @ GameState.flightsTime
 	movs r2, #0xe
 	bl FormatFrameTime
 	movs r0, #0
@@ -24119,7 +24119,7 @@ _080BBE04:
 	ldr r2, _080BBE20 @ =0x000001C3
 	adds r1, r0, r2
 	movs r0, #0
-	strb r0, [r1]
+	strb r0, [r1] @ GameState.flightsResult
 	add sp, #4
 	pop {r3}
 	mov r8, r3
@@ -24140,21 +24140,21 @@ FlightsBriefing_Init:
 	bl FlightsMenu_InitCommon
 	ldr r0, _080BBE90 @ =gFrontend
 	ldr r0, [r0]
-	ldr r6, [r0, #0x14]
+	ldr r6, [r0, #0x14] @ Frontend.screen
 	ldr r0, _080BBE94 @ =0x000002C6
 	adds r1, r6, r0
 	movs r0, #1
-	strh r0, [r1]
+	strh r0, [r1] @ Screen_FlightsBriefing+0x2C6
 	movs r2, #0xaf
 	lsls r2, r2, #2
 	adds r1, r6, r2
 	movs r0, #0x37
-	str r0, [r1]
+	str r0, [r1] @ Screen_FlightsBriefing+0x2BC
 	movs r0, #0xae
 	lsls r0, r0, #2
 	adds r1, r6, r0
 	movs r0, #0x14
-	str r0, [r1]
+	str r0, [r1] @ Screen_FlightsBriefing+0x2B8
 	adds r0, r6, #0
 	bl OptionMenu_Init
 	bl TextLayer_Init
@@ -24170,7 +24170,7 @@ FlightsBriefing_Init:
 	ldr r0, _080BBE9C @ =gGameState
 	ldr r1, _080BBEA0 @ =0x0000019D
 	adds r0, r0, r1
-	ldrb r0, [r0]
+	ldrb r0, [r0] @ GameState.flightsMission
 	bl FlightsMissions_ToMenuIndex
 	adds r5, r0, #0
 	lsls r2, r5, #2
@@ -24200,11 +24200,11 @@ _080BBEAC:
 	ldr r4, _080BBED4 @ =gGameState
 	ldr r1, _080BBED8 @ =0x0000019D
 	adds r0, r4, r1
-	ldrb r0, [r0]
+	ldrb r0, [r0] @ GameState.flightsMission
 	bl FlightsLinkLevels_ToMenuIndex
 	adds r5, r0, #0
 	adds r4, #0xfa
-	ldrb r0, [r4]
+	ldrb r0, [r4] @ GameState.linkPlayers
 	cmp r0, #4
 	bne _080BBEE0
 	lsls r2, r5, #2
@@ -24241,7 +24241,7 @@ _080BBEF0:
 	movs r2, #0xcd
 	lsls r2, r2, #2
 	adds r1, r6, r2
-	str r0, [r1]
+	str r0, [r1] @ Screen_FlightsBriefing+0x334
 	ldr r0, _080BBF28 @ =gLinkActive
 	ldrb r0, [r0]
 	cmp r0, #0
@@ -24268,17 +24268,17 @@ _080BBF34:
 	bl TextSprite_CreateFromId
 	ldr r2, _080BBF60 @ =0x00000312
 	adds r1, r6, r2
-	strh r0, [r1]
+	strh r0, [r1] @ Screen_FlightsBriefing.text312
 	ldr r0, _080BBF64 @ =gTextWidth
 	ldrh r1, [r0]
 	movs r2, #0xc5
 	lsls r2, r2, #2
 	adds r0, r6, r2
-	strh r1, [r0]
+	strh r1, [r0] @ Screen_FlightsBriefing.textWidth314
 	ldr r1, _080BBF60 @ =0x00000312
 	adds r0, r6, r1
 	movs r2, #0
-	ldrsh r0, [r0, r2]
+	ldrsh r0, [r0, r2] @ Screen_FlightsBriefing.text312
 	movs r1, #2
 	movs r2, #0
 	bl Sprite_CopyAttributes
@@ -24298,18 +24298,18 @@ FlightsMenu_IsLevelUnlocked:
 	movs r1, #0xc1
 	lsls r1, r1, #2
 	adds r0, r0, r1
-	ldr r0, [r0]
+	ldr r0, [r0] @ Screen_FlightsMenu.unlockAll
 	cmp r0, #0
 	beq _080BBF92
 	subs r1, #0x34
 	adds r0, r2, r1
-	ldr r1, [r0]
+	ldr r1, [r0] @ Screen_FlightsMenu.players
 	lsls r1, r1, #1
 	adds r0, r2, #0
 	adds r0, #0xf6
 	adds r0, r0, r1
 	movs r1, #0
-	ldrsh r0, [r0, r1]
+	ldrsh r0, [r0, r1] @ Screen_FlightsMenu.choice
 	cmp r0, #0
 	bne _080BBFB0
 	b _080BBFAE
@@ -24317,13 +24317,13 @@ _080BBF92:
 	movs r1, #0xb4
 	lsls r1, r1, #2
 	adds r0, r2, r1
-	ldr r1, [r0]
+	ldr r1, [r0] @ Screen_FlightsMenu.players
 	lsls r1, r1, #1
 	adds r0, r2, #0
 	adds r0, #0xf6
 	adds r0, r0, r1
 	movs r1, #0
-	ldrsh r0, [r0, r1]
+	ldrsh r0, [r0, r1] @ Screen_FlightsMenu.choice
 	bl WorldTable_IsAreaUnlocked
 	cmp r0, #0
 	beq _080BBFB0
@@ -24343,7 +24343,7 @@ FlightsMenu_Update:
 	push {r6, r7}
 	ldr r5, _080BBFF4 @ =gFrontend
 	ldr r0, [r5]
-	ldr r7, [r0, #0x14]
+	ldr r7, [r0, #0x14] @ Frontend.screen
 	mov r8, r7
 	ldr r0, _080BBFF8 @ =gLinkActive
 	ldrb r0, [r0]
@@ -24352,7 +24352,7 @@ FlightsMenu_Update:
 	ldr r4, _080BBFFC @ =gGameState
 	adds r0, r4, #0
 	adds r0, #0xfa
-	ldrb r0, [r0]
+	ldrb r0, [r0] @ GameState.linkPlayers
 	bl Link_ExchangeKeys
 	bl Link_GetError
 	cmp r0, #0
@@ -24361,9 +24361,9 @@ FlightsMenu_Update:
 	adds r1, #0xe6
 	movs r2, #0
 	movs r0, #0x1c
-	strh r0, [r1]
+	strh r0, [r1] @ GameState.nextScreen
 	ldr r0, [r5]
-	strh r2, [r0, #0x10]
+	strh r2, [r0, #0x10] @ Frontend.nextScreen
 	b _080BC432
 _080BBFF4:
 	.word gFrontend
@@ -24419,7 +24419,7 @@ _080BC03C:
 	ldr r1, _080BC078 @ =0x000002C6
 	adds r0, r7, r1
 	movs r2, #0
-	ldrsh r0, [r0, r2]
+	ldrsh r0, [r0, r2] @ Screen_FlightsMenu.state
 	cmp r0, #8
 	bls _080BC066
 	b _080BC432
@@ -24464,25 +24464,25 @@ _080BC0B2:
 	movs r3, #0xb4
 	lsls r3, r3, #2
 	adds r0, r7, r3
-	ldr r1, [r0]
+	ldr r1, [r0] @ Screen_FlightsMenu.players
 	lsls r1, r1, #1
 	adds r0, r7, #0
 	adds r0, #0xf6
 	adds r0, r0, r1
 	movs r4, #0
-	ldrsh r0, [r0, r4]
+	ldrsh r0, [r0, r4] @ Screen_FlightsMenu.choice
 	bl FlightsMissions_FromMenuIndex
 	ldr r1, _080BC0F4 @ =gGameState
 	ldr r2, _080BC0F8 @ =0x0000019D
 	adds r3, r1, r2
 	movs r2, #0
-	strb r0, [r3]
+	strb r0, [r3] @ GameState.flightsMission
 	adds r1, #0xe6
 	movs r0, #0x19
-	strh r0, [r1]
+	strh r0, [r1] @ GameState.nextScreen
 	ldr r0, _080BC0FC @ =gFrontend
 	ldr r0, [r0]
-	strh r2, [r0, #0x10]
+	strh r2, [r0, #0x10] @ Frontend.nextScreen
 	movs r2, #0x80
 	lsls r2, r2, #9
 	movs r0, #0x9e
@@ -24506,7 +24506,7 @@ _080BC110:
 	movs r4, #0xcd
 	lsls r4, r4, #2
 	add r4, r8
-	ldr r2, [r4]
+	ldr r2, [r4] @ Screen_FlightsMenu.textBox
 	ldr r1, [r2, #0x18]
 	lsrs r0, r1, #0x1f
 	adds r1, r1, r0
@@ -24514,7 +24514,7 @@ _080BC110:
 	movs r0, #0x7c
 	subs r0, r0, r1
 	str r0, [r2, #8]
-	ldr r2, [r4]
+	ldr r2, [r4] @ Screen_FlightsMenu.textBox
 	ldr r1, [r2, #0x1c]
 	lsrs r0, r1, #0x1f
 	adds r1, r1, r0
@@ -24522,7 +24522,7 @@ _080BC110:
 	movs r0, #0x60
 	subs r0, r0, r1
 	str r0, [r2, #0xc]
-	ldr r0, [r4]
+	ldr r0, [r4] @ Screen_FlightsMenu.textBox
 	lsrs r1, r6, #0x10
 	bl TextBox_Update
 	cmp r0, #0
@@ -24534,25 +24534,25 @@ _080BC110:
 	beq _080BC1A8
 _080BC14C:
 	movs r0, #0
-	str r0, [r4]
+	str r0, [r4] @ Screen_FlightsMenu.textBox
 	ldr r3, _080BC188 @ =gGameState
 	ldr r4, _080BC18C @ =0x000001C3
 	adds r1, r3, r4
-	strb r0, [r1]
+	strb r0, [r1] @ GameState.flightsResult
 	movs r0, #0xce
 	lsls r0, r0, #1
 	adds r2, r3, r0
-	ldrb r1, [r2]
+	ldrb r1, [r2] @ GameState.flightsFlags
 	movs r0, #0xfe
 	ands r0, r1
-	strb r0, [r2]
+	strb r0, [r2] @ GameState.flightsFlags
 	movs r1, #0x82
 	lsls r1, r1, #1
 	adds r2, r3, r1
-	ldrb r1, [r2]
+	ldrb r1, [r2] @ GameState.minigameFlags
 	movs r0, #2
 	orrs r0, r1
-	strb r0, [r2]
+	strb r0, [r2] @ GameState.minigameFlags
 	ldr r0, _080BC190 @ =gLinkActive
 	ldrb r0, [r0]
 	cmp r0, #0
@@ -24560,7 +24560,7 @@ _080BC14C:
 	ldr r0, _080BC194 @ =gFrontend
 	ldr r1, [r0]
 	movs r0, #9
-	strh r0, [r1, #0x10]
+	strh r0, [r1, #0x10] @ Frontend.nextScreen
 	b _080BC432
 	.hword 0x0000 @ alignment padding
 _080BC188:
@@ -24575,7 +24575,7 @@ _080BC198:
 	ldr r0, _080BC1A4 @ =gFrontend
 	ldr r1, [r0]
 	movs r0, #6
-	strh r0, [r1, #0x10]
+	strh r0, [r1, #0x10] @ Frontend.nextScreen
 	b _080BC432
 	.hword 0x0000 @ alignment padding
 _080BC1A4:
@@ -24605,11 +24605,11 @@ _080BC1CC:
 	adds r0, #0xe6
 	movs r1, #0x14
 _080BC1D2:
-	strh r1, [r0]
+	strh r1, [r0] @ GameState.nextScreen
 	ldr r0, _080BC1E4 @ =gFrontend
 	ldr r1, [r0]
 	movs r0, #0
-	strh r0, [r1, #0x10]
+	strh r0, [r1, #0x10] @ Frontend.nextScreen
 	b _080BC432
 	.hword 0x0000 @ alignment padding
 _080BC1E0:
@@ -24626,19 +24626,19 @@ _080BC1E8:
 	movs r2, #0xb4
 	lsls r2, r2, #2
 	adds r6, r7, r2
-	ldr r0, [r6]
+	ldr r0, [r6] @ Screen_FlightsMenu.players
 	lsls r0, r0, #1
 	adds r3, r7, #0
 	adds r3, #0xf6
 	adds r0, r3, r0
 	movs r4, #0
-	ldrsh r0, [r0, r4]
+	ldrsh r0, [r0, r4] @ Screen_FlightsMenu.choice
 	cmp r0, #4
 	bne _080BC224
 	ldr r0, _080BC21C @ =gFrontend
 	ldr r1, [r0]
 	movs r0, #0
-	strh r0, [r1, #0x10]
+	strh r0, [r1, #0x10] @ Frontend.nextScreen
 	ldr r0, _080BC220 @ =gGameState
 	adds r0, #0xe6
 	movs r1, #0x16
@@ -24653,39 +24653,39 @@ _080BC224:
 	lsls r1, r1, #1
 	adds r0, r5, r1
 	movs r4, #0
-	strb r4, [r0]
+	strb r4, [r0] @ GameState.flightsPlanes[0]
 	ldr r2, _080BC278 @ =0x0000019F
 	adds r0, r5, r2
-	strb r4, [r0]
+	strb r4, [r0] @ GameState.flightsPlanes[1]
 	adds r1, #2
 	adds r0, r5, r1
-	strb r4, [r0]
+	strb r4, [r0] @ GameState.flightsPlanes[2]
 	adds r2, #2
 	adds r0, r5, r2
-	strb r4, [r0]
+	strb r4, [r0] @ GameState.flightsPlanes[3]
 	movs r0, #0x82
 	lsls r0, r0, #1
 	adds r2, r5, r0
-	ldrb r1, [r2]
+	ldrb r1, [r2] @ GameState.minigameFlags
 	movs r0, #2
 	orrs r0, r1
-	strb r0, [r2]
-	ldr r0, [r6]
+	strb r0, [r2] @ GameState.minigameFlags
+	ldr r0, [r6] @ Screen_FlightsMenu.players
 	lsls r0, r0, #1
 	adds r0, r3, r0
 	movs r1, #0
-	ldrsh r0, [r0, r1]
+	ldrsh r0, [r0, r1] @ Screen_FlightsMenu.choice
 	bl FlightsLinkLevels_FromMenuIndex
 	ldr r2, _080BC27C @ =0x0000019D
 	adds r1, r5, r2
-	strb r0, [r1]
+	strb r0, [r1] @ GameState.flightsMission
 	adds r1, r5, #0
 	adds r1, #0xe6
 	movs r0, #0x1a
-	strh r0, [r1]
+	strh r0, [r1] @ GameState.nextScreen
 	ldr r0, _080BC280 @ =gFrontend
 	ldr r0, [r0]
-	strh r4, [r0, #0x10]
+	strh r4, [r0, #0x10] @ Frontend.nextScreen
 	b _080BC432
 _080BC274:
 	.word gGameState
@@ -24708,10 +24708,10 @@ _080BC294:
 	ldr r0, _080BC2A4 @ =gGameState
 	adds r0, #0xe6
 	movs r1, #3
-	strh r1, [r0]
+	strh r1, [r0] @ GameState.nextScreen
 	ldr r0, _080BC2A8 @ =gFrontend
 	ldr r0, [r0]
-	strh r2, [r0, #0x10]
+	strh r2, [r0, #0x10] @ Frontend.nextScreen
 	b _080BC432
 _080BC2A4:
 	.word gGameState
@@ -24728,7 +24728,7 @@ _080BC2AC:
 	movs r0, #0xb8
 	lsls r0, r0, #2
 	add r0, r8
-	ldr r0, [r0]
+	ldr r0, [r0] @ Screen_FlightsMenu.cursor
 	movs r3, #1
 	rsbs r3, r3, #0
 	movs r1, #2
@@ -24739,11 +24739,11 @@ _080BC2D0:
 	movs r4, #0xcf
 	lsls r4, r4, #1
 	adds r0, r2, r4
-	strb r1, [r0]
+	strb r1, [r0] @ GameState.flightsPlanes[0]
 	movs r0, #0xb9
 	lsls r0, r0, #2
 	add r0, r8
-	ldr r0, [r0]
+	ldr r0, [r0] @ Screen_FlightsMenu+0x2E4
 	movs r1, #2
 	cmp r0, r3
 	bne _080BC2E8
@@ -24751,11 +24751,11 @@ _080BC2D0:
 _080BC2E8:
 	ldr r4, _080BC358 @ =0x0000019F
 	adds r0, r2, r4
-	strb r1, [r0]
+	strb r1, [r0] @ GameState.flightsPlanes[1]
 	movs r0, #0xba
 	lsls r0, r0, #2
 	add r0, r8
-	ldr r0, [r0]
+	ldr r0, [r0] @ Screen_FlightsMenu+0x2E8
 	movs r1, #2
 	cmp r0, r3
 	bne _080BC2FE
@@ -24764,11 +24764,11 @@ _080BC2FE:
 	movs r4, #0xd0
 	lsls r4, r4, #1
 	adds r0, r2, r4
-	strb r1, [r0]
+	strb r1, [r0] @ GameState.flightsPlanes[2]
 	movs r0, #0xbb
 	lsls r0, r0, #2
 	add r0, r8
-	ldr r0, [r0]
+	ldr r0, [r0] @ Screen_FlightsMenu+0x2EC
 	movs r1, #2
 	cmp r0, r3
 	bne _080BC316
@@ -24776,19 +24776,19 @@ _080BC2FE:
 _080BC316:
 	ldr r3, _080BC35C @ =0x000001A1
 	adds r0, r2, r3
-	strb r1, [r0]
+	strb r1, [r0] @ GameState.flightsPlanes[3]
 	ldr r4, _080BC360 @ =0x0000019D
 	adds r1, r2, r4
 	movs r0, #0xc
-	strb r0, [r1]
+	strb r0, [r1] @ GameState.flightsMission
 	adds r1, r2, #0
 	adds r1, #0xe6
 	movs r0, #0x1a
-	strh r0, [r1]
+	strh r0, [r1] @ GameState.nextScreen
 	ldr r0, _080BC364 @ =gFrontend
 	ldr r1, [r0]
 	movs r0, #0
-	strh r0, [r1, #0x10]
+	strh r0, [r1, #0x10] @ Frontend.nextScreen
 _080BC334:
 	mov r1, sb
 	lsls r0, r1, #0x10
@@ -24802,7 +24802,7 @@ _080BC344:
 	ldr r0, _080BC364 @ =gFrontend
 	ldr r1, [r0]
 	movs r0, #0
-	strh r0, [r1, #0x10]
+	strh r0, [r1, #0x10] @ Frontend.nextScreen
 	ldr r0, _080BC354 @ =gGameState
 	adds r0, #0xe6
 	movs r1, #0x15
@@ -24826,7 +24826,7 @@ _080BC368:
 	ldr r0, _080BC384 @ =gFrontend
 	ldr r1, [r0]
 	movs r0, #0
-	strh r0, [r1, #0x10]
+	strh r0, [r1, #0x10] @ Frontend.nextScreen
 	ldr r0, _080BC388 @ =gGameState
 	adds r0, #0xe6
 	movs r1, #0x15
@@ -24845,21 +24845,21 @@ _080BC38C:
 	movs r0, #0xcc
 	lsls r0, r0, #2
 	add r0, r8
-	ldrb r2, [r0]
+	ldrb r2, [r0] @ Screen_FlightsMenu.linkLost
 	cmp r2, #0
 	beq _080BC3C4
 	ldr r2, _080BC3BC @ =0x000002C6
 	adds r1, r7, r2
 	movs r2, #0
 	movs r0, #6
-	strh r0, [r1]
+	strh r0, [r1] @ Screen_FlightsMenu.state
 	movs r3, #0xb2
 	lsls r3, r3, #2
 	adds r0, r7, r3
-	strh r2, [r0]
+	strh r2, [r0] @ Screen_FlightsMenu.stateTimer
 	ldr r4, _080BC3C0 @ =0x000002CA
 	adds r0, r7, r4
-	strh r2, [r0]
+	strh r2, [r0] @ Screen_FlightsMenu.redraw
 	b _080BC432
 _080BC3BC:
 	.word 0x000002C6
@@ -24868,7 +24868,7 @@ _080BC3C0:
 _080BC3C4:
 	ldr r0, _080BC3CC @ =gFrontend
 	ldr r0, [r0]
-	strh r2, [r0, #0x10]
+	strh r2, [r0, #0x10] @ Frontend.nextScreen
 	b _080BC42A
 _080BC3CC:
 	.word gFrontend
@@ -24876,9 +24876,9 @@ _080BC3D0:
 	movs r0, #0xb2
 	lsls r0, r0, #2
 	adds r1, r7, r0
-	ldrh r0, [r1]
+	ldrh r0, [r1] @ Screen_FlightsMenu.stateTimer
 	adds r0, #1
-	strh r0, [r1]
+	strh r0, [r1] @ Screen_FlightsMenu.stateTimer
 	lsls r0, r0, #0x10
 	asrs r0, r0, #0x10
 	cmp r0, #0x3c
@@ -24897,12 +24897,12 @@ _080BC3F8:
 	adds r1, r7, r3
 	movs r0, #8
 _080BC3FE:
-	strh r0, [r1]
+	strh r0, [r1] @ Screen_FlightsMenu.state
 	movs r4, #0xb2
 	lsls r4, r4, #2
 	adds r0, r7, r4
 	movs r1, #0
-	strh r1, [r0]
+	strh r1, [r0] @ Screen_FlightsMenu.stateTimer
 	ldr r2, _080BC414 @ =0x000002CA
 	adds r0, r7, r2
 	b _080BC430
@@ -24919,13 +24919,13 @@ _080BC418:
 	ldr r0, _080BC440 @ =gFrontend
 	ldr r1, [r0]
 	movs r0, #0
-	strh r0, [r1, #0x10]
+	strh r0, [r1, #0x10] @ Frontend.nextScreen
 _080BC42A:
 	ldr r0, _080BC444 @ =gGameState
 	adds r0, #0xe6
 	movs r1, #0x14
 _080BC430:
-	strh r1, [r0]
+	strh r1, [r0] @ GameState.nextScreen
 _080BC432:
 	pop {r3, r4}
 	mov r8, r3
@@ -24948,14 +24948,14 @@ FlightsMenu_Draw:
 	sub sp, #4
 	ldr r0, _080BC478 @ =gFrontend
 	ldr r0, [r0]
-	ldr r6, [r0, #0x14]
+	ldr r6, [r0, #0x14] @ Frontend.screen
 	adds r7, r6, #0
 	adds r0, r6, #0
 	bl OptionMenu_Draw
 	ldr r1, _080BC47C @ =0x000002C6
 	adds r0, r6, r1
 	movs r2, #0
-	ldrsh r0, [r0, r2]
+	ldrsh r0, [r0, r2] @ Screen_FlightsMenu.state
 	cmp r0, #8
 	bls _080BC46E
 	b _080BC8AE
@@ -24985,7 +24985,7 @@ _080BC4A8:
 	ldr r3, _080BC520 @ =0x000002CA
 	adds r4, r7, r3
 	movs r5, #0
-	ldrsh r0, [r4, r5]
+	ldrsh r0, [r4, r5] @ Screen_FlightsMenu.redraw
 	cmp r0, #0
 	bne _080BC500
 	adds r0, r7, #0
@@ -24993,7 +24993,7 @@ _080BC4A8:
 	ldr r0, _080BC524 @ =gGameState
 	ldr r1, _080BC528 @ =0x0000019D
 	adds r0, r0, r1
-	ldrb r0, [r0]
+	ldrb r0, [r0] @ GameState.flightsMission
 	bl FlightsMissions_ToMenuIndex
 	adds r2, r0, #0
 	lsls r2, r2, #2
@@ -25008,29 +25008,29 @@ _080BC4A8:
 	movs r3, #0xcb
 	lsls r3, r3, #2
 	adds r2, r6, r3
-	strh r0, [r2]
+	strh r0, [r2] @ Screen_FlightsMenu.hintText
 	ldr r0, _080BC530 @ =gTextWidth
 	ldrh r1, [r0]
 	ldr r5, _080BC534 @ =0x0000032E
 	adds r0, r6, r5
-	strh r1, [r0]
+	strh r1, [r0] @ Screen_FlightsMenu.hintWidth
 	movs r1, #0
-	ldrsh r0, [r2, r1]
+	ldrsh r0, [r2, r1] @ Screen_FlightsMenu.hintText
 	movs r1, #0
 	movs r2, #0
 	bl Sprite_CopyAttributes
 	movs r0, #1
-	strh r0, [r4]
+	strh r0, [r4] @ Screen_FlightsMenu.redraw
 _080BC500:
 	movs r2, #0xcb
 	lsls r2, r2, #2
 	adds r0, r6, r2
 	movs r3, #0
-	ldrsh r0, [r0, r3]
+	ldrsh r0, [r0, r3] @ Screen_FlightsMenu.hintText
 	ldr r5, _080BC534 @ =0x0000032E
 	adds r1, r6, r5
 	movs r3, #0
-	ldrsh r2, [r1, r3]
+	ldrsh r2, [r1, r3] @ Screen_FlightsMenu.hintWidth
 	lsrs r1, r2, #0x1f
 	adds r2, r2, r1
 	asrs r2, r2, #1
@@ -25054,7 +25054,7 @@ _080BC538:
 	ldr r5, _080BC5B0 @ =0x000002CA
 	adds r4, r7, r5
 	movs r1, #0
-	ldrsh r0, [r4, r1]
+	ldrsh r0, [r4, r1] @ Screen_FlightsMenu.redraw
 	cmp r0, #0
 	bne _080BC590
 	adds r0, r7, #0
@@ -25062,7 +25062,7 @@ _080BC538:
 	ldr r0, _080BC5B4 @ =gGameState
 	ldr r2, _080BC5B8 @ =0x0000019D
 	adds r0, r0, r2
-	ldrb r0, [r0]
+	ldrb r0, [r0] @ GameState.flightsMission
 	bl FlightsMissions_ToMenuIndex
 	adds r2, r0, #0
 	lsls r2, r2, #2
@@ -25077,29 +25077,29 @@ _080BC538:
 	movs r3, #0xcb
 	lsls r3, r3, #2
 	adds r2, r6, r3
-	strh r0, [r2]
+	strh r0, [r2] @ Screen_FlightsMenu.hintText
 	ldr r0, _080BC5C0 @ =gTextWidth
 	ldrh r1, [r0]
 	adds r5, #0x64
 	adds r0, r6, r5
-	strh r1, [r0]
+	strh r1, [r0] @ Screen_FlightsMenu.hintWidth
 	movs r1, #0
-	ldrsh r0, [r2, r1]
+	ldrsh r0, [r2, r1] @ Screen_FlightsMenu.hintText
 	movs r1, #0
 	movs r2, #0
 	bl Sprite_CopyAttributes
 	movs r0, #1
-	strh r0, [r4]
+	strh r0, [r4] @ Screen_FlightsMenu.redraw
 _080BC590:
 	movs r2, #0xcb
 	lsls r2, r2, #2
 	adds r0, r6, r2
 	movs r3, #0
-	ldrsh r0, [r0, r3]
+	ldrsh r0, [r0, r3] @ Screen_FlightsMenu.hintText
 	ldr r5, _080BC5C4 @ =0x0000032E
 	adds r1, r6, r5
 	movs r3, #0
-	ldrsh r2, [r1, r3]
+	ldrsh r2, [r1, r3] @ Screen_FlightsMenu.hintWidth
 	lsrs r1, r2, #0x1f
 	adds r2, r2, r1
 	asrs r2, r2, #1
@@ -25123,7 +25123,7 @@ _080BC5C8:
 	ldr r5, _080BC640 @ =0x000002CA
 	adds r4, r7, r5
 	movs r1, #0
-	ldrsh r0, [r4, r1]
+	ldrsh r0, [r4, r1] @ Screen_FlightsMenu.redraw
 	cmp r0, #0
 	bne _080BC620
 	adds r0, r7, #0
@@ -25131,7 +25131,7 @@ _080BC5C8:
 	ldr r0, _080BC644 @ =gGameState
 	ldr r2, _080BC648 @ =0x0000019D
 	adds r0, r0, r2
-	ldrb r0, [r0]
+	ldrb r0, [r0] @ GameState.flightsMission
 	bl FlightsMissions_ToMenuIndex
 	adds r2, r0, #0
 	lsls r2, r2, #2
@@ -25146,29 +25146,29 @@ _080BC5C8:
 	movs r3, #0xcb
 	lsls r3, r3, #2
 	adds r2, r6, r3
-	strh r0, [r2]
+	strh r0, [r2] @ Screen_FlightsMenu.hintText
 	ldr r0, _080BC650 @ =gTextWidth
 	ldrh r1, [r0]
 	adds r5, #0x64
 	adds r0, r6, r5
-	strh r1, [r0]
+	strh r1, [r0] @ Screen_FlightsMenu.hintWidth
 	movs r1, #0
-	ldrsh r0, [r2, r1]
+	ldrsh r0, [r2, r1] @ Screen_FlightsMenu.hintText
 	movs r1, #0
 	movs r2, #0
 	bl Sprite_CopyAttributes
 	movs r0, #1
-	strh r0, [r4]
+	strh r0, [r4] @ Screen_FlightsMenu.redraw
 _080BC620:
 	movs r2, #0xcb
 	lsls r2, r2, #2
 	adds r0, r6, r2
 	movs r3, #0
-	ldrsh r0, [r0, r3]
+	ldrsh r0, [r0, r3] @ Screen_FlightsMenu.hintText
 	ldr r5, _080BC654 @ =0x0000032E
 	adds r1, r6, r5
 	movs r3, #0
-	ldrsh r2, [r1, r3]
+	ldrsh r2, [r1, r3] @ Screen_FlightsMenu.hintWidth
 	lsrs r1, r2, #0x1f
 	adds r2, r2, r1
 	asrs r2, r2, #1
@@ -25197,22 +25197,22 @@ _080BC658:
 	lsls r5, r5, #2
 	adds r2, r6, r5
 	ldr r1, [sp]
-	ldr r0, [r2]
+	ldr r0, [r2] @ Screen_FlightsMenu+0x318
 	cmp r1, r0
 	beq _080BC69E
-	str r1, [r2]
+	str r1, [r2] @ Screen_FlightsMenu+0x318
 	movs r0, #0xca
 	lsls r0, r0, #2
 	adds r4, r6, r0
 	ldr r0, [sp]
 	bl FlightsMissions_GetGlobalBestTimeByIndex
-	ldr r1, [r4]
+	ldr r1, [r4] @ Screen_FlightsMenu.bestTime
 	cmp r1, r0
 	beq _080BC69E
 	ldr r1, _080BC7AC @ =0x0000031E
 	adds r4, r6, r1
 	movs r2, #0
-	ldrsh r1, [r4, r2]
+	ldrsh r1, [r4, r2] @ Screen_FlightsMenu.timeText
 	movs r0, #1
 	rsbs r0, r0, #0
 	cmp r1, r0
@@ -25221,14 +25221,14 @@ _080BC658:
 	bl Sprite_DestroyByIndex
 _080BC69A:
 	ldr r0, _080BC7B0 @ =0x0000FFFF
-	strh r0, [r4]
+	strh r0, [r4] @ Screen_FlightsMenu.timeText
 _080BC69E:
 	movs r5, #0xc7
 	lsls r5, r5, #2
 	adds r5, r5, r6
 	mov sb, r5
 	movs r1, #0
-	ldrsh r0, [r5, r1]
+	ldrsh r0, [r5, r1] @ Screen_FlightsMenu.nameText
 	movs r4, #1
 	rsbs r4, r4, #0
 	cmp r0, r4
@@ -25236,15 +25236,15 @@ _080BC69E:
 	ldr r0, _080BC7B4 @ =0x0000033F
 	movs r1, #1
 	bl TextSprite_CreateFromId
-	strh r0, [r5]
+	strh r0, [r5] @ Screen_FlightsMenu.nameText
 	ldr r0, _080BC7B8 @ =gTextWidth
 	ldrh r1, [r0]
 	movs r2, #0xc8
 	lsls r2, r2, #2
 	adds r0, r6, r2
-	strh r1, [r0]
+	strh r1, [r0] @ Screen_FlightsMenu.timeWidth
 	movs r3, #0
-	ldrsh r0, [r5, r3]
+	ldrsh r0, [r5, r3] @ Screen_FlightsMenu.nameText
 	movs r1, #2
 	movs r2, #0
 	bl Sprite_CopyAttributes
@@ -25253,7 +25253,7 @@ _080BC6D4:
 	adds r5, r5, r6
 	mov r8, r5
 	movs r1, #0
-	ldrsh r0, [r5, r1]
+	ldrsh r0, [r5, r1] @ Screen_FlightsMenu.timeText
 	cmp r0, r4
 	bne _080BC730
 	ldr r0, [sp]
@@ -25271,24 +25271,24 @@ _080BC6D4:
 	movs r1, #1
 	bl TextSprite_Create
 	mov r2, r8
-	strh r0, [r2]
+	strh r0, [r2] @ Screen_FlightsMenu.timeText
 	ldr r0, _080BC7B8 @ =gTextWidth
 	ldrh r1, [r0]
 	ldr r3, _080BC7BC @ =0x00000322
 	adds r0, r6, r3
-	strh r1, [r0]
+	strh r1, [r0] @ Screen_FlightsMenu.textWidth322
 	adds r0, r4, #0
 	bl Free
 	mov r1, r8
 	movs r2, #0
-	ldrsh r0, [r1, r2]
+	ldrsh r0, [r1, r2] @ Screen_FlightsMenu.timeText
 	movs r1, #2
 	movs r2, #0
 	bl Sprite_CopyAttributes
 	movs r3, #0xca
 	lsls r3, r3, #2
 	adds r0, r6, r3
-	str r5, [r0]
+	str r5, [r0] @ Screen_FlightsMenu.bestTime
 _080BC730:
 	movs r4, #0
 	ldr r0, _080BC7C0 @ =gFrameCount
@@ -25301,12 +25301,12 @@ _080BC730:
 _080BC740:
 	mov r5, sb
 	movs r1, #0
-	ldrsh r0, [r5, r1]
+	ldrsh r0, [r5, r1] @ Screen_FlightsMenu.nameText
 	movs r2, #0xc8
 	lsls r2, r2, #2
 	adds r1, r6, r2
 	movs r3, #0
-	ldrsh r2, [r1, r3]
+	ldrsh r2, [r1, r3] @ Screen_FlightsMenu.timeWidth
 	lsrs r1, r2, #0x1f
 	adds r2, r2, r1
 	asrs r2, r2, #1
@@ -25317,11 +25317,11 @@ _080BC740:
 	bl Sprite_Draw
 	mov r5, r8
 	movs r1, #0
-	ldrsh r0, [r5, r1]
+	ldrsh r0, [r5, r1] @ Screen_FlightsMenu.timeText
 	ldr r2, _080BC7BC @ =0x00000322
 	adds r1, r6, r2
 	movs r3, #0
-	ldrsh r2, [r1, r3]
+	ldrsh r2, [r1, r3] @ Screen_FlightsMenu.textWidth322
 	lsrs r1, r2, #0x1f
 	adds r2, r2, r1
 	asrs r2, r2, #1
@@ -25339,11 +25339,11 @@ _080BC740:
 	lsls r5, r5, #2
 	adds r0, r6, r5
 	movs r1, #0
-	ldrsh r0, [r0, r1]
+	ldrsh r0, [r0, r1] @ Screen_FlightsMenu.sprite308
 	movs r2, #0xac
 	lsls r2, r2, #2
 	adds r1, r7, r2
-	ldr r1, [r1]
+	ldr r1, [r1] @ Screen_FlightsMenu+0x2B0
 	asrs r1, r1, #8
 	movs r2, #0x69
 	subs r2, r2, r1
@@ -25367,11 +25367,11 @@ _080BC7C4:
 	lsls r3, r3, #2
 	adds r0, r6, r3
 	movs r5, #0
-	ldrsh r0, [r0, r5]
+	ldrsh r0, [r0, r5] @ Screen_FlightsMenu.sprite308
 	movs r2, #0xac
 	lsls r2, r2, #2
 	adds r1, r7, r2
-	ldr r1, [r1]
+	ldr r1, [r1] @ Screen_FlightsMenu+0x2B0
 	asrs r1, r1, #8
 	movs r2, #0x69
 	subs r2, r2, r1
@@ -25393,7 +25393,7 @@ _080BC7F6:
 	movs r5, #0xc9
 	lsls r5, r5, #2
 	adds r0, r6, r5
-	ldr r0, [r0]
+	ldr r0, [r0] @ Screen_FlightsMenu+0x324
 	cmp r0, #0
 	beq _080BC806
 	movs r4, #0x46
@@ -25401,7 +25401,7 @@ _080BC806:
 	ldr r0, _080BC838 @ =0x00000312
 	adds r2, r6, r0
 	movs r5, #0
-	ldrsh r1, [r2, r5]
+	ldrsh r1, [r2, r5] @ Screen_FlightsMenu.titleText
 	movs r0, #1
 	rsbs r0, r0, #0
 	cmp r1, r0
@@ -25411,7 +25411,7 @@ _080BC806:
 	lsls r2, r2, #2
 	adds r1, r6, r2
 	movs r5, #0
-	ldrsh r2, [r1, r5]
+	ldrsh r2, [r1, r5] @ Screen_FlightsMenu+0x314
 	lsrs r1, r2, #0x1f
 	adds r2, r2, r1
 	asrs r2, r2, #1
@@ -25428,15 +25428,15 @@ _080BC83C:
 	ldr r0, _080BC86C @ =0x00000312
 	adds r4, r6, r0
 	movs r1, #0
-	ldrsh r0, [r4, r1]
+	ldrsh r0, [r4, r1] @ Screen_FlightsMenu.titleText
 	bl TextSprite_Wave
 	movs r2, #0
-	ldrsh r0, [r4, r2]
+	ldrsh r0, [r4, r2] @ Screen_FlightsMenu.titleText
 	movs r3, #0xc5
 	lsls r3, r3, #2
 	adds r1, r6, r3
 	movs r5, #0
-	ldrsh r2, [r1, r5]
+	ldrsh r2, [r1, r5] @ Screen_FlightsMenu+0x314
 	lsrs r1, r2, #0x1f
 	adds r2, r2, r1
 	asrs r2, r2, #1
@@ -25454,11 +25454,11 @@ _080BC870:
 	ldr r1, _080BC8E4 @ =0x0000030A
 	adds r0, r6, r1
 	movs r2, #0
-	ldrsh r0, [r0, r2]
+	ldrsh r0, [r0, r2] @ Screen_FlightsMenu.sprite30A
 	ldr r3, _080BC8E8 @ =0x0000030E
 	adds r1, r6, r3
 	movs r5, #0
-	ldrsh r1, [r1, r5]
+	ldrsh r1, [r1, r5] @ Screen_FlightsMenu+0x30E
 	movs r2, #0x1e
 	movs r3, #0
 	bl Sprite_Draw
@@ -25466,12 +25466,12 @@ _080BC870:
 	lsls r1, r1, #2
 	adds r0, r6, r1
 	movs r2, #0
-	ldrsh r0, [r0, r2]
+	ldrsh r0, [r0, r2] @ Screen_FlightsMenu.sprite30C
 	movs r3, #0xc4
 	lsls r3, r3, #2
 	adds r1, r6, r3
 	movs r5, #0
-	ldrsh r1, [r1, r5]
+	ldrsh r1, [r1, r5] @ Screen_FlightsMenu+0x310
 	movs r2, #0x1e
 	movs r3, #0
 	bl Sprite_Draw
@@ -25493,13 +25493,13 @@ _080BC8AE:
 	lsls r0, r1, #2
 	adds r0, r0, r1
 	lsls r0, r0, #1
-	str r0, [r2, #0x54]
+	str r0, [r2, #0x54] @ BackgroundLayer.autoY
 	adds r2, #0xa4
-	ldr r0, [r2]
+	ldr r0, [r2] @ BackgroundLayer.autoX
 	movs r5, #0x80
 	lsls r5, r5, #2
 	adds r0, r0, r5
-	str r0, [r2]
+	str r0, [r2] @ BackgroundLayer.autoX
 	add sp, #4
 	pop {r3, r4}
 	mov r8, r3
@@ -25523,7 +25523,7 @@ FlightsMenu_VBlank:
 	push {r4, lr}
 	ldr r0, _080BC910 @ =gFrontend
 	ldr r0, [r0]
-	ldr r4, [r0, #0x14]
+	ldr r4, [r0, #0x14] @ Frontend.screen
 	bl IrqVBlank
 	adds r0, r4, #0
 	bl OptionMenu_VBlank
@@ -25540,7 +25540,7 @@ FlightsMenu_Destroy:
 	bl HDma_Stop
 	ldr r0, _080BC92C @ =gFrontend
 	ldr r0, [r0]
-	ldr r0, [r0, #0x14]
+	ldr r0, [r0, #0x14] @ Frontend.screen
 	bl Free
 	pop {r0}
 	bx r0
@@ -25891,18 +25891,18 @@ _080BCB6C:
 	adds r2, #4
 	mov ip, r2
 	subs r2, #4
-	stm r2!, {r0}
+	stm r2!, {r0} @ GameState.saveBestFlights[0]
 	add r1, r8
 	ldr r0, [r1]
 	ldrb r0, [r0]
-	strb r0, [r3]
+	strb r0, [r3] @ GameState.saveBestFlightNames[0]
 	ldr r0, [r1]
 	ldrb r0, [r0, #1]
-	strb r0, [r3, #1]
+	strb r0, [r3, #1] @ GameState.saveBestFlightNames[1]
 	adds r2, r5, r6
 	ldr r0, [r1]
 	ldrb r0, [r0, #2]
-	strb r0, [r2]
+	strb r0, [r2] @ GameState.saveBestFlightNames[2]
 	adds r3, #3
 	adds r5, #3
 	adds r4, #1
@@ -25947,18 +25947,18 @@ _080BCBD4:
 	adds r2, #4
 	mov ip, r2
 	subs r2, #4
-	stm r2!, {r0}
+	stm r2!, {r0} @ GameState.bestFlights[0]
 	add r1, r8
 	ldr r0, [r1]
 	ldrb r0, [r0]
-	strb r0, [r3]
+	strb r0, [r3] @ GameState.bestFlightNames[0]
 	ldr r0, [r1]
 	ldrb r0, [r0, #1]
-	strb r0, [r3, #1]
+	strb r0, [r3, #1] @ GameState.bestFlightNames[1]
 	adds r2, r5, r6
 	ldr r0, [r1]
 	ldrb r0, [r0, #2]
-	strb r0, [r2]
+	strb r0, [r2] @ GameState.bestFlightNames[2]
 	adds r3, #3
 	adds r5, #3
 	adds r4, #1
@@ -25988,7 +25988,7 @@ FlightsMissions_IsNewGlobalBestTime:
 	lsls r2, r2, #1
 	adds r1, r1, r2
 	adds r0, r0, r1
-	ldr r0, [r0]
+	ldr r0, [r0] @ GameState.bestFlights[i]
 	cmp r4, r0
 	blt _080BCC3C
 	movs r0, #0
@@ -26014,7 +26014,7 @@ SaveManager_StoreSlot:
 	lsls r2, r2, #1
 	adds r1, r1, r2
 	adds r0, r0, r1
-	str r4, [r0]
+	str r4, [r0] @ GameState.bestFlights[i]
 	pop {r4}
 	pop {r0}
 	bx r0
@@ -26032,7 +26032,7 @@ FlightsMissions_GetGlobalBestTime:
 	lsls r2, r2, #1
 	adds r1, r1, r2
 	adds r0, r0, r1
-	ldr r0, [r0]
+	ldr r0, [r0] @ GameState.bestFlights[i]
 	pop {r1}
 	bx r1
 _080BCC80:
@@ -26050,7 +26050,7 @@ FlightsMissions_IsNewSaveBestTime:
 	lsls r2, r2, #1
 	adds r1, r1, r2
 	adds r0, r0, r1
-	ldr r0, [r0]
+	ldr r0, [r0] @ GameState.saveBestFlights[i]
 	cmp r4, r0
 	blt _080BCCA8
 	movs r0, #0
@@ -26077,7 +26077,7 @@ FlightsMissions_StoreTime:
 	lsls r2, r2, #1
 	adds r1, r1, r2
 	adds r0, r0, r1
-	str r4, [r0]
+	str r4, [r0] @ GameState.saveBestFlights[i]
 	adds r0, r4, #0
 	adds r1, r5, #0
 	bl FlightsMissions_IsNewGlobalBestTime
@@ -26103,7 +26103,7 @@ FlightsMissions_GetSaveBestTime:
 	lsls r2, r2, #1
 	adds r1, r1, r2
 	adds r0, r0, r1
-	ldr r0, [r0]
+	ldr r0, [r0] @ GameState.saveBestFlights[i]
 	pop {r1}
 	bx r1
 _080BCD00:
@@ -26137,22 +26137,22 @@ GameOver_Init:
 	adds r4, r0, #0
 	ldr r0, _080BCD98 @ =gFrontend
 	ldr r0, [r0]
-	str r4, [r0, #0x14]
+	str r4, [r0, #0x14] @ Frontend.screen
 	movs r0, #0xb7
 	bl LoadBackground
 	ldr r2, _080BCD9C @ =gRoomTable
 	ldr r5, _080BCDA0 @ =gBackground
 	ldr r0, [r5]
 	movs r3, #6
-	ldrsh r1, [r0, r3]
+	ldrsh r1, [r0, r3] @ Background.room
 	movs r0, #0x64
 	muls r0, r1, r0
 	adds r0, r0, r2
-	ldrh r0, [r0, #0xc]
+	ldrh r0, [r0, #0xc] @ RoomRecord.placements
 	bl Placements_Load
 	ldr r0, [r5]
 	movs r1, #6
-	ldrsh r0, [r0, r1]
+	ldrsh r0, [r0, r1] @ Background.room
 	bl Room_LoadObjectList
 	bl AdvanceFrame
 	movs r0, #0x28
@@ -26189,11 +26189,11 @@ GameOver_Update:
 	push {r4, r5, r6, r7, lr}
 	ldr r0, _080BCDC8 @ =gFrontend
 	ldr r1, [r0]
-	ldr r5, [r1, #0x14]
+	ldr r5, [r1, #0x14] @ Frontend.screen
 	movs r2, #0xb7
 	lsls r2, r2, #2
 	adds r1, r5, r2
-	ldr r1, [r1]
+	ldr r1, [r1] @ Screen_GameOver.state
 	adds r3, r0, #0
 	cmp r1, #9
 	bls _080BCDBC
@@ -26225,15 +26225,15 @@ _080BCDF8:
 	ldr r2, [r4]
 	adds r3, r2, #0
 	adds r3, #0xa8
-	ldr r0, [r3]
+	ldr r0, [r3] @ BackgroundLayer.autoY
 	subs r0, #0x50
-	str r0, [r3]
+	str r0, [r3] @ BackgroundLayer.autoY
 	adds r2, #0xa4
 	ldr r1, _080BCE74 @ =gSineTable
 	movs r6, #0xb6
 	lsls r6, r6, #2
 	adds r0, r5, r6
-	ldr r0, [r0]
+	ldr r0, [r0] @ Screen_GameOver.slideAngle
 	asrs r0, r0, #8
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x17
@@ -26242,8 +26242,8 @@ _080BCDF8:
 	ldrsh r1, [r0, r7]
 	movs r0, #0x32
 	muls r0, r1, r0
-	str r0, [r2]
-	ldr r0, [r3]
+	str r0, [r2] @ BackgroundLayer.autoX
+	ldr r0, [r3] @ BackgroundLayer.autoY
 	asrs r0, r0, #8
 	movs r1, #0x78
 	rsbs r1, r1, #0
@@ -26253,12 +26253,12 @@ _080BCDF8:
 	lsls r0, r0, #2
 	adds r1, r5, r0
 	movs r0, #1
-	str r0, [r1]
+	str r0, [r1] @ Screen_GameOver.state
 	movs r2, #0xba
 	lsls r2, r2, #2
 	adds r1, r5, r2
 	movs r0, #0
-	str r0, [r1]
+	str r0, [r1] @ Screen_GameOver.stateTimer
 _080BCE44:
 	ldr r0, _080BCE78 @ =gKeysNew
 	ldrh r1, [r0]
@@ -26272,13 +26272,13 @@ _080BCE52:
 	adds r1, r2, #0
 	adds r1, #0xa4
 	movs r0, #0
-	str r0, [r1]
+	str r0, [r1] @ BackgroundLayer.autoX
 	adds r1, #4
 	ldr r0, _080BCE7C @ =0xFFFF6000
-	str r0, [r1]
+	str r0, [r1] @ BackgroundLayer.autoY
 	movs r0, #0xa0
 	lsls r0, r0, #8
-	str r0, [r2, #0x54]
+	str r0, [r2, #0x54] @ BackgroundLayer.autoY
 	movs r3, #0xb7
 	lsls r3, r3, #2
 	adds r1, r5, r3
@@ -26300,7 +26300,7 @@ _080BCE80:
 	movs r6, #0xb6
 	lsls r6, r6, #2
 	adds r0, r5, r6
-	ldr r0, [r0]
+	ldr r0, [r0] @ Screen_GameOver.slideAngle
 	asrs r0, r0, #8
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x17
@@ -26309,10 +26309,10 @@ _080BCE80:
 	ldrsh r1, [r0, r7]
 	movs r0, #0x32
 	muls r0, r1, r0
-	str r0, [r3]
-	ldr r0, [r2, #0x54]
+	str r0, [r3] @ BackgroundLayer.autoX
+	ldr r0, [r2, #0x54] @ BackgroundLayer.autoY
 	adds r0, #0x50
-	str r0, [r2, #0x54]
+	str r0, [r2, #0x54] @ BackgroundLayer.autoY
 	movs r3, #0xa0
 	lsls r3, r3, #8
 	cmp r0, r3
@@ -26321,12 +26321,12 @@ _080BCE80:
 	lsls r0, r0, #2
 	adds r1, r5, r0
 	movs r0, #2
-	str r0, [r1]
+	str r0, [r1] @ Screen_GameOver.state
 	movs r2, #0xba
 	lsls r2, r2, #2
 	adds r1, r5, r2
 	movs r0, #0
-	str r0, [r1]
+	str r0, [r1] @ Screen_GameOver.stateTimer
 _080BCEC6:
 	ldr r0, _080BCEF8 @ =gKeysNew
 	ldrh r1, [r0]
@@ -26340,11 +26340,11 @@ _080BCED4:
 	adds r1, r2, #0
 	adds r1, #0xa4
 	movs r0, #0
-	str r0, [r1]
+	str r0, [r1] @ BackgroundLayer.autoX
 	adds r1, #4
 	ldr r0, _080BCEFC @ =0xFFFF6000
-	str r0, [r1]
-	str r3, [r2, #0x54]
+	str r0, [r1] @ BackgroundLayer.autoY
+	str r3, [r2, #0x54] @ BackgroundLayer.autoY
 	movs r3, #0xb7
 	lsls r3, r3, #2
 	adds r1, r5, r3
@@ -26363,15 +26363,15 @@ _080BCF00:
 	ldr r2, [r6]
 	adds r1, r2, #0
 	adds r1, #0xa8
-	ldr r0, [r1]
+	ldr r0, [r1] @ BackgroundLayer.autoY
 	subs r0, #0x50
-	str r0, [r1]
+	str r0, [r1] @ BackgroundLayer.autoY
 	adds r2, #0xa4
 	ldr r4, _080BCF84 @ =gSineTable
 	movs r7, #0xb6
 	lsls r7, r7, #2
 	adds r3, r5, r7
-	ldr r0, [r3]
+	ldr r0, [r3] @ Screen_GameOver.slideAngle
 	asrs r0, r0, #8
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x17
@@ -26380,8 +26380,8 @@ _080BCF00:
 	ldrsh r1, [r0, r7]
 	movs r0, #0x32
 	muls r0, r1, r0
-	str r0, [r2]
-	ldr r0, [r3]
+	str r0, [r2] @ BackgroundLayer.autoX
+	ldr r0, [r3] @ Screen_GameOver.slideAngle
 	asrs r0, r0, #8
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x17
@@ -26394,11 +26394,11 @@ _080BCF00:
 	lsls r3, r3, #2
 	adds r0, r5, r3
 	movs r1, #3
-	str r1, [r0]
+	str r1, [r0] @ Screen_GameOver.state
 	movs r7, #0xba
 	lsls r7, r7, #2
 	adds r0, r5, r7
-	str r2, [r0]
+	str r2, [r0] @ Screen_GameOver.stateTimer
 _080BCF50:
 	ldr r0, _080BCF88 @ =gKeysNew
 	ldrh r1, [r0]
@@ -26412,19 +26412,19 @@ _080BCF5E:
 	adds r1, r2, #0
 	adds r1, #0xa4
 	movs r0, #0
-	str r0, [r1]
+	str r0, [r1] @ BackgroundLayer.autoX
 	adds r1, #4
 	ldr r0, _080BCF8C @ =0xFFFF6000
-	str r0, [r1]
+	str r0, [r1] @ BackgroundLayer.autoY
 	movs r0, #0xa0
 	lsls r0, r0, #8
-	str r0, [r2, #0x54]
+	str r0, [r2, #0x54] @ BackgroundLayer.autoY
 	movs r0, #0xb7
 	lsls r0, r0, #2
 	adds r1, r5, r0
 _080BCF7A:
 	movs r0, #3
-	str r0, [r1]
+	str r0, [r1] @ Screen_GameOver.state
 	b _080BD274
 _080BCF80:
 	.word gBackground
@@ -26438,9 +26438,9 @@ _080BCF90:
 	movs r1, #0xba
 	lsls r1, r1, #2
 	adds r4, r5, r1
-	ldr r0, [r4]
+	ldr r0, [r4] @ Screen_GameOver.stateTimer
 	adds r0, #1
-	str r0, [r4]
+	str r0, [r4] @ Screen_GameOver.stateTimer
 	cmp r0, #0x1d
 	bgt _080BCFA2
 	b _080BD274
@@ -26454,13 +26454,13 @@ _080BCFA2:
 	lsls r2, r2, #2
 	adds r1, r5, r2
 	movs r0, #4
-	str r0, [r1]
+	str r0, [r1] @ Screen_GameOver.state
 	b _080BD1E4
 _080BCFBA:
 	movs r3, #0xba
 	lsls r3, r3, #2
 	adds r4, r5, r3
-	ldr r0, [r4]
+	ldr r0, [r4] @ Screen_GameOver.stateTimer
 	cmp r0, #0
 	bne _080BCFF2
 	adds r0, r5, #0
@@ -26480,7 +26480,7 @@ _080BCFBA:
 	movs r3, #0
 	bl OptionMenu_AddTextId
 	movs r0, #1
-	str r0, [r4]
+	str r0, [r4] @ Screen_GameOver.stateTimer
 _080BCFF2:
 	adds r0, r5, #0
 	bl OptionMenu_StepScroll
@@ -26508,7 +26508,7 @@ _080BD020:
 	movs r6, #0xb4
 	lsls r6, r6, #2
 	adds r0, r5, r6
-	ldr r2, [r0]
+	ldr r2, [r0] @ Screen_GameOver+0x2D0
 	cmp r2, #0
 	beq _080BD03C
 	cmp r2, #1
@@ -26524,30 +26524,30 @@ _080BD03C:
 	lsls r7, r7, #2
 	adds r1, r5, r7
 	movs r0, #5
-	str r0, [r1]
+	str r0, [r1] @ Screen_GameOver.state
 	movs r0, #0xb8
 	lsls r0, r0, #2
 	adds r1, r5, r0
 	movs r0, #6
-	str r0, [r1]
+	str r0, [r1] @ Screen_GameOver.afterFade
 	movs r3, #0xb9
 	lsls r3, r3, #2
 	adds r1, r5, r3
 	movs r0, #4
-	str r0, [r1]
-	str r2, [r4]
+	str r0, [r1] @ Screen_GameOver.afterText
+	str r2, [r4] @ Screen_GameOver.stateTimer
 	b _080BD124
 _080BD05E:
 	movs r6, #0xb7
 	lsls r6, r6, #2
 	adds r1, r5, r6
 	movs r0, #5
-	str r0, [r1]
+	str r0, [r1] @ Screen_GameOver.state
 	movs r7, #0xb8
 	lsls r7, r7, #2
 	adds r1, r5, r7
 	movs r0, #7
-	str r0, [r1]
+	str r0, [r1] @ Screen_GameOver.afterFade
 	movs r0, #0xb9
 	lsls r0, r0, #2
 	adds r1, r5, r0
@@ -26557,7 +26557,7 @@ _080BD07C:
 	movs r1, #0xba
 	lsls r1, r1, #2
 	adds r4, r5, r1
-	ldr r0, [r4]
+	ldr r0, [r4] @ Screen_GameOver.stateTimer
 	cmp r0, #0
 	bne _080BD0B4
 	adds r0, r5, #0
@@ -26577,7 +26577,7 @@ _080BD07C:
 	movs r3, #0
 	bl OptionMenu_AddTextId
 	movs r0, #1
-	str r0, [r4]
+	str r0, [r4] @ Screen_GameOver.stateTimer
 _080BD0B4:
 	adds r0, r5, #0
 	bl OptionMenu_StepScroll
@@ -26605,7 +26605,7 @@ _080BD0E2:
 	movs r2, #0xb4
 	lsls r2, r2, #2
 	adds r0, r5, r2
-	ldr r2, [r0]
+	ldr r2, [r0] @ Screen_GameOver+0x2D0
 	cmp r2, #0
 	beq _080BD0FC
 	cmp r2, #1
@@ -26622,9 +26622,9 @@ _080BD0FC:
 	movs r6, #0xb8
 	lsls r6, r6, #2
 	adds r1, r5, r6
-	ldr r1, [r1]
-	str r1, [r0]
-	str r2, [r4]
+	ldr r1, [r1] @ Screen_GameOver.afterFade
+	str r1, [r0] @ Screen_GameOver.state
+	str r2, [r4] @ Screen_GameOver.stateTimer
 	b _080BD124
 _080BD110:
 	movs r7, #0xb7
@@ -26633,11 +26633,11 @@ _080BD110:
 	movs r2, #0xb9
 	lsls r2, r2, #2
 	adds r0, r5, r2
-	ldr r0, [r0]
+	ldr r0, [r0] @ Screen_GameOver.afterText
 _080BD11E:
-	str r0, [r1]
+	str r0, [r1] @ Screen_GameOver.state
 	movs r0, #0
-	str r0, [r4]
+	str r0, [r4] @ Screen_GameOver.stateTimer
 _080BD124:
 	movs r2, #0x80
 	lsls r2, r2, #9
@@ -26649,7 +26649,7 @@ _080BD132:
 	movs r3, #0xba
 	lsls r3, r3, #2
 	adds r4, r5, r3
-	ldr r0, [r4]
+	ldr r0, [r4] @ Screen_GameOver.stateTimer
 	cmp r0, #0
 	bne _080BD16A
 	adds r0, r5, #0
@@ -26660,31 +26660,31 @@ _080BD132:
 	movs r6, #0xbb
 	lsls r6, r6, #2
 	adds r1, r5, r6
-	strh r0, [r1]
+	strh r0, [r1] @ Screen_GameOver.messageText
 	ldr r0, _080BD1C8 @ =gTextWidth
 	ldrh r1, [r0]
 	ldr r7, _080BD1CC @ =0x000002EE
 	adds r0, r5, r7
-	strh r1, [r0]
+	strh r1, [r0] @ Screen_GameOver.messageWidth
 	ldr r0, _080BD1D0 @ =gTextHeight
 	ldrh r1, [r0]
 	movs r2, #0xbc
 	lsls r2, r2, #2
 	adds r0, r5, r2
-	strh r1, [r0]
+	strh r1, [r0] @ Screen_GameOver.messageHeight
 _080BD16A:
-	ldr r0, [r4]
+	ldr r0, [r4] @ Screen_GameOver.stateTimer
 	adds r0, #1
-	str r0, [r4]
+	str r0, [r4] @ Screen_GameOver.stateTimer
 	movs r3, #0xbb
 	lsls r3, r3, #2
 	adds r0, r5, r3
 	movs r6, #0
-	ldrsh r0, [r0, r6]
+	ldrsh r0, [r0, r6] @ Screen_GameOver.messageText
 	ldr r7, _080BD1CC @ =0x000002EE
 	adds r1, r5, r7
 	movs r3, #0
-	ldrsh r2, [r1, r3]
+	ldrsh r2, [r1, r3] @ Screen_GameOver.messageWidth
 	lsrs r1, r2, #0x1f
 	adds r2, r2, r1
 	asrs r2, r2, #1
@@ -26694,7 +26694,7 @@ _080BD16A:
 	lsls r6, r6, #2
 	adds r2, r5, r6
 	movs r7, #0
-	ldrsh r3, [r2, r7]
+	ldrsh r3, [r2, r7] @ Screen_GameOver.messageHeight
 	lsrs r2, r3, #0x1f
 	adds r3, r3, r2
 	asrs r3, r3, #1
@@ -26702,7 +26702,7 @@ _080BD16A:
 	subs r2, r2, r3
 	movs r3, #0
 	bl Sprite_Draw
-	ldr r0, [r4]
+	ldr r0, [r4] @ Screen_GameOver.stateTimer
 	cmp r0, #0x1e
 	bne _080BD274
 	ldr r0, _080BD1D4 @ =gCurrentSaveSlot
@@ -26733,17 +26733,17 @@ _080BD1DC:
 	lsls r6, r6, #2
 	adds r0, r5, r6
 _080BD1E2:
-	str r1, [r0]
+	str r1, [r0] @ Screen_GameOver.state
 _080BD1E4:
 	movs r0, #0
-	str r0, [r4]
+	str r0, [r4] @ Screen_GameOver.stateTimer
 	b _080BD274
 _080BD1EA:
 	ldr r0, _080BD1F8 @ =gGameState
 	adds r0, #0xe6
 	movs r2, #0
 	movs r1, #2
-	strh r1, [r0]
+	strh r1, [r0] @ GameState.nextScreen
 	ldr r0, [r3]
 	b _080BD272
 _080BD1F8:
@@ -26752,7 +26752,7 @@ _080BD1FC:
 	movs r7, #0xba
 	lsls r7, r7, #2
 	adds r4, r5, r7
-	ldr r0, [r4]
+	ldr r0, [r4] @ Screen_GameOver.stateTimer
 	cmp r0, #0
 	bne _080BD21C
 	adds r0, r5, #0
@@ -26762,7 +26762,7 @@ _080BD1FC:
 	movs r2, #0x3c
 	bl OptionMenu_SetTitleId
 	movs r0, #1
-	str r0, [r4]
+	str r0, [r4] @ Screen_GameOver.stateTimer
 _080BD21C:
 	ldr r0, _080BD28C @ =gKeysNew
 	ldrh r1, [r0]
@@ -26774,15 +26774,15 @@ _080BD21C:
 	adds r0, #0xe6
 	movs r2, #0
 	movs r1, #2
-	strh r1, [r0]
+	strh r1, [r0] @ GameState.nextScreen
 	ldr r0, _080BD294 @ =gFrontend
 	ldr r0, [r0]
-	strh r2, [r0, #0x10]
+	strh r2, [r0, #0x10] @ Frontend.nextScreen
 _080BD238:
 	movs r0, #0xba
 	lsls r0, r0, #2
 	adds r4, r5, r0
-	ldr r0, [r4]
+	ldr r0, [r4] @ Screen_GameOver.stateTimer
 	cmp r0, #0
 	bne _080BD258
 	adds r0, r5, #0
@@ -26792,7 +26792,7 @@ _080BD238:
 	movs r2, #0x3c
 	bl OptionMenu_SetTitleId
 	movs r0, #1
-	str r0, [r4]
+	str r0, [r4] @ Screen_GameOver.stateTimer
 _080BD258:
 	ldr r0, _080BD28C @ =gKeysNew
 	ldrh r1, [r0]
@@ -26804,20 +26804,20 @@ _080BD258:
 	adds r0, #0xe6
 	movs r2, #0
 	movs r1, #2
-	strh r1, [r0]
+	strh r1, [r0] @ GameState.nextScreen
 	ldr r0, _080BD294 @ =gFrontend
 	ldr r0, [r0]
 _080BD272:
-	strh r2, [r0, #0x10]
+	strh r2, [r0, #0x10] @ Frontend.nextScreen
 _080BD274:
 	movs r2, #0xb6
 	lsls r2, r2, #2
 	adds r1, r5, r2
-	ldr r0, [r1]
+	ldr r0, [r1] @ Screen_GameOver.slideAngle
 	movs r3, #0x80
 	lsls r3, r3, #1
 	adds r0, r0, r3
-	str r0, [r1]
+	str r0, [r1] @ Screen_GameOver.slideAngle
 	pop {r4, r5, r6, r7}
 	pop {r0}
 	bx r0
@@ -26834,7 +26834,7 @@ GameOver_Draw:
 	push {lr}
 	ldr r0, _080BD2A8 @ =gFrontend
 	ldr r0, [r0]
-	ldr r0, [r0, #0x14]
+	ldr r0, [r0, #0x14] @ Frontend.screen
 	bl OptionMenu_Draw
 	pop {r0}
 	bx r0
@@ -26846,7 +26846,7 @@ GameOver_VBlank:
 	push {r4, lr}
 	ldr r0, _080BD2C4 @ =gFrontend
 	ldr r0, [r0]
-	ldr r4, [r0, #0x14]
+	ldr r4, [r0, #0x14] @ Frontend.screen
 	bl IrqVBlank
 	adds r0, r4, #0
 	bl OptionMenu_Draw
@@ -26861,7 +26861,7 @@ GameOver_Destroy:
 	push {lr}
 	ldr r0, _080BD2D8 @ =gFrontend
 	ldr r0, [r0]
-	ldr r0, [r0, #0x14]
+	ldr r0, [r0, #0x14] @ Frontend.screen
 	bl Free
 	pop {r0}
 	bx r0
@@ -26877,22 +26877,22 @@ PlayerCountSelect_Init:
 	adds r4, r0, #0
 	ldr r0, _080BD348 @ =gFrontend
 	ldr r0, [r0]
-	str r4, [r0, #0x14]
+	str r4, [r0, #0x14] @ Frontend.screen
 	movs r0, #0xcb
 	bl LoadBackground
 	ldr r2, _080BD34C @ =gRoomTable
 	ldr r5, _080BD350 @ =gBackground
 	ldr r0, [r5]
 	movs r3, #6
-	ldrsh r1, [r0, r3]
+	ldrsh r1, [r0, r3] @ Background.room
 	movs r0, #0x64
 	muls r0, r1, r0
 	adds r0, r0, r2
-	ldrh r0, [r0, #0xc]
+	ldrh r0, [r0, #0xc] @ RoomRecord.placements
 	bl Placements_Load
 	ldr r0, [r5]
 	movs r1, #6
-	ldrsh r0, [r0, r1]
+	ldrsh r0, [r0, r1] @ Background.room
 	bl Room_LoadObjectList
 	movs r0, #0
 	strh r0, [r4]
@@ -26933,7 +26933,7 @@ PlayerCountSelect_Update:
 	push {r4, r5, r6, lr}
 	ldr r3, _080BD3A4 @ =gFrontend
 	ldr r0, [r3]
-	ldr r5, [r0, #0x14]
+	ldr r5, [r0, #0x14] @ Frontend.screen
 	ldr r2, _080BD3A8 @ =gKeysNew
 	ldrh r1, [r2]
 	movs r0, #0xc0
@@ -26946,10 +26946,10 @@ PlayerCountSelect_Update:
 	movs r1, #0x7f
 	adds r2, r6, #0
 	bl PlaySfx
-	ldrh r0, [r5]
+	ldrh r0, [r5] @ Screen_PlayerCountSelect+0x0
 	movs r1, #1
 	eors r0, r1
-	strh r0, [r5]
+	strh r0, [r5] @ Screen_PlayerCountSelect+0x0
 	lsls r0, r0, #0x10
 	asrs r4, r0, #0x10
 	cmp r4, #0
@@ -26957,11 +26957,11 @@ PlayerCountSelect_Update:
 	adds r0, r6, #0
 	bl BgPalette_CrossFadeApply
 	movs r1, #2
-	ldrsh r0, [r5, r1]
+	ldrsh r0, [r5, r1] @ Screen_PlayerCountSelect+0x2
 	bl TextSprite_ResetWave
 	ldr r1, _080BD3AC @ =gGameState
 	movs r0, #1
-	strh r0, [r1]
+	strh r0, [r1] @ GameState.mode
 	b _080BD3C2
 _080BD3A4:
 	.word gFrontend
@@ -26973,14 +26973,14 @@ _080BD3B0:
 	movs r0, #0
 	bl BgPalette_CrossFadeApply
 	movs r1, #6
-	ldrsh r0, [r5, r1]
+	ldrsh r0, [r5, r1] @ Screen_PlayerCountSelect+0x6
 	bl TextSprite_ResetWave
 	ldr r0, _080BD3EC @ =gGameState
-	strh r4, [r0]
+	strh r4, [r0] @ GameState.mode
 _080BD3C2:
 	ldr r2, _080BD3F0 @ =gFrontend
 	ldr r0, [r2]
-	ldr r1, [r0, #4]
+	ldr r1, [r0, #4] @ Frontend.fade
 	ldr r0, _080BD3F4 @ =0x0000FFFF
 	strh r0, [r1, #6]
 	adds r3, r2, #0
@@ -26992,12 +26992,12 @@ _080BD3D0:
 	cmp r0, #0
 	beq _080BD410
 	movs r0, #0
-	ldrsh r1, [r5, r0]
+	ldrsh r1, [r5, r0] @ Screen_PlayerCountSelect+0x0
 	cmp r1, #0
 	beq _080BD3FC
 	ldr r1, _080BD3EC @ =gGameState
 	movs r0, #1
-	strh r0, [r1]
+	strh r0, [r1] @ GameState.mode
 	adds r4, r1, #0
 	b _080BD402
 _080BD3EC:
@@ -27010,16 +27010,16 @@ _080BD3F8:
 	.word gKeysNew
 _080BD3FC:
 	ldr r0, _080BD430 @ =gGameState
-	strh r1, [r0]
+	strh r1, [r0] @ GameState.mode
 	adds r4, r0, #0
 _080BD402:
 	ldr r1, [r3]
 	movs r0, #0
-	strh r0, [r1, #0x10]
+	strh r0, [r1, #0x10] @ Frontend.nextScreen
 	adds r1, r4, #0
 	adds r1, #0xe6
 	movs r0, #0x20
-	strh r0, [r1]
+	strh r0, [r1] @ GameState.nextScreen
 _080BD410:
 	ldrh r1, [r2]
 	movs r0, #2
@@ -27030,9 +27030,9 @@ _080BD410:
 	adds r0, #0xe6
 	movs r2, #0
 	movs r1, #0x1e
-	strh r1, [r0]
+	strh r1, [r0] @ GameState.nextScreen
 	ldr r0, [r3]
-	strh r2, [r0, #0x10]
+	strh r2, [r0, #0x10] @ Frontend.nextScreen
 _080BD428:
 	pop {r4, r5, r6}
 	pop {r0}
@@ -27046,13 +27046,13 @@ PlayerCountSelect_Draw:
 	push {r4, lr}
 	ldr r0, _080BD450 @ =gFrontend
 	ldr r0, [r0]
-	ldr r4, [r0, #0x14]
+	ldr r4, [r0, #0x14] @ Frontend.screen
 	movs r1, #0
-	ldrsh r0, [r4, r1]
+	ldrsh r0, [r4, r1] @ Screen_PlayerCountSelect+0x0
 	cmp r0, #0
 	beq _080BD454
 	movs r1, #6
-	ldrsh r0, [r4, r1]
+	ldrsh r0, [r4, r1] @ Screen_PlayerCountSelect+0x6
 	bl TextSprite_Wave
 	b _080BD45C
 	.hword 0x0000 @ alignment padding
@@ -27060,19 +27060,19 @@ _080BD450:
 	.word gFrontend
 _080BD454:
 	movs r1, #2
-	ldrsh r0, [r4, r1]
+	ldrsh r0, [r4, r1] @ Screen_PlayerCountSelect+0x2
 	bl TextSprite_Wave
 _080BD45C:
 	movs r1, #2
-	ldrsh r0, [r4, r1]
+	ldrsh r0, [r4, r1] @ Screen_PlayerCountSelect+0x2
 	movs r1, #0x64
 	movs r2, #0x23
 	movs r3, #0
 	bl Sprite_Draw
 	movs r1, #6
-	ldrsh r0, [r4, r1]
+	ldrsh r0, [r4, r1] @ Screen_PlayerCountSelect+0x6
 	movs r1, #8
-	ldrsh r2, [r4, r1]
+	ldrsh r2, [r4, r1] @ Screen_PlayerCountSelect+0x8
 	movs r1, #0x8c
 	subs r1, r1, r2
 	movs r2, #0x64
@@ -27095,7 +27095,7 @@ PlayerCountSelect_Destroy:
 	push {lr}
 	ldr r0, _080BD4A0 @ =gFrontend
 	ldr r0, [r0]
-	ldr r0, [r0, #0x14]
+	ldr r0, [r0, #0x14] @ Frontend.screen
 	bl Free
 	pop {r0}
 	bx r0
@@ -27178,18 +27178,18 @@ VideoHeroes_Init:
 	adds r7, r0, #0
 	ldr r0, _080BD840 @ =gFrontend
 	ldr r0, [r0]
-	str r7, [r0, #0x14]
+	str r7, [r0, #0x14] @ Frontend.screen
 	movs r0, #0xd6
 	bl LoadBackground
 	ldr r2, _080BD844 @ =gRoomTable
 	ldr r0, _080BD848 @ =gBackground
 	ldr r0, [r0]
 	movs r3, #6
-	ldrsh r1, [r0, r3]
+	ldrsh r1, [r0, r3] @ Background.room
 	movs r0, #0x64
 	muls r0, r1, r0
 	adds r0, r0, r2
-	ldrh r0, [r0, #0xc]
+	ldrh r0, [r0, #0xc] @ RoomRecord.placements
 	bl Placements_Load
 	bl Snd_GetCurrentSong
 	cmp r0, #9
@@ -27432,7 +27432,7 @@ _080BD56A:
 	adds r2, r0, #0
 	adds r2, #0x9e
 	movs r0, #0
-	ldrsb r0, [r2, r0]
+	ldrsb r0, [r2, r0] @ GameState.videoHeroRank
 	cmp r0, r1
 	beq _080BD796
 	strh r0, [r6]
@@ -27552,10 +27552,10 @@ VideoHeroes_Update:
 	push {r4, r5, r6, lr}
 	ldr r0, _080BD888 @ =gFrontend
 	ldr r1, [r0]
-	ldr r5, [r1, #0x14]
+	ldr r5, [r1, #0x14] @ Frontend.screen
 	adds r1, r5, #0
 	adds r1, #0xd4
-	ldr r1, [r1]
+	ldr r1, [r1] @ Screen_VideoHeroes.state
 	adds r3, r0, #0
 	cmp r1, #0xa
 	bls _080BD87E
@@ -27585,9 +27585,9 @@ _080BD890: @ jump table
 _080BD8BC:
 	adds r1, r5, #0
 	adds r1, #0xd8
-	ldr r0, [r1]
+	ldr r0, [r1] @ Screen_VideoHeroes.stateTimer
 	adds r0, #1
-	str r0, [r1]
+	str r0, [r1] @ Screen_VideoHeroes.stateTimer
 	adds r6, r1, #0
 	cmp r0, #0x3b
 	bgt _080BD8CE
@@ -27599,7 +27599,7 @@ _080BD8CE:
 	adds r3, r0, #0
 	adds r3, #0x9e
 	movs r1, #0
-	ldrsb r1, [r3, r1]
+	ldrsb r1, [r3, r1] @ GameState.videoHeroRank
 	movs r0, #1
 	rsbs r0, r0, #0
 	cmp r1, r0
@@ -27620,7 +27620,7 @@ _080BD8F4:
 	b _080BD916
 _080BD900:
 	movs r0, #0
-	ldrsb r0, [r3, r0]
+	ldrsb r0, [r3, r0] @ GameState.videoHeroRank
 	cmp r2, r0
 	ble _080BD910
 	adds r1, r5, #0
@@ -27632,19 +27632,19 @@ _080BD910:
 	adds r1, #0xd4
 	movs r0, #8
 _080BD916:
-	str r0, [r1]
+	str r0, [r1] @ Screen_VideoHeroes.state
 	ldr r0, _080BD924 @ =gGameState
 	adds r0, #0x9e
 	movs r1, #0
-	strb r2, [r0]
-	str r1, [r6]
+	strb r2, [r0] @ GameState.videoHeroRank
+	str r1, [r6] @ Screen_VideoHeroes.stateTimer
 	b _080BDBFA
 _080BD924:
 	.word gGameState
 _080BD928:
 	adds r0, r5, #0
 	adds r0, #0xd8
-	ldr r1, [r0]
+	ldr r1, [r0] @ Screen_VideoHeroes.stateTimer
 	adds r6, r0, #0
 	adds r4, r5, #0
 	adds r4, #0xd0
@@ -27655,12 +27655,12 @@ _080BD928:
 	movs r2, #0x64
 	movs r3, #1
 	bl DialogBox_CreateFromId
-	str r0, [r4]
-	ldr r0, [r6]
+	str r0, [r4] @ Screen_VideoHeroes.dialog
+	ldr r0, [r6] @ Screen_VideoHeroes.stateTimer
 	adds r0, #1
-	str r0, [r6]
+	str r0, [r6] @ Screen_VideoHeroes.stateTimer
 _080BD94C:
-	ldr r0, [r4]
+	ldr r0, [r4] @ Screen_VideoHeroes.dialog
 	bl DialogBox_Update
 	cmp r0, #0
 	bne _080BD958
@@ -27669,7 +27669,7 @@ _080BD958:
 	adds r0, r5, #0
 	adds r0, #0xbe
 	movs r1, #0
-	ldrsh r0, [r0, r1]
+	ldrsh r0, [r0, r1] @ Screen_VideoHeroes+0xBE
 	cmp r0, #2
 	beq _080BD986
 	cmp r0, #2
@@ -27706,12 +27706,12 @@ _080BD996:
 	adds r1, #0xd4
 	movs r0, #6
 _080BD99C:
-	str r0, [r1]
+	str r0, [r1] @ Screen_VideoHeroes.state
 	b _080BDBA2
 _080BD9A0:
 	adds r6, r5, #0
 	adds r6, #0xd8
-	ldr r0, [r6]
+	ldr r0, [r6] @ Screen_VideoHeroes.stateTimer
 	adds r4, r5, #0
 	adds r4, #0xd0
 	cmp r0, #0
@@ -27721,12 +27721,12 @@ _080BD9A0:
 	movs r2, #0x64
 	movs r3, #1
 	bl DialogBox_CreateFromId
-	str r0, [r4]
-	ldr r0, [r6]
+	str r0, [r4] @ Screen_VideoHeroes.dialog
+	ldr r0, [r6] @ Screen_VideoHeroes.stateTimer
 	adds r0, #1
-	str r0, [r6]
+	str r0, [r6] @ Screen_VideoHeroes.stateTimer
 _080BD9C2:
-	ldr r0, [r4]
+	ldr r0, [r4] @ Screen_VideoHeroes.dialog
 	bl DialogBox_Update
 	cmp r0, #0
 	bne _080BD9CE
@@ -27742,7 +27742,7 @@ _080BD9D8:
 _080BD9DC:
 	adds r6, r5, #0
 	adds r6, #0xd8
-	ldr r0, [r6]
+	ldr r0, [r6] @ Screen_VideoHeroes.stateTimer
 	adds r4, r5, #0
 	adds r4, #0xd0
 	cmp r0, #0
@@ -27759,12 +27759,12 @@ _080BD9DC:
 	movs r2, #0x64
 	movs r3, #1
 	bl DialogBox_CreateFromId
-	str r0, [r4]
-	ldr r0, [r6]
+	str r0, [r4] @ Screen_VideoHeroes.dialog
+	ldr r0, [r6] @ Screen_VideoHeroes.stateTimer
 	adds r0, #1
-	str r0, [r6]
+	str r0, [r6] @ Screen_VideoHeroes.stateTimer
 _080BDA0E:
-	ldr r0, [r4]
+	ldr r0, [r4] @ Screen_VideoHeroes.dialog
 	bl DialogBox_Update
 	cmp r0, #0
 	bne _080BDA1A
@@ -27777,7 +27777,7 @@ _080BDA1A:
 _080BDA22:
 	adds r6, r5, #0
 	adds r6, #0xd8
-	ldr r0, [r6]
+	ldr r0, [r6] @ Screen_VideoHeroes.stateTimer
 	adds r4, r5, #0
 	adds r4, #0xd0
 	cmp r0, #0
@@ -27793,12 +27793,12 @@ _080BDA22:
 	movs r2, #0x64
 	movs r3, #1
 	bl DialogBox_CreateFromId
-	str r0, [r4]
-	ldr r0, [r6]
+	str r0, [r4] @ Screen_VideoHeroes.dialog
+	ldr r0, [r6] @ Screen_VideoHeroes.stateTimer
 	adds r0, #1
-	str r0, [r6]
+	str r0, [r6] @ Screen_VideoHeroes.stateTimer
 _080BDA52:
-	ldr r0, [r4]
+	ldr r0, [r4] @ Screen_VideoHeroes.dialog
 	bl DialogBox_Update
 	cmp r0, #0
 	bne _080BDA5E
@@ -27814,7 +27814,7 @@ _080BDA68:
 _080BDA6C:
 	adds r6, r5, #0
 	adds r6, #0xd8
-	ldr r0, [r6]
+	ldr r0, [r6] @ Screen_VideoHeroes.stateTimer
 	adds r4, r5, #0
 	adds r4, #0xd0
 	cmp r0, #0
@@ -27825,12 +27825,12 @@ _080BDA6C:
 	movs r2, #0x64
 	movs r3, #1
 	bl DialogBox_CreateFromId
-	str r0, [r4]
-	ldr r0, [r6]
+	str r0, [r4] @ Screen_VideoHeroes.dialog
+	ldr r0, [r6] @ Screen_VideoHeroes.stateTimer
 	adds r0, #1
-	str r0, [r6]
+	str r0, [r6] @ Screen_VideoHeroes.stateTimer
 _080BDA90:
-	ldr r0, [r4]
+	ldr r0, [r4] @ Screen_VideoHeroes.dialog
 	bl DialogBox_Update
 	cmp r0, #0
 	bne _080BDA9C
@@ -27843,7 +27843,7 @@ _080BDA9C:
 _080BDAA4:
 	adds r6, r5, #0
 	adds r6, #0xd8
-	ldr r0, [r6]
+	ldr r0, [r6] @ Screen_VideoHeroes.stateTimer
 	adds r4, r5, #0
 	adds r4, #0xd0
 	cmp r0, #0
@@ -27854,7 +27854,7 @@ _080BDAA4:
 _080BDAB8:
 	adds r0, r5, #0
 	adds r0, #0xd8
-	ldr r1, [r0]
+	ldr r1, [r0] @ Screen_VideoHeroes.stateTimer
 	adds r6, r0, #0
 	adds r4, r5, #0
 	adds r4, #0xd0
@@ -27864,8 +27864,8 @@ _080BDAB8:
 	adds r1, r5, #0
 	adds r1, #0xbe
 	movs r2, #0
-	ldrsh r1, [r1, r2]
-	ldr r0, [r0]
+	ldrsh r1, [r1, r2] @ Screen_VideoHeroes+0xBE
+	ldr r0, [r0] @ Screen_VideoHeroes+0x18
 	cmp r0, r1
 	beq _080BDB1C
 	cmp r1, #2
@@ -27903,7 +27903,7 @@ _080BDB04:
 	bl DialogBox_CreateFromId
 	adds r1, r5, #0
 	adds r1, #0xd0
-	str r0, [r1]
+	str r0, [r1] @ Screen_VideoHeroes.dialog
 	adds r4, r1, #0
 	b _080BDB2C
 _080BDB1C:
@@ -27914,11 +27914,11 @@ _080BDB20:
 	movs r2, #0x64
 	movs r3, #1
 	bl DialogBox_CreateFromId
-	str r0, [r4]
+	str r0, [r4] @ Screen_VideoHeroes.dialog
 _080BDB2C:
-	ldr r0, [r6]
+	ldr r0, [r6] @ Screen_VideoHeroes.stateTimer
 	adds r0, #1
-	str r0, [r6]
+	str r0, [r6] @ Screen_VideoHeroes.stateTimer
 	movs r0, #0x8d
 	lsls r0, r0, #1
 	movs r2, #0x80
@@ -27929,7 +27929,7 @@ _080BDB2C:
 _080BDB42:
 	adds r6, r5, #0
 	adds r6, #0xd8
-	ldr r0, [r6]
+	ldr r0, [r6] @ Screen_VideoHeroes.stateTimer
 	adds r4, r5, #0
 	adds r4, #0xd0
 	cmp r0, #0
@@ -27941,7 +27941,7 @@ _080BDB54:
 _080BDB58:
 	adds r0, r5, #0
 	adds r0, #0xd8
-	ldr r1, [r0]
+	ldr r1, [r0] @ Screen_VideoHeroes.stateTimer
 	adds r6, r0, #0
 	adds r4, r5, #0
 	adds r4, #0xd0
@@ -27963,12 +27963,12 @@ _080BDB7E:
 	movs r2, #0x64
 	movs r3, #1
 	bl DialogBox_CreateFromId
-	str r0, [r4]
-	ldr r0, [r6]
+	str r0, [r4] @ Screen_VideoHeroes.dialog
+	ldr r0, [r6] @ Screen_VideoHeroes.stateTimer
 	adds r0, #1
-	str r0, [r6]
+	str r0, [r6] @ Screen_VideoHeroes.stateTimer
 _080BDB90:
-	ldr r0, [r4]
+	ldr r0, [r4] @ Screen_VideoHeroes.dialog
 	bl DialogBox_Update
 	cmp r0, #0
 	beq _080BDBFA
@@ -27976,10 +27976,10 @@ _080BDB90:
 	adds r0, #0xd4
 	movs r1, #0xa
 _080BDBA0:
-	str r1, [r0]
+	str r1, [r0] @ Screen_VideoHeroes.state
 _080BDBA2:
 	movs r0, #0
-	str r0, [r6]
+	str r0, [r6] @ Screen_VideoHeroes.stateTimer
 	b _080BDBFA
 _080BDBA8:
 	.word 0x00000363
@@ -27994,25 +27994,25 @@ _080BDBAC:
 	movs r1, #0xeb
 	lsls r1, r1, #2
 	adds r0, r2, r1
-	ldrb r0, [r0]
+	ldrb r0, [r0] @ GameState.showVideoHeroes
 	cmp r0, #0
 	beq _080BDBF4
 	ldr r1, [r3]
 	movs r0, #0
-	strh r0, [r1, #0x10]
+	strh r0, [r1, #0x10] @ Frontend.nextScreen
 	adds r1, r2, #0
 	adds r1, #0xe6
 	movs r0, #0x30
-	strh r0, [r1]
+	strh r0, [r1] @ GameState.nextScreen
 	adds r1, #2
 	movs r0, #1
-	strh r0, [r1]
+	strh r0, [r1] @ GameState.saveMessage
 	adds r1, #8
 	movs r0, #0xe
-	str r0, [r1]
+	str r0, [r1] @ GameState.afterSaveExit
 	subs r1, #4
 	ldr r0, _080BDBF0 @ =0x0000FFFF
-	strh r0, [r1]
+	strh r0, [r1] @ GameState.afterSaveScreen
 	b _080BDBFA
 _080BDBE8:
 	.word gKeysNew
@@ -28023,7 +28023,7 @@ _080BDBF0:
 _080BDBF4:
 	ldr r1, [r3]
 	movs r0, #3
-	strh r0, [r1, #0x10]
+	strh r0, [r1, #0x10] @ Frontend.nextScreen
 _080BDBFA:
 	pop {r4, r5, r6}
 	pop {r0}
@@ -28039,7 +28039,7 @@ VideoHeroes_Draw:
 	sub sp, #4
 	ldr r0, _080BDC44 @ =gFrontend
 	ldr r0, [r0]
-	ldr r0, [r0, #0x14]
+	ldr r0, [r0, #0x14] @ Frontend.screen
 	mov sb, r0
 	movs r0, #0
 	mov sl, r0
@@ -28049,7 +28049,7 @@ VideoHeroes_Draw:
 _080BDC1E:
 	ldr r0, _080BDC48 @ =gSprites
 	movs r3, #0x1c
-	ldrsh r2, [r7, r3]
+	ldrsh r2, [r7, r3] @ Screen_VideoHeroes.cursorA
 	movs r3, #0x34
 	adds r1, r2, #0
 	muls r1, r3, r1
@@ -28058,7 +28058,7 @@ _080BDC1E:
 	movs r0, #0
 	mov r8, r0
 	movs r1, #0xc
-	ldrsh r0, [r4, r1]
+	ldrsh r0, [r4, r1] @ Sprite.bank
 	cmp r0, #0x81
 	beq _080BDC76
 	cmp r0, #0x81
@@ -28122,11 +28122,11 @@ _080BDC9C:
 	bl Sprite_AdvanceFrameLooped
 _080BDCA4:
 	movs r1, #0x22
-	ldrsh r0, [r7, r1]
+	ldrsh r0, [r7, r1] @ Screen_VideoHeroes+0x22
 	cmp r0, #4
 	bne _080BDCBC
 	movs r3, #0xc
-	ldrsh r0, [r4, r3]
+	ldrsh r0, [r4, r3] @ Sprite.bank
 	cmp r0, #0
 	beq _080BDCBC
 	movs r0, #0x40
@@ -28135,29 +28135,29 @@ _080BDCA4:
 	mov r8, r1
 _080BDCBC:
 	movs r3, #0x1e
-	ldrsh r0, [r7, r3]
+	ldrsh r0, [r7, r3] @ Screen_VideoHeroes.cursorB
 	movs r1, #0x20
 	bl Sprite_AdvanceFrameLooped
 	movs r1, #0x1c
-	ldrsh r0, [r7, r1]
+	ldrsh r0, [r7, r1] @ Screen_VideoHeroes.cursorA
 	mov r1, sb
 	adds r1, #0x24
 	add r1, sl
-	ldr r1, [r1]
+	ldr r1, [r1] @ Screen_VideoHeroes+0x24
 	mov r2, sb
 	adds r2, #0x28
 	add r2, sl
-	ldr r2, [r2]
+	ldr r2, [r2] @ Screen_VideoHeroes+0x28
 	mov r3, r8
 	bl Sprite_Draw
 	mov r5, sb
 	adds r5, #0x2c
 	add r5, sl
-	ldr r1, [r5]
+	ldr r1, [r5] @ Screen_VideoHeroes+0x2C
 	mov r4, sb
 	adds r4, #0x30
 	add r4, sl
-	ldr r2, [r4]
+	ldr r2, [r4] @ Screen_VideoHeroes+0x30
 	movs r6, #0x40
 	mov r3, r8
 	ands r6, r3
@@ -28165,10 +28165,10 @@ _080BDCBC:
 	adds r3, r6, #0
 	bl DigitCounter_Draw
 	movs r1, #0x1e
-	ldrsh r0, [r7, r1]
-	ldr r1, [r5]
+	ldrsh r0, [r7, r1] @ Screen_VideoHeroes.cursorB
+	ldr r1, [r5] @ Screen_VideoHeroes+0x2C
 	adds r1, #2
-	ldr r2, [r4]
+	ldr r2, [r4] @ Screen_VideoHeroes+0x30
 	subs r2, #0x16
 	adds r3, r6, #0
 	bl Sprite_Draw
@@ -28205,7 +28205,7 @@ VideoHeroes_Destroy:
 	push {lr}
 	ldr r0, _080BDD50 @ =gFrontend
 	ldr r0, [r0]
-	ldr r0, [r0, #0x14]
+	ldr r0, [r0, #0x14] @ Frontend.screen
 	bl Free
 	pop {r0}
 	bx r0
@@ -28225,13 +28225,13 @@ IntroLogos_InitScroll:
 	movs r5, #0x80
 	lsls r5, r5, #7
 _080BDD68:
-	ldr r0, [r2]
-	str r4, [r0, #0x30]
-	str r7, [r0, #0x2c]
-	ldr r1, [r2, #0x1c]
+	ldr r0, [r2] @ Screen_IntroLogos.effect04
+	str r4, [r0, #0x30] @ Effect.y
+	str r7, [r0, #0x2c] @ Effect.x
+	ldr r1, [r2, #0x1c] @ Screen_IntroLogos.effect20
 	lsls r0, r3, #0xe
-	str r0, [r1, #0x30]
-	str r6, [r1, #0x2c]
+	str r0, [r1, #0x30] @ Effect.y
+	str r6, [r1, #0x2c] @ Effect.x
 	adds r4, r4, r5
 	adds r2, #4
 	adds r3, #1
@@ -28248,15 +28248,15 @@ _080BDD88:
 IntroLogos_UpdateScroll:
 	push {r4, r5, lr}
 	adds r2, r1, #0
-	ldm r0!, {r1}
-	strh r2, [r1, #0x28]
+	ldm r0!, {r1} @ Screen_IntroLogos.logoEffect
+	strh r2, [r1, #0x28] @ Effect.velY
 	rsbs r4, r2, #0
 	adds r5, r0, #0
 	adds r3, r5, #0
 	movs r1, #6
 _080BDD9C:
-	ldm r3!, {r0}
-	strh r4, [r0, #0x28]
+	ldm r3!, {r0} @ Screen_IntroLogos.effect04
+	strh r4, [r0, #0x28] @ Effect.velY
 	subs r1, #1
 	cmp r1, #0
 	bge _080BDD9C
@@ -28264,8 +28264,8 @@ _080BDD9C:
 	adds r3, #0x1c
 	movs r1, #6
 _080BDDAC:
-	ldm r3!, {r0}
-	strh r2, [r0, #0x28]
+	ldm r3!, {r0} @ Screen_IntroLogos.effect20
+	strh r2, [r0, #0x28] @ Effect.velY
 	subs r1, #1
 	cmp r1, #0
 	bge _080BDDAC
@@ -28287,12 +28287,12 @@ IntroLogos_Init:
 	str r0, [sp, #4]
 	movs r0, #1
 	ldr r1, [sp, #4]
-	str r0, [r1, #0x3c]
+	str r0, [r1, #0x3c] @ Screen_IntroLogos.step
 	subs r0, #2
-	str r0, [r1, #0x40]
+	str r0, [r1, #0x40] @ Screen_IntroLogos.lastStep
 	ldr r0, _080BDEB8 @ =gFrontend
 	ldr r0, [r0]
-	str r1, [r0, #0x14]
+	str r1, [r0, #0x14] @ Frontend.screen
 	bl Snd_StopSong
 	bl Sfx_StopAll
 	movs r0, #0xae
@@ -28301,11 +28301,11 @@ IntroLogos_Init:
 	ldr r0, _080BDEC0 @ =gBackground
 	ldr r0, [r0]
 	movs r3, #6
-	ldrsh r1, [r0, r3]
+	ldrsh r1, [r0, r3] @ Background.room
 	movs r0, #0x64
 	muls r0, r1, r0
 	adds r0, r0, r2
-	ldrh r0, [r0, #0xc]
+	ldrh r0, [r0, #0xc] @ RoomRecord.placements
 	bl Placements_Load
 	ldr r2, _080BDEC4 @ =REG_BG1HOFS
 	movs r0, #0
@@ -28319,24 +28319,24 @@ IntroLogos_Init:
 	bl AnimBank_Load
 	adds r0, r4, #0
 	bl Effect_Spawn
-	ldr r1, [r0, #0x14]
+	ldr r1, [r0, #0x14] @ Effect.flags
 	movs r2, #0x80
 	lsls r2, r2, #3
 	orrs r1, r2
-	str r1, [r0, #0x14]
+	str r1, [r0, #0x14] @ Effect.flags
 	movs r1, #0xaf
 	lsls r1, r1, #8
-	str r1, [r0, #0x2c]
+	str r1, [r0, #0x2c] @ Effect.x
 	movs r1, #0xfc
 	lsls r1, r1, #6
-	str r1, [r0, #0x30]
+	str r1, [r0, #0x30] @ Effect.y
 	movs r1, #0xc0
-	strh r1, [r0, #0xe]
-	strh r1, [r0, #0x10]
+	strh r1, [r0, #0xe] @ Effect.scaleX
+	strh r1, [r0, #0x10] @ Effect.scaleY
 	movs r1, #0xfc
-	strb r1, [r0]
+	strb r1, [r0] @ Effect.order
 	movs r1, #2
-	strb r1, [r0, #1]
+	strb r1, [r0, #1] @ Effect.priority
 	movs r0, #0xa0
 	bl AnimBank_Load
 	movs r0, #0xa0
@@ -28356,25 +28356,25 @@ _080BDE6A:
 	movs r0, #0xa0
 	bl Effect_Spawn
 	mov r3, sl
-	str r3, [r0, #0x14]
+	str r3, [r0, #0x14] @ Effect.flags
 	mov r1, r8
-	strb r1, [r0, #1]
+	strb r1, [r0, #1] @ Effect.priority
 	mov r3, sb
-	strb r3, [r0]
-	strb r7, [r0, #0xb]
-	strb r6, [r0, #0xc]
-	str r0, [r4]
+	strb r3, [r0] @ Effect.order
+	strb r7, [r0, #0xb] @ Effect.marginTop
+	strb r6, [r0, #0xc] @ Effect.marginBottom
+	str r0, [r4] @ Screen_IntroLogos.effect04
 	movs r0, #0xa0
 	bl Effect_Spawn
 	mov r1, sl
-	str r1, [r0, #0x14]
+	str r1, [r0, #0x14] @ Effect.flags
 	mov r3, r8
-	strb r3, [r0, #1]
+	strb r3, [r0, #1] @ Effect.priority
 	mov r1, sb
-	strb r1, [r0]
-	strb r7, [r0, #0xb]
-	strb r6, [r0, #0xc]
-	str r0, [r4, #0x1c]
+	strb r1, [r0] @ Effect.order
+	strb r7, [r0, #0xb] @ Effect.marginTop
+	strb r6, [r0, #0xc] @ Effect.marginBottom
+	str r0, [r4, #0x1c] @ Screen_IntroLogos.effect20
 	adds r4, #4
 	adds r5, #1
 	cmp r5, #6
@@ -28403,14 +28403,14 @@ IntroLogos_PlayAmbientSfx:
 	push {r4, r5, lr}
 	ldr r0, _080BDF48 @ =gFrontend
 	ldr r0, [r0]
-	ldr r5, [r0, #0x14]
-	ldr r1, [r5]
-	ldrh r0, [r1, #0x20]
+	ldr r5, [r0, #0x14] @ Frontend.screen
+	ldr r1, [r5] @ Screen_IntroLogos.logoEffect
+	ldrh r0, [r1, #0x20] @ Effect.frame
 	lsls r0, r0, #0x10
 	asrs r0, r0, #0x18
 	cmp r0, #1
 	bne _080BDF08
-	ldrh r0, [r1, #0x22]
+	ldrh r0, [r1, #0x22] @ Effect.prevFrame
 	lsls r0, r0, #0x10
 	asrs r0, r0, #0x18
 	cmp r0, #1
@@ -28430,13 +28430,13 @@ IntroLogos_PlayAmbientSfx:
 	adds r1, r4, #0
 	bl PlaySfx
 _080BDF08:
-	ldr r1, [r5]
-	ldrh r0, [r1, #0x20]
+	ldr r1, [r5] @ Screen_IntroLogos.logoEffect
+	ldrh r0, [r1, #0x20] @ Effect.frame
 	lsls r0, r0, #0x10
 	asrs r0, r0, #0x18
 	cmp r0, #5
 	bne _080BDF40
-	ldrh r0, [r1, #0x22]
+	ldrh r0, [r1, #0x22] @ Effect.prevFrame
 	lsls r0, r0, #0x10
 	asrs r0, r0, #0x18
 	cmp r0, #5
@@ -28468,16 +28468,16 @@ IntroLogos_Update:
 	push {r4, r5, r6, lr}
 	ldr r0, _080BDF78 @ =gFrontend
 	ldr r0, [r0]
-	ldr r5, [r0, #0x14]
+	ldr r5, [r0, #0x14] @ Frontend.screen
 	movs r2, #0
-	ldr r0, [r5, #0x40]
-	ldr r1, [r5, #0x3c]
+	ldr r0, [r5, #0x40] @ Screen_IntroLogos.lastStep
+	ldr r1, [r5, #0x3c] @ Screen_IntroLogos.step
 	cmp r0, r1
 	beq _080BDF62
-	str r1, [r5, #0x40]
+	str r1, [r5, #0x40] @ Screen_IntroLogos.lastStep
 	movs r2, #1
 _080BDF62:
-	ldr r0, [r5, #0x3c]
+	ldr r0, [r5, #0x3c] @ Screen_IntroLogos.step
 	subs r0, #1
 	cmp r0, #8
 	bls _080BDF6C
@@ -28512,23 +28512,23 @@ _080BDFA4:
 	bl Effect_Spawn
 	movs r1, #0xee
 	lsls r1, r1, #7
-	str r1, [r0, #0x2c]
+	str r1, [r0, #0x2c] @ Effect.x
 	movs r1, #0xe6
 	lsls r1, r1, #8
-	str r1, [r0, #0x30]
+	str r1, [r0, #0x30] @ Effect.y
 	movs r1, #0x80
 	lsls r1, r1, #9
-	str r1, [r0, #0x14]
+	str r1, [r0, #0x14] @ Effect.flags
 	movs r2, #0
 	movs r1, #0x24
-	strh r1, [r0, #0x24]
-	strb r2, [r0]
-	strb r2, [r0, #1]
+	strh r1, [r0, #0x24] @ Effect.frameSpeed
+	strb r2, [r0] @ Effect.order
+	strb r2, [r0, #1] @ Effect.priority
 	movs r1, #0xc9
-	strb r1, [r0, #0xb]
+	strb r1, [r0, #0xb] @ Effect.marginTop
 	movs r1, #0x37
-	strb r1, [r0, #0xc]
-	str r0, [r5]
+	strb r1, [r0, #0xc] @ Effect.marginBottom
+	str r0, [r5] @ Screen_IntroLogos.logoEffect
 	ldr r1, _080BE024 @ =0xFFFFFF00
 	adds r0, r5, #0
 	bl IntroLogos_UpdateScroll
@@ -28539,7 +28539,7 @@ _080BDFA4:
 	bl PlaySfx
 	adds r1, r5, #0
 	adds r1, #0x50
-	strh r0, [r1]
+	strh r0, [r1] @ Screen_IntroLogos.logoSfx
 _080BDFF4:
 	bl IntroLogos_PlayAmbientSfx
 	ldr r0, _080BE028 @ =gKeysHeld
@@ -28552,8 +28552,8 @@ _080BDFF4:
 	adds r0, r5, #0
 	bl IntroLogos_UpdateScroll
 _080BE00C:
-	ldr r1, [r5]
-	ldr r0, [r1, #0x30]
+	ldr r1, [r5] @ Screen_IntroLogos.logoEffect
+	ldr r0, [r1, #0x30] @ Effect.y
 	asrs r0, r0, #8
 	cmp r0, #0x50
 	ble _080BE018
@@ -28561,9 +28561,9 @@ _080BE00C:
 _080BE018:
 	movs r0, #0xa0
 	lsls r0, r0, #7
-	str r0, [r1, #0x30]
+	str r0, [r1, #0x30] @ Effect.y
 	movs r0, #2
-	str r0, [r5, #0x3c]
+	str r0, [r5, #0x3c] @ Screen_IntroLogos.step
 	b _080BE33E
 _080BE024:
 	.word 0xFFFFFF00
@@ -28575,31 +28575,31 @@ _080BE030:
 	cmp r2, #0
 	beq _080BE058
 	movs r1, #0
-	str r1, [r5, #0x44]
-	ldr r0, [r5]
-	strh r1, [r0, #0x28]
+	str r1, [r5, #0x44] @ Screen_IntroLogos.timer
+	ldr r0, [r5] @ Screen_IntroLogos.logoEffect
+	strh r1, [r0, #0x28] @ Effect.velY
 	adds r2, r5, #0
 	adds r2, #0x50
 	movs r4, #0
 	adds r3, r5, #4
 	movs r1, #0xd
 _080BE046:
-	ldm r3!, {r0}
-	strh r4, [r0, #0x28]
+	ldm r3!, {r0} @ Screen_IntroLogos.effect04
+	strh r4, [r0, #0x28] @ Effect.velY
 	subs r1, #1
 	cmp r1, #0
 	bge _080BE046
 	movs r1, #0
-	ldrsh r0, [r2, r1]
+	ldrsh r0, [r2, r1] @ Screen_IntroLogos.logoSfx
 	bl Sfx_Stop
 _080BE058:
-	ldr r0, [r5, #0x44]
+	ldr r0, [r5, #0x44] @ Screen_IntroLogos.timer
 	cmp r0, #0x3b
 	bgt _080BE060
 	b _080BE2C0
 _080BE060:
 	movs r0, #3
-	str r0, [r5, #0x3c]
+	str r0, [r5, #0x3c] @ Screen_IntroLogos.step
 	b _080BE2C4
 _080BE066:
 	cmp r2, #0
@@ -28615,7 +28615,7 @@ _080BE066:
 	bl PlaySfx
 	adds r1, r5, #0
 	adds r1, #0x50
-	strh r0, [r1]
+	strh r0, [r1] @ Screen_IntroLogos.logoSfx
 _080BE086:
 	ldr r0, _080BE0BC @ =gKeysHeld
 	ldrh r1, [r0]
@@ -28628,8 +28628,8 @@ _080BE086:
 	adds r0, r5, #0
 	bl IntroLogos_UpdateScroll
 _080BE09C:
-	ldr r1, [r5]
-	ldr r0, [r1, #0x30]
+	ldr r1, [r5] @ Screen_IntroLogos.logoEffect
+	ldr r0, [r1, #0x30] @ Effect.y
 	asrs r0, r0, #8
 	cmp r0, #0xdb
 	bgt _080BE0A8
@@ -28637,9 +28637,9 @@ _080BE09C:
 _080BE0A8:
 	movs r0, #0xdc
 	lsls r0, r0, #8
-	str r0, [r1, #0x30]
+	str r0, [r1, #0x30] @ Effect.y
 	movs r0, #4
-	str r0, [r5, #0x3c]
+	str r0, [r5, #0x3c] @ Screen_IntroLogos.step
 	adds r0, r1, #0
 	bl Effect_Destroy
 	movs r0, #0x9c
@@ -28649,12 +28649,12 @@ _080BE0BC:
 _080BE0C0:
 	cmp r2, #0
 	beq _080BE11E
-	ldr r0, [r5]
+	ldr r0, [r5] @ Screen_IntroLogos.logoEffect
 	cmp r0, #0
 	beq _080BE0D2
 	bl Effect_Destroy
 	movs r0, #0
-	str r0, [r5]
+	str r0, [r5] @ Screen_IntroLogos.logoEffect
 _080BE0D2:
 	movs r0, #0x9b
 	bl AnimBank_Load
@@ -28662,23 +28662,23 @@ _080BE0D2:
 	bl Effect_Spawn
 	movs r1, #0xee
 	lsls r1, r1, #7
-	str r1, [r0, #0x2c]
+	str r1, [r0, #0x2c] @ Effect.x
 	movs r1, #0xe6
 	lsls r1, r1, #8
-	str r1, [r0, #0x30]
+	str r1, [r0, #0x30] @ Effect.y
 	movs r1, #0x80
 	lsls r1, r1, #9
-	str r1, [r0, #0x14]
+	str r1, [r0, #0x14] @ Effect.flags
 	movs r2, #0
 	subs r1, #0x24
-	strh r1, [r0, #0x24]
-	strb r2, [r0]
-	strb r2, [r0, #1]
+	strh r1, [r0, #0x24] @ Effect.frameSpeed
+	strb r2, [r0] @ Effect.order
+	strb r2, [r0, #1] @ Effect.priority
 	movs r1, #0xc9
-	strb r1, [r0, #0xb]
+	strb r1, [r0, #0xb] @ Effect.marginTop
 	movs r1, #0x37
-	strb r1, [r0, #0xc]
-	str r0, [r5]
+	strb r1, [r0, #0xc] @ Effect.marginBottom
+	str r0, [r5] @ Screen_IntroLogos.logoEffect
 	ldr r1, _080BE14C @ =0xFFFFFF00
 	adds r0, r5, #0
 	bl IntroLogos_UpdateScroll
@@ -28689,7 +28689,7 @@ _080BE0D2:
 	bl PlaySfx
 	adds r1, r5, #0
 	adds r1, #0x50
-	strh r0, [r1]
+	strh r0, [r1] @ Screen_IntroLogos.logoSfx
 _080BE11E:
 	ldr r0, _080BE150 @ =gKeysHeld
 	ldrh r1, [r0]
@@ -28701,8 +28701,8 @@ _080BE11E:
 	adds r0, r5, #0
 	bl IntroLogos_UpdateScroll
 _080BE132:
-	ldr r1, [r5]
-	ldr r0, [r1, #0x30]
+	ldr r1, [r5] @ Screen_IntroLogos.logoEffect
+	ldr r0, [r1, #0x30] @ Effect.y
 	asrs r0, r0, #8
 	cmp r0, #0x50
 	ble _080BE13E
@@ -28710,9 +28710,9 @@ _080BE132:
 _080BE13E:
 	movs r0, #0xa0
 	lsls r0, r0, #7
-	str r0, [r1, #0x30]
+	str r0, [r1, #0x30] @ Effect.y
 	movs r0, #5
-	str r0, [r5, #0x3c]
+	str r0, [r5, #0x3c] @ Screen_IntroLogos.step
 	b _080BE2C4
 	.hword 0x0000 @ alignment padding
 _080BE14C:
@@ -28725,31 +28725,31 @@ _080BE158:
 	cmp r2, #0
 	beq _080BE180
 	movs r1, #0
-	str r1, [r5, #0x44]
-	ldr r0, [r5]
-	strh r1, [r0, #0x28]
+	str r1, [r5, #0x44] @ Screen_IntroLogos.timer
+	ldr r0, [r5] @ Screen_IntroLogos.logoEffect
+	strh r1, [r0, #0x28] @ Effect.velY
 	adds r2, r5, #0
 	adds r2, #0x50
 	movs r4, #0
 	adds r3, r5, #4
 	movs r1, #0xd
 _080BE16E:
-	ldm r3!, {r0}
-	strh r4, [r0, #0x28]
+	ldm r3!, {r0} @ Screen_IntroLogos.effect04
+	strh r4, [r0, #0x28] @ Effect.velY
 	subs r1, #1
 	cmp r1, #0
 	bge _080BE16E
 	movs r1, #0
-	ldrsh r0, [r2, r1]
+	ldrsh r0, [r2, r1] @ Screen_IntroLogos.logoSfx
 	bl Sfx_Stop
 _080BE180:
-	ldr r0, [r5, #0x44]
+	ldr r0, [r5, #0x44] @ Screen_IntroLogos.timer
 	cmp r0, #0x3b
 	bgt _080BE188
 	b _080BE2C0
 _080BE188:
 	movs r0, #6
-	str r0, [r5, #0x3c]
+	str r0, [r5, #0x3c] @ Screen_IntroLogos.step
 	b _080BE2C4
 _080BE18E:
 	cmp r2, #0
@@ -28765,7 +28765,7 @@ _080BE18E:
 	bl PlaySfx
 	adds r1, r5, #0
 	adds r1, #0x50
-	strh r0, [r1]
+	strh r0, [r1] @ Screen_IntroLogos.logoSfx
 _080BE1AE:
 	ldr r0, _080BE1F4 @ =gKeysHeld
 	ldrh r1, [r0]
@@ -28778,16 +28778,16 @@ _080BE1AE:
 	adds r0, r5, #0
 	bl IntroLogos_UpdateScroll
 _080BE1C4:
-	ldr r1, [r5]
-	ldr r0, [r1, #0x30]
+	ldr r1, [r5] @ Screen_IntroLogos.logoEffect
+	ldr r0, [r1, #0x30] @ Effect.y
 	asrs r0, r0, #8
 	cmp r0, #0xdb
 	ble _080BE2C4
 	movs r0, #0xdc
 	lsls r0, r0, #8
-	str r0, [r1, #0x30]
+	str r0, [r1, #0x30] @ Effect.y
 	movs r0, #7
-	str r0, [r5, #0x3c]
+	str r0, [r5, #0x3c] @ Screen_IntroLogos.step
 	adds r0, r1, #0
 	bl Effect_Destroy
 	movs r0, #0x9b
@@ -28796,7 +28796,7 @@ _080BE1E0:
 	adds r0, r5, #0
 	adds r0, #0x50
 	movs r1, #0
-	ldrsh r0, [r0, r1]
+	ldrsh r0, [r0, r1] @ Screen_IntroLogos.logoSfx
 	bl Sfx_Stop
 	b _080BE2C4
 	.hword 0x0000 @ alignment padding
@@ -28805,12 +28805,12 @@ _080BE1F4:
 _080BE1F8:
 	cmp r2, #0
 	beq _080BE256
-	ldr r0, [r5]
+	ldr r0, [r5] @ Screen_IntroLogos.logoEffect
 	cmp r0, #0
 	beq _080BE20A
 	bl Effect_Destroy
 	movs r0, #0
-	str r0, [r5]
+	str r0, [r5] @ Screen_IntroLogos.logoEffect
 _080BE20A:
 	movs r0, #0x9d
 	bl AnimBank_Load
@@ -28818,23 +28818,23 @@ _080BE20A:
 	bl Effect_Spawn
 	movs r1, #0xee
 	lsls r1, r1, #7
-	str r1, [r0, #0x2c]
+	str r1, [r0, #0x2c] @ Effect.x
 	movs r1, #0xe6
 	lsls r1, r1, #8
-	str r1, [r0, #0x30]
+	str r1, [r0, #0x30] @ Effect.y
 	movs r1, #0x80
 	lsls r1, r1, #9
-	str r1, [r0, #0x14]
+	str r1, [r0, #0x14] @ Effect.flags
 	movs r2, #0
 	subs r1, #0x24
-	strh r1, [r0, #0x24]
-	strb r2, [r0]
-	strb r2, [r0, #1]
+	strh r1, [r0, #0x24] @ Effect.frameSpeed
+	strb r2, [r0] @ Effect.order
+	strb r2, [r0, #1] @ Effect.priority
 	movs r1, #0xc9
-	strb r1, [r0, #0xb]
+	strb r1, [r0, #0xb] @ Effect.marginTop
 	movs r1, #0x37
-	strb r1, [r0, #0xc]
-	str r0, [r5]
+	strb r1, [r0, #0xc] @ Effect.marginBottom
+	str r0, [r5] @ Screen_IntroLogos.logoEffect
 	ldr r1, _080BE280 @ =0xFFFFFF00
 	adds r0, r5, #0
 	bl IntroLogos_UpdateScroll
@@ -28845,7 +28845,7 @@ _080BE20A:
 	bl PlaySfx
 	adds r1, r5, #0
 	adds r1, #0x50
-	strh r0, [r1]
+	strh r0, [r1] @ Screen_IntroLogos.logoSfx
 _080BE256:
 	ldr r0, _080BE284 @ =gKeysHeld
 	ldrh r1, [r0]
@@ -28857,16 +28857,16 @@ _080BE256:
 	adds r0, r5, #0
 	bl IntroLogos_UpdateScroll
 _080BE26A:
-	ldr r1, [r5]
-	ldr r0, [r1, #0x30]
+	ldr r1, [r5] @ Screen_IntroLogos.logoEffect
+	ldr r0, [r1, #0x30] @ Effect.y
 	asrs r0, r0, #8
 	cmp r0, #0x50
 	bgt _080BE2C4
 	movs r0, #0xa0
 	lsls r0, r0, #7
-	str r0, [r1, #0x30]
+	str r0, [r1, #0x30] @ Effect.y
 	movs r0, #8
-	str r0, [r5, #0x3c]
+	str r0, [r5, #0x3c] @ Screen_IntroLogos.step
 	b _080BE2C4
 _080BE280:
 	.word 0xFFFFFF00
@@ -28878,33 +28878,33 @@ _080BE28C:
 	cmp r2, #0
 	beq _080BE2B4
 	movs r1, #0
-	str r1, [r5, #0x44]
-	ldr r0, [r5]
-	strh r1, [r0, #0x28]
+	str r1, [r5, #0x44] @ Screen_IntroLogos.timer
+	ldr r0, [r5] @ Screen_IntroLogos.logoEffect
+	strh r1, [r0, #0x28] @ Effect.velY
 	adds r2, r5, #0
 	adds r2, #0x50
 	movs r4, #0
 	adds r3, r5, #4
 	movs r1, #0xd
 _080BE2A2:
-	ldm r3!, {r0}
-	strh r4, [r0, #0x28]
+	ldm r3!, {r0} @ Screen_IntroLogos.effect04
+	strh r4, [r0, #0x28] @ Effect.velY
 	subs r1, #1
 	cmp r1, #0
 	bge _080BE2A2
 	movs r1, #0
-	ldrsh r0, [r2, r1]
+	ldrsh r0, [r2, r1] @ Screen_IntroLogos.logoSfx
 	bl Sfx_Stop
 _080BE2B4:
-	ldr r0, [r5, #0x44]
+	ldr r0, [r5, #0x44] @ Screen_IntroLogos.timer
 	cmp r0, #0x3b
 	ble _080BE2C0
 	movs r0, #9
-	str r0, [r5, #0x3c]
+	str r0, [r5, #0x3c] @ Screen_IntroLogos.step
 	b _080BE2C4
 _080BE2C0:
 	adds r0, #1
-	str r0, [r5, #0x44]
+	str r0, [r5, #0x44] @ Screen_IntroLogos.timer
 _080BE2C4:
 	bl IntroLogos_PlayAmbientSfx
 	b _080BE33E
@@ -28922,7 +28922,7 @@ _080BE2CA:
 	bl PlaySfx
 	adds r1, r5, #0
 	adds r1, #0x50
-	strh r0, [r1]
+	strh r0, [r1] @ Screen_IntroLogos.logoSfx
 _080BE2EA:
 	ldr r0, _080BE344 @ =gKeysHeld
 	ldrh r1, [r0]
@@ -28936,30 +28936,30 @@ _080BE2EA:
 	adds r0, r5, #0
 	bl IntroLogos_UpdateScroll
 _080BE302:
-	ldr r1, [r5]
-	ldr r0, [r1, #0x30]
+	ldr r1, [r5] @ Screen_IntroLogos.logoEffect
+	ldr r0, [r1, #0x30] @ Effect.y
 	asrs r0, r0, #8
 	cmp r0, #0xdb
 	ble _080BE33A
 	movs r0, #0xdc
 	lsls r0, r0, #8
-	str r0, [r1, #0x30]
+	str r0, [r1, #0x30] @ Effect.y
 	movs r4, #0
-	str r4, [r5, #0x3c]
+	str r4, [r5, #0x3c] @ Screen_IntroLogos.step
 	adds r0, r1, #0
 	bl Effect_Destroy
 	movs r0, #0x9d
 	bl AnimBank_Unload
 	ldr r0, _080BE348 @ =gFrontend
 	ldr r0, [r0]
-	strh r4, [r0, #0x10]
+	strh r4, [r0, #0x10] @ Frontend.nextScreen
 	ldr r0, _080BE34C @ =gGameState
 	adds r0, #0xe6
-	strh r6, [r0]
+	strh r6, [r0] @ GameState.nextScreen
 	adds r0, r5, #0
 	adds r0, #0x50
 	movs r1, #0
-	ldrsh r0, [r0, r1]
+	ldrsh r0, [r0, r1] @ Screen_IntroLogos.logoSfx
 	bl Sfx_Stop
 _080BE33A:
 	bl IntroLogos_PlayAmbientSfx
@@ -28979,7 +28979,7 @@ IntroLogos_Draw:
 	push {r4, lr}
 	ldr r0, _080BE3AC @ =gFrontend
 	ldr r0, [r0]
-	ldr r4, [r0, #0x14]
+	ldr r4, [r0, #0x14] @ Frontend.screen
 	bl SeaFx_DrawLogos
 	ldr r2, _080BE3B0 @ =gSineTable
 	ldr r0, _080BE3B4 @ =gVBlankCount
@@ -28991,31 +28991,31 @@ IntroLogos_Draw:
 	movs r2, #0
 	ldrsh r1, [r0, r2]
 	lsls r1, r1, #0xa
-	str r1, [r4, #0x48]
+	str r1, [r4, #0x48] @ Screen_IntroLogos.scrollA
 	movs r2, #0
 	ldrsh r0, [r0, r2]
 	rsbs r0, r0, #0
 	lsls r0, r0, #0xa
-	str r0, [r4, #0x4c]
+	str r0, [r4, #0x4c] @ Screen_IntroLogos.scrollB
 	ldr r0, _080BE3B8 @ =gBackground
 	ldr r2, [r0]
 	asrs r1, r1, #8
 	movs r3, #0x80
 	lsls r3, r3, #3
 	adds r1, r1, r3
-	str r1, [r2, #0x54]
+	str r1, [r2, #0x54] @ BackgroundLayer.autoY
 	movs r0, #0xa8
 	lsls r0, r0, #1
 	adds r2, r2, r0
-	ldr r0, [r4, #0x4c]
+	ldr r0, [r4, #0x4c] @ Screen_IntroLogos.scrollB
 	asrs r0, r0, #8
 	adds r0, r0, r3
-	str r0, [r2]
+	str r0, [r2] @ BackgroundLayer.autoY
 	ldr r1, _080BE3BC @ =gEffectScrollX
 	movs r0, #0
 	str r0, [r1]
 	ldr r1, _080BE3C0 @ =gEffectScrollY
-	ldr r0, [r4, #0x4c]
+	ldr r0, [r4, #0x4c] @ Screen_IntroLogos.scrollB
 	asrs r0, r0, #0x10
 	str r0, [r1]
 	pop {r4}
@@ -29051,7 +29051,7 @@ IntroLogos_Destroy:
 	bl HDma_Stop
 	ldr r0, _080BE3F0 @ =gFrontend
 	ldr r0, [r0]
-	ldr r0, [r0, #0x14]
+	ldr r0, [r0, #0x14] @ Frontend.screen
 	bl Free
 	pop {r0}
 	bx r0
@@ -29074,22 +29074,22 @@ MainMenu_Init:
 	adds r7, r0, #0
 	ldr r0, _080BE484 @ =gFrontend
 	ldr r0, [r0]
-	str r7, [r0, #0x14]
+	str r7, [r0, #0x14] @ Frontend.screen
 	movs r0, #0xab
 	bl LoadBackground
 	ldr r2, _080BE488 @ =gRoomTable
 	ldr r4, _080BE48C @ =gBackground
 	ldr r0, [r4]
 	movs r3, #6
-	ldrsh r1, [r0, r3]
+	ldrsh r1, [r0, r3] @ Background.room
 	movs r0, #0x64
 	muls r0, r1, r0
 	adds r0, r0, r2
-	ldrh r0, [r0, #0xc]
+	ldrh r0, [r0, #0xc] @ RoomRecord.placements
 	bl Placements_Load
 	ldr r0, [r4]
 	movs r4, #6
-	ldrsh r0, [r0, r4]
+	ldrsh r0, [r0, r4] @ Background.room
 	bl Room_LoadObjectList
 	ldr r2, _080BE490 @ =REG_BG1HOFS
 	movs r0, #0
@@ -29142,9 +29142,9 @@ _080BE49A:
 	movs r6, #0x80
 	lsls r6, r6, #7
 	mov r8, r6
-	str r6, [r0, #0x14]
+	str r6, [r0, #0x14] @ Effect.flags
 	movs r6, #0x20
-	strh r6, [r0, #0x24]
+	strh r6, [r0, #0x24] @ Effect.frameSpeed
 	ldr r0, [r7, #0xc]
 	movs r5, #2
 	strb r5, [r0, #1]
@@ -29161,8 +29161,8 @@ _080BE49A:
 	bl Effect_Spawn
 	str r0, [r7, #0x10]
 	mov r1, r8
-	str r1, [r0, #0x14]
-	strh r6, [r0, #0x24]
+	str r1, [r0, #0x14] @ Effect.flags
+	strh r6, [r0, #0x24] @ Effect.frameSpeed
 	ldr r0, [r7, #0x10]
 	strb r5, [r0, #1]
 	ldr r0, [r7, #0x10]
@@ -29189,9 +29189,9 @@ _080BE4F8:
 	str r0, [r7, #0xc]
 	movs r1, #0x80
 	lsls r1, r1, #7
-	str r1, [r0, #0x14]
+	str r1, [r0, #0x14] @ Effect.flags
 	movs r6, #0x20
-	strh r6, [r0, #0x24]
+	strh r6, [r0, #0x24] @ Effect.frameSpeed
 	ldr r0, [r7, #0xc]
 	movs r5, #2
 	strb r5, [r0, #1]
@@ -29207,7 +29207,7 @@ _080BE4F8:
 	movs r0, #0x84
 	bl Effect_Spawn
 	str r0, [r7, #0x10]
-	strh r6, [r0, #0x24]
+	strh r6, [r0, #0x24] @ Effect.frameSpeed
 	ldr r0, [r7, #0x10]
 	strb r5, [r0, #1]
 	ldr r0, [r7, #0x10]
@@ -29229,9 +29229,9 @@ _080BE54C:
 	bl Effect_Spawn
 	str r0, [r7, #0xc]
 	movs r1, #1
-	str r1, [r0, #0x14]
+	str r1, [r0, #0x14] @ Effect.flags
 	movs r5, #0x20
-	strh r5, [r0, #0x24]
+	strh r5, [r0, #0x24] @ Effect.frameSpeed
 	ldr r0, [r7, #0xc]
 	strb r6, [r0, #1]
 	ldr r0, [r7, #0xc]
@@ -29248,8 +29248,8 @@ _080BE54C:
 	str r0, [r7, #0x10]
 	movs r1, #0x80
 	lsls r1, r1, #7
-	str r1, [r0, #0x14]
-	strh r5, [r0, #0x24]
+	str r1, [r0, #0x14] @ Effect.flags
+	strh r5, [r0, #0x24] @ Effect.frameSpeed
 	ldr r0, [r7, #0x10]
 	strb r6, [r0, #1]
 	ldr r0, [r7, #0x10]
@@ -29275,7 +29275,7 @@ _080BE5A2:
 	movs r3, #0
 	mov sb, r3
 	movs r5, #0x20
-	strh r5, [r0, #0x24]
+	strh r5, [r0, #0x24] @ Effect.frameSpeed
 	ldr r0, [r7, #0x14]
 	strb r6, [r0, #1]
 	ldr r0, [r7, #0x14]
@@ -29292,7 +29292,7 @@ _080BE5A2:
 	movs r0, #0xa2
 	bl Effect_Spawn
 	str r0, [r7, #0x18]
-	strh r5, [r0, #0x24]
+	strh r5, [r0, #0x24] @ Effect.frameSpeed
 	ldr r0, [r7, #0x18]
 	strb r6, [r0, #1]
 	ldr r0, [r7, #0x18]
@@ -29314,9 +29314,9 @@ _080BE5A2:
 	str r0, [r7, #0x24]
 	movs r1, #0x80
 	lsls r1, r1, #4
-	str r1, [r0, #0x14]
+	str r1, [r0, #0x14] @ Effect.flags
 	mov r2, sb
-	strb r2, [r0, #1]
+	strb r2, [r0, #1] @ Effect.priority
 	ldr r0, [r7, #0x24]
 	strb r6, [r0]
 	ldr r1, [r7, #0x24]
@@ -29332,8 +29332,8 @@ _080BE5A2:
 	str r0, [r7, #0x28]
 	movs r1, #0x81
 	lsls r1, r1, #6
-	str r1, [r0, #0x14]
-	strb r6, [r0, #6]
+	str r1, [r0, #0x14] @ Effect.flags
+	strb r6, [r0, #6] @ Effect+0x6
 	ldr r1, [r7, #0x28]
 	movs r0, #0x11
 	strb r0, [r1, #7]
@@ -29446,23 +29446,23 @@ _080BE5A2:
 	adds r0, r4, #0
 	adds r0, #0x84
 	mov r1, sb
-	strb r1, [r0]
+	strb r1, [r0] @ GameState.noHistory
 	subs r0, #0x62
-	strb r1, [r0]
+	strb r1, [r0] @ GameState.hasPartner
 	movs r0, #0
 	bl Placements_FindEntry
 	adds r1, r4, #0
 	adds r1, #0x80
-	str r6, [r1]
+	str r6, [r1] @ GameState.leadKong
 	movs r2, #4
-	ldrsh r5, [r0, r2]
+	ldrsh r5, [r0, r2] @ Placement.x
 	movs r3, #6
-	ldrsh r1, [r0, r3]
+	ldrsh r1, [r0, r3] @ Placement.y
 	movs r4, #0x10
-	ldrsh r2, [r0, r4]
+	ldrsh r2, [r0, r4] @ Placement.param4
 	movs r6, #0x12
-	ldrsh r3, [r0, r6]
-	ldrh r4, [r0]
+	ldrsh r3, [r0, r6] @ Placement.param5
+	ldrh r4, [r0] @ Placement.flags
 	mov r6, r8
 	bics r6, r4
 	str r6, [sp]
@@ -29512,18 +29512,18 @@ MainMenu_RecordKeys:
 	ldrh r0, [r3]
 	cmp r0, #0
 	beq _080BE7D4
-	ldr r0, [r2, #0x64]
+	ldr r0, [r2, #0x64] @ Screen_MainMenu.keyLogPos
 	lsls r0, r0, #2
 	adds r1, r2, #0
 	adds r1, #0x54
 	adds r1, r1, r0
 	ldrh r0, [r3]
-	str r0, [r1]
-	ldr r0, [r2, #0x64]
+	str r0, [r1] @ Screen_MainMenu.keyLog[i]
+	ldr r0, [r2, #0x64] @ Screen_MainMenu.keyLogPos
 	adds r0, #1
 	movs r1, #3
 	ands r0, r1
-	str r0, [r2, #0x64]
+	str r0, [r2, #0x64] @ Screen_MainMenu.keyLogPos
 _080BE7D4:
 	pop {r0}
 	bx r0
@@ -29535,7 +29535,7 @@ MainMenu_Update:
 	push {r4, lr}
 	ldr r0, _080BE814 @ =gFrontend
 	ldr r0, [r0]
-	ldr r4, [r0, #0x14]
+	ldr r4, [r0, #0x14] @ Frontend.screen
 	adds r0, r4, #0
 	bl MainMenu_RecordKeys
 	bl MainMenu_UpdateIdleKongs
@@ -29546,10 +29546,10 @@ MainMenu_Update:
 	ands r0, r1
 	cmp r0, #0
 	beq _080BE8A0
-	ldr r0, [r4, #0x4c]
+	ldr r0, [r4, #0x4c] @ Screen_MainMenu.state
 	cmp r0, #3
 	bne _080BE8A0
-	ldr r0, [r4, #0x2c]
+	ldr r0, [r4, #0x2c] @ Screen_MainMenu.selection
 	cmp r0, #5
 	bhi _080BE8A0
 	lsls r0, r0, #2
@@ -29584,7 +29584,7 @@ _080BE848:
 	movs r1, #0x97
 	lsls r1, r1, #2
 	adds r0, r2, r1
-	ldrb r1, [r0]
+	ldrb r1, [r0] @ GameState.optionBits
 	movs r0, #1
 	ands r0, r1
 	adds r1, r2, #0
@@ -29601,19 +29601,19 @@ _080BE868:
 	adds r2, #0xe6
 	movs r0, #0x2a
 _080BE86E:
-	strh r0, [r2]
+	strh r0, [r2] @ GameState.nextScreen
 	adds r2, r1, #0
 	adds r2, #0xf6
 	ldr r0, _080BE88C @ =0x0000FFFF
-	strh r0, [r2]
+	strh r0, [r2] @ GameState.dashCursor
 	adds r1, #0xf8
 	movs r0, #1
 	rsbs r0, r0, #0
-	strh r0, [r1]
+	strh r0, [r1] @ GameState.dashScroll
 	movs r0, #4
-	str r0, [r4, #0x4c]
+	str r0, [r4, #0x4c] @ Screen_MainMenu.state
 	movs r0, #0
-	str r0, [r4, #0x50]
+	str r0, [r4, #0x50] @ Screen_MainMenu.idleTimer
 	b _080BE8A0
 	.hword 0x0000 @ alignment padding
 _080BE88C:
@@ -29624,10 +29624,10 @@ _080BE890:
 	movs r2, #0
 	movs r1, #3
 _080BE898:
-	strh r1, [r0]
+	strh r1, [r0] @ GameState.nextScreen
 	movs r0, #4
-	str r0, [r4, #0x4c]
-	str r2, [r4, #0x50]
+	str r0, [r4, #0x4c] @ Screen_MainMenu.state
+	str r2, [r4, #0x50] @ Screen_MainMenu.idleTimer
 _080BE8A0:
 	pop {r4}
 	pop {r0}
@@ -29645,8 +29645,8 @@ MainMenu_UpdateIdleKongs:
 	push {r5, r6, r7}
 	ldr r0, _080BE8D0 @ =gFrontend
 	ldr r0, [r0]
-	ldr r7, [r0, #0x14]
-	ldr r0, [r7, #0x4c]
+	ldr r7, [r0, #0x14] @ Frontend.screen
+	ldr r0, [r7, #0x4c] @ Screen_MainMenu.state
 	cmp r0, #4
 	bls _080BE8C4
 	b _080BEB04
@@ -29675,7 +29675,7 @@ _080BE8EC:
 	muls r1, r0, r1
 	ldr r0, [r2]
 	adds r1, r0, r1
-	ldr r0, [r1]
+	ldr r0, [r1] @ Actor.x
 	asrs r0, r0, #8
 	cmp r0, #0x36
 	bgt _080BE918
@@ -29700,7 +29700,7 @@ _080BE91C:
 	muls r1, r0, r1
 	ldr r0, [r2]
 	adds r1, r0, r1
-	ldr r0, [r7, #0x50]
+	ldr r0, [r7, #0x50] @ Screen_MainMenu.idleTimer
 	cmp r0, #0
 	bne _080BE944
 	adds r0, r1, #0
@@ -29718,17 +29718,17 @@ _080BE944:
 	movs r2, #0x10
 	bl Player_SetScriptedInput
 _080BE94E:
-	ldr r0, [r7, #0x50]
+	ldr r0, [r7, #0x50] @ Screen_MainMenu.idleTimer
 	adds r0, #1
-	str r0, [r7, #0x50]
+	str r0, [r7, #0x50] @ Screen_MainMenu.idleTimer
 	cmp r0, #0x1e
 	bne _080BE960
 	movs r0, #1
-	str r0, [r7, #0x2c]
+	str r0, [r7, #0x2c] @ Screen_MainMenu.selection
 	movs r0, #0
-	str r0, [r7, #0x30]
+	str r0, [r7, #0x30] @ Screen_MainMenu.selectionStep
 _080BE960:
-	ldr r0, [r7, #0x50]
+	ldr r0, [r7, #0x50] @ Screen_MainMenu.idleTimer
 	cmp r0, #0x28
 	beq _080BE968
 	b _080BEB04
@@ -29740,9 +29740,9 @@ _080BE968:
 	bl PlaySfx
 	movs r0, #3
 _080BE976:
-	str r0, [r7, #0x4c]
+	str r0, [r7, #0x4c] @ Screen_MainMenu.state
 	movs r0, #0
-	str r0, [r7, #0x50]
+	str r0, [r7, #0x50] @ Screen_MainMenu.idleTimer
 	b _080BEB04
 	.hword 0x0000 @ alignment padding
 _080BE980:
@@ -29755,7 +29755,7 @@ _080BE984:
 	muls r1, r0, r1
 	ldr r0, [r2]
 	adds r1, r0, r1
-	ldr r0, [r7, #0x50]
+	ldr r0, [r7, #0x50] @ Screen_MainMenu.idleTimer
 	cmp r0, #0
 	beq _080BE99A
 	b _080BEB04
@@ -29763,7 +29763,7 @@ _080BE99A:
 	adds r0, r1, #0
 	bl Player_SetOffstage
 	movs r0, #1
-	str r0, [r7, #0x50]
+	str r0, [r7, #0x50] @ Screen_MainMenu.idleTimer
 	b _080BEB04
 	.hword 0x0000 @ alignment padding
 _080BE9A8:
@@ -29771,12 +29771,12 @@ _080BE9A8:
 _080BE9AC:
 	.word gPlayerActorIndex
 _080BE9B0:
-	ldr r0, [r7, #0x50]
+	ldr r0, [r7, #0x50] @ Screen_MainMenu.idleTimer
 	cmp r0, #0
 	beq _080BE9B8
 	b _080BEAD6
 _080BE9B8:
-	ldr r2, [r7, #0x28]
+	ldr r2, [r7, #0x28] @ Screen_MainMenu.kongEffects
 	ldr r0, [r2, #0x14]
 	movs r1, #0x41
 	rsbs r1, r1, #0
@@ -29785,7 +29785,7 @@ _080BE9B8:
 	movs r1, #0
 	movs r0, #0x80
 	strh r0, [r2, #0x24]
-	ldr r0, [r7, #0x2c]
+	ldr r0, [r7, #0x2c] @ Screen_MainMenu.selection
 	cmp r0, #3
 	beq _080BE9E2
 	cmp r0, #3
@@ -29799,13 +29799,13 @@ _080BE9DA:
 	cmp r0, #5
 	bne _080BEA38
 _080BE9E2:
-	ldr r1, [r7, #0x28]
+	ldr r1, [r7, #0x28] @ Screen_MainMenu.kongEffects
 	movs r0, #0
 	strh r0, [r1, #0x26]
-	ldr r1, [r7, #0x28]
+	ldr r1, [r7, #0x28] @ Screen_MainMenu.kongEffects
 	ldr r0, _080BE9F8 @ =0x0000FC80
 	strh r0, [r1, #0x28]
-	ldr r1, [r7, #0x28]
+	ldr r1, [r7, #0x28] @ Screen_MainMenu.kongEffects
 	movs r0, #0x12
 	str r0, [r1, #0x34]
 	b _080BEA38
@@ -29813,13 +29813,13 @@ _080BE9E2:
 _080BE9F8:
 	.word 0x0000FC80
 _080BE9FC:
-	ldr r1, [r7, #0x28]
+	ldr r1, [r7, #0x28] @ Screen_MainMenu.kongEffects
 	ldr r0, _080BEA14 @ =0x0000FF20
 	strh r0, [r1, #0x26]
-	ldr r1, [r7, #0x28]
+	ldr r1, [r7, #0x28] @ Screen_MainMenu.kongEffects
 	ldr r0, _080BEA18 @ =0x0000FC80
 	strh r0, [r1, #0x28]
-	ldr r1, [r7, #0x28]
+	ldr r1, [r7, #0x28] @ Screen_MainMenu.kongEffects
 	movs r0, #0x12
 	str r0, [r1, #0x34]
 	movs r6, #8
@@ -29830,13 +29830,13 @@ _080BEA14:
 _080BEA18:
 	.word 0x0000FC80
 _080BEA1C:
-	ldr r1, [r7, #0x28]
+	ldr r1, [r7, #0x28] @ Screen_MainMenu.kongEffects
 	movs r0, #0xe0
 	strh r0, [r1, #0x26]
-	ldr r1, [r7, #0x28]
+	ldr r1, [r7, #0x28] @ Screen_MainMenu.kongEffects
 	ldr r0, _080BEA34 @ =0x0000FC80
 	strh r0, [r1, #0x28]
-	ldr r1, [r7, #0x28]
+	ldr r1, [r7, #0x28] @ Screen_MainMenu.kongEffects
 	movs r0, #0x12
 	str r0, [r1, #0x34]
 	movs r6, #8
@@ -29852,61 +29852,61 @@ _080BEA3A:
 	adds r1, r0, #0
 	movs r0, #0x90
 	lsls r0, r0, #4
-	str r0, [r1, #0x14]
+	str r0, [r1, #0x14] @ Effect.flags
 	movs r2, #0x78
 	adds r2, r2, r6
 	lsls r2, r2, #8
 	mov r8, r2
-	str r2, [r1, #0x2c]
-	ldr r0, [r7, #0x34]
+	str r2, [r1, #0x2c] @ Effect.x
+	ldr r0, [r7, #0x34] @ Screen_MainMenu+0x34
 	ldr r2, _080BEB14 @ =0xFFFFEC00
 	adds r0, r0, r2
-	str r0, [r1, #0x30]
+	str r0, [r1, #0x30] @ Effect.y
 	movs r0, #0
 	mov sb, r0
 	movs r5, #0x40
-	strh r5, [r1, #0x24]
+	strh r5, [r1, #0x24] @ Effect.frameSpeed
 	movs r4, #1
-	strb r4, [r1]
+	strb r4, [r1] @ Effect.order
 	mov r2, sb
-	strb r2, [r1, #1]
+	strb r2, [r1, #1] @ Effect.priority
 	movs r0, #0x1c
 	bl Effect_Spawn
 	adds r1, r0, #0
 	movs r0, #0x90
 	lsls r0, r0, #4
-	str r0, [r1, #0x14]
+	str r0, [r1, #0x14] @ Effect.flags
 	adds r0, r6, #0
 	adds r0, #0x73
 	lsls r0, r0, #8
-	str r0, [r1, #0x2c]
-	ldr r0, [r7, #0x34]
+	str r0, [r1, #0x2c] @ Effect.x
+	ldr r0, [r7, #0x34] @ Screen_MainMenu+0x34
 	ldr r2, _080BEB18 @ =0xFFFFE200
 	mov sl, r2
 	add r0, sl
-	str r0, [r1, #0x30]
-	strh r5, [r1, #0x24]
-	strb r4, [r1]
+	str r0, [r1, #0x30] @ Effect.y
+	strh r5, [r1, #0x24] @ Effect.frameSpeed
+	strb r4, [r1] @ Effect.order
 	mov r0, sb
-	strb r0, [r1, #1]
+	strb r0, [r1, #1] @ Effect.priority
 	movs r0, #0x1c
 	bl Effect_Spawn
 	adds r1, r0, #0
 	movs r2, #0x90
 	lsls r2, r2, #4
-	str r2, [r1, #0x14]
+	str r2, [r1, #0x14] @ Effect.flags
 	adds r0, r6, #0
 	adds r0, #0x87
 	lsls r0, r0, #8
-	str r0, [r1, #0x2c]
-	ldr r0, [r7, #0x34]
+	str r0, [r1, #0x2c] @ Effect.x
+	ldr r0, [r7, #0x34] @ Screen_MainMenu+0x34
 	add r0, sl
-	str r0, [r1, #0x30]
-	strh r5, [r1, #0x24]
-	strb r4, [r1]
+	str r0, [r1, #0x30] @ Effect.y
+	strh r5, [r1, #0x24] @ Effect.frameSpeed
+	strb r4, [r1] @ Effect.order
 	mov r0, sb
-	strb r0, [r1, #1]
-	ldr r0, [r7, #0x28]
+	strb r0, [r1, #1] @ Effect.priority
+	ldr r0, [r7, #0x28] @ Screen_MainMenu.kongEffects
 	mov r1, r8
 	str r1, [r0, #0x2c]
 	movs r4, #0x80
@@ -29921,11 +29921,11 @@ _080BEA3A:
 	adds r3, r4, #0
 	bl PlaySfxDelayed
 _080BEAD6:
-	ldr r0, [r7, #0x28]
+	ldr r0, [r7, #0x28] @ Screen_MainMenu.kongEffects
 	ldrh r1, [r0, #0xe]
 	subs r1, #2
 	strh r1, [r0, #0xe]
-	ldr r1, [r7, #0x28]
+	ldr r1, [r7, #0x28] @ Screen_MainMenu.kongEffects
 	movs r2, #0xe
 	ldrsh r0, [r1, r2]
 	cmp r0, #0xf
@@ -29933,18 +29933,18 @@ _080BEAD6:
 	movs r0, #0x10
 	strh r0, [r1, #0xe]
 _080BEAEC:
-	ldr r1, [r7, #0x28]
+	ldr r1, [r7, #0x28] @ Screen_MainMenu.kongEffects
 	ldrh r0, [r1, #0xe]
 	strh r0, [r1, #0x10]
-	ldr r0, [r7, #0x50]
+	ldr r0, [r7, #0x50] @ Screen_MainMenu.idleTimer
 	adds r0, #1
-	str r0, [r7, #0x50]
+	str r0, [r7, #0x50] @ Screen_MainMenu.idleTimer
 	cmp r0, #0x2d
 	bne _080BEB04
 	ldr r0, _080BEB1C @ =gFrontend
 	ldr r1, [r0]
 	movs r0, #0
-	strh r0, [r1, #0x10]
+	strh r0, [r1, #0x10] @ Frontend.nextScreen
 _080BEB04:
 	pop {r3, r4, r5}
 	mov r8, r3
@@ -29966,8 +29966,8 @@ MainMenu_UpdateSelection:
 	push {r4, r5, lr}
 	ldr r0, _080BEB3C @ =gFrontend
 	ldr r0, [r0]
-	ldr r4, [r0, #0x14]
-	ldr r0, [r4, #0x2c]
+	ldr r4, [r0, #0x14] @ Frontend.screen
+	ldr r0, [r4, #0x2c] @ Screen_MainMenu.selection
 	cmp r0, #5
 	bls _080BEB30
 	b _080BECD0
@@ -29990,52 +29990,52 @@ _080BEB44: @ jump table
 	.word _080BEC40
 	.word _080BECA4
 _080BEB5C:
-	ldr r3, [r4, #0x30]
+	ldr r3, [r4, #0x30] @ Screen_MainMenu.selectionStep
 	cmp r3, #0
 	bne _080BEB7E
-	ldr r0, [r4, #0x24]
+	ldr r0, [r4, #0x24] @ Screen_MainMenu+0x24
 	strb r3, [r0, #2]
-	ldr r2, [r4, #0x24]
+	ldr r2, [r4, #0x24] @ Screen_MainMenu+0x24
 	ldr r0, [r2, #0x14]
 	movs r1, #2
 	rsbs r1, r1, #0
 	ands r0, r1
 	str r0, [r2, #0x14]
 	strh r3, [r2, #0x20]
-	ldr r1, [r4, #0x24]
+	ldr r1, [r4, #0x24] @ Screen_MainMenu+0x24
 	movs r0, #0x40
 	strh r0, [r1, #0x24]
 	movs r0, #1
-	str r0, [r4, #0x30]
+	str r0, [r4, #0x30] @ Screen_MainMenu.selectionStep
 _080BEB7E:
-	ldr r0, [r4, #0x24]
+	ldr r0, [r4, #0x24] @ Screen_MainMenu+0x24
 	ldrb r0, [r0, #4]
 	cmp r0, #0
 	bne _080BEB88
 	b _080BECD0
 _080BEB88:
 	movs r0, #3
-	str r0, [r4, #0x2c]
+	str r0, [r4, #0x2c] @ Screen_MainMenu.selection
 	b _080BECD0
 _080BEB8E:
-	ldr r5, [r4, #0x30]
+	ldr r5, [r4, #0x30] @ Screen_MainMenu.selectionStep
 	cmp r5, #0
 	bne _080BEBAE
-	ldr r0, [r4, #0x24]
+	ldr r0, [r4, #0x24] @ Screen_MainMenu+0x24
 	movs r3, #1
 	strb r3, [r0, #2]
-	ldr r2, [r4, #0x24]
+	ldr r2, [r4, #0x24] @ Screen_MainMenu+0x24
 	ldr r0, [r2, #0x14]
 	movs r1, #2
 	rsbs r1, r1, #0
 	ands r0, r1
 	str r0, [r2, #0x14]
 	strh r5, [r2, #0x20]
-	ldr r0, [r4, #0x24]
+	ldr r0, [r4, #0x24] @ Screen_MainMenu+0x24
 	strh r5, [r0, #0x24]
-	str r3, [r4, #0x30]
+	str r3, [r4, #0x30] @ Screen_MainMenu.selectionStep
 _080BEBAE:
-	ldr r0, [r4, #0x4c]
+	ldr r0, [r4, #0x4c] @ Screen_MainMenu.state
 	cmp r0, #4
 	bne _080BEBB6
 	b _080BECD0
@@ -30049,9 +30049,9 @@ _080BEBB6:
 	cmp r2, #0
 	beq _080BEBD4
 	movs r0, #2
-	str r0, [r4, #0x2c]
+	str r0, [r4, #0x2c] @ Screen_MainMenu.selection
 	movs r0, #0
-	str r0, [r4, #0x30]
+	str r0, [r4, #0x30] @ Screen_MainMenu.selectionStep
 	b _080BECD0
 _080BEBD0:
 	.word gKeysNew
@@ -30064,33 +30064,33 @@ _080BEBD4:
 	movs r0, #4
 	b _080BECCC
 _080BEBE2:
-	ldr r1, [r4, #0x30]
+	ldr r1, [r4, #0x30] @ Screen_MainMenu.selectionStep
 	cmp r1, #0
 	bne _080BEC0C
-	ldr r0, [r4, #0x24]
+	ldr r0, [r4, #0x24] @ Screen_MainMenu+0x24
 	movs r2, #1
 	strb r2, [r0, #2]
-	ldr r0, [r4, #0x24]
+	ldr r0, [r4, #0x24] @ Screen_MainMenu+0x24
 	strh r1, [r0, #0x20]
-	ldr r1, [r4, #0x24]
+	ldr r1, [r4, #0x24] @ Screen_MainMenu+0x24
 	ldr r0, [r1, #0x14]
 	orrs r0, r2
 	str r0, [r1, #0x14]
 	movs r0, #0x40
 	strh r0, [r1, #0x24]
-	str r2, [r4, #0x30]
+	str r2, [r4, #0x30] @ Screen_MainMenu.selectionStep
 	adds r0, #0xd4
 	movs r2, #0xc8
 	lsls r2, r2, #9
 	movs r1, #0x64
 	bl PlaySfx
 _080BEC0C:
-	ldr r0, [r4, #0x24]
+	ldr r0, [r4, #0x24] @ Screen_MainMenu+0x24
 	movs r1, #0x24
 	ldrsh r2, [r0, r1]
 	cmp r2, #0
 	bne _080BECD0
-	ldr r0, [r4, #0x4c]
+	ldr r0, [r4, #0x4c] @ Screen_MainMenu.state
 	cmp r0, #4
 	beq _080BECD0
 	ldr r0, _080BEC38 @ =gKeysNew
@@ -30100,8 +30100,8 @@ _080BEC0C:
 	cmp r0, #0
 	beq _080BECD0
 	movs r0, #5
-	str r0, [r4, #0x2c]
-	str r2, [r4, #0x30]
+	str r0, [r4, #0x2c] @ Screen_MainMenu.selection
+	str r2, [r4, #0x30] @ Screen_MainMenu.selectionStep
 	ldr r0, _080BEC3C @ =0x00000113
 	movs r2, #0x80
 	lsls r2, r2, #0xa
@@ -30112,35 +30112,35 @@ _080BEC38:
 _080BEC3C:
 	.word 0x00000113
 _080BEC40:
-	ldr r5, [r4, #0x30]
+	ldr r5, [r4, #0x30] @ Screen_MainMenu.selectionStep
 	cmp r5, #0
 	bne _080BEC6E
-	ldr r0, [r4, #0x24]
+	ldr r0, [r4, #0x24] @ Screen_MainMenu+0x24
 	movs r3, #1
 	strb r3, [r0, #2]
-	ldr r2, [r4, #0x24]
+	ldr r2, [r4, #0x24] @ Screen_MainMenu+0x24
 	ldr r0, [r2, #0x14]
 	movs r1, #2
 	rsbs r1, r1, #0
 	ands r0, r1
 	str r0, [r2, #0x14]
 	strh r5, [r2, #0x20]
-	ldr r1, [r4, #0x24]
+	ldr r1, [r4, #0x24] @ Screen_MainMenu+0x24
 	movs r0, #0x40
 	strh r0, [r1, #0x24]
-	str r3, [r4, #0x30]
+	str r3, [r4, #0x30] @ Screen_MainMenu.selectionStep
 	adds r0, #0xd3
 	movs r2, #0x80
 	lsls r2, r2, #0xa
 	movs r1, #0x64
 	bl PlaySfx
 _080BEC6E:
-	ldr r0, [r4, #0x24]
+	ldr r0, [r4, #0x24] @ Screen_MainMenu+0x24
 	movs r1, #0x24
 	ldrsh r2, [r0, r1]
 	cmp r2, #0
 	bne _080BECD0
-	ldr r0, [r4, #0x4c]
+	ldr r0, [r4, #0x4c] @ Screen_MainMenu.state
 	cmp r0, #4
 	beq _080BECD0
 	ldr r0, _080BECA0 @ =gKeysNew
@@ -30150,8 +30150,8 @@ _080BEC6E:
 	cmp r0, #0
 	beq _080BECD0
 	movs r0, #5
-	str r0, [r4, #0x2c]
-	str r2, [r4, #0x30]
+	str r0, [r4, #0x2c] @ Screen_MainMenu.selection
+	str r2, [r4, #0x30] @ Screen_MainMenu.selectionStep
 	movs r0, #0x8a
 	lsls r0, r0, #1
 	movs r2, #0xc8
@@ -30163,18 +30163,18 @@ _080BEC98:
 _080BECA0:
 	.word gKeysNew
 _080BECA4:
-	ldr r0, [r4, #0x30]
+	ldr r0, [r4, #0x30] @ Screen_MainMenu.selectionStep
 	cmp r0, #0
 	bne _080BECB8
-	ldr r0, [r4, #0x24]
+	ldr r0, [r4, #0x24] @ Screen_MainMenu+0x24
 	movs r2, #1
 	strb r2, [r0, #2]
-	ldr r1, [r4, #0x24]
+	ldr r1, [r4, #0x24] @ Screen_MainMenu+0x24
 	ldr r0, _080BECD8 @ =0x0000FFC0
 	strh r0, [r1, #0x24]
-	str r2, [r4, #0x30]
+	str r2, [r4, #0x30] @ Screen_MainMenu.selectionStep
 _080BECB8:
-	ldr r1, [r4, #0x24]
+	ldr r1, [r4, #0x24] @ Screen_MainMenu+0x24
 	ldrh r0, [r1, #0x20]
 	lsls r0, r0, #0x10
 	asrs r2, r0, #0x18
@@ -30185,8 +30185,8 @@ _080BECB8:
 	beq _080BECD0
 	movs r0, #3
 _080BECCC:
-	str r0, [r4, #0x2c]
-	str r2, [r4, #0x30]
+	str r0, [r4, #0x2c] @ Screen_MainMenu.selection
+	str r2, [r4, #0x30] @ Screen_MainMenu.selectionStep
 _080BECD0:
 	pop {r4, r5}
 	pop {r0}
@@ -30200,7 +30200,7 @@ MainMenu_Draw:
 	push {r4, r5, r6, r7, lr}
 	ldr r0, _080BEE74 @ =gFrontend
 	ldr r0, [r0]
-	ldr r5, [r0, #0x14]
+	ldr r5, [r0, #0x14] @ Frontend.screen
 	bl Frontend_IsFadingIn
 	cmp r0, #0
 	beq _080BED02
@@ -30232,17 +30232,17 @@ _080BED02:
 	adds r2, r2, r0
 	lsls r2, r2, #7
 	rsbs r2, r2, #0
-	str r2, [r5]
+	str r2, [r5] @ Screen_MainMenu+0x0
 	movs r3, #0
 	ldrsh r0, [r1, r3]
 	lsls r0, r0, #0xa
 	rsbs r0, r0, #0
-	str r0, [r5, #4]
+	str r0, [r5, #4] @ Screen_MainMenu+0x4
 	movs r3, #0
 	ldrsh r0, [r1, r3]
 	lsls r0, r0, #9
 	rsbs r0, r0, #0
-	str r0, [r5, #8]
+	str r0, [r5, #8] @ Screen_MainMenu+0x8
 	ldr r0, _080BEE88 @ =gBackground
 	ldr r1, [r0]
 	movs r3, #0xa8
@@ -30251,20 +30251,20 @@ _080BED02:
 	asrs r2, r2, #8
 	ldr r3, _080BEE8C @ =0xFFFFFF00
 	adds r2, r2, r3
-	str r2, [r0]
-	ldr r0, [r5, #4]
+	str r2, [r0] @ BackgroundLayer.autoY
+	ldr r0, [r5, #4] @ Screen_MainMenu+0x4
 	asrs r0, r0, #8
 	movs r2, #0x80
 	lsls r2, r2, #3
 	adds r0, r0, r2
-	str r0, [r1, #0x54]
+	str r0, [r1, #0x54] @ BackgroundLayer.autoY
 	adds r1, #0xfc
-	ldr r0, [r5, #8]
+	ldr r0, [r5, #8] @ Screen_MainMenu+0x8
 	asrs r0, r0, #8
 	ldr r3, _080BEE90 @ =0xFFFFFE00
 	adds r0, r0, r3
-	str r0, [r1]
-	ldr r2, [r5, #0xc]
+	str r0, [r1] @ BackgroundLayer.autoY
+	ldr r2, [r5, #0xc] @ Screen_MainMenu+0xC
 	movs r1, #0x1e
 	ldrsh r0, [r2, r1]
 	cmp r0, #0x9e
@@ -30282,7 +30282,7 @@ _080BED02:
 	eors r0, r1
 	str r0, [r2, #0x14]
 _080BED88:
-	ldr r2, [r5, #0x10]
+	ldr r2, [r5, #0x10] @ Screen_MainMenu+0x10
 	movs r3, #0x1e
 	ldrsh r0, [r2, r3]
 	cmp r0, #0x9e
@@ -30302,14 +30302,14 @@ _080BED88:
 _080BEDAA:
 	movs r6, #0x1e
 	movs r1, #6
-	ldrsh r0, [r5, r1]
+	ldrsh r0, [r5, r1] @ Screen_MainMenu+0x6
 	subs r6, r6, r0
 	movs r2, #0x38
-	ldrsh r0, [r5, r2]
+	ldrsh r0, [r5, r2] @ Screen_MainMenu.optionTexts[0]
 	adds r1, r5, #0
 	adds r1, #0x42
 	movs r3, #0
-	ldrsh r2, [r1, r3]
+	ldrsh r2, [r1, r3] @ Screen_MainMenu.optionX[0]
 	lsrs r1, r2, #0x1f
 	adds r2, r2, r1
 	asrs r2, r2, #1
@@ -30320,14 +30320,14 @@ _080BEDAA:
 	bl Sprite_Draw
 	movs r6, #0x4b
 	movs r1, #0xa
-	ldrsh r0, [r5, r1]
+	ldrsh r0, [r5, r1] @ Screen_MainMenu+0xA
 	subs r6, r6, r0
 	movs r2, #0x3c
-	ldrsh r0, [r5, r2]
+	ldrsh r0, [r5, r2] @ Screen_MainMenu.optionTexts[2]
 	adds r1, r5, #0
 	adds r1, #0x46
 	movs r3, #0
-	ldrsh r1, [r1, r3]
+	ldrsh r1, [r1, r3] @ Screen_MainMenu.optionX[2]
 	lsrs r2, r1, #0x1f
 	adds r1, r1, r2
 	asrs r1, r1, #1
@@ -30339,11 +30339,11 @@ _080BEDAA:
 	adds r7, r5, #0
 	adds r7, #0x40
 	movs r1, #0
-	ldrsh r0, [r7, r1]
+	ldrsh r0, [r7, r1] @ Screen_MainMenu.optionTexts[4]
 	adds r1, r5, #0
 	adds r1, #0x4a
 	movs r2, #0
-	ldrsh r1, [r1, r2]
+	ldrsh r1, [r1, r2] @ Screen_MainMenu.optionX[4]
 	lsrs r2, r1, #0x1f
 	adds r1, r1, r2
 	asrs r1, r1, #1
@@ -30355,14 +30355,14 @@ _080BEDAA:
 	bl Sprite_Draw
 	movs r6, #0x4b
 	movs r3, #0xa
-	ldrsh r0, [r5, r3]
+	ldrsh r0, [r5, r3] @ Screen_MainMenu+0xA
 	subs r6, r6, r0
 	movs r1, #0x3a
-	ldrsh r0, [r5, r1]
+	ldrsh r0, [r5, r1] @ Screen_MainMenu.optionTexts[1]
 	adds r1, r5, #0
 	adds r1, #0x44
 	movs r2, #0
-	ldrsh r1, [r1, r2]
+	ldrsh r1, [r1, r2] @ Screen_MainMenu.optionX[1]
 	lsrs r2, r1, #0x1f
 	adds r1, r1, r2
 	asrs r1, r1, #1
@@ -30372,11 +30372,11 @@ _080BEDAA:
 	movs r3, #0
 	bl Sprite_Draw
 	movs r3, #0x3e
-	ldrsh r0, [r5, r3]
+	ldrsh r0, [r5, r3] @ Screen_MainMenu.optionTexts[3]
 	adds r1, r5, #0
 	adds r1, #0x48
 	movs r2, #0
-	ldrsh r1, [r1, r2]
+	ldrsh r1, [r1, r2] @ Screen_MainMenu.optionX[3]
 	lsrs r2, r1, #0x1f
 	adds r1, r1, r2
 	asrs r1, r1, #1
@@ -30386,7 +30386,7 @@ _080BEDAA:
 	adds r1, r4, #0
 	movs r3, #0
 	bl Sprite_Draw
-	ldr r0, [r5, #0x2c]
+	ldr r0, [r5, #0x2c] @ Screen_MainMenu.selection
 	adds r4, r7, #0
 	cmp r0, #3
 	beq _080BEE9E
@@ -30426,7 +30426,7 @@ _080BEE9E:
 	cmp r0, #0x13
 	bgt _080BEEBC
 	movs r3, #0x38
-	ldrsh r0, [r5, r3]
+	ldrsh r0, [r5, r3] @ Screen_MainMenu.optionTexts[0]
 	movs r1, #0xf
 	bl Sprite_SetPalette
 	b _080BEEC6
@@ -30434,24 +30434,24 @@ _080BEEB8:
 	.word gFrameCount
 _080BEEBC:
 	movs r1, #0x38
-	ldrsh r0, [r5, r1]
+	ldrsh r0, [r5, r1] @ Screen_MainMenu.optionTexts[0]
 	movs r1, #0xe
 	bl Sprite_SetPalette
 _080BEEC6:
 	movs r2, #0x3a
-	ldrsh r0, [r5, r2]
+	ldrsh r0, [r5, r2] @ Screen_MainMenu.optionTexts[1]
 	movs r1, #0x10
 	bl Sprite_SetPalette
 	movs r3, #0x3e
-	ldrsh r0, [r5, r3]
+	ldrsh r0, [r5, r3] @ Screen_MainMenu.optionTexts[3]
 	movs r1, #0x10
 	bl Sprite_SetPalette
 	movs r1, #0x3c
-	ldrsh r0, [r5, r1]
+	ldrsh r0, [r5, r1] @ Screen_MainMenu.optionTexts[2]
 	movs r1, #0x10
 	bl Sprite_SetPalette
 	movs r2, #0
-	ldrsh r0, [r4, r2]
+	ldrsh r0, [r4, r2] @ Screen_MainMenu.optionTexts[4]
 	b _080BEF40
 _080BEEEA:
 	ldr r0, _080BEF10 @ =gFrameCount
@@ -30461,11 +30461,11 @@ _080BEEEA:
 	cmp r0, #0x13
 	bgt _080BEF14
 	movs r3, #0x3a
-	ldrsh r0, [r5, r3]
+	ldrsh r0, [r5, r3] @ Screen_MainMenu.optionTexts[1]
 	movs r1, #0xf
 	bl Sprite_SetPalette
 	movs r1, #0x3e
-	ldrsh r0, [r5, r1]
+	ldrsh r0, [r5, r1] @ Screen_MainMenu.optionTexts[3]
 	movs r1, #0xf
 	bl Sprite_SetPalette
 	b _080BEF28
@@ -30474,24 +30474,24 @@ _080BEF10:
 	.word gFrameCount
 _080BEF14:
 	movs r2, #0x3a
-	ldrsh r0, [r5, r2]
+	ldrsh r0, [r5, r2] @ Screen_MainMenu.optionTexts[1]
 	movs r1, #0xe
 	bl Sprite_SetPalette
 	movs r3, #0x3e
-	ldrsh r0, [r5, r3]
+	ldrsh r0, [r5, r3] @ Screen_MainMenu.optionTexts[3]
 	movs r1, #0xe
 	bl Sprite_SetPalette
 _080BEF28:
 	movs r1, #0x38
-	ldrsh r0, [r5, r1]
+	ldrsh r0, [r5, r1] @ Screen_MainMenu.optionTexts[0]
 	movs r1, #0x10
 	bl Sprite_SetPalette
 	movs r2, #0x3c
-	ldrsh r0, [r5, r2]
+	ldrsh r0, [r5, r2] @ Screen_MainMenu.optionTexts[2]
 	movs r1, #0x10
 	bl Sprite_SetPalette
 	movs r3, #0
-	ldrsh r0, [r4, r3]
+	ldrsh r0, [r4, r3] @ Screen_MainMenu.optionTexts[4]
 _080BEF40:
 	movs r1, #0x10
 	bl Sprite_SetPalette
@@ -30504,11 +30504,11 @@ _080BEF48:
 	cmp r0, #0x13
 	bgt _080BEF70
 	movs r1, #0x3c
-	ldrsh r0, [r5, r1]
+	ldrsh r0, [r5, r1] @ Screen_MainMenu.optionTexts[2]
 	movs r1, #0xf
 	bl Sprite_SetPalette
 	movs r2, #0
-	ldrsh r0, [r7, r2]
+	ldrsh r0, [r7, r2] @ Screen_MainMenu.optionTexts[4]
 	movs r1, #0xf
 	bl Sprite_SetPalette
 	b _080BEF84
@@ -30516,24 +30516,24 @@ _080BEF6C:
 	.word gFrameCount
 _080BEF70:
 	movs r3, #0x3c
-	ldrsh r0, [r5, r3]
+	ldrsh r0, [r5, r3] @ Screen_MainMenu.optionTexts[2]
 	movs r1, #0xe
 	bl Sprite_SetPalette
 	movs r1, #0
-	ldrsh r0, [r7, r1]
+	ldrsh r0, [r7, r1] @ Screen_MainMenu.optionTexts[4]
 	movs r1, #0xe
 	bl Sprite_SetPalette
 _080BEF84:
 	movs r2, #0x38
-	ldrsh r0, [r5, r2]
+	ldrsh r0, [r5, r2] @ Screen_MainMenu.optionTexts[0]
 	movs r1, #0x10
 	bl Sprite_SetPalette
 	movs r3, #0x3a
-	ldrsh r0, [r5, r3]
+	ldrsh r0, [r5, r3] @ Screen_MainMenu.optionTexts[1]
 	movs r1, #0x10
 	bl Sprite_SetPalette
 	movs r1, #0x3e
-	ldrsh r0, [r5, r1]
+	ldrsh r0, [r5, r1] @ Screen_MainMenu.optionTexts[3]
 	movs r1, #0x10
 	bl Sprite_SetPalette
 _080BEFA2:
@@ -30555,7 +30555,7 @@ MainMenu_Destroy:
 	push {lr}
 	ldr r0, _080BEFC8 @ =gFrontend
 	ldr r0, [r0]
-	ldr r0, [r0, #0x14]
+	ldr r0, [r0, #0x14] @ Frontend.screen
 	bl Free
 	pop {r0}
 	bx r0
@@ -30571,22 +30571,22 @@ LinkError_Init:
 	adds r5, r0, #0
 	ldr r0, _080BF0A4 @ =gFrontend
 	ldr r0, [r0]
-	str r5, [r0, #0x14]
+	str r5, [r0, #0x14] @ Frontend.screen
 	movs r0, #0xcc
 	bl LoadBackground
 	ldr r4, _080BF0A8 @ =gBackground
 	ldr r0, [r4]
 	movs r1, #6
-	ldrsh r0, [r0, r1]
+	ldrsh r0, [r0, r1] @ Background.room
 	bl Room_LoadObjectList
 	ldr r2, _080BF0AC @ =gRoomTable
 	ldr r0, [r4]
 	movs r3, #6
-	ldrsh r1, [r0, r3]
+	ldrsh r1, [r0, r3] @ Background.room
 	movs r0, #0x64
 	muls r0, r1, r0
 	adds r0, r0, r2
-	ldrh r0, [r0, #0xc]
+	ldrh r0, [r0, #0xc] @ RoomRecord.placements
 	bl Placements_Load
 	bl AdvanceFrame
 	movs r0, #0x11
@@ -30632,30 +30632,30 @@ LinkError_Init:
 	movs r2, #0x86
 	lsls r2, r2, #1
 	adds r0, r1, r2
-	strh r6, [r0]
+	strh r6, [r0] @ GameState.raceFlags
 	movs r3, #0x87
 	lsls r3, r3, #1
 	adds r0, r1, r3
-	strb r4, [r0]
+	strb r4, [r0] @ GameState.raceTrack
 	adds r2, #0x90
 	adds r0, r1, r2
-	strb r4, [r0]
+	strb r4, [r0] @ GameState.flightsFlags
 	adds r3, #0x8f
 	adds r0, r1, r3
-	strb r4, [r0]
+	strb r4, [r0] @ GameState.flightsMission
 	adds r2, #0xa4
 	adds r0, r1, r2
-	strb r4, [r0]
+	strb r4, [r0] @ GameState.dashFlags
 	adds r3, #0xa7
 	adds r0, r1, r3
-	str r6, [r0]
+	str r6, [r0] @ GameState.dashCombo
 	movs r0, #0x82
 	lsls r0, r0, #1
 	adds r2, r1, r0
-	ldrb r1, [r2]
+	ldrb r1, [r2] @ GameState.minigameFlags
 	movs r0, #0xfc
 	ands r0, r1
-	strb r0, [r2]
+	strb r0, [r2] @ GameState.minigameFlags
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
@@ -30687,11 +30687,11 @@ LinkError_Update:
 	cmp r0, #0
 	beq _080BF0DE
 	movs r0, #0
-	strh r0, [r2, #0x10]
+	strh r0, [r2, #0x10] @ Frontend.nextScreen
 	ldr r0, _080BF0EC @ =gGameState
 	adds r0, #0xe6
 	movs r1, #2
-	strh r1, [r0]
+	strh r1, [r0] @ GameState.nextScreen
 _080BF0DE:
 	pop {r0}
 	bx r0
@@ -30708,7 +30708,7 @@ LinkError_Draw:
 	push {lr}
 	ldr r0, _080BF118 @ =gFrontend
 	ldr r0, [r0]
-	ldr r2, [r0, #0x14]
+	ldr r2, [r0, #0x14] @ Frontend.screen
 	ldr r0, _080BF11C @ =gVBlankCount
 	ldr r0, [r0]
 	movs r1, #0x1f
@@ -30716,11 +30716,11 @@ LinkError_Draw:
 	cmp r0, #0xe
 	bgt _080BF120
 	movs r1, #8
-	ldrsh r0, [r2, r1]
+	ldrsh r0, [r2, r1] @ Screen_LinkError.sprite08
 	movs r3, #0xa
-	ldrsh r1, [r2, r3]
+	ldrsh r1, [r2, r3] @ Screen_LinkError+0xA
 	movs r3, #0xc
-	ldrsh r2, [r2, r3]
+	ldrsh r2, [r2, r3] @ Screen_LinkError+0xC
 	movs r3, #0
 	bl Sprite_Draw
 	b _080BF132
@@ -30730,11 +30730,11 @@ _080BF11C:
 	.word gVBlankCount
 _080BF120:
 	movs r1, #8
-	ldrsh r0, [r2, r1]
+	ldrsh r0, [r2, r1] @ Screen_LinkError.sprite08
 	movs r3, #0xa
-	ldrsh r1, [r2, r3]
+	ldrsh r1, [r2, r3] @ Screen_LinkError+0xA
 	movs r3, #0xc
-	ldrsh r2, [r2, r3]
+	ldrsh r2, [r2, r3] @ Screen_LinkError+0xC
 	movs r3, #0x40
 	bl Sprite_Draw
 _080BF132:
@@ -30755,7 +30755,7 @@ LinkError_Destroy:
 	push {lr}
 	ldr r0, _080BF154 @ =gFrontend
 	ldr r0, [r0]
-	ldr r0, [r0, #0x14]
+	ldr r0, [r0, #0x14] @ Frontend.screen
 	bl Free
 	pop {r0}
 	bx r0
@@ -30771,7 +30771,7 @@ MusicPlayer_Init:
 	adds r6, r0, #0
 	ldr r0, _080BF270 @ =gFrontend
 	ldr r0, [r0]
-	str r6, [r0, #0x14]
+	str r6, [r0, #0x14] @ Frontend.screen
 	movs r0, #0x54
 	bl AnimBank_Load
 	ldr r0, _080BF274 @ =0x0000011D
@@ -30784,21 +30784,21 @@ MusicPlayer_Init:
 	ldr r4, _080BF27C @ =gBackground
 	ldr r0, [r4]
 	movs r3, #6
-	ldrsh r1, [r0, r3]
+	ldrsh r1, [r0, r3] @ Background.room
 	movs r0, #0x64
 	muls r0, r1, r0
 	adds r0, r0, r2
-	ldrh r0, [r0, #0xc]
+	ldrh r0, [r0, #0xc] @ RoomRecord.placements
 	bl Placements_Load
 	ldr r1, [r4]
 	adds r2, r1, #0
 	adds r2, #0xf8
 	ldr r0, _080BF280 @ =0xFFFFE200
-	str r0, [r2]
+	str r0, [r2] @ BackgroundLayer.autoX
 	adds r1, #0xfc
 	movs r0, #0x80
 	lsls r0, r0, #6
-	str r0, [r1]
+	str r0, [r1] @ BackgroundLayer.autoY
 	movs r0, #0x54
 	bl Effect_Spawn
 	str r0, [r6]
@@ -30809,13 +30809,13 @@ MusicPlayer_Init:
 	movs r1, #0xf0
 	lsls r1, r1, #7
 	str r1, [r2, #0x2c]
-	str r1, [r0, #0x2c]
+	str r1, [r0, #0x2c] @ Effect.x
 	movs r1, #0xf0
 	lsls r1, r1, #6
 	str r1, [r2, #0x30]
 	movs r1, #0xd8
 	lsls r1, r1, #7
-	str r1, [r0, #0x30]
+	str r1, [r0, #0x30] @ Effect.y
 	movs r4, #0
 	movs r1, #1
 	strb r1, [r2, #2]
@@ -30914,7 +30914,7 @@ MusicPlayer_Update:
 	push {r4, lr}
 	ldr r0, _080BF354 @ =gFrontend
 	ldr r0, [r0]
-	ldr r4, [r0, #0x14]
+	ldr r4, [r0, #0x14] @ Frontend.screen
 	ldr r0, _080BF358 @ =gKeysNew
 	ldrh r1, [r0]
 	movs r0, #0x40
@@ -30927,10 +30927,10 @@ MusicPlayer_Update:
 	movs r1, #0x7f
 	bl PlaySfx
 	ldr r0, _080BF35C @ =0x0000FFFF
-	strh r0, [r4, #0xc]
-	ldrh r0, [r4, #0x10]
+	strh r0, [r4, #0xc] @ Screen_MusicPlayer.text0C
+	ldrh r0, [r4, #0x10] @ Screen_MusicPlayer+0x10
 	subs r0, #1
-	strh r0, [r4, #0x10]
+	strh r0, [r4, #0x10] @ Screen_MusicPlayer+0x10
 	lsls r0, r0, #0x10
 	asrs r0, r0, #0x10
 	movs r1, #1
@@ -30938,11 +30938,11 @@ MusicPlayer_Update:
 	cmp r0, r1
 	bne _080BF2CE
 	movs r0, #0x2e
-	strh r0, [r4, #0x10]
+	strh r0, [r4, #0x10] @ Screen_MusicPlayer+0x10
 _080BF2CE:
 	ldr r1, _080BF360 @ =gMusicPlayerSongs
 	movs r2, #0x10
-	ldrsh r0, [r4, r2]
+	ldrsh r0, [r4, r2] @ Screen_MusicPlayer+0x10
 	lsls r0, r0, #2
 	adds r0, r0, r1
 	movs r1, #0
@@ -30963,20 +30963,20 @@ _080BF2E8:
 	movs r1, #0x7f
 	bl PlaySfx
 	ldr r0, _080BF35C @ =0x0000FFFF
-	strh r0, [r4, #0xc]
-	ldrh r0, [r4, #0x10]
+	strh r0, [r4, #0xc] @ Screen_MusicPlayer.text0C
+	ldrh r0, [r4, #0x10] @ Screen_MusicPlayer+0x10
 	adds r0, #1
-	strh r0, [r4, #0x10]
+	strh r0, [r4, #0x10] @ Screen_MusicPlayer+0x10
 	lsls r0, r0, #0x10
 	lsrs r0, r0, #0x10
 	cmp r0, #0x2f
 	bne _080BF316
 	movs r0, #0
-	strh r0, [r4, #0x10]
+	strh r0, [r4, #0x10] @ Screen_MusicPlayer+0x10
 _080BF316:
 	ldr r1, _080BF360 @ =gMusicPlayerSongs
 	movs r2, #0x10
-	ldrsh r0, [r4, r2]
+	ldrsh r0, [r4, r2] @ Screen_MusicPlayer+0x10
 	lsls r0, r0, #2
 	adds r0, r0, r1
 	movs r1, #0
@@ -30995,10 +30995,10 @@ _080BF330:
 	ldr r0, _080BF354 @ =gFrontend
 	ldr r1, [r0]
 	movs r0, #0
-	strh r0, [r1, #0x10]
+	strh r0, [r1, #0x10] @ Frontend.nextScreen
 	ldr r0, _080BF364 @ =gGameState
 	adds r0, #0xe6
-	strh r2, [r0]
+	strh r2, [r0] @ GameState.nextScreen
 _080BF34C:
 	pop {r4}
 	pop {r0}
@@ -31024,16 +31024,16 @@ MusicPlayer_Draw:
 	push {r5, r6, r7}
 	ldr r0, _080BF51C @ =gFrontend
 	ldr r0, [r0]
-	ldr r6, [r0, #0x14]
+	ldr r6, [r0, #0x14] @ Frontend.screen
 	movs r0, #0xc
-	ldrsh r1, [r6, r0]
+	ldrsh r1, [r6, r0] @ Screen_MusicPlayer.text0C
 	movs r0, #1
 	rsbs r0, r0, #0
 	cmp r1, r0
 	bne _080BF3A2
 	ldr r1, _080BF520 @ =gMusicPlayerSongs
 	movs r2, #0x10
-	ldrsh r0, [r6, r2]
+	ldrsh r0, [r6, r2] @ Screen_MusicPlayer+0x10
 	lsls r0, r0, #2
 	adds r0, r0, r1
 	movs r3, #2
@@ -31041,15 +31041,15 @@ MusicPlayer_Draw:
 	ldr r2, _080BF524 @ =0x00001001
 	movs r0, #0xc1
 	bl TextSprite_CreateFromLine
-	strh r0, [r6, #0xc]
+	strh r0, [r6, #0xc] @ Screen_MusicPlayer.text0C
 	ldr r0, _080BF528 @ =gTextWidth
 	ldrh r0, [r0]
-	strh r0, [r6, #0xe]
+	strh r0, [r6, #0xe] @ Screen_MusicPlayer.textWidth0E
 _080BF3A2:
 	movs r1, #8
-	ldrsh r0, [r6, r1]
+	ldrsh r0, [r6, r1] @ Screen_MusicPlayer.sprite08
 	movs r2, #0xa
-	ldrsh r1, [r6, r2]
+	ldrsh r1, [r6, r2] @ Screen_MusicPlayer+0xA
 	lsrs r2, r1, #0x1f
 	adds r1, r1, r2
 	asrs r1, r1, #1
@@ -31059,12 +31059,12 @@ _080BF3A2:
 	movs r3, #0
 	bl Sprite_Draw
 	movs r3, #0xc
-	ldrsh r0, [r6, r3]
+	ldrsh r0, [r6, r3] @ Screen_MusicPlayer.text0C
 	bl TextSprite_Wave
 	movs r1, #0xc
-	ldrsh r0, [r6, r1]
+	ldrsh r0, [r6, r1] @ Screen_MusicPlayer.text0C
 	movs r2, #0xe
-	ldrsh r1, [r6, r2]
+	ldrsh r1, [r6, r2] @ Screen_MusicPlayer.textWidth0E
 	lsrs r2, r1, #0x1f
 	adds r1, r1, r2
 	asrs r1, r1, #1
@@ -31073,13 +31073,13 @@ _080BF3A2:
 	movs r2, #0x44
 	movs r3, #0
 	bl Sprite_Draw
-	ldr r3, [r6]
+	ldr r3, [r6] @ Screen_MusicPlayer+0x0
 	ldr r0, [r3, #0x14]
 	movs r1, #0x41
 	rsbs r1, r1, #0
 	ands r0, r1
 	str r0, [r3, #0x14]
-	ldr r2, [r6, #4]
+	ldr r2, [r6, #4] @ Screen_MusicPlayer+0x4
 	ldr r0, [r2, #0x14]
 	ands r0, r1
 	str r0, [r2, #0x14]
@@ -31109,7 +31109,7 @@ _080BF40C:
 _080BF41E:
 	mov r3, r8
 	lsls r2, r3, #5
-	ldrh r0, [r6, #0x24]
+	ldrh r0, [r6, #0x24] @ Screen_MusicPlayer+0x24
 	lsls r0, r0, #0x10
 	asrs r0, r0, #0x18
 	adds r2, r2, r0
@@ -31137,14 +31137,14 @@ _080BF41E:
 	asrs r4, r4, #8
 	adds r4, #0x55
 	movs r1, #0
-	ldrsh r0, [r7, r1]
+	ldrsh r0, [r7, r1] @ Screen_MusicPlayer.sprite12
 	movs r3, #0x22
-	ldrsh r2, [r6, r3]
+	ldrsh r2, [r6, r3] @ Screen_MusicPlayer+0x22
 	adds r1, r2, #0
 	movs r3, #0
 	bl Sprite_SetScale
 	movs r1, #0
-	ldrsh r0, [r7, r1]
+	ldrsh r0, [r7, r1] @ Screen_MusicPlayer.sprite12
 	adds r1, r5, #0
 	adds r2, r4, #0
 	movs r3, #0
@@ -31163,7 +31163,7 @@ _080BF41E:
 _080BF48C:
 	mov r2, r8
 	lsls r1, r2, #5
-	ldrh r0, [r6, #0x38]
+	ldrh r0, [r6, #0x38] @ Screen_MusicPlayer+0x38
 	lsls r0, r0, #0x10
 	asrs r0, r0, #0x18
 	adds r1, r1, r0
@@ -31187,14 +31187,14 @@ _080BF48C:
 	asrs r4, r4, #8
 	adds r4, #0x55
 	movs r3, #0
-	ldrsh r0, [r7, r3]
+	ldrsh r0, [r7, r3] @ Screen_MusicPlayer.sprite26
 	movs r1, #0x36
-	ldrsh r2, [r6, r1]
+	ldrsh r2, [r6, r1] @ Screen_MusicPlayer+0x36
 	adds r1, r2, #0
 	movs r3, #0
 	bl Sprite_SetScale
 	movs r2, #0
-	ldrsh r0, [r7, r2]
+	ldrsh r0, [r7, r2] @ Screen_MusicPlayer.sprite26
 	adds r1, r5, #0
 	adds r2, r4, #0
 	movs r3, #0
@@ -31208,26 +31208,26 @@ _080BF48C:
 	movs r1, #0x80
 	lsls r1, r1, #1
 	adds r0, r1, #0
-	ldrh r2, [r6, #0x24]
+	ldrh r2, [r6, #0x24] @ Screen_MusicPlayer+0x24
 	adds r0, r0, r2
-	strh r0, [r6, #0x24]
-	ldrh r0, [r6, #0x38]
+	strh r0, [r6, #0x24] @ Screen_MusicPlayer+0x24
+	ldrh r0, [r6, #0x38] @ Screen_MusicPlayer+0x38
 	subs r0, #0x80
-	strh r0, [r6, #0x38]
+	strh r0, [r6, #0x38] @ Screen_MusicPlayer+0x38
 	movs r0, #0
 	bl MusicPlayer_TrackHasNewNotes
 	cmp r0, #0
 	beq _080BF534
-	ldrh r0, [r6, #0x22]
+	ldrh r0, [r6, #0x22] @ Screen_MusicPlayer+0x22
 	adds r0, #0x40
-	strh r0, [r6, #0x22]
+	strh r0, [r6, #0x22] @ Screen_MusicPlayer+0x22
 	lsls r0, r0, #0x10
 	asrs r0, r0, #0x10
 	movs r1, #0xa0
 	lsls r1, r1, #1
 	cmp r0, r1
 	ble _080BF546
-	strh r1, [r6, #0x22]
+	strh r1, [r6, #0x22] @ Screen_MusicPlayer+0x22
 	b _080BF546
 	.hword 0x0000 @ alignment padding
 _080BF51C:
@@ -31243,41 +31243,41 @@ _080BF52C:
 _080BF530:
 	.word gSineTable
 _080BF534:
-	ldrh r0, [r6, #0x22]
+	ldrh r0, [r6, #0x22] @ Screen_MusicPlayer+0x22
 	subs r0, #4
-	strh r0, [r6, #0x22]
+	strh r0, [r6, #0x22] @ Screen_MusicPlayer+0x22
 	lsls r0, r0, #0x10
 	asrs r0, r0, #0x10
 	cmp r0, #0xbf
 	bgt _080BF546
 	movs r0, #0xc0
-	strh r0, [r6, #0x22]
+	strh r0, [r6, #0x22] @ Screen_MusicPlayer+0x22
 _080BF546:
 	movs r0, #1
 	bl MusicPlayer_TrackHasNewNotes
 	cmp r0, #0
 	beq _080BF566
-	ldrh r0, [r6, #0x36]
+	ldrh r0, [r6, #0x36] @ Screen_MusicPlayer+0x36
 	adds r0, #0x40
-	strh r0, [r6, #0x36]
+	strh r0, [r6, #0x36] @ Screen_MusicPlayer+0x36
 	lsls r0, r0, #0x10
 	asrs r0, r0, #0x10
 	movs r1, #0xa0
 	lsls r1, r1, #1
 	cmp r0, r1
 	ble _080BF578
-	strh r1, [r6, #0x36]
+	strh r1, [r6, #0x36] @ Screen_MusicPlayer+0x36
 	b _080BF578
 _080BF566:
-	ldrh r0, [r6, #0x36]
+	ldrh r0, [r6, #0x36] @ Screen_MusicPlayer+0x36
 	subs r0, #4
-	strh r0, [r6, #0x36]
+	strh r0, [r6, #0x36] @ Screen_MusicPlayer+0x36
 	lsls r0, r0, #0x10
 	asrs r0, r0, #0x10
 	cmp r0, #0xbf
 	bgt _080BF578
 	movs r0, #0xc0
-	strh r0, [r6, #0x36]
+	strh r0, [r6, #0x36] @ Screen_MusicPlayer+0x36
 _080BF578:
 	pop {r3, r4, r5}
 	mov r8, r3
@@ -31301,7 +31301,7 @@ MusicPlayer_Destroy:
 	push {lr}
 	ldr r0, _080BF5A4 @ =gFrontend
 	ldr r0, [r0]
-	ldr r0, [r0, #0x14]
+	ldr r0, [r0, #0x14] @ Frontend.screen
 	bl Free
 	pop {r0}
 	bx r0
@@ -31318,11 +31318,11 @@ TextEntry_Init:
 	adds r5, r0, #0
 	ldr r0, _080BF5D0 @ =gFrontend
 	ldr r0, [r0]
-	str r5, [r0, #0x14]
+	str r5, [r0, #0x14] @ Frontend.screen
 	ldr r0, _080BF5D4 @ =gGameState
 	adds r0, #0xea
 	movs r1, #0
-	ldrsh r0, [r0, r1]
+	ldrsh r0, [r0, r1] @ GameState.returnScreen
 	cmp r0, #0x20
 	beq _080BF5D8
 	cmp r0, #0x22
@@ -31340,15 +31340,15 @@ _080BF5D8:
 	ldr r4, _080BF604 @ =gBackground
 	ldr r0, [r4]
 	movs r3, #6
-	ldrsh r1, [r0, r3]
+	ldrsh r1, [r0, r3] @ Background.room
 	movs r0, #0x64
 	muls r0, r1, r0
 	adds r0, r0, r2
-	ldrh r0, [r0, #0xc]
+	ldrh r0, [r0, #0xc] @ RoomRecord.placements
 	bl Placements_Load
 	ldr r0, [r4]
 	movs r1, #6
-	ldrsh r0, [r0, r1]
+	ldrsh r0, [r0, r1] @ Background.room
 	bl Room_LoadObjectList
 	b _080BF62E
 _080BF600:
@@ -31362,15 +31362,15 @@ _080BF608:
 	ldr r4, _080BF650 @ =gBackground
 	ldr r0, [r4]
 	movs r3, #6
-	ldrsh r1, [r0, r3]
+	ldrsh r1, [r0, r3] @ Background.room
 	movs r0, #0x64
 	muls r0, r1, r0
 	adds r0, r0, r2
-	ldrh r0, [r0, #0xc]
+	ldrh r0, [r0, #0xc] @ RoomRecord.placements
 	bl Placements_Load
 	ldr r0, [r4]
 	movs r1, #6
-	ldrsh r0, [r0, r1]
+	ldrsh r0, [r0, r1] @ Background.room
 	bl Room_LoadObjectList
 _080BF62E:
 	bl Sprites_DestroyAll
@@ -31380,7 +31380,7 @@ _080BF62E:
 	adds r0, r2, #0
 	adds r0, #0xea
 	movs r3, #0
-	ldrsh r0, [r0, r3]
+	ldrsh r0, [r0, r3] @ GameState.returnScreen
 	cmp r0, #0x20
 	beq _080BF658
 	cmp r0, #0x22
@@ -31401,7 +31401,7 @@ _080BF658:
 	movs r0, #0x5f
 	strb r0, [r5, #1]
 	movs r1, #0
-	ldrsh r0, [r2, r1]
+	ldrsh r0, [r2, r1] @ GameState.mode
 	cmp r0, #0
 	bne _080BF678
 	ldr r1, _080BF674 @ =0x00001001
@@ -31468,7 +31468,7 @@ TextEntry_Update:
 	push {lr}
 	ldr r0, _080BF6F8 @ =gFrontend
 	ldr r0, [r0]
-	ldr r0, [r0, #0x14]
+	ldr r0, [r0, #0x14] @ Frontend.screen
 	bl Keyboard_Update
 	cmp r0, #1
 	beq _080BF6FC
@@ -31495,7 +31495,7 @@ TextEntry_Draw:
 	push {lr}
 	ldr r0, _080BF71C @ =gFrontend
 	ldr r0, [r0]
-	ldr r0, [r0, #0x14]
+	ldr r0, [r0, #0x14] @ Frontend.screen
 	bl Keyboard_Draw
 	pop {r0}
 	bx r0
@@ -31515,7 +31515,7 @@ TextEntry_Destroy:
 	push {lr}
 	ldr r0, _080BF73C @ =gFrontend
 	ldr r0, [r0]
-	ldr r0, [r0, #0x14]
+	ldr r0, [r0, #0x14] @ Frontend.screen
 	bl Free
 	pop {r0}
 	bx r0
@@ -31563,7 +31563,7 @@ _080BF776:
 	cmp r0, #0
 	bne _080BF790
 	ldrh r0, [r4, #0xa]
-	strh r0, [r7, #2]
+	strh r0, [r7, #2] @ GameState.nextStart
 	b _080BF798
 _080BF788:
 	.word gCheatCodes
@@ -31593,7 +31593,7 @@ TextEntry_Cancel:
 	adds r0, r1, #0
 	adds r0, #0xea
 	movs r2, #0
-	ldrsh r0, [r0, r2]
+	ldrsh r0, [r0, r2] @ GameState.returnScreen
 	cmp r0, #0x20
 	beq _080BF7CC
 	cmp r0, #0x22
@@ -31613,9 +31613,9 @@ _080BF7D4:
 	movs r2, #0
 	movs r0, #0x21
 _080BF7DA:
-	strh r0, [r1]
+	strh r0, [r1] @ GameState.nextScreen
 	ldr r0, [r4]
-	strh r2, [r0, #0x10]
+	strh r2, [r0, #0x10] @ Frontend.nextScreen
 _080BF7E0:
 	pop {r4}
 	pop {r0}
@@ -31630,12 +31630,12 @@ TextEntry_Confirm:
 	ldr r0, _080BF80C @ =gFrontend
 	mov r8, r0
 	ldr r0, [r0]
-	ldr r5, [r0, #0x14]
+	ldr r5, [r0, #0x14] @ Frontend.screen
 	ldr r7, _080BF810 @ =gGameState
 	adds r0, r7, #0
 	adds r0, #0xea
 	movs r1, #0
-	ldrsh r0, [r0, r1]
+	ldrsh r0, [r0, r1] @ GameState.returnScreen
 	cmp r0, #0x20
 	beq _080BF814
 	cmp r0, #0x22
@@ -31647,41 +31647,41 @@ _080BF80C:
 _080BF810:
 	.word gGameState
 _080BF814:
-	ldrb r0, [r5, #3]
+	ldrb r0, [r5, #3] @ Screen_TextEntry+0x3
 	cmp r0, #0x5f
 	bne _080BF836
-	ldr r0, [r5, #4]
+	ldr r0, [r5, #4] @ Screen_TextEntry+0x4
 	ldr r1, _080BF85C @ =0xFF00FF00
 	ands r0, r1
 	ldr r1, _080BF860 @ =0x5F005F00
 	cmp r0, r1
 	bne _080BF836
 	movs r0, #0x44
-	strb r0, [r5, #3]
+	strb r0, [r5, #3] @ Screen_TextEntry+0x3
 	movs r0, #0x4b
-	strb r0, [r5, #5]
+	strb r0, [r5, #5] @ Screen_TextEntry+0x5
 	movs r0, #0x43
-	strb r0, [r5, #7]
+	strb r0, [r5, #7] @ Screen_TextEntry+0x7
 	ldr r0, _080BF864 @ =0x0000FFFF
-	strh r0, [r5, #0xe]
+	strh r0, [r5, #0xe] @ Screen_TextEntry+0xE
 _080BF836:
 	bl SaveGame_StartWithoutSlot
 	ldr r1, _080BF868 @ =gGameState
-	ldrb r0, [r5, #3]
+	ldrb r0, [r5, #3] @ Screen_TextEntry+0x3
 	movs r2, #0
-	strb r0, [r1, #0xc]
-	ldrb r0, [r5, #5]
-	strb r0, [r1, #0xd]
-	ldrb r0, [r5, #7]
-	strb r0, [r1, #0xe]
-	strb r2, [r1, #0xf]
+	strb r0, [r1, #0xc] @ GameState.name[0]
+	ldrb r0, [r5, #5] @ Screen_TextEntry+0x5
+	strb r0, [r1, #0xd] @ GameState.name[1]
+	ldrb r0, [r5, #7] @ Screen_TextEntry+0x7
+	strb r0, [r1, #0xe] @ GameState.name[2]
+	strb r2, [r1, #0xf] @ GameState.name[3]
 	ldr r0, _080BF86C @ =gFrontend
 	ldr r2, [r0]
 	movs r0, #5
-	strh r0, [r2, #0x10]
+	strh r0, [r2, #0x10] @ Frontend.nextScreen
 	adds r1, #0xe6
 	ldr r0, _080BF864 @ =0x0000FFFF
-	strh r0, [r1]
+	strh r0, [r1] @ GameState.nextScreen
 	b _080BF8E8
 _080BF85C:
 	.word 0xFF00FF00
@@ -31707,7 +31707,7 @@ _080BF870:
 	bl PlaySfx
 	adds r0, r6, #0
 	bl TextEntry_ApplyCheatName
-	ldrh r1, [r7, #2]
+	ldrh r1, [r7, #2] @ GameState.nextStart
 	movs r3, #1
 	ands r3, r1
 	cmp r3, #0
@@ -31716,7 +31716,7 @@ _080BF870:
 	adds r1, #0xe6
 	movs r2, #0
 	movs r0, #0x24
-	strh r0, [r1]
+	strh r0, [r1] @ GameState.nextScreen
 	b _080BF8CC
 _080BF8A6:
 	movs r0, #0x80
@@ -31729,20 +31729,20 @@ _080BF8A6:
 	adds r0, r7, #0
 	adds r0, #0xe6
 	movs r1, #0x2f
-	strh r1, [r0]
+	strh r1, [r0] @ GameState.nextScreen
 	mov r1, r8
 	ldr r0, [r1]
-	strh r3, [r0, #0x10]
+	strh r3, [r0, #0x10] @ Frontend.nextScreen
 	b _080BF8E8
 _080BF8C4:
 	adds r0, r7, #0
 	adds r0, #0xe6
 	movs r1, #0x1e
-	strh r1, [r0]
+	strh r1, [r0] @ GameState.nextScreen
 _080BF8CC:
 	mov r1, r8
 	ldr r0, [r1]
-	strh r2, [r0, #0x10]
+	strh r2, [r0, #0x10] @ Frontend.nextScreen
 	b _080BF8E8
 _080BF8D4:
 	movs r2, #0x80
@@ -31750,10 +31750,10 @@ _080BF8D4:
 	movs r0, #0x95
 	movs r1, #0x7f
 	bl PlaySfx
-	strb r4, [r5]
-	strb r4, [r5, #3]
+	strb r4, [r5] @ Screen_TextEntry+0x0
+	strb r4, [r5, #3] @ Screen_TextEntry+0x3
 	ldr r0, _080BF8F4 @ =0x0000FFFF
-	strh r0, [r5, #0xe]
+	strh r0, [r5, #0xe] @ Screen_TextEntry+0xE
 _080BF8E8:
 	pop {r3}
 	mov r8, r3
@@ -31797,12 +31797,12 @@ _080BF92C:
 	ldr r1, _080BF998 @ =0x00001001
 	bl TextSprite_Create
 _080BF934:
-	strh r0, [r5]
+	strh r0, [r5] @ Screen_RaceNameEntry.text18
 	adds r0, r4, #0
 	adds r0, #0x18
 	adds r0, r0, r7
 	movs r1, #0
-	ldrsh r0, [r0, r1]
+	ldrsh r0, [r0, r1] @ Screen_RaceNameEntry.text18
 	movs r1, #4
 	movs r2, #1
 	bl Sprite_CopyAttributes
@@ -31811,7 +31811,7 @@ _080BF934:
 	adds r1, r1, r7
 	ldr r0, _080BF99C @ =gTextWidth
 	ldrh r0, [r0]
-	strh r0, [r1]
+	strh r0, [r1] @ Screen_RaceNameEntry.textWidth98
 	adds r6, #0x18
 	adds r5, #2
 	adds r7, #2
@@ -31821,25 +31821,25 @@ _080BF934:
 	cmp r1, #0x1d
 	bls _080BF914
 	ldr r0, _080BF9A0 @ =0x0000FFFF
-	strh r0, [r4, #0x14]
+	strh r0, [r4, #0x14] @ Screen_RaceNameEntry+0x14
 	movs r2, #0
-	strb r2, [r4, #3]
-	strb r2, [r4, #1]
+	strb r2, [r4, #3] @ Screen_RaceNameEntry+0x3
+	strb r2, [r4, #1] @ Screen_RaceNameEntry+0x1
 	movs r0, #0x8c
 	lsls r0, r0, #1
 	adds r1, r4, r0
 	movs r0, #1
 	rsbs r0, r0, #0
-	strh r0, [r1]
+	strh r0, [r1] @ Screen_RaceNameEntry+0x118
 	movs r0, #0xff
-	strb r0, [r4, #2]
+	strb r0, [r4, #2] @ Screen_RaceNameEntry+0x2
 	movs r0, #1
 	rsbs r0, r0, #0
-	strh r0, [r4, #0x12]
-	strh r0, [r4, #0xe]
+	strh r0, [r4, #0x12] @ Screen_RaceNameEntry+0x12
+	strh r0, [r4, #0xe] @ Screen_RaceNameEntry+0xE
 	movs r0, #0
-	strh r2, [r4, #0xc]
-	strb r0, [r4]
+	strh r2, [r4, #0xc] @ Screen_RaceNameEntry+0xC
+	strb r0, [r4] @ Screen_RaceNameEntry+0x0
 	pop {r3, r4}
 	mov r8, r3
 	mov sb, r4
@@ -32289,28 +32289,28 @@ Keyboard_LoadText:
 	movs r2, #6
 	adds r0, #9
 _080BFD0A:
-	strb r1, [r0]
+	strb r1, [r0] @ Screen_RaceNameEntry+0x9
 	subs r0, #1
 	subs r2, #1
 	cmp r2, #0
 	bge _080BFD0A
 	movs r2, #0
-	strb r2, [r4, #0xa]
-	ldrb r1, [r4, #1]
-	strb r1, [r4, #3]
-	ldrb r0, [r4, #2]
+	strb r2, [r4, #0xa] @ Screen_RaceNameEntry+0xA
+	ldrb r1, [r4, #1] @ Screen_RaceNameEntry+0x1
+	strb r1, [r4, #3] @ Screen_RaceNameEntry+0x3
+	ldrb r0, [r4, #2] @ Screen_RaceNameEntry+0x2
 	adds r0, r5, r0
-	strb r1, [r0]
-	ldrb r0, [r4, #2]
+	strb r1, [r0] @ Screen_RaceNameEntry+0x3
+	ldrb r0, [r4, #2] @ Screen_RaceNameEntry+0x2
 	lsls r0, r0, #1
 	adds r0, r5, r0
-	ldrb r1, [r4, #1]
-	strb r1, [r0]
-	ldrb r0, [r4, #2]
+	ldrb r1, [r4, #1] @ Screen_RaceNameEntry+0x1
+	strb r1, [r0] @ Screen_RaceNameEntry+0x3
+	ldrb r0, [r4, #2] @ Screen_RaceNameEntry+0x2
 	lsls r0, r0, #1
 	adds r0, #1
 	adds r0, r5, r0
-	strb r2, [r0]
+	strb r2, [r0] @ Screen_RaceNameEntry+0x4
 	adds r0, r3, #0
 	movs r1, #0
 	bl StrLen
@@ -32320,23 +32320,23 @@ _080BFD0A:
 	bge _080BFD5C
 	ldr r6, _080BFD70 @ =gGameState+0x10
 _080BFD48:
-	ldrb r0, [r4, #2]
+	ldrb r0, [r4, #2] @ Screen_RaceNameEntry+0x2
 	adds r1, r2, #0
 	muls r1, r0, r1
 	adds r1, r5, r1
 	adds r0, r2, r6
-	ldrb r0, [r0]
-	strb r0, [r1]
+	ldrb r0, [r0] @ GameState.globalName[i]
+	strb r0, [r1] @ Screen_RaceNameEntry+0x3
 	adds r2, #1
 	cmp r2, r3
 	blt _080BFD48
 _080BFD5C:
-	strb r3, [r4]
+	strb r3, [r4] @ Screen_RaceNameEntry+0x0
 	lsls r0, r3, #0x18
 	cmp r0, #0
 	beq _080BFD68
 	movs r0, #0x1d
-	strh r0, [r4, #0xc]
+	strh r0, [r4, #0xc] @ Screen_RaceNameEntry+0xC
 _080BFD68:
 	pop {r4, r5, r6}
 	pop {r0}

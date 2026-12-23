@@ -64,6 +64,7 @@ class Disasm:
         self.labels = {}        # offset -> name
         self.funcs = set()      # offsets of function entries
         self.lit_labels = set() # literal words referenced by PC-relative loads
+        self.field_notes = {}   # offset -> "Object.field" (tools/fields.py)
         self.forced_raw = set() # offsets that must be emitted raw
         self.thumb_traps = set() # offsets of Thumb 0xEFFF assert traps
         allsyms = read_syms(ver)
@@ -590,7 +591,8 @@ class Disasm:
                     kind = "forced"
                 else:
                     self.line_map[(fname, len(lines) + 1)] = off
-                    lines.append("\t%s" % text)
+                    note = self.field_notes.get(off) if "@" not in text else None
+                    lines.append("\t%s%s" % (text, " @ " + note if note else ""))
                     continue
             if kind == "pad":
                 if payload == THUMB_TRAP:
@@ -666,6 +668,9 @@ def main():
     g = Disasm(ver)
     g.run()
     g.label_code_refs()
+    if "--no-fields" not in sys.argv:
+        import fields
+        g.field_notes = fields.Analysis(g).run().comments()
     for it in range(12):
         g.layout()
         g.emit()
@@ -713,7 +718,9 @@ def main():
                                             " unreferenced" if off in unref else ""))
     json.dump({"match": ok, "code_area": g.code_end, "instructions": ninsn, "raw_instructions": nraw_insn,
                "functions": len([o for o in g.funcs if o in g.boundaries]),
-               "decoded_bytes": code_bytes}, open(os.path.join(outdir, "stats.json"), "w"), indent=1)
+               "decoded_bytes": code_bytes,
+               "field_notes": len(g.field_notes),
+               "fields_named": sum(1 for n in g.field_notes.values() if "." in n)}, open(os.path.join(outdir, "stats.json"), "w"), indent=1)
     print("  code area 0x%X bytes: %d instructions (+%d emitted raw), %d literal/table words, "
           "%d functions; %.1f%% of the code area decoded" % (
               g.code_end, ninsn, nraw_insn, sum(1 for it in g.items if it[1] == "word"),

@@ -1,0 +1,2568 @@
+# Objects and their fields. Offsets are the USA version's; the few that differ are listed under "shift".
+# Read by tools/fields.py.
+#   struct <Name> <size> ; note     then one line per field: +<offset> <name> <type> ; note
+#   var <symbol> <type>             a global: "Actor*" = pointer to one, "GameState" = the object itself, "X[]" = array
+#   func <name>(<types>) <return>   argument types that calls alone do not show
+#   actor <tag> <struct> [prefix]   the object an actor of that kind keeps at Actor.data
+#   shift <versions> <struct> <from> <n>   in those versions, fields from that (USA) offset on sit n bytes later
+# Types: u8 s8 u16 s16 u32 s32 ptr fn, <Object>, <Object>*, and any of them with [count]; "each:X" = a pointer whose
+# target depends on the code that uses it.
+# Positions and speeds are 24.8 fixed point unless a note says otherwise.
+
+# ---------------------------------------------------------------- actors
+struct Box 0x10
++0 left s32
++4 right s32
++8 top s32
++C bottom s32
+
+struct Actor 0x9C ; anything that lives in a level: Kongs, enemies, barrels, prizes
++0 x s32
++4 y s32
++8 serial u32 ; counts up with every actor, -1 = none
++C flags u32 ; 1 facing left, 0x40 hidden, 0x100 screen coordinates, 0x10000 state changed, 0x20000 updating, 0x40000 destroy
++10 placement Placement* ; where the room put it
++14 class s16 ; index into gActorClasses, -1 = free
++16 despawnShape s8
++18 anim AnimChannel*
++1C prevState fn
++20 state fn
++24 contactGroup u32 ; group bit that other actors' sensors look for; copied to Contact.group
++28 message u32 ; set by whoever touches or uses it, cleared after each update
++2C contactCount u8
++2D sensors u8[17] ; one bit per contact group it notices
++40 contacts Contact*
++44 hitbox Box ; relative to the actor
++54 bounds Box ; in the room
++64 solidShape u32 ; how others stand on or bump into it, 0 = not solid
++68 solidFlags u8[4]
++6C collisionMask u32 ; what Mover_Move stops at, 0 = nothing
++70 touching u16 ; 1 floor, 2 wall, 4 on an actor, 8 ceiling, 0x20 left, 0x40 right
++74 mover Mover*
++78 timer s32 ; counter of the current state
++7C data ptr ; the kind's own data
++80 motion Motion*
++84 nextA Actor* ; gActorListA: solid actors
++88 nextB Actor* ; gActorListB: actors that can be touched
++8C nextC Actor* ; gActorListC: actors that look for contacts
++90 prevA Actor*
++94 prevB Actor*
++98 prevC Actor*
+
+struct ActorClass 0x1C ; one kind of actor
++0 id u32
++4 bank s16 ; sprite bank
++8 hitbox u32
++C init fn
++10 update fn
++14 destroy fn
++18 placementSize u16
+
+struct AnimChannel 0x3C ; plays an animation on a sprite
++0 bank s16
++2 palette s16
++4 drawFlags u32
++8 spriteIndex s8 ; -1 = none
++C sprite Sprite*
++10 order u8 ; layer order
++11 priority u8
++12 newFrame u8 ; frame that has just started, 0xFF = none
++13 angle u8
++14 anim u8 ; animation number in the bank
++16 frame s16 ; 8.8
++18 scaleX s16
++1A scaleY s16
++1C time s32 ; position in the script
++20 prevTime s32
++24 offsetX s16
++26 offsetY s16
++28 speed u16 ; 0x100 = normal
++2A alwaysDraw u16
++2C marginTop s16
++2E marginBottom s16
++30 marginLeft s16
++32 marginRight s16
++34 next AnimChannel* ; another sprite drawn with it
+
+struct AnimScript 8
++0 anim u16
++2 length s16
++4 frames ptr
+
+struct Contact 0x14 ; one actor touching another this frame
++0 sides u8 ; which edges overlap; 0x40 = sent with Actor_SendContact style lists
++4 actor Actor*
++8 group u32
++C left s16
++E right s16
++10 top s16
++12 bottom s16
+
+struct Placement 0x20 ; an actor as the room lists it; the parameters depend on the class
++0 flags u16 ; 8 done for good, 0x10 spawned, the high bits choose the range shape
++2 class s16
++4 x s16 ; pixels
++6 y s16
++8 param0 s16
++A param1 s16
++C param2 s16
++E param3 s16
++10 param4 s16
++12 param5 s16
++14 param6 s16
++16 param7 s16
++18 param8 s16
++1A param9 s16
++1C param10 s16
++1E param11 s16
+
+struct Mover 0x48 ; moves an actor through the terrain
++0 x s32
++4 y s32
++8 airTime s16 ; frames since it last stood on something
++A zoneCount u8 ; zones it is in
++C zoneType u16[6]
++18 zoneParam s32[5]
++2C segment ptr ; terrain it touched last
+
+struct Motion 0x38 ; speed and patrol of an actor
++0 patrolMaxSpeed s16
++2 patrolSpeed s16
++4 patrolAccel s16
++6 flags u16
++8 patrolPos s32
++C direction s32
++10 type u32
++14 phase s16
++16 radiusX s16
++18 radiusY s16
++1C patrolMin s32
++20 patrolMax s32
++24 gravity s16
++26 maxFall s16
++28 targetVelX s16
++2A targetVelY s16
++2C velX s16
++2E velY s16
++30 accelX s16
++32 accelY s16
++34 speedScale s16 ; 0x100 = normal
++36 speedScaleSq s16
+
+# ---------------------------------------------------------------- sprites and effects
+struct Sprite 0x34
++0 graphics ptr
++4 x s32
++8 y s32
++C bank s16 ; -1 = free
++E palette s16
++10 tile s16 ; first tile in object VRAM
++12 flags u16
++14 frame s16 ; 8.8
++16 scaleX s16
++18 scaleY s16
++1A paletteSlot s8
++1B anim u8
++1C angle u8
++1D frameCount u8
++1E order u8
++1F priority u8
++20 oamCount u8 ; hardware objects it took last time
++22 oamX s16 ; where they were drawn
++24 oamY s16
++28 oam ptr
++2C prev s32 ; index in the draw order, -1 = none
++30 next s32
+
+struct Effect 0x40 ; a short-lived sprite: puffs, splashes, stars
++0 order u8
++1 priority u8
++2 anim u8
++3 angle u8
++4 finished u8
++5 newFrame u8
++8 layer u8 ; background layer it scrolls with
++9 marginLeft s8
++A marginRight s8
++B marginTop s8
++C marginBottom s8
++E scaleX s16
++10 scaleY s16
++14 flags u32 ; 0x40 hidden, 0x400 screen coordinates, 0x20000 runs while the game is frozen
++18 timer u16
++1A palette s16
++1C spriteIndex s16
++1E bank s16 ; -1 = free
++20 frame s16
++22 prevFrame s16
++24 frameSpeed s16
++26 velX s16
++28 velY s16
++2C x s32
++30 y s32
++34 gravity s32
++38 next Effect*
++3C prev Effect*
+var gEffects Effect*
+var gEffectFirst Effect*
+var gEffectLast Effect*
+
+struct ParticlePool 0x10
++0 count s32
++4 emitters ParticleEmitter*
++8 first ParticleEmitter*
++C last ParticleEmitter*
+
+struct ParticleEmitter 0x54
++0 flags u32
++4 lifetime s32
++8 x s32
++C y s32
++10 lifeMin u32
++14 lifeMax s32
++18 tile s16
++1A palette s16
++1C particleCount s16 ; -1 = free
++1E spawnRate s16
++20 angleMin s16
++22 angleMax s16
++24 speedMin s16
++26 speedMax s16
++28 target Actor*
++2C particles Particle*
++30 next ParticleEmitter*
++34 prev ParticleEmitter*
++38 gravityX u16
++3A gravityY u16
++3C kind u32
++40 frameSpeedMin s16
++42 frameSpeedMax s16
++44 radiusX s16
++46 radiusY s16
++48 frameCount u8
++49 targetOffsetX u8
++4A targetOffsetY u8
++4B spawned u8
++4C left s16
++4E right s16
++50 top s16
++52 bottom s16
+
+struct Particle 0x14
++0 x s32
++4 y s32
++8 velX s16
++A velY s16
++C frame s16
++E life s16
++10 frameSpeed s16
+
+var gActors Actor*
+var gActorListA Actor*
+var gActorListB Actor*
+var gActorListC Actor*
+var gSprites Sprite*
+var gActorClasses ActorClass[338]
+
+# ---------------------------------------------------------------- the Kongs
+var gPlayerActor Actor:PlayerKong*
+var gPartnerActor Actor:PartnerKong*
+var gPlayerExtraHitbox Actor*
+var gPlayerData KongData*
+var gPartnerData KongData*
+actor PlayerKong KongData Dixie Diddy
+actor PartnerKong KongData DixiePartner DiddyPartner
+
+struct KongData 0x224 ; Actor.data of the leading Kong and of the partner
++0 startPhase u32 ; 2 = in play
++4 frameStartX s32
++8 frameStartY s32
++C frameStartVelY s32
++10 airTime u32 ; copy of Mover.airTime
++14 prevX s32
++18 prevY s32
++1C deltaX s16
++1E deltaY s16
++20 prevAnimFrame u32
++24 velX s32
++28 velY s32
++2C gravity s32
++30 maxSpeed s32
++34 maxFall s32
++38 pushVelX s32
++3C pushVelY s32
++40 pushed u8
++44 iceSlideSpeed s32
++48 onIce u8
++4A keysHeld u16
++4C keysNew u16
++50 moveFlags u32 ; 1 = turning round
++54 riding u8 ; on an animal buddy
++58 script AnimScript* ; animation being played
++5C rollPhase u32
++60 rolling u16
++62 rollChain s16 ; enemies hit in one roll
++64 rollSpeed s32
++68 jumpCut s16 ; jump button let go
++6C jumpStartY s32
++70 jumpBuffer s16
++72 rollBuffer s16
++74 prevTouching u32
++78 rollLedge s16 ; rolled off a ledge, -1 = not rolling
++7A rollLedgeTime s16
++7C jumpCameraStyle s16 ; -1 = none
++80 cameraX s32 ; -1 = follow the Kong
++84 cameraY s32
++88 pitY s32 ; where the fall into a pit started
++8C pickUp Actor* ; barrel about to be picked up
++90 carried Actor* ; what the Kong is holding
++94 rollingOnBarrel u32
++9C loopSfx u32
++A0 exitActor Actor* ; exit the Kong walks out of or into
++A8 headEffect Effect*
++AC silentDeath u8
++AD followMover u8
++B2 bossSpawnsDone u8
++B4 bossSpawnTimer s32
++B8 entryDistance s16 ; how far to walk in when a room starts
++BA entrySpeed s16
++BC entryTime s16
++C0 startX s32
++C4 startY s32
++C8 startPlacement Placement*
++CC startedAtCheckpoint s16
++D0 levelTarget u32
++D4 targetLaunchSpeed s32
++D8 targetHit u8
++DA runOffTimer s16
++DC victorySprite s8
++DE hurtTimer s16 ; cannot be hurt while it runs
++E0 safeTimer s16
++E2 invincibleTimer s16 ; Invincibility Barrel
++E4 invincibleSfx u32
++E8 stopOnLanding u8
++EC idleAnim u32
++F0 hook Actor* ; hook the Kong hangs from
++F4 teamUpDelay s16
++F6 highBounce u8
++F7 spinUsed u8 ; Dixie's helicopter spin in this jump
++F8 spinBuffered u8
++FA knockedTimer s16
++FC knockedFrames s16
++FE slowTimer s16
++100 effectTimer s16
++102 dying u8
++103 inUpdraft u8
++104 jumpedOutOfCart u8
++105 inCart u8
++108 cart Actor*
++10C cartLaunch u8 ; the skull cart is throwing the Kong out
++110 ropeOffsetX s32
++114 ropeDelay s16 ; cannot grab a rope again yet
++118 hangOffsetY s32
++11C hangDelay s32
++120 touchedCattail u32
++124 climbedCattail u32
++128 hookDelay s16
++134 touchedRope u32
++138 climbedRope u32
++13C ghostRopeDelay s16
++144 swapX s32 ; where the other Kong was when changing places
++148 swapY s32
++14C swapStepX s32
++150 swapStepY s32
++154 swapGravity s32
++158 swapVelY s32
++15C lastBarrel Actor*
++160 inBarrel Actor*
++164 blastTimer s16 ; flies straight while it runs
++166 noControlTimer s16
++168 blasted u8
++16A warpRoom s16 ; -1 = none
++16C walkingOut u8
++16D bonusRoomBlast u8
++16E offscreenBlast u8
++170 stompBounce s16
++172 bounceRequest s16
++174 bounceSpeed s32
++178 animal Actor* ; animal buddy being ridden
++17C animalData ptr
++180 animalClass u32
++184 animalState s16
++186 rambiHit s16
++188 rambiCharge s16 ; charge asked for
++18A rambiCharging s16
++18C rambiChargeHit s16
++18E enguardeHit s16
++190 remountDelay s16
++192 enguardeHitSaved s16
++194 lastAnimal s32 ; serial, -1 = none
++198 animalForm s16
++19A chargeTimer u8
++19B hitFlagA u8
++19C hitFlagB u8
++19E webShotDelay s16
++1A0 webPlatformDelay s16
++1A4 webShot Actor*
++1A8 webPlatforms Actor*[6]
++1C0 squawksDelay s16
++1C4 animalSign Actor* ; "no animal" sign that was crossed
++1C8 squawksTired u8
++1CA squawksTiredTime s16
++1CC removeAnimal u8
++1D0 glimmer Actor*
++1D4 chargeSfx u32
++1D8 levelEnd s8
++1D9 noSwitch u8
++1DA waitForStart u8
++1DC promptTimer u32
++1E0 promptShown u8
++1E1 promptSprite s8
++1E2 promptWidth s16
++1E4 teamUpCancelled u8
++1E8 savedContact Contact
++1FC savedState fn
++200 prevTouchingPartner u8
++201 followPaused u8 ; partner stops copying the leader
++202 pauseFollow u8 ; asks for the above
++203 partnerSwimming u8
++204 throwLanded u8
++208 throwTarget Actor* ; what the thrown partner reached
++20C landedFromThrow u8
++210 collisionMask u32 ; copied to Actor.collisionMask
++214 scriptedInput u8
++21C platform Actor*
++220 moveTarget Actor*
+
+# ---------------------------------------------------------------- game state
+struct GameState 0x3B4
++0 mode s16 ; 2 = Diddy's Dash
++2 nextStart u16
++4 startAt u16 ; checkpoint and start options of the level being entered
++8 playTime u32
++C name u8[4]
++10 globalName u8[4]
++14 lives s16
++16 hudLivesState s16
++18 hudLivesTimer s16
++1C hudLivesX s32
++20 hudLivesShown s16
++22 hasPartner u8
++23 switchBlocked u8
++24 partnerLost u8
++25 teamUp u8 ; carrying the partner
++26 bananas s16
++28 bananasTotal s16
++2C hudBananasState s16
++2E hudBananasTimer s16
++38 hudBananasX s32
++3C hudBananasShown s16
++3E savedAnimal s16 ; class to ride again after a room change
++40 savedAnimalState s16
++42 hudTimerA s16
++44 hudTimerB s16
++46 checkpointRoom s16
++48 checkpoint s16
++4A checkpointLevel s16
++4C hudAnimalState u8
++4D hudAnimalPhase u8
++4E hudAnimalIcon s16
++50 hudAnimalBlink u8
++54 hudAnimalX s32
++58 hudAnimalY s32
++5C hudAnimalVelX s32
++60 hudAnimalVelY s32
++64 hudAnimalTimer s16
++66 animalForm u8 ; the Kongs have been turned into an animal buddy
++68 mapArea s16
++6A mapEntry s16
++6C savedArea s16
++6E savedEntry s16
++70 levelStatus u8[12]
++7C clearedLevel u32
++80 leadKong u32 ; 1 = Dixie, 2 = Diddy
++84 noHistory u8 ; the partner does not follow
++86 lightningTimer s16
++88 lightningArg s16
++8A bananaCoins u8
++8B kremkoinBits u8[10]
++95 dkCoinBits u8[9]
++9E videoHeroRank u8
++9F featherBits u8[5]
++A4 photoBits u8[5]
++A9 mountedPhotoBits u8[5]
++AE gameFlags u8[22]
++C4 bossTimes u32[8]
++E4 kongLetters s16
++E6 nextScreen s16
++E8 saveMessage s16
++EA returnScreen s16
++EC afterSaveScreen s16
++F0 afterSaveExit s32
++F4 reloadSaves u8
++F5 reloadGlobal u8
++F6 dashCursor s16
++F8 dashScroll s16
++FA linkPlayers u8
++FC dashLinkTimes u32[2]
++104 minigameFlags u8 ; 1 race, 2 flights, 4 Klubba's game: started from inside a level
++10C raceFlags s16
++10E raceTrack u8
++10F raceLaps u8
++110 raceUpgrades u8[4]
++114 raceResult u8
++118 lapTimes u32[5]
++12C saveBestLaps u32[7]
++148 saveBestLapNames u8[21]
++160 bestLaps u32[7]
++17C bestLapNames u8[21]
++19C flightsFlags u8
++19D flightsMission u8
++19E flightsPlanes u8[4]
++1A2 flightsHits s16[4]
++1AA flightsShots s16[4]
++1B2 flightsScore s16[4]
++1BA flightsAccuracy s16[4]
++1C2 flightsEnd u8
++1C3 flightsResult u8 ; 1 = done
++1C4 flightsTime u32
++1C8 saveBestFlights u32[7]
++1E4 saveBestFlightNames u8[21]
++1FC bestFlights u32[7]
++218 bestFlightNames u8[21]
++236 klubbaBest s16
++238 klubbaFlags u8
++23A klubbaTime s16
++23C klubbaScore s16
++240 dashFlags u8
++244 dashCombo u32
++248 dashTime u32
++24C dashBonusTime u32
++250 quizWon u8
++251 quizLeft u8
++252 quizKind s16
++254 quizByeText s16
++256 mapMusic s16
++258 musicVolume s16
++25A sfxVolume s16
++25C optionBits u8
++260 dashTimes u32[39]
++2FC dashNames u8[156]
++398 videoHeroes VideoHero[3]
++3AC showVideoHeroes u8
++3B0 screechProgress u32
+struct VideoHero 6
++0 name u8[4]
++4 score u16
+var gGameState GameState
+
+# ---------------------------------------------------------------- rooms, camera and backgrounds
+struct Camera 0x48
++0 x s32
++4 y s32
++8 prevX s32
++C prevY s32
++10 leadX s32
++14 leadY s32
++18 focusX s32
++1C focusY s32
++20 targetX s32
++24 targetY s32
++28 offsetX s32 ; pixels
++2C offsetY s32
++30 mode u32
++34 style u32
++38 target Actor*
++3C lockLeft u8
++3D lockRight u8
++3E lockTop u8
++3F lockBottom u8
++40 zone ptr
++44 tracking u32 ; 1 = jump to the target, otherwise ease towards it
+var gCamera Camera
+
+struct Background 0x164 ; the room on screen
++0 sharedTiles ptr
++4 streaming s8
++6 room s16
++8 palette s16
++C width s32 ; pixels
++10 height s32
++14 layers BackgroundLayer[4]
+var gBackground Background*
+
+struct BackgroundLayer 0x54
++0 metatiles ptr
++4 map ptr
++8 tiles ptr
++C streamCol s32
++10 streamRow s32
++14 streamSubCol s32
++18 streamSubRow s32
++1C streamX s32
++20 streamY s32
++24 streamLine s32
++28 charBase s16
++2A flags u16
++2C screenSize u8
++2D priority u8
++2E screenBase u8
++30 scrollRatio u16
++34 offsetX s32
++38 offsetY s32
++3C autoX s32 ; scrolls by itself, 24.8
++40 autoY s32
++44 scrollX s32 ; pixels
++48 scrollY s32
++4C prevScrollX s32
++50 prevScrollY s32
+
+struct RoomRecord 0x64
++0 room s16
++4 name ptr
++8 palette u16
++A objects s16
++C placements s16
++E mapData s16
++10 streaming u8
++14 layers RoomLayer[4]
+struct RoomLayer 0x14
++0 metatiles s16
++2 tiles u16
++4 map u16
++6 flags u16
++8 priority u8
++A scrollRatio u16
++C offsetX s32
++10 offsetY s32
+var gRoomTable RoomRecord[231]
+
+struct LevelState 0xE0
++4 fadeSpeed u16
++6 fadeArg u16
++14 nextMode u32
++18 pauseRequest u8
++19 exitPhaseNew u8
++1C exitPhase u32 ; 0 = playing, 1-3 = leaving
++20 prevExitPhase u32
++28 room u16
++2A skipBananas u8
++3C waterY s32
++40 waterTargetY s32
++44 waterSpeed s32
++4C waterSfx u32
++54 shakeTime s32
++58 shakeX s32
++5C shakeY s32
++60 shakeLayersX u8
++61 shakeLayersY u8
++63 dashQuit u8
++68 bossDefeated u32
++6C bossStartPhase u32
++70 bossPhase u32
++74 prevBossPhase u32
++78 bossTime u32
++98 windSfxA s32
++9C hookSfx s32
++A0 sfx241 s32
++A4 sfx262 s32
++A8 windSfx s32
++AC paletteFading u32
++B0 paletteState u8
++B4 objPaletteFade ptr
++C0 waterEffect u32 ; ice or lava on the water
++C4 waterEffectBlend u32
++C8 waterHurts u32
++CC bubbles u32
++D0 windState u8
++D4 windSpeed s32
++D8 windTarget s32
++DC screechWon u8
+var gLevelState LevelState*
+
+# ---------------------------------------------------------------- text
+struct TextBox 0x34
++0 charTimer u8
++1 finished u8
++4 pauseTimer u16
++6 spriteIndex s16
++8 x s32
++C y s32
++10 penX s32
++14 penY s32
++18 width s32
++1C height s32
++20 font Font*
++24 buffer u32
++28 text ptr
++2C sprite Sprite*
++30 size u32
+struct Font 0x14
++0 cellWidth s16
++2 lineHeight s16
++4 cellHeight s16
++E tileResource s16
++10 bank s16
+
+struct PathPoint 0xC
++2 x s16
++4 y s16
++6 id s16
++8 next s16
+
+struct Frontend 0x1C ; menus outside levels
++4 fade Frontend_4*
++8 screenEntry s32
++C fadeState s16
++E lastFadeState s16
++10 nextScreen s16
++14 screen each:Screen
+var gFrontend Frontend*
+
+func Effect_Spawn() Effect*
+func Actor_FindByClass(,Actor*) Actor*
+func ParticlePool_AllocEmitter(ParticlePool*) ParticleEmitter*
+func Placements_FindEntry() Placement*
+func AnimChannel_New() AnimChannel*
+func GetFont() Font*
+func TextBox_CreateFromId() TextBox*
+func PathPoints_FindById() PathPoint*
+
+var gFlights Flights*
+var gPlayerHistoryRead HistoryEntry*
+var gPlayerHistoryWrite HistoryEntry*
+var gSwankyWelcome SwankyWelcome*
+var gTextLayer TextLayer*
+var gPalCrossFade PalCrossFade*
+var gOamNext OamEntry*
+struct OamEntry 8
++0 attr0 u16
++2 attr1 u16
++4 attr2 u16
+
+# ---------------------------------------------------------------- walking along the map nodes
+struct MapNodes 0x18
++0 counter00 u32 ; auto
++8 nodes MapNode*
++14 count u32
+
+struct MapNode 0x10 ; a point on the world map or on a flight or race route
++2 x s16 ; whole pixels
++4 y s16
++6 room s16
+
+struct MapPath 0x4C ; a walk from one node to another
++0 x s32
++4 y s32
++8 startNode MapNode*
++C endNode MapNode*
++10 nextNode MapNode*
++14 prevNode MapNode*
++18 node MapNode* ; the last one reached
++28 startIndex u8
++29 endIndex u8
++2A nextIndex u8
++2B prevIndex u8 ; 0xFF = none
++2C index u8
++30 route ptr ; node numbers, one byte each
++34 routePos s32
++38 routeStep s32 ; 1, or -1 on the way back
++3C lineStep ptr ; moves in a straight line to the next node
+
+var gMapNodes MapNodes*
+func MapPath_Create() MapPath*
+func MapPath_CreateFromNodes() MapPath*
+func MapPath_Free(MapPath*)
+func MapPath_GetAngle(MapPath*)
+func MapPath_AdvanceNode(MapPath*)
+func MapPath_CountSteps(MapPath*)
+func MapPath_FreeRoute(MapPath*)
+func MapPath_StepNode(MapPath*)
+func MapPath_Move(MapPath*)
+func MapPath_Reverse(MapPath*)
+func MapNodes_GetByIndex() MapNode*
+func MapNodes_FindByRoom() MapNode*
+
+# ---------------------------------------------------------------- screens, rooms and bosses
+struct Race 0x310
++0 state u32
++4 stateStep u32
++8 phase u32
++C phaseTimer u32
++1A text1A s16 ; auto
++1C textWidth1C s16 ; auto
++1E text1E s16 ; auto
++20 textWidth20 s16 ; auto
++22 text22 s16 ; auto
++24 textWidth24 s16 ; auto
++26 pausedText s16
++28 textWidth28 s16 ; auto
++2A sprite2A s16 ; auto
++2C sprite2C s16 ; auto
++30 pauseCursor s32
++34 effect34 Effect* ; auto
++38 effect38 Effect* ; auto
++3C effect3C Effect* ; auto
++54 zoneMap u32 ; one byte for every 20 pixels of track
++58 widthScreens u32
++5C width s32
++60 zoneColumns u32
++64 cpuLevel s32
++68 lapTotal u32
++6C racersFinished u32
++70 lapsDone u32
++74 racerCount u32
++78 boostCount u32
++7C featherCount u32
++80 itemCount u32
++84 racers Actor*[4] ; the birds' actors
++94 boosts Actor*[20]
++E4 feathers Actor*[20]
++134 items Actor*[20]
++184 player Actor* ; the bird this GBA controls
++188 localPlayer u32
++190 msgText s16
++192 msgWord u16[4]
++19A msgSprite s16
++19C msgLight s16[4]
++1A4 msgX s16[5]
++1AE msgCount s16
++1B0 msgFlags u16
++1B2 msgStartY s16[6]
++1C0 msgTimer u32
++1C4 msgPhase u32
++1CC startBoostOpen u32
++1D0 finishPlace s16
++1D4 raceTime u32[4]
++1E4 raceTimePtr u32
++1E8 lapTime u32[4]
++1F8 lapTimes Race_1F8*
++1FC shownLap u32
++200 shownLapTime u32
++208 lapDigitSprite s16
++20A lapIconSprite s16
++20C lapText s16
++20E lapTimeText s16
++210 lapHudState u32
++214 lapHudTimer u32
++218 lapY s32
++23C paused u8
++23D pausePressed u8
++23E finished u8
++23F quit u8
++240 restart u8
++242 hudIcons s16[4]
++24A hudSprites s16[6]
++256 endTimer s16
++258 timerState u32
++25C timerTimer u32
++260 timerY s32
++280 timerLapSprite s16
++282 timerSlashSprite s16
++284 timerTotalSprite s16
++290 playerMarkerText s16
++292 playerMarkerSprite s16
++294 markerWidth s16
++296 markerY s16
++298 markerVisible u8
++29C randomState u32
++30C saveSlot s16 ; which of 4 saved states is next
+
+struct HistoryEntry 0x34
++0 status s32 ; 1 to 3: an action has to be replayed
++4 action u32
++8 x s32
++C y s32
++12 frame u16 ; gFrameCount when it was recorded; FFFF once used
++16 keysHeld u16
++18 keysNew u16
++1A velX s16
++1C velY s16
++1E gravity s16
++20 riding u8
++21 touching u8
++22 deltaX s16
++24 deltaY s16
++26 animTime s16
++28 script AnimScript*
++2C flags u32
++30 timer u32
+
+struct Flights 0x218
++0 hdmaFlags u16
++4 planes Actor*[4] ; each player's biplane
++14 waterStartY s16
++16 waterStarted u8
++18 iconSprite s16
++1A palettes s16[4]
++24 fuelIcon s16
++26 livesIcon s16
++28 fuelIconAngle u16
++2C timerSprite s16
++4C barScale s16[4]
++54 barFuel s16[4]
++5C barFill s16[4]
++64 barFrame s16[4]
++6C barIcon s16[4]
++EC counterSprite s16
++EE shownScore s16
++F0 counterStep s16
++F2 counterScale u16
++110 shownLives s32
++114 localPlayer u32
++120 phase u32
++124 lastPhase s32
++128 nextPhase s32
++12C phaseReady s32
++130 musicVolume s32
++134 musicPhase u32
++138 pausedSprite s16
++13A pausedText s16
++13C textWidth13C s16 ; auto
++143 linkLost u8
++144 quit u8
++14A msgText s16
++14C msgText2 u16
++154 textWidth154 s16 ; auto
++156 textWidth156 u16 ; auto
++15E msgTextA s16
++160 msgTextAWidth s16
++162 msgTextAHeight s16
++164 msgTextB s16
++166 msgTextC s16
++168 msgTextCWidth s16
++16A textWidth16A s16 ; auto
++16C msgSpriteA s16
++16E msgSpriteB s16
++170 frozen s16
++178 hudSlideX s32
++17C hudState u32
++180 hudMode u32
++184 nextHudState u32
++188 hudSpritesMade u32
++18C hudSprites u32
++198 timerKind u32
++19C time s32
++1A0 unlimitedAmmo u32[5] ; by weapon
++1B8 decorCount s32
++1CC mission u32
++1D0 missionData u32
++1DC respawnMask u32
++1E0 itemCount s32
++1E4 itemTimer s32
++1E8 zingerCount s32
++1EC flitterCount s32
++1F0 resultFlags u8
++1F1 missionDone u8
++1F4 winner u32 ; 1 or 2 once somebody has won
++1FC blend s16[2]
++20C pauseLock s32
++214 pauseTimer s32
+
+struct WorldMap 0x358
++0 state u32
++4 stateStep u32
++8 revealRoute MapPath* ; first of five path animations, 0x10 bytes each
++C revealX s16
++E revealY s16
++14 revealPos s16
++16 revealWait s16
++58 revealCount s32
++5C unlockedLinks u32
++60 newRoom s32
++64 revealedLinks WorldMap_64*
++68 allMarkers u32
++6C markerCount u32
++70 markers WorldMap_70*
++74 leadKong Actor*
++78 partnerKong Actor*
++7C route MapPath*
++80 routeSpeed s32
++84 area u32
++88 entry s32
++8C namedArea u32
++90 nameText s16
++92 nameWidth s16
++94 nameSpriteA s16
++96 nameSpriteB s16
++98 nameSpriteC s16
++9C panelX s32
++A0 panelY s32
++A4 nameEffect Effect*
++A8 panelState u32
++AC panelDone u32
++B0 idleTimer u32
++B4 arrowSprites s16[4]
++BC cornerSprites s16[2]
++104 decorEffects Effect*[2]
++10C decorEffectsB Effect*[2]
++114 decorEffectsC Effect*[2]
++11C decorEffectsD Effect*[5]
++140 effect140 Effect* ; auto
++144 effect144 Effect* ; auto
++148 windSfx s32
++14C windVolume s32
++150 mapSpriteCount u32
++154 mapSprites WorldMap_154*
++1E8 lightning u32
++1EC lastLightning u32
++1F8 effect1F8 Effect* ; auto
++205 entered u8
++206 warped u8
++207 newlyCleared u8
++208 nextArea s16
++348 blend u16
+
+struct ExpressoData 0xAC
++0 script u32
++4 velX s32
++8 velY s32
++C velDepth s32
++10 x s32
++14 y s32
++18 depth s32
++1C lastGroundY s32
++20 groundY s32 ; -1 when there is none below
++24 airborne u32
++28 respawnTimer u32
++2C racer s8
++2D palette u8
++33 flapsLeft u8
++34 boostsLeft u8
++35 cpuStuckTimer u8
++36 cpuWait u8
++37 boosting u8
++38 lastBoosting u8
++3A hurtTimer s16
++3C surface u32
++40 shadowSprite s16
++42 trailSprite s16
++44 trailX s32[4]
++54 trailY s32[4]
++64 trailHead u8
++66 trailStep s16
++68 trailTimer s16
++6A keysHeld u16
++6C keysNew u16
++6E lastKeysHeld u16
++70 lastKeysNew u16
++74 segment u32
++78 segmentList RaceSegments*
++7C flapState u8
++7D lastFlapState u8
++7E tripped u8
++7F inputMode u8
++80 inputArg u8
++84 waypoint u32
++88 waypointX s32
++90 lastDepth s32
++96 flapSfxTimer s16
++9A boostTimer s16
++9C startBoostUsed u8
++9D startBoostTimer u8
++9F bumped u8
++A0 sfxScale s16
++A4 inputLog u32
++A8 inputLogPos s16
+
+struct Screen_PauseMenu 0x1F8
++0 state u32 ; which page is shown
++4 nextPage s32
++8 transition u32
++C transitionTimer u32
++10 dirty s32
++14 cursor s32
++18 cursorStack s16[10]
++2C stackDepth s16
++2E headerLeft s16
++30 headerRight s16
++32 titleText s16
++34 titleX s16
++36 titleY s16
++38 lineKinds s16[9]
++4C lineText s16[10]
++60 lineY s16[10]
++74 lineX s16[10]
++88 lineWidth s16[10]
++9C lineEnabled u8[9]
++A6 lineUsed u8[10]
++B0 arrowUp s16
++B2 arrowDown s16
++B4 arrowLeft s16
++B6 arrowRight s16
++C0 valueTextA s16
++C2 valueTextB s16
++C4 valueTextC s16
++C6 drawnC u8
++C7 drawnA u8
++C8 drawnB u8
++CA cursorSpriteA s16
++CC cursorSpriteB s16
++CE cursorD s16
++D0 cursorE s16
++D2 cursorF s16
++144 kongList u32
++148 shopMenus u32 ; gCrankyMenus or gWrinklyMenus
++14C slotTexts s16[8]
++15C slotSprites s16[8]
++16C slotIcons s16[8]
++17C iconSpriteA s16
++17E iconSpriteB s16
++180 iconSpriteC s16
++182 iconSpriteD s16
++184 iconSpriteE s16
++186 infoText s16
++188 infoWidth s16
++18A infoSprites s16
++18C rowTexts s16[7]
++19A rowTextWidth s16[7]
++1A8 rowSprites s16[7]
++1B6 rowValues s16[7]
++1C4 rowValueWidth s16[7]
++1D2 rowIcons s16[7]
++1E0 totalText s16
++1E2 totalWidth s16
++1E4 confirmPageA u32
++1E8 returnPage u32
++1EC messageText u32
++1F0 confirmPageB u32
++1F4 returnPageB u32
+
+struct LinkPlay 0x10C
++0 phase u32
++4 lastPhase s32
++8 phaseTimer u32
++C partnerSprites s16
++48 freezeTimer s16
++4A comboTimer s16
++4C clockText s16
++4E comboBonus u16
++50 clockX s16
++52 clockY s16
++54 messageTimer s16
++56 messageText s16
++58 messageX s16
++5A messageY s16
++5C loseTimer s16
++5E waitSprite s16
++60 slideX s32
++64 slideY s32
++68 restartFacing u32
++6C restartStyle u32
++70 restartX s32
++74 restartY s32
++78 restartKong u32
++80 restartRoom s32
++84 restartPlacements s32
++88 wantPause u8
++89 wantQuit u8
++8A finished u8
++8C paused u8
++8E bothFinished u8
++8F pauser u8
++90 waiting u8
++92 waitKind u8
++98 sendX u16
++9A sendY u16
++9C sendKeys u8
++9D sendFlags u8
++9E sendRoom u8
++9F sendRoomHigh u8
++A0 sendBankA u8
++A1 sendBankB u8
++A2 sendFlagsA u8
++A3 sendFlagsB u8
++A4 sendFrameA u8
++A5 sendFrameB u8
++A6 sendAngle u8
++A7 sendState u8
++A8 recvX s16
++AA recvY s16
++AE recvRoom s8
++AF recvRoomHigh s8
++B0 recvBankA u8
++B1 recvBankB u8
++B2 recvFlagsA u8
++B3 recvFlagsB u8
++B4 recvFrameA u8
++B5 recvFrameB u8
++B6 recvAngle u8
++B7 recvState u8
++C8 shownBankA s16
++CA shownBankB s16
++CC spriteA s16
++CE spriteB s16
++E4 partnerText s16
++E6 partnerTextWidth s16
++E8 partnerIcons s16
++10A partnerArrow s16
+
+struct FlightsBiplaneData 0x294
++0 player Actor*
++4 self u32
++8 cargoLocked u8
++C cargoLock s32
++18 shotsFired u32
++1C shotsHit u32
++20 crashes u32
++24 keysNew u32
++28 keysHeld u32
++2C inputMode u32
++30 velX s32
++34 velY s32
++38 grounded u32
++3C blocked u32
++40 blockedTimer u32
++44 blockedBy Actor*
++48 inWater u32
++4C wasInWater u32
++54 engineState s32
++58 engineSfx s32
++5C invincibleSfx s32
++60 facing u32
++64 lastFacing u32
++68 canLoop u32
++6C targetSpeed s32
++70 speed s32
++78 fuel s32
++80 timer80 s32 ; auto
++84 waterTimer s32
++88 weapon s32
++8C ammo s32[5] ; by weapon
++A0 shotsOut u32[4] ; by weapon
++B0 invincibleSparks ParticleEmitter*
++E0 ground u32
++144 terrain u32
++158 propChannel AnimChannel*
++15C pilotChannel AnimChannel*
++160 cargo u32
++164 hook Actor*
++168 splashActor Actor*
+
+struct Screen_SaveSlotSelect 0x70
++0 textCopy s16
++2 textErase s16
++4 textTitle s16
++6 textYes s16
++8 textNo s16
++A textQuestion s16
++C cursorChannel u32
++10 cursorX s16
++12 cursorY s16
++14 titleWidth s16
++16 yesWidth s16
++18 noWidth s16
++1A questionWidth s16
++1C slot s16
++1E action s16
++20 sprite20 s16 ; auto
++22 sprite22 s16 ; auto
++24 sprite24 s16 ; auto
++26 sprite26 s16 ; auto
++28 sprite28 s16 ; auto
++44 textA s16
++46 textAWidth s16
++48 textAHeight s16
++4A textB s16
++4C textC s16
++50 frameLeft Effect*
++54 frameRight Effect*
++58 copyFrom u8
++59 copyTo u8
++5A messageText s16
++5C messageWidth s16
++5E hintText s16
++60 hintWidth s16
++62 stateChanged u8
++64 state u32
++68 lastState u32
++6C frame u32
+
+struct KRool 0xA8
++0 flipped u32
++4 cameraLocked u32
++C shotTimer s32
++10 blend s32
++14 blendTarget u32
++18 phase u32
++1C nextPhase u32
++20 step s32
++24 effectSpriteA u32
++28 effectSpriteB u32
++2C effectSpriteC u32
++58 splashSprite u32
++5C cannonball Actor*
++60 cannonballSerial u32
++64 cannonballTimer s32
++6C cannonballKind u32
++74 shotVariant u32
++78 explodedGun Actor*
++7C stepSfx s32
++80 gunHitSfx s32
++84 vacuumSfx s32
++88 vacuumActor Actor*
++8C fallSfx s32
++90 fallVolume u8
++94 fallPitch s32
++98 sparkSfx s32
++9C donkeyKong Actor*
++A0 knockedOut u32
++A4 dialog u32
+
+struct Intro 0x44
++0 stepChanged u8
++4 lastScene s32
++8 scene u32
++C lastStep s32
++10 step u32
++18 blend u16
++28 dialog u32
++2C timer s32
++30 timerB s32
++34 musicVolume s32
++38 sceneSfx s32
++3C titleText s16
++3E titleWidth s16
++40 titleHeight s16
+
+struct Link 0x104
++4 counter04 u32 ; auto
++8 counter08 u32 ; auto
++C counter0C u32 ; auto
++2C maxPlayers u32
++30 sendBuffers Link_30*
++34 recvBuffers Link_34*
++38 sendBuffer Link_30*
++3C sendPos u32
++40 peers Link_40*
++44 peerPos u32
++48 ticks u32
++50 statusBits u32
++68 timerStarted u8
++6C outPacket u32[4]
++7C packetSum u8
++7D packetFlags u8
++D0 packetPool Link_D0*
++D4 errorBits u32
++D8 errorBitsSeen u32
++DC savedIrqVector u32
++E0 savedIe u16
++E4 exchanging u32
++E8 frameState u8
++E9 frameFlag u8
++EB serialId u8
++EC heapBlock u32
++F0 irqCode u32
++FD timeoutCount u8[3]
+
+struct KerozeneHeadData 0xF8
++4 jawStarted u32
++8 lookWanted u32
++C glowing u32
++10 breathKind u32
++14 breathFrame u32
++1C jawState u32
++20 leftHand u32
++24 rightHand u32
++28 actor28 Actor* ; auto
++2C hurtFrames u32
++30 attacking u32
++34 patternStep u32
++3C lastStep u32
++40 wait s32
++44 kleeverSerial u32
++D8 lastGlowing u32
++DC glowLevel s32
++E0 glowSprite s16
++E2 roarTimer s16
++F4 flameSfx s32
+
+struct KlubbaChallenge 0x88
++0 lastPhase u32
++4 phase u32
++8 phaseStarted u32
++C countText u32
++10 countWidth s32
++14 countHeight s32
++18 countTimer s32
++20 blend u16
++30 kong Actor*
++34 firstWalker Actor*
++38 walkers KlubbaChallenge_38*
++3C walkerTimer s32
++40 allWalkersOut u32
++44 running u32
++48 timeLeft s32
++4C lastCountdown u32
++50 pausedSprite s16
++52 messageText s16
++54 messageWidth s16
++58 stars KlubbaChallenge_58*
++5C minuteSprite s16
++5E colonSprite s16
++60 tenSprite s16
++62 secondSprite s16
++64 scoreTen s16
++66 scoreOne s16
++68 frameSprite s16
++6C score u32
++70 shownScore u32
++74 timer74 s16 ; auto
++78 sfx78 s32 ; auto
++7C crowdSfx s32
++80 ambienceSfx s32
++84 finished u8
+
+struct CrankyRoom 0x13C
++0 text00 s16 ; auto
++2 textWidth02 s16 ; auto
++6 sprite06 s16 ; auto
++A text0A s16 ; auto
++C text0C s16 ; auto
++E text0E s16 ; auto
++10 text10 s16 ; auto
++12 text12 s16 ; auto
++5A textWidth5A s16 ; auto
++5C textWidth5C s16 ; auto
++5E textWidth5E s16 ; auto
++60 textWidth60 s16 ; auto
++62 textWidth62 s16 ; auto
++82 sprite82 s16 ; auto
++84 sprite84 s16 ; auto
++86 sprite86 s16 ; auto
++88 sprite88 s16 ; auto
++D8 optionIds s16[5]
++100 lastChoice u16
++102 dialogId s16
++104 exitTimer s16
++106 stateChanged u8
++108 state u32
++10C lastState u32
++110 dialog u32
++114 trophyX s32
++118 trophyY s32
++11C trophyVelX s32
++120 trophyVelY s32
++124 trophyAccelX s32
++128 trophyAccelY s32
++134 trophyTimer s32
++138 trophyEffect Effect*
+
+struct KrowData 0x88
++10 speed s32
++14 accel u32
++18 maxSpeed s32
++34 stateList u32
++38 flapState u32
++3C animKind u32
++40 lastAnimKind u32
++44 choosing u32
++48 attackCount u32
++4C attackTimer s32
++50 eggDelay s32
++54 egg Actor*
++78 secondPass u32
++7C afterPath fn
++80 afterHurtPath fn
++84 fallAngle u32
+
+struct SwankyQuiz 0xC48
++0 stateChanged u8
++4 state u32
++8 lastState s32
++C effectA Effect*
++10 effectB Effect*
++14 effectC Effect*
++18 answerTexts s16[3]
++20 effectsD Effect*[3]
++2C effectE Effect*
++30 answerWidth u16[3]
++36 answerHeight s16[3]
++3C waitTimer u16
++3E question s16
++40 dialogId s16
++C44 textBox TextBox*
+
+struct SwankyWelcome 0x38
++0 stateChanged u8
++4 state u32
++8 lastState s32
++C nextState u32
++10 game s32
++14 barrels Effect*[3]
++20 barrelTops Effect*[3]
++2C menuText s16
++2E menuTextWidth s16
++30 dialog u32
++34 frame u32
+
+struct Screen_DashLevelSelect 0x98
++0 state u32
++4 drawn u32
++8 icons s16[8]
++18 medals s16[8]
++28 iconX s16[8]
++38 iconY s16[8]
++48 columnSize u32
++50 titleText s16
++52 titleX s16
++54 scoreText s16
++56 scoreX s16
++58 extraText s16
++5A extraX s16
++5C itemCount u32
++60 unlocked u32[10]
++88 cursor s32
++8C linkWait s32
++90 entries u32
++94 unlockAll u32
+
+struct BossLevel 0x58
++0 blend u32
++4 dialog u32
++8 introStep u32
++C introStarted u32
++10 kremkoinSprite s16
++12 kremkoinShine s16
++14 victoryTextA s16
++16 victoryTextB s16
++18 victoryTextC s16
++1A victoryWidth s16
++1C iconSprite s16
++20 dialogIndex s32
++24 dialogTimer s32
++28 step u32
++2C lastStep s32
++4C textBox TextBox*
++50 frame u32
++54 introActorSerial u32
+
+struct LinkLobby 0xB0
++4 maxPlayers u32
++8 minPlayers u32
++14 iconsOff s16[4]
++1C iconsOn s16[4]
++24 iconX s16[4]
++2C iconY s16[4]
++34 iconScale s16[4]
++3C cursorX s16
++3E countSprites s16[2]
++42 shownPlayers u16
++44 lastPlayerCount s16
++46 playerCount s16
++48 playerBits s16
++4A locked s16
++4C textBox TextBox*
++50 frame u32
++54 textLeft s32
++58 textRight s32
++5C textTop s32
++60 textBottom s32
++64 textTimer u32
+
+struct KingZing 0xB8
++0 bodyPart Actor*
++4 speed s32
++8 accel u32
++C maxSpeed s32
++48 lastChasing u32
++4C chasing u32
++50 isBig u32
++54 wingFrame u32
++58 wingSfx s32
++5C wingVolume s32
++60 deathSfx s32
++64 deathPitch s32
++68 flashTimer u32
++6C hitPending u32
++70 hitPoints u32
++74 homeX s32
++78 homeY s32
++7C bobAngle u16
++7E swayRadius u16
++80 swayAngle u16
++84 fallSpeed s32
++88 orbitRadius u32
++8C orbitTarget u32
++90 orbitAngle u16
+
+struct ParadeActorData 0x14
++0 step u32
++4 stepTimer u32
++8 angle u16
++C baseX s32
++10 baseY s32
+
+struct Parade 0xBC
++0 scene u32
++4 state u32
++8 nameIndex s32
++10 blend u16
++20 waitTimer s32
++30 sprite30 u32 ; auto
++40 sprite40 u32 ; auto
++50 sprite50 u32 ; auto
++64 actors Actor*[9]
++88 actorSerials s32[9]
++AC sfxA s32
++B0 sfxB s32
++B4 sfxDelay s32
++B8 ambientSfx s32
+
+struct Screen_MainMenu 0x68
++28 kongEffects u32
++2C selection u32
++30 selectionStep u32
++38 optionTexts s16[5]
++42 optionX s16[5]
++4C state u32
++50 idleTimer u32
++54 keyLog u32[4]
++64 keyLogPos u32
+
+struct RotatableBarrelData 0x40
++0 pathKind u32
++4 left u32
++8 right u32
++C top u32
++10 bottom u32
++14 speed s16
++16 moveSpeed s16
++18 dirX s16
++1A dirY s16
++1C pathDivisor s16
++1E pathFactor s16
++20 moving s16
++22 timeLeft s16
++24 timeLimit s16
++26 startAngle s16
++28 param10 u16
++2A param11 u16
++34 fired u16
++36 turnTimer s16
++38 blasting s16
++3A flipped u8
++3B overlaySprite s8
++3C lastKeys u16
+
+struct BarrelCannonData 0x40
++0 pathKind u32
++4 left u32
++8 right u32
++C top u32
++10 bottom u32
++14 speed s16
++16 moveSpeed s16
++18 dirX s16
++1A dirY s16
++1C aimKind u32
++20 turnSpeed s16
++22 pathDivisor s16
++24 pathFactor s16
++26 startAngle s16
++28 aimFrom s16
++2A aimTo s16
++32 param0 u16 ; auto
++34 param1 u16 ; auto
++36 moving s16
++38 blasting s16
++3A waitTime s16
++3C waitTimer s16
+
+struct Ending 0x50
++0 stepChanged u32
++4 lastScene s32
++8 scene u32
++C step u32
++14 blend u16
++24 timer s32
++28 krockChangeTime u32
++2C krockSfx s32
++30 krockPitch u32
++34 krockPitchTarget u32
++38 krockPitchStep u32
++3C islandSfx s32
++40 islandVolume u32
++44 islandPitch u32
++48 dialog u32
++4C sceneActor Actor*
+
+struct Scrapbook 0x40
++0 loadFlags u8
++4 blend u16
++12 loadMask u16
++14 pageText s16
++16 titleWidth s16
++18 page s32
++1C spriteA s16
++1E spriteB s16
++20 spriteC s16
++22 arrowLeft s8
++23 arrowRight s8
++30 stateChanged u8
++34 lastState s32
++38 state u32
++3C nextState u32
+
+struct AutoFireBarrelData 0x48
++0 homeX s32
++4 homeY s32
++8 pathKind u32
++C left u32
++10 right u32
++14 top u32
++18 bottom u32
++1C speed s16
++1E moveSpeed s16
++20 dirX s16
++22 dirY s16
++24 aimKind u32
++28 aimSteps s16
++2A pathDivisor s16
++2C pathFactor s16
++2E aimFrom s16
++30 aimTo s16
++3A turnSpeed s16
++3C moving s16
++3E aimed u16
++40 aimTimer s16
++42 blasting s16
++44 fireTimer s16
+
+struct Screen_FlightsMenu 0x338
++F6 choice s16
++2C6 state s16
++2C8 stateTimer u16
++2CA redraw s16
++2D0 players u32
++2D8 inputLocked u32
++2DC cursorAngle u32
++2E0 cursor s32
++2F0 cursorA s16
++2F2 cursorB s16
++300 arrowA s16
++302 arrowB s16
++304 unlockAll u32
++308 sprite308 s16 ; auto
++30A sprite30A s16 ; auto
++30C sprite30C s16 ; auto
++312 titleText s16
++31C nameText s16
++31E timeText s16
++320 timeWidth s16
++322 textWidth322 s16 ; auto
++328 bestTime u32
++32C hintText s16
++32E hintWidth s16
++330 linkLost u8
++334 textBox s32
+
+struct ScreechData 0x8C
++0 lightSprite s16
++2 lightX u16
++4 lightY u16
++6 raceOver u8
++7 playerWon u8
++8 resultTimer s16
++A resultText s16
++C resultSprite s16
++10 finishX s32
++14 finishTop s32
++18 finishBottom s32
++1C turning u32
++20 timerText s16
++22 timerWidth s16
++24 startTimer s32
++28 raceTime u32
++64 raceState u32
++68 lastRaceState u32
+
+struct FlightsZingerData 0x48
++8 velX s32
++C velY s32
++10 targetVelX s32
++14 targetVelY s32
++1C target u32
++20 hitBy Actor*
++28 route MapPath*
++2C patrolNode u32
++30 patrolTarget u32
++34 homeX s32
++38 homeY s32
++3C chaseTime u32
++40 returnTime u32
++44 facing u8
++45 rejoinPath u8
+
+struct IrisWipe 0x20
++0 kind u32
++4 centerSprite s16
++6 cornerSprites s16[3]
++C scale s16
++E scaleStep s16
++10 savedDispcnt u16
++12 savedWinin u16
++14 savedWinout u16
++18 savedColor u32
++1C color u16
++1E mirrored u8
+
+struct BonusRoom 0x40
++0 stateChanged u8
++4 state u32
++8 lastState s32
++C leftByPause u32
++10 quit u32
++14 exitGameMode u32
++18 timerRunning s16
++1A secondsLeft s16
++1C frameTimer s16
++1E tensSprite s16
++20 onesSprite s16
++28 record u32
++30 blend u16
+
+struct TextLayer 0xC
++0 bg u8
++1 ready u8
++4 font u32
++8 tiles u32
+
+struct WrinklyRoom 0x120
++D8 optionIds s16[2]
++100 lastChoice u16
++102 dialogId s16
++104 waitTimer s16
++106 counter106 s16 ; auto
++108 stateChanged u8
++10C state u32
++110 lastState u32
++114 nextState u32
++118 dialog u32
+
+struct KreepyKrowData 0x54
++0 record u32
++4 lastPhase u32
++8 hitPending u32
++C speed s32
++10 accel u32
++14 maxSpeed s32
++30 homeX s32
++34 shakeAngle u16
++38 phase u32
++3C barrelSerial s32
++40 barrel u32
++44 flashTimer s32
++48 knockStep u32
++4C eggStep u32
++50 eggsActive u32
+
+struct FlightsFlitterData 0x48
++8 velX s32
++C velY s32
++10 targetVelX s32
++14 targetVelY s32
++1C target Actor*
++20 cargo u32
++28 route MapPath*
++2C patrolNode u32
++30 patrolTarget u32
++34 homeX s32
++38 homeY s32
++3C chaseAngleStep u32
++40 returnAngleStep u32
++44 facing u8
+
+struct SkullCartBData 0x2C
++0 moving u8
++4 railSfx s32
++8 maxSpeed s32
++C cruiseSpeed s32
++10 speed s32
++14 tilt s8
++1C barrel Actor*
++20 startSignal u32
++24 riderAnim u32
++28 lastRiderAnim u32
+
+struct ChallengeTargetData 0x34
++4 startX s32
++8 startY s32
++C swayWidth s32
++10 swayHalf u32
++14 swayAngle u32
++18 x s32
++1C y s32
++20 baseScale u32
++24 scale s32
++28 hitTimer s32
++2C shadowSprite s16
++2E spriteA s16
++30 spriteB u16
+
+struct Screen_IntroLogos 0x54
++0 logoEffect Effect*
++4 effect04 Effect* ; auto
++20 effect20 Effect* ; auto
++3C step u32
++40 lastStep s32
++44 timer u32
++48 scrollA u32
++4C scrollB u32
++50 logoSfx s16
+
+struct PalCrossFade 0x420
++0 paletteMask u16
++2 palette s16
++4 lastPalette s16
++6 swapped u8
++7 stepCount u8
++8 step u8
++C position u32
++10 lastPosition s32
++14 stepColors PalCrossFade_14*
+
+struct KleeverData 0x3C
++10 ball Actor*
++14 ballSerial u32
++1C nextState fn
++20 sinking u32
++24 hookLayout s32
++28 phase u32
++2C lastPhase u32
++30 flameSfx s32
++34 flamePitch u32
+
+struct SkullCartData 0x1C
++0 moving u8
++4 railSfx s32
++8 maxSpeed s32
++C cruiseSpeed s32
++10 speed s32
++14 tilt s8
+
+struct Screen_TitleScreen 0x2C
++0 state u32
++4 blend u32
++8 sprite08 s16 ; auto
++A sprite0A s16 ; auto
++C logoSprite s16
++E startSprite s16
++10 logoX s16
++12 startX s16
++14 logoY s16
++16 startY s16
++20 slideSpeed s32
++24 slideY s32
++28 slideAccel u32
+
+struct KlubbaRoom 0xF0
++D8 stateChanged u8
++DC state u32
++E0 lastState u32
++E4 step u32
++E8 timer u32
++EC dialog u32
+
+struct LevelPauseMenu 0xC
++0 pausedSprite s8
++1 titleText s8
++2 continueText s8
++4 textWidth s16
++6 textWidth06 s16 ; auto
++8 arrowLeft s8
++9 arrowRight s8
++A slideY s16
+
+struct FlightsCargoData 0x40
++0 attachedTo Actor*
++4 hook Actor*
++8 offsetX s32
++C offsetY s32
++10 velX s32
++14 velY s32
++20 enterSpeedX s32
++24 enterSpeedY s32
++2C hitTimer s32
++30 submerged u32
++34 arrowFrame u32
++38 arrowSprite s32
++3C arrowBob u32
+
+struct LoopSfx 0xA0
++0 users u8
++1 paused u8
++2 sfxId s16
++4 handle s32
++8 volume s32
++C pitch s32
++10 vibrato u8
++14 vibratoPitch u32
++18 baseVolume u32
++1C basePitch u32
+
+struct Screen_GameOver 0x2F4
++0 titleText s16
++2 titleWidth u16
++2D8 slideAngle u32
++2DC state u32
++2E0 afterFade u32
++2E4 afterText u32
++2E8 stateTimer u32
++2EC messageText s16
++2EE messageWidth s16
++2F0 messageHeight s16
+
+struct FunkyRoom 0x2C
++0 funkyEffect Effect*
++4 textLeft s32
++8 textTop s32
++14 stateChanged u8
++18 state u32
++1C lastState u32
++20 bestTimeText s16
++24 bestTimeTimer s32
++28 dialog u32
+
+struct Screen_VideoHeroes 0xDC
++1C cursorA s16
++1E cursorB s16
++D0 dialog u32
++D4 state u32
++D8 stateTimer u32
+
+struct CannonballData 0x1C
++0 held u8
++4 velX s32
++8 velY s32
++C gravity s32
++10 terminalSpeed s32
+
+struct FlightsHookData 0x44
++0 carrying u8
++4 velX s32
++8 velY s32
++20 lockTimer s32
++24 ropeX s32
++28 ropeY s32
++2C cargo u32
++30 plane u32
++34 ropeSprite s16
+
+struct Screen_RaceMenu 0x840
++212 choice s16
++3E0 lastState s16
++3E2 state s16
++40C titleSprite s16
++414 textA s16
++416 textB s16
++830 sprite830 s16 ; auto
++832 sprite832 s16 ; auto
++83C linkWait s32
+
+struct RoomFxState 0x3C
++0 deepWater u32
++4 bubbles u32
++8 wind RoomFxState_8*
++C spotlight RoomFxState_C*
++10 hive RoomFxState_10*
++14 ghostlyGrove RoomFxState_14*
++18 heatHaze u32
++1C islandMap RoomFxState_1C*
++20 overlay RoomFxState_20*
++24 water RoomFxState_24*
++28 galleySea u32
++2C ice RoomFxState_2C*
++38 chainLinks u16
+
+struct RambiData 0x64
++0 script u32
++C velX s32
++10 velY s32
++14 maxSpeed s32
++18 maxFall u32
++1C gravity s16
++20 turnFlags u32
++24 runDirection u32
++34 lastFrame u32
++5C ranOff u8
++60 sfx60 u32 ; auto
+
+struct RattlyData 0x60
++0 script u32
++C velX s32
++10 velY s32
++14 maxSpeed s32
++18 maxFall u32
++1C gravity s16
++24 runDirection u32
++34 lastFrame u32
++5C ranOff u8
+
+struct SquitterData 0x60
++0 script u32
++C velX s32
++10 velY s32
++14 maxSpeed s32
++18 maxFall u32
++1C gravity s16
++24 runDirection u32
++34 lastFrame u32
++5C ranOff u8
+
+struct EnguardeData 0x64
++0 script u32
++C velX s32
++10 velY s32
++14 maxSpeed s32
++20 turnFlags u32
++24 runDirection u32
++34 lastFrame u32
+
+struct SquawksData 0x64
++0 script u32
++C velX s32
++10 velY s32
++14 maxSpeed s32
++18 maxFall s32
++1C gravity s16
+
+struct BarrelData 0x30
++6 rolling u8
++14 velX s32
++18 velY s32
++1C gravity s32
++20 maxFall u32
+
+struct TntBarrelData 0x30
++14 velX s32
++18 velY s32
++1C gravity s32
++20 maxFall u32
+
+struct CrateData 0x30
++14 velX s32
++18 velY s32
++1C gravity s32
++20 maxFall u32
+
+struct GlimmerData 0x64
++0 script Actor*
++4 targetX s32
++8 targetY s32
++C velX s32
++10 velY s32
++34 lastFrame u32
++50 flipped u32
+
+struct KudgelData 0x20
++4 actor04 Actor* ; auto
++8 serial08 u32 ; auto
++C phase u32
++10 lastPhase u32
++18 sfxPitch s32
++1C sfxVolume s32
+
+struct GlobalSaveBuffer 0x1A1
++0 magic u8
++6 checksum u16
++8 language u8
++9 name u8[3]
++C musicVolume u16
++E sfxVolume u16
++10 optionBits u8
++14 dashTimes u32[39]
++B0 dashNames u8[117]
++13C bestLaps u32[7]
++158 bestLapNames u8[21]
++170 bestFlights u32[7]
++18C bestFlightNames u8[21]
+
+# ---------------------------------------------------------------- other objects
+# Fields marked "auto" are named after what the code stores there or passes them to, plus the offset.
+struct ActorContacts 0x3C0
++4 actor04 Actor* ; auto
+
+struct AnimalBarrelData 0xC
++0 sprite00 s8 ; auto
++4 counter04 u32 ; auto
+
+struct AnimalCrateData 0x8
++4 sprite04 s8 ; auto
+
+struct ArrowBarrelData 0x14
++0 param0 s16 ; auto
++4 param2 u16 ; auto
++6 param3 u16 ; auto
++8 param4 u16 ; auto
++A param5 u16 ; auto
++10 timer10 s16 ; auto
+
+struct BananaBunchPickupData 0x8
++4 timer04 s16 ; auto
+
+struct BonusBarrelData 0x4
++0 sprite00 s16 ; auto
+
+struct BonusIntro 0x50
++0 text00 s16 ; auto
++4 effect04 Effect* ; auto
+
+struct BreakableWallData 0x68
++10 sprite10 s16 ; auto
+
+struct CatO9TailsData 0x8
++4 sfx04 u32 ; auto
+
+struct CattailData 0xC
++0 param0 u16 ; auto
++2 param1 u16 ; auto
++8 sprite08 s8 ; auto
+
+struct ChallengeWalkerData 0x28
++1C timer1C s32 ; auto
+
+struct ClickClackData 0x8
++0 timer00 s32 ; auto
++4 counter04 u32 ; auto
+
+struct DashCombo 0xD4
++0 counter00 u8 ; auto
++3E serial3E s16 ; auto
++5C text5C s16 ; auto
++98 actor98 Actor* ; auto
+
+struct DelayedSfx 0x3C
++0 timer00 u8 ; auto
+
+struct DkBarrel17Data 0x24
++8 sprite08 s16 ; auto
+
+struct DkBarrel18Data 0x30
++8 sprite08 s16 ; auto
++10 sfx10 s32 ; auto
+
+struct EndingBiplaneData 0x24
++18 counter18 u32 ; auto
++1C sfx1C u32 ; auto
+
+struct EndingFinale 0x34
++28 timer28 s32 ; auto
++2C dialog2C u32 ; auto
++30 sprite30 u32 ; auto
+
+struct EndingFlyingKrockData 0x48
++44 sfx44 u32 ; auto
+
+struct EndingKRoolData 0x1C
++4 counter04 u32 ; auto
++C sfx0C u32 ; auto
+
+struct ExtraLifeBalloonData 0xC
++0 counter00 s16 ; auto
++8 timer08 s16 ; auto
+
+struct FlightsBouncerData 0x20
++16 counter16 s16 ; auto
++19 counter19 u8 ; auto
+
+struct FlightsBubblerData 0x8
++0 timer00 s32 ; auto
+
+struct FlightsBulletData 0x20
++16 counter16 s16 ; auto
+
+struct FlightsEnemy301Data 0x20
++4 timer04 s32 ; auto
++8 counter08 u32 ; auto
+
+struct FlightsFuelBubbleData 0xC
++4 timer04 s32 ; auto
+
+struct FlightsHomingShotData 0x20
++0 actor00 Actor* ; auto
++16 counter16 s16 ; auto
+
+struct FlightsKloakData 0x18
++0 sfx00 u32 ; auto
++8 counter08 u32 ; auto
+
+struct FlightsRingData 0x1C
++18 actor18 Actor* ; auto
+
+struct FlightsScoreFly 0x58
++4 timer04 s32 ; auto
+
+struct FlightsShot281Data 0x20
++16 counter16 u16 ; auto
+
+struct GhostRopeData 0xC
++0 param4 u16 ; auto
++2 param5 u16 ; auto
+
+struct HudDkCoin 0x1B8
++12 sprite12 s16 ; auto
++164 sprite164 s16 ; auto
+
+struct HudEnemyCount 0x54
++38 sprite38 s16 ; auto
+
+struct HudPhoto 0x6C
++12 sprite12 s16 ; auto
++4C sprite4C s16 ; auto
++68 sprite68 s16 ; auto
+
+struct IntroFlyingKrockData 0x10
++4 actor04 Actor* ; auto
++8 actor08 Actor* ; auto
+
+struct IntroRopeData 0x4
++0 sfx00 u32 ; auto
+
+struct KackleData 0x24
++10 timer10 s32 ; auto
++1C timer1C s32 ; auto
++20 sprite20 s16 ; auto
++22 sprite22 s16 ; auto
+
+struct KannonBallData 0x20
++0 sfx00 s32 ; auto
++8 counter08 u32 ; auto
+
+struct KerozeneHandData 0x24
++18 timer18 s32 ; auto
++20 actor20 Actor* ; auto
+
+struct KleeverFireballData 0x4
++0 sfx00 s32 ; auto
+
+struct KloakData 0x20
++8 serial08 u32 ; auto
++C actor0C Actor* ; auto
++14 sfx14 u32 ; auto
+
+struct KloakThrownData 0xC
++8 sfx08 s32 ; auto
+
+struct KlubbaChallenge_38 0x444
++0 actor00 Actor* ; auto
+
+struct KlubbaChallenge_58 0x1A4
++18 sprite18 s16 ; auto
+
+struct KongCannonData 0x14
++10 sfx10 u32 ; auto
+
+struct LevelTargetData 0x20
++0 sprite00 s8 ; auto
++1 sprite01 s8 ; auto
++2 sprite02 s8 ; auto
++3 sprite03 s8 ; auto
+
+struct MapBatData 0x14
++8 timer08 s32 ; auto
++C sfx0C s32 ; auto
+
+struct MessageScrollData 0x18
++0 text00 s16 ; auto
++2 textWidth02 s16 ; auto
++4 textHeight04 s16 ; auto
+
+struct NoAnimalSignData 0x4
++0 sprite00 s8 ; auto
+
+struct NpcFunkyData 0x14
++10 timer10 s32 ; auto
+
+struct PuftupData 0xC
++0 sfx00 s32 ; auto
+
+struct RaceFeatherData 0x18
++16 sprite16 s16 ; auto
+
+struct RaceTrack 0xD0
++15 counter15 u8 ; auto
+
+struct ReturnBarrelData 0x14
++0 param0 s16 ; auto
++2 param1 u16 ; auto
++4 param2 u16 ; auto
++6 param3 u16 ; auto
++8 param4 u16 ; auto
++A param5 u16 ; auto
++C param6 u16 ; auto
+
+struct Screen_BagABugResults 0x1C4
++C sprite0C s16 ; auto
++E sprite0E s16 ; auto
++1BA sprite1BA s16 ; auto
++1C0 sprite1C0 s16 ; auto
+
+struct Screen_Credits 0x1FC
++8 counter08 u32 ; auto
++10 counter10 u32 ; auto
++24 sprite24 s16 ; auto
++1F8 effect1F8 Effect* ; auto
+
+struct Screen_DashIntro 0x8
++0 sprite00 s16 ; auto
+
+struct Screen_DashLinkResults 0x36C
++18 timer18 s32 ; auto
++94 text94 s16 ; auto
++96 text96 s16 ; auto
++98 sprite98 s16 ; auto
++9A sprite9A s16 ; auto
+
+struct Screen_DashNameEntry 0x144
++13C sprite13C s16 ; auto
++13E sprite13E s16 ; auto
+
+struct Screen_DashResults 0x2C
++8 sprite08 s16 ; auto
++C sprite0C s16 ; auto
++10 sprite10 s16 ; auto
++14 sprite14 s16 ; auto
++1A sprite1A s16 ; auto
++1C sprite1C s16 ; auto
++1E text1E s16 ; auto
++20 text20 s16 ; auto
++22 text22 s16 ; auto
+
+struct Screen_EndPage 0x10
++8 text08 s16 ; auto
++A textWidth0A s16 ; auto
++C textHeight0C s16 ; auto
+
+struct Screen_FlightsBriefing 0x338
++312 text312 s16 ; auto
++314 textWidth314 u16 ; auto
+
+struct Screen_FlightsLevelMenu 0x320
++308 sprite308 s16 ; auto
+
+struct Screen_FlightsLinkResults 0x328
++1E sprite1E s16 ; auto
++36 sprite36 s16 ; auto
++C6 spriteC6 s16 ; auto
++312 text312 s16 ; auto
++314 textWidth314 u16 ; auto
+
+struct Screen_FlightsTeamMenu 0x314
++2F0 sprite2F0 s16 ; auto
++2F2 sprite2F2 s16 ; auto
++300 sprite300 s16 ; auto
++302 sprite302 s16 ; auto
++30A text30A u16 ; auto
++30C text30C u16 ; auto
+
+struct Screen_LinkError 0x10
++8 sprite08 s16 ; auto
+
+struct Screen_MusicPlayer 0x3C
++8 sprite08 s16 ; auto
++C text0C s16 ; auto
++E textWidth0E s16 ; auto
++12 sprite12 s16 ; auto
++26 sprite26 s16 ; auto
+
+struct Screen_OptionsMenu 0x24
++8 text08 s16 ; auto
++A text0A s16 ; auto
++C text0C s16 ; auto
++E textWidth0E s16 ; auto
++10 textWidth10 s16 ; auto
++12 textWidth12 s16 ; auto
++20 sprite20 s16 ; auto
++22 sprite22 s16 ; auto
+
+struct Screen_RaceBestTimes 0x608
++414 text414 u16 ; auto
++418 textWidth418 u16 ; auto
++5FC text5FC s16 ; auto
++5FE text5FE s16 ; auto
++600 text600 s16 ; auto
+
+struct Screen_RaceNameEntry 0x41C
++18 text18 s16 ; auto
++98 textWidth98 u16 ; auto
++414 text414 u16 ; auto
++416 text416 u16 ; auto
++418 textWidth418 u16 ; auto
++41A textWidth41A u16 ; auto
+
+struct Screen_RaceResults 0x834
++41C text41C s16 ; auto
++41E text41E s16 ; auto
++5AC text5AC s16 ; auto
++82C text82C s16 ; auto
++82E textWidth82E u16 ; auto
++830 sprite830 s16 ; auto
++832 sprite832 s16 ; auto
+
+struct Screen_RaceTrackMenu 0x414
++40C sprite40C s16 ; auto
+
+struct Screen_SaveScreen 0x20
++4 counter04 u32 ; auto
+
+struct Screen_TeamResults 0x50
++0 sprite00 s16 ; auto
++2 sprite02 s16 ; auto
++4C dialog4C u32 ; auto
+
+struct SquitterWebPlatformData 0x14
++12 timer12 s16 ; auto
+
+struct StarBarrelData 0x94
++10 sprite10 s16 ; auto
++90 counter90 u32 ; auto
+
+struct StartLightData 0xC
++0 sprite00 s16 ; auto
++2 sprite02 s16 ; auto
+
+struct SteerableBarrelData 0x1C
++2 param0 s16 ; auto
++6 param2 u16 ; auto
++8 param3 u16 ; auto
++10 param4 u32 ; auto
++16 timer16 s16 ; auto
++1B sprite1B s8 ; auto
+
+struct TextIcons 0x50
++0 sprite00 s16 ; auto
+
+struct TreasureChestData 0x28
++0 timer00 s16 ; auto
+
+struct WarpBarrelData 0x8
++0 sprite00 s16 ; auto
++4 sfx04 s32 ; auto
+
+struct WindZoneData 0xC
++8 param8 u32 ; auto
+
+struct WorldMapKongData 0x3C
++24 counter24 u32 ; auto
+
+struct WorldMap_154 0x14
++8 sprite08 s32 ; auto
+
+struct WorldMap_70 0x8
++4 sprite04 s16 ; auto
+
+# ---------------------------------------------------------------- layouts that differ between versions
+# The menu inside Cranky's, Wrinkly's and Klubba's rooms is 4 bytes longer in Europe, whose text is translated.
+shift eu CrankyRoom D8 4
+shift eu WrinklyRoom D8 4
+shift eu KlubbaRoom D8 4
+shift eu,jp ExpressoData 84 8
+shift eu,jp FlightsCargoData 10 8
+shift eu LinkLobby 54 4
+shift eu LinkLobby 68 10
+shift jp LinkLobby 74 8
+shift eu Screen_OptionsMenu 8 2
+shift eu Screen_OptionsMenu E 4
+shift eu Screen_OptionsMenu 14 6
+shift eu Screen_OptionsMenu 20 8

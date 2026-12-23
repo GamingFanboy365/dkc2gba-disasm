@@ -22,7 +22,7 @@ def parse(ver):
             if m:
                 cur = funcs[m[1]] = []
             elif cur is not None and line.strip():
-                cur.append(line.rstrip("\n"))
+                cur.append(re.sub(r" @ [^=].*$", "", line.rstrip("\n")))      # field names are not needed here
     return funcs
 
 

@@ -4,5 +4,7 @@
  "instructions": 318860,
  "raw_instructions": 0,
  "functions": 5161,
- "decoded_bytes": 789048
+ "decoded_bytes": 789048,
+ "field_notes": 54688,
+ "fields_named": 52157
 }
