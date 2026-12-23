@@ -3926,7 +3926,7 @@ _080C1E94:
 	ldr r0, [r7, #0x64]
 	cmp r0, #9
 	bls _080C1E9E
-	bl SaveSlotSelect_sub_080C2C96
+	bl SaveSlotSelect_Update_L2C96
 _080C1E9E:
 	lsls r0, r0, #2
 	ldr r1, _080C1EAC @ =0x080C1EB0
@@ -4335,7 +4335,7 @@ _080C21C4:
 	ldrsh r0, [r7, r3]
 	cmp r0, #3
 	bne _080C21D0
-	bl SaveSlotSelect_sub_080C2C96
+	bl SaveSlotSelect_Update_L2C96
 _080C21D0:
 	movs r4, #6
 	ldrsh r0, [r7, r4]
@@ -4346,7 +4346,7 @@ _080C21D0:
 	movs r2, #0xa
 	ldrsh r0, [r7, r2]
 	bl TextSprite_ResetWave
-	bl SaveSlotSelect_sub_080C2C96
+	bl SaveSlotSelect_Update_L2C96
 _080C21EC:
 	.word 0x030005C0
 _080C21F0:
@@ -4507,7 +4507,7 @@ _080C230A:
 	ands r0, r1
 	cmp r0, #0
 	bne _080C2318
-	bl SaveSlotSelect_sub_080C2C96
+	bl SaveSlotSelect_Update_L2C96
 _080C2318:
 	movs r1, #8
 	ldrsh r0, [r7, r1]
@@ -4881,7 +4881,7 @@ _080C25E6:
 _080C2632:
 	movs r0, #8
 	str r0, [r7, #0x64]
-	b SaveSlotSelect_sub_080C2C96
+	b SaveSlotSelect_Update_L2C96
 _080C2638:
 	.word 0x04000050
 _080C263C:
@@ -4899,7 +4899,7 @@ _080C2650:
 	str r0, [r7, #0x64]
 	bl SaveSlots_Free
 	bl SaveGame_LoadGlobal
-	b SaveSlotSelect_sub_080C2C96
+	b SaveSlotSelect_Update_L2C96
 _080C265E:
 	ldrh r1, [r1]
 	movs r0, #2
@@ -4923,7 +4923,7 @@ _080C265E:
 	bl Effect_Destroy
 _080C2690:
 	str r4, [r7, #0x64]
-	b SaveSlotSelect_sub_080C2C96
+	b SaveSlotSelect_Update_L2C96
 _080C2694:
 	adds r0, r7, #0
 	adds r0, #0x44
@@ -5269,7 +5269,7 @@ _080C2942:
 	ands r0, r1
 	cmp r0, #0
 	bne _080C294E
-	b SaveSlotSelect_sub_080C2C96
+	b SaveSlotSelect_Update_L2C96
 _080C294E:
 	movs r1, #6
 	ldrsh r0, [r7, r1]
@@ -5488,14 +5488,14 @@ _080C2ADE:
 	movs r0, #0x95
 	movs r1, #0x7f
 	bl PlaySfx
-	b SaveSlotSelect_sub_080C2C96
+	b SaveSlotSelect_Update_L2C96
 _080C2AEE:
 	ldrh r1, [r1]
 	movs r0, #2
 	ands r0, r1
 	cmp r0, #0
 	bne _080C2AFA
-	b SaveSlotSelect_sub_080C2C96
+	b SaveSlotSelect_Update_L2C96
 _080C2AFA:
 	movs r2, #6
 	ldrsh r0, [r7, r2]
@@ -5516,7 +5516,7 @@ _080C2AFA:
 _080C2B1E:
 	movs r0, #3
 	strh r0, [r7, #0x1c]
-	b SaveSlotSelect_sub_080C2C96
+	b SaveSlotSelect_Update_L2C96
 _080C2B24:
 	adds r0, r7, #0
 	adds r0, #0x62
@@ -5616,7 +5616,7 @@ _080C2BD8:
 _080C2BE8:
 	movs r3, #0
 	bl Sprite_Draw
-	b SaveSlotSelect_sub_080C2C96
+	b SaveSlotSelect_Update_L2C96
 _080C2BF0:
 	adds r0, r7, #0
 	adds r0, #0x62
@@ -5670,7 +5670,7 @@ _080C2C40:
 	movs r0, #0
 	strh r4, [r7, #0x1c]
 	str r0, [r7, #0x64]
-	b SaveSlotSelect_sub_080C2C96
+	b SaveSlotSelect_Update_L2C96
 _080C2C60:
 	.word 0x04000050
 _080C2C64:
@@ -5698,9 +5698,7 @@ _080C2C74:
 	movs r2, #0x4c
 	movs r3, #0
 	bl Sprite_Draw
-
-	thumb_func_start SaveSlotSelect_sub_080C2C96
-SaveSlotSelect_sub_080C2C96:
+SaveSlotSelect_Update_L2C96:
 _080C2C96:
 	pop {r3, r4, r5}
 	mov r8, r3
@@ -9996,7 +9994,7 @@ _080C4E5A:
 _080C4E70:
 	ldr r0, [sp, #0x2c]
 	str r0, [r7, #0x10]
-	bl PauseMenu_sub_080C6002
+	bl PauseMenu_Draw_L6002
 _080C4E78:
 	.word 0x00000359
 _080C4E7C:
@@ -11222,7 +11220,7 @@ _080C582E:
 	bl PauseMenu_DrawText
 	ldr r0, [sp, #0x3c]
 	str r0, [r7, #0x10]
-	b PauseMenu_sub_080C6002
+	b PauseMenu_Draw_L6002
 _080C5894:
 	.word 0x030001BC
 _080C5898:
@@ -12163,9 +12161,7 @@ _080C5FF8:
 	ldr r2, [r1]
 	movs r1, #5
 	bl Sprite_CopyAttributes
-
-	thumb_func_start PauseMenu_sub_080C6002
-PauseMenu_sub_080C6002:
+PauseMenu_Draw_L6002:
 _080C6002:
 	movs r0, #1
 	str r0, [r7, #8]
@@ -24956,7 +24952,7 @@ Race_RunPhase:
 	adds r7, r1, #0
 	cmp r0, #0xa
 	bls _080CBFA2
-	bl Race_sub_080CC7D8
+	bl Race_RunPhase_LC7D8
 _080CBFA2:
 	lsls r0, r0, #2
 	ldr r1, _080CBFB0 @ =0x080CBFB4
@@ -25077,7 +25073,7 @@ _080CC092:
 	ldr r1, _080CC0AC @ =0x0000023D
 	adds r0, r0, r1
 	strb r2, [r0]
-	b Race_sub_080CC7D8
+	b Race_RunPhase_LC7D8
 	.hword 0x0000 @ alignment padding
 _080CC0AC:
 	.word 0x0000023D
@@ -25129,7 +25125,7 @@ _080CC0F8:
 	ldr r1, _080CC118 @ =0x0000023D
 	adds r0, r0, r1
 	strb r3, [r0]
-	b Race_sub_080CC7D8
+	b Race_RunPhase_LC7D8
 	.hword 0x0000 @ alignment padding
 _080CC114:
 	.word 0x03003704
@@ -25335,7 +25331,7 @@ _080CC280:
 	ldr r4, _080CC2A0 @ =0x0000023D
 	adds r0, r0, r4
 	strb r3, [r0]
-	b Race_sub_080CC7D8
+	b Race_RunPhase_LC7D8
 	.hword 0x0000 @ alignment padding
 _080CC29C:
 	.word 0x03003704
@@ -25401,7 +25397,7 @@ _080CC2FE:
 	ldr r3, _080CC324 @ =0x0000023D
 	adds r0, r1, r3
 	strb r2, [r0]
-	b Race_sub_080CC7D8
+	b Race_RunPhase_LC7D8
 _080CC31C:
 	.word 0x03003704
 _080CC320:
@@ -25865,7 +25861,7 @@ _080CC6B4:
 	strb r5, [r0]
 	cmp r6, #0
 	bne _080CC6C6
-	b Race_sub_080CC7D8
+	b Race_RunPhase_LC7D8
 _080CC6C6:
 	bl Palette_ClearFadeExempt
 	ldr r1, [r4]
@@ -25888,7 +25884,7 @@ _080CC6DA:
 	movs r0, #8
 	str r0, [r1, #8]
 	str r5, [r1, #0xc]
-	b Race_sub_080CC7D8
+	b Race_RunPhase_LC7D8
 	.hword 0x0000 @ alignment padding
 _080CC6F4:
 	.word 0x03003704
@@ -25906,7 +25902,7 @@ _080CC70A:
 	movs r0, #3
 	str r0, [r1]
 	str r2, [r1, #4]
-	b Race_sub_080CC7D8
+	b Race_RunPhase_LC7D8
 _080CC712:
 	ldr r5, _080CC7E0 @ =0x03003704
 	ldr r0, [r5]
@@ -26010,9 +26006,7 @@ _080CC7D4:
 	movs r1, #0
 _080CC7D6:
 	strb r1, [r0]
-
-	thumb_func_start Race_sub_080CC7D8
-Race_sub_080CC7D8:
+Race_RunPhase_LC7D8:
 _080CC7D8:
 	pop {r4, r5, r6, r7}
 	pop {r0}
@@ -27072,19 +27066,19 @@ Bubbles_Draw:
 	mov r1, sp
 	adds r2, r5, #0
 	adds r3, r6, #0
-	bl ParticlesArm_Entry
+	bl Particles_BuildOam_Thumb
 	adds r0, r4, #0
 	adds r0, #0x58
 	mov r1, sp
 	adds r2, r5, #0
 	adds r3, r6, #0
-	bl ParticlesArm_Entry
+	bl Particles_BuildOam_Thumb
 	adds r4, #0xac
 	adds r0, r4, #0
 	mov r1, sp
 	adds r2, r5, #0
 	adds r3, r6, #0
-	bl ParticlesArm_Entry
+	bl Particles_BuildOam_Thumb
 	add sp, #4
 	pop {r4, r5, r6}
 	pop {r0}
@@ -27125,8 +27119,8 @@ _080CCFF4:
 _080CCFF8:
 	.word 0x0000FFFC
 
-	thumb_func_start sub_080CCFFC
-sub_080CCFFC:
+	thumb_func_start CastleFx_UnusedStub
+CastleFx_UnusedStub:
 	bx lr
 	.hword 0x0000 @ alignment padding
 
@@ -31799,8 +31793,8 @@ _080CF25E:
 _080CF26C:
 	.word gBackground
 
-	thumb_func_start sub_080CF270
-sub_080CF270:
+	thumb_func_start DustFx_UnusedStub
+DustFx_UnusedStub:
 	bx lr
 	.hword 0x0000 @ alignment padding
 

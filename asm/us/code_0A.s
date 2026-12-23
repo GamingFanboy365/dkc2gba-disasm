@@ -4453,13 +4453,13 @@ _080A20D0:
 _080A20D4:
 	.word 0x00000125
 
-	thumb_func_start sub_080A20D8
-sub_080A20D8:
+	thumb_func_start Flights_UnusedStubA
+Flights_UnusedStubA:
 	bx lr
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_080A20DC
-sub_080A20DC:
+	thumb_func_start Flights_UnusedStubB
+Flights_UnusedStubB:
 	bx lr
 	.hword 0x0000 @ alignment padding
 
@@ -14089,8 +14089,8 @@ _080A6996:
 _080A69B8:
 	.word 0x00000123
 
-	thumb_func_start sub_080A69BC
-sub_080A69BC:
+	thumb_func_start FlightsBiplane_UnusedCalcSpeed
+FlightsBiplane_UnusedCalcSpeed:
 	push {lr}
 	adds r1, r0, #0
 	movs r0, #0x80
@@ -14105,8 +14105,8 @@ sub_080A69BC:
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_080A69D8
-sub_080A69D8:
+	thumb_func_start FlightsBiplane_UnusedSameSign
+FlightsBiplane_UnusedSameSign:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	adds r0, r1, #0
@@ -14126,8 +14126,8 @@ _080A69F4:
 	bx r1
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_080A69FC
-sub_080A69FC:
+	thumb_func_start FlightsBiplane_UnusedScaleByDistance
+FlightsBiplane_UnusedScaleByDistance:
 	push {r4, r5, lr}
 	adds r5, r1, #0
 	movs r4, #0x80

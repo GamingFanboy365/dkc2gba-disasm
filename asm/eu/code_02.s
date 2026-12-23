@@ -7353,7 +7353,7 @@ _080238E0:
 	ldr r1, [sp, #0x10]
 	ldr r2, [sp, #0x14]
 	movs r3, #0
-	bl sub_080016AC
+	bl Vec2_CosAngle
 	ldr r0, [sp, #0x14]
 	ldr r1, [sp, #0x10]
 	adds r2, r4, #0
@@ -7366,7 +7366,7 @@ _08023918:
 	ldr r0, [sp, #0x14]
 	ldr r1, [sp, #0x10]
 	movs r3, #0
-	bl sub_080016AC
+	bl Vec2_CosAngle
 _08023924:
 	mov r0, sb
 	cmp r0, #0
@@ -17601,7 +17601,7 @@ CobraPause_Run:
 	rsbs r5, r5, #0
 	cmp r0, r5
 	bne _0802899C
-	bl sub_08028ED0
+	bl Pause_CreatePausedSprite
 	ldr r1, [r4]
 	strb r0, [r1]
 _0802899C:
@@ -17814,7 +17814,7 @@ LevelPause_UpdateMenu:
 	rsbs r5, r5, #0
 	cmp r0, r5
 	bne _08028B3C
-	bl sub_08028ED0
+	bl Pause_CreatePausedSprite
 	ldr r1, [r4]
 	strb r0, [r1]
 _08028B3C:
@@ -18137,7 +18137,7 @@ LevelPause_Draw:
 	rsbs r6, r6, #0
 	cmp r0, r6
 	bne _08028DC0
-	bl sub_08028ED0
+	bl Pause_CreatePausedSprite
 	ldr r1, [r4]
 	strb r0, [r1]
 _08028DC0:
@@ -18272,8 +18272,8 @@ LevelPause_CloseMenu:
 _08028ECC:
 	.word gLevelPauseMenu
 
-	thumb_func_start sub_08028ED0
-sub_08028ED0:
+	thumb_func_start Pause_CreatePausedSprite
+Pause_CreatePausedSprite:
 	push {r4, r5, lr}
 	movs r5, #0
 	movs r0, #0x1a
@@ -31938,7 +31938,7 @@ _0802F6F2:
 	adds r0, r4, #0
 	movs r1, #0
 	movs r3, #0
-	bl sub_080016AC
+	bl Vec2_CosAngle
 	adds r0, r4, #0
 	movs r1, #0
 	bl StrLen

@@ -7784,7 +7784,7 @@ _08053BE4:
 	mov r0, sl
 	ldr r2, [r0, #0x40]
 	mov r3, sp
-	bl PlayerKong_sub_080549CC
+	bl PlayerKong_HandleContacts_L49CC
 	ldr r0, _08053CDC @ =0x0300046C
 	ldr r0, [r0]
 	adds r1, r0, #0
@@ -7792,7 +7792,7 @@ _08053BE4:
 	ldrb r1, [r1]
 	ldr r2, [r0, #0x40]
 	mov r3, sp
-	bl PlayerKong_sub_080549CC
+	bl PlayerKong_HandleContacts_L49CC
 	ldr r1, [sp, #0xa0]
 	ldr r2, _08053CE0 @ =0x00000105
 	adds r1, r1, r2
@@ -7895,7 +7895,7 @@ _08053CA0:
 	adds r0, #0xdc
 	movs r1, #0
 	strb r1, [r0]
-	bl PlayerKong_sub_080549B8
+	bl PlayerKong_HandleContacts_L49B8
 	movs r0, r0
 _08053CDC:
 	.word 0x0300046C
@@ -7920,7 +7920,7 @@ _08053CFE:
 	adds r1, r0, #0
 	cmp r1, #0
 	beq _08053D0C
-	bl PlayerKong_sub_08054998
+	bl PlayerKong_HandleContacts_L4998
 _08053D0C:
 	ldr r0, [sp, #0xa0]
 	adds r0, #0x94
@@ -7951,7 +7951,7 @@ _08053D36:
 	subs r0, #0x16
 	cmp r0, #5
 	bls _08053D48
-	bl PlayerKong_sub_08054998
+	bl PlayerKong_HandleContacts_L4998
 _08053D48:
 	lsls r0, r0, #2
 	ldr r1, _08053D54 @ =0x08053D58
@@ -8000,7 +8000,7 @@ _08053D98:
 	cmp r1, #0
 	beq _08053DBC
 	ldr r0, _08053DB8 @ =0x0805741D
-	bl PlayerKong_sub_080546FE
+	bl PlayerKong_HandleContacts_L46FE
 _08053DB4:
 	.word gGameState
 _08053DB8:
@@ -8010,7 +8010,7 @@ _08053DBC:
 	mov r3, sl
 	str r0, [r3, #0x20]
 	str r1, [r3, #0x78]
-	bl PlayerKong_sub_08054998
+	bl PlayerKong_HandleContacts_L4998
 _08053DC8:
 	.word Dixie_StateDie+1
 _08053DCC:
@@ -8024,7 +8024,7 @@ _08053DCC:
 	str r0, [r4, #0x20]
 	movs r0, #0
 	str r0, [r4, #0x78]
-	bl PlayerKong_sub_08054998
+	bl PlayerKong_HandleContacts_L4998
 _08053DE4:
 	.word Diddy_StateHurt2+1
 _08053DE8:
@@ -8065,7 +8065,7 @@ _08053E18:
 	cmp r1, #0
 	beq _08053E3C
 	ldr r0, _08053E38 @ =0x0805741D
-	bl PlayerKong_sub_08054712
+	bl PlayerKong_HandleContacts_L4712
 _08053E34:
 	.word gGameState
 _08053E38:
@@ -8126,7 +8126,7 @@ _08053E8C:
 	cmp r1, #0
 	beq _08053EB0
 	ldr r0, _08053EAC @ =0x0805741D
-	bl PlayerKong_sub_08054712
+	bl PlayerKong_HandleContacts_L4712
 _08053EA8:
 	.word gGameState
 _08053EAC:
@@ -8172,7 +8172,7 @@ _08053EF0:
 	adds r1, #0xde
 	movs r0, #0x64
 	strh r0, [r1]
-	bl PlayerKong_sub_08054998
+	bl PlayerKong_HandleContacts_L4998
 _08053EFC:
 	.word Squitter_StateRunAway+1
 _08053F00:
@@ -8188,7 +8188,7 @@ _08053F00:
 	cmp r1, #0
 	beq _08053F24
 	ldr r0, _08053F20 @ =0x0805741D
-	bl PlayerKong_sub_08054712
+	bl PlayerKong_HandleContacts_L4712
 _08053F1C:
 	.word gGameState
 _08053F20:
@@ -8233,7 +8233,7 @@ _08053F40:
 	mov r2, sl
 	str r0, [r2, #0x20]
 	str r5, [r2, #0x78]
-	bl PlayerKong_sub_08054998
+	bl PlayerKong_HandleContacts_L4998
 	movs r0, r0
 _08053F74:
 	.word gGameState
@@ -8255,7 +8255,7 @@ _08053F94:
 	mov r4, sl
 	str r0, [r4, #0x20]
 	str r5, [r4, #0x78]
-	bl PlayerKong_sub_08054998
+	bl PlayerKong_HandleContacts_L4998
 _08053FA0:
 	.word gBackground
 _08053FA4:
@@ -8270,7 +8270,7 @@ _08053FA8:
 	mov r1, sl
 	str r0, [r1, #0x20]
 	str r5, [r1, #0x78]
-	bl PlayerKong_sub_08054998
+	bl PlayerKong_HandleContacts_L4998
 	movs r0, r0
 _08053FC0:
 	.word Diddy_StateHurt2+1
@@ -8282,7 +8282,7 @@ _08053FC4:
 	mov r2, sl
 	str r0, [r2, #0x20]
 	str r4, [r2, #0x78]
-	bl PlayerKong_sub_08054998
+	bl PlayerKong_HandleContacts_L4998
 _08053FD8:
 	.word Diddy_StateDieAlt+1
 _08053FDC:
@@ -8298,7 +8298,7 @@ _08053FDC:
 	cmp r1, #0
 	beq _08054000
 	ldr r0, _08053FFC @ =0x0805741D
-	b PlayerKong_sub_08054712
+	b PlayerKong_HandleContacts_L4712
 	.hword 0x0000 @ alignment padding
 _08053FF8:
 	.word gGameState
@@ -8321,7 +8321,7 @@ _08054012:
 	str r0, [r1, #0x20]
 	movs r0, #0
 	str r0, [r1, #0x78]
-	bl PlayerKong_sub_08054998
+	bl PlayerKong_HandleContacts_L4998
 _08054020:
 	.word Diddy_StateHurt2+1
 _08054024:
@@ -8356,14 +8356,14 @@ _0805403E:
 	cmp r0, #0
 	beq _0805406C
 	ldr r0, _08054068 @ =0x08057835
-	bl PlayerKong_sub_080547A0
+	bl PlayerKong_HandleContacts_L47A0
 _08054064:
 	.word gGameState
 _08054068:
 	.word Dixie_StateWaterLoss+1
 _0805406C:
 	ldr r0, _08054074 @ =0x0805A905
-	bl PlayerKong_sub_080547B2
+	bl PlayerKong_HandleContacts_L47B2
 	movs r0, r0
 _08054074:
 	.word Dixie_StateDieAlt+1
@@ -8399,7 +8399,7 @@ _080540A4:
 	beq _080540BC
 	ldr r0, _080540B8 @ =0x08057429
 	mov r3, sl
-	bl PlayerKong_sub_0805497E
+	bl PlayerKong_HandleContacts_L497E
 	movs r0, r0
 _080540B8:
 	.word Dixie_StateLoseKong+1
@@ -8409,13 +8409,13 @@ _080540BE:
 	mov r4, sl
 	str r0, [r4, #0x20]
 	str r1, [r4, #0x78]
-	bl PlayerKong_sub_08054998
+	bl PlayerKong_HandleContacts_L4998
 _080540C8:
 	.word Dixie_StateDieAlt+1
 _080540CC:
 	cmp r0, #2
 	beq _080540D4
-	bl PlayerKong_sub_08054998
+	bl PlayerKong_HandleContacts_L4998
 _080540D4:
 	ldr r0, [sp, #0xa0]
 	adds r0, #0x54
@@ -8428,12 +8428,12 @@ _080540D4:
 	cmp r0, #0
 	beq _080540F0
 	ldr r0, _080540EC @ =0x08066D75
-	b PlayerKong_sub_080547A0
+	b PlayerKong_HandleContacts_L47A0
 _080540EC:
 	.word Diddy_StateWaterLoss+1
 _080540F0:
 	ldr r0, _080540F4 @ =0x0806920D
-	b PlayerKong_sub_080547B2
+	b PlayerKong_HandleContacts_L47B2
 _080540F4:
 	.word Diddy_StateDieAlt+1
 _080540F8:
@@ -8449,7 +8449,7 @@ _080540F8:
 	cmp r1, #0
 	beq _0805411C
 	ldr r0, _08054118 @ =0x08066C65
-	bl PlayerKong_sub_08054992
+	bl PlayerKong_HandleContacts_L4992
 _08054114:
 	.word 0x00000105
 _08054118:
@@ -8460,7 +8460,7 @@ _0805411E:
 	mov r2, sl
 	str r0, [r2, #0x20]
 	str r1, [r2, #0x78]
-	bl PlayerKong_sub_08054998
+	bl PlayerKong_HandleContacts_L4998
 _08054128:
 	.word Diddy_StateDieAlt+1
 _0805412C:
@@ -8470,12 +8470,12 @@ _0805412C:
 	cmp r0, #0
 	beq _08054140
 	ldr r0, _0805413C @ =0x08066949
-	bl PlayerKong_sub_080548E2
+	bl PlayerKong_HandleContacts_L48E2
 _0805413C:
 	.word Diddy_StateHurt+1
 _08054140:
 	ldr r0, _08054148 @ =0x0806920D
-	bl PlayerKong_sub_080548F2
+	bl PlayerKong_HandleContacts_L48F2
 	movs r0, r0
 _08054148:
 	.word Diddy_StateDieAlt+1
@@ -8522,7 +8522,7 @@ _08054192:
 	movs r0, #0x96
 	lsls r0, r0, #1
 	strh r0, [r1]
-	bl PlayerKong_sub_08054998
+	bl PlayerKong_HandleContacts_L4998
 _0805419C:
 	ldrb r0, [r6]
 	cmp r0, #0
@@ -8533,14 +8533,14 @@ _0805419C:
 	cmp r0, #1
 	bne _080541B8
 	ldr r0, _080541B4 @ =0x08065669
-	b PlayerKong_sub_080548E2
+	b PlayerKong_HandleContacts_L48E2
 _080541B0:
 	.word gGameState
 _080541B4:
 	.word Dixie_StateFacingKRool+1
 _080541B8:
 	ldr r0, _080541BC @ =0x08073C95
-	b PlayerKong_sub_080548F2
+	b PlayerKong_HandleContacts_L48F2
 _080541BC:
 	.word Diddy_StateFacingKRool+1
 _080541C0:
@@ -8615,11 +8615,11 @@ _08054232:
 	ldrsh r0, [r1, r2]
 	cmp r0, #0
 	bne _0805424C
-	bl PlayerKong_sub_08054998
+	bl PlayerKong_HandleContacts_L4998
 _0805424C:
 	movs r0, #1
 	strh r0, [r1]
-	b PlayerKong_sub_08054998
+	b PlayerKong_HandleContacts_L4998
 	.hword 0x0000 @ alignment padding
 _08054254:
 	.word Diddy_StateHitLevelTarget+1
@@ -8636,7 +8636,7 @@ _0805425C:
 	cmp r0, #1
 	bne _0805427C
 	ldr r0, _08054278 @ =0x08063F95
-	b PlayerKong_sub_080548E2
+	b PlayerKong_HandleContacts_L48E2
 	.hword 0x0000 @ alignment padding
 _08054274:
 	.word gGameState
@@ -8644,7 +8644,7 @@ _08054278:
 	.word Dixie_StateWalkOut+1
 _0805427C:
 	ldr r0, _08054280 @ =0x08072691
-	b PlayerKong_sub_080548F2
+	b PlayerKong_HandleContacts_L48F2
 _08054280:
 	.word Diddy_StateWalkOut+1
 _08054284:
@@ -8680,7 +8680,7 @@ _080542AC:
 	cmp r0, #1
 	bne _080542CC
 	ldr r0, _080542C8 @ =0x0805AF05
-	b PlayerKong_sub_080547A0
+	b PlayerKong_HandleContacts_L47A0
 	.hword 0x0000 @ alignment padding
 _080542C4:
 	.word gGameState
@@ -8688,7 +8688,7 @@ _080542C8:
 	.word Dixie_StateWalkOutRight+1
 _080542CC:
 	ldr r0, _080542D0 @ =0x080699E9
-	b PlayerKong_sub_080547B2
+	b PlayerKong_HandleContacts_L47B2
 _080542D0:
 	.word Diddy_StateWalkOutRight+1
 _080542D4:
@@ -8740,7 +8740,7 @@ _0805431C:
 	cmp r0, #1
 	bne _0805433C
 	ldr r0, _08054338 @ =0x0805B1D5
-	b PlayerKong_sub_080548E2
+	b PlayerKong_HandleContacts_L48E2
 	.hword 0x0000 @ alignment padding
 _08054334:
 	.word gGameState
@@ -8748,7 +8748,7 @@ _08054338:
 	.word Dixie_StateNopInBonus+1
 _0805433C:
 	ldr r0, _08054340 @ =0x08069CFD
-	b PlayerKong_sub_080548F2
+	b PlayerKong_HandleContacts_L48F2
 _08054340:
 	.word Diddy_StateNopInBonus+1
 _08054344:
@@ -8818,7 +8818,7 @@ _080543A0:
 	cmp r0, #1
 	bne _080543CC
 	ldr r0, _080543C8 @ =0x0805C1A1
-	b PlayerKong_sub_080547A0
+	b PlayerKong_HandleContacts_L47A0
 	.hword 0x0000 @ alignment padding
 _080543C4:
 	.word gGameState
@@ -8826,7 +8826,7 @@ _080543C8:
 	.word Dixie_StateInBlast+1
 _080543CC:
 	ldr r0, _080543D0 @ =0x0806ACED
-	b PlayerKong_sub_080547B2
+	b PlayerKong_HandleContacts_L47B2
 _080543D0:
 	.word Diddy_StateInBlast+1
 _080543D4:
@@ -8846,7 +8846,7 @@ _080543D4:
 	cmp r0, #1
 	bne _08054400
 	ldr r0, _080543FC @ =0x0805B685
-	b PlayerKong_sub_080548E2
+	b PlayerKong_HandleContacts_L48E2
 	.hword 0x0000 @ alignment padding
 _080543F8:
 	.word gGameState
@@ -8854,7 +8854,7 @@ _080543FC:
 	.word Dixie_StateInAutoFireBarrel+1
 _08054400:
 	ldr r0, _08054404 @ =0x0806A1D1
-	b PlayerKong_sub_080548F2
+	b PlayerKong_HandleContacts_L48F2
 _08054404:
 	.word Diddy_StateInAutoFireBarrel+1
 _08054408:
@@ -8874,7 +8874,7 @@ _08054408:
 	cmp r0, #1
 	bne _08054434
 	ldr r0, _08054430 @ =0x0805B8C9
-	b PlayerKong_sub_080547A0
+	b PlayerKong_HandleContacts_L47A0
 	.hword 0x0000 @ alignment padding
 _0805442C:
 	.word gGameState
@@ -8882,7 +8882,7 @@ _08054430:
 	.word Dixie_StateWarpBarrel+1
 _08054434:
 	ldr r0, _08054438 @ =0x0806A415
-	b PlayerKong_sub_080547B2
+	b PlayerKong_HandleContacts_L47B2
 _08054438:
 	.word Diddy_StateWarpBarrel+1
 _0805443C:
@@ -8902,7 +8902,7 @@ _0805443C:
 	cmp r0, #1
 	bne _08054468
 	ldr r0, _08054464 @ =0x0805BB81
-	b PlayerKong_sub_080548E2
+	b PlayerKong_HandleContacts_L48E2
 	.hword 0x0000 @ alignment padding
 _08054460:
 	.word gGameState
@@ -8910,7 +8910,7 @@ _08054464:
 	.word Dixie_StateInFixedBarrel+1
 _08054468:
 	ldr r0, _0805446C @ =0x0806A6CD
-	b PlayerKong_sub_080548F2
+	b PlayerKong_HandleContacts_L48F2
 _0805446C:
 	.word Diddy_StateInFixedBarrel+1
 _08054470:
@@ -8930,7 +8930,7 @@ _08054470:
 	cmp r0, #1
 	bne _0805449C
 	ldr r0, _08054498 @ =0x0805C3C9
-	b PlayerKong_sub_080547A0
+	b PlayerKong_HandleContacts_L47A0
 	.hword 0x0000 @ alignment padding
 _08054494:
 	.word gGameState
@@ -8938,7 +8938,7 @@ _08054498:
 	.word Dixie_StateInRotatableBarrel+1
 _0805449C:
 	ldr r0, _080544A0 @ =0x0806AF15
-	b PlayerKong_sub_080547B2
+	b PlayerKong_HandleContacts_L47B2
 _080544A0:
 	.word Diddy_StateInRotatableBarrel+1
 _080544A4:
@@ -8958,7 +8958,7 @@ _080544A4:
 	cmp r0, #1
 	bne _080544D0
 	ldr r0, _080544CC @ =0x0805C5A1
-	b PlayerKong_sub_080548E2
+	b PlayerKong_HandleContacts_L48E2
 	.hword 0x0000 @ alignment padding
 _080544C8:
 	.word gGameState
@@ -8966,7 +8966,7 @@ _080544CC:
 	.word Dixie_StateInEightWayBarrel+1
 _080544D0:
 	ldr r0, _080544D4 @ =0x0806B0ED
-	b PlayerKong_sub_080548F2
+	b PlayerKong_HandleContacts_L48F2
 _080544D4:
 	.word Diddy_StateInEightWayBarrel+1
 _080544D8:
@@ -9032,7 +9032,7 @@ _0805452C:
 	cmp r0, #1
 	bne _08054558
 	ldr r0, _08054554 @ =0x0805BA7D
-	b PlayerKong_sub_080548E2
+	b PlayerKong_HandleContacts_L48E2
 	.hword 0x0000 @ alignment padding
 _08054550:
 	.word gGameState
@@ -9040,7 +9040,7 @@ _08054554:
 	.word Dixie_StateInUpwardBarrel+1
 _08054558:
 	ldr r0, _0805455C @ =0x0806A5C9
-	b PlayerKong_sub_080548F2
+	b PlayerKong_HandleContacts_L48F2
 _0805455C:
 	.word Diddy_StateInUpwardBarrel+1
 _08054560:
@@ -9085,7 +9085,7 @@ _0805458C:
 	lsrs r0, r0, #0x18
 	cmp r0, #1
 	beq _080545B0
-	b PlayerKong_sub_08054998
+	b PlayerKong_HandleContacts_L4998
 _080545B0:
 	ldr r0, _080545C0 @ =gGameState
 	adds r0, #0x80
@@ -9104,7 +9104,7 @@ _080545C8:
 	mov r2, sl
 	str r0, [r2, #0x20]
 	str r3, [r2, #0x78]
-	b PlayerKong_sub_08054998
+	b PlayerKong_HandleContacts_L4998
 	.hword 0x0000 @ alignment padding
 _080545D4:
 	.word Diddy_StateClimbCattail+1
@@ -9126,7 +9126,7 @@ _080545D8:
 	lsrs r0, r0, #0x18
 	cmp r0, #1
 	beq _080545FC
-	b PlayerKong_sub_08054998
+	b PlayerKong_HandleContacts_L4998
 _080545FC:
 	ldr r0, _08054610 @ =gGameState
 	adds r0, #0x80
@@ -9138,7 +9138,7 @@ _08054608:
 	mov r4, sl
 	str r0, [r4, #0x20]
 	str r3, [r4, #0x78]
-	b PlayerKong_sub_08054998
+	b PlayerKong_HandleContacts_L4998
 _08054610:
 	.word gGameState
 _08054614:
@@ -9149,7 +9149,7 @@ _0805461A:
 	mov r1, sl
 	str r0, [r1, #0x20]
 	str r3, [r1, #0x78]
-	b PlayerKong_sub_08054998
+	b PlayerKong_HandleContacts_L4998
 	.hword 0x0000 @ alignment padding
 _08054624:
 	.word Diddy_StateClimbGhostRope+1
@@ -9201,7 +9201,7 @@ _08054680:
 _0805468E:
 	ldr r0, [sp, #0x74]
 	bl Player_TransformIntoAnimal
-	b PlayerKong_sub_08054998
+	b PlayerKong_HandleContacts_L4998
 _08054696:
 	add r2, sp, #0x9c
 	ldrb r0, [r2]
@@ -9210,7 +9210,7 @@ _08054696:
 	bl Player_IsRambiChargeJumping
 	cmp r0, #0
 	bne _080546A8
-	b PlayerKong_sub_08054998
+	b PlayerKong_HandleContacts_L4998
 _080546A8:
 	ldr r0, _080546B8 @ =gGameState
 	adds r0, #0x80
@@ -9218,7 +9218,7 @@ _080546A8:
 	cmp r0, #1
 	bne _080546C0
 	ldr r0, _080546BC @ =0x0805F8DD
-	b PlayerKong_sub_080548E2
+	b PlayerKong_HandleContacts_L48E2
 	.hword 0x0000 @ alignment padding
 _080546B8:
 	.word gGameState
@@ -9226,7 +9226,7 @@ _080546BC:
 	.word Dixie_StateRambiChargeJump+1
 _080546C0:
 	ldr r0, _080546C4 @ =0x0806E065
-	b PlayerKong_sub_080548F2
+	b PlayerKong_HandleContacts_L48F2
 _080546C4:
 	.word Diddy_StateRambiChargeJump+1
 _080546C8:
@@ -9256,29 +9256,26 @@ _080546F2:
 	cmp r0, #1
 	bne _08054710
 	ldr r0, _0805470C @ =0x08064DBD
-
-	thumb_func_start PlayerKong_sub_080546FE
-PlayerKong_sub_080546FE:
+PlayerKong_HandleContacts_L46FE:
+_080546FE:
 	mov r2, sl
 	str r0, [r2, #0x20]
 	movs r0, #0
 	str r0, [r2, #0x78]
-	b PlayerKong_sub_08054998
+	b PlayerKong_HandleContacts_L4998
 _08054708:
 	.word gGameState
 _0805470C:
 	.word Dixie_StateTeamJump+1
 _08054710:
 	ldr r0, _0805471C @ =0x08073415
-
-	thumb_func_start PlayerKong_sub_08054712
-PlayerKong_sub_08054712:
+PlayerKong_HandleContacts_L4712:
 _08054712:
 	mov r3, sl
 	str r0, [r3, #0x20]
 	movs r0, #0
 	str r0, [r3, #0x78]
-	b PlayerKong_sub_08054998
+	b PlayerKong_HandleContacts_L4998
 _0805471C:
 	.word Diddy_StateTeamJump+1
 _08054720:
@@ -9297,11 +9294,11 @@ _08054720:
 	beq _08054764
 	cmp r0, #0x17
 	ble _08054740
-	b PlayerKong_sub_08054998
+	b PlayerKong_HandleContacts_L4998
 _08054740:
 	cmp r0, #0x16
 	beq _08054746
-	b PlayerKong_sub_08054998
+	b PlayerKong_HandleContacts_L4998
 _08054746:
 	ldr r0, _08054754 @ =gGameState
 	adds r0, #0x80
@@ -9309,14 +9306,14 @@ _08054746:
 	cmp r0, #1
 	bne _0805475C
 	ldr r0, _08054758 @ =0x0805F1D1
-	b PlayerKong_sub_080548E2
+	b PlayerKong_HandleContacts_L48E2
 _08054754:
 	.word gGameState
 _08054758:
 	.word Dixie_StateRambiJump+1
 _0805475C:
 	ldr r0, _08054760 @ =0x0806D8D1
-	b PlayerKong_sub_080548F2
+	b PlayerKong_HandleContacts_L48F2
 _08054760:
 	.word Diddy_StateRambiJump+1
 _08054764:
@@ -9344,7 +9341,7 @@ _08054786:
 	movs r0, #0
 	mov r4, sl
 	str r0, [r4, #0x78]
-	b PlayerKong_sub_08054998
+	b PlayerKong_HandleContacts_L4998
 	.hword 0x0000 @ alignment padding
 _08054790:
 	.word Diddy_StateRattlyJump+1
@@ -9355,9 +9352,7 @@ _08054794:
 	cmp r0, #1
 	bne _080547B0
 	ldr r0, _080547AC @ =0x08059EA5
-
-	thumb_func_start PlayerKong_sub_080547A0
-PlayerKong_sub_080547A0:
+PlayerKong_HandleContacts_L47A0:
 _080547A0:
 	mov r1, sl
 	str r0, [r1, #0x20]
@@ -9369,9 +9364,7 @@ _080547AC:
 	.word Dixie_StateStompBounce+1
 _080547B0:
 	ldr r0, _080547C0 @ =0x0806890D
-
-	thumb_func_start PlayerKong_sub_080547B2
-PlayerKong_sub_080547B2:
+PlayerKong_HandleContacts_L47B2:
 _080547B2:
 	mov r2, sl
 	str r0, [r2, #0x20]
@@ -9379,7 +9372,7 @@ _080547B6:
 	movs r0, #0
 	mov r3, sl
 	str r0, [r3, #0x78]
-	b PlayerKong_sub_08054998
+	b PlayerKong_HandleContacts_L4998
 	.hword 0x0000 @ alignment padding
 _080547C0:
 	.word Diddy_StateStompBounce+1
@@ -9396,7 +9389,7 @@ _080547C4:
 	ldr r0, _080547E4 @ =0x0805A1A1
 	mov r4, sl
 	str r0, [r4, #0x20]
-	b PlayerKong_sub_08054998
+	b PlayerKong_HandleContacts_L4998
 	.hword 0x0000 @ alignment padding
 _080547E0:
 	.word gGameState
@@ -9406,7 +9399,7 @@ _080547E8:
 	ldr r0, _080547F0 @ =0x08068AD9
 	mov r1, sl
 	str r0, [r1, #0x20]
-	b PlayerKong_sub_08054998
+	b PlayerKong_HandleContacts_L4998
 _080547F0:
 	.word Diddy_StateRollChain+1
 _080547F4:
@@ -9436,7 +9429,7 @@ _0805481A:
 	str r0, [r4, #0x78]
 	movs r0, #7
 	str r0, [r1, #0x28]
-	b PlayerKong_sub_08054998
+	b PlayerKong_HandleContacts_L4998
 	.hword 0x0000 @ alignment padding
 _08054828:
 	.word Diddy_StateFrozen+1
@@ -9490,7 +9483,7 @@ _08054878:
 	cmp r0, #1
 	bne _0805489C
 	ldr r0, _08054898 @ =0x08059EA5
-	b PlayerKong_sub_080548E2
+	b PlayerKong_HandleContacts_L48E2
 	.hword 0x0000 @ alignment padding
 _08054894:
 	.word gGameState
@@ -9498,7 +9491,7 @@ _08054898:
 	.word Dixie_StateStompBounce+1
 _0805489C:
 	ldr r0, _080548A0 @ =0x0806890D
-	b PlayerKong_sub_080548F2
+	b PlayerKong_HandleContacts_L48F2
 _080548A0:
 	.word Diddy_StateStompBounce+1
 _080548A4:
@@ -9531,9 +9524,7 @@ _080548D6:
 	cmp r0, #1
 	bne _080548F0
 	ldr r0, _080548EC @ =0x080653A1
-
-	thumb_func_start PlayerKong_sub_080548E2
-PlayerKong_sub_080548E2:
+PlayerKong_HandleContacts_L48E2:
 _080548E2:
 	mov r3, sl
 	str r0, [r3, #0x20]
@@ -9544,9 +9535,7 @@ _080548EC:
 	.word Dixie_StateTeamHardFall+1
 _080548F0:
 	ldr r0, _08054900 @ =0x080739CD
-
-	thumb_func_start PlayerKong_sub_080548F2
-PlayerKong_sub_080548F2:
+PlayerKong_HandleContacts_L48F2:
 _080548F2:
 	mov r4, sl
 	str r0, [r4, #0x20]
@@ -9554,7 +9543,7 @@ _080548F6:
 	movs r0, #0
 	mov r1, sl
 	str r0, [r1, #0x78]
-	b PlayerKong_sub_08054998
+	b PlayerKong_HandleContacts_L4998
 	.hword 0x0000 @ alignment padding
 _08054900:
 	.word Diddy_StateTeamHardFall+1
@@ -9565,7 +9554,7 @@ _08054904:
 	adds r0, r2, r3
 	ldr r0, [r0]
 	cmp r0, #0
-	bne PlayerKong_sub_08054998
+	bne PlayerKong_HandleContacts_L4998
 	ldr r0, _08054924 @ =gGameState
 	adds r0, #0x80
 	ldr r0, [r0]
@@ -9589,7 +9578,7 @@ _08054932:
 	movs r0, #0
 	mov r2, sl
 	str r0, [r2, #0x78]
-	b PlayerKong_sub_08054998
+	b PlayerKong_HandleContacts_L4998
 	.hword 0x0000 @ alignment padding
 _0805493C:
 	.word Diddy_StateHardFall+1
@@ -9597,7 +9586,7 @@ _08054940:
 	add r3, sp, #0x7c
 	ldrb r0, [r3]
 	cmp r0, #0
-	beq PlayerKong_sub_08054998
+	beq PlayerKong_HandleContacts_L4998
 	ldr r4, [sp, #0xa0]
 	movs r1, #0x82
 	lsls r1, r1, #1
@@ -9625,12 +9614,11 @@ _08054940:
 	cmp r0, #2
 	bne _08054990
 	ldr r0, _0805498C @ =0x0806B881
-
-	thumb_func_start PlayerKong_sub_0805497E
-PlayerKong_sub_0805497E:
+PlayerKong_HandleContacts_L497E:
+_0805497E:
 	str r0, [r3, #0x20]
 	str r2, [r3, #0x78]
-	b PlayerKong_sub_08054998
+	b PlayerKong_HandleContacts_L4998
 _08054984:
 	.word 0x00000105
 _08054988:
@@ -9639,15 +9627,12 @@ _0805498C:
 	.word Diddy_StateGrabRope+1
 _08054990:
 	ldr r0, _080549C8 @ =0x0805CDC9
-
-	thumb_func_start PlayerKong_sub_08054992
-PlayerKong_sub_08054992:
+PlayerKong_HandleContacts_L4992:
+_08054992:
 	mov r4, sl
 	str r0, [r4, #0x20]
 	str r2, [r4, #0x78]
-
-	thumb_func_start PlayerKong_sub_08054998
-PlayerKong_sub_08054998:
+PlayerKong_HandleContacts_L4998:
 _08054998:
 	bl Player_IsInBarrel
 	cmp r0, #0
@@ -9665,9 +9650,8 @@ _080549B2:
 	movs r0, #0
 	mov r4, sl
 	str r0, [r4, #0x28]
-
-	thumb_func_start PlayerKong_sub_080549B8
-PlayerKong_sub_080549B8:
+PlayerKong_HandleContacts_L49B8:
+_080549B8:
 	add sp, #0xc8
 	pop {r3, r4, r5}
 	mov r8, r3
@@ -9678,9 +9662,8 @@ PlayerKong_sub_080549B8:
 	bx r0
 _080549C8:
 	.word Dixie_StateGrabRope+1
-
-	thumb_func_start PlayerKong_sub_080549CC
-PlayerKong_sub_080549CC:
+PlayerKong_HandleContacts_L49CC:
+_080549CC:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -9694,11 +9677,9 @@ PlayerKong_sub_080549CC:
 	movs r0, #0
 	str r0, [sp, #4]
 	cmp r0, r1
-	blt sub_080549EC
-	bl PlayerKong_sub_08057376
-
-	thumb_func_start sub_080549EC
-sub_080549EC:
+	blt PlayerKong_HandleContacts_L49EC
+	bl PlayerKong_HandleContacts_L7376
+PlayerKong_HandleContacts_L49EC:
 _080549EC:
 	mov r1, r8
 	ldr r5, [r1, #4]
@@ -9707,13 +9688,13 @@ _080549EC:
 	beq _080549FE
 	cmp r0, #0x1c
 	beq _080549FE
-	bl sub_08057362
+	bl PlayerKong_HandleContacts_L7362
 _080549FE:
 	mov r2, r8
 	ldr r0, [r2, #8]
 	cmp r0, #0x6c
 	bls _08054A0A
-	bl sub_08057362
+	bl PlayerKong_HandleContacts_L7362
 _08054A0A:
 	lsls r0, r0, #2
 	ldr r1, _08054A14 @ =0x08054A18
@@ -9909,7 +9890,7 @@ _08054CA4:
 	movs r0, #8
 	str r0, [r5, #0x28]
 	ldr r0, [r6]
-	bl sub_0805732C
+	bl PlayerKong_HandleContacts_L732C
 _08054CC6:
 	ldr r0, _08054CE0 @ =gPlayerData
 	ldr r1, [r0]
@@ -9922,7 +9903,7 @@ _08054CC6:
 	movs r0, #0x1b
 	str r0, [r5, #0x28]
 	ldr r0, [r6]
-	bl sub_0805732C
+	bl PlayerKong_HandleContacts_L732C
 _08054CE0:
 	.word gPlayerData
 _08054CE4:
@@ -9932,7 +9913,7 @@ _08054CE4:
 	ldrsh r0, [r0, r2]
 	cmp r0, #0
 	beq _08054CF4
-	bl sub_08057362
+	bl PlayerKong_HandleContacts_L7362
 _08054CF4:
 	adds r0, r1, #0
 	adds r0, #0xe0
@@ -9940,14 +9921,14 @@ _08054CF4:
 	ldrsh r0, [r0, r3]
 	cmp r0, #0
 	beq _08054D04
-	bl sub_08057362
+	bl PlayerKong_HandleContacts_L7362
 _08054D04:
 	movs r0, #1
 	strb r0, [r7]
 	movs r0, #2
 	str r0, [r5, #0x28]
 	ldr r0, [r6]
-	bl sub_0805732C
+	bl PlayerKong_HandleContacts_L732C
 _08054D12:
 	ldr r0, _08054D2C @ =gPlayerData
 	ldr r1, [r0]
@@ -9960,7 +9941,7 @@ _08054D12:
 	movs r0, #0x1b
 	str r0, [r5, #0x28]
 	ldr r0, [r6]
-	bl sub_0805732C
+	bl PlayerKong_HandleContacts_L732C
 _08054D2C:
 	.word gPlayerData
 _08054D30:
@@ -9970,7 +9951,7 @@ _08054D30:
 	ldrsh r0, [r0, r3]
 	cmp r0, #0
 	beq _08054D40
-	bl sub_08057362
+	bl PlayerKong_HandleContacts_L7362
 _08054D40:
 	adds r0, r1, #0
 	adds r0, #0xe0
@@ -9978,14 +9959,14 @@ _08054D40:
 	ldrsh r0, [r0, r1]
 	cmp r0, #0
 	beq _08054D50
-	bl sub_08057362
+	bl PlayerKong_HandleContacts_L7362
 _08054D50:
 	movs r0, #1
 	strb r0, [r7]
 	movs r0, #2
 	str r0, [r5, #0x28]
 	ldr r0, [r6]
-	bl sub_0805732C
+	bl PlayerKong_HandleContacts_L732C
 _08054D5E:
 	adds r0, r5, #0
 	movs r1, #0
@@ -9994,7 +9975,7 @@ _08054D5E:
 	strb r0, [r7, #2]
 	movs r0, #9
 	str r0, [r5, #0x28]
-	bl sub_08057328
+	bl PlayerKong_HandleContacts_L7328
 _08054D72:
 	adds r0, r5, #0
 	movs r1, #1
@@ -10003,7 +9984,7 @@ _08054D72:
 	strb r0, [r7, #1]
 	movs r0, #8
 	str r0, [r5, #0x28]
-	bl sub_08057328
+	bl PlayerKong_HandleContacts_L7328
 _08054D86:
 	ldr r0, _08054DA0 @ =gPlayerData
 	ldr r1, [r0]
@@ -10016,7 +9997,7 @@ _08054D86:
 	movs r0, #0x1b
 	str r0, [r5, #0x28]
 	ldr r0, [r6]
-	bl sub_0805732C
+	bl PlayerKong_HandleContacts_L732C
 _08054DA0:
 	.word gPlayerData
 _08054DA4:
@@ -10026,7 +10007,7 @@ _08054DA4:
 	ldrsh r0, [r0, r3]
 	cmp r0, #0
 	beq _08054DB4
-	bl sub_08057362
+	bl PlayerKong_HandleContacts_L7362
 _08054DB4:
 	adds r0, r1, #0
 	adds r0, #0xe0
@@ -10034,14 +10015,14 @@ _08054DB4:
 	ldrsh r0, [r0, r1]
 	cmp r0, #0
 	beq _08054DC4
-	bl sub_08057362
+	bl PlayerKong_HandleContacts_L7362
 _08054DC4:
 	movs r0, #1
 	strb r0, [r7]
 	movs r0, #2
 	str r0, [r5, #0x28]
 	ldr r0, [r6]
-	bl sub_0805732C
+	bl PlayerKong_HandleContacts_L732C
 _08054DD2:
 	ldr r0, _08054DEC @ =gPlayerData
 	ldr r1, [r0]
@@ -10054,7 +10035,7 @@ _08054DD2:
 	movs r0, #0x1b
 	str r0, [r5, #0x28]
 	ldr r0, [r6]
-	bl sub_0805732C
+	bl PlayerKong_HandleContacts_L732C
 _08054DEC:
 	.word gPlayerData
 _08054DF0:
@@ -10064,7 +10045,7 @@ _08054DF0:
 	ldrsh r0, [r0, r3]
 	cmp r0, #0
 	beq _08054E00
-	bl sub_08057362
+	bl PlayerKong_HandleContacts_L7362
 _08054E00:
 	adds r0, r1, #0
 	adds r0, #0xe0
@@ -10072,23 +10053,22 @@ _08054E00:
 	ldrsh r0, [r0, r1]
 	cmp r0, #0
 	beq _08054E10
-	bl sub_08057362
+	bl PlayerKong_HandleContacts_L7362
 _08054E10:
 	movs r0, #1
 	strb r0, [r7]
 	movs r0, #2
 	str r0, [r5, #0x28]
 	ldr r0, [r6]
-	bl sub_0805732C
+	bl PlayerKong_HandleContacts_L732C
 _08054E1E:
 	ldr r0, [r6]
 	adds r1, r5, #0
 	bl PlayerKong_CanStomp
 	cmp r0, #0
 	beq _08054E4E
-
-	thumb_func_start sub_08054E2A
-sub_08054E2A:
+PlayerKong_HandleContacts_L4E2A:
+_08054E2A:
 	adds r0, r5, #0
 	movs r1, #1
 	bl DashCombo_AddHit
@@ -10101,9 +10081,9 @@ sub_08054E2A:
 	ldr r0, [r0, #0x24]
 	cmp r0, #0x27
 	bne _08054E4A
-	bl sub_08056144
+	bl PlayerKong_HandleContacts_L6144
 _08054E4A:
-	bl sub_0805614C
+	bl PlayerKong_HandleContacts_L614C
 _08054E4E:
 	ldr r0, _08054E68 @ =gPlayerData
 	ldr r1, [r0]
@@ -10116,7 +10096,7 @@ _08054E4E:
 	movs r0, #0x1b
 	str r0, [r5, #0x28]
 	ldr r0, [r6]
-	bl sub_0805732C
+	bl PlayerKong_HandleContacts_L732C
 _08054E68:
 	.word gPlayerData
 _08054E6C:
@@ -10126,7 +10106,7 @@ _08054E6C:
 	ldrsh r0, [r0, r3]
 	cmp r0, #0
 	beq _08054E7C
-	bl sub_08057362
+	bl PlayerKong_HandleContacts_L7362
 _08054E7C:
 	adds r0, r1, #0
 	adds r0, #0xe0
@@ -10134,14 +10114,14 @@ _08054E7C:
 	ldrsh r0, [r0, r1]
 	cmp r0, #0
 	beq _08054E8C
-	bl sub_08057362
+	bl PlayerKong_HandleContacts_L7362
 _08054E8C:
 	movs r0, #1
 	strb r0, [r7]
 	movs r0, #2
 	str r0, [r5, #0x28]
 	ldr r0, [r6]
-	bl sub_0805732C
+	bl PlayerKong_HandleContacts_L732C
 _08054E9A:
 	adds r1, r7, #0
 	adds r1, #0x9c
@@ -10150,7 +10130,7 @@ _08054E9A:
 	movs r0, #0x15
 	str r0, [r5, #0x28]
 	ldr r0, [r6]
-	bl sub_0805732C
+	bl PlayerKong_HandleContacts_L732C
 _08054EAC:
 	adds r1, r7, #0
 	adds r1, #0x9d
@@ -10159,7 +10139,7 @@ _08054EAC:
 	movs r0, #0x18
 	str r0, [r5, #0x28]
 	ldr r0, [r6]
-	bl sub_0805732C
+	bl PlayerKong_HandleContacts_L732C
 _08054EBE:
 	ldr r0, _08054ED8 @ =gPlayerData
 	ldr r1, [r0]
@@ -10172,7 +10152,7 @@ _08054EBE:
 	movs r0, #0x1b
 	str r0, [r5, #0x28]
 	ldr r0, [r6]
-	bl sub_0805732C
+	bl PlayerKong_HandleContacts_L732C
 _08054ED8:
 	.word gPlayerData
 _08054EDC:
@@ -10182,7 +10162,7 @@ _08054EDC:
 	ldrsh r0, [r0, r3]
 	cmp r0, #0
 	beq _08054EEC
-	bl sub_08057362
+	bl PlayerKong_HandleContacts_L7362
 _08054EEC:
 	adds r0, r1, #0
 	adds r0, #0xe0
@@ -10190,14 +10170,14 @@ _08054EEC:
 	ldrsh r0, [r0, r1]
 	cmp r0, #0
 	beq _08054EFC
-	bl sub_08057362
+	bl PlayerKong_HandleContacts_L7362
 _08054EFC:
 	movs r0, #1
 	strb r0, [r7]
 	movs r0, #2
 	str r0, [r5, #0x28]
 	ldr r0, [r6]
-	bl sub_0805732C
+	bl PlayerKong_HandleContacts_L732C
 _08054F0A:
 	ldr r1, _08054F44 @ =gPlayerActor
 	ldr r0, [r1]
@@ -10225,7 +10205,7 @@ _08054F22:
 	movs r0, #0x17
 	str r0, [r5, #0x28]
 	ldr r0, [r6]
-	bl sub_0805732C
+	bl PlayerKong_HandleContacts_L732C
 _08054F44:
 	.word gPlayerActor
 _08054F48:
@@ -10239,7 +10219,7 @@ _08054F48:
 	beq _08054F64
 	movs r0, #0x1b
 	str r0, [r5, #0x28]
-	bl sub_08057328
+	bl PlayerKong_HandleContacts_L7328
 _08054F60:
 	.word gPlayerData
 _08054F64:
@@ -10249,7 +10229,7 @@ _08054F64:
 	ldrsh r0, [r0, r3]
 	cmp r0, #0
 	beq _08054F74
-	bl sub_08057362
+	bl PlayerKong_HandleContacts_L7362
 _08054F74:
 	adds r0, r1, #0
 	adds r0, #0xe0
@@ -10257,13 +10237,13 @@ _08054F74:
 	ldrsh r0, [r0, r6]
 	cmp r0, #0
 	beq _08054F84
-	bl sub_08057362
+	bl PlayerKong_HandleContacts_L7362
 _08054F84:
 	movs r0, #1
 	strb r0, [r7]
 	movs r0, #2
 	str r0, [r5, #0x28]
-	bl sub_08057328
+	bl PlayerKong_HandleContacts_L7328
 _08054F90:
 	movs r6, #0
 	ldr r0, _08054FE4 @ =gPlayerActor
@@ -10304,7 +10284,7 @@ _08054FCE:
 	strb r0, [r7, #1]
 	movs r0, #0x17
 	str r0, [r5, #0x28]
-	bl sub_08057328
+	bl PlayerKong_HandleContacts_L7328
 	movs r0, r0
 _08054FE4:
 	.word gPlayerActor
@@ -10319,7 +10299,7 @@ _08054FE8:
 	beq _08055004
 	movs r0, #0x1b
 	str r0, [r5, #0x28]
-	bl sub_08057328
+	bl PlayerKong_HandleContacts_L7328
 _08055000:
 	.word gPlayerData
 _08055004:
@@ -10329,7 +10309,7 @@ _08055004:
 	ldrsh r0, [r0, r3]
 	cmp r0, #0
 	beq _08055014
-	bl sub_08057362
+	bl PlayerKong_HandleContacts_L7362
 _08055014:
 	adds r0, r1, #0
 	adds r0, #0xe0
@@ -10337,13 +10317,13 @@ _08055014:
 	ldrsh r0, [r0, r6]
 	cmp r0, #0
 	beq _08055024
-	bl sub_08057362
+	bl PlayerKong_HandleContacts_L7362
 _08055024:
 	movs r0, #1
 	strb r0, [r7]
 	movs r0, #2
 	str r0, [r5, #0x28]
-	bl sub_08057328
+	bl PlayerKong_HandleContacts_L7328
 _08055030:
 	ldr r0, _0805504C @ =gPlayerData
 	ldr r0, [r0]
@@ -10352,11 +10332,11 @@ _08055030:
 	ldrb r0, [r0]
 	cmp r0, #0
 	beq _08055042
-	bl sub_08057362
+	bl PlayerKong_HandleContacts_L7362
 _08055042:
 	movs r0, #1
 	strb r0, [r7]
-	bl sub_08057328
+	bl PlayerKong_HandleContacts_L7328
 	movs r0, r0
 _0805504C:
 	.word gPlayerData
@@ -10371,7 +10351,7 @@ _08055054:
 	str r0, [r7, #0x10]
 	movs r0, #3
 	str r0, [r5, #0x28]
-	bl sub_08057328
+	bl PlayerKong_HandleContacts_L7328
 _08055068:
 	.word 0xFFFFFBB0
 _0805506C:
@@ -10383,7 +10363,7 @@ _0805506C:
 	str r0, [r7, #0x10]
 	movs r0, #3
 	str r0, [r5, #0x28]
-	bl sub_08057328
+	bl PlayerKong_HandleContacts_L7328
 _08055080:
 	.word 0xFFFFFBB0
 _08055084:
@@ -10397,7 +10377,7 @@ _08055084:
 	beq _080550A0
 	movs r0, #0x1b
 	str r0, [r5, #0x28]
-	bl sub_08057328
+	bl PlayerKong_HandleContacts_L7328
 _0805509C:
 	.word gPlayerData
 _080550A0:
@@ -10407,7 +10387,7 @@ _080550A0:
 	ldrsh r0, [r0, r3]
 	cmp r0, #0
 	beq _080550B0
-	bl sub_08057362
+	bl PlayerKong_HandleContacts_L7362
 _080550B0:
 	adds r0, r1, #0
 	adds r0, #0xe0
@@ -10415,13 +10395,13 @@ _080550B0:
 	ldrsh r0, [r0, r6]
 	cmp r0, #0
 	beq _080550C0
-	bl sub_08057362
+	bl PlayerKong_HandleContacts_L7362
 _080550C0:
 	movs r0, #1
 	strb r0, [r7]
 	movs r0, #2
 	str r0, [r5, #0x28]
-	bl sub_08057328
+	bl PlayerKong_HandleContacts_L7328
 _080550CC:
 	ldr r1, _080550E8 @ =gPlayerActor
 	ldr r0, [r1]
@@ -10429,7 +10409,7 @@ _080550CC:
 	adds r6, r1, #0
 	cmp r0, #0x2d
 	bls _080550DC
-	bl sub_08057362
+	bl PlayerKong_HandleContacts_L7362
 _080550DC:
 	lsls r0, r0, #2
 	ldr r1, _080550EC @ =0x080550F0
@@ -10520,7 +10500,7 @@ _080551D2:
 	movs r0, #0x1b
 	str r0, [r5, #0x28]
 	ldr r0, [r6]
-	bl sub_0805732C
+	bl PlayerKong_HandleContacts_L732C
 _080551EC:
 	.word gPlayerActor
 _080551F0:
@@ -10532,7 +10512,7 @@ _080551F4:
 	ldrsh r0, [r0, r3]
 	cmp r0, #0
 	beq _08055204
-	bl sub_08057362
+	bl PlayerKong_HandleContacts_L7362
 _08055204:
 	adds r0, r1, #0
 	adds r0, #0xe0
@@ -10554,7 +10534,7 @@ _0805520E:
 	movs r0, #8
 	str r0, [r5, #0x28]
 	ldr r0, [r4]
-	bl sub_0805732C
+	bl PlayerKong_HandleContacts_L732C
 	movs r0, r0
 _08055234:
 	.word gPlayerActor
@@ -10570,7 +10550,7 @@ _08055238:
 	movs r0, #0x1b
 	str r0, [r5, #0x28]
 	ldr r0, [r4]
-	bl sub_0805732C
+	bl PlayerKong_HandleContacts_L732C
 	movs r0, r0
 _08055254:
 	.word gPlayerData
@@ -10581,7 +10561,7 @@ _08055258:
 	ldrsh r0, [r0, r3]
 	cmp r0, #0
 	beq _08055268
-	bl sub_08057362
+	bl PlayerKong_HandleContacts_L7362
 _08055268:
 	adds r0, r1, #0
 	adds r0, #0xe0
@@ -10589,14 +10569,14 @@ _08055268:
 	ldrsh r0, [r0, r6]
 	cmp r0, #0
 	beq _08055278
-	bl sub_08057362
+	bl PlayerKong_HandleContacts_L7362
 _08055278:
 	movs r0, #1
 	strb r0, [r7]
 	movs r0, #2
 	str r0, [r5, #0x28]
 	ldr r0, [r4]
-	bl sub_0805732C
+	bl PlayerKong_HandleContacts_L732C
 _08055286:
 	ldr r0, _080552A0 @ =gPlayerData
 	ldr r1, [r0]
@@ -10609,7 +10589,7 @@ _08055286:
 	movs r0, #0x1b
 	str r0, [r5, #0x28]
 	ldr r0, [r6]
-	bl sub_0805732C
+	bl PlayerKong_HandleContacts_L732C
 _080552A0:
 	.word gPlayerData
 _080552A4:
@@ -10619,7 +10599,7 @@ _080552A4:
 	ldrsh r0, [r0, r3]
 	cmp r0, #0
 	beq _080552B4
-	bl sub_08057362
+	bl PlayerKong_HandleContacts_L7362
 _080552B4:
 	adds r0, r1, #0
 	adds r0, #0xe0
@@ -10627,14 +10607,14 @@ _080552B4:
 	ldrsh r0, [r0, r1]
 	cmp r0, #0
 	beq _080552C4
-	bl sub_08057362
+	bl PlayerKong_HandleContacts_L7362
 _080552C4:
 	movs r0, #1
 	strb r0, [r7]
 	movs r0, #2
 	str r0, [r5, #0x28]
 	ldr r0, [r6]
-	bl sub_0805732C
+	bl PlayerKong_HandleContacts_L732C
 _080552D2:
 	ldr r0, _080552EC @ =gPlayerData
 	ldr r1, [r0]
@@ -10647,7 +10627,7 @@ _080552D2:
 	movs r0, #0x1b
 	str r0, [r5, #0x28]
 	ldr r0, [r6]
-	bl sub_0805732C
+	bl PlayerKong_HandleContacts_L732C
 _080552EC:
 	.word gPlayerData
 _080552F0:
@@ -10657,7 +10637,7 @@ _080552F0:
 	ldrsh r0, [r0, r3]
 	cmp r0, #0
 	beq _08055300
-	bl sub_08057362
+	bl PlayerKong_HandleContacts_L7362
 _08055300:
 	adds r0, r1, #0
 	adds r0, #0xe0
@@ -10665,24 +10645,24 @@ _08055300:
 	ldrsh r0, [r0, r1]
 	cmp r0, #0
 	beq _08055310
-	bl sub_08057362
+	bl PlayerKong_HandleContacts_L7362
 _08055310:
 	movs r0, #1
 	strb r0, [r7]
 	movs r0, #2
 	str r0, [r5, #0x28]
 	ldr r0, [r6]
-	bl sub_0805732C
+	bl PlayerKong_HandleContacts_L732C
 _0805531E:
 	movs r0, #0x15
 	str r0, [r5, #0x28]
 	ldr r0, [r6]
-	bl sub_0805732C
+	bl PlayerKong_HandleContacts_L732C
 _08055328:
 	movs r0, #0x18
 	str r0, [r5, #0x28]
 	ldr r0, [r6]
-	bl sub_0805732C
+	bl PlayerKong_HandleContacts_L732C
 _08055332:
 	ldr r0, _0805534C @ =gPlayerData
 	ldr r1, [r0]
@@ -10695,7 +10675,7 @@ _08055332:
 	movs r0, #0x1b
 	str r0, [r5, #0x28]
 	ldr r0, [r6]
-	bl sub_0805732C
+	bl PlayerKong_HandleContacts_L732C
 _0805534C:
 	.word gPlayerData
 _08055350:
@@ -10705,7 +10685,7 @@ _08055350:
 	ldrsh r0, [r0, r3]
 	cmp r0, #0
 	beq _08055360
-	bl sub_08057362
+	bl PlayerKong_HandleContacts_L7362
 _08055360:
 	adds r0, r1, #0
 	adds r0, #0xe0
@@ -10713,14 +10693,14 @@ _08055360:
 	ldrsh r0, [r0, r1]
 	cmp r0, #0
 	beq _08055370
-	bl sub_08057362
+	bl PlayerKong_HandleContacts_L7362
 _08055370:
 	movs r0, #1
 	strb r0, [r7]
 	movs r0, #0xb
 	str r0, [r5, #0x28]
 	ldr r0, [r6]
-	bl sub_0805732C
+	bl PlayerKong_HandleContacts_L732C
 _0805537E:
 	movs r2, #0x14
 	ldrsh r0, [r5, r2]
@@ -10740,7 +10720,7 @@ _0805537E:
 	beq _080553AC
 	movs r0, #0x1b
 	str r0, [r5, #0x28]
-	bl sub_08057328
+	bl PlayerKong_HandleContacts_L7328
 _080553A8:
 	.word gPlayerData
 _080553AC:
@@ -10750,7 +10730,7 @@ _080553AC:
 	ldrsh r0, [r0, r6]
 	cmp r0, #0
 	beq _080553BC
-	bl sub_08057362
+	bl PlayerKong_HandleContacts_L7362
 _080553BC:
 	adds r0, r1, #0
 	adds r0, #0xe0
@@ -10759,10 +10739,10 @@ _080553BC:
 _080553C4:
 	cmp r0, #0
 	beq _080553CC
-	bl sub_08057362
+	bl PlayerKong_HandleContacts_L7362
 _080553CC:
 	str r5, [r7, #4]
-	bl sub_08057362
+	bl PlayerKong_HandleContacts_L7362
 _080553D2:
 	adds r0, r5, #0
 	movs r1, #1
@@ -10771,7 +10751,7 @@ _080553D2:
 	strb r0, [r7, #1]
 	movs r0, #8
 	str r0, [r5, #0x28]
-	bl sub_08057328
+	bl PlayerKong_HandleContacts_L7328
 _080553E6:
 	ldr r0, _08055400 @ =gPlayerData
 	ldr r1, [r0]
@@ -10784,7 +10764,7 @@ _080553E6:
 	movs r0, #0x1b
 	str r0, [r5, #0x28]
 	ldr r0, [r6]
-	bl sub_0805732C
+	bl PlayerKong_HandleContacts_L732C
 _08055400:
 	.word gPlayerData
 _08055404:
@@ -10794,7 +10774,7 @@ _08055404:
 	ldrsh r0, [r0, r3]
 	cmp r0, #0
 	beq _08055414
-	bl sub_08057362
+	bl PlayerKong_HandleContacts_L7362
 _08055414:
 	adds r0, r1, #0
 	adds r0, #0xe0
@@ -10802,14 +10782,14 @@ _08055414:
 	ldrsh r0, [r0, r1]
 	cmp r0, #0
 	beq _08055424
-	bl sub_08057362
+	bl PlayerKong_HandleContacts_L7362
 _08055424:
 	movs r0, #1
 	strb r0, [r7]
 	movs r0, #2
 	str r0, [r5, #0x28]
 	ldr r0, [r6]
-	bl sub_0805732C
+	bl PlayerKong_HandleContacts_L732C
 _08055432:
 	ldr r1, _0805544C @ =gPlayerActor
 	ldr r0, [r1]
@@ -10817,7 +10797,7 @@ _08055432:
 	adds r6, r1, #0
 	cmp r0, #0x2d
 	bls _08055442
-	bl sub_08057362
+	bl PlayerKong_HandleContacts_L7362
 _08055442:
 	lsls r0, r0, #2
 	ldr r1, _08055450 @ =0x08055454
@@ -10886,7 +10866,7 @@ _0805550C:
 	movs r0, #0x1b
 	str r0, [r5, #0x28]
 	ldr r0, [r6]
-	bl sub_0805732C
+	bl PlayerKong_HandleContacts_L732C
 	movs r0, r0
 _08055528:
 	.word gPlayerData
@@ -10897,7 +10877,7 @@ _0805552C:
 	ldrsh r0, [r0, r3]
 	cmp r0, #0
 	beq _0805553C
-	bl sub_08057362
+	bl PlayerKong_HandleContacts_L7362
 _0805553C:
 	adds r0, r1, #0
 	adds r0, #0xe0
@@ -10905,14 +10885,14 @@ _0805553C:
 	ldrsh r0, [r0, r1]
 	cmp r0, #0
 	beq _0805554C
-	bl sub_08057362
+	bl PlayerKong_HandleContacts_L7362
 _0805554C:
 	movs r0, #1
 	strb r0, [r7]
 	movs r0, #2
 	str r0, [r5, #0x28]
 	ldr r0, [r6]
-	bl sub_0805732C
+	bl PlayerKong_HandleContacts_L732C
 _0805555A:
 	ldr r0, _08055574 @ =gPlayerData
 	ldr r1, [r0]
@@ -10925,7 +10905,7 @@ _0805555A:
 	movs r0, #0x1b
 	str r0, [r5, #0x28]
 	ldr r0, [r6]
-	bl sub_0805732C
+	bl PlayerKong_HandleContacts_L732C
 _08055574:
 	.word gPlayerData
 _08055578:
@@ -10935,7 +10915,7 @@ _08055578:
 	ldrsh r0, [r0, r3]
 	cmp r0, #0
 	beq _08055588
-	bl sub_08057362
+	bl PlayerKong_HandleContacts_L7362
 _08055588:
 	adds r0, r1, #0
 	adds r0, #0xe0
@@ -10943,14 +10923,14 @@ _08055588:
 	ldrsh r0, [r0, r1]
 	cmp r0, #0
 	beq _08055598
-	bl sub_08057362
+	bl PlayerKong_HandleContacts_L7362
 _08055598:
 	movs r0, #1
 	strb r0, [r7]
 	movs r0, #2
 	str r0, [r5, #0x28]
 	ldr r0, [r6]
-	bl sub_0805732C
+	bl PlayerKong_HandleContacts_L732C
 _080555A6:
 	ldr r0, [r6]
 	adds r1, r5, #0
@@ -10962,7 +10942,7 @@ _080555A6:
 	movs r0, #0x17
 	str r0, [r5, #0x28]
 	ldr r0, [r6]
-	bl sub_0805732C
+	bl PlayerKong_HandleContacts_L732C
 _080555C0:
 	ldr r0, _080555DC @ =gPlayerData
 	ldr r1, [r0]
@@ -10975,7 +10955,7 @@ _080555C0:
 	movs r0, #0x1b
 	str r0, [r5, #0x28]
 	ldr r0, [r6]
-	bl sub_0805732C
+	bl PlayerKong_HandleContacts_L732C
 	movs r0, r0
 _080555DC:
 	.word gPlayerData
@@ -10986,7 +10966,7 @@ _080555E0:
 	ldrsh r0, [r0, r3]
 	cmp r0, #0
 	beq _080555F0
-	bl sub_08057362
+	bl PlayerKong_HandleContacts_L7362
 _080555F0:
 	adds r0, r1, #0
 	adds r0, #0xe0
@@ -10994,14 +10974,14 @@ _080555F0:
 	ldrsh r0, [r0, r1]
 	cmp r0, #0
 	beq _08055600
-	bl sub_08057362
+	bl PlayerKong_HandleContacts_L7362
 _08055600:
 	movs r0, #1
 	strb r0, [r7]
 	movs r0, #2
 	str r0, [r5, #0x28]
 	ldr r0, [r6]
-	bl sub_0805732C
+	bl PlayerKong_HandleContacts_L732C
 _0805560E:
 	ldr r0, _08055628 @ =gPlayerData
 	ldr r1, [r0]
@@ -11014,7 +10994,7 @@ _0805560E:
 	movs r0, #0x1b
 	str r0, [r5, #0x28]
 	ldr r0, [r6]
-	bl sub_0805732C
+	bl PlayerKong_HandleContacts_L732C
 _08055628:
 	.word gPlayerData
 _0805562C:
@@ -11024,7 +11004,7 @@ _0805562C:
 	ldrsh r0, [r0, r3]
 	cmp r0, #0
 	beq _0805563C
-	bl sub_08057362
+	bl PlayerKong_HandleContacts_L7362
 _0805563C:
 	adds r0, r1, #0
 	adds r0, #0xe0
@@ -11032,24 +11012,24 @@ _0805563C:
 	ldrsh r0, [r0, r1]
 	cmp r0, #0
 	beq _0805564C
-	bl sub_08057362
+	bl PlayerKong_HandleContacts_L7362
 _0805564C:
 	movs r0, #1
 	strb r0, [r7]
 	movs r0, #2
 	str r0, [r5, #0x28]
 	ldr r0, [r6]
-	bl sub_0805732C
+	bl PlayerKong_HandleContacts_L732C
 _0805565A:
 	movs r0, #0x15
 	str r0, [r5, #0x28]
 	ldr r0, [r6]
-	bl sub_0805732C
+	bl PlayerKong_HandleContacts_L732C
 _08055664:
 	movs r0, #0x18
 	str r0, [r5, #0x28]
 	ldr r0, [r6]
-	bl sub_0805732C
+	bl PlayerKong_HandleContacts_L732C
 _0805566E:
 	ldr r0, [r6]
 	mov r1, r8
@@ -11064,7 +11044,7 @@ _0805566E:
 	movs r0, #9
 	str r0, [r5, #0x28]
 	ldr r0, [r6]
-	bl sub_0805732C
+	bl PlayerKong_HandleContacts_L732C
 _08055690:
 	ldr r0, _080556AC @ =gPlayerData
 	ldr r1, [r0]
@@ -11077,7 +11057,7 @@ _08055690:
 	movs r0, #0x1b
 	str r0, [r5, #0x28]
 	ldr r0, [r6]
-	bl sub_0805732C
+	bl PlayerKong_HandleContacts_L732C
 	movs r0, r0
 _080556AC:
 	.word gPlayerData
@@ -11088,7 +11068,7 @@ _080556B0:
 	ldrsh r0, [r0, r3]
 	cmp r0, #0
 	beq _080556C0
-	bl sub_08057362
+	bl PlayerKong_HandleContacts_L7362
 _080556C0:
 	adds r0, r1, #0
 	adds r0, #0xe0
@@ -11096,14 +11076,14 @@ _080556C0:
 	ldrsh r0, [r0, r1]
 	cmp r0, #0
 	beq _080556D0
-	bl sub_08057362
+	bl PlayerKong_HandleContacts_L7362
 _080556D0:
 	movs r0, #1
 	strb r0, [r7]
 	movs r0, #0xb
 	str r0, [r5, #0x28]
 	ldr r0, [r6]
-	bl sub_0805732C
+	bl PlayerKong_HandleContacts_L732C
 _080556DE:
 	ldr r0, _080556F8 @ =gPlayerData
 	ldr r1, [r0]
@@ -11116,7 +11096,7 @@ _080556DE:
 	movs r0, #0x1b
 	str r0, [r5, #0x28]
 	ldr r0, [r6]
-	bl sub_0805732C
+	bl PlayerKong_HandleContacts_L732C
 _080556F8:
 	.word gPlayerData
 _080556FC:
@@ -11126,7 +11106,7 @@ _080556FC:
 	ldrsh r0, [r0, r3]
 	cmp r0, #0
 	beq _0805570C
-	bl sub_08057362
+	bl PlayerKong_HandleContacts_L7362
 _0805570C:
 	adds r0, r1, #0
 	adds r0, #0xe0
@@ -11134,14 +11114,14 @@ _0805570C:
 	ldrsh r0, [r0, r1]
 	cmp r0, #0
 	beq _0805571C
-	bl sub_08057362
+	bl PlayerKong_HandleContacts_L7362
 _0805571C:
 	movs r0, #1
 	strb r0, [r7]
 	movs r0, #2
 	str r0, [r5, #0x28]
 	ldr r0, [r6]
-	bl sub_0805732C
+	bl PlayerKong_HandleContacts_L732C
 _0805572A:
 	ldr r1, _08055744 @ =gPlayerActor
 	ldr r0, [r1]
@@ -11149,7 +11129,7 @@ _0805572A:
 	adds r6, r1, #0
 	cmp r0, #0x2c
 	bls _0805573A
-	bl sub_08057362
+	bl PlayerKong_HandleContacts_L7362
 _0805573A:
 	lsls r0, r0, #2
 	ldr r1, _08055748 @ =0x0805574C
@@ -11219,7 +11199,7 @@ _08055800:
 	movs r0, #8
 	str r0, [r5, #0x28]
 	ldr r0, [r6]
-	bl sub_0805732C
+	bl PlayerKong_HandleContacts_L732C
 _08055822:
 	ldr r4, _0805587C @ =gPlayerData
 	ldr r2, [r4]
@@ -11229,7 +11209,7 @@ _08055822:
 	ldr r0, [r0]
 	cmp r0, #0
 	beq _08055836
-	bl sub_08057362
+	bl PlayerKong_HandleContacts_L7362
 _08055836:
 	ldr r0, [r6]
 	adds r0, #0x70
@@ -11238,19 +11218,19 @@ _08055836:
 	ands r0, r1
 	cmp r0, #0
 	bne _08055848
-	bl sub_08057362
+	bl PlayerKong_HandleContacts_L7362
 _08055848:
 	adds r0, r2, #0
 	adds r0, #0x90
 	ldr r0, [r0]
 	cmp r0, #0
 	beq _08055856
-	bl sub_08057362
+	bl PlayerKong_HandleContacts_L7362
 _08055856:
 	bl Player_IsInBarrel
 	cmp r0, #0
 	beq _08055862
-	bl sub_08057362
+	bl PlayerKong_HandleContacts_L7362
 _08055862:
 	ldr r1, [r4]
 	adds r0, r1, #0
@@ -11258,11 +11238,11 @@ _08055862:
 	ldr r0, [r0]
 	cmp r0, #0
 	beq _08055872
-	bl sub_08057362
+	bl PlayerKong_HandleContacts_L7362
 _08055872:
 	adds r0, r1, #0
 	adds r0, #0x8c
-	bl sub_08057360
+	bl PlayerKong_HandleContacts_L7360
 	movs r0, r0
 _0805587C:
 	.word gPlayerData
@@ -11278,7 +11258,7 @@ _08055880:
 	movs r0, #0x1b
 	str r0, [r5, #0x28]
 	ldr r0, [r6]
-	bl sub_0805732C
+	bl PlayerKong_HandleContacts_L732C
 	movs r0, r0
 _0805589C:
 	.word gPlayerData
@@ -11289,7 +11269,7 @@ _080558A0:
 	ldrsh r0, [r0, r3]
 	cmp r0, #0
 	beq _080558B0
-	bl sub_08057362
+	bl PlayerKong_HandleContacts_L7362
 _080558B0:
 	adds r0, r1, #0
 	adds r0, #0xe0
@@ -11297,14 +11277,14 @@ _080558B0:
 	ldrsh r0, [r0, r1]
 	cmp r0, #0
 	beq _080558C0
-	bl sub_08057362
+	bl PlayerKong_HandleContacts_L7362
 _080558C0:
 	movs r0, #1
 	strb r0, [r7]
 	movs r0, #2
 	str r0, [r5, #0x28]
 	ldr r0, [r6]
-	bl sub_0805732C
+	bl PlayerKong_HandleContacts_L732C
 _080558CE:
 	ldr r0, _080558E8 @ =gPlayerData
 	ldr r1, [r0]
@@ -11317,7 +11297,7 @@ _080558CE:
 	movs r0, #0x1b
 	str r0, [r5, #0x28]
 	ldr r0, [r6]
-	bl sub_0805732C
+	bl PlayerKong_HandleContacts_L732C
 _080558E8:
 	.word gPlayerData
 _080558EC:
@@ -11327,7 +11307,7 @@ _080558EC:
 	ldrsh r0, [r0, r3]
 	cmp r0, #0
 	beq _080558FC
-	bl sub_08057362
+	bl PlayerKong_HandleContacts_L7362
 _080558FC:
 	adds r0, r1, #0
 	adds r0, #0xe0
@@ -11335,24 +11315,24 @@ _080558FC:
 	ldrsh r0, [r0, r1]
 	cmp r0, #0
 	beq _0805590C
-	bl sub_08057362
+	bl PlayerKong_HandleContacts_L7362
 _0805590C:
 	movs r0, #1
 	strb r0, [r7]
 	movs r0, #2
 	str r0, [r5, #0x28]
 	ldr r0, [r6]
-	bl sub_0805732C
+	bl PlayerKong_HandleContacts_L732C
 _0805591A:
 	movs r0, #0x15
 	str r0, [r5, #0x28]
 	ldr r0, [r6]
-	bl sub_0805732C
+	bl PlayerKong_HandleContacts_L732C
 _08055924:
 	movs r0, #0x18
 	str r0, [r5, #0x28]
 	ldr r0, [r6]
-	bl sub_0805732C
+	bl PlayerKong_HandleContacts_L732C
 _0805592E:
 	ldr r4, _08055988 @ =gPlayerData
 	ldr r2, [r4]
@@ -11362,7 +11342,7 @@ _0805592E:
 	ldr r0, [r0]
 	cmp r0, #0
 	beq _08055942
-	bl sub_08057362
+	bl PlayerKong_HandleContacts_L7362
 _08055942:
 	ldr r0, [r6]
 	adds r0, #0x70
@@ -11371,19 +11351,19 @@ _08055942:
 	ands r0, r1
 	cmp r0, #0
 	bne _08055954
-	bl sub_08057362
+	bl PlayerKong_HandleContacts_L7362
 _08055954:
 	adds r0, r2, #0
 	adds r0, #0x90
 	ldr r0, [r0]
 	cmp r0, #0
 	beq _08055962
-	bl sub_08057362
+	bl PlayerKong_HandleContacts_L7362
 _08055962:
 	bl Player_IsInBarrel
 	cmp r0, #0
 	beq _0805596E
-	bl sub_08057362
+	bl PlayerKong_HandleContacts_L7362
 _0805596E:
 	ldr r1, [r4]
 	adds r0, r1, #0
@@ -11391,11 +11371,11 @@ _0805596E:
 	ldr r0, [r0]
 	cmp r0, #0
 	beq _0805597E
-	bl sub_08057362
+	bl PlayerKong_HandleContacts_L7362
 _0805597E:
 	adds r0, r1, #0
 	adds r0, #0x8c
-	bl sub_08057360
+	bl PlayerKong_HandleContacts_L7360
 	movs r0, r0
 _08055988:
 	.word gPlayerData
@@ -11411,7 +11391,7 @@ _0805598C:
 	movs r0, #0x1b
 	str r0, [r5, #0x28]
 	ldr r0, [r6]
-	bl sub_0805732C
+	bl PlayerKong_HandleContacts_L732C
 	movs r0, r0
 _080559A8:
 	.word gPlayerData
@@ -11422,7 +11402,7 @@ _080559AC:
 	ldrsh r0, [r0, r3]
 	cmp r0, #0
 	beq _080559BC
-	bl sub_08057362
+	bl PlayerKong_HandleContacts_L7362
 _080559BC:
 	adds r0, r1, #0
 	adds r0, #0xe0
@@ -11430,14 +11410,14 @@ _080559BC:
 	ldrsh r0, [r0, r1]
 	cmp r0, #0
 	beq _080559CC
-	bl sub_08057362
+	bl PlayerKong_HandleContacts_L7362
 _080559CC:
 	movs r0, #1
 	strb r0, [r7]
 	movs r0, #2
 	str r0, [r5, #0x28]
 	ldr r0, [r6]
-	bl sub_0805732C
+	bl PlayerKong_HandleContacts_L732C
 _080559DA:
 	mov r2, sl
 	ldr r0, [r2, #0x24]
@@ -11455,7 +11435,7 @@ _080559DA:
 	movs r0, #0xa
 	str r0, [r5, #0x28]
 	ldr r0, [r4]
-	bl sub_0805732C
+	bl PlayerKong_HandleContacts_L732C
 _08055A00:
 	.word gPlayerActor
 _08055A04:
@@ -11470,7 +11450,7 @@ _08055A04:
 	movs r0, #0x1b
 	str r0, [r5, #0x28]
 	ldr r0, [r4]
-	bl sub_0805732C
+	bl PlayerKong_HandleContacts_L732C
 	movs r0, r0
 _08055A20:
 	.word gPlayerData
@@ -11481,7 +11461,7 @@ _08055A24:
 	ldrsh r0, [r0, r6]
 	cmp r0, #0
 	beq _08055A34
-	bl sub_08057362
+	bl PlayerKong_HandleContacts_L7362
 _08055A34:
 	adds r0, r1, #0
 	adds r0, #0xe0
@@ -11489,14 +11469,14 @@ _08055A34:
 	ldrsh r0, [r0, r1]
 	cmp r0, #0
 	beq _08055A44
-	bl sub_08057362
+	bl PlayerKong_HandleContacts_L7362
 _08055A44:
 	movs r0, #1
 	strb r0, [r7]
 	movs r0, #2
 	str r0, [r5, #0x28]
 	ldr r0, [r4]
-	bl sub_0805732C
+	bl PlayerKong_HandleContacts_L732C
 _08055A52:
 	ldr r6, _08055A6C @ =gPlayerData
 	ldr r1, [r6]
@@ -11508,7 +11488,7 @@ _08055A52:
 	beq _08055A70
 	movs r0, #0x1b
 	str r0, [r5, #0x28]
-	bl sub_08057328
+	bl PlayerKong_HandleContacts_L7328
 	movs r0, r0
 _08055A6C:
 	.word gPlayerData
@@ -11519,7 +11499,7 @@ _08055A70:
 	ldrsh r0, [r0, r3]
 	cmp r0, #0
 	beq _08055A80
-	bl sub_08057362
+	bl PlayerKong_HandleContacts_L7362
 _08055A80:
 	adds r0, r1, #0
 	adds r0, #0xe0
@@ -11527,7 +11507,7 @@ _08055A80:
 	ldrsh r0, [r0, r2]
 	cmp r0, #0
 	beq _08055A90
-	bl sub_08057362
+	bl PlayerKong_HandleContacts_L7362
 _08055A90:
 	movs r3, #0xbc
 	lsls r3, r3, #1
@@ -11542,19 +11522,19 @@ _08055A90:
 	ldr r0, [r0]
 	cmp r0, #0x16
 	bge _08055AAE
-	bl sub_08057362
+	bl PlayerKong_HandleContacts_L7362
 _08055AAE:
 	cmp r0, #0x17
 	ble _08055AC6
 	cmp r0, #0x1b
 	ble _08055ABA
-	bl sub_08057362
+	bl PlayerKong_HandleContacts_L7362
 _08055ABA:
 	movs r0, #1
 	strb r0, [r7]
 	movs r0, #2
 	str r0, [r5, #0x28]
-	bl sub_08057328
+	bl PlayerKong_HandleContacts_L7328
 _08055AC6:
 	ldr r4, _08055B00 @ =gPlayerActor
 	ldr r0, [r4]
@@ -11575,13 +11555,13 @@ _08055AC6:
 	ldr r0, [r0]
 	cmp r0, #0x16
 	bne _08055AF4
-	b sub_08056146
+	b PlayerKong_HandleContacts_L6146
 _08055AF4:
 	cmp r0, #0x17
 	beq _08055AFC
-	bl sub_08057362
+	bl PlayerKong_HandleContacts_L7362
 _08055AFC:
-	b sub_08056146
+	b PlayerKong_HandleContacts_L6146
 	.hword 0x0000 @ alignment padding
 _08055B00:
 	.word gPlayerActor
@@ -11596,7 +11576,7 @@ _08055B04:
 	movs r0, #0x1b
 	str r0, [r5, #0x28]
 	ldr r0, [r4]
-	bl sub_0805732C
+	bl PlayerKong_HandleContacts_L732C
 _08055B1C:
 	adds r0, r1, #0
 	adds r0, #0xde
@@ -11604,7 +11584,7 @@ _08055B1C:
 	ldrsh r0, [r0, r3]
 	cmp r0, #0
 	beq _08055B2C
-	bl sub_08057362
+	bl PlayerKong_HandleContacts_L7362
 _08055B2C:
 	adds r0, r1, #0
 	adds r0, #0xe0
@@ -11612,14 +11592,14 @@ _08055B2C:
 	ldrsh r0, [r0, r6]
 	cmp r0, #0
 	beq _08055B3C
-	bl sub_08057362
+	bl PlayerKong_HandleContacts_L7362
 _08055B3C:
 	movs r0, #1
 	strb r0, [r7]
 	movs r0, #2
 	str r0, [r5, #0x28]
 	ldr r0, [r4]
-	bl sub_0805732C
+	bl PlayerKong_HandleContacts_L732C
 _08055B4A:
 	movs r0, #1
 	strb r0, [r7, #8]
@@ -11638,7 +11618,7 @@ _08055B4A:
 _08055B66:
 	movs r0, #3
 	str r0, [r5, #0x28]
-	bl sub_08057328
+	bl PlayerKong_HandleContacts_L7328
 	movs r0, r0
 _08055B70:
 	.word 0xFFFFFD00
@@ -11651,7 +11631,7 @@ _08055B78:
 	adds r6, r1, #0
 	cmp r0, #0x2c
 	bls _08055B88
-	bl sub_08057362
+	bl PlayerKong_HandleContacts_L7362
 _08055B88:
 	lsls r0, r0, #2
 	ldr r1, _08055B98 @ =0x08055B9C
@@ -11725,7 +11705,7 @@ _08055C50:
 	movs r0, #8
 	str r0, [r5, #0x28]
 	ldr r0, [r6]
-	bl sub_0805732C
+	bl PlayerKong_HandleContacts_L732C
 _08055C76:
 	ldr r0, _08055CC4 @ =gPlayerData
 	ldr r1, [r0]
@@ -11735,7 +11715,7 @@ _08055C76:
 	ldrsh r0, [r0, r2]
 	cmp r0, #0
 	beq _08055C8A
-	bl sub_08057362
+	bl PlayerKong_HandleContacts_L7362
 _08055C8A:
 	adds r0, r1, #0
 	adds r0, #0xe0
@@ -11743,7 +11723,7 @@ _08055C8A:
 	ldrsh r0, [r0, r3]
 	cmp r0, #0
 	beq _08055C9A
-	bl sub_08057362
+	bl PlayerKong_HandleContacts_L7362
 _08055C9A:
 	movs r0, #1
 	strb r0, [r7, #8]
@@ -11796,7 +11776,7 @@ _08055CF4:
 	movs r0, #3
 	str r0, [r5, #0x28]
 	ldr r0, [r6]
-	bl sub_0805732C
+	bl PlayerKong_HandleContacts_L732C
 	movs r0, r0
 _08055D00:
 	.word 0xFFFFFBB0
@@ -11813,7 +11793,7 @@ _08055D08:
 	movs r0, #0xa
 	str r0, [r5, #0x28]
 	ldr r0, [r6]
-	bl sub_0805732C
+	bl PlayerKong_HandleContacts_L732C
 _08055D22:
 	ldr r0, _08055D6C @ =gPlayerData
 	ldr r1, [r0]
@@ -11823,7 +11803,7 @@ _08055D22:
 	ldrsh r0, [r0, r2]
 	cmp r0, #0
 	beq _08055D36
-	bl sub_08057362
+	bl PlayerKong_HandleContacts_L7362
 _08055D36:
 	adds r0, r1, #0
 	adds r0, #0xe0
@@ -11831,7 +11811,7 @@ _08055D36:
 	ldrsh r0, [r0, r3]
 	cmp r0, #0
 	beq _08055D46
-	bl sub_08057362
+	bl PlayerKong_HandleContacts_L7362
 _08055D46:
 	movs r0, #1
 	strb r0, [r7, #8]
@@ -11877,7 +11857,7 @@ _08055D92:
 _08055D94:
 	movs r0, #3
 	str r0, [r5, #0x28]
-	bl sub_08057328
+	bl PlayerKong_HandleContacts_L7328
 _08055D9C:
 	.word 0xFFFFFBB0
 _08055DA0:
@@ -11886,7 +11866,7 @@ _08055DA0:
 	bl PlayerKong_CanStomp
 	cmp r0, #0
 	beq _08055DB0
-	bl sub_08054E2A
+	bl PlayerKong_HandleContacts_L4E2A
 _08055DB0:
 	ldr r0, _08055DCC @ =gPlayerData
 	ldr r1, [r0]
@@ -11899,7 +11879,7 @@ _08055DB0:
 	movs r0, #0x1b
 	str r0, [r5, #0x28]
 	ldr r0, [r6]
-	bl sub_0805732C
+	bl PlayerKong_HandleContacts_L732C
 	movs r0, r0
 _08055DCC:
 	.word gPlayerData
@@ -11910,7 +11890,7 @@ _08055DD0:
 	ldrsh r0, [r0, r3]
 	cmp r0, #0
 	beq _08055DE0
-	bl sub_08057362
+	bl PlayerKong_HandleContacts_L7362
 _08055DE0:
 	adds r0, r1, #0
 	adds r0, #0xe0
@@ -11918,14 +11898,14 @@ _08055DE0:
 	ldrsh r0, [r0, r1]
 	cmp r0, #0
 	beq _08055DF0
-	bl sub_08057362
+	bl PlayerKong_HandleContacts_L7362
 _08055DF0:
 	movs r0, #1
 	strb r0, [r7]
 	movs r0, #2
 	str r0, [r5, #0x28]
 	ldr r0, [r6]
-	bl sub_0805732C
+	bl PlayerKong_HandleContacts_L732C
 _08055DFE:
 	ldr r0, _08055E18 @ =gPlayerData
 	ldr r1, [r0]
@@ -11938,7 +11918,7 @@ _08055DFE:
 	movs r0, #0x1b
 	str r0, [r5, #0x28]
 	ldr r0, [r6]
-	bl sub_0805732C
+	bl PlayerKong_HandleContacts_L732C
 _08055E18:
 	.word gPlayerData
 _08055E1C:
@@ -11948,7 +11928,7 @@ _08055E1C:
 	ldrsh r0, [r0, r3]
 	cmp r0, #0
 	beq _08055E2C
-	bl sub_08057362
+	bl PlayerKong_HandleContacts_L7362
 _08055E2C:
 	adds r0, r1, #0
 	adds r0, #0xe0
@@ -11956,24 +11936,24 @@ _08055E2C:
 	ldrsh r0, [r0, r1]
 	cmp r0, #0
 	beq _08055E3C
-	bl sub_08057362
+	bl PlayerKong_HandleContacts_L7362
 _08055E3C:
 	movs r0, #1
 	strb r0, [r7]
 	movs r0, #2
 	str r0, [r5, #0x28]
 	ldr r0, [r6]
-	bl sub_0805732C
+	bl PlayerKong_HandleContacts_L732C
 _08055E4A:
 	movs r0, #0x15
 	str r0, [r5, #0x28]
 	ldr r0, [r6]
-	bl sub_0805732C
+	bl PlayerKong_HandleContacts_L732C
 _08055E54:
 	movs r0, #0x18
 	str r0, [r5, #0x28]
 	ldr r0, [r6]
-	bl sub_0805732C
+	bl PlayerKong_HandleContacts_L732C
 _08055E5E:
 	ldr r0, _08055EA8 @ =gPlayerData
 	ldr r1, [r0]
@@ -11983,7 +11963,7 @@ _08055E5E:
 	ldrsh r0, [r0, r2]
 	cmp r0, #0
 	beq _08055E72
-	bl sub_08057362
+	bl PlayerKong_HandleContacts_L7362
 _08055E72:
 	adds r0, r1, #0
 	adds r0, #0xe0
@@ -11991,7 +11971,7 @@ _08055E72:
 	ldrsh r0, [r0, r3]
 	cmp r0, #0
 	beq _08055E82
-	bl sub_08057362
+	bl PlayerKong_HandleContacts_L7362
 _08055E82:
 	movs r0, #1
 	strb r0, [r7, #8]
@@ -12011,7 +11991,7 @@ _08055E9E:
 	movs r0, #3
 	str r0, [r5, #0x28]
 	ldr r0, [r6]
-	bl sub_0805732C
+	bl PlayerKong_HandleContacts_L732C
 _08055EA8:
 	.word gPlayerData
 _08055EAC:
@@ -12030,7 +12010,7 @@ _08055EB4:
 	movs r0, #0x1b
 	str r0, [r5, #0x28]
 	ldr r0, [r6]
-	bl sub_0805732C
+	bl PlayerKong_HandleContacts_L732C
 	movs r0, r0
 _08055ED0:
 	.word gPlayerData
@@ -12041,7 +12021,7 @@ _08055ED4:
 	ldrsh r0, [r0, r3]
 	cmp r0, #0
 	beq _08055EE4
-	bl sub_08057362
+	bl PlayerKong_HandleContacts_L7362
 _08055EE4:
 	adds r0, r1, #0
 	adds r0, #0xe0
@@ -12049,14 +12029,14 @@ _08055EE4:
 	ldrsh r0, [r0, r1]
 	cmp r0, #0
 	beq _08055EF4
-	bl sub_08057362
+	bl PlayerKong_HandleContacts_L7362
 _08055EF4:
 	movs r0, #1
 	strb r0, [r7]
 	movs r0, #2
 	str r0, [r5, #0x28]
 	ldr r0, [r6]
-	bl sub_0805732C
+	bl PlayerKong_HandleContacts_L732C
 _08055F02:
 	ldr r1, _08055F1C @ =gPlayerActor
 	ldr r0, [r1]
@@ -12064,7 +12044,7 @@ _08055F02:
 	adds r6, r1, #0
 	cmp r0, #0x2c
 	bls _08055F12
-	bl sub_08057362
+	bl PlayerKong_HandleContacts_L7362
 _08055F12:
 	lsls r0, r0, #2
 	ldr r1, _08055F20 @ =0x08055F24
@@ -12144,7 +12124,7 @@ _08056000:
 	movs r0, #3
 	str r0, [r5, #0x28]
 	ldr r0, [r6]
-	bl sub_0805732C
+	bl PlayerKong_HandleContacts_L732C
 	movs r0, r0
 _0805600C:
 	.word 0xFFFFFBB0
@@ -12160,7 +12140,7 @@ _08056010:
 	movs r0, #0x1b
 	str r0, [r5, #0x28]
 	ldr r0, [r6]
-	bl sub_0805732C
+	bl PlayerKong_HandleContacts_L732C
 	movs r0, r0
 _0805602C:
 	.word gPlayerData
@@ -12171,7 +12151,7 @@ _08056030:
 	ldrsh r0, [r0, r3]
 	cmp r0, #0
 	beq _08056040
-	bl sub_08057362
+	bl PlayerKong_HandleContacts_L7362
 _08056040:
 	adds r0, r1, #0
 	adds r0, #0xe0
@@ -12179,14 +12159,14 @@ _08056040:
 	ldrsh r0, [r0, r1]
 	cmp r0, #0
 	beq _08056050
-	bl sub_08057362
+	bl PlayerKong_HandleContacts_L7362
 _08056050:
 	movs r0, #1
 	strb r0, [r7]
 	movs r0, #2
 	str r0, [r5, #0x28]
 	ldr r0, [r6]
-	bl sub_0805732C
+	bl PlayerKong_HandleContacts_L732C
 _0805605E:
 	ldr r0, _08056078 @ =gPlayerData
 	ldr r1, [r0]
@@ -12199,7 +12179,7 @@ _0805605E:
 	movs r0, #0x1b
 	str r0, [r5, #0x28]
 	ldr r0, [r6]
-	bl sub_0805732C
+	bl PlayerKong_HandleContacts_L732C
 _08056078:
 	.word gPlayerData
 _0805607C:
@@ -12209,7 +12189,7 @@ _0805607C:
 	ldrsh r0, [r0, r3]
 	cmp r0, #0
 	beq _0805608C
-	bl sub_08057362
+	bl PlayerKong_HandleContacts_L7362
 _0805608C:
 	adds r0, r1, #0
 	adds r0, #0xe0
@@ -12217,14 +12197,14 @@ _0805608C:
 	ldrsh r0, [r0, r1]
 	cmp r0, #0
 	beq _0805609C
-	bl sub_08057362
+	bl PlayerKong_HandleContacts_L7362
 _0805609C:
 	movs r0, #1
 	strb r0, [r7]
 	movs r0, #2
 	str r0, [r5, #0x28]
 	ldr r0, [r6]
-	bl sub_0805732C
+	bl PlayerKong_HandleContacts_L732C
 _080560AA:
 	ldr r4, _080560C0 @ =gPlayerActor
 	ldr r0, [r4]
@@ -12253,7 +12233,7 @@ _080560D6:
 	ldr r0, [r4]
 	mov r1, r8
 	bl Effect_SpawnImpactBetween
-	bl sub_08057328
+	bl PlayerKong_HandleContacts_L7328
 _080560E4:
 	.word gPlayerData
 _080560E8:
@@ -12263,7 +12243,7 @@ _080560E8:
 	ldrsh r0, [r0, r3]
 	cmp r0, #0
 	beq _080560F8
-	bl sub_08057328
+	bl PlayerKong_HandleContacts_L7328
 _080560F8:
 	adds r0, r1, #0
 	adds r0, #0xe0
@@ -12271,7 +12251,7 @@ _080560F8:
 	ldrsh r0, [r0, r6]
 	cmp r0, #0
 	beq _08056108
-	bl sub_08057328
+	bl PlayerKong_HandleContacts_L7328
 _08056108:
 	movs r0, #1
 	strb r0, [r7]
@@ -12280,7 +12260,7 @@ _08056108:
 	ldr r0, [r4]
 	mov r1, r8
 	bl Effect_SpawnImpactBetween
-	bl sub_08057328
+	bl PlayerKong_HandleContacts_L7328
 _0805611C:
 	ldr r0, [r6]
 	adds r1, r5, #0
@@ -12298,23 +12278,18 @@ _0805611C:
 	ldr r0, [r6]
 	ldr r0, [r0, #0x24]
 	cmp r0, #0x27
-	bne sub_0805614C
-
-	thumb_func_start sub_08056144
-sub_08056144:
+	bne PlayerKong_HandleContacts_L614C
+PlayerKong_HandleContacts_L6144:
+_08056144:
 	movs r0, #0x16
-
-	thumb_func_start sub_08056146
-sub_08056146:
+PlayerKong_HandleContacts_L6146:
 _08056146:
 	str r0, [r5, #0x28]
-	bl sub_08057362
-
-	thumb_func_start sub_0805614C
-sub_0805614C:
+	bl PlayerKong_HandleContacts_L7362
+PlayerKong_HandleContacts_L614C:
 _0805614C:
 	movs r0, #0x17
-	b sub_08056146
+	b PlayerKong_HandleContacts_L6146
 _08056150:
 	ldr r0, _0805616C @ =gPlayerData
 	ldr r1, [r0]
@@ -12327,7 +12302,7 @@ _08056150:
 	movs r0, #0x1b
 	str r0, [r5, #0x28]
 	ldr r0, [r6]
-	bl sub_0805732C
+	bl PlayerKong_HandleContacts_L732C
 	movs r0, r0
 _0805616C:
 	.word gPlayerData
@@ -12338,7 +12313,7 @@ _08056170:
 	ldrsh r0, [r0, r3]
 	cmp r0, #0
 	beq _08056180
-	bl sub_08057362
+	bl PlayerKong_HandleContacts_L7362
 _08056180:
 	adds r0, r1, #0
 	adds r0, #0xe0
@@ -12346,14 +12321,14 @@ _08056180:
 	ldrsh r0, [r0, r1]
 	cmp r0, #0
 	beq _08056190
-	bl sub_08057362
+	bl PlayerKong_HandleContacts_L7362
 _08056190:
 	movs r0, #1
 	strb r0, [r7]
 	movs r0, #2
 	str r0, [r5, #0x28]
 	ldr r0, [r6]
-	bl sub_0805732C
+	bl PlayerKong_HandleContacts_L732C
 _0805619E:
 	ldr r0, _080561B8 @ =gPlayerData
 	ldr r1, [r0]
@@ -12366,7 +12341,7 @@ _0805619E:
 	movs r0, #0x1b
 	str r0, [r5, #0x28]
 	ldr r0, [r6]
-	bl sub_0805732C
+	bl PlayerKong_HandleContacts_L732C
 _080561B8:
 	.word gPlayerData
 _080561BC:
@@ -12376,7 +12351,7 @@ _080561BC:
 	ldrsh r0, [r0, r3]
 	cmp r0, #0
 	beq _080561CC
-	bl sub_08057362
+	bl PlayerKong_HandleContacts_L7362
 _080561CC:
 	adds r0, r1, #0
 	adds r0, #0xe0
@@ -12384,24 +12359,24 @@ _080561CC:
 	ldrsh r0, [r0, r1]
 	cmp r0, #0
 	beq _080561DC
-	bl sub_08057362
+	bl PlayerKong_HandleContacts_L7362
 _080561DC:
 	movs r0, #1
 	strb r0, [r7]
 	movs r0, #2
 	str r0, [r5, #0x28]
 	ldr r0, [r6]
-	bl sub_0805732C
+	bl PlayerKong_HandleContacts_L732C
 _080561EA:
 	movs r0, #0x15
 	str r0, [r5, #0x28]
 	ldr r0, [r6]
-	bl sub_0805732C
+	bl PlayerKong_HandleContacts_L732C
 _080561F4:
 	movs r0, #0x18
 	str r0, [r5, #0x28]
 	ldr r0, [r6]
-	bl sub_0805732C
+	bl PlayerKong_HandleContacts_L732C
 _080561FE:
 	adds r0, r5, #0
 	movs r1, #0
@@ -12410,7 +12385,7 @@ _080561FE:
 	strb r0, [r7, #2]
 	movs r0, #9
 	str r0, [r5, #0x28]
-	bl sub_08057328
+	bl PlayerKong_HandleContacts_L7328
 _08056212:
 	ldr r0, _0805622C @ =gPlayerData
 	ldr r1, [r0]
@@ -12423,7 +12398,7 @@ _08056212:
 	movs r0, #0x1b
 	str r0, [r5, #0x28]
 	ldr r0, [r6]
-	bl sub_0805732C
+	bl PlayerKong_HandleContacts_L732C
 _0805622C:
 	.word gPlayerData
 _08056230:
@@ -12433,7 +12408,7 @@ _08056230:
 	ldrsh r0, [r0, r3]
 	cmp r0, #0
 	beq _08056240
-	bl sub_08057362
+	bl PlayerKong_HandleContacts_L7362
 _08056240:
 	adds r0, r1, #0
 	adds r0, #0xe0
@@ -12441,14 +12416,14 @@ _08056240:
 	ldrsh r0, [r0, r1]
 	cmp r0, #0
 	beq _08056250
-	bl sub_08057362
+	bl PlayerKong_HandleContacts_L7362
 _08056250:
 	movs r0, #1
 	strb r0, [r7]
 	movs r0, #2
 	str r0, [r5, #0x28]
 	ldr r0, [r6]
-	bl sub_0805732C
+	bl PlayerKong_HandleContacts_L732C
 _0805625E:
 	ldr r1, _08056278 @ =gPlayerActor
 	ldr r0, [r1]
@@ -12456,7 +12431,7 @@ _0805625E:
 	adds r6, r1, #0
 	cmp r0, #0x2c
 	bls _0805626E
-	bl sub_08057362
+	bl PlayerKong_HandleContacts_L7362
 _0805626E:
 	lsls r0, r0, #2
 	ldr r1, _0805627C @ =0x08056280
@@ -12516,12 +12491,12 @@ _08056334:
 	bl Player_IsInHardFall
 	cmp r0, #0
 	beq _08056340
-	bl sub_08057362
+	bl PlayerKong_HandleContacts_L7362
 _08056340:
 	bl Player_IsInTeamHardFall
 	cmp r0, #0
 	beq _0805634C
-	bl sub_08057362
+	bl PlayerKong_HandleContacts_L7362
 _0805634C:
 	ldr r4, _08056380 @ =gPlayerActor
 	ldr r0, [r4]
@@ -12547,7 +12522,7 @@ _08056376:
 	movs r0, #3
 	str r0, [r5, #0x28]
 	ldr r0, [r4]
-	bl sub_0805732C
+	bl PlayerKong_HandleContacts_L732C
 _08056380:
 	.word gPlayerActor
 _08056384:
@@ -12564,7 +12539,7 @@ _08056388:
 	movs r0, #0x1b
 	str r0, [r5, #0x28]
 	ldr r0, [r4]
-	bl sub_0805732C
+	bl PlayerKong_HandleContacts_L732C
 	movs r0, r0
 _080563A4:
 	.word gPlayerData
@@ -12575,7 +12550,7 @@ _080563A8:
 	ldrsh r0, [r0, r6]
 	cmp r0, #0
 	beq _080563B8
-	bl sub_08057362
+	bl PlayerKong_HandleContacts_L7362
 _080563B8:
 	adds r0, r1, #0
 	adds r0, #0xe0
@@ -12583,14 +12558,14 @@ _080563B8:
 	ldrsh r0, [r0, r1]
 	cmp r0, #0
 	beq _080563C8
-	bl sub_08057362
+	bl PlayerKong_HandleContacts_L7362
 _080563C8:
 	movs r0, #1
 	strb r0, [r7]
 	movs r0, #2
 	str r0, [r5, #0x28]
 	ldr r0, [r4]
-	bl sub_0805732C
+	bl PlayerKong_HandleContacts_L732C
 _080563D6:
 	ldr r0, _080563F0 @ =gPlayerData
 	ldr r1, [r0]
@@ -12603,7 +12578,7 @@ _080563D6:
 	movs r0, #0x1b
 	str r0, [r5, #0x28]
 	ldr r0, [r6]
-	bl sub_0805732C
+	bl PlayerKong_HandleContacts_L732C
 _080563F0:
 	.word gPlayerData
 _080563F4:
@@ -12613,7 +12588,7 @@ _080563F4:
 	ldrsh r0, [r0, r3]
 	cmp r0, #0
 	beq _08056404
-	bl sub_08057362
+	bl PlayerKong_HandleContacts_L7362
 _08056404:
 	adds r0, r1, #0
 	adds r0, #0xe0
@@ -12621,14 +12596,14 @@ _08056404:
 	ldrsh r0, [r0, r1]
 	cmp r0, #0
 	beq _08056414
-	bl sub_08057362
+	bl PlayerKong_HandleContacts_L7362
 _08056414:
 	movs r0, #1
 	strb r0, [r7]
 	movs r0, #2
 	str r0, [r5, #0x28]
 	ldr r0, [r6]
-	bl sub_0805732C
+	bl PlayerKong_HandleContacts_L732C
 _08056422:
 	ldr r0, _0805643C @ =gPlayerData
 	ldr r1, [r0]
@@ -12641,7 +12616,7 @@ _08056422:
 	movs r0, #0x1b
 	str r0, [r5, #0x28]
 	ldr r0, [r6]
-	bl sub_0805732C
+	bl PlayerKong_HandleContacts_L732C
 _0805643C:
 	.word gPlayerData
 _08056440:
@@ -12651,7 +12626,7 @@ _08056440:
 	ldrsh r0, [r0, r3]
 	cmp r0, #0
 	beq _08056450
-	bl sub_08057362
+	bl PlayerKong_HandleContacts_L7362
 _08056450:
 	adds r0, r1, #0
 	adds r0, #0xe0
@@ -12659,24 +12634,24 @@ _08056450:
 	ldrsh r0, [r0, r1]
 	cmp r0, #0
 	beq _08056460
-	bl sub_08057362
+	bl PlayerKong_HandleContacts_L7362
 _08056460:
 	movs r0, #1
 	strb r0, [r7]
 	movs r0, #2
 	str r0, [r5, #0x28]
 	ldr r0, [r6]
-	bl sub_0805732C
+	bl PlayerKong_HandleContacts_L732C
 _0805646E:
 	movs r0, #0x15
 	str r0, [r5, #0x28]
 	ldr r0, [r6]
-	bl sub_0805732C
+	bl PlayerKong_HandleContacts_L732C
 _08056478:
 	movs r0, #0x18
 	str r0, [r5, #0x28]
 	ldr r0, [r6]
-	bl sub_0805732C
+	bl PlayerKong_HandleContacts_L732C
 _08056482:
 	ldr r0, _0805649C @ =gPlayerData
 	ldr r1, [r0]
@@ -12689,7 +12664,7 @@ _08056482:
 	movs r0, #0x1b
 	str r0, [r5, #0x28]
 	ldr r0, [r6]
-	bl sub_0805732C
+	bl PlayerKong_HandleContacts_L732C
 _0805649C:
 	.word gPlayerData
 _080564A0:
@@ -12699,7 +12674,7 @@ _080564A0:
 	ldrsh r0, [r0, r3]
 	cmp r0, #0
 	beq _080564B0
-	bl sub_08057362
+	bl PlayerKong_HandleContacts_L7362
 _080564B0:
 	adds r0, r1, #0
 	adds r0, #0xe0
@@ -12707,14 +12682,14 @@ _080564B0:
 	ldrsh r0, [r0, r1]
 	cmp r0, #0
 	beq _080564C0
-	bl sub_08057362
+	bl PlayerKong_HandleContacts_L7362
 _080564C0:
 	movs r0, #1
 	strb r0, [r7]
 	movs r0, #2
 	str r0, [r5, #0x28]
 	ldr r0, [r6]
-	bl sub_0805732C
+	bl PlayerKong_HandleContacts_L732C
 _080564CE:
 	ldr r0, _080564E8 @ =gPlayerData
 	ldr r1, [r0]
@@ -12727,7 +12702,7 @@ _080564CE:
 	movs r0, #0x1b
 	str r0, [r5, #0x28]
 	ldr r0, [r6]
-	bl sub_0805732C
+	bl PlayerKong_HandleContacts_L732C
 _080564E8:
 	.word gPlayerData
 _080564EC:
@@ -12737,7 +12712,7 @@ _080564EC:
 	ldrsh r0, [r0, r3]
 	cmp r0, #0
 	beq _080564FC
-	bl sub_08057362
+	bl PlayerKong_HandleContacts_L7362
 _080564FC:
 	adds r0, r1, #0
 	adds r0, #0xe0
@@ -12745,21 +12720,21 @@ _080564FC:
 	ldrsh r0, [r0, r1]
 	cmp r0, #0
 	beq _0805650C
-	bl sub_08057362
+	bl PlayerKong_HandleContacts_L7362
 _0805650C:
 	movs r0, #1
 	strb r0, [r7]
 	movs r0, #2
 	str r0, [r5, #0x28]
 	ldr r0, [r6]
-	bl sub_0805732C
+	bl PlayerKong_HandleContacts_L732C
 _0805651A:
 	mov r2, r8
 	ldrb r0, [r2]
 	subs r0, #1
 	cmp r0, #0xa
 	bls _08056528
-	bl sub_08057362
+	bl PlayerKong_HandleContacts_L7362
 _08056528:
 	lsls r0, r0, #2
 	ldr r1, _08056534 @ =0x08056538
@@ -12786,11 +12761,11 @@ _08056564:
 	ldr r0, [r0, #0x28]
 	cmp r0, #0
 	bgt _08056572
-	bl sub_08057362
+	bl PlayerKong_HandleContacts_L7362
 _08056572:
 	movs r0, #1
 	strb r0, [r7, #0x14]
-	bl sub_08057362
+	bl PlayerKong_HandleContacts_L7362
 	movs r0, r0
 _0805657C:
 	.word gPlayerData
@@ -12803,7 +12778,7 @@ _08056580:
 	ands r0, r1
 	cmp r0, #0x60
 	beq _08056594
-	bl sub_08057362
+	bl PlayerKong_HandleContacts_L7362
 _08056594:
 	ldr r0, _080565D4 @ =gPlayerData
 	ldr r1, [r0]
@@ -12819,7 +12794,7 @@ _08056594:
 	ldrsh r0, [r0, r6]
 	cmp r0, #0
 	beq _080565B4
-	bl sub_08057362
+	bl PlayerKong_HandleContacts_L7362
 _080565B4:
 	adds r0, r1, #0
 	adds r0, #0xe0
@@ -12827,12 +12802,12 @@ _080565B4:
 	ldrsh r0, [r0, r1]
 	cmp r0, #0
 	beq _080565C4
-	bl sub_08057362
+	bl PlayerKong_HandleContacts_L7362
 _080565C4:
 	movs r0, #1
 	strb r0, [r7]
 	ldr r0, [r2]
-	bl sub_0805732C
+	bl PlayerKong_HandleContacts_L732C
 	movs r0, r0
 _080565D0:
 	.word gPlayerActor
@@ -12849,7 +12824,7 @@ _080565D8:
 	beq _080565F0
 _080565E8:
 	movs r0, #0x1b
-	b sub_08056146
+	b PlayerKong_HandleContacts_L6146
 _080565EC:
 	.word gPlayerData
 _080565F0:
@@ -12859,7 +12834,7 @@ _080565F0:
 	ldrsh r0, [r0, r3]
 	cmp r0, #0
 	beq _08056600
-	bl sub_08057362
+	bl PlayerKong_HandleContacts_L7362
 _08056600:
 	adds r0, r1, #0
 	adds r0, #0xe0
@@ -12867,11 +12842,11 @@ _08056600:
 	ldrsh r0, [r0, r6]
 	cmp r0, #0
 	beq _08056610
-	bl sub_08057362
+	bl PlayerKong_HandleContacts_L7362
 _08056610:
 	movs r0, #1
 	strb r0, [r7]
-	bl sub_08057328
+	bl PlayerKong_HandleContacts_L7328
 _08056618:
 	ldr r2, _08056668 @ =gPlayerActor
 	ldr r0, [r2]
@@ -12881,7 +12856,7 @@ _08056618:
 	ands r0, r1
 	cmp r0, #0
 	bne _0805662C
-	bl sub_08057362
+	bl PlayerKong_HandleContacts_L7362
 _0805662C:
 	ldr r0, _0805666C @ =gPlayerData
 	ldr r1, [r0]
@@ -12910,7 +12885,7 @@ _0805662C:
 	bl Effect_SpawnImpactBetween
 _08056660:
 	bl CastleFloor_StartRising
-	bl sub_08057362
+	bl PlayerKong_HandleContacts_L7362
 _08056668:
 	.word gPlayerActor
 _0805666C:
@@ -12924,7 +12899,7 @@ _08056670:
 	ldrsh r0, [r0, r2]
 	cmp r0, #0
 	beq _08056684
-	bl sub_08057362
+	bl PlayerKong_HandleContacts_L7362
 _08056684:
 	movs r3, #0xbc
 	lsls r3, r3, #1
@@ -12932,21 +12907,21 @@ _08056684:
 	ldr r0, [r0]
 	cmp r0, #0
 	beq _08056694
-	bl sub_08057362
+	bl PlayerKong_HandleContacts_L7362
 _08056694:
 	adds r0, r1, #0
 	adds r0, #0x90
 	ldr r0, [r0]
 	cmp r0, #0
 	beq _080566A2
-	bl sub_08057362
+	bl PlayerKong_HandleContacts_L7362
 _080566A2:
 	adds r0, r1, #0
 	adds r0, #0x94
 	ldr r0, [r0]
 	cmp r0, #0
 	beq _080566B0
-	bl sub_08057362
+	bl PlayerKong_HandleContacts_L7362
 _080566B0:
 	bl Player_IsJumping
 	cmp r0, #0
@@ -12963,12 +12938,12 @@ _080566B0:
 	bl Player_IsJoiningPartner
 	cmp r0, #0
 	bne _080566DC
-	bl sub_08057362
+	bl PlayerKong_HandleContacts_L7362
 _080566DC:
 	bl Partner_IsCarried
 	cmp r0, #0
 	beq _080566E8
-	bl sub_08057362
+	bl PlayerKong_HandleContacts_L7362
 _080566E8:
 	bl Partner_IsThrown
 	cmp r0, #0
@@ -12976,16 +12951,16 @@ _080566E8:
 	bl Partner_IsThrownAfterDelay
 	cmp r0, #0
 	bne _080566FC
-	bl sub_08057362
+	bl PlayerKong_HandleContacts_L7362
 _080566FC:
 	bl Partner_IsReturningToLead
 	cmp r0, #0
 	beq _08056708
-	bl sub_08057362
+	bl PlayerKong_HandleContacts_L7362
 _08056708:
 	adds r0, r7, #0
 	adds r0, #0x88
-	bl sub_08057360
+	bl PlayerKong_HandleContacts_L7360
 _08056710:
 	.word gPlayerData
 _08056714:
@@ -12997,7 +12972,7 @@ _08056714:
 	ldr r0, [r0]
 	cmp r0, #0
 	beq _08056728
-	bl sub_08057362
+	bl PlayerKong_HandleContacts_L7362
 _08056728:
 	ldr r0, _08056774 @ =gPlayerActor
 	ldr r0, [r0]
@@ -13007,19 +12982,19 @@ _08056728:
 	ands r0, r1
 	cmp r0, #0
 	bne _0805673C
-	bl sub_08057362
+	bl PlayerKong_HandleContacts_L7362
 _0805673C:
 	adds r0, r2, #0
 	adds r0, #0x90
 	ldr r0, [r0]
 	cmp r0, #0
 	beq _0805674A
-	bl sub_08057362
+	bl PlayerKong_HandleContacts_L7362
 _0805674A:
 	bl Player_IsInBarrel
 	cmp r0, #0
 	beq _08056756
-	bl sub_08057362
+	bl PlayerKong_HandleContacts_L7362
 _08056756:
 	ldr r1, [r4]
 	adds r0, r1, #0
@@ -13027,11 +13002,11 @@ _08056756:
 	ldr r0, [r0]
 	cmp r0, #0
 	beq _08056766
-	bl sub_08057362
+	bl PlayerKong_HandleContacts_L7362
 _08056766:
 	adds r0, r1, #0
 	adds r0, #0x8c
-	bl sub_08057360
+	bl PlayerKong_HandleContacts_L7360
 	movs r0, r0
 _08056770:
 	.word gPlayerData
@@ -13041,7 +13016,7 @@ _08056778:
 	bl Player_IsWalkingOut
 	cmp r0, #0
 	beq _08056784
-	bl sub_08057362
+	bl PlayerKong_HandleContacts_L7362
 _08056784:
 	bl Room_IsSkullCartRoom
 	cmp r0, #0
@@ -13058,11 +13033,11 @@ _0805679C:
 	bl Room_IsSkullCartRoom
 	cmp r0, #0
 	bne _080567A8
-	bl sub_08057362
+	bl PlayerKong_HandleContacts_L7362
 _080567A8:
 	movs r0, #1
 	strb r0, [r7, #0x18]
-	b sub_08056146
+	b PlayerKong_HandleContacts_L6146
 	.hword 0x0000 @ alignment padding
 _080567B0:
 	.word gPlayerActor
@@ -13095,7 +13070,7 @@ _080567D8:
 	ands r0, r1
 	cmp r0, #0
 	bne _080567EE
-	bl sub_08057362
+	bl PlayerKong_HandleContacts_L7362
 _080567EE:
 	ldr r0, _08056800 @ =gGameState
 	movs r3, #0
@@ -13149,7 +13124,7 @@ _08056840:
 	ands r0, r1
 	cmp r0, #0
 	bne _08056856
-	bl sub_08057362
+	bl PlayerKong_HandleContacts_L7362
 _08056856:
 	ldr r0, _08056874 @ =gGameState
 	movs r3, #0
@@ -13160,7 +13135,7 @@ _08056860:
 	adds r0, r5, #0
 	bl Hook_Stub
 	bl PlayerKong_EnterAnimalBarrel
-	bl sub_08057362
+	bl PlayerKong_HandleContacts_L7362
 	movs r0, r0
 _08056870:
 	.word gPlayerActor
@@ -13170,7 +13145,7 @@ _08056878:
 	strb r2, [r7, #0x1a]
 _0805687A:
 	movs r0, #6
-	b sub_08056146
+	b PlayerKong_HandleContacts_L6146
 _0805687E:
 	ldr r0, _08056898 @ =gPlayerData
 	ldr r0, [r0]
@@ -13196,12 +13171,12 @@ _0805689C:
 	ands r0, r1
 	cmp r0, #0
 	bne _080568B2
-	bl sub_08057362
+	bl PlayerKong_HandleContacts_L7362
 _080568B2:
 	bl Player_IsEnteringRoom
 	cmp r0, #0
 	beq _080568BE
-	bl sub_08057362
+	bl PlayerKong_HandleContacts_L7362
 _080568BE:
 	strb r4, [r7, #0x1b]
 	b _0805690C
@@ -13234,17 +13209,17 @@ _080568E8:
 	ands r0, r1
 	cmp r0, #0
 	bne _080568FE
-	bl sub_08057362
+	bl PlayerKong_HandleContacts_L7362
 _080568FE:
 	bl Player_IsEnteringRoom
 	cmp r0, #0
 	beq _0805690A
-	bl sub_08057362
+	bl PlayerKong_HandleContacts_L7362
 _0805690A:
 	strb r4, [r7, #0x1c]
 _0805690C:
 	movs r0, #5
-	bl sub_08056146
+	bl PlayerKong_HandleContacts_L6146
 	movs r0, r0
 _08056914:
 	.word gPlayerActor
@@ -13253,19 +13228,19 @@ _08056918:
 	adds r0, #0x94
 	mov r6, r8
 	str r6, [r0]
-	bl sub_08057362
+	bl PlayerKong_HandleContacts_L7362
 _08056924:
 	adds r0, r7, #0
 	adds r0, #0x90
 	mov r1, r8
 	str r1, [r0]
-	bl sub_08057362
+	bl PlayerKong_HandleContacts_L7362
 _08056930:
 	bl Player_IsInBarrel
 	adds r6, r0, #0
 	cmp r6, #0
 	beq _0805693E
-	bl sub_08057362
+	bl PlayerKong_HandleContacts_L7362
 _0805693E:
 	ldr r2, _0805699C @ =gPlayerData
 	ldr r0, [r2]
@@ -13278,13 +13253,13 @@ _0805693E:
 	ldr r0, [r7, #0x28]
 	cmp r0, r5
 	bne _08056958
-	bl sub_08057362
+	bl PlayerKong_HandleContacts_L7362
 _08056958:
 	ldr r4, [r5, #0x7c]
 	ldrb r0, [r4, #0xc]
 	cmp r0, #0
 	bne _08056964
-	bl sub_08057362
+	bl PlayerKong_HandleContacts_L7362
 _08056964:
 	movs r0, #4
 	str r0, [r5, #0x28]
@@ -13311,7 +13286,7 @@ _08056964:
 	strh r0, [r1]
 	strh r6, [r4, #8]
 	str r6, [r5, #0x78]
-	bl sub_08057362
+	bl PlayerKong_HandleContacts_L7362
 _0805699C:
 	.word gPlayerData
 _080569A0:
@@ -13319,7 +13294,7 @@ _080569A0:
 _080569A4:
 	adds r1, r7, #0
 	adds r1, #0x24
-	bl sub_08057190
+	bl PlayerKong_HandleContacts_L7190
 _080569AC:
 	ldr r0, _080569C0 @ =gPlayerActor
 	ldr r0, [r0]
@@ -13328,30 +13303,30 @@ _080569AC:
 	beq _080569C4
 	cmp r0, #0x2a
 	beq _080569CA
-	bl sub_08057362
+	bl PlayerKong_HandleContacts_L7362
 	movs r0, r0
 _080569C0:
 	.word gPlayerActor
 _080569C4:
 	movs r0, #0x15
-	bl sub_08056146
+	bl PlayerKong_HandleContacts_L6146
 _080569CA:
 	movs r0, #0x18
-	bl sub_08056146
+	bl PlayerKong_HandleContacts_L6146
 _080569D0:
 	ldr r0, _080569E0 @ =gPlayerActor
 	ldr r0, [r0]
 	adds r1, r5, #0
 	mov r2, r8
 	bl PlayerKong_HitEnemy
-	bl sub_08057362
+	bl PlayerKong_HandleContacts_L7362
 _080569E0:
 	.word gPlayerActor
 _080569E4:
 	bl Player_IsInBarrel
 	cmp r0, #0
 	beq _080569F0
-	bl sub_08057362
+	bl PlayerKong_HandleContacts_L7362
 _080569F0:
 	ldr r0, _08056A20 @ =gPlayerData
 	ldr r0, [r0]
@@ -13364,7 +13339,7 @@ _080569F0:
 	ldr r0, [r7, #0x58]
 	cmp r0, r5
 	bne _08056A0A
-	bl sub_08057362
+	bl PlayerKong_HandleContacts_L7362
 _08056A0A:
 	movs r0, #4
 	str r0, [r5, #0x28]
@@ -13383,7 +13358,7 @@ _08056A24:
 _08056A28:
 	adds r1, r7, #0
 	adds r1, #0x54
-	b sub_08057190
+	b PlayerKong_HandleContacts_L7190
 _08056A2E:
 	ldr r0, _08056A70 @ =gPlayerData
 	ldr r1, [r0]
@@ -13393,7 +13368,7 @@ _08056A2E:
 	ldrsh r0, [r0, r2]
 	cmp r0, #0
 	beq _08056A42
-	bl sub_08057362
+	bl PlayerKong_HandleContacts_L7362
 _08056A42:
 	adds r0, r1, #0
 	adds r0, #0xde
@@ -13401,7 +13376,7 @@ _08056A42:
 	ldrsh r0, [r0, r3]
 	cmp r0, #0
 	beq _08056A52
-	bl sub_08057362
+	bl PlayerKong_HandleContacts_L7362
 _08056A52:
 	adds r0, r1, #0
 	adds r0, #0xe0
@@ -13409,13 +13384,13 @@ _08056A52:
 	ldrsh r0, [r0, r6]
 	cmp r0, #0
 	beq _08056A62
-	bl sub_08057362
+	bl PlayerKong_HandleContacts_L7362
 _08056A62:
 	movs r0, #1
 	strb r0, [r7]
 	movs r0, #2
 	str r0, [r5, #0x28]
-	bl sub_08057328
+	bl PlayerKong_HandleContacts_L7328
 	movs r0, r0
 _08056A70:
 	.word gPlayerData
@@ -13425,14 +13400,14 @@ _08056A74:
 	adds r1, r5, #0
 	mov r2, r8
 	bl PlayerKong_HitEnemyWithTimer
-	bl sub_08057362
+	bl PlayerKong_HandleContacts_L7362
 _08056A84:
 	.word gPlayerActor
 _08056A88:
 	bl Player_IsInBarrel
 	cmp r0, #0
 	beq _08056A94
-	bl sub_08057362
+	bl PlayerKong_HandleContacts_L7362
 _08056A94:
 	ldr r6, _08056AE0 @ =gPlayerData
 	ldr r0, [r6]
@@ -13445,7 +13420,7 @@ _08056A94:
 	ldr r0, [r7, #0x20]
 	cmp r0, r5
 	bne _08056AAE
-	bl sub_08057362
+	bl PlayerKong_HandleContacts_L7362
 _08056AAE:
 	ldr r4, [r5, #0x7c]
 	movs r0, #4
@@ -13468,7 +13443,7 @@ _08056AAE:
 	lsls r6, r6, #1
 	adds r1, r2, r6
 	strh r0, [r1]
-	bl sub_08057362
+	bl PlayerKong_HandleContacts_L7362
 	movs r0, r0
 _08056AE0:
 	.word gPlayerData
@@ -13477,13 +13452,13 @@ _08056AE4:
 _08056AE8:
 	movs r0, #2
 	strb r0, [r7, #0x1d]
-	bl sub_08057362
+	bl PlayerKong_HandleContacts_L7362
 _08056AF0:
 	bl Player_IsInBarrel
 	adds r6, r0, #0
 	cmp r6, #0
 	beq _08056AFE
-	bl sub_08057362
+	bl PlayerKong_HandleContacts_L7362
 _08056AFE:
 	ldr r2, _08056B58 @ =gPlayerData
 	ldr r0, [r2]
@@ -13496,7 +13471,7 @@ _08056AFE:
 	ldr r0, [r7, #0x30]
 	cmp r0, r5
 	bne _08056B18
-	bl sub_08057362
+	bl PlayerKong_HandleContacts_L7362
 _08056B18:
 	ldr r4, [r5, #0x7c]
 	movs r0, #4
@@ -13526,7 +13501,7 @@ _08056B18:
 	adds r4, #0x40
 	strh r6, [r4]
 	str r6, [r5, #0x78]
-	bl sub_08057362
+	bl PlayerKong_HandleContacts_L7362
 	movs r0, r0
 _08056B58:
 	.word gPlayerData
@@ -13535,13 +13510,13 @@ _08056B5C:
 _08056B60:
 	adds r1, r7, #0
 	adds r1, #0x2c
-	b sub_08057190
+	b PlayerKong_HandleContacts_L7190
 _08056B66:
 	bl Player_IsInBarrel
 	adds r6, r0, #0
 	cmp r6, #0
 	beq _08056B74
-	bl sub_08057362
+	bl PlayerKong_HandleContacts_L7362
 _08056B74:
 	ldr r2, _08056BC8 @ =gPlayerData
 	ldr r0, [r2]
@@ -13554,7 +13529,7 @@ _08056B74:
 	ldr r0, [r7, #0x38]
 	cmp r0, r5
 	bne _08056B8E
-	bl sub_08057362
+	bl PlayerKong_HandleContacts_L7362
 _08056B8E:
 	ldr r4, [r5, #0x7c]
 	movs r0, #4
@@ -13582,7 +13557,7 @@ _08056B8E:
 	strh r0, [r1]
 	strh r6, [r4, #0xc]
 	str r6, [r5, #0x78]
-	b sub_08057362
+	b PlayerKong_HandleContacts_L7362
 	.hword 0x0000 @ alignment padding
 _08056BC8:
 	.word gPlayerData
@@ -13591,12 +13566,12 @@ _08056BCC:
 _08056BD0:
 	adds r1, r7, #0
 	adds r1, #0x34
-	b sub_08057190
+	b PlayerKong_HandleContacts_L7190
 _08056BD6:
 	bl Player_IsInBarrel
 	cmp r0, #0
 	beq _08056BE0
-	b sub_08057362
+	b PlayerKong_HandleContacts_L7362
 _08056BE0:
 	ldr r0, _08056C68 @ =gGameState
 	adds r0, #0x80
@@ -13618,7 +13593,7 @@ _08056BFE:
 	bl Player_IsJoiningPartner
 	cmp r0, #0
 	bne _08056C08
-	b sub_08057362
+	b PlayerKong_HandleContacts_L7362
 _08056C08:
 	ldr r0, _08056C6C @ =gPartnerData
 	ldr r0, [r0]
@@ -13628,7 +13603,7 @@ _08056C08:
 	ldr r0, [r0]
 	cmp r0, r5
 	beq _08056C1A
-	b sub_08057362
+	b PlayerKong_HandleContacts_L7362
 _08056C1A:
 	ldr r6, _08056C70 @ =gPlayerData
 	ldr r0, [r6]
@@ -13641,7 +13616,7 @@ _08056C1A:
 	ldr r0, [r7, #0x60]
 	cmp r0, r5
 	bne _08056C32
-	b sub_08057362
+	b PlayerKong_HandleContacts_L7362
 _08056C32:
 	ldr r4, [r5, #0x7c]
 	movs r0, #4
@@ -13668,7 +13643,7 @@ _08056C32:
 	strh r0, [r1]
 	strh r2, [r4, #0xc]
 	str r2, [r5, #0x78]
-	b sub_08057362
+	b PlayerKong_HandleContacts_L7362
 _08056C68:
 	.word gGameState
 _08056C6C:
@@ -13680,13 +13655,13 @@ _08056C74:
 _08056C78:
 	adds r1, r7, #0
 	adds r1, #0x5c
-	b sub_08057190
+	b PlayerKong_HandleContacts_L7190
 _08056C7E:
 	bl Player_IsInBarrel
 	adds r6, r0, #0
 	cmp r6, #0
 	beq _08056C8A
-	b sub_08057362
+	b PlayerKong_HandleContacts_L7362
 _08056C8A:
 	ldr r2, _08056CDC @ =gPlayerData
 	ldr r0, [r2]
@@ -13699,7 +13674,7 @@ _08056C8A:
 	ldr r0, [r7, #0x40]
 	cmp r0, r5
 	bne _08056CA2
-	b sub_08057362
+	b PlayerKong_HandleContacts_L7362
 _08056CA2:
 	ldr r4, [r5, #0x7c]
 	movs r0, #4
@@ -13727,7 +13702,7 @@ _08056CA2:
 	strh r0, [r1]
 	strh r6, [r4, #0x34]
 	strh r6, [r4, #0x36]
-	b sub_08057362
+	b PlayerKong_HandleContacts_L7362
 	.hword 0x0000 @ alignment padding
 _08056CDC:
 	.word gPlayerData
@@ -13736,13 +13711,13 @@ _08056CE0:
 _08056CE4:
 	adds r1, r7, #0
 	adds r1, #0x3c
-	b sub_08057190
+	b PlayerKong_HandleContacts_L7190
 _08056CEA:
 	bl Player_IsInBarrel
 	adds r6, r0, #0
 	cmp r6, #0
 	beq _08056CF6
-	b sub_08057362
+	b PlayerKong_HandleContacts_L7362
 _08056CF6:
 	ldr r2, _08056D48 @ =gPlayerData
 	ldr r0, [r2]
@@ -13755,7 +13730,7 @@ _08056CF6:
 	ldr r0, [r7, #0x48]
 	cmp r0, r5
 	bne _08056D0E
-	b sub_08057362
+	b PlayerKong_HandleContacts_L7362
 _08056D0E:
 	ldr r4, [r5, #0x7c]
 	movs r0, #4
@@ -13783,7 +13758,7 @@ _08056D0E:
 	strh r0, [r1]
 	strh r6, [r4, #0x14]
 	strh r6, [r4, #0x16]
-	b sub_08057362
+	b PlayerKong_HandleContacts_L7362
 	.hword 0x0000 @ alignment padding
 _08056D48:
 	.word gPlayerData
@@ -13792,13 +13767,13 @@ _08056D4C:
 _08056D50:
 	adds r1, r7, #0
 	adds r1, #0x44
-	b sub_08057190
+	b PlayerKong_HandleContacts_L7190
 _08056D56:
 	bl Player_IsInBarrel
 	adds r6, r0, #0
 	cmp r6, #0
 	beq _08056D62
-	b sub_08057362
+	b PlayerKong_HandleContacts_L7362
 _08056D62:
 	ldr r1, _08056DAC @ =gPlayerData
 	ldr r0, [r1]
@@ -13811,7 +13786,7 @@ _08056D62:
 	ldr r0, [r7, #0x50]
 	cmp r0, r5
 	bne _08056D7A
-	b sub_08057362
+	b PlayerKong_HandleContacts_L7362
 _08056D7A:
 	ldr r2, [r5, #0x7c]
 	movs r0, #4
@@ -13837,17 +13812,17 @@ _08056D7A:
 	strh r6, [r2, #0xe]
 	strh r3, [r2, #0x12]
 	str r6, [r5, #0x78]
-	b sub_08057362
+	b PlayerKong_HandleContacts_L7362
 _08056DAC:
 	.word gPlayerData
 _08056DB0:
 	adds r1, r7, #0
 	adds r1, #0x4c
-	b sub_08057190
+	b PlayerKong_HandleContacts_L7190
 _08056DB6:
 	adds r0, r5, #0
 	bl PlayerKong_CollectBarrel
-	b sub_08057362
+	b PlayerKong_HandleContacts_L7362
 _08056DBE:
 	ldr r0, _08056DD4 @ =gPlayerData
 	ldr r1, [r0]
@@ -13858,7 +13833,7 @@ _08056DBE:
 	beq _08056DD8
 	movs r0, #1
 	str r0, [r5, #0x28]
-	b sub_08057328
+	b PlayerKong_HandleContacts_L7328
 	.hword 0x0000 @ alignment padding
 _08056DD4:
 	.word gPlayerData
@@ -13866,7 +13841,7 @@ _08056DD8:
 	ldr r0, [r1, #0x28]
 	cmp r0, #0
 	bgt _08056DE0
-	b sub_08057362
+	b PlayerKong_HandleContacts_L7362
 _08056DE0:
 	ldr r0, _08056DF8 @ =gPlayerActor
 	ldr r0, [r0]
@@ -13874,7 +13849,7 @@ _08056DE0:
 	subs r0, #3
 	cmp r0, #0x10
 	bls _08056DEE
-	b sub_08057362
+	b PlayerKong_HandleContacts_L7362
 _08056DEE:
 	lsls r0, r0, #2
 	ldr r1, _08056DFC @ =0x08056E00
@@ -13909,7 +13884,7 @@ _08056E44:
 	movs r0, #1
 	strb r0, [r7, #1]
 	str r0, [r5, #0x28]
-	b sub_08057328
+	b PlayerKong_HandleContacts_L7328
 _08056E54:
 	ldr r4, _08056EC8 @ =gPlayerData
 	ldr r1, [r4]
@@ -13919,26 +13894,26 @@ _08056E54:
 	ldr r0, [r0]
 	cmp r0, #0
 	beq _08056E66
-	b sub_08057362
+	b PlayerKong_HandleContacts_L7362
 _08056E66:
 	adds r0, r1, #0
 	adds r0, #0x90
 	ldr r0, [r0]
 	cmp r0, #0
 	beq _08056E72
-	b sub_08057362
+	b PlayerKong_HandleContacts_L7362
 _08056E72:
 	adds r0, r1, #0
 	adds r0, #0x94
 	ldr r0, [r0]
 	cmp r0, #0
 	beq _08056E7E
-	b sub_08057362
+	b PlayerKong_HandleContacts_L7362
 _08056E7E:
 	bl Partner_IsCarried
 	cmp r0, #0
 	beq _08056E88
-	b sub_08057362
+	b PlayerKong_HandleContacts_L7362
 _08056E88:
 	bl Partner_IsThrown
 	cmp r0, #0
@@ -13946,12 +13921,12 @@ _08056E88:
 	bl Partner_IsThrownAfterDelay
 	cmp r0, #0
 	bne _08056E9A
-	b sub_08057362
+	b PlayerKong_HandleContacts_L7362
 _08056E9A:
 	bl Partner_IsReturningToLead
 	cmp r0, #0
 	beq _08056EA4
-	b sub_08057362
+	b PlayerKong_HandleContacts_L7362
 _08056EA4:
 	ldr r1, [r4]
 	adds r0, r1, #0
@@ -13963,7 +13938,7 @@ _08056EA4:
 	ldrsh r0, [r5, r3]
 	cmp r0, #0x18
 	beq _08056EBA
-	b sub_08057362
+	b PlayerKong_HandleContacts_L7362
 _08056EBA:
 	movs r6, #0xc8
 	lsls r6, r6, #1
@@ -13987,13 +13962,13 @@ _08056ECC:
 	bl Player_IsRolling
 	cmp r0, #0
 	bne _08056EEE
-	b sub_08057362
+	b PlayerKong_HandleContacts_L7362
 _08056EEE:
 	movs r2, #0x14
 	ldrsh r0, [r5, r2]
 	cmp r0, #0x1a
 	beq _08056EF8
-	b sub_08057362
+	b PlayerKong_HandleContacts_L7362
 _08056EF8:
 	ldr r0, _08056F30 @ =gPlayerData
 	ldr r2, [r0]
@@ -14001,7 +13976,7 @@ _08056EF8:
 	adds r3, r0, #0
 	cmp r1, #0
 	bgt _08056F06
-	b sub_08057362
+	b PlayerKong_HandleContacts_L7362
 _08056F06:
 	movs r6, #0xca
 	lsls r6, r6, #1
@@ -14010,7 +13985,7 @@ _08056F06:
 	ldr r0, [r5, #8]
 	cmp r1, r0
 	bne _08056F16
-	b sub_08057362
+	b PlayerKong_HandleContacts_L7362
 _08056F16:
 	ldrh r0, [r5, #0x14]
 	subs r0, #0x16
@@ -14018,7 +13993,7 @@ _08056F16:
 	asrs r0, r0, #0x10
 	cmp r0, #5
 	bls _08056F24
-	b sub_08057362
+	b PlayerKong_HandleContacts_L7362
 _08056F24:
 	lsls r0, r0, #2
 	ldr r1, _08056F34 @ =0x08056F38
@@ -14046,10 +14021,10 @@ _08056F50:
 _08056F5C:
 	cmp r0, #0
 	beq _08056F62
-	b sub_08057362
+	b PlayerKong_HandleContacts_L7362
 _08056F62:
 	str r5, [r7, #0x74]
-	b sub_08057362
+	b PlayerKong_HandleContacts_L7362
 _08056F66:
 	bl Player_IsJumping
 	cmp r0, #0
@@ -14060,18 +14035,18 @@ _08056F66:
 	bl Player_IsBarrelBlasted
 	cmp r0, #0
 	bne _08056F80
-	b sub_08057362
+	b PlayerKong_HandleContacts_L7362
 _08056F80:
 	ldr r0, _08056F94 @ =gPlayerData
 	ldr r0, [r0]
 	ldr r0, [r0, #0x28]
 	cmp r0, #0
 	bgt _08056F8C
-	b sub_08057362
+	b PlayerKong_HandleContacts_L7362
 _08056F8C:
 	adds r0, r7, #0
 	adds r0, #0x8c
-	b sub_08057360
+	b PlayerKong_HandleContacts_L7360
 	.hword 0x0000 @ alignment padding
 _08056F94:
 	.word gPlayerData
@@ -14084,7 +14059,7 @@ _08056F98:
 	ldrsh r0, [r0, r3]
 	cmp r0, #0
 	beq _08056FAA
-	b sub_08057362
+	b PlayerKong_HandleContacts_L7362
 _08056FAA:
 	adds r0, r1, #0
 	adds r0, #0xde
@@ -14092,7 +14067,7 @@ _08056FAA:
 	ldrsh r0, [r0, r6]
 	cmp r0, #0
 	beq _08056FB8
-	b sub_08057362
+	b PlayerKong_HandleContacts_L7362
 _08056FB8:
 	adds r0, r1, #0
 	adds r0, #0xe0
@@ -14100,7 +14075,7 @@ _08056FB8:
 	ldrsh r0, [r0, r1]
 	cmp r0, #0
 	beq _08056FC6
-	b sub_08057362
+	b PlayerKong_HandleContacts_L7362
 _08056FC6:
 	adds r0, r5, #0
 	mov r1, sl
@@ -14109,11 +14084,11 @@ _08056FC6:
 	beq _08056FE4
 	cmp r0, #1
 	bgt _08056FD8
-	b sub_08057362
+	b PlayerKong_HandleContacts_L7362
 _08056FD8:
 	cmp r0, #2
 	beq _08057010
-	b sub_08057362
+	b PlayerKong_HandleContacts_L7362
 	.hword 0x0000 @ alignment padding
 _08056FE0:
 	.word gPlayerData
@@ -14130,11 +14105,11 @@ _08056FE4:
 	ldr r0, [r5]
 	cmp r1, r0
 	blt _08056FFE
-	b sub_08057362
+	b PlayerKong_HandleContacts_L7362
 _08056FFE:
 	ldr r0, _0805700C @ =0xFFFFFE00
 	str r0, [r7, #0xc]
-	b sub_08057362
+	b PlayerKong_HandleContacts_L7362
 _08057004:
 	.word 0xFFFFFD00
 _08057008:
@@ -14144,7 +14119,7 @@ _0805700C:
 _08057010:
 	movs r0, #1
 	strb r0, [r7]
-	b sub_08057362
+	b PlayerKong_HandleContacts_L7362
 _08057016:
 	mov r2, r8
 	ldrb r1, [r2]
@@ -14152,10 +14127,10 @@ _08057016:
 	ands r0, r1
 	cmp r0, #0
 	bne _08057024
-	b sub_08057362
+	b PlayerKong_HandleContacts_L7362
 _08057024:
 	movs r0, #1
-	bl sub_08056146
+	bl PlayerKong_HandleContacts_L6146
 _0805702A:
 	mov r3, r8
 	ldrb r1, [r3]
@@ -14163,7 +14138,7 @@ _0805702A:
 	ands r0, r1
 	cmp r0, #0
 	bne _08057038
-	b sub_08057362
+	b PlayerKong_HandleContacts_L7362
 _08057038:
 	ldr r0, _0805704C @ =gPlayerData
 	ldr r0, [r0]
@@ -14173,7 +14148,7 @@ _08057038:
 	movs r1, #1
 	strh r1, [r0]
 	str r1, [r5, #0x28]
-	b sub_08057362
+	b PlayerKong_HandleContacts_L7362
 	.hword 0x0000 @ alignment padding
 _0805704C:
 	.word gPlayerData
@@ -14186,26 +14161,26 @@ _08057050:
 	ldr r0, [r0]
 	cmp r0, #0
 	beq _08057062
-	b sub_08057362
+	b PlayerKong_HandleContacts_L7362
 _08057062:
 	adds r0, r1, #0
 	adds r0, #0x90
 	ldr r0, [r0]
 	cmp r0, #0
 	beq _0805706E
-	b sub_08057362
+	b PlayerKong_HandleContacts_L7362
 _0805706E:
 	adds r0, r1, #0
 	adds r0, #0x94
 	ldr r0, [r0]
 	cmp r0, #0
 	beq _0805707A
-	b sub_08057362
+	b PlayerKong_HandleContacts_L7362
 _0805707A:
 	bl Partner_IsCarried
 	cmp r0, #0
 	beq _08057084
-	b sub_08057362
+	b PlayerKong_HandleContacts_L7362
 _08057084:
 	bl Partner_IsThrown
 	cmp r0, #0
@@ -14213,29 +14188,29 @@ _08057084:
 	bl Partner_IsThrownAfterDelay
 	cmp r0, #0
 	bne _08057096
-	b sub_08057362
+	b PlayerKong_HandleContacts_L7362
 _08057096:
 	bl Partner_IsReturningToLead
 	cmp r0, #0
 	beq _080570A0
-	b sub_08057362
+	b PlayerKong_HandleContacts_L7362
 _080570A0:
 	bl Player_IsRolling
 	cmp r0, #0
 	beq _080570AA
-	b sub_08057362
+	b PlayerKong_HandleContacts_L7362
 _080570AA:
 	mov r3, sl
 	ldr r1, [r3, #4]
 	ldr r0, [r5, #0x60]
 	cmp r1, r0
 	blt _080570B6
-	b sub_08057362
+	b PlayerKong_HandleContacts_L7362
 _080570B6:
 	ldr r0, [r5, #0x5c]
 	cmp r1, r0
 	bge _080570BE
-	b sub_08057362
+	b PlayerKong_HandleContacts_L7362
 _080570BE:
 	ldr r0, [r4]
 	movs r6, #0x94
@@ -14245,7 +14220,7 @@ _080570BE:
 	ldrsh r0, [r0, r1]
 	cmp r0, #0
 	beq _080570D0
-	b sub_08057362
+	b PlayerKong_HandleContacts_L7362
 _080570D0:
 	bl Player_IsClimbingCattail
 	cmp r0, #0
@@ -14261,7 +14236,7 @@ _080570E4:
 _080570E8:
 	adds r1, r7, #0
 	adds r1, #0x64
-	b sub_08057190
+	b PlayerKong_HandleContacts_L7190
 _080570EE:
 	ldr r4, _08057188 @ =gPlayerData
 	ldr r1, [r4]
@@ -14271,26 +14246,26 @@ _080570EE:
 	ldr r0, [r0]
 	cmp r0, #0
 	beq _08057100
-	b sub_08057362
+	b PlayerKong_HandleContacts_L7362
 _08057100:
 	adds r0, r1, #0
 	adds r0, #0x90
 	ldr r0, [r0]
 	cmp r0, #0
 	beq _0805710C
-	b sub_08057362
+	b PlayerKong_HandleContacts_L7362
 _0805710C:
 	adds r0, r1, #0
 	adds r0, #0x94
 	ldr r0, [r0]
 	cmp r0, #0
 	beq _08057118
-	b sub_08057362
+	b PlayerKong_HandleContacts_L7362
 _08057118:
 	bl Partner_IsCarried
 	cmp r0, #0
 	beq _08057122
-	b sub_08057362
+	b PlayerKong_HandleContacts_L7362
 _08057122:
 	bl Partner_IsThrown
 	cmp r0, #0
@@ -14298,29 +14273,29 @@ _08057122:
 	bl Partner_IsThrownAfterDelay
 	cmp r0, #0
 	bne _08057134
-	b sub_08057362
+	b PlayerKong_HandleContacts_L7362
 _08057134:
 	bl Partner_IsReturningToLead
 	cmp r0, #0
 	beq _0805713E
-	b sub_08057362
+	b PlayerKong_HandleContacts_L7362
 _0805713E:
 	bl Player_IsRolling
 	cmp r0, #0
 	beq _08057148
-	b sub_08057362
+	b PlayerKong_HandleContacts_L7362
 _08057148:
 	mov r3, sl
 	ldr r1, [r3, #4]
 	ldr r0, [r5, #0x60]
 	cmp r1, r0
 	blt _08057154
-	b sub_08057362
+	b PlayerKong_HandleContacts_L7362
 _08057154:
 	ldr r0, [r5, #0x5c]
 	cmp r1, r0
 	bge _0805715C
-	b sub_08057362
+	b PlayerKong_HandleContacts_L7362
 _0805715C:
 	ldr r0, [r4]
 	movs r6, #0x9e
@@ -14330,7 +14305,7 @@ _0805715C:
 	ldrsh r0, [r0, r1]
 	cmp r0, #0
 	beq _0805716E
-	b sub_08057362
+	b PlayerKong_HandleContacts_L7362
 _0805716E:
 	bl Player_IsClimbingGhostRope
 	cmp r0, #0
@@ -14343,26 +14318,24 @@ _0805716E:
 _08057180:
 	movs r0, #1
 	strb r0, [r1]
-	b sub_08057362
+	b PlayerKong_HandleContacts_L7362
 	.hword 0x0000 @ alignment padding
 _08057188:
 	.word gPlayerData
 _0805718C:
 	adds r1, r7, #0
 	adds r1, #0x6c
-
-	thumb_func_start sub_08057190
-sub_08057190:
+PlayerKong_HandleContacts_L7190:
 _08057190:
 	movs r0, #2
 	strb r0, [r1]
-	b sub_08057362
+	b PlayerKong_HandleContacts_L7362
 _08057196:
 	bl Player_IsTeamThrowing
 	adds r4, r0, #0
 	cmp r4, #0
 	beq _080571A2
-	b sub_08057362
+	b PlayerKong_HandleContacts_L7362
 _080571A2:
 	ldr r1, _080571D0 @ =gGameState
 	adds r0, r1, #0
@@ -14414,7 +14387,7 @@ _080571FA:
 	adds r1, #0x25
 	movs r0, #0
 	strb r0, [r1]
-	b sub_08057362
+	b PlayerKong_HandleContacts_L7362
 _08057204:
 	.word gPartnerData
 _08057208:
@@ -14429,7 +14402,7 @@ _08057214:
 	ldr r0, [r1, #0x28]
 	cmp r0, #0
 	bgt _08057220
-	b sub_08057362
+	b PlayerKong_HandleContacts_L7362
 _08057220:
 	ldr r0, _08057258 @ =gGameState
 	adds r0, #0x80
@@ -14455,7 +14428,7 @@ _08057220:
 	ldr r0, _08057268 @ =0x08064725
 	mov r2, sl
 	str r0, [r2, #0x20]
-	b sub_08057362
+	b PlayerKong_HandleContacts_L7362
 	.hword 0x0000 @ alignment padding
 _08057254:
 	.word gPartnerData
@@ -14473,7 +14446,7 @@ _0805726C:
 	ldr r0, _08057274 @ =0x08064D45
 	mov r3, sl
 	str r0, [r3, #0x20]
-	b sub_08057362
+	b PlayerKong_HandleContacts_L7362
 _08057274:
 	.word Dixie_StateTeamFall+1
 _08057278:
@@ -14515,14 +14488,14 @@ _080572BA:
 	movs r0, #0
 	mov r2, sl
 	str r0, [r2, #0x78]
-	b sub_08057362
+	b PlayerKong_HandleContacts_L7362
 	.hword 0x0000 @ alignment padding
 _080572C4:
 	.word Diddy_StateTeamFall+1
 _080572C8:
 	movs r0, #1
 	strb r0, [r7, #0x15]
-	bl sub_08056146
+	bl PlayerKong_HandleContacts_L6146
 _080572D0:
 	movs r0, #1
 	strb r0, [r7, #0x16]
@@ -14541,7 +14514,7 @@ _080572DE:
 _080572EA:
 	movs r1, #0x7f
 	bl PlaySfx
-	b sub_08057362
+	b PlayerKong_HandleContacts_L7362
 _080572F2:
 	ldr r0, _08057334 @ =gPlayerData
 	ldr r1, [r0]
@@ -14550,15 +14523,15 @@ _080572F2:
 	movs r3, #0
 	ldrsh r0, [r0, r3]
 	cmp r0, #0
-	bne sub_08057362
+	bne PlayerKong_HandleContacts_L7362
 	ldr r6, _08057338 @ =0x00000105
 	adds r0, r1, r6
 	ldrb r0, [r0]
 	cmp r0, #0
-	bne sub_08057362
+	bne PlayerKong_HandleContacts_L7362
 	bl Player_IsFallingInPit
 	cmp r0, #0
-	bne sub_08057362
+	bne PlayerKong_HandleContacts_L7362
 	adds r1, r7, #0
 	adds r1, #0x7c
 	movs r0, #1
@@ -14568,18 +14541,15 @@ _080572F2:
 	str r5, [r0]
 	adds r0, r5, #0
 	bl SkullCart_StartRide
-
-	thumb_func_start sub_08057328
-sub_08057328:
+PlayerKong_HandleContacts_L7328:
 _08057328:
 	ldr r0, _0805733C @ =gPlayerActor
 	ldr r0, [r0]
-
-	thumb_func_start sub_0805732C
-sub_0805732C:
+PlayerKong_HandleContacts_L732C:
+_0805732C:
 	mov r1, r8
 	bl Effect_SpawnImpactBetween
-	b sub_08057362
+	b PlayerKong_HandleContacts_L7362
 _08057334:
 	.word gPlayerData
 _08057338:
@@ -14592,7 +14562,7 @@ _08057340:
 	movs r0, #8
 	ands r0, r1
 	cmp r0, #0
-	beq sub_08057362
+	beq PlayerKong_HandleContacts_L7362
 	ldr r0, _08057388 @ =gPlayerData
 	ldr r2, [r0]
 	movs r3, #0x88
@@ -14603,14 +14573,10 @@ _08057340:
 	movs r6, #0x87
 	lsls r6, r6, #2
 	adds r0, r2, r6
-
-	thumb_func_start sub_08057360
-sub_08057360:
+PlayerKong_HandleContacts_L7360:
 _08057360:
 	str r5, [r0]
-
-	thumb_func_start sub_08057362
-sub_08057362:
+PlayerKong_HandleContacts_L7362:
 _08057362:
 	movs r0, #0x14
 	add r8, r0
@@ -14619,11 +14585,9 @@ _08057362:
 	str r1, [sp, #4]
 	ldr r2, [sp]
 	cmp r1, r2
-	bge PlayerKong_sub_08057376
-	bl sub_080549EC
-
-	thumb_func_start PlayerKong_sub_08057376
-PlayerKong_sub_08057376:
+	bge PlayerKong_HandleContacts_L7376
+	bl PlayerKong_HandleContacts_L49EC
+PlayerKong_HandleContacts_L7376:
 _08057376:
 	add sp, #0xc
 	pop {r3, r4, r5}

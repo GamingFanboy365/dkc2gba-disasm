@@ -1,4 +1,8 @@
 # functions found by tools/gen_asm.py (address, mode, label)
+080000C0 arm crt0_Start
+080000FC arm EnableIrqs
+08000114 arm DisableIrqs
+0800012C arm IrqDispatcher
 08000234 thumb main
 08000240 thumb GameMain
 08000290 thumb InitInterrupts
@@ -7,8 +11,8 @@
 080003B0 thumb AckVBlank
 080003C8 thumb WaitForVBlank
 080003E0 thumb IrqVCount
-0800042C thumb InitInterrupts_State_0800042C
-08000430 thumb InitInterrupts_State_08000430
+0800042C thumb IntrStub_A
+08000430 thumb IntrStub_B
 08000434 thumb Camera_SetTarget
 08000440 thumb Camera_SetTargetObject
 0800044C thumb Camera_SetStyle
@@ -489,6 +493,7 @@
 0800DAA0 thumb TextSprite_ResetWave
 0800DAF4 thumb TextSprite_Render
 0800DCBC thumb TextSprite_Create
+0800DE0C thumb TextSprite_CreateFormatted
 0800DE4C thumb TextSprite_CreateFromLine
 0800DE90 thumb TextSprite_CreateFromId
 0800DEB0 thumb Text_GetAlignOffset
@@ -568,16 +573,29 @@
 08013CE0 thumb StaticHuffman_Teardown
 08013D18 thumb StaticHuffman_ReadCounts
 08013D94 thumb StaticHuffman_BuildTree
+08013E50 arm AdaptiveHuffman_DecodeBytes
+08013ED0 arm AdaptiveHuffman_DecodeHalfwords
+08013F40 arm AdaptiveHuffman_InitTree_Arm
+08013F74 arm AdaptiveHuffman_DecodeSymbol
+08013FBC arm AdaptiveHuffman_AddSymbol
+08014030 arm AdaptiveHuffman_Update
+080140A0 arm AdaptiveHuffman_SwapNodes
+08014120 arm AdaptiveHuffman_Rescale_Arm
+08014154 arm AdaptiveHuffman_SetInput
+08014170 arm AdaptiveHuffman_ReadByte
+080141E0 arm StaticHuffman_DecodeBytes
+08014240 arm StaticHuffman_DecodeHalfwords
 080142C8 thumb Vec2_Length_impl
 08014310 thumb RandomThumb
-0801431C arm arm_0801431C
 0801432C thumb RandomThumb_Return
 08014340 thumb RandomBelow_rThumb
 08014350 arm RandomBelowArm
-0801435C arm Lfsr33Step
+08014364 arm Lfsr33Step
 08014390 thumb FixedMul16_Thumb
 08014394 arm FixedMul16
 080143A8 thumb RandomBelowArm_Return
+080143C0 thumb MulHigh32_Thumb
+080143C4 arm MulHigh32
 080143F0 thumb Dma_Stop
 08014420 thumb HDma_Start
 08014464 thumb Link_Start
@@ -630,12 +648,12 @@
 08015AA0 thumb LinkKeys_IsLocalPlayer
 08015ABC thumb LinkKeys_GetHeld
 08015ACC thumb LinkKeys_GetNew
+08015AE0 arm Link_IrqDispatcher
 08015C18 thumb SumBytes16
 08015C24 thumb SumBytes16_Unrolled
-08015E60 thumb ParticlesArm_Entry
-08015E64 arm arm_08015E64
+08015C70 thumb Link_MultiSerialIrq
+08015E60 thumb Particles_BuildOam_Thumb
 08015E7C thumb Particles_BuildOam
-08015F0C arm arm_08015F0C
 08015F20 thumb Grid_Create
 08015F7C thumb Grid_AllocEntries
 08015F94 thumb Grid_Destroy
@@ -718,15 +736,12 @@
 08017D18 thumb Room_IsSwankyWelcome
 08017D28 thumb SwankyWelcome_Init
 08017F5C thumb SwankyWelcome_Update
-08018802 thumb SwankyWelcome_sub_08018802
 08018814 thumb SwankyWelcome_CreateMenuText
 080188DC thumb SwankyWelcome_FindNextGame
 08018918 thumb SwankyWelcome_FindPreviousGame
 08018958 thumb SwankyWelcome_BreakBarrel
 080189F8 thumb WrinklyRoom_Init
 08018A64 thumb WrinklyRoom_Update
-08019460 thumb WrinklyRoom_sub_08019460
-08019462 thumb WrinklyRoom_sub_08019462
 08019480 thumb Room_IsCrankyRoom
 08019490 thumb WorldMap_HasCrankyCoin
 080194EC thumb CrankyRoom_GetTrophyIndex
@@ -740,8 +755,6 @@
 08019968 thumb CrankyRoom_AreAllAreasVisited
 0801999C thumb CrankyRoom_StartRace
 08019A4C thumb CrankyRoom_Update
-0801AAFC thumb CrankyRoom_sub_0801AAFC
-0801AAFE thumb CrankyRoom_sub_0801AAFE
 0801AB14 thumb CrankyRoom_OpenMainMenu
 0801AC08 thumb CrankyRoom_OpenConfirmMenu
 0801AC58 thumb CrankyRoom_OpenUpgradeMenu
@@ -839,7 +852,6 @@
 0801DAAC thumb Background_ChooseObjVramSize
 0801DB28 thumb Placements_LoadAnimBanks
 0801DD1C thumb RoomFx_Init
-0801ED10 thumb RoomFx_sub_0801ED10
 0801ED12 thumb BgTileAnim_AllocTimers
 0801EDF0 thumb RoomFx_ChooseWaterMode
 0801EE78 thumb FlushHook_Run
@@ -1337,6 +1349,38 @@
 08031974 thumb SoundVBlank
 08031980 thumb SoundVCount
 0803198C thumb PlaySong
+080319A8 arm SndArm_StartChannel
+080319EC arm SndArm_Mix
+08031B34 arm SndArm_MixChannel
+08031B68 arm SndArm_AdvanceSfxChannels
+08031B80 arm SndArm_AdvanceMusicChannels
+08031BB8 arm SndArm_AdvanceChannel
+08031C88 arm SndArm_UpdateSfxEnvelopes
+08031CA0 arm SndArm_UpdateMusicEnvelopes
+08031CD8 arm SndArm_StepEnvelope
+08031D08 arm SndArm_EnvAttack
+08031D84 arm SndArm_EnvDecay
+08031E30 arm SndArm_EnvSustain
+08031E40 arm SndArm_EnvRelease
+08031EA8 arm SndArm_SongEvTempo
+08031ED0 arm SndArm_SetTempo
+08031F10 arm SndArm_SongEvWait8
+08031F6C arm SndArm_SongEvWait16
+08031FD0 arm SndArm_SongEvWait24
+0803204C arm SndArm_SongEvNoteOn
+08032138 arm SndArm_UpdateSong
+08032310 arm SndArm_SongEvNoteOff
+08032368 arm SndArm_SongEvControl
+0803241C arm SndArm_SongEvProgram
+0803244C arm SndArm_SongEvSkip1
+08032454 arm SndArm_SongEvPitchBend
+08032470 arm SndArm_SongEvEndTrack
+08032484 arm SndArm_SongEvNop
+08032488 arm SndArm_UDiv16
+08032520 arm SndArm_SDiv64
+08032708 arm SndArm_MixChannelSamples
+08032868 arm SndArm_HandleSampleEnd
+080328C0 arm SndArm_CalcChannelStep
 08032A64 thumb Snd_RequestSong
 08032A88 thumb Snd_VBlankSwapBuffers
 08032AB0 thumb Snd_Init
@@ -1354,6 +1398,9 @@
 08032F50 thumb Snd_SetMusicVolume
 08032F56 thumb Snd_SetSfxVolume
 08032F5C thumb Snd_GetTempo
+08032F62 thumb Snd_SetTempo
+08032F8E thumb Snd_PauseMusic
+08032F96 thumb Snd_ResumeMusic
 08032F9E thumb Sfx_Release
 08032FD2 thumb PlaySfx
 08032FD6 thumb PlaySfxTimed
@@ -1919,28 +1966,6 @@
 08053874 thumb PlayerKong_CopyToCarried
 080538BC thumb Actor_IsPointInFront
 080538E8 thumb PlayerKong_HandleContacts
-080546FE thumb PlayerKong_sub_080546FE
-08054712 thumb PlayerKong_sub_08054712
-080547A0 thumb PlayerKong_sub_080547A0
-080547B2 thumb PlayerKong_sub_080547B2
-080548E2 thumb PlayerKong_sub_080548E2
-080548F2 thumb PlayerKong_sub_080548F2
-0805497E thumb PlayerKong_sub_0805497E
-08054992 thumb PlayerKong_sub_08054992
-08054998 thumb PlayerKong_sub_08054998
-080549B8 thumb PlayerKong_sub_080549B8
-080549CC thumb PlayerKong_sub_080549CC
-080549EC thumb sub_080549EC
-08054E2A thumb sub_08054E2A
-08056144 thumb sub_08056144
-08056146 thumb sub_08056146
-0805614C thumb sub_0805614C
-08057190 thumb sub_08057190
-08057328 thumb sub_08057328
-0805732C thumb sub_0805732C
-08057360 thumb sub_08057360
-08057362 thumb sub_08057362
-08057376 thumb PlayerKong_sub_08057376
 0805738C thumb PlayerKong_CanStomp
 08057398 thumb PlayerKong_CanStompImpl
 080573EC thumb Hitbox_IsBottomAbove
@@ -3920,8 +3945,8 @@
 080A1BB0 thumb Flights_AddRadarOam
 080A1EDC thumb Flights_InitGateMission
 080A1F60 thumb Flights_UpdateGateMission
-080A20D8 thumb sub_080A20D8 unreferenced
-080A20DC thumb sub_080A20DC unreferenced
+080A20D8 thumb Flights_UnusedStubA
+080A20DC thumb Flights_UnusedStubB
 080A20E0 thumb Flights_InitCounterMission
 080A2144 thumb Flights_UpdateCounterMission
 080A21E4 thumb Flights_InitMissionNone
@@ -4038,9 +4063,9 @@
 080A68F0 thumb Flights_PlacePlaneAtStart
 080A6938 thumb FlightsBiplane_PlayPositionalSfx
 080A6974 thumb FlightsBiplane_LoseLife
-080A69BC thumb sub_080A69BC unreferenced
-080A69D8 thumb sub_080A69D8 unreferenced
-080A69FC thumb sub_080A69FC unreferenced
+080A69BC thumb FlightsBiplane_UnusedCalcSpeed
+080A69D8 thumb FlightsBiplane_UnusedSameSign
+080A69FC thumb FlightsBiplane_UnusedScaleByDistance
 080A6A28 thumb FlightsHud_Init
 080A6B04 thumb FlightsHud_Draw
 080A6CD0 thumb FlightsHud_CreateSprites
@@ -4521,7 +4546,7 @@
 080B3898 thumb ParadeActor_StatePuftup
 080B3A78 thumb ParadeActor_StateLockjaw
 080B3B7C thumb ParadeActor_StateKlomp
-080B3C18 thumb Parade_State_080B3C18
+080B3C18 thumb ParadeActor_StateKlingerRope
 080B3D38 thumb ParadeActor_StateKlinger
 080B3E40 thumb ParadeActor_StateKaboing
 080B4024 thumb ParadeActor_StateKlampon
@@ -4531,19 +4556,19 @@
 080B46A0 thumb ParadeActor_StateKloak
 080B476C thumb ParadeActor_StateKannon
 080B4990 thumb ParadeActor_StateKruncha
-080B4B7C thumb ParadeActor_StateSkullCartRider
-080B4D34 thumb ParadeActor_State_080B4D34
+080B4B7C thumb ParadeActor_StateKlank
+080B4D34 thumb ParadeActor_StateKlankBarrel
 080B4E20 thumb ParadeActor_StateKackle
-080B4FBC thumb ParadeActor_StateKudgelLeap
+080B4FBC thumb ParadeActor_StateKlubba
 080B5110 thumb ParadeActor_StateKrow
-080B52F4 thumb ParadeActor_StateKleeverSpin
+080B52F4 thumb ParadeActor_StateKleever
 080B5388 thumb ParadeActor_StateKudgel
 080B5604 thumb ParadeActor_StateKingZing
 080B5740 thumb ParadeActor_StateKreepyKrow
 080B58A8 thumb ParadeActor_StateKerozene
 080B5AF4 thumb ParadeActor_StateKRool
 080B5C58 thumb ParadeActor_StateEnguarde
-080B5CDC thumb Parade_State_080B5CDC
+080B5CDC thumb ParadeActor_StateGlimmer
 080B5D70 thumb ParadeActor_StateClapper
 080B5FC0 thumb ParadeActor_StateRambiRider
 080B6080 thumb ParadeActor_StateSquawksRider
@@ -4793,7 +4818,6 @@
 080C1D18 thumb RacePanel_Draw
 080C1D9C thumb SaveSlotSelect_Init
 080C1E6C thumb SaveSlotSelect_Update
-080C2C96 thumb SaveSlotSelect_sub_080C2C96
 080C2CA4 thumb SaveSlotSelect_Draw
 080C2EF4 thumb SaveSlotSelect_VBlank
 080C2F00 thumb SaveSlotSelect_Destroy
@@ -4833,7 +4857,6 @@
 080C45E8 thumb PauseMenu_DrawText
 080C46E0 thumb PauseMenu_DrawLine
 080C47C8 thumb PauseMenu_Draw
-080C6002 thumb PauseMenu_sub_080C6002
 080C6006 thumb PauseMenu_DrawHeader
 080C61C8 thumb PauseMenu_VBlank
 080C61D4 thumb PauseMenu_Destroy
@@ -4974,7 +4997,6 @@
 080CBCA8 thumb RaceHud_DrawLapTimes
 080CBF30 thumb Race_SkipCountdown
 080CBF90 thumb Race_RunPhase
-080CC7D8 thumb Race_sub_080CC7D8
 080CC7EC thumb Racer_SetPalette
 080CC814 thumb Race_ExchangeLinkKeys
 080CC848 thumb Race_CheckPausePressed
@@ -4995,7 +5017,7 @@
 080CCE4C thumb Bubbles_UpdateEmitter
 080CCF70 thumb Bubbles_Draw
 080CCFC0 thumb CastleFx_Init
-080CCFFC thumb sub_080CCFFC unreferenced
+080CCFFC thumb CastleFx_UnusedStub
 080CD000 thumb CastleFx_Draw
 080CD094 thumb ChainLinkFx_Init
 080CD0B8 thumb IceFx_Init
@@ -5049,7 +5071,7 @@
 080CF188 thumb SpotlightFx_Init
 080CF1B8 thumb DustFx_StartShake
 080CF1E8 thumb DustFx_Spawn
-080CF270 thumb sub_080CF270 unreferenced
+080CF270 thumb DustFx_UnusedStub
 080CF274 thumb GlimmersGalleonFx_AddLight
 080CF3B0 thumb GlimmersGalleonFx_BuildLights
 080CF46C thumb SeaFx_BuildWave
@@ -5140,4 +5162,3 @@
 080D0E74 thumb memcpy
 080D0ED4 thumb strlen
 080D0F18 thumb Lfsr33Step_FromThumb
-080D0F1C arm arm_080D0F1C

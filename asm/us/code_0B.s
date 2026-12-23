@@ -5452,7 +5452,7 @@ _080B2B64:
 	bl Parade_SpawnActor
 	b _080B2EC2
 _080B2B98:
-	.word Parade_State_080B3C18+1
+	.word ParadeActor_StateKlingerRope+1
 _080B2B9C:
 	.word ParadeActor_StateKlinger+1
 _080B2BA0:
@@ -5595,7 +5595,7 @@ _080B2CB8:
 	ldr r0, _080B2CBC @ =0x080B4B7D
 	b _080B2DE2
 _080B2CBC:
-	.word ParadeActor_StateSkullCartRider+1
+	.word ParadeActor_StateKlank+1
 _080B2CC0:
 	ldr r0, _080B2CC8 @ =0x080B4E21
 	movs r1, #0x14
@@ -5612,7 +5612,7 @@ _080B2CCC:
 	b _080B2EC2
 	.hword 0x0000 @ alignment padding
 _080B2CDC:
-	.word ParadeActor_StateKudgelLeap+1
+	.word ParadeActor_StateKlubba+1
 _080B2CE0:
 	ldr r0, _080B2CF0 @ =0x080B5111
 _080B2CE2:
@@ -5634,7 +5634,7 @@ _080B2CFA:
 	b _080B2EC2
 	.hword 0x0000 @ alignment padding
 _080B2D04:
-	.word ParadeActor_StateKleeverSpin+1
+	.word ParadeActor_StateKleever+1
 _080B2D08:
 	ldr r0, _080B2D18 @ =0x080B5389
 	movs r1, #0x82
@@ -5765,7 +5765,7 @@ _080B2E06:
 	b _080B2EC2
 	.hword 0x0000 @ alignment padding
 _080B2E10:
-	.word Parade_State_080B5CDC+1
+	.word ParadeActor_StateGlimmer+1
 _080B2E14:
 	ldr r0, _080B2E24 @ =0x080B5D71
 	movs r1, #0x82
@@ -7573,8 +7573,8 @@ _080B3C10:
 _080B3C14:
 	.word 0xFFFFEC00
 
-	thumb_func_start Parade_State_080B3C18
-Parade_State_080B3C18:
+	thumb_func_start ParadeActor_StateKlingerRope
+ParadeActor_StateKlingerRope:
 	push {r4, r5, r6, r7, lr}
 	adds r6, r0, #0
 	adds r7, r1, #0
@@ -9534,8 +9534,8 @@ _080B4B74:
 _080B4B78:
 	.word 0xFFFFEC00
 
-	thumb_func_start ParadeActor_StateSkullCartRider
-ParadeActor_StateSkullCartRider:
+	thumb_func_start ParadeActor_StateKlank
+ParadeActor_StateKlank:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -9691,7 +9691,7 @@ _080B4CB4:
 	str r0, [r7]
 	b _080B4D20
 _080B4CBC:
-	.word ParadeActor_State_080B4D34+1
+	.word ParadeActor_StateKlankBarrel+1
 _080B4CC0:
 	.word 0x087FCEAC
 _080B4CC4:
@@ -9751,8 +9751,8 @@ _080B4D2C:
 _080B4D30:
 	.word 0xFFFFEC00
 
-	thumb_func_start ParadeActor_State_080B4D34
-ParadeActor_State_080B4D34:
+	thumb_func_start ParadeActor_StateKlankBarrel
+ParadeActor_StateKlankBarrel:
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	ldr r0, [r5, #0xc]
@@ -10068,8 +10068,8 @@ _080B4FAC:
 _080B4FB8:
 	.word 0xFFFFEC00
 
-	thumb_func_start ParadeActor_StateKudgelLeap
-ParadeActor_StateKudgelLeap:
+	thumb_func_start ParadeActor_StateKlubba
+ParadeActor_StateKlubba:
 	push {r4, r5, r6, r7, lr}
 	adds r5, r0, #0
 	adds r6, r1, #0
@@ -10472,8 +10472,8 @@ _080B52EC:
 _080B52F0:
 	.word 0x0000016B
 
-	thumb_func_start ParadeActor_StateKleeverSpin
-ParadeActor_StateKleeverSpin:
+	thumb_func_start ParadeActor_StateKleever
+ParadeActor_StateKleever:
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	ldr r0, [r5, #0xc]
@@ -11695,8 +11695,8 @@ _080B5CD4:
 _080B5CD8:
 	.word 0xFFFFEC00
 
-	thumb_func_start Parade_State_080B5CDC
-Parade_State_080B5CDC:
+	thumb_func_start ParadeActor_StateGlimmer
+ParadeActor_StateGlimmer:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, [r4, #0xc]

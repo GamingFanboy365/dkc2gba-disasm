@@ -814,7 +814,7 @@ OptionMenu_AddTextId:
 	lsls r4, r4, #0x10
 	asrs r4, r4, #0x10
 	adds r1, r4, #0
-	bl sub_0800DC2C
+	bl Text_CopyToBuffer
 	adds r2, r0, #0
 	str r6, [sp]
 	mov r0, r8
@@ -831,8 +831,8 @@ OptionMenu_AddTextId:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_080C061C
-sub_080C061C:
+	thumb_func_start OptionMenu_AddTextAlias
+OptionMenu_AddTextAlias:
 	push {r4, lr}
 	sub sp, #4
 	ldr r4, [sp, #0xc]
@@ -3674,8 +3674,8 @@ _080C1C10:
 _080C1C14:
 	.word 0x080DDEA4
 
-	thumb_func_start RaceMenu_sub_080C1C18
-RaceMenu_sub_080C1C18:
+	thumb_func_start RaceMenu_MapTrackIndex
+RaceMenu_MapTrackIndex:
 	push {lr}
 	cmp r0, #6
 	bhi _080C1C64
@@ -5457,7 +5457,7 @@ _080C2A40:
 	adds r4, #0xf6
 	movs r1, #0
 	ldrsh r0, [r4, r1]
-	bl RaceMenu_sub_080C1C18
+	bl RaceMenu_MapTrackIndex
 	adds r1, r7, #0
 	bl RaceMenu_IsTrackUnlocked
 	cmp r0, #0
@@ -5658,7 +5658,7 @@ _080C2BB4:
 	movs r1, #0
 	mov r2, sp
 	movs r3, #0
-	bl sub_0800179C
+	bl StrCpy
 	bl RaceRecords_IsNewGlobalBestLap
 	lsls r0, r0, #2
 	movs r5, #0x84
@@ -5816,7 +5816,7 @@ _080C2D0C:
 	adds r0, #0xf6
 	movs r2, #0
 	ldrsh r0, [r0, r2]
-	bl RaceMenu_sub_080C1C18
+	bl RaceMenu_MapTrackIndex
 	adds r1, r5, #0
 	bl RaceMenu_IsTrackUnlocked
 	cmp r0, #0
@@ -6519,7 +6519,7 @@ _080C3268:
 	ldr r0, [r7, #0x64]
 	cmp r0, #9
 	bls _080C3272
-	bl SaveSlotSelect_sub_080C409A
+	bl SaveSlotSelect_Update_L409A
 _080C3272:
 	lsls r0, r0, #2
 	ldr r1, _080C3280 @ =0x080C3284
@@ -6928,7 +6928,7 @@ _080C3598:
 	ldrsh r0, [r7, r3]
 	cmp r0, #3
 	bne _080C35A4
-	bl SaveSlotSelect_sub_080C409A
+	bl SaveSlotSelect_Update_L409A
 _080C35A4:
 	movs r4, #6
 	ldrsh r0, [r7, r4]
@@ -6939,7 +6939,7 @@ _080C35A4:
 	movs r2, #0xa
 	ldrsh r0, [r7, r2]
 	bl TextSprite_ResetWave
-	bl SaveSlotSelect_sub_080C409A
+	bl SaveSlotSelect_Update_L409A
 _080C35C0:
 	.word 0x030005C0
 _080C35C4:
@@ -7100,7 +7100,7 @@ _080C36DE:
 	ands r0, r1
 	cmp r0, #0
 	bne _080C36EC
-	bl SaveSlotSelect_sub_080C409A
+	bl SaveSlotSelect_Update_L409A
 _080C36EC:
 	movs r1, #8
 	ldrsh r0, [r7, r1]
@@ -7119,7 +7119,7 @@ _080C36EC:
 	str r0, [r2, #4]
 	movs r0, #0
 	str r0, [r7, #0x64]
-	bl SaveSlotSelect_sub_080C3F22
+	bl SaveSlotSelect_Update_L3F22
 	movs r0, r0
 _080C3718:
 	.word gKeysNew
@@ -7475,7 +7475,7 @@ _080C39BE:
 _080C3A0A:
 	movs r0, #8
 	str r0, [r7, #0x64]
-	b SaveSlotSelect_sub_080C409A
+	b SaveSlotSelect_Update_L409A
 _080C3A10:
 	.word 0x04000050
 _080C3A14:
@@ -7501,7 +7501,7 @@ _080C3A28:
 	bl Options_SetMusicVolumeLevel
 	bl Options_GetMusicVolumeLevel
 	bl Options_SetSfxVolumeLevel
-	b SaveSlotSelect_sub_080C409A
+	b SaveSlotSelect_Update_L409A
 	.hword 0x0000 @ alignment padding
 _080C3A50:
 	.word gLanguage
@@ -7528,7 +7528,7 @@ _080C3A54:
 	bl Effect_Destroy
 _080C3A86:
 	str r4, [r7, #0x64]
-	b SaveSlotSelect_sub_080C409A
+	b SaveSlotSelect_Update_L409A
 _080C3A8A:
 	adds r0, r7, #0
 	adds r0, #0x44
@@ -7875,7 +7875,7 @@ _080C3D3A:
 	ands r0, r1
 	cmp r0, #0
 	bne _080C3D46
-	b SaveSlotSelect_sub_080C409A
+	b SaveSlotSelect_Update_L409A
 _080C3D46:
 	movs r1, #6
 	ldrsh r0, [r7, r1]
@@ -7894,7 +7894,7 @@ _080C3D46:
 	str r0, [r2, #4]
 	movs r0, #0
 	str r0, [r7, #0x64]
-	b SaveSlotSelect_sub_080C3F22
+	b SaveSlotSelect_Update_L3F22
 	.hword 0x0000 @ alignment padding
 _080C3D70:
 	.word gKeysNew
@@ -8101,14 +8101,14 @@ _080C3EE2:
 	movs r0, #0x95
 	movs r1, #0x7f
 	bl PlaySfx
-	b SaveSlotSelect_sub_080C409A
+	b SaveSlotSelect_Update_L409A
 _080C3EF2:
 	ldrh r1, [r1]
 	movs r0, #2
 	ands r0, r1
 	cmp r0, #0
 	bne _080C3EFE
-	b SaveSlotSelect_sub_080C409A
+	b SaveSlotSelect_Update_L409A
 _080C3EFE:
 	movs r2, #6
 	ldrsh r0, [r7, r2]
@@ -8126,13 +8126,11 @@ _080C3EFE:
 	ands r0, r1
 	str r0, [r2, #4]
 	str r4, [r7, #0x64]
-
-	thumb_func_start SaveSlotSelect_sub_080C3F22
-SaveSlotSelect_sub_080C3F22:
+SaveSlotSelect_Update_L3F22:
 _080C3F22:
 	movs r0, #3
 	strh r0, [r7, #0x1c]
-	b SaveSlotSelect_sub_080C409A
+	b SaveSlotSelect_Update_L409A
 _080C3F28:
 	adds r0, r7, #0
 	adds r0, #0x62
@@ -8232,7 +8230,7 @@ _080C3FDC:
 _080C3FEC:
 	movs r3, #0
 	bl Sprite_Draw
-	b SaveSlotSelect_sub_080C409A
+	b SaveSlotSelect_Update_L409A
 _080C3FF4:
 	adds r0, r7, #0
 	adds r0, #0x62
@@ -8286,7 +8284,7 @@ _080C4044:
 	movs r0, #0
 	strh r4, [r7, #0x1c]
 	str r0, [r7, #0x64]
-	b SaveSlotSelect_sub_080C409A
+	b SaveSlotSelect_Update_L409A
 _080C4064:
 	.word 0x04000050
 _080C4068:
@@ -8314,9 +8312,7 @@ _080C4078:
 	movs r2, #0x4c
 	movs r3, #0
 	bl Sprite_Draw
-
-	thumb_func_start SaveSlotSelect_sub_080C409A
-SaveSlotSelect_sub_080C409A:
+SaveSlotSelect_Update_L409A:
 _080C409A:
 	pop {r3, r4, r5}
 	mov r8, r3
@@ -8803,7 +8799,7 @@ _080C4456:
 	adds r0, r5, #0
 	movs r1, #0
 	movs r3, #0
-	bl sub_080016AC
+	bl Vec2_CosAngle
 	cmp r4, #9
 	bgt _080C447C
 	movs r0, #0x30
@@ -8825,7 +8821,7 @@ _080C4484:
 	movs r1, #0
 	mov r2, r8
 	movs r3, #0
-	bl sub_080016AC
+	bl Vec2_CosAngle
 	ldr r4, _080C44FC @ =0x00001001
 	adds r0, r5, #0
 	adds r1, r4, #0
@@ -8840,7 +8836,7 @@ _080C4484:
 	mov r0, sb
 	movs r1, #0
 	movs r3, #0
-	bl sub_080016AC
+	bl Vec2_CosAngle
 	mov r0, sb
 	adds r1, r4, #0
 	bl TextSprite_Create
@@ -12605,7 +12601,7 @@ _080C624A:
 _080C6260:
 	ldr r0, [sp, #0x2c]
 	str r0, [r7, #0x10]
-	bl PauseMenu_sub_080C7454
+	bl PauseMenu_Draw_L7454
 _080C6268:
 	.word 0x0000035A
 _080C626C:
@@ -13698,13 +13694,13 @@ _080C6B10:
 	adds r5, r0, #0
 	ldr r1, _080C6C18 @ =0x0000035F
 	adds r0, r6, #0
-	bl sub_0800DC2C
+	bl Text_CopyToBuffer
 	adds r4, r0, #0
 	ldr r2, _080C6C1C @ =0x080E79C4
 	adds r0, r6, #0
 	adds r1, r4, #0
 	movs r3, #0
-	bl sub_080016AC
+	bl Vec2_CosAngle
 	ldr r0, _080C6C20 @ =gGameState
 	ldr r3, _080C6C24 @ =0x00000236
 	adds r0, r0, r3
@@ -13716,7 +13712,7 @@ _080C6B10:
 	adds r1, r4, #0
 	adds r2, r5, #0
 	movs r3, #0
-	bl sub_080016AC
+	bl Vec2_CosAngle
 	adds r0, r5, #0
 	bl Free
 	adds r0, r6, #0
@@ -13847,7 +13843,7 @@ _080C6C48:
 	bl PauseMenu_DrawText
 	ldr r0, [sp, #0x3c]
 	str r0, [r7, #0x10]
-	b PauseMenu_sub_080C7454
+	b PauseMenu_Draw_L7454
 	.hword 0x0000 @ alignment padding
 _080C6CB0:
 	.word 0x030001BC
@@ -14768,7 +14764,7 @@ _080C73C0:
 	adds r5, r0, #0
 	movs r3, #6
 	ldrsh r1, [r4, r3]
-	bl sub_0800DC2C
+	bl Text_CopyToBuffer
 	adds r1, r0, #0
 	adds r2, r5, #0
 	ldrb r0, [r5]
@@ -14816,9 +14812,7 @@ _080C744A:
 	ldr r2, [r1]
 	movs r1, #5
 	bl Sprite_CopyAttributes
-
-	thumb_func_start PauseMenu_sub_080C7454
-PauseMenu_sub_080C7454:
+PauseMenu_Draw_L7454:
 _080C7454:
 	movs r0, #1
 	str r0, [r7, #8]
@@ -26540,8 +26534,8 @@ _080CCBD0:
 _080CCBD4:
 	.word 0x00000282
 
-	thumb_func_start Race_sub_080CCBD8
-Race_sub_080CCBD8:
+	thumb_func_start Racer_CalcPosition
+Racer_CalcPosition:
 	push {r4, r5, r6, r7, lr}
 	adds r5, r0, #0
 	ldr r4, [r5, #0x7c]
@@ -26766,7 +26760,7 @@ _080CCD58:
 	str r0, [r2, #0x10]
 _080CCD7C:
 	adds r0, r6, #0
-	bl Race_sub_080CCBD8
+	bl Racer_CalcPosition
 	ldr r2, [r4]
 	ldr r0, [r2, #0x6c]
 	adds r0, #1
@@ -29242,19 +29236,19 @@ Bubbles_Draw:
 	mov r1, sp
 	adds r2, r5, #0
 	adds r3, r6, #0
-	bl ParticlesArm_Entry
+	bl Particles_BuildOam_Thumb
 	adds r0, r4, #0
 	adds r0, #0x58
 	mov r1, sp
 	adds r2, r5, #0
 	adds r3, r6, #0
-	bl ParticlesArm_Entry
+	bl Particles_BuildOam_Thumb
 	adds r4, #0xac
 	adds r0, r4, #0
 	mov r1, sp
 	adds r2, r5, #0
 	adds r3, r6, #0
-	bl ParticlesArm_Entry
+	bl Particles_BuildOam_Thumb
 	add sp, #4
 	pop {r4, r5, r6}
 	pop {r0}
@@ -29295,8 +29289,8 @@ _080CE0B0:
 _080CE0B4:
 	.word 0x0000FFFC
 
-	thumb_func_start sub_080CE0B8
-sub_080CE0B8:
+	thumb_func_start CastleFx_UnusedStub
+CastleFx_UnusedStub:
 	bx lr
 	.hword 0x0000 @ alignment padding
 

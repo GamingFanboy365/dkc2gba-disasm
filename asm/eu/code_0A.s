@@ -2434,7 +2434,7 @@ _080A121C:
 	beq _080A1296
 	adds r0, r7, #0
 	adds r1, r4, #0
-	bl FlightsCargo_sub_080ABD94
+	bl FlightsFlitter_IsHoldingCargo
 	cmp r0, #0
 	beq _080A1296
 	adds r0, r4, #0
@@ -2962,8 +2962,8 @@ FlightsGoal_SetClosedSprite:
 	strh r0, [r1, #2]
 	bx lr
 
-	thumb_func_start sub_080A15F8
-sub_080A15F8:
+	thumb_func_start FlightsGoal_IsClosed
+FlightsGoal_IsClosed:
 	push {lr}
 	ldr r1, [r0, #0x20]
 	ldr r0, _080A160C @ =0x080A12C9
@@ -5449,7 +5449,7 @@ _080A282A:
 	cmp r1, r0
 	bne _080A2882
 	adds r0, r6, #0
-	bl sub_080A15F8
+	bl FlightsGoal_IsClosed
 	cmp r0, #0
 	bne _080A2882
 	adds r0, r6, #0
@@ -5833,13 +5833,13 @@ _080A2B24:
 _080A2B28:
 	.word 0x00000125
 
-	thumb_func_start sub_080A2B2C
-sub_080A2B2C:
+	thumb_func_start Flights_UnusedStubA
+Flights_UnusedStubA:
 	bx lr
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_080A2B30
-sub_080A2B30:
+	thumb_func_start Flights_UnusedStubB
+Flights_UnusedStubB:
 	bx lr
 	.hword 0x0000 @ alignment padding
 
@@ -9634,7 +9634,7 @@ _080A484A:
 	rsbs r5, r5, #0
 	cmp r0, r5
 	bne _080A486C
-	bl sub_08028ED0
+	bl Pause_CreatePausedSprite
 	ldr r1, [r4]
 	adds r2, r7, #0
 	adds r1, r1, r2
@@ -15510,8 +15510,8 @@ _080A743A:
 _080A745C:
 	.word 0x00000123
 
-	thumb_func_start sub_080A7460
-sub_080A7460:
+	thumb_func_start FlightsBiplane_UnusedCalcSpeed
+FlightsBiplane_UnusedCalcSpeed:
 	push {lr}
 	adds r1, r0, #0
 	movs r0, #0x80
@@ -15526,8 +15526,8 @@ sub_080A7460:
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_080A747C
-sub_080A747C:
+	thumb_func_start FlightsBiplane_UnusedSameSign
+FlightsBiplane_UnusedSameSign:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	adds r0, r1, #0
@@ -15547,8 +15547,8 @@ _080A7498:
 	bx r1
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_080A74A0
-sub_080A74A0:
+	thumb_func_start FlightsBiplane_UnusedScaleByDistance
+FlightsBiplane_UnusedScaleByDistance:
 	push {r4, r5, lr}
 	adds r5, r1, #0
 	movs r4, #0x80
@@ -18770,8 +18770,8 @@ FlightsNpc291_StartFlicker:
 _080A8D14:
 	.word FlightsNpc291_StateFlicker+1
 
-	thumb_func_start FlightsZinger_sub_080A8D18
-FlightsZinger_sub_080A8D18:
+	thumb_func_start FlightsNpc291_ResetToHang
+FlightsNpc291_ResetToHang:
 	ldr r2, [r0, #0x7c]
 	movs r3, #0
 	str r3, [r2, #4]
@@ -22189,7 +22189,7 @@ _080AA5E6:
 	adds r1, r4, #0
 	bl Actor_FindByClass
 	adds r4, r0, #0
-	bl sub_080A15F8
+	bl FlightsGoal_IsClosed
 	cmp r0, #0
 	beq _080AA5FC
 	adds r6, #1
@@ -24386,7 +24386,7 @@ FlightsZinger_HandleMessage:
 	bne _080AB5F0
 _080AB5E0:
 	adds r0, r1, #0
-	bl FlightsZinger_sub_080A8D18
+	bl FlightsNpc291_ResetToHang
 	b _080AB5F6
 _080AB5E8:
 	.word FlightsZinger_StateReturnHome+1
@@ -25407,8 +25407,8 @@ _080ABD8A:
 	bx r1
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start FlightsCargo_sub_080ABD94
-FlightsCargo_sub_080ABD94:
+	thumb_func_start FlightsFlitter_IsHoldingCargo
+FlightsFlitter_IsHoldingCargo:
 	push {lr}
 	adds r2, r0, #0
 	ldr r3, [r2, #0x7c]
@@ -28292,7 +28292,7 @@ _080AD3D6:
 	ldr r0, [r0, #8]
 	cmp r0, #0
 	bne _080AD43A
-	bl sub_08028ED0
+	bl Pause_CreatePausedSprite
 	ldr r1, [r5]
 	adds r1, #0x50
 	strh r0, [r1]

@@ -7981,7 +7981,7 @@ WorldMap_SetNameText:
 	ldr r2, [r0, #0x10]
 	ldr r4, [r0, #4]
 	ldr r0, [sp, #0x14]
-	bl sub_0800DC94
+	bl Text_CopyLine
 	str r0, [sp, #0x10]
 	ldr r0, _08023DA0 @ =0x03000BC8
 	ldr r2, [r0]
@@ -8325,7 +8325,7 @@ _0802400C:
 	ldr r0, [sp, #0x14]
 	ldr r1, [sp, #0x10]
 	movs r3, #0
-	bl sub_080016AC
+	bl Vec2_CosAngle
 _08024018:
 	mov r0, sb
 	cmp r0, #0
@@ -25841,7 +25841,7 @@ _0802C80E:
 	beq _0802C888
 	ldr r0, [r2, #0x28]
 	ldr r1, [r2, #0x20]
-	bl sub_0800D3BC
+	bl Text_AtEnd
 	cmp r0, #0
 	beq _0802C888
 	ldr r0, [r6]
@@ -25877,7 +25877,7 @@ _0802C89C:
 	ldr r0, [r0, #0x4c]
 	ldr r1, _0802C8D8 @ =gKeysNew
 	ldrh r1, [r1]
-	bl sub_0800D5D8
+	bl TextBox_Update
 	cmp r0, #0
 	beq _0802C8B4
 	ldr r1, [r4]
@@ -26093,7 +26093,7 @@ _0802CA32:
 	ldr r0, [r0, #0x4c]
 	ldr r1, _0802CA94 @ =gKeysNew
 	ldrh r1, [r1]
-	bl sub_0800D5D8
+	bl TextBox_Update
 _0802CA7A:
 	cmp r0, #0
 	beq _0802CB2E
@@ -26158,7 +26158,7 @@ _0802CABA:
 	ldr r0, [r0, #0x4c]
 	ldr r1, _0802CB18 @ =gKeysNew
 	ldrh r1, [r1]
-	bl sub_0800D5D8
+	bl TextBox_Update
 	cmp r0, #0
 	beq _0802CB2E
 	ldr r1, [r4]
@@ -26586,7 +26586,7 @@ _0802CE2E:
 	ldr r0, _0802CEDC @ =gKeysNew
 	ldrh r1, [r0]
 	adds r0, r2, #0
-	bl sub_0800D5D8
+	bl TextBox_Update
 	cmp r0, #0
 	beq _0802CE6E
 	ldr r1, [r4]
@@ -26711,7 +26711,7 @@ _0802CF3C:
 	str r1, [r0, #0xc]
 	ldr r1, _0802CFA0 @ =gKeysNew
 	ldrh r1, [r1]
-	bl sub_0800D5D8
+	bl TextBox_Update
 	cmp r0, #0
 	beq _0802CF74
 	bl Level_StartLeaving
@@ -32867,10 +32867,10 @@ _0802FDAA:
 	adds r0, r4, #0
 	movs r1, #0
 	movs r3, #0
-	bl sub_080016AC
+	bl Vec2_CosAngle
 	adds r0, r4, #0
 	movs r1, #0
-	bl sub_080019E0
+	bl StrLen
 	adds r0, r4, r0
 	movs r1, #0xf
 	bl IntToStr

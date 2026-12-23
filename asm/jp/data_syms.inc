@@ -77,6 +77,12 @@
 	.set gObjGroup4Segments, 0x03003664
 	.set gRoomFxState, 0x03003708
 	.set gEepromType, 0x03003714
+	.set gNibbleBitReverse, 0x08014D24
+	.set gSndEnvPhaseTable, 0x08032C00
+	.set gSndSongEventTable, 0x0803311C
+	.set gSndPitchTable, 0x080341C4
+	.set gSndEnvRateTable, 0x080343C4
+	.set gSndVibratoTable, 0x08034428
 	.set gRomDataStart, 0x080D1FA0
 	.set gFramesPerTimeUnit, 0x080D1FDC
 	.set gEepromType4K, 0x080E7E14

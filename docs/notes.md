@@ -97,9 +97,17 @@ source, and most have not been checked in a running game. The Funky's Flights, c
 the least certain. Numbers in a name (`Marker75`, `FlightsEnemy297`, `KRoolPart329`) are actor classes whose identity
 is not settled. `GetField14`-style names mean only the offset is known.
 
-Not done yet: a few KB of ARM code in the code area is still `.incbin`'d (`0x080319A4`, 4 KB, near the sound code, and
-smaller pieces such as `0x08013E50`), and about 20 unnamed "functions" are really pieces of larger ones, mostly of
-`PlayerKong_HandleContacts`. The largest `.incbin` there (`0x080332B0`, 66 KB) appears to be data.
+## What is still raw in the code area
+
+Every function found has a name and is decoded. The remaining `.incbin`s there are data and padding: the cartridge
+header, two sound jump tables, alignment bytes, and a 66 KB block at `0x080332B0` (sound pitch, envelope and vibrato
+tables, sound driver error messages, background tile animations and the banana layouts used by `Bananas_InitForRoom`).
+
+Labels ending in `_Lxxxx` are places inside a function that a long jump lands on, so they are not counted as functions.
+
+ARM code: the interrupt dispatcher, Huffman decompressor, maths helpers and the sound mixer (`SndArm_*`) are the same
+code as DKC3's and were matched by their bytes. `Link_IrqDispatcher` and `Link_MultiSerialIrq` are used by the link
+cable code, which copies them to RAM.
 
 ## Names carried over from DKC3
 

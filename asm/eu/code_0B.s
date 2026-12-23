@@ -7095,7 +7095,7 @@ _080B3768:
 	bl Parade_SpawnActor
 	b _080B3AC6
 _080B379C:
-	.word Parade_State_080B481C+1
+	.word ParadeActor_StateKlingerRope+1
 _080B37A0:
 	.word ParadeActor_StateKlinger+1
 _080B37A4:
@@ -7238,7 +7238,7 @@ _080B38BC:
 	ldr r0, _080B38C0 @ =0x080B5781
 	b _080B39E6
 _080B38C0:
-	.word ParadeActor_StateSkullCartRider+1
+	.word ParadeActor_StateKlank+1
 _080B38C4:
 	ldr r0, _080B38CC @ =0x080B5A25
 	movs r1, #0x14
@@ -7255,7 +7255,7 @@ _080B38D0:
 	b _080B3AC6
 	.hword 0x0000 @ alignment padding
 _080B38E0:
-	.word ParadeActor_StateKudgelLeap+1
+	.word ParadeActor_StateKlubba+1
 _080B38E4:
 	ldr r0, _080B38F4 @ =0x080B5D15
 _080B38E6:
@@ -7277,7 +7277,7 @@ _080B38FE:
 	b _080B3AC6
 	.hword 0x0000 @ alignment padding
 _080B3908:
-	.word ParadeActor_StateKleeverSpin+1
+	.word ParadeActor_StateKleever+1
 _080B390C:
 	ldr r0, _080B391C @ =0x080B5F8D
 	movs r1, #0x82
@@ -7408,7 +7408,7 @@ _080B3A0A:
 	b _080B3AC6
 	.hword 0x0000 @ alignment padding
 _080B3A14:
-	.word Parade_State_080B68E0+1
+	.word ParadeActor_StateGlimmer+1
 _080B3A18:
 	ldr r0, _080B3A28 @ =0x080B6975
 	movs r1, #0x82
@@ -9216,8 +9216,8 @@ _080B4814:
 _080B4818:
 	.word 0xFFFFEC00
 
-	thumb_func_start Parade_State_080B481C
-Parade_State_080B481C:
+	thumb_func_start ParadeActor_StateKlingerRope
+ParadeActor_StateKlingerRope:
 	push {r4, r5, r6, r7, lr}
 	adds r6, r0, #0
 	adds r7, r1, #0
@@ -11177,8 +11177,8 @@ _080B5778:
 _080B577C:
 	.word 0xFFFFEC00
 
-	thumb_func_start ParadeActor_StateSkullCartRider
-ParadeActor_StateSkullCartRider:
+	thumb_func_start ParadeActor_StateKlank
+ParadeActor_StateKlank:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -11334,7 +11334,7 @@ _080B58B8:
 	str r0, [r7]
 	b _080B5924
 _080B58C0:
-	.word ParadeActor_State_080B5938+1
+	.word ParadeActor_StateKlankBarrel+1
 _080B58C4:
 	.word 0x087F8CE4
 _080B58C8:
@@ -11394,8 +11394,8 @@ _080B5930:
 _080B5934:
 	.word 0xFFFFEC00
 
-	thumb_func_start ParadeActor_State_080B5938
-ParadeActor_State_080B5938:
+	thumb_func_start ParadeActor_StateKlankBarrel
+ParadeActor_StateKlankBarrel:
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	ldr r0, [r5, #0xc]
@@ -11711,8 +11711,8 @@ _080B5BB0:
 _080B5BBC:
 	.word 0xFFFFEC00
 
-	thumb_func_start ParadeActor_StateKudgelLeap
-ParadeActor_StateKudgelLeap:
+	thumb_func_start ParadeActor_StateKlubba
+ParadeActor_StateKlubba:
 	push {r4, r5, r6, r7, lr}
 	adds r5, r0, #0
 	adds r6, r1, #0
@@ -12115,8 +12115,8 @@ _080B5EF0:
 _080B5EF4:
 	.word 0x0000015D
 
-	thumb_func_start ParadeActor_StateKleeverSpin
-ParadeActor_StateKleeverSpin:
+	thumb_func_start ParadeActor_StateKleever
+ParadeActor_StateKleever:
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	ldr r0, [r5, #0xc]
@@ -13338,8 +13338,8 @@ _080B68D8:
 _080B68DC:
 	.word 0xFFFFEC00
 
-	thumb_func_start Parade_State_080B68E0
-Parade_State_080B68E0:
+	thumb_func_start ParadeActor_StateGlimmer
+ParadeActor_StateGlimmer:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, [r4, #0xc]
@@ -17893,7 +17893,7 @@ DashLinkResults_CreateTexts:
 	adds r1, r5, #0
 	movs r2, #0
 	movs r3, #0
-	bl sub_080C0018
+	bl OptionMenu_AddTextAlias
 	movs r0, #1
 	mov r8, r0
 	str r0, [sp]
@@ -17901,7 +17901,7 @@ DashLinkResults_CreateTexts:
 	adds r1, r4, #0
 	movs r2, #0
 	movs r3, #0
-	bl sub_080C0018
+	bl OptionMenu_AddTextAlias
 	adds r0, r5, #0
 	bl Free
 	adds r0, r4, #0
@@ -18691,7 +18691,7 @@ _080B937E:
 	movs r1, #0
 	adds r2, r4, #0
 	movs r3, #0
-	bl sub_080016AC
+	bl Vec2_CosAngle
 	adds r0, r4, #0
 	bl Free
 	b _080B93CC
@@ -20445,7 +20445,7 @@ _080BA0A8:
 	mov r0, r8
 	adds r1, r6, #0
 	movs r3, #0
-	bl sub_080016AC
+	bl Vec2_CosAngle
 	b _080BA166
 	.hword 0x0000 @ alignment padding
 _080BA118:
@@ -20483,7 +20483,7 @@ _080BA148:
 	mov r0, r8
 	adds r1, r6, #0
 	movs r3, #0
-	bl sub_080016AC
+	bl Vec2_CosAngle
 _080BA166:
 	mov r0, sl
 	adds r1, r5, #0
@@ -20493,7 +20493,7 @@ _080BA166:
 	adds r1, r6, #0
 	mov r2, sl
 	movs r3, #0
-	bl sub_080016AC
+	bl Vec2_CosAngle
 	ldr r0, _080BA23C @ =0xFFFFFF00
 	ands r0, r6
 	movs r1, #1
@@ -23391,7 +23391,7 @@ _080BB7AA:
 	adds r1, r4, #0
 	movs r2, #0
 	movs r3, #0
-	bl sub_080C0018
+	bl OptionMenu_AddTextAlias
 	adds r0, r4, #0
 	bl Free
 	b _080BB804
@@ -26410,8 +26410,8 @@ PlayerCountSelect_Destroy:
 _080BCEC0:
 	.word 0x030005C0
 
-	thumb_func_start sub_080BCEC4
-sub_080BCEC4:
+	thumb_func_start VideoHeroes_SortScores
+VideoHeroes_SortScores:
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x10
 	str r0, [sp]
@@ -26472,8 +26472,8 @@ _080BCF1E:
 	bx r0
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_080BCF34
-sub_080BCF34:
+	thumb_func_start VideoHeroes_Init
+VideoHeroes_Init:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -26746,7 +26746,7 @@ _080BCF8A:
 	beq _080BD1B8
 	strh r0, [r6]
 	adds r0, r7, #0
-	bl sub_080BCEC4
+	bl VideoHeroes_SortScores
 	movs r2, #0
 	ldrsh r0, [r4, r2]
 	str r0, [r5]
@@ -26765,7 +26765,7 @@ _080BD1B8:
 	ldrh r1, [r1, #0xc]
 	strh r1, [r6]
 	adds r0, r7, #0
-	bl sub_080BCEC4
+	bl VideoHeroes_SortScores
 	movs r4, #0
 	movs r2, #0x24
 	adds r2, r2, r7

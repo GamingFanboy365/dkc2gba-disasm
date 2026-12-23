@@ -7173,7 +7173,7 @@ Parade_CreateNameText:
 	adds r0, r0, r1
 	ldr r1, [r0]
 	adds r0, r5, #0
-	bl sub_0800DC2C
+	bl Text_CopyToBuffer
 	adds r1, r0, #0
 	adds r0, r5, #0
 	bl TextSprite_Create
@@ -7759,7 +7759,7 @@ _080B3D44:
 	bl Parade_SpawnActor
 	b _080B40A2
 _080B3D78:
-	.word Parade_State_080B4DF8+1
+	.word ParadeActor_StateKlingerRope+1
 _080B3D7C:
 	.word ParadeActor_StateKlinger+1
 _080B3D80:
@@ -7902,7 +7902,7 @@ _080B3E98:
 	ldr r0, _080B3E9C @ =0x080B5D51
 	b _080B3FC2
 _080B3E9C:
-	.word ParadeActor_StateSkullCartRider+1
+	.word ParadeActor_StateKlank+1
 _080B3EA0:
 	ldr r0, _080B3EA8 @ =0x080B5FFD
 	movs r1, #0x14
@@ -7919,7 +7919,7 @@ _080B3EAC:
 	b _080B40A2
 	.hword 0x0000 @ alignment padding
 _080B3EBC:
-	.word ParadeActor_StateKudgelLeap+1
+	.word ParadeActor_StateKlubba+1
 _080B3EC0:
 	ldr r0, _080B3ED0 @ =0x080B62F1
 _080B3EC2:
@@ -7941,7 +7941,7 @@ _080B3EDA:
 	b _080B40A2
 	.hword 0x0000 @ alignment padding
 _080B3EE4:
-	.word ParadeActor_StateKleeverSpin+1
+	.word ParadeActor_StateKleever+1
 _080B3EE8:
 	ldr r0, _080B3EF8 @ =0x080B6569
 	movs r1, #0x82
@@ -8072,7 +8072,7 @@ _080B3FE6:
 	b _080B40A2
 	.hword 0x0000 @ alignment padding
 _080B3FF0:
-	.word Parade_State_080B6EC4+1
+	.word ParadeActor_StateGlimmer+1
 _080B3FF4:
 	ldr r0, _080B4004 @ =0x080B6F59
 	movs r1, #0x82
@@ -9880,8 +9880,8 @@ _080B4DF0:
 _080B4DF4:
 	.word 0xFFFFEC00
 
-	thumb_func_start Parade_State_080B4DF8
-Parade_State_080B4DF8:
+	thumb_func_start ParadeActor_StateKlingerRope
+ParadeActor_StateKlingerRope:
 	push {r4, r5, r6, r7, lr}
 	adds r6, r0, #0
 	adds r7, r1, #0
@@ -11835,8 +11835,8 @@ _080B5D48:
 _080B5D4C:
 	.word 0xFFFFEC00
 
-	thumb_func_start ParadeActor_StateSkullCartRider
-ParadeActor_StateSkullCartRider:
+	thumb_func_start ParadeActor_StateKlank
+ParadeActor_StateKlank:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -11994,7 +11994,7 @@ _080B5E8C:
 	str r0, [r7]
 	b _080B5EF8
 _080B5E94:
-	.word ParadeActor_State_080B5F0C+1
+	.word ParadeActor_StateKlankBarrel+1
 _080B5E98:
 	.word 0x087E16DC
 _080B5E9C:
@@ -12054,8 +12054,8 @@ _080B5F04:
 _080B5F08:
 	.word 0xFFFFEC00
 
-	thumb_func_start ParadeActor_State_080B5F0C
-ParadeActor_State_080B5F0C:
+	thumb_func_start ParadeActor_StateKlankBarrel
+ParadeActor_StateKlankBarrel:
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	ldr r0, [r5, #0xc]
@@ -12375,8 +12375,8 @@ _080B618C:
 _080B6198:
 	.word 0xFFFFEC00
 
-	thumb_func_start ParadeActor_StateKudgelLeap
-ParadeActor_StateKudgelLeap:
+	thumb_func_start ParadeActor_StateKlubba
+ParadeActor_StateKlubba:
 	push {r4, r5, r6, r7, lr}
 	adds r5, r0, #0
 	adds r6, r1, #0
@@ -12779,8 +12779,8 @@ _080B64CC:
 _080B64D0:
 	.word 0x0000015F
 
-	thumb_func_start ParadeActor_StateKleeverSpin
-ParadeActor_StateKleeverSpin:
+	thumb_func_start ParadeActor_StateKleever
+ParadeActor_StateKleever:
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	ldr r0, [r5, #0xc]
@@ -14006,8 +14006,8 @@ _080B6EBC:
 _080B6EC0:
 	.word 0xFFFFEC00
 
-	thumb_func_start Parade_State_080B6EC4
-Parade_State_080B6EC4:
+	thumb_func_start ParadeActor_StateGlimmer
+ParadeActor_StateGlimmer:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, [r4, #0xc]
@@ -15694,7 +15694,7 @@ _080B7C34:
 	bl AllocA
 	adds r4, r0, #0
 	movs r1, #3
-	bl sub_0800DC2C
+	bl Text_CopyToBuffer
 	movs r1, #2
 	orrs r1, r0
 	adds r0, r4, #0
@@ -15876,7 +15876,7 @@ _080B7DA0:
 	adds r0, r0, r1
 	ldr r1, [r0]
 	adds r0, r5, #0
-	bl sub_0800DC2C
+	bl Text_CopyToBuffer
 	movs r1, #2
 	orrs r1, r0
 	adds r0, r5, #0
@@ -17117,7 +17117,7 @@ _080B87C6:
 	movs r1, #0
 	mov r2, sp
 	movs r3, #0
-	bl sub_0800179C
+	bl StrCpy
 	adds r0, r6, #0
 	adds r0, #0x84
 	movs r1, #2
@@ -17813,7 +17813,7 @@ DashIntro_Update:
 	str r1, [r0, #0xc]
 	ldr r1, _080B8D78 @ =gKeysNew
 	ldrh r1, [r1]
-	bl sub_0800D5D8
+	bl TextBox_Update
 	cmp r0, #0
 	beq _080B8D6E
 	ldr r1, _080B8D7C @ =gGameState
@@ -17922,7 +17922,7 @@ _080B8E08:
 	cmp r4, #0
 	bge _080B8E08
 	ldr r0, _080B8F04 @ =0x00002710
-	bl Credits_sub_0800DD48
+	bl Text_CountLines
 	str r0, [r6, #0xc]
 	movs r0, #0x28
 	str r0, [r6, #8]
@@ -18098,7 +18098,7 @@ Credits_AddLines:
 	adds r6, r0, #0
 	adds r1, r4, #0
 	adds r2, r5, #0
-	bl sub_0800DC94
+	bl Text_CopyLine
 	movs r2, #0
 	ldrh r1, [r6]
 	ldr r0, _080B8FA0 @ =0x0000FFFD
@@ -18565,7 +18565,7 @@ DashLinkResults_CreateTexts:
 	adds r1, r5, #0
 	movs r2, #0
 	movs r3, #0
-	bl sub_080C061C
+	bl OptionMenu_AddTextAlias
 	movs r0, #1
 	mov r8, r0
 	str r0, [sp]
@@ -18573,7 +18573,7 @@ DashLinkResults_CreateTexts:
 	adds r1, r4, #0
 	movs r2, #0
 	movs r3, #0
-	bl sub_080C061C
+	bl OptionMenu_AddTextAlias
 	adds r0, r5, #0
 	bl Free
 	adds r0, r4, #0
@@ -19361,7 +19361,7 @@ _080B9966:
 	movs r1, #0
 	adds r2, r4, #0
 	movs r3, #0
-	bl sub_080016AC
+	bl Vec2_CosAngle
 	adds r0, r4, #0
 	bl Free
 	b _080B99B4
@@ -19471,7 +19471,7 @@ _080B9A50:
 	str r1, [r0, #0xc]
 	ldr r1, _080B9A84 @ =gKeysNew
 	ldrh r1, [r1]
-	bl sub_0800D5D8
+	bl TextBox_Update
 	cmp r0, #0
 	bne _080B9A7C
 	b _080B9D9A
@@ -19607,7 +19607,7 @@ _080B9B3E:
 	str r1, [r0, #0xc]
 	ldr r1, _080B9B74 @ =gKeysNew
 	ldrh r1, [r1]
-	bl sub_0800D5D8
+	bl TextBox_Update
 	cmp r0, #0
 	bne _080B9B6A
 	b _080B9D9A
@@ -19672,7 +19672,7 @@ _080B9BB6:
 	str r1, [r0, #0xc]
 	ldr r1, _080B9BEC @ =gKeysNew
 	ldrh r1, [r1]
-	bl sub_0800D5D8
+	bl TextBox_Update
 	cmp r0, #0
 	bne _080B9BE2
 	b _080B9D9A
@@ -19723,7 +19723,7 @@ _080B9C24:
 _080B9C36:
 	ldrh r1, [r2]
 	adds r0, r3, #0
-	bl sub_0800D5D8
+	bl TextBox_Update
 	cmp r0, #0
 	bne _080B9C44
 	b _080B9D9A
@@ -19883,7 +19883,7 @@ _080B9D5C:
 	str r1, [r0, #0xc]
 	ldr r1, _080B9DB0 @ =gKeysNew
 	ldrh r1, [r1]
-	bl sub_0800D5D8
+	bl TextBox_Update
 	cmp r0, #0
 	beq _080B9D9A
 	ldr r0, _080B9DB4 @ =0x030005C0
@@ -20239,7 +20239,7 @@ _080BA014:
 	movs r1, #0
 	mov r2, sp
 	movs r3, #0
-	bl sub_0800179C
+	bl StrCpy
 	movs r1, #0x92
 	lsls r1, r1, #1
 	adds r0, r5, r1
@@ -21114,13 +21114,13 @@ _080BA698:
 	movs r1, #0xd0
 	lsls r1, r1, #2
 	mov r0, r8
-	bl sub_0800DC2C
+	bl Text_CopyToBuffer
 	adds r6, r0, #0
 	ldr r2, _080BA70C @ =0x080D9078
 	mov r0, r8
 	adds r1, r6, #0
 	movs r3, #0
-	bl sub_080016AC
+	bl Vec2_CosAngle
 	b _080BA752
 _080BA708:
 	.word gGameState
@@ -21149,13 +21149,13 @@ _080BA734:
 	adds r5, r0, #0
 	ldr r1, _080BA820 @ =0x0000033F
 	mov r0, r8
-	bl sub_0800DC2C
+	bl Text_CopyToBuffer
 	adds r6, r0, #0
 	ldr r2, _080BA824 @ =0x080D9078
 	mov r0, r8
 	adds r1, r6, #0
 	movs r3, #0
-	bl sub_080016AC
+	bl Vec2_CosAngle
 _080BA752:
 	mov r0, sl
 	adds r1, r5, #0
@@ -21165,7 +21165,7 @@ _080BA752:
 	adds r1, r6, #0
 	mov r2, sl
 	movs r3, #0
-	bl sub_080016AC
+	bl Vec2_CosAngle
 	ldr r0, _080BA828 @ =0xFFFFFF00
 	ands r0, r6
 	movs r1, #1
@@ -24071,7 +24071,7 @@ _080BBDAA:
 	adds r1, r4, #0
 	movs r2, #0
 	movs r3, #0
-	bl sub_080C061C
+	bl OptionMenu_AddTextAlias
 	adds r0, r4, #0
 	bl Free
 	b _080BBE04
@@ -24502,7 +24502,7 @@ _080BC110:
 	str r0, [r2, #0xc]
 	ldr r0, [r4]
 	lsrs r1, r6, #0x10
-	bl sub_0800D5D8
+	bl TextBox_Update
 	cmp r0, #0
 	bne _080BC14C
 	asrs r1, r6, #0x10
@@ -27073,8 +27073,8 @@ PlayerCountSelect_Destroy:
 _080BD4A0:
 	.word 0x030005C0
 
-	thumb_func_start sub_080BD4A4
-sub_080BD4A4:
+	thumb_func_start VideoHeroes_SortScores
+VideoHeroes_SortScores:
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x10
 	str r0, [sp]
@@ -27135,8 +27135,8 @@ _080BD4FE:
 	bx r0
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_080BD514
-sub_080BD514:
+	thumb_func_start VideoHeroes_Init
+VideoHeroes_Init:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -27408,7 +27408,7 @@ _080BD56A:
 	beq _080BD796
 	strh r0, [r6]
 	adds r0, r7, #0
-	bl sub_080BD4A4
+	bl VideoHeroes_SortScores
 	movs r2, #0
 	ldrsh r0, [r4, r2]
 	str r0, [r5]
@@ -27427,7 +27427,7 @@ _080BD796:
 	ldrh r1, [r1, #0xc]
 	strh r1, [r6]
 	adds r0, r7, #0
-	bl sub_080BD4A4
+	bl VideoHeroes_SortScores
 	movs r4, #0
 	movs r2, #0x24
 	adds r2, r2, r7
@@ -32279,7 +32279,7 @@ _080BFD0A:
 	strb r2, [r0]
 	adds r0, r3, #0
 	movs r1, #0
-	bl sub_080019E0
+	bl StrLen
 	adds r3, r0, #0
 	movs r2, #0
 	cmp r2, r3

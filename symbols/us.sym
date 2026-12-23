@@ -78,6 +78,11 @@
 03003664 gObjGroup4Segments              ; data. [dkc3 literals x6]
 03003708 gRoomFxState                    ; data. [dkc3 literals x3]
 03003714 gEepromType                     ; data. [dkc3 literals x12]
+080000C0 crt0_Start                      ; arm. [same bytes as dkc3 crt0_Start]
+080000FC EnableIrqs                      ; arm. [same bytes as dkc3 EnableIrqs]
+08000114 DisableIrqs                     ; arm. [same bytes as dkc3 DisableIrqs]
+0800012C IrqDispatcher                   ; arm. [read] calls the gIrqTable handler of the highest-priority pending interrupt
+08000210 IrqDispatcher_L0210             ; local. arm. return address set before the handler call
 08000234 main                            ; [dkc3 neigh 1.00]
 08000240 GameMain                        ; [dkc3 global 0.92]
 08000290 InitInterrupts                  ; [dkc3 refs 0.78]
@@ -86,8 +91,8 @@
 080003B0 AckVBlank                       ; [dkc3 refs 1.00]
 080003C8 WaitForVBlank                   ; [dkc3 refs 1.00]
 080003E0 IrqVCount                       ; [dkc3 exact 1.00]
-0800042C InitInterrupts_State_0800042C   ; auto.
-08000430 InitInterrupts_State_08000430   ; auto.
+0800042C IntrStub_A                      ; [read] empty default interrupt handler
+08000430 IntrStub_B                      ; [read] empty default interrupt handler
 08000434 Camera_SetTarget                ; [dkc3 refs 1.00]
 08000440 Camera_SetTargetObject          ; [dkc3 refs 1.00]
 0800044C Camera_SetStyle                 ; [dkc3 refs 1.00]
@@ -568,6 +573,7 @@
 0800DAA0 TextSprite_ResetWave            ; [dkc3 call 0.75]
 0800DAF4 TextSprite_Render               ; [dkc3 refs 0.59]
 0800DCBC TextSprite_Create               ; [dkc3 call 0.85]
+0800DE0C TextSprite_CreateFormatted      ; [read] unreferenced: SPrintf into a buffer, then TextSprite_Create
 0800DE4C TextSprite_CreateFromLine       ; [dkc3 call 0.74]
 0800DE90 TextSprite_CreateFromId         ; [dkc3 neigh 0.92]
 0800DEB0 Text_GetAlignOffset             ; [dkc3 exact 1.00]
@@ -647,15 +653,39 @@
 08013CE0 StaticHuffman_Teardown          ; [dkc3 exact 1.00]
 08013D18 StaticHuffman_ReadCounts        ; [dkc3 exact 1.00]
 08013D94 StaticHuffman_BuildTree         ; [dkc3 exact 1.00]
+08013E50 AdaptiveHuffman_DecodeBytes     ; arm. [same bytes as dkc3 AdaptiveHuffman_DecodeBytes]
+08013ED0 AdaptiveHuffman_DecodeHalfwords ; arm. [same bytes as dkc3 AdaptiveHuffman_DecodeHalfwords]
+08013F40 AdaptiveHuffman_InitTree_Arm    ; arm. [same bytes as dkc3 AdaptiveHuffman_InitTree_Arm]
+08013F4C AdaptiveHuffman_InitTree_Arm_L3F4C; local. Thumb part, [same bytes as dkc3 AdaptiveHuffman_InitTree_Arm_L56DC]
+08013F60 AdaptiveHuffman_InitTree_Arm_L3F60; local. arm. [same bytes as dkc3 AdaptiveHuffman_InitTree_Arm_L56F0]
+08013F74 AdaptiveHuffman_DecodeSymbol    ; arm. [same bytes as dkc3 AdaptiveHuffman_DecodeSymbol]
+08013FBC AdaptiveHuffman_AddSymbol       ; arm. [same bytes as dkc3 AdaptiveHuffman_AddSymbol]
+08014030 AdaptiveHuffman_Update          ; arm. [same bytes as dkc3 AdaptiveHuffman_Update]
+080140A0 AdaptiveHuffman_SwapNodes       ; arm. [same bytes as dkc3 AdaptiveHuffman_SwapNodes]
+08014120 AdaptiveHuffman_Rescale_Arm     ; arm. [same bytes as dkc3 AdaptiveHuffman_Rescale_Arm]
+0801412C AdaptiveHuffman_Rescale_Arm_L412C; local. Thumb part, [same bytes as dkc3 AdaptiveHuffman_Rescale_Arm_L58BC]
+08014140 AdaptiveHuffman_Rescale_Arm_L4140; local. arm. [same bytes as dkc3 AdaptiveHuffman_Rescale_Arm_L58D0]
+08014154 AdaptiveHuffman_SetInput        ; arm. [same bytes as dkc3 AdaptiveHuffman_SetInput]
+08014170 AdaptiveHuffman_ReadByte        ; arm. [same bytes as dkc3 AdaptiveHuffman_ReadByte]
+080141C4 gNibbleBitReverse               ; data. [same bytes as dkc3 gNibbleBitReverse]
+080141E0 StaticHuffman_DecodeBytes       ; arm. [same bytes as dkc3 StaticHuffman_DecodeBytes]
+08014240 StaticHuffman_DecodeHalfwords   ; arm. [same bytes as dkc3 StaticHuffman_DecodeHalfwords]
 080142C8 Vec2_Length_impl                ; [dkc3 exact 1.00]
+080142D4 Vec2_Length_impl_L42D4          ; local. arm. [same bytes as dkc3 Vec2_Length_impl_L5A64]
+080142F4 Vec2_Length_impl_L42F4          ; local. Thumb part, [same bytes as dkc3 Vec2_Length_impl_L5A84]
 08014310 RandomThumb                     ; [read]
+0801431C RandomThumb_L431C               ; local. arm. ARM half of RandomThumb (umull)
 0801432C RandomThumb_Return              ; [read]
 08014340 RandomBelow_rThumb              ; [read]
 08014350 RandomBelowArm                  ; [read]
-0801435C Lfsr33Step                      ; arm. [dkc3 neigh 0.80]
+0801435C RandomBelow_rThumb_L435C        ; local. Thumb return path
+08014364 Lfsr33Step                      ; arm. [same bytes as dkc3 Lfsr33Step]
 08014390 FixedMul16_Thumb                ; [dkc3 call 1.00]
 08014394 FixedMul16                      ; [dkc3 refs 0.67]
 080143A8 RandomBelowArm_Return           ; [read]
+080143C0 MulHigh32_Thumb                 ; [same bytes as dkc3 MulHigh32_Thumb]
+080143C4 MulHigh32                       ; arm. [same bytes as dkc3 MulHigh32]
+080143D4 MulHigh32_L43D4                 ; local. Thumb part, [same bytes as dkc3 MulHigh32_L5B64]
 080143F0 Dma_Stop                        ; [dkc3 global 0.97]
 08014420 HDma_Start                      ; [dkc3 call 0.84]
 08014464 Link_Start                      ; [read]
@@ -708,10 +738,15 @@
 08015AA0 LinkKeys_IsLocalPlayer          ; [read]
 08015ABC LinkKeys_GetHeld                ; [read]
 08015ACC LinkKeys_GetNew                 ; [read]
+08015AE0 Link_IrqDispatcher              ; arm. [read] nested interrupt dispatcher, serial and timer 3 first; Link_Alloc copies it to RAM
+08015BEC Link_IrqDispatcher_L5BEC        ; local. arm. return address set before the handler call
 08015C18 SumBytes16                      ; [read]
 08015C24 SumBytes16_Unrolled             ; [read]
-08015E60 ParticlesArm_Entry              ; [read]
+08015C70 Link_MultiSerialIrq             ; [read] serial interrupt: moves the packet halfwords of all players; Link_Alloc copies it to RAM
+08015E60 Particles_BuildOam_Thumb        ; [same shape as dkc3] Thumb entry of Particles_BuildOam
+08015E64 Particles_BuildOam_Thumb_L5E64  ; local. arm. ARM half of the bx pc veneer
 08015E7C Particles_BuildOam              ; [dkc3 global 0.89]
+08015F0C Particles_BuildOam_L5F0C        ; local. arm. ARM tail: pop, bx lr
 08015F20 Grid_Create                     ; [dkc3 global 1.00]
 08015F7C Grid_AllocEntries               ; [read]
 08015F94 Grid_Destroy                    ; [dkc3 exact 1.00]
@@ -794,15 +829,15 @@
 08017D18 Room_IsSwankyWelcome            ; [read]
 08017D28 SwankyWelcome_Init              ; [read]
 08017F5C SwankyWelcome_Update            ; [read]
-08018802 SwankyWelcome_sub_08018802      ; auto.
+08018802 SwankyWelcome_Update_L8802      ; local. inside SwankyWelcome_Update (reached by a long bl used as a jump)
 08018814 SwankyWelcome_CreateMenuText    ; [read]
 080188DC SwankyWelcome_FindNextGame      ; [read]
 08018918 SwankyWelcome_FindPreviousGame  ; [read]
 08018958 SwankyWelcome_BreakBarrel       ; [read]
 080189F8 WrinklyRoom_Init                ; [read]
 08018A64 WrinklyRoom_Update              ; [read]
-08019460 WrinklyRoom_sub_08019460        ; auto.
-08019462 WrinklyRoom_sub_08019462        ; auto.
+08019460 WrinklyRoom_Update_L9460        ; local. inside WrinklyRoom_Update (reached by a long bl used as a jump)
+08019462 WrinklyRoom_Update_L9462        ; local. inside WrinklyRoom_Update (reached by a long bl used as a jump)
 08019480 Room_IsCrankyRoom               ; [read]
 08019490 WorldMap_HasCrankyCoin          ; [read]
 080194EC CrankyRoom_GetTrophyIndex       ; [read]
@@ -816,8 +851,8 @@
 08019968 CrankyRoom_AreAllAreasVisited   ; [read]
 0801999C CrankyRoom_StartRace            ; [read]
 08019A4C CrankyRoom_Update               ; [read]
-0801AAFC CrankyRoom_sub_0801AAFC         ; auto.
-0801AAFE CrankyRoom_sub_0801AAFE         ; auto.
+0801AAFC CrankyRoom_Update_LAAFC         ; local. inside CrankyRoom_Update (reached by a long bl used as a jump)
+0801AAFE CrankyRoom_Update_LAAFE         ; local. inside CrankyRoom_Update (reached by a long bl used as a jump)
 0801AB14 CrankyRoom_OpenMainMenu         ; [read]
 0801AC08 CrankyRoom_OpenConfirmMenu      ; [read]
 0801AC58 CrankyRoom_OpenUpgradeMenu      ; [read]
@@ -915,7 +950,7 @@
 0801DAAC Background_ChooseObjVramSize    ; [read]
 0801DB28 Placements_LoadAnimBanks        ; [read]
 0801DD1C RoomFx_Init                     ; [read]
-0801ED10 RoomFx_sub_0801ED10             ; auto.
+0801ED10 RoomFx_Init_LED10               ; local. inside RoomFx_Init (reached by a long bl used as a jump)
 0801ED12 BgTileAnim_AllocTimers          ; [read]
 0801EDF0 RoomFx_ChooseWaterMode          ; [read]
 0801EE78 FlushHook_Run                   ; [dkc3 call 1.00]
@@ -1413,6 +1448,45 @@
 08031974 SoundVBlank                     ; [dkc3 neigh 1.00]
 08031980 SoundVCount                     ; [dkc3 call 1.00]
 0803198C PlaySong                        ; [dkc3 refs 0.71]
+080319A8 SndArm_StartChannel             ; arm. [same bytes as dkc3 SndArm_StartChannel]
+080319EC SndArm_Mix                      ; arm. [same bytes as dkc3 SndArm_Mix]
+08031B34 SndArm_MixChannel               ; arm. [same bytes as dkc3 SndArm_MixChannel]
+08031B68 SndArm_AdvanceSfxChannels       ; arm. [same bytes as dkc3 SndArm_AdvanceSfxChannels]
+08031B80 SndArm_AdvanceMusicChannels     ; arm. [same bytes as dkc3 SndArm_AdvanceMusicChannels]
+08031BB8 SndArm_AdvanceChannel           ; arm. [same bytes as dkc3 SndArm_AdvanceChannel]
+08031C88 SndArm_UpdateSfxEnvelopes       ; arm. [same bytes as dkc3 SndArm_UpdateSfxEnvelopes]
+08031CA0 SndArm_UpdateMusicEnvelopes     ; arm. [same bytes as dkc3 SndArm_UpdateMusicEnvelopes]
+08031CD8 SndArm_StepEnvelope             ; arm. [same bytes as dkc3 SndArm_StepEnvelope]
+08031CEC gSndEnvPhaseTable               ; data. [same bytes as dkc3 gSndEnvPhaseTable]
+08031D08 SndArm_EnvAttack                ; arm. [read] envelope phase 0
+08031D50 SndArm_EnvAttack_Step           ; local. arm. envelope phase 1
+08031D84 SndArm_EnvDecay                 ; arm. [read] envelope phase 2
+08031DF0 SndArm_EnvDecay_Step            ; local. arm. envelope phase 3
+08031E30 SndArm_EnvSustain               ; arm. [same bytes as dkc3 SndArm_EnvSustain]
+08031E40 SndArm_EnvRelease               ; arm. [same bytes as dkc3 SndArm_EnvRelease]
+08031E88 SndArm_EnvRelease_Step          ; local. arm. envelope phase 6
+08031EA8 SndArm_SongEvTempo              ; arm. [same bytes as dkc3 SndArm_SongEvTempo]
+08031ED0 SndArm_SetTempo                 ; arm. [same bytes as dkc3 SndArm_SetTempo]
+08031F10 SndArm_SongEvWait8              ; arm. [same bytes as dkc3 SndArm_SongEvWait8]
+08031F6C SndArm_SongEvWait16             ; arm. [same bytes as dkc3 SndArm_SongEvWait16]
+08031FD0 SndArm_SongEvWait24             ; arm. [same bytes as dkc3 SndArm_SongEvWait24]
+0803204C SndArm_SongEvNoteOn             ; arm. [same bytes as dkc3 SndArm_SongEvNoteOn]
+08032138 SndArm_UpdateSong               ; arm. [same bytes as dkc3 SndArm_UpdateSong]
+080321A0 SndArm_UpdateSong_L21A0         ; local. arm. [same bytes as dkc3 SndArm_UpdateSong_LE37C]
+08032208 gSndSongEventTable              ; data. [same bytes as dkc3 gSndSongEventTable]
+08032310 SndArm_SongEvNoteOff            ; arm. [same bytes as dkc3 SndArm_SongEvNoteOff]
+0803234C SndArm_SongEvNoteOff_L234C      ; local. Thumb part, [same bytes as dkc3 SndArm_SongEvNoteOff_LE534]
+08032368 SndArm_SongEvControl            ; arm. [same bytes as dkc3 SndArm_SongEvControl]
+0803241C SndArm_SongEvProgram            ; arm. [same bytes as dkc3 SndArm_SongEvProgram]
+0803244C SndArm_SongEvSkip1              ; arm. [same bytes as dkc3 SndArm_SongEvSkip1]
+08032454 SndArm_SongEvPitchBend          ; arm. [same bytes as dkc3 SndArm_SongEvPitchBend]
+08032470 SndArm_SongEvEndTrack           ; arm. [same bytes as dkc3 SndArm_SongEvEndTrack]
+08032484 SndArm_SongEvNop                ; arm. [same bytes as dkc3 SndArm_SongEvNop]
+08032488 SndArm_UDiv16                   ; arm. [same bytes as dkc3 SndArm_UDiv16]
+08032520 SndArm_SDiv64                   ; arm. [same bytes as dkc3 SndArm_SDiv64]
+08032708 SndArm_MixChannelSamples        ; arm. [same bytes as dkc3 SndArm_MixChannelSamples]
+08032868 SndArm_HandleSampleEnd          ; arm. [same bytes as dkc3 SndArm_HandleSampleEnd]
+080328C0 SndArm_CalcChannelStep          ; arm. [same bytes as dkc3 SndArm_CalcChannelStep]
 08032A64 Snd_RequestSong                 ; [dkc3 exact 1.00]
 08032A88 Snd_VBlankSwapBuffers           ; [dkc3 call 0.75]
 08032AB0 Snd_Init                        ; [dkc3 global 0.97]
@@ -1430,6 +1504,9 @@
 08032F50 Snd_SetMusicVolume              ; [dkc3 call 1.00]
 08032F56 Snd_SetSfxVolume                ; [dkc3 call 1.00]
 08032F5C Snd_GetTempo                    ; [read]
+08032F62 Snd_SetTempo                    ; [same bytes as dkc3 Snd_SetTempo]
+08032F8E Snd_PauseMusic                  ; [same bytes as dkc3 Snd_PauseMusic]
+08032F96 Snd_ResumeMusic                 ; [same bytes as dkc3 Snd_ResumeMusic]
 08032F9E Sfx_Release                     ; [dkc3 exact 1.00]
 08032FD2 PlaySfx                         ; [dkc3 call 1.00]
 08032FD6 PlaySfxTimed                    ; [dkc3 exact 1.00]
@@ -1445,6 +1522,9 @@
 080331E0 Snd_ResetSfxChannels            ; [dkc3 exact 1.00]
 080331F8 Snd_ResetTrackVolumes           ; [dkc3 call 1.00]
 08033206 Snd_ResetTrackPans              ; [dkc3 call 0.86]
+080332B0 gSndPitchTable                  ; data. u32[128] note step multipliers
+080334B0 gSndEnvRateTable                ; data. u8[100] envelope rates
+08033514 gSndVibratoTable                ; data. s32[257] one sine cycle
 080435E4 GetFont                         ; [dkc3 call 1.00]
 080435F8 GameLoop_LoadTextGroups         ; [read]
 08043688 Marker75_Init                   ; [read]
@@ -1995,18 +2075,28 @@
 08053874 PlayerKong_CopyToCarried        ; [read]
 080538BC Actor_IsPointInFront            ; [dkc3 global 0.95]
 080538E8 PlayerKong_HandleContacts       ; [read]
-080546FE PlayerKong_sub_080546FE         ; auto.
-08054712 PlayerKong_sub_08054712         ; auto.
-080547A0 PlayerKong_sub_080547A0         ; auto.
-080547B2 PlayerKong_sub_080547B2         ; auto.
-080548E2 PlayerKong_sub_080548E2         ; auto.
-080548F2 PlayerKong_sub_080548F2         ; auto.
-0805497E PlayerKong_sub_0805497E         ; auto.
-08054992 PlayerKong_sub_08054992         ; auto.
-08054998 PlayerKong_sub_08054998         ; auto.
-080549B8 PlayerKong_sub_080549B8         ; auto.
-080549CC PlayerKong_sub_080549CC         ; auto.
-08057376 PlayerKong_sub_08057376         ; auto.
+080546FE PlayerKong_HandleContacts_L46FE ; local. inside PlayerKong_HandleContacts (reached by a long bl used as a jump)
+08054712 PlayerKong_HandleContacts_L4712 ; local. inside PlayerKong_HandleContacts (reached by a long bl used as a jump)
+080547A0 PlayerKong_HandleContacts_L47A0 ; local. inside PlayerKong_HandleContacts (reached by a long bl used as a jump)
+080547B2 PlayerKong_HandleContacts_L47B2 ; local. inside PlayerKong_HandleContacts (reached by a long bl used as a jump)
+080548E2 PlayerKong_HandleContacts_L48E2 ; local. inside PlayerKong_HandleContacts (reached by a long bl used as a jump)
+080548F2 PlayerKong_HandleContacts_L48F2 ; local. inside PlayerKong_HandleContacts (reached by a long bl used as a jump)
+0805497E PlayerKong_HandleContacts_L497E ; local. inside PlayerKong_HandleContacts (reached by a long bl used as a jump)
+08054992 PlayerKong_HandleContacts_L4992 ; local. inside PlayerKong_HandleContacts (reached by a long bl used as a jump)
+08054998 PlayerKong_HandleContacts_L4998 ; local. inside PlayerKong_HandleContacts (reached by a long bl used as a jump)
+080549B8 PlayerKong_HandleContacts_L49B8 ; local. inside PlayerKong_HandleContacts (reached by a long bl used as a jump)
+080549CC PlayerKong_HandleContacts_L49CC ; local. inside PlayerKong_HandleContacts (reached by a long bl used as a jump)
+080549EC PlayerKong_HandleContacts_L49EC ; local. inside PlayerKong_HandleContacts (reached by a long bl used as a jump)
+08054E2A PlayerKong_HandleContacts_L4E2A ; local. inside PlayerKong_HandleContacts (reached by a long bl used as a jump)
+08056144 PlayerKong_HandleContacts_L6144 ; local. inside PlayerKong_HandleContacts (reached by a long bl used as a jump)
+08056146 PlayerKong_HandleContacts_L6146 ; local. inside PlayerKong_HandleContacts (reached by a long bl used as a jump)
+0805614C PlayerKong_HandleContacts_L614C ; local. inside PlayerKong_HandleContacts (reached by a long bl used as a jump)
+08057190 PlayerKong_HandleContacts_L7190 ; local. inside PlayerKong_HandleContacts (reached by a long bl used as a jump)
+08057328 PlayerKong_HandleContacts_L7328 ; local. inside PlayerKong_HandleContacts (reached by a long bl used as a jump)
+0805732C PlayerKong_HandleContacts_L732C ; local. inside PlayerKong_HandleContacts (reached by a long bl used as a jump)
+08057360 PlayerKong_HandleContacts_L7360 ; local. inside PlayerKong_HandleContacts (reached by a long bl used as a jump)
+08057362 PlayerKong_HandleContacts_L7362 ; local. inside PlayerKong_HandleContacts (reached by a long bl used as a jump)
+08057376 PlayerKong_HandleContacts_L7376 ; local. inside PlayerKong_HandleContacts (reached by a long bl used as a jump)
 0805738C PlayerKong_CanStomp             ; [dkc3 neigh 1.00]
 08057398 PlayerKong_CanStompImpl         ; [dkc3 global 0.88]
 080573EC Hitbox_IsBottomAbove            ; [dkc3 global 0.98]
@@ -3986,6 +4076,8 @@
 080A1BB0 Flights_AddRadarOam             ; [read]
 080A1EDC Flights_InitGateMission         ; [read]
 080A1F60 Flights_UpdateGateMission       ; [read]
+080A20D8 Flights_UnusedStubA             ; unreferenced bx lr stub
+080A20DC Flights_UnusedStubB             ; unreferenced bx lr stub
 080A20E0 Flights_InitCounterMission      ; [read]
 080A2144 Flights_UpdateCounterMission    ; [read]
 080A21E4 Flights_InitMissionNone         ; [read]
@@ -4102,6 +4194,9 @@
 080A68F0 Flights_PlacePlaneAtStart       ; [read]
 080A6938 FlightsBiplane_PlayPositionalSfx; [read]
 080A6974 FlightsBiplane_LoseLife         ; [read]
+080A69BC FlightsBiplane_UnusedCalcSpeed  ; [read] unreferenced: 512 / x * 22 (8.8 fixed point)
+080A69D8 FlightsBiplane_UnusedSameSign   ; [read] unreferenced: compares a helper's result for +4 and the argument
+080A69FC FlightsBiplane_UnusedScaleByDistance; [read] unreferenced: y * (1 - 512 / |x|) (8.8 fixed point)
 080A6A28 FlightsHud_Init                 ; [read]
 080A6B04 FlightsHud_Draw                 ; [read]
 080A6CD0 FlightsHud_CreateSprites        ; [read]
@@ -4582,7 +4677,7 @@
 080B3898 ParadeActor_StatePuftup         ; [read]
 080B3A78 ParadeActor_StateLockjaw        ; [read]
 080B3B7C ParadeActor_StateKlomp          ; [read]
-080B3C18 Parade_State_080B3C18           ; auto.
+080B3C18 ParadeActor_StateKlingerRope    ; [read] draws the rope sprite, spawned with Klinger
 080B3D38 ParadeActor_StateKlinger        ; [read]
 080B3E40 ParadeActor_StateKaboing        ; [read]
 080B4024 ParadeActor_StateKlampon        ; [read]
@@ -4592,19 +4687,19 @@
 080B46A0 ParadeActor_StateKloak          ; [read]
 080B476C ParadeActor_StateKannon         ; [read]
 080B4990 ParadeActor_StateKruncha        ; [read]
-080B4B7C ParadeActor_StateSkullCartRider ; [read]
-080B4D34 ParadeActor_State_080B4D34      ; auto.
+080B4B7C ParadeActor_StateKlank          ; [read]
+080B4D34 ParadeActor_StateKlankBarrel    ; [read] barrel thrown by ParadeActor_StateKlank
 080B4E20 ParadeActor_StateKackle         ; [read]
-080B4FBC ParadeActor_StateKudgelLeap     ; [read]
+080B4FBC ParadeActor_StateKlubba         ; [read]
 080B5110 ParadeActor_StateKrow           ; [read]
-080B52F4 ParadeActor_StateKleeverSpin    ; [read]
+080B52F4 ParadeActor_StateKleever        ; [read]
 080B5388 ParadeActor_StateKudgel         ; [read]
 080B5604 ParadeActor_StateKingZing       ; [read]
 080B5740 ParadeActor_StateKreepyKrow     ; [read]
 080B58A8 ParadeActor_StateKerozene       ; [read]
 080B5AF4 ParadeActor_StateKRool          ; [read]
 080B5C58 ParadeActor_StateEnguarde       ; [read]
-080B5CDC Parade_State_080B5CDC           ; auto.
+080B5CDC ParadeActor_StateGlimmer        ; [read] sprite bank 14
 080B5D70 ParadeActor_StateClapper        ; [read]
 080B5FC0 ParadeActor_StateRambiRider     ; [read]
 080B6080 ParadeActor_StateSquawksRider   ; [read]
@@ -4854,7 +4949,7 @@
 080C1D18 RacePanel_Draw                  ; [read]
 080C1D9C SaveSlotSelect_Init             ; [read]
 080C1E6C SaveSlotSelect_Update           ; [dkc3 global 0.77]
-080C2C96 SaveSlotSelect_sub_080C2C96     ; auto.
+080C2C96 SaveSlotSelect_Update_L2C96     ; local. inside SaveSlotSelect_Update (reached by a long bl used as a jump)
 080C2CA4 SaveSlotSelect_Draw             ; [read]
 080C2EF4 SaveSlotSelect_VBlank           ; [dkc3 neigh 1.00]
 080C2F00 SaveSlotSelect_Destroy          ; [read]
@@ -4894,7 +4989,7 @@
 080C45E8 PauseMenu_DrawText              ; [read]
 080C46E0 PauseMenu_DrawLine              ; [read]
 080C47C8 PauseMenu_Draw                  ; [read]
-080C6002 PauseMenu_sub_080C6002          ; auto.
+080C6002 PauseMenu_Draw_L6002            ; local. inside PauseMenu_Draw (reached by a long bl used as a jump)
 080C6006 PauseMenu_DrawHeader            ; [read]
 080C61C8 PauseMenu_VBlank                ; [read]
 080C61D4 PauseMenu_Destroy               ; [read]
@@ -5035,7 +5130,7 @@
 080CBCA8 RaceHud_DrawLapTimes            ; [read]
 080CBF30 Race_SkipCountdown              ; [read]
 080CBF90 Race_RunPhase                   ; [read]
-080CC7D8 Race_sub_080CC7D8               ; auto.
+080CC7D8 Race_RunPhase_LC7D8             ; local. inside Race_RunPhase (reached by a long bl used as a jump)
 080CC7EC Racer_SetPalette                ; [read]
 080CC814 Race_ExchangeLinkKeys           ; [read]
 080CC848 Race_CheckPausePressed          ; [read]
@@ -5056,6 +5151,7 @@
 080CCE4C Bubbles_UpdateEmitter           ; [dkc3 global 0.93]
 080CCF70 Bubbles_Draw                    ; [dkc3 global 0.86]
 080CCFC0 CastleFx_Init                   ; [read]
+080CCFFC CastleFx_UnusedStub             ; unreferenced bx lr stub
 080CD000 CastleFx_Draw                   ; [read]
 080CD094 ChainLinkFx_Init                ; [read]
 080CD0B8 IceFx_Init                      ; [read]
@@ -5109,6 +5205,7 @@
 080CF188 SpotlightFx_Init                ; [read]
 080CF1B8 DustFx_StartShake               ; [read]
 080CF1E8 DustFx_Spawn                    ; [read]
+080CF270 DustFx_UnusedStub               ; unreferenced bx lr stub
 080CF274 GlimmersGalleonFx_AddLight      ; [read]
 080CF3B0 GlimmersGalleonFx_BuildLights   ; [read]
 080CF46C SeaFx_BuildWave                 ; [read]
@@ -5199,6 +5296,7 @@
 080D0E74 memcpy                          ; [dkc3 exact 1.00]
 080D0ED4 strlen                          ; [read]
 080D0F18 Lfsr33Step_FromThumb            ; [dkc3 refs 0.67]
+080D0F1C Lfsr33Step_FromThumb_L0F1C      ; local. arm. ARM half of the bx pc veneer
 080D0F20 gRomDataStart                   ; data. first byte after the code
 080D0F5C gFramesPerTimeUnit              ; data. [dkc3 literals x2]
 080E7704 gEepromType4K                   ; data. [dkc3 literals x2]

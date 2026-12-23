@@ -11,7 +11,7 @@ computed indices can still use a candidate, so do not quote those as unused.
 * **Audio driver error messages** (`0x08033918` onwards): about 30 developer strings, such as
   `AUDIO ERROR, too many notes on channel 0.increase polyphony RAM`, `freq of sample unusually high`,
   `requested playback freq exceeds max freq`.
-* **Unreferenced functions**: 273 functions in the USA version that no code or pointer refers to, plus 20 reached only
+* **Unreferenced functions**: 0 functions in the USA version that no code or pointer refers to, plus 20 reached only
   from those. They are marked `unreferenced` in `asm/<ver>/functions.txt`. The largest group is
   `0x08003C3C`-`0x08004784` (33 functions).
 

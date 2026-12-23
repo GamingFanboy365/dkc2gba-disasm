@@ -2174,7 +2174,7 @@ _080D0F0C:
 Lfsr33Step_FromThumb:
 	bx pc
 	.hword 0x46C0 @ alignment padding
-
-	arm_func_start arm_080D0F1C
-arm_080D0F1C:
-	b _08014364
+Lfsr33Step_FromThumb_L0F1C:
+_080D0F1C:
+	.arm
+	b Lfsr33Step

@@ -3290,7 +3290,1310 @@ _0803199E:
 	pop {r4}
 	pop {r0}
 	bx r0
-	.incbin "baserom_us.gba", 0x319A4, 0x10C0
+	.incbin "baserom_us.gba", 0x319A4, 0x4
+
+	arm_func_start SndArm_StartChannel
+SndArm_StartChannel:
+	stmdb sp!, {lr}
+	strb r3, [r5, #3]
+	str r1, [r5, #0x24]
+	strb r7, [r5, #1]
+	strb r4, [r5, #2]
+	strb sb, [r5, #5]
+	ldr r1, [r2, #0x10]
+	str r1, [r5, #0xc]
+	mov r1, #0
+	str r1, [r5, #0x10]
+	strb r1, [r5, #4]
+	str r1, [r5, #0x14]
+	str r2, [r5, #0x20]
+	mov r8, #0x11
+	strb r8, [r5]
+	ldm sp!, {lr}
+	bx lr
+
+	arm_func_start SndArm_Mix
+SndArm_Mix:
+	sub sp, sp, #0x24
+	str lr, [sp, #8]
+	ldr r5, _0803223C @ =0x03001FC0
+	str r5, [sp, #4]
+	ldr r1, _08032240 @ =0x03000D70
+	ldr r1, [r1]
+	str r1, [sp, #0x10]
+	ldr r2, _08032244 @ =0x080D2C54
+	ldr r2, [r2]
+	ldr r0, _08032248 @ =gSfxChannels
+	add r0, r0, r2
+_08031A18:
+	ldrb r5, [r0, -r2]
+	cmp r5, #0x11
+	bleq SndArm_MixChannel
+	subs r2, r2, #0x28
+	bgt _08031A18
+	ldr r2, _0803224C @ =0x080D2C54
+	ldr r2, [r2]
+_08031A34:
+	ldrb r5, [r0, -r2]
+	cmp r5, #0x12
+	bleq SndArm_MixChannel
+	subs r2, r2, #0x28
+	bgt _08031A34
+	ldr r0, _08032250 @ =0x03000D48
+	ldr r1, [r0]
+	cmp r1, #1
+	beq _08031A98
+	ldr r2, _08032254 @ =0x080D2C4C
+	ldr r2, [r2]
+	ldr r0, _08032258 @ =0x03000E20
+	add r0, r0, r2
+_08031A68:
+	ldrb r5, [r0, -r2]
+	cmp r5, #0x11
+	bleq SndArm_MixChannel
+	subs r2, r2, #0x28
+	bgt _08031A68
+	ldr r2, _0803225C @ =0x080D2C4C
+	ldr r2, [r2]
+_08031A84:
+	ldrb r5, [r0, -r2]
+	cmp r5, #0x12
+	bleq SndArm_MixChannel
+	subs r2, r2, #0x28
+	bgt _08031A84
+_08031A98:
+	ldr r0, [sp, #0x10]
+	ldr r1, _08032260 @ =0x03000D70
+	ldr r1, [r1]
+	cmp r0, r1
+	bne _08031AB8
+	ldr r0, _08032264 @ =0x08033147
+	add lr, pc, #0
+	bx r0
+_08031AB8:
+	ldr r0, _08032268 @ =0x03003650
+	ldr r2, [r0]
+	ldr r1, _0803226C @ =0x080D2C3C
+	cmp r2, #0
+	bne _08031AD0
+	ldr r1, _08032270 @ =0x080D2C44
+_08031AD0:
+	ldr r1, [r1]
+	ldr r0, _08032274 @ =0x03001FC0
+	ldr r2, _08032278 @ =0x03000C14
+	ldr r2, [r2]
+	stmdb sp!, {r4}
+	mov r4, #0x800000
+_08031AE8:
+	ldr r3, [r0], #4
+	ror lr, r3, #0x10
+	cmp r4, r3, lsl #16
+	movle r3, #0x7f
+	cmn r4, r3, lsl #16
+	movlt r3, #0x80
+	cmp r4, lr, lsl #16
+	movle lr, #0x7f
+	cmn r4, lr, lsl #16
+	movlt lr, #0x80
+	and r3, r3, #0xff
+	orr r3, r3, lr, lsl #8
+	strh r3, [r1], #2
+	subs r2, r2, #2
+	bne _08031AE8
+	ldm sp!, {r4}
+	ldr lr, [sp, #8]
+	add sp, sp, #0x24
+	bx lr
+
+	arm_func_start SndArm_MixChannel
+SndArm_MixChannel:
+	str lr, [sp, #0xc]
+	str r0, [sp, #0x14]
+	str r2, [sp, #0x18]
+	sub r0, r0, r2
+	ldr r5, [sp, #4]
+	bl SndArm_MixChannelSamples
+	ldr r1, [sp, #0x10]
+	subs r1, r1, #1
+	str r1, [sp, #0x10]
+	beq _08031AB8
+	ldr r0, [sp, #0x14]
+	ldr r2, [sp, #0x18]
+	ldr pc, [sp, #0xc]
+
+	arm_func_start SndArm_AdvanceSfxChannels
+SndArm_AdvanceSfxChannels:
+	stmdb sp!, {lr}
+	ldr fp, _0803227C @ =0x080D2C54
+	ldr fp, [fp]
+	ldr sl, _08032280 @ =gSfxChannels
+	add sl, sl, fp
+	b _08031B94
+
+	arm_func_start SndArm_AdvanceMusicChannels
+SndArm_AdvanceMusicChannels:
+	stmdb sp!, {lr}
+	ldr fp, _08032284 @ =0x080D2C4C
+	ldr fp, [fp]
+	ldr sl, _08032288 @ =0x03000E20
+	add sl, sl, fp
+_08031B94:
+	ldrb r2, [sl, -fp]
+	cmp r2, #0x11
+	bleq SndArm_AdvanceChannel
+	cmp r2, #0x12
+	bleq SndArm_AdvanceChannel
+	subs fp, fp, #0x28
+	bgt _08031B94
+	ldm sp!, {lr}
+	bx lr
+
+	arm_func_start SndArm_AdvanceChannel
+SndArm_AdvanceChannel:
+	sub r0, sl, fp
+	ldr r7, [r0, #8]
+	movs r7, r7
+	bne _08031BD4
+	push {sl, fp, lr}
+	bl SndArm_CalcChannelStep
+	pop {sl, fp, lr}
+_08031BD4:
+	ldr r1, _0803228C @ =0x03000C14
+	ldr r1, [r1]
+	ldr r2, [r0, #0x10]
+	ldr r3, [r0, #0xc]
+	mov r6, #0
+	str r6, [r0, #8]
+	ldr r6, [r0, #0x24]
+	umull r4, r5, r6, r7
+	lsr r7, r4, #0x10
+	add r7, r7, r5, lsl #16
+	orr r2, r2, r3, lsl #23
+	lsr r3, r3, #9
+	umlal r2, r3, r7, r1
+	ldr r4, _08032290 @ =0x007FFFFF
+	and r1, r2, r4
+	lsr r2, r2, #0x17
+	orr r2, r2, r3, lsl #9
+	ldr r3, [r0, #0x20]
+	ldr r3, [r3, #0x18]
+	cmp r2, r3
+	blt _08031C7C
+	ldrb r4, [r0, #1]
+	cmp r4, #1
+	beq _08031C70
+	cmp r4, #2
+	beq _08031C4C
+	cmp r4, #3
+	beq _08031C64
+	cmp r4, #4
+	beq _08031C4C
+_08031C4C:
+	ldr r4, [r0, #0x20]
+	ldr r4, [r4, #0x14]
+_08031C54:
+	sub r2, r2, r4
+	cmp r2, r3
+	bge _08031C54
+	b _08031C7C
+_08031C64:
+	mov r3, #0x10
+	strb r3, [r0]
+	b _08031C7C
+_08031C70:
+	mov r3, #0x10
+	strb r3, [r8]
+	b _08031C7C
+_08031C7C:
+	str r2, [r0, #0xc]
+	str r1, [r0, #0x10]
+	mov pc, lr
+
+	arm_func_start SndArm_UpdateSfxEnvelopes
+SndArm_UpdateSfxEnvelopes:
+	stmdb sp!, {lr}
+	ldr fp, _08032294 @ =0x080D2C54
+	ldr fp, [fp]
+	ldr sl, _08032298 @ =gSfxChannels
+	add sl, sl, fp
+	b _08031CB4
+
+	arm_func_start SndArm_UpdateMusicEnvelopes
+SndArm_UpdateMusicEnvelopes:
+	stmdb sp!, {lr}
+	ldr fp, _0803229C @ =0x080D2C4C
+	ldr fp, [fp]
+	ldr sl, _080322A0 @ =0x03000E20
+	add sl, sl, fp
+_08031CB4:
+	ldrb r2, [sl, -fp]
+	cmp r2, #0x11
+	bleq SndArm_StepEnvelope
+	cmp r2, #0x12
+	bleq SndArm_StepEnvelope
+_08031CC8:
+	subs fp, fp, #0x28
+	bgt _08031CB4
+	ldm sp!, {lr}
+	bx lr
+
+	arm_func_start SndArm_StepEnvelope
+SndArm_StepEnvelope:
+	sub ip, sl, fp
+	ldrb r1, [ip, #4]
+	add r2, pc, #4
+	ldr r0, [r2, r1, lsl #2]
+	add pc, r0, r2
+	.incbin "baserom_us.gba", 0x31CEC, 0x1C
+
+	arm_func_start SndArm_EnvAttack
+SndArm_EnvAttack:
+	ldr r3, [ip, #0x20]
+	ldr r1, [r3, #0x24]
+	rsb r2, r1, #0x63
+	lsl r0, r2, #5
+	mov r1, #0x63
+	bl SndArm_UDiv16
+	movs r0, r0
+	beq _08031D70
+	mov r1, r0
+	mov r0, #0x8000
+	add r1, r1, #1
+	bl SndArm_UDiv16
+	lsl r1, r1, #4
+	lsl r0, r0, #4
+	str r1, [ip, #0x14]
+	str r0, [ip, #0x18]
+	mov r0, #1
+	strb r0, [ip, #4]
+SndArm_EnvAttack_Step:
+_08031D50:
+	ldrb r1, [ip]
+	cmp r1, #0x12
+	beq SndArm_EnvRelease
+	ldr r1, [ip, #0x18]
+	ldr r2, [ip, #0x14]
+	add r1, r1, r2
+	cmp r1, #0x80000
+	blt _08031D7C
+_08031D70:
+	mov r1, #2
+	strb r1, [ip, #4]
+	mov r1, #0x80000
+_08031D7C:
+	str r1, [ip, #0x14]
+	sub pc, pc, #0xc0
+
+	arm_func_start SndArm_EnvDecay
+SndArm_EnvDecay:
+	ldr r3, [ip, #0x20]
+	ldr r0, [r3, #0x2c]
+	lsl r0, r0, #7
+	mov r1, #0x63
+	bl SndArm_UDiv16
+	lsl r4, r0, #8
+	lsl r0, r1, #8
+	mov r1, #0x63
+	bl SndArm_UDiv16
+	orr r0, r4, r0
+	lsl r1, r0, #4
+	str r1, [ip, #0x1c]
+	rsb r0, r0, #0x8000
+	ldr r1, [r3, #0x28]
+	ldr r2, _080322A4 @ =gSndEnvRateTable
+	ldrb r1, [r2, r1]
+	movs r1, r1
+	beq _08031E14
+	add r1, r1, #1
+	bl SndArm_UDiv16
+	lsl r0, r0, #4
+	str r0, [ip, #0x18]
+	ldr r0, [ip, #0x14]
+	sub r0, r0, r1, lsl #4
+	str r0, [ip, #0x14]
+	mov r1, #3
+	strb r1, [ip, #4]
+SndArm_EnvDecay_Step:
+_08031DF0:
+	ldrb r1, [ip]
+	cmp r1, #0x12
+	beq SndArm_EnvRelease
+	ldr r1, [ip, #0x18]
+	ldr r2, [ip, #0x14]
+	ldr r3, [ip, #0x1c]
+	sub r1, r2, r1
+	cmp r1, r3
+	bgt _08031E20
+_08031E14:
+	mov r1, #4
+	strb r1, [ip, #4]
+	ldr r1, [ip, #0x1c]
+_08031E20:
+	cmp r1, #0x1000
+	blt _08031E98
+	str r1, [ip, #0x14]
+	sub pc, pc, #0x16c
+
+	arm_func_start SndArm_EnvSustain
+SndArm_EnvSustain:
+	ldrb r1, [ip]
+	cmp r1, #0x12
+	beq SndArm_EnvRelease
+	sub pc, pc, #0x17c
+
+	arm_func_start SndArm_EnvRelease
+SndArm_EnvRelease:
+_08031E40:
+	ldr r3, [ip, #0x20]
+	ldr r0, [ip, #0x14]
+	ldr r1, [r3, #0x30]
+	ldr r2, _080322A8 @ =gSndEnvRateTable
+	ldrb r1, [r2, r1]
+	movs r1, r1
+	beq _08031E98
+	lsr r0, r0, #4
+	add r1, r1, #1
+	bl SndArm_UDiv16
+	lsls r0, r0, #4
+	beq _08031E98
+	str r0, [ip, #0x18]
+	ldr r0, [ip, #0x14]
+	sub r0, r0, r1, lsl #4
+	str r0, [ip, #0x14]
+	mov r1, #6
+	strb r1, [ip, #4]
+SndArm_EnvRelease_Step:
+_08031E88:
+	ldr r1, [ip, #0x18]
+	ldr r2, [ip, #0x14]
+	subs r1, r2, r1
+	bgt _08031EA0
+_08031E98:
+	mov r1, #0x10
+	strb r1, [ip]
+_08031EA0:
+	str r1, [ip, #0x14]
+	sub pc, pc, #0x1e4
+
+	arm_func_start SndArm_SongEvTempo
+SndArm_SongEvTempo:
+	bic r2, fp, #3
+	ldm r2, {r1, r3}
+	and r2, fp, #3
+	lsls r2, r2, #3
+	lsrne r1, r1, r2
+	rsbne r2, r2, #0x20
+	orrne r1, r1, r3, lsl r2
+	add fp, fp, #3
+	bl SndArm_SetTempo
+	add pc, pc, #0x2b8
+
+	arm_func_start SndArm_SetTempo
+SndArm_SetTempo:
+	stmdb sp!, {lr}
+	bic r0, r1, #0xff000000
+	ldr r2, _080322AC @ =0x0300364C
+	str r0, [r2]
+	ldr r0, _080322B0 @ =0x03938700
+	mov r1, #0xe10
+	bl SndArm_UDiv16
+	lsl r4, r0, #8
+	lsl r0, r1, #0x10
+	mov r1, #0xe10
+	bl SndArm_UDiv16
+	orr r0, r4, r0, lsr #8
+	ldr r2, _080322B4 @ =0x03000CF4
+	str r0, [r2]
+	ldm sp!, {lr}
+	bx lr
+
+	arm_func_start SndArm_SongEvWait8
+SndArm_SongEvWait8:
+	ldr r5, _080322B8 @ =0x03000D40
+	ldr r5, [r5]
+	ldrb r1, [fp], #1
+	ldr r0, _080322BC @ =0x0300364C
+	ldr r2, [r0]
+	mul r1, r2, r1
+	mov r0, #0
+	mov r2, r5
+	bl SndArm_SDiv64
+	lsl r4, r1, #8
+	lsl r0, r0, #0x10
+	mov r1, r5
+	bl SndArm_UDiv16
+	orr r1, r4, r0, lsr #8
+	mov r2, #0
+	ldr r5, [sp]
+	ldr r0, _080322C0 @ =0x03001F40
+	add r0, r0, r5, lsl #3
+	ldm r0, {r3, r4}
+	adds r1, r3, r1
+	adcs r2, r4, r2
+	stm r0, {r1, r2}
+	add pc, pc, #0x230
+
+	arm_func_start SndArm_SongEvWait16
+SndArm_SongEvWait16:
+	ldr r5, _080322C4 @ =0x03000D40
+	ldr r5, [r5]
+	ldrb r0, [fp], #1
+	ldrb r1, [fp], #1
+	orr r1, r0, r1, lsl #8
+	ldr r0, _080322C8 @ =0x0300364C
+	ldr r2, [r0]
+	umull r1, r0, r2, r1
+	mov r2, r5
+	bl SndArm_SDiv64
+	lsr r6, r1, #0x18
+	lsl r4, r1, #8
+	lsl r0, r0, #0x10
+	mov r1, r5
+	bl SndArm_UDiv16
+	orr r1, r4, r0, lsr #8
+	mov r2, r6
+	ldr r5, [sp]
+	ldr r0, _080322CC @ =0x03001F40
+	add r0, r0, r5, lsl #3
+	ldm r0, {r3, r4}
+	adds r1, r3, r1
+	adcs r2, r4, r2
+	stm r0, {r1, r2}
+	add pc, pc, #0x1cc
+
+	arm_func_start SndArm_SongEvWait24
+SndArm_SongEvWait24:
+	bic r2, fp, #3
+	ldm r2, {r1, r3}
+	and r2, fp, #3
+	lsls r2, r2, #3
+	lsrne r1, r1, r2
+	rsbne r2, r2, #0x20
+	orrne r1, r1, r3, lsl r2
+	add fp, fp, #3
+	bic r1, r1, #0xff000000
+	ldr r0, _080322D0 @ =0x0300364C
+	ldr r2, [r0]
+	umull r1, r0, r2, r1
+	ldr r5, _080322D4 @ =0x03000D40
+	ldr r5, [r5]
+	mov r2, r5
+	bl SndArm_SDiv64
+	lsr r6, r1, #0x18
+	lsl r4, r1, #8
+	lsl r0, r0, #0x10
+	mov r1, r5
+	bl SndArm_UDiv16
+	orr r1, r4, r0, lsr #8
+	mov r2, r6
+	ldr r5, [sp]
+	ldr r0, _080322D8 @ =0x03001F40
+	add r0, r0, r5, lsl #3
+	ldm r0, {r3, r4}
+	adds r1, r3, r1
+	adcs r2, r4, r2
+	stm r0, {r1, r2}
+	add pc, pc, #0x150
+
+	arm_func_start SndArm_SongEvNoteOn
+SndArm_SongEvNoteOn:
+	ldr r4, _080322DC @ =0x080D2C50
+	ldr r4, [r4]
+	ldr r3, _080322E0 @ =0x03000E20
+	add r3, r3, r4
+	mla r5, r1, r4, r3
+	ldr r2, _080322E4 @ =0x080D2C50
+	ldr r2, [r2]
+	ldr r0, _080322E8 @ =0x03000E10
+	ldrb r0, [r0, r1]
+	cmp r0, #0
+	bne _080320B4
+_08032078:
+	ldrb r0, [r5, -r2]
+	cmp r0, #0x10
+	beq _080320B4
+	subs r2, r2, #0x28
+	bgt _08032078
+	ldr r2, _080322EC @ =0x080D2C50
+	ldr r2, [r2]
+_08032094:
+	ldrb r0, [r5, -r2]
+	cmp r0, #0x12
+	beq _080320B4
+	subs r2, r2, #0x28
+	bgt _08032094
+	ldrb r4, [fp], #1
+	ldrb r0, [fp], #1
+	b _08032134
+_080320B4:
+	sub r5, r5, r2
+	ldrb r4, [fp], #1
+	mov sb, r4
+	mov r7, #4
+	ldr r6, _080322F0 @ =0x03000DD0
+	mla r2, r1, r7, r6
+	ldr r2, [r2]
+	ldr r7, [r2]
+	cmp r7, #0x20
+	beq _08032120
+	cmp r7, #0x21
+	beq _08032120
+	cmp r7, #0x22
+	beq _080320F4
+	cmp r7, #0x23
+	beq _0803210C
+_080320F4:
+	ldr r0, [r2, #0x1c]
+	ldrb r1, [r0, r4]
+	ldr r0, [r2, #0x20]
+	ldr r2, [r0, r1, lsl #2]
+	ldr sb, [r2, #0xc]
+	b _08032120
+_0803210C:
+	ldr r0, [r2, #0x1c]
+	ldrb r1, [r0, r4]
+	ldr r0, [r2, #0x20]
+	ldr r2, [r0, r1, lsl #2]
+	b _08032120
+_08032120:
+	ldr r7, [r2, #4]
+	ldrb r3, [fp], #1
+	add r3, r3, #1
+	mov r1, #0x10000
+	bl SndArm_StartChannel
+_08032134:
+	add pc, pc, #0x50
+
+	arm_func_start SndArm_UpdateSong
+SndArm_UpdateSong:
+	stmdb sp!, {lr}
+	sub sp, sp, #0xc
+	mov r0, #0
+	str r0, [sp, #8]
+	mvn r0, #0
+	str r0, [sp]
+	b _080321CC
+_08032154:
+	str r0, [sp]
+	ldr r4, _080322F4 @ =0x03001F40
+	add r4, r4, r0, lsl #3
+	ldr r1, _080322F8 @ =0x03000CF4
+	ldm r4, {r2, r3}
+	ldr r5, [r1]
+	subs r2, r2, r5
+	sbcs r3, r3, #0
+	stm r4, {r2, r3}
+	bpl _080321CC
+	ldr fp, _080322FC @ =0x03000D00
+	ldr r0, [sp]
+	ldr fp, [fp, r0, lsl #2]
+_08032188:
+	add ip, pc, #0x78
+_0803218C:
+	ldrb r0, [fp], #1
+	lsr r1, r0, #4
+	bic r0, r0, #0xf0
+	ldr r0, [ip, r0, lsl #2]
+	add pc, r0, ip
+SndArm_UpdateSong_L21A0:
+_080321A0:
+	ldr r0, [sp]
+	ldr r1, _08032300 @ =0x03001F44
+	ldr r1, [r1, r0, lsl #3]
+	cmp r1, #0
+	bmi _080321B8
+	b _080321BC
+_080321B8:
+	b _08032188
+_080321BC:
+	mov r0, r0
+_080321C0:
+	ldr r0, [sp]
+	ldr r2, _08032304 @ =0x03000D00
+	str fp, [r2, r0, lsl #2]
+_080321CC:
+	ldr r1, _08032308 @ =0x03000C10
+	ldr r1, [r1]
+	ldr r0, [sp]
+	adds r0, r0, #1
+	cmp r0, r1
+	bne _08032154
+	ldr r0, [sp, #8]
+	cmp r0, r1
+	bne _080321FC
+	ldr r0, _0803230C @ =gCurrentSong
+	mvn r1, #0
+	str r1, [r0]
+_080321FC:
+	add sp, sp, #0xc
+	ldm sp!, {lr}
+	bx lr
+	.incbin "baserom_us.gba", 0x32208, 0x34
+_0803223C:
+	.word 0x03001FC0
+_08032240:
+	.word 0x03000D70
+_08032244:
+	.word 0x080D2C54
+_08032248:
+	.word gSfxChannels
+_0803224C:
+	.word 0x080D2C54
+_08032250:
+	.word 0x03000D48
+_08032254:
+	.word 0x080D2C4C
+_08032258:
+	.word 0x03000E20
+_0803225C:
+	.word 0x080D2C4C
+_08032260:
+	.word 0x03000D70
+_08032264:
+	.word SndMix_ClearBuffer+1
+_08032268:
+	.word 0x03003650
+_0803226C:
+	.word 0x080D2C3C
+_08032270:
+	.word 0x080D2C44
+_08032274:
+	.word 0x03001FC0
+_08032278:
+	.word 0x03000C14
+_0803227C:
+	.word 0x080D2C54
+_08032280:
+	.word gSfxChannels
+_08032284:
+	.word 0x080D2C4C
+_08032288:
+	.word 0x03000E20
+_0803228C:
+	.word 0x03000C14
+_08032290:
+	.word 0x007FFFFF
+_08032294:
+	.word 0x080D2C54
+_08032298:
+	.word gSfxChannels
+_0803229C:
+	.word 0x080D2C4C
+_080322A0:
+	.word 0x03000E20
+_080322A4:
+	.word gSndEnvRateTable
+_080322A8:
+	.word gSndEnvRateTable
+_080322AC:
+	.word 0x0300364C
+_080322B0:
+	.word 0x03938700
+_080322B4:
+	.word 0x03000CF4
+_080322B8:
+	.word 0x03000D40
+_080322BC:
+	.word 0x0300364C
+_080322C0:
+	.word 0x03001F40
+_080322C4:
+	.word 0x03000D40
+_080322C8:
+	.word 0x0300364C
+_080322CC:
+	.word 0x03001F40
+_080322D0:
+	.word 0x0300364C
+_080322D4:
+	.word 0x03000D40
+_080322D8:
+	.word 0x03001F40
+_080322DC:
+	.word 0x080D2C50
+_080322E0:
+	.word 0x03000E20
+_080322E4:
+	.word 0x080D2C50
+_080322E8:
+	.word 0x03000E10
+_080322EC:
+	.word 0x080D2C50
+_080322F0:
+	.word 0x03000DD0
+_080322F4:
+	.word 0x03001F40
+_080322F8:
+	.word 0x03000CF4
+_080322FC:
+	.word 0x03000D00
+_08032300:
+	.word 0x03001F44
+_08032304:
+	.word 0x03000D00
+_08032308:
+	.word 0x03000C10
+_0803230C:
+	.word gCurrentSong
+
+	arm_func_start SndArm_SongEvNoteOff
+SndArm_SongEvNoteOff:
+	ldrb r6, [fp], #1
+	ldrb r7, [fp], #1
+	ldr r4, _080326D0 @ =0x080D2C50
+	ldr r4, [r4]
+	ldr r3, _080326D4 @ =0x03000E20
+	add r3, r3, r4
+	mla r5, r1, r4, r3
+	ldr r2, _080326D8 @ =0x080D2C50
+	ldr r2, [r2]
+_08032334:
+	ldrb r0, [r5, -r2]
+	cmp r0, #0x11
+	bleq SndArm_SongEvNoteOff_L234C
+	subs r2, r2, #0x28
+	bgt _08032334
+	b _08032364
+SndArm_SongEvNoteOff_L234C:
+_0803234C:
+	sub r0, r5, r2
+	ldrb r1, [r0, #2]
+	cmp r1, r6
+	bxne lr
+	mov r1, #0x12
+	strb r1, [r0]
+_08032364:
+	sub pc, pc, #0x1e0
+
+	arm_func_start SndArm_SongEvControl
+SndArm_SongEvControl:
+	ldrb r2, [fp], #1
+	ldrb r3, [fp], #1
+	cmp r2, #1
+	beq _080323AC
+	cmp r2, #7
+	beq _080323C0
+	cmp r2, #0x64
+	beq _080323CC
+	cmp r2, #0x66
+	beq _080323D8
+	cmp r2, #0x67
+	beq _080323E8
+	cmp r2, #0x7e
+	beq _080323F8
+	cmp r2, #0x7f
+	beq _08032408
+	b _08032418
+_080323AC:
+	ldr r5, _080326DC @ =0x03000C70
+	mov r2, #8
+	mla r5, r1, r2, r5
+	str r3, [r5]
+	b _08032418
+_080323C0:
+	ldr r5, _080326E0 @ =0x03000D60
+	strb r3, [r5, r1]
+	b _08032418
+_080323CC:
+	ldr r5, _080326E4 @ =0x03000D50
+	strb r3, [r5, r1]
+	b _08032418
+_080323D8:
+	ldr r4, [sp]
+	ldr r5, _080326E8 @ =0x03000C30
+	str fp, [r5, r4, lsl #2]
+	b _08032418
+_080323E8:
+	ldr r4, [sp]
+	ldr r5, _080326EC @ =0x03000C30
+	ldr fp, [r5, r4, lsl #2]
+	b _08032418
+_080323F8:
+	ldr r5, _080326F0 @ =0x03000E10
+	mov r3, #1
+	strb r3, [r5, r1]
+	b _08032418
+_08032408:
+	ldr r5, _080326F4 @ =0x03000E10
+	mov r3, #0
+	strb r3, [r5, r1]
+	b _08032418
+_08032418:
+	sub pc, pc, #0x294
+
+	arm_func_start SndArm_SongEvProgram
+SndArm_SongEvProgram:
+	ldrb r3, [fp], #1
+	ldr r2, _080326F8 @ =0x03000C1C
+	ldr r2, [r2]
+	ldrb r2, [r2, r3]
+	ldr r3, _080326FC @ =0x03002180
+	ldr r3, [r3]
+	ldr r4, [r3, r2, lsl #2]
+	ldr r8, _08032700 @ =0x03000DD0
+	mov r2, #4
+	mla r8, r2, r1, r8
+	str r4, [r8]
+	sub pc, pc, #0x2c4
+
+	arm_func_start SndArm_SongEvSkip1
+SndArm_SongEvSkip1:
+	add fp, fp, #1
+	sub pc, pc, #0x2cc
+
+	arm_func_start SndArm_SongEvPitchBend
+SndArm_SongEvPitchBend:
+	mov r3, r1
+	ldrb r0, [fp], #1
+	ldrb r1, [fp], #1
+	orr r1, r0, r1, lsl #8
+	ldr r2, _08032704 @ =0x03000D80
+	str r1, [r2, r3, lsl #2]
+	sub pc, pc, #0x2e8
+
+	arm_func_start SndArm_SongEvEndTrack
+SndArm_SongEvEndTrack:
+	sub fp, fp, #1
+	ldr r0, [sp, #8]
+	add r0, r0, #1
+	str r0, [sp, #8]
+	sub pc, pc, #0x2c8
+
+	arm_func_start SndArm_SongEvNop
+SndArm_SongEvNop:
+	sub pc, pc, #0x300
+
+	arm_func_start SndArm_UDiv16
+SndArm_UDiv16:
+	rsb r1, r1, #0
+	lsls r1, r1, #0xf
+	adds r0, r1, r0
+	rsblo r0, r1, r0
+	adcs r0, r1, r0, lsl #1
+	rsblo r0, r1, r0
+	adcs r0, r1, r0, lsl #1
+	rsblo r0, r1, r0
+	adcs r0, r1, r0, lsl #1
+	rsblo r0, r1, r0
+	adcs r0, r1, r0, lsl #1
+	rsblo r0, r1, r0
+	adcs r0, r1, r0, lsl #1
+	rsblo r0, r1, r0
+	adcs r0, r1, r0, lsl #1
+	rsblo r0, r1, r0
+	adcs r0, r1, r0, lsl #1
+	rsblo r0, r1, r0
+	adcs r0, r1, r0, lsl #1
+	rsblo r0, r1, r0
+	adcs r0, r1, r0, lsl #1
+	rsblo r0, r1, r0
+	adcs r0, r1, r0, lsl #1
+	rsblo r0, r1, r0
+	adcs r0, r1, r0, lsl #1
+	rsblo r0, r1, r0
+	adcs r0, r1, r0, lsl #1
+	rsblo r0, r1, r0
+	adcs r0, r1, r0, lsl #1
+	rsblo r0, r1, r0
+	adcs r0, r1, r0, lsl #1
+	rsblo r0, r1, r0
+	adcs r0, r1, r0, lsl #1
+	rsblo r0, r1, r0
+	adc r0, r0, r0
+	lsr r1, r0, #0x10
+	bic r0, r0, r1, lsl #16
+	bx lr
+
+	arm_func_start SndArm_SDiv64
+SndArm_SDiv64:
+	movs r3, r2
+	rsbpl r2, r2, #0
+	lsr r3, r3, #1
+	eors r3, r3, r0, asr #1
+	bpl _0803253C
+	rsbs r1, r1, #0
+	rsc r0, r0, #0
+_0803253C:
+	adds r1, r1, r1
+	adcs r0, r2, r0, lsl #1
+	rsblo r0, r2, r0
+	adcs r1, r1, r1
+	adcs r0, r2, r0, lsl #1
+	rsblo r0, r2, r0
+	adcs r1, r1, r1
+	adcs r0, r2, r0, lsl #1
+	rsblo r0, r2, r0
+	adcs r1, r1, r1
+	adcs r0, r2, r0, lsl #1
+	rsblo r0, r2, r0
+	adcs r1, r1, r1
+	adcs r0, r2, r0, lsl #1
+	rsblo r0, r2, r0
+	adcs r1, r1, r1
+	adcs r0, r2, r0, lsl #1
+	rsblo r0, r2, r0
+	adcs r1, r1, r1
+	adcs r0, r2, r0, lsl #1
+	rsblo r0, r2, r0
+	adcs r1, r1, r1
+	adcs r0, r2, r0, lsl #1
+	rsblo r0, r2, r0
+	adcs r1, r1, r1
+	adcs r0, r2, r0, lsl #1
+	rsblo r0, r2, r0
+	adcs r1, r1, r1
+	adcs r0, r2, r0, lsl #1
+	rsblo r0, r2, r0
+	adcs r1, r1, r1
+	adcs r0, r2, r0, lsl #1
+	rsblo r0, r2, r0
+	adcs r1, r1, r1
+	adcs r0, r2, r0, lsl #1
+	rsblo r0, r2, r0
+	adcs r1, r1, r1
+	adcs r0, r2, r0, lsl #1
+	rsblo r0, r2, r0
+	adcs r1, r1, r1
+	adcs r0, r2, r0, lsl #1
+	rsblo r0, r2, r0
+	adcs r1, r1, r1
+	adcs r0, r2, r0, lsl #1
+	rsblo r0, r2, r0
+	adcs r1, r1, r1
+	adcs r0, r2, r0, lsl #1
+	rsblo r0, r2, r0
+	adcs r1, r1, r1
+	adcs r0, r2, r0, lsl #1
+	rsblo r0, r2, r0
+	adcs r1, r1, r1
+	adcs r0, r2, r0, lsl #1
+	rsblo r0, r2, r0
+	adcs r1, r1, r1
+	adcs r0, r2, r0, lsl #1
+	rsblo r0, r2, r0
+	adcs r1, r1, r1
+	adcs r0, r2, r0, lsl #1
+	rsblo r0, r2, r0
+	adcs r1, r1, r1
+	adcs r0, r2, r0, lsl #1
+	rsblo r0, r2, r0
+	adcs r1, r1, r1
+	adcs r0, r2, r0, lsl #1
+	rsblo r0, r2, r0
+	adcs r1, r1, r1
+	adcs r0, r2, r0, lsl #1
+	rsblo r0, r2, r0
+	adcs r1, r1, r1
+	adcs r0, r2, r0, lsl #1
+	rsblo r0, r2, r0
+	adcs r1, r1, r1
+	adcs r0, r2, r0, lsl #1
+	rsblo r0, r2, r0
+	adcs r1, r1, r1
+	adcs r0, r2, r0, lsl #1
+	rsblo r0, r2, r0
+	adcs r1, r1, r1
+	adcs r0, r2, r0, lsl #1
+	rsblo r0, r2, r0
+	adcs r1, r1, r1
+	adcs r0, r2, r0, lsl #1
+	rsblo r0, r2, r0
+	adcs r1, r1, r1
+	adcs r0, r2, r0, lsl #1
+	rsblo r0, r2, r0
+	adcs r1, r1, r1
+	adcs r0, r2, r0, lsl #1
+	rsblo r0, r2, r0
+	adcs r1, r1, r1
+	adcs r0, r2, r0, lsl #1
+	rsblo r0, r2, r0
+	adcs r1, r1, r1
+	adcs r0, r2, r0, lsl #1
+	rsblo r0, r2, r0
+	adcs r1, r1, r1
+	lsls r3, r3, #1
+	rsbmi r1, r1, #0
+	rsbhs r0, r0, #0
+	bx lr
+_080326D0:
+	.word 0x080D2C50
+_080326D4:
+	.word 0x03000E20
+_080326D8:
+	.word 0x080D2C50
+_080326DC:
+	.word 0x03000C70
+_080326E0:
+	.word 0x03000D60
+_080326E4:
+	.word 0x03000D50
+_080326E8:
+	.word 0x03000C30
+_080326EC:
+	.word 0x03000C30
+_080326F0:
+	.word 0x03000E10
+_080326F4:
+	.word 0x03000E10
+_080326F8:
+	.word 0x03000C1C
+_080326FC:
+	.word 0x03002180
+_08032700:
+	.word 0x03000DD0
+_08032704:
+	.word 0x03000D80
+
+	arm_func_start SndArm_MixChannelSamples
+SndArm_MixChannelSamples:
+	str lr, [sp, #0x1c]
+	str r0, [sp, #0x20]
+	bl SndArm_CalcChannelStep
+	str r7, [r0, #8]
+	ldrsb r6, [r0, #6]
+	cmp r6, #0
+	ldr r1, _08032A28 @ =0x03000D44
+	bmi _0803272C
+	ldr r1, _08032A2C @ =0x03001D20
+_0803272C:
+	ldr r4, [r1]
+	bmi _08032748
+	ldr r3, _08032A30 @ =0x03000D60
+	ldrb r3, [r3, r6]
+	add r3, r3, #1
+	mul r4, r3, r4
+	lsr r4, r4, #7
+_08032748:
+	ldrb r3, [r0, #3]
+	mul r4, r3, r4
+	lsr r4, r4, #7
+	ldr sb, [r0, #0x14]
+	mul r4, sb, r4
+	lsr r4, r4, #0x13
+	ldr r6, [r0, #0x24]
+	umull sb, sl, r6, r7
+	lsr r7, sb, #0x10
+	add r7, r7, sl, lsl #16
+	mov r6, #0
+	mov r3, #0
+	ldr sb, _08032A34 @ =0x03000C14
+	ldr sb, [sb]
+	add sb, r5, sb, lsl #1
+	ldr r6, [r0, #0x10]
+	ldr sl, [r0, #0x20]
+	ldr sl, [sl, #0x18]
+	ldr r0, [r0, #0xc]
+	ldr fp, _08032A38 @ =0x007FFFFF
+	ldr r3, _08032A3C @ =0x03000D70
+	ldr r3, [r3]
+	ldr r8, [sp, #0x10]
+	cmp r3, r8
+	bne _080327EC
+_080327AC:
+	ldrsb r1, [r0]
+	ldrsb r2, [r0, #1]
+	sub r2, r2, r1
+	mul r3, r6, r2
+	add r1, r1, r3, asr #23
+	mul r2, r1, r4
+	asr r2, r2, #7
+	strh r2, [r5], #2
+	add r6, r6, r7
+	add r0, r0, r6, lsr #23
+	and r6, r6, fp
+	cmp r0, sl
+	blge SndArm_HandleSampleEnd
+	cmp r5, sb
+	bne _080327AC
+	b _080328B8
+_080327EC:
+	ldrsb r1, [r0]
+	ldrsb r2, [r0, #1]
+	sub r2, r2, r1
+	mul r3, r6, r2
+	add r1, r1, r3, asr #23
+	mul r2, r1, r4
+	ldrsh r1, [r5]
+	add r1, r1, r2, asr #7
+	strh r1, [r5], #2
+	add r6, r6, r7
+	add r0, r0, r6, lsr #23
+	and r6, r6, fp
+	cmp r0, sl
+	blge SndArm_HandleSampleEnd
+	ldrsb r1, [r0]
+	ldrsb r2, [r0, #1]
+	sub r2, r2, r1
+	mul r3, r6, r2
+	add r1, r1, r3, asr #23
+	mul r2, r1, r4
+	ldrsh r1, [r5]
+	add r1, r1, r2, asr #7
+	strh r1, [r5], #2
+	add r6, r6, r7
+	add r0, r0, r6, lsr #23
+	and r6, r6, fp
+	cmp r0, sl
+	blge SndArm_HandleSampleEnd
+	cmp r5, sb
+	bne _080327EC
+	b _080328B8
+
+	arm_func_start SndArm_HandleSampleEnd
+SndArm_HandleSampleEnd:
+	ldr r8, [sp, #0x20]
+	ldrb r3, [r8, #1]
+	cmp r3, #1
+	beq _08032890
+	cmp r3, #2
+	beq _080328A8
+	cmp r3, #3
+	beq _0803289C
+	cmp r3, #4
+	beq _080328A8
+_08032890:
+	mov r3, #0x10
+	strb r3, [r8]
+	b _080328B8
+_0803289C:
+	mov r3, #0x10
+	strb r3, [r8]
+	b _080328B8
+_080328A8:
+	ldr r3, [r8, #0x20]
+	ldr r3, [r3, #0x14]
+	sub r0, r0, r3
+	bx lr
+_080328B8:
+	ldr lr, [sp, #0x1c]
+	bx lr
+
+	arm_func_start SndArm_CalcChannelStep
+SndArm_CalcChannelStep:
+	ldr r4, [r0, #0x20]
+	ldr r3, [r4, #0x34]
+	ldr r7, _08032A40 @ =0x028F5C29
+	smull r1, r2, r7, r3
+	push {r1, r2}
+	ldrsb r8, [r0, #6]
+	cmp r8, #0
+	bmi _080328E4
+	b _080328F8
+_080328E4:
+	mov r1, #0
+	mov r2, #0
+	push {r1, r2}
+	push {r1, r2}
+	b _080329C4
+_080328F8:
+	mov r7, #4
+	ldr r6, _08032A44 @ =0x03000DD0
+	mla r2, r8, r7, r6
+	ldr r2, [r2]
+	ldr r3, [r2, #0x38]
+	mov r7, #0x80000
+	mul r3, r7, r3
+	ldrsb r7, [r0, #6]
+	ldr r8, _08032A48 @ =0x03000D80
+	mov r1, #4
+	mla r8, r7, r1, r8
+	ldr r7, [r8]
+	sub r7, r7, #0x2000
+	smull r1, r2, r7, r3
+	push {r1, r2}
+	ldrsb r8, [r0, #6]
+	mov r7, #4
+	ldr r6, _08032A4C @ =0x03000DD0
+	mla r2, r8, r7, r6
+	ldr r2, [r2]
+	ldr r2, [r2, #0x40]
+	ldrsb r8, [r0, #6]
+	mov r7, #8
+	ldr sb, _08032A50 @ =0x03000C70
+	mla r8, r7, r8, sb
+	mov r1, #0
+	mov r2, #0
+	ldr sb, [r8]
+	cmp sb, #0
+	beq _080329C0
+	ldr r7, [r8, #4]
+	lsr r1, r7, #0x10
+	sub r7, r7, r1, lsl #16
+	ldr r6, _08032A54 @ =gSndVibratoTable
+	add r6, r6, r1, lsl #2
+	ldm r6, {r1, r2}
+	sub r2, r2, r1
+	smull r6, r7, r2, r7
+	lsl r7, r7, #0x10
+	add r7, r7, r6, lsr #16
+	add r1, r1, r7
+	add sb, sb, #1
+	mul sb, r1, sb
+	ldrsb r8, [r0, #6]
+	mov r7, #4
+	ldr r6, _08032A58 @ =0x03000DD0
+	mla r2, r8, r7, r6
+	ldr r2, [r2]
+	ldr r2, [r2, #0x40]
+	smull r1, r2, sb, r2
+_080329C0:
+	push {r1, r2}
+_080329C4:
+	pop {r1, r2, r3, r7, r8, sb}
+	adds r1, r1, r3
+	adc r2, r2, r7
+	adds r1, r1, r8
+	adc r2, r2, sb
+	ldr r3, [r4, #0xc]
+	ldrb sb, [r0, #5]
+	sub r3, sb, r3
+	add r3, r3, r2
+	ldr r6, _08032A5C @ =0x080333B0
+	add r2, r6, r3, lsl #2
+	ldm r2, {r3, r7}
+	sub r2, r7, r3
+	umull sb, sl, r1, r2
+	add r7, r3, sl
+	ldr r1, _08032A60 @ =0x03000DC0
+	ldr r1, [r1]
+	ldr r2, [r4, #8]
+	umull r8, sb, r1, r2
+	lsr r8, r8, #0xe
+	add r8, r8, sb, lsl #18
+	umull sl, r4, r7, r8
+	lsr sl, sl, #0x18
+	orr r7, sl, r4, lsl #8
+	bx lr
+_08032A28:
+	.word 0x03000D44
+_08032A2C:
+	.word 0x03001D20
+_08032A30:
+	.word 0x03000D60
+_08032A34:
+	.word 0x03000C14
+_08032A38:
+	.word 0x007FFFFF
+_08032A3C:
+	.word 0x03000D70
+_08032A40:
+	.word 0x028F5C29
+_08032A44:
+	.word 0x03000DD0
+_08032A48:
+	.word 0x03000D80
+_08032A4C:
+	.word 0x03000DD0
+_08032A50:
+	.word 0x03000C70
+_08032A54:
+	.word gSndVibratoTable
+_08032A58:
+	.word 0x03000DD0
+_08032A5C:
+	.word 0x080333B0
+_08032A60:
+	.word 0x03000DC0
 
 	thumb_func_start Snd_RequestSong
 Snd_RequestSong:
@@ -3990,7 +5293,46 @@ Snd_GetTempo:
 	ldr r1, _08033030 @ =0x0300364C
 	ldr r0, [r1]
 	bx lr
-	.incbin "baserom_us.gba", 0x32F62, 0x3C
+
+	thumb_func_start Snd_SetTempo
+Snd_SetTempo:
+	push {r4, r5, r6, r7, lr}
+	mov r3, r8
+	mov r4, sb
+	mov r5, sl
+	mov r6, fp
+	mov r7, ip
+	push {r3, r4, r5, r6, r7}
+	adds r1, r0, #0
+	mov r0, pc
+	adds r0, #7
+	mov lr, r0
+	ldr r0, _08033034 @ =0x030026B8
+	bx r0
+_08032F7C:
+	pop {r3, r4, r5, r6, r7}
+	mov r8, r3
+	mov sb, r4
+	mov sl, r5
+	mov fp, r6
+	mov ip, r7
+	pop {r4, r5, r6, r7}
+	pop {r1}
+	bx r1
+
+	thumb_func_start Snd_PauseMusic
+Snd_PauseMusic:
+	movs r1, #1
+	ldr r0, _08033038 @ =0x03000D48
+	str r1, [r0]
+	bx lr
+
+	thumb_func_start Snd_ResumeMusic
+Snd_ResumeMusic:
+	movs r1, #0
+	ldr r0, _0803303C @ =0x03000D48
+	str r1, [r0]
+	bx lr
 
 	thumb_func_start Sfx_Release
 Sfx_Release:
@@ -4075,7 +5417,12 @@ _0803302C:
 	.word 0x03000D44
 _08033030:
 	.word 0x0300364C
-	.incbin "baserom_us.gba", 0x33034, 0xC
+_08033034:
+	.word 0x030026B8
+_08033038:
+	.word 0x03000D48
+_0803303C:
+	.word 0x03000D48
 _08033040:
 	.word gSfxChannels
 _08033044:

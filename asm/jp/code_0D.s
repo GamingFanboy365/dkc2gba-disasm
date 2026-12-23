@@ -437,8 +437,8 @@ _080D031E:
 _080D032C:
 	.word gBackground
 
-	thumb_func_start sub_080D0330
-sub_080D0330:
+	thumb_func_start DustFx_UnusedStub
+DustFx_UnusedStub:
 	bx lr
 	.hword 0x0000 @ alignment padding
 
@@ -4435,7 +4435,7 @@ _080D1F92:
 Lfsr33Step_FromThumb:
 	bx pc
 	.hword 0x46C0 @ alignment padding
-
-	arm_func_start arm_080D1F9C
-arm_080D1F9C:
-	b _08014EC4
+Lfsr33Step_FromThumb_L1F9C:
+_080D1F9C:
+	.arm
+	b Lfsr33Step
