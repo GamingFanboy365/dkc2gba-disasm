@@ -6,7 +6,8 @@
 
 A fix is Thumb code that replaces instructions in place: "@ site: Function+offset" says where, and "@ was: ..." gives
 the original bytes ("...." for a call or address, which differs per version). It must have the same length and use
-`base` for the address of the function. Function names from symbols/<ver>.sym can be called.
+`base` for the address of the function. Function names from symbols/<ver>.sym can be called, and `.word Name` gives the
+address with the Thumb bit, as in a state pointer.
 
 A file can hold several fixes, each starting at its own "@ site:" line. Where a function differs between the versions,
 the line can end in the versions it is for, such as "(eu jp)". The ROM has no free space, so code that does not
@@ -26,7 +27,7 @@ def assemble(body, base, off, syms):
     with tempfile.TemporaryDirectory() as t:
         src, obj, elf, out = (os.path.join(t, x) for x in ("f.s", "f.o", "f.elf", "f.bin"))
         calls = "".join("\t.thumb_set %s, base + (0x%08X - 0x%08X)\n" % (n, syms[n], base)
-                        for n in sorted(set(re.findall(r"\bbl\s+([A-Za-z_]\w+)", body))))
+                        for n in sorted(set(re.findall(r"(?:\bbl|\.word)\s+([A-Za-z_]\w+)", body))))
         with open(src, "w") as f:
             f.write("\t.syntax unified\n\t.thumb\n\t.balign 4\nbase:\n%s%s%s\t.ascii \"<END>\"\n"
                     % (calls, "\t.space 0x%X\n" % off if off else "", body))

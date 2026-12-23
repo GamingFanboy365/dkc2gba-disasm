@@ -18,6 +18,7 @@ in the ROM refers to, and the place to be fixed calls it:
 | `Diddy_StateDieFallBack` `0x080695A8` | the ground for Cranky |
 | `Player_IsInUpdraftDup` `0x08081CA4` | "is a swap going on?" |
 | `Grid_CellAt` `0x08015FCC` | the lowest place for the camera |
+| `Room_IsPastSavedCheckpoint` `0x08027698` | "does the lead move as if alone?" |
 
 `tools/make_ips.py` then compares original and fixed ROM and writes only the bytes that differ.
 
@@ -132,6 +133,36 @@ behind the wall's line and is free. The fix copies the partner's position into t
 `Partner_HandleContacts` `0x080780FC` first checks whether a thrown partner has left the screen and notes that it has to return to the
 lead. It still goes through the list of touched objects. For a barrel (+0x24C) it plays the sound and stores the barrel as the
 place to join (partner data +0x208). At the end the return wins. The fix skips the barrel when the return is already noted.
+
+## Animal Barrels that stop working
+
+`PlayerKong_HandleContacts` `0x080538E8` goes through everything the lead touches. An Animal Barrel gets message 4 (+0x28) and the lead goes
+to `..._StateToAnimal`. If an enemy is touched in the same frame, the lead's state is then changed again, to the one for being hit. The
+barrel runs later in the frame. `AnimalBarrel_HandleMessage` `0x08043860` sees the message, clears its contact flags
+(0xC00 at +0x0C) and goes to `AnimalBarrel_StateEntered`. Only `..._StateToAnimal` ever removes the barrel, and nobody is in it.
+
+The fix asks `Player_IsInBarrel` before the message is accepted. The test for "no message" was not needed next to the one for
+message 4, which made room for the call.
+
+## A partner who will not get off
+
+A Kong thrown sideways with no ground to land on flies back in `DixiePartner_StateReturnToLead` `0x0807B248` (`DiddyPartner_...`
+`0x0807F380`) and goes to `..._StateCarried`. After a throw upwards the lead is put into its team-up state at that point as well. After
+a throw sideways it is not, because the lead normally still is in one. Over water it is not: `PlayerKong_UpdateDixie/Diddy` made
+it swim, and from there `..._StateSwimExit` leads to the ordinary jump. `..._StateCarried` lets go only if the lead is swimming
+in that very frame.
+
+The fix replaces that question (+0x0A) with a wider one: is the lead in any state from `..._StateSwim` to `..._StateCrouch`? These are
+the ordinary ones on foot and in the water, in one piece in the ROM, with the team-up states elsewhere. Then the
+partner gets off the way it does in water and follows. 100 runs with team-ups and throws on land came out the same in both ROMs.
+
+## Getting on a fast animal
+
+`..._StateBlasted` slows a Kong down when it lands on the ground, to 400 (1.6 pixels per frame). Coming down on an animal skips this, so
+the animal slides on at up to 1,792 (7 pixels per frame) and loses 8 per frame. The partner comes after it in
+`DixiePartner_StateCatchUp` `0x080788C8` (`DiddyPartner_...`) at 1,280 along the longer axis, so the gap grows until the animal
+is slower than that. The fix raises the partner's speed to 2,048 in all places of the function, with the factor for the shorter axis.
+The animal moves as before.
 
 ## Klubba's introduction (USA only)
 

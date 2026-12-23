@@ -82,6 +82,9 @@ stays byte-identical; only `make fixed` uses them.
 | Camera | no longer gets stuck at the bottom of the level after a hit (Gangplank Galley) |
 | Joining a thrown partner | no longer leaves the Kongs inside a wall they can walk through (Lockjaw's Locker) |
 | Barrels off screen | no longer make a sound when a thrown Kong touches them there and comes back |
+| Animal Barrels | still work after a Kong was hit while touching one (Arctic Abyss) |
+| Team-up over water | the partner no longer stays on the shoulders of a lead who moves as if alone (Lockjaw's Locker) |
+| Landing on an animal from a barrel | the partner gets on at once and does not run behind for seconds (Pirate Panic) |
 | Cranky | no longer walks in through the air after a boss |
 | Klubba (USA only) | introduces himself on the first visit, as in Europe and Japan |
 | Start-up | starts when a flash cart leaves interrupts on, and tests whether the cart can run at full speed. Hold only Select at power-on to force the slow setting |

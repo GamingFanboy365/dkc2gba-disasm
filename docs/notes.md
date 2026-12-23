@@ -212,20 +212,19 @@ where they look the same as the originals, and through the start-up and save tes
   probably the same, but that is not proven.
 * **Barrel sound off screen** (`fixes/barrel_sound_off_screen.s`, forced in Mainbrace Mayhem). A Kong thrown off the screen comes
   back to the lead, but a barrel touched there still played its sound. Barrels on the screen work as before.
+* **Animal Barrel that does nothing** (`fixes/dead_animal_barrel.s`, forced in Arctic Abyss). A Kong who touches the barrel and is
+  hit by an enemy in the same frame is counted as being inside, so the barrel switches off its contacts. The hit then takes
+  the Kong out, and the other one swims over a barrel that is still there but no longer works. With the patrolling
+  Flotsam put on the Kong in that one frame, this happened every time in the original (8 of 8) and never in the fixed ROM.
+* **Partner on the shoulders of a lead who moves as if alone** (`fixes/partner_on_shoulders.s`, reproduced in Lockjaw's Locker).
+  Throw the partner sideways over water, then jump out of the water while the thrown Kong is on the way back. The Kong lands on the
+  lead's shoulders, but the lead walks, rolls and twirls as usual, and the team-up button does nothing until they are in
+  the water again. 160 runs with random buttons: 14 in the original, none in the fixed ROM.
+* **Partner runs behind an animal for seconds** (`fixes/partner_catches_up.s`, reproduced in Pirate Panic). Leave Rambi on the
+  second raised deck, go back and use the hidden barrel at the start of the level: the Kongs come down on him, and he keeps the
+  speed of the launch, which is higher than the partner's. She got on after 146 frames in the original and at most 2 in the fixed ROM.
 * **White screen when interrupts are left on at start-up** (`fixes/hardware_start.s`, reproduced), and fast cartridge timing
   set without a test. See [`hardware.md`](hardware.md).
-
-### Seen in recordings, not reproduced
-
-* **Animal Barrel in Arctic Abyss.** Dixie, alone, swims over the Enguarde Barrel at (706, 990) and nothing happens. In the
-  emulator the barrel took the Kong in every time it was touched: 936 random approaches in raised water, from both sides, with
-  either Kong, alone or together (401 touched it), and 12 more with one of the three timers in the player data at +0xDE to
-  +0xE2 running.
-  `PlayerKong_HandleContacts` skips a barrel only if it is the one just left (+0x15C) or the Kong is in a barrel already.
-* **Late partner on Rambi in Pirate Panic.** After being blasted onto Rambi, Dixie runs behind him for about two seconds
-  before she gets on. In 56 landings, 40 of them in the blasted state, she was on after 21 frames at most.
-* **Team-up on the water surface in Lockjaw's Locker.** The recording shows the Kongs still teamed up at the surface. Not
-  looked into any further.
 
 Not a bug: the dazed Dixie in Topsail Trouble. A partner who was thrown and has landed waits there until the lead comes back.
 
