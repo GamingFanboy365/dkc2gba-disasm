@@ -181,7 +181,7 @@ _080800EE:
 	ldr r4, [r4, #0x3c]
 	asrs r4, r4, #8
 	str r4, [sp, #0xc]
-	bl sub_08028E3C
+	bl LinkPlay_SetPlayerState
 	add sp, #0x10
 	pop {r3}
 	mov r8, r3
@@ -355,7 +355,7 @@ _080802A0:
 	str r2, [sp, #0xc]
 	mov r2, r8
 	mov r3, sb
-	bl sub_08028E3C
+	bl LinkPlay_SetPlayerState
 _080802C0:
 	add sp, #0x10
 	pop {r3, r4}
@@ -480,10 +480,10 @@ _0808038E:
 	ldr r0, [r6]
 	movs r1, #6
 	ldrsh r0, [r0, r1]
-	bl sub_0802C240
+	bl Room_IsBossRoom
 	cmp r0, #0
 	beq _080803AE
-	bl PlayerKong_sub_0802B000
+	bl BossLevel_PlayersFrozen
 	cmp r0, #0
 	bne _080803AE
 	b _0808075A
@@ -2394,8 +2394,8 @@ _0808113E:
 	bx r1
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start GameLoop_sub_08081144
-GameLoop_sub_08081144:
+	thumb_func_start KlubbaRoom_sub_08081144
+KlubbaRoom_sub_08081144:
 	push {lr}
 	ldr r0, _0808115C @ =gPlayerActor
 	ldr r0, [r0]
@@ -2412,9 +2412,9 @@ _08081158:
 _0808115C:
 	.word gPlayerActor
 _08081160:
-	.word GameLoop_State_08065714+1
+	.word KlubbaRoom_State_08065714+1
 _08081164:
-	.word GameLoop_State_08073D40+1
+	.word KlubbaRoom_State_08073D40+1
 _08081168:
 	movs r0, #0
 _0808116A:
@@ -5963,7 +5963,7 @@ _08082988:
 _080829A0:
 	.word gBackground
 _080829A4:
-	bl Level_sub_08027828
+	bl Level_LeaveByDeath
 _080829A8:
 	pop {r4}
 	pop {r0}
@@ -5984,7 +5984,7 @@ _080829C0:
 	ldr r0, _080829E0 @ =0x030001DC
 	movs r2, #0
 	ldrsh r0, [r0, r2]
-	bl sub_0803030C
+	bl BonusRoom_GetType
 	cmp r0, #5
 	bls _080829D0
 	b _08082AF0
@@ -7478,7 +7478,7 @@ _08083504:
 	bne _08083526
 	movs r1, #8
 	ldrsh r0, [r7, r1]
-	bl sub_0803030C
+	bl BonusRoom_GetType
 	cmp r0, #0
 	beq _08083526
 	adds r0, r4, #0
@@ -7576,7 +7576,7 @@ RoomWarp28_Init:
 	bne _080835E0
 	movs r1, #8
 	ldrsh r0, [r7, r1]
-	bl sub_0803030C
+	bl BonusRoom_GetType
 	cmp r0, #0
 	beq _080835E0
 	adds r0, r6, #0
@@ -7653,7 +7653,7 @@ RoomWarp29_Init:
 	bne _08083670
 	movs r1, #8
 	ldrsh r0, [r7, r1]
-	bl sub_0803030C
+	bl BonusRoom_GetType
 	cmp r0, #0
 	beq _08083670
 	adds r0, r6, #0
@@ -9117,7 +9117,7 @@ _0808418A:
 	beq _080841C4
 	ldr r1, [r5, #0x64]
 	adds r0, r4, #0
-	bl HotAirBalloon_sub_080060D8
+	bl Actor_TestFlagBit
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _080841C4
@@ -9575,7 +9575,7 @@ Kaboing_Update:
 	movs r1, #0x28
 	rsbs r1, r1, #0
 	adds r0, r4, #0
-	bl sub_0802D6EC
+	bl Photo_DrawAboveEnemy
 	adds r0, r4, #0
 	bl WaterLevel_UpdateActorInWater
 	ldr r1, [r4, #0x20]
@@ -9597,7 +9597,7 @@ _0808457E:
 	thumb_func_start Kaboing_Destroy
 Kaboing_Destroy:
 	push {lr}
-	bl sub_0802D7AC
+	bl Photo_ReleaseIcon
 	pop {r0}
 	bx r0
 	.hword 0x0000 @ alignment padding
@@ -10256,7 +10256,7 @@ Kaboing_StateDefeated:
 	ldr r0, [r6, #0x18]
 	str r5, [r0, #0x1c]
 	adds r0, r6, #0
-	bl sub_0802D548
+	bl Photo_CollectFromEnemy
 	adds r0, r6, #0
 	bl Actor_MarkPlacementDone
 	ldr r0, [r6]
@@ -10660,7 +10660,7 @@ SkullCart_sub_08084EC4:
 	ldr r0, _08084EE0 @ =0x0300016C
 	ldr r1, [r0]
 	movs r0, #0xb5
-	bl sub_08006BDC
+	bl Actor_FindByClass
 	cmp r0, #0
 	beq _08084EDA
 	ldr r0, [r0, #0x7c]
@@ -11359,7 +11359,7 @@ Kannon_Update:
 	movs r1, #0x30
 	rsbs r1, r1, #0
 	adds r0, r4, #0
-	bl sub_0802D6EC
+	bl Photo_DrawAboveEnemy
 	adds r0, r4, #0
 	bl WaterLevel_UpdateActorInWater
 	ldr r2, [r4, #0x20]
@@ -11384,7 +11384,7 @@ _08085438:
 Kannon_Destroy:
 	push {r4, lr}
 	adds r4, r0, #0
-	bl sub_0802D7AC
+	bl Photo_ReleaseIcon
 	ldr r0, [r4, #0x7c]
 	bl Free
 	movs r0, #0
@@ -11993,7 +11993,7 @@ Kannon_StateDefeated:
 	movs r0, #0x28
 	strh r0, [r1, #0x24]
 	adds r0, r6, #0
-	bl sub_0802D548
+	bl Photo_CollectFromEnemy
 	adds r0, r6, #0
 	bl Actor_MarkPlacementDone
 	ldr r0, [r6, #0x18]
@@ -12021,7 +12021,7 @@ Kannon_StateDefeated:
 	bl PlaySfxDelayed
 _08085920:
 	adds r0, r6, #0
-	bl sub_0802D7AC
+	bl Photo_ReleaseIcon
 	adds r4, r6, #0
 	adds r4, #0x80
 	ldr r0, [r4]
@@ -12947,13 +12947,13 @@ _08086072:
 	bx r1
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start EnterLevel_sub_08086078
-EnterLevel_sub_08086078:
+	thumb_func_start BossLevel_sub_08086078
+BossLevel_sub_08086078:
 	push {r4, r5, lr}
 	ldr r0, _080860BC @ =0x0300016C
 	ldr r1, [r0]
 	movs r0, #0xc5
-	bl sub_08006BDC
+	bl Actor_FindByClass
 	ldr r5, [r0, #0x7c]
 	ldr r1, _080860C0 @ =0x080868BD
 	str r1, [r5, #0x1c]
@@ -13010,7 +13010,7 @@ KerozeneHead_Init:
 	mov r8, r0
 	bl AnimBank_Load
 	movs r0, #0x60
-	bl sub_0800AAB4
+	bl SharedTiles_Load
 	movs r0, #0xfc
 	movs r1, #8
 	bl AllocA
@@ -13657,7 +13657,7 @@ _080865EC:
 	ldrsh r4, [r0, r1]
 	cmp r4, #0
 	bne _08086600
-	bl sub_0802AF0C
+	bl BossLevel_SetDefeated
 	ldr r0, _0808660C @ =0x08086519
 	str r0, [r5, #0x20]
 	str r4, [r5, #0x78]
@@ -16504,7 +16504,7 @@ sub_08087A60:
 	movs r1, #0x80
 	lsls r1, r1, #1
 	mov r2, sp
-	bl sub_08006418
+	bl Hitbox_SetScaled
 	add sp, #0x10
 	pop {r4}
 	pop {r0}
@@ -16758,7 +16758,7 @@ _08087C8C:
 	ldr r0, _08087CC0 @ =0x087FCFE8
 	adds r2, r2, r0
 	adds r0, r4, #0
-	bl sub_08006418
+	bl Hitbox_SetScaled
 	pop {r4}
 	pop {r0}
 	bx r0
@@ -16851,7 +16851,7 @@ _08087D50:
 	ldr r0, _08087D80 @ =0x087FCFE8
 	adds r2, r2, r0
 	adds r0, r4, #0
-	bl sub_08006418
+	bl Hitbox_SetScaled
 	adds r1, r4, #4
 	adds r0, r4, #0
 	adds r0, #0x80
@@ -16907,7 +16907,7 @@ _08087DC0:
 	ldr r0, _08087DF4 @ =0x087FCFE8
 	adds r2, r2, r0
 	adds r0, r5, #0
-	bl sub_08006418
+	bl Hitbox_SetScaled
 	adds r1, r5, #4
 	adds r0, r5, #0
 	adds r0, #0x80
@@ -18446,7 +18446,7 @@ _0808899E:
 _080889A0:
 	movs r0, #0x2a
 	adds r1, r4, #0
-	bl sub_08006BDC
+	bl Actor_FindByClass
 	adds r4, r0, #0
 	cmp r4, #0
 	bne _08088994
@@ -18515,7 +18515,7 @@ StrongholdStatue_Init:
 	movs r0, #0x88
 	bl AnimBank_Load
 	movs r0, #0x88
-	bl sub_0800AAB4
+	bl SharedTiles_Load
 	ldr r0, [r4, #0x18]
 	movs r3, #0
 	movs r5, #0
@@ -19021,14 +19021,14 @@ _08088DE6:
 _08088DFC:
 	.word 0x03003670
 
-	thumb_func_start EnterLevel_sub_08088E00
-EnterLevel_sub_08088E00:
+	thumb_func_start BossLevel_sub_08088E00
+BossLevel_sub_08088E00:
 	push {r4, lr}
 	ldr r0, _08088E28 @ =0x0300016C
 	ldr r4, [r0]
 	movs r0, #0xd4
 	adds r1, r4, #0
-	bl sub_08006BDC
+	bl Actor_FindByClass
 	adds r4, r0, #0
 	movs r1, #0
 	bl sub_08088F74
@@ -19582,8 +19582,8 @@ sub_08089218:
 	bx lr
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_0808921C
-sub_0808921C:
+	thumb_func_start RoomFx_sub_0808921C
+RoomFx_sub_0808921C:
 	push {r4, r5, lr}
 	ldr r5, _0808924C @ =0x03003670
 	ldr r1, [r5]
@@ -21217,7 +21217,7 @@ _08089EAC:
 	bl ActorList_UnhideFound
 	adds r0, r5, #0
 	bl Actor_Destroy
-	bl sub_0802AF0C
+	bl BossLevel_SetDefeated
 	ldr r0, _08089F10 @ =gPlayerActor
 	ldr r1, [r0]
 	ldr r0, [r1]
@@ -21500,7 +21500,7 @@ Klampon_Update:
 	movs r1, #0x10
 	rsbs r1, r1, #0
 	adds r0, r4, #0
-	bl sub_0802D6EC
+	bl Photo_DrawAboveEnemy
 	adds r0, r4, #0
 	bl WaterLevel_UpdateActorInWater
 	ldr r1, [r4, #0x20]
@@ -21522,7 +21522,7 @@ _0808A14E:
 	thumb_func_start Klampon_Destroy
 Klampon_Destroy:
 	push {lr}
-	bl sub_0802D7AC
+	bl Photo_ReleaseIcon
 	pop {r0}
 	bx r0
 	.hword 0x0000 @ alignment padding
@@ -21742,7 +21742,7 @@ Klampon_StateDefeated:
 	movs r0, #0x28
 	strh r0, [r1, #0x24]
 	adds r0, r6, #0
-	bl sub_0802D548
+	bl Photo_CollectFromEnemy
 	adds r0, r6, #0
 	bl Actor_MarkPlacementDone
 	ldr r0, [r6, #0x18]
@@ -22057,13 +22057,13 @@ SkullCartB_Init185:
 	ldr r0, _0808A5E0 @ =0x0300016C
 	ldr r1, [r0]
 	movs r0, #0xb9
-	bl sub_08006BDC
+	bl Actor_FindByClass
 	cmp r0, r4
 	bne _0808A5C4
 	adds r1, r4, #0
 	adds r1, #0x9c
 	movs r0, #0xb9
-	bl sub_08006BDC
+	bl Actor_FindByClass
 _0808A5C4:
 	cmp r0, #0
 	beq _0808A5E8
@@ -22446,7 +22446,7 @@ _0808A890:
 	adds r1, #0x9c
 _0808A894:
 	movs r0, #0xbb
-	bl sub_08006BDC
+	bl Actor_FindByClass
 	adds r4, r0, #0
 	cmp r4, #0
 	bne _0808A878
@@ -23490,14 +23490,14 @@ Klank_Destroy:
 	bx lr
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start EnterLevel_sub_0808B088
-EnterLevel_sub_0808B088:
+	thumb_func_start BossLevel_sub_0808B088
+BossLevel_sub_0808B088:
 	push {lr}
 	ldr r0, _0808B0A4 @ =0x0300016C
 	ldr r2, [r0]
 	movs r0, #0xcd
 	adds r1, r2, #0
-	bl sub_08006BDC
+	bl Actor_FindByClass
 	adds r2, r0, #0
 	ldr r1, [r2, #0x7c]
 	bl sub_0808B328
@@ -24877,7 +24877,7 @@ _0808BAA6:
 	ldr r0, _0808BB00 @ =0x087FCEE8
 	adds r2, r2, r0
 	adds r0, r4, #0
-	bl sub_08006418
+	bl Hitbox_SetScaled
 _0808BAE8:
 	pop {r4, r5}
 	pop {r0}
@@ -25079,7 +25079,7 @@ _0808BC5C:
 	ldr r0, _0808BC7C @ =0x087FCFE8
 	adds r2, r2, r0
 	adds r0, r5, #0
-	bl sub_08006418
+	bl Hitbox_SetScaled
 _0808BC74:
 	pop {r4, r5, r6}
 	pop {r0}
@@ -25222,7 +25222,7 @@ _0808BD7A:
 	ldr r0, _0808BD98 @ =0x087FCFE8
 	adds r2, r2, r0
 	adds r0, r5, #0
-	bl sub_08006418
+	bl Hitbox_SetScaled
 _0808BD92:
 	pop {r4, r5, r6}
 	pop {r0}
@@ -25275,7 +25275,7 @@ _0808BDE0:
 	ldr r0, _0808BE00 @ =0x087FCFE8
 	adds r2, r2, r0
 	adds r0, r4, #0
-	bl sub_08006418
+	bl Hitbox_SetScaled
 _0808BDF8:
 	pop {r4, r5}
 	pop {r0}
@@ -25396,7 +25396,7 @@ _0808BECC:
 	ldr r0, _0808BF28 @ =0x087FCFE8
 	adds r2, r2, r0
 	adds r0, r5, #0
-	bl sub_08006418
+	bl Hitbox_SetScaled
 _0808BEE4:
 	ldr r1, [r5, #0x18]
 	ldr r0, [r1, #0x1c]
@@ -26166,7 +26166,7 @@ _0808C49C:
 	bl ActorList_UnhideFound
 	adds r0, r6, #0
 	bl Actor_Destroy
-	bl sub_0802AF0C
+	bl BossLevel_SetDefeated
 _0808C504:
 	pop {r3}
 	mov r8, r3
@@ -26747,7 +26747,7 @@ Klinger_Update:
 	movs r1, #0x20
 	rsbs r1, r1, #0
 	adds r0, r4, #0
-	bl sub_0802D6EC
+	bl Photo_DrawAboveEnemy
 	adds r0, r4, #0
 	bl WaterLevel_UpdateActorInWater
 	ldr r1, [r4, #0x20]
@@ -26769,7 +26769,7 @@ _0808C9D2:
 	thumb_func_start Klinger_Destroy
 Klinger_Destroy:
 	push {lr}
-	bl sub_0802D7AC
+	bl Photo_ReleaseIcon
 	pop {r0}
 	bx r0
 	.hword 0x0000 @ alignment padding
@@ -27199,7 +27199,7 @@ Klinger_StateDefeated:
 	rsbs r1, r1, #0
 	bl Motion_SetDecelY
 	adds r0, r6, #0
-	bl sub_0802D548
+	bl Photo_CollectFromEnemy
 	adds r0, r6, #0
 	bl Actor_MarkPlacementDone
 	ldr r0, [r6, #0x18]
@@ -27423,7 +27423,7 @@ Kloak_Update:
 	movs r1, #0x20
 	rsbs r1, r1, #0
 	adds r0, r4, #0
-	bl sub_0802D6EC
+	bl Photo_DrawAboveEnemy
 	ldr r2, [r4, #0x20]
 	ldr r1, [r4, #0x7c]
 	adds r0, r4, #0
@@ -27451,7 +27451,7 @@ Kloak_Destroy:
 	str r0, [r4, #0xc]
 _0808CF2A:
 	adds r0, r5, #0
-	bl sub_0802D7AC
+	bl Photo_ReleaseIcon
 	ldr r0, [r5, #0x7c]
 	bl Free
 	movs r0, #0
@@ -28205,7 +28205,7 @@ Kloak_StateDefeated:
 	movs r0, #0x28
 	strh r0, [r1, #0x24]
 	adds r0, r5, #0
-	bl sub_0802D548
+	bl Photo_CollectFromEnemy
 	ldr r1, [r6, #0xc]
 	cmp r1, #0
 	beq _0808D51E
@@ -28240,7 +28240,7 @@ _0808D51E:
 	str r4, [r6, #0x18]
 _0808D548:
 	adds r0, r5, #0
-	bl sub_0802D7AC
+	bl Photo_ReleaseIcon
 	adds r4, r5, #0
 	adds r4, #0x80
 	ldr r0, [r4]
@@ -29741,7 +29741,7 @@ Klobber_Update:
 	movs r1, #0x30
 	rsbs r1, r1, #0
 	adds r0, r4, #0
-	bl sub_0802D6EC
+	bl Photo_DrawAboveEnemy
 _0808E1DE:
 	ldr r1, [r4, #0x20]
 	adds r0, r4, #0
@@ -29772,7 +29772,7 @@ Klobber_Destroy:
 	cmp r0, #0
 	beq _0808E218
 	adds r0, r1, #0
-	bl sub_0802D7AC
+	bl Photo_ReleaseIcon
 _0808E218:
 	pop {r0}
 	bx r0
@@ -29911,7 +29911,7 @@ Klobber_SetThrownState:
 	cmp r0, #0
 	beq _0808E308
 	adds r0, r4, #0
-	bl sub_0802D548
+	bl Photo_CollectFromEnemy
 _0808E308:
 	movs r1, #0x14
 	ldrsh r0, [r4, r1]
@@ -29987,7 +29987,7 @@ Klobber_BreakAsBarrel:
 	cmp r0, #0
 	beq _0808E3A0
 	adds r0, r4, #0
-	bl sub_0802D548
+	bl Photo_CollectFromEnemy
 _0808E3A0:
 	ldr r0, _0808E3C4 @ =gPlayerData
 	ldr r0, [r0]
@@ -31170,7 +31170,7 @@ Klobber_StateDefeated:
 	cmp r0, #0
 	beq _0808EC72
 	adds r0, r5, #0
-	bl sub_0802D548
+	bl Photo_CollectFromEnemy
 _0808EC72:
 	adds r0, r5, #0
 	bl Actor_MarkPlacementDone
@@ -31397,7 +31397,7 @@ Klomp_Update:
 	movs r1, #0x2c
 	rsbs r1, r1, #0
 	adds r0, r4, #0
-	bl sub_0802D6EC
+	bl Photo_DrawAboveEnemy
 	adds r0, r4, #0
 	bl WaterLevel_UpdateActorInWater
 	ldr r1, [r4, #0x20]
@@ -31419,7 +31419,7 @@ _0808EE86:
 	thumb_func_start Klomp_Destroy
 Klomp_Destroy:
 	push {lr}
-	bl sub_0802D7AC
+	bl Photo_ReleaseIcon
 	pop {r0}
 	bx r0
 	.hword 0x0000 @ alignment padding
@@ -31823,7 +31823,7 @@ Klomp_StateDefeated:
 	movs r0, #0x28
 	strh r0, [r1, #0x24]
 	adds r0, r6, #0
-	bl sub_0802D548
+	bl Photo_CollectFromEnemy
 	adds r0, r6, #0
 	bl Actor_MarkPlacementDone
 	ldr r0, [r6, #0x18]
@@ -33003,15 +33003,15 @@ KreepyKrow_Destroy:
 	pop {r0}
 	bx r0
 
-	thumb_func_start EnterLevel_sub_0808FB9C
-EnterLevel_sub_0808FB9C:
+	thumb_func_start BossLevel_sub_0808FB9C
+BossLevel_sub_0808FB9C:
 	push {r4, lr}
 	sub sp, #4
 	ldr r0, _0808FBD0 @ =0x0300016C
 	ldr r4, [r0]
 	movs r0, #0xd5
 	adds r1, r4, #0
-	bl sub_08006BDC
+	bl Actor_FindByClass
 	adds r4, r0, #0
 	movs r0, #0x80
 	str r0, [sp]
@@ -33336,7 +33336,7 @@ MiniNecky_sub_0808FE14:
 	ldr r0, _0808FE38 @ =0x0300016C
 	ldr r1, [r0]
 	movs r0, #0xd5
-	bl sub_08006BDC
+	bl Actor_FindByClass
 	adds r1, r0, #0
 	ldr r0, [r1, #0x7c]
 	ldr r0, [r0]
@@ -33357,7 +33357,7 @@ MiniNecky_sub_0808FE3C:
 	ldr r0, _0808FE54 @ =0x0300016C
 	ldr r1, [r0]
 	movs r0, #0xd5
-	bl sub_08006BDC
+	bl Actor_FindByClass
 	adds r1, r0, #0
 	ldr r0, [r1, #0x7c]
 	ldr r0, [r0, #0x3c]
@@ -33374,7 +33374,7 @@ MiniNecky_sub_0808FE58:
 	ldr r0, _0808FE74 @ =0x0300016C
 	ldr r1, [r0]
 	movs r0, #0xd5
-	bl sub_08006BDC
+	bl Actor_FindByClass
 	adds r1, r0, #0
 	ldr r0, [r1, #0x7c]
 	str r4, [r0, #0x3c]
@@ -33397,7 +33397,7 @@ MiniNecky_sub_0808FE78:
 	ldr r0, _0808FEB4 @ =0x0300016C
 	ldr r1, [r0]
 	movs r0, #0xd5
-	bl sub_08006BDC
+	bl Actor_FindByClass
 	adds r1, r0, #0
 	ldr r7, [r1, #0x7c]
 	movs r0, #2

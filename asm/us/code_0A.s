@@ -596,14 +596,14 @@ _080A043C:
 _080A045C:
 	ldr r0, [r5, #0x18]
 	movs r1, #0x7c
-	bl sub_0800BBA8
+	bl AnimChannel_Reset
 	ldr r1, [r5, #0x18]
 	movs r0, #0x43
 	b _080A04A4
 _080A046A:
 	ldr r0, [r5, #0x18]
 	movs r1, #0x78
-	bl sub_0800BBA8
+	bl AnimChannel_Reset
 	ldr r1, [r5, #0x18]
 	movs r0, #0x42
 	b _080A04A4
@@ -614,7 +614,7 @@ _080A0478:
 _080A047E:
 	ldr r0, [r5, #0x18]
 	movs r1, #0x7b
-	bl sub_0800BBA8
+	bl AnimChannel_Reset
 	ldr r1, [r5, #0x18]
 	movs r0, #0x43
 	b _080A04A4
@@ -630,7 +630,7 @@ _080A0498:
 	ldr r0, [r5, #0x18]
 	movs r1, #0x22
 _080A049C:
-	bl sub_0800BBA8
+	bl AnimChannel_Reset
 	ldr r1, [r5, #0x18]
 	movs r0, #0x41
 _080A04A4:
@@ -2810,7 +2810,7 @@ _080A1498:
 _080A149A:
 	ldr r0, _080A14C8 @ =0x0000011F
 	adds r1, r4, #0
-	bl sub_08006BDC
+	bl Actor_FindByClass
 	adds r4, r0, #0
 	cmp r4, #0
 	bne _080A1474
@@ -3728,8 +3728,8 @@ _080A1B32:
 _080A1B38:
 	.word 0x03003680
 
-	thumb_func_start sub_080A1B3C
-sub_080A1B3C:
+	thumb_func_start Sprites_sub_080A1B3C
+Sprites_sub_080A1B3C:
 	push {r4, r5, lr}
 	adds r5, r2, #0
 	adds r4, r3, #0
@@ -3793,8 +3793,8 @@ _080A1BA8:
 _080A1BAC:
 	.word 0x03003680
 
-	thumb_func_start sub_080A1BB0
-sub_080A1BB0:
+	thumb_func_start Sprites_sub_080A1BB0
+Sprites_sub_080A1BB0:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -3826,7 +3826,7 @@ sub_080A1BB0:
 	muls r0, r1, r0
 	adds r0, r0, r6
 	mov r8, r0
-	bl sub_0800A830
+	bl Oam_CountEntries
 	adds r7, r0, #0
 	ldr r0, [r5]
 	movs r5, #0xe6
@@ -3888,7 +3888,7 @@ _080A1C6A:
 	cmp r1, r0
 	blt _080A1CBE
 	adds r0, r6, #0
-	bl sub_080A8D4C
+	bl Sprites_sub_080A8D4C
 	cmp r0, #0
 	beq _080A1CBE
 	ldr r0, [r6]
@@ -3899,7 +3899,7 @@ _080A1C6A:
 	mov r1, sp
 	add r2, sp, #0x18
 	add r3, sp, #0x1c
-	bl sub_080A1B3C
+	bl Sprites_sub_080A1B3C
 	ldr r0, [sp, #0x1c]
 	movs r4, #0xff
 	ldr r1, [sp, #0x18]
@@ -3959,7 +3959,7 @@ _080A1CEC:
 	mov r1, sp
 	add r2, sp, #0x18
 	add r3, sp, #0x1c
-	bl sub_080A1B3C
+	bl Sprites_sub_080A1B3C
 	ldr r0, [sp, #0x1c]
 	movs r2, #0xff
 	mov ip, r2
@@ -4013,7 +4013,7 @@ _080A1D5E:
 	mov r1, sp
 	add r2, sp, #0x18
 	add r3, sp, #0x1c
-	bl sub_080A1B3C
+	bl Sprites_sub_080A1B3C
 	ldr r0, [sp, #0x1c]
 	movs r2, #0xff
 	mov ip, r2
@@ -4084,7 +4084,7 @@ _080A1DD6:
 	mov r1, sp
 	add r2, sp, #0x18
 	add r3, sp, #0x1c
-	bl sub_080A1B3C
+	bl Sprites_sub_080A1B3C
 	ldr r0, [sp, #0x1c]
 	movs r4, #0xff
 	ldr r1, [sp, #0x18]
@@ -4147,7 +4147,7 @@ _080A1E64:
 	mov r1, sp
 	add r2, sp, #0x18
 	add r3, sp, #0x1c
-	bl sub_080A1B3C
+	bl Sprites_sub_080A1B3C
 	ldr r0, [sp, #0x1c]
 	movs r4, #0xff
 	ldr r1, [sp, #0x18]
@@ -5570,7 +5570,7 @@ Flights_Main:
 	bl Flights_sub_080A464C
 _080A28C8:
 	movs r0, #0x20
-	bl sub_080056E4
+	bl Actors_Init
 	ldr r4, _080A29B4 @ =gCurrentRoom
 	movs r1, #0
 	ldrsh r0, [r4, r1]
@@ -5583,7 +5583,7 @@ _080A28C8:
 	bl Flights_Init
 	adds r0, r6, #0
 	bl Flights_sub_080A3098
-	bl sub_0801DD1C
+	bl RoomFx_Init
 	ldr r0, _080A29B8 @ =0x0300002C
 	ldrb r0, [r0]
 	cmp r0, #0
@@ -5657,10 +5657,10 @@ _080A296C:
 	ldr r0, [r0]
 	cmp r0, #3
 	beq _080A299A
-	bl sub_0800585C
+	bl Actors_UpdateAll
 _080A299A:
 	bl Camera_Update
-	bl sub_0801EFB4
+	bl RoomFx_Update
 	ldr r0, [r4]
 	ldrh r1, [r0]
 	movs r0, #2
@@ -5687,8 +5687,8 @@ _080A29D0:
 	bl LateFrameHook_Run
 _080A29D4:
 	bl Effect_Update
-	bl sub_08005A4C
-	bl sub_0800A1C4
+	bl Actors_DrawAll
+	bl Sprites_BuildOam
 	bl ParticlePool_UpdateAll
 	bl Oam_FinishFrame
 	bl LoopSfx_UpdateAll
@@ -5717,7 +5717,7 @@ _080A2A10:
 	movs r0, #0
 	bl ObjPalettes_SetBrightness
 	bl AdvanceFrame
-	bl sub_0801EE90
+	bl RoomFx_Reset
 	bl Flights_FrameCopy
 	bl LoopSfx_PauseAll
 	bl Sfx_StopAll
@@ -5725,7 +5725,7 @@ _080A2A10:
 	ble _080A2A50
 	ldr r1, _080A2A4C @ =0x0800035D
 	movs r0, #0
-	bl sub_080146FC
+	bl Link_InstallIrqs
 	b _080A2A56
 _080A2A44:
 	.word 0x03003680
@@ -5851,7 +5851,7 @@ _080A2B2C:
 	.word 0x03003680
 _080A2B30:
 	movs r0, #0
-	bl sub_08012FB4
+	bl HDma_Resume
 _080A2B36:
 	ldr r0, _080A2B48 @ =0x03003680
 	ldr r2, [r0]
@@ -5887,7 +5887,7 @@ Flights_sub_080A2B4C:
 	ands r0, r1
 	strh r0, [r2]
 	movs r0, #0
-	bl sub_08012F90
+	bl HDma_Pause
 _080A2B76:
 	ldr r2, [r4]
 	ldrh r1, [r2]
@@ -5981,9 +5981,9 @@ Flights_LoadGraphics:
 	movs r0, #0x54
 	bl AnimBank_Load
 	movs r0, #0x62
-	bl sub_0800AAB4
+	bl SharedTiles_Load
 	movs r0, #0x75
-	bl sub_0800AAB4
+	bl SharedTiles_Load
 	ldr r0, _080A2C6C @ =0x0300002C
 	ldrb r0, [r0]
 	cmp r0, #0
@@ -6039,7 +6039,7 @@ _080A2CC8:
 	bl AnimBank_Load
 	movs r0, #0x94
 	lsls r0, r0, #1
-	bl sub_0800AAB4
+	bl SharedTiles_Load
 	b _080A2D1E
 _080A2CD8:
 	movs r0, #0x77
@@ -6105,7 +6105,7 @@ Flights_LoadRoom:
 	cmp r1, r0
 	beq _080A2D62
 	adds r0, r1, #0
-	bl sub_080044B8
+	bl MapNodes_Load
 _080A2D62:
 	pop {r4}
 	pop {r0}
@@ -6260,7 +6260,7 @@ _080A2E86:
 	beq _080A2EA0
 	ldr r1, _080A2E9C @ =0x080A2A6D
 	movs r0, #0
-	bl sub_080146FC
+	bl Link_InstallIrqs
 	b _080A2EA6
 _080A2E98:
 	.word 0x0300002C
@@ -6742,7 +6742,7 @@ _080A3240:
 	bl Flights_sub_080A2B4C
 	movs r0, #3
 	movs r1, #1
-	bl sub_08025AC0
+	bl IrisWipe_Start
 	ldr r0, _080A3284 @ =0x03003680
 	ldr r0, [r0]
 	movs r3, #0xfe
@@ -6752,7 +6752,7 @@ _080A3240:
 	lsls r1, r1, #1
 	strh r1, [r0]
 _080A3260:
-	bl sub_08025E38
+	bl IrisWipe_Update
 	cmp r0, #0
 	bne _080A326C
 	bl Flights_UpdatePlay
@@ -6776,9 +6776,9 @@ _080A3288:
 	bl Flights_sub_080A2B4C
 	movs r0, #3
 	movs r1, #0
-	bl sub_08025AC0
+	bl IrisWipe_Start
 _080A3298:
-	bl sub_08025E38
+	bl IrisWipe_Update
 	cmp r0, #0
 	bne _080A32A4
 	bl Flights_UpdatePlay
@@ -6813,7 +6813,7 @@ _080A32D0:
 	movs r1, #1
 	str r1, [r0]
 	ldr r0, _080A3310 @ =0x080D5718
-	bl sub_08014DE0
+	bl Link_SyncWithName
 	cmp r0, #0
 	bne _080A32EC
 	bl Flights_UpdatePlay
@@ -6870,7 +6870,7 @@ _080A3344:
 	ldr r1, _080A3370 @ =0x7FFFFFFF
 	str r1, [r0]
 	ldr r0, _080A3374 @ =0x080D5724
-	bl sub_08014DE0
+	bl Link_SyncWithName
 	cmp r0, #0
 	bne _080A3360
 	bl Flights_UpdatePlay
@@ -7869,7 +7869,7 @@ _080A3AFC:
 	rsbs r5, r5, #0
 	cmp r0, r5
 	beq _080A3B1A
-	bl sub_0800A6F4
+	bl Sprite_DestroyByIndex
 	ldr r0, [r4]
 	adds r1, r0, r7
 	ldr r0, _080A3B9C @ =0x0000FFFF
@@ -7883,7 +7883,7 @@ _080A3B1A:
 	ldrsh r0, [r1, r3]
 	cmp r0, r5
 	beq _080A3B3A
-	bl sub_0800A6F4
+	bl Sprite_DestroyByIndex
 	ldr r0, [r4]
 	movs r1, #0xb2
 	lsls r1, r1, #1
@@ -7899,7 +7899,7 @@ _080A3B3A:
 	ldrsh r0, [r1, r3]
 	cmp r0, r5
 	beq _080A3B5A
-	bl sub_0800A6F4
+	bl Sprite_DestroyByIndex
 	ldr r0, [r4]
 	movs r2, #0xb3
 	lsls r2, r2, #1
@@ -7915,7 +7915,7 @@ _080A3B5A:
 	ldrsh r0, [r1, r7]
 	cmp r0, r5
 	beq _080A3B7A
-	bl sub_0800A6F4
+	bl Sprite_DestroyByIndex
 	ldr r0, [r4]
 	movs r3, #0xb6
 	lsls r3, r3, #1
@@ -7933,7 +7933,7 @@ _080A3B7A:
 	bne _080A3B8C
 	b Flights_UpdatePlay
 _080A3B8C:
-	bl sub_0800A6F4
+	bl Sprite_DestroyByIndex
 	ldr r0, [r4]
 	adds r5, r7, #0
 	adds r1, r0, r5
@@ -8128,7 +8128,7 @@ _080A3CFA:
 	b Flights_UpdatePlay
 _080A3D0E:
 	adds r0, r1, #0
-	bl sub_0800A6F4
+	bl Sprite_DestroyByIndex
 	ldr r0, [r4]
 	adds r7, #0x3e
 	b _080A4354
@@ -8402,7 +8402,7 @@ _080A3F2C:
 	rsbs r5, r5, #0
 	cmp r0, r5
 	beq _080A3F4C
-	bl sub_0800A6F4
+	bl Sprite_DestroyByIndex
 	ldr r0, [r4]
 	adds r7, #0x18
 	adds r0, r0, r7
@@ -8419,7 +8419,7 @@ _080A3F4C:
 	bne _080A3F5E
 	b Flights_UpdatePlay
 _080A3F5E:
-	bl sub_0800A6F4
+	bl Sprite_DestroyByIndex
 	ldr r0, [r4]
 	movs r7, #0x9d
 	lsls r7, r7, #1
@@ -8856,7 +8856,7 @@ _080A42AC:
 	rsbs r5, r5, #0
 	cmp r0, r5
 	beq _080A42DE
-	bl sub_0800A6F4
+	bl Sprite_DestroyByIndex
 	ldr r0, [r4]
 	movs r2, #0xaf
 	lsls r2, r2, #1
@@ -8872,7 +8872,7 @@ _080A42DE:
 	ldrsh r0, [r1, r7]
 	cmp r0, r5
 	beq _080A42FE
-	bl sub_0800A6F4
+	bl Sprite_DestroyByIndex
 	ldr r0, [r4]
 	movs r3, #0xb2
 	lsls r3, r3, #1
@@ -8888,7 +8888,7 @@ _080A42FE:
 	ldrsh r0, [r1, r2]
 	cmp r0, r5
 	beq _080A431A
-	bl sub_0800A6F4
+	bl Sprite_DestroyByIndex
 	ldr r0, [r4]
 	adds r1, r0, r7
 	ldr r0, _080A4360 @ =0x0000FFFF
@@ -8902,7 +8902,7 @@ _080A431A:
 	ldrsh r0, [r1, r3]
 	cmp r0, r5
 	beq _080A433A
-	bl sub_0800A6F4
+	bl Sprite_DestroyByIndex
 	ldr r0, [r4]
 	movs r1, #0xb6
 	lsls r1, r1, #1
@@ -8918,7 +8918,7 @@ _080A433A:
 	ldrsh r0, [r1, r3]
 	cmp r0, r5
 	beq Flights_UpdatePlay
-	bl sub_0800A6F4
+	bl Sprite_DestroyByIndex
 	ldr r0, [r4]
 	movs r7, #0xb7
 	lsls r7, r7, #1
@@ -9238,7 +9238,7 @@ _080A44F8:
 	movs r5, #0xe2
 	lsls r5, r5, #1
 	adds r0, r6, r5
-	bl sub_08001D04
+	bl RandomBelow_r
 	mov r3, r8
 	ldr r2, [r3]
 	movs r1, #0xde
@@ -9254,7 +9254,7 @@ _080A44F8:
 	adds r2, r2, r5
 	ldr r1, [r3]
 	adds r0, r2, #0
-	bl sub_08001D04
+	bl RandomBelow_r
 	mov r3, r8
 	ldr r2, [r3]
 	movs r1, #0xe0
@@ -9493,7 +9493,7 @@ Flights_sub_080A4754:
 	ldr r0, _080A4770 @ =gGameState
 	adds r0, #0xfa
 	ldrb r0, [r0]
-	bl sub_08015968
+	bl Link_ExchangeKeys
 _080A4768:
 	pop {r0}
 	bx r0
@@ -12074,12 +12074,12 @@ _080A5AC0:
 	adds r4, r5, r0
 	adds r0, r4, #0
 	movs r1, #3
-	bl sub_08001D04
+	bl RandomBelow_r
 	adds r6, r0, #0
 	movs r1, #0x80
 	lsls r1, r1, #5
 	adds r0, r4, #0
-	bl sub_08001D04
+	bl RandomBelow_r
 	adds r7, r0, #0
 	ldr r0, [r5, #0x48]
 	cmp r0, #0
@@ -13527,7 +13527,7 @@ sub_080A65A4:
 	ldr r0, [r4]
 	lsls r1, r1, #0x10
 	asrs r1, r1, #0x10
-	bl sub_0800BBA8
+	bl AnimChannel_Reset
 	ldr r1, [r4]
 	ldr r0, [r5, #0x18]
 	ldrb r0, [r0, #0x11]
@@ -14073,7 +14073,7 @@ _080A6994:
 _080A6996:
 	ldr r0, _080A69B8 @ =0x00000123
 	adds r1, r4, #0
-	bl sub_08006BDC
+	bl Actor_FindByClass
 	adds r4, r0, #0
 	cmp r4, #0
 	bne _080A6984
@@ -14222,25 +14222,25 @@ _080A6A98:
 	.word _080A6AF0
 _080A6ACC:
 	movs r0, #0x72
-	bl sub_0800AAB4
+	bl SharedTiles_Load
 	b _080A6AFC
 _080A6AD4:
 	movs r0, #0x73
-	bl sub_0800AAB4
+	bl SharedTiles_Load
 	movs r0, #0x71
-	bl sub_0800AAB4
+	bl SharedTiles_Load
 	b _080A6AFC
 _080A6AE2:
 	movs r0, #0x70
-	bl sub_0800AAB4
+	bl SharedTiles_Load
 	movs r0, #0x74
-	bl sub_0800AAB4
+	bl SharedTiles_Load
 	b _080A6AFC
 _080A6AF0:
 	movs r0, #0x6c
-	bl sub_0800AAB4
+	bl SharedTiles_Load
 	movs r0, #0x6f
-	bl sub_0800AAB4
+	bl SharedTiles_Load
 _080A6AFC:
 	add sp, #8
 	pop {r4, r5}
@@ -14546,7 +14546,7 @@ FlightsHud_sub_080A6D10:
 	movs r2, #0
 	bl Sprite_CopyAttributes
 	movs r0, #4
-	bl sub_08008DEC
+	bl Sprite_SetDefaults
 	ldr r1, [r4]
 	strh r0, [r1, #0x18]
 	movs r2, #0x18
@@ -18180,7 +18180,7 @@ _080A884E:
 	lsls r0, r0, #1
 	movs r1, #0xd9
 	str r3, [sp]
-	bl sub_08008C04
+	bl Sprite_LoadGraphics
 	adds r6, r0, #0
 	ldr r2, _080A88B0 @ =0x03000140
 	movs r0, #0x34
@@ -18851,8 +18851,8 @@ sub_080A8D38:
 _080A8D48:
 	.word sub_080A8B2C+1
 
-	thumb_func_start sub_080A8D4C
-sub_080A8D4C:
+	thumb_func_start Sprites_sub_080A8D4C
+Sprites_sub_080A8D4C:
 	push {lr}
 	movs r2, #0
 	ldr r1, [r0, #0x20]
@@ -20274,7 +20274,7 @@ _080A9792:
 	movs r0, #0x89
 	lsls r0, r0, #1
 	adds r1, r4, #0
-	bl sub_08006BDC
+	bl Actor_FindByClass
 	adds r4, r0, #0
 	cmp r4, #0
 	bne _080A9780
@@ -20635,7 +20635,7 @@ _080A9A44:
 	movs r0, #0x8e
 	lsls r0, r0, #1
 	adds r1, r4, #0
-	bl sub_08006BDC
+	bl Actor_FindByClass
 	adds r4, r0, #0
 	cmp r4, #0
 	bne _080A9A3C
@@ -20715,7 +20715,7 @@ _080A9ADA:
 	movs r0, #0x8e
 	lsls r0, r0, #1
 	adds r1, r4, #0
-	bl sub_08006BDC
+	bl Actor_FindByClass
 	adds r4, r0, #0
 	bl sub_080A0BB8
 	cmp r0, #0
@@ -20766,7 +20766,7 @@ _080A9B34:
 	ldr r1, [r0]
 	movs r0, #0xe2
 _080A9B3A:
-	bl sub_08006BDC
+	bl Actor_FindByClass
 	adds r2, r0, #0
 _080A9B40:
 	cmp r4, #0x7a
@@ -21952,7 +21952,7 @@ FlightsZinger_Init:
 	ldr r0, [r4, #0x18]
 	strh r1, [r0, #0x1a]
 	movs r0, #0
-	bl sub_080047F4
+	bl MapNodes_FindByRoom
 	movs r2, #2
 	ldrsh r1, [r0, r2]
 	lsls r1, r1, #8
@@ -22064,7 +22064,7 @@ sub_080AA470:
 	movs r0, #0
 	mov sl, r0
 	ldr r0, [r5, #0x28]
-	bl sub_08004964
+	bl MapPath_GetAngle
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x10
 	add r1, sp, #4
@@ -22107,7 +22107,7 @@ sub_080AA470:
 	bl sub_08004C94
 	mov sl, r0
 	ldr r0, [r5, #0x28]
-	bl sub_08004964
+	bl MapPath_GetAngle
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x10
 	mov r1, sp
@@ -22326,7 +22326,7 @@ sub_080AA660:
 	bne _080AA6B4
 	ldr r4, [r5, #0x1c]
 	ldr r0, [r5, #0x2c]
-	bl sub_08004828
+	bl MapNodes_FindIndexByRoom
 	mov r8, r0
 	ldr r0, [r4]
 	asrs r0, r0, #8
@@ -22539,10 +22539,10 @@ sub_080AA80C:
 	bne _080AA838
 	str r0, [r5, #0x30]
 	ldr r0, [r5, #0x2c]
-	bl sub_08004828
+	bl MapNodes_FindIndexByRoom
 	adds r4, r0, #0
 	ldr r0, [r5, #0x30]
-	bl sub_08004828
+	bl MapNodes_FindIndexByRoom
 	adds r1, r0, #0
 	adds r0, r4, #0
 	movs r2, #0
@@ -22804,10 +22804,10 @@ _080AA9FC:
 	cmp r0, r1
 	beq _080AA9FC
 	adds r0, r1, #0
-	bl sub_08004828
+	bl MapNodes_FindIndexByRoom
 	adds r4, r0, #0
 	ldr r0, [r5, #0x30]
-	bl sub_08004828
+	bl MapNodes_FindIndexByRoom
 	adds r1, r0, #0
 	adds r0, r4, #0
 	movs r2, #0
@@ -23066,10 +23066,10 @@ _080AABE8:
 	cmp r0, r1
 	beq _080AABE8
 	adds r0, r1, #0
-	bl sub_08004828
+	bl MapNodes_FindIndexByRoom
 	adds r4, r0, #0
 	ldr r0, [r5, #0x30]
-	bl sub_08004828
+	bl MapNodes_FindIndexByRoom
 	adds r1, r0, #0
 	adds r0, r4, #0
 	movs r2, #0
@@ -23095,7 +23095,7 @@ sub_080AAC18:
 	ldr r0, [sp, #4]
 	str r0, [r4, #0x30]
 	ldr r0, [r4, #0x2c]
-	bl sub_08004828
+	bl MapNodes_FindIndexByRoom
 	ldr r1, [sp]
 	cmp r0, r1
 	beq _080AAC4A
@@ -23179,7 +23179,7 @@ sub_080AACB0:
 	movs r0, #0
 	mov sl, r0
 	ldr r0, [r5, #0x28]
-	bl sub_08004964
+	bl MapPath_GetAngle
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x10
 	add r1, sp, #4
@@ -23222,7 +23222,7 @@ sub_080AACB0:
 	bl sub_08004C94
 	mov sl, r0
 	ldr r0, [r5, #0x28]
-	bl sub_08004964
+	bl MapPath_GetAngle
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x10
 	mov r1, sp
@@ -23491,7 +23491,7 @@ _080AAF0E:
 	movs r0, #0x8e
 	lsls r0, r0, #1
 	adds r1, r4, #0
-	bl sub_08006BDC
+	bl Actor_FindByClass
 	adds r4, r0, #0
 	cmp r4, #0
 	beq _080AAF26
@@ -24897,7 +24897,7 @@ sub_080AB954:
 	str r0, [r4, #0x20]
 	str r5, [r4, #0x7c]
 	movs r0, #0
-	bl sub_080047F4
+	bl MapNodes_FindByRoom
 	movs r2, #2
 	ldrsh r1, [r0, r2]
 	lsls r1, r1, #8
@@ -25029,7 +25029,7 @@ sub_080ABA80:
 	adds r6, r2, #0
 	mov r8, r3
 	ldr r0, [r5]
-	bl sub_08004964
+	bl MapPath_GetAngle
 	bl sub_08023FA0
 	adds r1, r0, #0
 	adds r0, r4, #0
@@ -25085,10 +25085,10 @@ sub_080ABAE8:
 	bl sub_080ABAC4
 	adds r6, r0, #0
 	ldr r0, [r4, #4]
-	bl sub_08004828
+	bl MapNodes_FindIndexByRoom
 	adds r5, r0, #0
 	adds r0, r6, #0
-	bl sub_08004828
+	bl MapNodes_FindIndexByRoom
 	adds r1, r0, #0
 	adds r0, r5, #0
 	movs r2, #0
@@ -25206,10 +25206,10 @@ sub_080ABBB4:
 	bl sub_080ABAC4
 	adds r4, r0, #0
 	adds r0, r5, #0
-	bl sub_080047F4
+	bl MapNodes_FindByRoom
 	adds r5, r0, #0
 	adds r0, r4, #0
-	bl sub_080047F4
+	bl MapNodes_FindByRoom
 	ldr r3, [r6]
 	asrs r3, r3, #8
 	movs r1, #2
@@ -25610,7 +25610,7 @@ KlubbaChallenge_Main:
 	ldrsh r0, [r0, r1]
 	bl Room_LoadObjectList
 	movs r0, #0x27
-	bl sub_080044B8
+	bl MapNodes_Load
 	bl LoopSfx_Init
 	bl ObjPalette_ResetAll
 	movs r0, #0x38
@@ -25618,7 +25618,7 @@ KlubbaChallenge_Main:
 	bl SpriteSystem_Init
 	bl Effects_Init
 	movs r0, #0x20
-	bl sub_080056E4
+	bl Actors_Init
 	bl KlubbaChallenge_Init
 	bl AdvanceFrame
 	movs r0, #0xf
@@ -25633,7 +25633,7 @@ _080ABF1C:
 	bl AdvanceFrame
 	bl KlubbaChallenge_VBlank
 	bl UpdateKeys
-	bl sub_0800585C
+	bl Actors_UpdateAll
 	bl KlubbaChallenge_Update
 	ldr r0, _080ABFA0 @ =gGamePaused
 	ldrb r0, [r0]
@@ -25642,8 +25642,8 @@ _080ABF1C:
 	bl Camera_Update
 _080ABF3C:
 	bl Effect_Update
-	bl sub_08005A4C
-	bl sub_0800A1C4
+	bl Actors_DrawAll
+	bl Sprites_BuildOam
 	bl Oam_FinishFrame
 	bl LoopSfx_UpdateAll
 	ldr r0, _080ABFA4 @ =0x0300368C
@@ -25664,7 +25664,7 @@ _080ABF5A:
 	movs r0, #0
 	bl ObjPalettes_SetBrightness
 	bl AdvanceFrame
-	bl sub_0801EE90
+	bl RoomFx_Reset
 	bl KlubbaChallenge_VBlank
 	ldr r0, _080ABFA4 @ =0x0300368C
 	ldr r1, [r0]
@@ -25745,9 +25745,9 @@ KlubbaChallenge_Init:
 	lsls r0, r0, #1
 	bl AnimBank_Load
 	adds r0, r5, #0
-	bl sub_0800AAB4
+	bl SharedTiles_Load
 	adds r0, r4, #0
-	bl sub_0800AAB4
+	bl SharedTiles_Load
 	ldr r0, _080AC074 @ =0x0000012F
 	movs r1, #0xaa
 	movs r2, #0xcd
@@ -26609,7 +26609,7 @@ _080AC722:
 	bne _080AC770
 	movs r0, #0x11
 	bl RandomBelow
-	bl sub_080047F4
+	bl MapNodes_FindByRoom
 	ldr r3, _080AC76C @ =0x00000139
 	movs r2, #2
 	ldrsh r1, [r0, r2]
@@ -28930,7 +28930,7 @@ NpcFunky_SetSpeechText:
 	cmp r1, r0
 	beq _080AD80C
 	adds r0, r1, #0
-	bl sub_0800A6F4
+	bl Sprite_DestroyByIndex
 _080AD80C:
 	movs r1, #0x80
 	lsls r1, r1, #5
@@ -29582,7 +29582,7 @@ Intro_Main:
 	bl SpriteSystem_Init
 	bl Effects_Init
 	movs r0, #0x20
-	bl sub_080056E4
+	bl Actors_Init
 	ldr r2, _080ADDB8 @ =gRoomTable
 	ldr r4, _080ADDBC @ =gBackground
 	ldr r0, [r4]
@@ -29593,7 +29593,7 @@ Intro_Main:
 	adds r0, r0, r2
 	ldrh r0, [r0, #0xc]
 	bl sub_08005154
-	bl sub_0801DD1C
+	bl RoomFx_Init
 	ldr r1, [r4]
 	ldr r0, [r1, #0xc]
 	lsls r0, r0, #8
@@ -29620,7 +29620,7 @@ _080ADD34:
 	bl UpdateKeys
 	bl Actors_UpdateStreaming
 	bl Intro_RunScene
-	bl sub_0800585C
+	bl Actors_UpdateAll
 	ldr r0, _080ADDC8 @ =gKeysNew
 	ldrh r1, [r0]
 	movs r0, #8
@@ -29636,9 +29636,9 @@ _080ADD34:
 	str r0, [r1, #8]
 _080ADD72:
 	bl Camera_Update
-	bl sub_08005A4C
+	bl Actors_DrawAll
 	bl Effect_Update
-	bl sub_0800A1C4
+	bl Sprites_BuildOam
 	bl Oam_FinishFrame
 	bl LoopSfx_UpdateAll
 	ldr r0, [r4]
@@ -29652,8 +29652,8 @@ _080ADD72:
 	beq _080ADD34
 _080ADD9E:
 	bl Intro_VBlank
-	bl sub_0801EE90
-	bl sub_08005CDC
+	bl RoomFx_Reset
+	bl Actors_DestroyAll
 	ldr r0, _080ADDCC @ =gGameState
 	adds r0, #0x22
 	movs r1, #0
@@ -29950,13 +29950,13 @@ _080AE01C:
 	beq _080AE034
 	movs r0, #0
 	movs r1, #1
-	bl sub_08025AC0
+	bl IrisWipe_Start
 	ldr r1, [r5]
 	movs r0, #0x80
 	lsls r0, r0, #1
 	strh r0, [r1, #0x18]
 _080AE034:
-	bl sub_08025E38
+	bl IrisWipe_Update
 	cmp r0, #0
 	bne _080AE03E
 	b _080AE402
@@ -30020,7 +30020,7 @@ _080AE098:
 	subs r2, #0x20
 	movs r0, #0xf2
 	movs r3, #1
-	bl sub_0800D480
+	bl DialogBox_CreateFromId
 	ldr r1, [r5]
 	str r0, [r1, #0x28]
 _080AE0C4:
@@ -30126,7 +30126,7 @@ _080AE16C:
 	subs r2, #0x20
 	movs r0, #0xf3
 	movs r3, #0
-	bl sub_0800D480
+	bl DialogBox_CreateFromId
 	ldr r1, [r5]
 	str r0, [r1, #0x28]
 _080AE1A0:
@@ -30162,7 +30162,7 @@ _080AE1BC:
 	subs r2, #0x20
 	movs r0, #0xf4
 	movs r3, #1
-	bl sub_0800D480
+	bl DialogBox_CreateFromId
 	ldr r1, [r5]
 	str r0, [r1, #0x28]
 _080AE1E8:
@@ -30198,7 +30198,7 @@ _080AE204:
 	subs r2, #0x20
 	movs r0, #0xf5
 	movs r3, #0
-	bl sub_0800D480
+	bl DialogBox_CreateFromId
 	ldr r1, [r5]
 	str r0, [r1, #0x28]
 _080AE230:
@@ -30234,7 +30234,7 @@ _080AE24C:
 	subs r2, #0x20
 	movs r0, #0xf6
 	movs r3, #1
-	bl sub_0800D480
+	bl DialogBox_CreateFromId
 	ldr r1, [r5]
 	str r0, [r1, #0x28]
 _080AE278:
@@ -30270,7 +30270,7 @@ _080AE294:
 	subs r2, #0x20
 	movs r0, #0xf7
 	movs r3, #0
-	bl sub_0800D480
+	bl DialogBox_CreateFromId
 	ldr r1, [r5]
 	str r0, [r1, #0x28]
 _080AE2C0:
@@ -30422,9 +30422,9 @@ _080AE3E0:
 	beq _080AE3F0
 	movs r0, #2
 	movs r1, #0
-	bl sub_08025AC0
+	bl IrisWipe_Start
 _080AE3F0:
-	bl sub_08025E38
+	bl IrisWipe_Update
 	cmp r0, #0
 	beq _080AE402
 	ldr r0, [r5]
@@ -30440,8 +30440,8 @@ _080AE402:
 	thumb_func_start Intro_sub_080AE408
 Intro_sub_080AE408:
 	push {r4, r5, r6, lr}
-	bl sub_08005CDC
-	bl sub_0801EE90
+	bl Actors_DestroyAll
+	bl RoomFx_Reset
 	bl Background_Free
 	bl sub_08005134
 	movs r0, #0xc9
@@ -30471,7 +30471,7 @@ Intro_sub_080AE408:
 	movs r0, #0
 	movs r1, #0
 	bl Camera_SetOffset
-	bl sub_0801DD1C
+	bl RoomFx_Init
 	ldr r5, _080AE4EC @ =0x03003690
 	ldr r1, [r5]
 	movs r6, #0
@@ -30612,7 +30612,7 @@ _080AE55E:
 	subs r2, #0x30
 	movs r0, #0xf8
 	movs r3, #1
-	bl sub_0800D480
+	bl DialogBox_CreateFromId
 	ldr r1, [r4]
 	str r0, [r1, #0x28]
 _080AE588:
@@ -30644,7 +30644,7 @@ _080AE5A0:
 	subs r2, #0x20
 	movs r0, #0xf9
 	movs r3, #0
-	bl sub_0800D480
+	bl DialogBox_CreateFromId
 	ldr r1, [r4]
 	str r0, [r1, #0x28]
 _080AE5CA:
@@ -30698,7 +30698,7 @@ _080AE620:
 	thumb_func_start Intro_sub_080AE624
 Intro_sub_080AE624:
 	push {r4, r5, r6, lr}
-	bl sub_08005CDC
+	bl Actors_DestroyAll
 	bl Background_Free
 	bl sub_08005134
 	movs r0, #0xb8
@@ -30708,7 +30708,7 @@ Intro_sub_080AE624:
 	movs r1, #6
 	ldrsh r0, [r0, r1]
 	bl Room_LoadObjectList
-	bl sub_0801DD1C
+	bl RoomFx_Init
 	movs r0, #0xa8
 	bl sub_08005154
 	bl Actors_UpdateStreaming
@@ -30841,7 +30841,7 @@ _080AE788:
 	beq _080AE7A0
 	movs r0, #2
 	movs r1, #1
-	bl sub_08025AC0
+	bl IrisWipe_Start
 	ldr r1, [r4]
 	movs r0, #0x80
 	lsls r0, r0, #1
@@ -30855,7 +30855,7 @@ _080AE7A0:
 	str r0, [r1, #0x30]
 	bl Intro_sub_080ACEF0
 _080AE7B0:
-	bl sub_08025E38
+	bl IrisWipe_Update
 	cmp r0, #0
 	bne _080AE7BA
 	b _080AEAC0
@@ -31172,9 +31172,9 @@ _080AEA9E:
 	beq _080AEAAE
 	movs r0, #2
 	movs r1, #0
-	bl sub_08025AC0
+	bl IrisWipe_Start
 _080AEAAE:
-	bl sub_08025E38
+	bl IrisWipe_Update
 	cmp r0, #0
 	beq _080AEAC0
 	ldr r0, [r4]
@@ -31191,8 +31191,8 @@ _080AEAC0:
 	thumb_func_start Intro_sub_080AEAC8
 Intro_sub_080AEAC8:
 	push {r4, r5, r6, lr}
-	bl sub_08005CDC
-	bl sub_0801EE90
+	bl Actors_DestroyAll
+	bl RoomFx_Reset
 	bl Background_Free
 	bl sub_08005134
 	bl ObjectList_FreeGroups
@@ -31232,7 +31232,7 @@ Intro_sub_080AEAC8:
 	movs r0, #0
 	movs r1, #0
 	bl Camera_SetOffset
-	bl sub_0801DD1C
+	bl RoomFx_Init
 	ldr r5, _080AEBC4 @ =0x03003690
 	ldr r1, [r5]
 	movs r6, #0
@@ -31372,7 +31372,7 @@ _080AEC32:
 	subs r2, #0x30
 	movs r0, #0xfb
 	movs r3, #1
-	bl sub_0800D480
+	bl DialogBox_CreateFromId
 	ldr r1, [r4]
 	str r0, [r1, #0x28]
 _080AEC5C:
@@ -31428,7 +31428,7 @@ Intro_sub_080AECB4:
 	mov r6, r8
 	push {r6}
 	sub sp, #8
-	bl sub_08005CDC
+	bl Actors_DestroyAll
 	bl Background_Free
 	bl sub_08005134
 	movs r0, #0xb8
@@ -31440,7 +31440,7 @@ Intro_sub_080AECB4:
 	movs r1, #6
 	ldrsh r0, [r0, r1]
 	bl Room_LoadObjectList
-	bl sub_0801DD1C
+	bl RoomFx_Init
 	ldr r1, _080AED8C @ =gGameState
 	adds r2, r1, #0
 	adds r2, #0x80
@@ -31590,13 +31590,13 @@ _080AEE4C:
 	beq _080AEE66
 	movs r0, #2
 	movs r1, #1
-	bl sub_08025AC0
+	bl IrisWipe_Start
 	ldr r1, [r4]
 	movs r0, #0x80
 	lsls r0, r0, #1
 	strh r0, [r1, #0x18]
 _080AEE66:
-	bl sub_08025E38
+	bl IrisWipe_Update
 	cmp r0, #0
 	bne _080AEE70
 	b _080AF05C
@@ -31691,7 +31691,7 @@ _080AEEFC:
 	subs r2, #0x20
 	movs r0, #0xfc
 	movs r3, #0
-	bl sub_0800D480
+	bl DialogBox_CreateFromId
 	ldr r1, [r4]
 	str r0, [r1, #0x28]
 _080AEF2A:
@@ -31728,7 +31728,7 @@ _080AEF48:
 	subs r2, #0x20
 	movs r0, #0xfd
 	movs r3, #1
-	bl sub_0800D480
+	bl DialogBox_CreateFromId
 	ldr r1, [r4]
 	str r0, [r1, #0x28]
 _080AEF72:
@@ -31771,7 +31771,7 @@ _080AEF90:
 	subs r2, #0x20
 	movs r0, #0xfe
 	movs r3, #1
-	bl sub_0800D480
+	bl DialogBox_CreateFromId
 	ldr r1, [r4]
 	str r0, [r1, #0x28]
 _080AEFC8:
@@ -31811,7 +31811,7 @@ _080AEFEC:
 	subs r2, #0x20
 	movs r0, #0xff
 	movs r3, #0
-	bl sub_0800D480
+	bl DialogBox_CreateFromId
 	ldr r1, [r4]
 	str r0, [r1, #0x28]
 _080AF01A:
@@ -31837,9 +31837,9 @@ _080AF038:
 	beq _080AF04A
 	movs r0, #0
 	movs r1, #0
-	bl sub_08025AC0
+	bl IrisWipe_Start
 _080AF04A:
-	bl sub_08025E38
+	bl IrisWipe_Update
 	cmp r0, #0
 	beq _080AF05C
 	ldr r0, [r4]
@@ -31858,8 +31858,8 @@ _080AF064:
 	thumb_func_start Intro_sub_080AF068
 Intro_sub_080AF068:
 	push {lr}
-	bl sub_08005CDC
-	bl sub_0801EE90
+	bl Actors_DestroyAll
+	bl RoomFx_Reset
 	bl Background_Free
 	bl sub_08005134
 	movs r0, #0xa4
@@ -32015,7 +32015,7 @@ _080AF16E:
 Intro_sub_080AF1A0:
 	push {r4, r5, r6, r7, lr}
 	sub sp, #8
-	bl sub_08005CDC
+	bl Actors_DestroyAll
 	bl Background_Free
 	bl sub_08005134
 	bl ObjectList_FreeGroups
@@ -32028,7 +32028,7 @@ Intro_sub_080AF1A0:
 	movs r1, #6
 	ldrsh r0, [r0, r1]
 	bl Room_LoadObjectList
-	bl sub_0801DD1C
+	bl RoomFx_Init
 	ldr r1, _080AF298 @ =gGameState
 	adds r2, r1, #0
 	adds r2, #0x80
@@ -32100,7 +32100,7 @@ Intro_sub_080AF1A0:
 	movs r0, #0xff
 	bl AnimBank_Load
 	movs r0, #0xff
-	bl sub_0800AAB4
+	bl SharedTiles_Load
 	add sp, #8
 	pop {r4, r5, r6, r7}
 	pop {r0}
@@ -32198,13 +32198,13 @@ _080AF384:
 	beq _080AF39E
 	movs r0, #0
 	movs r1, #1
-	bl sub_08025AC0
+	bl IrisWipe_Start
 	ldr r1, [r4]
 	movs r0, #0x80
 	lsls r0, r0, #1
 	strh r0, [r1, #0x18]
 _080AF39E:
-	bl sub_08025E38
+	bl IrisWipe_Update
 	cmp r0, #0
 	bne _080AF3A8
 	b _080AF688
@@ -32236,7 +32236,7 @@ _080AF3B4:
 	subs r2, #0x20
 	adds r0, r4, #0
 	movs r3, #0
-	bl sub_0800D480
+	bl DialogBox_CreateFromId
 	ldr r1, [r5]
 	str r0, [r1, #0x28]
 _080AF3E6:
@@ -32275,7 +32275,7 @@ _080AF404:
 	subs r2, #0x20
 	adds r0, r4, #0
 	movs r3, #0
-	bl sub_0800D480
+	bl DialogBox_CreateFromId
 	ldr r1, [r5]
 	str r0, [r1, #0x28]
 _080AF434:
@@ -32316,7 +32316,7 @@ _080AF458:
 	asrs r2, r2, #8
 	subs r2, #0x20
 	movs r3, #0
-	bl sub_0800D480
+	bl DialogBox_CreateFromId
 	ldr r1, [r5]
 	str r0, [r1, #0x28]
 _080AF484:
@@ -32356,7 +32356,7 @@ _080AF4A4:
 	subs r2, #0x20
 	adds r0, r4, #0
 	movs r3, #0
-	bl sub_0800D480
+	bl DialogBox_CreateFromId
 	ldr r1, [r5]
 	str r0, [r1, #0x28]
 _080AF4D4:
@@ -32404,7 +32404,7 @@ _080AF4F8:
 	asrs r2, r2, #8
 	subs r2, #0x20
 	movs r3, #0
-	bl sub_0800D480
+	bl DialogBox_CreateFromId
 	ldr r1, [r5]
 	str r0, [r1, #0x28]
 _080AF532:
@@ -32447,7 +32447,7 @@ _080AF558:
 	subs r2, #0x20
 	adds r0, r4, #0
 	movs r3, #0
-	bl sub_0800D480
+	bl DialogBox_CreateFromId
 	ldr r1, [r5]
 	str r0, [r1, #0x28]
 _080AF588:
@@ -32487,7 +32487,7 @@ _080AF5A8:
 	subs r2, #0x20
 	adds r0, r4, #0
 	movs r3, #0
-	bl sub_0800D480
+	bl DialogBox_CreateFromId
 	ldr r1, [r5]
 	str r0, [r1, #0x28]
 _080AF5DA:
@@ -32523,7 +32523,7 @@ _080AF5F8:
 	asrs r2, r2, #8
 	subs r2, #0x20
 	movs r3, #0
-	bl sub_0800D480
+	bl DialogBox_CreateFromId
 	ldr r1, [r5]
 	str r0, [r1, #0x28]
 _080AF622:
@@ -32564,7 +32564,7 @@ _080AF644:
 	subs r2, #0x20
 	adds r0, r4, #0
 	movs r3, #0
-	bl sub_0800D480
+	bl DialogBox_CreateFromId
 	ldr r1, [r5]
 	str r0, [r1, #0x28]
 _080AF676:
@@ -32591,7 +32591,7 @@ Intro_sub_080AF698:
 	push {lr}
 	movs r0, #0
 	movs r1, #0
-	bl sub_08025AC0
+	bl IrisWipe_Start
 	pop {r0}
 	bx r0
 	.hword 0x0000 @ alignment padding
@@ -32599,7 +32599,7 @@ Intro_sub_080AF698:
 	thumb_func_start Intro_sub_080AF6A8
 Intro_sub_080AF6A8:
 	push {lr}
-	bl sub_08025E38
+	bl IrisWipe_Update
 	cmp r0, #0
 	beq _080AF6C0
 	ldr r0, _080AF6C4 @ =0x03003690
@@ -33310,7 +33310,7 @@ _080AFB80:
 	movs r0, #0xe4
 	adds r1, r4, #0
 _080AFB8E:
-	bl sub_08006BDC
+	bl Actor_FindByClass
 	adds r4, r0, #0
 	cmp r4, #0
 	bne _080AFB80
@@ -33353,7 +33353,7 @@ _080AFBD0:
 	movs r0, #0xe4
 	adds r1, r4, #0
 _080AFBD6:
-	bl sub_08006BDC
+	bl Actor_FindByClass
 	adds r4, r0, #0
 	cmp r4, #0
 	bne _080AFBC0
@@ -33656,7 +33656,7 @@ Ending_Main:
 	bl SpriteSystem_Init
 	bl Effects_Init
 	movs r0, #0x20
-	bl sub_080056E4
+	bl Actors_Init
 	ldr r2, _080AFE34 @ =gRoomTable
 	ldr r0, _080AFE38 @ =gBackground
 	ldr r0, [r0]
@@ -33668,9 +33668,9 @@ Ending_Main:
 	ldrh r0, [r0, #0xc]
 	bl sub_08005154
 	bl Level_AllocState
-	bl sub_0801DD1C
+	bl RoomFx_Init
 	bl Ending_Init
-	bl sub_08030338
+	bl DashCombo_Init
 	b _080AFE86
 	.hword 0x0000 @ alignment padding
 _080AFE34:
@@ -33685,13 +33685,13 @@ _080AFE3C:
 	bl UpdateKeys
 	bl Actors_UpdateStreaming
 	bl Ending_RunScene
-	bl sub_0800585C
+	bl Actors_UpdateAll
 	bl Camera_Update
-	bl sub_0801EFB4
-	bl sub_08005A4C
+	bl RoomFx_Update
+	bl Actors_DrawAll
 	bl Effect_Update
-	bl sub_080304C0
-	bl sub_0800A1C4
+	bl DashCombo_Draw
+	bl Sprites_BuildOam
 	bl Oam_FinishFrame
 	bl LoopSfx_UpdateAll
 	ldr r0, _080AFEA4 @ =0x03003694
@@ -33706,8 +33706,8 @@ _080AFE86:
 	cmp r1, r0
 	beq _080AFE3C
 	bl Ending_VBlank
-	bl sub_0801EE90
-	bl sub_08005CDC
+	bl RoomFx_Reset
+	bl Actors_DestroyAll
 	pop {r0}
 	bx r0
 	.hword 0x0000 @ alignment padding

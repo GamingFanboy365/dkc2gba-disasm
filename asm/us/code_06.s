@@ -886,7 +886,7 @@ Dixie_StateRattlyIdle:
 	cmp r0, #0
 	bne _08060676
 	movs r0, #1
-	bl sub_08030378
+	bl DashCombo_Finish
 _08060676:
 	ldr r0, [r5, #0x78]
 	adds r4, r6, #0
@@ -11672,7 +11672,7 @@ sub_08065668:
 	bne _080656CE
 	movs r0, #0xd3
 	adds r1, r5, #0
-	bl sub_08006BDC
+	bl Actor_FindByClass
 	ldr r1, [r5]
 	ldr r0, [r0]
 	cmp r1, r0
@@ -11750,8 +11750,8 @@ _0806570C:
 _08065710:
 	.word gGameState
 
-	thumb_func_start GameLoop_State_08065714
-GameLoop_State_08065714:
+	thumb_func_start KlubbaRoom_State_08065714
+KlubbaRoom_State_08065714:
 	push {r4, r5, r6, lr}
 	adds r4, r0, #0
 	adds r5, r1, #0
@@ -11821,7 +11821,7 @@ PlayerKong_InitDiddyState:
 	ldr r0, [r7]
 	movs r1, #6
 	ldrsh r0, [r0, r1]
-	bl sub_08026B58
+	bl Room_IsMainLevel
 	cmp r0, #0
 	bne _080657E6
 	ldr r0, [r7]
@@ -11841,7 +11841,7 @@ _080657C0:
 	ldr r0, [r7]
 	movs r1, #6
 	ldrsh r0, [r0, r1]
-	bl sub_08026B58
+	bl Room_IsMainLevel
 	cmp r0, #0
 	bne _080657DE
 	ldr r0, [r7]
@@ -31973,7 +31973,7 @@ Diddy_StateRattlyIdle:
 	cmp r0, #0
 	bne _0806EE6E
 	movs r0, #1
-	bl sub_08030378
+	bl DashCombo_Finish
 _0806EE6E:
 	ldr r0, [r5, #0x78]
 	adds r4, r6, #0

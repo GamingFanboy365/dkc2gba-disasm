@@ -2436,7 +2436,7 @@ Rattly_HandleContacts:
 	cmp r0, #0
 	bne _08044840
 	movs r0, #1
-	bl sub_08030378
+	bl DashCombo_Finish
 _08044840:
 	cmp r4, #0
 	beq _0804488A
@@ -2465,7 +2465,7 @@ _08044846:
 	strb r0, [r1]
 	adds r0, r4, #0
 	movs r1, #1
-	bl sub_080303D8
+	bl DashCombo_AddHit
 	adds r0, r6, #0
 	adds r1, r5, #0
 	bl Effect_SpawnImpactBetween
@@ -3040,7 +3040,7 @@ _08044CA8:
 	cmp r0, #0
 	bne _08044CB6
 	movs r0, #1
-	bl sub_08030378
+	bl DashCombo_Finish
 _08044CB6:
 	movs r7, #0
 	cmp r7, r8
@@ -3154,7 +3154,7 @@ _08044DC4:
 	str r0, [r4, #0x28]
 	adds r0, r4, #0
 	movs r1, #1
-	bl sub_080303D8
+	bl DashCombo_AddHit
 	adds r0, r6, #0
 	adds r1, r5, #0
 	bl Effect_SpawnImpactBetween
@@ -3843,7 +3843,7 @@ Rambi_HandleContacts:
 	cmp r0, #0
 	bne _080452F6
 	movs r0, #1
-	bl sub_08030378
+	bl DashCombo_Finish
 _080452F6:
 	cmp r4, #0
 	beq _080453A6
@@ -3922,7 +3922,7 @@ _0804537C:
 	str r0, [r4, #0x28]
 	adds r0, r4, #0
 	movs r1, #1
-	bl sub_080303D8
+	bl DashCombo_AddHit
 	adds r0, r6, #0
 	adds r1, r5, #0
 	bl Effect_SpawnImpactBetween
@@ -9616,8 +9616,8 @@ _08047F24:
 	ldr r0, [r0]
 	movs r1, #6
 	ldrsh r0, [r0, r1]
-	bl sub_08027B60
-	bl sub_0802E1F4
+	bl Room_GetFeatherId
+	bl GoldenFeather_IsCollected
 _08047F34:
 	cmp r0, #0
 	beq _08047F3A
@@ -17921,7 +17921,7 @@ BonusBarrel_Destroy:
 	cmp r1, r0
 	beq _0804BEEA
 	adds r0, r1, #0
-	bl sub_0800A6F4
+	bl Sprite_DestroyByIndex
 _0804BEEA:
 	pop {r0}
 	bx r0
@@ -18059,7 +18059,7 @@ WarpBarrel_Update:
 	ldrsh r0, [r4, r1]
 	cmp r0, r6
 	beq _0804C006
-	bl sub_0800A6F4
+	bl Sprite_DestroyByIndex
 	ldr r0, _0804C088 @ =0x0000FFFF
 	strh r0, [r4]
 _0804BFFC:
@@ -18150,7 +18150,7 @@ WarpBarrel_Destroy:
 	cmp r1, r0
 	beq _0804C0AA
 	adds r0, r1, #0
-	bl sub_0800A6F4
+	bl Sprite_DestroyByIndex
 _0804C0AA:
 	pop {r0}
 	bx r0
@@ -19625,7 +19625,7 @@ DkBarrel17_Destroy:
 	cmp r1, r0
 	beq _0804CC8A
 	adds r0, r1, #0
-	bl sub_0800A6F4
+	bl Sprite_DestroyByIndex
 _0804CC8A:
 	pop {r0}
 	bx r0
@@ -20335,7 +20335,7 @@ DkBarrel18_Destroy:
 	cmp r1, r0
 	beq _0804D270
 	adds r0, r1, #0
-	bl sub_0800A6F4
+	bl Sprite_DestroyByIndex
 _0804D270:
 	pop {r4}
 	pop {r0}
@@ -22385,7 +22385,7 @@ WaterArea_SpawnLockjaw:
 	ldr r0, _0804E190 @ =0x0300016C
 	ldr r1, [r0]
 	movs r0, #0x7c
-	bl sub_08006BDC
+	bl Actor_FindByClass
 	adds r1, r0, #0
 	cmp r1, #0
 	bne _0804E1A0
@@ -22444,7 +22444,7 @@ WaterArea_CheckLockjawGone:
 	ldr r0, _0804E1D8 @ =0x0300016C
 	ldr r1, [r0]
 	movs r0, #0x7c
-	bl sub_08006BDC
+	bl Actor_FindByClass
 	adds r1, r0, #0
 	cmp r1, #0
 	beq _0804E1D2
@@ -23517,7 +23517,7 @@ PhotoCamera_Init:
 _0804E9B8:
 	movs r1, #8
 	ldrsh r0, [r2, r1]
-	bl sub_0802F2F0
+	bl Photo_IsTaken
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _0804E9D0
@@ -23566,7 +23566,7 @@ PhotoCamera_Update:
 	ldrsh r0, [r0, r1]
 	ldr r1, [r4]
 	ldr r2, [r4, #4]
-	bl sub_0802D508
+	bl HudPhoto_Collect
 	adds r0, r4, #0
 	bl Actor_MarkPlacementDone
 	adds r0, r4, #0
@@ -23824,7 +23824,7 @@ _0804EBEC:
 	adds r1, #0x9c
 _0804EBF2:
 	movs r0, #0xaf
-	bl sub_08006BDC
+	bl Actor_FindByClass
 	cmp r0, #0
 	bne _0804EBEC
 	cmp r6, #1
@@ -23907,7 +23907,7 @@ _0804EC88:
 	adds r1, #0x9c
 _0804EC8E:
 	movs r0, #0xb0
-	bl sub_08006BDC
+	bl Actor_FindByClass
 	cmp r0, #0
 	bne _0804EC88
 	cmp r4, #1
@@ -23970,7 +23970,7 @@ SkullCart_Init195:
 	ldr r0, _0804ED1C @ =0x0300016C
 	ldr r1, [r0]
 	movs r0, #0xb0
-	bl sub_08006BDC
+	bl Actor_FindByClass
 	cmp r0, #0
 	beq _0804ED12
 	adds r0, r4, #0
@@ -26342,7 +26342,7 @@ CatO9Tails_Update:
 	movs r1, #0x28
 	rsbs r1, r1, #0
 	adds r0, r4, #0
-	bl sub_0802D6EC
+	bl Photo_DrawAboveEnemy
 	adds r0, r4, #0
 	bl WaterLevel_UpdateActorInWater
 	ldr r1, [r4, #0x20]
@@ -26370,7 +26370,7 @@ CatO9Tails_Destroy:
 	ldr r1, [r1, #0x34]
 	bl ActorList_RemoveAndFree
 	adds r0, r4, #0
-	bl sub_0802D7AC
+	bl Photo_ReleaseIcon
 	pop {r4}
 	pop {r0}
 	bx r0

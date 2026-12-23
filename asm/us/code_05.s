@@ -837,7 +837,7 @@ _08050678:
 	movs r0, #0x28
 	strh r0, [r1, #0x24]
 	adds r0, r6, #0
-	bl sub_0802D548
+	bl Photo_CollectFromEnemy
 	adds r0, r6, #0
 	bl Actor_MarkPlacementDone
 	ldr r0, [r6]
@@ -955,7 +955,7 @@ _0805076C:
 	adds r1, #0x9c
 _0805076E:
 	movs r0, #0xac
-	bl sub_08006BDC
+	bl Actor_FindByClass
 	adds r1, r0, #0
 	cmp r1, #0
 	bne _08050758
@@ -1168,7 +1168,7 @@ _080508EC:
 	ldrsh r1, [r5, r7]
 	str r1, [sp, #0xc]
 	adds r1, r4, #0
-	bl sub_08028E3C
+	bl LinkPlay_SetPlayerState
 	b _0805099E
 _08050914:
 	ldr r4, [r6, #0x10]
@@ -1221,7 +1221,7 @@ _08050948:
 	ldrsh r0, [r4, r7]
 	str r0, [sp, #0xc]
 	adds r0, r5, #0
-	bl sub_08028E3C
+	bl LinkPlay_SetPlayerState
 	b _0805099E
 _0805097A:
 	ldr r1, [r6, #4]
@@ -1240,7 +1240,7 @@ _0805097A:
 	ldrsh r0, [r4, r7]
 	str r0, [sp, #0xc]
 	adds r0, r5, #0
-	bl sub_08028E3C
+	bl LinkPlay_SetPlayerState
 _0805099E:
 	bl sub_08029B50
 	adds r0, r6, #0
@@ -2136,7 +2136,7 @@ ClickClack_Update:
 	movs r1, #0x10
 	rsbs r1, r1, #0
 	adds r0, r4, #0
-	bl sub_0802D6EC
+	bl Photo_DrawAboveEnemy
 _0805106C:
 	adds r0, r4, #0
 	bl WaterLevel_UpdateActorInWater
@@ -2178,7 +2178,7 @@ ClickClack_Destroy:
 	cmp r0, #0
 	beq _080510C2
 	adds r0, r4, #0
-	bl sub_0802D7AC
+	bl Photo_ReleaseIcon
 _080510C2:
 	pop {r4}
 	pop {r0}
@@ -2847,7 +2847,7 @@ ClickClack_StateDefeated:
 	cmp r0, #0
 	beq _080515D0
 	adds r0, r5, #0
-	bl sub_0802D548
+	bl Photo_CollectFromEnemy
 _080515D0:
 	adds r0, r5, #0
 	bl Actor_MarkPlacementDone
@@ -3151,8 +3151,8 @@ DkCoin_Init:
 	ldr r0, [r5]
 	movs r1, #6
 	ldrsh r0, [r0, r1]
-	bl sub_08027B38
-	bl sub_0802D47C
+	bl Room_GetDkCoinId
+	bl DkCoin_IsCollected
 	cmp r0, #0
 	beq _0805184A
 	ldr r1, [r4, #0x18]
@@ -3192,8 +3192,8 @@ _08051878:
 	ldr r0, [r5]
 	movs r1, #6
 	ldrsh r0, [r0, r1]
-	bl sub_08027B38
-	bl sub_0802D47C
+	bl Room_GetDkCoinId
+	bl DkCoin_IsCollected
 	cmp r0, #0
 	beq _080518A0
 	ldr r0, [r4, #0xc]
@@ -3249,10 +3249,10 @@ DkCoin_StateIdle:
 	ldr r0, [r0]
 	movs r1, #6
 	ldrsh r0, [r0, r1]
-	bl sub_08027B38
+	bl Room_GetDkCoinId
 	ldr r1, [r4]
 	ldr r2, [r4, #4]
-	bl sub_0802D224
+	bl HudDkCoin_Collect
 	adds r0, r4, #0
 	bl Actor_MarkPlacementDone
 	adds r0, r4, #0
@@ -3318,8 +3318,8 @@ _08051938:
 	ldr r0, [r0]
 	movs r1, #6
 	ldrsh r0, [r0, r1]
-	bl sub_08027B38
-	bl sub_0802D47C
+	bl Room_GetDkCoinId
+	bl DkCoin_IsCollected
 	cmp r0, #0
 	beq _0805199C
 	ldr r0, _08051998 @ =0x08051A1D
@@ -3373,10 +3373,10 @@ _080519D0:
 	ldr r0, [r0]
 	movs r1, #6
 	ldrsh r0, [r0, r1]
-	bl sub_08027B38
+	bl Room_GetDkCoinId
 	ldr r1, [r4]
 	ldr r2, [r4, #4]
-	bl sub_0802D224
+	bl HudDkCoin_Collect
 	ldr r0, [r4, #0xc]
 	ldr r1, _08051A18 @ =0xFFFFF1FF
 	ands r0, r1
@@ -3486,14 +3486,14 @@ Kremkoin_Init:
 	ldr r0, [r5]
 	movs r1, #6
 	ldrsh r0, [r0, r1]
-	bl sub_08027B10
+	bl Room_GetKremkoinId
 	bl Kremkoin_IsCollected
 	cmp r0, #0
 	beq _08051AE0
 	ldr r0, [r5]
 	movs r1, #6
 	ldrsh r0, [r0, r1]
-	bl sub_0802C240
+	bl Room_IsBossRoom
 	cmp r0, #0
 	beq _08051AE0
 	ldr r0, _08051B18 @ =0x08051D09
@@ -3605,7 +3605,7 @@ _08051B5C:
 	ldr r0, [r0]
 	movs r1, #6
 	ldrsh r0, [r0, r1]
-	bl sub_08027B10
+	bl Room_GetKremkoinId
 	bl Kremkoin_IsCollected
 	cmp r0, #0
 	beq _08051BC0
@@ -3667,7 +3667,7 @@ _08051BF4:
 	ldr r0, [r0]
 	movs r1, #6
 	ldrsh r0, [r0, r1]
-	bl sub_08027B10
+	bl Room_GetKremkoinId
 	ldr r1, [r4]
 	ldr r2, [r4, #4]
 	bl HudKremkoin_Collect
@@ -4444,7 +4444,7 @@ PlayerKong_InitDixieState:
 	ldr r0, [r7]
 	movs r1, #6
 	ldrsh r0, [r0, r1]
-	bl sub_08026B58
+	bl Room_IsMainLevel
 	cmp r0, #0
 	bne _08052226
 	ldr r0, [r7]
@@ -4464,7 +4464,7 @@ _08052200:
 	ldr r0, [r7]
 	movs r1, #6
 	ldrsh r0, [r0, r1]
-	bl sub_08026B58
+	bl Room_IsMainLevel
 	cmp r0, #0
 	bne _0805221E
 	ldr r0, [r7]
@@ -5053,7 +5053,7 @@ _08052682:
 	bl sub_08026B84
 	cmp r0, #0
 	bne _080526B8
-	bl sub_08028DE0
+	bl LinkPlay_SetGoalReached
 	ldr r0, [r5]
 	movs r1, #5
 	str r1, [r0, #0x1c]
@@ -7543,7 +7543,7 @@ _080539CA:
 	cmp r0, #0
 	bne _08053A00
 	movs r0, #0
-	bl sub_08030378
+	bl DashCombo_Finish
 _08053A00:
 	bl Player_IsStompBouncing
 	cmp r0, #0
@@ -7552,7 +7552,7 @@ _08053A00:
 	cmp r0, #0
 	bne _08053A16
 	movs r0, #1
-	bl sub_08030378
+	bl DashCombo_Finish
 _08053A16:
 	ldr r0, _08053BB8 @ =gPlayerData
 	ldr r2, [r0]
@@ -9903,7 +9903,7 @@ _08054CA4:
 	beq _08054CC6
 	adds r0, r5, #0
 	movs r1, #1
-	bl sub_080303D8
+	bl DashCombo_AddHit
 	movs r0, #1
 	strb r0, [r7, #1]
 	movs r0, #8
@@ -9989,7 +9989,7 @@ _08054D50:
 _08054D5E:
 	adds r0, r5, #0
 	movs r1, #0
-	bl sub_080303D8
+	bl DashCombo_AddHit
 	movs r0, #1
 	strb r0, [r7, #2]
 	movs r0, #9
@@ -9998,7 +9998,7 @@ _08054D5E:
 _08054D72:
 	adds r0, r5, #0
 	movs r1, #1
-	bl sub_080303D8
+	bl DashCombo_AddHit
 	movs r0, #1
 	strb r0, [r7, #1]
 	movs r0, #8
@@ -10091,7 +10091,7 @@ _08054E1E:
 sub_08054E2A:
 	adds r0, r5, #0
 	movs r1, #1
-	bl sub_080303D8
+	bl DashCombo_AddHit
 	movs r0, #1
 	strb r0, [r7, #1]
 	ldr r0, [r6]
@@ -10219,7 +10219,7 @@ _08054F22:
 	beq _08054F48
 	adds r0, r5, #0
 	movs r1, #1
-	bl sub_080303D8
+	bl DashCombo_AddHit
 	movs r0, #1
 	strb r0, [r7, #1]
 	movs r0, #0x17
@@ -10299,7 +10299,7 @@ _08054FCA:
 _08054FCE:
 	adds r0, r5, #0
 	movs r1, #1
-	bl sub_080303D8
+	bl DashCombo_AddHit
 	movs r0, #1
 	strb r0, [r7, #1]
 	movs r0, #0x17
@@ -10548,7 +10548,7 @@ _0805520E:
 	beq _08055238
 	adds r0, r5, #0
 	movs r1, #1
-	bl sub_080303D8
+	bl DashCombo_AddHit
 	movs r0, #1
 	strb r0, [r7, #1]
 	movs r0, #8
@@ -10766,7 +10766,7 @@ _080553CC:
 _080553D2:
 	adds r0, r5, #0
 	movs r1, #1
-	bl sub_080303D8
+	bl DashCombo_AddHit
 	movs r0, #1
 	strb r0, [r7, #1]
 	movs r0, #8
@@ -11058,7 +11058,7 @@ _0805566E:
 	beq _08055690
 	adds r0, r5, #0
 	movs r1, #0
-	bl sub_080303D8
+	bl DashCombo_AddHit
 	movs r0, #1
 	strb r0, [r7, #2]
 	movs r0, #9
@@ -11213,7 +11213,7 @@ _08055800:
 	beq _08055822
 	adds r0, r5, #0
 	movs r1, #1
-	bl sub_080303D8
+	bl DashCombo_AddHit
 	movs r0, #1
 	strb r0, [r7, #1]
 	movs r0, #8
@@ -11564,7 +11564,7 @@ _08055AC6:
 	beq _08055B04
 	adds r0, r5, #0
 	movs r1, #1
-	bl sub_080303D8
+	bl DashCombo_AddHit
 	movs r0, #1
 	strb r0, [r7, #1]
 	ldr r0, [r4]
@@ -12289,7 +12289,7 @@ _0805611C:
 	beq _08056150
 	adds r0, r5, #0
 	movs r1, #1
-	bl sub_080303D8
+	bl DashCombo_AddHit
 	movs r0, #1
 	strb r0, [r7, #1]
 	ldr r0, [r6]
@@ -12405,7 +12405,7 @@ _080561F4:
 _080561FE:
 	adds r0, r5, #0
 	movs r1, #0
-	bl sub_080303D8
+	bl DashCombo_AddHit
 	movs r0, #1
 	strb r0, [r7, #2]
 	movs r0, #9
@@ -13905,7 +13905,7 @@ _08056DFC:
 _08056E44:
 	adds r0, r5, #0
 	movs r1, #1
-	bl sub_080303D8
+	bl DashCombo_AddHit
 	movs r0, #1
 	strb r0, [r7, #1]
 	str r0, [r5, #0x28]

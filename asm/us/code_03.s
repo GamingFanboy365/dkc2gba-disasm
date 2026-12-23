@@ -78,14 +78,14 @@ _0803008C:
 	beq _080300A8
 	movs r0, #3
 	movs r1, #1
-	bl sub_08025AC0
+	bl IrisWipe_Start
 	ldr r0, [r4]
 	adds r0, #0x40
 	movs r1, #0x80
 	lsls r1, r1, #1
 	strh r1, [r0]
 _080300A8:
-	bl sub_08025E38
+	bl IrisWipe_Update
 	cmp r0, #0
 	beq _080300F4
 	ldr r1, [r4]
@@ -113,9 +113,9 @@ _080300D0:
 	beq _080300E2
 	movs r0, #3
 	movs r1, #0
-	bl sub_08025AC0
+	bl IrisWipe_Start
 _080300E2:
-	bl sub_08025E38
+	bl IrisWipe_Update
 	cmp r0, #0
 	beq _080300F4
 	ldr r0, [r4]
@@ -139,7 +139,7 @@ BonusIntro_Run:
 	ldr r0, _0803018C @ =0x030001DC
 	movs r1, #0
 	ldrsh r0, [r0, r1]
-	bl sub_0803030C
+	bl BonusRoom_GetType
 	cmp r0, #1
 	bls _080301F8
 	bl AdvanceFrame
@@ -153,9 +153,9 @@ BonusIntro_Run:
 	movs r1, #4
 	bl SpriteSystem_Init
 	bl Effects_Init
-	bl BonusIntro_sub_0802FE6C
+	bl BonusIntro_Init
 	movs r0, #0x20
-	bl sub_080056E4
+	bl Actors_Init
 	ldr r1, _08030190 @ =0x04000050
 	movs r0, #0
 	strh r0, [r1]
@@ -192,16 +192,16 @@ _08030198:
 	bl SpriteGfx_FlushDma
 _0803019C:
 	bl UpdateKeys
-	bl BonusIntro_sub_0802FF0C
+	bl BonusIntro_Update
 	cmp r0, #0
 	beq _080301AA
 	movs r5, #0
 _080301AA:
-	bl sub_0800585C
+	bl Actors_UpdateAll
 	bl Camera_Update
-	bl sub_08005A4C
+	bl Actors_DrawAll
 	bl Effect_Update
-	bl sub_0800A1C4
+	bl Sprites_BuildOam
 	bl Oam_FinishFrame
 	ldr r4, _08030200 @ =0x03000104
 	ldr r0, [r4]
@@ -216,7 +216,7 @@ _080301AA:
 	movs r0, #0
 	bl ObjPalettes_SetBrightness
 	bl AdvanceFrame
-	bl sub_0801EE90
+	bl RoomFx_Reset
 	bl BgPalette_Flush
 	bl ObjPalette_Flush
 	ldr r0, [r4]
@@ -283,8 +283,8 @@ _08030244:
 	adds r0, #1
 	str r0, [r6]
 	ldr r0, [r4, #4]
-	bl sub_080302DC
-	bl sub_0802D47C
+	bl BonusRoom_GetDkCoinId
+	bl DkCoin_IsCollected
 	cmp r0, #0
 	beq _08030272
 	ldr r0, [r5]
@@ -315,7 +315,7 @@ _08030282:
 	adds r0, #1
 	str r0, [r6]
 	ldr r0, [r4, #4]
-	bl sub_080302C4
+	bl BonusRoom_GetKremkoinId
 	bl Kremkoin_IsCollected
 	cmp r0, #0
 	beq _080302B0
@@ -335,8 +335,8 @@ _080302B8:
 	bx r0
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_080302C4
-sub_080302C4:
+	thumb_func_start BonusRoom_GetKremkoinId
+BonusRoom_GetKremkoinId:
 	push {lr}
 	bl BonusRoom_FindRecord
 	cmp r0, #0
@@ -351,8 +351,8 @@ _080302D6:
 	bx r1
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_080302DC
-sub_080302DC:
+	thumb_func_start BonusRoom_GetDkCoinId
+BonusRoom_GetDkCoinId:
 	push {lr}
 	bl BonusRoom_FindRecord
 	cmp r0, #0
@@ -367,8 +367,8 @@ _080302EE:
 	bx r1
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_080302F4
-sub_080302F4:
+	thumb_func_start BonusRoom_GetFeatherId
+BonusRoom_GetFeatherId:
 	push {lr}
 	bl BonusRoom_FindRecord
 	cmp r0, #0
@@ -383,16 +383,16 @@ _08030306:
 	bx r1
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_0803030C
-sub_0803030C:
+	thumb_func_start BonusRoom_GetType
+BonusRoom_GetType:
 	push {lr}
 	bl BonusRoom_FindRecord
 	ldr r0, [r0, #8]
 	pop {r1}
 	bx r1
 
-	thumb_func_start EnterGameMode_sub_08030318
-EnterGameMode_sub_08030318:
+	thumb_func_start BonusRoom_GetTimeLimit
+BonusRoom_GetTimeLimit:
 	push {lr}
 	bl BonusRoom_FindRecord
 	ldrb r0, [r0, #0xc]
@@ -413,8 +413,8 @@ _08030334:
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_08030338
-sub_08030338:
+	thumb_func_start DashCombo_Init
+DashCombo_Init:
 	push {r4, lr}
 	ldr r0, _08030370 @ =gGameState
 	movs r1, #0
@@ -426,7 +426,7 @@ sub_08030338:
 	movs r1, #8
 	bl AllocA
 	str r0, [r4]
-	bl sub_080303AC
+	bl DashCombo_Clear
 	movs r2, #0
 	movs r3, #0x78
 _08030358:
@@ -448,8 +448,8 @@ _08030370:
 _08030374:
 	.word 0x03000C08
 
-	thumb_func_start sub_08030378
-sub_08030378:
+	thumb_func_start DashCombo_Finish
+DashCombo_Finish:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	ldr r0, _080303A4 @ =gGameState
@@ -463,7 +463,7 @@ sub_08030378:
 	ldrb r0, [r1]
 	cmp r0, #1
 	bls _08030396
-	bl sub_08029B04
+	bl DashCombo_AwardTime
 _08030396:
 	ldr r0, [r5]
 	adds r0, r0, r4
@@ -478,8 +478,8 @@ _080303A4:
 _080303A8:
 	.word 0x03000C08
 
-	thumb_func_start sub_080303AC
-sub_080303AC:
+	thumb_func_start DashCombo_Clear
+DashCombo_Clear:
 	push {lr}
 	ldr r0, _080303D0 @ =gGameState
 	movs r1, #0
@@ -505,8 +505,8 @@ _080303D0:
 _080303D4:
 	.word 0x03000C08
 
-	thumb_func_start sub_080303D8
-sub_080303D8:
+	thumb_func_start DashCombo_AddHit
+DashCombo_AddHit:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -629,8 +629,8 @@ _080304B6:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_080304C0
-sub_080304C0:
+	thumb_func_start DashCombo_Draw
+DashCombo_Draw:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -2204,7 +2204,7 @@ Banana_GetAnim:
 	ldr r0, [r4]
 	movs r1, #6
 	ldrsh r0, [r0, r1]
-	bl sub_0803030C
+	bl BonusRoom_GetType
 	cmp r0, #2
 	bne _080311BE
 	movs r5, #0x94
@@ -2482,7 +2482,7 @@ Bananas_CreateDrawSprite:
 	cmp r1, r0
 	bne _080313CA
 	movs r0, #1
-	bl sub_08008DEC
+	bl Sprite_SetDefaults
 	strh r0, [r4]
 	movs r1, #0
 	ldrsh r0, [r4, r1]

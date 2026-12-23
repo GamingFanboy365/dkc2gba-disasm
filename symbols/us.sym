@@ -130,8 +130,10 @@
 08001C8C RandomRange                     ; [dkc3 exact 1.00]
 08001CA8 Random                          ; [dkc3 refs 1.00]
 08001CC4 SeedRandom                      ; [dkc3 call 1.00]
-08001CD8 GameLoop_sub_08001CD8           ; auto.
-08001CEC GameLoop_sub_08001CEC           ; auto.
+08001CD8 Random_SetState                 ; [read]
+08001CEC Random_GetState                 ; [read]
+08001D04 RandomBelow_r                   ; [read]
+08001D14 RandomRange_r                   ; [read]
 08001D34 Random_r                        ; [dkc3 refs 1.00]
 08001D48 SeedRandom_r                    ; [dkc3 refs 1.00]
 08001D50 Divide                          ; [dkc3 call 1.00]
@@ -236,14 +238,19 @@
 080043D0 Angle8_Delta                    ; [dkc3 exact 1.00]
 080043F4 ApproxDistance                  ; [dkc3 exact 1.00]
 08004440 Vec2_QuadBezier                 ; [dkc3 refs 1.00]
-080044AC GameMode_sub_080044AC           ; auto.
+080044AC MapNodes_ResetPointer           ; [read]
+080044B8 MapNodes_Load                   ; [read]
+080045A8 MapNodes_Free                   ; [read]
 08004648 PathFollower_Init               ; [dkc3 global 0.97]
 0800468C MapNav_Step                     ; [dkc3 global 0.80]
+080047F4 MapNodes_FindByRoom             ; [read]
+08004828 MapNodes_FindIndexByRoom        ; [read]
 080048DC Flights_sub_080048DC            ; auto.
-08004958 GameLoop_sub_08004958           ; auto.
-08004A40 GameLoop_sub_08004A40           ; auto.
-08004A68 GameLoop_sub_08004A68           ; auto.
-08004D58 GameLoop_sub_08004D58           ; auto.
+08004958 MapPath_Free                    ; [read]
+08004964 MapPath_GetAngle                ; [read]
+08004A40 WorldMap_sub_08004A40           ; auto.
+08004A68 WorldMap_sub_08004A68           ; auto.
+08004D58 WorldMap_sub_08004D58           ; auto.
 08004E0C TextFrame_Create                ; [dkc3 exact 1.00]
 08004E44 LineStep_Init                   ; [dkc3 exact 1.00]
 08004EE0 LineStep_Advance                ; [dkc3 global 0.99]
@@ -251,8 +258,14 @@
 0800504C EnterGameMode_sub_0800504C      ; auto.
 080050EC EnterLevel_sub_080050EC         ; auto.
 080052FC Actors_UpdateStreaming          ; [dkc3 call 1.00]
+080056E4 Actors_Init                     ; [read]
+080057F0 Actor_Update                    ; [read]
+0800585C Actors_UpdateAll                ; [read]
 080059FC MessageScroll_sub_080059FC      ; auto.
+08005A4C Actors_DrawAll                  ; [read]
+08005A90 Actor_Draw                      ; [read]
 08005B30 Actor_Spawn                     ; (class, x, y): runs the class init from gActorClasses, returns the actor index
+08005CDC Actors_DestroyAll               ; [read]
 08005D1C Actor_Destroy                   ; [dkc3 refs 0.53]
 08005DD4 Actor_IsPlacementDone           ; [dkc3 neigh 1.00]
 08005DEC Actor_MarkPlacementDone         ; [dkc3 call 1.00]
@@ -260,16 +273,22 @@
 08006004 Sensor_AddGroup                 ; [dkc3 call 1.00]
 0800601C Sensor_HasGroup                 ; [dkc3 neigh 0.82]
 08006034 Sensor_AddGroups                ; [dkc3 neigh 0.84]
+08006058 ActorDef_TestFlagBit            ; [read]
 08006070 Actor_ClearFlagBits             ; [read]
 08006088 Actor_SetFlagBit                ; [read]
 080060A0 Mover_AddSolidTypes             ; [dkc3 neigh 1.00]
 080060C0 Actor_ClearFlagBit              ; [read]
-080060D8 HotAirBalloon_sub_080060D8      ; auto.
+080060D8 Actor_TestFlagBit               ; [read]
+080060F0 Hitbox_UpdateWorldBounds        ; [read]
+08006140 Actors_CheckCollisions          ; [read]
 080063DC Hitbox_Init                     ; [read]
+08006418 Hitbox_SetScaled                ; [read]
 08006978 Mover_Move                      ; [dkc3 refs 0.52]
 08006A70 Solids_GetTopAt                 ; [dkc3 call 0.82]
 08006AE4 SkullCart_sub_08006AE4          ; auto.
+08006B2C Actor_IsTouchingActor           ; [read]
 08006BAC Motion_SyncFacingFlag           ; [dkc3 global 0.88]
+08006BDC Actor_FindByClass               ; [read]
 08006C24 Actor_AdvanceAnim               ; [read]
 08006C3C Actor_AdvanceAnimLooped         ; [read]
 08006C60 Actor_AdvanceAnimRange          ; [read]
@@ -323,17 +342,22 @@
 08007D8C DigitCounter_DrawThunk          ; [dkc3 neigh 1.00]
 08007D98 TimerDisplay_Init               ; [dkc3 global 0.77]
 08007E20 TimerDisplay_Draw               ; [dkc3 global 0.83]
+08007F50 SaveGame_sub_08007F50           ; auto.
+08007F90 SaveGame_sub_08007F90           ; auto.
 08007FDC SaveIo_Begin                    ; [dkc3 exact 1.00]
 08008010 SaveIo_End                      ; [dkc3 exact 1.00]
+08008030 SaveGame_sub_08008030           ; auto.
 0800805C GlobalSave_Validate             ; [dkc3 global 0.96]
 080080D0 SaveSlot_Validate               ; [dkc3 neigh 0.88]
 08008150 WriteGlobalSave                 ; [dkc3 refs 0.62]
 08008194 WriteCurrentSaveSlot            ; [dkc3 refs 0.65]
 080081D4 SaveIo_WaitAfterWrite           ; [dkc3 refs 1.00]
+080081E8 GlobalSave_Alloc                ; [read]
+0800820C GlobalSave_Read                 ; [read]
 080082E0 SaveSlot_Checksum               ; [dkc3 call 0.79]
 08008310 GlobalSave_Checksum             ; [dkc3 call 0.79]
 08008340 EraseSaveSlot                   ; [dkc3 refs 0.62]
-080083A4 SaveSlotSelect_sub_080083A4     ; auto.
+080083A4 SaveSlot_WriteAll               ; [read]
 08008410 SaveWriteBlocks                 ; [dkc3 global 0.98]
 08008488 SaveReadBlocks                  ; [dkc3 global 0.98]
 080084F0 LoopSfx_Init                    ; [dkc3 exact 1.00]
@@ -358,26 +382,40 @@
 08008A9C ObjPalette_ResetAll             ; [dkc3 exact 1.00]
 08008ADC Sprite_CreateDefault            ; [dkc3 call 0.86]
 08008AF0 Sprite_CreateCustom             ; [dkc3 refs 0.54]
+08008C04 Sprite_LoadGraphics             ; [read]
+08008DEC Sprite_SetDefaults              ; [read]
 08008EA4 AnimBank_GetFrameCount          ; [dkc3 exact 1.00]
 08008EC0 AnimBank_GetAnimCount           ; [dkc3 refs 1.00]
 08008ECC Sprite_Draw                     ; [read]
+08008F50 Sprite_Relink                   ; [read]
 08008FAC SpriteList_Remove               ; [dkc3 global 0.94]
 08008FE0 SpriteList_InsertAfter          ; [dkc3 global 0.86]
 08009010 SpriteList_InsertBefore         ; [dkc3 global 0.87]
 08009048 Sprite_SetScale                 ; [dkc3 call 0.71]
 0800908C Particles_sub_0800908C          ; auto.
 080090C4 AnimBank_GetFrameTile           ; [dkc3 global 0.93]
+08009108 Sprite_BuildOam                 ; [read]
+080094C4 Sprite_BuildOamScaled           ; [read]
+08009A78 Sprite_BuildOamRotated          ; [read]
 0800A160 Sprite_UpdatePalette            ; [dkc3 global 0.90]
+0800A1C4 Sprites_BuildOam                ; [read]
 0800A640 Sprites_DestroyAll              ; [dkc3 neigh 0.96]
+0800A680 PauseMenu_sub_0800A680          ; auto.
 0800A6C8 Sprite_Free                     ; [read]
+0800A6F4 Sprite_DestroyByIndex           ; [read]
 0800A714 Sprite_Destroy                  ; [dkc3 call 0.71]
 0800A790 Oam_FinishFrame                 ; [dkc3 call 0.75]
+0800A7E8 ObjAffine_Add                   ; [read]
+0800A830 Oam_CountEntries                ; [read]
 0800A848 ObjTileQueue_Add                ; [dkc3 refs 0.70]
 0800A890 SpriteGfx_FlushDma              ; [dkc3 exact 1.00]
 0800A96C SpriteGfx_FlushCpu              ; [dkc3 exact 1.00]
 0800AA30 SharedTiles_Init                ; [dkc3 exact 1.00]
 0800AA70 SharedTiles_Find                ; [dkc3 global 0.74]
+0800AAA0 SharedTiles_IsLoaded            ; [read]
+0800AAB4 SharedTiles_Load                ; [read]
 0800ACEC SharedTiles_Release             ; [dkc3 global 0.91]
+0800AD30 RaceBestTimes_sub_0800AD30      ; auto.
 0800AD7C SharedTiles_GetFirstTile        ; [dkc3 exact 1.00]
 0800ADAC AnimBanks_Init                  ; [dkc3 exact 1.00]
 0800ADEC AnimBank_NeedsLoading           ; [dkc3 exact 1.00]
@@ -388,17 +426,22 @@
 0800AFB8 AnimBank_GetLoaded              ; [dkc3 exact 1.00]
 0800AFE4 Sprite_GetFrameCount            ; [dkc3 global 0.83]
 0800B014 ObjVram_ClearMap                ; [dkc3 exact 1.00]
+0800B030 TitleScreen_sub_0800B030        ; auto.
 0800B044 ObjVram_MarkRange               ; [dkc3 call 0.85]
 0800B0B0 ObjVram_FindFromStart           ; [dkc3 call 0.84]
 0800B188 ObjVram_FindFromEnd             ; [dkc3 call 0.85]
 0800B264 ObjVram_Alloc                   ; [dkc3 neigh 1.00]
 0800B278 ObjVram_Free                    ; [dkc3 call 1.00]
+0800B284 ObjVram_Defragment              ; [read]
+0800B400 Sprite_GetAnimHeader            ; [read]
+0800B414 Sprite_GetFrameHeader           ; [read]
 0800B424 GetAnimBank                     ; [dkc3 exact 1.00]
 0800B454 Sprite_CopyAttributes           ; [read]
 0800B49C Sprite_SetAnimFrame             ; [dkc3 refs 0.50]
 0800B4E8 Sprite_SetFrame                 ; [dkc3 refs 0.52]
 0800B528 Sprite_SetPalette               ; [dkc3 refs 0.72]
-0800B600 GameLoop_sub_0800B600           ; auto.
+0800B5C4 Sprite_GetAnim                  ; [read]
+0800B600 WorldMapDecor_sub_0800B600      ; auto.
 0800B640 Sprite_AdvanceFrame             ; [dkc3 global 0.75]
 0800B6B4 Sprite_AdvanceFrameClampRange   ; [dkc3 refs 0.67]
 0800B738 Sprite_AdvanceFrameLooped       ; [dkc3 call 0.81]
@@ -407,18 +450,23 @@
 0800B8DC Sprite_AdvanceFramePingPongRange; [dkc3 refs 0.68]
 0800B974 Oam_AddEntry                    ; [dkc3 refs 0.61]
 0800B9AC Sprite_GetFrameTile             ; [dkc3 refs 0.50]
+0800BA1C Sprite_FromIndex                ; [read]
 0800BA4C Sprite_GetScreenPos             ; [dkc3 refs 0.97]
 0800BA8C Anim_CreateSingleFrame          ; [dkc3 global 0.77]
 0800BAC0 ObjSize_FromDims                ; [dkc3 exact 1.00]
 0800BB04 TextSprite_sub_0800BB04         ; auto.
+0800BB4C SpriteFrame_GetPieces           ; [read]
+0800BB54 SpriteFrame_CountPieces         ; [read]
 0800BB60 AnimBank_GetAnim                ; [dkc3 call 1.00]
 0800BB70 Anim_GetFrameRecord             ; [dkc3 call 1.00]
 0800BB78 AnimPiece_Set                   ; [dkc3 refs 0.67]
+0800BBA8 AnimChannel_Reset               ; [read]
 0800BBEC AnimChannel_GetFrameCount       ; [dkc3 refs 0.53]
 0800BC18 AnimChannel_New                 ; [dkc3 global 0.92]
 0800BC48 ActorList_RemoveAndFree         ; [dkc3 neigh 1.00]
 0800BC5C ActorList_Append                ; [dkc3 global 1.00]
 0800BC7C ActorList_Remove                ; [dkc3 neigh 1.00]
+0800BCD4 AnimChannel_Draw                ; [read]
 0800BDC8 AnimChannel_HideSprite          ; [dkc3 call 0.78]
 0800BDDC AnimChannel_Advance             ; [dkc3 global 0.81]
 0800BE34 AnimChannel_AdvanceClampRange   ; [dkc3 refs 0.81]
@@ -436,23 +484,26 @@
 0800C3A8 ClearGameFlag                   ; [dkc3 neigh 1.00]
 0800C3C4 TextIcons_Reset                 ; [dkc3 refs 1.00]
 0800C3D0 TextIcons_Init                  ; [dkc3 global 0.87]
-0800C40C GameLoop_sub_0800C40C           ; auto.
-0800C4E4 GameLoop_sub_0800C4E4           ; auto.
+0800C40C Effects_Update                  ; [read]
+0800C4E4 Effect_DestroySprite            ; [read]
 0800C50C TextIcon_AllocSlot              ; [dkc3 global 0.93]
 0800C530 TextIcon_GetWidth               ; [dkc3 global 0.95]
 0800C55C TextIcon_Place                  ; [dkc3 refs 0.66]
 0800C5C8 TextLayer_Init                  ; [dkc3 global 0.99]
 0800C75C DispCnt_EnableBg                ; [dkc3 call 0.76]
-0800C848 DialogBox_sub_0800C848          ; auto.
+0800C848 DialogBox_Open                  ; [read]
 0800CA68 Text_CenterInRect               ; [dkc3 exact 1.00]
 0800CAE4 TextFrame_Draw                  ; [dkc3 global 0.93]
+0800D024 DialogBox_Close                 ; [read]
 0800D118 TextBox_CreateFromId            ; [dkc3 neigh 0.84]
 0800D174 TextBox_Create                  ; [dkc3 global 0.78]
 0800D1E4 Text_AtEnd                      ; [dkc3 refs 1.00]
 0800D1F8 TextBox_Update                  ; [dkc3 call 0.71]
 0800D464 TextBox_Destroy                 ; [dkc3 exact 1.00]
-0800D4D8 GameLoop_sub_0800D4D8           ; auto.
+0800D480 DialogBox_CreateFromId          ; [read]
+0800D4D8 DialogBox_Create                ; [read]
 0800D538 DialogBox_Update                ; [dkc3 global 0.92]
+0800D63C DialogBox_CreateNoFrame         ; [read]
 0800D6A8 DialogRect_Create               ; [dkc3 refs 0.74]
 0800D71C DialogRect_Update               ; [dkc3 refs 0.80]
 0800D868 Text_CopyToBuffer               ; [dkc3 exact 1.00]
@@ -496,15 +547,18 @@
 08012D68 HDma_Init                       ; [dkc3 exact 1.00]
 08012D8C HDma_ResetAll                   ; [dkc3 global 0.97]
 08012DE0 HDma_Setup                      ; [dkc3 global 0.88]
+08012E50 RoomFx_sub_08012E50             ; auto.
 08012EB0 Ending_sub_08012EB0             ; auto.
 08012EE0 HDma_SwapBuffers                ; [dkc3 exact 1.00]
 08012F00 HDma_FrameUpdate                ; [dkc3 exact 1.00]
 08012F4C HDma_Stop                       ; [dkc3 exact 1.00]
 08012F70 HDma_IsActive                   ; [dkc3 refs 0.75]
+08012F90 HDma_Pause                      ; [read]
+08012FB4 HDma_Resume                     ; [read]
 08012FC4 HDma_FillColumn                 ; [dkc3 exact 1.00]
 08012FE8 ParticlePool_AllocEmitter       ; [dkc3 global 0.95]
 080130FC ParticleEmitter_Init            ; [dkc3 global 0.91]
-080131B8 ParticleEmitter_sub_080131B8    ; auto.
+080131B8 ParticleEmitter_SpawnParticle   ; [read]
 080132B8 ParticlePool_Init               ; [dkc3 global 0.96]
 08013324 ParticleEmitter_Update          ; [dkc3 global 1.00]
 080134C8 ParticlePool_UpdateAll          ; [dkc3 global 0.91]
@@ -532,20 +586,47 @@
 08013D18 StaticHuffman_ReadCounts        ; [dkc3 exact 1.00]
 08013D94 StaticHuffman_BuildTree         ; [dkc3 exact 1.00]
 080142C8 Vec2_Length_impl                ; [dkc3 exact 1.00]
+08014310 RandomThumb                     ; [read]
 0801435C Lfsr33Step                      ; arm. [dkc3 neigh 0.80]
 08014390 FixedMul16_Thumb                ; [dkc3 call 1.00]
 08014394 FixedMul16                      ; [dkc3 refs 0.67]
 080143F0 Dma_Stop                        ; [dkc3 global 0.97]
 08014420 HDma_Start                      ; [dkc3 call 0.84]
-08014464 GameLoop_sub_08014464           ; auto.
-0801456C GameLoop_sub_0801456C           ; auto.
-08014594 GameLoop_sub_08014594           ; auto.
-0801466C GameLoop_sub_0801466C           ; auto.
-080148FC GameLoop_sub_080148FC           ; auto.
-08014934 IrqVBlank_sub_08014934          ; auto.
+08014464 Link_Start                      ; [read]
+0801456C Frontend_sub_0801456C           ; auto.
+08014594 Link_Alloc                      ; [read]
+0801466C Link_Free                       ; [read]
+080146FC Link_InstallIrqs                ; [read]
+08014734 LinkLobby_sub_08014734          ; auto.
+08014874 LinkLobby_sub_08014874          ; auto.
+080148C8 LinkLobby_sub_080148C8          ; auto.
+080148FC Link_Stop                       ; [read]
+08014934 Link_SerialIrq                  ; [read]
+08014C50 Link_QueuePacket                ; [read]
+08014CBC Link_BuildPacket                ; [read]
 08014D68 SpriteWave_Free                 ; [dkc3 global 0.77]
+08014DE0 Link_SyncWithName               ; [read]
+08014E6C Link_ExchangeName               ; [read]
+08014F18 LinkLobby_sub_08014F18          ; auto.
+08014F68 LinkLobby_sub_08014F68          ; auto.
+08014F6C Link_sub_08014F6C               ; auto.
+08014F8C LinkLobby_sub_08014F8C          ; auto.
+08014FF4 LinkLobby_sub_08014FF4          ; auto.
+08015078 LinkLobby_Init                  ; [read]
+080152E0 LinkLobby_Draw                  ; [read]
+0801532C LinkLobby_Free                  ; [read]
+0801539C LinkLobby_UpdateMessage         ; [read]
+08015490 LinkLobby_UpdateConnection      ; [read]
+08015544 LinkLobby_sub_08015544          ; auto.
+0801555C LinkLobby_sub_0801555C          ; auto.
+08015580 LinkLobby_DrawPlayers           ; [read]
+08015800 LinkLobby_sub_08015800          ; auto.
+08015854 LinkLobby_ExchangeReady         ; [read]
+08015930 LinkLobby_sub_08015930          ; auto.
+08015968 Link_ExchangeKeys               ; [read]
 08015A5C Flights_sub_08015A5C            ; auto.
 08015AA0 Flights_sub_08015AA0            ; auto.
+08015C18 Link_sub_08015C18               ; auto.
 08015E7C Particles_BuildOam              ; [dkc3 global 0.89]
 08015F20 Grid_Create                     ; [dkc3 global 1.00]
 08015F94 Grid_Destroy                    ; [dkc3 exact 1.00]
@@ -557,7 +638,7 @@
 08016050 NpcCandy_Init                   ; actor class 242
 080160B0 NpcCandy_Update                 ; actor class 242
 080160C0 NpcCandy_Destroy                ; actor class 242
-080160D4 GameLoop_sub_080160D4           ; auto.
+080160D4 SwankyQuiz_sub_080160D4         ; auto.
 0801631C NpcSwanky_Init                  ; actor class 241
 0801638C NpcSwanky_Update                ; actor class 241
 08016398 NpcSwanky_Destroy               ; actor class 241
@@ -569,24 +650,23 @@
 080164FC NpcWrinkly_Destroy              ; actor class 243
 08016510 Intro_sub_08016510              ; auto.
 08016644 NpcWrinkly_State_08016644       ; auto.
-08016690 GameLoop_sub_08016690           ; auto.
+08016690 Room_IsKlubbaRoom               ; [read]
 080166C8 NpcKlubba_Init                  ; actor class 252
 08016750 NpcKlubba_Update                ; actor class 252
 08016770 NpcKlubba_Destroy               ; actor class 252
-08016784 GameLoop_sub_08016784           ; auto.
-080167BC GameLoop_sub_080167BC           ; auto.
-080167D0 GameLoop_sub_080167D0           ; auto.
-08016848 GameLoop_State_08016848         ; auto.
-08016910 GameLoop_sub_08016910           ; auto.
-08016A70 GameLoop_sub_08016A70           ; auto.
-08016A9C GameLoop_sub_08016A9C           ; auto.
-08016AC8 GameMode_sub_08016AC8           ; auto.
-08016AE4 GameLoop_sub_08016AE4           ; auto.
-08016B00 GameLoop_sub_08016B00           ; auto.
-08016B14 GameLoop_sub_08016B14           ; auto.
-08016B24 GameLoop_sub_08016B24           ; auto.
-08016B34 GameLoop_sub_08016B34           ; auto.
-08016BC0 GameLoop_sub_08016BC0           ; auto.
+08016784 NpcKlubba_Find                  ; [read]
+080167BC KlubbaRoom_sub_080167BC         ; auto.
+080167D0 KlubbaRoom_sub_080167D0         ; auto.
+08016848 KlubbaRoom_State_08016848       ; auto.
+08016910 NpcRoom_Main                    ; [read]
+08016A70 NpcRoom_VBlank                  ; [read]
+08016A9C Room_IsNpcRoom                  ; [read]
+08016AC8 NpcRoom_IsLeaving               ; [read]
+08016AE4 NpcRoom_IsEntering              ; [read]
+08016B00 SwankyQuiz_sub_08016B00         ; auto.
+08016B14 NpcRoom_LeaveTo                 ; [read]
+08016B34 NpcRoom_Init                    ; [read]
+08016BC0 NpcRoom_Update                  ; [read]
 08016CF4 CrankyStand_sub_08016CF4        ; auto.
 08016D44 CrankyStand_Init                ; actor class 251
 08016D5C CrankyStand_Update              ; actor class 251
@@ -595,74 +675,77 @@
 08016ECC CrankyTrophy_Init               ; actor class 244, 245, 246, 247, 248, 249, 250
 08016ED8 CrankyTrophy_Update             ; actor class 244, 245, 246, 247, 248, 249, 250
 08016EDC CrankyTrophy_Destroy            ; actor class 244, 245, 246, 247, 248, 249, 250
-08016EE0 GameLoop_sub_08016EE0           ; auto.
-08017010 GameLoop_sub_08017010           ; auto.
-08017AA4 GameLoop_sub_08017AA4           ; auto.
-08017AA6 GameLoop_sub_08017AA6           ; auto.
-08017BE0 GameLoop_sub_08017BE0           ; auto.
-08017C04 GameLoop_sub_08017C04           ; auto.
-08017C30 GameLoop_sub_08017C30           ; auto.
-08017C78 GameLoop_sub_08017C78           ; auto.
-08017CA8 GameLoop_sub_08017CA8           ; auto.
-08017CB8 GameLoop_sub_08017CB8           ; auto.
-08017CC8 GameLoop_sub_08017CC8           ; auto.
-08017CD8 GameLoop_sub_08017CD8           ; auto.
-08017CE8 GameLoop_sub_08017CE8           ; auto.
-08017CF8 GameLoop_sub_08017CF8           ; auto.
-08017D18 GameLoop_sub_08017D18           ; auto.
-08017D28 GameLoop_sub_08017D28           ; auto.
-08017F5C GameLoop_sub_08017F5C           ; auto.
-08018802 GameLoop_sub_08018802           ; auto.
-08018814 GameLoop_sub_08018814           ; auto.
-080188DC GameLoop_sub_080188DC           ; auto.
-08018918 GameLoop_sub_08018918           ; auto.
-08018958 GameLoop_sub_08018958           ; auto.
-080189F8 GameLoop_sub_080189F8           ; auto.
-08018A64 GameLoop_sub_08018A64           ; auto.
-08019460 GameLoop_sub_08019460           ; auto.
-08019462 GameLoop_sub_08019462           ; auto.
-08019480 GameLoop_sub_08019480           ; auto.
-08019490 GameLoop_sub_08019490           ; auto.
-080194EC GameLoop_sub_080194EC           ; auto.
-08019544 GameLoop_sub_08019544           ; auto.
-08019658 GameLoop_sub_08019658           ; auto.
-080196C4 GameLoop_sub_080196C4           ; auto.
-08019828 GameLoop_sub_08019828           ; auto.
-080198AC GameLoop_sub_080198AC           ; auto.
-08019900 GameLoop_sub_08019900           ; auto.
-08019968 GameLoop_sub_08019968           ; auto.
-0801999C GameLoop_sub_0801999C           ; auto.
-08019A4C GameLoop_sub_08019A4C           ; auto.
-0801AAFC GameLoop_sub_0801AAFC           ; auto.
-0801AAFE GameLoop_sub_0801AAFE           ; auto.
-0801AB14 GameLoop_sub_0801AB14           ; auto.
-0801AC08 GameLoop_sub_0801AC08           ; auto.
-0801AC58 GameLoop_sub_0801AC58           ; auto.
-0801AD90 GameLoop_sub_0801AD90           ; auto.
-0801AF9C GameLoop_sub_0801AF9C           ; auto.
-0801AFA4 GameLoop_sub_0801AFA4           ; auto.
-0801B03C GameLoop_sub_0801B03C           ; auto.
-0801B0D0 GameLoop_sub_0801B0D0           ; auto.
-0801B144 GameLoop_sub_0801B144           ; auto.
-0801B254 GameLoop_sub_0801B254           ; auto.
-0801B264 GameLoop_sub_0801B264           ; auto.
-0801B308 GameLoop_sub_0801B308           ; auto.
-0801B3E4 GameLoop_sub_0801B3E4           ; auto.
-0801B4CC GameLoop_sub_0801B4CC           ; auto.
-0801B520 GameLoop_sub_0801B520           ; auto.
-0801B530 GameLoop_sub_0801B530           ; auto.
-0801B588 GameLoop_sub_0801B588           ; auto.
-0801B5E8 GameLoop_sub_0801B5E8           ; auto.
-0801B74C GameLoop_sub_0801B74C           ; auto.
+08016EE0 SwankyQuiz_Init                 ; [read]
+08017010 SwankyQuiz_Update               ; [read]
+08017AA4 SwankyQuiz_sub_08017AA4         ; auto.
+08017AA6 SwankyQuiz_Draw                 ; [read]
+08017BC4 SwankyQuiz_IsGameWon            ; [read]
+08017BE0 SwankyQuiz_AllGamesWon          ; [read]
+08017C04 SwankyQuiz_AllWorldsWon         ; [read]
+08017C30 SwankyQuiz_SetGameWon           ; [read]
+08017C40 SwankyQuiz_FindRecord           ; [read]
+08017C78 SwankyQuiz_sub_08017C78         ; auto.
+08017CA8 SwankyQuiz_sub_08017CA8         ; auto.
+08017CB8 SwankyQuiz_sub_08017CB8         ; auto.
+08017CC8 SwankyQuiz_sub_08017CC8         ; auto.
+08017CD8 SwankyQuiz_sub_08017CD8         ; auto.
+08017CE8 SwankyQuiz_sub_08017CE8         ; auto.
+08017CF8 SwankyQuiz_GetPrice             ; [read]
+08017D18 Room_IsSwankyWelcome            ; [read]
+08017D28 SwankyWelcome_Init              ; [read]
+08017F5C SwankyWelcome_Update            ; [read]
+08018802 SwankyWelcome_sub_08018802      ; auto.
+08018814 SwankyWelcome_CreateMenuText    ; [read]
+080188DC SwankyWelcome_sub_080188DC      ; auto.
+08018918 SwankyWelcome_sub_08018918      ; auto.
+08018958 SwankyWelcome_sub_08018958      ; auto.
+080189F8 WrinklyRoom_Init                ; [read]
+08018A64 WrinklyRoom_Update              ; [read]
+08019460 WrinklyRoom_sub_08019460        ; auto.
+08019462 WrinklyRoom_sub_08019462        ; auto.
+08019480 Room_IsCrankyRoom               ; [read]
+08019490 WorldMap_sub_08019490           ; auto.
+080194EC CrankyRoom_sub_080194EC         ; auto.
+08019544 CrankyRoom_Init                 ; [read]
+080195D0 CrankyRoom_SpawnTrophies        ; [read]
+08019658 CrankyRoom_HasTrophy            ; [read]
+080196C4 CrankyRoom_ThrowTrophy          ; [read]
+08019828 CrankyRoom_UpdateTrophy         ; [read]
+080198AC CrankyRoom_sub_080198AC         ; auto.
+08019900 CrankyRoom_sub_08019900         ; auto.
+08019968 CrankyRoom_sub_08019968         ; auto.
+0801999C CrankyRoom_StartRace            ; [read]
+08019A4C CrankyRoom_Update               ; [read]
+0801AAFC CrankyRoom_sub_0801AAFC         ; auto.
+0801AAFE CrankyRoom_sub_0801AAFE         ; auto.
+0801AB14 CrankyRoom_OpenMainMenu         ; [read]
+0801AC08 CrankyRoom_OpenConfirmMenu      ; [read]
+0801AC58 CrankyRoom_OpenUpgradeMenu      ; [read]
+0801AD90 CrankyRoom_DrawUpgradeMenu      ; [read]
+0801AF9C NpcMenu_Clear                   ; [read]
+0801AFA4 NpcMenu_AddItem                 ; [read]
+0801B03C NpcMenu_Open                    ; [read]
+0801B0D0 NpcMenu_MoveCursor              ; [read]
+0801B144 NpcMenu_Draw                    ; [read]
+0801B254 NpcMenu_Close                   ; [read]
+0801B264 NpcMenu_CreatePriceText         ; [read]
+0801B308 FunkyRoom_Init                  ; [read]
+0801B3E4 FunkyRoom_DrawBestTime          ; [read]
+0801B4CC FunkyRoom_sub_0801B4CC          ; auto.
+0801B520 Room_IsFunkyRoom                ; [read]
+0801B530 WorldMap_sub_0801B530           ; auto.
+0801B588 FunkyRoom_GetMission            ; [read]
+0801B5E8 FunkyRoom_sub_0801B5E8          ; auto.
+0801B74C FunkyRoom_sub_0801B74C          ; auto.
 0801B8B0 NoAnimalSign_GetAnimalClass     ; [dkc3 global 0.87]
-0801B904 GameLoop_sub_0801B904           ; auto.
-0801B958 GameLoop_sub_0801B958           ; auto.
-0801C148 GameLoop_sub_0801C148           ; auto.
-0801C208 GameLoop_sub_0801C208           ; auto.
-0801C254 GameLoop_sub_0801C254           ; auto.
-0801C9D4 GameLoop_sub_0801C9D4           ; auto.
+0801B904 FunkyRoom_StartMission          ; [read]
+0801B958 FunkyRoom_Update                ; [read]
+0801C148 KlubbaRoom_Init                 ; [read]
+0801C208 KlubbaRoom_StartChallenge       ; [read]
+0801C254 KlubbaRoom_Update               ; [read]
+0801C9D4 KlubbaRoom_OpenMenu             ; [read]
 0801CA8C FunkyGame_InitChallenge         ; [dkc3 global 0.83]
-0801CAD4 GameLoop_sub_0801CAD4           ; auto.
+0801CAD4 KlubbaRoom_sub_0801CAD4         ; auto.
 0801CB08 KlubbaBarrel_Init               ; actor class 253
 0801CB64 KlubbaBarrel_Update             ; actor class 253
 0801CBE8 KlubbaBarrel_Destroy            ; actor class 253
@@ -717,78 +800,148 @@
 0801DA64 SineOffset_Init                 ; [dkc3 refs 1.00]
 0801DA70 SineOffset_Apply                ; [dkc3 exact 1.00]
 0801DAAC Background_sub_0801DAAC         ; auto.
+0801DD1C RoomFx_Init                     ; [read]
+0801ED10 RoomFx_sub_0801ED10             ; auto.
+0801ED12 RoomFx_sub_0801ED12             ; auto.
+0801EDF0 RoomFx_sub_0801EDF0             ; auto.
 0801EE78 FlushHook_Run                   ; [dkc3 call 1.00]
+0801EE90 RoomFx_Reset                    ; [read]
+0801EFB4 RoomFx_Update                   ; [read]
 0801F014 Level_sub_0801F014              ; auto.
 0801F03C LateFrameHook_Run               ; [dkc3 call 1.00]
 0801F054 BgTileAnim_ClearTimers          ; [dkc3 exact 1.00]
 0801F08C BgTileAnim_SetFrame             ; [dkc3 exact 1.00]
 0801F118 BgTileAnim_Advance              ; [dkc3 exact 1.00]
+0801F1E0 RoomFx_VBlankHDma               ; [read]
+0801F1EC SlimeClimbFx_VBlank             ; [read]
+0801F21C WebWoodsFx_VBlank               ; [read]
+0801F234 RiggingFx_VBlank                ; [read]
+0801F24C RoomFx_State_0801F24C           ; auto.
+0801F274 RoomFx_State_0801F274           ; auto.
+0801F2CC BrambleFx_VBlank                ; [read]
+0801F2E4 RoomFx_State_0801F2E4           ; auto.
+0801F330 RollercoasterFx_UpdateWindSfx   ; [read]
+0801F3A0 RoomFx_State_0801F3A0           ; auto.
+0801F3A4 RoomFx_State_0801F3A4           ; auto.
+0801F3CC RoomFx_State_0801F3CC           ; auto.
+0801F3E4 RoomFx_State_0801F3E4           ; auto.
+0801F418 RoomFx_State_0801F418           ; auto.
+0801F430 RoomFx_State_0801F430           ; auto.
+0801F458 WorldMapFx_AnimTiles            ; [read]
+0801F488 GustyGladeFx_AnimTiles          ; [read]
+0801F4E8 RoomFx_State_0801F4E8           ; auto.
+0801F518 RoomFx_State_0801F518           ; auto.
+0801F588 HiveFx_Draw                     ; [read]
+0801F594 RedHotRideFx_Draw               ; [read]
+0801F604 KleeversKilnFx_Draw             ; [read]
+0801F670 HotHeadHopFx_Draw               ; [read]
+0801F6E0 RoomFx_State_0801F6E0           ; auto.
+0801F7D0 LockjawsLockerFx_Draw           ; [read]
+0801F7F8 GlimmersGalleonFx_Draw          ; [read]
+0801F88C LavaLagoonFx_Draw               ; [read]
+0801F990 ClappersCavernFx_Draw           ; [read]
+0801FA64 FlightsIceCaveFx_Draw           ; [read]
+0801FB10 ArcticAbyssFx_Draw              ; [read]
+0801FB48 ChainLinkFx_Draw                ; [read]
+0801FB60 RoomFx_State_0801FB60           ; auto.
+0801FB78 GustyGladeFx_Draw               ; [read]
+0801FC84 GustyGladeFx_Stop               ; [read]
+0801FCAC WindyWellFx_Draw                ; [read]
+0801FDA8 WindyWellFx_Stop                ; [read]
+0801FDD0 ToxicTowerFx_Draw               ; [read]
+0801FDF0 FlightsMission7Fx_Draw          ; [read]
+0801FE10 GhostlyGroveFx_Draw             ; [read]
+0801FE1C MineshaftFx_Update              ; [read]
+0801FE38 KRoolsIslandMapFx_Draw          ; [read]
+0801FE44 GalleonMapFx_Draw               ; [read]
+0801FE50 SlimeClimbFx_Draw               ; [read]
+0801FE68 AnimalAnticsWaterFx_Draw        ; [read]
+0801FE80 RoomFx_State_0801FE80           ; auto.
+0801FEB0 RoomFx_State_0801FEB0           ; auto.
+0801FEE0 CastleCrushFx_Draw              ; [read]
+0801FEEC RoomFx_State_0801FEEC           ; auto.
+0801FEF0 RoomFx_State_0801FEF0           ; auto.
+0801FEFC KleeversKilnFx_DrawPaused       ; [read]
+0801FF08 RoomFx_State_0801FF08           ; auto.
+0801FF14 RoomFx_State_0801FF14           ; auto.
+0801FF20 RoomFx_State_0801FF20           ; auto.
+0801FF48 RoomFx_State_0801FF48           ; auto.
+0801FF74 RoomFx_State_0801FF74           ; auto.
 0801FF80 GameLoop                        ; [dkc3 refs 0.64]
 080200E4 GameMode_ResetGlobals           ; [dkc3 refs 0.65]
-0802039C GameLoop_sub_0802039C           ; auto.
-08020500 GameLoop_sub_08020500           ; auto.
-08020520 GameLoop_sub_08020520           ; auto.
-08020664 GameLoop_sub_08020664           ; auto.
-08020720 GameLoop_sub_08020720           ; auto.
+0802039C Frontend_Main                   ; [read]
+08020500 Frontend_Init                   ; [read]
+08020520 Frontend_InitLink               ; [read]
+08020664 Frontend_FreeLink               ; [read]
+08020720 Frontend_RunScreens             ; [read]
 08020860 Frontend_IsFadingIn             ; [dkc3 refs 0.92]
 08020880 Frontend_IsLeaving              ; [dkc3 refs 0.92]
-08020968 SaveSlotSelect_sub_08020968     ; auto.
+080208A0 SaveGame_sub_080208A0           ; auto.
+08020968 SaveGame_StartSlot              ; [read]
+080209A4 SaveGame_StartWithoutSlot       ; [read]
+080209C8 SaveGame_Reset                  ; [read]
 08020B34 GlobalState_SetDefaults         ; [dkc3 global 0.73]
 08020C64 LevelStatus_Count               ; [dkc3 global 1.00]
+08020C8C SaveGame_WriteSlot              ; [read]
+08020CB8 SaveGame_Save                   ; [read]
 08020D08 SaveGlobalData                  ; [dkc3 call 0.76]
-080218E4 GameLoop_sub_080218E4           ; auto.
+08020D50 SaveGame_WriteGlobal            ; [read]
+08020D70 SaveGame_LoadSlot               ; [read]
+08020DA8 SaveGame_LoadGlobal             ; [read]
+08020E34 GlobalSave_Pack                 ; [read]
+08021018 GlobalSave_Unpack               ; [read]
+08021210 SaveSlot_Unpack                 ; [read]
+08021558 SaveSlot_Pack                   ; [read]
+080218E4 WorldMap_Main                   ; [read]
 08021A34 WorldMap_FlushVideo             ; [dkc3 global 1.00]
-08021A70 GameLoop_sub_08021A70           ; auto.
-08021D60 GameLoop_sub_08021D60           ; auto.
-08021E38 GameLoop_sub_08021E38           ; auto.
-08021EA8 GameLoop_sub_08021EA8           ; auto.
-08021F1C GameLoop_sub_08021F1C           ; auto.
+08021A70 WorldMap_Init                   ; [read]
+08021D60 WorldMap_CheckNewlyCleared      ; [read]
+08021E38 WorldMap_StartMusic             ; [read]
+08021EA8 WorldMap_ResumeMusic            ; [read]
+08021F1C WorldMap_SpawnKongs             ; [read]
 080220A0 WorldMap_GetAreaOfRoom          ; [dkc3 refs 0.76]
 08022104 Room_GetParentMapIndex          ; [dkc3 global 0.86]
-0802216C GameLoop_sub_0802216C           ; auto.
-080221D0 GameLoop_sub_080221D0           ; auto.
+080221D0 WorldMap_sub_080221D0           ; auto.
 08022248 Room_SetLevelStatus             ; [dkc3 global 0.89]
 08022288 Room_GetLevelStatus             ; [dkc3 call 0.88]
-080222E4 GameLoop_sub_080222E4           ; auto.
-08022384 GameLoop_sub_08022384           ; auto.
-08022748 GameLoop_sub_08022748           ; auto.
-080227B8 GameLoop_sub_080227B8           ; auto.
-08022910 GameLoop_sub_08022910           ; auto.
-08022A90 GameLoop_sub_08022A90           ; auto.
-08022AC4 GameLoop_sub_08022AC4           ; auto.
-08022B28 GameLoop_sub_08022B28           ; auto.
-08022B6C GameLoop_sub_08022B6C           ; auto.
-08022BB0 GameLoop_sub_08022BB0           ; auto.
-08022C14 GameLoop_sub_08022C14           ; auto.
-08022C38 GameLoop_sub_08022C38           ; auto.
-08022C60 GameLoop_sub_08022C60           ; auto.
-08022E44 GameLoop_sub_08022E44           ; auto.
-0802326C GameLoop_sub_0802326C           ; auto.
-08023294 GameLoop_sub_08023294           ; auto.
-08023364 GameLoop_sub_08023364           ; auto.
-080233A8 GameLoop_sub_080233A8           ; auto.
-08023428 GameLoop_sub_08023428           ; auto.
-080234C8 GameLoop_sub_080234C8           ; auto.
-08023548 GameLoop_sub_08023548           ; auto.
-08023574 GameLoop_sub_08023574           ; auto.
-08023688 GameLoop_sub_08023688           ; auto.
-08023740 GameLoop_sub_08023740           ; auto.
+080222C4 SaveGame_sub_080222C4           ; auto.
+080222E4 WorldMap_sub_080222E4           ; auto.
+08022384 WorldMap_BuildExits             ; [read]
+08022748 WorldMap_sub_08022748           ; auto.
+080227B8 WorldMap_UpdatePlayer           ; [read]
+08022910 WorldMap_Update                 ; [read]
+08022A90 WorldMap_sub_08022A90           ; auto.
+08022AC4 WorldMap_sub_08022AC4           ; auto.
+08022B28 WorldMap_sub_08022B28           ; auto.
+08022B6C WorldMap_sub_08022B6C           ; auto.
+08022BB0 WorldMap_InitNamePanel          ; [read]
+08022C14 WorldMap_sub_08022C14           ; auto.
+08022C38 WorldMap_sub_08022C38           ; auto.
+08022C60 WorldMap_UpdateNamePanel        ; [read]
+08022E44 WorldMap_SetNameText            ; [read]
+0802326C KlubbaRoom_sub_0802326C         ; auto.
+08023428 WorldMap_sub_08023428           ; auto.
+080234C8 WorldMap_sub_080234C8           ; auto.
+08023548 WorldMap_sub_08023548           ; auto.
+08023574 WorldMap_sub_08023574           ; auto.
+08023688 WorldMap_sub_08023688           ; auto.
+08023740 WorldMap_sub_08023740           ; auto.
 080237C0 KlubbaChallenge_sub_080237C0    ; auto.
 080237CC KlubbaChallenge_sub_080237CC    ; auto.
 080237D8 WorldMapKong_Init               ; actor class 303
 08023880 WorldMapKong_Update             ; actor class 303
 080238D0 WorldMapKong_Destroy            ; actor class 303
-080238D4 WorldMapKong_sub_080238D4       ; auto.
+080238D4 WorldMapKong_UpdateIdle         ; [read]
 080239C0 WorldMapKong_State_080239C0     ; auto.
 08023E2C KlubbaChallenge_sub_08023E2C    ; auto.
-08023E3C GameLoop_sub_08023E3C           ; auto.
-0802429C GameLoop_sub_0802429C           ; auto.
-08024494 GameLoop_sub_08024494           ; auto.
-08024550 GameLoop_sub_08024550           ; auto.
-08024634 GameLoop_sub_08024634           ; auto.
-0802474C GameLoop_sub_0802474C           ; auto.
-080248A0 GameLoop_sub_080248A0           ; auto.
-0802491C GameLoop_sub_0802491C           ; auto.
+08023E3C WorldMap_sub_08023E3C           ; auto.
+0802429C WorldMap_InitUnlockedPaths      ; [read]
+08024494 WorldMap_InitPathReveal         ; [read]
+08024550 WorldMap_UpdatePathReveal       ; [read]
+08024634 WorldMap_RevealPath             ; [read]
+0802474C WorldMap_sub_0802474C           ; auto.
+080248A0 WorldMap_sub_080248A0           ; auto.
+0802491C WorldMap_sub_0802491C           ; auto.
 08024990 MapZinger_Init                  ; actor class 272
 08024A0C MapZinger_Update                ; actor class 272
 08024A34 MapZinger_Destroy               ; actor class 272
@@ -796,30 +949,34 @@
 08024B98 MapBat_Init                     ; actor class 273
 08024C28 MapBat_Update                   ; actor class 273
 08024C64 MapBat_Destroy                  ; actor class 273
-08024C68 GameLoop_sub_08024C68           ; auto.
-0802512C GameLoop_sub_0802512C           ; auto.
-08025780 GameLoop_sub_08025780           ; auto.
-08025868 GameLoop_sub_08025868           ; auto.
-080259A8 GameLoop_sub_080259A8           ; auto.
+08024C68 WorldMapDecor_Init              ; [read]
+0802512C WorldMapDecor_Update            ; [read]
+08025780 WorldMapDecor_sub_08025780      ; auto.
+08025868 WorldMapDecor_sub_08025868      ; auto.
+080259A8 WorldMapDecor_sub_080259A8      ; auto.
 08025A70 IrisWipe_GetKindMirror          ; [dkc3 global 0.88]
 08025A98 IrisWipe_GetKindAnim            ; [dkc3 global 0.88]
+08025AC0 IrisWipe_Start                  ; [read]
+08025E38 IrisWipe_Update                 ; [read]
 08026030 IrisWipe_ApplyWindow            ; [dkc3 global 0.98]
 080260B4 IrisWipe_IsActive               ; [dkc3 exact 1.00]
+080260D0 PauseMenu_sub_080260D0          ; auto.
 080260E4 Level_AllocState                ; [dkc3 global 0.82]
 08026130 EnterLevel                      ; [dkc3 refs 0.64]
 080268B0 Level_FlushFrame                ; [dkc3 neigh 0.97]
 080268F0 Player_SaveRiddenAnimal         ; [dkc3 refs 0.51]
 0802693C Level_UpdateTransition          ; [dkc3 global 0.76]
 08026AA8 Level_sub_08026AA8              ; auto.
+08026B58 Room_IsMainLevel                ; [read]
 08026B98 Room_IsSkullCartRoom            ; [read]
 08026BE8 WorldMap_IsRoamExitNode         ; [dkc3 global 0.81]
-08026EAC GameLoop_sub_08026EAC           ; auto.
-08026ED4 GameLoop_sub_08026ED4           ; auto.
+08026EE4 Level_StartMusic                ; [read]
 080272EC ScreenShake_Update              ; [dkc3 global 1.00]
 080273DC ScreenShake_Start               ; [dkc3 neigh 1.00]
 080273F4 ScreenShake_StartLayers         ; [dkc3 neigh 1.00]
 08027410 ActorFreeze_ApplyRequests       ; [dkc3 refs 1.00]
 08027464 GameMode_IsLeaving              ; [dkc3 refs 0.54]
+080274BC LinkPlay_sub_080274BC           ; auto.
 08027504 Level_IsLeaving                 ; [dkc3 refs 0.73]
 0802752C Level_IsOpening                 ; [dkc3 exact 1.00]
 08027548 Checkpoint_ClearForLevel        ; [dkc3 global 1.00]
@@ -831,11 +988,25 @@
 08027698 Room_IsPastSavedCheckpoint      ; [dkc3 refs 0.91]
 080276D4 Checkpoint_IsSavedStale         ; [dkc3 global 1.00]
 08027710 Room_GetLevelSlot               ; [dkc3 call 0.82]
-08027828 Level_sub_08027828              ; auto.
+08027778 Level_LeaveByPause              ; [read]
+080277AC Level_StartLeaving              ; [read]
+080277E4 Level_LeaveByExit               ; [read]
+08027828 Level_LeaveByDeath              ; [read]
 0802785C Room_sub_0802785C               ; auto.
-08027A30 EnterLevel_sub_08027A30         ; auto.
-08027AA0 EnterLevel_sub_08027AA0         ; auto.
-08027AB0 EnterLevel_sub_08027AB0         ; auto.
+080278F4 DashLevelSelect_sub_080278F4    ; auto.
+0802793C LevelTable_FindByRoom           ; [read]
+08027964 WorldTable_GetRoom              ; [read]
+08027A08 WorldTable_FindByRoom           ; [read]
+08027A30 WorldTable_FindIndexByRoom      ; [read]
+08027A90 SaveGame_sub_08027A90           ; auto.
+08027AA0 BossLevel_sub_08027AA0          ; auto.
+08027AB0 BossLevel_sub_08027AB0          ; auto.
+08027AC8 WorldTable_GetKremkoinId        ; [read]
+08027AE0 LevelTable_GetDkCoinId          ; [read]
+08027AF8 LevelTable_GetFeatherId         ; [read]
+08027B10 Room_GetKremkoinId              ; [read]
+08027B38 Room_GetDkCoinId                ; [read]
+08027B60 Room_GetFeatherId               ; [read]
 08027B88 Music_GetVolume                 ; [dkc3 call 0.88]
 08027D3C Hud_sub_08027D3C                ; auto.
 08027E64 LevelPause_Reset                ; [dkc3 exact 1.00]
@@ -847,16 +1018,21 @@
 080282B0 LevelPause_StepOpen             ; [dkc3 neigh 1.00]
 080282BC LevelPause_StepRun              ; [dkc3 refs 1.00]
 080282C8 LevelPause_StepClose            ; [dkc3 neigh 1.00]
-080282D4 LevelPause_sub_080282D4         ; auto.
-08028338 LevelPause_sub_08028338         ; auto.
-080285C0 LevelPause_sub_080285C0         ; auto.
-080286A4 LevelPause_sub_080286A4         ; auto.
+080282D4 LevelPause_OpenMenu             ; [read]
+08028338 LevelPause_UpdateMenu           ; [read]
+080285C0 LevelPause_Draw                 ; [read]
+080286A4 LevelPause_CloseMenu            ; [read]
 080286EC Pause_CreatePausedSprite        ; [dkc3 global 0.93]
-0802873C GameMode_sub_0802873C           ; auto.
+0802873C LinkPlay_ResetPointer           ; [read]
+08028748 LinkPlay_Alloc                  ; [read]
+080287E8 LinkPlay_Free                   ; [read]
+08028830 LinkPlay_Update                 ; [read]
 08028D2C LevelPause_sub_08028D2C         ; auto.
 08028DA8 LevelPause_sub_08028DA8         ; auto.
 08028DB8 LevelPause_sub_08028DB8         ; auto.
-08028E00 Level_sub_08028E00              ; auto.
+08028DE0 LinkPlay_SetGoalReached         ; [read]
+08028E00 LinkPlay_BothFinished           ; [read]
+08028E3C LinkPlay_SetPlayerState         ; [read]
 08028E9C WaterArea_sub_08028E9C          ; auto.
 08028EAC Level_sub_08028EAC              ; auto.
 080290B4 Level_sub_080290B4              ; auto.
@@ -868,23 +1044,50 @@
 080296B4 Level_sub_080296B4              ; auto.
 0802977C Level_sub_0802977C              ; auto.
 0802997C Level_sub_0802997C              ; auto.
-08029DB0 GlobalState_sub_08029DB0        ; auto.
+08029AD8 DashRecords_FindIndex           ; [read]
+08029B04 DashCombo_AwardTime             ; [read]
+08029B74 DashRecords_GetBestTime         ; [read]
+08029B90 DashRecords_GetFirstTimeToBeat  ; [read]
+08029BD8 DashRecords_GetName             ; [read]
+08029BEC DashRecords_GetSecondTimeToBeat ; [read]
+08029C34 DashRecords_BeatsFirstTime      ; [read]
+08029C4C DashRecords_SetBestTime         ; [read]
+08029C6C DashRecords_SetName             ; [read]
+08029C98 DashRecords_BestBeatsFirstTarget; [read]
+08029CE0 DashRecords_BeatsSecondTime     ; [read]
+08029CF8 DashRecords_StoreBestTime       ; [read]
+08029D04 DashRecords_StoreName           ; [read]
+08029D10 DashRecords_BestBeatsSecondTarget; [read]
+08029D58 DashRecords_AllBeatFirstTarget  ; [read]
+08029D84 DashRecords_AllBeatSecondTarget ; [read]
+08029DB0 DashRecords_Reset               ; [read]
+08029DF8 LinkPlay_sub_08029DF8           ; auto.
+08029E60 Dash_UpdateTimer                ; [read]
+08029E98 Dash_InitTimer                  ; [read]
+08029EE4 LinkPlay_sub_08029EE4           ; auto.
+0802A0BC DashRecords_GetTargets          ; [read]
+0802A0D8 Dash_DrawGetSetGo               ; [read]
+0802A1DC Dash_DrawTimesUp                ; [read]
+0802A2A4 DashLink_IsPointVisible         ; [read]
 0802AED8 Level_SetClearedByLeadKong      ; [dkc3 refs 0.70]
+0802AF0C BossLevel_SetDefeated           ; [read]
 0802AF74 Room_IsLevelCleared2            ; [dkc3 exact 1.00]
-0802AF8C EnterLevel_sub_0802AF8C         ; auto.
-0802B000 PlayerKong_sub_0802B000         ; auto.
-0802B028 EnterLevel_sub_0802B028         ; auto.
+0802AF8C BossLevel_Init                  ; [read]
+0802B000 BossLevel_PlayersFrozen         ; [read]
+0802B028 BossLevel_Update                ; [read]
 0802B17C BossVictory_Free                ; [dkc3 exact 1.00]
-0802B1A4 EnterLevel_sub_0802B1A4         ; auto.
-0802B1D8 EnterLevel_sub_0802B1D8         ; auto.
-0802B270 EnterLevel_sub_0802B270         ; auto.
-0802B64C EnterLevel_sub_0802B64C         ; auto.
-0802B694 EnterLevel_sub_0802B694         ; auto.
-0802BC40 EnterLevel_sub_0802BC40         ; auto.
-0802BCD4 EnterLevel_sub_0802BCD4         ; auto.
+0802B1A4 BossLevel_InitTimer             ; [read]
+0802B1D8 BossLevel_sub_0802B1D8          ; auto.
+0802B270 BossLevel_sub_0802B270          ; auto.
+0802B64C BossLevel_sub_0802B64C          ; auto.
+0802B694 BossLevel_sub_0802B694          ; auto.
+0802BC40 BossLevel_sub_0802BC40          ; auto.
+0802BCD4 BossLevel_sub_0802BCD4          ; auto.
 0802C0A8 Frontend_Alloc                  ; [dkc3 global 0.76]
-0802C0CC EnterLevel_sub_0802C0CC         ; auto.
-0802C1C4 EnterLevel_sub_0802C1C4         ; auto.
+0802C0CC BossLevel_sub_0802C0CC          ; auto.
+0802C1C4 BossLevel_sub_0802C1C4          ; auto.
+0802C234 BossLevel_GetPhase              ; [read]
+0802C240 Room_IsBossRoom                 ; [read]
 0802C2DC WaterLevel_Update               ; [dkc3 global 0.98]
 0802C370 WaterLevel_IsSubmerged          ; [dkc3 exact 1.00]
 0802C420 WaterLevel_UpdateActorInWater   ; [dkc3 global 0.82]
@@ -895,28 +1098,42 @@
 0802C700 Hud_Update                      ; [dkc3 call 0.76]
 0802C7EC HudAnimalIcon_Update            ; [dkc3 global 0.75]
 0802C91C HudLives_Update                 ; [dkc3 global 0.88]
-0802CBB8 Hud_sub_0802CBB8                ; auto.
+0802CBB8 HudFly_Init                     ; [read]
+0802CBC8 HudFly_Start                    ; [read]
 0802CBE8 HudFly_Step                     ; [dkc3 call 0.75]
 0802CC3C HudPanel_Init                   ; [dkc3 exact 1.00]
 0802CC58 HudPanel_Update                 ; [dkc3 global 0.95]
 0802CCF8 HudPanel_sub_0802CCF8           ; auto.
+0802CD24 HudFly_FollowPanel              ; [read]
 0802CD50 HudPanel_DrawText               ; [dkc3 refs 0.68]
+0802CE98 HudFly_DrawIcon                 ; [read]
 0802CEC4 HudKremkoin_IsFlyingId          ; [dkc3 global 0.81; DKC3 name HudBonusCoin_IsFlyingId]
-0802CEE8 GameLoop_sub_0802CEE8           ; auto.
+0802CEE8 HudKremkoin_Show                ; [read]
 0802CF0C HudKremkoin_Init                ; [dkc3 neigh 0.84; DKC3 name HudBonusCoin_Init]
 0802CF70 HudKremkoin_SetCountMode        ; [dkc3 refs 0.67; DKC3 name HudBonusCoin_SetCountMode]
 0802CF7C HudKremkoin_Collect             ; [dkc3 global 0.96; DKC3 name HudBonusCoin_Collect]
-0802CFD4 Hud_sub_0802CFD4                ; auto.
+0802CFD4 HudKremkoin_Update              ; [read]
+0802D0C8 HudKremkoin_CreateSprites       ; [read]
 0802D114 Kremkoin_SetCollected           ; [dkc3 call 1.00; DKC3 name BonusCoin_SetCollected]
 0802D130 Kremkoin_IsCollected            ; [dkc3 neigh 1.00; DKC3 name BonusCoin_IsCollected]
 0802D14C Room_IsKremkoinCollected        ; [dkc3 neigh 1.00; DKC3 name Room_IsBonusCoinCollected]
 0802D16C Kremkoins_Count                 ; [dkc3 call 1.00; DKC3 name BonusCoins_Count]
-0802D1E8 Hud_sub_0802D1E8                ; auto.
-0802D2C4 Hud_sub_0802D2C4                ; auto.
-0802D498 GameLoop_sub_0802D498           ; auto.
-0802D4E8 Hud_sub_0802D4E8                ; auto.
-0802D598 Hud_sub_0802D598                ; auto.
-0802D6A8 GameLoop_sub_0802D6A8           ; auto.
+0802D18C Kremkoins_CountSpent            ; [read]
+0802D1E8 HudDkCoin_Init                  ; [read]
+0802D224 HudDkCoin_Collect               ; [read]
+0802D2C4 HudDkCoin_Update                ; [read]
+0802D460 DkCoin_SetCollected             ; [read]
+0802D47C DkCoin_IsCollected              ; [read]
+0802D498 DkCoin_IsCollectedInRoom        ; [read]
+0802D4B8 DkCoin_CountCollected           ; [read]
+0802D4E8 HudPhoto_Init                   ; [read]
+0802D508 HudPhoto_Collect                ; [read]
+0802D548 Photo_CollectFromEnemy          ; [read]
+0802D598 HudPhoto_Update                 ; [read]
+0802D6A8 HudPhoto_IsShown                ; [read]
+0802D6CC Photo_GetIdFromEnemy            ; [read]
+0802D6EC Photo_DrawAboveEnemy            ; [read]
+0802D7AC Photo_ReleaseIcon               ; [read]
 0802D7FC HudBananaCoin_Show              ; [dkc3 global 0.79; DKC3 name HudBearCoin_Show]
 0802D824 HudBananaCoin_Hide              ; [dkc3 refs 0.71; DKC3 name HudBearCoin_Hide]
 0802D838 HudBananaCoin_Init              ; [dkc3 call 0.70; DKC3 name HudBearCoin_Init]
@@ -925,11 +1142,19 @@
 0802D974 HudBananaCoin_AnimateIcon       ; [dkc3 refs 0.50; DKC3 name HudBearCoin_AnimateIcon]
 0802D9C0 HudBananas_Update               ; [dkc3 refs 0.71]
 0802DC00 HudKongLetters_Update           ; [dkc3 global 0.91]
-0802DF98 GameLoop_sub_0802DF98           ; auto.
-0802E080 Hud_sub_0802E080                ; auto.
-0802E1D8 Hud_sub_0802E1D8                ; auto.
-0802E210 GameLoop_sub_0802E210           ; auto.
-0802E288 GameLoop_sub_0802E288           ; auto.
+0802DF98 HudGoldenFeather_Show           ; [read]
+0802DFC0 HudGoldenFeather_Init           ; [read]
+0802E024 HudGoldenFeather_SetMode        ; [read]
+0802E030 HudGoldenFeather_Collect        ; [read]
+0802E080 HudGoldenFeather_Update         ; [read]
+0802E16C HudGoldenFeather_CreateSprites  ; [read]
+0802E1B4 HudGoldenFeather_IsShown        ; [read]
+0802E1D8 GoldenFeather_SetCollected      ; [read]
+0802E1F4 GoldenFeather_IsCollected       ; [read]
+0802E210 GoldenFeather_IsCollectedInRoom ; [read]
+0802E230 GoldenFeather_CountCollected    ; [read]
+0802E250 GoldenFeathers_CountSpent       ; [read]
+0802E288 GoldenFeathers_ResetSpent       ; [read]
 0802E2B0 ExtraLife_Queue                 ; [dkc3 global 0.88]
 0802E2EC ExtraLife_FlushQueue            ; [dkc3 exact 1.00]
 0802E320 BananaCoins_Add1                ; [dkc3 global 1.00; DKC3 name BearCoins_Add1]
@@ -944,41 +1169,58 @@
 0802E930 Hud_sub_0802E930                ; auto.
 0802E9A4 Hud_sub_0802E9A4                ; auto.
 0802E9EC HudEnemyCount_Init              ; [dkc3 exact 1.00]
-0802EA0C EnterGameMode_sub_0802EA0C      ; auto.
+0802EA0C BonusRoom_sub_0802EA0C          ; auto.
 0802EA2C HudEnemyCount_Update            ; [dkc3 global 0.77]
 0802EA94 HudEnemyCount_GetCount          ; [dkc3 call 1.00]
-0802EACC GameLoop_sub_0802EACC           ; auto.
-0802EB44 GameLoop_sub_0802EB44           ; auto.
-0802EB60 GameLoop_sub_0802EB60           ; auto.
-0802EB9C GameLoop_sub_0802EB9C           ; auto.
-0802F090 GameLoop_sub_0802F090           ; auto.
-0802F384 Hud_sub_0802F384                ; auto.
-0802F3A4 GameLoop_sub_0802F3A4           ; auto.
-0802F3E8 GameLoop_sub_0802F3E8           ; auto.
-0802F424 GameLoop_sub_0802F424           ; auto.
-0802F444 GameLoop_sub_0802F444           ; auto.
-0802F460 GameLoop_sub_0802F460           ; auto.
+0802EAA0 Scrapbook_IsPageRoom            ; [read]
+0802EACC Scrapbook_Main                  ; [read]
+0802EB44 Scrapbook_VBlank                ; [read]
+0802EB60 Scrapbook_Init                  ; [read]
+0802EB9C Scrapbook_Update                ; [read]
+0802F090 Scrapbook_LoadPage              ; [read]
+0802F2F0 Photo_IsTaken                   ; [read]
+0802F310 Photo_AllTaken                  ; [read]
+0802F334 Photo_IsMounted                 ; [read]
+0802F354 Photo_AllMounted                ; [read]
+0802F384 Photo_SetTaken                  ; [read]
+0802F3A4 Photo_SetMounted                ; [read]
+0802F3C4 Photo_CountTaken                ; [read]
+0802F3E8 Scrapbook_IsPageComplete        ; [read]
+0802F424 Scrapbook_CountCompletePages    ; [read]
+0802F444 Scrapbook_IsPageCoinCollected   ; [read]
+0802F460 Scrapbook_CountPageCoins        ; [read]
 0802F480 EnterGameMode3                  ; [dkc3 global 0.79]
 0802F7A8 BonusRoom_FlushFrame            ; [dkc3 call 1.00]
 0802F810 Bonus_IsChallengeComplete       ; [dkc3 global 0.78]
 0802F894 Kremkoin_sub_0802F894           ; auto.
-0802F8C4 LevelPause_sub_0802F8C4         ; auto.
+0802F8C4 BonusRoom_LeaveByPause          ; [read]
+0802F8F0 BonusRoom_Quit                  ; [read]
 0802F904 BonusRoom_Win                   ; [dkc3 refs 0.80]
 0802F914 BonusRoom_Fail                  ; [dkc3 call 0.80]
 0802F924 BonusRoom_Exit                  ; [dkc3 global 0.93]
 0802F950 BonusRoom_StopTimer             ; [dkc3 call 1.00]
-0802F960 EnterGameMode_sub_0802F960      ; auto.
-0802F984 EnterGameMode_sub_0802F984      ; auto.
-0802FA5C EnterGameMode_sub_0802FA5C      ; auto.
+0802F960 BonusRoom_StartMusic            ; [read]
+0802F984 BonusRoom_Init                  ; [read]
+0802FA5C BonusRoom_RunIntro              ; [read]
+0802FC54 BonusRoom_IsIntro               ; [read]
 0802FC70 BonusRoom_IsLeaving             ; [dkc3 refs 0.83]
 0802FC90 BonusRoom_UpdateTimer           ; [dkc3 refs 0.55]
 0802FD2C BonusRoom_DrawTimer             ; [dkc3 call 0.72]
-0802FE6C BonusIntro_sub_0802FE6C         ; auto.
-0802FF0C BonusIntro_sub_0802FF0C         ; auto.
+0802FE6C BonusIntro_Init                 ; [read]
+0802FF0C BonusIntro_Update               ; [read]
 08030104 BonusIntro_Run                  ; [dkc3 global 0.88]
 08030204 BonusRoom_FindRecord            ; [read]
-08030318 EnterGameMode_sub_08030318      ; auto.
+080302C4 BonusRoom_GetKremkoinId         ; [read]
+080302DC BonusRoom_GetDkCoinId           ; [read]
+080302F4 BonusRoom_GetFeatherId          ; [read]
+0803030C BonusRoom_GetType               ; [read]
+08030318 BonusRoom_GetTimeLimit          ; [read]
 08030324 Room_IsBonusRoom                ; [read]
+08030338 DashCombo_Init                  ; [read]
+08030378 DashCombo_Finish                ; [read]
+080303AC DashCombo_Clear                 ; [read]
+080303D8 DashCombo_AddHit                ; [read]
+080304C0 DashCombo_Draw                  ; [read]
 080305BC Bananas_InitForRoom             ; [dkc3 global 0.93]
 08031114 Bananas_sub_08031114            ; auto.
 08031118 Bananas_sub_08031118            ; auto.
@@ -1743,7 +1985,7 @@
 0806517C Dixie_StateFlyToPartner         ; [dkc3 neigh 0.80]
 080653A0 Dixie_StateTeamHardFall         ; [dkc3 neigh 0.82]
 08065634 Dixie_StateOffstage             ; [dkc3 neigh 0.91]
-08065714 GameLoop_State_08065714         ; auto.
+08065714 KlubbaRoom_State_08065714       ; auto.
 08065784 PlayerKong_InitDiddyState       ; [dkc3 call 0.89; DKC3 name PlayerKong_InitKiddyState]
 0806581C PlayerKong_sub_0806581C         ; auto.
 08065944 PlayerKong_sub_08065944         ; auto.
@@ -1912,7 +2154,7 @@
 080737A8 Diddy_StateFlyToPartner         ; [dkc3 global 0.78; DKC3 name Kiddy_StateFlyToPartner]
 080739CC Diddy_StateTeamHardFall         ; [dkc3 neigh 0.82; DKC3 name Kiddy_StateTeamHardFall]
 08073C60 Diddy_StateOffstage             ; [dkc3 global 0.91; DKC3 name Kiddy_StateOffstage]
-08073D40 GameLoop_State_08073D40         ; auto.
+08073D40 KlubbaRoom_State_08073D40       ; auto.
 08073DB0 CapturedDonkeyKong_Init         ; actor class 225
 08073E2C CapturedDonkeyKong_Update       ; actor class 225
 08073ED8 CapturedDonkeyKong_Destroy      ; actor class 225
@@ -2242,7 +2484,7 @@
 08080C68 Player_TransformIntoAnimal      ; [read]
 08080EDC Player_RemountSavedAnimal       ; [dkc3 global 0.83]
 080810F0 Level_SetBossExitType           ; [dkc3 global 0.78]
-08081144 GameLoop_sub_08081144           ; auto.
+08081144 KlubbaRoom_sub_08081144         ; auto.
 0808119C Player_IsJoiningPartner         ; [read]
 080811C8 Player_IsEnguardeSuperDashing   ; [read]
 080811F4 Player_IsRambiChargeJumping     ; [read]
@@ -2412,7 +2654,7 @@
 08085FE4 KannonBarrel_Update             ; actor class 151
 08086044 KannonBarrel_Destroy            ; actor class 151
 08086058 KerozeneHead_sub_08086058       ; auto.
-08086078 EnterLevel_sub_08086078         ; auto.
+08086078 BossLevel_sub_08086078          ; auto.
 080860C8 KerozeneHead_Init               ; actor class 197
 080861E8 KerozeneHead_Update             ; actor class 197
 08086364 KerozeneHead_Destroy            ; actor class 197
@@ -2492,9 +2734,10 @@
 08088CB0 KingZing_UpdateWingSfx          ; [read]
 08088D50 KingZing_Update                 ; actor class 212
 08088DD0 KingZing_Destroy                ; actor class 212
-08088E00 EnterLevel_sub_08088E00         ; auto.
+08088E00 BossLevel_sub_08088E00          ; auto.
 08088E74 KingZing_sub_08088E74           ; auto.
 08088E9C KingZing_HandleContacts         ; [read]
+0808921C RoomFx_sub_0808921C             ; auto.
 08089270 KingZing_SteerToPlayer          ; [read]
 08089330 KingZing_FireStingers           ; [read]
 08089448 KingZing_StopWingSfx            ; [read]
@@ -2539,7 +2782,7 @@
 0808AFB8 Klank_Init                      ; actor class 192
 0808B038 Klank_Update                    ; actor class 192
 0808B084 Klank_Destroy                   ; actor class 192
-0808B088 EnterLevel_sub_0808B088         ; auto.
+0808B088 BossLevel_sub_0808B088          ; auto.
 0808B0A8 Kleever_Init                    ; actor class 205
 0808B214 Kleever_Update                  ; actor class 205
 0808B2BC Kleever_Destroy                 ; actor class 205
@@ -2665,7 +2908,7 @@
 0808FA54 KreepyKrow_Init                 ; actor class 213
 0808FB34 KreepyKrow_Update               ; actor class 213
 0808FB88 KreepyKrow_Destroy              ; actor class 213
-0808FB9C EnterLevel_sub_0808FB9C         ; auto.
+0808FB9C BossLevel_sub_0808FB9C          ; auto.
 0808FC00 KreepyKrow_HandleMessage        ; [read]
 0808FE14 MiniNecky_sub_0808FE14          ; auto.
 0808FE3C MiniNecky_sub_0808FE3C          ; auto.
@@ -2711,10 +2954,10 @@
 08091614 KrookHook_State_08091614        ; auto.
 08091640 KRoolShot_sub_08091640          ; auto.
 080916BC KRool_Init                      ; actor class 211
-0809183C EnterLevel_sub_0809183C         ; auto.
+0809183C BossLevel_sub_0809183C          ; auto.
 08091874 KRool_Update                    ; actor class 211
 080918E0 KRool_Destroy                   ; actor class 211
-080918F8 EnterLevel_sub_080918F8         ; auto.
+080918F8 BossLevel_sub_080918F8          ; auto.
 0809191C KRool_sub_0809191C              ; auto.
 080919D4 KRool_UpdateFade                ; [read]
 08091A34 KRool_UpdateCamera              ; [read]
@@ -2734,7 +2977,7 @@
 080922F4 KRool_sub_080922F4              ; auto.
 0809237C PlayerKong_sub_0809237C         ; auto.
 080923AC KRool_StopSfx                   ; [read]
-08092450 EnterLevel_State_08092450       ; auto.
+08092450 BossLevel_State_08092450        ; auto.
 08092454 KRool_StateWait                 ; [read]
 080924C0 KRool_StateIntroDialog          ; [read]
 08092AD8 KRool_StateTurn                 ; [read]
@@ -2744,7 +2987,7 @@
 08094238 Ending_State_08094238           ; auto.
 08094380 PlayerKong_sub_08094380         ; auto.
 080943F8 PlayerKong_State_080943F8       ; auto.
-08094B1C EnterLevel_sub_08094B1C         ; auto.
+08094B1C BossLevel_sub_08094B1C          ; auto.
 08094B34 KRoolShot_BeginSuction          ; [read]
 08094B68 KRoolShot_UpdateSuction         ; [read]
 08094BDC KRoolShot_UpdateBouncing        ; [read]
@@ -2799,7 +3042,7 @@
 08095E3C Krow_Init                       ; actor class 203
 08095F44 Krow_Update                     ; actor class 203
 08095F90 Krow_Destroy                    ; actor class 203
-080961D4 EnterLevel_sub_080961D4         ; auto.
+080961D4 BossLevel_sub_080961D4          ; auto.
 080961F4 Krow_HandleMessage              ; [read]
 08096258 Krow_Animate                    ; [read]
 08096564 Krow_sub_08096564               ; auto.
@@ -2867,7 +3110,7 @@
 080981C8 Kruncha_StateGetAngry           ; [read]
 0809825C Kruncha_StateAngry              ; [read]
 08098330 Kruncha_StateDefeated           ; [read]
-080983FC EnterLevel_sub_080983FC         ; auto.
+080983FC BossLevel_sub_080983FC          ; auto.
 0809841C Kudgel_Init                     ; actor class 210
 080984CC Kudgel_Update                   ; actor class 210
 080984FC Kudgel_Destroy                  ; actor class 210
@@ -3131,6 +3374,8 @@
 080A1AB0 FlightsBiplane_sub_080A1AB0     ; auto.
 080A1AC0 FlightsBiplane_sub_080A1AC0     ; auto.
 080A1AC4 FlightsBiplane_sub_080A1AC4     ; auto.
+080A1B3C Sprites_sub_080A1B3C            ; auto.
+080A1BB0 Sprites_sub_080A1BB0            ; auto.
 080A1EDC Flights_sub_080A1EDC            ; auto.
 080A1F60 Flights_State_080A1F60          ; auto.
 080A20E0 Flights_sub_080A20E0            ; auto.
@@ -3267,6 +3512,7 @@
 080A85E0 FlightsCar_HandleMessage        ; [read]
 080A866C Flights_sub_080A866C            ; auto.
 080A8778 FlightsBiplane_sub_080A8778     ; auto.
+080A8D4C Sprites_sub_080A8D4C            ; auto.
 080A9240 FlightsBiplane_sub_080A9240     ; auto.
 080A9BFC FlightsCarrier_Init             ; actor class 292
 080A9CA8 FlightsCarrier_Update           ; actor class 292
@@ -3568,30 +3814,183 @@
 080B69F4 Parade_RunScene                 ; [read]
 080B6ED8 Parade_LoadSceneGraphics        ; [read]
 080B716C GlobalState_sub_080B716C        ; auto.
-080BB980 GlobalState_sub_080BB980        ; auto.
+080B72A4 BagABugResults_Init             ; [read]
+080B7558 BagABugResults_Update           ; [read]
+080B76C8 BagABugResults_Draw             ; [read]
+080B78D8 BagABugResults_VBlank           ; [read]
+080B78E4 BagABugResults_Destroy          ; [read]
+080B7900 EndPage_Init                    ; [read]
+080B7970 EndPage_Update                  ; [read]
+080B79F8 EndPage_Draw                    ; [read]
+080B7A68 EndPage_VBlank                  ; [read]
+080B7A74 EndPage_Destroy                 ; [read]
+080B7A88 DashIntro_Init                  ; [read]
+080B7B34 DashIntro_Update                ; [read]
+080B7B94 DashIntro_Draw                  ; [read]
+080B7BB4 DashIntro_VBlank                ; [read]
+080B7BC0 DashIntro_Destroy               ; [read]
+080B7BD4 Credits_Init                    ; [read]
+080B7D34 Credits_FindFreeLine            ; [read]
+080B7D68 Credits_AddLines                ; [read]
+080B7E0C Credits_DrawLines               ; [read]
+080B7E90 Credits_UpdateNone              ; [read]
+080B7E94 Credits_Draw                    ; [read]
+080B7EE8 Credits_VBlank                  ; [read]
+080B7EF4 Credits_Destroy                 ; [read]
+080B7F08 DashLinkResults_Init            ; [read]
+080B8018 DashLinkResults_Update          ; [read]
+080B80DC DashLinkResults_CreateTexts     ; [read]
+080B825C DashLinkResults_Draw            ; [read]
+080B8458 DashLinkResults_VBlank          ; [read]
+080B8478 DashLinkResults_Destroy         ; [read]
+080B848C DashResults_Init                ; [read]
+080B87F4 DashResults_Update              ; [read]
+080B8BC4 DashResults_Draw                ; [read]
+080B8CC8 DashResults_VBlank              ; [read]
+080B8CD4 DashResults_Destroy             ; [read]
+080B8CE8 DashNameEntry_Init              ; [read]
+080B8DC4 DashNameEntry_Update            ; [read]
+080B8E9C DashNameEntry_Draw              ; [read]
+080B8F70 DashNameEntry_VBlank            ; [read]
+080B8F7C DashNameEntry_Destroy           ; [read]
+080B8F90 DashLevelSelect_Init            ; [read]
+080B90D4 DashLevelSelect_Update          ; [read]
+080B9358 DashLevelSelect_Draw            ; [read]
+080B977C DashLevelSelect_VBlank          ; [read]
+080B9788 DashLevelSelect_Destroy         ; [read]
+080B979C DashLevelSelect_sub_080B979C    ; auto.
+080B987C DashLevelSelect_DrawLevels      ; [read]
+080B9A78 DashLevelSelect_DrawWorlds      ; [read]
+080B9C74 DashLinkLobby_Init              ; [read]
+080B9CE0 DashLinkLobby_Update            ; [read]
+080B9D10 DashLinkLobby_Draw              ; [read]
+080B9D4C DashLinkLobby_Destroy           ; [read]
+080B9D64 DashLinkLobby_VBlank            ; [read]
+080B9D70 DashPlayersMenu_Init            ; [read]
+080B9DFC DashPlayersMenu_Update          ; [read]
+080B9EE4 DashPlayersMenu_Draw            ; [read]
+080B9EFC DashPlayersMenu_VBlank          ; [read]
+080B9F1C DashPlayersMenu_Destroy         ; [read]
+080B9F30 BonusMenu_InitCommon            ; [read]
+080B9F9C BonusMenu_Draw                  ; [read]
+080B9FB0 BonusMenu_VBlank                ; [read]
+080B9FCC BonusMenu_Destroy               ; [read]
+080B9FEC BonusGamesMenu_Init             ; [read]
+080BA04C BonusGamesMenu_Update           ; [read]
+080BA138 RacePlayersMenu_Init            ; [read]
+080BA18C RacePlayersMenu_Update          ; [read]
+080BA258 FlightsPlayersMenu_Init         ; [read]
+080BA2AC FlightsPlayersMenu_Update       ; [read]
+080BA378 RaceLinkLobby_Init              ; [read]
+080BA3A4 FlightsLinkLobby_Init           ; [read]
+080BA3D0 RaceLinkLobby_Update            ; [read]
+080BA400 RaceLinkLobby_Draw              ; [read]
+080BA444 FlightsLinkLobby_Update         ; [read]
+080BA474 FlightsLinkLobby_Draw           ; [read]
+080BA4A0 LinkLobby_VBlank                ; [read]
+080BA4AC LinkLobby_Destroy               ; [read]
+080BA4C4 SaveScreen_Init                 ; [read]
+080BA524 SaveScreen_Update               ; [read]
+080BA5B0 SaveScreen_DrawNone             ; [read]
+080BA5B4 SaveScreen_VBlank               ; [read]
+080BA5C0 SaveScreen_Destroy              ; [read]
+080BA5D4 FlightsMenu_InitCommon          ; [read]
+080BA658 FlightsLevelMenu_Init           ; [read]
+080BA754 FlightsLinkLevelMenu_Init       ; [read]
+080BA808 FlightsTeamMenu_Init            ; [read]
+080BA8B0 FlightsLinkResults_Init         ; [read]
+080BAAF4 FlightsResults_Init             ; [read]
+080BABF0 FlightsBriefing_Init            ; [read]
+080BAD38 FlightsMenu_IsLevelUnlocked     ; [read]
+080BAD88 FlightsMenu_Update              ; [read]
+080BB218 FlightsMenu_Draw                ; [read]
+080BB6C8 FlightsMenu_VBlank              ; [read]
+080BB6E4 FlightsMenu_Destroy             ; [read]
+080BB700 FlightsLinkResults_sub_080BB700 ; auto.
+080BB78C FlightsMissions_FromMenuIndex   ; [read]
+080BB7E0 FlightsMissions_ToMenuIndex     ; [read]
+080BB838 FlightsLinkLevels_FromMenuIndex ; [read]
+080BB87C FlightsLinkLevels_ToMenuIndex   ; [read]
+080BB8C4 FlightsMissions_FromLevel       ; [read]
+080BB918 FlightsMissions_ResetSaveTimes  ; [read]
+080BB980 FlightsMissions_ResetGlobalTimes; [read]
+080BB9E8 FlightsMissions_IsNewGlobalBestTime; [read]
 080BBA14 SaveManager_StoreSlot           ; [dkc3 global 0.83]
-080BBA54 GameLoop_sub_080BBA54           ; auto.
-080BBA80 GameLoop_sub_080BBA80           ; auto.
+080BBA38 FlightsMissions_GetGlobalBestTime; [read]
+080BBA54 FlightsMissions_IsNewSaveBestTime; [read]
+080BBA80 FlightsMissions_StoreTime       ; [read]
+080BBAB8 FlightsMissions_GetSaveBestTime ; [read]
+080BBAD4 FlightsMissions_GetSaveBestTimeByIndex; [read]
+080BBAE4 FlightsMissions_GetGlobalBestTimeByIndex; [read]
+080BBAF4 GameOver_Init                   ; [read]
+080BBB74 GameOver_Update                 ; [read]
+080BC068 GameOver_Draw                   ; [read]
+080BC07C GameOver_VBlank                 ; [read]
+080BC098 GameOver_Destroy                ; [read]
+080BC0AC PlayerCountSelect_Init          ; [read]
+080BC12C PlayerCountSelect_Update        ; [read]
+080BC204 PlayerCountSelect_Draw          ; [read]
+080BC254 PlayerCountSelect_VBlank        ; [read]
+080BC260 PlayerCountSelect_Destroy       ; [read]
+080BC274 VideoHeroes_Init                ; [read]
+080BC5D0 VideoHeroes_Update              ; [read]
+080BC8F0 VideoHeroes_Draw                ; [read]
+080BCA24 VideoHeroes_VBlank              ; [read]
+080BCA30 VideoHeroes_Destroy             ; [read]
+080BCA44 IntroLogos_sub_080BCA44         ; auto.
+080BCA7C IntroLogos_sub_080BCA7C         ; auto.
+080BCAAC IntroLogos_Init                 ; [read]
+080BCBBC IntroLogos_sub_080BCBBC         ; auto.
+080BCC40 IntroLogos_Update               ; [read]
+080BD044 IntroLogos_Draw                 ; [read]
+080BD0B8 IntroLogos_VBlank               ; [read]
+080BD0C8 IntroLogos_Destroy              ; [read]
+080BD0E8 MainMenu_Init                   ; [read]
+080BD474 MainMenu_sub_080BD474           ; auto.
+080BD4A0 MainMenu_Update                 ; [read]
+080BD570 MainMenu_sub_080BD570           ; auto.
+080BD7E4 MainMenu_sub_080BD7E4           ; auto.
+080BD9A0 MainMenu_Draw                   ; [read]
+080BDC6C MainMenu_VBlank                 ; [read]
+080BDC7C MainMenu_Destroy                ; [read]
+080BDC90 LinkError_Init                  ; [read]
+080BDD84 LinkError_Update                ; [read]
+080BDDB4 LinkError_Draw                  ; [read]
+080BDDFC LinkError_VBlank                ; [read]
+080BDE08 LinkError_Destroy               ; [read]
+080BDE1C MusicPlayer_Init                ; [read]
 080BDF58 MusicPlayer_Update              ; [dkc3 global 0.85]
+080BE02C MusicPlayer_Draw                ; [read]
 080BE24C MusicPlayer_VBlank              ; [dkc3 neigh 1.00]
+080BE258 MusicPlayer_Destroy             ; [read]
+080BE26C TextEntry_Init                  ; [read]
 080BE3A0 TextEntry_Update                ; [dkc3 global 0.88]
+080BE3D0 TextEntry_Draw                  ; [read]
 080BE3E4 TextEntry_VBlank                ; [dkc3 neigh 1.00]
+080BE3F0 TextEntry_Destroy               ; [read]
 080BE404 Cheat_IsValid                   ; [dkc3 global 0.82]
 080BE430 TextEntry_sub_080BE430          ; auto.
 080BE464 TextEntry_sub_080BE464          ; auto.
 080BE4AC TextEntry_sub_080BE4AC          ; auto.
+080BE5BC Keyboard_Init                   ; [read]
 080BE668 Keyboard_Update                 ; [dkc3 call 0.81]
+080BE8A4 Keyboard_Draw                   ; [read]
 080BE9C0 Keyboard_LoadText               ; [dkc3 global 0.90]
 080BEA34 Keyboard_LockWhenFull           ; [dkc3 global 0.96]
 080BEA6C Keyboard_TypeKey                ; [dkc3 call 0.80]
 080BEAD8 Keyboard_Backspace              ; [dkc3 global 0.88]
+080BEB10 SaveMessage_Init                ; [read]
 080BEB48 SaveMessage_Update              ; [dkc3 refs 0.88; DKC3 name UnusedSaveMessage_Update]
 080BECEC SaveMessage_CenterText          ; [dkc3 refs 0.69; DKC3 name UnusedSaveMessage_CenterText]
 080BED24 OptionMenu_StepScroll           ; [dkc3 global 0.86]
 080BED94 OptionMenu_MoveCursor           ; [dkc3 global 0.86]
 080BEEDC OptionMenu_AdjustValue          ; [dkc3 global 1.00]
+080BEF84 OptionMenu_Init                 ; [read]
+080BF044 FlightsLinkResults_sub_080BF044 ; auto.
+080BF050 FlightsLinkResults_sub_080BF050 ; auto.
 080BF05C OptionMenu_SetTitleLine         ; [dkc3 call 0.89]
 080BF0BC OptionMenu_SetTitleId           ; [dkc3 exact 1.00]
+080BF0D4 OptionMenu_SetTitleLineWave     ; [read]
 080BF0F4 OptionMenu_TitleIdWave          ; [dkc3 exact 1.00]
 080BF110 OptionMenu_TitleRefWave         ; [dkc3 exact 1.00]
 080BF130 OptionMenu_AddText              ; [dkc3 call 0.78]
@@ -3599,48 +3998,125 @@
 080BF2D4 OptionMenu_AddTextAlias         ; [dkc3 neigh 1.00]
 080BF4E0 OptionMenu_AddValue             ; [dkc3 global 0.75]
 080BF668 OptionMenu_HasSelectable        ; [dkc3 global 1.00]
+080BF6A0 OptionMenu_sub_080BF6A0         ; auto.
+080BF75C OptionMenu_sub_080BF75C         ; auto.
+080BF79C OptionMenu_Draw                 ; [read]
+080BFDC4 OptionMenu_LoadGraphics         ; [read]
+080C0068 OptionMenu_VBlank               ; [read]
 080C00D4 OptionMenu_GetValue             ; [dkc3 global 0.82]
 080C0120 OptionMenu_SetValue             ; [dkc3 global 0.82]
 080C017C OptionMenu_SetItemFlags         ; [dkc3 global 0.94]
+080C01D0 FlightsLinkResults_sub_080C01D0 ; auto.
+080C025C OptionsMenu_Init                ; [read]
 080C0318 OptionsMenu_Update              ; [dkc3 global 0.81]
+080C0648 OptionsMenu_Draw                ; [read]
+080C0718 OptionsMenu_VBlank              ; [read]
+080C0724 OptionsMenu_Destroy             ; [read]
 080C0738 Options_GetMusicVolumeLevel     ; [dkc3 global 1.00]
 080C075C Options_SetSfxVolumeLevel       ; [dkc3 global 0.91]
 080C0788 Options_GetSfxVolumeLevel       ; [dkc3 global 0.93]
 080C07B0 Options_SetMusicVolumeLevel     ; [dkc3 neigh 0.91]
-080C0844 GlobalState_sub_080C0844        ; auto.
-080C0C30 GameLoop_sub_080C0C30           ; auto.
-080C0C94 GameLoop_sub_080C0C94           ; auto.
+080C07DC RaceRecords_ResetSave           ; [read]
+080C0844 RaceRecords_ResetGlobal         ; [read]
+080C08AC RaceMenu_InitCommon             ; [read]
+080C0930 RaceMainMenu_Init               ; [read]
+080C09C8 RaceTrackMenu_Init              ; [read]
+080C0AF8 RaceMenu_InitBlank              ; [read]
+080C0B30 RaceOptionsMenu_Init            ; [read]
+080C0C30 RaceRecords_IsNewSaveBestLap    ; [read]
+080C0C94 RaceRecords_SetSaveBestLap      ; [read]
+080C0CDC RaceRecords_IsNewGlobalBestLap  ; [read]
+080C0D40 RaceRecords_SetGlobalBestLap    ; [read]
+080C0D88 RaceMenu_IsTrackUnlocked        ; [read]
+080C0DC0 RaceResults_Init                ; [read]
+080C112C RaceNameEntry_Init              ; [read]
+080C11F8 RaceBestTimes_Init              ; [read]
+080C13A4 RaceMenu_Update                 ; [read]
+080C18C0 RaceMenu_Draw                   ; [read]
+080C1BF4 RaceMenu_VBlank                 ; [read]
+080C1C18 RaceMenu_Destroy                ; [read]
+080C1C2C RacePanel_Clear                 ; [read]
+080C1C4C RacePanel_StartSlide            ; [read]
+080C1CB0 RacePanel_UpdateSlide           ; [read]
+080C1D18 RacePanel_Draw                  ; [read]
+080C1D9C SaveSlotSelect_Init             ; [read]
 080C1E6C SaveSlotSelect_Update           ; [dkc3 global 0.77]
 080C2C96 SaveSlotSelect_sub_080C2C96     ; auto.
+080C2CA4 SaveSlotSelect_Draw             ; [read]
 080C2EF4 SaveSlotSelect_VBlank           ; [dkc3 neigh 1.00]
+080C2F00 SaveSlotSelect_Destroy          ; [read]
+080C2F14 SaveSlotSelect_sub_080C2F14     ; auto.
 080C2F50 SaveSlotSelect_CanErase         ; [dkc3 call 0.71]
 080C2F78 SaveSlotSummary_Create          ; [dkc3 call 0.71]
 080C315C SaveSlotSelect_sub_080C315C     ; auto.
-080C61E8 GameLoop_sub_080C61E8           ; auto.
-080C6324 GameLoop_sub_080C6324           ; auto.
-080C633C Expresso_sub_080C633C           ; auto.
-080C65DC Expresso_sub_080C65DC           ; auto.
-080C6608 Expresso_sub_080C6608           ; auto.
-080C6654 Expresso_sub_080C6654           ; auto.
-080C6708 Expresso_sub_080C6708           ; auto.
-080C6790 Expresso_sub_080C6790           ; auto.
-080C6824 Expresso_sub_080C6824           ; auto.
+080C31B0 SaveSlotSelect_CreateTexts      ; [read]
+080C3208 TeamResults_Init                ; [read]
+080C3388 TeamResults_Update              ; [read]
+080C348C TeamResults_Draw                ; [read]
+080C34DC TeamResults_VBlank              ; [read]
+080C34E8 TeamResults_Destroy             ; [read]
+080C34FC FlightsTeamMenu_sub_080C34FC    ; auto.
+080C3604 FlightsMenu_sub_080C3604        ; auto.
+080C364C FlightsMenu_sub_080C364C        ; auto.
+080C368C FlightsMenu_sub_080C368C        ; auto.
+080C374C FlightsMenu_sub_080C374C        ; auto.
+080C3890 TitleScreen_Init                ; [read]
+080C3950 TitleScreen_Update              ; [read]
+080C3B58 TitleScreen_Draw                ; [read]
+080C3B90 TitleScreen_VBlank              ; [read]
+080C3B9C TitleScreen_Destroy             ; [read]
+080C3BB0 PauseMenu_Init                  ; [read]
+080C3C9C PauseMenu_sub_080C3C9C          ; auto.
+080C3CD8 PauseMenu_sub_080C3CD8          ; auto.
+080C3D2C PauseMenu_sub_080C3D2C          ; auto.
+080C3DC8 PauseMenu_sub_080C3DC8          ; auto.
+080C3E20 PauseMenu_sub_080C3E20          ; auto.
+080C3EBC PauseMenu_sub_080C3EBC          ; auto.
+080C3F14 PauseMenu_PushPage              ; [read]
+080C3F2C PauseMenu_PopPage               ; [read]
+080C3F48 PauseMenu_OpenPage              ; [read]
+080C3F94 PauseMenu_ClosePage             ; [read]
+080C3FD8 PauseMenu_IsChangingPage        ; [read]
+080C3FF8 PauseMenu_Update                ; [read]
+080C45E8 PauseMenu_sub_080C45E8          ; auto.
+080C46E0 PauseMenu_sub_080C46E0          ; auto.
+080C47C8 PauseMenu_Draw                  ; [read]
+080C6002 PauseMenu_sub_080C6002          ; auto.
+080C6006 PauseMenu_sub_080C6006          ; auto.
+080C61C8 PauseMenu_VBlank                ; [read]
+080C61D4 PauseMenu_Destroy               ; [read]
+080C61E8 RaceTrack_sub_080C61E8          ; auto.
+080C633C ExpressoCpu_ChooseInput         ; [read]
+080C65DC ExpressoCpu_sub_080C65DC        ; auto.
+080C6608 ExpressoCpu_sub_080C6608        ; auto.
+080C6654 ExpressoCpu_sub_080C6654        ; auto.
+080C6708 ExpressoCpu_sub_080C6708        ; auto.
+080C6790 ExpressoCpu_sub_080C6790        ; auto.
+080C6824 ExpressoCpu_sub_080C6824        ; auto.
+080C68BC Expresso_sub_080C68BC           ; auto.
 080C6AB4 Expresso_State_080C6AB4         ; auto.
-080C6ABC GameLoop_sub_080C6ABC           ; auto.
+080C6ABC Race_sub_080C6ABC               ; auto.
 080C6B64 Expresso_sub_080C6B64           ; auto.
-080C6BE8 Expresso_sub_080C6BE8           ; auto.
-080C6C00 GameLoop_sub_080C6C00           ; auto.
-080C6C20 GameLoop_sub_080C6C20           ; auto.
-080C6C58 GameLoop_sub_080C6C58           ; auto.
-080C6CA0 GameLoop_sub_080C6CA0           ; auto.
-080C6D40 GameLoop_sub_080C6D40           ; auto.
-080C6DA0 Expresso_sub_080C6DA0           ; auto.
+080C6BE8 ExpressoCpu_sub_080C6BE8        ; auto.
+080C6C00 RaceSync_sub_080C6C00           ; auto.
+080C6C20 RaceSync_sub_080C6C20           ; auto.
+080C6C58 RaceSync_sub_080C6C58           ; auto.
+080C6CA0 RaceSync_sub_080C6CA0           ; auto.
+080C6D40 Race_sub_080C6D40               ; auto.
+080C6DA0 ExpressoCpu_sub_080C6DA0        ; auto.
 080C6DB8 Expresso_Init                   ; actor class 306
+080C6EA8 Expresso_sub_080C6EA8           ; auto.
+080C6F34 Expresso_sub_080C6F34           ; auto.
 080C6F40 Expresso_sub_080C6F40           ; auto.
 080C6FE4 Expresso_Update                 ; actor class 306
 080C7074 Expresso_sub_080C7074           ; auto.
 080C7138 Expresso_Destroy                ; actor class 306
+080C713C Expresso_sub_080C713C           ; auto.
 080C72AC Expresso_sub_080C72AC           ; auto.
+080C7300 Expresso_StateAir               ; [read]
+080C7600 Expresso_StateGround            ; [read]
+080C7750 Expresso_StateFlap              ; [read]
+080C7948 Expresso_StateCrash             ; [read]
 080C79C4 Expresso_sub_080C79C4           ; auto.
 080C79EC Expresso_sub_080C79EC           ; auto.
 080C7A38 Expresso_sub_080C7A38           ; auto.
@@ -3648,89 +4124,162 @@
 080C7B54 Expresso_sub_080C7B54           ; auto.
 080C7BAC Expresso_sub_080C7BAC           ; auto.
 080C7C84 Expresso_sub_080C7C84           ; auto.
-080C7CE4 Expresso_sub_080C7CE4           ; auto.
-080C7E14 Expresso_sub_080C7E14           ; auto.
-080C7F04 Expresso_sub_080C7F04           ; auto.
+080C7CE4 Expresso_ReadInput              ; [read]
+080C7E14 Expresso_UpdateMovement         ; [read]
+080C7F04 Expresso_HandleContacts         ; [read]
 080C8004 Expresso_sub_080C8004           ; auto.
 080C80A4 Expresso_sub_080C80A4           ; auto.
 080C8120 Expresso_sub_080C8120           ; auto.
-080C8188 GameLoop_sub_080C8188           ; auto.
+080C8188 Race_sub_080C8188               ; auto.
 080C81A8 Expresso_sub_080C81A8           ; auto.
-080C81B4 GameLoop_sub_080C81B4           ; auto.
-080C82BC GameLoop_sub_080C82BC           ; auto.
-080C8430 GameLoop_sub_080C8430           ; auto.
-080C8474 GameLoop_sub_080C8474           ; auto.
-080C8558 GameLoop_sub_080C8558           ; auto.
-080C8654 GameLoop_sub_080C8654           ; auto.
-080C8678 GameLoop_sub_080C8678           ; auto.
-080C8698 GameLoop_sub_080C8698           ; auto.
-080C86C4 GameLoop_sub_080C86C4           ; auto.
-080C86EC GameLoop_sub_080C86EC           ; auto.
-080C8730 GameLoop_sub_080C8730           ; auto.
-080C87E8 GameLoop_sub_080C87E8           ; auto.
-080C8944 Expresso_sub_080C8944           ; auto.
-080C8968 Expresso_sub_080C8968           ; auto.
+080C81B4 RaceHud_CreateSprites           ; [read]
+080C82BC RaceHud_Draw                    ; [read]
+080C8430 Race_sub_080C8430               ; auto.
+080C8474 Race_sub_080C8474               ; auto.
+080C8654 Race_sub_080C8654               ; auto.
+080C8678 Race_sub_080C8678               ; auto.
+080C8698 Racer_SaveState                 ; [read]
+080C86C4 Racer_LoadState                 ; [read]
+080C86EC Racers_SaveState                ; [read]
+080C8730 Racers_LoadState                ; [read]
+080C87E8 Race_sub_080C87E8               ; auto.
+080C881C Sprites_sub_080C881C            ; auto.
+080C8944 ExpressoCpu_sub_080C8944        ; auto.
+080C8968 ExpressoCpu_sub_080C8968        ; auto.
+080C8988 Expresso_PlaySfx                ; [read]
 080C89AC RaceFeather_Init                ; actor class 308
 080C8A04 RaceFeather_Update              ; actor class 308
 080C8A14 RaceFeather_Destroy             ; actor class 308
-080C8B4C GameLoop_sub_080C8B4C           ; auto.
+080C8A18 RaceFeather_sub_080C8A18        ; auto.
+080C8A44 RaceFeather_StateRespawn        ; [read]
+080C8A78 RaceFeather_Setup               ; [read]
+080C8AB8 RaceFeather_StateIdle           ; [read]
+080C8B4C RaceFeather_Create              ; [read]
 080C8BD0 Expresso_sub_080C8BD0           ; auto.
-080C8C14 Expresso_sub_080C8C14           ; auto.
-080C8C2C GameLoop_sub_080C8C2C           ; auto.
-080C8C4C GameLoop_sub_080C8C4C           ; auto.
-080C8C9C GameLoop_sub_080C8C9C           ; auto.
-080C8CDC GameLoop_sub_080C8CDC           ; auto.
-080C8D1C GameLoop_sub_080C8D1C           ; auto.
-080C8D8C GameLoop_sub_080C8D8C           ; auto.
-080C9004 GameLoop_sub_080C9004           ; auto.
-080C9174 GameLoop_sub_080C9174           ; auto.
-080C91A4 GameLoop_sub_080C91A4           ; auto.
-080C9258 GameLoop_sub_080C9258           ; auto.
-080C93A8 GameLoop_sub_080C93A8           ; auto.
-080C9598 GameLoop_sub_080C9598           ; auto.
-080C96BC GameLoop_sub_080C96BC           ; auto.
-080C97BC GameLoop_sub_080C97BC           ; auto.
-080C998C GameLoop_sub_080C998C           ; auto.
-080C9A50 GameLoop_sub_080C9A50           ; auto.
-080C9CEC Expresso_sub_080C9CEC           ; auto.
-080C9D70 Expresso_sub_080C9D70           ; auto.
-080C9D90 GameLoop_sub_080C9D90           ; auto.
-080C9E78 GameLoop_sub_080C9E78           ; auto.
-080C9EF8 GameLoop_sub_080C9EF8           ; auto.
-080C9F90 GameLoop_sub_080C9F90           ; auto.
-080C9FC0 GameLoop_sub_080C9FC0           ; auto.
-080CA3C4 GameLoop_sub_080CA3C4           ; auto.
-080CA40C GameLoop_sub_080CA40C           ; auto.
-080CA4B0 GameLoop_sub_080CA4B0           ; auto.
-080CA5A8 GameLoop_sub_080CA5A8           ; auto.
-080CA688 GameLoop_sub_080CA688           ; auto.
-080CA828 GameLoop_sub_080CA828           ; auto.
-080CA878 GameLoop_sub_080CA878           ; auto.
-080CAA24 GameLoop_sub_080CAA24           ; auto.
-080CAA58 GameLoop_sub_080CAA58           ; auto.
-080CAA84 GameLoop_sub_080CAA84           ; auto.
-080CABEC GameLoop_sub_080CABEC           ; auto.
-080CB244 GameLoop_sub_080CB244           ; auto.
-080CB6AC GameLoop_sub_080CB6AC           ; auto.
-080CB754 GameLoop_sub_080CB754           ; auto.
-080CB79C GameLoop_sub_080CB79C           ; auto.
-080CB9EC GameLoop_sub_080CB9EC           ; auto.
-080CBBFC GameLoop_sub_080CBBFC           ; auto.
-080CBCA8 GameLoop_sub_080CBCA8           ; auto.
-080CBF30 GameLoop_sub_080CBF30           ; auto.
-080CBF90 GameLoop_sub_080CBF90           ; auto.
-080CC7D8 GameLoop_sub_080CC7D8           ; auto.
-080CC814 GameLoop_sub_080CC814           ; auto.
-080CC848 GameLoop_sub_080CC848           ; auto.
-080CC89C GameLoop_sub_080CC89C           ; auto.
-080CCAC0 GameLoop_sub_080CCAC0           ; auto.
-080CCB28 GameLoop_sub_080CCB28           ; auto.
+080C8C14 ExpressoCpu_sub_080C8C14        ; auto.
+080C8C2C RaceFeather_SaveState           ; [read]
+080C8C4C RaceFeather_LoadState           ; [read]
+080C8C9C RaceFeathers_SaveState          ; [read]
+080C8CDC RaceFeathers_LoadState          ; [read]
+080C8D1C RaceTrack_InitAmbience          ; [read]
+080C8D8C RaceTrack_UpdateAmbience        ; [read]
+080C8FF0 Expresso_sub_080C8FF0           ; auto.
+080C9004 RaceTrack_sub_080C9004          ; auto.
+080C9174 RaceTrack_sub_080C9174          ; auto.
+080C91A4 RaceTrack_sub_080C91A4          ; auto.
+080C9258 RaceTrack_sub_080C9258          ; auto.
+080C93A8 RaceTrack_sub_080C93A8          ; auto.
+080C9598 RaceTrack_sub_080C9598          ; auto.
+080C96BC Race_SpawnActors                ; [read]
+080C97BC RaceTrack_Load                  ; [read]
+080C998C RaceTrack_sub_080C998C          ; auto.
+080C9A50 RaceTrack_sub_080C9A50          ; auto.
+080C9BD0 RaceTrack_FindZoneAt            ; [read]
+080C9CEC ExpressoCpu_sub_080C9CEC        ; auto.
+080C9D70 Expresso_CollideWithTrack       ; [read]
+080C9D90 RaceActor_Draw                  ; [read]
+080C9E78 RaceActors_DrawAll              ; [read]
+080C9EF8 Race_sub_080C9EF8               ; auto.
+080C9F90 Race_sub_080C9F90               ; auto.
+080C9FC0 Race_CheckCollisions            ; [read]
+080CA3C4 Race_sub_080CA3C4               ; auto.
+080CA40C Race_sub_080CA40C               ; auto.
+080CA4B0 Race_sub_080CA4B0               ; auto.
+080CA5A8 Race_sub_080CA5A8               ; auto.
+080CA688 Race_sub_080CA688               ; auto.
+080CA828 Race_sub_080CA828               ; auto.
+080CA878 Race_Main                       ; [read]
+080CAA24 Race_sub_080CAA24               ; auto.
+080CAA58 Race_VBlank                     ; [read]
+080CAA84 Race_ChooseNextMode             ; [read]
+080CABEC Race_Init                       ; [read]
+080CB244 Race_Update                     ; [read]
+080CB6AC RaceHud_InitTimer               ; [read]
+080CB754 RaceHud_DrawDigit               ; [read]
+080CB79C RaceHud_DrawTimer               ; [read]
+080CB9EC Race_sub_080CB9EC               ; auto.
+080CBBFC Race_sub_080CBBFC               ; auto.
+080CBCA8 RaceHud_DrawLapTimes            ; [read]
+080CBF30 Race_sub_080CBF30               ; auto.
+080CBF90 Race_RunPhase                   ; [read]
+080CC7D8 Race_sub_080CC7D8               ; auto.
+080CC814 Race_sub_080CC814               ; auto.
+080CC848 Race_sub_080CC848               ; auto.
+080CC89C Race_sub_080CC89C               ; auto.
+080CC9F4 RaceView_WrapPosition           ; [read]
+080CCA90 RaceView_DrawSprite             ; [read]
+080CCAC0 RaceSync_SaveState              ; [read]
+080CCB28 RaceSync_LoadState              ; [read]
 080CCB8C RoomFxState_Alloc               ; [dkc3 call 0.89]
 080CCBA4 RoomFxState_Clear               ; [dkc3 refs 1.00]
+080CCD14 Level_sub_080CCD14              ; auto.
+080CCD3C Bubbles_Init                    ; [read]
+080CCDFC Bubbles_Update                  ; [read]
 080CCE4C Bubbles_UpdateEmitter           ; [dkc3 global 0.93]
 080CCF70 Bubbles_Draw                    ; [dkc3 global 0.86]
-080CDD04 EnterLevel_sub_080CDD04         ; auto.
-080CDD24 EnterLevel_sub_080CDD24         ; auto.
+080CCFC0 CastleFx_Init                   ; [read]
+080CD000 CastleFx_Draw                   ; [read]
+080CD094 ChainLinkFx_Init                ; [read]
+080CD0B8 RoomFx_sub_080CD0B8             ; auto.
+080CD0E4 RoomFx_sub_080CD0E4             ; auto.
+080CD49C DeepWaterFx_Init                ; [read]
+080CD57C DeepWaterFx_Update              ; [read]
+080CD5B4 DeepWaterFx_BuildGradient       ; [read]
+080CD6B0 HiveFx_BuildWave                ; [read]
+080CD780 HiveFx_Init                     ; [read]
+080CD79C HiveFx_Update                   ; [read]
+080CD7A8 HeatHazeFx_Init                 ; [read]
+080CD960 HeatHazeFx_sub_080CD960         ; auto.
+080CDA28 HeatHazeFx_sub_080CDA28         ; auto.
+080CDA84 HeatHazeFx_Draw                 ; [read]
+080CDAD0 KilnEmbers_Update               ; [read]
+080CDCB4 KilnFx_Draw                     ; [read]
+080CDD04 KilnFx_Disable                  ; [read]
+080CDD14 KilnFx_Enable                   ; [read]
+080CDD24 BossLevel_sub_080CDD24          ; auto.
+080CDD40 WindFx_Init                     ; [read]
+080CDD58 WindFx_Draw                     ; [read]
+080CDE98 GhostlyGroveFx_BuildLayer       ; [read]
+080CDF10 GhostlyGroveFx_UpdateLayer      ; [read]
+080CDF98 GhostlyGroveFx_Init             ; [read]
+080CE030 GhostlyGroveFx_Update           ; [read]
+080CE160 SkyWaveFx_Init                  ; [read]
+080CE184 SkyWaveFx_Free                  ; [read]
+080CE19C RiggingFx_DrawSky               ; [read]
+080CE1F4 WebWoodsFx_DrawSky              ; [read]
+080CE23C BrambleFx_Init                  ; [read]
+080CE25C BrambleFx_DrawSky               ; [read]
+080CE2A4 BrambleFx_Free                  ; [read]
+080CE2BC WaterFx_sub_080CE2BC            ; auto.
+080CE840 WaterFx_sub_080CE840            ; auto.
+080CE8D8 WaterFx_sub_080CE8D8            ; auto.
+080CEAA0 WaterFx_sub_080CEAA0            ; auto.
+080CEB78 WaterFx_Init                    ; [read]
+080CEBAC WaterFx_DrawDeep                ; [read]
+080CEC00 WaterFx_DrawToxic               ; [read]
+080CEC54 WaterFx_DrawGalleon             ; [read]
+080CEC94 WaterFx_DrawIce                 ; [read]
+080CED08 WaterFx_Free                    ; [read]
+080CED1C WaterFx_ChangeTemperature       ; [read]
+080CEF14 WaterFx_sub_080CEF14            ; auto.
+080CF1E8 DustFx_Spawn                    ; [read]
+080CF274 GlimmersGalleonFx_sub_080CF274  ; auto.
+080CF3B0 GlimmersGalleonFx_sub_080CF3B0  ; auto.
+080CF5CC SeaFx_DrawLogos                 ; [read]
+080CF614 SeaFx_DrawMainMenu              ; [read]
+080CF638 SeaFx_Init                      ; [read]
+080CF654 SeaFx_Draw                      ; [read]
+080CF6AC RoomFx_State_080CF6AC           ; auto.
+080CF6E4 GalleySeaFx_Init                ; [read]
+080CF770 GalleySeaFx_Draw                ; [read]
+080CF7FC GalleonMapFx_sub_080CF7FC       ; auto.
+080CF824 KRoolsIslandMapFx_sub_080CF824  ; auto.
+080CF9B8 KRoolsIslandMapFx_Update        ; [read]
+080CFA7C KRoolsIslandMapFx_Init          ; [read]
+080CFACC KRoolsIslandMapFx_Free          ; [read]
+080CFAE0 GalleonMapFx_Init               ; [read]
+080CFB24 GalleonMapFx_Free               ; [read]
+080CFB38 GalleonMapFx_Update             ; [read]
 080CFBD4 CameraLines_Reset               ; [dkc3 neigh 1.00]
 080CFC10 CameraLines_Count               ; [dkc3 refs 1.00]
 080CFC30 CameraLines_Alloc               ; [dkc3 exact 1.00]

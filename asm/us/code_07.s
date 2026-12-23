@@ -8167,7 +8167,7 @@ sub_08073C94:
 	bne _08073CFA
 	movs r0, #0xd3
 	adds r1, r5, #0
-	bl sub_08006BDC
+	bl Actor_FindByClass
 	ldr r1, [r5]
 	ldr r0, [r0]
 	cmp r1, r0
@@ -8245,8 +8245,8 @@ _08073D38:
 _08073D3C:
 	.word gGameState
 
-	thumb_func_start GameLoop_State_08073D40
-GameLoop_State_08073D40:
+	thumb_func_start KlubbaRoom_State_08073D40
+KlubbaRoom_State_08073D40:
 	push {r4, r5, r6, lr}
 	adds r4, r0, #0
 	adds r5, r1, #0
@@ -8698,7 +8698,7 @@ sub_08074054:
 	ldr r0, _0807408C @ =0x0300016C
 	ldr r1, [r0]
 	movs r0, #0xe1
-	bl sub_08006BDC
+	bl Actor_FindByClass
 	adds r6, r0, #0
 	adds r4, r6, #0
 	adds r4, #0x80
@@ -9345,8 +9345,8 @@ _08074566:
 	ldr r0, [r0]
 	movs r1, #6
 	ldrsh r0, [r0, r1]
-	bl sub_08027B60
-	bl sub_0802E1F4
+	bl Room_GetFeatherId
+	bl GoldenFeather_IsCollected
 	cmp r0, #0
 	beq _0807459C
 	ldr r0, [r5, #0x10]
@@ -9397,10 +9397,10 @@ GoldenFeather_Update:
 	ldr r0, [r0]
 	movs r1, #6
 	ldrsh r0, [r0, r1]
-	bl sub_08027B60
+	bl Room_GetFeatherId
 	ldr r1, [r4]
 	ldr r2, [r4, #4]
-	bl sub_0802E030
+	bl HudGoldenFeather_Collect
 	ldr r0, [r4, #0x10]
 	cmp r0, #0
 	beq _080745F0
@@ -9913,7 +9913,7 @@ LevelTarget_Hit:
 	ldrsh r0, [r0, r1]
 	cmp r0, #2
 	bne _080749A6
-	bl sub_08028DE0
+	bl LinkPlay_SetGoalReached
 _080749A6:
 	ldr r1, [r4, #4]
 	ldr r0, [r4, #8]
@@ -9986,7 +9986,7 @@ LevelTarget_LaunchPrize:
 	ldrsh r0, [r0, r1]
 	cmp r0, #2
 	bne _08074A36
-	bl sub_08028DE0
+	bl LinkPlay_SetGoalReached
 _08074A36:
 	ldr r0, [r4, #0xc]
 	ldr r1, [r4, #4]
@@ -10319,7 +10319,7 @@ Flitter_Update:
 	movs r1, #0x10
 	rsbs r1, r1, #0
 	adds r0, r4, #0
-	bl sub_0802D6EC
+	bl Photo_DrawAboveEnemy
 	adds r0, r4, #0
 	bl WaterLevel_UpdateActorInWater
 	ldr r0, [r4, #0x7c]
@@ -10357,7 +10357,7 @@ Flitter_Destroy:
 	strb r0, [r5, #0x10]
 _08074D46:
 	adds r0, r4, #0
-	bl sub_0802D7AC
+	bl Photo_ReleaseIcon
 	ldr r0, [r4, #0x7c]
 	bl Free
 	movs r0, #0
@@ -10619,7 +10619,7 @@ Flitter_StateDefeated:
 	movs r0, #0x28
 	strh r0, [r1, #0x24]
 	adds r0, r5, #0
-	bl sub_0802D548
+	bl Photo_CollectFromEnemy
 	adds r0, r5, #0
 	bl Actor_MarkPlacementDone
 	ldrb r0, [r6, #0x10]
@@ -10895,7 +10895,7 @@ Flotsam_Update:
 	movs r1, #0x10
 	rsbs r1, r1, #0
 	adds r0, r6, #0
-	bl sub_0802D6EC
+	bl Photo_DrawAboveEnemy
 	ldr r1, [r6, #0x20]
 	adds r0, r6, #0
 	bl CallViaR1
@@ -10952,7 +10952,7 @@ _08075218:
 Flotsam_Destroy:
 	push {r4, lr}
 	adds r4, r0, #0
-	bl sub_0802D7AC
+	bl Photo_ReleaseIcon
 	ldr r0, [r4, #0x7c]
 	bl Free
 	movs r0, #0
@@ -11153,7 +11153,7 @@ _080753A2:
 	movs r1, #0x10
 	strh r1, [r0, #0x24]
 	adds r0, r5, #0
-	bl sub_0802D548
+	bl Photo_CollectFromEnemy
 	adds r0, r5, #0
 	bl Actor_MarkPlacementDone
 	ldr r0, [r5, #0x18]
@@ -34259,7 +34259,7 @@ sub_0807FF0C:
 	ldr r0, [r0]
 	movs r1, #6
 	ldrsh r0, [r0, r1]
-	bl sub_0802C240
+	bl Room_IsBossRoom
 	cmp r0, #0
 	bne _0807FF50
 	b _0807FF3C
