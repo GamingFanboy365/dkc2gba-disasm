@@ -23,6 +23,7 @@ This hold is almost black. [Glimmer](Glimmer.md) the anglerfish swims along with
 
 * **Enemies**: 1 [Spiny](Spiny.md), 21 [Flotsams](Flotsam.md), 10 [Shuris](Shuri.md), 8 [Puftups](Puftup.md), 13 [Lockjaws](Lockjaw.md), 1 [Klomp](Klomp.md).
 * **Barrels and objects**: 4 [DK Barrels](DK_Barrel.md), 1 [Arrow Barrel](Arrow_Barrel.md), 1 [Exclamation Point Barrel](Exclamation_Point_Barrel.md), 3 [Glimmers](Glimmer.md), 1 [End of Level Target](End_of_Level_Target.md).
+* **[Background animals](Background_animals.md)**: 58 fish.
 
 These are placements in the USA room data. An actor that spawns others counts once.
 

@@ -23,6 +23,7 @@ The swamp is crossed on Krockheads, but many of them only come up when a [Krockh
 
 * **Enemies**: 20 [Flitters](Flitter.md), 18 [Zingers](Zinger.md), 4 [Klingers](Klinger.md), 4 [Kaboings](Kaboing.md), 2 [Kutlasses](Kutlass.md), 23 [Krockheads](Krockhead.md).
 * **Barrels and objects**: 4 [DK Barrels](DK_Barrel.md), 2 [crates](Crate.md), 2 [treasure chests](Treasure_Chest.md), 1 [Blast Barrel](Blast_Barrel.md), 1 [Arrow Barrel](Arrow_Barrel.md), 5 [Krockhead Barrels](Krockhead_Barrel.md), 1 [No Animal Sign](No_Animal_Sign.md), 21 [climbable reeds](Rope.md), 1 [Bonus Barrel](Bonus_Barrel.md), 1 [End of Level Target](End_of_Level_Target.md).
+* **[Background animals](Background_animals.md)**: 3 frogs.
 
 These are placements in the USA room data. An actor that spawns others counts once.
 

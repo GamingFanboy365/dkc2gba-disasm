@@ -20,6 +20,7 @@ A [[Rambi]] crate late in the level lets the player break the wall that hides th
 == Enemies and objects ==
 * '''Enemies''': 15 [[Neek|Neeks]], 7 [[Klomp|Klomps]], 2 [[Klobber|Klobbers]].
 * '''Barrels and objects''': 3 [[DK Barrel|DK Barrels]], 3 [[Crate|crates]], 1 [[Blast Barrel]], 1 [[Animal Crate|animal crate]], 1 [[No Animal Sign]], 1 [[Secret passages|breakable wall]], 1 [[Bonus Barrel]], 1 [[End of Level Target]].
+* '''[[Background animals]]''': 3 rats.
 
 These are placements in the USA room data. An actor that spawns others counts once.
 

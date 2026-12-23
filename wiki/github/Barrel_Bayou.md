@@ -23,6 +23,7 @@ Most of the gaps are crossed in [Rotatable Barrel](Rotatable_Barrel.md)s, which 
 
 * **Enemies**: 9 [Neeks](Neek.md), 1 [Flitter](Flitter.md), 11 [Zingers](Zinger.md), 1 [Klomp](Klomp.md), 4 [Klobbers](Klobber.md), 10 [Kloaks](Kloak.md), 1 [Krockhead](Krockhead.md).
 * **Barrels and objects**: 1 [barrel](Barrel.md), 4 [DK Barrels](DK_Barrel.md), 1 [bonus kannon](Kannon_%28object%29.md), 1 [Blast Barrel](Blast_Barrel.md), 7 [Arrow Barrels](Arrow_Barrel.md), 17 [Rotatable Barrels](Rotatable_Barrel.md), 1 [animal crate](Animal_Crate.md), 1 [No Animal Sign](No_Animal_Sign.md), 1 [Bonus Barrel](Bonus_Barrel.md), 1 [End of Level Target](End_of_Level_Target.md).
+* **[Background animals](Background_animals.md)**: 5 frogs.
 
 These are placements in the USA room data. An actor that spawns others counts once.
 

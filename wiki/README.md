@@ -1,6 +1,6 @@
 # Wiki
 
-196 articles about *Donkey Kong Country 2* (Game Boy Advance), one per subject, written in our own words and
+197 articles about *Donkey Kong Country 2* (Game Boy Advance), one per subject, written in our own words and
 released under CC0 like the rest of this repository. Every article exists in two markups:
 
 * [`github/`](github): GitHub markup, for reading here. Start with
@@ -65,7 +65,7 @@ so corrections are welcome. There are no images, because those would be game dat
 
 ## Objects
 
-[Animal Crate](github/Animal_Crate.md) · [Brambles](github/Brambles.md) · [Crate](github/Crate.md) · [End of Level Target](github/End_of_Level_Target.md) · [Gyrocopter](github/Gyrocopter.md) · [Honey](github/Honey.md) · [Hook](github/Hook.md) · [Hot Air Balloon](github/Hot_Air_Balloon.md) · [Kannon (object)](github/Kannon_%28object%29.md) · [Kannonball](github/Kannonball.md) · [No Animal Sign](github/No_Animal_Sign.md) · [Roller Coaster](github/Roller_Coaster.md) · [Rope](github/Rope.md) · [Secret passages](github/Secret_passages.md) · [Tire](github/Tire.md) · [Treasure Chest](github/Treasure_Chest.md) · [Wind](github/Wind.md)
+[Animal Crate](github/Animal_Crate.md) · [Background animals](github/Background_animals.md) · [Brambles](github/Brambles.md) · [Crate](github/Crate.md) · [End of Level Target](github/End_of_Level_Target.md) · [Gyrocopter](github/Gyrocopter.md) · [Honey](github/Honey.md) · [Hook](github/Hook.md) · [Hot Air Balloon](github/Hot_Air_Balloon.md) · [Kannon (object)](github/Kannon_%28object%29.md) · [Kannonball](github/Kannonball.md) · [No Animal Sign](github/No_Animal_Sign.md) · [Roller Coaster](github/Roller_Coaster.md) · [Rope](github/Rope.md) · [Secret passages](github/Secret_passages.md) · [Tire](github/Tire.md) · [Treasure Chest](github/Treasure_Chest.md) · [Wind](github/Wind.md)
 
 ## Places
 

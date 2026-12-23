@@ -19,6 +19,7 @@ The first half is on foot among [[Neek]]s, [[Kutlass]]es and [[Kaboing]]s. A sid
 == Enemies and objects ==
 * '''Enemies''': 10 [[Neek|Neeks]], 15 [[Mini-Necky|Mini-Neckys]], 29 [[Zinger|Zingers]], 7 [[Kaboing|Kaboings]], 1 [[Kaboom]], 2 [[Krook|Krooks]], 4 [[Kutlass|Kutlasses]], 4 [[Kannon|Kannons]], 2 [[Kruncha|Krunchas]].
 * '''Barrels and objects''': 4 [[DK Barrel|DK Barrels]], 1 [[Crate|crate]], 2 [[Treasure Chest|treasure chests]], 1 [[Barrel Kannon]], 1 [[Blast Barrel]], 1 [[No Animal Sign]], 2 [[Secret passages|breakable walls]], 1 [[End of Level Target]].
+* '''[[Background animals]]''': 3 parrots, 1 butterfly, 1 spider.
 
 These are placements in the USA room data. An actor that spawns others counts once.
 

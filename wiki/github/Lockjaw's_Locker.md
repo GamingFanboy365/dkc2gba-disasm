@@ -23,6 +23,7 @@ The hold of the ship has flooded and most of the level is swum. The Kongs cannot
 
 * **Enemies**: 16 [Flotsams](Flotsam.md), 4 [Shuris](Shuri.md), 6 [Lockjaws](Lockjaw.md), 3 [Klomps](Klomp.md).
 * **Barrels and objects**: 4 [DK Barrels](DK_Barrel.md), 1 [Barrel Kannon](Barrel_Kannon.md), 2 [animal crates](Animal_Crate.md), 2 [No Animal Signs](No_Animal_Sign.md), 1 [breakable wall](Secret_passages.md), 1 [End of Level Target](End_of_Level_Target.md).
+* **[Background animals](Background_animals.md)**: 22 fish.
 
 These are placements in the USA room data. An actor that spawns others counts once.
 

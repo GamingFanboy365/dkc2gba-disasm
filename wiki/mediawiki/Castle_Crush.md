@@ -19,6 +19,7 @@ A stone floor pushes the Kongs up the inside of the keep, and anything slow gets
 == Enemies and objects ==
 * '''Enemies''': 2 [[Neek|Neeks]], 20 [[Spiny|Spinies]], 6 [[Mini-Necky|Mini-Neckys]], 16 [[Zinger|Zingers]], 13 [[Klampon|Klampons]], 7 [[Krook|Krooks]], 1 [[Kutlass]], 2 [[Kruncha|Krunchas]].
 * '''Barrels and objects''': 1 [[Barrel|barrel]], 3 [[DK Barrel|DK Barrels]], 2 [[Blast Barrel|Blast Barrels]], 2 [[Animal Barrel|Animal Barrels]], 2 [[No Animal Sign|No Animal Signs]], 2 [[Secret passages|breakable walls]], 1 [[End of Level Target]].
+* '''[[Background animals]]''': 7 bats.
 
 These are placements in the USA room data. An actor that spawns others counts once.
 

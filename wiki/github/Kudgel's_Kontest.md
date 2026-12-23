@@ -17,7 +17,7 @@
 
 ## Overview
 
-[Kudgel](Kudgel.md) fights the Kongs on a patch of firm swamp ground. See [Kudgel](Kudgel.md) for how the fight goes.
+[Kudgel](Kudgel.md) fights the Kongs on a patch of firm swamp ground. See [Kudgel](Kudgel.md) for how the fight goes. A harmless frog hops about there too (see [Background animals](Background_animals.md)).
 
 ## Reward
 

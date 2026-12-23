@@ -26,6 +26,7 @@ No use has been found for these so far, which is not proof:
 * Room 0, <code>SPRITE GRID</code>, a screen of lines.
 * Room 149, <code>Title Page</code>.
 * Rooms 224 to 226, <code>PARADE</code>, <code>STANDARD ENDING</code> and <code>FINAL ENDING</code>, which have no layers.
+* Two [[Background animals|background animals]]: a lizard and one like a snake.
 * Some sound effects.
 
 The song ''Run, Rambi! Run!'' is not played in any level but can be heard in the [[Music Player]].

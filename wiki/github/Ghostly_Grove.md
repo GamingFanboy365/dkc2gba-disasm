@@ -23,6 +23,7 @@ The ropes of this wood are ghosts: 26 phantom ropes vanish and come back, and th
 
 * **Enemies**: 6 [Spinies](Spiny.md), 1 [Flitter](Flitter.md), 7 [Zingers](Zinger.md), 3 [Klomps](Klomp.md), 8 [Klampons](Klampon.md), 6 [Klobbers](Klobber.md), 4 [Kabooms](Kaboom.md), 4 [Kloaks](Kloak.md), 4 [Krunchas](Kruncha.md).
 * **Barrels and objects**: 1 [barrel](Barrel.md), 3 [DK Barrels](DK_Barrel.md), 1 [treasure chest](Treasure_Chest.md), 2 [Blast Barrels](Blast_Barrel.md), 1 [hook](Hook.md), 26 [phantom ropes](Rope.md), 1 [breakable wall](Secret_passages.md), 1 [Bonus Barrel](Bonus_Barrel.md), 1 [End of Level Target](End_of_Level_Target.md).
+* **[Background animals](Background_animals.md)**: 8 parrots.
 
 These are placements in the USA room data. An actor that spawns others counts once.
 

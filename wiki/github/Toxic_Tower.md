@@ -23,6 +23,7 @@ The tower fills with toxic waste from below. The Kongs begin as [Rattly](Rattly.
 
 * **Enemies**: 53 [Zingers](Zinger.md), 6 [Kaboings](Kaboing.md), 2 [Klampons](Klampon.md), 1 [Kannon](Kannon.md).
 * **Barrels and objects**: 3 [DK Barrels](DK_Barrel.md), 2 [Blast Barrels](Blast_Barrel.md), 4 [Arrow Barrels](Arrow_Barrel.md), 3 [Animal Barrels](Animal_Barrel.md), 1 [No Animal Sign](No_Animal_Sign.md), 1 [Bonus Barrel](Bonus_Barrel.md), 1 [End of Level Target](End_of_Level_Target.md).
+* **[Background animals](Background_animals.md)**: 1 bat.
 
 These are placements in the USA room data. An actor that spawns others counts once.
 

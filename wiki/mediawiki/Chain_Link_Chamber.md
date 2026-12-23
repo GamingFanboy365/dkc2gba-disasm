@@ -19,6 +19,7 @@ The Kongs climb long chains through the keep, with [[Klinger]]s on them, [[Zinge
 == Enemies and objects ==
 * '''Enemies''': 12 [[Mini-Necky|Mini-Neckys]], 37 [[Zinger|Zingers]], 5 [[Klinger|Klingers]], 7 [[Klobber|Klobbers]], 3 [[Krook|Krooks]], 3 [[Kutlass|Kutlasses]], 2 [[Kannon|Kannons]].
 * '''Barrels and objects''': 4 [[DK Barrel|DK Barrels]], 1 [[Crate|crate]], 1 [[Kannonball|kannonball]], 1 [[Kannon (object)|bonus kannon]], 3 [[Barrel Kannon|Barrel Kannons]], 3 [[Rotatable Barrel|Rotatable Barrels]], 1 [[Exclamation Point Barrel]], 6 [[Hook|hooks]], 1 [[End of Level Target]].
+* '''[[Background animals]]''': 6 bats.
 
 These are placements in the USA room data. An actor that spawns others counts once.
 

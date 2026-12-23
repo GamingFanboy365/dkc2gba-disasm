@@ -24,6 +24,7 @@ A [Rambi](Rambi.md) crate late in the level lets the player break the wall that 
 
 * **Enemies**: 15 [Neeks](Neek.md), 7 [Klomps](Klomp.md), 2 [Klobbers](Klobber.md).
 * **Barrels and objects**: 3 [DK Barrels](DK_Barrel.md), 3 [crates](Crate.md), 1 [Blast Barrel](Blast_Barrel.md), 1 [animal crate](Animal_Crate.md), 1 [No Animal Sign](No_Animal_Sign.md), 1 [breakable wall](Secret_passages.md), 1 [Bonus Barrel](Bonus_Barrel.md), 1 [End of Level Target](End_of_Level_Target.md).
+* **[Background animals](Background_animals.md)**: 3 rats.
 
 These are placements in the USA room data. An actor that spawns others counts once.
 

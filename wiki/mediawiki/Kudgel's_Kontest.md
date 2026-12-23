@@ -14,7 +14,7 @@
 '''Kudgel's Kontest''' is the boss level of [[Krem Quay]] in ''[[Donkey Kong Country 2 (Game Boy Advance)|Donkey Kong Country 2]]''. The opponent is [[Kudgel]].
 
 == Overview ==
-[[Kudgel]] fights the Kongs on a patch of firm swamp ground. See [[Kudgel]] for how the fight goes.
+[[Kudgel]] fights the Kongs on a patch of firm swamp ground. See [[Kudgel]] for how the fight goes. A harmless frog hops about there too (see [[Background animals]]).
 
 == Reward ==
 Winning drops a [[Kremkoin]], one of seven that come from bosses.

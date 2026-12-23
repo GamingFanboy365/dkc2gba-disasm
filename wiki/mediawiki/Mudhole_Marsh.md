@@ -19,6 +19,7 @@ A last swamp level, with hooks, reeds and [[Treasure Chest]]s. The Cat O' 9 Tail
 == Enemies and objects ==
 * '''Enemies''': 5 [[Click-Clack|Click-Clacks]], 8 [[Cat O' 9 Tails]], 19 [[Flitter|Flitters]], 23 [[Mini-Necky|Mini-Neckys]], 11 [[Zinger|Zingers]], 5 [[Kannon|Kannons]], 3 [[Krockhead|Krockheads]].
 * '''Barrels and objects''': 2 [[DK Barrel|DK Barrels]], 1 [[Crate|crate]], 6 [[Treasure Chest|treasure chests]], 1 [[Kannonball|kannonball]], 1 [[Kannon (object)|bonus kannon]], 1 [[Exclamation Point Barrel]], 13 [[Hook|hooks]], 5 [[Rope|climbable reeds]], 1 [[Bonus Barrel]], 1 [[End of Level Target]].
+* '''[[Background animals]]''': 7 frogs.
 
 These are placements in the USA room data. An actor that spawns others counts once.
 

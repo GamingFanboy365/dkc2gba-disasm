@@ -23,6 +23,7 @@ The first half is on foot among [Neek](Neek.md)s, [Kutlass](Kutlass.md)es and [K
 
 * **Enemies**: 10 [Neeks](Neek.md), 15 [Mini-Neckys](Mini-Necky.md), 29 [Zingers](Zinger.md), 7 [Kaboings](Kaboing.md), 1 [Kaboom](Kaboom.md), 2 [Krooks](Krook.md), 4 [Kutlasses](Kutlass.md), 4 [Kannons](Kannon.md), 2 [Krunchas](Kruncha.md).
 * **Barrels and objects**: 4 [DK Barrels](DK_Barrel.md), 1 [crate](Crate.md), 2 [treasure chests](Treasure_Chest.md), 1 [Barrel Kannon](Barrel_Kannon.md), 1 [Blast Barrel](Blast_Barrel.md), 1 [No Animal Sign](No_Animal_Sign.md), 2 [breakable walls](Secret_passages.md), 1 [End of Level Target](End_of_Level_Target.md).
+* **[Background animals](Background_animals.md)**: 3 parrots, 1 butterfly, 1 spider.
 
 These are placements in the USA room data. An actor that spawns others counts once.
 

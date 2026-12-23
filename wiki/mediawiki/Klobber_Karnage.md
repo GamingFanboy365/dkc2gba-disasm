@@ -19,6 +19,7 @@ Eighteen [[Klobber]]s of the different colours are placed here, more than anywhe
 == Enemies and objects ==
 * '''Enemies''': 33 [[Zinger|Zingers]], 18 [[Klobber|Klobbers]], 4 [[Kaboom|Kabooms]].
 * '''Barrels and objects''': 3 [[Barrel|barrels]], 4 [[DK Barrel|DK Barrels]], 3 [[Barrel Kannon|Barrel Kannons]], 7 [[Blast Barrel|Blast Barrels]], 24 [[Rotatable Barrel|Rotatable Barrels]], 7 [[Diddy and Dixie Barrels|Diddy Barrels]], 7 [[Diddy and Dixie Barrels|Dixie Barrels]], 1 [[Bonus Barrel]], 1 [[End of Level Target]].
+* '''[[Background animals]]''': 1 parrot.
 
 These are placements in the USA room data. An actor that spawns others counts once.
 

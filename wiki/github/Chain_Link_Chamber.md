@@ -23,6 +23,7 @@ The Kongs climb long chains through the keep, with [Klinger](Klinger.md)s on the
 
 * **Enemies**: 12 [Mini-Neckys](Mini-Necky.md), 37 [Zingers](Zinger.md), 5 [Klingers](Klinger.md), 7 [Klobbers](Klobber.md), 3 [Krooks](Krook.md), 3 [Kutlasses](Kutlass.md), 2 [Kannons](Kannon.md).
 * **Barrels and objects**: 4 [DK Barrels](DK_Barrel.md), 1 [crate](Crate.md), 1 [kannonball](Kannonball.md), 1 [bonus kannon](Kannon_%28object%29.md), 3 [Barrel Kannons](Barrel_Kannon.md), 3 [Rotatable Barrels](Rotatable_Barrel.md), 1 [Exclamation Point Barrel](Exclamation_Point_Barrel.md), 6 [hooks](Hook.md), 1 [End of Level Target](End_of_Level_Target.md).
+* **[Background animals](Background_animals.md)**: 6 bats.
 
 These are placements in the USA room data. An actor that spawns others counts once.
 

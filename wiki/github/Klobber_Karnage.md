@@ -23,6 +23,7 @@ Eighteen [Klobber](Klobber.md)s of the different colours are placed here, more t
 
 * **Enemies**: 33 [Zingers](Zinger.md), 18 [Klobbers](Klobber.md), 4 [Kabooms](Kaboom.md).
 * **Barrels and objects**: 3 [barrels](Barrel.md), 4 [DK Barrels](DK_Barrel.md), 3 [Barrel Kannons](Barrel_Kannon.md), 7 [Blast Barrels](Blast_Barrel.md), 24 [Rotatable Barrels](Rotatable_Barrel.md), 7 [Diddy Barrels](Diddy_and_Dixie_Barrels.md), 7 [Dixie Barrels](Diddy_and_Dixie_Barrels.md), 1 [Bonus Barrel](Bonus_Barrel.md), 1 [End of Level Target](End_of_Level_Target.md).
+* **[Background animals](Background_animals.md)**: 1 parrot.
 
 These are placements in the USA room data. An actor that spawns others counts once.
 

@@ -19,6 +19,7 @@ Most of the gaps are crossed in [[Rotatable Barrel]]s, which the player turns by
 == Enemies and objects ==
 * '''Enemies''': 9 [[Neek|Neeks]], 1 [[Flitter]], 11 [[Zinger|Zingers]], 1 [[Klomp]], 4 [[Klobber|Klobbers]], 10 [[Kloak|Kloaks]], 1 [[Krockhead]].
 * '''Barrels and objects''': 1 [[Barrel|barrel]], 4 [[DK Barrel|DK Barrels]], 1 [[Kannon (object)|bonus kannon]], 1 [[Blast Barrel]], 7 [[Arrow Barrel|Arrow Barrels]], 17 [[Rotatable Barrel|Rotatable Barrels]], 1 [[Animal Crate|animal crate]], 1 [[No Animal Sign]], 1 [[Bonus Barrel]], 1 [[End of Level Target]].
+* '''[[Background animals]]''': 5 frogs.
 
 These are placements in the USA room data. An actor that spawns others counts once.
 

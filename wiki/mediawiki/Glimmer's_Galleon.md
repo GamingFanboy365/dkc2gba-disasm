@@ -19,6 +19,7 @@ This hold is almost black. [[Glimmer]] the anglerfish swims along with the Kongs
 == Enemies and objects ==
 * '''Enemies''': 1 [[Spiny]], 21 [[Flotsam|Flotsams]], 10 [[Shuri|Shuris]], 8 [[Puftup|Puftups]], 13 [[Lockjaw|Lockjaws]], 1 [[Klomp]].
 * '''Barrels and objects''': 4 [[DK Barrel|DK Barrels]], 1 [[Arrow Barrel]], 1 [[Exclamation Point Barrel]], 3 [[Glimmer|Glimmers]], 1 [[End of Level Target]].
+* '''[[Background animals]]''': 58 fish.
 
 These are placements in the USA room data. An actor that spawns others counts once.
 
