@@ -1,0 +1,103 @@
+# How the fixes work
+
+The technical side of `make fixed` and `patches/`. Addresses are for the USA version; `make fixed` prints them for each
+version. What was found and how it was checked is in [`notes.md`](notes.md#in-game-bugs-found), the start-up changes are in
+[`hardware.md`](hardware.md), and the code itself is in [`fixes/`](../fixes).
+
+## How a fix gets into the ROM
+
+The ROM has no free space, and moving code would change every address after it. So each fix replaces instructions in
+place, with exactly as many bytes. `tools/apply_fixes.py` reads `fixes/*.s`, checks that the original bytes are there,
+assembles the new Thumb code and writes it over them. A fix that needs more room puts its code into a function that nothing
+in the ROM refers to, and the place to be fixed calls it:
+
+| Unused function | Now holds |
+|---|---|
+| `Vec3_RotateEuler` `0x08004248` | start-up reset and cartridge test |
+| `Room_CountPlacedEnemies` `0x08045E6C` | contact type of Kerozene's flames |
+| `Diddy_StateDieFallBack` `0x080695A8` | the ground for Cranky |
+| `Player_IsInUpdraftDup` `0x08081CA4` | "is a swap going on?" |
+
+`tools/make_ips.py` then compares original and fixed ROM and writes only the bytes that differ.
+
+## Boss rematches without Swanky
+
+### How the original works
+
+A boss level is a small state machine. `gLevelState` `0x0300024C` points to its data; +0x70 is the phase and +0x74 the phase
+of the frame before, so that `BossLevel_Update` `0x0802B028` can run the set-up of a phase once.
+
+| Phase | Handler | What happens |
+|---|---|---|
+| 0 | `BossLevel_StartFight` | normal fight |
+| 1 | `BossLevel_StartFight` + `TimerDisplay_Draw` | rematch with the timer |
+| 2 | `BossLevel_UpdateVictory` `0x0802B694` | Swanky's offer: pay 10 banana coins or leave |
+| 3 | `BossLevel_UpdateKRoolEntry` `0x0802C0CC` | K. Rool's scene before Kerozene |
+| 4 | `BossLevel_UpdateDialog` `0x0802BCD4` | Swanky's result: time, record, balloons |
+| 5 | in `BossLevel_Update` | wait until the Kremkoin is collected |
+| 6 | `BossLevel_UpdateIntro` `0x0802B270` | Cranky walks in and talks, then the level ends |
+
+Everything about the rematch depends on one question, `Room_IsLevelCleared2` `0x0802AF74`: is the status of this level 2 or 3
+(cleared by Diddy or Dixie) instead of 1? It has three callers:
+
+* `BossLevel_Init` `0x0802AF8C`: if cleared, start in phase 2 (Swanky) instead of 0 or 3.
+* `BossLevel_SetDefeated` `0x0802AF0C`: if cleared, go to phase 4 (Swanky) instead of 5 (or 6 in Krocodile Kore).
+* `KRool_StateKnockedOut` `0x08093EF0`: if cleared, end in Swanky's result instead of the ending.
+
+Phase 4 leads back to phase 2, and leaving there returns to the map of the same world. The way out of a world is
+elsewhere: when the map opens, `WorldMap_CheckNewlyCleared` `0x08021D60` looks at the level just left. Only if its status
+was still 1 *and* it is a boss does it set +0x207 of the map data and the next world in +0x208, which starts the walk
+over the main map.
+
+The FREEDOM cheat gives every level the status "cleared". From then on no boss win can ever pass that test. Before the
+flights can be used in a world, its boss is the only way to the main map, so the save file is stuck there.
+
+### What was changed
+
+1. **`Room_IsLevelCleared2` always answers no** (`movs r0, #0` / `bx lr`). All three callers take the way of a first win.
+   Phases 1, 2 and 4 can no longer be reached, so the fee, the timer, the record and the balloons are gone with one
+   change. Swanky's code and texts are still in the ROM, unused.
+2. **`WorldMap_CheckNewlyCleared` +0x66: every boss win leads to the main map.** The order of the tests was changed: first
+   `Room_IsBossRoom`, and only for other levels the old test for status 1. The saved status is still updated as before.
+3. **The Kremkoin comes back.** Two places removed it once it was in the save file. `Kremkoin_Init` `0x08051A80` now gives
+   the Kremkoin of a boss room animation 4, the look with the tick that bonus rooms use for a collected one, and
+   `Kremkoin_StateHidden` `0x08051B44` lets it appear with `Kremkoin_StateIdle` when it has that animation.
+   `KRool_StateKnockedOut` +0x1C2 no longer deletes it.
+4. **Phase 5 waits for the pick-up.** `BossLevel_Update` +0xF8 went on to Cranky as soon as the Kremkoin was in the save file,
+   which in a rematch is at once. Now only `HudKremkoin_IsFlyingId` counts: the Kremkoin flying to the counter after
+   the Kongs touched it.
+
+From there on it is the original code: phase 6, Cranky, and the map. Krocodile Kore has no Kremkoin; the original already
+goes straight to phase 6 there.
+
+The best rematch times in the save file (`gGameState` +0xC4) stay as they are. Only Swanky's screens read them.
+
+## Swapping into water
+
+A swap sets `gActorFreeze` and clears it in its last frame. `PlayerKong_UpdateDixie` and `PlayerKong_UpdateDiddy` (+0x22) force
+the swimming state on a Kong below the surface, unless `Player_IsSwitchingSwim` says that a swap under water is going on. A
+swap that starts on land has its own states, known to `Player_IsSwappingKongs`, which nobody asked here. The lead dips below
+the surface on the way to the partner, is torn out of the swap, and the freeze stays. The new function answers yes for both.
+
+## Kudgel's last hit in mid-air
+
+`Kudgel_StateLeapOffscreen` handles his defeat. His floor collision is the flag at +0x6C, set while he hops or drops, and
+the last hit skips the states that clear it, so his final fall ended on the floor instead of below the arena. The fix clears
++0x6C there.
+
+## Kerozene's flames
+
+Flames hurt through the contact type at +0x24 of the actor (0x63). The new function sets it to 0 once the hit counter of
+`KerozeneHead` (+0x2C of its data) has reached 11. `KerozeneFlame_Init` calls it for new flames, `KerozeneFlame_Update` in every
+frame for those already there.
+
+## Cranky in the air
+
+`BossLevel_UpdateIntro` +0x1B0 asked `Terrain_GetGroundY` for the ground just off screen. That function returns the height it was
+given when it finds nothing. The new function uses `Terrain_FindGroundBelow`, which returns -1 in that case, and then asks for
+the ground below the player instead.
+
+## Diddy's Dash
+
+* `EnterLevel`: the test for WELLARD and ROCKARD, which brings the second Kong along, now comes after a test for game mode 2.
+* `PlayerKong_EnterAnimalBarrel` +0x10A: calls `PlayerKong_DropHeldObject`, where the original only turned the held object round.

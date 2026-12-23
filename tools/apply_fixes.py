@@ -26,7 +26,7 @@ def assemble(body, base, off, syms):
     with tempfile.TemporaryDirectory() as t:
         src, obj, elf, out = (os.path.join(t, x) for x in ("f.s", "f.o", "f.elf", "f.bin"))
         calls = "".join("\t.thumb_set %s, base + (0x%08X - 0x%08X)\n" % (n, syms[n], base)
-                        for n in sorted(set(re.findall(r"\bbl\s+(\w+)", body))))
+                        for n in sorted(set(re.findall(r"\bbl\s+([A-Za-z_]\w+)", body))))
         with open(src, "w") as f:
             f.write("\t.syntax unified\n\t.thumb\n\t.balign 4\nbase:\n%s%s%s\t.ascii \"<END>\"\n"
                     % (calls, "\t.space 0x%X\n" % off if off else "", body))

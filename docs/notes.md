@@ -152,14 +152,14 @@ contains its developer error messages; see `unused.md`.
 
 `make` still builds the original games. `make fixed` builds `build/<ver>_fixed.gba` with every fix in `fixes/`, and
 `patches/dkc2_<ver>_fixes.ips` holds the same changes for an original ROM (`make patches`). Each file in `fixes/` explains
-its cause and change in full.
+its cause and change; [`fixes.md`](fixes.md) describes them all, [`hardware.md`](hardware.md) the start-up on real GBAs.
 
 How far each one was checked (USA version, situations set up in memory):
 * **reproduced**: seen in the original ROM, gone in the fixed one;
 * **forced**: the state that causes it was set by hand, which shows the cause and the fix, not that it comes up in play.
 
 Europe and Japan have the same code at these places. Their fixed ROMs were only run from power-on into Pirate Panic,
-where they look the same as the originals.
+where they look the same as the originals, and through the start-up and save tests.
 
 ### Fixed
 
@@ -192,6 +192,9 @@ where they look the same as the originals.
   (closest: x = 332), so this is the likely cause of what players saw, not a proven one.
 * **Chest carried along as Squitter in Web Woods, Diddy's Dash** (`fixes/web_woods_held_item.s`, forced).
   `PlayerKong_EnterAnimalBarrel` leaves the held object in the Kong's hands. The other transformations drop it.
+
+* **White screen when interrupts are left on at start-up** (`fixes/hardware_start.s`, reproduced), and fast cartridge timing
+  set without a test. See [`hardware.md`](hardware.md).
 
 ### Known, not fixed
 

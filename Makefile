@@ -23,6 +23,7 @@ fixed-%: build/%.gba
 # The same fixes as IPS patches for an original ROM: patches/dkc2_<ver>_fixes.ips
 patches: fixed
 	@mkdir -p patches
+	python3 tools/check_hardware.py $(VERSIONS:%=build/%_fixed.gba)
 	python3 tools/make_ips.py $(VERSIONS)
 
 # Regenerate asm/ from the baseroms + symbols/, refresh the provisional labels, update the progress table

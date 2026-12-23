@@ -79,23 +79,28 @@ stays byte-identical; only `make fixed` uses them.
 | Kudgel's Kontest | the fight also ends when the last hit lands in mid-air |
 | Kerozene | his flames no longer hurt once he is beaten |
 | Cranky | no longer walks in through the air after a boss |
+| Start-up | starts when a flash cart leaves interrupts on, and tests whether the cart can run at full speed. Hold only Select at power-on to force the slow setting |
 | Diddy's Dash | no Dixie with WELLARD or ROCKARD; Squitter no longer carries a chest in Web Woods |
 
 To play it, bring your own ROM and apply the IPS patch for its version with any IPS patcher or with
 `python3 tools/make_ips.py --apply PATCH ROM OUT`:
 
-| Patch | SHA-1 of the original ROM |
-|---|---|
-| [`dkc2_us_fixes.ips`](patches/dkc2_us_fixes.ips) | `b0a4d59447c8d7c321bea4dc7253b0f581129ede` |
-| [`dkc2_eu_fixes.ips`](patches/dkc2_eu_fixes.ips) | `2243e9b8c299744e351bdd9e28bc2212f0840782` |
-| [`dkc2_jp_fixes.ips`](patches/dkc2_jp_fixes.ips) | `cd2a45c2af945d5861684060f087db44024dfe59` |
+| Version | Patch | SHA-1 of the original ROM |
+|---|---|---|
+| USA | [`dkc2_us_fixes.ips`](patches/dkc2_us_fixes.ips) | `b0a4d59447c8d7c321bea4dc7253b0f581129ede` |
+| Europe | [`dkc2_eu_fixes.ips`](patches/dkc2_eu_fixes.ips) | `2243e9b8c299744e351bdd9e28bc2212f0840782` |
+| Japan | [`dkc2_jp_fixes.ips`](patches/dkc2_jp_fixes.ips) | `cd2a45c2af945d5861684060f087db44024dfe59` |
 
-Causes, how each fix was checked and what is still open: [`docs/notes.md`](docs/notes.md#in-game-bugs-found).
+Causes, how each fix was checked and what is still open: [`docs/notes.md`](docs/notes.md#in-game-bugs-found). How each one
+works in the code, with the removal of Swanky's rematches step by step: [`docs/fixes.md`](docs/fixes.md). Real GBAs and flash
+carts: [`docs/hardware.md`](docs/hardware.md).
 
 ## Documentation
 
 * [`wiki/`](wiki/README.md): an article for every level, enemy, character, item and more, in GitHub and MediaWiki markup
 * [`docs/notes.md`](docs/notes.md): formats, engine structures, tables, regional differences, in-game bug list
+* [`docs/fixes.md`](docs/fixes.md): how the bug fixes work
+* [`docs/hardware.md`](docs/hardware.md): checks for real GBAs and flash carts
 * [`docs/unused.md`](docs/unused.md): unused and leftover content
 * [`docs/shared_with_dkc3.md`](docs/shared_with_dkc3.md): assets that also exist in DKC3 GBA
 * `docs/levels_<ver>.txt`: every room; `docs/actor_classes_us.txt` and `docs/actor_rooms_<ver>.txt`: actor classes and
