@@ -2,7 +2,7 @@
 
 What differs between the USA, Europe and Japan ROMs, found by comparing the data archives, the text and the code of all
 three. **Data and text** differences are certain: they are in the ROMs. **Code** differences are read from the
-disassembly and, apart from Klubba's greeting, *not* tried out in play, so treat what they do in the game as an expectation.
+disassembly and, apart from Klubba's greeting and the stolen cargo, *not* tried out in play, so treat what they do in the game as an expectation.
 
 In short: Europe and Japan are nearly the same game. The USA version is the odd one out, with older level data, shorter
 credits, an older text engine and several small bugs that the other two don't have.
@@ -128,8 +128,10 @@ Also different:
 * **Object layouts**: Expresso's race data and the cargo in Funky's Flights are 8 bytes longer in Europe and Japan, and
   Europe has longer menus. The offsets are in [`symbols/structs.txt`](../symbols/structs.txt) under `shift`.
 * **A slip that only Europe and Japan have**: when cargo in Funky's Flights is lost, `FlightsCargo_StartRespawn` should remember where it was,
-  but it stores x and then y in the same field (`respawnX`), so `respawnY` is never set. `FlightsCargo_Drop` uses both when a
-  Flitter carrying the cargo is hit, which could put the cargo in the wrong place. Read from the code, not tried out.
+  but it stores x and then y in the same field (`respawnX`), so `respawnY` is never set. If a Flitter is hit just after it stole the
+  cargo, `FlightsCargo_Drop` uses both and the cargo jumps to the top of the room. Seen in the emulator in both versions;
+  `make fixed` repairs it.
 * **Japan**: its own kana drawing and name-entry keyboard.
 
-The bugs repaired by `make fixed` ([`fixes.md`](fixes.md)) are in all three versions, except Klubba's missing introduction, which is a USA bug.
+The bugs repaired by `make fixed` ([`fixes.md`](fixes.md)) are in all three versions, except Klubba's missing introduction (USA)
+and the stolen cargo (Europe and Japan).

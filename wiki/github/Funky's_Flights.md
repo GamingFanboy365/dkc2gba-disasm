@@ -14,6 +14,8 @@
 | 6 | Kongnapped 2 | 3 min | rescue the Kongs again, raising and lowering the water |
 | 7 | Toxic Kongstruction | not stated | rebuild the statue above toxic waste that destroys the copter at a touch |
 
+In Kongstruction, [Flitter](Flitter.md)s carry off the statue parts. In the Europe and Japan versions, a part whose thief is shot right after the theft jumps to the top of the room because of a mistake in the code, and can end up inside the rock. The USA version doesn't have this mistake.
+
 ## Rewards
 
 The first mission unlocks the Gyrocopter for the map. Each mission gives a [Hero Coin](Hero_Coin.md) once, and all of them together a [Photograph](Photograph.md). Best times are kept.

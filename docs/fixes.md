@@ -190,3 +190,22 @@ in the ROM (`08 D0` to `08 D1`) and what the other versions have. The site is ma
 patches don't change.
 
 The introduction should also come up once in an existing USA save, on the next visit, because the flag was never set there.
+
+## Stolen cargo in Funky's Flights (Europe and Japan only)
+
+A Flitter that touches free cargo carries it off: `FlightsCargo_HandleContacts` calls `FlightsFlitter_TakeCargo` and
+`FlightsCargo_StartRespawn`. For about a second it then flies back to its path. If it is hit in that time,
+`FlightsFlitter_HandleMessage` calls `FlightsCargo_Drop(cargo, 1)`. In the USA version the 1 means nothing and the cargo falls
+from where the Flitter is. Europe and Japan put it back where it was taken, with two new fields, but the code
+that fills them has a slip:
+
+```
+FlightsCargo_StartRespawn:
+	ldr r4, [r0]        @ Actor.x
+	str r4, [r5, #0x10] @ respawnX
+	ldr r4, [r0, #4]    @ Actor.y
+	str r4, [r5, #0x10] @ respawnX again, should be #0x14
+```
+
+respawnY stays 0, so the cargo goes to (y, 0). The fix stores the second value at +0x14, which changes one halfword
+(`2C 61` to `6C 61`) at `0x080A1722` (Europe) and `0x080A1E06` (Japan). The site is marked `(eu jp)`, so the USA patch doesn't change.

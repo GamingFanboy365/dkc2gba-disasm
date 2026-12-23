@@ -248,7 +248,7 @@ How far each one was checked (USA version, situations set up in memory):
 * **reproduced**: seen in the original ROM, gone in the fixed one;
 * **forced**: the state that causes it was set by hand, which shows the cause and the fix, not that it comes up in play.
 
-Except for Klubba's greeting, Europe and Japan have the same code at these places. Their fixed ROMs were only run from power-on into Pirate Panic,
+Except for Klubba's greeting and the stolen cargo, Europe and Japan have the same code at these places. Their fixed ROMs were only run from power-on into Pirate Panic,
 where they look the same as the originals, and through the start-up and save tests.
 
 ### Fixed
@@ -288,6 +288,14 @@ where they look the same as the originals, and through the start-up and save tes
   `KlubbaRoom_Update` tests game flag 8 the wrong way round, so the flag that remembers the meeting is never set.
   With the fix the first visit gives the introduction, as the Europe ROM does under the same conditions, and later visits the
   random greetings. The tests went from the first world map straight into Klubba's room.
+* **Stolen cargo jumps to the top of the room, Europe and Japan only** (`fixes/cargo_in_wrong_place.s`, reproduced in both, in the
+  Kongstruction, the World 3 mission of Funky's Flights). The Flitters there steal the statue parts by themselves. Shooting one within about a second of the
+  theft sent cargo from (228,301) to (301,0): its height becomes its x position, and y is 0. With the fix it stays at (228,301), and
+  other Flitters can still steal it. In the USA version it falls from the Flitter, as it should. Two of the five pieces in this
+  mission, at (598,167) and (963,135), would land in the solid rock of the ceiling, where the plane can't get to them. Put
+  there by hand, one was stolen again by another Flitter after about half a minute and the other was still there after four
+  minutes. The tests went straight from the world map into the mission, and the plane was moved next to the cargo; the shots
+  were normal button presses.
 * **Camera stuck at the bottom of the level** (`fixes/camera_below_level.s`, reproduced in Gangplank Galley). When a hit ends
   the lead's turn, the partner takes over where it stands. Near the end of the level, at the Kaboing beside the last gap,
   the two can be far apart, so the point the camera follows jumps more than a hundred pixels in one frame.

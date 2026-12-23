@@ -26,6 +26,8 @@ These changes are in Europe and Japan but not in the USA version. Apart from the
 * The seventh track of Expresso's races opens together with the [[Lost World]].
 * The partner Kong is handled more carefully while being knocked away.
 
+One mistake is only in Europe and Japan: in [[Funky's Flights]], cargo jumps to the top of the room when the player shoots a [[Flitter]] that has just stolen it. This was seen in an emulator.
+
 == Credits ==
 The USA version shortens first names. The other two spell them out and name the European translators.
 
