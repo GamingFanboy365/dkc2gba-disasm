@@ -136,7 +136,7 @@ _080D0104:
 	ldr r7, _080D0148 @ =gTerrain
 	ldr r0, [r7]
 	adds r1, r6, #0
-	bl sub_08015F7C
+	bl Grid_AllocEntries
 	ldr r0, _080D014C @ =gTerrainSegments
 	ldr r4, [r0]
 	movs r5, #0
@@ -692,7 +692,7 @@ _080D050C:
 	ldr r7, _080D0550 @ =gObjGroup4Grid
 	ldr r0, [r7]
 	adds r1, r6, #0
-	bl sub_08015F7C
+	bl Grid_AllocEntries
 	ldr r0, _080D0554 @ =gObjGroup4Segments
 	ldr r4, [r0]
 	movs r5, #0
@@ -1784,8 +1784,8 @@ CallViaR6:
 	bx r7
 	.incbin "baserom_us.gba", 0xD0C76, 0x1E
 
-	thumb_func_start KlubbaChallenge_sub_080D0C94
-KlubbaChallenge_sub_080D0C94:
+	thumb_func_start __divsi3
+__divsi3:
 	cmp r1, #0
 	beq _080D0D1C
 	push {r4}
@@ -1868,18 +1868,18 @@ _080D0D18:
 	mov pc, lr
 _080D0D1C:
 	push {lr}
-	bl sub_080D0D28
+	bl __div0
 	movs r0, #0
 	pop {pc}
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_080D0D28
-sub_080D0D28:
+	thumb_func_start __div0
+__div0:
 	mov pc, lr
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_080D0D2C
-sub_080D0D2C:
+	thumb_func_start __modsi3
+__modsi3:
 	movs r3, #1
 	cmp r1, #0
 	beq _080D0DF0
@@ -1995,13 +1995,13 @@ _080D0DEC:
 	mov pc, lr
 _080D0DF0:
 	push {lr}
-	bl sub_080D0D28
+	bl __div0
 	movs r0, #0
 	pop {pc}
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start Flights_sub_080D0DFC
-Flights_sub_080D0DFC:
+	thumb_func_start __udivsi3
+__udivsi3:
 	cmp r1, #0
 	beq _080D0E6A
 	movs r3, #1
@@ -2068,7 +2068,7 @@ _080D0E64:
 	mov pc, lr
 _080D0E6A:
 	push {lr}
-	bl sub_080D0D28
+	bl __div0
 	movs r0, #0
 	pop {pc}
 
@@ -2129,8 +2129,8 @@ _080D0ECE:
 	pop {r4, r5, pc}
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start Vec_sub_080D0ED4
-Vec_sub_080D0ED4:
+	thumb_func_start strlen
+strlen:
 	push {r4, r5, lr}
 	adds r1, r0, #0
 	adds r5, r1, #0

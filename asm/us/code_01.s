@@ -6,7 +6,7 @@
 	beq _0801000C
 	b _0800FC74
 _0801000C:
-	b BgLayer_sub_080103D0
+	b BgLayer_StreamColumnPart
 _0801000E:
 	adds r5, #4
 	str r5, [sp, #0x30]
@@ -17,7 +17,7 @@ _0801000E:
 	ands r1, r3
 	cmp r1, r0
 	bne _08010022
-	b BgLayer_sub_080103D0
+	b BgLayer_StreamColumnPart
 _08010022:
 	ldr r0, [sp, #0xc]
 	mov r2, sb
@@ -506,11 +506,11 @@ _080103BC:
 	ldr r1, [sp, #0x1c]
 	ands r1, r2
 	cmp r0, r1
-	beq BgLayer_sub_080103D0
+	beq BgLayer_StreamColumnPart
 	b _0801002A
 
-	thumb_func_start BgLayer_sub_080103D0
-BgLayer_sub_080103D0:
+	thumb_func_start BgLayer_StreamColumnPart
+BgLayer_StreamColumnPart:
 _080103D0:
 	add sp, #0x44
 	pop {r3, r4, r5}
@@ -521,8 +521,8 @@ _080103D0:
 	pop {r0}
 	bx r0
 
-	thumb_func_start Background_sub_080103E0
-Background_sub_080103E0:
+	thumb_func_start Background_UpdateScrollA
+Background_UpdateScrollA:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -535,7 +535,7 @@ Background_sub_080103E0:
 	ands r0, r1
 	cmp r0, #0
 	bne _080103FC
-	bl sub_08011A06
+	bl Background_StreamAEnd
 _080103FC:
 	movs r0, #4
 	ands r0, r1
@@ -558,7 +558,7 @@ _0801040E:
 	adds r5, r3, #0
 	cmp r1, r0
 	bne _08010428
-	bl sub_08011A06
+	bl Background_StreamAEnd
 _08010428:
 	ldr r0, _080104DC @ =gBackground
 	ldr r0, [r0]
@@ -699,7 +699,7 @@ _0801051A:
 	ands r0, r1
 	cmp r0, #0
 	bne _08010532
-	bl Background_sub_08010F88
+	bl Background_StreamA2Entry
 _08010532:
 	adds r3, #4
 	str r3, [sp, #0x40]
@@ -709,11 +709,11 @@ _08010532:
 	ands r0, r1
 	ands r1, r5
 	cmp r1, r0
-	bne sub_08010548
-	bl sub_08011A06
+	bne Background_StreamA1
+	bl Background_StreamAEnd
 
-	thumb_func_start sub_08010548
-sub_08010548:
+	thumb_func_start Background_StreamA1
+Background_StreamA1:
 _08010548:
 	ldr r0, _08010558 @ =0x0000029F
 	ldr r1, [sp, #0x38]
@@ -2045,12 +2045,12 @@ _08010F6E:
 	ands r1, r2
 	cmp r0, r1
 	beq _08010F84
-	bl sub_08010548
+	bl Background_StreamA1
 _08010F84:
-	bl sub_08011A06
+	bl Background_StreamAEnd
 
-	thumb_func_start Background_sub_08010F88
-Background_sub_08010F88:
+	thumb_func_start Background_StreamA2Entry
+Background_StreamA2Entry:
 	adds r3, #4
 	str r3, [sp, #0x58]
 	movs r1, #8
@@ -2059,11 +2059,11 @@ Background_sub_08010F88:
 	ands r0, r1
 	ands r1, r5
 	cmp r1, r0
-	bne sub_08010F9E
-	bl sub_08011A06
+	bne Background_StreamA2
+	bl Background_StreamAEnd
 
-	thumb_func_start sub_08010F9E
-sub_08010F9E:
+	thumb_func_start Background_StreamA2
+Background_StreamA2:
 _08010F9E:
 	ldr r0, _08010FB0 @ =0x0000029F
 	ldr r3, [sp, #0x38]
@@ -3416,11 +3416,11 @@ _080119F0:
 	ldr r1, [sp, #0x3c]
 	ands r1, r2
 	cmp r0, r1
-	beq sub_08011A06
-	bl sub_08010F9E
+	beq Background_StreamAEnd
+	bl Background_StreamA2
 
-	thumb_func_start sub_08011A06
-sub_08011A06:
+	thumb_func_start Background_StreamAEnd
+Background_StreamAEnd:
 _08011A06:
 	add sp, #0x74
 	pop {r3, r4, r5}
@@ -3432,8 +3432,8 @@ _08011A06:
 	bx r0
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start Background_sub_08011A18
-Background_sub_08011A18:
+	thumb_func_start Background_UpdateScrollB
+Background_UpdateScrollB:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -3446,7 +3446,7 @@ Background_sub_08011A18:
 	ands r0, r1
 	cmp r0, #0
 	bne _08011A34
-	bl sub_08012D10
+	bl Background_StreamBEnd
 _08011A34:
 	movs r0, #2
 	ands r0, r1
@@ -3468,7 +3468,7 @@ _08011A46:
 	ands r0, r2
 	cmp r1, r0
 	bne _08011A5E
-	bl sub_08012D10
+	bl Background_StreamBEnd
 _08011A5E:
 	ldr r0, _08011B1C @ =gBackground
 	ldr r0, [r0]
@@ -3610,7 +3610,7 @@ _08011B58:
 	ands r0, r1
 	cmp r0, #0
 	bne _08011B68
-	bl Background_sub_0801242E
+	bl Background_StreamB2Entry
 _08011B68:
 	adds r4, #4
 	str r4, [sp, #0x40]
@@ -3621,7 +3621,7 @@ _08011B68:
 	ands r1, r3
 	cmp r1, r0
 	bne _08011B7E
-	bl sub_08012D10
+	bl Background_StreamBEnd
 _08011B7E:
 	ldr r2, [sp, #0x24]
 	ldr r3, [sp, #0x28]
@@ -3629,8 +3629,8 @@ _08011B7E:
 	muls r1, r3, r1
 	str r1, [sp, #0x70]
 
-	thumb_func_start sub_08011B88
-sub_08011B88:
+	thumb_func_start Background_StreamB1
+Background_StreamB1:
 	movs r1, #0x1f
 	ldr r5, [sp, #0x38]
 	ands r5, r1
@@ -4770,12 +4770,12 @@ _08012414:
 	ands r1, r2
 	cmp r0, r1
 	beq _0801242A
-	bl sub_08011B88
+	bl Background_StreamB1
 _0801242A:
-	bl sub_08012D10
+	bl Background_StreamBEnd
 
-	thumb_func_start Background_sub_0801242E
-Background_sub_0801242E:
+	thumb_func_start Background_StreamB2Entry
+Background_StreamB2Entry:
 	adds r4, #4
 	str r4, [sp, #0x58]
 	movs r1, #8
@@ -4785,7 +4785,7 @@ Background_sub_0801242E:
 	ands r1, r3
 	cmp r1, r0
 	bne _08012444
-	bl sub_08012D10
+	bl Background_StreamBEnd
 _08012444:
 	ldr r0, [sp, #0x24]
 	ldr r1, [sp, #0x28]
@@ -4793,8 +4793,8 @@ _08012444:
 	muls r5, r1, r5
 	str r5, [sp, #0x70]
 
-	thumb_func_start sub_0801244E
-sub_0801244E:
+	thumb_func_start Background_StreamB2
+Background_StreamB2:
 	movs r1, #0x1f
 	ldr r2, [sp, #0x38]
 	ands r2, r1
@@ -5950,11 +5950,11 @@ _08012CFA:
 	ldr r1, [sp, #0x3c]
 	ands r1, r2
 	cmp r0, r1
-	beq sub_08012D10
-	bl sub_0801244E
+	beq Background_StreamBEnd
+	bl Background_StreamB2
 
-	thumb_func_start sub_08012D10
-sub_08012D10:
+	thumb_func_start Background_StreamBEnd
+Background_StreamBEnd:
 _08012D10:
 	add sp, #0x74
 	pop {r3, r4, r5}
@@ -5965,8 +5965,8 @@ _08012D10:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_08012D20
-sub_08012D20:
+	thumb_func_start Room_IsRoom147Or148
+Room_IsRoom147Or148:
 	push {lr}
 	ldr r0, _08012D38 @ =gBackground
 	ldr r0, [r0]
@@ -6140,8 +6140,8 @@ _08012E3A:
 	bx r0
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start RoomFx_sub_08012E50
-RoomFx_sub_08012E50:
+	thumb_func_start BgPalette_CopyToWork
+BgPalette_CopyToWork:
 	push {r4, lr}
 	ldr r4, _08012EA8 @ =0x030009B0
 	ldrb r0, [r4, #0x1d]
@@ -6191,8 +6191,8 @@ _08012EA8:
 _08012EAC:
 	.word 0x001FFFFF
 
-	thumb_func_start Ending_sub_08012EB0
-Ending_sub_08012EB0:
+	thumb_func_start HDma_FreeBuffers
+HDma_FreeBuffers:
 	push {r4, lr}
 	lsls r0, r0, #5
 	ldr r1, _08012EDC @ =0x030009B0
@@ -7066,7 +7066,7 @@ _080134FA:
 	mov r1, sp
 	movs r2, #0
 	movs r3, #0
-	bl sub_08015E60
+	bl ParticlesArm_Entry
 	b _08013528
 _08013510:
 	.word gParticlePool
@@ -7079,7 +7079,7 @@ _08013518:
 	ldr r3, [r0, #0x5c]
 	adds r0, r4, #0
 	mov r1, sp
-	bl sub_08015E60
+	bl ParticlesArm_Entry
 _08013528:
 	ldr r0, _08013544 @ =gGamePaused
 	ldrb r1, [r0]
@@ -7516,8 +7516,8 @@ _0801381C:
 _08013820:
 	.word 0x0000E0FF
 
-	thumb_func_start sub_08013824
-sub_08013824:
+	thumb_func_start Blend_SetBrightness
+Blend_SetBrightness:
 	ldr r2, _08013838 @ =0x04000054
 	ldrh r3, [r2]
 	ldr r1, _0801383C @ =0x0000FFE0
@@ -8411,16 +8411,16 @@ arm_0801431C:
 	add r1, pc, #1
 	bx r1
 
-	thumb_func_start sub_0801432C
-sub_0801432C:
+	thumb_func_start RandomThumb_Return
+RandomThumb_Return:
 	movs r0, r0
 	movs r0, r0
 	pop {r1}
 	bx r1
 	.incbin "baserom_us.gba", 0x14334, 0xC
 
-	thumb_func_start sub_08014340
-sub_08014340:
+	thumb_func_start RandomBelow_rThumb
+RandomBelow_rThumb:
 	push {lr}
 	push {r0}
 	adds r0, r1, #0
@@ -8429,8 +8429,8 @@ sub_08014340:
 	bx pc
 	.hword 0x0000 @ alignment padding
 
-	arm_func_start arm_08014350
-arm_08014350:
+	arm_func_start RandomBelowArm
+RandomBelowArm:
 	umull r1, r0, r3, r0
 	add r1, pc, #1
 	bx r1
@@ -8466,8 +8466,8 @@ FixedMul16:
 	add r2, pc, #1
 	bx r2
 
-	thumb_func_start sub_080143A8
-sub_080143A8:
+	thumb_func_start RandomBelowArm_Return
+RandomBelowArm_Return:
 	movs r0, r0
 	movs r0, r0
 	movs r0, r0
@@ -8672,8 +8672,8 @@ _08014564:
 _08014568:
 	.word 0x00004003
 
-	thumb_func_start Frontend_sub_0801456C
-Frontend_sub_0801456C:
+	thumb_func_start Link_ResetState
+Link_ResetState:
 	ldr r2, _08014590 @ =0x03000A58
 	ldr r3, [r2]
 	adds r0, r3, #0
@@ -8877,8 +8877,8 @@ _08014710:
 _08014714:
 	.word 0x03000A20
 
-	thumb_func_start sub_08014718
-sub_08014718:
+	thumb_func_start Link_IsAllocated
+Link_IsAllocated:
 	push {lr}
 	ldr r0, _08014728 @ =0x03000A58
 	ldr r0, [r0]
@@ -8896,10 +8896,10 @@ _0801472E:
 	bx r1
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start LinkLobby_sub_08014734
-LinkLobby_sub_08014734:
+	thumb_func_start Link_UpdateHandshake
+Link_UpdateHandshake:
 	push {r4, r5, lr}
-	bl LinkLobby_sub_08014F8C
+	bl Link_TryStart
 	ldr r2, _0801474C @ =0x03000A58
 	ldr r1, [r2]
 	adds r0, r1, #0
@@ -8934,7 +8934,7 @@ _08014750:
 	bne _08014788
 	movs r0, #1
 	strb r0, [r2]
-	bl LinkLobby_sub_08014F18
+	bl Link_StartTimerIrq
 	b _080147D0
 	.hword 0x0000 @ alignment padding
 _08014784:
@@ -9049,13 +9049,13 @@ _0801484A:
 	orrs r0, r1
 	str r0, [r2]
 	movs r0, #1
-	bl LinkLobby_sub_08014FF4
+	bl Link_CheckPlayerTimeout
 	adds r4, r0, #1
 	movs r0, #2
-	bl LinkLobby_sub_08014FF4
+	bl Link_CheckPlayerTimeout
 	adds r4, r4, r0
 	movs r0, #3
-	bl LinkLobby_sub_08014FF4
+	bl Link_CheckPlayerTimeout
 	adds r4, r4, r0
 _0801486C:
 	adds r0, r4, #0
@@ -9064,8 +9064,8 @@ _0801486E:
 	pop {r1}
 	bx r1
 
-	thumb_func_start LinkLobby_sub_08014874
-LinkLobby_sub_08014874:
+	thumb_func_start Link_SetPlayerCount
+Link_SetPlayerCount:
 	ldr r1, _080148A0 @ =0x03000A58
 	ldr r1, [r1]
 	mov ip, r1
@@ -9091,8 +9091,8 @@ LinkLobby_sub_08014874:
 _080148A0:
 	.word 0x03000A58
 
-	thumb_func_start sub_080148A4
-sub_080148A4:
+	thumb_func_start Link_HasNoError
+Link_HasNoError:
 	push {lr}
 	ldr r0, _080148BC @ =0x03000A58
 	ldr r0, [r0]
@@ -9114,8 +9114,8 @@ _080148C2:
 	bx r1
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start LinkLobby_sub_080148C8
-LinkLobby_sub_080148C8:
+	thumb_func_start Link_IsPlayerPresent
+Link_IsPlayerPresent:
 	push {lr}
 	ldr r1, _080148E0 @ =0x03000A58
 	ldr r2, [r1]
@@ -9137,13 +9137,13 @@ _080148E6:
 	bx r1
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_080148EC
-sub_080148EC:
+	thumb_func_start Link_GetPacketSize
+Link_GetPacketSize:
 	movs r0, #0x10
 	bx lr
 
-	thumb_func_start sub_080148F0
-sub_080148F0:
+	thumb_func_start Link_GetPlayerCount
+Link_GetPlayerCount:
 	ldr r0, _080148F8 @ =0x03000A58
 	ldr r0, [r0]
 	ldr r0, [r0, #0x2c]
@@ -9180,8 +9180,8 @@ _08014928:
 _0801492C:
 	.word 0x04000200
 
-	thumb_func_start sub_08014930
-sub_08014930:
+	thumb_func_start Link_Stub
+Link_Stub:
 	bx lr
 	.hword 0x0000 @ alignment padding
 
@@ -9646,7 +9646,7 @@ Link_QueuePacket:
 	ldrb r2, [r0]
 	adds r0, r5, #0
 	movs r1, #0x10
-	bl Link_sub_08014F6C
+	bl Link_CheckPacketSum
 	cmp r0, #0
 	bne _08014CAE
 	mov r0, r8
@@ -9683,7 +9683,7 @@ Link_BuildPacket:
 	bl Bios_CpuSet
 	adds r0, r5, #0
 	movs r1, #0x10
-	bl Link_sub_08015C18
+	bl SumBytes16
 	ldr r1, [r4]
 	adds r1, #0x7c
 	movs r2, #0
@@ -9697,8 +9697,8 @@ Link_BuildPacket:
 _08014CE8:
 	.word 0x03000A58
 
-	thumb_func_start sub_08014CEC
-sub_08014CEC:
+	thumb_func_start Link_GetByte68
+Link_GetByte68:
 	ldr r0, _08014CF8 @ =0x03000A58
 	ldr r0, [r0]
 	adds r0, #0x68
@@ -9708,8 +9708,8 @@ sub_08014CEC:
 _08014CF8:
 	.word 0x03000A58
 
-	thumb_func_start sub_08014CFC
-sub_08014CFC:
+	thumb_func_start Link_GetPlayerId
+Link_GetPlayerId:
 	ldr r0, _08014D08 @ =0x03000A58
 	ldr r0, [r0]
 	adds r0, #0xeb
@@ -9719,8 +9719,8 @@ sub_08014CFC:
 _08014D08:
 	.word 0x03000A58
 
-	thumb_func_start sub_08014D0C
-sub_08014D0C:
+	thumb_func_start Link_GetError
+Link_GetError:
 	ldr r0, _08014D18 @ =0x03000A58
 	ldr r0, [r0]
 	adds r0, #0xd4
@@ -9730,8 +9730,8 @@ sub_08014D0C:
 _08014D18:
 	.word 0x03000A58
 
-	thumb_func_start sub_08014D1C
-sub_08014D1C:
+	thumb_func_start Link_TakeTimeout
+Link_TakeTimeout:
 	ldr r0, _08014D2C @ =0x03000A58
 	ldr r1, [r0]
 	adds r1, #0xd8
@@ -9743,8 +9743,8 @@ sub_08014D1C:
 _08014D2C:
 	.word 0x03000A58
 
-	thumb_func_start sub_08014D30
-sub_08014D30:
+	thumb_func_start Link_ClearFrameFlag
+Link_ClearFrameFlag:
 	ldr r0, _08014D40 @ =0x03000A58
 	ldr r0, [r0]
 	adds r0, #0xe9
@@ -9756,8 +9756,8 @@ sub_08014D30:
 _08014D40:
 	.word 0x03000A58
 
-	thumb_func_start sub_08014D44
-sub_08014D44:
+	thumb_func_start Link_StartExchange
+Link_StartExchange:
 	push {r4, lr}
 	ldr r4, _08014D64 @ =0x03000A58
 	ldr r0, [r4]
@@ -9765,7 +9765,7 @@ sub_08014D44:
 	ldr r0, [r0]
 	cmp r0, #0
 	bne _08014D56
-	bl sub_08014D30
+	bl Link_ClearFrameFlag
 _08014D56:
 	ldr r0, [r4]
 	adds r0, #0xe4
@@ -9786,7 +9786,7 @@ SpriteWave_Free:
 	ldr r0, [r0]
 	cmp r0, #0
 	beq _08014D7A
-	bl sub_08014D30
+	bl Link_ClearFrameFlag
 _08014D7A:
 	ldr r0, [r4]
 	adds r0, #0xe4
@@ -9798,8 +9798,8 @@ _08014D7A:
 _08014D88:
 	.word 0x03000A58
 
-	thumb_func_start sub_08014D8C
-sub_08014D8C:
+	thumb_func_start Link_IsExchanging
+Link_IsExchanging:
 	ldr r0, _08014D98 @ =0x03000A58
 	ldr r0, [r0]
 	adds r0, #0xe4
@@ -9809,8 +9809,8 @@ sub_08014D8C:
 _08014D98:
 	.word 0x03000A58
 
-	thumb_func_start sub_08014D9C
-sub_08014D9C:
+	thumb_func_start Link_TestPacket
+Link_TestPacket:
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	ldr r0, _08014DD4 @ =0x03000A58
@@ -10004,8 +10004,8 @@ _08014F08:
 	bx r1
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start LinkLobby_sub_08014F18
-LinkLobby_sub_08014F18:
+	thumb_func_start Link_StartTimerIrq
+Link_StartTimerIrq:
 	push {r4, lr}
 	ldr r3, _08014F50 @ =0x04000208
 	movs r4, #0
@@ -10047,17 +10047,17 @@ _08014F60:
 _08014F64:
 	.word 0x04000202
 
-	thumb_func_start LinkLobby_sub_08014F68
-LinkLobby_sub_08014F68:
+	thumb_func_start Link_StartStub
+Link_StartStub:
 	bx lr
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start Link_sub_08014F6C
-Link_sub_08014F6C:
+	thumb_func_start Link_CheckPacketSum
+Link_CheckPacketSum:
 	push {r4, lr}
 	lsls r4, r2, #0x18
 	lsrs r4, r4, #0x18
-	bl Link_sub_08015C18
+	bl SumBytes16
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	cmp r4, r0
@@ -10072,8 +10072,8 @@ _08014F84:
 	bx r1
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start LinkLobby_sub_08014F8C
-LinkLobby_sub_08014F8C:
+	thumb_func_start Link_TryStart
+Link_TryStart:
 	push {r4, r5, r6, lr}
 	ldr r3, _08014FB0 @ =0x03000A58
 	ldr r0, [r3]
@@ -10107,13 +10107,13 @@ _08014FB8:
 	ldr r0, [r3]
 	adds r0, #0x68
 	strb r6, [r0]
-	bl LinkLobby_sub_08014F18
+	bl Link_StartTimerIrq
 	b _08014FDC
 _08014FD2:
 	ldr r0, [r3]
 	adds r0, #0x68
 	strb r5, [r0]
-	bl LinkLobby_sub_08014F68
+	bl Link_StartStub
 _08014FDC:
 	ldr r0, _08014FF0 @ =0x03000A58
 	ldr r1, [r0]
@@ -10130,8 +10130,8 @@ _08014FEA:
 _08014FF0:
 	.word 0x03000A58
 
-	thumb_func_start LinkLobby_sub_08014FF4
-LinkLobby_sub_08014FF4:
+	thumb_func_start Link_CheckPlayerTimeout
+Link_CheckPlayerTimeout:
 	push {r4, r5, r6, r7, lr}
 	adds r3, r0, #0
 	movs r7, #0
@@ -10498,7 +10498,7 @@ LinkLobby_Draw:
 	bne _080152F8
 	bl LinkLobby_UpdateConnection
 _080152F8:
-	bl LinkLobby_sub_08015800
+	bl LinkLobby_UpdatePlayers
 	bl LinkLobby_UpdateMessage
 	bl LinkLobby_DrawPlayers
 	ldr r1, [r4]
@@ -10610,7 +10610,7 @@ _080153BA:
 _080153D8:
 	.word 0x0300001C
 _080153DC:
-	bl sub_08014CFC
+	bl Link_GetPlayerId
 	adds r1, r0, #0
 	cmp r1, #0
 	bne _080153EA
@@ -10706,7 +10706,7 @@ _08015486:
 LinkLobby_UpdateConnection:
 	push {r4, r5, r6, lr}
 	movs r6, #0
-	bl LinkLobby_sub_08014734
+	bl Link_UpdateHandshake
 	adds r5, r0, #0
 	cmp r5, #1
 	ble _080154C6
@@ -10723,11 +10723,11 @@ _080154AE:
 	cmp r4, #3
 	bgt _080154C6
 	adds r0, r4, #0
-	bl LinkLobby_sub_080148C8
+	bl Link_IsPlayerPresent
 	cmp r0, #0
 	beq _080154C6
 	adds r0, r4, #0
-	bl LinkLobby_sub_08015930
+	bl LinkLobby_IsVersionSame
 	cmp r0, #0
 	bne _080154A4
 _080154C6:
@@ -10799,8 +10799,8 @@ _0801553A:
 _08015540:
 	.word 0x0300001C
 
-	thumb_func_start LinkLobby_sub_08015544
-LinkLobby_sub_08015544:
+	thumb_func_start LinkLobby_IsPlayerReady
+LinkLobby_IsPlayerReady:
 	adds r2, r0, #0
 	ldr r0, _08015558 @ =0x0300001C
 	ldr r0, [r0]
@@ -10814,8 +10814,8 @@ LinkLobby_sub_08015544:
 _08015558:
 	.word 0x0300001C
 
-	thumb_func_start LinkLobby_sub_0801555C
-LinkLobby_sub_0801555C:
+	thumb_func_start LinkLobby_HasEnoughPlayers
+LinkLobby_HasEnoughPlayers:
 	push {lr}
 	movs r2, #0
 	ldr r0, _0801557C @ =0x0300001C
@@ -10842,8 +10842,8 @@ LinkLobby_DrawPlayers:
 	mov r7, sb
 	mov r6, r8
 	push {r6, r7}
-	bl sub_08014CFC
-	bl LinkLobby_sub_08015544
+	bl Link_GetPlayerId
+	bl LinkLobby_IsPlayerReady
 	cmp r0, #0
 	beq _08015596
 	b _080156AC
@@ -10994,9 +10994,9 @@ _080156B2:
 	adds r0, r0, r4
 	movs r3, #0
 	ldrsh r6, [r0, r3]
-	bl sub_08014CFC
+	bl Link_GetPlayerId
 	mov r0, sb
-	bl LinkLobby_sub_08015544
+	bl LinkLobby_IsPlayerReady
 	cmp r0, #0
 	beq _08015704
 	ldr r0, [r5]
@@ -11148,8 +11148,8 @@ _080157F2:
 	bx r0
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start LinkLobby_sub_08015800
-LinkLobby_sub_08015800:
+	thumb_func_start LinkLobby_UpdatePlayers
+LinkLobby_UpdatePlayers:
 	push {r4, lr}
 	ldr r4, _0801584C @ =0x0300001C
 	ldr r0, [r4]
@@ -11158,11 +11158,11 @@ LinkLobby_sub_08015800:
 	ldrsh r0, [r0, r1]
 	cmp r0, #0
 	bne _08015844
-	bl LinkLobby_sub_0801555C
+	bl LinkLobby_HasEnoughPlayers
 	cmp r0, #0
 	beq _08015844
-	bl sub_08014CFC
-	bl LinkLobby_sub_08015544
+	bl Link_GetPlayerId
+	bl LinkLobby_IsPlayerReady
 	cmp r0, #0
 	beq _08015844
 	ldr r0, _08015850 @ =0x03000040
@@ -11175,7 +11175,7 @@ LinkLobby_sub_08015800:
 	adds r0, #0x46
 	movs r1, #0
 	ldrsh r0, [r0, r1]
-	bl LinkLobby_sub_08014874
+	bl Link_SetPlayerCount
 	ldr r0, [r4]
 	adds r0, #0x4a
 	movs r1, #1
@@ -11302,8 +11302,8 @@ _08015928:
 _0801592C:
 	.word 0x03000284
 
-	thumb_func_start LinkLobby_sub_08015930
-LinkLobby_sub_08015930:
+	thumb_func_start LinkLobby_IsVersionSame
+LinkLobby_IsVersionSame:
 	push {lr}
 	ldr r3, _0801595C @ =0x0300001C
 	ldr r2, [r3]
@@ -11399,8 +11399,8 @@ _080159DC:
 _080159E0:
 	.word 0x03000284
 
-	thumb_func_start sub_080159E4
-sub_080159E4:
+	thumb_func_start LinkKeys_CheckStart
+LinkKeys_CheckStart:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	adds r2, r1, #0
@@ -11468,8 +11468,8 @@ _08015A56:
 	pop {r1}
 	bx r1
 
-	thumb_func_start Flights_sub_08015A5C
-Flights_sub_08015A5C:
+	thumb_func_start LinkKeys_CheckSelect
+LinkKeys_CheckSelect:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	ldr r0, _08015A88 @ =0x03000284
@@ -11509,11 +11509,11 @@ _08015A9A:
 	pop {r1}
 	bx r1
 
-	thumb_func_start Flights_sub_08015AA0
-Flights_sub_08015AA0:
+	thumb_func_start LinkKeys_IsLocalPlayer
+LinkKeys_IsLocalPlayer:
 	push {r4, lr}
 	adds r4, r0, #0
-	bl sub_08014CFC
+	bl Link_GetPlayerId
 	movs r2, #0
 	ldr r1, [r4]
 	cmp r1, r0
@@ -11526,8 +11526,8 @@ _08015AB2:
 	bx r1
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_08015ABC
-sub_08015ABC:
+	thumb_func_start LinkKeys_GetHeld
+LinkKeys_GetHeld:
 	ldr r1, _08015AC8 @ =0x03000040
 	ldr r0, [r0]
 	lsls r0, r0, #1
@@ -11537,8 +11537,8 @@ sub_08015ABC:
 _08015AC8:
 	.word 0x03000040
 
-	thumb_func_start sub_08015ACC
-sub_08015ACC:
+	thumb_func_start LinkKeys_GetNew
+LinkKeys_GetNew:
 	ldr r1, _08015AD8 @ =0x030000D8
 	ldr r0, [r0]
 	lsls r0, r0, #1
@@ -11549,8 +11549,8 @@ _08015AD8:
 	.word 0x030000D8
 	.incbin "baserom_us.gba", 0x15ADC, 0x13C
 
-	thumb_func_start Link_sub_08015C18
-Link_sub_08015C18:
+	thumb_func_start SumBytes16
+SumBytes16:
 	movs r2, #0x10
 	subs r3, r2, r1
 	subs r1, r0, r3
@@ -11558,8 +11558,8 @@ Link_sub_08015C18:
 	lsls r3, r3, #2
 	add pc, r3
 
-	thumb_func_start sub_08015C24
-sub_08015C24:
+	thumb_func_start SumBytes16_Unrolled
+SumBytes16_Unrolled:
 	mov r8, r8
 	ldrb r2, [r1]
 	adds r0, r0, r2
@@ -11598,8 +11598,8 @@ sub_08015C24:
 	bx lr
 	.incbin "baserom_us.gba", 0x15C6C, 0x1F4
 
-	thumb_func_start sub_08015E60
-sub_08015E60:
+	thumb_func_start ParticlesArm_Entry
+ParticlesArm_Entry:
 	bx pc
 	.hword 0x0000 @ alignment padding
 
@@ -11680,7 +11680,7 @@ _08015EC4:
 	lsls r2, r2, #2
 	adds r2, r2, r7
 	push {r3}
-	bl Particles_sub_0800908C
+	bl Particles_ResetOamState
 	pop {r3}
 _08015F02:
 	adds r3, #0x14
@@ -11745,8 +11745,8 @@ Grid_Create:
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_08015F7C
-sub_08015F7C:
+	thumb_func_start Grid_AllocEntries
+Grid_AllocEntries:
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r0, r1, #0
@@ -11775,8 +11775,8 @@ _08015FA2:
 	bx r0
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start Grid_sub_08015FB0
-Grid_sub_08015FB0:
+	thumb_func_start Grid_AddEntry
+Grid_AddEntry:
 	push {r4, r5, lr}
 	ldr r3, [r0, #0x20]
 	lsls r5, r3, #3
@@ -11922,7 +11922,7 @@ _080160A4:
 _080160A8:
 	.word 0x0300013C
 _080160AC:
-	.word sub_080162C4+1
+	.word NpcCandy_StateIdle+1
 
 	thumb_func_start NpcCandy_Update
 NpcCandy_Update:
@@ -11946,8 +11946,8 @@ NpcCandy_Destroy:
 	pop {r0}
 	bx r0
 
-	thumb_func_start SwankyQuiz_sub_080160D4
-SwankyQuiz_sub_080160D4:
+	thumb_func_start NpcCandy_LookAt
+NpcCandy_LookAt:
 	push {r4, r5, lr}
 	adds r3, r0, #0
 	ldr r0, _0801610C @ =0x0300016C
@@ -11981,7 +11981,7 @@ _0801610C:
 _08016110:
 	.word 0x03000030
 _08016114:
-	.word sub_0801612C+1
+	.word NpcCandy_StateLook+1
 _08016118:
 	adds r4, #0x9c
 	adds r2, #1
@@ -11995,8 +11995,8 @@ _08016124:
 	bx r0
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_0801612C
-sub_0801612C:
+	thumb_func_start NpcCandy_StateLook
+NpcCandy_StateLook:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	adds r5, r1, #0
@@ -12048,7 +12048,7 @@ _08016182:
 	b _080161CC
 	.hword 0x0000 @ alignment padding
 _08016190:
-	.word sub_0801620C+1
+	.word NpcCandy_StateLookBackIdle+1
 _08016194:
 	ldr r0, [r4, #0x18]
 	ldrh r1, [r0, #0x16]
@@ -12084,8 +12084,8 @@ _080161CC:
 	bx r0
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_080161D4
-sub_080161D4:
+	thumb_func_start NpcCandy_StateLookBack
+NpcCandy_StateLookBack:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, [r4, #0xc]
@@ -12114,10 +12114,10 @@ _080161FC:
 _08016204:
 	.word 0x08542954
 _08016208:
-	.word sub_0801612C+1
+	.word NpcCandy_StateLook+1
 
-	thumb_func_start sub_0801620C
-sub_0801620C:
+	thumb_func_start NpcCandy_StateLookBackIdle
+NpcCandy_StateLookBackIdle:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, [r4, #0xc]
@@ -12150,10 +12150,10 @@ _0801623E:
 _08016244:
 	.word 0x08542954
 _08016248:
-	.word sub_080162C4+1
+	.word NpcCandy_StateIdle+1
 
-	thumb_func_start sub_0801624C
-sub_0801624C:
+	thumb_func_start NpcCandy_StateGesture
+NpcCandy_StateGesture:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, [r4, #0xc]
@@ -12182,10 +12182,10 @@ _08016274:
 _0801627C:
 	.word 0x08542960
 _08016280:
-	.word sub_080162F4+1
+	.word NpcCandy_StateGestureHold+1
 
-	thumb_func_start sub_08016284
-sub_08016284:
+	thumb_func_start NpcCandy_StateGestureEnd
+NpcCandy_StateGestureEnd:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, [r4, #0xc]
@@ -12218,10 +12218,10 @@ _080162B6:
 _080162BC:
 	.word 0x08542960
 _080162C0:
-	.word sub_080162C4+1
+	.word NpcCandy_StateIdle+1
 
-	thumb_func_start sub_080162C4
-sub_080162C4:
+	thumb_func_start NpcCandy_StateIdle
+NpcCandy_StateIdle:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r1, [r1]
@@ -12233,7 +12233,7 @@ sub_080162C4:
 	b _080162E8
 	.hword 0x0000 @ alignment padding
 _080162D8:
-	.word sub_080161D4+1
+	.word NpcCandy_StateLookBack+1
 _080162DC:
 	movs r0, #0x3c
 	bl RandomBelow
@@ -12247,10 +12247,10 @@ _080162EA:
 	pop {r0}
 	bx r0
 _080162F0:
-	.word sub_0801624C+1
+	.word NpcCandy_StateGesture+1
 
-	thumb_func_start sub_080162F4
-sub_080162F4:
+	thumb_func_start NpcCandy_StateGestureHold
+NpcCandy_StateGestureHold:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r1, [r1]
@@ -12271,7 +12271,7 @@ _08016310:
 	bx r0
 	.hword 0x0000 @ alignment padding
 _08016318:
-	.word sub_08016284+1
+	.word NpcCandy_StateGestureEnd+1
 
 	thumb_func_start NpcSwanky_Init
 NpcSwanky_Init:
@@ -12535,7 +12535,7 @@ NpcWrinkly_Init:
 _080164E8:
 	.word 0x0000FFD8
 _080164EC:
-	.word NpcWrinkly_State_08016644+1
+	.word NpcWrinkly_StateTalk+1
 
 	thumb_func_start NpcWrinkly_Update
 NpcWrinkly_Update:
@@ -12557,8 +12557,8 @@ NpcWrinkly_Destroy:
 	pop {r0}
 	bx r0
 
-	thumb_func_start Intro_sub_08016510
-Intro_sub_08016510:
+	thumb_func_start NpcWrinkly_Find
+NpcWrinkly_Find:
 	push {r4, lr}
 	ldr r0, _08016530 @ =0x0300016C
 	ldr r1, [r0]
@@ -12592,8 +12592,8 @@ _08016542:
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_08016548
-sub_08016548:
+	thumb_func_start NpcWrinkly_StateIdle
+NpcWrinkly_StateIdle:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, [r4, #0xc]
@@ -12633,7 +12633,7 @@ _08016590:
 _08016594:
 	.word 0x08542A24
 _08016598:
-	.word sub_080165AC+1
+	.word NpcWrinkly_StateBlink+1
 _0801659C:
 	ldr r0, _080165A8 @ =0x080165F9
 _0801659E:
@@ -12644,10 +12644,10 @@ _080165A0:
 	bx r0
 	.hword 0x0000 @ alignment padding
 _080165A8:
-	.word sub_080165F8+1
+	.word NpcWrinkly_StateTurnPage+1
 
-	thumb_func_start sub_080165AC
-sub_080165AC:
+	thumb_func_start NpcWrinkly_StateBlink
+NpcWrinkly_StateBlink:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, [r4, #0xc]
@@ -12685,10 +12685,10 @@ _080165EC:
 _080165F0:
 	.word 0x08542A38
 _080165F4:
-	.word sub_08016548+1
+	.word NpcWrinkly_StateIdle+1
 
-	thumb_func_start sub_080165F8
-sub_080165F8:
+	thumb_func_start NpcWrinkly_StateTurnPage
+NpcWrinkly_StateTurnPage:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, [r4, #0xc]
@@ -12726,10 +12726,10 @@ _08016638:
 _0801663C:
 	.word 0x08542A78
 _08016640:
-	.word sub_08016548+1
+	.word NpcWrinkly_StateIdle+1
 
-	thumb_func_start NpcWrinkly_State_08016644
-NpcWrinkly_State_08016644:
+	thumb_func_start NpcWrinkly_StateTalk
+NpcWrinkly_StateTalk:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, [r4, #0xc]
@@ -12767,7 +12767,7 @@ _08016684:
 _08016688:
 	.word 0x085429EC
 _0801668C:
-	.word sub_08016548+1
+	.word NpcWrinkly_StateIdle+1
 
 	thumb_func_start Room_IsKlubbaRoom
 Room_IsKlubbaRoom:
@@ -12877,7 +12877,7 @@ _08016744:
 _08016748:
 	.word 0x0300013C
 _0801674C:
-	.word sub_080167F0+1
+	.word NpcKlubba_StateIdle+1
 
 	thumb_func_start NpcKlubba_Update
 NpcKlubba_Update:
@@ -12944,8 +12944,8 @@ _080167B6:
 	pop {r1}
 	bx r1
 
-	thumb_func_start KlubbaRoom_sub_080167BC
-KlubbaRoom_sub_080167BC:
+	thumb_func_start NpcKlubba_StartClub
+NpcKlubba_StartClub:
 	push {lr}
 	bl NpcKlubba_Find
 	ldr r1, _080167CC @ =0x08016849
@@ -12954,10 +12954,10 @@ KlubbaRoom_sub_080167BC:
 	bx r0
 	.hword 0x0000 @ alignment padding
 _080167CC:
-	.word KlubbaRoom_State_08016848+1
+	.word NpcKlubba_StateClub+1
 
-	thumb_func_start KlubbaRoom_sub_080167D0
-KlubbaRoom_sub_080167D0:
+	thumb_func_start NpcKlubba_IsClubbing
+NpcKlubba_IsClubbing:
 	push {lr}
 	bl NpcKlubba_Find
 	ldr r1, [r0, #0x20]
@@ -12968,7 +12968,7 @@ KlubbaRoom_sub_080167D0:
 	b _080167EA
 	.hword 0x0000 @ alignment padding
 _080167E4:
-	.word KlubbaRoom_State_08016848+1
+	.word NpcKlubba_StateClub+1
 _080167E8:
 	movs r0, #0
 _080167EA:
@@ -12976,8 +12976,8 @@ _080167EA:
 	bx r1
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_080167F0
-sub_080167F0:
+	thumb_func_start NpcKlubba_StateIdle
+NpcKlubba_StateIdle:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	ldr r0, [r4, #0xc]
@@ -13022,8 +13022,8 @@ _08016832:
 _08016844:
 	.word 0x08542B30
 
-	thumb_func_start KlubbaRoom_State_08016848
-KlubbaRoom_State_08016848:
+	thumb_func_start NpcKlubba_StateClub
+NpcKlubba_StateClub:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, [r4, #0xc]
@@ -13079,7 +13079,7 @@ _080168A6:
 	ldr r0, _080168E4 @ =0x080167F1
 	str r0, [r4, #0x20]
 _080168B8:
-	bl KlubbaRoom_sub_08081144
+	bl Player_IsClubbed
 	cmp r0, #0
 	bne _08016902
 	ldr r0, [r4, #0x18]
@@ -13101,13 +13101,13 @@ _080168B8:
 _080168E0:
 	.word 0x08542B44
 _080168E4:
-	.word sub_080167F0+1
+	.word NpcKlubba_StateIdle+1
 _080168E8:
 	.word gGameState
 _080168EC:
 	.word gPlayerActor
 _080168F0:
-	.word KlubbaRoom_State_08065714+1
+	.word Dixie_StateClubbed+1
 _080168F4:
 	ldr r2, _08016908 @ =gPlayerActor
 	ldr r1, [r2]
@@ -13124,7 +13124,7 @@ _08016902:
 _08016908:
 	.word gPlayerActor
 _0801690C:
-	.word KlubbaRoom_State_08073D40+1
+	.word Diddy_StateClubbed+1
 
 	thumb_func_start NpcRoom_Main
 NpcRoom_Main:
@@ -13158,9 +13158,9 @@ NpcRoom_Main:
 	muls r0, r1, r0
 	adds r0, r0, r2
 	ldrh r0, [r0, #0xc]
-	bl sub_08005154
+	bl Placements_Load
 	movs r0, #0
-	bl sub_0800509C
+	bl Placements_FindEntry
 	movs r4, #4
 	ldrsh r6, [r0, r4]
 	movs r2, #6
@@ -13350,8 +13350,8 @@ _08016AFA:
 	bx r1
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start SwankyQuiz_sub_08016B00
-SwankyQuiz_sub_08016B00:
+	thumb_func_start SwankyQuiz_ClearDialogId
+SwankyQuiz_ClearDialogId:
 	ldr r0, _08016B0C @ =0x03000A68
 	ldr r1, [r0]
 	ldr r0, _08016B10 @ =0x0000FFFF
@@ -13374,8 +13374,8 @@ NpcRoom_LeaveTo:
 _08016B20:
 	.word 0x03000A68
 
-	thumb_func_start sub_08016B24
-sub_08016B24:
+	thumb_func_start NpcRoom_SetLeaveFlag
+NpcRoom_SetLeaveFlag:
 	ldr r0, _08016B30 @ =0x03000A68
 	ldr r1, [r0]
 	movs r0, #1
@@ -13542,7 +13542,7 @@ _08016C44:
 	bgt _08016C88
 	strh r5, [r1, #0x18]
 	ldr r0, [r1, #0xc]
-	bl sub_08023294
+	bl GameMode_SetForRoom
 	ldr r0, [r4]
 	ldrb r0, [r0, #0x10]
 	cmp r0, #0
@@ -13626,8 +13626,8 @@ _08016CEC:
 	bx r0
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start CrankyStand_sub_08016CF4
-CrankyStand_sub_08016CF4:
+	thumb_func_start CrankyStand_InitCommon
+CrankyStand_InitCommon:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	ldr r0, [r5, #0x10]
@@ -13674,7 +13674,7 @@ _08016D40:
 CrankyStand_Init:
 	push {r4, lr}
 	adds r4, r0, #0
-	bl CrankyStand_sub_08016CF4
+	bl CrankyStand_InitCommon
 	ldr r0, _08016D58 @ =0x08016D95
 	str r0, [r4, #0x20]
 	pop {r4}
@@ -13682,7 +13682,7 @@ CrankyStand_Init:
 	bx r0
 	.hword 0x0000 @ alignment padding
 _08016D58:
-	.word sub_08016D94+1
+	.word CrankyStand_StateIdle+1
 
 	thumb_func_start CrankyStand_Update
 CrankyStand_Update:
@@ -13717,8 +13717,8 @@ CrankyStand_Destroy:
 	bx lr
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_08016D94
-sub_08016D94:
+	thumb_func_start CrankyStand_StateIdle
+CrankyStand_StateIdle:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, [r4, #0xc]
@@ -13747,7 +13747,7 @@ _08016DAA:
 _08016DC8:
 	.word 0x08542B58
 _08016DCC:
-	.word sub_08016DDC+1
+	.word CrankyStand_StateMove+1
 _08016DD0:
 	ldr r1, [r4, #0x18]
 	movs r0, #0
@@ -13757,8 +13757,8 @@ _08016DD6:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_08016DDC
-sub_08016DDC:
+	thumb_func_start CrankyStand_StateMove
+CrankyStand_StateMove:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, [r4, #0xc]
@@ -13802,10 +13802,10 @@ _08016E20:
 _08016E28:
 	.word 0x08542B6C
 _08016E2C:
-	.word sub_08016D94+1
+	.word CrankyStand_StateIdle+1
 
-	thumb_func_start CrankyTrophy_sub_08016E30
-CrankyTrophy_sub_08016E30:
+	thumb_func_start CrankyTrophy_InitCommon
+CrankyTrophy_InitCommon:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	ldr r0, [r5, #0x18]
@@ -13890,7 +13890,7 @@ _08016EC6:
 	thumb_func_start CrankyTrophy_Init
 CrankyTrophy_Init:
 	push {lr}
-	bl CrankyTrophy_sub_08016E30
+	bl CrankyTrophy_InitCommon
 	pop {r0}
 	bx r0
 	.hword 0x0000 @ alignment padding
@@ -14146,7 +14146,7 @@ _080170DA:
 _080170F2:
 	ldr r1, [r5]
 	movs r0, #1
-	bl SwankyQuiz_sub_08017AA4
+	bl SwankyQuiz_UpdateStub
 	movs r0, r0
 _080170FC:
 	.word 0x03000A74
@@ -14167,7 +14167,7 @@ _08017100:
 	ldrsh r1, [r1, r3]
 	movs r4, #0x3e
 	ldrsh r2, [r2, r4]
-	bl SwankyQuiz_sub_08017CA8
+	bl SwankyQuiz_GetGameFieldA
 	movs r1, #0x76
 	movs r2, #0x38
 	bl TextBox_CreateFromId
@@ -14225,7 +14225,7 @@ _0801718A:
 	bl PlaySfx
 	ldr r1, [r5]
 	movs r0, #2
-	bl SwankyQuiz_sub_08017AA4
+	bl SwankyQuiz_UpdateStub
 	movs r0, r0
 _080171A0:
 	.word 0x03000A74
@@ -14260,7 +14260,7 @@ _080171C0:
 	ldrsh r1, [r1, r3]
 	movs r4, #0x3e
 	ldrsh r2, [r2, r4]
-	bl SwankyQuiz_sub_08017CB8
+	bl SwankyQuiz_GetGameFieldB
 	movs r1, #0
 	bl TextSprite_CreateFromId
 	ldr r1, [r5]
@@ -14310,7 +14310,7 @@ _08017238:
 	bl SwankyQuiz_Draw
 _0801724A:
 	movs r0, #3
-	bl SwankyQuiz_sub_08017AA4
+	bl SwankyQuiz_UpdateStub
 _08017250:
 	.word 0x03000A74
 _08017254:
@@ -14342,7 +14342,7 @@ _0801726C:
 	ldrsh r1, [r1, r3]
 	movs r3, #0x3e
 	ldrsh r2, [r2, r3]
-	bl SwankyQuiz_sub_08017CC8
+	bl SwankyQuiz_GetGameFieldC
 	movs r1, #0
 	bl TextSprite_CreateFromId
 	ldr r1, [r4]
@@ -14392,7 +14392,7 @@ _080172E4:
 	b SwankyQuiz_Draw
 _080172F4:
 	movs r0, #4
-	b SwankyQuiz_sub_08017AA4
+	b SwankyQuiz_UpdateStub
 _080172F8:
 	.word 0x03000A74
 _080172FC:
@@ -14424,7 +14424,7 @@ _08017314:
 	ldrsh r1, [r1, r3]
 	movs r3, #0x3e
 	ldrsh r2, [r2, r3]
-	bl SwankyQuiz_sub_08017CD8
+	bl SwankyQuiz_GetGameFieldD
 	movs r1, #0
 	bl TextSprite_CreateFromId
 	ldr r1, [r4]
@@ -14474,7 +14474,7 @@ _0801738C:
 	b SwankyQuiz_Draw
 _0801739C:
 	movs r0, #6
-	b SwankyQuiz_sub_08017AA4
+	b SwankyQuiz_UpdateStub
 _080173A0:
 	.word 0x03000A74
 _080173A4:
@@ -14518,7 +14518,7 @@ _080173BC:
 	cmp r0, #0
 	beq _080173F8
 	movs r0, #0
-	bl SwankyQuiz_sub_080160D4
+	bl NpcCandy_LookAt
 _080173F8:
 	ldr r2, _0801741C @ =gKeysNew
 	ldrh r1, [r2]
@@ -14533,7 +14533,7 @@ _080173F8:
 	ldr r0, _08017418 @ =0x03000A74
 	ldr r1, [r0]
 	movs r0, #0xb
-	b SwankyQuiz_sub_08017AA4
+	b SwankyQuiz_UpdateStub
 	.hword 0x0000 @ alignment padding
 _08017418:
 	.word 0x03000A74
@@ -14550,7 +14550,7 @@ _0801742C:
 	ldr r0, _08017434 @ =0x03000A74
 	ldr r1, [r0]
 	movs r0, #9
-	b SwankyQuiz_sub_08017AA4
+	b SwankyQuiz_UpdateStub
 _08017434:
 	.word 0x03000A74
 _08017438:
@@ -14582,7 +14582,7 @@ _08017438:
 	cmp r0, #0
 	beq _08017474
 	movs r0, #1
-	bl SwankyQuiz_sub_080160D4
+	bl NpcCandy_LookAt
 _08017474:
 	ldr r2, _08017498 @ =gKeysNew
 	ldrh r1, [r2]
@@ -14597,7 +14597,7 @@ _08017474:
 	ldr r0, _08017494 @ =0x03000A74
 	ldr r1, [r0]
 	movs r0, #0xc
-	b SwankyQuiz_sub_08017AA4
+	b SwankyQuiz_UpdateStub
 	.hword 0x0000 @ alignment padding
 _08017494:
 	.word 0x03000A74
@@ -14612,7 +14612,7 @@ _0801749C:
 	ldr r0, _080174B0 @ =0x03000A74
 	ldr r1, [r0]
 	movs r0, #8
-	b SwankyQuiz_sub_08017AA4
+	b SwankyQuiz_UpdateStub
 	.hword 0x0000 @ alignment padding
 _080174B0:
 	.word 0x03000A74
@@ -14627,7 +14627,7 @@ _080174C0:
 	ldr r0, _080174C8 @ =0x03000A74
 	ldr r1, [r0]
 	movs r0, #0xa
-	b SwankyQuiz_sub_08017AA4
+	b SwankyQuiz_UpdateStub
 _080174C8:
 	.word 0x03000A74
 _080174CC:
@@ -14659,7 +14659,7 @@ _080174CC:
 	cmp r0, #0
 	beq _08017508
 	movs r0, #2
-	bl SwankyQuiz_sub_080160D4
+	bl NpcCandy_LookAt
 _08017508:
 	ldr r2, _0801752C @ =gKeysNew
 	ldrh r1, [r2]
@@ -14674,7 +14674,7 @@ _08017508:
 	ldr r0, _08017528 @ =0x03000A74
 	ldr r1, [r0]
 	movs r0, #0xd
-	b SwankyQuiz_sub_08017AA4
+	b SwankyQuiz_UpdateStub
 	.hword 0x0000 @ alignment padding
 _08017528:
 	.word 0x03000A74
@@ -14691,7 +14691,7 @@ _0801753C:
 	ldr r0, _08017544 @ =0x03000A74
 	ldr r1, [r0]
 	movs r0, #9
-	b SwankyQuiz_sub_08017AA4
+	b SwankyQuiz_UpdateStub
 _08017544:
 	.word 0x03000A74
 _08017548:
@@ -14721,7 +14721,7 @@ _0801756C:
 	bl PlaySfx
 	ldr r1, [r5]
 	movs r0, #5
-	b SwankyQuiz_sub_08017AA4
+	b SwankyQuiz_UpdateStub
 _08017580:
 	ldr r5, _080175C0 @ =0x03000A74
 	ldr r0, [r5]
@@ -14752,7 +14752,7 @@ _080175AA:
 	bl PlaySfx
 	ldr r1, [r5]
 	movs r0, #6
-	b SwankyQuiz_sub_08017AA4
+	b SwankyQuiz_UpdateStub
 	.hword 0x0000 @ alignment padding
 _080175C0:
 	.word 0x03000A74
@@ -14782,7 +14782,7 @@ _080175E6:
 	bl PlaySfx
 	ldr r1, [r5]
 	movs r0, #6
-	b SwankyQuiz_sub_08017AA4
+	b SwankyQuiz_UpdateStub
 _080175FA:
 	ldr r5, _08017618 @ =0x03000A74
 	ldr r0, [r5]
@@ -14811,7 +14811,7 @@ _08017620:
 	bl PlaySfx
 	ldr r1, [r5]
 	movs r0, #7
-	b SwankyQuiz_sub_08017AA4
+	b SwankyQuiz_UpdateStub
 _08017634:
 	ldr r5, _08017678 @ =0x03000A74
 	ldr r2, [r5]
@@ -14840,7 +14840,7 @@ _08017650:
 	ldrsh r1, [r1, r4]
 	movs r3, #0x3e
 	ldrsh r2, [r2, r3]
-	bl SwankyQuiz_sub_08017CE8
+	bl SwankyQuiz_GetGameFieldE
 	cmp r0, #0
 	bne _08017684
 	ldr r1, [r5]
@@ -14889,7 +14889,7 @@ _08017684:
 	bl PlayerKongs_SetMoverFlags
 	ldr r1, [r5]
 	movs r0, #0x10
-	b SwankyQuiz_sub_08017AA4
+	b SwankyQuiz_UpdateStub
 _080176CE:
 	ldr r5, _08017710 @ =0x03000A74
 	ldr r2, [r5]
@@ -14916,7 +14916,7 @@ _080176E8:
 	ldrsh r1, [r1, r4]
 	movs r3, #0x3e
 	ldrsh r2, [r2, r3]
-	bl SwankyQuiz_sub_08017CE8
+	bl SwankyQuiz_GetGameFieldE
 	cmp r0, #1
 	bne _0801771C
 	ldr r1, [r5]
@@ -14965,7 +14965,7 @@ _0801771C:
 	bl PlayerKongs_SetMoverFlags
 	ldr r1, [r5]
 	movs r0, #0x10
-	b SwankyQuiz_sub_08017AA4
+	b SwankyQuiz_UpdateStub
 _08017766:
 	ldr r5, _0801777C @ =0x03000A74
 	ldr r2, [r5]
@@ -15001,7 +15001,7 @@ _08017790:
 	ldrsh r1, [r1, r4]
 	movs r3, #0x3e
 	ldrsh r2, [r2, r3]
-	bl SwankyQuiz_sub_08017CE8
+	bl SwankyQuiz_GetGameFieldE
 	cmp r0, #2
 	bne _080177C4
 	ldr r1, [r5]
@@ -15051,7 +15051,7 @@ _080177C4:
 	bl PlayerKongs_SetMoverFlags
 	ldr r1, [r5]
 	movs r0, #0x10
-	b SwankyQuiz_sub_08017AA4
+	b SwankyQuiz_UpdateStub
 _0801780E:
 	ldr r5, _08017890 @ =0x03000A74
 	ldr r1, [r5]
@@ -15373,8 +15373,8 @@ _08017A7E:
 _08017AA2:
 	movs r0, #0x11
 
-	thumb_func_start SwankyQuiz_sub_08017AA4
-SwankyQuiz_sub_08017AA4:
+	thumb_func_start SwankyQuiz_UpdateStub
+SwankyQuiz_UpdateStub:
 _08017AA4:
 	str r0, [r1, #4]
 
@@ -15517,7 +15517,7 @@ _08017BA0:
 _08017BAE:
 	strh r1, [r0]
 _08017BB0:
-	bl SwankyQuiz_sub_08016B00
+	bl SwankyQuiz_ClearDialogId
 _08017BB4:
 	pop {r4, r5}
 	pop {r0}
@@ -15641,8 +15641,8 @@ _08017C74:
 	pop {r1}
 	bx r1
 
-	thumb_func_start SwankyQuiz_sub_08017C78
-SwankyQuiz_sub_08017C78:
+	thumb_func_start SwankyQuiz_GetGameField
+SwankyQuiz_GetGameField:
 	push {r4, lr}
 	adds r4, r2, #0
 	bl SwankyQuiz_FindRecord
@@ -15672,50 +15672,50 @@ _08017CA0:
 	pop {r1}
 	bx r1
 
-	thumb_func_start SwankyQuiz_sub_08017CA8
-SwankyQuiz_sub_08017CA8:
+	thumb_func_start SwankyQuiz_GetGameFieldA
+SwankyQuiz_GetGameFieldA:
 	push {lr}
-	bl SwankyQuiz_sub_08017C78
+	bl SwankyQuiz_GetGameField
 	movs r1, #0
 	ldrsh r0, [r0, r1]
 	pop {r1}
 	bx r1
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start SwankyQuiz_sub_08017CB8
-SwankyQuiz_sub_08017CB8:
+	thumb_func_start SwankyQuiz_GetGameFieldB
+SwankyQuiz_GetGameFieldB:
 	push {lr}
-	bl SwankyQuiz_sub_08017C78
+	bl SwankyQuiz_GetGameField
 	movs r1, #2
 	ldrsh r0, [r0, r1]
 	pop {r1}
 	bx r1
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start SwankyQuiz_sub_08017CC8
-SwankyQuiz_sub_08017CC8:
+	thumb_func_start SwankyQuiz_GetGameFieldC
+SwankyQuiz_GetGameFieldC:
 	push {lr}
-	bl SwankyQuiz_sub_08017C78
+	bl SwankyQuiz_GetGameField
 	movs r1, #4
 	ldrsh r0, [r0, r1]
 	pop {r1}
 	bx r1
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start SwankyQuiz_sub_08017CD8
-SwankyQuiz_sub_08017CD8:
+	thumb_func_start SwankyQuiz_GetGameFieldD
+SwankyQuiz_GetGameFieldD:
 	push {lr}
-	bl SwankyQuiz_sub_08017C78
+	bl SwankyQuiz_GetGameField
 	movs r1, #6
 	ldrsh r0, [r0, r1]
 	pop {r1}
 	bx r1
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start SwankyQuiz_sub_08017CE8
-SwankyQuiz_sub_08017CE8:
+	thumb_func_start SwankyQuiz_GetGameFieldE
+SwankyQuiz_GetGameFieldE:
 	push {lr}
-	bl SwankyQuiz_sub_08017C78
+	bl SwankyQuiz_GetGameField
 	movs r1, #8
 	ldrsh r0, [r0, r1]
 	pop {r1}
@@ -15732,8 +15732,8 @@ SwankyQuiz_GetPrice:
 	bx r1
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_08017D08
-sub_08017D08:
+	thumb_func_start SwankyQuiz_GetField6
+SwankyQuiz_GetField6:
 	push {lr}
 	bl SwankyQuiz_FindRecord
 	movs r1, #6
@@ -16415,7 +16415,7 @@ _0801824C:
 	adds r4, r5, r2
 	movs r3, #0
 	ldrsh r0, [r4, r3]
-	bl SwankyWelcome_sub_08018958
+	bl SwankyWelcome_BreakBarrel
 	adds r0, r5, #0
 	adds r0, #0x68
 	movs r1, #0
@@ -16543,12 +16543,12 @@ _08018350:
 _08018354:
 	.word 0x03000A78
 _08018358:
-	bl SwankyWelcome_sub_08018918
+	bl SwankyWelcome_FindPreviousGame
 	movs r1, #1
 	rsbs r1, r1, #0
 	cmp r0, r1
 	bne _08018378
-	bl SwankyWelcome_sub_080188DC
+	bl SwankyWelcome_FindNextGame
 	ldr r1, _08018374 @ =0x03000A78
 	ldr r1, [r1]
 	str r0, [r1, #0x10]
@@ -16558,7 +16558,7 @@ _08018358:
 _08018374:
 	.word 0x03000A78
 _08018378:
-	bl SwankyWelcome_sub_08018918
+	bl SwankyWelcome_FindPreviousGame
 	ldr r1, _0801839C @ =0x03000A78
 	ldr r1, [r1]
 	str r0, [r1, #0x10]
@@ -16740,7 +16740,7 @@ _080184D4:
 	ands r0, r1
 	cmp r0, #0
 	beq _080184FE
-	bl SwankyWelcome_sub_08018918
+	bl SwankyWelcome_FindPreviousGame
 	movs r1, #1
 	rsbs r1, r1, #0
 	cmp r0, r1
@@ -16748,7 +16748,7 @@ _080184D4:
 	ldr r0, [r7]
 	ldr r0, [r0, #0x34]
 	bl DialogBox_Close
-	bl SwankyWelcome_sub_08018918
+	bl SwankyWelcome_FindPreviousGame
 	ldr r1, [r7]
 	str r0, [r1, #0x10]
 	movs r0, #9
@@ -16759,7 +16759,7 @@ _080184FE:
 	ands r0, r1
 	cmp r0, #0
 	beq _08018536
-	bl SwankyWelcome_sub_080188DC
+	bl SwankyWelcome_FindNextGame
 	movs r1, #1
 	rsbs r1, r1, #0
 	cmp r0, r1
@@ -16767,7 +16767,7 @@ _080184FE:
 	ldr r0, [r7]
 	ldr r0, [r0, #0x34]
 	bl DialogBox_Close
-	bl SwankyWelcome_sub_080188DC
+	bl SwankyWelcome_FindNextGame
 	ldr r1, [r7]
 	str r0, [r1, #0x10]
 	movs r0, #0xa
@@ -16888,7 +16888,7 @@ _08018604:
 	adds r0, #0x68
 	movs r3, #0
 	ldrsh r0, [r0, r3]
-	bl sub_0802216C
+	bl WorldMap_GetAreaRoom
 	bl NpcRoom_LeaveTo
 	ldr r1, [r4]
 	b _080187E2
@@ -17036,7 +17036,7 @@ _08018704:
 	adds r2, r4, #0
 	bl PlaySfx
 	adds r0, r6, #0
-	bl sub_08082700
+	bl Player_SetOffstage
 	movs r0, #0x37
 	bl NpcRoom_LeaveTo
 	movs r0, #0x1a
@@ -17077,7 +17077,7 @@ _08018756:
 	cmp r0, #0
 	bne _08018770
 	movs r0, #1
-	bl SwankyWelcome_sub_08018958
+	bl SwankyWelcome_BreakBarrel
 _08018770:
 	movs r2, #0
 	ldrsh r0, [r4, r2]
@@ -17096,7 +17096,7 @@ _0801877C:
 	cmp r0, #0
 	bne _08018796
 	movs r0, #0
-	bl SwankyWelcome_sub_08018958
+	bl SwankyWelcome_BreakBarrel
 _08018796:
 	movs r1, #0
 	ldrsh r0, [r4, r1]
@@ -17106,7 +17106,7 @@ _0801879A:
 	cmp r0, #0
 	bne _080187DE
 	movs r0, #2
-	bl SwankyWelcome_sub_08018958
+	bl SwankyWelcome_BreakBarrel
 	b _080187DE
 _080187AC:
 	.word gGameState
@@ -17121,7 +17121,7 @@ _080187B0:
 	cmp r0, #0
 	bne _080187CA
 	movs r0, #0
-	bl SwankyWelcome_sub_08018958
+	bl SwankyWelcome_BreakBarrel
 _080187CA:
 	movs r3, #0
 	ldrsh r0, [r4, r3]
@@ -17130,7 +17130,7 @@ _080187CA:
 	cmp r0, #0
 	bne _080187DE
 	movs r0, #1
-	bl SwankyWelcome_sub_08018958
+	bl SwankyWelcome_BreakBarrel
 _080187DE:
 	ldr r0, _080187EC @ =0x03000A78
 	ldr r1, [r0]
@@ -17257,8 +17257,8 @@ _080188B4:
 	bx r1
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start SwankyWelcome_sub_080188DC
-SwankyWelcome_sub_080188DC:
+	thumb_func_start SwankyWelcome_FindNextGame
+SwankyWelcome_FindNextGame:
 	push {r4, r5, lr}
 	ldr r0, _08018900 @ =0x03000A78
 	ldr r0, [r0]
@@ -17293,8 +17293,8 @@ _08018912:
 	pop {r1}
 	bx r1
 
-	thumb_func_start SwankyWelcome_sub_08018918
-SwankyWelcome_sub_08018918:
+	thumb_func_start SwankyWelcome_FindPreviousGame
+SwankyWelcome_FindPreviousGame:
 	push {r4, r5, r6, lr}
 	ldr r0, _08018940 @ =0x03000A78
 	ldr r0, [r0]
@@ -17331,8 +17331,8 @@ _08018952:
 	pop {r1}
 	bx r1
 
-	thumb_func_start SwankyWelcome_sub_08018958
-SwankyWelcome_sub_08018958:
+	thumb_func_start SwankyWelcome_BreakBarrel
+SwankyWelcome_BreakBarrel:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	cmp r5, #1
@@ -18699,7 +18699,7 @@ _0801942A:
 	adds r0, #0x68
 	movs r4, #0
 	ldrsh r0, [r0, r4]
-	bl sub_0802216C
+	bl WorldMap_GetAreaRoom
 	bl NpcRoom_LeaveTo
 	ldr r0, [r6]
 	movs r5, #0x86
@@ -18744,8 +18744,8 @@ _0801948C:
 	pop {r1}
 	bx r1
 
-	thumb_func_start WorldMap_sub_08019490
-WorldMap_sub_08019490:
+	thumb_func_start WorldMap_HasCrankyCoin
+WorldMap_HasCrankyCoin:
 	push {lr}
 	cmp r0, #7
 	bhi _080194E0
@@ -18794,8 +18794,8 @@ _080194E8:
 	pop {r1}
 	bx r1
 
-	thumb_func_start CrankyRoom_sub_080194EC
-CrankyRoom_sub_080194EC:
+	thumb_func_start CrankyRoom_GetTrophyIndex
+CrankyRoom_GetTrophyIndex:
 	push {lr}
 	cmp r0, #7
 	bhi _0801953C
@@ -18973,7 +18973,7 @@ _08019654:
 CrankyRoom_HasTrophy:
 	push {r4, r5, lr}
 	adds r4, r1, #0
-	bl CrankyRoom_sub_080194EC
+	bl CrankyRoom_GetTrophyIndex
 	adds r5, r0, #0
 	cmp r4, #2
 	beq _08019686
@@ -19038,7 +19038,7 @@ CrankyRoom_ThrowTrophy:
 	mov sb, r1
 	adds r4, r2, #0
 	str r3, [sp]
-	bl CrankyRoom_sub_080194EC
+	bl CrankyRoom_GetTrophyIndex
 	mov r8, r0
 	lsls r4, r4, #8
 	ldr r3, [sp]
@@ -19277,8 +19277,8 @@ _080198A4:
 	bx r1
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start CrankyRoom_sub_080198AC
-CrankyRoom_sub_080198AC:
+	thumb_func_start CrankyRoom_AreAllUpgradesTold
+CrankyRoom_AreAllUpgradesTold:
 	push {lr}
 	movs r0, #0x3e
 	bl GetGameFlag
@@ -19318,8 +19318,8 @@ _080198FA:
 	bx r1
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start CrankyRoom_sub_08019900
-CrankyRoom_sub_08019900:
+	thumb_func_start CrankyRoom_MarkAreaVisited
+CrankyRoom_MarkAreaVisited:
 	push {lr}
 	movs r2, #0
 	ldr r0, _0801991C @ =gGameState
@@ -19372,8 +19372,8 @@ _0801995E:
 	pop {r0}
 	bx r0
 
-	thumb_func_start CrankyRoom_sub_08019968
-CrankyRoom_sub_08019968:
+	thumb_func_start CrankyRoom_AreAllAreasVisited
+CrankyRoom_AreAllAreasVisited:
 	push {r4, r5, r6, lr}
 	movs r5, #0
 	movs r6, #1
@@ -19673,7 +19673,7 @@ _08019BAC:
 	adds r2, r4, r3
 	ldrb r2, [r2]
 	bl RaceRecords_SetSaveBestLap
-	bl sub_08016B24
+	bl NpcRoom_SetLeaveFlag
 _08019BF0:
 	bl RaceRecords_IsNewGlobalBestLap
 	cmp r0, r5
@@ -19691,7 +19691,7 @@ _08019BF0:
 	adds r2, r4, r3
 	ldrb r2, [r2]
 	bl RaceRecords_SetGlobalBestLap
-	bl sub_08016B24
+	bl NpcRoom_SetLeaveFlag
 _08019C18:
 	movs r1, #0x8a
 	lsls r1, r1, #1
@@ -19730,12 +19730,12 @@ _08019C50:
 _08019C60:
 	.word 0x03000A80
 _08019C64:
-	bl CrankyRoom_sub_08019900
+	bl CrankyRoom_MarkAreaVisited
 	movs r0, #0x45
 	bl GetGameFlag
 	cmp r0, #0
 	bne _08019C94
-	bl CrankyRoom_sub_080198AC
+	bl CrankyRoom_AreAllUpgradesTold
 	cmp r0, #0
 	beq _08019C94
 	movs r0, #0x45
@@ -21144,7 +21144,7 @@ _0801A790:
 	adds r0, #0x68
 	movs r1, #0
 	ldrsh r0, [r0, r1]
-	bl sub_0802216C
+	bl WorldMap_GetAreaRoom
 	bl NpcRoom_LeaveTo
 	ldr r0, [r6]
 	movs r2, #0x84
@@ -21175,7 +21175,7 @@ _0801A7D0:
 	adds r0, #0x68
 	movs r3, #0
 	ldrsh r0, [r0, r3]
-	bl sub_0802216C
+	bl WorldMap_GetAreaRoom
 	bl NpcRoom_LeaveTo
 	ldr r0, _0801A7F4 @ =0x03000A80
 	ldr r0, [r0]
@@ -21348,7 +21348,7 @@ _0801A918:
 	b _0801A93C
 _0801A91E:
 	ldr r4, _0801A92C @ =0x00000113
-	bl CrankyRoom_sub_08019968
+	bl CrankyRoom_AreAllAreasVisited
 	cmp r0, #0
 	beq _0801A940
 	adds r4, #6
@@ -21414,7 +21414,7 @@ _0801A994:
 _0801A998:
 	.word gGameState
 _0801A99C:
-	bl CrankyRoom_sub_08019968
+	bl CrankyRoom_AreAllAreasVisited
 	cmp r0, #0
 	bne _0801A9AE
 	ldr r0, [r4]
@@ -21500,7 +21500,7 @@ _0801AA40:
 	bl FlyingIcon_AllDone
 	cmp r0, #0
 	beq CrankyRoom_sub_0801AAFE
-	bl CrankyRoom_sub_08019968
+	bl CrankyRoom_AreAllAreasVisited
 	cmp r0, #0
 	bne _0801AA64
 	ldr r0, _0801AA60 @ =0x03000A80
@@ -22825,8 +22825,8 @@ _0801B4C4:
 _0801B4C8:
 	.word 0x085436E4
 
-	thumb_func_start FunkyRoom_sub_0801B4CC
-FunkyRoom_sub_0801B4CC:
+	thumb_func_start FunkyRoom_AreAllMissionsTold
+FunkyRoom_AreAllMissionsTold:
 	push {lr}
 	movs r0, #0xa2
 	bl GetGameFlag
@@ -22878,8 +22878,8 @@ _0801B52C:
 	pop {r1}
 	bx r1
 
-	thumb_func_start WorldMap_sub_0801B530
-WorldMap_sub_0801B530:
+	thumb_func_start WorldMap_HasFunkyCoin
+WorldMap_HasFunkyCoin:
 	push {lr}
 	cmp r0, #6
 	bhi _0801B57C
@@ -22980,8 +22980,8 @@ _0801B5E2:
 	bx r1
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start FunkyRoom_sub_0801B5E8
-FunkyRoom_sub_0801B5E8:
+	thumb_func_start FunkyRoom_GetIntroText
+FunkyRoom_GetIntroText:
 	push {lr}
 	bl FunkyRoom_GetMission
 	subs r0, #0x96
@@ -23104,8 +23104,8 @@ _0801B746:
 	bx r1
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start FunkyRoom_sub_0801B74C
-FunkyRoom_sub_0801B74C:
+	thumb_func_start FunkyRoom_GetReplyText
+FunkyRoom_GetReplyText:
 	push {lr}
 	bl FunkyRoom_GetMission
 	subs r0, #0x96
@@ -23666,7 +23666,7 @@ _0801BC06:
 	b _0801C0FE
 _0801BC14:
 	adds r0, r7, #0
-	bl sub_08082700
+	bl Player_SetOffstage
 	ldr r1, [r4]
 	movs r0, #5
 	b _0801C0FC
@@ -23678,7 +23678,7 @@ _0801BC24:
 	ldrb r0, [r0, #0x14]
 	cmp r0, #0
 	beq _0801BC46
-	bl FunkyRoom_sub_0801B5E8
+	bl FunkyRoom_GetIntroText
 	ldr r1, [r6]
 	asrs r1, r1, #8
 	ldr r2, [r6, #4]
@@ -23708,7 +23708,7 @@ _0801BC60:
 	ldrb r0, [r0, #0x14]
 	cmp r0, #0
 	beq _0801BC82
-	bl FunkyRoom_sub_0801B74C
+	bl FunkyRoom_GetReplyText
 	ldr r1, [r6]
 	asrs r1, r1, #8
 	ldr r2, [r6, #4]
@@ -23771,7 +23771,7 @@ _0801BCE6:
 	adds r0, #0x68
 	movs r2, #0
 	ldrsh r0, [r0, r2]
-	bl sub_0802216C
+	bl WorldMap_GetAreaRoom
 	bl NpcRoom_LeaveTo
 	ldr r1, [r5]
 	movs r0, #0xb
@@ -23799,7 +23799,7 @@ _0801BD20:
 	adds r0, #0x68
 	movs r1, #0
 	ldrsh r0, [r0, r1]
-	bl sub_0802216C
+	bl WorldMap_GetAreaRoom
 	bl NpcRoom_LeaveTo
 	ldr r0, _0801BD3C @ =0x03000A84
 	ldr r1, [r0]
@@ -23936,7 +23936,7 @@ _0801BE04:
 	adds r1, r4, r2
 	ldrb r1, [r1]
 	bl FlightsMissions_StoreTime
-	bl sub_08016B24
+	bl NpcRoom_SetLeaveFlag
 	ldr r1, [r6]
 	movs r0, #0x96
 	lsls r0, r0, #1
@@ -23984,7 +23984,7 @@ _0801BE6C:
 	str r0, [r1, #0x24]
 	ldr r0, _0801BEEC @ =0x0000FFFF
 	strh r0, [r1, #0x20]
-	bl sub_08016B24
+	bl NpcRoom_SetLeaveFlag
 	movs r7, #1
 _0801BEB4:
 	ldr r4, _0801BEF0 @ =gGameState
@@ -24001,7 +24001,7 @@ _0801BEB4:
 	ldr r0, [r6]
 	ldrb r1, [r5]
 	bl SaveManager_StoreSlot
-	bl sub_08016B24
+	bl NpcRoom_SetLeaveFlag
 _0801BED8:
 	cmp r7, #0
 	beq _0801BEF8
@@ -24164,7 +24164,7 @@ _0801C018:
 	bl FlyingIcon_AllDone
 	cmp r0, #0
 	beq _0801C0FE
-	bl FunkyRoom_sub_0801B4CC
+	bl FunkyRoom_AreAllMissionsTold
 	cmp r0, #0
 	beq _0801C038
 	ldr r0, _0801C034 @ =0x03000A84
@@ -24985,10 +24985,10 @@ _0801C6A2:
 	movs r1, #0x7f
 	bl PlaySfx
 	ldr r0, [r4]
-	bl sub_08082700
-	bl KlubbaRoom_sub_0801CAD4
+	bl Player_SetOffstage
+	bl Room_GetKlubbaMask
 	adds r4, r0, #0
-	bl KlubbaRoom_sub_0802326C
+	bl WorldMap_RememberArea
 	adds r0, r4, #0
 	b _0801C9B2
 	.hword 0x0000 @ alignment padding
@@ -25045,9 +25045,9 @@ _0801C720:
 	ldrb r0, [r0]
 	cmp r0, #0
 	beq _0801C730
-	bl KlubbaRoom_sub_080167BC
+	bl NpcKlubba_StartClub
 _0801C730:
-	bl KlubbaRoom_sub_080167D0
+	bl NpcKlubba_IsClubbing
 	cmp r0, #0
 	bne _0801C73A
 	b _0801C9C0
@@ -25077,7 +25077,7 @@ _0801C748:
 	adds r2, r2, r4
 	str r2, [r0, #4]
 	ldr r0, [r0, #0x74]
-	bl sub_08002E08
+	bl Mover_ClearTimers
 	ldr r6, _0801C798 @ =gGameState
 	movs r0, #0x8f
 	lsls r0, r0, #2
@@ -25110,11 +25110,11 @@ _0801C79C:
 	ble _0801C7B0
 	mov r0, ip
 	strh r0, [r2]
-	bl sub_08016B24
+	bl NpcRoom_SetLeaveFlag
 _0801C7B0:
 	movs r1, #0
 	ldrsh r0, [r4, r1]
-	bl sub_080B71C8
+	bl VideoHeroes_FindRank
 	adds r2, r0, #0
 	movs r0, #1
 	rsbs r0, r0, #0
@@ -25124,8 +25124,8 @@ _0801C7B0:
 	ldrsh r0, [r4, r3]
 	adds r1, r6, #0
 	adds r1, #0xc
-	bl sub_080B71F0
-	bl sub_08016B24
+	bl VideoHeroes_InsertScore
+	bl NpcRoom_SetLeaveFlag
 _0801C7D2:
 	movs r0, #0xce
 	lsls r0, r0, #2
@@ -25288,7 +25288,7 @@ _0801C8EC:
 	adds r0, #0x68
 	movs r2, #0
 	ldrsh r0, [r0, r2]
-	bl sub_0802216C
+	bl WorldMap_GetAreaRoom
 	bl NpcRoom_LeaveTo
 	ldr r0, [r6]
 	b _0801C9BA
@@ -25336,7 +25336,7 @@ _0801C95E:
 	adds r0, #0x68
 	movs r4, #0
 	ldrsh r0, [r0, r4]
-	bl sub_0802216C
+	bl WorldMap_GetAreaRoom
 	bl NpcRoom_LeaveTo
 	ldr r0, [r6]
 	b _0801C9BA
@@ -25363,7 +25363,7 @@ _0801C98C:
 	adds r0, #0x68
 	movs r1, #0
 	ldrsh r0, [r0, r1]
-	bl sub_0802216C
+	bl WorldMap_GetAreaRoom
 _0801C9B2:
 	bl NpcRoom_LeaveTo
 	ldr r0, _0801C9D0 @ =0x03000A88
@@ -25519,8 +25519,8 @@ _0801CACC:
 	bx r1
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start KlubbaRoom_sub_0801CAD4
-KlubbaRoom_sub_0801CAD4:
+	thumb_func_start Room_GetKlubbaMask
+Room_GetKlubbaMask:
 	push {lr}
 	movs r1, #0
 	ldr r0, _0801CAF4 @ =gBackground
@@ -25674,23 +25674,23 @@ KlubbaBarrel_Destroy:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_0801CBFC
-sub_0801CBFC:
+	thumb_func_start SpawnShape0_PlacementInRange
+SpawnShape0_PlacementInRange:
 	movs r0, #0
 	bx lr
 
-	thumb_func_start sub_0801CC00
-sub_0801CC00:
+	thumb_func_start SpawnShape0_ActorInRange
+SpawnShape0_ActorInRange:
 	movs r0, #0
 	bx lr
 
-	thumb_func_start sub_0801CC04
-sub_0801CC04:
+	thumb_func_start SpawnShape1_PlacementInRange
+SpawnShape1_PlacementInRange:
 	movs r0, #1
 	bx lr
 
-	thumb_func_start sub_0801CC08
-sub_0801CC08:
+	thumb_func_start SpawnShape1_ActorInRange
+SpawnShape1_ActorInRange:
 	movs r0, #1
 	bx lr
 
@@ -26316,8 +26316,8 @@ _0801D026:
 	bx r1
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_0801D02C
-sub_0801D02C:
+	thumb_func_start SpawnShape16_PlacementInRange
+SpawnShape16_PlacementInRange:
 	push {lr}
 	movs r2, #4
 	ldrsh r1, [r0, r2]
@@ -26343,8 +26343,8 @@ _0801D052:
 	bx r1
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_0801D058
-sub_0801D058:
+	thumb_func_start SpawnShape16_ActorInRange
+SpawnShape16_ActorInRange:
 	push {lr}
 	ldr r0, [r0]
 	asrs r0, r0, #8
@@ -26448,8 +26448,8 @@ _0801D106:
 	bx r1
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_0801D10C
-sub_0801D10C:
+	thumb_func_start SpawnShape10_PlacementInRange
+SpawnShape10_PlacementInRange:
 	push {r4, lr}
 	adds r3, r0, #0
 	movs r2, #0
@@ -26506,8 +26506,8 @@ _0801D16A:
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_0801D170
-sub_0801D170:
+	thumb_func_start SpawnShape10_ActorInRange
+SpawnShape10_ActorInRange:
 	push {r4, lr}
 	adds r3, r0, #0
 	movs r2, #0
@@ -26732,8 +26732,8 @@ _0801D2E2:
 	bx r1
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_0801D2E8
-sub_0801D2E8:
+	thumb_func_start SpawnShape13_PlacementInRange
+SpawnShape13_PlacementInRange:
 	push {lr}
 	adds r2, r0, #0
 	movs r0, #6
@@ -26760,8 +26760,8 @@ _0801D312:
 	bx r1
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_0801D318
-sub_0801D318:
+	thumb_func_start SpawnShape13_ActorInRange
+SpawnShape13_ActorInRange:
 	push {lr}
 	adds r2, r0, #0
 	ldr r0, _0801D338 @ =gLevelState
@@ -26786,8 +26786,8 @@ _0801D33E:
 	bx r1
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_0801D344
-sub_0801D344:
+	thumb_func_start SpawnShape14_PlacementInRange
+SpawnShape14_PlacementInRange:
 	push {r4, lr}
 	adds r2, r0, #0
 	movs r1, #6
@@ -26826,8 +26826,8 @@ _0801D382:
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_0801D388
-sub_0801D388:
+	thumb_func_start SpawnShape14_ActorInRange
+SpawnShape14_ActorInRange:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r2, [r4, #0x10]
@@ -26954,8 +26954,8 @@ _0801D45E:
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_0801D464
-sub_0801D464:
+	thumb_func_start SpawnShape18_PlacementInRange
+SpawnShape18_PlacementInRange:
 	push {r4, lr}
 	adds r3, r0, #0
 	movs r1, #4
@@ -27854,8 +27854,8 @@ SineOffset_Apply:
 	pop {r0}
 	bx r0
 
-	thumb_func_start Background_sub_0801DAAC
-Background_sub_0801DAAC:
+	thumb_func_start Background_ChooseObjVramSize
+Background_ChooseObjVramSize:
 	push {lr}
 	ldr r0, _0801DAD8 @ =gBackground
 	ldr r3, [r0]
@@ -27926,8 +27926,8 @@ _0801DB22:
 	bx r0
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_0801DB28
-sub_0801DB28:
+	thumb_func_start Placements_LoadAnimBanks
+Placements_LoadAnimBanks:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -28181,7 +28181,7 @@ _0801DD4A:
 	adds r0, #0x88
 	ldr r1, _0801DDB4 @ =0x0000FFFF
 	strh r1, [r0]
-	bl sub_0802C398
+	bl Room_HasWaterLevel
 	cmp r0, #0
 	beq _0801DD6A
 	ldr r0, _0801DDB8 @ =gLevelState
@@ -28200,7 +28200,7 @@ _0801DD70:
 	subs r1, #1
 	cmp r1, #0
 	bge _0801DD70
-	bl RoomFx_sub_0801EDF0
+	bl RoomFx_ChooseWaterMode
 	ldr r0, _0801DDAC @ =gBackground
 	ldr r0, [r0]
 	ldrh r0, [r0, #6]
@@ -28209,7 +28209,7 @@ _0801DD70:
 	asrs r0, r0, #0x10
 	cmp r0, #0xe2
 	bls _0801DD94
-	bl RoomFx_sub_0801ED12
+	bl BgTileAnim_AllocTimers
 _0801DD94:
 	lsls r0, r0, #2
 	ldr r1, _0801DDC0 @ =0x0801DDC4
@@ -28490,7 +28490,7 @@ _0801E178:
 	ldr r1, _0801E1A4 @ =gBgTileAnimLayers
 	ldr r0, _0801E1A8 @ =0x08034440
 	str r0, [r1, #0x1c]
-	bl RoomFx_sub_0801ED12
+	bl BgTileAnim_AllocTimers
 _0801E188:
 	.word 0x03000A60
 _0801E18C:
@@ -28621,7 +28621,7 @@ _0801E290:
 _0801E294:
 	.word 0x03000A60
 _0801E298:
-	.word RoomFx_State_080CF6AC+1
+	.word RoomFx_StateGalleySea+1
 _0801E29C:
 	.word 0x03000A70
 _0801E2A0:
@@ -28650,7 +28650,7 @@ _0801E2CC:
 _0801E2D0:
 	.word 0x03000A60
 _0801E2D4:
-	.word RoomFx_State_080CF6AC+1
+	.word RoomFx_StateGalleySea+1
 _0801E2D8:
 	.word 0x03000A70
 _0801E2DC:
@@ -29212,7 +29212,7 @@ _0801E7C0:
 _0801E7C4:
 	.word 0x03000058
 _0801E7C8:
-	.word RoomFx_State_0801F274+1
+	.word RoomFx_VBlankScrollHDmaA+1
 _0801E7CC:
 	.word 0x03000A60
 _0801E7D0:
@@ -29283,7 +29283,7 @@ _0801E852:
 	str r1, [r0]
 	ldr r0, _0801E86C @ =0x03000A70
 	str r1, [r0]
-	b RoomFx_sub_0801ED12
+	b BgTileAnim_AllocTimers
 	.hword 0x0000 @ alignment padding
 _0801E85C:
 	.word 0x03000058
@@ -29359,11 +29359,11 @@ _0801E8EC:
 _0801E8F0:
 	.word 0x03000A60
 _0801E8F4:
-	.word RoomFx_State_0801F6E0+1
+	.word RoomFx_UpdatePaletteFade+1
 _0801E8F8:
 	.word 0x03000A70
 _0801E8FC:
-	.word RoomFx_State_0801FF14+1
+	.word RoomFx_DrawHeatHazeC+1
 _0801E900:
 	ldr r2, _0801E944 @ =0x04000014
 	movs r4, #1
@@ -29414,7 +29414,7 @@ _0801E960:
 _0801E964:
 	.word 0x03000A70
 _0801E968:
-	.word RoomFx_State_0801FEF0+1
+	.word RoomFx_DrawHeatHazeA+1
 _0801E96C:
 	ldr r2, _0801E9A0 @ =0x04000014
 	movs r0, #1
@@ -29500,7 +29500,7 @@ _0801EA14:
 _0801EA18:
 	.word 0x03000A70
 _0801EA1C:
-	.word RoomFx_State_0801FF08+1
+	.word RoomFx_DrawHeatHazeB+1
 _0801EA20:
 	ldr r1, _0801EA3C @ =0x04000052
 	ldr r2, _0801EA40 @ =0x00000E0A
@@ -29533,7 +29533,7 @@ _0801EA50:
 _0801EA58:
 	.word 0x03000058
 _0801EA5C:
-	.word RoomFx_State_0801F24C+1
+	.word RoomFx_VBlankScroll+1
 _0801EA60:
 	bl ResetBlendRegs
 	movs r0, #1
@@ -29588,15 +29588,15 @@ _0801EAC8:
 _0801EACC:
 	.word 0x03000058
 _0801EAD0:
-	.word RoomFx_State_0801F2E4+1
+	.word RoomFx_VBlankScrollLayers+1
 _0801EAD4:
 	.word 0x03000A60
 _0801EAD8:
-	.word RoomFx_State_0801F518+1
+	.word RoomFx_UpdateZone3+1
 _0801EADC:
 	.word 0x03000A70
 _0801EAE0:
-	.word RoomFx_State_0801FEEC+1
+	.word RoomFx_DrawNone+1
 _0801EAE4:
 	ldr r0, _0801EB14 @ =gLevelState
 	ldr r0, [r0]
@@ -29633,15 +29633,15 @@ _0801EB20:
 _0801EB24:
 	.word 0x03000058
 _0801EB28:
-	.word RoomFx_State_0801F2E4+1
+	.word RoomFx_VBlankScrollLayers+1
 _0801EB2C:
 	.word 0x03000A60
 _0801EB30:
-	.word RoomFx_State_0801F4E8+1
+	.word RoomFx_StartSfx174+1
 _0801EB34:
 	.word 0x03000A70
 _0801EB38:
-	.word RoomFx_State_0801FEEC+1
+	.word RoomFx_DrawNone+1
 _0801EB3C:
 	ldr r1, _0801EB50 @ =0x04000052
 	ldr r2, _0801EB54 @ =0x00000808
@@ -29652,13 +29652,13 @@ _0801EB3C:
 	lsls r2, r2, #6
 	adds r0, r2, #0
 	strh r0, [r1]
-	b RoomFx_sub_0801ED12
+	b BgTileAnim_AllocTimers
 _0801EB50:
 	.word 0x04000052
 _0801EB54:
 	.word 0x00000808
 _0801EB58:
-	bl RoomFx_sub_080CD0B8
+	bl IceFx_Init
 	ldr r1, _0801EB64 @ =0x03000A60
 	ldr r0, _0801EB68 @ =0x0801FB61
 	b RoomFx_sub_0801ED10
@@ -29666,7 +29666,7 @@ _0801EB58:
 _0801EB64:
 	.word 0x03000A60
 _0801EB68:
-	.word RoomFx_State_0801FB60+1
+	.word RoomFx_UpdateIceSparkles+1
 _0801EB6C:
 	ldr r0, _0801EB8C @ =gLevelState
 	ldr r0, [r0]
@@ -29693,11 +29693,11 @@ _0801EB94:
 _0801EB98:
 	.word 0x03000A70
 _0801EB9C:
-	.word RoomFx_State_0801F3A0+1
+	.word RoomFx_VBlankNone+1
 _0801EBA0:
 	.word 0x03000058
 _0801EBA4:
-	.word RoomFx_State_0801F3A4+1
+	.word RoomFx_ScrollUnlessPaused+1
 _0801EBA8:
 	ldr r1, _0801EBB0 @ =0x03000A70
 	ldr r0, _0801EBB4 @ =0x0801FF75
@@ -29706,7 +29706,7 @@ _0801EBA8:
 _0801EBB0:
 	.word 0x03000A70
 _0801EBB4:
-	.word RoomFx_State_0801FF74+1
+	.word RoomFx_StopKingZingSfx+1
 _0801EBB8:
 	bl ResetBlendRegs
 	movs r0, #1
@@ -29758,19 +29758,19 @@ _0801EC08:
 	movs r1, #1
 	rsbs r1, r1, #0
 	str r1, [r0]
-	b RoomFx_sub_0801ED12
+	b BgTileAnim_AllocTimers
 _0801EC28:
 	.word 0x03000A6C
 _0801EC2C:
-	.word RoomFx_State_0801F3CC+1
+	.word RoomFx_ScrollA+1
 _0801EC30:
 	.word 0x03000A60
 _0801EC34:
-	.word RoomFx_State_0801FEB0+1
+	.word RoomFx_StartSfx262+1
 _0801EC38:
 	.word 0x03000A70
 _0801EC3C:
-	.word RoomFx_State_0801FF48+1
+	.word RoomFx_StopSfx262+1
 _0801EC40:
 	.word gLevelState
 _0801EC44:
@@ -29781,7 +29781,7 @@ _0801EC44:
 _0801EC4C:
 	.word 0x03000A6C
 _0801EC50:
-	.word RoomFx_State_0801F3E4+1
+	.word RoomFx_ScrollWave+1
 _0801EC54:
 	bl ResetBlendRegs
 	movs r0, #0
@@ -29817,11 +29817,11 @@ _0801EC98:
 _0801EC9C:
 	.word 0x03000A60
 _0801ECA0:
-	.word RoomFx_State_0801FE80+1
+	.word RoomFx_StartSfx241+1
 _0801ECA4:
 	.word 0x03000A70
 _0801ECA8:
-	.word RoomFx_State_0801FF20+1
+	.word RoomFx_StopSfx241+1
 _0801ECAC:
 	ldr r1, _0801ECB4 @ =0x03000A6C
 	ldr r0, _0801ECB8 @ =0x0801F419
@@ -29830,7 +29830,7 @@ _0801ECAC:
 _0801ECB4:
 	.word 0x03000A6C
 _0801ECB8:
-	.word RoomFx_State_0801F418+1
+	.word RoomFx_ScrollB+1
 _0801ECBC:
 	ldr r1, _0801ECC4 @ =0x03000A6C
 	ldr r0, _0801ECC8 @ =0x0801F431
@@ -29839,7 +29839,7 @@ _0801ECBC:
 _0801ECC4:
 	.word 0x03000A6C
 _0801ECC8:
-	.word RoomFx_State_0801F430+1
+	.word RoomFx_ScrollDiagonal+1
 _0801ECCC:
 	bl ChainLinkFx_Init
 	ldr r1, _0801ECDC @ =0x03000058
@@ -29881,8 +29881,8 @@ RoomFx_sub_0801ED10:
 _0801ED10:
 	str r0, [r1]
 
-	thumb_func_start RoomFx_sub_0801ED12
-RoomFx_sub_0801ED12:
+	thumb_func_start BgTileAnim_AllocTimers
+BgTileAnim_AllocTimers:
 _0801ED12:
 	ldr r0, _0801ED70 @ =0x03000A6C
 	ldr r0, [r0]
@@ -29983,15 +29983,15 @@ _0801ED84:
 	bl BgTileAnim_SetFrame
 _0801EDDE:
 	bl RoomFx_Update
-	bl RoomFx_sub_08012E50
+	bl BgPalette_CopyToWork
 	add sp, #0x10
 	pop {r4}
 	pop {r0}
 	bx r0
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start RoomFx_sub_0801EDF0
-RoomFx_sub_0801EDF0:
+	thumb_func_start RoomFx_ChooseWaterMode
+RoomFx_ChooseWaterMode:
 	push {lr}
 	ldr r0, _0801EE18 @ =gBackground
 	ldr r0, [r0]
@@ -30109,7 +30109,7 @@ _0801EEB6:
 	movs r0, #1
 	bl HDma_Stop
 _0801EEC6:
-	bl sub_0802C398
+	bl Room_HasWaterLevel
 	cmp r0, #0
 	beq _0801EED8
 	ldr r0, _0801EF10 @ =gLevelState
@@ -30138,7 +30138,7 @@ _0801EED8:
 _0801EEFC:
 	.word 0x03000058
 _0801EF00:
-	.word sub_080003AC+1
+	.word Intr_SetupDefault+1
 _0801EF04:
 	.word 0x03000A6C
 _0801EF08:
@@ -30258,7 +30258,7 @@ RoomFx_Update:
 	ldr r0, _0801F008 @ =0x0000FFFF
 	strh r0, [r1]
 _0801EFD6:
-	bl sub_0802C398
+	bl Room_HasWaterLevel
 	cmp r0, #0
 	beq _0801EFF2
 	bl Player_IsInBonusBarrel
@@ -30288,8 +30288,8 @@ _0801F00C:
 _0801F010:
 	.word 0x03000A60
 
-	thumb_func_start Level_sub_0801F014
-Level_sub_0801F014:
+	thumb_func_start KilnFx_FlushPalette
+KilnFx_FlushPalette:
 	push {lr}
 	ldr r0, _0801F034 @ =gBackground
 	ldr r0, [r0]
@@ -30606,8 +30606,8 @@ _0801F242:
 _0801F248:
 	.word gGamePaused
 
-	thumb_func_start RoomFx_State_0801F24C
-RoomFx_State_0801F24C:
+	thumb_func_start RoomFx_VBlankScroll
+RoomFx_VBlankScroll:
 	push {lr}
 	ldr r0, _0801F26C @ =gGamePaused
 	ldrb r0, [r0]
@@ -30630,8 +30630,8 @@ _0801F26C:
 _0801F270:
 	.word gBackground
 
-	thumb_func_start RoomFx_State_0801F274
-RoomFx_State_0801F274:
+	thumb_func_start RoomFx_VBlankScrollHDmaA
+RoomFx_VBlankScrollHDmaA:
 	push {lr}
 	ldr r0, _0801F298 @ =gGamePaused
 	ldrb r0, [r0]
@@ -30655,8 +30655,8 @@ _0801F298:
 _0801F29C:
 	.word gBackground
 
-	thumb_func_start sub_0801F2A0
-sub_0801F2A0:
+	thumb_func_start RoomFx_VBlankScrollHDmaB
+RoomFx_VBlankScrollHDmaB:
 	push {lr}
 	ldr r0, _0801F2C4 @ =gGamePaused
 	ldrb r0, [r0]
@@ -30695,8 +30695,8 @@ _0801F2DA:
 _0801F2E0:
 	.word gGamePaused
 
-	thumb_func_start RoomFx_State_0801F2E4
-RoomFx_State_0801F2E4:
+	thumb_func_start RoomFx_VBlankScrollLayers
+RoomFx_VBlankScrollLayers:
 	push {lr}
 	ldr r0, _0801F324 @ =gGamePaused
 	ldrb r0, [r0]
@@ -30795,13 +30795,13 @@ _0801F398:
 _0801F39C:
 	.word 0x030000A0
 
-	thumb_func_start RoomFx_State_0801F3A0
-RoomFx_State_0801F3A0:
+	thumb_func_start RoomFx_VBlankNone
+RoomFx_VBlankNone:
 	bx lr
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start RoomFx_State_0801F3A4
-RoomFx_State_0801F3A4:
+	thumb_func_start RoomFx_ScrollUnlessPaused
+RoomFx_ScrollUnlessPaused:
 	push {lr}
 	ldr r0, _0801F3C4 @ =gGamePaused
 	ldrb r0, [r0]
@@ -30824,8 +30824,8 @@ _0801F3C4:
 _0801F3C8:
 	.word gBackground
 
-	thumb_func_start RoomFx_State_0801F3CC
-RoomFx_State_0801F3CC:
+	thumb_func_start RoomFx_ScrollA
+RoomFx_ScrollA:
 	ldr r0, _0801F3E0 @ =gBackground
 	ldr r1, [r0]
 	adds r1, #0xf8
@@ -30839,8 +30839,8 @@ RoomFx_State_0801F3CC:
 _0801F3E0:
 	.word gBackground
 
-	thumb_func_start RoomFx_State_0801F3E4
-RoomFx_State_0801F3E4:
+	thumb_func_start RoomFx_ScrollWave
+RoomFx_ScrollWave:
 	push {r4, lr}
 	ldr r4, _0801F414 @ =gBackground
 	ldr r1, [r4]
@@ -30867,8 +30867,8 @@ RoomFx_State_0801F3E4:
 _0801F414:
 	.word gBackground
 
-	thumb_func_start RoomFx_State_0801F418
-RoomFx_State_0801F418:
+	thumb_func_start RoomFx_ScrollB
+RoomFx_ScrollB:
 	ldr r0, _0801F42C @ =gBackground
 	ldr r1, [r0]
 	adds r1, #0xf8
@@ -30882,8 +30882,8 @@ RoomFx_State_0801F418:
 _0801F42C:
 	.word gBackground
 
-	thumb_func_start RoomFx_State_0801F430
-RoomFx_State_0801F430:
+	thumb_func_start RoomFx_ScrollDiagonal
+RoomFx_ScrollDiagonal:
 	ldr r0, _0801F454 @ =gBackground
 	ldr r1, [r0]
 	ldr r0, [r1, #0x50]
@@ -30970,8 +30970,8 @@ GustyGladeFx_AnimTiles:
 	pop {r0}
 	bx r0
 
-	thumb_func_start RoomFx_State_0801F4E8
-RoomFx_State_0801F4E8:
+	thumb_func_start RoomFx_StartSfx174
+RoomFx_StartSfx174:
 	push {r4, lr}
 	ldr r4, _0801F514 @ =gLevelState
 	ldr r0, [r4]
@@ -30997,10 +30997,10 @@ _0801F50C:
 _0801F514:
 	.word gLevelState
 
-	thumb_func_start RoomFx_State_0801F518
-RoomFx_State_0801F518:
+	thumb_func_start RoomFx_UpdateZone3
+RoomFx_UpdateZone3:
 	push {lr}
-	bl RoomFx_State_0801F4E8
+	bl RoomFx_StartSfx174
 	ldr r0, _0801F570 @ =gPlayerActor
 	ldr r0, [r0]
 	ldr r0, [r0, #4]
@@ -31238,8 +31238,8 @@ _0801F6D2:
 _0801F6DC:
 	.word gLevelState
 
-	thumb_func_start RoomFx_State_0801F6E0
-RoomFx_State_0801F6E0:
+	thumb_func_start RoomFx_UpdatePaletteFade
+RoomFx_UpdatePaletteFade:
 	push {r4, r5, lr}
 	ldr r4, _0801F718 @ =gLevelState
 	ldr r1, [r4]
@@ -31348,8 +31348,8 @@ _0801F7B0:
 _0801F7B4:
 	.word 0x00000FFF
 
-	thumb_func_start sub_0801F7B8
-sub_0801F7B8:
+	thumb_func_start RoomFx_UpdateBubbles
+RoomFx_UpdateBubbles:
 	push {lr}
 	ldr r0, _0801F7CC @ =gLevelState
 	ldr r0, [r0]
@@ -31424,7 +31424,7 @@ _0801F832:
 	adds r1, r3, #0
 	adds r2, r4, #0
 	adds r3, r5, #0
-	bl GlimmersGalleonFx_sub_080CF3B0
+	bl GlimmersGalleonFx_BuildLights
 	b _0801F86A
 _0801F84C:
 	.word 0x030003C4
@@ -31440,7 +31440,7 @@ _0801F854:
 	movs r1, #0
 	movs r2, #0
 	movs r3, #0
-	bl GlimmersGalleonFx_sub_080CF3B0
+	bl GlimmersGalleonFx_BuildLights
 _0801F86A:
 	bl WaterFx_DrawGalleon
 	ldr r0, _0801F888 @ =gLevelState
@@ -31826,20 +31826,20 @@ ChainLinkFx_Draw:
 	ldr r1, [r0, #0x58]
 	ldr r2, [r0, #0x5c]
 	movs r0, #0
-	bl sub_080CE594
+	bl ChainLinkFx_BuildGradient
 	pop {r0}
 	bx r0
 _0801FB5C:
 	.word gBackground
 
-	thumb_func_start RoomFx_State_0801FB60
-RoomFx_State_0801FB60:
+	thumb_func_start RoomFx_UpdateIceSparkles
+RoomFx_UpdateIceSparkles:
 	push {lr}
 	ldr r0, _0801FB74 @ =gGamePaused
 	ldrb r0, [r0]
 	cmp r0, #0
 	bne _0801FB6E
-	bl RoomFx_sub_080CD0E4
+	bl IceFx_SpawnSparkle
 _0801FB6E:
 	pop {r0}
 	bx r0
@@ -32265,8 +32265,8 @@ AnimalAnticsWaterFx_Draw:
 _0801FE7C:
 	.word gLevelState
 
-	thumb_func_start RoomFx_State_0801FE80
-RoomFx_State_0801FE80:
+	thumb_func_start RoomFx_StartSfx241
+RoomFx_StartSfx241:
 	push {r4, lr}
 	ldr r4, _0801FEAC @ =gLevelState
 	ldr r0, [r4]
@@ -32292,8 +32292,8 @@ _0801FEA4:
 _0801FEAC:
 	.word gLevelState
 
-	thumb_func_start RoomFx_State_0801FEB0
-RoomFx_State_0801FEB0:
+	thumb_func_start RoomFx_StartSfx262
+RoomFx_StartSfx262:
 	push {r4, lr}
 	ldr r4, _0801FEDC @ =gLevelState
 	ldr r0, [r4]
@@ -32327,13 +32327,13 @@ CastleCrushFx_Draw:
 	bx r0
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start RoomFx_State_0801FEEC
-RoomFx_State_0801FEEC:
+	thumb_func_start RoomFx_DrawNone
+RoomFx_DrawNone:
 	bx lr
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start RoomFx_State_0801FEF0
-RoomFx_State_0801FEF0:
+	thumb_func_start RoomFx_DrawHeatHazeA
+RoomFx_DrawHeatHazeA:
 	push {lr}
 	bl HeatHazeFx_Draw
 	pop {r0}
@@ -32348,24 +32348,24 @@ KleeversKilnFx_DrawPaused:
 	bx r0
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start RoomFx_State_0801FF08
-RoomFx_State_0801FF08:
+	thumb_func_start RoomFx_DrawHeatHazeB
+RoomFx_DrawHeatHazeB:
 	push {lr}
 	bl HeatHazeFx_Draw
 	pop {r0}
 	bx r0
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start RoomFx_State_0801FF14
-RoomFx_State_0801FF14:
+	thumb_func_start RoomFx_DrawHeatHazeC
+RoomFx_DrawHeatHazeC:
 	push {lr}
 	bl HeatHazeFx_Draw
 	pop {r0}
 	bx r0
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start RoomFx_State_0801FF20
-RoomFx_State_0801FF20:
+	thumb_func_start RoomFx_StopSfx241
+RoomFx_StopSfx241:
 	push {r4, r5, lr}
 	ldr r5, _0801FF44 @ =gLevelState
 	ldr r0, [r5]
@@ -32387,8 +32387,8 @@ _0801FF3C:
 _0801FF44:
 	.word gLevelState
 
-	thumb_func_start RoomFx_State_0801FF48
-RoomFx_State_0801FF48:
+	thumb_func_start RoomFx_StopSfx262
+RoomFx_StopSfx262:
 	push {r4, r5, lr}
 	ldr r5, _0801FF70 @ =gLevelState
 	ldr r0, [r5]
@@ -32411,10 +32411,10 @@ _0801FF64:
 _0801FF70:
 	.word gLevelState
 
-	thumb_func_start RoomFx_State_0801FF74
-RoomFx_State_0801FF74:
+	thumb_func_start RoomFx_StopKingZingSfx
+RoomFx_StopKingZingSfx:
 	push {lr}
-	bl RoomFx_sub_0808921C
+	bl KingZing_StopSfxInRoom
 	pop {r0}
 	bx r0
 	.hword 0x0000 @ alignment padding

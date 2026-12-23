@@ -445,15 +445,15 @@ _08080358:
 	adds r0, r4, #0
 	bl Mover_Move
 	adds r0, r4, #0
-	bl sub_0802C280
+	bl Actor_FloatOnWaterSurface
 _08080364:
 	pop {r4}
 	pop {r0}
 	bx r0
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start PlayerKong_sub_0808036C
-PlayerKong_sub_0808036C:
+	thumb_func_start PlayerKong_UpdateBossRoomSpawns
+PlayerKong_UpdateBossRoomSpawns:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -584,7 +584,7 @@ _08080448:
 _0808044C:
 	.word gGameState
 _08080450:
-	.word PlayerKong_State_08063E3C+1
+	.word Dixie_StateStunnedEnd+1
 _08080454:
 	cmp r2, #0x9f
 	ble _0808045A
@@ -634,7 +634,7 @@ _08080490:
 _080804A4:
 	.word gGameState
 _080804A8:
-	.word PlayerKong_State_08063E3C+1
+	.word Dixie_StateStunnedEnd+1
 _080804AC:
 	ldr r0, _080804B8 @ =0x08072539
 _080804AE:
@@ -644,7 +644,7 @@ _080804AE:
 	b _08080734
 	.hword 0x0000 @ alignment padding
 _080804B8:
-	.word PlayerKong_State_08072538+1
+	.word Diddy_StateStunnedEnd+1
 _080804BC:
 	cmp r2, #0x9f
 	ble _080804C2
@@ -690,7 +690,7 @@ _080804FA:
 _08080504:
 	.word gGameState
 _08080508:
-	.word PlayerKong_State_08063E3C+1
+	.word Dixie_StateStunnedEnd+1
 _0808050C:
 	cmp r2, #1
 	ble _08080512
@@ -759,7 +759,7 @@ _08080578:
 _0808057C:
 	.word gGameState
 _08080580:
-	.word PlayerKong_State_08063E3C+1
+	.word Dixie_StateStunnedEnd+1
 _08080584:
 	cmp r2, #0x9f
 	ble _0808058A
@@ -804,7 +804,7 @@ _080805BC:
 _080805CC:
 	.word gGameState
 _080805D0:
-	.word PlayerKong_State_08063E3C+1
+	.word Dixie_StateStunnedEnd+1
 _080805D4:
 	ldr r0, _080805E0 @ =0x08072539
 _080805D6:
@@ -814,7 +814,7 @@ _080805D6:
 	b _08080734
 	.hword 0x0000 @ alignment padding
 _080805E0:
-	.word PlayerKong_State_08072538+1
+	.word Diddy_StateStunnedEnd+1
 _080805E4:
 	movs r0, #0x82
 	bl GetGameFlag
@@ -895,7 +895,7 @@ _08080654:
 _08080674:
 	.word gGameState
 _08080678:
-	.word PlayerKong_State_08063E3C+1
+	.word Dixie_StateStunnedEnd+1
 _0808067C:
 	movs r0, #0x82
 	bl GetGameFlag
@@ -915,7 +915,7 @@ _0808067C:
 _0808069C:
 	.word gGameState
 _080806A0:
-	.word PlayerKong_State_08063E3C+1
+	.word Dixie_StateStunnedEnd+1
 _080806A4:
 	ldr r0, _080806AC @ =0x08072539
 _080806A6:
@@ -923,7 +923,7 @@ _080806A6:
 	str r1, [r4, #0x78]
 	b _08080734
 _080806AC:
-	.word PlayerKong_State_08072538+1
+	.word Diddy_StateStunnedEnd+1
 _080806B0:
 	cmp r2, #0x9f
 	bgt _0808074C
@@ -988,7 +988,7 @@ _08080710:
 _08080724:
 	.word gGameState
 _08080728:
-	.word PlayerKong_State_08063E3C+1
+	.word Dixie_StateStunnedEnd+1
 _0808072C:
 	ldr r0, _08080744 @ =0x08072539
 _0808072E:
@@ -1005,7 +1005,7 @@ _08080734:
 	b _0808075A
 	.hword 0x0000 @ alignment padding
 _08080744:
-	.word PlayerKong_State_08072538+1
+	.word Diddy_StateStunnedEnd+1
 _08080748:
 	.word gPlayerActor
 _0808074C:
@@ -1426,8 +1426,8 @@ _08080A4A:
 	bx r0
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start PlayerKong_sub_08080A50
-PlayerKong_sub_08080A50:
+	thumb_func_start PlayerKong_ApplyGravity
+PlayerKong_ApplyGravity:
 	push {r4, lr}
 	ldr r4, [r1, #0x28]
 	ldr r3, [r1, #0x34]
@@ -1468,8 +1468,8 @@ _08080A92:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_08080A98
-sub_08080A98:
+	thumb_func_start CarriedObject_Reset
+CarriedObject_Reset:
 	movs r1, #0
 	str r1, [r0]
 	str r1, [r0, #4]
@@ -1505,7 +1505,7 @@ _08080AC8:
 Water_IsBelowSurface:
 	push {r4, lr}
 	adds r4, r0, #0
-	bl sub_0802C398
+	bl Room_HasWaterLevel
 	cmp r0, #0
 	beq _08080AF0
 	ldr r0, _08080AEC @ =gLevelState
@@ -1581,7 +1581,7 @@ _08080B4E:
 	ldr r2, [r0, #0x7c]
 	b _08080B60
 _08080B52:
-	bl CarriedObject_sub_0804EA40
+	bl CarriedObject_GetDefaultCarry
 	adds r2, r0, #0
 	b _08080B60
 _08080B5A:
@@ -2366,8 +2366,8 @@ _08081114:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_08081118
-sub_08081118:
+	thumb_func_start Player_IsInBonusBarrelState
+Player_IsInBonusBarrelState:
 	push {lr}
 	ldr r0, _08081130 @ =gPlayerActor
 	ldr r0, [r0]
@@ -2384,9 +2384,9 @@ _0808112C:
 _08081130:
 	.word gPlayerActor
 _08081134:
-	.word sub_0805BD24+1
+	.word Dixie_StateInBonusBarrel+1
 _08081138:
-	.word sub_0806A870+1
+	.word Diddy_StateInBonusBarrel+1
 _0808113C:
 	movs r0, #0
 _0808113E:
@@ -2394,8 +2394,8 @@ _0808113E:
 	bx r1
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start KlubbaRoom_sub_08081144
-KlubbaRoom_sub_08081144:
+	thumb_func_start Player_IsClubbed
+Player_IsClubbed:
 	push {lr}
 	ldr r0, _0808115C @ =gPlayerActor
 	ldr r0, [r0]
@@ -2412,9 +2412,9 @@ _08081158:
 _0808115C:
 	.word gPlayerActor
 _08081160:
-	.word KlubbaRoom_State_08065714+1
+	.word Dixie_StateClubbed+1
 _08081164:
-	.word KlubbaRoom_State_08073D40+1
+	.word Diddy_StateClubbed+1
 _08081168:
 	movs r0, #0
 _0808116A:
@@ -2422,8 +2422,8 @@ _0808116A:
 	bx r1
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_08081170
-sub_08081170:
+	thumb_func_start Player_IsKnockedAway
+Player_IsKnockedAway:
 	push {lr}
 	ldr r0, _08081188 @ =gPlayerActor
 	ldr r0, [r0]
@@ -2440,9 +2440,9 @@ _08081184:
 _08081188:
 	.word gPlayerActor
 _0808118C:
-	.word sub_080654CC+1
+	.word Dixie_StateKnockedAway+1
 _08081190:
-	.word sub_08073AF8+1
+	.word Diddy_StateKnockedAway+1
 _08081194:
 	movs r0, #0
 _08081196:
@@ -2966,8 +2966,8 @@ _080814D2:
 	bx r1
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_080814D8
-sub_080814D8:
+	thumb_func_start Player_IsFacingKRool
+Player_IsFacingKRool:
 	push {lr}
 	ldr r0, _080814F0 @ =gPlayerActor
 	ldr r0, [r0]
@@ -2984,9 +2984,9 @@ _080814EC:
 _080814F0:
 	.word gPlayerActor
 _080814F4:
-	.word sub_08065668+1
+	.word Dixie_StateFacingKRool+1
 _080814F8:
-	.word sub_08073C94+1
+	.word Diddy_StateFacingKRool+1
 _080814FC:
 	movs r0, #0
 _080814FE:
@@ -4249,7 +4249,7 @@ _08081D4C:
 _08081D50:
 	.word Dixie_StateInAutoFireBarrel+1
 _08081D54:
-	.word sub_0805BD24+1
+	.word Dixie_StateInBonusBarrel+1
 _08081D58:
 	.word Dixie_StateWarpBarrel+1
 _08081D5C:
@@ -4304,7 +4304,7 @@ _08081DB4:
 _08081DB8:
 	.word Diddy_StateInAutoFireBarrel+1
 _08081DBC:
-	.word sub_0806A870+1
+	.word Diddy_StateInBonusBarrel+1
 _08081DC0:
 	.word Diddy_StateWarpBarrel+1
 _08081DC4:
@@ -4647,7 +4647,7 @@ _08081FF4:
 _08081FF8:
 	.word Diddy_StateHurt2+1
 _08081FFC:
-	.word sub_08066C64+1
+	.word Diddy_LoseLeadToDixie+1
 _08082000:
 	movs r0, #0
 _08082002:
@@ -5042,8 +5042,8 @@ _08082328:
 _08082338:
 	.word gPlayerData
 
-	thumb_func_start sub_0808233C
-sub_0808233C:
+	thumb_func_start Player_PutInBonusBarrel
+Player_PutInBonusBarrel:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	ldr r0, _08082354 @ =gGameState
@@ -5061,7 +5061,7 @@ _08082354:
 _08082358:
 	.word gPlayerActor
 _0808235C:
-	.word sub_0805BD24+1
+	.word Dixie_StateInBonusBarrel+1
 _08082360:
 	ldr r2, _080823B4 @ =gPlayerActor
 	ldr r1, [r2]
@@ -5109,7 +5109,7 @@ _08082366:
 _080823B4:
 	.word gPlayerActor
 _080823B8:
-	.word sub_0806A870+1
+	.word Diddy_StateInBonusBarrel+1
 _080823BC:
 	.word gPlayerData
 
@@ -5568,8 +5568,8 @@ _080826F2:
 _080826FC:
 	.word Dixie_StateBlasted+1
 
-	thumb_func_start sub_08082700
-sub_08082700:
+	thumb_func_start Player_SetOffstage
+Player_SetOffstage:
 	push {lr}
 	adds r1, r0, #0
 	ldr r0, _08082714 @ =gGameState
@@ -5630,8 +5630,8 @@ _08082760:
 _08082764:
 	.word Dixie_StateJump+1
 
-	thumb_func_start sub_08082768
-sub_08082768:
+	thumb_func_start Player_Stun
+Player_Stun:
 	push {lr}
 	ldr r0, _0808277C @ =gGameState
 	adds r0, #0x80
@@ -5647,7 +5647,7 @@ _0808277C:
 _08082780:
 	.word gPlayerActor
 _08082784:
-	.word sub_08072494+1
+	.word Diddy_StateStunned+1
 _08082788:
 	ldr r0, _08082798 @ =gPlayerActor
 	ldr r1, [r0]
@@ -5661,7 +5661,7 @@ _0808278E:
 _08082798:
 	.word gPlayerActor
 _0808279C:
-	.word sub_08063D98+1
+	.word Dixie_StateStunned+1
 
 	thumb_func_start Player_HasMoveTarget
 Player_HasMoveTarget:
@@ -5780,13 +5780,13 @@ _08082862:
 	bx r1
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_08082868
-sub_08082868:
+	thumb_func_start Player_RambiMoveToTarget
+Player_RambiMoveToTarget:
 	push {lr}
-	bl sub_08082884
+	bl Player_RambiMoveToTargetRight
 	cmp r0, #0
 	bne _0808287A
-	bl sub_080828C0
+	bl Player_RambiMoveToTargetLeft
 	cmp r0, #0
 	beq _0808287E
 _0808287A:
@@ -5798,8 +5798,8 @@ _08082880:
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_08082884
-sub_08082884:
+	thumb_func_start Player_RambiMoveToTargetRight
+Player_RambiMoveToTargetRight:
 	push {lr}
 	bl Player_IsMoveTargetRight
 	cmp r0, #0
@@ -5832,8 +5832,8 @@ _080828BA:
 	bx r1
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_080828C0
-sub_080828C0:
+	thumb_func_start Player_RambiMoveToTargetLeft
+Player_RambiMoveToTargetLeft:
 	push {lr}
 	bl Player_IsMoveTargetLeft
 	cmp r0, #0
@@ -5866,13 +5866,13 @@ _080828F6:
 	bx r1
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_080828FC
-sub_080828FC:
+	thumb_func_start Player_RambiChargeToTarget
+Player_RambiChargeToTarget:
 	push {lr}
-	bl sub_08082918
+	bl Player_RambiChargeToTargetRight
 	cmp r0, #0
 	bne _0808290E
-	bl sub_08082940
+	bl Player_RambiChargeToTargetLeft
 	cmp r0, #0
 	beq _08082912
 _0808290E:
@@ -5884,8 +5884,8 @@ _08082914:
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_08082918
-sub_08082918:
+	thumb_func_start Player_RambiChargeToTargetRight
+Player_RambiChargeToTargetRight:
 	push {lr}
 	bl Player_IsMoveTargetRight
 	cmp r0, #0
@@ -5908,8 +5908,8 @@ _0808293A:
 	bx r1
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_08082940
-sub_08082940:
+	thumb_func_start Player_RambiChargeToTargetLeft
+Player_RambiChargeToTargetLeft:
 	push {lr}
 	bl Player_IsMoveTargetLeft
 	cmp r0, #0
@@ -5941,7 +5941,7 @@ Level_ExitAfterDeath:
 	ldrsh r0, [r0, r1]
 	cmp r0, #2
 	bne _08082988
-	bl Level_sub_08028EAC
+	bl Level_RestartAtCheckpoint
 	ldr r1, [r4, #0x74]
 	movs r0, #0
 	strb r0, [r1, #0xa]
@@ -5970,8 +5970,8 @@ _080829A8:
 	bx r0
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_080829B0
-sub_080829B0:
+	thumb_func_start Player_EnterBonusRoom
+Player_EnterBonusRoom:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	ldr r0, _080829DC @ =gGameState
@@ -6026,7 +6026,7 @@ _08082A1C:
 	ldr r0, _08082ACC @ =0x030001D8
 	movs r3, #0
 	ldrsh r0, [r0, r3]
-	bl sub_0800509C
+	bl Placements_FindEntry
 	adds r5, r0, #0
 	movs r0, #4
 	ldrsh r1, [r5, r0]
@@ -6064,10 +6064,10 @@ _08082A1C:
 	ldr r0, [r0]
 	bl Actor_Destroy
 _08082A72:
-	bl sub_08029440
+	bl Level_ResetNearbyBarrel21
 	cmp r0, #0
 	beq _08082A7E
-	bl sub_0808233C
+	bl Player_PutInBonusBarrel
 _08082A7E:
 	movs r0, #1
 	bl Camera_SetStyle
@@ -6160,8 +6160,8 @@ _08082B20:
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_08082B24
-sub_08082B24:
+	thumb_func_start Player_IsInZone21
+Player_IsInZone21:
 	push {lr}
 	ldr r0, [r0, #0x74]
 	ldrb r3, [r0, #0xa]
@@ -6187,8 +6187,8 @@ _08082B48:
 	pop {r1}
 	bx r1
 
-	thumb_func_start PlayerKong_sub_08082B4C
-PlayerKong_sub_08082B4C:
+	thumb_func_start PlayerKong_UpdateZonesDixie
+PlayerKong_UpdateZonesDixie:
 	push {r4, r5, r6, r7, lr}
 	adds r5, r0, #0
 	adds r1, #0x90
@@ -6316,8 +6316,8 @@ _08082C32:
 	pop {r0}
 	bx r0
 
-	thumb_func_start PlayerKong_sub_08082C38
-PlayerKong_sub_08082C38:
+	thumb_func_start PlayerKong_UpdateZonesDiddy
+PlayerKong_UpdateZonesDiddy:
 	push {r4, r5, r6, r7, lr}
 	adds r4, r0, #0
 	adds r1, #0x90
@@ -6415,8 +6415,8 @@ _08082CE6:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_08082CEC
-sub_08082CEC:
+	thumb_func_start PlayerKong_UpdateHitboxDixie
+PlayerKong_UpdateHitboxDixie:
 	push {r4, r5, r6, r7, lr}
 	adds r4, r0, #0
 	adds r7, r1, #0
@@ -6768,8 +6768,8 @@ _08082FA2:
 _08082FA8:
 	.word 0x0000FFEE
 
-	thumb_func_start sub_08082FAC
-sub_08082FAC:
+	thumb_func_start PlayerKong_UpdateHitboxDiddy
+PlayerKong_UpdateHitboxDiddy:
 	push {r4, r5, r6, r7, lr}
 	adds r4, r0, #0
 	adds r6, r1, #0
@@ -7076,7 +7076,7 @@ KingZingChase_Init:
 	ldr r0, [r4, #0x10]
 	movs r1, #8
 	ldrsh r0, [r0, r1]
-	bl sub_080045E0
+	bl PathPoints_FindById
 	movs r2, #2
 	ldrsh r1, [r0, r2]
 	lsls r1, r1, #8
@@ -7133,7 +7133,7 @@ KingZingChase_Init:
 	bl LoopSfx_Acquire
 	adds r0, r4, #0
 	movs r1, #1
-	bl sub_080052F8
+	bl Actor_SetDespawnShape
 	ldr r0, _080832B0 @ =0x0808339D
 	str r0, [r4, #0x20]
 	pop {r4, r5, r6}
@@ -7444,7 +7444,7 @@ BreakableWall_Init:
 _080834D4:
 	.word 0x0000FFD8
 _080834D8:
-	.word sub_080837C0+1
+	.word BreakableWall_StateSolid28+1
 _080834DC:
 	ldr r0, _080834E0 @ =0x080837BD
 	b _08083502
@@ -7465,7 +7465,7 @@ _080834EE:
 	b _08083504
 	.hword 0x0000 @ alignment padding
 _080834FC:
-	.word sub_0808394C+1
+	.word BreakableWall_StateSolid29+1
 _08083500:
 	ldr r0, _0808352C @ =0x08083949
 _08083502:
@@ -7498,7 +7498,7 @@ _08083530:
 BreakableWall_Update:
 	push {r4, lr}
 	adds r4, r0, #0
-	bl sub_08083D18
+	bl RoomWarp_StateWarp
 	ldr r0, _08083558 @ =gPlayerData
 	ldr r0, [r0]
 	movs r1, #0xc0
@@ -7591,14 +7591,14 @@ _080835E0:
 _080835E8:
 	.word 0x0000FFD8
 _080835EC:
-	.word sub_080837C0+1
+	.word BreakableWall_StateSolid28+1
 _080835F0:
 	.word gGameState
 
 	thumb_func_start RoomWarp28_Update
 RoomWarp28_Update:
 	push {lr}
-	bl sub_08083D18
+	bl RoomWarp_StateWarp
 	pop {r0}
 	bx r0
 	.hword 0x0000 @ alignment padding
@@ -7668,14 +7668,14 @@ _08083670:
 _08083678:
 	.word 0x0000FFD8
 _0808367C:
-	.word sub_0808394C+1
+	.word BreakableWall_StateSolid29+1
 _08083680:
 	.word gGameState
 
 	thumb_func_start RoomWarp29_Update
 RoomWarp29_Update:
 	push {lr}
-	bl sub_08083D18
+	bl RoomWarp_StateWarp
 	pop {r0}
 	bx r0
 	.hword 0x0000 @ alignment padding
@@ -7685,8 +7685,8 @@ RoomWarp29_Destroy:
 	bx lr
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_08083694
-sub_08083694:
+	thumb_func_start BreakableWall36_Init
+BreakableWall36_Init:
 	push {r4, r5, r6, lr}
 	adds r4, r0, #0
 	movs r0, #0x68
@@ -7729,13 +7729,13 @@ sub_08083694:
 _080836E4:
 	.word 0x0000FFD8
 _080836E8:
-	.word sub_080837C0+1
+	.word BreakableWall_StateSolid28+1
 
-	thumb_func_start sub_080836EC
-sub_080836EC:
+	thumb_func_start BreakableWall36_Update
+BreakableWall36_Update:
 	push {r4, lr}
 	adds r4, r0, #0
-	bl sub_08083D64
+	bl RoomWarp_ClearHitFlag
 	ldr r1, [r4, #0x20]
 	adds r0, r4, #0
 	bl CallViaR1
@@ -7744,13 +7744,13 @@ sub_080836EC:
 	bx r0
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_08083704
-sub_08083704:
+	thumb_func_start BreakableWall36_Destroy
+BreakableWall36_Destroy:
 	bx lr
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_08083708
-sub_08083708:
+	thumb_func_start BreakableWall37_Init
+BreakableWall37_Init:
 	push {r4, r5, r6, lr}
 	adds r4, r0, #0
 	movs r0, #0x68
@@ -7793,10 +7793,10 @@ sub_08083708:
 _08083758:
 	.word 0x0000FFD8
 _0808375C:
-	.word sub_0808394C+1
+	.word BreakableWall_StateSolid29+1
 
-	thumb_func_start sub_08083760
-sub_08083760:
+	thumb_func_start BreakableWall37_Update
+BreakableWall37_Update:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, _0808378C @ =gBackground
@@ -7833,7 +7833,7 @@ _08083798:
 	orrs r0, r1
 	str r0, [r4, #0xc]
 	adds r0, r4, #0
-	bl sub_08083D64
+	bl RoomWarp_ClearHitFlag
 	ldr r1, [r4, #0x20]
 	adds r0, r4, #0
 	bl CallViaR1
@@ -7843,8 +7843,8 @@ _080837B0:
 	bx r0
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_080837B8
-sub_080837B8:
+	thumb_func_start BreakableWall37_Destroy
+BreakableWall37_Destroy:
 	bx lr
 	.hword 0x0000 @ alignment padding
 
@@ -7853,8 +7853,8 @@ BreakableWall_StateNone28:
 	bx lr
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_080837C0
-sub_080837C0:
+	thumb_func_start BreakableWall_StateSolid28
+BreakableWall_StateSolid28:
 	push {r4, r5, r6, lr}
 	adds r4, r0, #0
 	ldr r6, [r4, #0x7c]
@@ -7867,7 +7867,7 @@ sub_080837C0:
 	orrs r0, r1
 	str r0, [r4, #0xc]
 	adds r0, r4, #0
-	bl sub_08083810
+	bl BreakableWall_CheckHit
 	adds r5, r6, #0
 	adds r5, #0x64
 	movs r1, #0
@@ -7881,20 +7881,20 @@ sub_080837C0:
 	bl PlaySfx
 	adds r0, r4, #0
 	movs r1, #0
-	bl sub_08083A14
+	bl BreakableWall_Break
 	movs r0, #1
 	strh r0, [r5]
 _08083800:
 	adds r0, r4, #0
 	adds r1, r6, #0
-	bl sub_0808399C
+	bl BreakableWall_DrawCrack
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_08083810
-sub_08083810:
+	thumb_func_start BreakableWall_CheckHit
+BreakableWall_CheckHit:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldrh r0, [r4, #0x14]
@@ -7981,7 +7981,7 @@ _08083906:
 	b _08083942
 _08083916:
 	adds r0, r4, #0
-	bl sub_08083D34
+	bl RoomWarp_IsBreakable
 	cmp r0, #0
 	beq _08083932
 _08083920:
@@ -8012,8 +8012,8 @@ BreakableWall_StateNone29:
 	bx lr
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_0808394C
-sub_0808394C:
+	thumb_func_start BreakableWall_StateSolid29
+BreakableWall_StateSolid29:
 	push {r4, r5, r6, lr}
 	adds r4, r0, #0
 	ldr r6, [r4, #0x7c]
@@ -8026,7 +8026,7 @@ sub_0808394C:
 	orrs r0, r1
 	str r0, [r4, #0xc]
 	adds r0, r4, #0
-	bl sub_08083810
+	bl BreakableWall_CheckHit
 	adds r5, r6, #0
 	adds r5, #0x64
 	movs r1, #0
@@ -8040,20 +8040,20 @@ sub_0808394C:
 	bl PlaySfx
 	adds r0, r4, #0
 	movs r1, #1
-	bl sub_08083A14
+	bl BreakableWall_Break
 	movs r0, #1
 	strh r0, [r5]
 _0808398C:
 	adds r0, r4, #0
 	adds r1, r6, #0
-	bl sub_0808399C
+	bl BreakableWall_DrawCrack
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_0808399C
-sub_0808399C:
+	thumb_func_start BreakableWall_DrawCrack
+BreakableWall_DrawCrack:
 	push {r4, r5, r6, r7, lr}
 	adds r7, r0, #0
 	adds r4, r1, #0
@@ -8116,8 +8116,8 @@ _08083A08:
 _08083A10:
 	.word 0xFFFFFDFF
 
-	thumb_func_start sub_08083A14
-sub_08083A14:
+	thumb_func_start BreakableWall_Break
+BreakableWall_Break:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -8335,8 +8335,8 @@ _08083BC0:
 _08083BC8:
 	.word 0x0300013C
 
-	thumb_func_start sub_08083BCC
-sub_08083BCC:
+	thumb_func_start RoomWarp_StartWarp
+RoomWarp_StartWarp:
 	push {r4, r5, r6, r7, lr}
 	adds r5, r0, #0
 	ldr r0, [r5, #0x28]
@@ -8385,14 +8385,14 @@ _08083C4C:
 	cmp r0, #0
 	bne _08083CF6
 	adds r0, r5, #0
-	bl sub_08083D34
+	bl RoomWarp_IsBreakable
 	cmp r0, #0
 	beq _08083C6C
 	ldr r0, _08083C68 @ =0x080837C1
 	b _08083C6E
 	.hword 0x0000 @ alignment padding
 _08083C68:
-	.word sub_080837C0+1
+	.word BreakableWall_StateSolid28+1
 _08083C6C:
 	ldr r0, _08083C80 @ =0x0808394D
 _08083C6E:
@@ -8406,7 +8406,7 @@ _08083C6E:
 	b _08083CF6
 	.hword 0x0000 @ alignment padding
 _08083C80:
-	.word sub_0808394C+1
+	.word BreakableWall_StateSolid29+1
 _08083C84:
 	ldrh r1, [r2]
 	ldr r0, _08083C90 @ =0x0000FFA7
@@ -8487,11 +8487,11 @@ _08083D10:
 _08083D14:
 	.word gActorClasses
 
-	thumb_func_start sub_08083D18
-sub_08083D18:
+	thumb_func_start RoomWarp_StateWarp
+RoomWarp_StateWarp:
 	push {r4, lr}
 	adds r4, r0, #0
-	bl sub_08083BCC
+	bl RoomWarp_StartWarp
 	ldr r1, [r4, #0x20]
 	adds r0, r4, #0
 	bl CallViaR1
@@ -8502,8 +8502,8 @@ sub_08083D18:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_08083D34
-sub_08083D34:
+	thumb_func_start RoomWarp_IsBreakable
+RoomWarp_IsBreakable:
 	push {lr}
 	ldr r1, [r0, #0x24]
 	cmp r1, #0x18
@@ -8533,15 +8533,15 @@ _08083D60:
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_08083D64
-sub_08083D64:
+	thumb_func_start RoomWarp_ClearHitFlag
+RoomWarp_ClearHitFlag:
 	movs r1, #0
 	str r1, [r0, #0x28]
 	bx lr
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_08083D6C
-sub_08083D6C:
+	thumb_func_start Hook_Stub
+Hook_Stub:
 	ldr r0, [r0, #0x10]
 	movs r1, #0xa
 	ldrsh r0, [r0, r1]
@@ -8582,7 +8582,7 @@ Hook_Init:
 	str r0, [r5, #0xc]
 	adds r0, r5, #0
 	movs r1, #1
-	bl sub_080052F8
+	bl Actor_SetDespawnShape
 	b _08083DD8
 _08083DBC:
 	.word 0x0000FFD8
@@ -8615,8 +8615,8 @@ Hook_Destroy:
 	bx lr
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_08083DE8
-sub_08083DE8:
+	thumb_func_start BossHook_Spawn
+BossHook_Spawn:
 	push {r4, r5, r6, r7, lr}
 	adds r6, r0, #0
 	ldr r0, _08083E38 @ =0x030004B0
@@ -8697,8 +8697,8 @@ _08083E74:
 _08083E7C:
 	.word 0x030004B0
 
-	thumb_func_start sub_08083E80
-sub_08083E80:
+	thumb_func_start BossHook_DropAll
+BossHook_DropAll:
 	push {r4, r5, r6, r7, lr}
 	adds r4, r0, #0
 	ldr r0, _08083ECC @ =0x0300016C
@@ -8747,7 +8747,7 @@ _08083ED0:
 _08083ED4:
 	.word 0xFFFFF7FF
 _08083ED8:
-	.word sub_08084038+1
+	.word BossHook_StateLeave+1
 
 	thumb_func_start BossHook_Init
 BossHook_Init:
@@ -8784,7 +8784,7 @@ BossHook_Init:
 	str r0, [r4, #0x24]
 	adds r0, r4, #0
 	movs r1, #1
-	bl sub_080052F8
+	bl Actor_SetDespawnShape
 	ldr r0, _08083F34 @ =0x08083F49
 	str r0, [r4, #0x20]
 	pop {r4, r5}
@@ -8794,7 +8794,7 @@ BossHook_Init:
 _08083F30:
 	.word 0x0000FFD8
 _08083F34:
-	.word BossHook_State_08083F48+1
+	.word BossHook_StateDrop+1
 
 	thumb_func_start BossHook_Update
 BossHook_Update:
@@ -8809,8 +8809,8 @@ BossHook_Destroy:
 	bx lr
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start BossHook_State_08083F48
-BossHook_State_08083F48:
+	thumb_func_start BossHook_StateDrop
+BossHook_StateDrop:
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	ldr r0, [r5, #0xc]
@@ -8830,7 +8830,7 @@ BossHook_State_08083F48:
 	bl Motion_SetDecelY
 	adds r0, r5, #0
 	movs r1, #7
-	bl sub_080052F8
+	bl Actor_SetDespawnShape
 	ldr r0, _08083FFC @ =gLevelState
 	ldr r0, [r0]
 	adds r0, #0x9c
@@ -8901,7 +8901,7 @@ _08083FFC:
 _08084000:
 	.word 0xFFFFFF00
 _08084004:
-	.word BossHook_State_08084034+1
+	.word BossHook_StateNone+1
 _08084008:
 	.word 0x00015900
 _0808400C:
@@ -8927,13 +8927,13 @@ _0808402A:
 _08084030:
 	.word 0x00015900
 
-	thumb_func_start BossHook_State_08084034
-BossHook_State_08084034:
+	thumb_func_start BossHook_StateNone
+BossHook_StateNone:
 	bx lr
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_08084038
-sub_08084038:
+	thumb_func_start BossHook_StateLeave
+BossHook_StateLeave:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	ldr r0, [r5, #0xc]
@@ -8956,7 +8956,7 @@ sub_08084038:
 	bl Motion_SetDecelY
 	adds r0, r5, #0
 	movs r1, #7
-	bl sub_080052F8
+	bl Actor_SetDespawnShape
 _0808406E:
 	adds r1, r5, #4
 	adds r0, r5, #0
@@ -9171,7 +9171,7 @@ HotAirBalloon_StateFloat:
 	push {r4, r5, r6, r7, lr}
 	adds r5, r0, #0
 	movs r1, #0x45
-	bl sub_08006AB8
+	bl Actor_HasContactType
 	cmp r0, #0
 	beq _08084224
 	adds r4, r5, #0
@@ -9359,7 +9359,7 @@ _0808435C:
 	bl Terrain_GetGroundY
 	str r0, [r4, #4]
 	adds r0, r4, #0
-	bl sub_0802D6E8
+	bl Photo_InitIconStub
 	ldr r0, _080843D0 @ =0x0808464D
 	str r0, [r4, #0x20]
 	pop {r4}
@@ -10307,7 +10307,7 @@ _08084C02:
 	bne _08084C46
 	ldr r0, [r6]
 	ldr r1, [r6, #4]
-	bl sub_0809DF74
+	bl RoomDebris_Spawn
 	adds r0, r6, #0
 	bl Actor_Destroy
 _08084C46:
@@ -10653,8 +10653,8 @@ Kackle_Destroy:
 	bx lr
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start SkullCart_sub_08084EC4
-SkullCart_sub_08084EC4:
+	thumb_func_start Kackle_Find
+Kackle_Find:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, _08084EE0 @ =0x0300016C
@@ -11177,7 +11177,7 @@ Kannon_InitCommon:
 	adds r0, r5, #0
 	bl Mover_AddSolidTypes
 	adds r0, r5, #0
-	bl sub_0802D6E8
+	bl Photo_InitIconStub
 	ldr r0, _0808530C @ =gTerrain
 	ldr r0, [r0]
 	ldr r1, [r5]
@@ -11295,7 +11295,7 @@ _080853A0:
 _080853A4:
 	ldr r1, [r5, #0x7c]
 	adds r0, r5, #0
-	bl Kannon_sub_080854BC
+	bl Kannon_ResetAnim
 _080853AC:
 	ldr r0, [r5, #0x10]
 	movs r1, #0x18
@@ -11439,7 +11439,7 @@ _0808549E:
 	bgt _080854B0
 	ldr r1, [r4, #0x7c]
 	adds r0, r4, #0
-	bl Kannon_sub_080854BC
+	bl Kannon_ResetAnim
 _080854B0:
 	pop {r4}
 	pop {r0}
@@ -11448,8 +11448,8 @@ _080854B0:
 _080854B8:
 	.word 0x087FC924
 
-	thumb_func_start Kannon_sub_080854BC
-Kannon_sub_080854BC:
+	thumb_func_start Kannon_ResetAnim
+Kannon_ResetAnim:
 	ldr r3, [r1]
 	ldr r2, [r3]
 	str r2, [r0, #0x20]
@@ -11457,8 +11457,8 @@ Kannon_sub_080854BC:
 	bx lr
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start Kannon_sub_080854C8
-Kannon_sub_080854C8:
+	thumb_func_start Kannon_IsFiringBall
+Kannon_IsFiringBall:
 	push {lr}
 	adds r3, r0, #0
 	adds r2, r1, #0
@@ -11660,7 +11660,7 @@ _0808563E:
 	bne _0808565C
 	adds r0, r4, #0
 	adds r1, r5, #0
-	bl Kannon_sub_080854C8
+	bl Kannon_IsFiringBall
 	b _08085660
 _08085658:
 	.word 0x087FC918
@@ -11834,7 +11834,7 @@ _0808579E:
 _080857A2:
 	adds r0, r5, #0
 	adds r1, r7, #0
-	bl Kannon_sub_080854C8
+	bl Kannon_IsFiringBall
 	b _080857C0
 _080857AC:
 	adds r4, r5, #0
@@ -11878,7 +11878,7 @@ _080857E6:
 	bne _08085804
 	adds r0, r4, #0
 	adds r1, r5, #0
-	bl Kannon_sub_080854C8
+	bl Kannon_IsFiringBall
 	b _08085808
 _08085800:
 	.word 0x087FC924
@@ -12048,7 +12048,7 @@ _08085920:
 	bne _0808596A
 	ldr r0, [r6]
 	ldr r1, [r6, #4]
-	bl sub_0809DF74
+	bl RoomDebris_Spawn
 	adds r0, r6, #0
 	bl Actor_Destroy
 _0808596A:
@@ -12926,8 +12926,8 @@ KannonBarrel_Destroy:
 	pop {r0}
 	bx r0
 
-	thumb_func_start KerozeneHead_sub_08086058
-KerozeneHead_sub_08086058:
+	thumb_func_start KerozeneHead_SetJawFrame
+KerozeneHead_SetJawFrame:
 	push {lr}
 	adds r3, r0, #0
 	ldr r0, [r3, #0x1c]
@@ -12947,8 +12947,8 @@ _08086072:
 	bx r1
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start BossLevel_sub_08086078
-BossLevel_sub_08086078:
+	thumb_func_start KerozeneHead_StartFight
+KerozeneHead_StartFight:
 	push {r4, r5, lr}
 	ldr r0, _080860BC @ =0x0300016C
 	ldr r1, [r0]
@@ -12985,9 +12985,9 @@ BossLevel_sub_08086078:
 _080860BC:
 	.word 0x0300016C
 _080860C0:
-	.word sub_080868BC+1
+	.word KerozeneHead_JawStateLook+1
 _080860C4:
-	.word sub_08086F6C+1
+	.word KerozeneHand_StateHold+1
 
 	thumb_func_start KerozeneHead_Init
 KerozeneHead_Init:
@@ -13064,10 +13064,10 @@ KerozeneHead_Init:
 	movs r0, #0x61
 	str r0, [r4, #0x24]
 	adds r0, r4, #0
-	bl KerozeneHead_sub_08086E34
+	bl KerozeneHead_SpawnLeftHand
 	str r0, [r5, #0x20]
 	adds r0, r4, #0
-	bl KerozeneHead_sub_08086E70
+	bl KerozeneHead_SpawnRightHand
 	str r0, [r5, #0x24]
 	ldr r0, _080861DC @ =0x08086701
 	str r0, [r5, #0x1c]
@@ -13083,7 +13083,7 @@ KerozeneHead_Init:
 	adds r0, r4, #0
 	adds r1, r5, #0
 	movs r2, #2
-	bl KerozeneHead_sub_080882F4
+	bl KerozeneHead_SaveHomeY
 	ldr r0, _080861E0 @ =gBackground
 	ldr r1, [r0]
 	ldr r2, [r1, #0xc]
@@ -13095,7 +13095,7 @@ KerozeneHead_Init:
 	lsls r3, r3, #8
 	adds r0, r4, #0
 	adds r1, r5, #0
-	bl KerozeneHead_sub_08088350
+	bl KerozeneHead_GetSinkY
 	ldr r0, _080861E4 @ =0x08086519
 	str r0, [r4, #0x20]
 	adds r5, #0x48
@@ -13116,11 +13116,11 @@ _080861D4:
 _080861D8:
 	.word 0x0000FFD8
 _080861DC:
-	.word KerozeneHead_State_08086700+1
+	.word KerozeneHead_JawStateNone+1
 _080861E0:
 	.word gBackground
 _080861E4:
-	.word KerozeneHead_State_08086518+1
+	.word KerozeneHead_StateNone+1
 
 	thumb_func_start KerozeneHead_Update
 KerozeneHead_Update:
@@ -13146,7 +13146,7 @@ _08086206:
 	bl KerozeneHead_RunAttackPattern
 	adds r0, r5, #0
 	adds r1, r4, #0
-	bl KerozeneHead_sub_08086390
+	bl KerozeneHead_UpdateHurt
 	ldr r2, [r5, #0x20]
 	adds r0, r5, #0
 	adds r1, r4, #0
@@ -13275,7 +13275,7 @@ _080862F8:
 _08086310:
 	.word 0xFFFFFC00
 _08086314:
-	.word KerozeneHead_State_08086808+1
+	.word KerozeneHead_JawStateRoar+1
 _08086318:
 	subs r0, r2, #1
 	strh r0, [r6]
@@ -13341,8 +13341,8 @@ _08086380:
 	pop {r0}
 	bx r0
 
-	thumb_func_start KerozeneHead_sub_08086390
-KerozeneHead_sub_08086390:
+	thumb_func_start KerozeneHead_UpdateHurt
+KerozeneHead_UpdateHurt:
 	push {r4, r5, r6, r7, lr}
 	adds r7, r0, #0
 	adds r4, r1, #0
@@ -13386,11 +13386,11 @@ _080863BC:
 	b _080863F8
 	.hword 0x0000 @ alignment padding
 _080863E4:
-	.word KerozeneHead_State_0808651C+1
+	.word KerozeneHead_StateRiseAgain+1
 _080863E8:
-	.word KerozeneHead_State_08086704+1
+	.word KerozeneHead_JawStateHurt+1
 _080863EC:
-	.word KerozeneHead_State_08086EB4+1
+	.word KerozeneHand_StateGrip+1
 _080863F0:
 	ldr r0, _08086404 @ =0x08086809
 	str r0, [r4, #0x1c]
@@ -13404,10 +13404,10 @@ _080863F8:
 	bx r0
 	.hword 0x0000 @ alignment padding
 _08086404:
-	.word KerozeneHead_State_08086808+1
+	.word KerozeneHead_JawStateRoar+1
 
-	thumb_func_start KerozeneHead_State_08086408
-KerozeneHead_State_08086408:
+	thumb_func_start KerozeneHead_StateRise
+KerozeneHead_StateRise:
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	adds r6, r1, #0
@@ -13425,7 +13425,7 @@ KerozeneHead_State_08086408:
 	lsls r3, r3, #8
 	adds r0, r5, #0
 	adds r1, r6, #0
-	bl KerozeneHead_sub_08088350
+	bl KerozeneHead_GetSinkY
 	adds r4, r5, #0
 	adds r4, #0x80
 	ldr r0, [r4]
@@ -13439,11 +13439,11 @@ KerozeneHead_State_08086408:
 	adds r0, r5, #0
 	adds r1, r6, #0
 	movs r2, #2
-	bl KerozeneHead_sub_080882F4
+	bl KerozeneHead_SaveHomeY
 _08086450:
 	adds r0, r5, #0
 	adds r1, r6, #0
-	bl KerozeneHead_sub_08088308
+	bl KerozeneHead_MoveAndCheckY
 	ldr r2, [r5, #4]
 	asrs r2, r2, #8
 	ldr r0, _0808649C @ =gBackground
@@ -13469,7 +13469,7 @@ _0808647A:
 	adds r0, r5, #0
 	adds r1, r6, #0
 	movs r2, #1
-	bl KerozeneHead_sub_080882F4
+	bl KerozeneHead_SaveHomeY
 	ldr r0, _080864A4 @ =0x08086519
 	str r0, [r5, #0x20]
 	str r4, [r5, #0x78]
@@ -13483,10 +13483,10 @@ _0808649C:
 _080864A0:
 	.word 0xFFFFFE80
 _080864A4:
-	.word KerozeneHead_State_08086518+1
+	.word KerozeneHead_StateNone+1
 
-	thumb_func_start KerozeneHead_State_080864A8
-KerozeneHead_State_080864A8:
+	thumb_func_start KerozeneHead_StateSink
+KerozeneHead_StateSink:
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	adds r6, r1, #0
@@ -13507,11 +13507,11 @@ KerozeneHead_State_080864A8:
 	adds r0, r5, #0
 	adds r1, r6, #0
 	movs r2, #2
-	bl KerozeneHead_sub_080882F4
+	bl KerozeneHead_SaveHomeY
 _080864D8:
 	adds r0, r5, #0
 	adds r1, r6, #0
-	bl KerozeneHead_sub_08088308
+	bl KerozeneHead_MoveAndCheckY
 	ldr r1, [r5, #4]
 	asrs r1, r1, #8
 	ldr r0, _08086510 @ =gBackground
@@ -13540,15 +13540,15 @@ _0808650A:
 _08086510:
 	.word gBackground
 _08086514:
-	.word KerozeneHead_State_08086518+1
+	.word KerozeneHead_StateNone+1
 
-	thumb_func_start KerozeneHead_State_08086518
-KerozeneHead_State_08086518:
+	thumb_func_start KerozeneHead_StateNone
+KerozeneHead_StateNone:
 	bx lr
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start KerozeneHead_State_0808651C
-KerozeneHead_State_0808651C:
+	thumb_func_start KerozeneHead_StateRiseAgain
+KerozeneHead_StateRiseAgain:
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	adds r6, r1, #0
@@ -13588,7 +13588,7 @@ _08086550:
 _08086568:
 	adds r0, r5, #0
 	adds r1, r6, #0
-	bl KerozeneHead_sub_08088308
+	bl KerozeneHead_MoveAndCheckY
 	adds r4, r5, #0
 	adds r4, #0x80
 	ldr r0, [r4]
@@ -13603,7 +13603,7 @@ _08086586:
 	adds r0, r5, #0
 	adds r1, r6, #0
 	movs r2, #2
-	bl KerozeneHead_sub_080882F4
+	bl KerozeneHead_SaveHomeY
 	ldr r0, _080865A0 @ =0x080865A5
 	str r0, [r5, #0x20]
 	str r4, [r5, #0x78]
@@ -13614,10 +13614,10 @@ _08086596:
 _0808659C:
 	.word 0xFFFFFE80
 _080865A0:
-	.word KerozeneHead_State_080865A4+1
+	.word KerozeneHead_StateSinkDefeated+1
 
-	thumb_func_start KerozeneHead_State_080865A4
-KerozeneHead_State_080865A4:
+	thumb_func_start KerozeneHead_StateSinkDefeated
+KerozeneHead_StateSinkDefeated:
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	adds r6, r1, #0
@@ -13638,7 +13638,7 @@ KerozeneHead_State_080865A4:
 _080865CA:
 	adds r0, r5, #0
 	adds r1, r6, #0
-	bl KerozeneHead_sub_08088308
+	bl KerozeneHead_MoveAndCheckY
 	ldr r1, [r5, #4]
 	asrs r1, r1, #8
 	ldr r0, _08086608 @ =gBackground
@@ -13669,10 +13669,10 @@ _08086600:
 _08086608:
 	.word gBackground
 _0808660C:
-	.word KerozeneHead_State_08086518+1
+	.word KerozeneHead_StateNone+1
 
-	thumb_func_start KerozeneHead_State_08086610
-KerozeneHead_State_08086610:
+	thumb_func_start KerozeneHead_StateRiseLast
+KerozeneHead_StateRiseLast:
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	adds r6, r1, #0
@@ -13692,7 +13692,7 @@ KerozeneHead_State_08086610:
 _08086634:
 	adds r0, r5, #0
 	adds r1, r6, #0
-	bl KerozeneHead_sub_08088308
+	bl KerozeneHead_MoveAndCheckY
 	ldr r2, [r5, #4]
 	asrs r2, r2, #8
 	ldr r0, _08086678 @ =gBackground
@@ -13727,10 +13727,10 @@ _08086674:
 _08086678:
 	.word gBackground
 _0808667C:
-	.word KerozeneHead_State_08086518+1
+	.word KerozeneHead_StateNone+1
 
-	thumb_func_start KerozeneHead_State_08086680
-KerozeneHead_State_08086680:
+	thumb_func_start KerozeneHead_StateLower
+KerozeneHead_StateLower:
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	adds r6, r1, #0
@@ -13748,13 +13748,13 @@ KerozeneHead_State_08086680:
 	adds r0, r5, #0
 	adds r1, r6, #0
 	movs r2, #1
-	bl KerozeneHead_sub_080882F4
+	bl KerozeneHead_SaveHomeY
 	movs r0, #1
 	str r0, [r5, #0x78]
 _080866AE:
 	adds r0, r5, #0
 	adds r1, r6, #0
-	bl KerozeneHead_sub_08088308
+	bl KerozeneHead_MoveAndCheckY
 	ldr r2, [r5, #4]
 	asrs r2, r2, #8
 	ldr r0, _080866F8 @ =gBackground
@@ -13780,7 +13780,7 @@ _080866D8:
 	adds r0, r5, #0
 	adds r1, r6, #0
 	movs r2, #1
-	bl KerozeneHead_sub_080882F4
+	bl KerozeneHead_SaveHomeY
 	ldr r0, _080866FC @ =0x08086519
 	str r0, [r5, #0x20]
 	str r4, [r5, #0x78]
@@ -13791,15 +13791,15 @@ _080866F2:
 _080866F8:
 	.word gBackground
 _080866FC:
-	.word KerozeneHead_State_08086518+1
+	.word KerozeneHead_StateNone+1
 
-	thumb_func_start KerozeneHead_State_08086700
-KerozeneHead_State_08086700:
+	thumb_func_start KerozeneHead_JawStateNone
+KerozeneHead_JawStateNone:
 	bx lr
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start KerozeneHead_State_08086704
-KerozeneHead_State_08086704:
+	thumb_func_start KerozeneHead_JawStateHurt
+KerozeneHead_JawStateHurt:
 	push {r4, r5, r6, lr}
 	adds r6, r0, #0
 	adds r4, r1, #0
@@ -13841,10 +13841,10 @@ _0808674C:
 _08086750:
 	.word 0x087FCD3C
 _08086754:
-	.word KerozeneHead_State_08086758+1
+	.word KerozeneHead_JawStateDefeated+1
 
-	thumb_func_start KerozeneHead_State_08086758
-KerozeneHead_State_08086758:
+	thumb_func_start KerozeneHead_JawStateDefeated
+KerozeneHead_JawStateDefeated:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -13931,8 +13931,8 @@ _080867F6:
 _08086804:
 	.word gFrameCount
 
-	thumb_func_start KerozeneHead_State_08086808
-KerozeneHead_State_08086808:
+	thumb_func_start KerozeneHead_JawStateRoar
+KerozeneHead_JawStateRoar:
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	adds r6, r1, #0
@@ -13954,7 +13954,7 @@ KerozeneHead_State_08086808:
 _0808682C:
 	ldr r0, [r5, #0x18]
 	movs r1, #0
-	bl KerozeneHead_sub_08086058
+	bl KerozeneHead_SetJawFrame
 	cmp r0, #0
 	beq _08086848
 	movs r0, #0x93
@@ -13967,7 +13967,7 @@ _0808682C:
 _08086848:
 	ldr r0, [r5, #0x18]
 	movs r1, #0xe
-	bl KerozeneHead_sub_08086058
+	bl KerozeneHead_SetJawFrame
 	cmp r0, #0
 	beq _0808686E
 	movs r4, #0x93
@@ -14000,10 +14000,10 @@ _08086884:
 _0808688C:
 	.word 0x087FCD2C
 _08086890:
-	.word sub_080868BC+1
+	.word KerozeneHead_JawStateLook+1
 
-	thumb_func_start sub_08086894
-sub_08086894:
+	thumb_func_start KerozeneHead_JawStateLookUp
+KerozeneHead_JawStateLookUp:
 	push {r4, lr}
 	adds r2, r0, #0
 	adds r4, r1, #0
@@ -14011,7 +14011,7 @@ sub_08086894:
 	cmp r0, #0
 	beq _080868B2
 	adds r0, r2, #0
-	bl sub_08086D3C
+	bl KerozeneHead_IsPlayerLevel
 	cmp r0, #0
 	beq _080868B2
 	ldr r0, _080868B8 @ =0x08086C19
@@ -14023,10 +14023,10 @@ _080868B2:
 	pop {r0}
 	bx r0
 _080868B8:
-	.word sub_08086C18+1
+	.word KerozeneHead_JawStateReturnUp+1
 
-	thumb_func_start sub_080868BC
-sub_080868BC:
+	thumb_func_start KerozeneHead_JawStateLook
+KerozeneHead_JawStateLook:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	adds r4, r1, #0
@@ -14034,7 +14034,7 @@ sub_080868BC:
 	cmp r0, #0
 	beq _080868EC
 	adds r0, r5, #0
-	bl sub_08086CA4
+	bl KerozeneHead_IsPlayerAbove
 	cmp r0, #0
 	beq _080868DA
 	ldr r0, _080868F4 @ =0x08086BA9
@@ -14043,7 +14043,7 @@ sub_080868BC:
 	str r0, [r4, #4]
 _080868DA:
 	adds r0, r5, #0
-	bl sub_08086CF0
+	bl KerozeneHead_IsPlayerBelow
 	cmp r0, #0
 	beq _080868EC
 	ldr r0, _080868F8 @ =0x08086BE1
@@ -14056,12 +14056,12 @@ _080868EC:
 	bx r0
 	.hword 0x0000 @ alignment padding
 _080868F4:
-	.word sub_08086BA8+1
+	.word KerozeneHead_JawStateTurnUp+1
 _080868F8:
-	.word sub_08086BE0+1
+	.word KerozeneHead_JawStateTurnDown+1
 
-	thumb_func_start sub_080868FC
-sub_080868FC:
+	thumb_func_start KerozeneHead_JawStateLookDown
+KerozeneHead_JawStateLookDown:
 	push {r4, lr}
 	adds r2, r0, #0
 	adds r4, r1, #0
@@ -14069,7 +14069,7 @@ sub_080868FC:
 	cmp r0, #0
 	beq _0808691A
 	adds r0, r2, #0
-	bl sub_08086D3C
+	bl KerozeneHead_IsPlayerLevel
 	cmp r0, #0
 	beq _0808691A
 	ldr r0, _08086920 @ =0x08086C5D
@@ -14081,10 +14081,10 @@ _0808691A:
 	pop {r0}
 	bx r0
 _08086920:
-	.word sub_08086C5C+1
+	.word KerozeneHead_JawStateReturnDown+1
 
-	thumb_func_start KerozeneHead_State_08086924
-KerozeneHead_State_08086924:
+	thumb_func_start KerozeneHead_JawStateBreatheUp
+KerozeneHead_JawStateBreatheUp:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	adds r5, r1, #0
@@ -14189,10 +14189,10 @@ _080869EC:
 _080869F4:
 	.word 0x087FCDCC
 _080869F8:
-	.word sub_08086894+1
+	.word KerozeneHead_JawStateLookUp+1
 
-	thumb_func_start KerozeneHead_State_080869FC
-KerozeneHead_State_080869FC:
+	thumb_func_start KerozeneHead_JawStateBreatheDown
+KerozeneHead_JawStateBreatheDown:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	adds r5, r1, #0
@@ -14295,10 +14295,10 @@ _08086AC2:
 _08086AC8:
 	.word 0x087FCDCC
 _08086ACC:
-	.word sub_080868FC+1
+	.word KerozeneHead_JawStateLookDown+1
 
-	thumb_func_start KerozeneHead_State_08086AD0
-KerozeneHead_State_08086AD0:
+	thumb_func_start KerozeneHead_JawStateBreathe
+KerozeneHead_JawStateBreathe:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	adds r5, r1, #0
@@ -14403,10 +14403,10 @@ _08086B98:
 _08086BA0:
 	.word 0x087FCDD4
 _08086BA4:
-	.word sub_080868BC+1
+	.word KerozeneHead_JawStateLook+1
 
-	thumb_func_start sub_08086BA8
-sub_08086BA8:
+	thumb_func_start KerozeneHead_JawStateTurnUp
+KerozeneHead_JawStateTurnUp:
 	push {r4, lr}
 	adds r2, r0, #0
 	adds r4, r1, #0
@@ -14435,10 +14435,10 @@ _08086BD2:
 _08086BD8:
 	.word 0x087FCD04
 _08086BDC:
-	.word sub_08086894+1
+	.word KerozeneHead_JawStateLookUp+1
 
-	thumb_func_start sub_08086BE0
-sub_08086BE0:
+	thumb_func_start KerozeneHead_JawStateTurnDown
+KerozeneHead_JawStateTurnDown:
 	push {r4, lr}
 	adds r2, r0, #0
 	adds r4, r1, #0
@@ -14467,10 +14467,10 @@ _08086C0A:
 _08086C10:
 	.word 0x087FCCF8
 _08086C14:
-	.word sub_080868FC+1
+	.word KerozeneHead_JawStateLookDown+1
 
-	thumb_func_start sub_08086C18
-sub_08086C18:
+	thumb_func_start KerozeneHead_JawStateReturnUp
+KerozeneHead_JawStateReturnUp:
 	push {r4, r5, lr}
 	adds r2, r0, #0
 	adds r4, r1, #0
@@ -14505,10 +14505,10 @@ _08086C4E:
 _08086C54:
 	.word 0x087FCD04
 _08086C58:
-	.word sub_080868BC+1
+	.word KerozeneHead_JawStateLook+1
 
-	thumb_func_start sub_08086C5C
-sub_08086C5C:
+	thumb_func_start KerozeneHead_JawStateReturnDown
+KerozeneHead_JawStateReturnDown:
 	push {r4, lr}
 	adds r2, r0, #0
 	adds r4, r1, #0
@@ -14545,10 +14545,10 @@ _08086C98:
 _08086C9C:
 	.word 0x087FCCF8
 _08086CA0:
-	.word sub_080868BC+1
+	.word KerozeneHead_JawStateLook+1
 
-	thumb_func_start sub_08086CA4
-sub_08086CA4:
+	thumb_func_start KerozeneHead_IsPlayerAbove
+KerozeneHead_IsPlayerAbove:
 	push {lr}
 	adds r3, r0, #0
 	ldr r2, _08086CE0 @ =0x0300016C
@@ -14589,8 +14589,8 @@ _08086CEA:
 	bx r1
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_08086CF0
-sub_08086CF0:
+	thumb_func_start KerozeneHead_IsPlayerBelow
+KerozeneHead_IsPlayerBelow:
 	push {lr}
 	adds r3, r0, #0
 	ldr r2, _08086D2C @ =0x0300016C
@@ -14631,8 +14631,8 @@ _08086D36:
 	bx r1
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_08086D3C
-sub_08086D3C:
+	thumb_func_start KerozeneHead_IsPlayerLevel
+KerozeneHead_IsPlayerLevel:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	ldr r2, _08086D80 @ =0x0300016C
@@ -14735,7 +14735,7 @@ KerozeneHand_Init:
 _08086DF8:
 	.word 0x0000FFD8
 _08086DFC:
-	.word KerozeneHand_State_08086EB0+1
+	.word KerozeneHand_StateNone+1
 
 	thumb_func_start KerozeneHand_Update
 KerozeneHand_Update:
@@ -14769,8 +14769,8 @@ KerozeneHand_Destroy:
 	bx lr
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start KerozeneHead_sub_08086E34
-KerozeneHead_sub_08086E34:
+	thumb_func_start KerozeneHead_SpawnLeftHand
+KerozeneHead_SpawnLeftHand:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r1, [r4]
@@ -14801,8 +14801,8 @@ KerozeneHead_sub_08086E34:
 _08086E6C:
 	.word 0x0300016C
 
-	thumb_func_start KerozeneHead_sub_08086E70
-KerozeneHead_sub_08086E70:
+	thumb_func_start KerozeneHead_SpawnRightHand
+KerozeneHead_SpawnRightHand:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r1, [r4]
@@ -14835,13 +14835,13 @@ KerozeneHead_sub_08086E70:
 _08086EAC:
 	.word 0x0300016C
 
-	thumb_func_start KerozeneHand_State_08086EB0
-KerozeneHand_State_08086EB0:
+	thumb_func_start KerozeneHand_StateNone
+KerozeneHand_StateNone:
 	bx lr
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start KerozeneHead_State_08086EB4
-KerozeneHead_State_08086EB4:
+	thumb_func_start KerozeneHand_StateGrip
+KerozeneHand_StateGrip:
 	push {lr}
 	adds r2, r0, #0
 	ldr r1, [r2, #0x78]
@@ -14867,8 +14867,8 @@ _08086EC6:
 _08086EE0:
 	.word 0x087FCDA4
 
-	thumb_func_start KerozeneHead_State_08086EE4
-KerozeneHead_State_08086EE4:
+	thumb_func_start KerozeneHand_StateGrab
+KerozeneHand_StateGrab:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	adds r5, r1, #0
@@ -14893,17 +14893,17 @@ _08086EF8:
 _08086F0E:
 	adds r0, r4, #0
 	adds r1, r5, #0
-	bl sub_080870B4
+	bl KerozeneHand_UpdatePosition
 	pop {r4, r5}
 	pop {r0}
 	bx r0
 _08086F1C:
 	.word 0x087FCD5C
 _08086F20:
-	.word sub_08086F6C+1
+	.word KerozeneHand_StateHold+1
 
-	thumb_func_start KerozeneHead_State_08086F24
-KerozeneHead_State_08086F24:
+	thumb_func_start KerozeneHand_StateLetGo
+KerozeneHand_StateLetGo:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	adds r5, r1, #0
@@ -14924,13 +14924,13 @@ _08086F38:
 	cmp r0, #0
 	beq _08086F54
 	movs r0, #1
-	bl KerozeneHead_sub_0808892C
+	bl KerozeneHead_ShatterCannonballs
 	ldr r0, _08086F68 @ =0x08086F81
 	str r0, [r4, #0x20]
 _08086F54:
 	adds r0, r4, #0
 	adds r1, r5, #0
-	bl sub_080870B4
+	bl KerozeneHand_UpdatePosition
 	pop {r4, r5}
 	pop {r0}
 	bx r0
@@ -14938,22 +14938,22 @@ _08086F54:
 _08086F64:
 	.word 0x087FCD4C
 _08086F68:
-	.word KerozeneHead_State_08086F80+1
+	.word KerozeneHand_StateOpen+1
 
-	thumb_func_start sub_08086F6C
-sub_08086F6C:
+	thumb_func_start KerozeneHand_StateHold
+KerozeneHand_StateHold:
 	push {lr}
 	ldr r2, [r0, #0x64]
 	movs r3, #2
 	rsbs r3, r3, #0
 	ands r2, r3
 	str r2, [r0, #0x64]
-	bl sub_080870B4
+	bl KerozeneHand_UpdatePosition
 	pop {r0}
 	bx r0
 
-	thumb_func_start KerozeneHead_State_08086F80
-KerozeneHead_State_08086F80:
+	thumb_func_start KerozeneHand_StateOpen
+KerozeneHand_StateOpen:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	adds r5, r1, #0
@@ -14974,7 +14974,7 @@ _08086F9C:
 	str r0, [r4, #0x64]
 	adds r0, r4, #0
 	adds r1, r5, #0
-	bl sub_080870B4
+	bl KerozeneHand_UpdatePosition
 	pop {r4, r5}
 	pop {r0}
 	bx r0
@@ -14982,8 +14982,8 @@ _08086F9C:
 _08086FB4:
 	.word 0x087FCD4C
 
-	thumb_func_start KerozeneHead_State_08086FB8
-KerozeneHead_State_08086FB8:
+	thumb_func_start KerozeneHand_StateReachForKleever
+KerozeneHand_StateReachForKleever:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	adds r5, r1, #0
@@ -14994,11 +14994,11 @@ KerozeneHead_State_08086FB8:
 	cmp r0, #0
 	beq _08086FD2
 	adds r0, r4, #0
-	bl KerozeneHead_sub_08088240
+	bl KerozeneHand_SpawnKleeverLeft
 	b _08086FD8
 _08086FD2:
 	adds r0, r4, #0
-	bl KerozeneHead_sub_08088284
+	bl KerozeneHand_SpawnKleeverRight
 _08086FD8:
 	str r0, [r5, #0x20]
 	movs r0, #1
@@ -15031,12 +15031,12 @@ _08087004:
 _0808700C:
 	.word 0xFFFFE400
 _08087010:
-	.word KerozeneHead_State_08087018+1
+	.word KerozeneHand_StateThrow+1
 _08087014:
-	.word KerozeneHead_State_08087840+1
+	.word KerozeneKleever_StateHeld+1
 
-	thumb_func_start KerozeneHead_State_08087018
-KerozeneHead_State_08087018:
+	thumb_func_start KerozeneHand_StateThrow
+KerozeneHand_StateThrow:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	adds r5, r1, #0
@@ -15075,12 +15075,12 @@ _08087054:
 _0808705C:
 	.word 0x087FCD78
 _08087060:
-	.word KerozeneHead_State_080878C0+1
+	.word KerozeneKleever_StateEnter+1
 _08087064:
-	.word KerozeneHead_State_08087068+1
+	.word KerozeneHand_StateWait+1
 
-	thumb_func_start KerozeneHead_State_08087068
-KerozeneHead_State_08087068:
+	thumb_func_start KerozeneHand_StateWait
+KerozeneHand_StateWait:
 	ldr r1, [r0, #0x64]
 	movs r2, #2
 	rsbs r2, r2, #0
@@ -15088,8 +15088,8 @@ KerozeneHead_State_08087068:
 	str r1, [r0, #0x64]
 	bx lr
 
-	thumb_func_start KerozeneHead_State_08087074
-KerozeneHead_State_08087074:
+	thumb_func_start KerozeneHand_StateThrowEnd
+KerozeneHand_StateThrowEnd:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r1, [r4, #0x78]
@@ -15122,10 +15122,10 @@ _080870A6:
 _080870AC:
 	.word 0x087FCD88
 _080870B0:
-	.word KerozeneHead_State_08086F80+1
+	.word KerozeneHand_StateOpen+1
 
-	thumb_func_start sub_080870B4
-sub_080870B4:
+	thumb_func_start KerozeneHand_UpdatePosition
+KerozeneHand_UpdatePosition:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -15199,8 +15199,8 @@ _0808713C:
 _08087140:
 	.word 0x080D2C80
 
-	thumb_func_start KerozeneHead_sub_08087144
-KerozeneHead_sub_08087144:
+	thumb_func_start KerozeneHead_StartLetGo
+KerozeneHead_StartLetGo:
 	push {lr}
 	ldr r2, [r0, #0x7c]
 	ldr r1, [r0, #0x20]
@@ -15215,9 +15215,9 @@ _08087156:
 	b _08087172
 	.hword 0x0000 @ alignment padding
 _0808715C:
-	.word KerozeneHead_State_08086EE4+1
+	.word KerozeneHand_StateGrab+1
 _08087160:
-	.word sub_08086F6C+1
+	.word KerozeneHand_StateHold+1
 _08087164:
 	ldr r0, _08087178 @ =0x08086F25
 	cmp r1, r0
@@ -15233,12 +15233,12 @@ _08087174:
 	pop {r0}
 	bx r0
 _08087178:
-	.word KerozeneHead_State_08086F24+1
+	.word KerozeneHand_StateLetGo+1
 _0808717C:
-	.word KerozeneHead_State_08086F80+1
+	.word KerozeneHand_StateOpen+1
 
-	thumb_func_start KerozeneHead_sub_08087180
-KerozeneHead_sub_08087180:
+	thumb_func_start KerozeneHead_UpdateLetGo
+KerozeneHead_UpdateLetGo:
 	push {r4, lr}
 	adds r2, r0, #0
 	ldr r4, [r2, #0x7c]
@@ -15261,9 +15261,9 @@ _08087192:
 	str r0, [r4, #0x14]
 	b _080871C0
 _080871A8:
-	.word sub_08086F6C+1
+	.word KerozeneHand_StateHold+1
 _080871AC:
-	.word KerozeneHead_State_08086F24+1
+	.word KerozeneHand_StateLetGo+1
 _080871B0:
 	ldr r1, [r2, #0x20]
 	ldr r0, _080871BC @ =0x08086F81
@@ -15272,7 +15272,7 @@ _080871B0:
 	movs r0, #1
 	b _080871C2
 _080871BC:
-	.word KerozeneHead_State_08086F80+1
+	.word KerozeneHand_StateOpen+1
 _080871C0:
 	movs r0, #0
 _080871C2:
@@ -15280,8 +15280,8 @@ _080871C2:
 	pop {r1}
 	bx r1
 
-	thumb_func_start KerozeneHead_sub_080871C8
-KerozeneHead_sub_080871C8:
+	thumb_func_start KerozeneHead_StartGrab
+KerozeneHead_StartGrab:
 	push {lr}
 	ldr r2, [r0, #0x7c]
 	ldr r1, [r0, #0x20]
@@ -15296,9 +15296,9 @@ _080871DA:
 	b _080871F6
 	.hword 0x0000 @ alignment padding
 _080871E0:
-	.word KerozeneHead_State_08086EE4+1
+	.word KerozeneHand_StateGrab+1
 _080871E4:
-	.word sub_08086F6C+1
+	.word KerozeneHand_StateHold+1
 _080871E8:
 	ldr r0, _080871FC @ =0x08086F25
 	cmp r1, r0
@@ -15314,12 +15314,12 @@ _080871F8:
 	pop {r0}
 	bx r0
 _080871FC:
-	.word KerozeneHead_State_08086F24+1
+	.word KerozeneHand_StateLetGo+1
 _08087200:
-	.word KerozeneHead_State_08086F80+1
+	.word KerozeneHand_StateOpen+1
 
-	thumb_func_start KerozeneHead_sub_08087204
-KerozeneHead_sub_08087204:
+	thumb_func_start KerozeneHead_UpdateGrab
+KerozeneHead_UpdateGrab:
 	push {r4, lr}
 	adds r2, r0, #0
 	ldr r4, [r2, #0x7c]
@@ -15342,9 +15342,9 @@ _08087216:
 	str r0, [r4, #0x14]
 	b _08087244
 _0808722C:
-	.word KerozeneHead_State_08086F80+1
+	.word KerozeneHand_StateOpen+1
 _08087230:
-	.word KerozeneHead_State_08086EE4+1
+	.word KerozeneHand_StateGrab+1
 _08087234:
 	ldr r1, [r2, #0x20]
 	ldr r0, _08087240 @ =0x08086F6D
@@ -15353,7 +15353,7 @@ _08087234:
 	movs r0, #1
 	b _08087246
 _08087240:
-	.word sub_08086F6C+1
+	.word KerozeneHand_StateHold+1
 _08087244:
 	movs r0, #0
 _08087246:
@@ -15361,8 +15361,8 @@ _08087246:
 	pop {r1}
 	bx r1
 
-	thumb_func_start KerozeneHead_sub_0808724C
-KerozeneHead_sub_0808724C:
+	thumb_func_start KerozeneHead_StartBreathe
+KerozeneHead_StartBreathe:
 	push {lr}
 	ldr r1, [r0, #0x7c]
 	ldr r0, [r1, #0x10]
@@ -15378,8 +15378,8 @@ _0808725C:
 	bx r0
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start KerozeneHead_sub_08087264
-KerozeneHead_sub_08087264:
+	thumb_func_start KerozeneHead_UpdateBreathe
+KerozeneHead_UpdateBreathe:
 	push {r4, r5, lr}
 	ldr r2, [r0, #0x7c]
 	movs r5, #1
@@ -15420,9 +15420,9 @@ _080872B6:
 	b _080873B2
 	.hword 0x0000 @ alignment padding
 _080872BC:
-	.word sub_080868FC+1
+	.word KerozeneHead_JawStateLookDown+1
 _080872C0:
-	.word sub_08086C5C+1
+	.word KerozeneHead_JawStateReturnDown+1
 _080872C4:
 	ldr r0, [r2, #0x10]
 	cmp r0, #0
@@ -15436,9 +15436,9 @@ _080872D4:
 	ldr r0, _080872DC @ =0x08086BA9
 	b _080873B2
 _080872D8:
-	.word sub_08086894+1
+	.word KerozeneHead_JawStateLookUp+1
 _080872DC:
-	.word sub_08086BA8+1
+	.word KerozeneHead_JawStateTurnUp+1
 _080872E0:
 	ldr r1, [r2, #0x1c]
 	ldr r0, _080872EC @ =0x08086895
@@ -15447,9 +15447,9 @@ _080872E0:
 	ldr r0, _080872F0 @ =0x08086925
 	b _080873B2
 _080872EC:
-	.word sub_08086894+1
+	.word KerozeneHead_JawStateLookUp+1
 _080872F0:
-	.word KerozeneHead_State_08086924+1
+	.word KerozeneHead_JawStateBreatheUp+1
 _080872F4:
 	cmp r5, #1
 	bne _08087314
@@ -15464,9 +15464,9 @@ _080872F4:
 	adds r0, r3, #1
 	b _080873BA
 _0808730C:
-	.word sub_08086894+1
+	.word KerozeneHead_JawStateLookUp+1
 _08087310:
-	.word sub_08086C18+1
+	.word KerozeneHead_JawStateReturnUp+1
 _08087314:
 	ldr r1, [r2, #0x1c]
 	ldr r0, _08087320 @ =0x080868BD
@@ -15475,9 +15475,9 @@ _08087314:
 	ldr r0, _08087324 @ =0x08086BA9
 	b _080873B2
 _08087320:
-	.word sub_080868BC+1
+	.word KerozeneHead_JawStateLook+1
 _08087324:
-	.word sub_08086BA8+1
+	.word KerozeneHead_JawStateTurnUp+1
 _08087328:
 	ldr r1, [r2, #0x1c]
 	ldr r0, _08087334 @ =0x080868BD
@@ -15486,9 +15486,9 @@ _08087328:
 	ldr r0, _08087338 @ =0x08086AD1
 	b _080873B2
 _08087334:
-	.word sub_080868BC+1
+	.word KerozeneHead_JawStateLook+1
 _08087338:
-	.word KerozeneHead_State_08086AD0+1
+	.word KerozeneHead_JawStateBreathe+1
 _0808733C:
 	cmp r5, #1
 	bne _0808735C
@@ -15503,9 +15503,9 @@ _0808733C:
 	adds r0, r3, #1
 	b _080873BA
 _08087354:
-	.word sub_080868BC+1
+	.word KerozeneHead_JawStateLook+1
 _08087358:
-	.word sub_08086BE0+1
+	.word KerozeneHead_JawStateTurnDown+1
 _0808735C:
 	ldr r1, [r2, #0x1c]
 	ldr r0, _08087368 @ =0x080868FD
@@ -15514,9 +15514,9 @@ _0808735C:
 	ldr r0, _0808736C @ =0x08086C5D
 	b _080873B2
 _08087368:
-	.word sub_080868FC+1
+	.word KerozeneHead_JawStateLookDown+1
 _0808736C:
-	.word sub_08086C5C+1
+	.word KerozeneHead_JawStateReturnDown+1
 _08087370:
 	ldr r1, [r2, #0x1c]
 	ldr r0, _0808737C @ =0x080868FD
@@ -15525,9 +15525,9 @@ _08087370:
 	ldr r0, _08087380 @ =0x080869FD
 	b _080873B2
 _0808737C:
-	.word sub_080868FC+1
+	.word KerozeneHead_JawStateLookDown+1
 _08087380:
-	.word KerozeneHead_State_080869FC+1
+	.word KerozeneHead_JawStateBreatheDown+1
 _08087384:
 	ldr r4, [r2, #0x10]
 	cmp r4, #0
@@ -15542,9 +15542,9 @@ _08087384:
 	b _080873B8
 	.hword 0x0000 @ alignment padding
 _0808739C:
-	.word sub_080868FC+1
+	.word KerozeneHead_JawStateLookDown+1
 _080873A0:
-	.word sub_08086BE0+1
+	.word KerozeneHead_JawStateTurnDown+1
 _080873A4:
 	movs r0, #1
 	b _080873BE
@@ -15569,9 +15569,9 @@ _080873BE:
 	pop {r1}
 	bx r1
 _080873C4:
-	.word sub_08086894+1
+	.word KerozeneHead_JawStateLookUp+1
 _080873C8:
-	.word sub_08086C18+1
+	.word KerozeneHead_JawStateReturnUp+1
 
 	thumb_func_start KerozeneHead_TakeHit
 KerozeneHead_TakeHit:
@@ -15594,9 +15594,9 @@ KerozeneHead_TakeHit:
 	movs r6, #0
 	b _08087454
 _080873F0:
-	.word KerozeneHead_State_08086F80+1
+	.word KerozeneHand_StateOpen+1
 _080873F4:
-	.word KerozeneHead_State_08086680+1
+	.word KerozeneHead_StateLower+1
 _080873F8:
 	ldr r0, _08087430 @ =0x08086F6D
 	cmp r1, r0
@@ -15628,19 +15628,19 @@ _0808742C:
 	movs r0, #1
 	b _080874C2
 _08087430:
-	.word sub_08086F6C+1
+	.word KerozeneHand_StateHold+1
 _08087434:
-	.word KerozeneHead_State_08086EB4+1
+	.word KerozeneHand_StateGrip+1
 _08087438:
-	.word KerozeneHead_State_08087018+1
+	.word KerozeneHand_StateThrow+1
 _0808743C:
-	.word KerozeneHead_State_08086FB8+1
+	.word KerozeneHand_StateReachForKleever+1
 _08087440:
-	.word KerozeneHead_State_08087068+1
+	.word KerozeneHand_StateWait+1
 _08087444:
-	.word KerozeneHead_State_08087074+1
+	.word KerozeneHand_StateThrowEnd+1
 _08087448:
-	.word KerozeneHead_State_08086EE4+1
+	.word KerozeneHand_StateGrab+1
 _0808744C:
 	ldr r0, _08087480 @ =0x08086F25
 	cmp r1, r0
@@ -15670,7 +15670,7 @@ _08087454:
 	b _0808742C
 	.hword 0x0000 @ alignment padding
 _08087480:
-	.word KerozeneHead_State_08086F24+1
+	.word KerozeneHand_StateLetGo+1
 _08087484:
 	ldr r6, [r3, #0x58]
 	ldr r0, [r3, #0x54]
@@ -15859,7 +15859,7 @@ _080875DC:
 _080875E0:
 	.word 0x000400FF
 _080875E4:
-	.word KerozeneFireball_State_08087610+1
+	.word KerozeneFireball_StateGrow+1
 
 	thumb_func_start KerozeneFireball_Update
 KerozeneFireball_Update:
@@ -15886,8 +15886,8 @@ KerozeneFireball_Destroy:
 	bx lr
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start KerozeneFireball_State_08087610
-KerozeneFireball_State_08087610:
+	thumb_func_start KerozeneFireball_StateGrow
+KerozeneFireball_StateGrow:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, [r4, #0x78]
@@ -15926,10 +15926,10 @@ _08087640:
 	pop {r0}
 	bx r0
 _0808765C:
-	.word KerozeneFireball_State_08087660+1
+	.word KerozeneFireball_StateBurst+1
 
-	thumb_func_start KerozeneFireball_State_08087660
-KerozeneFireball_State_08087660:
+	thumb_func_start KerozeneFireball_StateBurst
+KerozeneFireball_StateBurst:
 	push {r4, r5, r6, lr}
 	adds r6, r0, #0
 	ldr r0, [r6, #0x78]
@@ -16079,7 +16079,7 @@ KerozeneKleever_Init:
 _08087778:
 	.word 0x0000FFD8
 _0808777C:
-	.word KerozeneKleever_State_080877C8+1
+	.word KerozeneKleever_StateFall+1
 
 	thumb_func_start KerozeneKleever_Update
 KerozeneKleever_Update:
@@ -16127,8 +16127,8 @@ _080877C2:
 	bx r1
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start KerozeneKleever_State_080877C8
-KerozeneKleever_State_080877C8:
+	thumb_func_start KerozeneKleever_StateFall
+KerozeneKleever_StateFall:
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	adds r6, r1, #0
@@ -16187,8 +16187,8 @@ _08087838:
 _0808783C:
 	.word 0xFFFFF800
 
-	thumb_func_start KerozeneHead_State_08087840
-KerozeneHead_State_08087840:
+	thumb_func_start KerozeneKleever_StateHeld
+KerozeneKleever_StateHeld:
 	push {r4, r5, r6, r7, lr}
 	adds r5, r0, #0
 	adds r6, r1, #0
@@ -16255,8 +16255,8 @@ _080878B8:
 _080878BC:
 	.word 0x087FCDEA
 
-	thumb_func_start KerozeneHead_State_080878C0
-KerozeneHead_State_080878C0:
+	thumb_func_start KerozeneKleever_StateEnter
+KerozeneKleever_StateEnter:
 	push {r4, r5, r6, r7, lr}
 	adds r4, r0, #0
 	adds r7, r1, #0
@@ -16380,7 +16380,7 @@ _08087990:
 _080879B8:
 	.word 0x000027FF
 _080879BC:
-	.word sub_08087DF8+1
+	.word KerozeneKleever_StateHover+1
 _080879C0:
 	ldr r0, [r4]
 	movs r1, #0xc8
@@ -16410,10 +16410,10 @@ _080879E6:
 	bx r0
 	.hword 0x0000 @ alignment padding
 _080879F8:
-	.word KerozeneHead_State_08087AB8+1
+	.word KerozeneKleever_StateFlyToPoint+1
 
-	thumb_func_start sub_080879FC
-sub_080879FC:
+	thumb_func_start KerozeneKleever_UpdateTrail
+KerozeneKleever_UpdateTrail:
 	push {lr}
 	adds r2, r0, #0
 	ldr r1, [r1]
@@ -16467,8 +16467,8 @@ _08087A5A:
 	bx r0
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_08087A60
-sub_08087A60:
+	thumb_func_start KerozeneKleever_UpdateHitbox
+KerozeneKleever_UpdateHitbox:
 	push {r4, lr}
 	sub sp, #0x10
 	ldr r4, _08087AB4 @ =gSineTable
@@ -16513,8 +16513,8 @@ sub_08087A60:
 _08087AB4:
 	.word gSineTable
 
-	thumb_func_start KerozeneHead_State_08087AB8
-KerozeneHead_State_08087AB8:
+	thumb_func_start KerozeneKleever_StateFlyToPoint
+KerozeneKleever_StateFlyToPoint:
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0xc
 	adds r6, r0, #0
@@ -16608,9 +16608,9 @@ _08087B4C:
 _08087B82:
 	adds r0, r6, #0
 	adds r1, r7, #0
-	bl sub_080879FC
+	bl KerozeneKleever_UpdateTrail
 	adds r0, r6, #0
-	bl sub_08087A60
+	bl KerozeneKleever_UpdateHitbox
 	bl KerozeneKleever_KnockOutAll
 	adds r1, r0, #0
 	cmp r1, #1
@@ -16630,10 +16630,10 @@ _08087BAA:
 	bx r0
 	.hword 0x0000 @ alignment padding
 _08087BB4:
-	.word sub_08088038+1
+	.word KerozeneKleever_StateFlyBack+1
 
-	thumb_func_start sub_08087BB8
-sub_08087BB8:
+	thumb_func_start KerozeneKleever_StateSwingStart
+KerozeneKleever_StateSwingStart:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	ldr r1, [r5, #0x78]
@@ -16717,10 +16717,10 @@ _08087C4C:
 _08087C5C:
 	.word 0x087FCFB8
 _08087C60:
-	.word sub_08087DF8+1
+	.word KerozeneKleever_StateHover+1
 
-	thumb_func_start sub_08087C64
-sub_08087C64:
+	thumb_func_start KerozeneKleever_StateRaise
+KerozeneKleever_StateRaise:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r1, [r4, #0x78]
@@ -16765,12 +16765,12 @@ _08087C8C:
 _08087CB8:
 	.word 0x087FCFC8
 _08087CBC:
-	.word sub_08087CC4+1
+	.word KerozeneKleever_StateSwing+1
 _08087CC0:
 	.word 0x087FCFE8
 
-	thumb_func_start sub_08087CC4
-sub_08087CC4:
+	thumb_func_start KerozeneKleever_StateSwing
+KerozeneKleever_StateSwing:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	ldr r0, [r4, #0x78]
@@ -16862,12 +16862,12 @@ _08087D50:
 	pop {r0}
 	bx r0
 _08087D7C:
-	.word sub_08087D84+1
+	.word KerozeneKleever_StateSwingEnd+1
 _08087D80:
 	.word 0x087FCFE8
 
-	thumb_func_start sub_08087D84
-sub_08087D84:
+	thumb_func_start KerozeneKleever_StateSwingEnd
+KerozeneKleever_StateSwingEnd:
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	ldr r6, [r5, #0x78]
@@ -16920,12 +16920,12 @@ _08087DC0:
 _08087DEC:
 	.word 0x087FD0F4
 _08087DF0:
-	.word sub_08087DF8+1
+	.word KerozeneKleever_StateHover+1
 _08087DF4:
 	.word 0x087FCFE8
 
-	thumb_func_start sub_08087DF8
-sub_08087DF8:
+	thumb_func_start KerozeneKleever_StateHover
+KerozeneKleever_StateHover:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	ldr r0, [r4, #0x78]
@@ -16983,7 +16983,7 @@ _08087E64:
 _08087E68:
 	.word gPlayerActor
 _08087E6C:
-	.word sub_08087BB8+1
+	.word KerozeneKleever_StateSwingStart+1
 _08087E70:
 	ldr r1, [r4, #0xc]
 	movs r0, #1
@@ -16996,7 +16996,7 @@ _08087E70:
 	b _08087F2A
 	.hword 0x0000 @ alignment padding
 _08087E84:
-	.word sub_08087BB8+1
+	.word KerozeneKleever_StateSwingStart+1
 _08087E88:
 	adds r1, r4, #4
 	adds r0, r4, #0
@@ -17085,10 +17085,10 @@ _08087F2A:
 	pop {r0}
 	bx r0
 _08087F30:
-	.word sub_08087C64+1
+	.word KerozeneKleever_StateRaise+1
 
-	thumb_func_start sub_08087F34
-sub_08087F34:
+	thumb_func_start KerozeneKleever_StateChasePlayer
+KerozeneKleever_StateChasePlayer:
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0xc
 	adds r6, r0, #0
@@ -17195,9 +17195,9 @@ _08087FDC:
 _08088018:
 	adds r0, r6, #0
 	adds r1, r7, #0
-	bl sub_080879FC
+	bl KerozeneKleever_UpdateTrail
 	adds r0, r6, #0
-	bl sub_08087A60
+	bl KerozeneKleever_UpdateHitbox
 	add sp, #0xc
 	pop {r4, r5, r6, r7}
 	pop {r0}
@@ -17206,10 +17206,10 @@ _08088018:
 _08088030:
 	.word gPlayerActor
 _08088034:
-	.word sub_08088038+1
+	.word KerozeneKleever_StateFlyBack+1
 
-	thumb_func_start sub_08088038
-sub_08088038:
+	thumb_func_start KerozeneKleever_StateFlyBack
+KerozeneKleever_StateFlyBack:
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0xc
 	adds r6, r0, #0
@@ -17309,18 +17309,18 @@ _080880D4:
 _0808810E:
 	adds r0, r6, #0
 	adds r1, r7, #0
-	bl sub_080879FC
+	bl KerozeneKleever_UpdateTrail
 	adds r0, r6, #0
-	bl sub_08087A60
+	bl KerozeneKleever_UpdateHitbox
 	add sp, #0xc
 	pop {r4, r5, r6, r7}
 	pop {r0}
 	bx r0
 _08088124:
-	.word sub_08088128+1
+	.word KerozeneKleever_StateAim+1
 
-	thumb_func_start sub_08088128
-sub_08088128:
+	thumb_func_start KerozeneKleever_StateAim
+KerozeneKleever_StateAim:
 	push {lr}
 	adds r2, r0, #0
 	ldr r0, [r2, #0x78]
@@ -17364,7 +17364,7 @@ _08088168:
 _08088170:
 	.word gPlayerActor
 _08088174:
-	.word sub_08087F34+1
+	.word KerozeneKleever_StateChasePlayer+1
 _08088178:
 	ldr r0, _08088184 @ =0x08087F35
 	str r0, [r2, #0x20]
@@ -17373,7 +17373,7 @@ _08088178:
 	b _080881A4
 	.hword 0x0000 @ alignment padding
 _08088184:
-	.word sub_08087F34+1
+	.word KerozeneKleever_StateChasePlayer+1
 _08088188:
 	ldr r0, _080881B0 @ =gPlayerActor
 	ldr r0, [r0]
@@ -17393,7 +17393,7 @@ _080881A2:
 	strb r0, [r1, #0x13]
 _080881A4:
 	adds r0, r2, #0
-	bl sub_08087A60
+	bl KerozeneKleever_UpdateHitbox
 	pop {r0}
 	bx r0
 	.hword 0x0000 @ alignment padding
@@ -17402,7 +17402,7 @@ _080881B0:
 _080881B4:
 	.word 0x000077FF
 _080881B8:
-	.word sub_08087F34+1
+	.word KerozeneKleever_StateChasePlayer+1
 
 	thumb_func_start KerozeneKleever_StateKnockedOut
 KerozeneKleever_StateKnockedOut:
@@ -17466,8 +17466,8 @@ _08088238:
 _0808823C:
 	.word 0xFFFFF3FF
 
-	thumb_func_start KerozeneHead_sub_08088240
-KerozeneHead_sub_08088240:
+	thumb_func_start KerozeneHand_SpawnKleeverLeft
+KerozeneHand_SpawnKleeverLeft:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r1, [r4]
@@ -17502,8 +17502,8 @@ _0808827C:
 _08088280:
 	.word 0x0300016C
 
-	thumb_func_start KerozeneHead_sub_08088284
-KerozeneHead_sub_08088284:
+	thumb_func_start KerozeneHand_SpawnKleeverRight
+KerozeneHand_SpawnKleeverRight:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	ldr r1, [r5]
@@ -17543,8 +17543,8 @@ _080882CC:
 _080882D0:
 	.word 0x0300016C
 
-	thumb_func_start KerozeneHead_sub_080882D4
-KerozeneHead_sub_080882D4:
+	thumb_func_start KerozeneHead_StunPlayer
+KerozeneHead_StunPlayer:
 	push {lr}
 	ldr r0, _080882F0 @ =gPlayerActor
 	ldr r0, [r0]
@@ -17554,7 +17554,7 @@ KerozeneHead_sub_080882D4:
 	ands r0, r1
 	cmp r0, #0
 	beq _080882EA
-	bl sub_08082768
+	bl Player_Stun
 _080882EA:
 	pop {r0}
 	bx r0
@@ -17562,8 +17562,8 @@ _080882EA:
 _080882F0:
 	.word gPlayerActor
 
-	thumb_func_start KerozeneHead_sub_080882F4
-KerozeneHead_sub_080882F4:
+	thumb_func_start KerozeneHead_SaveHomeY
+KerozeneHead_SaveHomeY:
 	ldr r0, [r0, #0x18]
 	strb r2, [r0, #0x11]
 	ldr r0, [r1, #0x20]
@@ -17575,8 +17575,8 @@ KerozeneHead_sub_080882F4:
 	bx lr
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start KerozeneHead_sub_08088308
-KerozeneHead_sub_08088308:
+	thumb_func_start KerozeneHead_MoveAndCheckY
+KerozeneHead_MoveAndCheckY:
 	push {r4, r5, r6, lr}
 	ldr r4, [r1, #0x20]
 	adds r5, r0, #0
@@ -17613,8 +17613,8 @@ KerozeneHead_sub_08088308:
 	pop {r0}
 	bx r0
 
-	thumb_func_start KerozeneHead_sub_08088350
-KerozeneHead_sub_08088350:
+	thumb_func_start KerozeneHead_GetSinkY
+KerozeneHead_GetSinkY:
 	push {r4, r5, lr}
 	str r2, [r0]
 	str r3, [r0, #4]
@@ -17761,7 +17761,7 @@ _0808844A:
 	str r0, [r5, #0x34]
 	b _08088920
 _08088450:
-	.word KerozeneHead_State_08086808+1
+	.word KerozeneHead_JawStateRoar+1
 _08088454:
 	movs r0, #0
 	mov r8, r0
@@ -17832,10 +17832,10 @@ _08088514:
 	cmp r0, #0
 	beq _08088520
 	ldr r0, [r5, #0x20]
-	bl KerozeneHead_sub_080871C8
+	bl KerozeneHead_StartGrab
 _08088520:
 	ldr r0, [r5, #0x20]
-	bl KerozeneHead_sub_08087204
+	bl KerozeneHead_UpdateGrab
 	cmp r0, #0
 	bne _0808852C
 	b _08088904
@@ -17846,10 +17846,10 @@ _0808852E:
 	cmp r1, #0
 	beq _0808853A
 	ldr r0, [r5, #0x24]
-	bl KerozeneHead_sub_080871C8
+	bl KerozeneHead_StartGrab
 _0808853A:
 	ldr r0, [r5, #0x24]
-	bl KerozeneHead_sub_08087204
+	bl KerozeneHead_UpdateGrab
 	cmp r0, #0
 	bne _08088546
 	b _08088904
@@ -17860,15 +17860,15 @@ _08088548:
 	cmp r0, #0
 	beq _0808855A
 	ldr r0, [r5, #0x20]
-	bl KerozeneHead_sub_080871C8
+	bl KerozeneHead_StartGrab
 	ldr r0, [r5, #0x24]
-	bl KerozeneHead_sub_080871C8
+	bl KerozeneHead_StartGrab
 _0808855A:
 	ldr r0, [r5, #0x20]
-	bl KerozeneHead_sub_08087204
+	bl KerozeneHead_UpdateGrab
 	adds r4, r0, #0
 	ldr r0, [r5, #0x24]
-	bl KerozeneHead_sub_08087204
+	bl KerozeneHead_UpdateGrab
 	adds r4, r4, r0
 	cmp r4, #2
 	beq _08088570
@@ -17880,15 +17880,15 @@ _08088572:
 	cmp r1, #0
 	beq _0808857E
 	ldr r0, [r5, #0x20]
-	bl KerozeneHead_sub_08087144
+	bl KerozeneHead_StartLetGo
 _0808857E:
 	ldr r0, [r5, #0x20]
-	bl KerozeneHead_sub_08087180
+	bl KerozeneHead_UpdateLetGo
 	cmp r0, #0
 	bne _0808858A
 	b _08088904
 _0808858A:
-	bl KerozeneHead_sub_080882D4
+	bl KerozeneHead_StunPlayer
 	movs r0, #0x20
 	movs r1, #0xf
 	movs r2, #0xd
@@ -17904,15 +17904,15 @@ _080885A6:
 	cmp r0, #0
 	beq _080885B2
 	ldr r0, [r5, #0x24]
-	bl KerozeneHead_sub_08087144
+	bl KerozeneHead_StartLetGo
 _080885B2:
 	ldr r0, [r5, #0x24]
-	bl KerozeneHead_sub_08087180
+	bl KerozeneHead_UpdateLetGo
 	cmp r0, #0
 	bne _080885BE
 	b _08088904
 _080885BE:
-	bl KerozeneHead_sub_080882D4
+	bl KerozeneHead_StunPlayer
 	movs r0, #0x20
 	movs r1, #0xf
 	movs r2, #0xd
@@ -17928,21 +17928,21 @@ _080885DA:
 	cmp r1, #0
 	beq _080885EC
 	ldr r0, [r5, #0x20]
-	bl KerozeneHead_sub_08087144
+	bl KerozeneHead_StartLetGo
 	ldr r0, [r5, #0x24]
-	bl KerozeneHead_sub_08087144
+	bl KerozeneHead_StartLetGo
 _080885EC:
 	ldr r0, [r5, #0x20]
-	bl KerozeneHead_sub_08087180
+	bl KerozeneHead_UpdateLetGo
 	adds r4, r0, #0
 	ldr r0, [r5, #0x24]
-	bl KerozeneHead_sub_08087180
+	bl KerozeneHead_UpdateLetGo
 	adds r4, r4, r0
 	cmp r4, #2
 	beq _08088602
 	b _08088904
 _08088602:
-	bl KerozeneHead_sub_080882D4
+	bl KerozeneHead_StunPlayer
 	movs r0, #0x40
 	movs r1, #0xf
 	movs r2, #0xd
@@ -18047,10 +18047,10 @@ _080886D4:
 _080886D6:
 	str r0, [r5, #0x10]
 	adds r0, r6, #0
-	bl KerozeneHead_sub_0808724C
+	bl KerozeneHead_StartBreathe
 _080886DE:
 	adds r0, r6, #0
-	bl KerozeneHead_sub_08087264
+	bl KerozeneHead_UpdateBreathe
 	cmp r0, #0
 	bne _080886EA
 	b _08088904
@@ -18065,10 +18065,10 @@ _080886EC:
 	eors r0, r1
 	str r0, [r5, #0x10]
 	adds r0, r6, #0
-	bl KerozeneHead_sub_0808724C
+	bl KerozeneHead_StartBreathe
 _08088700:
 	adds r0, r6, #0
-	bl KerozeneHead_sub_08087264
+	bl KerozeneHead_UpdateBreathe
 	cmp r0, #0
 	bne _0808870C
 	b _08088904
@@ -18144,11 +18144,11 @@ _0808876E:
 	str r2, [r0, #0x78]
 	b _08088904
 _0808878C:
-	.word KerozeneHead_State_0808651C+1
+	.word KerozeneHead_StateRiseAgain+1
 _08088790:
-	.word KerozeneHead_State_08086704+1
+	.word KerozeneHead_JawStateHurt+1
 _08088794:
-	.word KerozeneHead_State_08086EB4+1
+	.word KerozeneHand_StateGrip+1
 _08088798:
 	ldr r1, [r5, #0x20]
 	ldr r0, _080887A4 @ =0x08086FB9
@@ -18157,7 +18157,7 @@ _08088798:
 	str r0, [r1, #0x78]
 	b _080888FE
 _080887A4:
-	.word KerozeneHead_State_08086FB8+1
+	.word KerozeneHand_StateReachForKleever+1
 _080887A8:
 	ldr r1, [r5, #0x24]
 	ldr r0, _080887B4 @ =0x08086FB9
@@ -18166,7 +18166,7 @@ _080887A8:
 	str r0, [r1, #0x78]
 	b _080888FE
 _080887B4:
-	.word KerozeneHead_State_08086FB8+1
+	.word KerozeneHand_StateReachForKleever+1
 _080887B8:
 	ldr r2, [r5, #0x20]
 	ldr r0, _080887CC @ =0x08086FB9
@@ -18179,7 +18179,7 @@ _080887B8:
 	b _080888FE
 	.hword 0x0000 @ alignment padding
 _080887CC:
-	.word KerozeneHead_State_08086FB8+1
+	.word KerozeneHand_StateReachForKleever+1
 _080887D0:
 	ldr r1, [r5, #0x20]
 	ldr r0, _080887DC @ =0x08087075
@@ -18188,7 +18188,7 @@ _080887D0:
 	str r0, [r1, #0x78]
 	b _080888FE
 _080887DC:
-	.word KerozeneHead_State_08087074+1
+	.word KerozeneHand_StateThrowEnd+1
 _080887E0:
 	ldr r1, [r5, #0x24]
 	ldr r0, _080887EC @ =0x08087075
@@ -18197,7 +18197,7 @@ _080887E0:
 	str r0, [r1, #0x78]
 	b _080888FE
 _080887EC:
-	.word KerozeneHead_State_08087074+1
+	.word KerozeneHand_StateThrowEnd+1
 _080887F0:
 	ldr r2, [r5, #0x20]
 	ldr r0, _08088804 @ =0x08087075
@@ -18210,7 +18210,7 @@ _080887F0:
 	b _080888FE
 	.hword 0x0000 @ alignment padding
 _08088804:
-	.word KerozeneHead_State_08087074+1
+	.word KerozeneHand_StateThrowEnd+1
 _08088808:
 	adds r1, r5, #0
 	adds r1, #0xe2
@@ -18231,7 +18231,7 @@ _08088820:
 	b _080888FE
 	.hword 0x0000 @ alignment padding
 _0808882C:
-	.word KerozeneHead_State_08086610+1
+	.word KerozeneHead_StateRiseLast+1
 _08088830:
 	ldr r0, _0808883C @ =0x08086681
 	str r0, [r6, #0x20]
@@ -18240,7 +18240,7 @@ _08088830:
 	b _080888FE
 	.hword 0x0000 @ alignment padding
 _0808883C:
-	.word KerozeneHead_State_08086680+1
+	.word KerozeneHead_StateLower+1
 _08088840:
 	movs r0, #1
 	str r0, [r5, #8]
@@ -18272,13 +18272,13 @@ _08088852:
 	b _080888AE
 	.hword 0x0000 @ alignment padding
 _08088874:
-	.word sub_080868BC+1
+	.word KerozeneHead_JawStateLook+1
 _08088878:
-	.word sub_08086C5C+1
+	.word KerozeneHead_JawStateReturnDown+1
 _0808887C:
-	.word sub_08086C18+1
+	.word KerozeneHead_JawStateReturnUp+1
 _08088880:
-	.word sub_080868FC+1
+	.word KerozeneHead_JawStateLookDown+1
 _08088884:
 	ldr r0, _08088890 @ =0x08086895
 	cmp r1, r0
@@ -18287,7 +18287,7 @@ _08088884:
 	movs r0, #0
 	b _080888AE
 _08088890:
-	.word sub_08086894+1
+	.word KerozeneHead_JawStateLookUp+1
 _08088894:
 	ldr r0, _080888A0 @ =0x08086BA9
 	cmp r1, r0
@@ -18296,7 +18296,7 @@ _08088894:
 	b _080888AC
 	.hword 0x0000 @ alignment padding
 _080888A0:
-	.word sub_08086BA8+1
+	.word KerozeneHead_JawStateTurnUp+1
 _080888A4:
 	ldr r0, _080888B8 @ =0x08086BE1
 	cmp r1, r0
@@ -18312,7 +18312,7 @@ _080888B0:
 	b _080888FE
 	.hword 0x0000 @ alignment padding
 _080888B8:
-	.word sub_08086BE0+1
+	.word KerozeneHead_JawStateTurnDown+1
 _080888BC:
 	ldr r0, _080888C8 @ =0x080864A9
 	str r0, [r6, #0x20]
@@ -18321,7 +18321,7 @@ _080888BC:
 	b _080888FE
 	.hword 0x0000 @ alignment padding
 _080888C8:
-	.word KerozeneHead_State_080864A8+1
+	.word KerozeneHead_StateSink+1
 _080888CC:
 	ldr r0, _080888D8 @ =0x08086409
 	str r0, [r6, #0x20]
@@ -18330,7 +18330,7 @@ _080888CC:
 	b _080888FE
 	.hword 0x0000 @ alignment padding
 _080888D8:
-	.word KerozeneHead_State_08086408+1
+	.word KerozeneHead_StateRise+1
 _080888DC:
 	ldr r0, [r5, #0x2c]
 	ldrb r1, [r7, #1]
@@ -18349,7 +18349,7 @@ _080888EE:
 	b _08088902
 _080888F8:
 	movs r0, #0
-	bl KerozeneHead_sub_0808892C
+	bl KerozeneHead_ShatterCannonballs
 _080888FE:
 	ldr r0, [r5, #0x34]
 	adds r0, #1
@@ -18379,8 +18379,8 @@ _08088920:
 	bx r0
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start KerozeneHead_sub_0808892C
-KerozeneHead_sub_0808892C:
+	thumb_func_start KerozeneHead_ShatterCannonballs
+KerozeneHead_ShatterCannonballs:
 	push {r4, r5, lr}
 	movs r5, #0
 	cmp r0, #0
@@ -18791,7 +18791,7 @@ _08088C12:
 	strb r0, [r1, #0x10]
 	adds r0, r5, #0
 	movs r1, #7
-	bl sub_080052F8
+	bl Actor_SetDespawnShape
 	movs r0, #0x54
 	str r0, [r5, #0x24]
 	ldr r0, [r5, #0xc]
@@ -18808,7 +18808,7 @@ _08088C12:
 	str r0, [r4]
 	adds r0, r5, #0
 	movs r1, #0
-	bl sub_08088E2C
+	bl KingZing_FlashPalette
 	ldr r1, [r4]
 	movs r0, #1
 	str r0, [r1, #0x50]
@@ -18948,7 +18948,7 @@ KingZing_Update:
 _08088D6E:
 	str r3, [r2, #0x6c]
 	adds r0, r4, #0
-	bl KingZing_sub_08088E74
+	bl KingZing_UpdateFlash
 	adds r0, r4, #0
 	bl KingZing_HandleContacts
 	adds r0, r4, #0
@@ -19021,8 +19021,8 @@ _08088DE6:
 _08088DFC:
 	.word 0x03003670
 
-	thumb_func_start BossLevel_sub_08088E00
-BossLevel_sub_08088E00:
+	thumb_func_start KingZing_StartFight
+KingZing_StartFight:
 	push {r4, lr}
 	ldr r0, _08088E28 @ =0x0300016C
 	ldr r4, [r0]
@@ -19031,7 +19031,7 @@ BossLevel_sub_08088E00:
 	bl Actor_FindByClass
 	adds r4, r0, #0
 	movs r1, #0
-	bl sub_08088F74
+	bl KingZing_StoreHitPoints
 	ldr r0, [r4, #4]
 	movs r1, #0xc8
 	lsls r1, r1, #7
@@ -19044,8 +19044,8 @@ BossLevel_sub_08088E00:
 _08088E28:
 	.word 0x0300016C
 
-	thumb_func_start sub_08088E2C
-sub_08088E2C:
+	thumb_func_start KingZing_FlashPalette
+KingZing_FlashPalette:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, _08088E50 @ =0x03003670
@@ -19086,8 +19086,8 @@ _08088E6A:
 _08088E70:
 	.word 0x03003670
 
-	thumb_func_start KingZing_sub_08088E74
-KingZing_sub_08088E74:
+	thumb_func_start KingZing_UpdateFlash
+KingZing_UpdateFlash:
 	push {r4, lr}
 	adds r2, r0, #0
 	ldr r4, _08088E98 @ =0x03003670
@@ -19098,7 +19098,7 @@ KingZing_sub_08088E74:
 	bls _08088E8C
 	subs r1, #1
 	adds r0, r2, #0
-	bl sub_08088E2C
+	bl KingZing_FlashPalette
 _08088E8C:
 	ldr r0, [r4]
 	ldr r0, [r0, #0x68]
@@ -19201,7 +19201,7 @@ _08088F44:
 	ldr r1, [r0, #0x70]
 	adds r1, #1
 	adds r0, r4, #0
-	bl sub_08088F74
+	bl KingZing_StoreHitPoints
 	ldr r1, [r4, #0x20]
 	ldr r0, _08088F70 @ =0x080896D1
 	cmp r1, r0
@@ -19210,7 +19210,7 @@ _08088F44:
 	ldr r1, [r0, #0x70]
 	adds r1, #1
 	adds r0, r4, #0
-	bl sub_08088F74
+	bl KingZing_StoreHitPoints
 _08088F66:
 	pop {r4, r5, r6}
 	pop {r0}
@@ -19220,8 +19220,8 @@ _08088F6C:
 _08088F70:
 	.word KingZing_StateFollowPath+1
 
-	thumb_func_start sub_08088F74
-sub_08088F74:
+	thumb_func_start KingZing_StoreHitPoints
+KingZing_StoreHitPoints:
 	ldr r2, _08088F90 @ =0x03003670
 	ldr r2, [r2]
 	str r1, [r2, #0x70]
@@ -19243,8 +19243,8 @@ _08088F94:
 _08088F98:
 	.word 0x080D2C9C
 
-	thumb_func_start sub_08088F9C
-sub_08088F9C:
+	thumb_func_start KingZingPart332_Init
+KingZingPart332_Init:
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r0, #0x80
@@ -19275,7 +19275,7 @@ sub_08088F9C:
 	strb r0, [r1, #0x10]
 	adds r0, r4, #0
 	movs r1, #1
-	bl sub_080052F8
+	bl Actor_SetDespawnShape
 	movs r0, #0x54
 	str r0, [r4, #0x24]
 	ldr r0, [r4, #0xc]
@@ -19296,8 +19296,8 @@ _08088FFC:
 _08089000:
 	.word 0x03003670
 
-	thumb_func_start sub_08089004
-sub_08089004:
+	thumb_func_start KingZingPart332_Update
+KingZingPart332_Update:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, _08089024 @ =0x03003670
@@ -19324,8 +19324,8 @@ _0808902C:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_08089034
-sub_08089034:
+	thumb_func_start KingZingPart332_Destroy
+KingZingPart332_Destroy:
 	ldr r0, _08089040 @ =0x03003670
 	ldr r1, [r0]
 	movs r0, #0
@@ -19335,8 +19335,8 @@ sub_08089034:
 _08089040:
 	.word 0x03003670
 
-	thumb_func_start sub_08089044
-sub_08089044:
+	thumb_func_start KingZingStinger_Init
+KingZingStinger_Init:
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r0, #0x80
@@ -19367,7 +19367,7 @@ sub_08089044:
 	strb r0, [r1, #0x10]
 	adds r0, r4, #0
 	movs r1, #7
-	bl sub_080052F8
+	bl Actor_SetDespawnShape
 	movs r0, #0x54
 	str r0, [r4, #0x24]
 	ldr r0, [r4, #0xc]
@@ -19388,8 +19388,8 @@ _080890A4:
 _080890A8:
 	.word 0x000400FF
 
-	thumb_func_start sub_080890AC
-sub_080890AC:
+	thumb_func_start KingZingStinger_Update
+KingZingStinger_Update:
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r1, r4, #4
@@ -19411,13 +19411,13 @@ _080890D2:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_080890D8
-sub_080890D8:
+	thumb_func_start KingZingStinger_Destroy
+KingZingStinger_Destroy:
 	bx lr
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_080890DC
-sub_080890DC:
+	thumb_func_start KingZingEscort_Init
+KingZingEscort_Init:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	adds r0, #0x80
@@ -19449,7 +19449,7 @@ sub_080890DC:
 	strb r0, [r1, #0x10]
 	adds r0, r4, #0
 	movs r1, #1
-	bl sub_080052F8
+	bl Actor_SetDespawnShape
 	movs r0, #0x54
 	str r0, [r4, #0x24]
 	ldr r0, [r4, #0xc]
@@ -19467,8 +19467,8 @@ _08089138:
 _0808913C:
 	.word 0x0300013C
 
-	thumb_func_start sub_08089140
-sub_08089140:
+	thumb_func_start KingZingEscort_StateDefeated
+KingZingEscort_StateDefeated:
 	push {r4, r5, r6, r7, lr}
 	adds r5, r0, #0
 	ldr r0, [r5, #0xc]
@@ -19555,8 +19555,8 @@ _080891EC:
 _080891F0:
 	.word 0x0854384C
 
-	thumb_func_start sub_080891F4
-sub_080891F4:
+	thumb_func_start KingZingEscort_Update
+KingZingEscort_Update:
 	push {lr}
 	adds r1, r0, #0
 	ldr r2, [r1, #0x20]
@@ -19575,15 +19575,15 @@ _0808920E:
 	bx r0
 	.hword 0x0000 @ alignment padding
 _08089214:
-	.word sub_08089140+1
+	.word KingZingEscort_StateDefeated+1
 
-	thumb_func_start sub_08089218
-sub_08089218:
+	thumb_func_start KingZingEscort_Destroy
+KingZingEscort_Destroy:
 	bx lr
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start RoomFx_sub_0808921C
-RoomFx_sub_0808921C:
+	thumb_func_start KingZing_StopSfxInRoom
+KingZing_StopSfxInRoom:
 	push {r4, r5, lr}
 	ldr r5, _0808924C @ =0x03003670
 	ldr r1, [r5]
@@ -19611,8 +19611,8 @@ _08089244:
 _0808924C:
 	.word 0x03003670
 
-	thumb_func_start sub_08089250
-sub_08089250:
+	thumb_func_start KingZing_AccelTowardSpeed
+KingZing_AccelTowardSpeed:
 	push {lr}
 	adds r2, r0, #0
 	ldr r3, [r2, #4]
@@ -19925,8 +19925,8 @@ KingZing_SpawnPoof:
 _080894B0:
 	.word 0x0300013C
 
-	thumb_func_start sub_080894B4
-sub_080894B4:
+	thumb_func_start KingZing_OrbitEscorts
+KingZing_OrbitEscorts:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	adds r4, r1, #0
@@ -19963,8 +19963,8 @@ KingZing_StateNone:
 	bx lr
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_080894F8
-sub_080894F8:
+	thumb_func_start KingZing_StateReturnToPath
+KingZing_StateReturnToPath:
 	push {r4, r5, r6, r7, lr}
 	sub sp, #4
 	adds r6, r0, #0
@@ -19975,7 +19975,7 @@ sub_080894F8:
 	cmp r0, #0
 	beq _08089544
 	movs r0, #0
-	bl sub_080045E0
+	bl PathPoints_FindById
 	adds r4, r0, #0
 	ldr r5, _080895A0 @ =0x03003670
 	ldr r0, [r5]
@@ -20015,7 +20015,7 @@ _08089544:
 _08089558:
 	ldr r0, [r6, #0x7c]
 	movs r1, #0x20
-	bl sub_08089250
+	bl KingZing_AccelTowardSpeed
 	ldr r1, [r4]
 	adds r0, r1, #0
 	adds r0, #0x10
@@ -20035,7 +20035,7 @@ _08089558:
 	ldr r1, [r0, #0x70]
 	adds r1, #1
 	adds r0, r6, #0
-	bl sub_08088F74
+	bl KingZing_StoreHitPoints
 _0808958E:
 	ldr r0, [r6, #0x18]
 	ldr r1, _080895A8 @ =0x087FCE24
@@ -20232,11 +20232,11 @@ KingZing_StateFollowPath:
 	str r0, [r1, #8]
 	ldr r1, [r2, #8]
 	adds r0, r5, #0
-	bl sub_08088E2C
+	bl KingZing_FlashPalette
 _080896FC:
 	ldr r0, [r5, #0x7c]
 	movs r1, #0x20
-	bl sub_08089250
+	bl KingZing_AccelTowardSpeed
 	ldr r4, _0808972C @ =0x03003670
 	ldr r1, [r4]
 	adds r0, r1, #0
@@ -20260,8 +20260,8 @@ _0808972C:
 _08089730:
 	.word 0x0300366C
 
-	thumb_func_start sub_08089734
-sub_08089734:
+	thumb_func_start KingZing_StateHit
+KingZing_StateHit:
 	push {r4, r5, r6, r7, lr}
 	adds r5, r0, #0
 	ldr r0, [r5, #0xc]
@@ -20317,7 +20317,7 @@ _08089786:
 	movs r1, #1
 	rsbs r1, r1, #0
 	adds r0, r5, #0
-	bl sub_08088E2C
+	bl KingZing_FlashPalette
 _080897AE:
 	ldr r4, [r5]
 	ldr r6, [r5, #4]
@@ -20365,7 +20365,7 @@ _080897F6:
 	ldr r1, [r0, #0x70]
 	adds r1, #1
 	adds r0, r5, #0
-	bl sub_08088F74
+	bl KingZing_StoreHitPoints
 _08089816:
 	pop {r4, r5, r6, r7}
 	pop {r0}
@@ -20377,8 +20377,8 @@ _08089820:
 _08089824:
 	.word 0x087FCE30
 
-	thumb_func_start sub_08089828
-sub_08089828:
+	thumb_func_start KingZing_StateStunned
+KingZing_StateStunned:
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	ldr r0, [r5, #0xc]
@@ -20394,7 +20394,7 @@ sub_08089828:
 	movs r1, #1
 	rsbs r1, r1, #0
 	adds r0, r5, #0
-	bl sub_08088E2C
+	bl KingZing_FlashPalette
 _0808984A:
 	ldr r0, [r5, #0x78]
 	cmp r0, #0
@@ -20412,7 +20412,7 @@ _0808984A:
 	ldr r1, [r1, #0x70]
 	adds r1, #1
 	adds r0, r5, #0
-	bl sub_08088F74
+	bl KingZing_StoreHitPoints
 	b _08089880
 _08089874:
 	.word 0x0300366C
@@ -20427,8 +20427,8 @@ _08089880:
 	bx r0
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_08089888
-sub_08089888:
+	thumb_func_start KingZing_StateTurn
+KingZing_StateTurn:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, [r4, #0xc]
@@ -20442,7 +20442,7 @@ sub_08089888:
 	str r1, [r0, #0x1c]
 	subs r1, #1
 	adds r0, r4, #0
-	bl sub_08088E2C
+	bl KingZing_FlashPalette
 _080898A6:
 	ldr r0, [r4, #0x18]
 	ldr r1, _080898C8 @ =0x087FCE3C
@@ -20455,7 +20455,7 @@ _080898A6:
 	ldr r1, [r0, #0x70]
 	adds r1, #1
 	adds r0, r4, #0
-	bl sub_08088F74
+	bl KingZing_StoreHitPoints
 _080898C2:
 	pop {r4}
 	pop {r0}
@@ -20505,14 +20505,14 @@ KingZing_ChasePlayer:
 	bne _08089930
 	adds r0, r6, #0
 	movs r1, #0
-	bl sub_08088E2C
+	bl KingZing_FlashPalette
 	b _08089936
 	.hword 0x0000 @ alignment padding
 _0808992C:
 	.word 0x0300366C
 _08089930:
 	adds r0, r6, #0
-	bl sub_08088E2C
+	bl KingZing_FlashPalette
 _08089936:
 	ldr r1, [r6, #0x78]
 	movs r0, #0x3f
@@ -20573,7 +20573,7 @@ _0808998E:
 	ldr r1, [r0, #0x70]
 	adds r1, #1
 	adds r0, r6, #0
-	bl sub_08088F74
+	bl KingZing_StoreHitPoints
 	b _080899CA
 _080899BC:
 	.word 0x0300366C
@@ -20606,8 +20606,8 @@ _080899EC:
 _080899F0:
 	.word gPlayerActor
 
-	thumb_func_start sub_080899F4
-sub_080899F4:
+	thumb_func_start KingZing_StateChase
+KingZing_StateChase:
 	push {r4, lr}
 	adds r4, r0, #0
 	bl KingZing_ChasePlayer
@@ -20633,8 +20633,8 @@ _08089A26:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_08089A2C
-sub_08089A2C:
+	thumb_func_start KingZing_StateSpawnEscorts
+KingZing_StateSpawnEscorts:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -20702,7 +20702,7 @@ _08089A90:
 	adds r7, #1
 	adds r0, r6, #0
 	adds r1, r4, #0
-	bl sub_080894B4
+	bl KingZing_OrbitEscorts
 	b _08089B04
 _08089AB4:
 	.word 0x03003670
@@ -20728,7 +20728,7 @@ _08089AB8:
 	str r0, [r4]
 	adds r0, r6, #0
 	adds r1, r4, #0
-	bl sub_080894B4
+	bl KingZing_OrbitEscorts
 	ldr r1, [r4]
 	ldr r0, [r1]
 	ldr r1, [r1, #4]
@@ -20755,7 +20755,7 @@ _08089B04:
 	ldr r1, [r0, #0x70]
 	adds r1, #1
 	adds r0, r6, #0
-	bl sub_08088F74
+	bl KingZing_StoreHitPoints
 	ldr r0, [r4]
 	adds r0, #0x60
 	bl KingZing_StopWingSfx
@@ -20781,7 +20781,7 @@ _08089B30:
 _08089B4E:
 	adds r0, r6, #0
 	adds r1, r5, #0
-	bl sub_08088E2C
+	bl KingZing_FlashPalette
 _08089B56:
 	ldr r4, _08089BAC @ =0x03003670
 	ldr r0, [r4]
@@ -20826,8 +20826,8 @@ _08089B9E:
 _08089BAC:
 	.word 0x03003670
 
-	thumb_func_start sub_08089BB0
-sub_08089BB0:
+	thumb_func_start KingZing_StateShrink
+KingZing_StateShrink:
 	push {r4, r5, r6, r7, lr}
 	adds r6, r0, #0
 	ldr r0, [r6, #0xc]
@@ -20849,7 +20849,7 @@ sub_08089BB0:
 	str r0, [r6, #0x78]
 	adds r0, r6, #0
 	movs r1, #0x78
-	bl sub_08088E2C
+	bl KingZing_FlashPalette
 _08089BE0:
 	ldr r0, [r6, #0x78]
 	cmp r0, #0
@@ -20859,7 +20859,7 @@ _08089BE0:
 	ldr r1, [r0, #0x70]
 	adds r1, #1
 	adds r0, r6, #0
-	bl sub_08088F74
+	bl KingZing_StoreHitPoints
 	b _08089CA8
 	.hword 0x0000 @ alignment padding
 _08089BF8:
@@ -20956,8 +20956,8 @@ _08089CA8:
 _08089CB4:
 	.word 0x03003670
 
-	thumb_func_start sub_08089CB8
-sub_08089CB8:
+	thumb_func_start KingZing_StateSmallFlight
+KingZing_StateSmallFlight:
 	push {r4, r5, r6, lr}
 	adds r6, r0, #0
 	ldr r0, [r6, #0xc]
@@ -20973,7 +20973,7 @@ sub_08089CB8:
 	movs r1, #1
 	rsbs r1, r1, #0
 	adds r0, r6, #0
-	bl sub_08088E2C
+	bl KingZing_FlashPalette
 	ldr r0, _08089D14 @ =0x03003670
 	ldr r0, [r0]
 	ldr r1, [r6]
@@ -20992,7 +20992,7 @@ _08089CE8:
 	ldr r1, [r1, #0x70]
 	adds r1, #1
 	adds r0, r6, #0
-	bl sub_08088F74
+	bl KingZing_StoreHitPoints
 	ldr r0, [r4]
 	ldr r0, [r0, #0x58]
 	movs r1, #0xb8
@@ -21068,7 +21068,7 @@ KingZing_StateDefeated:
 	movs r1, #1
 	rsbs r1, r1, #0
 	adds r0, r5, #0
-	bl sub_08088E2C
+	bl KingZing_FlashPalette
 	ldr r0, _08089F00 @ =0x03003670
 	ldr r2, [r0]
 	ldr r0, [r5]
@@ -21316,7 +21316,7 @@ _08089FC2:
 	cmp r0, r5
 	beq _08089FE0
 	adds r0, r4, #0
-	bl sub_0809C518
+	bl Barrel_CheckCeiling
 	cmp r0, #0
 	beq _08089FE0
 	ldr r0, [r4, #0xc]
@@ -21411,7 +21411,7 @@ _0808A076:
 	movs r0, #0x20
 	strh r0, [r1, #0x24]
 	adds r0, r4, #0
-	bl sub_0802D6E8
+	bl Photo_InitIconStub
 	ldr r0, _0808A0A8 @ =0x0808A191
 	str r0, [r4, #0x20]
 	pop {r4}
@@ -21795,7 +21795,7 @@ _0808A33E:
 	bne _0808A382
 	ldr r0, [r6]
 	ldr r1, [r6, #4]
-	bl sub_0809DF74
+	bl RoomDebris_Spawn
 	adds r0, r6, #0
 	bl Actor_Destroy
 _0808A382:
@@ -21822,12 +21822,12 @@ SkullCartB_HandleContacts:
 	ldr r0, _0808A3C0 @ =gPlayerActor
 	ldr r1, [r0]
 	adds r0, r4, #0
-	bl sub_08006B74
+	bl Actor_HasContactWith
 	cmp r0, #0
 	bne _0808A448
 	adds r0, r4, #0
 	movs r1, #0x3f
-	bl sub_08006AB8
+	bl Actor_HasContactType
 	cmp r0, #0
 	beq _0808A458
 	b _0808A448
@@ -22053,7 +22053,7 @@ SkullCartB_Init185:
 	bl Actor_MarkPlacementDone
 	adds r0, r4, #0
 	movs r1, #1
-	bl sub_080052F8
+	bl Actor_SetDespawnShape
 	ldr r0, _0808A5E0 @ =0x0300016C
 	ldr r1, [r0]
 	movs r0, #0xb9
@@ -22083,7 +22083,7 @@ _0808A5E4:
 	.word SkullCartB_StateDefeated+1
 _0808A5E8:
 	adds r0, r4, #0
-	bl SkullCartB_sub_0809C018
+	bl SkullCartB_SetupRace
 _0808A5EE:
 	pop {r4}
 	pop {r0}
@@ -22175,7 +22175,7 @@ _0808A676:
 	adds r0, r6, #0
 	bl Actor_MarkPlacementDone
 	adds r0, r6, #0
-	bl SkullCartB_sub_0809BEB4
+	bl StartLight_Trigger
 	adds r0, r6, #0
 	bl Actor_Destroy
 _0808A6AC:
@@ -22271,8 +22271,8 @@ _0808A754:
 	bx r0
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_0808A75C
-sub_0808A75C:
+	thumb_func_start SkullCartB187_Init
+SkullCartB187_Init:
 	ldr r1, [r0, #0xc]
 	movs r2, #0x40
 	orrs r1, r2
@@ -22280,18 +22280,18 @@ sub_0808A75C:
 	bx lr
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_0808A768
-sub_0808A768:
+	thumb_func_start SkullCartB187_Update
+SkullCartB187_Update:
 	bx lr
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_0808A76C
-sub_0808A76C:
+	thumb_func_start SkullCartB187_Destroy
+SkullCartB187_Destroy:
 	bx lr
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_0808A770
-sub_0808A770:
+	thumb_func_start SkullCartBarrel_Init
+SkullCartBarrel_Init:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	movs r0, #4
@@ -22332,7 +22332,7 @@ sub_0808A770:
 	str r0, [r4, #0x20]
 	adds r0, r4, #0
 	movs r1, #2
-	bl sub_080052F8
+	bl Actor_SetDespawnShape
 	pop {r4, r5}
 	pop {r0}
 	bx r0
@@ -22340,10 +22340,10 @@ sub_0808A770:
 _0808A7D0:
 	.word 0x0000FFD8
 _0808A7D4:
-	.word sub_0808AEC0+1
+	.word SkullCartBarrel_StateHeld+1
 
-	thumb_func_start sub_0808A7D8
-sub_0808A7D8:
+	thumb_func_start SkullCartBarrel_Update
+SkullCartBarrel_Update:
 	push {r4, r5, r6, lr}
 	sub sp, #4
 	adds r6, r0, #0
@@ -22400,8 +22400,8 @@ _0808A83C:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_0808A844
-sub_0808A844:
+	thumb_func_start SkullCartBarrel_Destroy
+SkullCartBarrel_Destroy:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, [r4, #0x7c]
@@ -22568,7 +22568,7 @@ _0808A97C:
 	ldr r0, [r1, #0x1c]
 	cmp r0, #0
 	beq _0808A988
-	bl SkullCartB_sub_0808A998
+	bl SkullCartBarrel_Throw
 _0808A988:
 	movs r0, #0
 	mov r2, r8
@@ -22580,17 +22580,17 @@ _0808A98E:
 	pop {r0}
 	bx r0
 
-	thumb_func_start SkullCartB_sub_0808A998
-SkullCartB_sub_0808A998:
+	thumb_func_start SkullCartBarrel_Throw
+SkullCartBarrel_Throw:
 	ldr r1, _0808A9A0 @ =0x0808AEE5
 	str r1, [r0, #0x20]
 	bx lr
 	.hword 0x0000 @ alignment padding
 _0808A9A0:
-	.word SkullCartB_State_0808AEE4+1
+	.word SkullCartBarrel_StateThrown+1
 
-	thumb_func_start SkullCartB_sub_0808A9A4
-SkullCartB_sub_0808A9A4:
+	thumb_func_start SkullCartB_IsPlayerAhead
+SkullCartB_IsPlayerAhead:
 	push {lr}
 	ldr r1, _0808A9B8 @ =gPlayerActor
 	ldr r1, [r1]
@@ -22610,8 +22610,8 @@ _0808A9BE:
 	bx r1
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start SkullCartB_sub_0808A9C4
-SkullCartB_sub_0808A9C4:
+	thumb_func_start SkullCartB_ClearTrackSpeed
+SkullCartB_ClearTrackSpeed:
 	ldr r1, [r0, #0x7c]
 	ldr r0, [r1, #0x10]
 	subs r0, #0x20
@@ -22638,7 +22638,7 @@ SkullCartB_FollowTrack:
 _0808A9EC:
 	cmp r0, #0xba
 	bne _0808AA8C
-	bl SkullCartB_sub_0804F02C
+	bl SkullCart_IsPlayerCart
 	adds r4, r5, #0
 	adds r4, #0x80
 	ldr r2, [r4]
@@ -22662,7 +22662,7 @@ _0808AA20:
 	movs r0, #1
 	b _0808AA8E
 _0808AA24:
-	bl sub_0809BE9C
+	bl StartLight_Find
 	cmp r0, #0
 	beq _0808AA62
 	ldr r1, [r6, #0x10]
@@ -22679,16 +22679,16 @@ _0808AA38:
 	str r0, [r6, #0x10]
 _0808AA42:
 	adds r0, r5, #0
-	bl SkullCartB_sub_0808A9A4
+	bl SkullCartB_IsPlayerAhead
 	cmp r0, #0
 	beq _0808AA64
 	adds r0, r5, #0
 	movs r1, #2
-	bl sub_080052F8
+	bl Actor_SetDespawnShape
 	adds r0, r5, #0
-	bl SkullCartB_sub_0808A9C4
+	bl SkullCartB_ClearTrackSpeed
 	adds r0, r5, #0
-	bl SkullCartB_sub_0809BEB4
+	bl StartLight_Trigger
 	b _0808AA64
 _0808AA62:
 	strb r0, [r6]
@@ -23224,9 +23224,9 @@ SkullCartB_StateDefeated:
 	cmp r0, #0xb9
 	bne _0808AE7C
 	adds r0, r5, #0
-	bl SkullCartB_sub_0809BF0C
+	bl SkullCartB_GivePrize
 	adds r0, r5, #0
-	bl SkullCartB_sub_0809BEB4
+	bl StartLight_Trigger
 _0808AE7C:
 	adds r4, r5, #0
 	adds r4, #0x80
@@ -23261,8 +23261,8 @@ _0808AEB8:
 _0808AEBC:
 	.word 0xFFFFFD00
 
-	thumb_func_start sub_0808AEC0
-sub_0808AEC0:
+	thumb_func_start SkullCartBarrel_StateHeld
+SkullCartBarrel_StateHeld:
 	push {lr}
 	adds r2, r0, #0
 	ldr r0, [r2, #0xc]
@@ -23283,8 +23283,8 @@ _0808AEDE:
 	bx r0
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start SkullCartB_State_0808AEE4
-SkullCartB_State_0808AEE4:
+	thumb_func_start SkullCartBarrel_StateThrown
+SkullCartBarrel_StateThrown:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -23435,7 +23435,7 @@ Klank_Init:
 	bl PlaySfxDelayed
 	adds r0, r5, #0
 	movs r1, #2
-	bl sub_080052F8
+	bl Actor_SetDespawnShape
 	pop {r4, r5}
 	pop {r0}
 	bx r0
@@ -23490,8 +23490,8 @@ Klank_Destroy:
 	bx lr
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start BossLevel_sub_0808B088
-BossLevel_sub_0808B088:
+	thumb_func_start Kleever_StartFight
+Kleever_StartFight:
 	push {lr}
 	ldr r0, _0808B0A4 @ =0x0300016C
 	ldr r2, [r0]
@@ -23500,7 +23500,7 @@ BossLevel_sub_0808B088:
 	bl Actor_FindByClass
 	adds r2, r0, #0
 	ldr r1, [r2, #0x7c]
-	bl sub_0808B328
+	bl Kleever_StoreX
 	pop {r0}
 	bx r0
 	.hword 0x0000 @ alignment padding
@@ -23656,7 +23656,7 @@ Kleever_Init:
 	str r1, [r0]
 	adds r0, r4, #0
 	movs r1, #1
-	bl sub_080052F8
+	bl Actor_SetDespawnShape
 	ldr r0, _0808B210 @ =0x0808B6B1
 	str r0, [r4, #0x20]
 	pop {r3, r4, r5}
@@ -23680,7 +23680,7 @@ _0808B208:
 _0808B20C:
 	.word 0x0300016C
 _0808B210:
-	.word Kleever_State_0808B6B0+1
+	.word Kleever_StateNone+1
 
 	thumb_func_start Kleever_Update
 Kleever_Update:
@@ -23764,7 +23764,7 @@ _0808B29E:
 	beq _0808B2B0
 	adds r0, r4, #0
 	adds r1, r5, #0
-	bl Kleever_sub_0808B5B0
+	bl Kleever_UpdateHooks
 _0808B2B0:
 	pop {r4, r5}
 	pop {r0}
@@ -23814,7 +23814,7 @@ Kleever_HandleMessage:
 	str r0, [r4, #0xc]
 	adds r0, r4, #0
 	adds r1, r2, #0
-	bl Kleever_sub_0808B3A8
+	bl Kleever_NextPhase
 _0808B30E:
 	movs r0, #0
 	str r0, [r4, #0x28]
@@ -23822,45 +23822,45 @@ _0808B30E:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_0808B318
-sub_0808B318:
+	thumb_func_start Kleever_StateIdleA
+Kleever_StateIdleA:
 	push {lr}
 	ldr r2, [r1, #0x28]
 	str r2, [r1, #0x2c]
-	bl sub_0808B330
+	bl Kleever_StorePosition
 	pop {r0}
 	bx r0
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_0808B328
-sub_0808B328:
+	thumb_func_start Kleever_StoreX
+Kleever_StoreX:
 	ldr r1, [r1, #0x28]
 	ldr r1, [r1]
 	str r1, [r0, #0x20]
 	bx lr
 
-	thumb_func_start sub_0808B330
-sub_0808B330:
+	thumb_func_start Kleever_StorePosition
+Kleever_StorePosition:
 	push {lr}
 	ldr r2, [r1, #0x28]
 	adds r2, #8
 	str r2, [r1, #0x28]
-	bl sub_0808B328
+	bl Kleever_StoreX
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_0808B340
-sub_0808B340:
+	thumb_func_start Kleever_UpdatePosition
+Kleever_UpdatePosition:
 	push {lr}
 	ldr r2, [r1, #0x2c]
 	str r2, [r1, #0x28]
-	bl sub_0808B330
+	bl Kleever_StorePosition
 	pop {r0}
 	bx r0
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start Kleever_State_0808B350
-Kleever_State_0808B350:
+	thumb_func_start Kleever_StateWaitPlayer
+Kleever_StateWaitPlayer:
 	push {lr}
 	adds r2, r0, #0
 	adds r3, r1, #0
@@ -23872,7 +23872,7 @@ Kleever_State_0808B350:
 	ble _0808B374
 	adds r0, r2, #0
 	adds r1, r3, #0
-	bl sub_0808B330
+	bl Kleever_StorePosition
 	b _0808B37C
 _0808B36C:
 	.word gPlayerActor
@@ -23881,13 +23881,13 @@ _0808B370:
 _0808B374:
 	adds r0, r2, #0
 	adds r1, r3, #0
-	bl sub_0808B340
+	bl Kleever_UpdatePosition
 _0808B37C:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_0808B380
-sub_0808B380:
+	thumb_func_start Kleever_StateIdleB
+Kleever_StateIdleB:
 	push {lr}
 	adds r2, r0, #0
 	adds r3, r1, #0
@@ -23898,19 +23898,19 @@ sub_0808B380:
 	bne _0808B39A
 	adds r0, r2, #0
 	adds r1, r3, #0
-	bl sub_0808B330
+	bl Kleever_StorePosition
 	b _0808B3A2
 _0808B39A:
 	adds r0, r2, #0
 	adds r1, r3, #0
-	bl sub_0808B340
+	bl Kleever_UpdatePosition
 _0808B3A2:
 	pop {r0}
 	bx r0
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start Kleever_sub_0808B3A8
-Kleever_sub_0808B3A8:
+	thumb_func_start Kleever_NextPhase
+Kleever_NextPhase:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	adds r2, r1, #0
@@ -23936,17 +23936,17 @@ _0808B3C0:
 _0808B3D2:
 	adds r0, r5, #0
 	adds r1, r2, #0
-	bl sub_0808B330
+	bl Kleever_StorePosition
 	pop {r4, r5}
 	pop {r0}
 	bx r0
 _0808B3E0:
-	.word sub_0808B340+1
+	.word Kleever_UpdatePosition+1
 _0808B3E4:
-	.word Kleever_State_0808B350+1
+	.word Kleever_StateWaitPlayer+1
 
-	thumb_func_start sub_0808B3E8
-sub_0808B3E8:
+	thumb_func_start Kleever_StateSpawnBallLeft
+Kleever_StateSpawnBallLeft:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	adds r4, r1, #0
@@ -23976,15 +23976,15 @@ _0808B3FC:
 _0808B41E:
 	adds r0, r5, #0
 	adds r1, r4, #0
-	bl sub_0808B330
+	bl Kleever_StorePosition
 	pop {r4, r5}
 	pop {r0}
 	bx r0
 _0808B42C:
 	.word 0x0300016C
 
-	thumb_func_start sub_0808B430
-sub_0808B430:
+	thumb_func_start Kleever_StateSpawnBallRight
+Kleever_StateSpawnBallRight:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	adds r4, r1, #0
@@ -24014,7 +24014,7 @@ _0808B444:
 _0808B466:
 	adds r0, r5, #0
 	adds r1, r4, #0
-	bl sub_0808B330
+	bl Kleever_StorePosition
 	pop {r4, r5}
 	pop {r0}
 	bx r0
@@ -24025,8 +24025,8 @@ _0808B478:
 _0808B47C:
 	.word 0x0300016C
 
-	thumb_func_start sub_0808B480
-sub_0808B480:
+	thumb_func_start Kleever_AimAtPoint
+Kleever_AimAtPoint:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -24094,8 +24094,8 @@ _0808B4E2:
 	bx r0
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_0808B504
-sub_0808B504:
+	thumb_func_start Kleever_IsNearPlayer
+Kleever_IsNearPlayer:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	ldr r1, _0808B52C @ =gPlayerActor
@@ -24175,23 +24175,23 @@ Kleever_SpawnEmbers:
 _0808B590:
 	.word 0x00000177
 
-	thumb_func_start sub_0808B594
-sub_0808B594:
+	thumb_func_start Kleever_StateSpawnHooks
+Kleever_StateSpawnHooks:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	adds r4, r1, #0
 	ldr r0, [r4, #0x28]
 	ldr r0, [r0, #4]
-	bl sub_08083DE8
+	bl BossHook_Spawn
 	adds r0, r5, #0
 	adds r1, r4, #0
-	bl sub_0808B330
+	bl Kleever_StorePosition
 	pop {r4, r5}
 	pop {r0}
 	bx r0
 
-	thumb_func_start Kleever_sub_0808B5B0
-Kleever_sub_0808B5B0:
+	thumb_func_start Kleever_UpdateHooks
+Kleever_UpdateHooks:
 	push {r4, lr}
 	adds r4, r1, #0
 	ldr r0, _0808B5DC @ =gPlayerActor
@@ -24240,7 +24240,7 @@ _0808B602:
 	beq _0808B612
 _0808B606:
 	adds r0, r2, #0
-	bl sub_08083E80
+	bl BossHook_DropAll
 	movs r0, #1
 	rsbs r0, r0, #0
 	str r0, [r4, #0x24]
@@ -24249,18 +24249,18 @@ _0808B612:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_0808B618
-sub_0808B618:
+	thumb_func_start Kleever_StateIdleC
+Kleever_StateIdleC:
 	push {lr}
 	ldr r2, [r1, #0x28]
 	ldr r2, [r2, #4]
 	str r2, [r1, #0x24]
-	bl sub_0808B330
+	bl Kleever_StorePosition
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_0808B628
-sub_0808B628:
+	thumb_func_start Kleever_StateSwing
+Kleever_StateSwing:
 	push {r4, r5, r6, lr}
 	adds r4, r0, #0
 	adds r6, r1, #0
@@ -24329,13 +24329,13 @@ _0808B6A4:
 _0808B6AC:
 	.word 0x087FCFB8
 
-	thumb_func_start Kleever_State_0808B6B0
-Kleever_State_0808B6B0:
+	thumb_func_start Kleever_StateNone
+Kleever_StateNone:
 	bx lr
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_0808B6B4
-sub_0808B6B4:
+	thumb_func_start Kleever_StateEmerge
+Kleever_StateEmerge:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -24477,7 +24477,7 @@ _0808B7C8:
 	bl Sfx_Release
 	adds r0, r6, #0
 	adds r1, r7, #0
-	bl sub_0808B330
+	bl Kleever_StorePosition
 _0808B7E0:
 	pop {r3}
 	mov r8, r3
@@ -24488,8 +24488,8 @@ _0808B7E0:
 _0808B7EC:
 	.word gBackground
 
-	thumb_func_start sub_0808B7F0
-sub_0808B7F0:
+	thumb_func_start Kleever_StateHoverLow
+Kleever_StateHoverLow:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	adds r5, r1, #0
@@ -24525,7 +24525,7 @@ _0808B812:
 	bne _0808B848
 	adds r0, r4, #0
 	adds r1, r5, #0
-	bl sub_0808B330
+	bl Kleever_StorePosition
 	b _0808B84C
 _0808B840:
 	.word 0x087FCFA0
@@ -24540,8 +24540,8 @@ _0808B84C:
 	bx r0
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_0808B854
-sub_0808B854:
+	thumb_func_start Kleever_FacePlayer
+Kleever_FacePlayer:
 	push {lr}
 	adds r2, r0, #0
 	ldr r0, _0808B878 @ =gPlayerActor
@@ -24581,8 +24581,8 @@ _0808B896:
 	bx r0
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_0808B89C
-sub_0808B89C:
+	thumb_func_start Kleever_StateShootPhase
+Kleever_StateShootPhase:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	adds r5, r1, #0
@@ -24614,7 +24614,7 @@ _0808B8BE:
 	str r0, [r5, #0x1c]
 	b _0808B94C
 _0808B8D8:
-	.word sub_0808C124+1
+	.word Kleever_StateSink+1
 _0808B8DC:
 	ldr r0, _0808B90C @ =gPlayerActor
 	ldr r0, [r0]
@@ -24645,19 +24645,19 @@ _0808B900:
 _0808B90C:
 	.word gPlayerActor
 _0808B910:
-	.word sub_0808B628+1
+	.word Kleever_StateSwing+1
 _0808B914:
-	.word sub_0808B89C+1
+	.word Kleever_StateShootPhase+1
 _0808B918:
 	adds r0, r4, #0
 	adds r1, r5, #0
-	bl sub_0808B854
+	bl Kleever_FacePlayer
 	ldr r0, [r4, #0x78]
 	cmp r0, #0
 	bne _0808B930
 	adds r0, r4, #0
 	adds r1, r5, #0
-	bl sub_0808B95C
+	bl Kleever_UpdateShooting
 	b _0808B94C
 _0808B930:
 	ldr r0, [r4, #0x18]
@@ -24682,8 +24682,8 @@ _0808B954:
 _0808B958:
 	.word 0x087FCFAC
 
-	thumb_func_start sub_0808B95C
-sub_0808B95C:
+	thumb_func_start Kleever_UpdateShooting
+Kleever_UpdateShooting:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	adds r5, r1, #0
@@ -24784,7 +24784,7 @@ _0808B9E6:
 	bl Hitbox_Init
 	adds r0, r4, #0
 	adds r1, r5, #0
-	bl sub_0808B330
+	bl Kleever_StorePosition
 	b _0808BAE8
 _0808BA34:
 	.word 0x087FCF78
@@ -24894,8 +24894,8 @@ _0808BAFC:
 _0808BB00:
 	.word 0x087FCEE8
 
-	thumb_func_start sub_0808BB04
-sub_0808BB04:
+	thumb_func_start Kleever_StateChasePhase
+Kleever_StateChasePhase:
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	adds r6, r1, #0
@@ -24912,7 +24912,7 @@ sub_0808BB04:
 	movs r3, #0xc0
 	lsls r3, r3, #1
 	adds r0, r5, #0
-	bl sub_0808B480
+	bl Kleever_AimAtPoint
 	movs r0, #8
 	str r0, [r5, #0x78]
 	ldr r0, [r5, #0x18]
@@ -24960,7 +24960,7 @@ _0808BB62:
 	cmp r4, #0
 	bne _0808BBA4
 	adds r0, r5, #0
-	bl sub_0808B504
+	bl Kleever_IsNearPlayer
 	cmp r0, #0
 	beq _0808BBA0
 	ldr r0, _0808BB9C @ =0x0808BBBD
@@ -24969,11 +24969,11 @@ _0808BB62:
 _0808BB90:
 	.word gPlayerActor
 _0808BB94:
-	.word sub_0808B628+1
+	.word Kleever_StateSwing+1
 _0808BB98:
-	.word sub_0808BB04+1
+	.word Kleever_StateChasePhase+1
 _0808BB9C:
-	.word sub_0808BBBC+1
+	.word Kleever_StateRecoil+1
 _0808BBA0:
 	str r4, [r5, #0x1c]
 	b _0808BBB2
@@ -24991,8 +24991,8 @@ _0808BBB2:
 _0808BBB8:
 	.word 0x087FCFAC
 
-	thumb_func_start sub_0808BBBC
-sub_0808BBBC:
+	thumb_func_start Kleever_StateRecoil
+Kleever_StateRecoil:
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	adds r6, r1, #0
@@ -25067,7 +25067,7 @@ _0808BC1C:
 _0808BC54:
 	.word 0x087FCFC8
 _0808BC58:
-	.word sub_0808BC80+1
+	.word Kleever_StatePauseSwing+1
 _0808BC5C:
 	movs r1, #0x80
 	lsls r1, r1, #1
@@ -25088,8 +25088,8 @@ _0808BC74:
 _0808BC7C:
 	.word 0x087FCFE8
 
-	thumb_func_start sub_0808BC80
-sub_0808BC80:
+	thumb_func_start Kleever_StatePauseSwing
+Kleever_StatePauseSwing:
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r2, r1, #0
@@ -25118,10 +25118,10 @@ _0808BCAC:
 	bx r0
 	.hword 0x0000 @ alignment padding
 _0808BCB4:
-	.word sub_0808BCB8+1
+	.word Kleever_StateDashSwing+1
 
-	thumb_func_start sub_0808BCB8
-sub_0808BCB8:
+	thumb_func_start Kleever_StateDashSwing
+Kleever_StateDashSwing:
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	adds r6, r1, #0
@@ -25202,7 +25202,7 @@ _0808BD5C:
 _0808BD60:
 	.word 0x087FCFE0
 _0808BD64:
-	.word sub_0808BD9C+1
+	.word Kleever_StateDashSwingEnd+1
 _0808BD68:
 	adds r0, r1, #0
 	movs r1, #0
@@ -25230,8 +25230,8 @@ _0808BD92:
 _0808BD98:
 	.word 0x087FCFE8
 
-	thumb_func_start sub_0808BD9C
-sub_0808BD9C:
+	thumb_func_start Kleever_StateDashSwingEnd
+Kleever_StateDashSwingEnd:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	adds r5, r1, #0
@@ -25255,7 +25255,7 @@ _0808BDB8:
 	beq _0808BDE0
 	adds r0, r4, #0
 	adds r1, r5, #0
-	bl sub_0808B330
+	bl Kleever_StorePosition
 	movs r1, #0x80
 	lsls r1, r1, #1
 	adds r0, r4, #0
@@ -25284,8 +25284,8 @@ _0808BDF8:
 _0808BE00:
 	.word 0x087FCFE8
 
-	thumb_func_start sub_0808BE04
-sub_0808BE04:
+	thumb_func_start Kleever_StateThrown
+Kleever_StateThrown:
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	adds r6, r1, #0
@@ -25324,7 +25324,7 @@ _0808BE3A:
 	movs r3, #0xc0
 	lsls r3, r3, #1
 	adds r0, r5, #0
-	bl sub_0808B480
+	bl Kleever_AimAtPoint
 _0808BE56:
 	adds r1, r5, #4
 	adds r0, r5, #0
@@ -25375,9 +25375,9 @@ _0808BEB0:
 _0808BEB4:
 	.word 0x087FD12C
 _0808BEB8:
-	.word sub_0808B628+1
+	.word Kleever_StateSwing+1
 _0808BEBC:
-	.word sub_0808BE04+1
+	.word Kleever_StateThrown+1
 _0808BEC0:
 	ldr r0, [r5, #0x18]
 	movs r1, #0
@@ -25427,7 +25427,7 @@ _0808BF0E:
 	bne _0808BF30
 	adds r0, r5, #0
 	adds r1, r6, #0
-	bl sub_0808B330
+	bl Kleever_StorePosition
 	b _0808BF30
 	.hword 0x0000 @ alignment padding
 _0808BF28:
@@ -25441,8 +25441,8 @@ _0808BF30:
 	bx r0
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_0808BF38
-sub_0808BF38:
+	thumb_func_start Kleever_StateHit
+Kleever_StateHit:
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	adds r6, r1, #0
@@ -25509,15 +25509,15 @@ _0808BFB8:
 	b _0808BFD4
 _0808BFBE:
 	movs r0, #0
-	bl sub_08083E80
+	bl BossHook_DropAll
 	b _0808BFD4
 _0808BFC6:
 	movs r0, #1
-	bl sub_08083E80
+	bl BossHook_DropAll
 	b _0808BFD4
 _0808BFCE:
 	movs r0, #2
-	bl sub_08083E80
+	bl BossHook_DropAll
 _0808BFD4:
 	ldr r0, [r6, #0x28]
 	ldr r0, [r0, #4]
@@ -25623,7 +25623,7 @@ _0808C078:
 	strh r0, [r1, #2]
 	adds r0, r5, #0
 	adds r1, r6, #0
-	bl sub_0808B330
+	bl Kleever_StorePosition
 	b _0808C0C4
 _0808C0A0:
 	ldr r0, _0808C0B4 @ =gFrameCount
@@ -25663,11 +25663,11 @@ _0808C0C4:
 	b _0808C0EE
 _0808C0E0:
 	movs r0, #0
-	bl sub_08083DE8
+	bl BossHook_Spawn
 	b _0808C0EE
 _0808C0E8:
 	movs r0, #1
-	bl sub_08083DE8
+	bl BossHook_Spawn
 _0808C0EE:
 	movs r0, #1
 	rsbs r0, r0, #0
@@ -25686,23 +25686,23 @@ _0808C100:
 	bx r0
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_0808C108
-sub_0808C108:
+	thumb_func_start Kleever_StateDropHooks
+Kleever_StateDropHooks:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	adds r4, r1, #0
 	ldr r0, [r4, #0x28]
 	ldr r0, [r0, #4]
-	bl sub_08083E80
+	bl BossHook_DropAll
 	adds r0, r5, #0
 	adds r1, r4, #0
-	bl sub_0808B330
+	bl Kleever_StorePosition
 	pop {r4, r5}
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_0808C124
-sub_0808C124:
+	thumb_func_start Kleever_StateSink
+Kleever_StateSink:
 	push {r4, r5, r6, r7, lr}
 	adds r5, r0, #0
 	adds r6, r1, #0
@@ -25790,7 +25790,7 @@ _0808C1B8:
 	str r0, [r5, #0x24]
 	adds r0, r5, #0
 	adds r1, r6, #0
-	bl sub_0808B330
+	bl Kleever_StorePosition
 _0808C1E4:
 	pop {r4, r5, r6, r7}
 	pop {r0}
@@ -25801,8 +25801,8 @@ _0808C1EC:
 _0808C1F0:
 	.word gBackground
 
-	thumb_func_start sub_0808C1F4
-sub_0808C1F4:
+	thumb_func_start Kleever_StateRemove
+Kleever_StateRemove:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	adds r4, r1, #0
@@ -25812,14 +25812,14 @@ sub_0808C1F4:
 	str r0, [r4, #0x18]
 	adds r0, r5, #0
 	adds r1, r4, #0
-	bl sub_0808B330
+	bl Kleever_StorePosition
 	pop {r4, r5}
 	pop {r0}
 	bx r0
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_0808C214
-sub_0808C214:
+	thumb_func_start KleeverShard_Spawn
+KleeverShard_Spawn:
 	push {r4, lr}
 	adds r4, r1, #0
 	ldr r1, [r0]
@@ -25842,8 +25842,8 @@ sub_0808C214:
 _0808C23C:
 	.word 0x0300016C
 
-	thumb_func_start sub_0808C240
-sub_0808C240:
+	thumb_func_start Kleever_StateBreakApart
+Kleever_StateBreakApart:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -25860,46 +25860,46 @@ sub_0808C240:
 _0808C25A:
 	adds r0, r6, #0
 	movs r1, #0
-	bl sub_0808C214
+	bl KleeverShard_Spawn
 	adds r0, r6, #0
 	movs r1, #1
-	bl sub_0808C214
+	bl KleeverShard_Spawn
 	adds r0, r6, #0
 	movs r1, #2
-	bl sub_0808C214
+	bl KleeverShard_Spawn
 	adds r0, r6, #0
 	movs r1, #3
-	bl sub_0808C214
+	bl KleeverShard_Spawn
 	adds r0, r6, #0
 	movs r1, #4
-	bl sub_0808C214
+	bl KleeverShard_Spawn
 	adds r0, r6, #0
 	movs r1, #5
-	bl sub_0808C214
+	bl KleeverShard_Spawn
 	adds r0, r6, #0
 	movs r1, #6
-	bl sub_0808C214
+	bl KleeverShard_Spawn
 	adds r0, r6, #0
 	movs r1, #0
-	bl sub_0808C214
+	bl KleeverShard_Spawn
 	adds r0, r6, #0
 	movs r1, #1
-	bl sub_0808C214
+	bl KleeverShard_Spawn
 	adds r0, r6, #0
 	movs r1, #2
-	bl sub_0808C214
+	bl KleeverShard_Spawn
 	adds r0, r6, #0
 	movs r1, #3
-	bl sub_0808C214
+	bl KleeverShard_Spawn
 	adds r0, r6, #0
 	movs r1, #4
-	bl sub_0808C214
+	bl KleeverShard_Spawn
 	adds r0, r6, #0
 	movs r1, #5
-	bl sub_0808C214
+	bl KleeverShard_Spawn
 	adds r0, r6, #0
 	movs r1, #6
-	bl sub_0808C214
+	bl KleeverShard_Spawn
 	ldr r1, [r6, #0x18]
 	movs r2, #0
 	movs r5, #0
@@ -26237,11 +26237,11 @@ KleeverFireball_Init:
 	movs r3, #0xc0
 	lsls r3, r3, #1
 	adds r0, r4, #0
-	bl sub_0808B480
+	bl Kleever_AimAtPoint
 	str r5, [r4, #0x78]
 	adds r0, r4, #0
 	movs r1, #7
-	bl sub_080052F8
+	bl Actor_SetDespawnShape
 	pop {r4, r5}
 	pop {r0}
 	bx r0
@@ -26297,7 +26297,7 @@ _0808C5F0:
 	movs r5, #0
 	adds r0, r4, #0
 	movs r1, #0x34
-	bl sub_08006AB8
+	bl Actor_HasContactType
 	cmp r0, #0
 	beq _0808C62E
 	ldr r0, [r4]
@@ -26339,7 +26339,7 @@ _0808C65E:
 	ldr r0, _0808C6BC @ =gPlayerActor
 	ldr r1, [r0]
 	adds r0, r4, #0
-	bl sub_08006B74
+	bl Actor_HasContactWith
 	cmp r0, #0
 	beq _0808C67A
 	movs r2, #0x80
@@ -26396,8 +26396,8 @@ KleeverFireball_Destroy:
 	bx r0
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_0808C6D4
-sub_0808C6D4:
+	thumb_func_start KleeverPart_Init
+KleeverPart_Init:
 	push {r4, r5, lr}
 	ldr r1, [r0, #0x18]
 	movs r4, #0
@@ -26419,15 +26419,15 @@ sub_0808C6D4:
 	movs r1, #0x46
 	strb r1, [r2, #0x10]
 	movs r1, #1
-	bl sub_080052F8
+	bl Actor_SetDespawnShape
 	pop {r4, r5}
 	pop {r0}
 	bx r0
 _0808C708:
 	.word 0x0000FFD8
 
-	thumb_func_start sub_0808C70C
-sub_0808C70C:
+	thumb_func_start KleeverPart_Update
+KleeverPart_Update:
 	push {lr}
 	ldr r0, [r0, #0x18]
 	movs r1, #0x30
@@ -26436,13 +26436,13 @@ sub_0808C70C:
 	bx r0
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_0808C71C
-sub_0808C71C:
+	thumb_func_start KleeverPart_Destroy
+KleeverPart_Destroy:
 	bx lr
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_0808C720
-sub_0808C720:
+	thumb_func_start KleeverShard_Init
+KleeverShard_Init:
 	push {r4, r5, r6, lr}
 	mov r6, r8
 	push {r6}
@@ -26503,7 +26503,7 @@ sub_0808C720:
 	str r0, [r5, #0x78]
 	adds r0, r5, #0
 	movs r1, #7
-	bl sub_080052F8
+	bl Actor_SetDespawnShape
 	movs r0, #4
 	movs r1, #8
 	bl AllocA
@@ -26520,8 +26520,8 @@ _0808C7C4:
 _0808C7C8:
 	.word 0xFFFFFE80
 
-	thumb_func_start sub_0808C7CC
-sub_0808C7CC:
+	thumb_func_start KleeverShard_Update
+KleeverShard_Update:
 	push {r4, r5, r6, lr}
 	adds r4, r0, #0
 	ldr r6, [r4, #0x7c]
@@ -26591,8 +26591,8 @@ _0808C852:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_0808C858
-sub_0808C858:
+	thumb_func_start KleeverShard_Destroy
+KleeverShard_Destroy:
 	bx lr
 	.hword 0x0000 @ alignment padding
 
@@ -26699,7 +26699,7 @@ _0808C920:
 	movs r0, #0x53
 	str r0, [r5, #0x24]
 	adds r0, r5, #0
-	bl sub_0802D6E8
+	bl Photo_InitIconStub
 	adds r0, r5, #0
 	adds r0, #0x80
 	ldr r0, [r0]
@@ -26804,8 +26804,8 @@ Klinger_SetClimbAccel:
 	strh r0, [r1, #0x32]
 	bx lr
 
-	thumb_func_start Klinger_sub_0808CA14
-Klinger_sub_0808CA14:
+	thumb_func_start Klinger_GetClimbTop
+Klinger_GetClimbTop:
 	push {lr}
 	ldr r2, [r0, #0x10]
 	movs r3, #6
@@ -26825,8 +26825,8 @@ _0808CA30:
 	pop {r1}
 	bx r1
 
-	thumb_func_start Klinger_sub_0808CA34
-Klinger_sub_0808CA34:
+	thumb_func_start Klinger_FindBottom
+Klinger_FindBottom:
 	push {r4, lr}
 	adds r3, r0, #0
 	ldr r1, [r3, #0x10]
@@ -26863,8 +26863,8 @@ _0808CA6E:
 	pop {r1}
 	bx r1
 
-	thumb_func_start Klinger_sub_0808CA74
-Klinger_sub_0808CA74:
+	thumb_func_start Klinger_UpdateSlideAnim
+Klinger_UpdateSlideAnim:
 	push {r4, lr}
 	ldr r2, [r0, #0x10]
 	movs r3, #6
@@ -26969,7 +26969,7 @@ _0808CB22:
 	adds r0, r4, #0
 	bl Motion_Apply
 	adds r0, r4, #0
-	bl Klinger_sub_0808CA34
+	bl Klinger_FindBottom
 	cmp r0, #0
 	beq _0808CB54
 	ldr r0, _0808CB50 @ =0x0808CBB1
@@ -26982,7 +26982,7 @@ _0808CB50:
 	.word Klinger_StateGrab+1
 _0808CB54:
 	adds r0, r4, #0
-	bl Klinger_sub_0808CA74
+	bl Klinger_UpdateSlideAnim
 	cmp r0, #0
 	beq _0808CBA0
 	ldr r0, _0808CBA8 @ =gFrameCount
@@ -27116,7 +27116,7 @@ _0808CC4A:
 	adds r0, r4, #0
 	bl Motion_Apply
 	adds r0, r4, #0
-	bl Klinger_sub_0808CA14
+	bl Klinger_GetClimbTop
 	cmp r0, #0
 	beq _0808CC66
 	ldr r0, _0808CC70 @ =0x0808CC75
@@ -27376,7 +27376,7 @@ _0808CE62:
 	movs r0, #0x53
 	str r0, [r4, #0x24]
 	adds r0, r4, #0
-	bl sub_0802D6E8
+	bl Photo_InitIconStub
 	ldr r0, [r4, #0x10]
 	ldr r1, _0808CED8 @ =0x087FD5EC
 	movs r2, #0xc
@@ -27388,7 +27388,7 @@ _0808CE62:
 	str r0, [r5, #4]
 	adds r0, r4, #0
 	adds r1, r5, #0
-	bl Kloak_sub_0808CF7C
+	bl Kloak_ResetThrowTimer
 	movs r0, #0x80
 	lsls r0, r0, #3
 	bl RandomBelow
@@ -27492,8 +27492,8 @@ Kloak_SpawnPuff:
 	pop {r0}
 	bx r0
 
-	thumb_func_start Kloak_sub_0808CF7C
-Kloak_sub_0808CF7C:
+	thumb_func_start Kloak_ResetThrowTimer
+Kloak_ResetThrowTimer:
 	ldr r3, [r1]
 	ldr r2, [r3]
 	str r2, [r0, #0x20]
@@ -27501,8 +27501,8 @@ Kloak_sub_0808CF7C:
 	bx lr
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start Kloak_sub_0808CF88
-Kloak_sub_0808CF88:
+	thumb_func_start Kloak_ShouldThrow
+Kloak_ShouldThrow:
 	push {lr}
 	adds r3, r0, #0
 	adds r2, r1, #0
@@ -27667,7 +27667,7 @@ _0808D0AE:
 	beq _0808D0C4
 	adds r0, r4, #0
 	adds r1, r5, #0
-	bl Kloak_sub_0808CF88
+	bl Kloak_ShouldThrow
 _0808D0C4:
 	adds r0, r4, #0
 	adds r1, r5, #0
@@ -27706,7 +27706,7 @@ _0808D0F6:
 	bne _0808D114
 	adds r0, r4, #0
 	adds r1, r5, #0
-	bl Kloak_sub_0808CF88
+	bl Kloak_ShouldThrow
 	b _0808D118
 _0808D110:
 	.word 0x087FD190
@@ -27766,7 +27766,7 @@ _0808D164:
 	beq _0808D17C
 	adds r0, r4, #0
 	adds r1, r5, #0
-	bl Kloak_sub_0808CF88
+	bl Kloak_ShouldThrow
 _0808D17C:
 	pop {r4, r5}
 	pop {r0}
@@ -27867,7 +27867,7 @@ _0808D218:
 	bne _0808D246
 	adds r0, r5, #0
 	adds r1, r6, #0
-	bl Kloak_sub_0808CF88
+	bl Kloak_ShouldThrow
 _0808D246:
 	pop {r4, r5, r6}
 	pop {r0}
@@ -27938,7 +27938,7 @@ _0808D2AA:
 	bne _0808D2D8
 	adds r0, r5, #0
 	adds r1, r6, #0
-	bl Kloak_sub_0808CF88
+	bl Kloak_ShouldThrow
 _0808D2D8:
 	pop {r4, r5, r6}
 	pop {r0}
@@ -28013,7 +28013,7 @@ _0808D344:
 	bne _0808D372
 	adds r0, r5, #0
 	adds r1, r6, #0
-	bl Kloak_sub_0808CF88
+	bl Kloak_ShouldThrow
 _0808D372:
 	pop {r4, r5, r6}
 	pop {r0}
@@ -28297,7 +28297,7 @@ Kloak_StateGone:
 	bl Actor_MarkPlacementDone
 	adds r0, r4, #0
 	adds r1, r5, #0
-	bl Kloak_sub_0808CF88
+	bl Kloak_ShouldThrow
 	pop {r4, r5}
 	pop {r0}
 	bx r0
@@ -28377,7 +28377,7 @@ KloakThrown_Release:
 	ldr r1, _0808D664 @ =0x0808DAE9
 	str r1, [r0, #0x20]
 	movs r1, #2
-	bl sub_080052F8
+	bl Actor_SetDespawnShape
 	pop {r0}
 	bx r0
 _0808D664:
@@ -28414,7 +28414,7 @@ _0808D6AC:
 	ldr r0, _0808D6CC @ =gPlayerActor
 	ldr r1, [r0]
 	adds r0, r4, #0
-	bl sub_08006B74
+	bl Actor_HasContactWith
 	cmp r0, #0
 	bne _0808D6BC
 	b _0808D8F4
@@ -28662,7 +28662,7 @@ KloakThrown_InitCommon:
 	str r0, [r4, #0xc]
 	adds r0, r4, #0
 	movs r1, #1
-	bl sub_080052F8
+	bl Actor_SetDespawnShape
 	pop {r4}
 	pop {r0}
 	bx r0
@@ -29006,7 +29006,7 @@ _0808DBD8:
 _0808DBDC:
 	adds r0, r5, #0
 	movs r1, #0x20
-	bl sub_08006C54
+	bl Actor_AdvanceAnimPingPong
 _0808DBE4:
 	ldr r3, [r5, #4]
 	ldr r0, [r6, #4]
@@ -29155,7 +29155,7 @@ _0808DD18:
 	ldr r0, [r5]
 	ldr r1, [r5, #4]
 	movs r2, #7
-	bl KloakThrown_sub_0804831C
+	bl KloakThrown_SpawnContents
 _0808DD2E:
 	adds r0, r5, #0
 	bl Actor_Destroy
@@ -29169,7 +29169,7 @@ _0808DD36:
 	ldr r0, [r5]
 	ldr r1, [r5, #4]
 	movs r2, #5
-	bl KloakThrown_sub_0804831C
+	bl KloakThrown_SpawnContents
 	adds r0, r5, #0
 	bl Actor_Destroy
 _0808DD52:
@@ -29568,7 +29568,7 @@ Klobber_InitCommon:
 	cmp r0, #0
 	beq _0808E092
 	adds r0, r5, #0
-	bl sub_0802D6E8
+	bl Photo_InitIconStub
 _0808E092:
 	ldr r0, _0808E0B8 @ =0x0808E4FD
 	str r0, [r5, #0x20]
@@ -29660,7 +29660,7 @@ Klobber_SpawnThrown:
 	str r0, [r4, #0xc]
 	adds r0, r4, #0
 	movs r1, #2
-	bl sub_080052F8
+	bl Actor_SetDespawnShape
 	adds r0, r4, #0
 	pop {r4, r5}
 	pop {r1}
@@ -30566,8 +30566,8 @@ _0808E7C8:
 	bx r1
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start Klobber_sub_0808E7D0
-Klobber_sub_0808E7D0:
+	thumb_func_start Klobber_FacePlayer
+Klobber_FacePlayer:
 	push {lr}
 	adds r3, r0, #0
 	ldr r2, _0808E7F8 @ =0x0300016C
@@ -30720,7 +30720,7 @@ Klobber_StateRun:
 	ands r0, r1
 	str r0, [r5, #0xc]
 	adds r0, r5, #0
-	bl Klobber_sub_0808E7D0
+	bl Klobber_FacePlayer
 	cmp r0, #0
 	beq _0808E8FC
 	ldr r0, [r5, #0xc]
@@ -30864,7 +30864,7 @@ _0808EA02:
 	strh r0, [r4, #0x26]
 _0808EA04:
 	adds r0, r5, #0
-	bl Klobber_sub_0808E7D0
+	bl Klobber_FacePlayer
 	cmp r0, #0
 	beq _0808EA1A
 	ldr r0, _0808EA24 @ =0x0808EA29
@@ -31339,7 +31339,7 @@ _0808ED90:
 	movs r0, #0x20
 	strh r0, [r1, #0x24]
 	adds r0, r4, #0
-	bl sub_0802D6E8
+	bl Photo_InitIconStub
 	ldr r0, _0808EE18 @ =0x0808EE99
 	str r0, [r4, #0x20]
 	pop {r4}
@@ -31877,7 +31877,7 @@ _0808F33C:
 	bne _0808F376
 	ldr r0, [r6]
 	ldr r1, [r6, #4]
-	bl sub_0809DF74
+	bl RoomDebris_Spawn
 	adds r0, r6, #0
 	bl Actor_Destroy
 _0808F376:
@@ -32000,7 +32000,7 @@ KongLetter_Init10:
 	bne _0808F452
 	adds r0, r4, #0
 	movs r1, #1
-	bl sub_080052F8
+	bl Actor_SetDespawnShape
 _0808F452:
 	ldr r0, _0808F47C @ =gGameState
 	movs r1, #0
@@ -32072,7 +32072,7 @@ KongLetter_Init11:
 	bne _0808F4E2
 	adds r0, r4, #0
 	movs r1, #1
-	bl sub_080052F8
+	bl Actor_SetDespawnShape
 _0808F4E2:
 	ldr r0, _0808F50C @ =gGameState
 	movs r1, #0
@@ -32144,7 +32144,7 @@ KongLetter_Init12:
 	bne _0808F572
 	adds r0, r4, #0
 	movs r1, #1
-	bl sub_080052F8
+	bl Actor_SetDespawnShape
 _0808F572:
 	ldr r0, _0808F59C @ =gGameState
 	movs r1, #0
@@ -32216,7 +32216,7 @@ KongLetter_Init13:
 	bne _0808F602
 	adds r0, r4, #0
 	movs r1, #1
-	bl sub_080052F8
+	bl Actor_SetDespawnShape
 _0808F602:
 	ldr r0, _0808F640 @ =gGameState
 	movs r1, #0
@@ -32612,8 +32612,8 @@ _0808F8D8:
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_0808F8DC
-sub_0808F8DC:
+	thumb_func_start KongLetters_Reset
+KongLetters_Reset:
 	push {r4, r5, r6, lr}
 	ldr r1, _0808F910 @ =gKongLetters
 	movs r0, #0
@@ -32646,8 +32646,8 @@ _0808F910:
 _0808F914:
 	.word 0x0000FFFF
 
-	thumb_func_start sub_0808F918
-sub_0808F918:
+	thumb_func_start KongLetters_ResetInLevel
+KongLetters_ResetInLevel:
 	push {r4, r5, r6, lr}
 	ldr r1, _0808F94C @ =gKongLetters
 	movs r0, #0
@@ -32828,8 +32828,8 @@ _0808FA42:
 _0808FA48:
 	.word gKongLetters
 
-	thumb_func_start sub_0808FA4C
-sub_0808FA4C:
+	thumb_func_start KongLetters_Stub
+KongLetters_Stub:
 	movs r0, #0
 	bx lr
 
@@ -32913,7 +32913,7 @@ _0808FA7C:
 	str r0, [r7, #0xc]
 	adds r0, r7, #0
 	movs r1, #7
-	bl sub_080052F8
+	bl Actor_SetDespawnShape
 	movs r0, #0x66
 	str r0, [r7, #0x24]
 	ldr r0, [r7, #0xc]
@@ -32945,7 +32945,7 @@ _0808FB28:
 _0808FB2C:
 	.word 0x0000FFD8
 _0808FB30:
-	.word KreepyKrow_State_0808FFAC+1
+	.word KreepyKrow_StateNone+1
 
 	thumb_func_start KreepyKrow_Update
 KreepyKrow_Update:
@@ -33003,8 +33003,8 @@ KreepyKrow_Destroy:
 	pop {r0}
 	bx r0
 
-	thumb_func_start BossLevel_sub_0808FB9C
-BossLevel_sub_0808FB9C:
+	thumb_func_start KreepyKrow_StartFight
+KreepyKrow_StartFight:
 	push {r4, lr}
 	sub sp, #4
 	ldr r0, _0808FBD0 @ =0x0300016C
@@ -33022,7 +33022,7 @@ BossLevel_sub_0808FB9C:
 	bl Blend_LerpAlpha
 	adds r0, r4, #0
 	movs r1, #0
-	bl sub_0808FBD4
+	bl KreepyKrow_ResetState
 	add sp, #4
 	pop {r4}
 	pop {r0}
@@ -33031,8 +33031,8 @@ BossLevel_sub_0808FB9C:
 _0808FBD0:
 	.word 0x0300016C
 
-	thumb_func_start sub_0808FBD4
-sub_0808FBD4:
+	thumb_func_start KreepyKrow_ResetState
+KreepyKrow_ResetState:
 	push {lr}
 	adds r3, r0, #0
 	ldr r2, [r3, #0x7c]
@@ -33076,7 +33076,7 @@ _0808FC1A:
 	ldr r1, [r5, #0x38]
 	adds r1, #1
 	adds r0, r4, #0
-	bl sub_0808FBD4
+	bl KreepyKrow_ResetState
 	ldr r0, [r4, #0x20]
 	cmp r0, r6
 	bne _0808FC1A
@@ -33084,7 +33084,7 @@ _0808FC2A:
 	ldr r1, [r5, #0x38]
 	adds r1, #1
 	adds r0, r4, #0
-	bl sub_0808FBD4
+	bl KreepyKrow_ResetState
 _0808FC34:
 	movs r0, #0
 	str r0, [r4, #0x28]
@@ -33093,10 +33093,10 @@ _0808FC34:
 	bx r0
 	.hword 0x0000 @ alignment padding
 _0808FC40:
-	.word KreepyKrow_State_0808FFC8+1
+	.word KreepyKrow_StateIdle+1
 
-	thumb_func_start sub_0808FC44
-sub_0808FC44:
+	thumb_func_start KreepyKrowEgg_Init
+KreepyKrowEgg_Init:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	adds r0, #0x80
@@ -33127,7 +33127,7 @@ sub_0808FC44:
 	strb r0, [r1, #0x10]
 	adds r0, r4, #0
 	movs r1, #7
-	bl sub_080052F8
+	bl Actor_SetDespawnShape
 	movs r0, #0x54
 	str r0, [r4, #0x24]
 	ldr r0, [r4, #0xc]
@@ -33149,8 +33149,8 @@ _0808FCA8:
 _0808FCAC:
 	.word 0x0300013C
 
-	thumb_func_start sub_0808FCB0
-sub_0808FCB0:
+	thumb_func_start KreepyKrowEgg_Update
+KreepyKrowEgg_Update:
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r1, r4, #4
@@ -33192,13 +33192,13 @@ _0808FD06:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_0808FD0C
-sub_0808FD0C:
+	thumb_func_start KreepyKrowEgg_Destroy
+KreepyKrowEgg_Destroy:
 	bx lr
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_0808FD10
-sub_0808FD10:
+	thumb_func_start KreepyKrowPiece_Init
+KreepyKrowPiece_Init:
 	push {r4, r5, r6, lr}
 	adds r4, r0, #0
 	ldr r0, [r4, #0x18]
@@ -33265,7 +33265,7 @@ sub_0808FD10:
 	str r0, [r4, #0x78]
 	adds r0, r4, #0
 	movs r1, #6
-	bl sub_080052F8
+	bl Actor_SetDespawnShape
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
@@ -33275,8 +33275,8 @@ _0808FDB4:
 _0808FDB8:
 	.word 0xFFFFFF00
 
-	thumb_func_start sub_0808FDBC
-sub_0808FDBC:
+	thumb_func_start KreepyKrowPiece_Update
+KreepyKrowPiece_Update:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, [r4, #0x78]
@@ -33303,13 +33303,13 @@ _0808FDE8:
 	bx r0
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_0808FDF0
-sub_0808FDF0:
+	thumb_func_start KreepyKrowPiece_Destroy
+KreepyKrowPiece_Destroy:
 	bx lr
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_0808FDF4
-sub_0808FDF4:
+	thumb_func_start KreepyKrow_AccelTowardSpeed
+KreepyKrow_AccelTowardSpeed:
 	push {lr}
 	adds r2, r0, #0
 	ldr r3, [r2, #0xc]
@@ -33329,8 +33329,8 @@ _0808FE10:
 	pop {r0}
 	bx r0
 
-	thumb_func_start MiniNecky_sub_0808FE14
-MiniNecky_sub_0808FE14:
+	thumb_func_start MiniNecky_AddToKrow
+MiniNecky_AddToKrow:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, _0808FE38 @ =0x0300016C
@@ -33351,8 +33351,8 @@ MiniNecky_sub_0808FE14:
 _0808FE38:
 	.word 0x0300016C
 
-	thumb_func_start MiniNecky_sub_0808FE3C
-MiniNecky_sub_0808FE3C:
+	thumb_func_start MiniNecky_CountDefeat
+MiniNecky_CountDefeat:
 	push {lr}
 	ldr r0, _0808FE54 @ =0x0300016C
 	ldr r1, [r0]
@@ -33367,8 +33367,8 @@ MiniNecky_sub_0808FE3C:
 _0808FE54:
 	.word 0x0300016C
 
-	thumb_func_start MiniNecky_sub_0808FE58
-MiniNecky_sub_0808FE58:
+	thumb_func_start MiniNecky_RemoveFromKrow
+MiniNecky_RemoveFromKrow:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, _0808FE74 @ =0x0300016C
@@ -33385,8 +33385,8 @@ MiniNecky_sub_0808FE58:
 _0808FE74:
 	.word 0x0300016C
 
-	thumb_func_start MiniNecky_sub_0808FE78
-MiniNecky_sub_0808FE78:
+	thumb_func_start MiniNecky_DropBarrel
+MiniNecky_DropBarrel:
 	push {r4, r5, r6, r7, lr}
 	adds r4, r0, #0
 	ldr r0, _0808FEB0 @ =0x00000111
@@ -33495,8 +33495,8 @@ _0808FF4C:
 _0808FF50:
 	.word 0x0300013C
 
-	thumb_func_start sub_0808FF54
-sub_0808FF54:
+	thumb_func_start KreepyKrow_FlapWings
+KreepyKrow_FlapWings:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	adds r5, r1, #0
@@ -33525,7 +33525,7 @@ _0808FF76:
 	ldr r1, [r4, #4]
 	movs r2, #0x5a
 	movs r3, #0x7d
-	bl sub_08008900
+	bl GetVolumeFromPlayer
 	adds r1, r0, #0
 	movs r2, #0xf0
 	lsls r2, r2, #8
@@ -33541,18 +33541,18 @@ _0808FFA2:
 _0808FFA8:
 	.word 0x087FD72C
 
-	thumb_func_start KreepyKrow_State_0808FFAC
-KreepyKrow_State_0808FFAC:
+	thumb_func_start KreepyKrow_StateNone
+KreepyKrow_StateNone:
 	bx lr
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_0808FFB0
-sub_0808FFB0:
+	thumb_func_start KreepyKrow_StateWait
+KreepyKrow_StateWait:
 	push {r4, lr}
 	adds r4, r1, #0
 	ldr r1, [r4, #0x38]
 	adds r1, #1
-	bl sub_0808FBD4
+	bl KreepyKrow_ResetState
 	ldr r0, [r4, #0x38]
 	str r0, [r4, #4]
 	pop {r4}
@@ -33560,16 +33560,16 @@ sub_0808FFB0:
 	bx r0
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start KreepyKrow_State_0808FFC8
-KreepyKrow_State_0808FFC8:
+	thumb_func_start KreepyKrow_StateIdle
+KreepyKrow_StateIdle:
 	push {lr}
 	ldr r1, [r1, #4]
-	bl sub_0808FBD4
+	bl KreepyKrow_ResetState
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_0808FFD4
-sub_0808FFD4:
+	thumb_func_start KreepyKrow_StateFlyToPoint
+KreepyKrow_StateFlyToPoint:
 	push {r4, r5, r6, lr}
 	sub sp, #4
 	adds r6, r0, #0
