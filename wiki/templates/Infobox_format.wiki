@@ -1,0 +1,17 @@
+<includeonly>{| class="infobox" style="float:right; width:22em; margin:0 0 1em 1em; border:1px solid #aaa; font-size:90%;"
+|+ '''{{{name|{{PAGENAME}}}}}'''
+{{#if:{{{kind|}}}|{{!}}-
+! Kind
+{{!}} {{{kind}}} }}
+{{#if:{{{location|}}}|{{!}}-
+! Location (USA)
+{{!}} {{{location}}} }}
+{{#if:{{{reader|}}}|{{!}}-
+! Read by
+{{!}} {{{reader}}} }}
+{{#if:{{{extractor|}}}|{{!}}-
+! Extractor
+{{!}} {{{extractor}}} }}
+|}</includeonly><noinclude>
+Infobox for a technical article. Parameters: name, kind, location, reader, extractor.
+</noinclude>

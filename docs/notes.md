@@ -34,6 +34,20 @@ with dx/dy relative to the previous piece. DKC3 packs the frame record into four
 banks are never byte-identical between the games even when the art is. Banks 50-77 have no graphics: they only reserve
 OBJ tiles.
 
+## Totals and rules read from the tables
+
+* Kremkoins: 75 (68 bonus rooms, 7 bosses). Hero Coins: 68 (39 levels, 15 scrapbook pages; the other 14 fit 7 races and
+  7 Funky missions, inferred). Golden feathers: 40 (39 levels, 1 from Cranky). Photographs: 40 on 15 pages.
+* Completion (`SaveGame_GetPercent`): 34 regular levels x 4, 5 Lost World levels x 8, 8 bosses x 8, each Kremkoin and
+  Hero Coin 1, 4 per ten feathers, 9 for all photographs. 408 / 4 = 102%.
+* Bonus room record (`0x0854E298`, 88 x 0x28): +0 level room, +4 room, +8 type (0 change room, 1 cabin, 2 stars,
+  3 destroy, 4 find, 5 warp), +0x14 seconds, +0x18 target count, +0x1C Kremkoin id, +0x20 Hero Coin id, +0x24 feather id.
+* Cheats: `0x087FF5B8`, 9 x 12 bytes, flag at +0xA. Swanky's quizzes: `0x08542F94`, 18 pointers.
+* `Level_StartMusic` picks a level's song with a switch on the room number. Song names are text 191.
+* Overlay banks 298 and 299 tell the Diddy Barrel (class 71) from the Dixie Barrel (class 70).
+
+The [wiki](../wiki/README.md) has these tables written out.
+
 ## Room table (`gRoomTable`, `tools/levels.py`)
 
 100-byte records: 231 in USA, 232 in Europe and Japan.
@@ -61,7 +75,7 @@ second room (looks like the map-screen icon), u32 type (1 = level), u32 running 
 `gActorClasses`: 338 records of 28 bytes: id, sprite bank (0xFFFF = none), a small index (meaning unconfirmed), init,
 update and destroy callbacks, u16 size of a placement entry. `Actor_Spawn(class, x, y)` is `0x08005B30`.
 `tools/actor_names.py` holds the identified classes: sprites, placements and the game's own cast list were compared.
-Classes with a number in the name (`Barrel70`, `KRoolShot317`) are only partly identified.
+Classes with a number in the name (`KRoolShot317`) are only partly identified.
 
 Placement entry: u16 flags, u16 class, then u16 fields; x and y are the first two for the classes checked. Bonus barrels
 and room warps hold the target room in the next field.
@@ -80,7 +94,7 @@ with 2, Diddy's palette is loaded and Dixie's is not. In DKC3 the second value i
 | Address | Contents |
 |---|---|
 | `0x0854D708` | levels: 47 x 0x14; +0 level id, +2 map room, +4 room, +8 DK coin id, +0xC feather id |
-| `0x0854DB74` | worlds: 8 x 0x10; +0 id, +2 room, +4 pointer to a list of text ids, +8 Kremkoin id |
+| `0x0854DB74` | boss levels: 8 x 0x10; +0 id, +2 room, +4 pointer to a list of text ids, +8 Kremkoin id |
 | `0x0854E298` | bonus rooms: 88 x 0x28; +4 room, +8 type, +0x1C Kremkoin id, +0x20 DK coin id, +0x24 feather id |
 | `0x0854DE60` | scrapbook: 15 x 72; +0 room, +2 photo count, +4 DK coin id, +8 photo entries |
 | `0x0854DC4C` | Diddy's Dash: 39 x 12; two target times (min/sec) at +2 and +6 |

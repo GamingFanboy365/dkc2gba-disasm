@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Extract the game's assets from a ROM into extracted/<ver>/<kind>/.
 
-    tools/extract.py <ver|all> [-o DIR] [--only kind,kind] [--skip kind,kind] [--list]
+    tools/extract.py <ver|all> [-o DIR] [--wav] [--only kind,kind] [--skip kind,kind] [--list]
 
 Each asset kind is a module tools/extract_<kind>.py exposing KIND and extract(ver, outdir, log) -> summary dict.
 The modules are found automatically; --list shows them. Output is ROM-derived: it is ignored by git (extracted/)
@@ -40,6 +40,7 @@ def main():
     ap.add_argument("--only", default="", help="comma-separated kinds to run")
     ap.add_argument("--skip", default="", help="comma-separated kinds to leave out")
     ap.add_argument("--list", action="store_true", help="list the available kinds")
+    ap.add_argument("--wav", action="store_true", help="also mix every song to WAV (about 100 MB per version)")
     a = ap.parse_args()
     mods = modules()
     if a.list or not a.ver:
@@ -74,7 +75,8 @@ def main():
             def log(msg, _k=kind):
                 print("[%s/%s] %s" % (ver, _k, msg), flush=True)
             try:
-                res = mods[kind].extract(ver, out, log) or {}
+                extra = {"render": True} if kind == "audio" and a.wav else {}
+                res = mods[kind].extract(ver, out, log, **extra) or {}
                 res["seconds"] = round(time.time() - t0, 1)
                 summary[kind] = res
                 print("[%s] %s done: %s" % (ver, kind, json.dumps(res)), flush=True)

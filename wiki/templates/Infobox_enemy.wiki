@@ -1,0 +1,20 @@
+<includeonly>{| class="infobox" style="float:right; width:22em; margin:0 0 1em 1em; border:1px solid #aaa; font-size:90%;"
+|+ '''{{{name|{{PAGENAME}}}}}'''
+{{#if:{{{type|}}}|{{!}}-
+! Type
+{{!}} {{{type}}} }}
+{{#if:{{{defeat|}}}|{{!}}-
+! Defeated by
+{{!}} {{{defeat}}} }}
+{{#if:{{{levels|}}}|{{!}}-
+! Levels
+{{!}} {{{levels}}} }}
+{{#if:{{{class|}}}|{{!}}-
+! Actor class
+{{!}} {{{class}}} }}
+{{#if:{{{bank|}}}|{{!}}-
+! Sprite bank
+{{!}} {{{bank}}} }}
+|}</includeonly><noinclude>
+Infobox for an enemy. Parameters: name, type, defeat, levels, class, bank.
+</noinclude>

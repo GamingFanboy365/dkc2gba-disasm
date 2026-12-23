@@ -1,0 +1,35 @@
+<includeonly>{| class="infobox" style="float:right; width:22em; margin:0 0 1em 1em; border:1px solid #aaa; font-size:90%;"
+|+ '''{{{name|{{PAGENAME}}}}}'''
+{{#if:{{{world|}}}|{{!}}-
+! World
+{{!}} {{{world}}} }}
+{{#if:{{{number|}}}|{{!}}-
+! Number
+{{!}} {{{number}}} }}
+{{#if:{{{type|}}}|{{!}}-
+! Type
+{{!}} {{{type}}} }}
+{{#if:{{{music|}}}|{{!}}-
+! Music
+{{!}} {{{music}}} }}
+{{#if:{{{animal|}}}|{{!}}-
+! Animal buddy
+{{!}} {{{animal}}} }}
+{{#if:{{{bonus|}}}|{{!}}-
+! Bonus rooms
+{{!}} {{{bonus}}} }}
+{{#if:{{{previous|}}}|{{!}}-
+! Previous
+{{!}} {{{previous}}} }}
+{{#if:{{{next|}}}|{{!}}-
+! Next
+{{!}} {{{next}}} }}
+{{#if:{{{internal|}}}|{{!}}-
+! Internal name
+{{!}} {{{internal}}} }}
+{{#if:{{{record|}}}|{{!}}-
+! Level number
+{{!}} {{{record}}} }}
+|}</includeonly><noinclude>
+Infobox for a level. Parameters: name, world, number, type, music, animal, bonus, previous, next, internal, record.
+</noinclude>

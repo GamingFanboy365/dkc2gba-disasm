@@ -69,8 +69,8 @@
  67  AnimalBarrel             44  0804371C 0804378C 0804385C
  68  InvincibilityBarrel     269  08046FF4 08047048 0804705C
  69  PlayerExtraHitbox         -  0807F6CC 0807F70C 0807F734
- 70  Barrel70                 44  08046D00 08046D0C 08046D18
- 71  Barrel71                 44  08046D1C 08046D28 08046D34
+ 70  DixieBarrel              44  08046D00 08046D0C 08046D18
+ 71  DiddyBarrel              44  08046D1C 08046D28 08046D34
  72  Cattail                 334  0809C96C 0809C9C8 0809CA6C
  73  KongCannon              297  08046614 080466A8 0804681C
  74  GhostRope               331  0809C6D8 0809C728 0809C748
@@ -79,7 +79,7 @@
  77  BreakableWall           290  0808346C 08083534 08083570
  78  BreakableWall           278  0808346C 08083534 08083570
  79  ExitRoomWarp              -  080833F4 08083430 0808343C
- 80  Barrel80                 44  08046948 080469A0 08046A14
+ 80  SteerableBarrel          44  08046948 080469A0 08046A14
  81  WindZone                  -  0809ED68 0809EDB0 0809EDC8
  82  WindUpdraft               -  0809ECA4 0809ECD8 0809ED10
  83  Glimmer                  14  08044194 08044218 08044440

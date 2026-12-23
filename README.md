@@ -56,9 +56,9 @@ python3 tools/extract.py us --only sprites,text
 | Kind | Output |
 |---|---|
 | palettes | PNG swatches and palette files for every palette |
-| sprites | one PNG sheet per sprite bank (363 banks, 4,672 frames in the USA version) |
+| sprites | one PNG sheet per sprite bank (363 banks, 4,672 frames in the USA version) and a GIF per animation, named after the actor |
 | backgrounds | PNG of every room: each layer and the composite |
-| audio | 47 songs as MIDI, a SoundFont, 399 samples and 320 sound effects as WAV |
+| audio | 47 songs as MIDI, a SoundFont, 399 samples and 320 sound effects as WAV; `--wav` also renders the songs to WAV |
 | text | every string of every language, JSON and TXT |
 | levels | JSON for all rooms, with every actor placed in them |
 | raw | every archive entry, decompressed |
@@ -67,6 +67,7 @@ The output is ROM-derived: `extracted/` is git-ignored and must not be committed
 
 ## Documentation
 
+* [`wiki/`](wiki/README.md): an article for every level, enemy, character, item and more, in GitHub and MediaWiki markup
 * [`docs/notes.md`](docs/notes.md): formats, engine structures, tables, regional differences, in-game bug list
 * [`docs/unused.md`](docs/unused.md): unused and leftover content
 * [`docs/shared_with_dkc3.md`](docs/shared_with_dkc3.md): assets that also exist in DKC3 GBA

@@ -28,6 +28,7 @@ progress:
 
 check:
 	python3 tools/symbols.py check
+	python3 tools/wiki_check.py
 
 clean:
 	rm -rf build

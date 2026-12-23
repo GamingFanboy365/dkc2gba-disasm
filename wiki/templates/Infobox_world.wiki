@@ -1,0 +1,20 @@
+<includeonly>{| class="infobox" style="float:right; width:22em; margin:0 0 1em 1em; border:1px solid #aaa; font-size:90%;"
+|+ '''{{{name|{{PAGENAME}}}}}'''
+{{#if:{{{number|}}}|{{!}}-
+! Number
+{{!}} {{{number}}} }}
+{{#if:{{{levels|}}}|{{!}}-
+! Levels
+{{!}} {{{levels}}} }}
+{{#if:{{{boss|}}}|{{!}}-
+! Boss
+{{!}} {{{boss}}} }}
+{{#if:{{{previous|}}}|{{!}}-
+! Previous
+{{!}} {{{previous}}} }}
+{{#if:{{{next|}}}|{{!}}-
+! Next
+{{!}} {{{next}}} }}
+|}</includeonly><noinclude>
+Infobox for a world. Parameters: name, number, levels, boss, previous, next.
+</noinclude>

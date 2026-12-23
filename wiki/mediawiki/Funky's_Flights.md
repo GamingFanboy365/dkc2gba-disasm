@@ -1,0 +1,31 @@
+'''Funky's Flights''' are seven missions flown in the [[Gyrocopter]] in ''[[Donkey Kong Country 2 (Game Boy Advance)|Donkey Kong Country 2]]''. They are played at [[Funky's Flights II]] in each world and from the [[Bonus Games]] menu.
+
+== Missions ==
+{| class="wikitable"
+! # !! Mission !! Time !! Task
+|-
+| 1 || Aerial Loop || 5 min || fly through twenty rings, in either direction, and land
+|-
+| 2 || Submerged Stint || 10 min || carry a chest with the winch through flooded caves to the second landing pad; ammunition clears the way
+|-
+| 3 || Kongstruction || 5 min || collect the parts of a broken DK statue and rebuild it; finished parts can be stolen again
+|-
+| 4 || Kongnapped || 5 min || bring six captured Kongs back to the pad past [[Zinger]]s
+|-
+| 5 || Cool Sounds || 3 min || fetch Funky's stereo from icy water; buttons on the walls lower the water
+|-
+| 6 || Kongnapped 2 || 3 min || rescue the Kongs again, raising and lowering the water
+|-
+| 7 || Toxic Kongstruction || not stated || rebuild the statue above toxic waste that destroys the copter at a touch
+|}
+
+== Rewards ==
+The first mission unlocks the Gyrocopter for the map. Each mission gives a [[Hero Coin]] once, and all of them together a [[Photograph]]. Best times are kept.
+
+== With a link cable ==
+Two to four players can shoot each other down, to a number of points (3, 5 or 10) or a time limit (3 or 5 minutes), or play Capture the Flag as Team Kong against Team Krem. Awards at the end name, among others, the most accurate and the clumsiest pilot.
+
+== Technical details ==
+* Rooms 150 to 155 and 215 (<code>W1 FUNKYS DOGFIGHT</code> to <code>W7 FUNKYS DOGFIGHT</code>), and 227 and 228 for the link maps. They reuse level backgrounds.
+
+[[Category:Minigames]]

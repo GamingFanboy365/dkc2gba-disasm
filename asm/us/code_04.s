@@ -6741,8 +6741,8 @@ _08046940:
 _08046944:
 	.word 0x0300013C
 
-	thumb_func_start Barrel80_Init
-Barrel80_Init:
+	thumb_func_start SteerableBarrel_Init
+SteerableBarrel_Init:
 	push {r4, r5, r6, lr}
 	adds r4, r0, #0
 	movs r0, #0x1c
@@ -6774,7 +6774,7 @@ Barrel80_Init:
 	ldr r0, _0804699C @ =0x08046A79
 	str r0, [r4, #0x20]
 	adds r0, r4, #0
-	bl Barrel80_ReadPlacement
+	bl SteerableBarrel_ReadPlacement
 	movs r0, #0xff
 	strb r0, [r6, #0x1b]
 	pop {r4, r5, r6}
@@ -6784,10 +6784,10 @@ Barrel80_Init:
 _08046998:
 	.word 0x0000FFD8
 _0804699C:
-	.word Barrel80_StateRespawn+1
+	.word SteerableBarrel_StateRespawn+1
 
-	thumb_func_start Barrel80_Update
-Barrel80_Update:
+	thumb_func_start SteerableBarrel_Update
+SteerableBarrel_Update:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	ldr r5, [r4, #0x7c]
@@ -6797,7 +6797,7 @@ Barrel80_Update:
 	orrs r0, r1
 	str r0, [r4, #0xc]
 	adds r0, r4, #0
-	bl Barrel80_HandleMessage
+	bl SteerableBarrel_HandleMessage
 	ldr r2, [r4, #0x20]
 	ldr r1, [r4, #0x7c]
 	adds r0, r4, #0
@@ -6845,13 +6845,13 @@ _08046A06:
 	bx r0
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start Barrel80_Destroy
-Barrel80_Destroy:
+	thumb_func_start SteerableBarrel_Destroy
+SteerableBarrel_Destroy:
 	bx lr
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start Barrel80_ReadPlacement
-Barrel80_ReadPlacement:
+	thumb_func_start SteerableBarrel_ReadPlacement
+SteerableBarrel_ReadPlacement:
 	push {r4, r5, lr}
 	ldr r3, [r0, #0x7c]
 	ldr r2, [r0, #0x10]
@@ -6877,8 +6877,8 @@ Barrel80_ReadPlacement:
 	bx r0
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start Barrel80_HandleMessage
-Barrel80_HandleMessage:
+	thumb_func_start SteerableBarrel_HandleMessage
+SteerableBarrel_HandleMessage:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, [r4, #0x28]
@@ -6902,10 +6902,10 @@ _08046A6A:
 	pop {r0}
 	bx r0
 _08046A74:
-	.word Barrel80_StateMain+1
+	.word SteerableBarrel_StateMain+1
 
-	thumb_func_start Barrel80_StateRespawn
-Barrel80_StateRespawn:
+	thumb_func_start SteerableBarrel_StateRespawn
+SteerableBarrel_StateRespawn:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	adds r4, r1, #0
@@ -6959,22 +6959,22 @@ _08046AD4:
 	bne _08046AE8
 	adds r0, r5, #0
 	adds r1, r4, #0
-	bl Barrel80_DrawFrame
+	bl SteerableBarrel_DrawFrame
 	b _08046AF0
 _08046AE4:
 	.word 0xFFFFF3FF
 _08046AE8:
 	adds r0, r5, #0
 	adds r1, r4, #0
-	bl Barrel80_DrawCountdown
+	bl SteerableBarrel_DrawCountdown
 _08046AF0:
 	pop {r4, r5}
 	pop {r0}
 	bx r0
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start Barrel80_StateMain
-Barrel80_StateMain:
+	thumb_func_start SteerableBarrel_StateMain
+SteerableBarrel_StateMain:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	adds r4, r1, #0
@@ -7028,7 +7028,7 @@ _08046B4A:
 _08046B5C:
 	.word gPlayerData
 _08046B60:
-	.word Barrel80_StateRespawn+1
+	.word SteerableBarrel_StateRespawn+1
 _08046B64:
 	ldr r0, _08046B84 @ =gPlayerActor
 	ldr r1, [r0]
@@ -7042,7 +7042,7 @@ _08046B64:
 	beq _08046B88
 	adds r0, r5, #0
 	adds r1, r4, #0
-	bl Barrel80_DrawCountdown
+	bl SteerableBarrel_DrawCountdown
 	b _08046B90
 	.hword 0x0000 @ alignment padding
 _08046B84:
@@ -7050,7 +7050,7 @@ _08046B84:
 _08046B88:
 	adds r0, r5, #0
 	adds r1, r4, #0
-	bl Barrel80_DrawCountdown
+	bl SteerableBarrel_DrawCountdown
 _08046B90:
 	movs r1, #2
 	ldrsh r0, [r4, r1]
@@ -7100,8 +7100,8 @@ _08046BE4:
 _08046BEC:
 	.word gPlayerData
 
-	thumb_func_start Barrel80_DrawFrame
-Barrel80_DrawFrame:
+	thumb_func_start SteerableBarrel_DrawFrame
+SteerableBarrel_DrawFrame:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	adds r4, r1, #0
@@ -7154,8 +7154,8 @@ _08046C50:
 	bx r0
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start Barrel80_DrawCountdown
-Barrel80_DrawCountdown:
+	thumb_func_start SteerableBarrel_DrawCountdown
+SteerableBarrel_DrawCountdown:
 	push {r4, r5, r6, lr}
 	adds r6, r0, #0
 	adds r4, r1, #0
@@ -7244,53 +7244,53 @@ _08046CF8:
 	bx r0
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start Barrel70_Init
-Barrel70_Init:
+	thumb_func_start DixieBarrel_Init
+DixieBarrel_Init:
 	push {lr}
 	movs r1, #1
-	bl Barrel70_InitCommon
+	bl KongBarrel_InitCommon
 	pop {r0}
 	bx r0
 
-	thumb_func_start Barrel70_Update
-Barrel70_Update:
+	thumb_func_start DixieBarrel_Update
+DixieBarrel_Update:
 	push {lr}
 	movs r1, #1
-	bl Barrel70_UpdateCommon
+	bl KongBarrel_UpdateCommon
 	pop {r0}
 	bx r0
 
-	thumb_func_start Barrel70_Destroy
-Barrel70_Destroy:
+	thumb_func_start DixieBarrel_Destroy
+DixieBarrel_Destroy:
 	bx lr
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start Barrel71_Init
-Barrel71_Init:
+	thumb_func_start DiddyBarrel_Init
+DiddyBarrel_Init:
 	push {lr}
 	movs r1, #2
-	bl Barrel70_InitCommon
+	bl KongBarrel_InitCommon
 	pop {r0}
 	bx r0
 
-	thumb_func_start Barrel71_Update
-Barrel71_Update:
+	thumb_func_start DiddyBarrel_Update
+DiddyBarrel_Update:
 	push {lr}
 	movs r1, #2
-	bl Barrel70_UpdateCommon
+	bl KongBarrel_UpdateCommon
 	pop {r0}
 	bx r0
 
-	thumb_func_start Barrel71_Destroy
-Barrel71_Destroy:
+	thumb_func_start DiddyBarrel_Destroy
+DiddyBarrel_Destroy:
 	push {lr}
-	bl Barrel71_DestroyStub
+	bl DiddyBarrel_DestroyStub
 	pop {r0}
 	bx r0
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start Barrel70_InitCommon
-Barrel70_InitCommon:
+	thumb_func_start KongBarrel_InitCommon
+KongBarrel_InitCommon:
 	push {r4, r5, r6, r7, lr}
 	adds r6, r0, #0
 	adds r5, r1, #0
@@ -7336,7 +7336,7 @@ _08046D8A:
 	ldr r0, _08046DA8 @ =0x08046EC5
 	str r0, [r6, #0x20]
 	adds r0, r6, #0
-	bl Barrel70_InitStep
+	bl KongBarrel_InitStep
 	movs r0, #0xff
 	strb r0, [r7, #0x10]
 	pop {r4, r5, r6, r7}
@@ -7344,10 +7344,10 @@ _08046D8A:
 	bx r0
 	.hword 0x0000 @ alignment padding
 _08046DA8:
-	.word Barrel70_StateMain+1
+	.word KongBarrel_StateMain+1
 
-	thumb_func_start Barrel70_UpdateCommon
-Barrel70_UpdateCommon:
+	thumb_func_start KongBarrel_UpdateCommon
+KongBarrel_UpdateCommon:
 	push {r4, r5, r6, lr}
 	adds r4, r0, #0
 	adds r6, r1, #0
@@ -7358,7 +7358,7 @@ Barrel70_UpdateCommon:
 	ands r0, r1
 	str r0, [r4, #0xc]
 	adds r0, r4, #0
-	bl Barrel70_HandleMessage
+	bl KongBarrel_HandleMessage
 	ldr r2, [r4, #0x20]
 	adds r0, r4, #0
 	adds r1, r5, #0
@@ -7382,7 +7382,7 @@ _08046DE8:
 	cmp r0, #0
 	beq _08046E06
 	adds r0, r4, #0
-	bl Barrel70_SpawnSmoke
+	bl KongBarrel_SpawnSmoke
 	movs r2, #0x80
 	lsls r2, r2, #9
 	movs r0, #0xd
@@ -7446,13 +7446,13 @@ _08046E64:
 	pop {r0}
 	bx r0
 
-	thumb_func_start Barrel71_DestroyStub
-Barrel71_DestroyStub:
+	thumb_func_start DiddyBarrel_DestroyStub
+DiddyBarrel_DestroyStub:
 	bx lr
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start Barrel70_InitStep
-Barrel70_InitStep:
+	thumb_func_start KongBarrel_InitStep
+KongBarrel_InitStep:
 	ldr r3, [r0, #0x7c]
 	ldr r2, [r0, #0x10]
 	ldrh r1, [r2, #0xc]
@@ -7472,8 +7472,8 @@ Barrel70_InitStep:
 	bx lr
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start Barrel70_CarryRider
-Barrel70_CarryRider:
+	thumb_func_start KongBarrel_CarryRider
+KongBarrel_CarryRider:
 	push {lr}
 	adds r3, r1, #0
 	ldr r1, _08046EC0 @ =gPlayerData
@@ -7498,16 +7498,16 @@ _08046EBA:
 _08046EC0:
 	.word gPlayerData
 
-	thumb_func_start Barrel70_StateMain
-Barrel70_StateMain:
+	thumb_func_start KongBarrel_StateMain
+KongBarrel_StateMain:
 	push {lr}
 	ldr r1, [r0, #0x7c]
-	bl Barrel70_CarryRider
+	bl KongBarrel_CarryRider
 	pop {r0}
 	bx r0
 
-	thumb_func_start Barrel70_HandleMessage
-Barrel70_HandleMessage:
+	thumb_func_start KongBarrel_HandleMessage
+KongBarrel_HandleMessage:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, [r4, #0x28]
@@ -7527,8 +7527,8 @@ _08046EEA:
 	pop {r0}
 	bx r0
 
-	thumb_func_start Barrel70_SpawnSmoke
-Barrel70_SpawnSmoke:
+	thumb_func_start KongBarrel_SpawnSmoke
+KongBarrel_SpawnSmoke:
 	push {r4, r5, r6, lr}
 	adds r6, r0, #0
 	movs r2, #0

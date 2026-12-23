@@ -768,14 +768,14 @@ def swim_mix_song(d, ver):
 # names
 
 def music_player_names(d, n_songs):
-    """Text string 19 of the main text bank (Music Player list); retail only."""
+    """The Music Player list: text string 191 of the main text bank, one line per song."""
     try:
         from decompress import Archive
         from text import bank_strings
         ar = Archive(d)
-        s = bank_strings(d, ar.types[8][0]).get(19)
+        s = bank_strings(d, ar.types[8][0]).get(191)
         if s and s[1]:
-            names = s[1].split("\n")
+            names = [x.strip() for x in s[1].split("\n")]
             if len(names) == n_songs and all(0 < len(x) < 40 for x in names):
                 return names
     except Exception:
@@ -1091,7 +1091,7 @@ def extract(ver, outdir, log=print, render=False, render_songs=None, render_rate
     names = music_player_names(d, n_songs)
     name_notes = None
     if names:
-        log("  song names from the Music Player list (text 19)")
+        log("  song names from the Music Player list (text 191)")
     else:
         names, name_notes = names_by_matching(d, songs_ptr, n_songs, log)
     if not names:

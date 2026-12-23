@@ -1637,29 +1637,29 @@
 080470C4 KongCannon_StateMain            ; [read]
 080470D0 KongCannon_HandleMessage        ; [read]
 08047154 KongCannon_SpawnSmoke           ; [read]
-0804719C Barrel80_Init                   ; actor class 80
-080471F4 Barrel80_Update                 ; actor class 80
-08047268 Barrel80_Destroy                ; actor class 80
-0804726C Barrel80_ReadPlacement          ; [read]
-0804729C Barrel80_HandleMessage          ; [read]
-080472CC Barrel80_StateRespawn           ; [read]
-0804734C Barrel80_StateMain              ; [read]
-08047444 Barrel80_DrawFrame              ; [read]
-080474AC Barrel80_DrawCountdown          ; [read]
-08047554 Barrel70_Init                   ; actor class 70
-08047560 Barrel70_Update                 ; actor class 70
-0804756C Barrel70_Destroy                ; actor class 70
-08047570 Barrel71_Init                   ; actor class 71
-0804757C Barrel71_Update                 ; actor class 71
-08047588 Barrel71_Destroy                ; actor class 71
-08047594 Barrel70_InitCommon             ; [read]
-08047600 Barrel70_UpdateCommon           ; [read]
-080476C4 Barrel71_DestroyStub            ; [read]
-080476C8 Barrel70_InitStep               ; [read]
-080476EC Barrel70_CarryRider             ; [read]
-08047718 Barrel70_StateMain              ; [read]
-08047724 Barrel70_HandleMessage          ; [read]
-08047748 Barrel70_SpawnSmoke             ; [read]
+0804719C SteerableBarrel_Init            ; actor class 80
+080471F4 SteerableBarrel_Update          ; actor class 80
+08047268 SteerableBarrel_Destroy         ; actor class 80
+0804726C SteerableBarrel_ReadPlacement   ; [read]
+0804729C SteerableBarrel_HandleMessage   ; [read]
+080472CC SteerableBarrel_StateRespawn    ; [read]
+0804734C SteerableBarrel_StateMain       ; [read]
+08047444 SteerableBarrel_DrawFrame       ; [read]
+080474AC SteerableBarrel_DrawCountdown   ; [read]
+08047554 DixieBarrel_Init                ; actor class 70
+08047560 DixieBarrel_Update              ; actor class 70
+0804756C DixieBarrel_Destroy             ; actor class 70
+08047570 DiddyBarrel_Init                ; actor class 71
+0804757C DiddyBarrel_Update              ; actor class 71
+08047588 DiddyBarrel_Destroy             ; actor class 71
+08047594 KongBarrel_InitCommon           ; [read]
+08047600 KongBarrel_UpdateCommon         ; [read]
+080476C4 DiddyBarrel_DestroyStub         ; [read]
+080476C8 KongBarrel_InitStep             ; [read]
+080476EC KongBarrel_CarryRider           ; [read]
+08047718 KongBarrel_StateMain            ; [read]
+08047724 KongBarrel_HandleMessage        ; [read]
+08047748 KongBarrel_SpawnSmoke           ; [read]
 08047848 InvincibilityBarrel_Init        ; actor class 68
 0804789C InvincibilityBarrel_Update      ; actor class 68
 080478B0 InvincibilityBarrel_Destroy     ; actor class 68
