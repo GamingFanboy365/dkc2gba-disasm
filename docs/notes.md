@@ -235,7 +235,7 @@ Not a bug: the dazed Dixie in Topsail Trouble. A partner who was thrown and has 
 ### Original and fixed ROM side by side
 
 Every room with a starting point (162) was entered in both ROMs, and the same random buttons were pressed for some ten seconds. The
-lead's position and state came out the same in all of them, in all three versions, apart from single late frames in Klubba's
+lead's position came out the same in all of them, in all three versions (USA: the state as well), apart from single late frames in Klubba's
 kiosks and Toxic Tower. The kiosks already drop frames in the original; the added checks cost up to 7 more out of about
 400 there. This says that the fixes leave ordinary play alone. It is not a playthrough from start to end.
 
