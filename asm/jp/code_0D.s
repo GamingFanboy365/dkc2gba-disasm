@@ -86,7 +86,7 @@ _080D0098:
 	bgt _080D00C0
 	cmp r2, #0
 	blt _080D00C0
-	ldr r5, _080D0238 @ =0x030009B0
+	ldr r5, _080D0238 @ =gHDma
 	ldr r0, [r5, #0x14]
 	muls r0, r1, r0
 	lsls r0, r0, #1
@@ -134,7 +134,7 @@ _080D00EE:
 	bgt _080D0116
 	cmp r2, #0
 	blt _080D0116
-	ldr r5, _080D0238 @ =0x030009B0
+	ldr r5, _080D0238 @ =gHDma
 	ldr r0, [r5, #0x14]
 	muls r0, r1, r0
 	lsls r0, r0, #1
@@ -190,7 +190,7 @@ _080D0154:
 	bgt _080D017C
 	cmp r2, #0
 	blt _080D017C
-	ldr r5, _080D0238 @ =0x030009B0
+	ldr r5, _080D0238 @ =gHDma
 	ldr r0, [r5, #0x14]
 	muls r0, r1, r0
 	lsls r0, r0, #1
@@ -241,11 +241,11 @@ _080D01B0:
 	bgt _080D01DA
 	cmp r3, #0
 	blt _080D01DA
-	ldr r4, _080D0238 @ =0x030009B0
+	ldr r4, _080D0238 @ =gHDma
 	ldr r4, [r4, #0x14]
 	muls r1, r4, r1
 	lsls r1, r1, #1
-	ldr r0, _080D0238 @ =0x030009B0
+	ldr r0, _080D0238 @ =gHDma
 	ldr r0, [r0, #0xc]
 	adds r1, r0, r1
 	lsls r0, r2, #8
@@ -310,7 +310,7 @@ _080D0224:
 _080D0234:
 	.word gRoomFxState
 _080D0238:
-	.word 0x030009B0
+	.word gHDma
 _080D023C:
 	.word gBackground
 _080D0240:
@@ -328,7 +328,7 @@ SpotlightFx_Init:
 	ldr r1, _080D0270 @ =gRoomFxState
 	ldr r1, [r1]
 	str r0, [r1, #0xc]
-	ldr r2, _080D0274 @ =0x04000040
+	ldr r2, _080D0274 @ =REG_WIN0H
 	movs r0, #1
 	str r0, [sp]
 	movs r0, #0
@@ -341,7 +341,7 @@ SpotlightFx_Init:
 _080D0270:
 	.word gRoomFxState
 _080D0274:
-	.word 0x04000040
+	.word REG_WIN0H
 
 	thumb_func_start DustFx_StartShake
 DustFx_StartShake:
@@ -454,7 +454,7 @@ GlimmersGalleonFx_AddLight:
 	adds r4, r2, #0
 	adds r7, r3, #0
 	ldr r5, [sp, #0x20]
-	ldr r0, _080D03A0 @ =0x030009B0
+	ldr r0, _080D03A0 @ =gHDma
 	ldr r0, [r0, #0x14]
 	mov r8, r0
 	subs r6, r5, r4
@@ -502,7 +502,7 @@ _080D0398:
 	b _080D03C8
 	.hword 0x0000 @ alignment padding
 _080D03A0:
-	.word 0x030009B0
+	.word gHDma
 _080D03A4:
 	cmp r4, #0x9f
 	ble _080D03B2
@@ -539,7 +539,7 @@ _080D03CA:
 	mov r1, r8
 	muls r1, r5, r1
 	adds r5, r1, #0
-	ldr r0, _080D0410 @ =0x030009B0
+	ldr r0, _080D0410 @ =gHDma
 	mov r2, sl
 	lsls r1, r2, #2
 	ldr r0, [r0, #0xc]
@@ -566,7 +566,7 @@ _080D0408:
 	strh r5, [r2]
 	b _080D0422
 _080D0410:
-	.word 0x030009B0
+	.word gHDma
 _080D0414:
 	cmp r3, r8
 	ble _080D041C
@@ -635,7 +635,7 @@ GlimmersGalleonFx_BuildLights:
 	mov ip, r3
 	ldr r0, [sp, #0x2c]
 	mov r8, r0
-	ldr r0, _080D04EC @ =0x030000A0
+	ldr r0, _080D04EC @ =gVBlankCount
 	ldr r0, [r0]
 	movs r1, #1
 	ands r0, r1
@@ -645,7 +645,7 @@ GlimmersGalleonFx_BuildLights:
 	beq _080D0496
 	movs r4, #1
 _080D0496:
-	ldr r0, _080D04F0 @ =0x030009B0
+	ldr r0, _080D04F0 @ =gHDma
 	ldr r2, [r0, #0x14]
 	lsls r1, r5, #2
 	ldr r0, [r0, #0xc]
@@ -688,9 +688,9 @@ _080D04A6:
 	bl GlimmersGalleonFx_AddLight
 	b _080D0520
 _080D04EC:
-	.word 0x030000A0
+	.word gVBlankCount
 _080D04F0:
-	.word 0x030009B0
+	.word gHDma
 _080D04F4:
 	adds r2, r7, r4
 	ldr r1, [sp, #0x20]
@@ -727,13 +727,13 @@ SeaFx_BuildWave:
 	push {r7}
 	mov r8, r1
 	adds r5, r2, #0
-	ldr r1, _080D0598 @ =0x030000A0
+	ldr r1, _080D0598 @ =gVBlankCount
 	ldr r2, [r1]
 	lsls r1, r2, #1
 	adds r1, r1, r2
 	lsls r1, r1, #4
 	rsbs r7, r1, #0
-	ldr r1, _080D059C @ =0x030009B0
+	ldr r1, _080D059C @ =gHDma
 	ldr r4, [r1, #0x14]
 	lsls r0, r0, #2
 	ldr r1, [r1, #0xc]
@@ -779,9 +779,9 @@ _080D058C:
 	bx r0
 	.hword 0x0000 @ alignment padding
 _080D0598:
-	.word 0x030000A0
+	.word gVBlankCount
 _080D059C:
-	.word 0x030009B0
+	.word gHDma
 _080D05A0:
 	.word gSineTable
 
@@ -794,7 +794,7 @@ SeaFx_BuildScroll:
 	mov sb, r2
 	ldr r5, [sp, #0x1c]
 	ldr r4, [sp, #0x20]
-	ldr r2, _080D0610 @ =0x030009B0
+	ldr r2, _080D0610 @ =gHDma
 	ldr r6, [r2, #0x14]
 	mov r8, r6
 	lsls r0, r0, #2
@@ -804,7 +804,7 @@ SeaFx_BuildScroll:
 	muls r0, r4, r0
 	lsls r0, r0, #1
 	adds r7, r7, r0
-	ldr r0, _080D0614 @ =0x030000A0
+	ldr r0, _080D0614 @ =gVBlankCount
 	ldr r2, [r0]
 	movs r0, #0xb8
 	muls r0, r2, r0
@@ -843,9 +843,9 @@ _080D0604:
 	pop {r0}
 	bx r0
 _080D0610:
-	.word 0x030009B0
+	.word gHDma
 _080D0614:
-	.word 0x030000A0
+	.word gVBlankCount
 
 	thumb_func_start SeaFx_CyclePalette
 SeaFx_CyclePalette:
@@ -856,7 +856,7 @@ SeaFx_CyclePalette:
 	push {r5, r6, r7}
 	mov ip, r2
 	adds r6, r3, #0
-	ldr r2, _080D0684 @ =0x030009B0
+	ldr r2, _080D0684 @ =gHDma
 	ldr r3, [r2, #0x14]
 	mov sl, r3
 	lsls r0, r0, #2
@@ -908,14 +908,14 @@ _080D0674:
 	bx r0
 	.hword 0x0000 @ alignment padding
 _080D0684:
-	.word 0x030009B0
+	.word gHDma
 _080D0688:
 	.word gFrameCount
 
 	thumb_func_start SeaFx_DrawLogos
 SeaFx_DrawLogos:
 	push {lr}
-	ldr r1, _080D06AC @ =0x080E7DE0
+	ldr r1, _080D06AC @ =gSeaPalStepsLogos
 	movs r0, #0
 	movs r2, #0
 	movs r3, #0
@@ -929,12 +929,12 @@ SeaFx_DrawLogos:
 	bx r0
 	.hword 0x0000 @ alignment padding
 _080D06AC:
-	.word 0x080E7DE0
+	.word gSeaPalStepsLogos
 
 	thumb_func_start SeaFx_DrawTitle
 SeaFx_DrawTitle:
 	push {lr}
-	ldr r1, _080D06D0 @ =0x080E7DB8
+	ldr r1, _080D06D0 @ =gSeaPalSteps
 	movs r0, #0
 	movs r2, #0
 	movs r3, #0x3a
@@ -948,12 +948,12 @@ SeaFx_DrawTitle:
 	bx r0
 	.hword 0x0000 @ alignment padding
 _080D06D0:
-	.word 0x080E7DB8
+	.word gSeaPalSteps
 
 	thumb_func_start SeaFx_DrawMainMenu
 SeaFx_DrawMainMenu:
 	push {lr}
-	ldr r1, _080D06F4 @ =0x080E7DB8
+	ldr r1, _080D06F4 @ =gSeaPalSteps
 	movs r0, #0
 	movs r2, #0
 	movs r3, #0
@@ -967,7 +967,7 @@ SeaFx_DrawMainMenu:
 	bx r0
 	.hword 0x0000 @ alignment padding
 _080D06F4:
-	.word 0x080E7DB8
+	.word gSeaPalSteps
 
 	thumb_func_start SeaFx_Init
 SeaFx_Init:
@@ -989,7 +989,7 @@ _080D0710:
 SeaFx_Draw:
 	push {r4, lr}
 	sub sp, #8
-	ldr r1, _080D0760 @ =0x080E7DB8
+	ldr r1, _080D0760 @ =gSeaPalSteps
 	movs r0, #0
 	movs r2, #0
 	movs r3, #0
@@ -1023,7 +1023,7 @@ SeaFx_Draw:
 	bx r0
 	.hword 0x0000 @ alignment padding
 _080D0760:
-	.word 0x080E7DB8
+	.word gSeaPalSteps
 _080D0764:
 	.word gBackground
 _080D0768:
@@ -1033,7 +1033,7 @@ _080D0768:
 RoomFx_StateGalleySea:
 	push {lr}
 	sub sp, #8
-	ldr r1, _080D079C @ =0x080E7DB8
+	ldr r1, _080D079C @ =gSeaPalSteps
 	movs r0, #0
 	movs r2, #0
 	movs r3, #0
@@ -1054,7 +1054,7 @@ RoomFx_StateGalleySea:
 	pop {r0}
 	bx r0
 _080D079C:
-	.word 0x080E7DB8
+	.word gSeaPalSteps
 _080D07A0:
 	.word gBackground
 
@@ -1104,7 +1104,7 @@ _080D07F6:
 	movs r1, #0xfc
 	movs r2, #3
 	bl Sprite_CopyAttributes
-	ldr r1, _080D0830 @ =0x04000050
+	ldr r1, _080D0830 @ =REG_BLDCNT
 	movs r2, #0xf1
 	lsls r2, r2, #4
 	adds r0, r2, #0
@@ -1125,7 +1125,7 @@ _080D0828:
 _080D082C:
 	.word gBackground
 _080D0830:
-	.word 0x04000050
+	.word REG_BLDCNT
 
 	thumb_func_start GalleySeaFx_Draw
 GalleySeaFx_Draw:
@@ -1133,8 +1133,8 @@ GalleySeaFx_Draw:
 	ldr r0, _080D08B0 @ =gRoomFxState
 	ldr r0, [r0]
 	ldr r4, [r0, #0x28]
-	ldr r2, _080D08B4 @ =0x0300016C
-	ldr r0, _080D08B8 @ =0x030003C4
+	ldr r2, _080D08B4 @ =gActors
+	ldr r0, _080D08B8 @ =gPlayerActorIndex
 	ldr r1, [r0]
 	movs r0, #0x9c
 	muls r1, r0, r1
@@ -1193,16 +1193,16 @@ _080D0886:
 _080D08B0:
 	.word gRoomFxState
 _080D08B4:
-	.word 0x0300016C
+	.word gActors
 _080D08B8:
-	.word 0x030003C4
+	.word gPlayerActorIndex
 _080D08BC:
 	.word gBackground
 
 	thumb_func_start MapFx_ResetLines
 MapFx_ResetLines:
 	push {lr}
-	ldr r0, _080D08E0 @ =0x030009B0
+	ldr r0, _080D08E0 @ =gHDma
 	ldr r0, [r0, #0x2c]
 	ldr r1, _080D08E4 @ =0x000037C8
 	adds r3, r1, #0
@@ -1219,7 +1219,7 @@ _080D08CE:
 	bx r0
 	.hword 0x0000 @ alignment padding
 _080D08E0:
-	.word 0x030009B0
+	.word gHDma
 _080D08E4:
 	.word 0x000037C8
 
@@ -1250,7 +1250,7 @@ _080D090C:
 	ble _080D0912
 	movs r4, #0xa0
 _080D0912:
-	ldr r0, _080D0968 @ =0x030009B0
+	ldr r0, _080D0968 @ =gHDma
 	ldr r0, [r0, #0x2c]
 	movs r1, #0
 	cmp r1, r2
@@ -1300,7 +1300,7 @@ _080D095C:
 _080D0964:
 	.word gBackground
 _080D0968:
-	.word 0x030009B0
+	.word gHDma
 _080D096C:
 	.word 0x00003B44
 _080D0970:
@@ -1335,7 +1335,7 @@ _080D099C:
 	subs r4, r4, r0
 	movs r3, #0
 _080D09A6:
-	ldr r0, _080D0A70 @ =0x030009B0
+	ldr r0, _080D0A70 @ =gHDma
 	lsls r1, r3, #1
 	adds r1, r1, r3
 	lsls r1, r1, #1
@@ -1355,7 +1355,7 @@ _080D09C6:
 	asrs r0, r4, #8
 	mov r1, ip
 	subs r0, r1, r0
-	ldr r6, _080D0A74 @ =0x0300057C
+	ldr r6, _080D0A74 @ =gPalTintRed
 	movs r7, #0
 	ldrsh r1, [r6, r7]
 	muls r0, r1, r0
@@ -1407,7 +1407,7 @@ _080D0A12:
 	bgt _080D0A5C
 	movs r6, #0x10
 	mov ip, r6
-	ldr r7, _080D0A74 @ =0x0300057C
+	ldr r7, _080D0A74 @ =gPalTintRed
 	mov r8, r7
 	ldr r1, _080D0A78 @ =0x00003788
 	mov sb, r1
@@ -1443,9 +1443,9 @@ _080D0A5C:
 _080D0A6C:
 	.word gBackground
 _080D0A70:
-	.word 0x030009B0
+	.word gHDma
 _080D0A74:
-	.word 0x0300057C
+	.word gPalTintRed
 _080D0A78:
 	.word 0x00003788
 
@@ -1457,7 +1457,7 @@ KRoolsIslandMapFx_Update:
 	ldr r0, _080D0B34 @ =gRoomFxState
 	ldr r0, [r0]
 	ldr r4, [r0, #0x1c]
-	ldr r0, _080D0B38 @ =0x030009B0
+	ldr r0, _080D0B38 @ =gHDma
 	ldr r3, [r0, #0xc]
 	ldr r2, _080D0B3C @ =gBackground
 	ldr r0, [r2]
@@ -1548,7 +1548,7 @@ _080D0B04:
 _080D0B34:
 	.word gRoomFxState
 _080D0B38:
-	.word 0x030009B0
+	.word gHDma
 _080D0B3C:
 	.word gBackground
 
@@ -1556,14 +1556,14 @@ _080D0B3C:
 KRoolsIslandMapFx_Init:
 	push {r4, lr}
 	sub sp, #4
-	ldr r2, _080D0B84 @ =0x0400001C
+	ldr r2, _080D0B84 @ =REG_BG3HOFS
 	movs r4, #1
 	str r4, [sp]
 	movs r0, #0
 	movs r1, #2
 	movs r3, #0
 	bl HDma_Setup
-	ldr r2, _080D0B88 @ =0x04000050
+	ldr r2, _080D0B88 @ =REG_BLDCNT
 	str r4, [sp]
 	movs r0, #1
 	movs r1, #3
@@ -1585,9 +1585,9 @@ KRoolsIslandMapFx_Init:
 	bx r0
 	.hword 0x0000 @ alignment padding
 _080D0B84:
-	.word 0x0400001C
+	.word REG_BG3HOFS
 _080D0B88:
-	.word 0x04000050
+	.word REG_BLDCNT
 _080D0B8C:
 	.word gRoomFxState
 
@@ -1607,14 +1607,14 @@ _080D0BA0:
 GalleonMapFx_Init:
 	push {r4, lr}
 	sub sp, #4
-	ldr r2, _080D0BDC @ =0x0400001C
+	ldr r2, _080D0BDC @ =REG_BG3HOFS
 	movs r4, #1
 	str r4, [sp]
 	movs r0, #0
 	movs r1, #2
 	movs r3, #0
 	bl HDma_Setup
-	ldr r2, _080D0BE0 @ =0x04000050
+	ldr r2, _080D0BE0 @ =REG_BLDCNT
 	str r4, [sp]
 	movs r0, #1
 	movs r1, #3
@@ -1631,9 +1631,9 @@ GalleonMapFx_Init:
 	pop {r0}
 	bx r0
 _080D0BDC:
-	.word 0x0400001C
+	.word REG_BG3HOFS
 _080D0BE0:
-	.word 0x04000050
+	.word REG_BLDCNT
 _080D0BE4:
 	.word gRoomFxState
 
@@ -1655,7 +1655,7 @@ GalleonMapFx_Update:
 	ldr r0, _080D0C8C @ =gRoomFxState
 	ldr r0, [r0]
 	ldr r4, [r0, #0x1c]
-	ldr r0, _080D0C90 @ =0x030009B0
+	ldr r0, _080D0C90 @ =gHDma
 	ldr r2, [r0, #0xc]
 	ldr r5, _080D0C94 @ =gBackground
 	ldr r0, [r5]
@@ -1729,7 +1729,7 @@ _080D0C7A:
 _080D0C8C:
 	.word gRoomFxState
 _080D0C90:
-	.word 0x030009B0
+	.word gHDma
 _080D0C94:
 	.word gBackground
 
@@ -3537,18 +3537,18 @@ Bios_RLUnCompWram:
 
 	thumb_func_start Bios_SoftResetWithRamReset
 Bios_SoftResetWithRamReset:
-	ldr r3, _080D198C @ =0x04000208
+	ldr r3, _080D198C @ =REG_IME
 	movs r2, #0
 	strb r2, [r3]
-	ldr r1, _080D1990 @ =0x03007F00
+	ldr r1, _080D1990 @ =gSystemStackTop
 	mov sp, r1
 	svc #1
 	svc #0
 	movs r0, r0
 _080D198C:
-	.word 0x04000208
+	.word REG_IME
 _080D1990:
-	.word 0x03007F00
+	.word gSystemStackTop
 
 	thumb_func_start Bios_Sqrt
 Bios_Sqrt:
@@ -3575,13 +3575,13 @@ _080D19B4:
 	cmp r0, #0x40
 	bne _080D19C8
 	ldr r1, _080D19C0 @ =gEepromType
-	ldr r0, _080D19C4 @ =0x080E7E20
+	ldr r0, _080D19C4 @ =gEepromType64K
 	str r0, [r1]
 	b _080D19D0
 _080D19C0:
 	.word gEepromType
 _080D19C4:
-	.word 0x080E7E20
+	.word gEepromType64K
 _080D19C8:
 	ldr r1, _080D19D8 @ =gEepromType
 	ldr r0, _080D19DC @ =gEepromType4K
@@ -3602,12 +3602,12 @@ EEPROM_DMA3Transfer:
 	push {r4, r5, r6, lr}
 	lsls r2, r2, #0x10
 	lsrs r2, r2, #0x10
-	ldr r4, _080D1A40 @ =0x04000208
+	ldr r4, _080D1A40 @ =REG_IME
 	ldrh r3, [r4]
 	adds r6, r3, #0
 	movs r3, #0
 	strh r3, [r4]
-	ldr r5, _080D1A44 @ =0x04000204
+	ldr r5, _080D1A44 @ =REG_WAITCNT
 	ldrh r4, [r5]
 	ldr r3, _080D1A48 @ =0x0000F8FF
 	ands r4, r3
@@ -3616,11 +3616,11 @@ EEPROM_DMA3Transfer:
 	ldrh r3, [r3, #6]
 	orrs r4, r3
 	strh r4, [r5]
-	ldr r3, _080D1A50 @ =0x040000D4
+	ldr r3, _080D1A50 @ =REG_DMA3SAD
 	str r0, [r3]
-	ldr r0, _080D1A54 @ =0x040000D8
+	ldr r0, _080D1A54 @ =REG_DMA3DAD
 	str r1, [r0]
-	ldr r1, _080D1A58 @ =0x040000DC
+	ldr r1, _080D1A58 @ =REG_DMA3CNT_L
 	movs r0, #0x80
 	lsls r0, r0, #0x18
 	orrs r2, r0
@@ -3633,7 +3633,7 @@ EEPROM_DMA3Transfer:
 	ands r0, r1
 	cmp r0, #0
 	beq _080D1A34
-	ldr r2, _080D1A5C @ =0x040000DE
+	ldr r2, _080D1A5C @ =REG_DMA3CNT_H
 	movs r0, #0x80
 	lsls r0, r0, #8
 	adds r1, r0, #0
@@ -3643,28 +3643,28 @@ _080D1A2C:
 	cmp r0, #0
 	bne _080D1A2C
 _080D1A34:
-	ldr r0, _080D1A40 @ =0x04000208
+	ldr r0, _080D1A40 @ =REG_IME
 	strh r6, [r0]
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
 	.hword 0x0000 @ alignment padding
 _080D1A40:
-	.word 0x04000208
+	.word REG_IME
 _080D1A44:
-	.word 0x04000204
+	.word REG_WAITCNT
 _080D1A48:
 	.word 0x0000F8FF
 _080D1A4C:
 	.word gEepromType
 _080D1A50:
-	.word 0x040000D4
+	.word REG_DMA3SAD
 _080D1A54:
-	.word 0x040000D8
+	.word REG_DMA3DAD
 _080D1A58:
-	.word 0x040000DC
+	.word REG_DMA3CNT_L
 _080D1A5C:
-	.word 0x040000DE
+	.word REG_DMA3CNT_H
 
 	thumb_func_start EEPROMRead
 EEPROMRead:
@@ -3861,7 +3861,7 @@ _080D1B9A:
 	strh r5, [r2]
 	mov r1, sp
 	adds r1, #0xa6
-	ldr r0, _080D1C10 @ =0x04000006
+	ldr r0, _080D1C10 @ =REG_VCOUNT
 	ldrh r0, [r0]
 	strh r0, [r1]
 	add r0, sp, #0xac
@@ -3875,7 +3875,7 @@ _080D1B9A:
 	bne _080D1C70
 _080D1BE0:
 	add r3, sp, #0xa8
-	ldr r0, _080D1C10 @ =0x04000006
+	ldr r0, _080D1C10 @ =REG_VCOUNT
 	ldrh r0, [r0]
 	strh r0, [r3]
 	mov r4, sp
@@ -3899,7 +3899,7 @@ _080D1BE0:
 _080D1C0C:
 	.word gEepromType
 _080D1C10:
-	.word 0x04000006
+	.word REG_VCOUNT
 _080D1C14:
 	add r2, sp, #0xac
 	add r0, sp, #0xa8

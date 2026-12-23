@@ -1235,18 +1235,18 @@ Bios_RLUnCompWram:
 
 	thumb_func_start Bios_SoftResetWithRamReset
 Bios_SoftResetWithRamReset:
-	ldr r3, _080D08C8 @ =0x04000208
+	ldr r3, _080D08C8 @ =REG_IME
 	movs r2, #0
 	strb r2, [r3]
-	ldr r1, _080D08CC @ =0x03007F00
+	ldr r1, _080D08CC @ =gSystemStackTop
 	mov sp, r1
 	svc #1
 	svc #0
 	movs r0, r0
 _080D08C8:
-	.word 0x04000208
+	.word REG_IME
 _080D08CC:
-	.word 0x03007F00
+	.word gSystemStackTop
 
 	thumb_func_start Bios_Sqrt
 Bios_Sqrt:
@@ -1273,13 +1273,13 @@ _080D08F0:
 	cmp r0, #0x40
 	bne _080D0904
 	ldr r1, _080D08FC @ =gEepromType
-	ldr r0, _080D0900 @ =0x080E7710
+	ldr r0, _080D0900 @ =gEepromType64K
 	str r0, [r1]
 	b _080D090C
 _080D08FC:
 	.word gEepromType
 _080D0900:
-	.word 0x080E7710
+	.word gEepromType64K
 _080D0904:
 	ldr r1, _080D0914 @ =gEepromType
 	ldr r0, _080D0918 @ =gEepromType4K
@@ -1300,12 +1300,12 @@ EEPROM_DMA3Transfer:
 	push {r4, r5, r6, lr}
 	lsls r2, r2, #0x10
 	lsrs r2, r2, #0x10
-	ldr r4, _080D097C @ =0x04000208
+	ldr r4, _080D097C @ =REG_IME
 	ldrh r3, [r4]
 	adds r6, r3, #0
 	movs r3, #0
 	strh r3, [r4]
-	ldr r5, _080D0980 @ =0x04000204
+	ldr r5, _080D0980 @ =REG_WAITCNT
 	ldrh r4, [r5]
 	ldr r3, _080D0984 @ =0x0000F8FF
 	ands r4, r3
@@ -1314,11 +1314,11 @@ EEPROM_DMA3Transfer:
 	ldrh r3, [r3, #6]
 	orrs r4, r3
 	strh r4, [r5]
-	ldr r3, _080D098C @ =0x040000D4
+	ldr r3, _080D098C @ =REG_DMA3SAD
 	str r0, [r3]
-	ldr r0, _080D0990 @ =0x040000D8
+	ldr r0, _080D0990 @ =REG_DMA3DAD
 	str r1, [r0]
-	ldr r1, _080D0994 @ =0x040000DC
+	ldr r1, _080D0994 @ =REG_DMA3CNT_L
 	movs r0, #0x80
 	lsls r0, r0, #0x18
 	orrs r2, r0
@@ -1331,7 +1331,7 @@ EEPROM_DMA3Transfer:
 	ands r0, r1
 	cmp r0, #0
 	beq _080D0970
-	ldr r2, _080D0998 @ =0x040000DE
+	ldr r2, _080D0998 @ =REG_DMA3CNT_H
 	movs r0, #0x80
 	lsls r0, r0, #8
 	adds r1, r0, #0
@@ -1341,28 +1341,28 @@ _080D0968:
 	cmp r0, #0
 	bne _080D0968
 _080D0970:
-	ldr r0, _080D097C @ =0x04000208
+	ldr r0, _080D097C @ =REG_IME
 	strh r6, [r0]
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
 	.hword 0x0000 @ alignment padding
 _080D097C:
-	.word 0x04000208
+	.word REG_IME
 _080D0980:
-	.word 0x04000204
+	.word REG_WAITCNT
 _080D0984:
 	.word 0x0000F8FF
 _080D0988:
 	.word gEepromType
 _080D098C:
-	.word 0x040000D4
+	.word REG_DMA3SAD
 _080D0990:
-	.word 0x040000D8
+	.word REG_DMA3DAD
 _080D0994:
-	.word 0x040000DC
+	.word REG_DMA3CNT_L
 _080D0998:
-	.word 0x040000DE
+	.word REG_DMA3CNT_H
 
 	thumb_func_start EEPROMRead
 EEPROMRead:
@@ -1559,7 +1559,7 @@ _080D0AD6:
 	strh r5, [r2]
 	mov r1, sp
 	adds r1, #0xa6
-	ldr r0, _080D0B4C @ =0x04000006
+	ldr r0, _080D0B4C @ =REG_VCOUNT
 	ldrh r0, [r0]
 	strh r0, [r1]
 	add r0, sp, #0xac
@@ -1573,7 +1573,7 @@ _080D0AD6:
 	bne _080D0BAC
 _080D0B1C:
 	add r3, sp, #0xa8
-	ldr r0, _080D0B4C @ =0x04000006
+	ldr r0, _080D0B4C @ =REG_VCOUNT
 	ldrh r0, [r0]
 	strh r0, [r3]
 	mov r4, sp
@@ -1597,7 +1597,7 @@ _080D0B1C:
 _080D0B48:
 	.word gEepromType
 _080D0B4C:
-	.word 0x04000006
+	.word REG_VCOUNT
 _080D0B50:
 	add r2, sp, #0xac
 	add r0, sp, #0xa8

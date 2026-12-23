@@ -87,7 +87,7 @@ _080C0086:
 	adds r2, r4, #0
 	adds r2, #0x66
 	adds r2, r2, r5
-	ldr r3, _080C0150 @ =0x030001BC
+	ldr r3, _080C0150 @ =gTextWidth
 	mov sl, r3
 	movs r0, #0
 	ldrsh r1, [r3, r0]
@@ -169,7 +169,7 @@ _080C0124:
 	bx r0
 	.hword 0x0000 @ alignment padding
 _080C0150:
-	.word 0x030001BC
+	.word gTextWidth
 _080C0154:
 	.word 0xFFFFFF00
 
@@ -339,7 +339,7 @@ OptionMenu_AddValue:
 	adds r2, r7, #0
 	adds r2, #0x66
 	add r2, r8
-	ldr r0, _080C03C8 @ =0x030001BC
+	ldr r0, _080C03C8 @ =gTextWidth
 	movs r3, #0
 	ldrsh r1, [r0, r3]
 	lsrs r0, r1, #0x1f
@@ -481,7 +481,7 @@ _080C03B8:
 	pop {r0}
 	bx r0
 _080C03C8:
-	.word 0x030001BC
+	.word gTextWidth
 _080C03CC:
 	.word 0x00000171
 
@@ -918,7 +918,7 @@ _080C06D4:
 	strh r0, [r1]
 	adds r2, r5, #0
 	add r2, sb
-	ldr r0, _080C073C @ =0x030001BC
+	ldr r0, _080C073C @ =gTextWidth
 	movs r4, #0
 	ldrsh r1, [r0, r4]
 	lsrs r0, r1, #0x1f
@@ -949,7 +949,7 @@ _080C0734:
 _080C0738:
 	.word 0xFFFFE600
 _080C073C:
-	.word 0x030001BC
+	.word gTextWidth
 _080C0740:
 	movs r0, #0x14
 	movs r1, #8
@@ -970,7 +970,7 @@ _080C0740:
 	strh r0, [r1]
 	ldr r2, [sp, #0x10]
 	add r2, sb
-	ldr r0, _080C08C4 @ =0x030001BC
+	ldr r0, _080C08C4 @ =gTextWidth
 	movs r3, #0
 	ldrsh r1, [r0, r3]
 	lsrs r0, r1, #0x1f
@@ -1012,7 +1012,7 @@ _080C07A4:
 	lsls r1, r1, #1
 	add r1, r8
 	adds r1, r1, r3
-	ldr r0, _080C08C4 @ =0x030001BC
+	ldr r0, _080C08C4 @ =gTextWidth
 	ldrh r0, [r0]
 	ldrh r2, [r2]
 	adds r0, r0, r2
@@ -1137,7 +1137,7 @@ _080C07EC:
 	b _080C0914
 	.hword 0x0000 @ alignment padding
 _080C08C4:
-	.word 0x030001BC
+	.word gTextWidth
 _080C08C8:
 	.word gSineTable
 _080C08CC:
@@ -1398,7 +1398,7 @@ _080C0AC8:
 	movs r0, #3
 	adds r7, r1, #0
 	orrs r7, r0
-	ldr r0, _080C0B28 @ =0x030009B0
+	ldr r0, _080C0B28 @ =gHDma
 	ldr r5, [r0, #0x2c]
 	adds r0, r5, #0
 	adds r0, #0x66
@@ -1440,7 +1440,7 @@ _080C0B20:
 _080C0B24:
 	.word 0x000002D6
 _080C0B28:
-	.word 0x030009B0
+	.word gHDma
 
 	thumb_func_start OptionMenu_LoadGraphics
 OptionMenu_LoadGraphics:
@@ -1543,10 +1543,10 @@ _080C0BF2:
 	movs r0, #0x3b
 	movs r1, #7
 	bl Blend_SetSecondTarget
-	ldr r2, _080C0C0C @ =0x0400000A
+	ldr r2, _080C0C0C @ =REG_BG1CNT
 	b _080C0C88
 _080C0C0C:
-	.word 0x0400000A
+	.word REG_BG1CNT
 _080C0C10:
 	movs r0, #1
 	bl Blend_SetEffect
@@ -1556,7 +1556,7 @@ _080C0C10:
 	movs r0, #0x37
 	movs r1, #7
 	bl Blend_SetSecondTarget
-	ldr r2, _080C0C38 @ =0x0400000C
+	ldr r2, _080C0C38 @ =REG_BG2CNT
 	ldrh r1, [r2]
 	ldr r3, _080C0C3C @ =0x000002D6
 	adds r0, r7, r3
@@ -1566,7 +1566,7 @@ _080C0C10:
 	b _080C0C94
 	.hword 0x0000 @ alignment padding
 _080C0C38:
-	.word 0x0400000C
+	.word REG_BG2CNT
 _080C0C3C:
 	.word 0x000002D6
 _080C0C40:
@@ -1578,7 +1578,7 @@ _080C0C40:
 	movs r0, #0x37
 	movs r1, #7
 	bl Blend_SetSecondTarget
-	ldr r2, _080C0C68 @ =0x0400000C
+	ldr r2, _080C0C68 @ =REG_BG2CNT
 	ldrh r1, [r2]
 	ldr r3, _080C0C6C @ =0x000002D6
 	adds r0, r7, r3
@@ -1588,7 +1588,7 @@ _080C0C40:
 	b _080C0C94
 	.hword 0x0000 @ alignment padding
 _080C0C68:
-	.word 0x0400000C
+	.word REG_BG2CNT
 _080C0C6C:
 	.word 0x000002D6
 _080C0C70:
@@ -1600,7 +1600,7 @@ _080C0C70:
 	movs r0, #0x37
 	movs r1, #7
 	bl Blend_SetSecondTarget
-	ldr r2, _080C0CA8 @ =0x0400000C
+	ldr r2, _080C0CA8 @ =REG_BG2CNT
 _080C0C88:
 	ldrh r1, [r2]
 	ldr r6, _080C0CAC @ =0x000002D6
@@ -1620,7 +1620,7 @@ _080C0C9A:
 	bl HDma_Setup
 	b _080C0CE6
 _080C0CA8:
-	.word 0x0400000C
+	.word REG_BG2CNT
 _080C0CAC:
 	.word 0x000002D6
 _080C0CB0:
@@ -1632,7 +1632,7 @@ _080C0CB0:
 	movs r0, #0x3f
 	movs r1, #7
 	bl Blend_SetSecondTarget
-	ldr r2, _080C0DB4 @ =0x0400000C
+	ldr r2, _080C0DB4 @ =REG_BG2CNT
 	ldrh r0, [r2]
 	ldr r3, _080C0DB8 @ =0x000002D6
 	adds r1, r7, r3
@@ -1653,13 +1653,13 @@ _080C0CE6:
 	ldrb r0, [r0]
 	cmp r0, #0
 	bne _080C0DA2
-	ldr r2, _080C0DC0 @ =0x04000052
+	ldr r2, _080C0DC0 @ =REG_BLDALPHA
 	str r0, [sp]
 	movs r0, #0
 	movs r1, #1
 	movs r3, #0
 	bl HDma_Setup
-	ldr r0, _080C0DC4 @ =0x030009B0
+	ldr r0, _080C0DC4 @ =gHDma
 	ldr r4, [r0, #0xc]
 	movs r0, #0x80
 	lsls r0, r0, #5
@@ -1757,15 +1757,15 @@ _080C0DA2:
 	pop {r0}
 	bx r0
 _080C0DB4:
-	.word 0x0400000C
+	.word REG_BG2CNT
 _080C0DB8:
 	.word 0x000002D6
 _080C0DBC:
 	.word 0x000002D5
 _080C0DC0:
-	.word 0x04000052
+	.word REG_BLDALPHA
 _080C0DC4:
-	.word 0x030009B0
+	.word gHDma
 _080C0DC8:
 	.word 0x0000071F
 _080C0DCC:
@@ -2054,7 +2054,7 @@ OptionsMenu_Init:
 	movs r1, #8
 	bl AllocA
 	adds r4, r0, #0
-	ldr r0, _080C1084 @ =0x030005C0
+	ldr r0, _080C1084 @ =gFrontend
 	ldr r0, [r0]
 	str r4, [r0, #0x14]
 	movs r0, #0xcc
@@ -2091,7 +2091,7 @@ OptionsMenu_Init:
 	movs r0, #0x9c
 	bl TextSprite_CreateFromLine
 	strh r0, [r4, #0x18]
-	ldr r0, _080C10A0 @ =0x030001BC
+	ldr r0, _080C10A0 @ =gTextWidth
 	ldrh r0, [r0]
 	strh r0, [r4, #0x20]
 	movs r0, #0xd7
@@ -2131,7 +2131,7 @@ OptionsMenu_Init:
 	pop {r0}
 	bx r0
 _080C1084:
-	.word 0x030005C0
+	.word gFrontend
 _080C1088:
 	.word gRoomTable
 _080C108C:
@@ -2145,12 +2145,12 @@ _080C1098:
 _080C109C:
 	.word 0x00001001
 _080C10A0:
-	.word 0x030001BC
+	.word gTextWidth
 
 	thumb_func_start OptionsMenu_Update
 OptionsMenu_Update:
 	push {r4, r5, r6, lr}
-	ldr r6, _080C10D4 @ =0x030005C0
+	ldr r6, _080C10D4 @ =gFrontend
 	ldr r0, [r6]
 	ldr r5, [r0, #0x14]
 	movs r4, #0
@@ -2178,7 +2178,7 @@ _080C10CC:
 _080C10D2:
 	b _080C1532
 _080C10D4:
-	.word 0x030005C0
+	.word gFrontend
 _080C10D8:
 	cmp r4, #0
 	beq _080C1106
@@ -2263,7 +2263,7 @@ _080C1176:
 	movs r0, #0x9c
 	bl TextSprite_CreateFromLine
 	strh r0, [r5, #0x18]
-	ldr r0, _080C1250 @ =0x030001BC
+	ldr r0, _080C1250 @ =gTextWidth
 	ldrh r0, [r0]
 	strh r0, [r5, #0x20]
 	ldr r0, _080C1254 @ =0x0000FFFF
@@ -2305,7 +2305,7 @@ _080C11CE:
 	movs r0, #0x9c
 	bl TextSprite_CreateFromLine
 	strh r0, [r5, #0x18]
-	ldr r0, _080C1250 @ =0x030001BC
+	ldr r0, _080C1250 @ =gTextWidth
 	ldrh r0, [r0]
 	strh r0, [r5, #0x20]
 	ldr r0, _080C1254 @ =0x0000FFFF
@@ -2358,7 +2358,7 @@ _080C1248:
 _080C124C:
 	.word 0x00001001
 _080C1250:
-	.word 0x030001BC
+	.word gTextWidth
 _080C1254:
 	.word 0x0000FFFF
 _080C1258:
@@ -2728,7 +2728,7 @@ _080C1532:
 	movs r2, #0
 	movs r1, #0x1e
 	strh r1, [r0]
-	ldr r0, _080C1568 @ =0x030005C0
+	ldr r0, _080C1568 @ =gFrontend
 	ldr r0, [r0]
 	strh r2, [r0, #0x10]
 _080C155A:
@@ -2740,12 +2740,12 @@ _080C1560:
 _080C1564:
 	.word gGameState
 _080C1568:
-	.word 0x030005C0
+	.word gFrontend
 
 	thumb_func_start OptionsMenu_Draw
 OptionsMenu_Draw:
 	push {r4, r5, lr}
-	ldr r0, _080C1678 @ =0x030005C0
+	ldr r0, _080C1678 @ =gFrontend
 	ldr r0, [r0]
 	ldr r5, [r0, #0x14]
 	movs r1, #8
@@ -2758,7 +2758,7 @@ OptionsMenu_Draw:
 	movs r1, #1
 	bl TextSprite_CreateFromId
 	strh r0, [r5, #8]
-	ldr r0, _080C167C @ =0x030001BC
+	ldr r0, _080C167C @ =gTextWidth
 	ldrh r0, [r0]
 	strh r0, [r5, #0x10]
 _080C1590:
@@ -2770,7 +2770,7 @@ _080C1590:
 	movs r1, #1
 	bl TextSprite_CreateFromId
 	strh r0, [r5, #0xa]
-	ldr r0, _080C167C @ =0x030001BC
+	ldr r0, _080C167C @ =gTextWidth
 	ldrh r0, [r0]
 	strh r0, [r5, #0x12]
 _080C15A8:
@@ -2782,7 +2782,7 @@ _080C15A8:
 	movs r1, #1
 	bl TextSprite_CreateFromId
 	strh r0, [r5, #0xc]
-	ldr r0, _080C167C @ =0x030001BC
+	ldr r0, _080C167C @ =gTextWidth
 	ldrh r0, [r0]
 	strh r0, [r5, #0x14]
 _080C15C0:
@@ -2794,7 +2794,7 @@ _080C15C0:
 	movs r0, #0x9b
 	bl TextSprite_CreateFromId
 	strh r0, [r5, #0xe]
-	ldr r0, _080C167C @ =0x030001BC
+	ldr r0, _080C167C @ =gTextWidth
 	ldrh r0, [r0]
 	strh r0, [r5, #0x16]
 _080C15D8:
@@ -2872,9 +2872,9 @@ _080C15D8:
 	pop {r0}
 	bx r0
 _080C1678:
-	.word 0x030005C0
+	.word gFrontend
 _080C167C:
-	.word 0x030001BC
+	.word gTextWidth
 _080C1680:
 	.word 0x00001001
 
@@ -2889,14 +2889,14 @@ OptionsMenu_VBlank:
 	thumb_func_start OptionsMenu_Destroy
 OptionsMenu_Destroy:
 	push {lr}
-	ldr r0, _080C16A0 @ =0x030005C0
+	ldr r0, _080C16A0 @ =gFrontend
 	ldr r0, [r0]
 	ldr r0, [r0, #0x14]
 	bl Free
 	pop {r0}
 	bx r0
 _080C16A0:
-	.word 0x030005C0
+	.word gFrontend
 
 	thumb_func_start Options_GetMusicVolumeLevel
 Options_GetMusicVolumeLevel:
@@ -2993,7 +2993,7 @@ RaceRecords_ResetSave:
 	mov r7, r8
 	push {r7}
 	movs r4, #0
-	ldr r0, _080C17A4 @ =0x087FB484
+	ldr r0, _080C17A4 @ =gRaceDefaultTimePtrs
 	mov r8, r0
 	ldr r0, _080C17A8 @ =gGameState
 	movs r1, #0xa4
@@ -3006,7 +3006,7 @@ RaceRecords_ResetSave:
 	mov ip, r2
 	adds r1, #2
 	adds r6, r0, r1
-	ldr r7, _080C17AC @ =0x080DDDD4
+	ldr r7, _080C17AC @ =gRaceDefaultTimes
 _080C176C:
 	lsls r1, r4, #2
 	ldm r7!, {r0}
@@ -3037,11 +3037,11 @@ _080C176C:
 	pop {r0}
 	bx r0
 _080C17A4:
-	.word 0x087FB484
+	.word gRaceDefaultTimePtrs
 _080C17A8:
 	.word gGameState
 _080C17AC:
-	.word 0x080DDDD4
+	.word gRaceDefaultTimes
 
 	thumb_func_start RaceRecords_ResetGlobal
 RaceRecords_ResetGlobal:
@@ -3049,7 +3049,7 @@ RaceRecords_ResetGlobal:
 	mov r7, r8
 	push {r7}
 	movs r4, #0
-	ldr r0, _080C180C @ =0x087FB484
+	ldr r0, _080C180C @ =gRaceDefaultTimePtrs
 	mov r8, r0
 	ldr r0, _080C1810 @ =gGameState
 	movs r1, #0xbe
@@ -3062,7 +3062,7 @@ RaceRecords_ResetGlobal:
 	mov ip, r2
 	adds r1, #2
 	adds r6, r0, r1
-	ldr r7, _080C1814 @ =0x080DDDD4
+	ldr r7, _080C1814 @ =gRaceDefaultTimes
 _080C17D4:
 	lsls r1, r4, #2
 	ldm r7!, {r0}
@@ -3093,11 +3093,11 @@ _080C17D4:
 	pop {r0}
 	bx r0
 _080C180C:
-	.word 0x087FB484
+	.word gRaceDefaultTimePtrs
 _080C1810:
 	.word gGameState
 _080C1814:
-	.word 0x080DDDD4
+	.word gRaceDefaultTimes
 
 	thumb_func_start RaceMenu_MapTrackIndex
 RaceMenu_MapTrackIndex:
@@ -3105,12 +3105,13 @@ RaceMenu_MapTrackIndex:
 	cmp r0, #6
 	bhi _080C1864
 	lsls r0, r0, #2
-	ldr r1, _080C1828 @ =0x080C182C
+	ldr r1, _080C1828 @ =_080C182C
 	adds r0, r0, r1
 	ldr r0, [r0]
 	mov pc, r0
 _080C1828:
-	.word 0x080C182C
+	.word _080C182C
+_080C182C: @ jump table
 	.word _080C1848
 	.word _080C184C
 	.word _080C1850
@@ -3158,7 +3159,7 @@ RaceMenu_InitCommon:
 	movs r0, #0x8e
 	lsls r0, r0, #1
 	adds r6, r5, r0
-	ldr r0, _080C18DC @ =0x030005C0
+	ldr r0, _080C18DC @ =gFrontend
 	ldr r0, [r0]
 	str r5, [r0, #0x14]
 	adds r0, r4, #0
@@ -3189,7 +3190,7 @@ RaceMenu_InitCommon:
 	adds r5, r5, r1
 	movs r0, #0
 	str r0, [r5]
-	ldr r0, _080C18EC @ =0x030000CC
+	ldr r0, _080C18EC @ =gPrevGameMode
 	ldr r0, [r0]
 	cmp r0, #0xa
 	bne _080C18D4
@@ -3201,7 +3202,7 @@ _080C18D4:
 	bx r0
 	.hword 0x0000 @ alignment padding
 _080C18DC:
-	.word 0x030005C0
+	.word gFrontend
 _080C18E0:
 	.word gBackground
 _080C18E4:
@@ -3209,14 +3210,14 @@ _080C18E4:
 _080C18E8:
 	.word 0x0000083C
 _080C18EC:
-	.word 0x030000CC
+	.word gPrevGameMode
 
 	thumb_func_start RaceMainMenu_Init
 RaceMainMenu_Init:
 	push {r4, r5, lr}
 	movs r0, #0xd4
 	bl RaceMenu_InitCommon
-	ldr r0, _080C1974 @ =0x030005C0
+	ldr r0, _080C1974 @ =gFrontend
 	ldr r0, [r0]
 	ldr r2, [r0, #0x14]
 	movs r0, #0x8e
@@ -3253,7 +3254,7 @@ RaceMainMenu_Init:
 	movs r2, #1
 	movs r3, #2
 	bl OptionMenu_AddTextId
-	ldr r0, _080C197C @ =0x0300002C
+	ldr r0, _080C197C @ =gLinkActive
 	ldrb r0, [r0]
 	cmp r0, #0
 	bne _080C195E
@@ -3275,11 +3276,11 @@ _080C195E:
 	pop {r0}
 	bx r0
 _080C1974:
-	.word 0x030005C0
+	.word gFrontend
 _080C1978:
 	.word 0x000003E2
 _080C197C:
-	.word 0x0300002C
+	.word gLinkActive
 _080C1980:
 	.word gGameState
 _080C1984:
@@ -3317,7 +3318,7 @@ _080C19B2:
 	bl AdvanceFrame
 	movs r0, #0xd4
 	bl RaceMenu_InitCommon
-	ldr r0, _080C1A5C @ =0x030005C0
+	ldr r0, _080C1A5C @ =gFrontend
 	ldr r0, [r0]
 	ldr r6, [r0, #0x14]
 	movs r2, #0x8e
@@ -3344,7 +3345,7 @@ _080C19B2:
 	movs r1, #0xb2
 	movs r2, #4
 	bl OptionMenu_TitleIdWave
-	ldr r0, _080C1A64 @ =0x087FB468
+	ldr r0, _080C1A64 @ =gRaceTrackIcons
 	str r0, [sp]
 	movs r0, #4
 	str r0, [sp, #4]
@@ -3383,11 +3384,11 @@ _080C19B2:
 _080C1A58:
 	.word gGameState
 _080C1A5C:
-	.word 0x030005C0
+	.word gFrontend
 _080C1A60:
 	.word 0x000003E2
 _080C1A64:
-	.word 0x087FB468
+	.word gRaceTrackIcons
 _080C1A68:
 	.word 0x0000010F
 _080C1A6C:
@@ -3433,7 +3434,7 @@ RaceMenu_InitBlank:
 	push {lr}
 	movs r0, #0xd4
 	bl RaceMenu_InitCommon
-	ldr r0, _080C1AE8 @ =0x030005C0
+	ldr r0, _080C1AE8 @ =gFrontend
 	ldr r0, [r0]
 	ldr r1, [r0, #0x14]
 	ldr r0, _080C1AEC @ =0x000003E2
@@ -3454,7 +3455,7 @@ RaceMenu_InitBlank:
 	bx r0
 	.hword 0x0000 @ alignment padding
 _080C1AE8:
-	.word 0x030005C0
+	.word gFrontend
 _080C1AEC:
 	.word 0x000003E2
 
@@ -3470,7 +3471,7 @@ RaceOptionsMenu_Init:
 	bl AdvanceFrame
 	movs r0, #0xd4
 	bl RaceMenu_InitCommon
-	ldr r0, _080C1BDC @ =0x030005C0
+	ldr r0, _080C1BDC @ =gFrontend
 	ldr r0, [r0]
 	ldr r2, [r0, #0x14]
 	movs r0, #0x8e
@@ -3496,7 +3497,7 @@ RaceOptionsMenu_Init:
 	movs r1, #0xb7
 	movs r2, #4
 	bl OptionMenu_TitleIdWave
-	ldr r0, _080C1BE4 @ =0x0300002C
+	ldr r0, _080C1BE4 @ =gLinkActive
 	ldrb r0, [r0]
 	cmp r0, #0
 	beq _080C1B86
@@ -3506,7 +3507,7 @@ RaceOptionsMenu_Init:
 	ldrb r0, [r0]
 	cmp r0, #3
 	bhi _080C1B86
-	ldr r0, _080C1BEC @ =0x087FB45C
+	ldr r0, _080C1BEC @ =gRaceOptionTexts
 	str r0, [sp]
 	movs r0, #6
 	str r0, [sp, #4]
@@ -3526,7 +3527,7 @@ RaceOptionsMenu_Init:
 	movs r1, #6
 	bl OptionMenu_SetValue
 _080C1B86:
-	ldr r4, _080C1BEC @ =0x087FB45C
+	ldr r4, _080C1BEC @ =gRaceOptionTexts
 	str r4, [sp]
 	movs r0, #7
 	str r0, [sp, #4]
@@ -3566,15 +3567,15 @@ _080C1B86:
 	bx r0
 	.hword 0x0000 @ alignment padding
 _080C1BDC:
-	.word 0x030005C0
+	.word gFrontend
 _080C1BE0:
 	.word 0x000003E2
 _080C1BE4:
-	.word 0x0300002C
+	.word gLinkActive
 _080C1BE8:
 	.word gGameState
 _080C1BEC:
-	.word 0x087FB45C
+	.word gRaceOptionTexts
 
 	thumb_func_start RaceRecords_IsNewSaveBestLap
 RaceRecords_IsNewSaveBestLap:
@@ -3775,7 +3776,7 @@ RaceMenu_IsTrackUnlocked:
 	push {r4, lr}
 	adds r2, r0, #0
 	movs r4, #0
-	ldr r0, _080C1D68 @ =0x0300002C
+	ldr r0, _080C1D68 @ =gLinkActive
 	ldrb r0, [r0]
 	cmp r0, #0
 	bne _080C1D76
@@ -3789,7 +3790,7 @@ RaceMenu_IsTrackUnlocked:
 	bne _080C1D78
 	b _080C1D76
 _080C1D68:
-	.word 0x0300002C
+	.word gLinkActive
 _080C1D6C:
 	adds r0, r2, #0
 	bl WorldTable_IsAreaUnlocked
@@ -3829,7 +3830,7 @@ RaceResults_Init:
 	movs r0, #0x80
 	lsls r0, r0, #6
 	str r0, [r1]
-	ldr r0, _080C2028 @ =0x030005C0
+	ldr r0, _080C2028 @ =gFrontend
 	ldr r0, [r0]
 	ldr r0, [r0, #0x14]
 	mov r8, r0
@@ -3900,7 +3901,7 @@ _080C1E06:
 	movs r1, #5
 	movs r2, #0
 	bl Sprite_CopyAttributes
-	ldr r0, _080C2034 @ =0x030001BC
+	ldr r0, _080C2034 @ =gTextWidth
 	movs r3, #0
 	ldrsh r0, [r0, r3]
 	adds r6, r0, #0
@@ -3932,7 +3933,7 @@ _080C1E06:
 	str r2, [sp, #0xc]
 	adds r5, #0x50
 	adds r7, #1
-	ldr r3, _080C2038 @ =0x030006DF
+	ldr r3, _080C2038 @ =gGameState+0x10F
 	ldrb r3, [r3]
 	cmp r7, r3
 	blt _080C1E06
@@ -3951,7 +3952,7 @@ _080C1EA2:
 	ldr r2, _080C203C @ =0x0000082C
 	add r2, r8
 	strh r0, [r2]
-	ldr r5, _080C2034 @ =0x030001BC
+	ldr r5, _080C2034 @ =gTextWidth
 	ldrh r1, [r5]
 	ldr r0, _080C2040 @ =0x0000082E
 	add r0, r8
@@ -4109,7 +4110,7 @@ _080C2002:
 	cmp r0, #4
 	bhi _080C20D2
 	lsls r0, r0, #2
-	ldr r1, _080C2054 @ =0x080C2058
+	ldr r1, _080C2054 @ =_080C2058
 	adds r0, r0, r1
 	ldr r0, [r0]
 	mov pc, r0
@@ -4118,15 +4119,15 @@ _080C2020:
 _080C2024:
 	.word 0xFFFFE200
 _080C2028:
-	.word 0x030005C0
+	.word gFrontend
 _080C202C:
 	.word gGameState
 _080C2030:
 	.word 0x0000041C
 _080C2034:
-	.word 0x030001BC
+	.word gTextWidth
 _080C2038:
-	.word 0x030006DF
+	.word gGameState+0x10F
 _080C203C:
 	.word 0x0000082C
 _080C2040:
@@ -4140,7 +4141,8 @@ _080C204C:
 _080C2050:
 	.word 0x00000832
 _080C2054:
-	.word 0x080C2058
+	.word _080C2058
+_080C2058: @ jump table
 	.word _080C206C
 	.word _080C2090
 	.word _080C20B4
@@ -4218,7 +4220,7 @@ RaceNameEntry_Init:
 	bl AdvanceFrame
 	movs r0, #0xda
 	bl RaceMenu_InitCommon
-	ldr r0, _080C2190 @ =0x030005C0
+	ldr r0, _080C2190 @ =gFrontend
 	ldr r0, [r0]
 	ldr r4, [r0, #0x14]
 	bl Sprites_DestroyAll
@@ -4233,7 +4235,7 @@ RaceNameEntry_Init:
 	strb r0, [r4, #1]
 	movs r0, #2
 	strb r0, [r4, #2]
-	ldr r1, _080C2194 @ =0x030005E0
+	ldr r1, _080C2194 @ =gGameState+0x10
 	adds r0, r4, #0
 	bl Keyboard_LoadText
 	movs r0, #0xd7
@@ -4242,7 +4244,7 @@ RaceNameEntry_Init:
 	ldr r2, _080C2198 @ =0x00000414
 	adds r1, r4, r2
 	strh r0, [r1]
-	ldr r5, _080C219C @ =0x030001BC
+	ldr r5, _080C219C @ =gTextWidth
 	ldrh r1, [r5]
 	adds r2, #4
 	adds r0, r4, r2
@@ -4270,7 +4272,7 @@ RaceNameEntry_Init:
 	adds r4, r4, r0
 	movs r0, #0x32
 	str r0, [r4]
-	ldr r1, _080C21A8 @ =0x04000050
+	ldr r1, _080C21A8 @ =REG_BLDCNT
 	ldr r0, _080C21AC @ =0x00001748
 	strh r0, [r1]
 	adds r1, #2
@@ -4282,19 +4284,19 @@ RaceNameEntry_Init:
 	pop {r0}
 	bx r0
 _080C2190:
-	.word 0x030005C0
+	.word gFrontend
 _080C2194:
-	.word 0x030005E0
+	.word gGameState+0x10
 _080C2198:
 	.word 0x00000414
 _080C219C:
-	.word 0x030001BC
+	.word gTextWidth
 _080C21A0:
 	.word 0x00000416
 _080C21A4:
 	.word 0x000003E2
 _080C21A8:
-	.word 0x04000050
+	.word REG_BLDCNT
 _080C21AC:
 	.word 0x00001748
 _080C21B0:
@@ -4326,7 +4328,7 @@ RaceBestTimes_Init:
 	movs r0, #0x80
 	lsls r0, r0, #6
 	str r0, [r1]
-	ldr r0, _080C2340 @ =0x030005C0
+	ldr r0, _080C2340 @ =gFrontend
 	ldr r0, [r0]
 	ldr r4, [r0, #0x14]
 	movs r0, #0x8e
@@ -4341,7 +4343,7 @@ RaceBestTimes_Init:
 	ldr r2, _080C2344 @ =0x00000414
 	adds r1, r4, r2
 	strh r0, [r1]
-	ldr r0, _080C2348 @ =0x030001BC
+	ldr r0, _080C2348 @ =gTextWidth
 	ldrh r1, [r0]
 	adds r2, #4
 	adds r0, r4, r2
@@ -4395,7 +4397,7 @@ _080C223A:
 	bl RacePanel_StartSlide
 	movs r0, #0
 	strh r0, [r5, #6]
-	ldr r1, _080C2358 @ =0x087FB468
+	ldr r1, _080C2358 @ =gRaceTrackIcons
 	adds r1, r4, r1
 	movs r2, #0
 	ldrsh r0, [r1, r2]
@@ -4410,7 +4412,7 @@ _080C223A:
 	movs r1, #0
 	bl TextSprite_Create
 	strh r0, [r5, #2]
-	ldr r0, _080C235C @ =0x03000730
+	ldr r0, _080C235C @ =gGameState+0x160
 	adds r4, r4, r0
 	ldr r1, [r4]
 	adds r0, r6, #0
@@ -4481,11 +4483,11 @@ _080C2338:
 _080C233C:
 	.word 0xFFFFE200
 _080C2340:
-	.word 0x030005C0
+	.word gFrontend
 _080C2344:
 	.word 0x00000414
 _080C2348:
-	.word 0x030001BC
+	.word gTextWidth
 _080C234C:
 	.word gGameState
 _080C2350:
@@ -4493,9 +4495,9 @@ _080C2350:
 _080C2354:
 	.word 0x0000017D
 _080C2358:
-	.word 0x087FB468
+	.word gRaceTrackIcons
 _080C235C:
-	.word 0x03000730
+	.word gGameState+0x160
 _080C2360:
 	.word 0x000002C6
 
@@ -4506,14 +4508,14 @@ RaceMenu_Update:
 	mov r6, r8
 	push {r6, r7}
 	sub sp, #8
-	ldr r5, _080C23F0 @ =0x030005C0
+	ldr r5, _080C23F0 @ =gFrontend
 	ldr r0, [r5]
 	ldr r7, [r0, #0x14]
 	movs r0, #0x8e
 	lsls r0, r0, #1
 	adds r0, r0, r7
 	mov r8, r0
-	ldr r0, _080C23F4 @ =0x0300002C
+	ldr r0, _080C23F4 @ =gLinkActive
 	ldrb r0, [r0]
 	cmp r0, #0
 	beq _080C2430
@@ -4529,7 +4531,7 @@ RaceMenu_Update:
 	ble _080C23D8
 	subs r0, #1
 	str r0, [r1]
-	ldr r0, _080C2400 @ =0x03000040
+	ldr r0, _080C2400 @ =gLinkKeysNew
 	ldrh r1, [r0, #6]
 	movs r2, #0
 	strh r2, [r0, #6]
@@ -4542,7 +4544,7 @@ RaceMenu_Update:
 	ldrh r1, [r0, #2]
 	ldrh r3, [r0]
 	strh r1, [r0]
-	ldr r0, _080C2404 @ =0x030000D8
+	ldr r0, _080C2404 @ =gLinkKeysHeld
 	ldrh r1, [r0, #6]
 	strh r2, [r0, #6]
 	ldrh r1, [r0, #6]
@@ -4554,9 +4556,9 @@ RaceMenu_Update:
 	ldrh r1, [r0, #2]
 	ldrh r3, [r0]
 	strh r1, [r0]
-	ldr r0, _080C2408 @ =0x03000284
+	ldr r0, _080C2408 @ =gLinkAnyKeysHeld
 	strh r2, [r0]
-	ldr r0, _080C240C @ =0x030001C0
+	ldr r0, _080C240C @ =gLinkAnyKeysNew
 	strh r2, [r0]
 _080C23D8:
 	bl Link_GetError
@@ -4571,38 +4573,38 @@ _080C23D8:
 	b _080C2874
 	.hword 0x0000 @ alignment padding
 _080C23F0:
-	.word 0x030005C0
+	.word gFrontend
 _080C23F4:
-	.word 0x0300002C
+	.word gLinkActive
 _080C23F8:
 	.word gGameState
 _080C23FC:
 	.word 0x0000083C
 _080C2400:
-	.word 0x03000040
+	.word gLinkKeysNew
 _080C2404:
-	.word 0x030000D8
+	.word gLinkKeysHeld
 _080C2408:
-	.word 0x03000284
+	.word gLinkAnyKeysHeld
 _080C240C:
-	.word 0x030001C0
+	.word gLinkAnyKeysNew
 _080C2410:
-	ldr r0, _080C2424 @ =0x03000040
+	ldr r0, _080C2424 @ =gLinkKeysNew
 	ldrh r0, [r0]
 	adds r6, r0, #0
-	ldr r0, _080C2428 @ =0x030000D8
+	ldr r0, _080C2428 @ =gLinkKeysHeld
 	ldrh r0, [r0]
 	adds r4, r0, #0
-	ldr r0, _080C242C @ =0x030001C0
+	ldr r0, _080C242C @ =gLinkAnyKeysNew
 	ldrh r0, [r0]
 	mov sb, r0
 	b _080C2440
 _080C2424:
-	.word 0x03000040
+	.word gLinkKeysNew
 _080C2428:
-	.word 0x030000D8
+	.word gLinkKeysHeld
 _080C242C:
-	.word 0x030001C0
+	.word gLinkAnyKeysNew
 _080C2430:
 	ldr r1, _080C2498 @ =gKeysNew
 	ldrh r0, [r1]
@@ -4652,7 +4654,7 @@ _080C2482:
 	b _080C2876
 _080C248C:
 	lsls r0, r0, #2
-	ldr r1, _080C24A4 @ =0x080C24A8
+	ldr r1, _080C24A4 @ =_080C24A8
 	adds r0, r0, r1
 	ldr r0, [r0]
 	mov pc, r0
@@ -4664,7 +4666,8 @@ _080C249C:
 _080C24A0:
 	.word 0x000002C6
 _080C24A4:
-	.word 0x080C24A8
+	.word _080C24A8
+_080C24A8: @ jump table
 	.word _080C24CC
 	.word _080C2640
 	.word _080C2876
@@ -4702,7 +4705,7 @@ _080C24F8:
 	beq _080C2558
 	b _080C2570
 _080C24FE:
-	ldr r0, _080C2510 @ =0x0300002C
+	ldr r0, _080C2510 @ =gLinkActive
 	ldrb r0, [r0]
 	cmp r0, #0
 	beq _080C2518
@@ -4712,7 +4715,7 @@ _080C24FE:
 	b _080C2542
 	.hword 0x0000 @ alignment padding
 _080C2510:
-	.word 0x0300002C
+	.word gLinkActive
 _080C2514:
 	.word gGameState
 _080C2518:
@@ -4723,7 +4726,7 @@ _080C2518:
 _080C2520:
 	.word gGameState
 _080C2524:
-	ldr r0, _080C2534 @ =0x0300002C
+	ldr r0, _080C2534 @ =gLinkActive
 	ldrb r0, [r0]
 	cmp r0, #0
 	beq _080C253C
@@ -4732,7 +4735,7 @@ _080C2524:
 	movs r1, #0xf
 	b _080C2542
 _080C2534:
-	.word 0x0300002C
+	.word gLinkActive
 _080C2538:
 	.word gGameState
 _080C253C:
@@ -4741,7 +4744,7 @@ _080C253C:
 	movs r1, #7
 _080C2542:
 	strh r1, [r0]
-	ldr r0, _080C2554 @ =0x030005C0
+	ldr r0, _080C2554 @ =gFrontend
 	ldr r1, [r0]
 	movs r0, #0
 	strh r0, [r1, #0x10]
@@ -4750,7 +4753,7 @@ _080C2542:
 _080C2550:
 	.word gGameState
 _080C2554:
-	.word 0x030005C0
+	.word gFrontend
 _080C2558:
 	ldr r1, _080C258C @ =gGameState
 	adds r3, r1, #0
@@ -4761,7 +4764,7 @@ _080C2558:
 	adds r1, #0xec
 	movs r0, #0xb
 	strh r0, [r1]
-	ldr r0, _080C2590 @ =0x030005C0
+	ldr r0, _080C2590 @ =gFrontend
 	ldr r0, [r0]
 	strh r2, [r0, #0x10]
 _080C2570:
@@ -4774,7 +4777,7 @@ _080C2570:
 	bne _080C2580
 	b _080C2876
 _080C2580:
-	ldr r0, _080C2594 @ =0x0300002C
+	ldr r0, _080C2594 @ =gLinkActive
 	ldrb r0, [r0]
 	ldr r0, _080C258C @ =gGameState
 	adds r0, #0xe6
@@ -4783,9 +4786,9 @@ _080C2580:
 _080C258C:
 	.word gGameState
 _080C2590:
-	.word 0x030005C0
+	.word gFrontend
 _080C2594:
-	.word 0x0300002C
+	.word gLinkActive
 _080C2598:
 	movs r0, #0xb
 	mov r5, sb
@@ -4860,7 +4863,7 @@ _080C2600:
 	orrs r1, r2
 	strh r1, [r0]
 _080C2628:
-	ldr r0, _080C263C @ =0x0300002C
+	ldr r0, _080C263C @ =gLinkActive
 	ldrb r0, [r0]
 	cmp r0, #0
 	beq _080C26FC
@@ -4871,7 +4874,7 @@ _080C2628:
 _080C2638:
 	.word gGameState
 _080C263C:
-	.word 0x0300002C
+	.word gLinkActive
 _080C2640:
 	movs r0, #0x90
 	lsls r0, r0, #0xc
@@ -4920,11 +4923,11 @@ _080C266A:
 	movs r0, #1
 	orrs r0, r1
 	strb r0, [r2]
-	ldr r0, _080C26B8 @ =0x0300002C
+	ldr r0, _080C26B8 @ =gLinkActive
 	ldrb r0, [r0]
 	cmp r0, #0
 	beq _080C26C0
-	ldr r0, _080C26BC @ =0x030005C0
+	ldr r0, _080C26BC @ =gFrontend
 	ldr r1, [r0]
 	movs r0, #0xa
 	b _080C26C6
@@ -4933,11 +4936,11 @@ _080C26B0:
 _080C26B4:
 	.word 0x0000010F
 _080C26B8:
-	.word 0x0300002C
+	.word gLinkActive
 _080C26BC:
-	.word 0x030005C0
+	.word gFrontend
 _080C26C0:
-	ldr r0, _080C26D0 @ =0x030005C0
+	ldr r0, _080C26D0 @ =gFrontend
 	ldr r1, [r0]
 	movs r0, #7
 _080C26C6:
@@ -4947,7 +4950,7 @@ _080C26C6:
 	movs r0, #0x9e
 	b _080C2712
 _080C26D0:
-	.word 0x030005C0
+	.word gFrontend
 _080C26D4:
 	mov r2, sb
 	lsls r0, r2, #0x10
@@ -4958,7 +4961,7 @@ _080C26D4:
 	bne _080C26E4
 	b _080C2876
 _080C26E4:
-	ldr r0, _080C26F4 @ =0x0300002C
+	ldr r0, _080C26F4 @ =gLinkActive
 	ldrb r0, [r0]
 	cmp r0, #0
 	beq _080C26FC
@@ -4967,7 +4970,7 @@ _080C26E4:
 	movs r1, #0xc
 	b _080C2702
 _080C26F4:
-	.word 0x0300002C
+	.word gLinkActive
 _080C26F8:
 	.word gGameState
 _080C26FC:
@@ -4976,7 +4979,7 @@ _080C26FC:
 	movs r1, #0xb
 _080C2702:
 	strh r1, [r0]
-	ldr r0, _080C2720 @ =0x030005C0
+	ldr r0, _080C2720 @ =gFrontend
 	ldr r1, [r0]
 	movs r0, #0
 	strh r0, [r1, #0x10]
@@ -4991,7 +4994,7 @@ _080C2712:
 _080C271C:
 	.word gGameState
 _080C2720:
-	.word 0x030005C0
+	.word gFrontend
 _080C2724:
 	movs r0, #0xc0
 	lsls r0, r0, #0xa
@@ -5002,7 +5005,7 @@ _080C2724:
 _080C2730:
 	bl RaceRecords_IsNewGlobalBestLap
 	adds r1, r0, #0
-	ldr r0, _080C2748 @ =0x0300002C
+	ldr r0, _080C2748 @ =gLinkActive
 	ldrb r2, [r0]
 	cmp r2, #0
 	beq _080C2750
@@ -5012,7 +5015,7 @@ _080C2730:
 	movs r1, #0xd
 	b _080C286E
 _080C2748:
-	.word 0x0300002C
+	.word gLinkActive
 _080C274C:
 	.word gGameState
 _080C2750:
@@ -5078,7 +5081,7 @@ _080C27B4:
 	strb r0, [r1, #2]
 	mov r0, sp
 	strb r2, [r0, #3]
-	ldr r4, _080C2814 @ =0x030005E0
+	ldr r4, _080C2814 @ =gGameState+0x10
 	adds r0, r4, #0
 	movs r1, #0
 	mov r2, sp
@@ -5113,7 +5116,7 @@ _080C280C:
 _080C2810:
 	.word 0x0000FFFF
 _080C2814:
-	.word 0x030005E0
+	.word gGameState+0x10
 _080C2818:
 	.word 0x000002C6
 _080C281C:
@@ -5132,7 +5135,7 @@ _080C281C:
 	adds r1, #0xec
 	movs r0, #5
 	strh r0, [r1]
-	ldr r0, _080C2850 @ =0x030005C0
+	ldr r0, _080C2850 @ =gFrontend
 	ldr r0, [r0]
 	strh r2, [r0, #0x10]
 	ldr r1, _080C2854 @ =0x000002C6
@@ -5143,7 +5146,7 @@ _080C281C:
 _080C284C:
 	.word gGameState
 _080C2850:
-	.word 0x030005C0
+	.word gFrontend
 _080C2854:
 	.word 0x000002C6
 _080C2858:
@@ -5161,7 +5164,7 @@ _080C2858:
 _080C286E:
 	strh r1, [r0]
 _080C2870:
-	ldr r0, _080C2888 @ =0x030005C0
+	ldr r0, _080C2888 @ =gFrontend
 	ldr r0, [r0]
 _080C2874:
 	strh r2, [r0, #0x10]
@@ -5176,7 +5179,7 @@ _080C2876:
 _080C2884:
 	.word gGameState
 _080C2888:
-	.word 0x030005C0
+	.word gFrontend
 
 	thumb_func_start RaceMenu_Draw
 RaceMenu_Draw:
@@ -5184,7 +5187,7 @@ RaceMenu_Draw:
 	mov r7, sb
 	mov r6, r8
 	push {r6, r7}
-	ldr r0, _080C28BC @ =0x030005C0
+	ldr r0, _080C28BC @ =gFrontend
 	ldr r0, [r0]
 	ldr r5, [r0, #0x14]
 	movs r0, #0x8e
@@ -5200,17 +5203,18 @@ RaceMenu_Draw:
 	b _080C2B7C
 _080C28B0:
 	lsls r0, r0, #2
-	ldr r1, _080C28C4 @ =0x080C28C8
+	ldr r1, _080C28C4 @ =_080C28C8
 	adds r0, r0, r1
 	ldr r0, [r0]
 	mov pc, r0
 	.hword 0x0000 @ alignment padding
 _080C28BC:
-	.word 0x030005C0
+	.word gFrontend
 _080C28C0:
 	.word 0x000003E2
 _080C28C4:
-	.word 0x080C28C8
+	.word _080C28C8
+_080C28C8: @ jump table
 	.word _080C2B7C
 	.word _080C28EC
 	.word _080C2B7C
@@ -5589,7 +5593,7 @@ _080C2BC0:
 	thumb_func_start RaceMenu_VBlank
 RaceMenu_VBlank:
 	push {r4, lr}
-	ldr r0, _080C2BE4 @ =0x030005C0
+	ldr r0, _080C2BE4 @ =gFrontend
 	ldr r0, [r0]
 	ldr r4, [r0, #0x14]
 	movs r0, #0x8e
@@ -5603,19 +5607,19 @@ RaceMenu_VBlank:
 	bx r0
 	.hword 0x0000 @ alignment padding
 _080C2BE4:
-	.word 0x030005C0
+	.word gFrontend
 
 	thumb_func_start RaceMenu_Destroy
 RaceMenu_Destroy:
 	push {lr}
-	ldr r0, _080C2BF8 @ =0x030005C0
+	ldr r0, _080C2BF8 @ =gFrontend
 	ldr r0, [r0]
 	ldr r0, [r0, #0x14]
 	bl Free
 	pop {r0}
 	bx r0
 _080C2BF8:
-	.word 0x030005C0
+	.word gFrontend
 
 	thumb_func_start RacePanel_Clear
 RacePanel_Clear:
@@ -5829,7 +5833,7 @@ SaveSlotSelect_Init:
 	movs r1, #8
 	bl AllocA
 	adds r6, r0, #0
-	ldr r0, _080C2E34 @ =0x030005C0
+	ldr r0, _080C2E34 @ =gFrontend
 	ldr r0, [r0]
 	str r6, [r0, #0x14]
 	movs r0, #0xcc
@@ -5912,7 +5916,7 @@ _080C2E12:
 	pop {r0}
 	bx r0
 _080C2E34:
-	.word 0x030005C0
+	.word gFrontend
 _080C2E38:
 	.word gRoomTable
 _080C2E3C:
@@ -5925,7 +5929,7 @@ SaveSlotSelect_Update:
 	mov r6, sb
 	mov r5, r8
 	push {r5, r6, r7}
-	ldr r0, _080C2E7C @ =0x030005C0
+	ldr r0, _080C2E7C @ =gFrontend
 	ldr r0, [r0]
 	ldr r7, [r0, #0x14]
 	adds r2, r7, #0
@@ -5947,14 +5951,15 @@ _080C2E68:
 	bl SaveSlotSelect_Update_L3D66
 _080C2E72:
 	lsls r0, r0, #2
-	ldr r1, _080C2E80 @ =0x080C2E84
+	ldr r1, _080C2E80 @ =_080C2E84
 	adds r0, r0, r1
 	ldr r0, [r0]
 	mov pc, r0
 _080C2E7C:
-	.word 0x030005C0
+	.word gFrontend
 _080C2E80:
-	.word 0x080C2E84
+	.word _080C2E84
+_080C2E84: @ jump table
 	.word _080C2EAC
 	.word _080C31F0
 	.word _080C3A08
@@ -5999,7 +6004,7 @@ _080C2EE0:
 	bl TextSprite_CreateFromId
 	strh r0, [r7, #4]
 _080C2EE6:
-	ldr r0, _080C2F94 @ =0x030001BC
+	ldr r0, _080C2F94 @ =gTextWidth
 	ldrh r0, [r0]
 	strh r0, [r7, #0x14]
 _080C2EEC:
@@ -6069,7 +6074,7 @@ _080C2F58:
 	adds r0, #0xe6
 	movs r1, #0
 	strh r2, [r0]
-	ldr r0, _080C2FA4 @ =0x030005C0
+	ldr r0, _080C2FA4 @ =gFrontend
 	ldr r0, [r0]
 	strh r1, [r0, #0x10]
 _080C2F74:
@@ -6090,7 +6095,7 @@ _080C2F74:
 	b _080C3102
 	.hword 0x0000 @ alignment padding
 _080C2F94:
-	.word 0x030001BC
+	.word gTextWidth
 _080C2F98:
 	.word gKeysHeld
 _080C2F9C:
@@ -6098,7 +6103,7 @@ _080C2F9C:
 _080C2FA0:
 	.word gGameState
 _080C2FA4:
-	.word 0x030005C0
+	.word gFrontend
 _080C2FA8:
 	cmp r0, #2
 	beq _080C2FBE
@@ -6293,10 +6298,10 @@ _080C3102:
 _080C3124:
 	.word gKeysNew
 _080C3128:
-	ldr r1, _080C3150 @ =0x03000984
+	ldr r1, _080C3150 @ =gSaveSlotIndex
 	ldrh r0, [r7, #0x1c]
 	strh r0, [r1]
-	ldr r2, _080C3154 @ =0x03000130
+	ldr r2, _080C3154 @ =gSaveSlotStatus
 	movs r3, #0
 	ldrsh r0, [r1, r3]
 	lsls r0, r0, #2
@@ -6304,7 +6309,7 @@ _080C3128:
 	ldr r0, [r0]
 	cmp r0, #0
 	beq _080C3160
-	ldr r0, _080C3158 @ =0x030005C0
+	ldr r0, _080C3158 @ =gFrontend
 	ldr r1, [r0]
 	movs r0, #0
 	strh r0, [r1, #0x10]
@@ -6314,16 +6319,16 @@ _080C3128:
 	b _080C31BE
 	.hword 0x0000 @ alignment padding
 _080C3150:
-	.word 0x03000984
+	.word gSaveSlotIndex
 _080C3154:
-	.word 0x03000130
+	.word gSaveSlotStatus
 _080C3158:
-	.word 0x030005C0
+	.word gFrontend
 _080C315C:
 	.word gGameState
 _080C3160:
 	bl SaveGame_StartSlot
-	ldr r0, _080C3174 @ =0x030005C0
+	ldr r0, _080C3174 @ =gFrontend
 	ldr r1, [r0]
 	movs r0, #3
 	strh r0, [r1, #0x10]
@@ -6332,7 +6337,7 @@ _080C3160:
 	ldr r1, _080C317C @ =0x0000FFFF
 	b _080C31BE
 _080C3174:
-	.word 0x030005C0
+	.word gFrontend
 _080C3178:
 	.word gGameState
 _080C317C:
@@ -6364,7 +6369,7 @@ _080C31A4:
 	bl TextSprite_ResetWave
 	b _080C31C0
 _080C31B0:
-	ldr r0, _080C31E8 @ =0x030005C0
+	ldr r0, _080C31E8 @ =gFrontend
 	ldr r1, [r0]
 	movs r0, #0
 	strh r0, [r1, #0x10]
@@ -6391,7 +6396,7 @@ _080C31CC:
 	bl TextSprite_ResetWave
 	bl SaveSlotSelect_Update_L3D66
 _080C31E8:
-	.word 0x030005C0
+	.word gFrontend
 _080C31EC:
 	.word gGameState
 _080C31F0:
@@ -6413,14 +6418,15 @@ _080C31F0:
 	cmp r0, #4
 	bhi _080C3242
 	lsls r0, r0, #2
-	ldr r1, _080C3220 @ =0x080C3224
+	ldr r1, _080C3220 @ =_080C3224
 	adds r0, r0, r1
 	ldr r0, [r0]
 	mov pc, r0
 _080C321C:
 	.word gLanguage
 _080C3220:
-	.word 0x080C3224
+	.word _080C3224
+_080C3224: @ jump table
 	.word _080C3238
 	.word _080C3238
 	.word _080C3238
@@ -6432,12 +6438,12 @@ _080C3238:
 	bl TextSprite_CreateFromId
 	strh r0, [r7, #4]
 _080C3242:
-	ldr r0, _080C32F4 @ =0x030001BC
+	ldr r0, _080C32F4 @ =gTextWidth
 	ldrh r0, [r0]
 	movs r1, #0
 	strh r0, [r7, #0x14]
 	strh r1, [r7, #0x1c]
-	ldr r1, _080C32F8 @ =0x03000130
+	ldr r1, _080C32F8 @ =gSaveSlotStatus
 	ldr r0, [r1]
 	cmp r0, #0
 	beq _080C3268
@@ -6461,7 +6467,7 @@ _080C3268:
 	beq _080C32A6
 	movs r3, #1
 	rsbs r3, r3, #0
-	ldr r2, _080C32F8 @ =0x03000130
+	ldr r2, _080C32F8 @ =gSaveSlotStatus
 	movs r1, #2
 _080C327C:
 	ldrh r0, [r7, #0x1c]
@@ -6493,7 +6499,7 @@ _080C32A6:
 	cmp r0, #0
 	beq _080C32E0
 	movs r2, #0
-	ldr r1, _080C32F8 @ =0x03000130
+	ldr r1, _080C32F8 @ =gSaveSlotStatus
 _080C32B6:
 	ldrh r0, [r7, #0x1c]
 	adds r0, #1
@@ -6528,9 +6534,9 @@ _080C32E0:
 	b _080C3312
 	.hword 0x0000 @ alignment padding
 _080C32F4:
-	.word 0x030001BC
+	.word gTextWidth
 _080C32F8:
-	.word 0x03000130
+	.word gSaveSlotStatus
 _080C32FC:
 	.word gKeysNew
 _080C3300:
@@ -6615,7 +6621,7 @@ _080C3378:
 	mov r8, r4
 	cmp r0, #0
 	beq _080C3460
-	ldr r1, _080C3488 @ =0x04000050
+	ldr r1, _080C3488 @ =REG_BLDCNT
 	ldr r0, _080C348C @ =0x00001748
 	strh r0, [r1]
 	adds r1, #2
@@ -6633,11 +6639,11 @@ _080C3378:
 	bl TextSprite_CreateFromId
 	movs r4, #0
 	strh r0, [r5]
-	ldr r0, _080C3494 @ =0x030001BC
+	ldr r0, _080C3494 @ =gTextWidth
 	ldrh r0, [r0]
 	mov r3, sb
 	strh r0, [r3]
-	ldr r0, _080C3498 @ =0x0300004C
+	ldr r0, _080C3498 @ =gTextHeight
 	ldrh r0, [r0]
 	mov r1, sl
 	strh r0, [r1]
@@ -6713,7 +6719,7 @@ _080C3460:
 	lsrs r4, r0, #0x10
 	cmp r4, #0
 	beq _080C34B6
-	ldr r1, _080C34A0 @ =0x03000984
+	ldr r1, _080C34A0 @ =gSaveSlotIndex
 	ldrh r0, [r7, #0x1c]
 	strh r0, [r1]
 	movs r4, #0
@@ -6725,19 +6731,19 @@ _080C3460:
 	b _080C34A6
 	.hword 0x0000 @ alignment padding
 _080C3488:
-	.word 0x04000050
+	.word REG_BLDCNT
 _080C348C:
 	.word 0x00001748
 _080C3490:
 	.word 0x0000040C
 _080C3494:
-	.word 0x030001BC
+	.word gTextWidth
 _080C3498:
-	.word 0x0300004C
+	.word gTextHeight
 _080C349C:
 	.word gKeysNew
 _080C34A0:
-	.word 0x03000984
+	.word gSaveSlotIndex
 _080C34A4:
 	movs r0, #7
 _080C34A6:
@@ -6820,7 +6826,7 @@ _080C3546:
 	ldrb r0, [r0]
 	cmp r0, #0
 	beq _080C361A
-	ldr r1, _080C366C @ =0x04000050
+	ldr r1, _080C366C @ =REG_BLDCNT
 	ldr r0, _080C3670 @ =0x00001748
 	strh r0, [r1]
 	adds r1, #2
@@ -6840,7 +6846,7 @@ _080C3546:
 	adds r5, #0x44
 	movs r6, #0
 	strh r0, [r5]
-	ldr r0, _080C3678 @ =0x030001BC
+	ldr r0, _080C3678 @ =gTextWidth
 	ldrh r0, [r0]
 	adds r1, r7, #0
 	adds r1, #0x46
@@ -6924,7 +6930,7 @@ _080C361A:
 	bl Effect_Destroy
 	ldr r0, [r7, #0x54]
 	bl Effect_Destroy
-	ldr r4, _080C3680 @ =0x03000984
+	ldr r4, _080C3680 @ =gSaveSlotIndex
 	movs r0, #0
 	strh r0, [r4]
 	movs r0, #0
@@ -6950,17 +6956,17 @@ _080C3666:
 	str r0, [r7, #0x64]
 	b SaveSlotSelect_Update_L3D66
 _080C366C:
-	.word 0x04000050
+	.word REG_BLDCNT
 _080C3670:
 	.word 0x00001748
 _080C3674:
 	.word 0x0000040C
 _080C3678:
-	.word 0x030001BC
+	.word gTextWidth
 _080C367C:
 	.word gKeysNew
 _080C3680:
-	.word 0x03000984
+	.word gSaveSlotIndex
 _080C3684:
 	movs r0, #7
 	str r0, [r7, #0x64]
@@ -7077,7 +7083,7 @@ _080C373C:
 	adds r2, r7, #0
 	adds r2, #0x5a
 	strh r0, [r2]
-	ldr r0, _080C37DC @ =0x030001BC
+	ldr r0, _080C37DC @ =gTextWidth
 	ldrh r1, [r0]
 	adds r0, r7, #0
 	adds r0, #0x5c
@@ -7115,7 +7121,7 @@ _080C37A0:
 	b _080C36E2
 	.hword 0x0000 @ alignment padding
 _080C37DC:
-	.word 0x030001BC
+	.word gTextWidth
 _080C37E0:
 	.word gKeysNew
 _080C37E4:
@@ -7159,7 +7165,7 @@ _080C37F2:
 	adds r2, r7, #0
 	adds r2, #0x5a
 	strh r0, [r2]
-	ldr r0, _080C386C @ =0x030001BC
+	ldr r0, _080C386C @ =gTextWidth
 	ldrh r1, [r0]
 	adds r0, r7, #0
 	adds r0, #0x5c
@@ -7182,7 +7188,7 @@ _080C3856:
 	b _080C3D10
 	.hword 0x0000 @ alignment padding
 _080C386C:
-	.word 0x030001BC
+	.word gTextWidth
 _080C3870:
 	.word gKeysNew
 _080C3874:
@@ -7212,7 +7218,7 @@ _080C3882:
 	cmp r0, #4
 	bhi _080C38DC
 	lsls r0, r0, #2
-	ldr r1, _080C38B4 @ =0x080C38B8
+	ldr r1, _080C38B4 @ =_080C38B8
 	adds r0, r0, r1
 	ldr r0, [r0]
 	mov pc, r0
@@ -7220,7 +7226,8 @@ _080C3882:
 _080C38B0:
 	.word gLanguage
 _080C38B4:
-	.word 0x080C38B8
+	.word _080C38B8
+_080C38B8: @ jump table
 	.word _080C38CC
 	.word _080C38D2
 	.word _080C38D2
@@ -7237,12 +7244,12 @@ _080C38D6:
 	bl TextSprite_CreateFromId
 	strh r0, [r7, #4]
 _080C38DC:
-	ldr r0, _080C398C @ =0x030001BC
+	ldr r0, _080C398C @ =gTextWidth
 	ldrh r0, [r0]
 	movs r1, #0
 	strh r0, [r7, #0x14]
 	strh r1, [r7, #0x1c]
-	ldr r1, _080C3990 @ =0x03000130
+	ldr r1, _080C3990 @ =gSaveSlotStatus
 	ldr r0, [r1]
 	cmp r0, #0
 	beq _080C3902
@@ -7266,7 +7273,7 @@ _080C3902:
 	beq _080C3940
 	movs r3, #1
 	rsbs r3, r3, #0
-	ldr r2, _080C3990 @ =0x03000130
+	ldr r2, _080C3990 @ =gSaveSlotStatus
 	movs r1, #2
 _080C3916:
 	ldrh r0, [r7, #0x1c]
@@ -7298,7 +7305,7 @@ _080C3940:
 	cmp r0, #0
 	beq _080C397A
 	movs r2, #0
-	ldr r1, _080C3990 @ =0x03000130
+	ldr r1, _080C3990 @ =gSaveSlotStatus
 _080C3950:
 	ldrh r0, [r7, #0x1c]
 	adds r0, #1
@@ -7332,9 +7339,9 @@ _080C397A:
 	beq _080C399E
 	b _080C39AA
 _080C398C:
-	.word 0x030001BC
+	.word gTextWidth
 _080C3990:
-	.word 0x03000130
+	.word gSaveSlotStatus
 _080C3994:
 	.word gKeysNew
 _080C3998:
@@ -7411,14 +7418,15 @@ _080C3A08:
 	cmp r0, #4
 	bhi _080C3A54
 	lsls r0, r0, #2
-	ldr r1, _080C3A2C @ =0x080C3A30
+	ldr r1, _080C3A2C @ =_080C3A30
 	adds r0, r0, r1
 	ldr r0, [r0]
 	mov pc, r0
 _080C3A28:
 	.word gLanguage
 _080C3A2C:
-	.word 0x080C3A30
+	.word _080C3A30
+_080C3A30: @ jump table
 	.word _080C3A44
 	.word _080C3A4A
 	.word _080C3A4A
@@ -7435,10 +7443,10 @@ _080C3A4E:
 	bl TextSprite_CreateFromId
 	strh r0, [r7, #4]
 _080C3A54:
-	ldr r0, _080C3B14 @ =0x030001BC
+	ldr r0, _080C3B14 @ =gTextWidth
 	ldrh r0, [r0]
 	strh r0, [r7, #0x14]
-	ldr r1, _080C3B18 @ =0x03000130
+	ldr r1, _080C3B18 @ =gSaveSlotStatus
 	movs r2, #0x1c
 	ldrsh r0, [r7, r2]
 	lsls r0, r0, #2
@@ -7473,7 +7481,7 @@ _080C3A8A:
 	beq _080C3AC8
 	movs r3, #1
 	rsbs r3, r3, #0
-	ldr r2, _080C3B18 @ =0x03000130
+	ldr r2, _080C3B18 @ =gSaveSlotStatus
 	movs r1, #2
 _080C3A9E:
 	ldrh r0, [r7, #0x1c]
@@ -7505,7 +7513,7 @@ _080C3AC8:
 	cmp r0, #0
 	beq _080C3B02
 	movs r2, #0
-	ldr r1, _080C3B18 @ =0x03000130
+	ldr r1, _080C3B18 @ =gSaveSlotStatus
 _080C3AD8:
 	ldrh r0, [r7, #0x1c]
 	adds r0, #1
@@ -7539,9 +7547,9 @@ _080C3B02:
 	beq _080C3B26
 	b _080C3B32
 _080C3B14:
-	.word 0x030001BC
+	.word gTextWidth
 _080C3B18:
-	.word 0x03000130
+	.word gSaveSlotStatus
 _080C3B1C:
 	.word gKeysNew
 _080C3B20:
@@ -7569,7 +7577,7 @@ _080C3B32:
 	adds r5, r7, #0
 	adds r5, #0x59
 	strb r0, [r5]
-	ldr r6, _080C3B9C @ =0x03000130
+	ldr r6, _080C3B9C @ =gSaveSlotStatus
 	adds r0, r7, #0
 	adds r0, #0x58
 	ldrb r0, [r0]
@@ -7585,7 +7593,7 @@ _080C3B32:
 	ldr r0, [r0]
 	cmp r0, #6
 	bne _080C3BAC
-	ldr r4, _080C3BA0 @ =0x03000290
+	ldr r4, _080C3BA0 @ =gSaveSlotBuffers
 	adds r0, r2, r4
 	ldr r0, [r0]
 	adds r1, r1, r4
@@ -7611,9 +7619,9 @@ _080C3B32:
 _080C3B98:
 	.word gKeysNew
 _080C3B9C:
-	.word 0x03000130
+	.word gSaveSlotStatus
 _080C3BA0:
-	.word 0x03000290
+	.word gSaveSlotBuffers
 _080C3BA4:
 	ldrb r0, [r5]
 	lsls r0, r0, #2
@@ -7671,7 +7679,7 @@ _080C3BF4:
 	lsls r4, r4, #2
 	adds r4, #0x20
 	adds r4, r7, r4
-	ldr r1, _080C3C88 @ =0x04000050
+	ldr r1, _080C3C88 @ =REG_BLDCNT
 	ldr r0, _080C3C8C @ =0x00001748
 	strh r0, [r1]
 	adds r1, #2
@@ -7690,7 +7698,7 @@ _080C3BF4:
 	adds r1, r7, #0
 	adds r1, #0x5e
 	strh r0, [r1]
-	ldr r0, _080C3C94 @ =0x030001BC
+	ldr r0, _080C3C94 @ =gTextWidth
 	ldrh r1, [r0]
 	adds r0, r7, #0
 	adds r0, #0x60
@@ -7729,13 +7737,13 @@ _080C3C82:
 	b _080C36E2
 	.hword 0x0000 @ alignment padding
 _080C3C88:
-	.word 0x04000050
+	.word REG_BLDCNT
 _080C3C8C:
 	.word 0x00001748
 _080C3C90:
 	.word 0x0000040C
 _080C3C94:
-	.word 0x030001BC
+	.word gTextWidth
 _080C3C98:
 	.word gKeysNew
 _080C3C9C:
@@ -7764,7 +7772,7 @@ _080C3CC0:
 	ldrb r0, [r0]
 	cmp r0, #0
 	beq _080C3CFE
-	ldr r1, _080C3D30 @ =0x04000050
+	ldr r1, _080C3D30 @ =REG_BLDCNT
 	ldr r0, _080C3D34 @ =0x00001748
 	strh r0, [r1]
 	adds r1, #2
@@ -7783,7 +7791,7 @@ _080C3CC0:
 	adds r1, r7, #0
 	adds r1, #0x5e
 	strh r0, [r1]
-	ldr r0, _080C3D3C @ =0x030001BC
+	ldr r0, _080C3D3C @ =gTextWidth
 	ldrh r1, [r0]
 	adds r0, r7, #0
 	adds r0, #0x60
@@ -7813,13 +7821,13 @@ _080C3D10:
 	str r0, [r7, #0x64]
 	b SaveSlotSelect_Update_L3D66
 _080C3D30:
-	.word 0x04000050
+	.word REG_BLDCNT
 _080C3D34:
 	.word 0x00001748
 _080C3D38:
 	.word 0x0000040C
 _080C3D3C:
-	.word 0x030001BC
+	.word gTextWidth
 _080C3D40:
 	.word gKeysNew
 _080C3D44:
@@ -7855,7 +7863,7 @@ SaveSlotSelect_Draw:
 	mov r7, sb
 	mov r6, r8
 	push {r6, r7}
-	ldr r0, _080C3E6C @ =0x030005C0
+	ldr r0, _080C3E6C @ =gFrontend
 	ldr r0, [r0]
 	ldr r5, [r0, #0x14]
 	movs r1, #4
@@ -7910,7 +7918,7 @@ SaveSlotSelect_Draw:
 	ldrh r1, [r0, #0x16]
 	lsls r1, r1, #0x10
 	asrs r4, r1, #0x18
-	ldr r1, _080C3E70 @ =0x087F79B4
+	ldr r1, _080C3E70 @ =gAnim_Diddy_Roll_1
 	movs r2, #0x40
 	bl AnimChannel_PlayScriptLooped
 	ldr r1, [r5, #0xc]
@@ -7974,9 +7982,9 @@ _080C3E44:
 	bl Sprite_Draw
 	b _080C3E82
 _080C3E6C:
-	.word 0x030005C0
+	.word gFrontend
 _080C3E70:
-	.word 0x087F79B4
+	.word gAnim_Diddy_Roll_1
 _080C3E74:
 	movs r2, #2
 	ldrsh r0, [r5, r2]
@@ -8072,12 +8080,13 @@ _080C3F1E:
 	cmp r0, #8
 	bhi _080C3FB6
 	lsls r0, r0, #2
-	ldr r1, _080C3F40 @ =0x080C3F44
+	ldr r1, _080C3F40 @ =_080C3F44
 	adds r0, r0, r1
 	ldr r0, [r0]
 	mov pc, r0
 _080C3F40:
-	.word 0x080C3F44
+	.word _080C3F44
+_080C3F44: @ jump table
 	.word _080C3FB6
 	.word _080C3F68
 	.word _080C3F8C
@@ -8148,19 +8157,19 @@ SaveSlotSelect_VBlank:
 	thumb_func_start SaveSlotSelect_Destroy
 SaveSlotSelect_Destroy:
 	push {lr}
-	ldr r0, _080C3FE0 @ =0x030005C0
+	ldr r0, _080C3FE0 @ =gFrontend
 	ldr r0, [r0]
 	ldr r0, [r0, #0x14]
 	bl Free
 	pop {r0}
 	bx r0
 _080C3FE0:
-	.word 0x030005C0
+	.word gFrontend
 
 	thumb_func_start SaveSlotSelect_GetSlotState
 SaveSlotSelect_GetSlotState:
 	push {lr}
-	ldr r0, _080C4014 @ =0x03000130
+	ldr r0, _080C4014 @ =gSaveSlotStatus
 	ldr r1, [r0]
 	adds r2, r0, #0
 	cmp r1, #0
@@ -8186,7 +8195,7 @@ _080C400E:
 	b _080C401A
 	.hword 0x0000 @ alignment padding
 _080C4014:
-	.word 0x03000130
+	.word gSaveSlotStatus
 _080C4018:
 	movs r0, #0
 _080C401A:
@@ -8197,7 +8206,7 @@ _080C401A:
 	thumb_func_start SaveSlotSelect_CanErase
 SaveSlotSelect_CanErase:
 	push {lr}
-	ldr r1, _080C403C @ =0x03000130
+	ldr r1, _080C403C @ =gSaveSlotStatus
 	ldr r0, [r1]
 	cmp r0, #0
 	beq _080C4036
@@ -8212,7 +8221,7 @@ _080C4036:
 	b _080C4042
 	.hword 0x0000 @ alignment padding
 _080C403C:
-	.word 0x03000130
+	.word gSaveSlotStatus
 _080C4040:
 	movs r0, #0
 _080C4042:
@@ -8235,7 +8244,7 @@ SaveSlotSummary_Create:
 	movs r0, #1
 	rsbs r0, r0, #0
 	strh r0, [r6, #2]
-	ldr r0, _080C410C @ =0x03000130
+	ldr r0, _080C410C @ =gSaveSlotStatus
 	lsls r4, r7, #2
 	adds r0, r4, r0
 	ldr r0, [r0]
@@ -8255,7 +8264,7 @@ _080C4070:
 	movs r1, #0xc
 	bl AllocA
 	mov sb, r0
-	ldr r0, _080C4110 @ =0x03000290
+	ldr r0, _080C4110 @ =gSaveSlotBuffers
 	adds r0, r4, r0
 	ldr r0, [r0]
 	mov sl, r0
@@ -8266,7 +8275,7 @@ _080C4070:
 	strh r0, [r6]
 	movs r1, #0
 	ldrsh r0, [r6, r1]
-	ldr r4, _080C4114 @ =0x0300013C
+	ldr r4, _080C4114 @ =gSpritePriority
 	ldr r2, [r4]
 	movs r1, #3
 	bl Sprite_CopyAttributes
@@ -8311,18 +8320,18 @@ _080C40D0:
 _080C4108:
 	.word 0x0000FFFF
 _080C410C:
-	.word 0x03000130
+	.word gSaveSlotStatus
 _080C4110:
-	.word 0x03000290
+	.word gSaveSlotBuffers
 _080C4114:
-	.word 0x0300013C
+	.word gSpritePriority
 _080C4118:
 	.word gGameState
 _080C411C:
 	adds r0, r5, #0
 	bl IntToStr
 _080C4122:
-	ldr r2, _080C4144 @ =0x080DE2A0
+	ldr r2, _080C4144 @ =gStrColon
 	adds r0, r5, #0
 	movs r1, #0
 	movs r3, #0
@@ -8338,7 +8347,7 @@ _080C4122:
 	bl IntToStr
 	b _080C4150
 _080C4144:
-	.word 0x080DE2A0
+	.word gStrColon
 _080C4148:
 	mov r0, r8
 	adds r1, r4, #0
@@ -8359,7 +8368,7 @@ _080C4150:
 	asrs r1, r1, #2
 	mov r0, sb
 	bl IntToStr
-	ldr r2, _080C41CC @ =0x080DE2A4
+	ldr r2, _080C41CC @ =gStrPercent
 	mov r0, sb
 	movs r1, #0
 	movs r3, #0
@@ -8398,14 +8407,14 @@ _080C4192:
 _080C41C8:
 	.word 0x00001001
 _080C41CC:
-	.word 0x080DE2A4
+	.word gStrPercent
 _080C41D0:
-	ldr r0, _080C4228 @ =0x080DE2A8
+	ldr r0, _080C4228 @ =gStrNoPlayTime
 	ldr r4, _080C422C @ =0x00001001
 	adds r1, r4, #0
 	bl TextSprite_Create
 	strh r0, [r6, #4]
-	ldr r5, _080C4230 @ =0x080DE2B0
+	ldr r5, _080C4230 @ =gStrNoPercent
 	adds r0, r5, #0
 	adds r1, r4, #0
 	bl TextSprite_Create
@@ -8417,7 +8426,7 @@ _080C41D0:
 _080C41F2:
 	movs r1, #4
 	ldrsh r0, [r6, r1]
-	ldr r4, _080C4234 @ =0x0300013C
+	ldr r4, _080C4234 @ =gSpritePriority
 	ldr r2, [r4]
 	movs r1, #3
 	bl Sprite_CopyAttributes
@@ -8440,13 +8449,13 @@ _080C41F2:
 	pop {r0}
 	bx r0
 _080C4228:
-	.word 0x080DE2A8
+	.word gStrNoPlayTime
 _080C422C:
 	.word 0x00001001
 _080C4230:
-	.word 0x080DE2B0
+	.word gStrNoPercent
 _080C4234:
-	.word 0x0300013C
+	.word gSpritePriority
 
 	thumb_func_start SaveSlotSelect_FreeSlotSprites
 SaveSlotSelect_FreeSlotSprites:
@@ -8493,7 +8502,7 @@ _080C4288:
 	thumb_func_start SaveSlotSelect_CreateTexts
 SaveSlotSelect_CreateTexts:
 	push {r4, r5, r6, lr}
-	ldr r0, _080C42AC @ =0x030005C0
+	ldr r0, _080C42AC @ =gFrontend
 	ldr r0, [r0]
 	ldr r6, [r0, #0x14]
 	ldr r0, _080C42B0 @ =gLanguage
@@ -8509,7 +8518,7 @@ SaveSlotSelect_CreateTexts:
 	b _080C42CA
 	.hword 0x0000 @ alignment padding
 _080C42AC:
-	.word 0x030005C0
+	.word gFrontend
 _080C42B0:
 	.word gLanguage
 _080C42B4:
@@ -8527,7 +8536,7 @@ _080C42C4:
 	bl TextSprite_CreateFromId
 	strh r0, [r6, #4]
 _080C42CA:
-	ldr r5, _080C4304 @ =0x030001BC
+	ldr r5, _080C4304 @ =gTextWidth
 	ldrh r0, [r5]
 	strh r0, [r6, #0x14]
 	ldr r4, _080C4308 @ =0x00001001
@@ -8554,7 +8563,7 @@ _080C42CA:
 	bx r0
 	.hword 0x0000 @ alignment padding
 _080C4304:
-	.word 0x030001BC
+	.word gTextWidth
 _080C4308:
 	.word 0x00001001
 
@@ -8570,7 +8579,7 @@ TeamResults_Init:
 	movs r1, #8
 	bl AllocA
 	adds r5, r0, #0
-	ldr r0, _080C4470 @ =0x030005C0
+	ldr r0, _080C4470 @ =gFrontend
 	ldr r0, [r0]
 	str r5, [r0, #0x14]
 	movs r0, #0x33
@@ -8665,7 +8674,7 @@ TeamResults_Init:
 	movs r2, #0x8d
 	bl Actor_Spawn
 	adds r1, r0, #0
-	ldr r2, _080C447C @ =0x0300016C
+	ldr r2, _080C447C @ =gActors
 	mov r8, r2
 	ldr r0, [r2]
 	movs r6, #0x9c
@@ -8688,7 +8697,7 @@ TeamResults_Init:
 	ands r0, r4
 	str r0, [r1, #0xc]
 	bl CrankyRoom_SpawnTrophies
-	ldr r1, _080C4480 @ =0x04000050
+	ldr r1, _080C4480 @ =REG_BLDCNT
 	ldr r0, _080C4484 @ =0x00001748
 	strh r0, [r1]
 	adds r1, #2
@@ -8710,15 +8719,15 @@ TeamResults_Init:
 	pop {r0}
 	bx r0
 _080C4470:
-	.word 0x030005C0
+	.word gFrontend
 _080C4474:
 	.word gRoomTable
 _080C4478:
 	.word gBackground
 _080C447C:
-	.word 0x0300016C
+	.word gActors
 _080C4480:
-	.word 0x04000050
+	.word REG_BLDCNT
 _080C4484:
 	.word 0x00001748
 _080C4488:
@@ -8727,10 +8736,10 @@ _080C4488:
 	thumb_func_start TeamResults_Update
 TeamResults_Update:
 	push {r4, r5, r6, r7, lr}
-	ldr r0, _080C44B4 @ =0x030005C0
+	ldr r0, _080C44B4 @ =gFrontend
 	ldr r0, [r0]
 	ldr r4, [r0, #0x14]
-	ldr r0, _080C44B8 @ =0x0300016C
+	ldr r0, _080C44B8 @ =gActors
 	ldr r1, [r0]
 	movs r0, #0xe0
 	bl Actor_FindByClass
@@ -8746,9 +8755,9 @@ TeamResults_Update:
 	b _080C4564
 	.hword 0x0000 @ alignment padding
 _080C44B4:
-	.word 0x030005C0
+	.word gFrontend
 _080C44B8:
-	.word 0x0300016C
+	.word gActors
 _080C44BC:
 	cmp r6, #3
 	beq _080C4528
@@ -8843,7 +8852,7 @@ _080C455C:
 _080C4564:
 	cmp r7, #0
 	beq _080C4578
-	ldr r0, _080C4588 @ =0x030005C0
+	ldr r0, _080C4588 @ =gFrontend
 	ldr r1, [r0]
 	movs r0, #0
 	strh r0, [r1, #0x10]
@@ -8861,19 +8870,19 @@ _080C4580:
 _080C4584:
 	.word gCamera
 _080C4588:
-	.word 0x030005C0
+	.word gFrontend
 _080C458C:
 	.word gGameState
 
 	thumb_func_start TeamResults_Draw
 TeamResults_Draw:
 	push {r4, r5, lr}
-	ldr r0, _080C45D8 @ =0x030005C0
+	ldr r0, _080C45D8 @ =gFrontend
 	ldr r0, [r0]
 	ldr r5, [r0, #0x14]
 	movs r1, #0
 	ldrsh r0, [r5, r1]
-	ldr r4, _080C45DC @ =0x087FB4A0
+	ldr r4, _080C45DC @ =gTeamResultsPos
 	ldr r1, [r4]
 	ldr r2, [r4, #4]
 	movs r3, #0
@@ -8900,9 +8909,9 @@ TeamResults_Draw:
 	bx r0
 	.hword 0x0000 @ alignment padding
 _080C45D8:
-	.word 0x030005C0
+	.word gFrontend
 _080C45DC:
-	.word 0x087FB4A0
+	.word gTeamResultsPos
 
 	thumb_func_start TeamResults_VBlank
 TeamResults_VBlank:
@@ -8915,14 +8924,14 @@ TeamResults_VBlank:
 	thumb_func_start TeamResults_Destroy
 TeamResults_Destroy:
 	push {lr}
-	ldr r0, _080C45FC @ =0x030005C0
+	ldr r0, _080C45FC @ =gFrontend
 	ldr r0, [r0]
 	ldr r0, [r0, #0x14]
 	bl Free
 	pop {r0}
 	bx r0
 _080C45FC:
-	.word 0x030005C0
+	.word gFrontend
 
 	thumb_func_start FlightsTeamMenu_LoadGraphics
 FlightsTeamMenu_LoadGraphics:
@@ -9141,7 +9150,7 @@ FlightsMenu_UpdateInput:
 	mov sb, r1
 	mov r5, r8
 	adds r5, #8
-	ldr r7, _080C482C @ =0x03000040
+	ldr r7, _080C482C @ =gLinkKeysNew
 _080C47B8:
 	ldrh r0, [r7]
 	lsls r4, r6, #2
@@ -9165,7 +9174,7 @@ _080C47D4:
 	cmp r6, r1
 	blt _080C47B8
 _080C47E2:
-	ldr r0, _080C482C @ =0x03000040
+	ldr r0, _080C482C @ =gLinkKeysNew
 	ldrh r1, [r0]
 	movs r0, #9
 	ands r0, r1
@@ -9203,7 +9212,7 @@ _080C4814:
 _080C4828:
 	.word gGameState
 _080C482C:
-	.word 0x03000040
+	.word gLinkKeysNew
 _080C4830:
 	movs r0, #0x8f
 	lsls r0, r0, #1
@@ -9394,7 +9403,7 @@ TitleScreen_Init:
 	movs r1, #8
 	bl AllocA
 	adds r4, r0, #0
-	ldr r0, _080C4A40 @ =0x030005C0
+	ldr r0, _080C4A40 @ =gFrontend
 	ldr r0, [r0]
 	str r4, [r0, #0x14]
 	bl ObjVram_ReserveFirst256
@@ -9404,7 +9413,7 @@ TitleScreen_Init:
 	lsls r0, r0, #1
 	bl BgPalette_Load
 	bl StaticHuffman_Setup
-	ldr r0, _080C4A44 @ =0x080DEC14
+	ldr r0, _080C4A44 @ =gTitleScreenImage
 	movs r1, #0xc0
 	lsls r1, r1, #0x13
 	bl StaticHuffman_DecodeToVram
@@ -9414,7 +9423,7 @@ TitleScreen_Init:
 	ldr r2, _080C4A48 @ =0x00000404
 	adds r0, r2, #0
 	strh r0, [r1]
-	ldr r0, _080C4A4C @ =0x04000018
+	ldr r0, _080C4A4C @ =REG_BG2HOFS
 	movs r1, #0
 	strh r1, [r0]
 	adds r0, #2
@@ -9460,20 +9469,20 @@ TitleScreen_Init:
 	bx r0
 	.hword 0x0000 @ alignment padding
 _080C4A40:
-	.word 0x030005C0
+	.word gFrontend
 _080C4A44:
-	.word 0x080DEC14
+	.word gTitleScreenImage
 _080C4A48:
 	.word 0x00000404
 _080C4A4C:
-	.word 0x04000018
+	.word REG_BG2HOFS
 _080C4A50:
 	.word 0xFFFFC400
 
 	thumb_func_start TitleScreen_Update
 TitleScreen_Update:
 	push {r4, r5, r6, lr}
-	ldr r0, _080C4A6C @ =0x030005C0
+	ldr r0, _080C4A6C @ =gFrontend
 	ldr r0, [r0]
 	ldr r5, [r0, #0x14]
 	ldr r6, [r5]
@@ -9485,7 +9494,7 @@ TitleScreen_Update:
 	beq _080C4A78
 	b _080C4C86
 _080C4A6C:
-	.word 0x030005C0
+	.word gFrontend
 _080C4A70:
 	cmp r6, #2
 	bne _080C4A76
@@ -9590,14 +9599,15 @@ _080C4B14:
 	cmp r0, #4
 	bhi _080C4B8E
 	lsls r0, r0, #2
-	ldr r1, _080C4B44 @ =0x080C4B48
+	ldr r1, _080C4B44 @ =_080C4B48
 	adds r0, r0, r1
 	ldr r0, [r0]
 	mov pc, r0
 _080C4B40:
 	.word gLanguage
 _080C4B44:
-	.word 0x080C4B48
+	.word _080C4B48
+_080C4B48: @ jump table
 	.word _080C4B5C
 	.word _080C4B64
 	.word _080C4B6C
@@ -9758,7 +9768,7 @@ _080C4C86:
 	ands r0, r1
 	cmp r0, #0
 	beq _080C4CAE
-	ldr r0, _080C4CB8 @ =0x030005C0
+	ldr r0, _080C4CB8 @ =gFrontend
 	ldr r1, [r0]
 	movs r0, #0
 	strh r0, [r1, #0x10]
@@ -9778,14 +9788,14 @@ _080C4CAE:
 _080C4CB4:
 	.word gKeysNew
 _080C4CB8:
-	.word 0x030005C0
+	.word gFrontend
 _080C4CBC:
 	.word gGameState
 
 	thumb_func_start TitleScreen_Draw
 TitleScreen_Draw:
 	push {r4, lr}
-	ldr r0, _080C4CF4 @ =0x030005C0
+	ldr r0, _080C4CF4 @ =gFrontend
 	ldr r0, [r0]
 	ldr r4, [r0, #0x14]
 	movs r1, #8
@@ -9809,7 +9819,7 @@ TitleScreen_Draw:
 	bx r0
 	.hword 0x0000 @ alignment padding
 _080C4CF4:
-	.word 0x030005C0
+	.word gFrontend
 
 	thumb_func_start TitleScreen_VBlank
 TitleScreen_VBlank:
@@ -9822,14 +9832,14 @@ TitleScreen_VBlank:
 	thumb_func_start TitleScreen_Destroy
 TitleScreen_Destroy:
 	push {lr}
-	ldr r0, _080C4D14 @ =0x030005C0
+	ldr r0, _080C4D14 @ =gFrontend
 	ldr r0, [r0]
 	ldr r0, [r0, #0x14]
 	bl Free
 	pop {r0}
 	bx r0
 _080C4D14:
-	.word 0x030005C0
+	.word gFrontend
 
 	thumb_func_start PauseMenu_Init
 PauseMenu_Init:
@@ -9839,7 +9849,7 @@ PauseMenu_Init:
 	movs r1, #8
 	bl AllocA
 	adds r5, r0, #0
-	ldr r0, _080C4D98 @ =0x030005C0
+	ldr r0, _080C4D98 @ =gFrontend
 	ldr r0, [r0]
 	str r5, [r0, #0x14]
 	movs r0, #0xa4
@@ -9890,7 +9900,7 @@ PauseMenu_Init:
 	b _080C4DBC
 	.hword 0x0000 @ alignment padding
 _080C4D98:
-	.word 0x030005C0
+	.word gFrontend
 _080C4D9C:
 	.word gRoomTable
 _080C4DA0:
@@ -9923,7 +9933,7 @@ _080C4DC8:
 	movs r0, #0
 	strh r0, [r1]
 _080C4DD4:
-	ldr r0, _080C4DF4 @ =0x030000CC
+	ldr r0, _080C4DF4 @ =gPrevGameMode
 	ldr r0, [r0]
 	cmp r0, #0xb
 	bne _080C4DFC
@@ -9938,7 +9948,7 @@ _080C4DD4:
 	movs r0, #2
 	b _080C4DFA
 _080C4DF4:
-	.word 0x030000CC
+	.word gPrevGameMode
 _080C4DF8:
 	movs r0, #1
 _080C4DFA:
@@ -10115,13 +10125,14 @@ PauseMenu_NextArea:
 	cmp r1, #6
 	bhi _080C4F82
 	lsls r0, r1, #2
-	ldr r1, _080C4F48 @ =0x080C4F4C
+	ldr r1, _080C4F48 @ =_080C4F4C
 	adds r0, r0, r1
 	ldr r0, [r0]
 	mov pc, r0
 	.hword 0x0000 @ alignment padding
 _080C4F48:
-	.word 0x080C4F4C
+	.word _080C4F4C
+_080C4F4C: @ jump table
 	.word _080C4F68
 	.word _080C4F6C
 	.word _080C4F70
@@ -10243,12 +10254,13 @@ PauseMenu_NextAreaAlt:
 	cmp r0, #7
 	bhi _080C5076
 	lsls r0, r0, #2
-	ldr r1, _080C5038 @ =0x080C503C
+	ldr r1, _080C5038 @ =_080C503C
 	adds r0, r0, r1
 	ldr r0, [r0]
 	mov pc, r0
 _080C5038:
-	.word 0x080C503C
+	.word _080C503C
+_080C503C: @ jump table
 	.word _080C505C
 	.word _080C5060
 	.word _080C5064
@@ -10324,7 +10336,7 @@ PauseMenu_OpenPage:
 	movs r0, #0x95
 	movs r1, #0x7f
 	bl PlaySfx
-	ldr r0, _080C50F8 @ =0x030005C0
+	ldr r0, _080C50F8 @ =gFrontend
 	ldr r0, [r0]
 	ldr r6, [r0, #0x14]
 	str r4, [r6, #4]
@@ -10353,7 +10365,7 @@ _080C50EA:
 	pop {r0}
 	bx r0
 _080C50F8:
-	.word 0x030005C0
+	.word gFrontend
 
 	thumb_func_start PauseMenu_ClosePage
 PauseMenu_ClosePage:
@@ -10364,7 +10376,7 @@ PauseMenu_ClosePage:
 	movs r0, #0xe9
 	movs r1, #0x7f
 	bl PlaySfx
-	ldr r0, _080C513C @ =0x030005C0
+	ldr r0, _080C513C @ =gFrontend
 	ldr r0, [r0]
 	ldr r4, [r0, #0x14]
 	str r5, [r4, #4]
@@ -10389,12 +10401,12 @@ _080C512A:
 	bx r0
 	.hword 0x0000 @ alignment padding
 _080C513C:
-	.word 0x030005C0
+	.word gFrontend
 
 	thumb_func_start PauseMenu_IsChangingPage
 PauseMenu_IsChangingPage:
 	push {lr}
-	ldr r0, _080C5154 @ =0x030005C0
+	ldr r0, _080C5154 @ =gFrontend
 	ldr r0, [r0]
 	ldr r0, [r0, #4]
 	movs r1, #4
@@ -10404,7 +10416,7 @@ PauseMenu_IsChangingPage:
 	movs r0, #0
 	b _080C515A
 _080C5154:
-	.word 0x030005C0
+	.word gFrontend
 _080C5158:
 	movs r0, #1
 _080C515A:
@@ -10415,7 +10427,7 @@ _080C515A:
 	thumb_func_start PauseMenu_Update
 PauseMenu_Update:
 	push {r4, r5, r6, r7, lr}
-	ldr r0, _080C51BC @ =0x030005C0
+	ldr r0, _080C51BC @ =gFrontend
 	ldr r0, [r0]
 	ldr r6, [r0, #0x14]
 	ldr r0, _080C51C0 @ =gKeysNew
@@ -10462,7 +10474,7 @@ _080C519C:
 	b _080C5204
 	.hword 0x0000 @ alignment padding
 _080C51BC:
-	.word 0x030005C0
+	.word gFrontend
 _080C51C0:
 	.word gKeysNew
 _080C51C4:
@@ -10508,13 +10520,14 @@ _080C5204:
 	b _080C570E
 _080C5210:
 	lsls r0, r1, #2
-	ldr r1, _080C521C @ =0x080C5220
+	ldr r1, _080C521C @ =_080C5220
 	adds r0, r0, r1
 	ldr r0, [r0]
 	mov pc, r0
 	.hword 0x0000 @ alignment padding
 _080C521C:
-	.word 0x080C5220
+	.word _080C5220
+_080C5220: @ jump table
 	.word _080C570E
 	.word _080C570E
 	.word _080C5274
@@ -10631,12 +10644,12 @@ _080C531A:
 	movs r0, #0xa4
 	lsls r0, r0, #1
 	adds r1, r6, r0
-	ldr r0, _080C5330 @ =0x0853F0F4
+	ldr r0, _080C5330 @ =gWrinklyMenus
 	str r0, [r1]
 	b _080C570E
 	.hword 0x0000 @ alignment padding
 _080C5330:
-	.word 0x0853F0F4
+	.word gWrinklyMenus
 _080C5334:
 	movs r0, #9
 	movs r1, #1
@@ -10652,20 +10665,20 @@ _080C5334:
 	str r1, [r0]
 	b _080C570E
 _080C5350:
-	ldr r0, _080C535C @ =0x030005C0
+	ldr r0, _080C535C @ =gFrontend
 	ldr r1, [r0]
 	movs r0, #0xb
 	strh r0, [r1, #0x10]
 	b _080C570E
 	.hword 0x0000 @ alignment padding
 _080C535C:
-	.word 0x030005C0
+	.word gFrontend
 _080C5360:
 	ldr r0, _080C5370 @ =gGameState
 	ldr r3, _080C5374 @ =0x00000256
 	adds r0, r0, r3
 	strh r2, [r0]
-	ldr r0, _080C5378 @ =0x030005C0
+	ldr r0, _080C5378 @ =gFrontend
 	ldr r0, [r0]
 	strh r1, [r0, #0x10]
 	b _080C570E
@@ -10674,7 +10687,7 @@ _080C5370:
 _080C5374:
 	.word 0x00000256
 _080C5378:
-	.word 0x030005C0
+	.word gFrontend
 _080C537C:
 	movs r0, #0x80
 	lsls r0, r0, #2
@@ -10691,14 +10704,14 @@ _080C538C:
 	cmp r0, #0
 	beq _080C53A4
 _080C5394:
-	ldr r0, _080C53A0 @ =0x030005C0
+	ldr r0, _080C53A0 @ =gFrontend
 	ldr r1, [r0]
 	movs r0, #3
 	strh r0, [r1, #0x10]
 	b _080C570E
 	.hword 0x0000 @ alignment padding
 _080C53A0:
-	.word 0x030005C0
+	.word gFrontend
 _080C53A4:
 	movs r0, #1
 	ands r0, r4
@@ -10732,12 +10745,12 @@ _080C53D2:
 	movs r2, #0xa4
 	lsls r2, r2, #1
 	adds r1, r6, r2
-	ldr r0, _080C53E8 @ =0x0853F400
+	ldr r0, _080C53E8 @ =gCrankyMenus
 	str r0, [r1]
 	b _080C570E
 	.hword 0x0000 @ alignment padding
 _080C53E8:
-	.word 0x0853F400
+	.word gCrankyMenus
 _080C53EC:
 	movs r0, #0x11
 	b _080C544E
@@ -10926,8 +10939,8 @@ _080C5530:
 	movs r1, #0x7f
 	adds r2, r4, #0
 	bl PlaySfx
-	ldr r0, _080C5554 @ =0x03000AD0
-	ldr r1, _080C5558 @ =0x03000984
+	ldr r0, _080C5554 @ =gCurrentSaveSlot
+	ldr r1, _080C5558 @ =gSaveSlotIndex
 	movs r3, #0
 	ldrsh r1, [r1, r3]
 	bl SaveGame_Save
@@ -10937,9 +10950,9 @@ _080C5530:
 	b _080C5582
 	.hword 0x0000 @ alignment padding
 _080C5554:
-	.word 0x03000AD0
+	.word gCurrentSaveSlot
 _080C5558:
-	.word 0x03000984
+	.word gSaveSlotIndex
 _080C555C:
 	movs r0, #0xa
 	movs r1, #0
@@ -11179,7 +11192,7 @@ _080C570E:
 	movs r2, #1
 	str r2, [r6]
 	str r2, [r6, #4]
-	ldr r0, _080C572C @ =0x030005C0
+	ldr r0, _080C572C @ =gFrontend
 	ldr r1, [r0]
 	movs r0, #0
 	strh r0, [r1, #0x10]
@@ -11189,7 +11202,7 @@ _080C570E:
 	b _080C5746
 	.hword 0x0000 @ alignment padding
 _080C572C:
-	.word 0x030005C0
+	.word gFrontend
 _080C5730:
 	.word gGameState
 _080C5734:
@@ -11198,7 +11211,7 @@ _080C5734:
 	movs r0, #1
 	str r0, [r6]
 	str r0, [r6, #4]
-	ldr r0, _080C574C @ =0x030005C0
+	ldr r0, _080C574C @ =gFrontend
 	ldr r1, [r0]
 	movs r0, #3
 	strh r0, [r1, #0x10]
@@ -11207,7 +11220,7 @@ _080C5746:
 	pop {r0}
 	bx r0
 _080C574C:
-	.word 0x030005C0
+	.word gFrontend
 
 	thumb_func_start PauseMenu_DrawText
 PauseMenu_DrawText:
@@ -11220,7 +11233,7 @@ PauseMenu_DrawText:
 	str r1, [sp]
 	adds r5, r2, #0
 	str r3, [sp, #4]
-	ldr r1, _080C583C @ =0x030005C0
+	ldr r1, _080C583C @ =gFrontend
 	ldr r1, [r1]
 	ldr r7, [r1, #0x14]
 	movs r1, #2
@@ -11238,7 +11251,7 @@ PauseMenu_DrawText:
 	adds r1, r1, r7
 	mov sl, r1
 	add r0, sl
-	ldr r1, _080C5840 @ =0x030001BC
+	ldr r1, _080C5840 @ =gTextWidth
 	ldrh r1, [r1]
 	strh r1, [r0]
 	ldr r0, [r5]
@@ -11275,7 +11288,7 @@ PauseMenu_DrawText:
 	adds r0, r6, r0
 	movs r1, #0
 	ldrsh r0, [r0, r1]
-	ldr r1, _080C5844 @ =0x0300013C
+	ldr r1, _080C5844 @ =gSpritePriority
 	ldr r2, [r1]
 	movs r1, #5
 	bl Sprite_CopyAttributes
@@ -11326,11 +11339,11 @@ PauseMenu_DrawText:
 	pop {r0}
 	bx r0
 _080C583C:
-	.word 0x030005C0
+	.word gFrontend
 _080C5840:
-	.word 0x030001BC
+	.word gTextWidth
 _080C5844:
-	.word 0x0300013C
+	.word gSpritePriority
 
 	thumb_func_start PauseMenu_DrawLine
 PauseMenu_DrawLine:
@@ -11341,7 +11354,7 @@ PauseMenu_DrawLine:
 	mov r8, r2
 	adds r4, r3, #0
 	ldr r7, [sp, #0x18]
-	ldr r0, _080C5870 @ =0x030005C0
+	ldr r0, _080C5870 @ =gFrontend
 	ldr r0, [r0]
 	ldr r5, [r0, #0x14]
 	movs r0, #1
@@ -11354,7 +11367,7 @@ PauseMenu_DrawLine:
 	b _080C587C
 	.hword 0x0000 @ alignment padding
 _080C5870:
-	.word 0x030005C0
+	.word gFrontend
 _080C5874:
 	adds r0, r6, #0
 	movs r1, #0
@@ -11375,13 +11388,13 @@ _080C587C:
 	adds r1, r5, #0
 	adds r1, #0x88
 	adds r1, r1, r0
-	ldr r0, _080C58A4 @ =0x030001BC
+	ldr r0, _080C58A4 @ =gTextWidth
 	ldrh r0, [r0]
 	strh r0, [r1]
 	b _080C58B8
 	.hword 0x0000 @ alignment padding
 _080C58A4:
-	.word 0x030001BC
+	.word gTextWidth
 _080C58A8:
 	ldr r1, [r4]
 	lsls r1, r1, #1
@@ -11417,7 +11430,7 @@ _080C58B8:
 	adds r0, r6, r0
 	movs r2, #0
 	ldrsh r0, [r0, r2]
-	ldr r1, _080C592C @ =0x0300013C
+	ldr r1, _080C592C @ =gSpritePriority
 	ldr r2, [r1]
 	movs r1, #5
 	bl Sprite_CopyAttributes
@@ -11449,7 +11462,7 @@ _080C58B8:
 	pop {r0}
 	bx r0
 _080C592C:
-	.word 0x0300013C
+	.word gSpritePriority
 
 	thumb_func_start PauseMenu_Draw
 PauseMenu_Draw:
@@ -11459,7 +11472,7 @@ PauseMenu_Draw:
 	mov r5, r8
 	push {r5, r6, r7}
 	sub sp, #0xc8
-	ldr r0, _080C5A90 @ =0x030005C0
+	ldr r0, _080C5A90 @ =gFrontend
 	ldr r0, [r0]
 	ldr r7, [r0, #0x14]
 	ldr r0, [r0, #4]
@@ -11487,7 +11500,7 @@ PauseMenu_Draw:
 	strh r0, [r7, #0x30]
 	movs r1, #0
 	ldrsh r0, [r6, r1]
-	ldr r4, _080C5A94 @ =0x0300013C
+	ldr r4, _080C5A94 @ =gSpritePriority
 	ldr r2, [r4]
 	movs r1, #5
 	bl Sprite_CopyAttributes
@@ -11578,7 +11591,7 @@ _080C5A36:
 	ldr r0, [r7]
 	cmp r0, #2
 	beq _080C5A64
-	ldr r0, _080C5A90 @ =0x030005C0
+	ldr r0, _080C5A90 @ =gFrontend
 	ldr r0, [r0]
 	movs r3, #0x10
 	ldrsh r1, [r0, r3]
@@ -11617,18 +11630,19 @@ _080C5A64:
 	bl PauseMenu_DrawHeader
 _080C5A86:
 	lsls r0, r1, #2
-	ldr r1, _080C5A9C @ =0x080C5AA0
+	ldr r1, _080C5A9C @ =_080C5AA0
 	adds r0, r0, r1
 	ldr r0, [r0]
 	mov pc, r0
 _080C5A90:
-	.word 0x030005C0
+	.word gFrontend
 _080C5A94:
-	.word 0x0300013C
+	.word gSpritePriority
 _080C5A98:
 	.word 0x0000FFFF
 _080C5A9C:
-	.word 0x080C5AA0
+	.word _080C5AA0
+_080C5AA0: @ jump table
 	.word _080C7248
 	.word _080C5AF4
 	.word _080C5B38
@@ -11734,7 +11748,7 @@ _080C5B74:
 	strh r0, [r1]
 	movs r2, #0
 	ldrsh r0, [r1, r2]
-	ldr r5, _080C5E34 @ =0x0300013C
+	ldr r5, _080C5E34 @ =gSpritePriority
 	ldr r2, [r5]
 	movs r1, #5
 	bl Sprite_CopyAttributes
@@ -11789,7 +11803,7 @@ _080C5B74:
 	movs r1, #0
 	movs r2, #0
 	bl Sprite_SetAnimFrame
-	ldr r2, _080C5E38 @ =0x030005DC
+	ldr r2, _080C5E38 @ =gGameState+0xC
 	mov sb, r2
 	mov r0, sb
 	movs r1, #2
@@ -11820,7 +11834,7 @@ _080C5B74:
 	mov r0, r8
 	movs r2, #3
 	bl FormatFrameTime
-	ldr r4, _080C5E3C @ =0x080E80D8
+	ldr r4, _080C5E3C @ =gStrPausePercent
 	bl SaveGame_GetPercent
 	adds r2, r0, #0
 	asrs r2, r2, #2
@@ -12016,11 +12030,11 @@ _080C5D48:
 	bl PauseMenu_DrawHeader
 	movs r0, r0
 _080C5E34:
-	.word 0x0300013C
+	.word gSpritePriority
 _080C5E38:
-	.word 0x030005DC
+	.word gGameState+0xC
 _080C5E3C:
-	.word 0x080E80D8
+	.word gStrPausePercent
 _080C5E40:
 	ldr r0, [r7, #8]
 	adds r1, r7, #0
@@ -12245,7 +12259,7 @@ _080C5FEC:
 	movs r1, #2
 	bl TextSprite_CreateFromId
 	strh r0, [r7, #0x32]
-	ldr r0, _080C6130 @ =0x030001BC
+	ldr r0, _080C6130 @ =gTextWidth
 	movs r2, #0
 	ldrsh r1, [r0, r2]
 	lsrs r0, r1, #0x1f
@@ -12262,7 +12276,7 @@ _080C5FEC:
 	bl Sprite_SetPalette
 	movs r1, #0x32
 	ldrsh r0, [r7, r1]
-	ldr r1, _080C6134 @ =0x0300013C
+	ldr r1, _080C6134 @ =gSpritePriority
 	ldr r2, [r1]
 	movs r1, #5
 	bl Sprite_CopyAttributes
@@ -12285,11 +12299,11 @@ _080C6050:
 	lsls r3, r3, #1
 	adds r1, r7, r3
 	adds r1, r1, r5
-	ldr r0, _080C6130 @ =0x030001BC
+	ldr r0, _080C6130 @ =gTextWidth
 	ldrh r0, [r0]
 	strh r0, [r1]
 	add r0, sp, #0xc
-	ldr r1, _080C6138 @ =0x080E80E0
+	ldr r1, _080C6138 @ =gStrPauseOutOf3
 	movs r2, #6
 	bl memcpy
 	adds r0, r6, #0
@@ -12380,11 +12394,11 @@ _080C60E6:
 	bl PauseMenu_DrawHeader
 	movs r0, r0
 _080C6130:
-	.word 0x030001BC
+	.word gTextWidth
 _080C6134:
-	.word 0x0300013C
+	.word gSpritePriority
 _080C6138:
-	.word 0x080E80E0
+	.word gStrPauseOutOf3
 _080C613C:
 	add r0, sp, #0x34
 	bl PauseMenu_GetUnlockedMask
@@ -12409,7 +12423,7 @@ _080C6162:
 	movs r1, #2
 	bl TextSprite_CreateFromId
 	strh r0, [r7, #0x32]
-	ldr r4, _080C6274 @ =0x030001BC
+	ldr r4, _080C6274 @ =gTextWidth
 	movs r0, #0
 	ldrsh r1, [r4, r0]
 	lsrs r0, r1, #0x1f
@@ -12426,7 +12440,7 @@ _080C6162:
 	bl Sprite_SetPalette
 	movs r2, #0x32
 	ldrsh r0, [r7, r2]
-	ldr r1, _080C6278 @ =0x0300013C
+	ldr r1, _080C6278 @ =gSpritePriority
 	ldr r2, [r1]
 	movs r1, #5
 	bl Sprite_CopyAttributes
@@ -12502,7 +12516,7 @@ _080C6204:
 	lsls r3, r3, #1
 	adds r1, r7, r3
 	add r1, sb
-	ldr r0, _080C6274 @ =0x030001BC
+	ldr r0, _080C6274 @ =gTextWidth
 	ldrh r0, [r0]
 	strh r0, [r1]
 	mov r0, r8
@@ -12528,14 +12542,14 @@ _080C6204:
 _080C6270:
 	.word 0x00000359
 _080C6274:
-	.word 0x030001BC
+	.word gTextWidth
 _080C6278:
-	.word 0x0300013C
+	.word gSpritePriority
 _080C627C:
 	.word 0x00000293
 _080C6280:
 	adds r0, r5, #0
-	ldr r1, _080C62C8 @ =0x080E80E8
+	ldr r1, _080C62C8 @ =gStrPauseNoTime
 	bl SPrintf
 _080C6288:
 	adds r0, r5, #0
@@ -12550,7 +12564,7 @@ _080C6288:
 	lsls r3, r3, #1
 	adds r1, r7, r3
 	add r1, sb
-	ldr r0, _080C62CC @ =0x030001BC
+	ldr r0, _080C62CC @ =gTextWidth
 	ldrh r0, [r0]
 	strh r0, [r1]
 	adds r0, r5, #0
@@ -12567,9 +12581,9 @@ _080C6288:
 	b _080C62DA
 	.hword 0x0000 @ alignment padding
 _080C62C8:
-	.word 0x080E80E8
+	.word gStrPauseNoTime
 _080C62CC:
-	.word 0x030001BC
+	.word gTextWidth
 _080C62D0:
 	movs r0, #0xa8
 	bl Sprite_CreateDefault
@@ -12756,7 +12770,7 @@ _080C6440:
 	movs r1, #2
 	bl TextSprite_CreateFromId
 	strh r0, [r7, #0x32]
-	ldr r5, _080C65B4 @ =0x030001BC
+	ldr r5, _080C65B4 @ =gTextWidth
 	movs r2, #0
 	ldrsh r1, [r5, r2]
 	lsrs r0, r1, #0x1f
@@ -12773,7 +12787,7 @@ _080C6440:
 	bl Sprite_SetPalette
 	movs r1, #0x32
 	ldrsh r0, [r7, r1]
-	ldr r1, _080C65B8 @ =0x0300013C
+	ldr r1, _080C65B8 @ =gSpritePriority
 	ldr r2, [r1]
 	movs r1, #5
 	bl Sprite_CopyAttributes
@@ -12872,7 +12886,7 @@ _080C6524:
 	lsls r1, r1, #1
 	adds r0, r7, r1
 	add r0, r8
-	ldr r2, _080C65B4 @ =0x030001BC
+	ldr r2, _080C65B4 @ =gTextWidth
 	ldrh r1, [r2]
 	strh r1, [r0]
 	movs r0, #0x10
@@ -12901,7 +12915,7 @@ _080C6524:
 	lsls r3, r3, #1
 	adds r0, r7, r3
 	add r0, r8
-	ldr r2, _080C65B4 @ =0x030001BC
+	ldr r2, _080C65B4 @ =gTextWidth
 	ldrh r1, [r2]
 	strh r1, [r0]
 	adds r0, r4, #0
@@ -12921,9 +12935,9 @@ _080C6524:
 _080C65B0:
 	.word 0x0000035A
 _080C65B4:
-	.word 0x030001BC
+	.word gTextWidth
 _080C65B8:
-	.word 0x0300013C
+	.word gSpritePriority
 _080C65BC:
 	.word 0x0000035E
 _080C65C0:
@@ -12948,7 +12962,7 @@ _080C65D4:
 	movs r1, #2
 	movs r2, #0
 	bl Sprite_CopyAttributes
-	ldr r0, _080C6628 @ =0x080D238C
+	ldr r0, _080C6628 @ =gAreaVisitedFlags
 	lsls r4, r5, #1
 	adds r0, r4, r0
 	movs r2, #0
@@ -12975,9 +12989,9 @@ _080C65D4:
 	b _080C669E
 	.hword 0x0000 @ alignment padding
 _080C6628:
-	.word 0x080D238C
+	.word gAreaVisitedFlags
 _080C662C:
-	ldr r0, _080C6664 @ =0x080D237E
+	ldr r0, _080C6664 @ =gTrophyFlagsB
 	adds r0, r4, r0
 	movs r1, #0
 	ldrsh r0, [r0, r1]
@@ -13002,9 +13016,9 @@ _080C662C:
 	ldrsh r0, [r4, r1]
 	b _080C669E
 _080C6664:
-	.word 0x080D237E
+	.word gTrophyFlagsB
 _080C6668:
-	ldr r0, _080C66AC @ =0x080D2370
+	ldr r0, _080C66AC @ =gTrophyFlagsA
 	adds r0, r4, r0
 	movs r2, #0
 	ldrsh r0, [r0, r2]
@@ -13035,7 +13049,7 @@ _080C669E:
 	b _080C66BC
 	.hword 0x0000 @ alignment padding
 _080C66AC:
-	.word 0x080D2370
+	.word gTrophyFlagsA
 _080C66B0:
 	movs r0, #0xa8
 	bl Sprite_CreateDefault
@@ -13219,7 +13233,7 @@ _080C67C8:
 	adds r2, r6, #0
 	movs r3, #0
 	bl Sprite_Draw
-	ldr r0, _080C6870 @ =0x080D238C
+	ldr r0, _080C6870 @ =gAreaVisitedFlags
 	mov r3, sb
 	lsls r4, r3, #1
 	adds r0, r4, r0
@@ -13228,14 +13242,14 @@ _080C67C8:
 	bl GetGameFlag
 	cmp r0, #0
 	bne _080C6850
-	ldr r0, _080C6874 @ =0x080D237E
+	ldr r0, _080C6874 @ =gTrophyFlagsB
 	adds r0, r4, r0
 	movs r2, #0
 	ldrsh r0, [r0, r2]
 	bl GetGameFlag
 	cmp r0, #0
 	bne _080C6850
-	ldr r0, _080C6878 @ =0x080D2370
+	ldr r0, _080C6878 @ =gTrophyFlagsA
 	adds r0, r4, r0
 	movs r3, #0
 	ldrsh r0, [r0, r3]
@@ -13259,11 +13273,11 @@ _080C6850:
 _080C686C:
 	.word gLanguage
 _080C6870:
-	.word 0x080D238C
+	.word gAreaVisitedFlags
 _080C6874:
-	.word 0x080D237E
+	.word gTrophyFlagsB
 _080C6878:
-	.word 0x080D2370
+	.word gTrophyFlagsA
 _080C687C:
 	movs r3, #0xe9
 	lsls r3, r3, #1
@@ -13326,7 +13340,7 @@ _080C68E4:
 	movs r1, #2
 	bl TextSprite_CreateFromId
 	strh r0, [r7, #0x32]
-	ldr r6, _080C69BC @ =0x030001BC
+	ldr r6, _080C69BC @ =gTextWidth
 	movs r3, #0
 	ldrsh r1, [r6, r3]
 	lsrs r0, r1, #0x1f
@@ -13343,7 +13357,7 @@ _080C68E4:
 	bl Sprite_SetPalette
 	movs r2, #0x32
 	ldrsh r0, [r7, r2]
-	ldr r1, _080C69C0 @ =0x0300013C
+	ldr r1, _080C69C0 @ =gSpritePriority
 	ldr r2, [r1]
 	movs r1, #5
 	bl Sprite_CopyAttributes
@@ -13351,7 +13365,7 @@ _080C68E4:
 	movs r1, #0xc
 	bl AllocA
 	adds r4, r0, #0
-	ldr r5, _080C69C4 @ =0x080E80F4
+	ldr r5, _080C69C4 @ =gStrPausePageTitle
 	ldr r0, _080C69C8 @ =0x0000035D
 	movs r1, #0
 	bl GetText
@@ -13418,11 +13432,11 @@ _080C6974:
 _080C69B8:
 	.word 0x0000035B
 _080C69BC:
-	.word 0x030001BC
+	.word gTextWidth
 _080C69C0:
-	.word 0x0300013C
+	.word gSpritePriority
 _080C69C4:
-	.word 0x080E80F4
+	.word gStrPausePageTitle
 _080C69C8:
 	.word 0x0000035D
 _080C69CC:
@@ -13456,7 +13470,7 @@ _080C69F4:
 	movs r1, #2
 	bl TextSprite_CreateFromId
 	strh r0, [r7, #0x32]
-	ldr r0, _080C6A5C @ =0x030001BC
+	ldr r0, _080C6A5C @ =gTextWidth
 	movs r3, #0
 	ldrsh r1, [r0, r3]
 	lsrs r0, r1, #0x1f
@@ -13473,7 +13487,7 @@ _080C69F4:
 	bl Sprite_SetPalette
 	movs r2, #0x32
 	ldrsh r0, [r7, r2]
-	ldr r1, _080C6A60 @ =0x0300013C
+	ldr r1, _080C6A60 @ =gSpritePriority
 	ldr r2, [r1]
 	movs r1, #5
 	bl Sprite_CopyAttributes
@@ -13493,9 +13507,9 @@ _080C69F4:
 	str r0, [r7, #0x10]
 	bl PauseMenu_Draw_L7244
 _080C6A5C:
-	.word 0x030001BC
+	.word gTextWidth
 _080C6A60:
-	.word 0x0300013C
+	.word gSpritePriority
 _080C6A64:
 	ldr r0, [r7, #8]
 	adds r3, r7, #0
@@ -13517,7 +13531,7 @@ _080C6A82:
 	movs r1, #2
 	bl TextSprite_CreateFromId
 	strh r0, [r7, #0x32]
-	ldr r0, _080C6AC0 @ =0x030001BC
+	ldr r0, _080C6AC0 @ =gTextWidth
 	movs r2, #0
 	ldrsh r1, [r0, r2]
 	lsrs r0, r1, #0x1f
@@ -13526,7 +13540,7 @@ _080C6A82:
 	movs r0, #0x78
 	subs r0, r0, r1
 	strh r0, [r7, #0x34]
-	ldr r0, _080C6AC4 @ =0x0300004C
+	ldr r0, _080C6AC4 @ =gTextHeight
 	movs r3, #0
 	ldrsh r1, [r0, r3]
 	lsrs r0, r1, #0x1f
@@ -13543,9 +13557,9 @@ _080C6A82:
 	ldrsh r0, [r7, r2]
 	b _080C723A
 _080C6AC0:
-	.word 0x030001BC
+	.word gTextWidth
 _080C6AC4:
-	.word 0x0300004C
+	.word gTextHeight
 _080C6AC8:
 	ldr r0, [r7, #8]
 	adds r3, r7, #0
@@ -13578,7 +13592,7 @@ _080C6AFA:
 	adds r1, r4, #0
 	bl TextSprite_CreateFromId
 	strh r0, [r7, #0x32]
-	ldr r0, _080C6B68 @ =0x030001BC
+	ldr r0, _080C6B68 @ =gTextWidth
 	movs r2, #0
 	ldrsh r1, [r0, r2]
 	lsrs r0, r1, #0x1f
@@ -13587,7 +13601,7 @@ _080C6AFA:
 	movs r0, #0x78
 	subs r0, r0, r1
 	strh r0, [r7, #0x34]
-	ldr r0, _080C6B6C @ =0x0300004C
+	ldr r0, _080C6B6C @ =gTextHeight
 	movs r3, #0
 	ldrsh r1, [r0, r3]
 	lsrs r0, r1, #0x1f
@@ -13605,7 +13619,7 @@ _080C6AFA:
 _080C6B36:
 	movs r2, #0x32
 	ldrsh r0, [r7, r2]
-	ldr r1, _080C6B70 @ =0x0300013C
+	ldr r1, _080C6B70 @ =gSpritePriority
 	ldr r2, [r1]
 	movs r1, #5
 	bl Sprite_CopyAttributes
@@ -13628,11 +13642,11 @@ _080C6B36:
 _080C6B64:
 	.word gLanguage
 _080C6B68:
-	.word 0x030001BC
+	.word gTextWidth
 _080C6B6C:
-	.word 0x0300004C
+	.word gTextHeight
 _080C6B70:
-	.word 0x0300013C
+	.word gSpritePriority
 _080C6B74:
 	ldr r0, [r7, #8]
 	adds r3, r7, #0
@@ -13654,7 +13668,7 @@ _080C6B92:
 	movs r1, #2
 	bl TextSprite_CreateFromId
 	strh r0, [r7, #0x32]
-	ldr r0, _080C6BD0 @ =0x030001BC
+	ldr r0, _080C6BD0 @ =gTextWidth
 	movs r2, #0
 	ldrsh r1, [r0, r2]
 	lsrs r0, r1, #0x1f
@@ -13663,7 +13677,7 @@ _080C6B92:
 	movs r0, #0x78
 	subs r0, r0, r1
 	strh r0, [r7, #0x34]
-	ldr r0, _080C6BD4 @ =0x0300004C
+	ldr r0, _080C6BD4 @ =gTextHeight
 	movs r3, #0
 	ldrsh r1, [r0, r3]
 	lsrs r0, r1, #0x1f
@@ -13680,9 +13694,9 @@ _080C6B92:
 	ldrsh r0, [r7, r2]
 	b _080C723A
 _080C6BD0:
-	.word 0x030001BC
+	.word gTextWidth
 _080C6BD4:
-	.word 0x0300004C
+	.word gTextHeight
 _080C6BD8:
 	ldr r0, [r7, #8]
 	adds r3, r7, #0
@@ -13708,7 +13722,7 @@ _080C6BF6:
 	movs r2, #2
 	bl TextSprite_CreateFromLine
 	strh r0, [r7, #0x32]
-	ldr r0, _080C6D94 @ =0x030001BC
+	ldr r0, _080C6D94 @ =gTextWidth
 	movs r2, #0
 	ldrsh r1, [r0, r2]
 	lsrs r0, r1, #0x1f
@@ -13725,11 +13739,11 @@ _080C6BF6:
 	bl Sprite_SetPalette
 	movs r1, #0x32
 	ldrsh r0, [r7, r1]
-	ldr r1, _080C6D98 @ =0x0300013C
+	ldr r1, _080C6D98 @ =gSpritePriority
 	ldr r2, [r1]
 	movs r1, #5
 	bl Sprite_CopyAttributes
-	ldr r2, _080C6D9C @ =0x08549540
+	ldr r2, _080C6D9C @ =gLevelTable
 	mov sl, r2
 	movs r3, #0
 	str r3, [sp, #0x84]
@@ -13822,7 +13836,7 @@ _080C6BF6:
 	bl Sprite_SetScale
 	movs r3, #0
 	mov sb, r3
-	ldr r0, _080C6DA0 @ =0x080D3BA8
+	ldr r0, _080C6DA0 @ =gPauseMenuCounts
 	ldr r0, [r0]
 	adds r1, r7, #0
 	adds r1, #0xc6
@@ -13897,13 +13911,13 @@ _080C6D60:
 	bl PauseMenu_DrawLine
 	b _080C6DBA
 _080C6D94:
-	.word 0x030001BC
+	.word gTextWidth
 _080C6D98:
-	.word 0x0300013C
+	.word gSpritePriority
 _080C6D9C:
-	.word 0x08549540
+	.word gLevelTable
 _080C6DA0:
-	.word 0x080D3BA8
+	.word gPauseMenuCounts
 _080C6DA4:
 	add r0, sp, #0x48
 	str r0, [sp]
@@ -13943,7 +13957,7 @@ _080C6DE0:
 	adds r1, r7, r3
 	b _080C6DFC
 _080C6DEE:
-	ldr r0, _080C6E10 @ =0x080E80FC
+	ldr r0, _080C6E10 @ =gStrPauseUnknown1
 	movs r1, #0
 	bl TextSprite_Create
 _080C6DF6:
@@ -13962,7 +13976,7 @@ _080C6DFC:
 	movs r0, #0
 	b _080C6E1A
 _080C6E10:
-	.word 0x080E80FC
+	.word gStrPauseUnknown1
 _080C6E14:
 	adds r0, r1, #0
 	bl GoldenFeather_IsCollected
@@ -13982,7 +13996,7 @@ _080C6E2A:
 	adds r1, r7, r3
 	b _080C6E46
 _080C6E38:
-	ldr r0, _080C6EB4 @ =0x080E80FC
+	ldr r0, _080C6EB4 @ =gStrPauseUnknown1
 	movs r1, #0
 	bl TextSprite_Create
 _080C6E40:
@@ -14030,7 +14044,7 @@ _080C6E94:
 	ldr r2, [sp, #0x50]
 	ldr r3, [sp, #0x4c]
 	ldr r0, [sp, #0x88]
-	ldr r1, _080C6EB8 @ =0x080E8100
+	ldr r1, _080C6EB8 @ =gStrPauseOutOf
 	bl SPrintf
 	ldr r0, [sp, #0x88]
 	movs r1, #0
@@ -14040,11 +14054,11 @@ _080C6E94:
 	adds r1, r7, r2
 	b _080C6ECA
 _080C6EB4:
-	.word 0x080E80FC
+	.word gStrPauseUnknown1
 _080C6EB8:
-	.word 0x080E8100
+	.word gStrPauseOutOf
 _080C6EBC:
-	ldr r0, _080C7000 @ =0x080E8108
+	ldr r0, _080C7000 @ =gStrPauseUnknown3
 	movs r1, #0
 	bl TextSprite_Create
 	movs r3, #0xa6
@@ -14090,7 +14104,7 @@ _080C6F14:
 	add sb, r2
 	movs r3, #0x14
 	add sl, r3
-	ldr r0, _080C7004 @ =0x080D3BA8
+	ldr r0, _080C7004 @ =gPauseMenuCounts
 	ldr r0, [r0]
 	cmp sb, r0
 	bge _080C6F26
@@ -14170,7 +14184,7 @@ _080C6F40:
 	blt _080C6FC8
 	b PauseMenu_DrawHeader
 _080C6FC8:
-	ldr r0, _080C7008 @ =0x03000140
+	ldr r0, _080C7008 @ =gSprites
 	mov sl, r0
 	movs r5, #0x44
 	movs r1, #0x47
@@ -14200,11 +14214,11 @@ _080C6FD6:
 	b _080C7016
 	.hword 0x0000 @ alignment padding
 _080C7000:
-	.word 0x080E8108
+	.word gStrPauseUnknown3
 _080C7004:
-	.word 0x080D3BA8
+	.word gPauseMenuCounts
 _080C7008:
-	.word 0x03000140
+	.word gSprites
 _080C700C:
 	cmp r0, #0xa7
 	bne _080C701E
@@ -14316,7 +14330,7 @@ _080C70D2:
 	movs r2, #2
 	bl TextSprite_CreateFromLine
 	strh r0, [r7, #0x32]
-	ldr r0, _080C7170 @ =0x030001BC
+	ldr r0, _080C7170 @ =gTextWidth
 	movs r2, #0
 	ldrsh r1, [r0, r2]
 	lsrs r0, r1, #0x1f
@@ -14333,7 +14347,7 @@ _080C70D2:
 	bl Sprite_SetPalette
 	movs r1, #0x32
 	ldrsh r0, [r7, r1]
-	ldr r1, _080C7174 @ =0x0300013C
+	ldr r1, _080C7174 @ =gSpritePriority
 	ldr r2, [r1]
 	movs r1, #5
 	bl Sprite_CopyAttributes
@@ -14387,9 +14401,9 @@ _080C7138:
 	b _080C7190
 	.hword 0x0000 @ alignment padding
 _080C7170:
-	.word 0x030001BC
+	.word gTextWidth
 _080C7174:
-	.word 0x0300013C
+	.word gSpritePriority
 _080C7178:
 	str r5, [sp]
 	mov r2, sl
@@ -14467,7 +14481,7 @@ _080C7204:
 	adds r0, r5, #0
 	bl TextSprite_Create
 	strh r0, [r7, #0x32]
-	ldr r0, _080C72F0 @ =0x030001BC
+	ldr r0, _080C72F0 @ =gTextWidth
 	movs r2, #0
 	ldrsh r1, [r0, r2]
 	lsrs r0, r1, #0x1f
@@ -14476,7 +14490,7 @@ _080C7204:
 	movs r0, #0x78
 	subs r0, r0, r1
 	strh r0, [r7, #0x34]
-	ldr r0, _080C72F4 @ =0x0300004C
+	ldr r0, _080C72F4 @ =gTextHeight
 	movs r3, #0
 	ldrsh r1, [r0, r3]
 	lsrs r0, r1, #0x1f
@@ -14490,7 +14504,7 @@ _080C7204:
 	movs r1, #0x32
 	ldrsh r0, [r7, r1]
 _080C723A:
-	ldr r1, _080C72F8 @ =0x0300013C
+	ldr r1, _080C72F8 @ =gSpritePriority
 	ldr r2, [r1]
 	movs r1, #5
 	bl Sprite_CopyAttributes
@@ -14585,11 +14599,11 @@ _080C727C:
 	b _080C7338
 	.hword 0x0000 @ alignment padding
 _080C72F0:
-	.word 0x030001BC
+	.word gTextWidth
 _080C72F4:
-	.word 0x0300004C
+	.word gTextHeight
 _080C72F8:
-	.word 0x0300013C
+	.word gSpritePriority
 _080C72FC:
 	adds r0, r6, r5
 	movs r1, #0
@@ -14736,23 +14750,23 @@ PauseMenu_VBlank:
 	thumb_func_start PauseMenu_Destroy
 PauseMenu_Destroy:
 	push {lr}
-	ldr r0, _080C7428 @ =0x030005C0
+	ldr r0, _080C7428 @ =gFrontend
 	ldr r0, [r0]
 	ldr r0, [r0, #0x14]
 	bl Free
 	pop {r0}
 	bx r0
 _080C7428:
-	.word 0x030005C0
+	.word gFrontend
 
 	thumb_func_start RaceTrack_AllocObjects
 RaceTrack_AllocObjects:
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	adds r6, r1, #0
-	ldr r0, _080C7470 @ =0x030036B8
+	ldr r0, _080C7470 @ =gRaceObjects
 	str r5, [r0]
-	ldr r4, _080C7474 @ =0x030036AC
+	ldr r4, _080C7474 @ =gRaceObjectIndex
 	adds r0, r6, #1
 	movs r1, #8
 	bl AllocA
@@ -14784,9 +14798,9 @@ _080C7466:
 	bx r0
 	.hword 0x0000 @ alignment padding
 _080C7470:
-	.word 0x030036B8
+	.word gRaceObjects
 _080C7474:
-	.word 0x030036AC
+	.word gRaceObjectIndex
 
 	thumb_func_start ExpressoCpu_RollMistake
 ExpressoCpu_RollMistake:
@@ -14805,7 +14819,7 @@ ExpressoCpu_RollMistake:
 	movs r0, #0xf0
 	bl Divide
 	adds r3, r0, #1
-	ldr r0, _080C74C8 @ =0x03003704
+	ldr r0, _080C74C8 @ =gRace
 	ldr r0, [r0]
 	ldr r0, [r0, #0x58]
 	cmp r3, r0
@@ -14825,19 +14839,19 @@ _080C74AC:
 	rsbs r0, r0, #0
 	cmp r1, r0
 	beq _080C74D0
-	ldr r0, _080C74CC @ =0x030036B8
+	ldr r0, _080C74CC @ =gRaceObjects
 	lsls r1, r1, #3
 	ldr r0, [r0]
 	adds r7, r0, r1
 	b _080C7548
 	.hword 0x0000 @ alignment padding
 _080C74C8:
-	.word 0x03003704
+	.word gRace
 _080C74CC:
-	.word 0x030036B8
+	.word gRaceObjects
 _080C74D0:
-	ldr r2, _080C74F8 @ =0x030036B8
-	ldr r0, _080C74FC @ =0x030036AC
+	ldr r2, _080C74F8 @ =gRaceObjects
+	ldr r0, _080C74FC @ =gRaceObjectIndex
 	ldr r0, [r0]
 	adds r0, r0, r3
 	ldrb r1, [r0]
@@ -14857,9 +14871,9 @@ _080C74D0:
 	b _080C7548
 	.hword 0x0000 @ alignment padding
 _080C74F8:
-	.word 0x030036B8
+	.word gRaceObjects
 _080C74FC:
-	.word 0x030036AC
+	.word gRaceObjectIndex
 _080C7500:
 	cmp r6, #3
 	beq _080C7544
@@ -14909,7 +14923,7 @@ _080C7548:
 _080C754C:
 	movs r0, #0
 	ldrsh r1, [r7, r0]
-	ldr r0, _080C756C @ =0x03003704
+	ldr r0, _080C756C @ =gRace
 	ldr r0, [r0]
 	ldr r0, [r0, #0x5c]
 	mov r2, r8
@@ -14924,13 +14938,13 @@ _080C754C:
 	pop {r1}
 	bx r1
 _080C756C:
-	.word 0x03003704
+	.word gRace
 
 	thumb_func_start ExpressoCpu_SetSkill
 ExpressoCpu_SetSkill:
 	adds r2, r1, #0
 	adds r2, #0x8c
-	ldr r0, _080C7584 @ =0x030036B8
+	ldr r0, _080C7584 @ =gRaceObjects
 	ldr r0, [r0]
 	str r0, [r2]
 	adds r1, #0x90
@@ -14939,7 +14953,7 @@ ExpressoCpu_SetSkill:
 	str r0, [r1]
 	bx lr
 _080C7584:
-	.word 0x030036B8
+	.word gRaceObjects
 
 	thumb_func_start ExpressoCpu_ChooseInput
 ExpressoCpu_ChooseInput:
@@ -14951,11 +14965,11 @@ ExpressoCpu_ChooseInput:
 	sub sp, #0x20
 	mov sl, r0
 	adds r5, r1, #0
-	ldr r0, _080C75E8 @ =0x03003704
+	ldr r0, _080C75E8 @ =gRace
 	ldr r0, [r0]
 	ldr r2, [r0, #0x64]
 	lsls r1, r2, #3
-	ldr r0, _080C75EC @ =0x087FB4C0
+	ldr r0, _080C75EC @ =gExpressoCpuInputs
 	adds r1, r1, r0
 	mov r8, r1
 	adds r4, r5, #0
@@ -14992,9 +15006,9 @@ _080C75CC:
 	b _080C75F4
 	.hword 0x0000 @ alignment padding
 _080C75E8:
-	.word 0x03003704
+	.word gRace
 _080C75EC:
-	.word 0x087FB4C0
+	.word gExpressoCpuInputs
 _080C75F0:
 	adds r0, r5, #0
 	movs r1, #1
@@ -15007,7 +15021,7 @@ _080C75FA:
 	str r1, [sp, #0xc]
 	ldr r0, [r5, #0x10]
 	asrs r4, r0, #8
-	ldr r0, _080C7674 @ =0x03003704
+	ldr r0, _080C7674 @ =gRace
 	ldr r0, [r0]
 	ldr r0, [r0, #0x5c]
 	ldr r7, [r5, #0x18]
@@ -15064,7 +15078,7 @@ _080C766A:
 	b _080C769A
 	.hword 0x0000 @ alignment padding
 _080C7674:
-	.word 0x03003704
+	.word gRace
 _080C7678:
 	ldr r0, [sp, #8]
 	ldr r2, [sp, #0xc]
@@ -15140,7 +15154,7 @@ _080C76F0:
 	beq _080C7716
 	adds r0, r5, #0
 	adds r0, #0x84
-	ldr r1, _080C7740 @ =0x03003704
+	ldr r1, _080C7740 @ =gRace
 	ldr r1, [r1]
 	ldr r2, [r1, #0x64]
 	movs r1, #0xb
@@ -15170,7 +15184,7 @@ _080C7736:
 	b _080C77A2
 	.hword 0x0000 @ alignment padding
 _080C7740:
-	.word 0x03003704
+	.word gRace
 _080C7744:
 	mov r0, r8
 	ldrb r2, [r0]
@@ -15478,7 +15492,7 @@ ExpressoCpu_IsBoostNear:
 	mov r8, r3
 	movs r4, #0
 	movs r5, #0
-	ldr r1, _080C79B4 @ =0x03003704
+	ldr r1, _080C79B4 @ =gRace
 	ldr r0, [r1]
 	ldr r0, [r0, #0x78]
 	cmp r4, r0
@@ -15515,7 +15529,7 @@ _080C7974:
 	orrs r4, r0
 	b _080C79CE
 _080C79B4:
-	.word 0x03003704
+	.word gRace
 _080C79B8:
 	cmp r0, r6
 	bge _080C79C2
@@ -15524,7 +15538,7 @@ _080C79B8:
 	b _080C79CE
 _080C79C2:
 	adds r5, #1
-	ldr r1, _080C79DC @ =0x03003704
+	ldr r1, _080C79DC @ =gRace
 	ldr r0, [r1]
 	ldr r0, [r0, #0x78]
 	cmp r5, r0
@@ -15538,7 +15552,7 @@ _080C79CE:
 	pop {r1}
 	bx r1
 _080C79DC:
-	.word 0x03003704
+	.word gRace
 
 	thumb_func_start ExpressoCpu_IsItemNear
 ExpressoCpu_IsItemNear:
@@ -15551,7 +15565,7 @@ ExpressoCpu_IsItemNear:
 	mov r8, r3
 	movs r4, #0
 	movs r5, #0
-	ldr r1, _080C7A44 @ =0x03003704
+	ldr r1, _080C7A44 @ =gRace
 	ldr r0, [r1]
 	adds r0, #0x80
 	ldr r0, [r0]
@@ -15592,7 +15606,7 @@ _080C79FE:
 	b _080C7A60
 	.hword 0x0000 @ alignment padding
 _080C7A44:
-	.word 0x03003704
+	.word gRace
 _080C7A48:
 	cmp r0, r6
 	bge _080C7A52
@@ -15601,7 +15615,7 @@ _080C7A48:
 	b _080C7A60
 _080C7A52:
 	adds r5, #1
-	ldr r1, _080C7A70 @ =0x03003704
+	ldr r1, _080C7A70 @ =gRace
 	ldr r0, [r1]
 	adds r0, #0x80
 	ldr r0, [r0]
@@ -15617,7 +15631,7 @@ _080C7A60:
 	bx r1
 	.hword 0x0000 @ alignment padding
 _080C7A70:
-	.word 0x03003704
+	.word gRace
 
 	thumb_func_start ExpressoCpu_IsFeatherNear
 ExpressoCpu_IsFeatherNear:
@@ -15632,7 +15646,7 @@ ExpressoCpu_IsFeatherNear:
 	mov r8, r3
 	movs r4, #0
 	movs r5, #0
-	ldr r1, _080C7AD4 @ =0x03003704
+	ldr r1, _080C7AD4 @ =gRace
 	ldr r0, [r1]
 	ldr r0, [r0, #0x7c]
 	cmp r4, r0
@@ -15669,7 +15683,7 @@ _080C7A94:
 	orrs r4, r0
 	b _080C7AF8
 _080C7AD4:
-	.word 0x03003704
+	.word gRace
 _080C7AD8:
 	cmp r0, r6
 	bge _080C7AE2
@@ -15684,7 +15698,7 @@ _080C7AE2:
 	orrs r4, r0
 _080C7AEC:
 	adds r5, #1
-	ldr r1, _080C7B08 @ =0x03003704
+	ldr r1, _080C7B08 @ =gRace
 	ldr r0, [r1]
 	ldr r0, [r0, #0x7c]
 	cmp r5, r0
@@ -15699,7 +15713,7 @@ _080C7AF8:
 	pop {r1}
 	bx r1
 _080C7B08:
-	.word 0x03003704
+	.word gRace
 
 	thumb_func_start Expresso_RespawnOnTrack
 Expresso_RespawnOnTrack:
@@ -15716,7 +15730,7 @@ Expresso_RespawnOnTrack:
 	bl Divide
 	adds r4, r0, #0
 	movs r7, #0
-	ldr r0, _080C7B80 @ =0x03003704
+	ldr r0, _080C7B80 @ =gRace
 	ldr r0, [r0]
 	ldr r0, [r0, #0x58]
 	cmp r4, r0
@@ -15727,7 +15741,7 @@ _080C7B32:
 	cmp r4, r0
 	bge _080C7B32
 _080C7B3A:
-	ldr r5, _080C7B80 @ =0x03003704
+	ldr r5, _080C7B80 @ =gRace
 	ldr r0, [r5]
 	ldr r0, [r0, #0x54]
 	adds r0, r0, r4
@@ -15762,7 +15776,7 @@ _080C7B68:
 	bne _080C7B68
 	b _080C7BA4
 _080C7B80:
-	.word 0x03003704
+	.word gRace
 _080C7B84:
 	ldr r0, [r5]
 	ldr r0, [r0, #0x54]
@@ -15782,7 +15796,7 @@ _080C7B96:
 	cmp r0, #0
 	bne _080C7B8E
 _080C7BA4:
-	ldr r0, _080C7C10 @ =0x03003704
+	ldr r0, _080C7C10 @ =gRace
 	ldr r0, [r0]
 	ldr r0, [r0, #0x5c]
 	adds r1, r7, #0
@@ -15835,7 +15849,7 @@ _080C7BA4:
 	pop {r0}
 	bx r0
 _080C7C10:
-	.word 0x03003704
+	.word gRace
 
 	thumb_func_start RaceItem309_Init
 RaceItem309_Init:
@@ -15871,7 +15885,7 @@ RaceItem309_Init:
 	ldr r2, _080C7C64 @ =0xFFFFF7FF
 	ands r1, r2
 	str r1, [r0, #0xc]
-	ldr r1, _080C7C68 @ =0x080C7CED
+	ldr r1, _080C7C68 @ =RaceItem_StateIdle+1
 	str r1, [r0, #0x20]
 	pop {r4}
 	pop {r0}
@@ -15939,7 +15953,7 @@ _080C7CB6:
 	blt _080C7CE0
 	movs r0, #0
 	str r0, [r4, #0x78]
-	ldr r0, _080C7CE8 @ =0x080C7CED
+	ldr r0, _080C7CE8 @ =RaceItem_StateIdle+1
 	str r0, [r4, #0x20]
 	ldr r0, [r4, #0xc]
 	movs r1, #0x41
@@ -16048,7 +16062,7 @@ _080C7D74:
 	adds r2, r6, #0
 	bl Actor_Spawn
 	adds r6, r0, #0
-	ldr r2, _080C7DB0 @ =0x0300016C
+	ldr r2, _080C7DB0 @ =gActors
 	movs r0, #0x9c
 	adds r1, r6, #0
 	muls r1, r0, r1
@@ -16073,7 +16087,7 @@ _080C7D74:
 	pop {r1}
 	bx r1
 _080C7DB0:
-	.word 0x0300016C
+	.word gActors
 
 	thumb_func_start RaceItem_Collect
 RaceItem_Collect:
@@ -16081,10 +16095,10 @@ RaceItem_Collect:
 	adds r2, r0, #0
 	ldr r3, [r2, #0x7c]
 	ldr r1, [r2, #0x20]
-	ldr r0, _080C7DEC @ =0x080C7CED
+	ldr r0, _080C7DEC @ =RaceItem_StateIdle+1
 	cmp r1, r0
 	beq _080C7DC8
-	ldr r0, _080C7DF0 @ =0x080C7D09
+	ldr r0, _080C7DF0 @ =RaceItem_StateNone+1
 	cmp r1, r0
 	bne _080C7E0C
 _080C7DC8:
@@ -16103,7 +16117,7 @@ _080C7DC8:
 	ldr r0, _080C7DF8 @ =0x00000135
 	cmp r1, r0
 	bne _080C7E00
-	ldr r0, _080C7DFC @ =0x080C7CA5
+	ldr r0, _080C7DFC @ =RaceItem_Respawn+1
 	b _080C7E02
 	.hword 0x0000 @ alignment padding
 _080C7DEC:
@@ -16117,7 +16131,7 @@ _080C7DF8:
 _080C7DFC:
 	.word RaceItem_Respawn+1
 _080C7E00:
-	ldr r0, _080C7E08 @ =0x080C7D05
+	ldr r0, _080C7E08 @ =RaceItem_StateTaken+1
 _080C7E02:
 	str r0, [r2, #0x20]
 	movs r0, #1
@@ -16135,10 +16149,10 @@ _080C7E0E:
 RaceItem_IsAvailable:
 	push {lr}
 	ldr r1, [r0, #0x20]
-	ldr r0, _080C7E28 @ =0x080C7CED
+	ldr r0, _080C7E28 @ =RaceItem_StateIdle+1
 	cmp r1, r0
 	beq _080C7E24
-	ldr r0, _080C7E2C @ =0x080C7D09
+	ldr r0, _080C7E2C @ =RaceItem_StateNone+1
 	cmp r1, r0
 	bne _080C7E30
 _080C7E24:
@@ -16201,7 +16215,7 @@ RaceItem_LoadState:
 	str r1, [r5, #0x20]
 	ldr r2, [r4, #0x20]
 	str r2, [r5, #0x78]
-	ldr r0, _080C7EA4 @ =0x080C7CA5
+	ldr r0, _080C7EA4 @ =RaceItem_Respawn+1
 	cmp r1, r0
 	bne _080C7E9A
 	cmp r2, #0
@@ -16223,7 +16237,7 @@ RaceItems_SaveState:
 	push {r4, r5, r6, lr}
 	adds r1, r0, #0
 	movs r4, #0
-	ldr r2, _080C7EEC @ =0x03003704
+	ldr r2, _080C7EEC @ =gRace
 	ldr r0, [r2]
 	adds r0, #0x80
 	ldr r0, [r0]
@@ -16256,14 +16270,14 @@ _080C7EE6:
 	pop {r0}
 	bx r0
 _080C7EEC:
-	.word 0x03003704
+	.word gRace
 
 	thumb_func_start RaceItems_LoadState
 RaceItems_LoadState:
 	push {r4, r5, r6, lr}
 	adds r1, r0, #0
 	movs r4, #0
-	ldr r2, _080C7F34 @ =0x03003704
+	ldr r2, _080C7F34 @ =gRace
 	ldr r0, [r2]
 	adds r0, #0x80
 	ldr r0, [r0]
@@ -16296,7 +16310,7 @@ _080C7F2E:
 	pop {r0}
 	bx r0
 _080C7F34:
-	.word 0x03003704
+	.word gRace
 
 	thumb_func_start RaceBoost_Init
 RaceBoost_Init:
@@ -16377,7 +16391,7 @@ Race_SpawnBoosts:
 	adds r1, r5, #0
 	adds r2, r6, #0
 	bl Actor_Spawn
-	ldr r2, _080C7FEC @ =0x0300016C
+	ldr r2, _080C7FEC @ =gActors
 	movs r1, #0x9c
 	muls r1, r0, r1
 	ldr r3, [r2]
@@ -16397,7 +16411,7 @@ Race_SpawnBoosts:
 _080C7FE8:
 	.word 0x00000133
 _080C7FEC:
-	.word 0x0300016C
+	.word gActors
 
 	thumb_func_start RaceBoost_FindNearest
 RaceBoost_FindNearest:
@@ -16446,7 +16460,7 @@ Expresso_Init:
 	ldr r1, [r4, #0x18]
 	movs r0, #1
 	strb r0, [r1, #0x11]
-	ldr r0, _080C80D0 @ =0x080C8849
+	ldr r0, _080C80D0 @ =Expresso_StateGround+1
 	str r0, [r4, #0x20]
 	movs r1, #0xa0
 	lsls r1, r1, #5
@@ -16478,7 +16492,7 @@ Expresso_Init:
 	adds r0, r4, #0
 	adds r1, r7, #0
 	bl Expresso_SetPalette
-	ldr r0, _080C80DC @ =0x03003704
+	ldr r0, _080C80DC @ =gRace
 	ldr r0, [r0]
 	ldr r1, _080C80E0 @ =0x0000029A
 	adds r0, r0, r1
@@ -16491,7 +16505,7 @@ Expresso_Init:
 	strh r0, [r1]
 	movs r2, #0
 	ldrsh r0, [r1, r2]
-	ldr r1, _080C80E4 @ =0x0300013C
+	ldr r1, _080C80E4 @ =gSpritePriority
 	ldr r2, [r1]
 	movs r1, #1
 	bl Sprite_CopyAttributes
@@ -16516,11 +16530,11 @@ _080C80D4:
 _080C80D8:
 	.word 0xFFFFF3FF
 _080C80DC:
-	.word 0x03003704
+	.word gRace
 _080C80E0:
 	.word 0x0000029A
 _080C80E4:
-	.word 0x0300013C
+	.word gSpritePriority
 _080C80E8:
 	.word 0x0000FFFF
 _080C80EC:
@@ -16531,7 +16545,7 @@ Expresso_DrawTrail:
 	push {r4, r5, r6, r7, lr}
 	adds r7, r0, #0
 	adds r6, r1, #0
-	ldr r0, _080C8170 @ =0x03003704
+	ldr r0, _080C8170 @ =gRace
 	ldr r0, [r0]
 	ldr r0, [r0, #8]
 	subs r0, #7
@@ -16552,7 +16566,7 @@ Expresso_DrawTrail:
 	asrs r0, r0, #0x10
 	cmp r0, r5
 	beq _080C8154
-	ldr r2, _080C8174 @ =0x03000140
+	ldr r2, _080C8174 @ =gSprites
 	movs r0, #0
 	ldrsh r1, [r4, r0]
 	movs r0, #0x34
@@ -16592,9 +16606,9 @@ _080C816A:
 	pop {r0}
 	bx r0
 _080C8170:
-	.word 0x03003704
+	.word gRace
 _080C8174:
-	.word 0x03000140
+	.word gSprites
 _080C8178:
 	.word 0x00000115
 
@@ -16658,7 +16672,7 @@ _080C81DA:
 	rsbs r0, r0, #0
 	cmp r1, r0
 	beq _080C8226
-	ldr r0, _080C8200 @ =0x03003704
+	ldr r0, _080C8200 @ =gRace
 	ldr r0, [r0]
 	ldr r0, [r0, #8]
 	subs r0, #7
@@ -16671,7 +16685,7 @@ _080C81DA:
 _080C81FC:
 	.word 0x0000FFFF
 _080C8200:
-	.word 0x03003704
+	.word gRace
 _080C8204:
 	movs r1, #0
 	ldrsh r0, [r4, r1]
@@ -16761,7 +16775,7 @@ Expresso_Update:
 Expresso_DrawPlayerMarker:
 	push {r4, r5, r6, r7, lr}
 	adds r7, r1, #0
-	ldr r0, _080C82E0 @ =0x03003704
+	ldr r0, _080C82E0 @ =gRace
 	ldr r0, [r0]
 	movs r1, #0xa6
 	lsls r1, r1, #2
@@ -16769,7 +16783,7 @@ Expresso_DrawPlayerMarker:
 	ldrb r0, [r0]
 	cmp r0, #0
 	beq _080C8360
-	ldr r0, _080C82E4 @ =0x0300002C
+	ldr r0, _080C82E4 @ =gLinkActive
 	ldrb r0, [r0]
 	cmp r0, #0
 	beq _080C82E8
@@ -16777,9 +16791,9 @@ Expresso_DrawPlayerMarker:
 	adds r1, r0, #0
 	b _080C82EA
 _080C82E0:
-	.word 0x03003704
+	.word gRace
 _080C82E4:
-	.word 0x0300002C
+	.word gLinkActive
 _080C82E8:
 	movs r1, #0
 _080C82EA:
@@ -16790,7 +16804,7 @@ _080C82EA:
 	asrs r0, r0, #0x18
 	cmp r0, r1
 	bne _080C8360
-	ldr r5, _080C8368 @ =0x03003704
+	ldr r5, _080C8368 @ =gRace
 	ldr r0, [r5]
 	ldr r4, _080C836C @ =0x00000292
 	adds r0, r0, r4
@@ -16845,7 +16859,7 @@ _080C8360:
 	bx r0
 	.hword 0x0000 @ alignment padding
 _080C8368:
-	.word 0x03003704
+	.word gRace
 _080C836C:
 	.word 0x00000292
 _080C8370:
@@ -16872,7 +16886,7 @@ Expresso_UpdateFlapSfx:
 	sub sp, #0xc
 	mov r8, r0
 	mov sb, r1
-	ldr r5, _080C83DC @ =0x03003704
+	ldr r5, _080C83DC @ =gRace
 	ldr r0, [r5]
 	movs r4, #0xa7
 	lsls r4, r4, #2
@@ -16906,7 +16920,7 @@ Expresso_UpdateFlapSfx:
 	beq _080C83E6
 	b _080C84A2
 _080C83DC:
-	.word 0x03003704
+	.word gRace
 _080C83E0:
 	cmp r0, #2
 	beq _080C8474
@@ -17025,7 +17039,7 @@ _080C84A2:
 	cmp r0, #2
 	bne _080C84DC
 	ldr r4, _080C84EC @ =0x00000103
-	ldr r0, _080C84F0 @ =0x03003704
+	ldr r0, _080C84F0 @ =gRace
 	ldr r0, [r0]
 	movs r1, #0xa7
 	lsls r1, r1, #2
@@ -17053,7 +17067,7 @@ _080C84DC:
 _080C84EC:
 	.word 0x00000103
 _080C84F0:
-	.word 0x03003704
+	.word gRace
 
 	thumb_func_start Expresso_UpdateLanding
 Expresso_UpdateLanding:
@@ -17110,7 +17124,7 @@ Expresso_StateAir:
 	ldr r1, [r6, #0x78]
 	cmp r1, #0
 	bne _080C8562
-	ldr r0, _080C857C @ =0x087FB55C
+	ldr r0, _080C857C @ =gAnim_Expresso_Air
 	str r0, [r4]
 	ldr r0, [r6, #0x18]
 	str r1, [r0, #0x1c]
@@ -17132,7 +17146,7 @@ _080C8562:
 	adds r7, #0x6a
 	b _080C859C
 _080C857C:
-	.word 0x087FB55C
+	.word gAnim_Expresso_Air
 _080C8580:
 	adds r2, r4, #0
 	adds r2, #0x6a
@@ -17346,7 +17360,7 @@ _080C86F8:
 _080C86FA:
 	ldr r0, _080C8740 @ =0xFFFFFB40
 	str r0, [r4, #8]
-	ldr r0, _080C8744 @ =0x03003704
+	ldr r0, _080C8744 @ =gRace
 	ldr r0, [r0]
 	movs r1, #0xc2
 	lsls r1, r1, #1
@@ -17382,7 +17396,7 @@ _080C871A:
 _080C8740:
 	.word 0xFFFFFB40
 _080C8744:
-	.word 0x03003704
+	.word gRace
 _080C8748:
 	.word 0x0000017F
 _080C874C:
@@ -17470,7 +17484,7 @@ _080C87C2:
 	ands r0, r1
 	cmp r0, #0
 	beq _080C87FC
-	ldr r0, _080C87F8 @ =0x080C8999
+	ldr r0, _080C87F8 @ =Expresso_StateFlap+1
 	str r0, [r6, #0x20]
 	movs r0, #0
 	str r0, [r6, #0x78]
@@ -17508,7 +17522,7 @@ _080C882A:
 	ldr r1, [r4, #0xc]
 	cmp r1, #0
 	bne _080C883C
-	ldr r0, _080C8844 @ =0x080C8849
+	ldr r0, _080C8844 @ =Expresso_StateGround+1
 	str r0, [r6, #0x20]
 	str r1, [r6, #0x78]
 _080C883C:
@@ -17531,7 +17545,7 @@ Expresso_StateGround:
 	bne _080C8870
 	str r1, [r4, #4]
 	str r1, [r4, #0xc]
-	ldr r0, _080C88D8 @ =0x087FB554
+	ldr r0, _080C88D8 @ =gAnim_Expresso_Ground
 	str r0, [r4]
 	ldr r0, [r5, #0x18]
 	str r1, [r0, #0x1c]
@@ -17561,7 +17575,7 @@ _080C8870:
 	mov r8, r0
 	cmp r7, #0
 	bne _080C88E4
-	ldr r0, _080C88DC @ =0x03003704
+	ldr r0, _080C88DC @ =gRace
 	ldr r0, [r0]
 	movs r1, #0xe6
 	lsls r1, r1, #1
@@ -17587,14 +17601,14 @@ _080C8870:
 	adds r0, r4, #0
 	adds r0, #0x35
 	strb r1, [r0]
-	ldr r0, _080C88E0 @ =0x080C8549
+	ldr r0, _080C88E0 @ =Expresso_StateAir+1
 	str r0, [r5, #0x20]
 	str r7, [r5, #0x78]
 	b _080C8988
 _080C88D8:
-	.word 0x087FB554
+	.word gAnim_Expresso_Ground
 _080C88DC:
-	.word 0x03003704
+	.word gRace
 _080C88E0:
 	.word Expresso_StateAir+1
 _080C88E4:
@@ -17672,7 +17686,7 @@ _080C895C:
 	ands r3, r0
 	cmp r3, #0
 	beq _080C8978
-	ldr r0, _080C8974 @ =0x080C8549
+	ldr r0, _080C8974 @ =Expresso_StateAir+1
 	str r0, [r5, #0x20]
 	movs r0, #0
 	str r0, [r5, #0x78]
@@ -17685,7 +17699,7 @@ _080C8978:
 	ands r0, r1
 	cmp r0, #0
 	beq _080C8988
-	ldr r0, _080C8994 @ =0x080C8999
+	ldr r0, _080C8994 @ =Expresso_StateFlap+1
 	str r0, [r5, #0x20]
 	str r3, [r5, #0x78]
 _080C8988:
@@ -17708,11 +17722,11 @@ Expresso_StateFlap:
 	bne _080C89D0
 	ldr r0, [r5, #0x18]
 	str r1, [r0, #0x1c]
-	ldr r0, _080C8A10 @ =0x087FB564
+	ldr r0, _080C8A10 @ =gAnim_Expresso_Flap
 	str r0, [r4]
 	ldr r0, _080C8A14 @ =0xFFFFFB40
 	str r0, [r4, #8]
-	ldr r0, _080C8A18 @ =0x03003704
+	ldr r0, _080C8A18 @ =gRace
 	ldr r0, [r0]
 	movs r1, #0xc2
 	lsls r1, r1, #1
@@ -17745,7 +17759,7 @@ _080C89D0:
 	ldrb r1, [r2]
 	cmp r1, #0
 	beq _080C89FE
-	ldr r0, _080C8A1C @ =0x080C8A5D
+	ldr r0, _080C8A1C @ =Expresso_StateTrip+1
 	str r0, [r5, #0x20]
 	movs r0, #0
 	str r0, [r5, #0x78]
@@ -17762,11 +17776,11 @@ _080C89FE:
 	b _080C8A2C
 	.hword 0x0000 @ alignment padding
 _080C8A10:
-	.word 0x087FB564
+	.word gAnim_Expresso_Flap
 _080C8A14:
 	.word 0xFFFFFB40
 _080C8A18:
-	.word 0x03003704
+	.word gRace
 _080C8A1C:
 	.word Expresso_StateTrip+1
 _080C8A20:
@@ -17791,7 +17805,7 @@ _080C8A30:
 	movs r1, #0xf9
 	movs r2, #0x64
 	bl Expresso_PlaySfx
-	ldr r0, _080C8A58 @ =0x080C8549
+	ldr r0, _080C8A58 @ =Expresso_StateAir+1
 	str r0, [r5, #0x20]
 	movs r0, #0
 	str r0, [r5, #0x78]
@@ -17816,7 +17830,7 @@ Expresso_StateTrip:
 	strb r0, [r1]
 	ldr r0, _080C8A90 @ =0xFFFFFC90
 	str r0, [r4, #8]
-	ldr r0, _080C8A94 @ =0x087FB56C
+	ldr r0, _080C8A94 @ =gAnim_Expresso_Trip_1
 	str r0, [r4]
 	ldr r0, [r4, #0x24]
 	cmp r0, #0
@@ -17834,7 +17848,7 @@ Expresso_StateTrip:
 _080C8A90:
 	.word 0xFFFFFC90
 _080C8A94:
-	.word 0x087FB56C
+	.word gAnim_Expresso_Trip_1
 _080C8A98:
 	ldr r0, [r4, #4]
 	ldr r1, _080C8AD8 @ =0xFFFFFEA0
@@ -17865,7 +17879,7 @@ _080C8AB2:
 	beq _080C8B5A
 	movs r0, #0
 	strb r0, [r6]
-	ldr r1, _080C8AE0 @ =0x087FB574
+	ldr r1, _080C8AE0 @ =gAnim_Expresso_Trip_2
 	str r1, [r4]
 	ldr r1, [r5, #0x18]
 	str r0, [r1, #0x1c]
@@ -17875,7 +17889,7 @@ _080C8AD8:
 _080C8ADC:
 	.word 0xFFFFFD00
 _080C8AE0:
-	.word 0x087FB574
+	.word gAnim_Expresso_Trip_2
 _080C8AE4:
 	ldr r0, [r5, #0x18]
 	ldr r1, [r4]
@@ -17924,7 +17938,7 @@ _080C8B32:
 	ldrb r0, [r2]
 	subs r0, #1
 	strb r0, [r2]
-	ldr r0, _080C8B88 @ =0x03003704
+	ldr r0, _080C8B88 @ =gRace
 	ldr r0, [r0]
 	movs r1, #0xc2
 	lsls r1, r1, #1
@@ -17949,7 +17963,7 @@ _080C8B5A:
 	movs r1, #0xf9
 	movs r2, #0x64
 	bl Expresso_PlaySfx
-	ldr r0, _080C8B8C @ =0x080C8549
+	ldr r0, _080C8B8C @ =Expresso_StateAir+1
 	str r0, [r5, #0x20]
 	movs r0, #0
 	str r0, [r5, #0x78]
@@ -17962,7 +17976,7 @@ _080C8B80:
 _080C8B84:
 	.word 0xFFFFFD00
 _080C8B88:
-	.word 0x03003704
+	.word gRace
 _080C8B8C:
 	.word Expresso_StateAir+1
 
@@ -17990,7 +18004,7 @@ _080C8BAC:
 	strh r2, [r0, #0x16]
 	adds r0, r5, #0
 	bl Expresso_ResetTrail
-	ldr r0, _080C8C04 @ =0x03003704
+	ldr r0, _080C8C04 @ =gRace
 	ldr r0, [r0]
 	movs r1, #0xc2
 	lsls r1, r1, #1
@@ -18016,7 +18030,7 @@ _080C8BD8:
 	movs r2, #0
 	movs r0, #1
 	strb r0, [r1, #0x11]
-	ldr r0, _080C8C08 @ =0x080C8849
+	ldr r0, _080C8C08 @ =Expresso_StateGround+1
 	str r0, [r4, #0x20]
 	str r2, [r4, #0x78]
 _080C8BF8:
@@ -18027,7 +18041,7 @@ _080C8BF8:
 _080C8C00:
 	.word 0x00000103
 _080C8C04:
-	.word 0x03003704
+	.word gRace
 _080C8C08:
 	.word Expresso_StateGround+1
 
@@ -18155,7 +18169,7 @@ _080C8CD2:
 	movs r2, #0
 	movs r0, #1
 	strb r0, [r1, #0x11]
-	ldr r0, _080C8D00 @ =0x080C8849
+	ldr r0, _080C8D00 @ =Expresso_StateGround+1
 	str r0, [r5, #0x20]
 	str r2, [r5, #0x78]
 	str r2, [r4, #0x28]
@@ -18195,7 +18209,7 @@ Expresso_ProbeTrack:
 _080C8D2C:
 	movs r4, #1
 	rsbs r4, r4, #0
-	ldr r0, _080C8D74 @ =0x03003704
+	ldr r0, _080C8D74 @ =gRace
 	ldr r0, [r0]
 	adds r3, r0, #0
 	adds r3, #0x84
@@ -18232,9 +18246,9 @@ _080C8D54:
 	b _080C8DB4
 	.hword 0x0000 @ alignment padding
 _080C8D74:
-	.word 0x03003704
+	.word gRace
 _080C8D78:
-	ldr r0, _080C8DA0 @ =0x03003704
+	ldr r0, _080C8DA0 @ =gRace
 	ldr r0, [r0]
 	adds r0, #0x84
 	ldr r0, [r0]
@@ -18256,7 +18270,7 @@ _080C8D9A:
 	b _080C8DB6
 	.hword 0x0000 @ alignment padding
 _080C8DA0:
-	.word 0x03003704
+	.word gRace
 _080C8DA4:
 	ldr r0, _080C8DB0 @ =0xFFFF1000
 	cmp r1, r0
@@ -18448,12 +18462,13 @@ Expresso_ReadInput:
 	cmp r0, #0xb
 	bhi _080C8FC4
 	lsls r0, r0, #2
-	ldr r1, _080C8F04 @ =0x080C8F08
+	ldr r1, _080C8F04 @ =_080C8F08
 	adds r0, r0, r1
 	ldr r0, [r0]
 	mov pc, r0
 _080C8F04:
-	.word 0x080C8F08
+	.word _080C8F08
+_080C8F08: @ jump table
 	.word _080C8FC4
 	.word _080C8FC4
 	.word _080C8FC4
@@ -18478,20 +18493,20 @@ _080C8F44:
 _080C8F48:
 	.word gKeysHeld
 _080C8F4C:
-	ldr r0, _080C8F60 @ =0x03000040
+	ldr r0, _080C8F60 @ =gLinkKeysNew
 	subs r1, r2, #7
 	lsls r1, r1, #1
 	adds r0, r1, r0
 	ldrh r0, [r0]
 	strh r0, [r3]
-	ldr r0, _080C8F64 @ =0x030000D8
+	ldr r0, _080C8F64 @ =gLinkKeysHeld
 	adds r1, r1, r0
 	ldrh r0, [r1]
 	b _080C8FBE
 _080C8F60:
-	.word 0x03000040
+	.word gLinkKeysNew
 _080C8F64:
-	.word 0x030000D8
+	.word gLinkKeysHeld
 _080C8F68:
 	adds r0, r5, #0
 	adds r1, r4, #0
@@ -19032,7 +19047,7 @@ RaceHud_CreateSprites:
 	mov r7, r8
 	push {r7}
 	movs r6, #0
-	ldr r1, _080C9398 @ =0x03003704
+	ldr r1, _080C9398 @ =gRace
 	ldr r0, [r1]
 	ldr r0, [r0, #0x74]
 	mov r8, r1
@@ -19049,7 +19064,7 @@ _080C9362:
 	ldr r0, _080C939C @ =0x00000143
 	bl Sprite_CreateDefault
 	adds r5, r0, #0
-	ldr r0, _080C93A0 @ =0x0300013C
+	ldr r0, _080C93A0 @ =gSpritePriority
 	ldr r2, [r0]
 	adds r0, r5, #0
 	movs r1, #0
@@ -19066,11 +19081,11 @@ _080C9362:
 	b _080C93DA
 	.hword 0x0000 @ alignment padding
 _080C9398:
-	.word 0x03003704
+	.word gRace
 _080C939C:
 	.word 0x00000143
 _080C93A0:
-	.word 0x0300013C
+	.word gSpritePriority
 _080C93A4:
 	cmp r0, #2
 	beq _080C93C6
@@ -19143,7 +19158,7 @@ _080C9402:
 	adds r0, r0, r4
 	movs r1, #0
 	ldrsh r0, [r0, r1]
-	ldr r1, _080C945C @ =0x0300013C
+	ldr r1, _080C945C @ =gSpritePriority
 	ldr r2, [r1]
 	movs r1, #0
 	bl Sprite_CopyAttributes
@@ -19166,7 +19181,7 @@ _080C9454:
 _080C9458:
 	.word gLanguage
 _080C945C:
-	.word 0x0300013C
+	.word gSpritePriority
 
 	thumb_func_start RaceHud_Draw
 RaceHud_Draw:
@@ -19178,7 +19193,7 @@ RaceHud_Draw:
 	mov r8, r0
 	mov sl, r1
 	movs r6, #0
-	ldr r2, _080C94A8 @ =0x03003704
+	ldr r2, _080C94A8 @ =gRace
 	ldr r0, [r2]
 	ldr r0, [r0, #0x74]
 	cmp r6, r0
@@ -19208,7 +19223,7 @@ _080C9480:
 	movs r1, #0xdc
 	b _080C9504
 _080C94A8:
-	.word 0x03003704
+	.word gRace
 _080C94AC:
 	.word 0x00000242
 _080C94B0:
@@ -19294,14 +19309,14 @@ _080C9530:
 _080C9548:
 	adds r7, #2
 	adds r6, #1
-	ldr r2, _080C95CC @ =0x03003704
+	ldr r2, _080C95CC @ =gRace
 	ldr r0, [r2]
 	ldr r0, [r0, #0x74]
 	cmp r6, r0
 	blt _080C9480
 _080C9556:
 	movs r6, #0
-	ldr r1, _080C95CC @ =0x03003704
+	ldr r1, _080C95CC @ =gRace
 	ldr r0, [r1]
 	ldr r0, [r0, #0x6c]
 	cmp r6, r0
@@ -19327,7 +19342,7 @@ _080C9566:
 	cmp r6, r0
 	blt _080C9566
 _080C958A:
-	ldr r1, _080C95CC @ =0x03003704
+	ldr r1, _080C95CC @ =gRace
 	ldr r0, [r1]
 	ldr r0, [r0, #0x74]
 	cmp r6, r0
@@ -19362,7 +19377,7 @@ _080C95B8:
 _080C95C8:
 	.word 0x00000242
 _080C95CC:
-	.word 0x03003704
+	.word gRace
 _080C95D0:
 	.word 0x0000024A
 
@@ -19370,7 +19385,7 @@ _080C95D0:
 Race_UpdateCamera:
 	push {lr}
 	ldr r1, [r0, #0x7c]
-	ldr r0, _080C95EC @ =0x03003704
+	ldr r0, _080C95EC @ =gRace
 	ldr r0, [r0]
 	ldr r0, [r0, #8]
 	cmp r0, #8
@@ -19382,7 +19397,7 @@ _080C95E6:
 	b _080C95FA
 	.hword 0x0000 @ alignment padding
 _080C95EC:
-	.word 0x03003704
+	.word gRace
 _080C95F0:
 	ldr r0, [r1, #0x24]
 	movs r2, #0x64
@@ -19461,7 +19476,7 @@ _080C9660:
 	subs r0, r0, r1
 	lsls r0, r0, #8
 	str r0, [r2, #0x18]
-	ldr r0, _080C96F0 @ =0x0300002C
+	ldr r0, _080C96F0 @ =gLinkActive
 	ldrb r0, [r0]
 	cmp r0, #0
 	beq _080C9682
@@ -19475,14 +19490,14 @@ _080C9686:
 	movs r0, #0x42
 	movs r1, #0
 	bl TextSprite_CreateFromId
-	ldr r4, _080C96F4 @ =0x03003704
+	ldr r4, _080C96F4 @ =gRace
 	ldr r3, [r4]
 	movs r1, #0xa4
 	lsls r1, r1, #2
 	adds r2, r3, r1
 	movs r6, #0
 	strh r0, [r2]
-	ldr r0, _080C96F8 @ =0x030001BC
+	ldr r0, _080C96F8 @ =gTextWidth
 	ldrh r1, [r0]
 	movs r5, #0xa5
 	lsls r5, r5, #2
@@ -19522,11 +19537,11 @@ _080C96E8:
 	bx r0
 	.hword 0x0000 @ alignment padding
 _080C96F0:
-	.word 0x0300002C
+	.word gLinkActive
 _080C96F4:
-	.word 0x03003704
+	.word gRace
 _080C96F8:
-	.word 0x030001BC
+	.word gTextWidth
 _080C96FC:
 	.word 0x00000296
 
@@ -19539,13 +19554,14 @@ Racer_SetInputMode:
 	cmp r5, #0xc
 	bhi _080C97F0
 	lsls r0, r5, #2
-	ldr r1, _080C9718 @ =0x080C971C
+	ldr r1, _080C9718 @ =_080C971C
 	adds r0, r0, r1
 	ldr r0, [r0]
 	mov pc, r0
 	.hword 0x0000 @ alignment padding
 _080C9718:
-	.word 0x080C971C
+	.word _080C971C
+_080C971C: @ jump table
 	.word _080C97F0
 	.word _080C9750
 	.word _080C9766
@@ -19596,7 +19612,7 @@ _080C977C:
 	adds r1, #0xa6
 	strb r0, [r1]
 _080C9790:
-	ldr r0, _080C97B0 @ =0x0300002C
+	ldr r0, _080C97B0 @ =gLinkActive
 	ldrb r0, [r0]
 	cmp r0, #0
 	beq _080C97AA
@@ -19614,7 +19630,7 @@ _080C97AA:
 	b _080C97BA
 	.hword 0x0000 @ alignment padding
 _080C97B0:
-	.word 0x0300002C
+	.word gLinkActive
 _080C97B4:
 	.word gGameState
 _080C97B8:
@@ -19773,7 +19789,7 @@ _080C9884:
 	str r4, [sp, #0x1c]
 	cmp r0, r2
 	blt _080C9946
-	ldr r0, _080C995C @ =0x030000F8
+	ldr r0, _080C995C @ =gOamBuffer
 	ldr r0, [r0]
 	movs r3, #0xf9
 	lsls r3, r3, #0x18
@@ -19845,7 +19861,7 @@ _080C994C:
 	pop {r0}
 	bx r0
 _080C995C:
-	.word 0x030000F8
+	.word gOamBuffer
 _080C9960:
 	.word 0x0000FFFF
 _080C9964:
@@ -19855,10 +19871,10 @@ _080C9964:
 ExpressoCpu_CanFlap:
 	push {lr}
 	ldr r1, [r0, #0x20]
-	ldr r0, _080C997C @ =0x080C8999
+	ldr r0, _080C997C @ =Expresso_StateFlap+1
 	cmp r1, r0
 	beq _080C9978
-	ldr r0, _080C9980 @ =0x080C8A5D
+	ldr r0, _080C9980 @ =Expresso_StateTrip+1
 	cmp r1, r0
 	bne _080C9984
 _080C9978:
@@ -19951,7 +19967,7 @@ RaceFeather_Init:
 	ldr r2, _080C9A20 @ =0xFFFFF7FF
 	ands r1, r2
 	str r1, [r0, #0xc]
-	ldr r1, _080C9A24 @ =0x080C9ADD
+	ldr r1, _080C9A24 @ =RaceFeather_StateIdle+1
 	str r1, [r0, #0x20]
 	pop {r4}
 	pop {r0}
@@ -20023,7 +20039,7 @@ _080C9A7A:
 	blt _080C9A90
 	movs r0, #0
 	str r0, [r4, #0x78]
-	ldr r0, _080C9A98 @ =0x080C9ADD
+	ldr r0, _080C9A98 @ =RaceFeather_StateIdle+1
 	str r0, [r4, #0x20]
 _080C9A90:
 	pop {r4, r5}
@@ -20178,7 +20194,7 @@ RaceFeather_Create:
 	adds r2, r6, #0
 	bl Actor_Spawn
 	adds r6, r0, #0
-	ldr r1, _080C9BF0 @ =0x0300016C
+	ldr r1, _080C9BF0 @ =gActors
 	movs r0, #0x9c
 	muls r0, r6, r0
 	ldr r4, [r1]
@@ -20204,14 +20220,14 @@ RaceFeather_Create:
 	pop {r1}
 	bx r1
 _080C9BF0:
-	.word 0x0300016C
+	.word gActors
 
 	thumb_func_start RaceFeather_Collect
 RaceFeather_Collect:
 	push {lr}
 	adds r2, r0, #0
 	ldr r1, [r2, #0x20]
-	ldr r0, _080C9C04 @ =0x080C9ADD
+	ldr r0, _080C9C04 @ =RaceFeather_StateIdle+1
 	cmp r1, r0
 	beq _080C9C08
 	movs r0, #0
@@ -20221,7 +20237,7 @@ _080C9C04:
 _080C9C08:
 	movs r0, #0
 	str r0, [r2, #0x78]
-	ldr r0, _080C9C18 @ =0x080C9A69
+	ldr r0, _080C9C18 @ =RaceFeather_StateRespawn+1
 	str r0, [r2, #0x20]
 	movs r0, #1
 _080C9C12:
@@ -20235,7 +20251,7 @@ _080C9C18:
 RaceFeather_IsIdle:
 	push {lr}
 	ldr r1, [r0, #0x20]
-	ldr r0, _080C9C2C @ =0x080C9ADD
+	ldr r0, _080C9C2C @ =RaceFeather_StateIdle+1
 	cmp r1, r0
 	beq _080C9C30
 	movs r0, #0
@@ -20296,7 +20312,7 @@ RaceFeather_LoadState:
 	str r1, [r5, #0x20]
 	ldr r2, [r4, #0x20]
 	str r2, [r5, #0x78]
-	ldr r0, _080C9CA0 @ =0x080C9A69
+	ldr r0, _080C9CA0 @ =RaceFeather_StateRespawn+1
 	cmp r1, r0
 	bne _080C9CA4
 	cmp r2, #0
@@ -20310,7 +20326,7 @@ _080C9C9C:
 _080C9CA0:
 	.word RaceFeather_StateRespawn+1
 _080C9CA4:
-	ldr r0, _080C9CBC @ =0x080C9ADD
+	ldr r0, _080C9CBC @ =RaceFeather_StateIdle+1
 	cmp r1, r0
 	bne _080C9CB6
 	cmp r2, #0
@@ -20330,7 +20346,7 @@ RaceFeathers_SaveState:
 	push {r4, r5, r6, lr}
 	adds r1, r0, #0
 	movs r4, #0
-	ldr r2, _080C9CFC @ =0x03003704
+	ldr r2, _080C9CFC @ =gRace
 	ldr r0, [r2]
 	ldr r0, [r0, #0x7c]
 	cmp r4, r0
@@ -20359,14 +20375,14 @@ _080C9CF6:
 	pop {r0}
 	bx r0
 _080C9CFC:
-	.word 0x03003704
+	.word gRace
 
 	thumb_func_start RaceFeathers_LoadState
 RaceFeathers_LoadState:
 	push {r4, r5, r6, lr}
 	adds r1, r0, #0
 	movs r4, #0
-	ldr r2, _080C9D3C @ =0x03003704
+	ldr r2, _080C9D3C @ =gRace
 	ldr r0, [r2]
 	ldr r0, [r0, #0x7c]
 	cmp r4, r0
@@ -20395,7 +20411,7 @@ _080C9D36:
 	pop {r0}
 	bx r0
 _080C9D3C:
-	.word 0x03003704
+	.word gRace
 
 	thumb_func_start RaceTrack_InitAmbience
 RaceTrack_InitAmbience:
@@ -20407,14 +20423,15 @@ RaceTrack_InitAmbience:
 	cmp r0, #6
 	bhi _080C9D92
 	lsls r0, r0, #2
-	ldr r1, _080C9D5C @ =0x080C9D60
+	ldr r1, _080C9D5C @ =_080C9D60
 	adds r0, r0, r1
 	ldr r0, [r0]
 	mov pc, r0
 _080C9D58:
 	.word gBackground
 _080C9D5C:
-	.word 0x080C9D60
+	.word _080C9D60
+_080C9D60: @ jump table
 	.word _080C9D7C
 	.word _080C9D92
 	.word _080C9D92
@@ -20434,7 +20451,7 @@ _080C9D8A:
 	lsls r0, r0, #1
 	bl AnimBank_Load
 _080C9D92:
-	ldr r0, _080C9DA8 @ =0x03003704
+	ldr r0, _080C9DA8 @ =gRace
 	ldr r0, [r0]
 	movs r1, #0xa7
 	lsls r1, r1, #2
@@ -20445,7 +20462,7 @@ _080C9D92:
 	bx r0
 	.hword 0x0000 @ alignment padding
 _080C9DA8:
-	.word 0x03003704
+	.word gRace
 _080C9DAC:
 	.word 0x3407C7A5
 
@@ -20466,14 +20483,15 @@ RaceTrack_UpdateAmbience:
 	b _080C9FEE
 _080C9DCA:
 	lsls r0, r0, #2
-	ldr r1, _080C9DD8 @ =0x080C9DDC
+	ldr r1, _080C9DD8 @ =_080C9DDC
 	adds r0, r0, r1
 	ldr r0, [r0]
 	mov pc, r0
 _080C9DD4:
 	.word gBackground
 _080C9DD8:
-	.word 0x080C9DDC
+	.word _080C9DDC
+_080C9DDC: @ jump table
 	.word _080C9DF8
 	.word _080C9FEE
 	.word _080C9FEE
@@ -20501,7 +20519,7 @@ _080C9DF8:
 _080C9E18:
 	.word 0xFFFFFDC0
 _080C9E1C:
-	ldr r3, _080C9EC4 @ =0x03003704
+	ldr r3, _080C9EC4 @ =gRace
 	mov r8, r3
 	ldr r1, [r3]
 	ldr r0, [r1]
@@ -20584,7 +20602,7 @@ _080C9E82:
 	b _080C9ED4
 	.hword 0x0000 @ alignment padding
 _080C9EC4:
-	.word 0x03003704
+	.word gRace
 _080C9EC8:
 	.word gBackground
 _080C9ECC:
@@ -20595,7 +20613,7 @@ _080C9ED0:
 _080C9ED2:
 	strh r0, [r5, #0x1a]
 _080C9ED4:
-	ldr r0, _080C9F18 @ =0x03003704
+	ldr r0, _080C9F18 @ =gRace
 	mov r8, r0
 	ldr r0, [r0]
 	movs r4, #0xa7
@@ -20626,9 +20644,9 @@ _080C9ED4:
 	b _080C9FEE
 	.hword 0x0000 @ alignment padding
 _080C9F18:
-	.word 0x03003704
+	.word gRace
 _080C9F1C:
-	ldr r6, _080C9FC4 @ =0x03003704
+	ldr r6, _080C9FC4 @ =gRace
 	ldr r1, [r6]
 	ldr r0, [r1]
 	cmp r0, #5
@@ -20706,7 +20724,7 @@ _080C9F1C:
 	b _080C9FEE
 	.hword 0x0000 @ alignment padding
 _080C9FC4:
-	.word 0x03003704
+	.word gRace
 _080C9FC8:
 	.word gBackground
 _080C9FCC:
@@ -20778,7 +20796,7 @@ RaceTrack_LoadLayer:
 	adds r6, r0, #0
 	mov r8, r1
 	movs r5, #0
-	ldr r4, _080CA0D0 @ =0x030036C4
+	ldr r4, _080CA0D0 @ =gRaceTrack
 	movs r7, #0
 	movs r3, #0x14
 	mov ip, sp
@@ -20809,7 +20827,7 @@ _080CA03E:
 	ldr r0, [r6, #0xc]
 	cmp r5, r0
 	bge _080CA092
-	ldr r2, _080CA0D0 @ =0x030036C4
+	ldr r2, _080CA0D0 @ =gRaceTrack
 _080CA074:
 	ldr r1, [r2]
 	ldr r0, [r6, #0x10]
@@ -20861,7 +20879,7 @@ _080CA0B6:
 	b _080CA188
 	.hword 0x0000 @ alignment padding
 _080CA0D0:
-	.word 0x030036C4
+	.word gRaceTrack
 _080CA0D4:
 	mov r1, r8
 	cmp r1, #3
@@ -20870,7 +20888,7 @@ _080CA0D4:
 _080CA0DC:
 	movs r6, #0
 	movs r5, #0
-	ldr r7, _080CA114 @ =0x087FB57C
+	ldr r7, _080CA114 @ =gRaceTrackLayers
 	mov r4, sp
 _080CA0E4:
 	ldr r1, [r4]
@@ -20898,11 +20916,11 @@ _080CA104:
 	b _080CA188
 	.hword 0x0000 @ alignment padding
 _080CA114:
-	.word 0x087FB57C
+	.word gRaceTrackLayers
 _080CA118:
 	movs r6, #0
 	movs r5, #0
-	ldr r7, _080CA150 @ =0x087FB57C
+	ldr r7, _080CA150 @ =gRaceTrackLayers
 	mov r4, sp
 _080CA120:
 	ldr r1, [r4]
@@ -20930,11 +20948,11 @@ _080CA140:
 	b _080CA188
 	.hword 0x0000 @ alignment padding
 _080CA150:
-	.word 0x087FB57C
+	.word gRaceTrackLayers
 _080CA154:
 	movs r6, #0
 	movs r5, #0
-	ldr r7, _080CA194 @ =0x087FB57C
+	ldr r7, _080CA194 @ =gRaceTrackLayers
 	mov r4, sp
 _080CA15C:
 	ldr r1, [r4]
@@ -20967,13 +20985,13 @@ _080CA188:
 	pop {r0}
 	bx r0
 _080CA194:
-	.word 0x087FB57C
+	.word gRaceTrackLayers
 
 	thumb_func_start RaceTrack_FreeUnpacked
 RaceTrack_FreeUnpacked:
 	push {r4, r5, r6, lr}
 	movs r5, #0
-	ldr r6, _080CA1C4 @ =0x030036C4
+	ldr r6, _080CA1C4 @ =gRaceTrack
 _080CA19E:
 	ldr r0, [r6]
 	lsls r4, r5, #3
@@ -20994,7 +21012,7 @@ _080CA19E:
 	bx r0
 	.hword 0x0000 @ alignment padding
 _080CA1C4:
-	.word 0x030036C4
+	.word gRaceTrack
 
 	thumb_func_start RaceTrack_LoadTiles
 RaceTrack_LoadTiles:
@@ -21004,7 +21022,7 @@ RaceTrack_LoadTiles:
 	mov r5, r8
 	push {r5, r6, r7}
 	mov r8, r0
-	ldr r0, _080CA274 @ =0x030036C4
+	ldr r0, _080CA274 @ =gRaceTrack
 	mov sb, r0
 	mov r1, r8
 	ldr r0, [r1, #0xc]
@@ -21024,7 +21042,7 @@ RaceTrack_LoadTiles:
 	movs r0, #0
 	ldrsb r0, [r4, r0]
 	lsls r0, r0, #4
-	ldr r2, _080CA278 @ =0x087FB57C
+	ldr r2, _080CA278 @ =gRaceTrackLayers
 	adds r0, r0, r2
 	ldr r6, [r0, #8]
 	movs r3, #0
@@ -21062,7 +21080,7 @@ _080CA236:
 	cmp r5, r0
 	blt _080CA20E
 _080CA242:
-	ldr r0, _080CA274 @ =0x030036C4
+	ldr r0, _080CA274 @ =gRaceTrack
 	ldr r2, [r0]
 	str r7, [r2, #4]
 	mov r3, ip
@@ -21089,9 +21107,9 @@ _080CA25E:
 	bx r0
 	.hword 0x0000 @ alignment padding
 _080CA274:
-	.word 0x030036C4
+	.word gRaceTrack
 _080CA278:
-	.word 0x087FB57C
+	.word gRaceTrackLayers
 
 	thumb_func_start RaceTrack_LoadZones
 RaceTrack_LoadZones:
@@ -21102,7 +21120,7 @@ RaceTrack_LoadZones:
 	push {r5, r6, r7}
 	sub sp, #0x1c
 	str r0, [sp]
-	ldr r0, _080CA3C4 @ =0x030036C4
+	ldr r0, _080CA3C4 @ =gRaceTrack
 	ldr r0, [r0]
 	ldr r1, [r0]
 	str r1, [sp, #4]
@@ -21139,9 +21157,9 @@ _080CA2C8:
 	movs r3, #0
 	ldrsb r3, [r0, r3]
 	lsls r1, r3, #4
-	ldr r0, _080CA3C8 @ =0x087FB57C
+	ldr r0, _080CA3C8 @ =gRaceTrackLayers
 	adds r5, r1, r0
-	ldr r0, _080CA3C4 @ =0x030036C4
+	ldr r0, _080CA3C4 @ =gRaceTrack
 	ldr r1, [r0]
 	lsls r2, r6, #2
 	adds r0, r1, #0
@@ -21240,7 +21258,7 @@ _080CA37E:
 	cmp r3, r0
 	blt _080CA36A
 _080CA394:
-	ldr r1, _080CA3C4 @ =0x030036C4
+	ldr r1, _080CA3C4 @ =gRaceTrack
 	ldr r0, [r1]
 	adds r0, #0x18
 	ldr r2, [sp, #0x14]
@@ -21266,9 +21284,9 @@ _080CA3B2:
 	pop {r1}
 	bx r1
 _080CA3C4:
-	.word 0x030036C4
+	.word gRaceTrack
 _080CA3C8:
-	.word 0x087FB57C
+	.word gRaceTrackLayers
 
 	thumb_func_start RaceTrack_LoadMap
 RaceTrack_LoadMap:
@@ -21322,7 +21340,7 @@ _080CA42A:
 	ldr r4, [sp]
 	ldr r4, [r4, #0x10]
 	str r4, [sp, #0xc]
-	ldr r0, _080CA5B4 @ =0x030036C4
+	ldr r0, _080CA5B4 @ =gRaceTrack
 	ldr r0, [r0]
 	ldr r0, [r0, #4]
 	rsbs r0, r0, #0
@@ -21348,7 +21366,7 @@ _080CA42A:
 	blt _080CA462
 	b _080CA58A
 _080CA462:
-	ldr r5, _080CA5B4 @ =0x030036C4
+	ldr r5, _080CA5B4 @ =gRaceTrack
 	ldr r3, [r5]
 	lsls r1, r7, #2
 	adds r0, r3, #0
@@ -21365,7 +21383,7 @@ _080CA462:
 	movs r1, #0
 	ldrsb r1, [r2, r1]
 	lsls r2, r1, #4
-	ldr r0, _080CA5B8 @ =0x087FB57C
+	ldr r0, _080CA5B8 @ =gRaceTrackLayers
 	adds r2, r2, r0
 	lsls r1, r1, #3
 	adds r3, #0x18
@@ -21478,7 +21496,7 @@ _080CA558:
 	ldr r4, [sp, #0xc]
 	movs r0, #0
 	ldrsb r0, [r4, r0]
-	ldr r5, _080CA5B4 @ =0x030036C4
+	ldr r5, _080CA5B4 @ =gRaceTrack
 	ldr r1, [r5]
 	lsls r0, r0, #3
 	adds r1, #0x18
@@ -21524,9 +21542,9 @@ _080CA598:
 	bx r1
 	.hword 0x0000 @ alignment padding
 _080CA5B4:
-	.word 0x030036C4
+	.word gRaceTrack
 _080CA5B8:
-	.word 0x087FB57C
+	.word gRaceTrackLayers
 
 	thumb_func_start RaceTrack_LoadObjects
 RaceTrack_LoadObjects:
@@ -21551,20 +21569,20 @@ RaceTrack_LoadObjects:
 	movs r2, #0
 	str r2, [sp, #0xc]
 	mov r8, r2
-	ldr r0, _080CA5F0 @ =0x030036C4
+	ldr r0, _080CA5F0 @ =gRaceTrack
 	ldr r0, [r0]
 	b _080CA6BA
 	.hword 0x0000 @ alignment padding
 _080CA5F0:
-	.word 0x030036C4
+	.word gRaceTrack
 _080CA5F4:
 	ldr r3, [sp, #0x18]
 	movs r2, #0
 	ldrsb r2, [r3, r2]
 	lsls r1, r2, #4
-	ldr r0, _080CA66C @ =0x087FB57C
+	ldr r0, _080CA66C @ =gRaceTrackLayers
 	adds r1, r1, r0
-	ldr r7, _080CA670 @ =0x030036C4
+	ldr r7, _080CA670 @ =gRaceTrack
 	mov sb, r7
 	mov r3, sb
 	ldr r0, [r3]
@@ -21620,9 +21638,9 @@ _080CA64A:
 	orrs r0, r2
 	b _080CA67C
 _080CA66C:
-	.word 0x087FB57C
+	.word gRaceTrackLayers
 _080CA670:
-	.word 0x030036C4
+	.word gRaceTrack
 _080CA674:
 	.word 0x0000FFFF
 _080CA678:
@@ -21642,7 +21660,7 @@ _080CA688:
 	ldr r1, [sp, #0x18]
 	movs r0, #0
 	ldrsb r0, [r1, r0]
-	ldr r2, _080CA6DC @ =0x030036C4
+	ldr r2, _080CA6DC @ =gRaceTrack
 	ldr r1, [r2]
 	lsls r0, r0, #3
 	adds r1, #0x18
@@ -21659,7 +21677,7 @@ _080CA6AA:
 	str r7, [sp, #0x18]
 	ldr r0, [sp, #0x14]
 	mov r8, r0
-	ldr r1, _080CA6DC @ =0x030036C4
+	ldr r1, _080CA6DC @ =gRaceTrack
 	ldr r0, [r1]
 _080CA6BA:
 	ldr r0, [r0]
@@ -21679,7 +21697,7 @@ _080CA6BA:
 	bx r1
 	.hword 0x0000 @ alignment padding
 _080CA6DC:
-	.word 0x030036C4
+	.word gRaceTrack
 
 	thumb_func_start Race_SpawnActors
 Race_SpawnActors:
@@ -21689,7 +21707,7 @@ Race_SpawnActors:
 	mov r5, r8
 	push {r5, r6, r7}
 	adds r5, r0, #0
-	ldr r4, _080CA738 @ =0x03003704
+	ldr r4, _080CA738 @ =gRace
 	ldr r1, [r4]
 	movs r0, #0
 	str r0, [r1, #0x78]
@@ -21702,7 +21720,7 @@ Race_SpawnActors:
 	movs r0, #0x9a
 	lsls r0, r0, #1
 	mov sb, r0
-	ldr r1, _080CA73C @ =0x0300016C
+	ldr r1, _080CA73C @ =gActors
 	mov r8, r1
 	mov sl, r4
 	movs r6, #0x9c
@@ -21729,9 +21747,9 @@ _080CA70E:
 	beq _080CA79E
 	b _080CA7C2
 _080CA738:
-	.word 0x03003704
+	.word gRace
 _080CA73C:
-	.word 0x0300016C
+	.word gActors
 _080CA740:
 	.word 0x00000133
 _080CA744:
@@ -21872,7 +21890,7 @@ _080CA81A:
 	mov r0, sb
 	bl RaceTrack_LoadObjects
 	bl RaceTrack_FreeUnpacked
-	ldr r4, _080CA928 @ =0x030036C4
+	ldr r4, _080CA928 @ =gRaceTrack
 	ldr r0, [r4]
 	ldr r0, [r0]
 	adds r1, r0, #0
@@ -21888,7 +21906,7 @@ _080CA81A:
 	ldrh r0, [r2]
 	movs r3, #0
 	strh r0, [r1]
-	ldr r0, _080CA92C @ =0x080E810C
+	ldr r0, _080CA92C @ =gStrLinkExpressoRacing
 	str r0, [sp, #4]
 	mov r0, sp
 	movs r2, #1
@@ -21972,9 +21990,9 @@ _080CA8CE:
 	strh r0, [r3, #0x1c]
 	b _080CA98E
 _080CA928:
-	.word 0x030036C4
+	.word gRaceTrack
 _080CA92C:
-	.word 0x080E810C
+	.word gStrLinkExpressoRacing
 _080CA930:
 	.word 0x0000FFFF
 _080CA934:
@@ -22156,16 +22174,16 @@ RaceTrack_BuildSegments:
 	mov r1, r8
 	movs r2, #0
 	ldrsh r6, [r1, r2]
-	ldr r5, _080CAB88 @ =0x030036C8
+	ldr r5, _080CAB88 @ =gRaceSegments
 	lsls r0, r6, #2
 	adds r0, r0, r6
 	lsls r0, r0, #3
 	movs r1, #8
 	bl AllocA
 	str r0, [r5]
-	ldr r0, _080CAB8C @ =0x030036D0
+	ldr r0, _080CAB8C @ =gRaceSegmentCount
 	str r6, [r0]
-	ldr r5, _080CAB90 @ =0x030036CC
+	ldr r5, _080CAB90 @ =gRaceSegmentIndex
 	adds r4, #1
 	lsls r4, r4, #2
 	adds r0, r4, #0
@@ -22224,7 +22242,7 @@ _080CAAFC:
 	ldr r3, [sp]
 	cmp r1, r3
 	beq _080CAB28
-	ldr r0, _080CAB88 @ =0x030036C8
+	ldr r0, _080CAB88 @ =gRaceSegments
 	ldr r0, [r0]
 	add r0, r8
 	ldr r2, [sp, #4]
@@ -22235,7 +22253,7 @@ _080CAB28:
 	movs r0, #6
 	ldrsh r3, [r4, r0]
 	mov sb, r3
-	ldr r6, _080CAB88 @ =0x030036C8
+	ldr r6, _080CAB88 @ =gRaceSegments
 	ldr r0, [r6]
 	add r0, r8
 	mov r1, sl
@@ -22279,11 +22297,11 @@ _080CAB28:
 	b _080CABB0
 	.hword 0x0000 @ alignment padding
 _080CAB88:
-	.word 0x030036C8
+	.word gRaceSegments
 _080CAB8C:
-	.word 0x030036D0
+	.word gRaceSegmentCount
 _080CAB90:
-	.word 0x030036CC
+	.word gRaceSegmentIndex
 _080CAB94:
 	.word 0x0000FBFF
 _080CAB98:
@@ -22314,8 +22332,8 @@ _080CABB0:
 	cmp r5, #0
 	bne _080CAAFC
 _080CABC6:
-	ldr r2, _080CABEC @ =0x030036C8
-	ldr r0, _080CABF0 @ =0x030036D0
+	ldr r2, _080CABEC @ =gRaceSegments
+	ldr r0, _080CABF0 @ =gRaceSegmentCount
 	ldr r0, [r0]
 	lsls r1, r0, #2
 	adds r1, r1, r0
@@ -22334,9 +22352,9 @@ _080CABC6:
 	bx r0
 	.hword 0x0000 @ alignment padding
 _080CABEC:
-	.word 0x030036C8
+	.word gRaceSegments
 _080CABF0:
-	.word 0x030036D0
+	.word gRaceSegmentCount
 
 	thumb_func_start RaceTrack_FindZoneAt
 RaceTrack_FindZoneAt:
@@ -22357,7 +22375,7 @@ RaceTrack_FindZoneAt:
 	str r0, [r1]
 	str r0, [r6]
 	asrs r2, r7, #8
-	ldr r1, _080CAC64 @ =0x030036CC
+	ldr r1, _080CAC64 @ =gRaceSegmentIndex
 	cmp r2, #0xef
 	ble _080CAC24
 _080CAC1C:
@@ -22400,7 +22418,7 @@ _080CAC34:
 _080CAC60:
 	.word 0xFFF0BDC0
 _080CAC64:
-	.word 0x030036CC
+	.word gRaceSegmentIndex
 _080CAC68:
 	ldr r4, [r5, #0x20]
 	movs r2, #0x1c
@@ -22508,7 +22526,7 @@ RaceTrack_IsPointInHazard:
 	adds r6, r1, #0
 	asrs r2, r5, #8
 	movs r0, #0
-	ldr r1, _080CAD7C @ =0x030036CC
+	ldr r1, _080CAD7C @ =gRaceSegmentIndex
 	cmp r2, #0xef
 	ble _080CAD2C
 _080CAD24:
@@ -22558,7 +22576,7 @@ _080CAD40:
 	movs r0, #1
 	b _080CAD88
 _080CAD7C:
-	.word 0x030036CC
+	.word gRaceSegmentIndex
 _080CAD80:
 	adds r4, #0x28
 	cmp r4, r7
@@ -22604,7 +22622,7 @@ RaceActor_Draw:
 	asrs r5, r0, #8
 	ldr r0, [r7, #4]
 	asrs r6, r0, #8
-	ldr r1, _080CAE60 @ =0x03003704
+	ldr r1, _080CAE60 @ =gRace
 	ldr r0, [r1]
 	ldr r3, [r0, #0x5c]
 	mov ip, r1
@@ -22687,7 +22705,7 @@ _080CAE4E:
 	bl AnimChannel_HideSprite
 	b _080CAE76
 _080CAE60:
-	.word 0x03003704
+	.word gRace
 _080CAE64:
 	.word gBackground
 _080CAE68:
@@ -22728,10 +22746,10 @@ RaceActors_DrawAll:
 	ldr r0, _080CAF0C @ =gBackground
 	ldr r0, [r0]
 	ldr r4, [r0, #0x58]
-	ldr r1, _080CAF10 @ =0x03003704
+	ldr r1, _080CAF10 @ =gRace
 	ldr r0, [r1]
 	ldr r2, [r0, #0x5c]
-	ldr r3, _080CAF14 @ =0x03000100
+	ldr r3, _080CAF14 @ =gActorCount
 	cmp r4, r2
 	blt _080CAEBA
 _080CAEB4:
@@ -22756,7 +22774,7 @@ _080CAEC8:
 	rsbs r0, r0, #0
 	mov r8, r0
 _080CAED8:
-	ldr r0, _080CAF18 @ =0x0300016C
+	ldr r0, _080CAF18 @ =gActors
 	ldr r1, [r0]
 	movs r0, #0x9c
 	muls r0, r7, r0
@@ -22772,7 +22790,7 @@ _080CAED8:
 	adds r5, #1
 _080CAEF6:
 	adds r7, #1
-	ldr r0, _080CAF14 @ =0x03000100
+	ldr r0, _080CAF14 @ =gActorCount
 	ldr r0, [r0]
 	cmp r5, r0
 	blt _080CAED8
@@ -22786,11 +22804,11 @@ _080CAF00:
 _080CAF0C:
 	.word gBackground
 _080CAF10:
-	.word 0x03003704
+	.word gRace
 _080CAF14:
-	.word 0x03000100
+	.word gActorCount
 _080CAF18:
-	.word 0x0300016C
+	.word gActors
 
 	thumb_func_start RaceActor_Overlaps
 RaceActor_Overlaps:
@@ -22826,7 +22844,7 @@ _080CAF52:
 	str r0, [r4, #4]
 	ldr r3, [r4]
 	asrs r0, r3, #8
-	ldr r1, _080CAF84 @ =0x03003704
+	ldr r1, _080CAF84 @ =gRace
 	ldr r5, [r1]
 	ldr r2, [r5, #0x5c]
 	mov r8, r1
@@ -22851,7 +22869,7 @@ _080CAF7A:
 	ldr r3, [r0]
 	b _080CAF94
 _080CAF84:
-	.word 0x03003704
+	.word gRace
 _080CAF88:
 	ldr r0, [r3, #0x5c]
 	lsls r0, r0, #8
@@ -22916,7 +22934,7 @@ Race_CheckCollisions:
 	push {r5, r6, r7}
 	sub sp, #8
 	movs r6, #0
-	ldr r1, _080CB174 @ =0x03003704
+	ldr r1, _080CB174 @ =gRace
 	ldr r0, [r1]
 	ldr r0, [r0, #0x74]
 	cmp r6, r0
@@ -22936,7 +22954,7 @@ _080CAFFE:
 	blt _080CAFFE
 _080CB016:
 	movs r6, #0
-	ldr r1, _080CB174 @ =0x03003704
+	ldr r1, _080CB174 @ =gRace
 	ldr r0, [r1]
 	ldr r0, [r0, #0x78]
 	cmp r6, r0
@@ -22956,7 +22974,7 @@ _080CB024:
 	blt _080CB024
 _080CB03C:
 	movs r6, #0
-	ldr r1, _080CB174 @ =0x03003704
+	ldr r1, _080CB174 @ =gRace
 	ldr r0, [r1]
 	ldr r0, [r0, #0x7c]
 	cmp r6, r0
@@ -22976,7 +22994,7 @@ _080CB04A:
 	blt _080CB04A
 _080CB062:
 	movs r6, #0
-	ldr r1, _080CB174 @ =0x03003704
+	ldr r1, _080CB174 @ =gRace
 	ldr r0, [r1]
 	adds r0, #0x80
 	ldr r0, [r0]
@@ -23000,7 +23018,7 @@ _080CB072:
 	blt _080CB072
 _080CB090:
 	movs r6, #0
-	ldr r1, _080CB174 @ =0x03003704
+	ldr r1, _080CB174 @ =gRace
 	ldr r0, [r1]
 	ldr r0, [r0, #0x74]
 	adds r3, r1, #0
@@ -23096,7 +23114,7 @@ _080CB146:
 	mov r1, sl
 	ldr r0, [r1]
 	ldr r0, [r0, #0x74]
-	ldr r3, _080CB174 @ =0x03003704
+	ldr r3, _080CB174 @ =gRace
 	cmp r8, r0
 	bge _080CB164
 	cmp r6, r8
@@ -23108,7 +23126,7 @@ _080CB146:
 	bls _080CB0E0
 _080CB164:
 	ldr r6, [sp]
-	ldr r2, _080CB174 @ =0x03003704
+	ldr r2, _080CB174 @ =gRace
 	ldr r0, [r2]
 	ldr r0, [r0, #0x74]
 	cmp r6, r0
@@ -23117,7 +23135,7 @@ _080CB170:
 	movs r6, #0
 	b _080CB22E
 _080CB174:
-	.word 0x03003704
+	.word gRace
 _080CB178:
 	.word 0x000009FF
 _080CB17C:
@@ -23143,9 +23161,9 @@ _080CB17C:
 	cmp r1, #5
 	bhi _080CB22C
 	mov r6, sb
-	ldr r3, _080CB23C @ =0x03003704
+	ldr r3, _080CB23C @ =gRace
 _080CB1AA:
-	ldr r0, _080CB23C @ =0x03003704
+	ldr r0, _080CB23C @ =gRace
 	ldr r0, [r0]
 	mov r2, r8
 	lsls r1, r2, #2
@@ -23200,7 +23218,7 @@ _080CB1AA:
 _080CB216:
 	movs r2, #1
 	add r8, r2
-	ldr r0, _080CB23C @ =0x03003704
+	ldr r0, _080CB23C @ =gRace
 	ldr r0, [r0]
 	ldr r0, [r0, #0x7c]
 	cmp r8, r0
@@ -23220,7 +23238,7 @@ _080CB22E:
 	movs r6, #0
 	b _080CB2FE
 _080CB23C:
-	.word 0x03003704
+	.word gRace
 _080CB240:
 	.word 0x000009FF
 _080CB244:
@@ -23247,9 +23265,9 @@ _080CB244:
 	cmp r1, #5
 	bhi _080CB2FC
 	mov r6, sb
-	ldr r3, _080CB30C @ =0x03003704
+	ldr r3, _080CB30C @ =gRace
 _080CB274:
-	ldr r0, _080CB30C @ =0x03003704
+	ldr r0, _080CB30C @ =gRace
 	ldr r0, [r0]
 	mov r2, r8
 	lsls r1, r2, #2
@@ -23306,7 +23324,7 @@ _080CB274:
 _080CB2E4:
 	movs r2, #1
 	add r8, r2
-	ldr r0, _080CB30C @ =0x03003704
+	ldr r0, _080CB30C @ =gRace
 	ldr r0, [r0]
 	adds r0, #0x80
 	ldr r0, [r0]
@@ -23327,7 +23345,7 @@ _080CB2FE:
 	movs r6, #0
 	b _080CB3C6
 _080CB30C:
-	.word 0x03003704
+	.word gRace
 _080CB310:
 	.word 0x000009FF
 _080CB314:
@@ -23353,9 +23371,9 @@ _080CB314:
 	cmp r1, #5
 	bhi _080CB3C4
 	mov r6, sb
-	ldr r3, _080CB3E0 @ =0x03003704
+	ldr r3, _080CB3E0 @ =gRace
 _080CB342:
-	ldr r0, _080CB3E0 @ =0x03003704
+	ldr r0, _080CB3E0 @ =gRace
 	ldr r0, [r0]
 	mov r2, r8
 	lsls r1, r2, #2
@@ -23410,7 +23428,7 @@ _080CB342:
 _080CB3AE:
 	movs r2, #1
 	add r8, r2
-	ldr r0, _080CB3E0 @ =0x03003704
+	ldr r0, _080CB3E0 @ =gRace
 	ldr r0, [r0]
 	ldr r0, [r0, #0x78]
 	cmp r8, r0
@@ -23436,7 +23454,7 @@ _080CB3C6:
 	pop {r0}
 	bx r0
 _080CB3E0:
-	.word 0x03003704
+	.word gRace
 _080CB3E4:
 	.word 0x000009FF
 
@@ -23702,7 +23720,7 @@ _080CB5F8:
 	strh r0, [r6, #0x30]
 	strh r1, [r6, #0x2c]
 	strh r1, [r6, #0x2e]
-	ldr r4, _080CB6B8 @ =0x03003704
+	ldr r4, _080CB6B8 @ =gRace
 	ldr r0, [r4]
 	movs r1, #0xe8
 	lsls r1, r1, #1
@@ -23785,7 +23803,7 @@ _080CB65A:
 _080CB6B4:
 	.word gLanguage
 _080CB6B8:
-	.word 0x03003704
+	.word gRace
 _080CB6BC:
 	.word 0x7FFFFFFF
 
@@ -23796,17 +23814,17 @@ RaceMessage_Update:
 	mov r6, r8
 	push {r6, r7}
 	adds r5, r0, #0
-	ldr r0, _080CB6D8 @ =0x0300002C
+	ldr r0, _080CB6D8 @ =gLinkActive
 	ldrb r0, [r0]
 	cmp r0, #0
 	beq _080CB6E0
-	ldr r0, _080CB6DC @ =0x030001C0
+	ldr r0, _080CB6DC @ =gLinkAnyKeysNew
 	b _080CB6E2
 	.hword 0x0000 @ alignment padding
 _080CB6D8:
-	.word 0x0300002C
+	.word gLinkActive
 _080CB6DC:
-	.word 0x030001C0
+	.word gLinkAnyKeysNew
 _080CB6E0:
 	ldr r0, _080CB704 @ =gKeysNew
 _080CB6E2:
@@ -24034,23 +24052,23 @@ _080CB870:
 	beq _080CB894
 	b _080CB8A8
 _080CB87A:
-	ldr r4, _080CB880 @ =0x087FB780
+	ldr r4, _080CB880 @ =gRaceSongsA
 	b _080CB896
 	.hword 0x0000 @ alignment padding
 _080CB880:
-	.word 0x087FB780
+	.word gRaceSongsA
 _080CB884:
-	ldr r4, _080CB888 @ =0x087FB79C
+	ldr r4, _080CB888 @ =gRaceSongsB
 	b _080CB896
 _080CB888:
-	.word 0x087FB79C
+	.word gRaceSongsB
 _080CB88C:
-	ldr r4, _080CB890 @ =0x087FB7B8
+	ldr r4, _080CB890 @ =gRaceSongsC
 	b _080CB896
 _080CB890:
-	.word 0x087FB7B8
+	.word gRaceSongsC
 _080CB894:
-	ldr r4, _080CB8A4 @ =0x087FB7D4
+	ldr r4, _080CB8A4 @ =gRaceSongsD
 _080CB896:
 	movs r0, #7
 	bl RandomBelow
@@ -24059,7 +24077,7 @@ _080CB896:
 	ldr r0, [r0]
 	b _080CB8AA
 _080CB8A4:
-	.word 0x087FB7D4
+	.word gRaceSongsD
 _080CB8A8:
 	movs r0, #0
 _080CB8AA:
@@ -24091,26 +24109,26 @@ Race_Main:
 	bl Music_GetVolume
 	bl Snd_SetMusicVolume
 	bl AdvanceFrame
-	ldr r0, _080CBA54 @ =0x03003700
+	ldr r0, _080CBA54 @ =gRaceUnused
 	movs r4, #0
 	str r4, [r0]
-	ldr r0, _080CBA58 @ =0x0300002C
+	ldr r0, _080CBA58 @ =gLinkActive
 	ldrb r0, [r0]
 	cmp r0, #0
 	beq _080CB91E
 	bl Link_TakeTimeout
 	cmp r0, #0
 	beq _080CB91E
-	ldr r0, _080CBA5C @ =0x030000E4
+	ldr r0, _080CBA5C @ =gNextGameMode
 	str r4, [r0]
-	ldr r0, _080CBA60 @ =0x03003704
+	ldr r0, _080CBA60 @ =gRace
 	ldr r0, [r0]
 	ldr r1, _080CBA64 @ =0x0000023E
 	adds r0, r0, r1
 	movs r1, #1
 	strb r1, [r0]
 _080CB91E:
-	ldr r0, _080CBA5C @ =0x030000E4
+	ldr r0, _080CBA5C @ =gNextGameMode
 	ldr r1, [r0]
 	movs r0, #1
 	rsbs r0, r0, #0
@@ -24120,14 +24138,14 @@ _080CB91E:
 _080CB92C:
 	bl AdvanceFrame
 	bl Race_UpdateGamePaused
-	ldr r0, _080CBA58 @ =0x0300002C
+	ldr r0, _080CBA58 @ =gLinkActive
 	ldrb r0, [r0]
 	cmp r0, #0
 	beq _080CB960
 	bl Link_GetError
 	cmp r0, #0
 	beq _080CB960
-	ldr r2, _080CBA60 @ =0x03003704
+	ldr r2, _080CBA60 @ =gRace
 	ldr r1, [r2]
 	ldr r0, [r1]
 	cmp r0, #3
@@ -24145,7 +24163,7 @@ _080CB956:
 _080CB960:
 	bl Race_VBlank
 	bl UpdateKeys
-	ldr r5, _080CBA60 @ =0x03003704
+	ldr r5, _080CBA60 @ =gRace
 	ldr r0, [r5]
 	movs r1, #0xab
 	lsls r1, r1, #2
@@ -24164,7 +24182,7 @@ _080CB960:
 	ands r0, r1
 	strh r0, [r2]
 _080CB98C:
-	ldr r4, _080CBA58 @ =0x0300002C
+	ldr r4, _080CBA58 @ =gLinkActive
 	ldrb r0, [r4]
 	cmp r0, #0
 	beq _080CB998
@@ -24195,7 +24213,7 @@ _080CB9B8:
 	beq _080CB9E2
 	bl Link_ClearFrameFlag
 _080CB9E2:
-	ldr r0, _080CBA5C @ =0x030000E4
+	ldr r0, _080CBA5C @ =gNextGameMode
 	ldr r1, [r0]
 	movs r0, #1
 	rsbs r0, r0, #0
@@ -24219,7 +24237,7 @@ _080CB9EE:
 	bl RoomFx_Reset
 	bl Race_VBlank
 	bl ParticlePool_Free
-	ldr r0, _080CBA60 @ =0x03003704
+	ldr r0, _080CBA60 @ =gRace
 	ldr r0, [r0]
 	bl Free
 	movs r2, #0x80
@@ -24228,7 +24246,7 @@ _080CB9EE:
 	ldr r0, _080CBA7C @ =0x0000DFFF
 	ands r0, r1
 	strh r0, [r2]
-	ldr r0, _080CBA80 @ =0x04000050
+	ldr r0, _080CBA80 @ =REG_BLDCNT
 	strh r4, [r0]
 	adds r0, #2
 	strh r4, [r0]
@@ -24244,13 +24262,13 @@ _080CB9EE:
 	pop {r0}
 	bx r0
 _080CBA54:
-	.word 0x03003700
+	.word gRaceUnused
 _080CBA58:
-	.word 0x0300002C
+	.word gLinkActive
 _080CBA5C:
-	.word 0x030000E4
+	.word gNextGameMode
 _080CBA60:
-	.word 0x03003704
+	.word gRace
 _080CBA64:
 	.word 0x0000023E
 _080CBA68:
@@ -24266,7 +24284,7 @@ _080CBA78:
 _080CBA7C:
 	.word 0x0000DFFF
 _080CBA80:
-	.word 0x04000050
+	.word REG_BLDCNT
 
 	thumb_func_start Race_UpdateGamePaused
 Race_UpdateGamePaused:
@@ -24274,11 +24292,11 @@ Race_UpdateGamePaused:
 	ldr r1, _080CBAAC @ =gGamePaused
 	movs r0, #0
 	strb r0, [r1]
-	ldr r0, _080CBAB0 @ =0x030000C0
+	ldr r0, _080CBAB0 @ =gLinkStalled
 	ldrb r0, [r0]
 	cmp r0, #0
 	bne _080CBAA4
-	ldr r0, _080CBAB4 @ =0x03003704
+	ldr r0, _080CBAB4 @ =gRace
 	ldr r0, [r0]
 	movs r2, #0x8f
 	lsls r2, r2, #2
@@ -24295,9 +24313,9 @@ _080CBAA8:
 _080CBAAC:
 	.word gGamePaused
 _080CBAB0:
-	.word 0x030000C0
+	.word gLinkStalled
 _080CBAB4:
-	.word 0x03003704
+	.word gRace
 
 	thumb_func_start Race_VBlank
 Race_VBlank:
@@ -24306,14 +24324,14 @@ Race_VBlank:
 	bl BgPalette_Flush
 	bl ObjPalette_Flush
 	bl Background_Update
-	ldr r0, _080CBAD8 @ =0x030000C4
+	ldr r0, _080CBAD8 @ =gNoDma
 	ldrb r0, [r0]
 	cmp r0, #0
 	beq _080CBADC
 	bl SpriteGfx_FlushCpu
 	b _080CBAE0
 _080CBAD8:
-	.word 0x030000C4
+	.word gNoDma
 _080CBADC:
 	bl SpriteGfx_FlushDma
 _080CBAE0:
@@ -24327,13 +24345,13 @@ Race_ChooseNextMode:
 	mov r6, r8
 	push {r6, r7}
 	movs r3, #0
-	ldr r0, _080CBB60 @ =0x03003704
+	ldr r0, _080CBB60 @ =gRace
 	ldr r1, [r0]
 	ldr r1, [r1, #0x68]
 	mov r8, r0
 	ldr r0, _080CBB64 @ =gGameState
 	mov sb, r0
-	ldr r5, _080CBB68 @ =0x030000E4
+	ldr r5, _080CBB68 @ =gNextGameMode
 	cmp r3, r1
 	bge _080CBB22
 	mov r7, r8
@@ -24387,11 +24405,11 @@ _080CBB22:
 	b _080CBC3E
 	.hword 0x0000 @ alignment padding
 _080CBB60:
-	.word 0x03003704
+	.word gRace
 _080CBB64:
 	.word gGameState
 _080CBB68:
-	.word 0x030000E4
+	.word gNextGameMode
 _080CBB6C:
 	movs r3, #0x90
 	lsls r3, r3, #2
@@ -24399,7 +24417,7 @@ _080CBB6C:
 	ldrb r0, [r0]
 	cmp r0, #0
 	beq _080CBB92
-	ldr r0, _080CBB88 @ =0x0300002C
+	ldr r0, _080CBB88 @ =gLinkActive
 	ldrb r0, [r0]
 	cmp r0, #0
 	beq _080CBB8C
@@ -24408,7 +24426,7 @@ _080CBB6C:
 	b _080CBC3E
 	.hword 0x0000 @ alignment padding
 _080CBB88:
-	.word 0x0300002C
+	.word gLinkActive
 _080CBB8C:
 	movs r0, #7
 	str r0, [r5]
@@ -24449,7 +24467,7 @@ _080CBBC2:
 	ands r2, r0
 	cmp r2, #0
 	bne _080CBC0A
-	ldr r0, _080CBBEC @ =0x0300002C
+	ldr r0, _080CBBEC @ =gLinkActive
 	ldrb r0, [r0]
 	cmp r0, #0
 	beq _080CBBF0
@@ -24462,7 +24480,7 @@ _080CBBE4:
 _080CBBE8:
 	.word 0x00008C9F
 _080CBBEC:
-	.word 0x0300002C
+	.word gLinkActive
 _080CBBF0:
 	str r0, [r5]
 	mov r1, sb
@@ -24489,7 +24507,7 @@ _080CBC0A:
 _080CBC18:
 	.word gCurrentRoom
 _080CBC1C:
-	ldr r0, _080CBC30 @ =0x0300002C
+	ldr r0, _080CBC30 @ =gLinkActive
 	ldrb r0, [r0]
 	cmp r0, #0
 	beq _080CBC34
@@ -24500,7 +24518,7 @@ _080CBC1C:
 	b _080CBC3C
 	.hword 0x0000 @ alignment padding
 _080CBC30:
-	.word 0x0300002C
+	.word gLinkActive
 _080CBC34:
 	str r0, [r5]
 	mov r1, sb
@@ -24526,7 +24544,7 @@ Race_Init:
 	push {r5, r6, r7}
 	sub sp, #0x18
 	adds r7, r0, #0
-	ldr r0, _080CBCC8 @ =0x0300002C
+	ldr r0, _080CBCC8 @ =gLinkActive
 	ldrb r0, [r0]
 	cmp r0, #0
 	beq _080CBC68
@@ -24573,19 +24591,20 @@ _080CBCA2:
 	cmp r0, #8
 	bhi _080CBD84
 	lsls r0, r0, #2
-	ldr r1, _080CBCD4 @ =0x080CBCD8
+	ldr r1, _080CBCD4 @ =_080CBCD8
 	adds r0, r0, r1
 	ldr r0, [r0]
 	mov pc, r0
 	.hword 0x0000 @ alignment padding
 _080CBCC8:
-	.word 0x0300002C
+	.word gLinkActive
 _080CBCCC:
 	.word 0x3407C7A5
 _080CBCD0:
 	.word gGameState
 _080CBCD4:
-	.word 0x080CBCD8
+	.word _080CBCD8
+_080CBCD8: @ jump table
 	.word _080CBD3C
 	.word _080CBD48
 	.word _080CBCFC
@@ -24596,10 +24615,10 @@ _080CBCD4:
 	.word _080CBD80
 	.word _080CBD84
 _080CBCFC:
-	ldr r1, _080CBD00 @ =0x087FB8A0
+	ldr r1, _080CBD00 @ =gRaceTrackDef2
 	b _080CBD82
 _080CBD00:
-	.word 0x087FB8A0
+	.word gRaceTrackDef2
 _080CBD04:
 	movs r2, #0x87
 	lsls r2, r2, #1
@@ -24608,13 +24627,14 @@ _080CBD04:
 	cmp r0, #6
 	bhi _080CBD84
 	lsls r0, r0, #2
-	ldr r1, _080CBD1C @ =0x080CBD20
+	ldr r1, _080CBD1C @ =_080CBD20
 	adds r0, r0, r1
 	ldr r0, [r0]
 	mov pc, r0
 	.hword 0x0000 @ alignment padding
 _080CBD1C:
-	.word 0x080CBD20
+	.word _080CBD20
+_080CBD20: @ jump table
 	.word _080CBD3C
 	.word _080CBD48
 	.word _080CBD54
@@ -24623,51 +24643,51 @@ _080CBD1C:
 	.word _080CBD74
 	.word _080CBD80
 _080CBD3C:
-	ldr r3, _080CBD44 @ =0x087FB7F0
+	ldr r3, _080CBD44 @ =gRaceTrackDef0
 	mov r8, r3
 	b _080CBD84
 	.hword 0x0000 @ alignment padding
 _080CBD44:
-	.word 0x087FB7F0
+	.word gRaceTrackDef0
 _080CBD48:
-	ldr r0, _080CBD50 @ =0x087FB848
+	ldr r0, _080CBD50 @ =gRaceTrackDef1
 	mov r8, r0
 	b _080CBD84
 	.hword 0x0000 @ alignment padding
 _080CBD50:
-	.word 0x087FB848
+	.word gRaceTrackDef1
 _080CBD54:
-	ldr r1, _080CBD58 @ =0x087FB8A0
+	ldr r1, _080CBD58 @ =gRaceTrackDef2
 	b _080CBD82
 _080CBD58:
-	.word 0x087FB8A0
+	.word gRaceTrackDef2
 _080CBD5C:
-	ldr r2, _080CBD64 @ =0x087FB8F8
+	ldr r2, _080CBD64 @ =gRaceTrackDef3
 	mov r8, r2
 	b _080CBD84
 	.hword 0x0000 @ alignment padding
 _080CBD64:
-	.word 0x087FB8F8
+	.word gRaceTrackDef3
 _080CBD68:
-	ldr r3, _080CBD70 @ =0x087FB950
+	ldr r3, _080CBD70 @ =gRaceTrackDef4
 	mov r8, r3
 	b _080CBD84
 	.hword 0x0000 @ alignment padding
 _080CBD70:
-	.word 0x087FB950
+	.word gRaceTrackDef4
 _080CBD74:
-	ldr r0, _080CBD7C @ =0x087FB9A8
+	ldr r0, _080CBD7C @ =gRaceTrackDef5
 	mov r8, r0
 	b _080CBD84
 	.hword 0x0000 @ alignment padding
 _080CBD7C:
-	.word 0x087FB9A8
+	.word gRaceTrackDef5
 _080CBD80:
-	ldr r1, _080CBDB8 @ =0x087FBA00
+	ldr r1, _080CBDB8 @ =gRaceTrackDef6
 _080CBD82:
 	mov r8, r1
 _080CBD84:
-	ldr r4, _080CBDBC @ =0x03003704
+	ldr r4, _080CBDBC @ =gRace
 	movs r0, #0xac
 	lsls r0, r0, #2
 	movs r1, #8
@@ -24678,7 +24698,7 @@ _080CBD84:
 	adds r0, r0, r2
 	ldr r1, _080CBDC0 @ =0x3407C7A5
 	bl SeedRandom_r
-	ldr r0, _080CBDC4 @ =0x0300002C
+	ldr r0, _080CBDC4 @ =gLinkActive
 	ldrb r1, [r0]
 	cmp r1, #0
 	beq _080CBDC8
@@ -24691,13 +24711,13 @@ _080CBD84:
 	b _080CBDD2
 	.hword 0x0000 @ alignment padding
 _080CBDB8:
-	.word 0x087FBA00
+	.word gRaceTrackDef6
 _080CBDBC:
-	.word 0x03003704
+	.word gRace
 _080CBDC0:
 	.word 0x3407C7A5
 _080CBDC4:
-	.word 0x0300002C
+	.word gLinkActive
 _080CBDC8:
 	ldr r0, [r4]
 	movs r2, #0xc4
@@ -24705,21 +24725,21 @@ _080CBDC8:
 	adds r0, r0, r2
 	str r1, [r0]
 _080CBDD2:
-	ldr r0, _080CBDE4 @ =0x0300002C
+	ldr r0, _080CBDE4 @ =gLinkActive
 	ldrb r0, [r0]
 	cmp r0, #0
 	beq _080CBDEC
-	ldr r2, _080CBDE8 @ =0x03003704
+	ldr r2, _080CBDE8 @ =gRace
 	ldr r1, [r2]
 	movs r0, #1
 	b _080CBDF2
 	.hword 0x0000 @ alignment padding
 _080CBDE4:
-	.word 0x0300002C
+	.word gLinkActive
 _080CBDE8:
-	.word 0x03003704
+	.word gRace
 _080CBDEC:
-	ldr r2, _080CBE50 @ =0x03003704
+	ldr r2, _080CBE50 @ =gRace
 	ldr r1, [r2]
 	movs r0, #2
 _080CBDF2:
@@ -24771,7 +24791,7 @@ _080CBDF2:
 	strb r0, [r1]
 	b _080CBE6E
 _080CBE50:
-	.word 0x03003704
+	.word gRace
 _080CBE54:
 	.word 0x0000029A
 _080CBE58:
@@ -24787,7 +24807,7 @@ _080CBE64:
 	ldrb r0, [r0]
 	str r0, [r1, #0x68]
 _080CBE6E:
-	ldr r4, _080CBF54 @ =0x03003704
+	ldr r4, _080CBF54 @ =gRace
 	ldr r2, [r4]
 	ldr r1, [r2, #0x58]
 	lsls r0, r1, #1
@@ -24852,7 +24872,7 @@ _080CBEEE:
 	b _080CC0B0
 _080CBEFC:
 	movs r6, #0
-	ldr r0, _080CBF60 @ =0x030006DC
+	ldr r0, _080CBF60 @ =gGameState+0x10C
 	mov sl, r0
 _080CBF02:
 	movs r0, #0x99
@@ -24860,7 +24880,7 @@ _080CBF02:
 	movs r1, #0
 	movs r2, #0
 	bl Actor_Spawn
-	ldr r2, _080CBF64 @ =0x0300016C
+	ldr r2, _080CBF64 @ =gActors
 	movs r1, #0x9c
 	muls r0, r1, r0
 	ldr r4, [r2]
@@ -24872,7 +24892,7 @@ _080CBF02:
 	adds r0, r4, #0
 	movs r1, #0xb
 	bl Racer_SetInputMode
-	ldr r0, _080CBF54 @ =0x03003704
+	ldr r0, _080CBF54 @ =gRace
 	ldr r0, [r0]
 	lsls r1, r5, #2
 	adds r0, #0x84
@@ -24894,21 +24914,21 @@ _080CBF02:
 _080CBF50:
 	.word 0x0000010F
 _080CBF54:
-	.word 0x03003704
+	.word gRace
 _080CBF58:
 	.word 0x00000143
 _080CBF5C:
 	.word 0x00008C9F
 _080CBF60:
-	.word 0x030006DC
+	.word gGameState+0x10C
 _080CBF64:
-	.word 0x0300016C
+	.word gActors
 _080CBF68:
 	adds r0, r6, #0
 	bl Race_ChooseMusic
 	adds r5, r0, #0
 _080CBF70:
-	ldr r3, _080CC008 @ =0x03003704
+	ldr r3, _080CC008 @ =gRace
 	mov sb, r3
 	ldr r0, [r3]
 	lsls r1, r7, #2
@@ -24931,7 +24951,7 @@ _080CBF70:
 	movs r1, #0
 	movs r2, #0
 	bl Actor_Spawn
-	ldr r2, _080CC00C @ =0x0300016C
+	ldr r2, _080CC00C @ =gActors
 	movs r1, #0x9c
 	muls r1, r0, r1
 	ldr r0, [r2]
@@ -24980,9 +25000,9 @@ _080CBF70:
 	b _080CC02A
 	.hword 0x0000 @ alignment padding
 _080CC008:
-	.word 0x03003704
+	.word gRace
 _080CC00C:
-	.word 0x0300016C
+	.word gActors
 _080CC010:
 	.word gGameState
 _080CC014:
@@ -25006,7 +25026,7 @@ _080CC02A:
 	ands r0, r1
 	cmp r0, #8
 	bne _080CC08E
-	ldr r5, _080CC0AC @ =0x03003704
+	ldr r5, _080CC0AC @ =gRace
 	ldr r0, [r5]
 	adds r0, #0x84
 	ldr r0, [r0]
@@ -25044,7 +25064,7 @@ _080CC02A:
 	str r4, [sp]
 	bl Race_InitRacerData
 _080CC08E:
-	ldr r4, _080CC0AC @ =0x03003704
+	ldr r4, _080CC0AC @ =gRace
 	ldr r0, [r4]
 	movs r3, #0xc2
 	lsls r3, r3, #1
@@ -25059,16 +25079,16 @@ _080CC08E:
 _080CC0A8:
 	.word gGameState
 _080CC0AC:
-	.word 0x03003704
+	.word gRace
 _080CC0B0:
-	ldr r0, _080CC238 @ =0x03003704
+	ldr r0, _080CC238 @ =gRace
 	ldr r1, [r0]
 	movs r0, #0
 	str r0, [r1, #0x74]
 	movs r6, #0
 	cmp r6, r7
 	bge _080CC13A
-	ldr r0, _080CC23C @ =0x030006DC
+	ldr r0, _080CC23C @ =gGameState+0x10C
 	mov r8, r0
 _080CC0C2:
 	movs r0, #0x99
@@ -25076,7 +25096,7 @@ _080CC0C2:
 	movs r1, #0
 	movs r2, #0
 	bl Actor_Spawn
-	ldr r2, _080CC240 @ =0x0300016C
+	ldr r2, _080CC240 @ =gActors
 	movs r1, #0x9c
 	muls r1, r0, r1
 	ldr r0, [r2]
@@ -25113,7 +25133,7 @@ _080CC0C2:
 	adds r0, r5, #0
 	bl Race_InitRacerData
 _080CC120:
-	ldr r0, _080CC238 @ =0x03003704
+	ldr r0, _080CC238 @ =gRace
 	ldr r2, [r0]
 	lsls r1, r6, #2
 	adds r0, r2, #0
@@ -25146,7 +25166,7 @@ _080CC154:
 	movs r1, #0
 	movs r2, #0
 	bl Actor_Spawn
-	ldr r2, _080CC240 @ =0x0300016C
+	ldr r2, _080CC240 @ =gActors
 	movs r1, #0x9c
 	muls r1, r0, r1
 	ldr r0, [r2]
@@ -25182,7 +25202,7 @@ _080CC154:
 	adds r0, r5, #0
 	bl Race_InitRacerData
 _080CC1B0:
-	ldr r0, _080CC238 @ =0x03003704
+	ldr r0, _080CC238 @ =gRace
 	ldr r2, [r0]
 	lsls r1, r6, #2
 	adds r0, r2, #0
@@ -25196,7 +25216,7 @@ _080CC1B0:
 	cmp r6, #3
 	ble _080CC154
 _080CC1CA:
-	ldr r0, _080CC238 @ =0x03003704
+	ldr r0, _080CC238 @ =gRace
 	ldr r3, [r0]
 	movs r0, #0xc2
 	lsls r0, r0, #1
@@ -25214,7 +25234,7 @@ _080CC1CA:
 	bl Race_InitCamera
 _080CC1EC:
 	movs r6, #0
-	ldr r1, _080CC238 @ =0x03003704
+	ldr r1, _080CC238 @ =gRace
 	ldr r0, [r1]
 	ldr r0, [r0, #0x74]
 	cmp r6, r0
@@ -25236,7 +25256,7 @@ _080CC1FA:
 _080CC214:
 	ldr r0, _080CC248 @ =gBackground
 	ldr r2, [r0]
-	ldr r0, _080CC238 @ =0x03003704
+	ldr r0, _080CC238 @ =gRace
 	ldr r3, [r0]
 	ldr r0, [r3, #0x68]
 	adds r0, #2
@@ -25253,11 +25273,11 @@ _080CC214:
 	b _080CC266
 	.hword 0x0000 @ alignment padding
 _080CC238:
-	.word 0x03003704
+	.word gRace
 _080CC23C:
-	.word 0x030006DC
+	.word gGameState+0x10C
 _080CC240:
-	.word 0x0300016C
+	.word gActors
 _080CC244:
 	.word gGameState
 _080CC248:
@@ -25299,7 +25319,7 @@ Race_Update:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
-	ldr r0, _080CC2A0 @ =0x03003704
+	ldr r0, _080CC2A0 @ =gRace
 	ldr r1, [r0]
 	ldr r1, [r1]
 	subs r1, #1
@@ -25309,14 +25329,15 @@ Race_Update:
 	b _080CC790
 _080CC296:
 	lsls r0, r1, #2
-	ldr r1, _080CC2A4 @ =0x080CC2A8
+	ldr r1, _080CC2A4 @ =_080CC2A8
 	adds r0, r0, r1
 	ldr r0, [r0]
 	mov pc, r0
 _080CC2A0:
-	.word 0x03003704
+	.word gRace
 _080CC2A4:
-	.word 0x080CC2A8
+	.word _080CC2A8
+_080CC2A8: @ jump table
 	.word _080CC2F0
 	.word _080CC2C0
 	.word _080CC704
@@ -25349,23 +25370,23 @@ _080CC2E4:
 	str r1, [r0]
 	b _080CC790
 _080CC2F0:
-	ldr r0, _080CC30C @ =0x080E8484
+	ldr r0, _080CC30C @ =gStrLinkRace
 	bl Link_SyncWithName
 	cmp r0, #0
 	bne _080CC2FC
 	b _080CC790
 _080CC2FC:
 	bl Link_StartExchange
-	ldr r0, _080CC310 @ =0x03003704
+	ldr r0, _080CC310 @ =gRace
 	ldr r1, [r0]
 	movs r0, #2
 	str r0, [r1]
 	movs r0, #0
 	b _080CC78E
 _080CC30C:
-	.word 0x080E8484
+	.word gStrLinkRace
 _080CC310:
-	.word 0x03003704
+	.word gRace
 _080CC314:
 	ldr r0, _080CC354 @ =gGamePaused
 	ldrb r0, [r0]
@@ -25374,7 +25395,7 @@ _080CC314:
 	bl Race_RunPhase
 	bl Race_CheckLaps
 _080CC324:
-	ldr r4, _080CC358 @ =0x03003704
+	ldr r4, _080CC358 @ =gRace
 	ldr r0, [r4]
 	ldr r1, _080CC35C @ =0x0000023D
 	adds r0, r0, r1
@@ -25402,11 +25423,11 @@ _080CC33E:
 _080CC354:
 	.word gGamePaused
 _080CC358:
-	.word 0x03003704
+	.word gRace
 _080CC35C:
 	.word 0x0000023D
 _080CC360:
-	ldr r5, _080CC390 @ =0x03003704
+	ldr r5, _080CC390 @ =gRace
 	ldr r0, [r5]
 	ldr r4, [r0, #4]
 	cmp r4, #0
@@ -25425,62 +25446,63 @@ _080CC36C:
 	cmp r0, #4
 	bhi _080CC3F0
 	lsls r0, r0, #2
-	ldr r1, _080CC398 @ =0x080CC39C
+	ldr r1, _080CC398 @ =_080CC39C
 	adds r0, r0, r1
 	ldr r0, [r0]
 	mov pc, r0
 	.hword 0x0000 @ alignment padding
 _080CC390:
-	.word 0x03003704
+	.word gRace
 _080CC394:
 	.word gLanguage
 _080CC398:
-	.word 0x080CC39C
+	.word _080CC39C
+_080CC39C: @ jump table
 	.word _080CC3B0
 	.word _080CC3C0
 	.word _080CC3D0
 	.word _080CC3E0
 	.word _080CC3E0
 _080CC3B0:
-	ldr r0, _080CC3BC @ =0x03003704
+	ldr r0, _080CC3BC @ =gRace
 	ldr r0, [r0]
 	ldr r1, [r0, #0x38]
 	movs r0, #0
 	strb r0, [r1, #2]
 	b _080CC3F2
 _080CC3BC:
-	.word 0x03003704
+	.word gRace
 _080CC3C0:
-	ldr r0, _080CC3CC @ =0x03003704
+	ldr r0, _080CC3CC @ =gRace
 	ldr r0, [r0]
 	ldr r1, [r0, #0x38]
 	movs r0, #1
 	strb r0, [r1, #2]
 	b _080CC3F2
 _080CC3CC:
-	.word 0x03003704
+	.word gRace
 _080CC3D0:
-	ldr r0, _080CC3DC @ =0x03003704
+	ldr r0, _080CC3DC @ =gRace
 	ldr r0, [r0]
 	ldr r1, [r0, #0x38]
 	movs r0, #2
 	strb r0, [r1, #2]
 	b _080CC3F2
 _080CC3DC:
-	.word 0x03003704
+	.word gRace
 _080CC3E0:
-	ldr r0, _080CC3EC @ =0x03003704
+	ldr r0, _080CC3EC @ =gRace
 	ldr r0, [r0]
 	ldr r1, [r0, #0x38]
 	movs r0, #3
 	strb r0, [r1, #2]
 	b _080CC3F2
 _080CC3EC:
-	.word 0x03003704
+	.word gRace
 _080CC3F0:
 	strb r4, [r1, #2]
 _080CC3F2:
-	ldr r4, _080CC4DC @ =0x03003704
+	ldr r4, _080CC4DC @ =gRace
 	ldr r0, [r4]
 	ldr r1, [r0, #0x38]
 	movs r6, #0
@@ -25506,7 +25528,7 @@ _080CC3F2:
 	bl TextSprite_CreateFromLine
 	ldr r1, [r4]
 	strh r0, [r1, #0x1a]
-	ldr r5, _080CC4E0 @ =0x030001BC
+	ldr r5, _080CC4E0 @ =gTextWidth
 	ldrh r0, [r5]
 	strh r0, [r1, #0x1c]
 	movs r2, #0x1a
@@ -25569,37 +25591,37 @@ _080CC3F2:
 	movs r0, #1
 	str r0, [r1, #4]
 _080CC4B8:
-	ldr r0, _080CC4E4 @ =0x0300002C
+	ldr r0, _080CC4E4 @ =gLinkActive
 	ldrb r0, [r0]
 	cmp r0, #0
 	beq _080CC4EC
-	ldr r0, _080CC4DC @ =0x03003704
+	ldr r0, _080CC4DC @ =gRace
 	ldr r0, [r0]
 	movs r1, #0xa3
 	lsls r1, r1, #2
 	adds r0, r0, r1
 	bl LinkKeys_GetHeld
 	adds r6, r0, #0
-	ldr r0, _080CC4E8 @ =0x030000C0
+	ldr r0, _080CC4E8 @ =gLinkStalled
 	ldrb r0, [r0]
 	cmp r0, #0
 	beq _080CC4F2
 	movs r6, #0
 	b _080CC4F2
 _080CC4DC:
-	.word 0x03003704
+	.word gRace
 _080CC4E0:
-	.word 0x030001BC
+	.word gTextWidth
 _080CC4E4:
-	.word 0x0300002C
+	.word gLinkActive
 _080CC4E8:
-	.word 0x030000C0
+	.word gLinkStalled
 _080CC4EC:
 	ldr r0, _080CC56C @ =gKeysNew
 	ldrh r0, [r0]
 	adds r6, r0, #0
 _080CC4F2:
-	ldr r5, _080CC570 @ =0x03003704
+	ldr r5, _080CC570 @ =gRace
 	ldr r1, [r5]
 	movs r2, #0x1a
 	ldrsh r0, [r1, r2]
@@ -25645,7 +25667,7 @@ _080CC4F2:
 	cmp r0, #0
 	bne _080CC580
 	ldr r1, _080CC578 @ =gSineTable
-	ldr r0, _080CC57C @ =0x030000A0
+	ldr r0, _080CC57C @ =gVBlankCount
 	ldr r0, [r0]
 	lsls r0, r0, #0x19
 	lsrs r0, r0, #0x17
@@ -25660,20 +25682,20 @@ _080CC4F2:
 _080CC56C:
 	.word gKeysNew
 _080CC570:
-	.word 0x03003704
+	.word gRace
 _080CC574:
 	.word gLanguage
 _080CC578:
 	.word gSineTable
 _080CC57C:
-	.word 0x030000A0
+	.word gVBlankCount
 _080CC580:
 	cmp r0, #0
 	blt _080CC5A4
 	cmp r0, #4
 	bgt _080CC5A4
 	ldr r1, _080CC5BC @ =gSineTable
-	ldr r0, _080CC5C0 @ =0x030000A0
+	ldr r0, _080CC5C0 @ =gVBlankCount
 	ldr r0, [r0]
 	lsls r0, r0, #0x19
 	lsrs r0, r0, #0x17
@@ -25688,7 +25710,7 @@ _080CC5A0:
 	subs r1, r1, r0
 	mov r8, r1
 _080CC5A4:
-	ldr r1, _080CC5C4 @ =0x03003704
+	ldr r1, _080CC5C4 @ =gRace
 	ldr r0, [r1]
 	ldr r0, [r0, #0x30]
 	adds r5, r1, #0
@@ -25703,9 +25725,9 @@ _080CC5A4:
 _080CC5BC:
 	.word gSineTable
 _080CC5C0:
-	.word 0x030000A0
+	.word gVBlankCount
 _080CC5C4:
-	.word 0x03003704
+	.word gRace
 _080CC5C8:
 	cmp r0, #2
 	beq _080CC5D6
@@ -25783,7 +25805,7 @@ _080CC64A:
 	bne _080CC654
 	b _080CC790
 _080CC654:
-	ldr r5, _080CC668 @ =0x03003704
+	ldr r5, _080CC668 @ =gRace
 	ldr r1, [r5]
 	ldr r4, [r1, #0x30]
 	cmp r4, #1
@@ -25794,7 +25816,7 @@ _080CC654:
 	beq _080CC672
 	b _080CC6BC
 _080CC668:
-	.word 0x03003704
+	.word gRace
 _080CC66C:
 	cmp r4, #2
 	beq _080CC6A4
@@ -25840,7 +25862,7 @@ _080CC6A4:
 	adds r0, r0, r2
 	strb r1, [r0]
 _080CC6BC:
-	ldr r4, _080CC700 @ =0x03003704
+	ldr r4, _080CC700 @ =gRace
 	ldr r0, [r4]
 	ldr r0, [r0, #0x38]
 	bl Effect_Destroy
@@ -25869,7 +25891,7 @@ _080CC6BC:
 _080CC6FC:
 	.word 0x0000023F
 _080CC700:
-	.word 0x03003704
+	.word gRace
 _080CC704:
 	adds r4, r5, #0
 	ldr r0, [r4]
@@ -25891,7 +25913,7 @@ _080CC71C:
 	adds r1, #0x44
 	movs r0, #0
 	strh r0, [r1]
-	ldr r0, _080CC748 @ =0x0300002C
+	ldr r0, _080CC748 @ =gLinkActive
 	ldrb r0, [r0]
 	cmp r0, #0
 	beq _080CC750
@@ -25905,26 +25927,26 @@ _080CC71C:
 	str r1, [r2, #4]
 	b _080CC790
 _080CC748:
-	.word 0x0300002C
+	.word gLinkActive
 _080CC74C:
 	.word 0x0000023E
 _080CC750:
-	ldr r1, _080CC758 @ =0x030000E4
+	ldr r1, _080CC758 @ =gNextGameMode
 	movs r0, #0
 	str r0, [r1]
 	b _080CC790
 _080CC758:
-	.word 0x030000E4
+	.word gNextGameMode
 _080CC75C:
 	bl SpriteWave_Free
-	ldr r4, _080CC7B4 @ =0x03003704
+	ldr r4, _080CC7B4 @ =gRace
 	ldr r0, [r4]
 	ldr r2, _080CC7B8 @ =0x0000023E
 	adds r0, r0, r2
 	ldrb r0, [r0]
 	cmp r0, #0
 	bne _080CC780
-	ldr r0, _080CC7BC @ =0x080E8490
+	ldr r0, _080CC7BC @ =gStrLinkRaceOver
 	bl Link_SyncWithName
 	cmp r0, #0
 	bne _080CC780
@@ -25933,11 +25955,11 @@ _080CC75C:
 	cmp r0, #0x1e
 	ble _080CC786
 _080CC780:
-	ldr r1, _080CC7C0 @ =0x030000E4
+	ldr r1, _080CC7C0 @ =gNextGameMode
 	movs r0, #0
 	str r0, [r1]
 _080CC786:
-	ldr r0, _080CC7B4 @ =0x03003704
+	ldr r0, _080CC7B4 @ =gRace
 	ldr r1, [r0]
 	ldr r0, [r1, #4]
 	adds r0, #1
@@ -25946,7 +25968,7 @@ _080CC78E:
 _080CC790:
 	bl RaceHud_DrawLapTimes
 	bl RaceHud_DrawTimer
-	ldr r0, _080CC7B4 @ =0x03003704
+	ldr r0, _080CC7B4 @ =gRace
 	ldr r0, [r0]
 	movs r1, #0xc2
 	lsls r1, r1, #1
@@ -25960,13 +25982,13 @@ _080CC790:
 	bx r0
 	.hword 0x0000 @ alignment padding
 _080CC7B4:
-	.word 0x03003704
+	.word gRace
 _080CC7B8:
 	.word 0x0000023E
 _080CC7BC:
-	.word 0x080E8490
+	.word gStrLinkRaceOver
 _080CC7C0:
-	.word 0x030000E4
+	.word gNextGameMode
 
 	thumb_func_start RaceHud_InitTimer
 RaceHud_InitTimer:
@@ -25974,7 +25996,7 @@ RaceHud_InitTimer:
 	mov r6, r8
 	push {r6}
 	sub sp, #8
-	ldr r4, _080CC864 @ =0x03003704
+	ldr r4, _080CC864 @ =gRace
 	ldr r0, [r4]
 	movs r1, #0x99
 	lsls r1, r1, #2
@@ -26043,14 +26065,14 @@ RaceHud_InitTimer:
 	bx r0
 	.hword 0x0000 @ alignment padding
 _080CC864:
-	.word 0x03003704
+	.word gRace
 _080CC868:
 	.word 0x00000282
 
 	thumb_func_start RaceHud_DrawDigit
 RaceHud_DrawDigit:
 	push {r4, lr}
-	ldr r4, _080CC8B0 @ =0x03003704
+	ldr r4, _080CC8B0 @ =gRace
 	ldr r2, [r4]
 	movs r1, #0xfe
 	lsls r1, r1, #1
@@ -26083,7 +26105,7 @@ _080CC884:
 	bx r0
 	.hword 0x0000 @ alignment padding
 _080CC8B0:
-	.word 0x03003704
+	.word gRace
 
 	thumb_func_start RaceHud_DrawTimer
 RaceHud_DrawTimer:
@@ -26096,7 +26118,7 @@ RaceHud_DrawTimer:
 	mov sb, r0
 	movs r1, #0
 	mov r8, r1
-	ldr r2, _080CC8F8 @ =0x03003704
+	ldr r2, _080CC8F8 @ =gRace
 	ldr r3, [r2]
 	movs r4, #0xc4
 	lsls r4, r4, #1
@@ -26118,14 +26140,15 @@ RaceHud_DrawTimer:
 	b _080CCA14
 _080CC8EE:
 	lsls r0, r0, #2
-	ldr r1, _080CC8FC @ =0x080CC900
+	ldr r1, _080CC8FC @ =_080CC900
 	adds r0, r0, r1
 	ldr r0, [r0]
 	mov pc, r0
 _080CC8F8:
-	.word 0x03003704
+	.word gRace
 _080CC8FC:
-	.word 0x080CC900
+	.word _080CC900
+_080CC900: @ jump table
 	.word _080CC918
 	.word _080CC928
 	.word _080CC992
@@ -26238,7 +26261,7 @@ _080CC9C8:
 	adds r0, #1
 	str r0, [r1]
 _080CC9E0:
-	ldr r0, _080CCA0C @ =0x030000A0
+	ldr r0, _080CCA0C @ =gVBlankCount
 	ldr r0, [r0]
 	movs r1, #0x1f
 	ands r0, r1
@@ -26262,7 +26285,7 @@ _080CC9F0:
 	b _080CCA14
 	.hword 0x0000 @ alignment padding
 _080CCA0C:
-	.word 0x030000A0
+	.word gVBlankCount
 _080CCA10:
 	movs r4, #0
 	mov sb, r4
@@ -26270,7 +26293,7 @@ _080CCA14:
 	mov r0, r8
 	cmp r0, #0
 	beq _080CCA84
-	ldr r4, _080CCA80 @ =0x03003704
+	ldr r4, _080CCA80 @ =gRace
 	ldr r1, [r4]
 	movs r2, #0x99
 	lsls r2, r2, #2
@@ -26318,12 +26341,12 @@ _080CCA14:
 	bl Sprite_Draw
 	b _080CCAEE
 _080CCA80:
-	.word 0x03003704
+	.word gRace
 _080CCA84:
 	mov r0, sb
 	cmp r0, #0
 	beq _080CCAEE
-	ldr r4, _080CCAFC @ =0x03003704
+	ldr r4, _080CCAFC @ =gRace
 	ldr r1, [r4]
 	movs r2, #0x99
 	lsls r2, r2, #2
@@ -26378,7 +26401,7 @@ _080CCAEE:
 	pop {r0}
 	bx r0
 _080CCAFC:
-	.word 0x03003704
+	.word gRace
 _080CCB00:
 	.word 0x00000282
 
@@ -26394,7 +26417,7 @@ Racer_CalcPosition:
 	movs r6, #1
 	rsbs r6, r6, #0
 	movs r3, #0
-	ldr r1, _080CCB2C @ =0x03003704
+	ldr r1, _080CCB2C @ =gRace
 	ldr r0, [r1]
 	adds r0, #0x84
 	ldr r0, [r0]
@@ -26405,7 +26428,7 @@ Racer_CalcPosition:
 	b _080CCB46
 	.hword 0x0000 @ alignment padding
 _080CCB2C:
-	.word 0x03003704
+	.word gRace
 _080CCB30:
 	adds r3, #1
 	cmp r3, #3
@@ -26420,7 +26443,7 @@ _080CCB30:
 	adds r6, r3, #0
 _080CCB46:
 	movs r3, #0
-	ldr r0, _080CCB8C @ =0x03003704
+	ldr r0, _080CCB8C @ =gRace
 	mov ip, r0
 	adds r4, #0x9c
 	movs r7, #0xea
@@ -26457,7 +26480,7 @@ _080CCB7E:
 	bx r0
 	.hword 0x0000 @ alignment padding
 _080CCB8C:
-	.word 0x03003704
+	.word gRace
 
 	thumb_func_start Race_CheckLaps
 Race_CheckLaps:
@@ -26486,7 +26509,7 @@ _080CCB9E:
 	mov sl, r4
 	cmp r3, r0
 	ble _080CCBCE
-	ldr r0, _080CCCE0 @ =0x03003704
+	ldr r0, _080CCCE0 @ =gRace
 	ldr r0, [r0]
 	ldr r0, [r0, #0x5c]
 _080CCBC6:
@@ -26549,7 +26572,7 @@ _080CCBCE:
 	adds r3, r4, #0
 	bl PlaySfxDelayed
 _080CCC3C:
-	ldr r2, _080CCCE0 @ =0x03003704
+	ldr r2, _080CCCE0 @ =gRace
 	ldr r3, [r2]
 	movs r4, #0x96
 	lsls r4, r4, #2
@@ -26595,7 +26618,7 @@ _080CCC84:
 	cmp r5, #0
 	bne _080CCD6A
 	ldrb r1, [r7]
-	ldr r4, _080CCCE0 @ =0x03003704
+	ldr r4, _080CCCE0 @ =gRace
 	ldr r2, [r4]
 	ldr r0, [r2, #0x68]
 	cmp r1, r0
@@ -26634,13 +26657,13 @@ _080CCCA8:
 	b _080CCCEC
 	.hword 0x0000 @ alignment padding
 _080CCCE0:
-	.word 0x03003704
+	.word gRace
 _080CCCE4:
 	adds r0, r6, #0
 	movs r1, #5
 	bl Racer_SetInputMode
 _080CCCEC:
-	ldr r5, _080CCD88 @ =0x03003704
+	ldr r5, _080CCD88 @ =gRace
 	ldr r3, [r5]
 	ldr r0, [r3, #8]
 	cmp r0, #5
@@ -26706,7 +26729,7 @@ _080CCD24:
 _080CCD6A:
 	mov r4, sl
 _080CCD6C:
-	ldr r1, _080CCD88 @ =0x03003704
+	ldr r1, _080CCD88 @ =gRace
 	ldr r0, [r1]
 	ldr r0, [r0, #0x74]
 	mov ip, r1
@@ -26722,7 +26745,7 @@ _080CCD7A:
 	pop {r0}
 	bx r0
 _080CCD88:
-	.word 0x03003704
+	.word gRace
 _080CCD8C:
 	.word 0x00008C9F
 
@@ -26732,7 +26755,7 @@ Race_InitGraphics:
 	movs r0, #0xa3
 	lsls r0, r0, #1
 	bl Sprite_CreateDefault
-	ldr r5, _080CCE24 @ =0x03003704
+	ldr r5, _080CCE24 @ =gRace
 	ldr r1, [r5]
 	movs r4, #0x82
 	lsls r4, r4, #2
@@ -26784,7 +26807,7 @@ Race_InitGraphics:
 	movs r0, #1
 	rsbs r0, r0, #0
 	strh r0, [r1]
-	ldr r1, _080CCE34 @ =0x04000050
+	ldr r1, _080CCE34 @ =REG_BLDCNT
 	movs r2, #0xf1
 	lsls r2, r2, #4
 	adds r0, r2, #0
@@ -26797,7 +26820,7 @@ Race_InitGraphics:
 	pop {r0}
 	bx r0
 _080CCE24:
-	.word 0x03003704
+	.word gRace
 _080CCE28:
 	.word 0x0000020A
 _080CCE2C:
@@ -26805,7 +26828,7 @@ _080CCE2C:
 _080CCE30:
 	.word 0x0000FFFF
 _080CCE34:
-	.word 0x04000050
+	.word REG_BLDCNT
 _080CCE38:
 	.word 0x0000071F
 
@@ -26814,7 +26837,7 @@ RaceHud_DrawLapTimes:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
-	ldr r1, _080CCE68 @ =0x03003704
+	ldr r1, _080CCE68 @ =gRace
 	ldr r2, [r1]
 	movs r3, #0xc2
 	lsls r3, r3, #1
@@ -26829,14 +26852,15 @@ RaceHud_DrawLapTimes:
 	cmp r0, #4
 	bhi _080CCEF4
 	lsls r0, r0, #2
-	ldr r1, _080CCE6C @ =0x080CCE70
+	ldr r1, _080CCE6C @ =_080CCE70
 	adds r0, r0, r1
 	ldr r0, [r0]
 	mov pc, r0
 _080CCE68:
-	.word 0x03003704
+	.word gRace
 _080CCE6C:
-	.word 0x080CCE70
+	.word _080CCE70
+_080CCE70: @ jump table
 	.word _080CCE84
 	.word _080CCEA0
 	.word _080CCEF4
@@ -26908,7 +26932,7 @@ _080CCEF4:
 	bne _080CCEFA
 	b _080CD0AE
 _080CCEFA:
-	ldr r6, _080CCFF0 @ =0x03003704
+	ldr r6, _080CCFF0 @ =gRace
 	ldr r0, [r6]
 	ldr r1, _080CCFF4 @ =0x00000206
 	adds r0, r0, r1
@@ -26927,7 +26951,7 @@ _080CCEFA:
 	movs r1, #0
 	bl AllocA
 	adds r4, r0, #0
-	ldr r1, _080CCFF8 @ =0x080E849C
+	ldr r1, _080CCFF8 @ =gStrRaceLap
 	ldrb r2, [r5]
 	mov r0, r8
 	ldrb r3, [r0]
@@ -26971,7 +26995,7 @@ _080CCF5E:
 	movs r1, #0
 	bl AllocA
 	adds r4, r0, #0
-	ldr r1, _080CCFF8 @ =0x080E849C
+	ldr r1, _080CCFF8 @ =gStrRaceLap
 	ldrb r2, [r5]
 	ldrb r3, [r7]
 	bl SPrintf
@@ -27022,11 +27046,11 @@ _080CCFBA:
 	bl Sprite_Draw
 	b _080CD038
 _080CCFF0:
-	.word 0x03003704
+	.word gRace
 _080CCFF4:
 	.word 0x00000206
 _080CCFF8:
-	.word 0x080E849C
+	.word gStrRaceLap
 _080CCFFC:
 	.word 0x0000020E
 _080CD000:
@@ -27060,7 +27084,7 @@ _080CD038:
 	ldrb r0, [r7]
 	cmp r0, #0
 	bne _080CD078
-	ldr r4, _080CD06C @ =0x03003704
+	ldr r4, _080CD06C @ =gRace
 	ldr r0, [r4]
 	ldr r3, _080CD070 @ =0x0000020A
 	adds r0, r0, r3
@@ -27082,13 +27106,13 @@ _080CD038:
 	b _080CD0AE
 	.hword 0x0000 @ alignment padding
 _080CD06C:
-	.word 0x03003704
+	.word gRace
 _080CD070:
 	.word 0x0000020A
 _080CD074:
 	.word 0x0000020E
 _080CD078:
-	ldr r5, _080CD0B8 @ =0x03003704
+	ldr r5, _080CD0B8 @ =gRace
 	ldr r1, [r5]
 	ldr r2, _080CD0BC @ =0x0000020A
 	adds r0, r1, r2
@@ -27120,7 +27144,7 @@ _080CD0AE:
 	pop {r0}
 	bx r0
 _080CD0B8:
-	.word 0x03003704
+	.word gRace
 _080CD0BC:
 	.word 0x0000020A
 _080CD0C0:
@@ -27130,7 +27154,7 @@ _080CD0C0:
 Race_SkipCountdown:
 	push {r4, r5, r6, r7, lr}
 	movs r5, #0
-	ldr r2, _080CD104 @ =0x03003704
+	ldr r2, _080CD104 @ =gRace
 	ldr r1, [r2]
 	ldr r1, [r1, #0x74]
 	subs r3, r1, #1
@@ -27162,7 +27186,7 @@ _080CD0DE:
 	b _080CD114
 	.hword 0x0000 @ alignment padding
 _080CD104:
-	.word 0x03003704
+	.word gRace
 _080CD108:
 	cmp r0, #0x46
 	ble _080CD112
@@ -27185,7 +27209,7 @@ _080CD11A:
 	thumb_func_start Race_RunPhase
 Race_RunPhase:
 	push {r4, r5, r6, r7, lr}
-	ldr r1, _080CD140 @ =0x03003704
+	ldr r1, _080CD140 @ =gRace
 	ldr r0, [r1]
 	ldr r0, [r0, #8]
 	adds r5, r1, #0
@@ -27194,15 +27218,16 @@ Race_RunPhase:
 	b _080CD890
 _080CD134:
 	lsls r0, r0, #2
-	ldr r1, _080CD144 @ =0x080CD148
+	ldr r1, _080CD144 @ =_080CD148
 	adds r0, r0, r1
 	ldr r0, [r0]
 	mov pc, r0
 	.hword 0x0000 @ alignment padding
 _080CD140:
-	.word 0x03003704
+	.word gRace
 _080CD144:
-	.word 0x080CD148
+	.word _080CD148
+_080CD148: @ jump table
 	.word _080CD890
 	.word _080CD174
 	.word _080CD1AE
@@ -27318,7 +27343,7 @@ _080CD226:
 _080CD240:
 	.word 0x0000023D
 _080CD244:
-	ldr r4, _080CD2A8 @ =0x03003704
+	ldr r4, _080CD2A8 @ =gRace
 	ldr r1, [r4]
 	ldr r0, [r1, #0xc]
 	cmp r0, #0
@@ -27353,7 +27378,7 @@ _080CD264:
 	movs r0, #0
 	str r0, [r1, #0xc]
 _080CD28C:
-	ldr r2, _080CD2A8 @ =0x03003704
+	ldr r2, _080CD2A8 @ =gRace
 	ldr r0, [r2]
 	movs r4, #0xa6
 	lsls r4, r4, #2
@@ -27368,11 +27393,11 @@ _080CD28C:
 	b _080CD890
 	.hword 0x0000 @ alignment padding
 _080CD2A8:
-	.word 0x03003704
+	.word gRace
 _080CD2AC:
 	.word 0x0000023D
 _080CD2B0:
-	ldr r5, _080CD310 @ =0x03003704
+	ldr r5, _080CD310 @ =gRace
 	ldr r0, [r5]
 	movs r2, #0xe6
 	lsls r2, r2, #1
@@ -27421,7 +27446,7 @@ _080CD2CA:
 	b _080CD414
 	.hword 0x0000 @ alignment padding
 _080CD310:
-	.word 0x03003704
+	.word gRace
 _080CD314:
 	.word 0xFFFFB000
 _080CD318:
@@ -27539,7 +27564,7 @@ _080CD3D4:
 	cmp r4, r0
 	blt _080CD3D4
 _080CD3EE:
-	ldr r0, _080CD430 @ =0x03003704
+	ldr r0, _080CD430 @ =gRace
 	ldr r3, [r0]
 	movs r4, #0x84
 	lsls r4, r4, #2
@@ -27559,7 +27584,7 @@ _080CD3EE:
 	adds r0, r3, r2
 	str r1, [r0]
 _080CD414:
-	ldr r2, _080CD430 @ =0x03003704
+	ldr r2, _080CD430 @ =gRace
 	ldr r0, [r2]
 	movs r3, #0xa6
 	lsls r3, r3, #2
@@ -27574,7 +27599,7 @@ _080CD414:
 	b _080CD890
 	.hword 0x0000 @ alignment padding
 _080CD430:
-	.word 0x03003704
+	.word gRace
 _080CD434:
 	.word 0x0000023D
 _080CD438:
@@ -27613,7 +27638,7 @@ _080CD476:
 	ldr r0, [r1, #0xc]
 	adds r0, #1
 	str r0, [r1, #0xc]
-	ldr r0, _080CD494 @ =0x0300002C
+	ldr r0, _080CD494 @ =gLinkActive
 	ldrb r0, [r0]
 	cmp r0, #0
 	beq _080CD49C
@@ -27625,11 +27650,11 @@ _080CD476:
 	strb r2, [r0]
 	b _080CD890
 _080CD494:
-	.word 0x0300002C
+	.word gLinkActive
 _080CD498:
 	.word 0x0000023D
 _080CD49C:
-	ldr r0, _080CD4AC @ =0x03003704
+	ldr r0, _080CD4AC @ =gRace
 	ldr r0, [r0]
 	ldr r4, _080CD4B0 @ =0x0000023D
 	adds r0, r0, r4
@@ -27638,7 +27663,7 @@ _080CD49C:
 	b _080CD890
 	.hword 0x0000 @ alignment padding
 _080CD4AC:
-	.word 0x03003704
+	.word gRace
 _080CD4B0:
 	.word 0x0000023D
 _080CD4B4:
@@ -27687,7 +27712,7 @@ _080CD4C0:
 	movs r4, #0
 	movs r5, #0x10
 _080CD516:
-	ldr r1, _080CD5B0 @ =0x080E84A2
+	ldr r1, _080CD5B0 @ =gRaceMusicRooms
 	lsls r0, r4, #1
 	adds r0, r0, r1
 	movs r2, #0
@@ -27735,13 +27760,13 @@ _080CD516:
 	adds r4, #1
 	cmp r4, #4
 	ble _080CD516
-	ldr r4, _080CD5C0 @ =0x03003704
+	ldr r4, _080CD5C0 @ =gRace
 	ldr r0, [r4]
 	movs r3, #0xc6
 	lsls r3, r3, #1
 	adds r0, r0, r3
 	bl RaceMessage_InitResult
-	ldr r0, _080CD5C4 @ =0x0300002C
+	ldr r0, _080CD5C4 @ =gLinkActive
 	ldrb r0, [r0]
 	cmp r0, #0
 	beq _080CD5C8
@@ -27763,7 +27788,7 @@ _080CD5A8:
 _080CD5AC:
 	.word 0x00000256
 _080CD5B0:
-	.word 0x080E84A2
+	.word gRaceMusicRooms
 _080CD5B4:
 	.word 0x00000139
 _080CD5B8:
@@ -27771,9 +27796,9 @@ _080CD5B8:
 _080CD5BC:
 	.word 0x7FFFFFFF
 _080CD5C0:
-	.word 0x03003704
+	.word gRace
 _080CD5C4:
-	.word 0x0300002C
+	.word gLinkActive
 _080CD5C8:
 	ldr r0, [r4]
 	movs r2, #0xe8
@@ -27796,11 +27821,11 @@ _080CD5E8:
 	bl Music_GetVolume
 	bl Snd_SetMusicVolume
 _080CD5F6:
-	ldr r0, _080CD654 @ =0x0300002C
+	ldr r0, _080CD654 @ =gLinkActive
 	ldrb r0, [r0]
 	cmp r0, #0
 	beq _080CD60C
-	ldr r0, _080CD658 @ =0x03003704
+	ldr r0, _080CD658 @ =gRace
 	ldr r0, [r0]
 	movs r4, #0xab
 	lsls r4, r4, #2
@@ -27808,7 +27833,7 @@ _080CD5F6:
 	movs r1, #1
 	str r1, [r0]
 _080CD60C:
-	ldr r4, _080CD658 @ =0x03003704
+	ldr r4, _080CD658 @ =gRace
 	ldr r0, [r4]
 	adds r1, r0, #0
 	adds r1, #0x44
@@ -27830,7 +27855,7 @@ _080CD626:
 	lsls r1, r1, #1
 	adds r0, r0, r1
 	bl RaceMessage_Update
-	ldr r0, _080CD654 @ =0x0300002C
+	ldr r0, _080CD654 @ =gLinkActive
 	ldrb r0, [r0]
 	cmp r0, #0
 	beq _080CD660
@@ -27845,9 +27870,9 @@ _080CD626:
 	adds r1, r2, r3
 	b _080CD666
 _080CD654:
-	.word 0x0300002C
+	.word gLinkActive
 _080CD658:
-	.word 0x03003704
+	.word gRace
 _080CD65C:
 	.word 0x00000256
 _080CD660:
@@ -27859,7 +27884,7 @@ _080CD666:
 	adds r0, #1
 	strh r0, [r1]
 _080CD66C:
-	ldr r0, _080CD6C4 @ =0x03003704
+	ldr r0, _080CD6C4 @ =gRace
 	ldr r0, [r0]
 	ldr r1, _080CD6C0 @ =0x00000256
 	adds r0, r0, r1
@@ -27867,7 +27892,7 @@ _080CD66C:
 	ldrsh r0, [r0, r2]
 	cmp r0, #0xf0
 	beq _080CD69E
-	ldr r0, _080CD6C8 @ =0x0300002C
+	ldr r0, _080CD6C8 @ =gLinkActive
 	ldrb r0, [r0]
 	cmp r0, #0
 	bne _080CD69A
@@ -27888,14 +27913,14 @@ _080CD69A:
 _080CD69E:
 	bl ParticlePool_FreeAllEmitters
 	bl Palette_ClearFadeExempt
-	ldr r0, _080CD6C4 @ =0x03003704
+	ldr r0, _080CD6C4 @ =gRace
 	ldr r1, [r0]
 	movs r0, #3
 	str r0, [r1]
 	movs r0, #0
 	str r0, [r1, #4]
 _080CD6B2:
-	ldr r0, _080CD6C4 @ =0x03003704
+	ldr r0, _080CD6C4 @ =gRace
 	ldr r0, [r0]
 	ldr r3, _080CD6D0 @ =0x0000023D
 	adds r0, r0, r3
@@ -27905,16 +27930,16 @@ _080CD6B2:
 _080CD6C0:
 	.word 0x00000256
 _080CD6C4:
-	.word 0x03003704
+	.word gRace
 _080CD6C8:
-	.word 0x0300002C
+	.word gLinkActive
 _080CD6CC:
 	.word gKeysNew
 _080CD6D0:
 	.word 0x0000023D
 _080CD6D4:
 	movs r7, #0
-	ldr r4, _080CD7A8 @ =0x03003704
+	ldr r4, _080CD7A8 @ =gRace
 	ldr r0, [r4]
 	ldr r0, [r0, #0xc]
 	cmp r0, #0
@@ -27959,7 +27984,7 @@ _080CD6D4:
 	bl TextSprite_CreateFromId
 	ldr r1, [r4]
 	strh r0, [r1, #0x26]
-	ldr r0, _080CD7B4 @ =0x030001BC
+	ldr r0, _080CD7B4 @ =gTextWidth
 	ldrh r0, [r0]
 	strh r0, [r1, #0x28]
 	movs r2, #0x26
@@ -28010,13 +28035,13 @@ _080CD77C:
 	b _080CD7D8
 	.hword 0x0000 @ alignment padding
 _080CD7A8:
-	.word 0x03003704
+	.word gRace
 _080CD7AC:
 	.word 0x0000010B
 _080CD7B0:
 	.word 0x0000010D
 _080CD7B4:
-	.word 0x030001BC
+	.word gTextWidth
 _080CD7B8:
 	.word gFrameCount
 _080CD7BC:
@@ -28034,11 +28059,11 @@ _080CD7BC:
 	movs r3, #0
 	bl Sprite_Draw
 _080CD7D8:
-	ldr r0, _080CD804 @ =0x0300002C
+	ldr r0, _080CD804 @ =gLinkActive
 	ldrb r0, [r0]
 	cmp r0, #0
 	beq _080CD80C
-	ldr r2, _080CD808 @ =0x03003704
+	ldr r2, _080CD808 @ =gRace
 	ldr r3, [r2]
 	ldr r1, [r3, #0x6c]
 	ldr r0, [r3, #0x70]
@@ -28058,11 +28083,11 @@ _080CD7F8:
 	movs r7, #1
 	b _080CD83C
 _080CD804:
-	.word 0x0300002C
+	.word gLinkActive
 _080CD808:
-	.word 0x03003704
+	.word gRace
 _080CD80C:
-	ldr r0, _080CD874 @ =0x03003704
+	ldr r0, _080CD874 @ =gRace
 	ldr r0, [r0]
 	ldr r0, [r0, #0xc]
 	cmp r0, #0
@@ -28082,7 +28107,7 @@ _080CD822:
 _080CD82E:
 	movs r7, #1
 _080CD830:
-	ldr r2, _080CD874 @ =0x03003704
+	ldr r2, _080CD874 @ =gRace
 	ldr r1, [r2]
 	ldr r0, [r1, #0xc]
 	adds r0, #1
@@ -28107,7 +28132,7 @@ _080CD83C:
 	movs r0, #1
 	strb r0, [r1]
 _080CD860:
-	ldr r0, _080CD884 @ =0x0300002C
+	ldr r0, _080CD884 @ =gLinkActive
 	ldrb r2, [r0]
 	cmp r2, #0
 	beq _080CD888
@@ -28118,7 +28143,7 @@ _080CD860:
 	b _080CD890
 	.hword 0x0000 @ alignment padding
 _080CD874:
-	.word 0x03003704
+	.word gRace
 _080CD878:
 	.word gKeysNew
 _080CD87C:
@@ -28126,7 +28151,7 @@ _080CD87C:
 _080CD880:
 	.word 0x0000023F
 _080CD884:
-	.word 0x0300002C
+	.word gLinkActive
 _080CD888:
 	ldr r1, [r5]
 	movs r0, #3
@@ -28166,11 +28191,11 @@ _080CD8BC:
 	thumb_func_start Race_ExchangeLinkKeys
 Race_ExchangeLinkKeys:
 	push {lr}
-	ldr r0, _080CD8E8 @ =0x030000C0
+	ldr r0, _080CD8E8 @ =gLinkStalled
 	ldrb r0, [r0]
 	cmp r0, #0
 	bne _080CD8E2
-	ldr r0, _080CD8EC @ =0x03003704
+	ldr r0, _080CD8EC @ =gRace
 	ldr r0, [r0]
 	ldr r0, [r0]
 	cmp r0, #1
@@ -28186,20 +28211,20 @@ _080CD8E2:
 	bx r0
 	.hword 0x0000 @ alignment padding
 _080CD8E8:
-	.word 0x030000C0
+	.word gLinkStalled
 _080CD8EC:
-	.word 0x03003704
+	.word gRace
 _080CD8F0:
 	.word gGameState
 
 	thumb_func_start Race_CheckPausePressed
 Race_CheckPausePressed:
 	push {lr}
-	ldr r0, _080CD90C @ =0x0300002C
+	ldr r0, _080CD90C @ =gLinkActive
 	ldrb r0, [r0]
 	cmp r0, #0
 	beq _080CD934
-	ldr r0, _080CD910 @ =0x030000C0
+	ldr r0, _080CD910 @ =gLinkStalled
 	ldrb r0, [r0]
 	cmp r0, #0
 	beq _080CD914
@@ -28207,11 +28232,11 @@ Race_CheckPausePressed:
 	b _080CD940
 	.hword 0x0000 @ alignment padding
 _080CD90C:
-	.word 0x0300002C
+	.word gLinkActive
 _080CD910:
-	.word 0x030000C0
+	.word gLinkStalled
 _080CD914:
-	ldr r0, _080CD930 @ =0x03003704
+	ldr r0, _080CD930 @ =gRace
 	ldr r0, [r0]
 	movs r1, #0xa3
 	lsls r1, r1, #2
@@ -28226,7 +28251,7 @@ _080CD928:
 	bl LinkKeys_CheckStart
 	b _080CD940
 _080CD930:
-	.word 0x03003704
+	.word gRace
 _080CD934:
 	ldr r0, _080CD944 @ =gKeysNew
 	ldrh r1, [r0]
@@ -28251,7 +28276,7 @@ Race_UpdateWrapScroll:
 	ldr r0, _080CDA44 @ =gCamera
 	ldr r0, [r0, #0x38]
 	mov sl, r0
-	ldr r7, _080CDA48 @ =0x03003704
+	ldr r7, _080CDA48 @ =gRace
 	ldr r1, [r7]
 	ldr r5, [r1, #0x5c]
 	movs r0, #0
@@ -28351,7 +28376,7 @@ _080CDA06:
 	lsls r1, r6, #8
 	bl Divide
 	adds r4, r0, #0
-	ldr r2, _080CDA48 @ =0x03003704
+	ldr r2, _080CDA48 @ =gRace
 	ldr r1, [r2]
 	ldr r0, [r1, #8]
 	cmp r0, #4
@@ -28382,7 +28407,7 @@ _080CDA26:
 _080CDA44:
 	.word gCamera
 _080CDA48:
-	.word 0x03003704
+	.word gRace
 _080CDA4C:
 	.word 0x7FFFFFFF
 _080CDA50:
@@ -28457,7 +28482,7 @@ _080CDAC4:
 	movs r4, #0
 	ldr r0, [r0, #0x10]
 	asrs r2, r0, #8
-	ldr r1, _080CDB10 @ =0x03003704
+	ldr r1, _080CDB10 @ =gRace
 	ldr r0, [r1]
 	ldr r0, [r0, #0x5c]
 	adds r7, r1, #0
@@ -28496,7 +28521,7 @@ _080CDAF0:
 	subs r0, r4, r0
 	b _080CDB28
 _080CDB10:
-	.word 0x03003704
+	.word gRace
 _080CDB14:
 	ldr r0, [r7]
 	ldr r3, [r0, #0x5c]
@@ -28582,23 +28607,23 @@ RoomFxOverlay_Init:
 	str r0, [r1, #0x20]
 	ldr r3, _080CDBD8 @ =0x00003E3E
 	ldr r2, _080CDBDC @ =0x00003737
-	ldr r1, _080CDBE0 @ =0x0400004A
+	ldr r1, _080CDBE0 @ =REG_WINOUT
 	strh r2, [r1]
 	subs r1, #2
 	strh r3, [r1]
-	ldr r2, _080CDBE4 @ =0x0400000E
+	ldr r2, _080CDBE4 @ =REG_BG3CNT
 	ldrh r1, [r2]
 	ldrh r3, [r0]
 	strh r1, [r0]
-	ldr r0, _080CDBE8 @ =0x04000008
+	ldr r0, _080CDBE8 @ =REG_BG0CNT
 	ldrh r0, [r0]
 	strh r0, [r2]
 	bl SpotlightFx_Init
-	ldr r1, _080CDBEC @ =0x03000058
-	ldr r0, _080CDBF0 @ =0x0801F959
+	ldr r1, _080CDBEC @ =gVBlankHook
+	ldr r0, _080CDBF0 @ =RoomFx_VBlankHDma+1
 	str r0, [r1]
-	ldr r1, _080CDBF4 @ =0x03000A60
-	ldr r0, _080CDBF8 @ =0x080CDD11
+	ldr r1, _080CDBF4 @ =gRoomFxDraw
+	ldr r0, _080CDBF8 @ =RoomFxOverlay_Start+1
 	str r0, [r1]
 	pop {r0}
 	bx r0
@@ -28610,17 +28635,17 @@ _080CDBD8:
 _080CDBDC:
 	.word 0x00003737
 _080CDBE0:
-	.word 0x0400004A
+	.word REG_WINOUT
 _080CDBE4:
-	.word 0x0400000E
+	.word REG_BG3CNT
 _080CDBE8:
-	.word 0x04000008
+	.word REG_BG0CNT
 _080CDBEC:
-	.word 0x03000058
+	.word gVBlankHook
 _080CDBF0:
 	.word RoomFx_VBlankHDma+1
 _080CDBF4:
-	.word 0x03000A60
+	.word gRoomFxDraw
 _080CDBF8:
 	.word RoomFxOverlay_Start+1
 
@@ -28645,15 +28670,15 @@ _080CDC18:
 	movs r0, #1
 	bl HDma_Stop
 _080CDC28:
-	ldr r0, _080CDC68 @ =0x03000A60
+	ldr r0, _080CDC68 @ =gRoomFxDraw
 	movs r4, #0
 	str r4, [r0]
-	ldr r0, _080CDC6C @ =0x03000A70
+	ldr r0, _080CDC6C @ =gLateFrameHook
 	str r4, [r0]
-	ldr r1, _080CDC70 @ =0x03000058
-	ldr r0, _080CDC74 @ =0x080003AD
+	ldr r1, _080CDC70 @ =gVBlankHook
+	ldr r0, _080CDC74 @ =Intr_SetupDefault+1
 	str r0, [r1]
-	ldr r1, _080CDC78 @ =0x0400000E
+	ldr r1, _080CDC78 @ =REG_BG3CNT
 	ldrh r0, [r5]
 	strh r0, [r1]
 	adds r0, r5, #0
@@ -28666,7 +28691,7 @@ _080CDC28:
 	ldr r0, _080CDC7C @ =0x00001FFF
 	ands r0, r1
 	strh r0, [r2]
-	ldr r0, _080CDC80 @ =0x0400004A
+	ldr r0, _080CDC80 @ =REG_WINOUT
 	strh r4, [r0]
 	subs r0, #2
 	strh r4, [r0]
@@ -28677,25 +28702,25 @@ _080CDC28:
 _080CDC64:
 	.word gRoomFxState
 _080CDC68:
-	.word 0x03000A60
+	.word gRoomFxDraw
 _080CDC6C:
-	.word 0x03000A70
+	.word gLateFrameHook
 _080CDC70:
-	.word 0x03000058
+	.word gVBlankHook
 _080CDC74:
 	.word Intr_SetupDefault+1
 _080CDC78:
-	.word 0x0400000E
+	.word REG_BG3CNT
 _080CDC7C:
 	.word 0x00001FFF
 _080CDC80:
-	.word 0x0400004A
+	.word REG_WINOUT
 
 	thumb_func_start RoomFxOverlay_VBlank
 RoomFxOverlay_VBlank:
 	push {r4, lr}
-	ldr r2, _080CDCD8 @ =0x0400000E
-	ldr r0, _080CDCDC @ =0x04000008
+	ldr r2, _080CDCD8 @ =REG_BG3CNT
+	ldr r0, _080CDCDC @ =REG_BG0CNT
 	ldrh r1, [r0]
 	ldr r0, _080CDCE0 @ =0x0000FFFC
 	ands r0, r1
@@ -28704,7 +28729,7 @@ RoomFxOverlay_VBlank:
 	movs r1, #1
 	orrs r0, r1
 	strh r0, [r2]
-	ldr r3, _080CDCE4 @ =0x0400001C
+	ldr r3, _080CDCE4 @ =REG_BG3HOFS
 	ldr r0, _080CDCE8 @ =gBackground
 	ldr r2, [r0]
 	ldr r0, [r2, #0x58]
@@ -28727,7 +28752,7 @@ RoomFxOverlay_VBlank:
 	adds r1, r3, #0
 	orrs r0, r1
 	strh r0, [r2]
-	ldr r1, _080CDCF0 @ =0x04000050
+	ldr r1, _080CDCF0 @ =REG_BLDCNT
 	movs r0, #0
 	strh r0, [r1]
 	bl SpotlightFx_BuildWindow
@@ -28735,19 +28760,19 @@ RoomFxOverlay_VBlank:
 	pop {r0}
 	bx r0
 _080CDCD8:
-	.word 0x0400000E
+	.word REG_BG3CNT
 _080CDCDC:
-	.word 0x04000008
+	.word REG_BG0CNT
 _080CDCE0:
 	.word 0x0000FFFC
 _080CDCE4:
-	.word 0x0400001C
+	.word REG_BG3HOFS
 _080CDCE8:
 	.word gBackground
 _080CDCEC:
 	.word 0x000001FF
 _080CDCF0:
-	.word 0x04000050
+	.word REG_BLDCNT
 
 	thumb_func_start RoomFxOverlay_IsActive
 RoomFxOverlay_IsActive:
@@ -29106,7 +29131,7 @@ _080CDF9C:
 CastleFx_Init:
 	push {r4, lr}
 	sub sp, #4
-	ldr r4, _080CDFD0 @ =0x0400000C
+	ldr r4, _080CDFD0 @ =REG_BG2CNT
 	movs r0, #1
 	str r0, [sp]
 	movs r1, #1
@@ -29127,7 +29152,7 @@ CastleFx_Init:
 	bx r0
 	.hword 0x0000 @ alignment padding
 _080CDFD0:
-	.word 0x0400000C
+	.word REG_BG2CNT
 _080CDFD4:
 	.word gRoomFxState
 _080CDFD8:
@@ -29147,7 +29172,7 @@ CastleFx_Draw:
 	ldr r3, [r0]
 	ldr r0, [r3, #0x5c]
 	subs r4, r4, r0
-	ldr r0, _080CE014 @ =0x030009B0
+	ldr r0, _080CE014 @ =gHDma
 	ldr r2, [r0, #0x2c]
 	ldr r0, _080CE018 @ =gRoomFxState
 	ldr r0, [r0]
@@ -29166,7 +29191,7 @@ CastleFx_Draw:
 _080CE010:
 	.word gBackground
 _080CE014:
-	.word 0x030009B0
+	.word gHDma
 _080CE018:
 	.word gRoomFxState
 _080CE01C:
@@ -29223,7 +29248,7 @@ _080CE05E:
 ChainLinkFx_Init:
 	push {lr}
 	sub sp, #4
-	ldr r2, _080CE094 @ =0x04000014
+	ldr r2, _080CE094 @ =REG_BG1HOFS
 	movs r0, #1
 	str r0, [sp]
 	movs r0, #0
@@ -29236,7 +29261,7 @@ ChainLinkFx_Init:
 	bx r0
 	.hword 0x0000 @ alignment padding
 _080CE094:
-	.word 0x04000014
+	.word REG_BG1HOFS
 
 	thumb_func_start IceFx_Init
 IceFx_Init:
@@ -29370,10 +29395,10 @@ WindowFx_BuildLines:
 	mov r5, r8
 	push {r5, r6, r7}
 	sub sp, #0x1c
-	ldr r0, _080CE3C4 @ =0x030009B0
+	ldr r0, _080CE3C4 @ =gHDma
 	ldr r6, [r0, #0xc]
 	ldr r5, [r0, #0x14]
-	ldr r4, _080CE3C8 @ =0x0300370C
+	ldr r4, _080CE3C8 @ =gWindowFx
 	ldr r3, [r4]
 	ldr r0, _080CE3CC @ =gBackground
 	ldr r2, [r0]
@@ -29400,7 +29425,7 @@ _080CE1C2:
 	subs r0, #1
 	cmp r0, #0
 	bge _080CE1C2
-	ldr r6, _080CE3C8 @ =0x0300370C
+	ldr r6, _080CE3C8 @ =gWindowFx
 	ldr r0, [r6]
 	ldr r0, [r0, #8]
 	cmp r0, #0xf9
@@ -29455,7 +29480,7 @@ _080CE22C:
 	bgt _080CE254
 	cmp r2, #0
 	blt _080CE254
-	ldr r6, _080CE3C4 @ =0x030009B0
+	ldr r6, _080CE3C4 @ =gHDma
 	ldr r0, [r6, #0x14]
 	muls r0, r1, r0
 	lsls r0, r0, #1
@@ -29504,7 +29529,7 @@ _080CE284:
 	bgt _080CE2AC
 	cmp r2, #0
 	blt _080CE2AC
-	ldr r6, _080CE3C4 @ =0x030009B0
+	ldr r6, _080CE3C4 @ =gHDma
 	ldr r0, [r6, #0x14]
 	muls r0, r1, r0
 	lsls r0, r0, #1
@@ -29559,7 +29584,7 @@ _080CE2E8:
 	bgt _080CE310
 	cmp r2, #0
 	blt _080CE310
-	ldr r6, _080CE3C4 @ =0x030009B0
+	ldr r6, _080CE3C4 @ =gHDma
 	ldr r0, [r6, #0x14]
 	muls r0, r1, r0
 	lsls r0, r0, #1
@@ -29610,13 +29635,13 @@ _080CE344:
 	bgt _080CE376
 	cmp r3, #0
 	blt _080CE376
-	ldr r0, _080CE3C4 @ =0x030009B0
+	ldr r0, _080CE3C4 @ =gHDma
 	ldr r0, [r0, #0x14]
 	mov sl, r0
 	mov r0, sl
 	muls r0, r1, r0
 	lsls r0, r0, #1
-	ldr r1, _080CE3C4 @ =0x030009B0
+	ldr r1, _080CE3C4 @ =gHDma
 	ldr r1, [r1, #0xc]
 	mov sl, r1
 	adds r1, r0, #0
@@ -29660,7 +29685,7 @@ _080CE3A2:
 	bgt _080CE3AA
 	b _080CE1FC
 _080CE3AA:
-	ldr r0, _080CE3C8 @ =0x0300370C
+	ldr r0, _080CE3C8 @ =gWindowFx
 	ldr r1, [r0]
 	ldr r0, [r1, #8]
 	adds r0, #4
@@ -29675,9 +29700,9 @@ _080CE3B4:
 	pop {r0}
 	bx r0
 _080CE3C4:
-	.word 0x030009B0
+	.word gHDma
 _080CE3C8:
-	.word 0x0300370C
+	.word gWindowFx
 _080CE3CC:
 	.word gBackground
 _080CE3D0:
@@ -29689,7 +29714,7 @@ _080CE3D4:
 WindowFx_Init:
 	push {r4, r5, lr}
 	sub sp, #4
-	ldr r2, _080CE420 @ =0x04000040
+	ldr r2, _080CE420 @ =REG_WIN0H
 	movs r0, #0
 	str r0, [sp]
 	movs r1, #4
@@ -29705,11 +29730,11 @@ WindowFx_Init:
 	adds r1, r5, #0
 	orrs r0, r1
 	strh r0, [r2]
-	ldr r0, _080CE42C @ =0x0400004A
+	ldr r0, _080CE42C @ =REG_WINOUT
 	strh r3, [r0]
 	subs r0, #2
 	strh r4, [r0]
-	ldr r4, _080CE430 @ =0x0300370C
+	ldr r4, _080CE430 @ =gWindowFx
 	movs r0, #0xc
 	movs r1, #8
 	bl AllocA
@@ -29722,15 +29747,15 @@ WindowFx_Init:
 	bx r0
 	.hword 0x0000 @ alignment padding
 _080CE420:
-	.word 0x04000040
+	.word REG_WIN0H
 _080CE424:
 	.word 0x00003E3E
 _080CE428:
 	.word 0x00003333
 _080CE42C:
-	.word 0x0400004A
+	.word REG_WINOUT
 _080CE430:
-	.word 0x0300370C
+	.word gWindowFx
 
 	thumb_func_start WindowFx_SetTarget
 WindowFx_SetTarget:
@@ -29755,7 +29780,7 @@ WindowFx_SetTarget:
 	orrs r3, r2
 	mov r4, ip
 	strh r3, [r4]
-	ldr r2, _080CE478 @ =0x0300370C
+	ldr r2, _080CE478 @ =gWindowFx
 	ldr r2, [r2]
 	asrs r0, r0, #8
 	str r0, [r2]
@@ -29769,7 +29794,7 @@ WindowFx_SetTarget:
 _080CE474:
 	.word gBackground
 _080CE478:
-	.word 0x0300370C
+	.word gWindowFx
 
 	thumb_func_start DeepWaterFx_Init
 DeepWaterFx_Init:
@@ -29819,13 +29844,13 @@ DeepWaterFx_Init:
 	movs r0, #0xa0
 	bl Divide
 	strh r0, [r7, #8]
-	ldr r2, _080CE500 @ =0x050001FE
+	ldr r2, _080CE500 @ =BG_PALETTE+0x1FE
 	movs r0, #1
 	str r0, [sp]
 	movs r1, #1
 	movs r3, #0
 	bl HDma_Setup
-	ldr r0, _080CE504 @ =0x030009B0
+	ldr r0, _080CE504 @ =gHDma
 	ldr r1, [r0, #0x2c]
 	adds r0, r7, #0
 	movs r2, #0
@@ -29834,9 +29859,9 @@ DeepWaterFx_Init:
 _080CE4FC:
 	.word gRoomFxState
 _080CE500:
-	.word 0x050001FE
+	.word BG_PALETTE+0x1FE
 _080CE504:
-	.word 0x030009B0
+	.word gHDma
 _080CE508:
 	ldr r0, _080CE554 @ =gBackground
 	ldr r0, [r0]
@@ -29858,7 +29883,7 @@ _080CE508:
 	adds r0, r4, #0
 	bl Divide
 	strh r0, [r7, #8]
-	ldr r2, _080CE558 @ =0x050001FE
+	ldr r2, _080CE558 @ =BG_PALETTE+0x1FE
 	movs r0, #1
 	str r0, [sp]
 	movs r1, #1
@@ -29876,7 +29901,7 @@ _080CE544:
 _080CE554:
 	.word gBackground
 _080CE558:
-	.word 0x050001FE
+	.word BG_PALETTE+0x1FE
 
 	thumb_func_start DeepWaterFx_Update
 DeepWaterFx_Update:
@@ -29894,7 +29919,7 @@ DeepWaterFx_Update:
 	ldrsh r0, [r3, r1]
 	muls r0, r2, r0
 	asrs r2, r0, #8
-	ldr r0, _080CE590 @ =0x030009B0
+	ldr r0, _080CE590 @ =gHDma
 	ldr r1, [r0, #0x2c]
 	adds r0, r3, #0
 	bl DeepWaterFx_BuildGradient
@@ -29907,7 +29932,7 @@ _080CE588:
 _080CE58C:
 	.word gBackground
 _080CE590:
-	.word 0x030009B0
+	.word gHDma
 
 	thumb_func_start DeepWaterFx_BuildGradient
 DeepWaterFx_BuildGradient:
@@ -29943,19 +29968,19 @@ DeepWaterFx_BuildGradient:
 	mov sl, r5
 	mov sb, r4
 	str r3, [sp]
-	ldr r0, _080CE64C @ =0x0300057C
+	ldr r0, _080CE64C @ =gPalTintRed
 	movs r1, #0
 	ldrsh r2, [r0, r1]
 	movs r1, #0x80
 	lsls r1, r1, #1
 	cmp r2, r1
 	bne _080CE5F6
-	ldr r3, _080CE650 @ =0x03000584
+	ldr r3, _080CE650 @ =gPalTintGreen
 	movs r5, #0
 	ldrsh r1, [r3, r5]
 	cmp r1, r2
 	bne _080CE5F6
-	ldr r2, _080CE654 @ =0x03000580
+	ldr r2, _080CE654 @ =gPalTintBlue
 	movs r3, #0
 	ldrsh r0, [r2, r3]
 	cmp r0, r1
@@ -29967,21 +29992,21 @@ _080CE5F8:
 	asrs r3, r5, #0x10
 	asrs r1, r7, #0x10
 	asrs r2, r6, #0x10
-	ldr r0, _080CE64C @ =0x0300057C
+	ldr r0, _080CE64C @ =gPalTintRed
 	movs r5, #0
 	ldrsh r0, [r0, r5]
 	adds r5, r0, #0
 	adds r0, r5, #0
 	muls r0, r3, r0
 	asrs r3, r0, #8
-	ldr r0, _080CE650 @ =0x03000584
+	ldr r0, _080CE650 @ =gPalTintGreen
 	movs r5, #0
 	ldrsh r0, [r0, r5]
 	adds r5, r0, #0
 	adds r0, r5, #0
 	muls r0, r1, r0
 	asrs r1, r0, #8
-	ldr r0, _080CE654 @ =0x03000580
+	ldr r0, _080CE654 @ =gPalTintBlue
 	movs r5, #0
 	ldrsh r0, [r0, r5]
 	adds r5, r0, #0
@@ -30006,11 +30031,11 @@ _080CE5F8:
 	b _080CE680
 	.hword 0x0000 @ alignment padding
 _080CE64C:
-	.word 0x0300057C
+	.word gPalTintRed
 _080CE650:
-	.word 0x03000584
+	.word gPalTintGreen
 _080CE654:
-	.word 0x03000580
+	.word gPalTintBlue
 _080CE658:
 	movs r4, #0x9f
 _080CE65A:
@@ -30061,7 +30086,7 @@ HiveFx_BuildWave:
 	asrs r4, r0, #8
 	ldr r0, _080CE754 @ =gBackground
 	mov sb, r0
-	ldr r1, _080CE758 @ =0x030009B0
+	ldr r1, _080CE758 @ =gHDma
 	mov sl, r1
 	movs r7, #0x80
 	lsls r7, r7, #1
@@ -30148,7 +30173,7 @@ _080CE750:
 _080CE754:
 	.word gBackground
 _080CE758:
-	.word 0x030009B0
+	.word gHDma
 _080CE75C:
 	.word gSineTable
 
@@ -30290,7 +30315,7 @@ _080CE844:
 _080CE846:
 	ldr r0, _080CE85C @ =gRoomFxState
 	ldr r2, [r0]
-	ldr r0, _080CE860 @ =0x0400000C
+	ldr r0, _080CE860 @ =REG_BG2CNT
 	ldrh r1, [r0]
 	ldrh r0, [r2, #0x38]
 	movs r0, #0
@@ -30302,7 +30327,7 @@ _080CE846:
 _080CE85C:
 	.word gRoomFxState
 _080CE860:
-	.word 0x0400000C
+	.word REG_BG2CNT
 
 	thumb_func_start HeatHazeFx_BuildBg1
 HeatHazeFx_BuildBg1:
@@ -30314,7 +30339,7 @@ HeatHazeFx_BuildBg1:
 	ldr r1, _080CE92C @ =gRoomFxState
 	ldr r1, [r1]
 	ldr r3, [r1, #0x18]
-	ldr r2, _080CE930 @ =0x030009B0
+	ldr r2, _080CE930 @ =gHDma
 	lsls r0, r0, #2
 	ldr r1, [r2, #0xc]
 	adds r4, r1, r0
@@ -30337,7 +30362,7 @@ _080CE896:
 	movs r2, #0xa0
 _080CE89C:
 	movs r1, #0
-	ldr r0, _080CE938 @ =0x030000A0
+	ldr r0, _080CE938 @ =gVBlankCount
 	mov r8, r0
 	cmp r1, r2
 	bge _080CE8BE
@@ -30417,11 +30442,11 @@ _080CE91E:
 _080CE92C:
 	.word gRoomFxState
 _080CE930:
-	.word 0x030009B0
+	.word gHDma
 _080CE934:
 	.word gBackground
 _080CE938:
-	.word 0x030000A0
+	.word gVBlankCount
 _080CE93C:
 	.word gSineTable
 
@@ -30433,7 +30458,7 @@ HeatHazeFx_BuildBg2:
 	ldr r1, _080CE9FC @ =gRoomFxState
 	ldr r1, [r1]
 	ldr r5, [r1, #0x18]
-	ldr r1, _080CEA00 @ =0x030009B0
+	ldr r1, _080CEA00 @ =gHDma
 	ldr r2, [r1, #0x14]
 	mov ip, r2
 	lsls r0, r0, #2
@@ -30533,7 +30558,7 @@ _080CE9F0:
 _080CE9FC:
 	.word gRoomFxState
 _080CEA00:
-	.word 0x030009B0
+	.word gHDma
 _080CEA04:
 	.word gBackground
 
@@ -30543,7 +30568,7 @@ HeatHazeFx_BuildPalette:
 	ldr r0, _080CEA58 @ =gRoomFxState
 	ldr r0, [r0]
 	ldr r2, [r0, #0x18]
-	ldr r1, _080CEA5C @ =0x030009B0
+	ldr r1, _080CEA5C @ =gHDma
 	ldr r5, [r1, #0x34]
 	ldrh r0, [r0, #0x38]
 	movs r4, #3
@@ -30586,7 +30611,7 @@ _080CEA50:
 _080CEA58:
 	.word gRoomFxState
 _080CEA5C:
-	.word 0x030009B0
+	.word gHDma
 _080CEA60:
 	.word 0xFFFC0000
 
@@ -30988,7 +31013,7 @@ WindFx_Draw:
 	lsls r2, r2, #0x10
 	movs r0, #0
 	mov ip, r0
-	ldr r0, _080CEE18 @ =0x030009B0
+	ldr r0, _080CEE18 @ =gHDma
 	ldr r6, [r0, #0xc]
 	ldr r0, [r0, #0x14]
 	mov sb, r0
@@ -31025,7 +31050,7 @@ _080CED72:
 	movs r2, #0
 	ldrsh r0, [r0, r2]
 	str r0, [sp, #8]
-	ldr r0, _080CEE24 @ =0x080E84AC
+	ldr r0, _080CEE24 @ =gWindFxSizes
 	adds r1, r1, r0
 	movs r2, #0
 	ldrsh r0, [r1, r2]
@@ -31065,7 +31090,7 @@ _080CEDDC:
 	cmp r2, #0x9f
 	ble _080CED72
 	mov r1, sl
-	ldr r2, _080CEE28 @ =0x080E84CC
+	ldr r2, _080CEE28 @ =gWindFxSpeeds
 	movs r3, #0xf
 	mov ip, r3
 _080CEDEC:
@@ -31092,15 +31117,15 @@ _080CEDEC:
 _080CEE14:
 	.word gRoomFxState
 _080CEE18:
-	.word 0x030009B0
+	.word gHDma
 _080CEE1C:
 	.word gBackground
 _080CEE20:
 	.word gSineTable
 _080CEE24:
-	.word 0x080E84AC
+	.word gWindFxSizes
 _080CEE28:
-	.word 0x080E84CC
+	.word gWindFxSpeeds
 _080CEE2C:
 	ldrh r0, [r7, #0x24]
 	lsls r0, r0, #0x10
@@ -31147,16 +31172,16 @@ GhostlyGroveFx_BuildLayer:
 	mov r7, r8
 	push {r7}
 	adds r5, r1, #0
-	ldr r1, _080CEEE4 @ =0x03000278
+	ldr r1, _080CEEE4 @ =gBgPalExpanded
 	lsls r2, r0, #2
 	ldr r1, [r1]
 	adds r1, r1, r2
 	mov ip, r1
-	ldr r1, _080CEEE8 @ =0x030002A0
+	ldr r1, _080CEEE8 @ =gBgPalBuffer
 	lsls r0, r0, #1
 	ldr r1, [r1]
 	adds r4, r1, r0
-	ldr r0, _080CEEEC @ =0x0300027C
+	ldr r0, _080CEEEC @ =gBgPalDirty
 	mov r8, r0
 	movs r7, #0xff
 	movs r6, #4
@@ -31199,11 +31224,11 @@ _080CEE9A:
 	pop {r0}
 	bx r0
 _080CEEE4:
-	.word 0x03000278
+	.word gBgPalExpanded
 _080CEEE8:
-	.word 0x030002A0
+	.word gBgPalBuffer
 _080CEEEC:
-	.word 0x0300027C
+	.word gBgPalDirty
 
 	thumb_func_start GhostlyGroveFx_UpdateLayer
 GhostlyGroveFx_UpdateLayer:
@@ -31323,7 +31348,7 @@ GhostlyGroveFx_Init:
 	strb r1, [r6, #0x1c]
 	subs r0, #0x12
 	strb r1, [r0]
-	ldr r2, _080CF00C @ =0x0400001C
+	ldr r2, _080CF00C @ =REG_BG3HOFS
 	str r1, [sp]
 	movs r0, #0
 	movs r1, #2
@@ -31347,7 +31372,7 @@ _080CF004:
 _080CF008:
 	.word 0x0000FFBF
 _080CF00C:
-	.word 0x0400001C
+	.word REG_BG3HOFS
 
 	thumb_func_start GhostlyGroveFx_Update
 GhostlyGroveFx_Update:
@@ -31361,7 +31386,7 @@ GhostlyGroveFx_Update:
 	ldr r0, [r0]
 	ldr r0, [r0, #0x14]
 	mov sb, r0
-	ldr r0, _080CF0B4 @ =0x030009B0
+	ldr r0, _080CF0B4 @ =gHDma
 	ldr r6, [r0, #0xc]
 	ldr r5, [r0, #0x14]
 	ldr r0, _080CF0B8 @ =gCamera
@@ -31419,7 +31444,7 @@ _080CF08C:
 	mvns r0, r0
 	strb r0, [r4, #1]
 	ldrb r1, [r4, #1]
-	ldr r0, _080CF0C0 @ =0x0300057C
+	ldr r0, _080CF0C0 @ =gPalTintRed
 	movs r2, #0
 	ldrsh r0, [r0, r2]
 	muls r0, r1, r0
@@ -31433,13 +31458,13 @@ _080CF08C:
 _080CF0B0:
 	.word gRoomFxState
 _080CF0B4:
-	.word 0x030009B0
+	.word gHDma
 _080CF0B8:
 	.word gCamera
 _080CF0BC:
 	.word 0x0000028F
 _080CF0C0:
-	.word 0x0300057C
+	.word gPalTintRed
 _080CF0C4:
 	ldrb r0, [r4, #2]
 	movs r1, #0
@@ -31457,7 +31482,7 @@ _080CF0CC:
 	movs r0, #0xa0
 	bl Divide
 	mov r8, r0
-	ldr r0, _080CF138 @ =0x030000A0
+	ldr r0, _080CF138 @ =gVBlankCount
 	ldr r1, [r0]
 	lsls r0, r1, #3
 	adds r0, r0, r1
@@ -31500,14 +31525,14 @@ _080CF0FE:
 	pop {r0}
 	bx r0
 _080CF138:
-	.word 0x030000A0
+	.word gVBlankCount
 _080CF13C:
 	.word gSineTable
 
 	thumb_func_start SkyWaveFx_Init
 SkyWaveFx_Init:
 	push {r4, lr}
-	ldr r4, _080CF160 @ =0x03003710
+	ldr r4, _080CF160 @ =gSineOffsetFx
 	movs r0, #8
 	movs r1, #8
 	bl AllocA
@@ -31521,12 +31546,12 @@ SkyWaveFx_Init:
 	bx r0
 	.hword 0x0000 @ alignment padding
 _080CF160:
-	.word 0x03003710
+	.word gSineOffsetFx
 
 	thumb_func_start SkyWaveFx_Free
 SkyWaveFx_Free:
 	push {r4, lr}
-	ldr r4, _080CF178 @ =0x03003710
+	ldr r4, _080CF178 @ =gSineOffsetFx
 	ldr r0, [r4]
 	bl Free
 	movs r0, #0
@@ -31535,7 +31560,7 @@ SkyWaveFx_Free:
 	pop {r0}
 	bx r0
 _080CF178:
-	.word 0x03003710
+	.word gSineOffsetFx
 
 	thumb_func_start RiggingFx_DrawSky
 RiggingFx_DrawSky:
@@ -31558,7 +31583,7 @@ RiggingFx_DrawSky:
 	lsls r2, r2, #3
 	adds r0, r0, r2
 	str r0, [r1]
-	ldr r0, _080CF1D0 @ =0x03003710
+	ldr r0, _080CF1D0 @ =gSineOffsetFx
 	ldr r0, [r0]
 	movs r3, #0
 	ldrsh r1, [r0, r3]
@@ -31581,7 +31606,7 @@ RiggingFx_DrawSky:
 _080CF1CC:
 	.word gBackground
 _080CF1D0:
-	.word 0x03003710
+	.word gSineOffsetFx
 
 	thumb_func_start WebWoodsFx_DrawSky
 WebWoodsFx_DrawSky:
@@ -31597,7 +31622,7 @@ WebWoodsFx_DrawSky:
 	lsls r2, r2, #3
 	adds r0, r0, r2
 	str r0, [r1]
-	ldr r0, _080CF218 @ =0x03003710
+	ldr r0, _080CF218 @ =gSineOffsetFx
 	ldr r0, [r0]
 	movs r2, #0
 	ldrsh r1, [r0, r2]
@@ -31619,12 +31644,12 @@ WebWoodsFx_DrawSky:
 _080CF214:
 	.word gBackground
 _080CF218:
-	.word 0x03003710
+	.word gSineOffsetFx
 
 	thumb_func_start BrambleFx_Init
 BrambleFx_Init:
 	push {r4, lr}
-	ldr r4, _080CF238 @ =0x03003710
+	ldr r4, _080CF238 @ =gSineOffsetFx
 	movs r0, #8
 	movs r1, #8
 	bl AllocA
@@ -31636,7 +31661,7 @@ BrambleFx_Init:
 	pop {r0}
 	bx r0
 _080CF238:
-	.word 0x03003710
+	.word gSineOffsetFx
 
 	thumb_func_start BrambleFx_DrawSky
 BrambleFx_DrawSky:
@@ -31652,7 +31677,7 @@ BrambleFx_DrawSky:
 	lsls r2, r2, #1
 	adds r0, r0, r2
 	str r0, [r1]
-	ldr r0, _080CF280 @ =0x03003710
+	ldr r0, _080CF280 @ =gSineOffsetFx
 	ldr r0, [r0]
 	movs r2, #0
 	ldrsh r1, [r0, r2]
@@ -31674,12 +31699,12 @@ BrambleFx_DrawSky:
 _080CF27C:
 	.word gBackground
 _080CF280:
-	.word 0x03003710
+	.word gSineOffsetFx
 
 	thumb_func_start BrambleFx_Free
 BrambleFx_Free:
 	push {r4, lr}
-	ldr r4, _080CF298 @ =0x03003710
+	ldr r4, _080CF298 @ =gSineOffsetFx
 	ldr r0, [r4]
 	bl Free
 	movs r0, #0
@@ -31688,7 +31713,7 @@ BrambleFx_Free:
 	pop {r0}
 	bx r0
 _080CF298:
-	.word 0x03003710
+	.word gSineOffsetFx
 
 	thumb_func_start WaterFx_BuildDeepGradient
 WaterFx_BuildDeepGradient:
@@ -31703,7 +31728,7 @@ WaterFx_BuildDeepGradient:
 	adds r1, r3, #0
 	movs r0, #0
 	str r0, [sp, #0x18]
-	ldr r3, _080CF2E0 @ =0x030009B0
+	ldr r3, _080CF2E0 @ =gHDma
 	ldr r6, [sp, #0xc]
 	lsls r2, r6, #2
 	ldr r0, [r3, #0xc]
@@ -31726,7 +31751,7 @@ WaterFx_BuildDeepGradient:
 	b _080CF2F2
 	.hword 0x0000 @ alignment padding
 _080CF2E0:
-	.word 0x030009B0
+	.word gHDma
 _080CF2E4:
 	cmp r4, #0x40
 	ble _080CF2F2
@@ -31799,7 +31824,7 @@ _080CF35E:
 	adds r0, r0, r3
 	str r0, [sp, #0x20]
 _080CF366:
-	ldr r0, _080CF394 @ =0x030009B0
+	ldr r0, _080CF394 @ =gHDma
 	ldr r6, [sp, #0xc]
 	lsls r1, r6, #2
 	ldr r0, [r0, #0xc]
@@ -31823,7 +31848,7 @@ _080CF366:
 	lsrs r1, r0, #0x1f
 	b _080CF3BE
 _080CF394:
-	.word 0x030009B0
+	.word gHDma
 _080CF398:
 	mov r2, r8
 	cmp r2, #0x43
@@ -32086,7 +32111,7 @@ ChainLinkFx_BuildGradient:
 	adds r1, r2, #0
 	movs r0, #0
 	str r0, [sp, #0x14]
-	ldr r0, _080CF5B8 @ =0x030009B0
+	ldr r0, _080CF5B8 @ =gHDma
 	ldr r2, [r0, #0x14]
 	str r2, [sp, #0x18]
 	ldr r3, [sp, #0xc]
@@ -32109,7 +32134,7 @@ ChainLinkFx_BuildGradient:
 	b _080CF5CA
 	.hword 0x0000 @ alignment padding
 _080CF5B8:
-	.word 0x030009B0
+	.word gHDma
 _080CF5BC:
 	cmp r4, #0x78
 	ble _080CF5CA
@@ -32185,7 +32210,7 @@ _080CF632:
 	lsls r3, r0, #8
 	str r3, [sp, #0x24]
 _080CF642:
-	ldr r0, _080CF674 @ =0x030009B0
+	ldr r0, _080CF674 @ =gHDma
 	ldr r7, [sp, #0xc]
 	lsls r1, r7, #2
 	ldr r0, [r0, #0xc]
@@ -32211,7 +32236,7 @@ _080CF642:
 	b _080CF69E
 	.hword 0x0000 @ alignment padding
 _080CF674:
-	.word 0x030009B0
+	.word gHDma
 _080CF678:
 	mov r7, r8
 	cmp r7, #0x43
@@ -32457,7 +32482,7 @@ _080CF838:
 	ble _080CF83E
 	movs r3, #0xa0
 _080CF83E:
-	ldr r2, _080CF8B0 @ =0x030009B0
+	ldr r2, _080CF8B0 @ =gHDma
 	lsls r1, r1, #2
 	ldr r0, [r2, #0xc]
 	adds r1, r0, r1
@@ -32519,7 +32544,7 @@ _080CF89C:
 	pop {r0}
 	bx r0
 _080CF8B0:
-	.word 0x030009B0
+	.word gHDma
 _080CF8B4:
 	.word gSineTable
 
@@ -32534,7 +32559,7 @@ WaterFx_BuildSurface:
 	str r0, [sp]
 	mov r8, r2
 	adds r6, r3, #0
-	ldr r0, _080CF978 @ =0x030009B0
+	ldr r0, _080CF978 @ =gHDma
 	ldr r2, [r0, #0x14]
 	mov sl, r2
 	movs r5, #0
@@ -32627,7 +32652,7 @@ _080CF94E:
 	adds r7, r0, #0
 	b _080CF982
 _080CF978:
-	.word 0x030009B0
+	.word gHDma
 _080CF97C:
 	movs r1, #0
 	mov r8, r1
@@ -32777,7 +32802,7 @@ _080CFA7C:
 WaterFx_BuildBlend:
 	push {r4, r5, r6, r7, lr}
 	adds r6, r1, #0
-	ldr r1, _080CFAC0 @ =0x030009B0
+	ldr r1, _080CFAC0 @ =gHDma
 	ldr r4, [r1, #0x14]
 	ldrh r3, [r0, #0xc]
 	ldrh r5, [r0, #0xe]
@@ -32810,7 +32835,7 @@ _080CFAB2:
 	b _080CFB4A
 	.hword 0x0000 @ alignment padding
 _080CFAC0:
-	.word 0x030009B0
+	.word gHDma
 _080CFAC4:
 	.word 0x0000FFFC
 _080CFAC8:
@@ -32904,10 +32929,10 @@ WaterFx_Init:
 	ldr r1, _080CFB80 @ =gRoomFxState
 	ldr r1, [r1]
 	str r0, [r1, #0x24]
-	ldr r1, _080CFB84 @ =0x0400000C
+	ldr r1, _080CFB84 @ =REG_BG2CNT
 	ldrh r1, [r1]
 	strh r1, [r0, #0xc]
-	ldr r1, _080CFB88 @ =0x0400000E
+	ldr r1, _080CFB88 @ =REG_BG3CNT
 	ldrh r1, [r1]
 	strh r1, [r0, #0xe]
 	movs r1, #0x80
@@ -32919,9 +32944,9 @@ WaterFx_Init:
 _080CFB80:
 	.word gRoomFxState
 _080CFB84:
-	.word 0x0400000C
+	.word REG_BG2CNT
 _080CFB88:
-	.word 0x0400000E
+	.word REG_BG3CNT
 
 	thumb_func_start WaterFx_DrawDeep
 WaterFx_DrawDeep:
@@ -33063,7 +33088,7 @@ WaterFx_DrawIce:
 	adds r0, r6, #0
 	movs r1, #1
 	bl WaterFx_BuildWave
-	ldr r0, _080CFCE4 @ =0x030009B0
+	ldr r0, _080CFCE4 @ =gHDma
 	mov r1, r8
 	ldr r3, [r1]
 	movs r2, #0xaa
@@ -33093,7 +33118,7 @@ _080CFCDC:
 _080CFCE0:
 	.word gBackground
 _080CFCE4:
-	.word 0x030009B0
+	.word gHDma
 
 	thumb_func_start WaterFx_Free
 WaterFx_Free:
@@ -33117,20 +33142,21 @@ WaterFx_ChangeTemperature:
 	b _080CFEE8
 _080CFD08:
 	lsls r0, r0, #2
-	ldr r1, _080CFD14 @ =0x080CFD18
+	ldr r1, _080CFD14 @ =_080CFD18
 	adds r0, r0, r1
 	ldr r0, [r0]
 	mov pc, r0
 	.hword 0x0000 @ alignment padding
 _080CFD14:
-	.word 0x080CFD18
+	.word _080CFD18
+_080CFD18: @ jump table
 	.word _080CFEE8
 	.word _080CFD2C
 	.word _080CFDA8
 	.word _080CFE20
 	.word _080CFE64
 _080CFD2C:
-	ldr r4, _080CFD50 @ =0x03000274
+	ldr r4, _080CFD50 @ =gPalCrossFade
 	ldr r0, [r4]
 	cmp r0, #0
 	bne _080CFD58
@@ -33147,7 +33173,7 @@ _080CFD2C:
 	bl PlaySfx
 	b _080CFD82
 _080CFD50:
-	.word 0x03000274
+	.word gPalCrossFade
 _080CFD54:
 	.word 0x0000017B
 _080CFD58:
@@ -33187,7 +33213,7 @@ _080CFD82:
 _080CFDA4:
 	.word 0x0000017B
 _080CFDA8:
-	ldr r4, _080CFDD0 @ =0x03000274
+	ldr r4, _080CFDD0 @ =gPalCrossFade
 	ldr r0, [r4]
 	cmp r0, #0
 	bne _080CFDD4
@@ -33206,7 +33232,7 @@ _080CFDA8:
 	b _080CFDFE
 	.hword 0x0000 @ alignment padding
 _080CFDD0:
-	.word 0x03000274
+	.word gPalCrossFade
 _080CFDD4:
 	movs r2, #2
 	ldrsh r1, [r0, r2]
@@ -33242,7 +33268,7 @@ _080CFDFE:
 _080CFE1C:
 	.word 0x0000017B
 _080CFE20:
-	ldr r4, _080CFE5C @ =0x03000274
+	ldr r4, _080CFE5C @ =gPalCrossFade
 	ldr r0, [r4]
 	cmp r0, #0
 	beq _080CFE38
@@ -33271,11 +33297,11 @@ _080CFE46:
 	bl Blend_LerpAlpha
 	b _080CFEE8
 _080CFE5C:
-	.word 0x03000274
+	.word gPalCrossFade
 _080CFE60:
 	.word 0x0000015D
 _080CFE64:
-	ldr r4, _080CFE98 @ =0x03000274
+	ldr r4, _080CFE98 @ =gPalCrossFade
 	ldr r0, [r4]
 	cmp r0, #0
 	bne _080CFE9C
@@ -33299,7 +33325,7 @@ _080CFE64:
 	bl PlaySfxDelayed
 	b _080CFED4
 _080CFE98:
-	.word 0x03000274
+	.word gPalCrossFade
 _080CFE9C:
 	movs r2, #2
 	ldrsh r1, [r0, r2]
@@ -33365,7 +33391,7 @@ SpotlightFx_BuildWindow:
 	ldr r0, [r0]
 	ldr r0, [r0, #0xc]
 	mov r8, r0
-	ldr r0, _080D0158 @ =0x030009B0
+	ldr r0, _080D0158 @ =gHDma
 	ldr r3, [r0, #0x14]
 	ldr r4, [r0, #0xc]
 	ldr r0, _080D015C @ =gBackground
@@ -33456,7 +33482,7 @@ _080CFFB8:
 	bgt _080CFFE0
 	cmp r2, #0
 	blt _080CFFE0
-	ldr r5, _080D0158 @ =0x030009B0
+	ldr r5, _080D0158 @ =gHDma
 	ldr r0, [r5, #0x14]
 	muls r0, r1, r0
 	lsls r0, r0, #1

@@ -239,7 +239,7 @@ _0809030E:
 	ands r0, r1
 	cmp r0, #0
 	beq _0809031E
-	ldr r0, _08090324 @ =0x08090329
+	ldr r0, _08090324 @ =Klomp_StateTurn+1
 	str r0, [r6, #0x20]
 _0809031E:
 	pop {r4, r5, r6, r7}
@@ -270,7 +270,7 @@ _08090340:
 	beq _0809036C
 	b _08090380
 _0809034C:
-	ldr r1, _08090368 @ =0x087E1EF4
+	ldr r1, _08090368 @ =gAnim_Klomp_Turn
 	adds r0, r5, #0
 	movs r2, #0x40
 	bl Actor_SetScript
@@ -284,16 +284,16 @@ _0809034C:
 	b _08090380
 	.hword 0x0000 @ alignment padding
 _08090368:
-	.word 0x087E1EF4
+	.word gAnim_Klomp_Turn
 _0809036C:
-	ldr r1, _0809039C @ =0x087E1EF4
+	ldr r1, _0809039C @ =gAnim_Klomp_Turn
 	movs r2, #0x40
 	rsbs r2, r2, #0
 	adds r0, r5, #0
 	bl Actor_SetScript
 	cmp r0, #0
 	beq _08090380
-	ldr r0, _080903A0 @ =0x0808FF89
+	ldr r0, _080903A0 @ =Klomp_StateWalk+1
 	str r0, [r5, #0x20]
 _08090380:
 	adds r4, r5, #0
@@ -309,7 +309,7 @@ _08090380:
 	bx r0
 	.hword 0x0000 @ alignment padding
 _0809039C:
-	.word 0x087E1EF4
+	.word gAnim_Klomp_Turn
 _080903A0:
 	.word Klomp_StateWalk+1
 
@@ -383,7 +383,7 @@ _0809042C:
 	ldr r2, [r4]
 	adds r0, r6, #0
 	bl Motion_Apply
-	ldr r1, _08090478 @ =0x087E1F18
+	ldr r1, _08090478 @ =gAnim_Klomp_Defeated
 	adds r0, r6, #0
 	movs r2, #0x40
 	bl Actor_SetScript
@@ -410,7 +410,7 @@ _08090470:
 _08090474:
 	.word 0x00010D80
 _08090478:
-	.word 0x087E1F18
+	.word gAnim_Klomp_Defeated
 
 	thumb_func_start KongLetter_SpawnCollected
 KongLetter_SpawnCollected:
@@ -458,17 +458,17 @@ _080904BC:
 _080904C4:
 	movs r1, #0
 _080904C6:
-	ldr r2, _080904D8 @ =0x0300016C
+	ldr r2, _080904D8 @ =gActors
 	movs r0, #0x9c
 	muls r1, r0, r1
 	ldr r0, [r2]
 	adds r0, r0, r1
-	ldr r1, _080904DC @ =0x0809078D
+	ldr r1, _080904DC @ =KongLetter_StateCollected+1
 	str r1, [r0, #0x20]
 	pop {r0}
 	bx r0
 _080904D8:
-	.word 0x0300016C
+	.word gActors
 _080904DC:
 	.word KongLetter_StateCollected+1
 
@@ -512,7 +512,7 @@ KongLetter_Init10:
 	strb r0, [r1, #0x10]
 	movs r0, #0x1d
 	str r0, [r4, #0x24]
-	ldr r0, _08090568 @ =0x08090781
+	ldr r0, _08090568 @ =KongLetter_StateIdle+1
 	str r0, [r4, #0x20]
 	ldr r0, [r4, #0x10]
 	cmp r0, #0
@@ -584,7 +584,7 @@ KongLetter_Init11:
 	strb r0, [r1, #0x10]
 	movs r0, #0x1d
 	str r0, [r4, #0x24]
-	ldr r0, _080905F8 @ =0x08090781
+	ldr r0, _080905F8 @ =KongLetter_StateIdle+1
 	str r0, [r4, #0x20]
 	ldr r0, [r4, #0x10]
 	cmp r0, #0
@@ -656,7 +656,7 @@ KongLetter_Init12:
 	strb r0, [r1, #0x10]
 	movs r0, #0x1d
 	str r0, [r4, #0x24]
-	ldr r0, _08090688 @ =0x08090781
+	ldr r0, _08090688 @ =KongLetter_StateIdle+1
 	str r0, [r4, #0x20]
 	ldr r0, [r4, #0x10]
 	cmp r0, #0
@@ -728,7 +728,7 @@ KongLetter_Init13:
 	strb r0, [r1, #0x10]
 	movs r0, #0x1d
 	str r0, [r4, #0x24]
-	ldr r0, _0809072C @ =0x08090781
+	ldr r0, _0809072C @ =KongLetter_StateIdle+1
 	str r0, [r4, #0x20]
 	ldr r0, [r4, #0x10]
 	cmp r0, #0
@@ -804,7 +804,7 @@ KongLetter_HandleMessage:
 	beq _08090772
 	cmp r0, #1
 	bne _08090772
-	ldr r0, _0809077C @ =0x0809078D
+	ldr r0, _0809077C @ =KongLetter_StateCollected+1
 	str r0, [r1, #0x20]
 	movs r0, #0
 	str r0, [r1, #0x78]
@@ -839,12 +839,13 @@ KongLetter_StateCollected:
 	cmp r0, #7
 	bhi _080907DE
 	lsls r0, r0, #2
-	ldr r1, _080907AC @ =0x080907B0
+	ldr r1, _080907AC @ =_080907B0
 	adds r0, r0, r1
 	ldr r0, [r0]
 	mov pc, r0
 _080907AC:
-	.word 0x080907B0
+	.word _080907B0
+_080907B0: @ jump table
 	.word _080907D0
 	.word _080907D4
 	.word _080907D8
@@ -1453,7 +1454,7 @@ _08090B6A:
 	movs r1, #1
 	orrs r0, r1
 	str r0, [r7, #0xc]
-	ldr r0, _08090C24 @ =0x080910A1
+	ldr r0, _08090C24 @ =KreepyKrow_StateNone+1
 	str r0, [r7, #0x20]
 	pop {r4, r5, r6, r7}
 	pop {r0}
@@ -1528,7 +1529,7 @@ KreepyKrow_Destroy:
 KreepyKrow_StartFight:
 	push {r4, lr}
 	sub sp, #4
-	ldr r0, _08090CC4 @ =0x0300016C
+	ldr r0, _08090CC4 @ =gActors
 	ldr r4, [r0]
 	movs r0, #0xd5
 	adds r1, r4, #0
@@ -1550,7 +1551,7 @@ KreepyKrow_StartFight:
 	bx r0
 	.hword 0x0000 @ alignment padding
 _08090CC4:
-	.word 0x0300016C
+	.word gActors
 
 	thumb_func_start KreepyKrow_ResetState
 KreepyKrow_ResetState:
@@ -1561,7 +1562,7 @@ KreepyKrow_ResetState:
 	lsls r0, r1, #2
 	adds r0, r0, r1
 	lsls r0, r0, #2
-	ldr r1, _08090CF0 @ =0x080D4294
+	ldr r1, _08090CF0 @ =gKreepyKrowPhases
 	adds r0, r0, r1
 	str r0, [r2]
 	ldr r1, [r0]
@@ -1576,7 +1577,7 @@ _08090CEA:
 	bx r0
 	.hword 0x0000 @ alignment padding
 _08090CF0:
-	.word 0x080D4294
+	.word gKreepyKrowPhases
 
 	thumb_func_start KreepyKrow_HandleMessage
 KreepyKrow_HandleMessage:
@@ -1589,7 +1590,7 @@ KreepyKrow_HandleMessage:
 	movs r0, #0
 	str r0, [r5, #0x40]
 	ldr r0, [r4, #0x20]
-	ldr r1, _08090D34 @ =0x080910BD
+	ldr r1, _08090D34 @ =KreepyKrow_StateIdle+1
 	cmp r0, r1
 	beq _08090D1E
 	adds r6, r1, #0
@@ -1640,7 +1641,7 @@ KreepyKrowEgg_Init:
 	ldr r0, [r4, #0x18]
 	strh r5, [r0, #0x16]
 	ldr r1, [r4, #0x18]
-	ldr r0, _08090DA0 @ =0x0300013C
+	ldr r0, _08090DA0 @ =gSpritePriority
 	ldr r0, [r0]
 	strb r0, [r1, #0x11]
 	ldr r1, [r4, #0x18]
@@ -1668,7 +1669,7 @@ KreepyKrowEgg_Init:
 _08090D9C:
 	.word 0x0000FFD8
 _08090DA0:
-	.word 0x0300013C
+	.word gSpritePriority
 
 	thumb_func_start KreepyKrowEgg_Update
 KreepyKrowEgg_Update:
@@ -1854,7 +1855,7 @@ _08090F04:
 MiniNecky_AddToKrow:
 	push {r4, lr}
 	adds r4, r0, #0
-	ldr r0, _08090F2C @ =0x0300016C
+	ldr r0, _08090F2C @ =gActors
 	ldr r1, [r0]
 	movs r0, #0xd5
 	bl Actor_FindByClass
@@ -1870,12 +1871,12 @@ MiniNecky_AddToKrow:
 	bx r1
 	.hword 0x0000 @ alignment padding
 _08090F2C:
-	.word 0x0300016C
+	.word gActors
 
 	thumb_func_start MiniNecky_CountDefeat
 MiniNecky_CountDefeat:
 	push {lr}
-	ldr r0, _08090F48 @ =0x0300016C
+	ldr r0, _08090F48 @ =gActors
 	ldr r1, [r0]
 	movs r0, #0xd5
 	bl Actor_FindByClass
@@ -1886,13 +1887,13 @@ MiniNecky_CountDefeat:
 	bx r1
 	.hword 0x0000 @ alignment padding
 _08090F48:
-	.word 0x0300016C
+	.word gActors
 
 	thumb_func_start MiniNecky_RemoveFromKrow
 MiniNecky_RemoveFromKrow:
 	push {r4, lr}
 	adds r4, r0, #0
-	ldr r0, _08090F68 @ =0x0300016C
+	ldr r0, _08090F68 @ =gActors
 	ldr r1, [r0]
 	movs r0, #0xd5
 	bl Actor_FindByClass
@@ -1904,7 +1905,7 @@ MiniNecky_RemoveFromKrow:
 	bx r0
 	.hword 0x0000 @ alignment padding
 _08090F68:
-	.word 0x0300016C
+	.word gActors
 
 	thumb_func_start MiniNecky_DropBarrel
 MiniNecky_DropBarrel:
@@ -1915,7 +1916,7 @@ MiniNecky_DropBarrel:
 	lsls r2, r2, #9
 	movs r1, #0x7f
 	bl PlaySfx
-	ldr r0, _08090FA8 @ =0x0300016C
+	ldr r0, _08090FA8 @ =gActors
 	ldr r1, [r0]
 	movs r0, #0xd5
 	bl Actor_FindByClass
@@ -1936,7 +1937,7 @@ MiniNecky_DropBarrel:
 _08090FA4:
 	.word 0x00000111
 _08090FA8:
-	.word 0x0300016C
+	.word gActors
 _08090FAC:
 	.word gPlayerActor
 _08090FB0:
@@ -1950,7 +1951,7 @@ _08090FB4:
 _08090FBE:
 	movs r2, #2
 _08090FC0:
-	ldr r1, _08091034 @ =0x080D4288
+	ldr r1, _08091034 @ =gMiniNeckyBarrelX
 	lsls r0, r2, #2
 	adds r0, r0, r1
 	ldr r5, [r0]
@@ -1968,7 +1969,7 @@ _08090FC0:
 	adds r1, r5, #0
 	adds r2, r4, #0
 	bl Actor_Spawn
-	ldr r2, _08091040 @ =0x0300016C
+	ldr r2, _08091040 @ =gActors
 	movs r1, #0x9c
 	muls r0, r1, r0
 	ldr r2, [r2]
@@ -1995,7 +1996,7 @@ _08090FC0:
 	strb r1, [r0, #2]
 	movs r1, #0xa0
 	strh r1, [r0, #0x24]
-	ldr r1, _08091044 @ =0x0300013C
+	ldr r1, _08091044 @ =gSpritePriority
 	ldr r1, [r1]
 	strb r1, [r0, #1]
 	strb r5, [r0]
@@ -2006,15 +2007,15 @@ _08090FC0:
 _08091030:
 	.word 0x0000B3FF
 _08091034:
-	.word 0x080D4288
+	.word gMiniNeckyBarrelX
 _08091038:
 	.word gTerrain
 _0809103C:
 	.word 0xFFFFCE00
 _08091040:
-	.word 0x0300016C
+	.word gActors
 _08091044:
-	.word 0x0300013C
+	.word gSpritePriority
 
 	thumb_func_start KreepyKrow_FlapWings
 KreepyKrow_FlapWings:
@@ -2037,7 +2038,7 @@ KreepyKrow_FlapWings:
 	str r2, [r0, #0x1c]
 _0809106A:
 	ldr r0, [r4, #0x18]
-	ldr r1, _0809109C @ =0x087E1F5C
+	ldr r1, _0809109C @ =gAnim_KreepyKrow_FlapWings
 	adds r2, r5, #0
 	bl AnimChannel_SetScript
 	cmp r0, #0
@@ -2060,7 +2061,7 @@ _08091096:
 	pop {r0}
 	bx r0
 _0809109C:
-	.word 0x087E1F5C
+	.word gAnim_KreepyKrow_FlapWings
 
 	thumb_func_start KreepyKrow_StateNone
 KreepyKrow_StateNone:
@@ -2186,12 +2187,12 @@ KreepyKrow_StateLaugh:
 	bl PlaySfxDelayed
 _0809118A:
 	ldr r0, [r6, #0x18]
-	ldr r1, _080911B4 @ =0x087E1F5C
+	ldr r1, _080911B4 @ =gAnim_KreepyKrow_FlapWings
 	movs r2, #0x90
 	bl AnimChannel_SetScriptKeepTime
 	ldr r0, [r6, #0x18]
 	ldr r0, [r0, #0x34]
-	ldr r1, _080911B8 @ =0x087E1F6C
+	ldr r1, _080911B8 @ =gAnim_KreepyKrow_KnockedBack
 	movs r2, #0x30
 	bl AnimChannel_SetScript
 	cmp r0, #0
@@ -2205,9 +2206,9 @@ _080911AE:
 	pop {r0}
 	bx r0
 _080911B4:
-	.word 0x087E1F5C
+	.word gAnim_KreepyKrow_FlapWings
 _080911B8:
-	.word 0x087E1F6C
+	.word gAnim_KreepyKrow_KnockedBack
 
 	thumb_func_start KreepyKrow_StateHitAnim
 KreepyKrow_StateHitAnim:
@@ -2245,12 +2246,12 @@ _080911EE:
 	str r1, [r0, #0x1c]
 _080911FA:
 	ldr r0, [r4, #0x18]
-	ldr r1, _0809124C @ =0x087E1F80
+	ldr r1, _0809124C @ =gAnim_KreepyKrow_Hit_2
 	movs r2, #0x60
 	bl AnimChannel_SetScript
 	ldr r0, [r4, #0x18]
 	ldr r0, [r0, #0x34]
-	ldr r1, _08091250 @ =0x087E1F78
+	ldr r1, _08091250 @ =gAnim_KreepyKrow_Hit_1
 	movs r2, #0x60
 	bl AnimChannel_SetScript
 	cmp r0, #0
@@ -2264,12 +2265,12 @@ _080911FA:
 	str r2, [r0, #0x1c]
 	ldr r1, [r0, #0x34]
 	str r2, [r1, #0x1c]
-	ldr r1, _08091254 @ =0x087E1F5C
+	ldr r1, _08091254 @ =gAnim_KreepyKrow_FlapWings
 	movs r2, #0x90
 	bl AnimChannel_SetScriptKeepTime
 	ldr r0, [r4, #0x18]
 	ldr r0, [r0, #0x34]
-	ldr r1, _08091258 @ =0x087E1F6C
+	ldr r1, _08091258 @ =gAnim_KreepyKrow_KnockedBack
 	movs r2, #0x30
 	bl AnimChannel_SetScript
 	ldr r1, [r5, #0x38]
@@ -2282,13 +2283,13 @@ _08091244:
 	bx r0
 	.hword 0x0000 @ alignment padding
 _0809124C:
-	.word 0x087E1F80
+	.word gAnim_KreepyKrow_Hit_2
 _08091250:
-	.word 0x087E1F78
+	.word gAnim_KreepyKrow_Hit_1
 _08091254:
-	.word 0x087E1F5C
+	.word gAnim_KreepyKrow_FlapWings
 _08091258:
-	.word 0x087E1F6C
+	.word gAnim_KreepyKrow_KnockedBack
 
 	thumb_func_start KreepyKrow_StateHover
 KreepyKrow_StateHover:
@@ -2334,7 +2335,7 @@ KreepyKrow_StateSpawnBarrel:
 	ldr r2, [r0, #8]
 	movs r0, #0x8b
 	bl Actor_Spawn
-	ldr r2, _080912C4 @ =0x0300016C
+	ldr r2, _080912C4 @ =gActors
 	movs r1, #0x9c
 	muls r1, r0, r1
 	ldr r0, [r2]
@@ -2348,7 +2349,7 @@ KreepyKrow_StateSpawnBarrel:
 	b _080912D6
 	.hword 0x0000 @ alignment padding
 _080912C4:
-	.word 0x0300016C
+	.word gActors
 _080912C8:
 	ldr r0, [r2, #0xc]
 	movs r1, #4
@@ -2570,7 +2571,7 @@ _0809146A:
 	bl KreepyKrow_FlapWings
 	ldr r0, [r6, #0x18]
 	ldr r0, [r0, #0x34]
-	ldr r1, _08091488 @ =0x087E1F6C
+	ldr r1, _08091488 @ =gAnim_KreepyKrow_KnockedBack
 	movs r2, #0x30
 	bl AnimChannel_SetScript
 	pop {r4, r5, r6, r7}
@@ -2578,7 +2579,7 @@ _0809146A:
 	bx r0
 	.hword 0x0000 @ alignment padding
 _08091488:
-	.word 0x087E1F6C
+	.word gAnim_KreepyKrow_KnockedBack
 
 	thumb_func_start KreepyKrow_StateSpawnHooks
 KreepyKrow_StateSpawnHooks:
@@ -2690,7 +2691,7 @@ _0809154A:
 	asrs r1, r1, #8
 	asrs r2, r2, #8
 	bl Actor_Spawn
-	ldr r2, _0809157C @ =0x0300016C
+	ldr r2, _0809157C @ =gActors
 	movs r1, #0x9c
 	muls r1, r0, r1
 	ldr r0, [r2]
@@ -2710,7 +2711,7 @@ _08091574:
 _08091578:
 	.word 0x0000014F
 _0809157C:
-	.word 0x0300016C
+	.word gActors
 _08091580:
 	ldr r0, [r4, #4]
 	movs r1, #0xc8
@@ -2829,14 +2830,14 @@ _08091656:
 	str r0, [r7, #0x78]
 _08091658:
 	ldr r0, [r7, #0x18]
-	ldr r1, _08091668 @ =0x087E1F5C
+	ldr r1, _08091668 @ =gAnim_KreepyKrow_FlapWings
 	movs r2, #0x90
 	bl AnimChannel_SetScriptKeepTime
 	pop {r4, r5, r6, r7}
 	pop {r0}
 	bx r0
 _08091668:
-	.word 0x087E1F5C
+	.word gAnim_KreepyKrow_FlapWings
 
 	thumb_func_start KreepyKrow_StateStunned
 KreepyKrow_StateStunned:
@@ -2860,7 +2861,7 @@ _08091684:
 	cmp r0, #0
 	beq _0809169C
 _08091690:
-	ldr r0, _08091698 @ =0x080911BD
+	ldr r0, _08091698 @ =KreepyKrow_StateHitAnim+1
 	str r0, [r3, #0x20]
 	b _080916A6
 	.hword 0x0000 @ alignment padding
@@ -2953,7 +2954,7 @@ _08091704:
 	ldr r0, [r6, #0x18]
 	strh r4, [r0, #0x16]
 	ldr r1, [r6, #0x18]
-	ldr r0, _0809176C @ =0x0300013C
+	ldr r0, _0809176C @ =gSpritePriority
 	ldr r0, [r0]
 	strb r0, [r1, #0x11]
 	ldr r1, [r6, #0x18]
@@ -2962,8 +2963,8 @@ _08091704:
 	ldr r0, [r6, #0xc]
 	orrs r0, r5
 	str r0, [r6, #0xc]
-	ldr r1, _08091770 @ =0x087E06B8
-	ldr r0, _08091774 @ =0x080D3CFC
+	ldr r1, _08091770 @ =gSensorGroupsHazard
+	ldr r0, _08091774 @ =gSensorGroupsHazardCount
 	ldr r2, [r0]
 	adds r0, r6, #0
 	bl Sensor_AddGroups
@@ -2976,18 +2977,18 @@ _08091704:
 _08091768:
 	.word 0x0000FFD8
 _0809176C:
-	.word 0x0300013C
+	.word gSpritePriority
 _08091770:
-	.word 0x087E06B8
+	.word gSensorGroupsHazard
 _08091774:
-	.word 0x080D3CFC
+	.word gSensorGroupsHazardCount
 
 	thumb_func_start Krockhead_Init120
 Krockhead_Init120:
 	push {r4, lr}
 	adds r4, r0, #0
 	bl Krockhead_InitCommon
-	ldr r0, _08091790 @ =0x08091B9D
+	ldr r0, _08091790 @ =Krockhead_StateHidden+1
 	str r0, [r4, #0x20]
 	movs r0, #0x42
 	str r0, [r4, #0x24]
@@ -3003,7 +3004,7 @@ Krockhead_Init119:
 	push {r4, lr}
 	adds r4, r0, #0
 	bl Krockhead_InitCommon
-	ldr r0, _080917B0 @ =0x08091B51
+	ldr r0, _080917B0 @ =Krockhead_StateWait+1
 	str r0, [r4, #0x20]
 	ldr r1, [r4, #0x18]
 	movs r0, #0x75
@@ -3032,13 +3033,14 @@ Krockhead_Init118:
 	cmp r0, #4
 	bhi _08091824
 	lsls r0, r0, #2
-	ldr r1, _080917DC @ =0x080917E0
+	ldr r1, _080917DC @ =_080917E0
 	adds r0, r0, r1
 	ldr r0, [r0]
 	mov pc, r0
 	.hword 0x0000 @ alignment padding
 _080917DC:
-	.word 0x080917E0
+	.word _080917E0
+_080917E0: @ jump table
 	.word _0809181C
 	.word _080917F4
 	.word _0809181C
@@ -3047,28 +3049,28 @@ _080917DC:
 _080917F4:
 	movs r0, #1
 	str r0, [r2, #0xc]
-	ldr r0, _08091800 @ =0x080919FD
+	ldr r0, _08091800 @ =Krockhead_StateRise+1
 	str r0, [r4, #0x20]
 	b _08091824
 	.hword 0x0000 @ alignment padding
 _08091800:
 	.word Krockhead_StateRise+1
 _08091804:
-	ldr r0, _0809180C @ =0x08091A9D
+	ldr r0, _0809180C @ =Krockhead_StateSurface+1
 	str r0, [r4, #0x20]
 	b _08091824
 	.hword 0x0000 @ alignment padding
 _0809180C:
 	.word Krockhead_StateSurface+1
 _08091810:
-	ldr r0, _08091818 @ =0x08091B9D
+	ldr r0, _08091818 @ =Krockhead_StateHidden+1
 	str r0, [r4, #0x20]
 	movs r0, #0x28
 	b _08091822
 _08091818:
 	.word Krockhead_StateHidden+1
 _0809181C:
-	ldr r0, _08091830 @ =0x08091B51
+	ldr r0, _08091830 @ =Krockhead_StateWait+1
 	str r0, [r4, #0x20]
 	movs r0, #0x3c
 _08091822:
@@ -3106,11 +3108,11 @@ Krockhead_StartRising:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	adds r4, r1, #0
-	ldr r0, _0809185C @ =0x0300016C
+	ldr r0, _0809185C @ =gActors
 	ldr r1, [r0]
 	b _0809189E
 _0809185C:
-	.word 0x0300016C
+	.word gActors
 _08091860:
 	ldr r1, [r2, #0x10]
 	movs r3, #0xa
@@ -3127,10 +3129,10 @@ _08091860:
 	str r4, [r2, #0x78]
 _0809187A:
 	ldr r1, [r2, #0x20]
-	ldr r0, _080918B0 @ =0x08091B9D
+	ldr r0, _080918B0 @ =Krockhead_StateHidden+1
 	cmp r1, r0
 	beq _08091888
-	ldr r0, _080918B4 @ =0x08091A9D
+	ldr r0, _080918B4 @ =Krockhead_StateSurface+1
 	cmp r1, r0
 	bne _0809189A
 _08091888:
@@ -3141,7 +3143,7 @@ _08091888:
 	str r0, [r2, #0xc]
 	movs r0, #3
 	str r0, [r2, #0x64]
-	ldr r0, _080918B8 @ =0x080919FD
+	ldr r0, _080918B8 @ =Krockhead_StateRise+1
 	str r0, [r2, #0x20]
 _0809189A:
 	adds r1, r2, #0
@@ -3287,7 +3289,7 @@ Krockhead_UpdateCommon:
 	ldrsh r0, [r5, r1]
 	cmp r0, #0
 	beq _080919B4
-	ldr r1, _080919B0 @ =0x08091BE9
+	ldr r1, _080919B0 @ =Krockhead_StateSnap+1
 	str r1, [r4, #0x20]
 	str r1, [r4, #0x1c]
 	ldr r0, [r4, #0xc]
@@ -3354,7 +3356,7 @@ Krockhead_StateRise:
 	str r0, [r1, #0x1c]
 _08091A12:
 	ldr r0, [r4, #0x18]
-	ldr r1, _08091A30 @ =0x087E1FC8
+	ldr r1, _08091A30 @ =gAnim_Krockhead_Rise
 	movs r2, #0x30
 	bl AnimChannel_SetScript
 	cmp r0, #0
@@ -3368,7 +3370,7 @@ _08091A12:
 	b _08091A60
 	.hword 0x0000 @ alignment padding
 _08091A30:
-	.word 0x087E1FC8
+	.word gAnim_Krockhead_Rise
 _08091A34:
 	ldr r1, [r4, #0x7c]
 	ldr r0, [r1, #0xc]
@@ -3396,7 +3398,7 @@ _08091A4A:
 _08091A5E:
 	str r0, [r4, #0x78]
 _08091A60:
-	ldr r0, _08091A98 @ =0x08091B51
+	ldr r0, _08091A98 @ =Krockhead_StateWait+1
 	str r0, [r4, #0x20]
 _08091A64:
 	ldr r0, [r4, #0x18]
@@ -3441,12 +3443,12 @@ Krockhead_StateSurface:
 	str r0, [r1, #0x1c]
 _08091AB2:
 	ldr r0, [r4, #0x18]
-	ldr r1, _08091AF8 @ =0x087E1FD8
+	ldr r1, _08091AF8 @ =gAnim_Krockhead_Surface
 	movs r2, #0x30
 	bl AnimChannel_SetScript
 	cmp r0, #0
 	beq _08091AC8
-	ldr r0, _08091AFC @ =0x08091B9D
+	ldr r0, _08091AFC @ =Krockhead_StateHidden+1
 	str r0, [r4, #0x20]
 	movs r0, #0x28
 	str r0, [r4, #0x78]
@@ -3474,7 +3476,7 @@ _08091AEC:
 	pop {r0}
 	bx r0
 _08091AF8:
-	.word 0x087E1FD8
+	.word gAnim_Krockhead_Surface
 _08091AFC:
 	.word Krockhead_StateHidden+1
 
@@ -3493,19 +3495,19 @@ Krockhead_StateSubmerge:
 	str r0, [r1, #0x1c]
 _08091B16:
 	ldr r0, [r4, #0x18]
-	ldr r1, _08091B44 @ =0x087E1F8C
+	ldr r1, _08091B44 @ =gAnim_Krockhead_Submerge
 	movs r2, #0x30
 	bl AnimChannel_SetScript
 	cmp r0, #0
 	beq _08091B28
-	ldr r0, _08091B48 @ =0x08091B51
+	ldr r0, _08091B48 @ =Krockhead_StateWait+1
 	str r0, [r4, #0x20]
 _08091B28:
 	adds r0, r4, #0
 	bl Krockhead_IsTimerDone
 	cmp r0, #0
 	beq _08091B36
-	ldr r0, _08091B4C @ =0x08091A9D
+	ldr r0, _08091B4C @ =Krockhead_StateSurface+1
 	str r0, [r4, #0x20]
 _08091B36:
 	adds r0, r4, #0
@@ -3515,7 +3517,7 @@ _08091B36:
 	bx r0
 	.hword 0x0000 @ alignment padding
 _08091B44:
-	.word 0x087E1F8C
+	.word gAnim_Krockhead_Submerge
 _08091B48:
 	.word Krockhead_StateWait+1
 _08091B4C:
@@ -3541,14 +3543,14 @@ _08091B6A:
 	bl RandomBelow
 	cmp r0, #0
 	bne _08091B78
-	ldr r0, _08091B94 @ =0x08091B01
+	ldr r0, _08091B94 @ =Krockhead_StateSubmerge+1
 	str r0, [r4, #0x20]
 _08091B78:
 	adds r0, r4, #0
 	bl Krockhead_IsTimerDone
 	cmp r0, #0
 	beq _08091B86
-	ldr r0, _08091B98 @ =0x08091A9D
+	ldr r0, _08091B98 @ =Krockhead_StateSurface+1
 	str r0, [r4, #0x20]
 _08091B86:
 	adds r0, r4, #0
@@ -3595,7 +3597,7 @@ _08091BC2:
 	str r0, [r4, #0xc]
 	movs r0, #3
 	str r0, [r4, #0x64]
-	ldr r0, _08091BE4 @ =0x080919FD
+	ldr r0, _08091BE4 @ =Krockhead_StateRise+1
 	str r0, [r4, #0x20]
 _08091BDE:
 	pop {r4}
@@ -3642,14 +3644,14 @@ Krockhead_StateSnap:
 	bl PlaySfx
 _08091C30:
 	ldr r0, [r4, #0x18]
-	ldr r1, _08091C5C @ =0x087E1FB8
+	ldr r1, _08091C5C @ =gAnim_Krockhead_Snap
 	movs r2, #0x80
 	lsls r2, r2, #1
 	bl AnimChannel_SetScript
 	cmp r0, #0
 	beq _08091C4A
 	ldr r0, [r4, #0x7c]
-	ldr r1, _08091C60 @ =0x08091B51
+	ldr r1, _08091C60 @ =Krockhead_StateWait+1
 	str r1, [r4, #0x20]
 	movs r1, #0
 	strh r1, [r0, #8]
@@ -3663,7 +3665,7 @@ _08091C4A:
 _08091C58:
 	.word gPlayerData
 _08091C5C:
-	.word 0x087E1FB8
+	.word gAnim_Krockhead_Snap
 _08091C60:
 	.word Krockhead_StateWait+1
 
@@ -3692,7 +3694,7 @@ KrockheadBarrel_Init:
 	ldr r0, [r4, #0x18]
 	strh r5, [r0, #0x16]
 	ldr r1, [r4, #0x18]
-	ldr r2, _08091CCC @ =0x0300013C
+	ldr r2, _08091CCC @ =gSpritePriority
 	ldr r0, [r2]
 	strb r0, [r1, #0x11]
 	ldr r1, [r4, #0x18]
@@ -3721,7 +3723,7 @@ _08091CC4:
 _08091CC8:
 	.word 0x0000FFD8
 _08091CCC:
-	.word 0x0300013C
+	.word gSpritePriority
 
 	thumb_func_start KrockheadBarrel_Update
 KrockheadBarrel_Update:
@@ -3813,11 +3815,11 @@ Krook_HandleContacts:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	ldr r0, [r4, #0x28]
-	ldr r5, _08091D8C @ =0x08092579
+	ldr r5, _08091D8C @ =Krook_StateDefeated+1
 	cmp r0, #0x1d
 	bhi _08091E1E
 	lsls r0, r0, #2
-	ldr r1, _08091D90 @ =0x08091D94
+	ldr r1, _08091D90 @ =_08091D94
 	adds r0, r0, r1
 	ldr r0, [r0]
 	mov pc, r0
@@ -3825,7 +3827,8 @@ Krook_HandleContacts:
 _08091D8C:
 	.word Krook_StateDefeated+1
 _08091D90:
-	.word 0x08091D94
+	.word _08091D94
+_08091D94: @ jump table
 	.word _08091E1E
 	.word _08091E1E
 	.word _08091E1E
@@ -3862,7 +3865,7 @@ _08091E0C:
 	lsls r1, r1, #9
 	orrs r0, r1
 	str r0, [r4, #0xc]
-	ldr r0, _08091E48 @ =0x08092579
+	ldr r0, _08091E48 @ =Krook_StateDefeated+1
 	str r0, [r4, #0x1c]
 	str r0, [r4, #0x20]
 	adds r5, r0, #0
@@ -3943,8 +3946,8 @@ _08091E64:
 	ldr r2, [r4, #4]
 	bl Terrain_GetGroundY
 	str r0, [r4, #4]
-	ldr r1, _08091EE0 @ =0x087DEA20
-	ldr r0, _08091EE4 @ =0x080D3CE8
+	ldr r1, _08091EE0 @ =gSolidTypesEnemy
+	ldr r0, _08091EE4 @ =gSolidTypesEnemyCount
 	ldr r2, [r0]
 	adds r0, r4, #0
 	bl Mover_AddSolidTypes
@@ -3966,9 +3969,9 @@ _08091ED8:
 _08091EDC:
 	.word gTerrain
 _08091EE0:
-	.word 0x087DEA20
+	.word gSolidTypesEnemy
 _08091EE4:
-	.word 0x080D3CE8
+	.word gSolidTypesEnemyCount
 
 	thumb_func_start Krook_Init143
 Krook_Init143:
@@ -3979,7 +3982,7 @@ Krook_Init143:
 	bl Motion_Reset
 	adds r0, r4, #0
 	bl Krook_InitCommon
-	ldr r0, _08091F04 @ =0x080922AD
+	ldr r0, _08091F04 @ =Krook_StateStand+1
 	str r0, [r4, #0x20]
 	pop {r4}
 	pop {r0}
@@ -3998,7 +4001,7 @@ Krook_Init144:
 	bl Motion_InitFromPlacement
 	adds r0, r4, #0
 	bl Krook_InitCommon
-	ldr r0, _08091F28 @ =0x08092205
+	ldr r0, _08091F28 @ =Krook_StateWalk+1
 	str r0, [r4, #0x20]
 	pop {r4}
 	pop {r0}
@@ -4089,7 +4092,7 @@ KrookHook_Init:
 	adds r0, r4, #0
 	movs r1, #1
 	bl Actor_SetDespawnShape
-	ldr r0, _08091FE4 @ =0x0809264D
+	ldr r0, _08091FE4 @ =KrookHook_StateFlyOut+1
 	str r0, [r4, #0x20]
 	pop {r4, r5}
 	pop {r0}
@@ -4155,11 +4158,11 @@ _08092052:
 	cmp r1, r0
 	bne _08092064
 	ldr r1, [r2, #0x20]
-	ldr r0, _0809206C @ =0x08092579
+	ldr r0, _0809206C @ =Krook_StateDefeated+1
 	cmp r1, r0
 	bne _08092074
 _08092064:
-	ldr r0, _08092070 @ =0x08092709
+	ldr r0, _08092070 @ =KrookHook_StateFallAway+1
 	str r0, [r4, #0x20]
 	b _0809207C
 	.hword 0x0000 @ alignment padding
@@ -4205,10 +4208,10 @@ KrookHook_HandleContacts:
 	bne _080920CC
 _080920AE:
 	ldr r1, [r4, #0x20]
-	ldr r0, _080920D8 @ =0x0809264D
+	ldr r0, _080920D8 @ =KrookHook_StateFlyOut+1
 	cmp r1, r0
 	bne _080920CC
-	ldr r0, _080920DC @ =0x0809268D
+	ldr r0, _080920DC @ =KrookHook_StateReturn+1
 	str r0, [r4, #0x1c]
 	str r0, [r4, #0x20]
 	adds r0, r4, #0
@@ -4234,8 +4237,8 @@ _080920DC:
 Krook_IsPlayerInRange:
 	push {r4, r5, r6, r7, lr}
 	adds r4, r0, #0
-	ldr r2, _08092114 @ =0x0300016C
-	ldr r0, _08092118 @ =0x030003C4
+	ldr r2, _08092114 @ =gActors
+	ldr r0, _08092118 @ =gPlayerActorIndex
 	ldr r1, [r0]
 	movs r0, #0x9c
 	muls r1, r0, r1
@@ -4259,9 +4262,9 @@ Krook_IsPlayerInRange:
 	b _08092168
 	.hword 0x0000 @ alignment padding
 _08092114:
-	.word 0x0300016C
+	.word gActors
 _08092118:
-	.word 0x030003C4
+	.word gPlayerActorIndex
 _0809211C:
 	.word gPlayerActor
 _08092120:
@@ -4319,7 +4322,7 @@ KrookHook_ReturnToOwner:
 	ldr r0, [r2, #8]
 	cmp r0, r1
 	bne _0809217E
-	ldr r0, _08092184 @ =0x08092349
+	ldr r0, _08092184 @ =Krook_StateCatchHook+1
 	str r0, [r2, #0x20]
 _0809217E:
 	pop {r0}
@@ -4353,7 +4356,7 @@ _080921A8:
 	asrs r2, r2, #8
 	movs r0, #0x91
 	bl Actor_Spawn
-	ldr r2, _080921FC @ =0x0300016C
+	ldr r2, _080921FC @ =gActors
 	movs r1, #0x9c
 	muls r1, r0, r1
 	ldr r0, [r2]
@@ -4390,7 +4393,7 @@ _080921F4:
 	pop {r1}
 	bx r1
 _080921FC:
-	.word 0x0300016C
+	.word gActors
 _08092200:
 	.word 0xFFFFFD00
 
@@ -4409,7 +4412,7 @@ Krook_StateWalk:
 	str r0, [r1, #0x1c]
 _0809221A:
 	ldr r0, [r6, #0x18]
-	ldr r1, _08092284 @ =0x087E2050
+	ldr r1, _08092284 @ =gAnim_Krook_Walk
 	movs r2, #0x40
 	bl AnimChannel_SetScriptKeepTime
 	adds r5, r6, #4
@@ -4432,21 +4435,21 @@ _0809221A:
 	ands r0, r1
 	cmp r0, #0
 	beq _08092256
-	ldr r0, _08092288 @ =0x0809241D
+	ldr r0, _08092288 @ =Krook_StateTurn+1
 	str r0, [r6, #0x20]
 _08092256:
 	adds r0, r6, #0
 	bl Krook_IsPlayerInRange
 	cmp r0, #0
 	beq _080922A2
-	ldr r2, _0809228C @ =0x0300016C
-	ldr r0, _08092290 @ =0x030003C4
+	ldr r2, _0809228C @ =gActors
+	ldr r0, _08092290 @ =gPlayerActorIndex
 	ldr r1, [r0]
 	movs r0, #0x9c
 	muls r1, r0, r1
 	ldr r0, [r2]
 	adds r2, r0, r1
-	ldr r0, _08092294 @ =0x08092499
+	ldr r0, _08092294 @ =Krook_StateAim+1
 	str r0, [r6, #0x20]
 	ldr r0, [r6, #0xc]
 	ands r0, r4
@@ -4458,13 +4461,13 @@ _08092256:
 	bge _080922A2
 	b _0809229E
 _08092284:
-	.word 0x087E2050
+	.word gAnim_Krook_Walk
 _08092288:
 	.word Krook_StateTurn+1
 _0809228C:
-	.word 0x0300016C
+	.word gActors
 _08092290:
-	.word 0x030003C4
+	.word gPlayerActorIndex
 _08092294:
 	.word Krook_StateAim+1
 _08092298:
@@ -4472,7 +4475,7 @@ _08092298:
 	cmp r1, r0
 	ble _080922A2
 _0809229E:
-	ldr r0, _080922A8 @ =0x080923F9
+	ldr r0, _080922A8 @ =Krook_StateTurnStanding+1
 	str r0, [r6, #0x20]
 _080922A2:
 	pop {r4, r5, r6}
@@ -4496,21 +4499,21 @@ Krook_StateStand:
 	str r0, [r1, #0x1c]
 _080922C2:
 	ldr r0, [r4, #0x18]
-	ldr r1, _080922FC @ =0x087E1FE4
+	ldr r1, _080922FC @ =gAnim_Krook_AfterCatch
 	movs r2, #0x24
 	bl AnimChannel_SetScriptKeepTime
 	adds r0, r4, #0
 	bl Krook_IsPlayerInRange
 	cmp r0, #0
 	beq _08092316
-	ldr r2, _08092300 @ =0x0300016C
-	ldr r0, _08092304 @ =0x030003C4
+	ldr r2, _08092300 @ =gActors
+	ldr r0, _08092304 @ =gPlayerActorIndex
 	ldr r1, [r0]
 	movs r0, #0x9c
 	muls r1, r0, r1
 	ldr r0, [r2]
 	adds r2, r0, r1
-	ldr r0, _08092308 @ =0x08092499
+	ldr r0, _08092308 @ =Krook_StateAim+1
 	str r0, [r4, #0x20]
 	ldr r0, [r4, #0xc]
 	movs r1, #1
@@ -4523,11 +4526,11 @@ _080922C2:
 	bge _08092316
 	b _08092312
 _080922FC:
-	.word 0x087E1FE4
+	.word gAnim_Krook_AfterCatch
 _08092300:
-	.word 0x0300016C
+	.word gActors
 _08092304:
-	.word 0x030003C4
+	.word gPlayerActorIndex
 _08092308:
 	.word Krook_StateAim+1
 _0809230C:
@@ -4535,7 +4538,7 @@ _0809230C:
 	cmp r1, r0
 	ble _08092316
 _08092312:
-	ldr r0, _0809231C @ =0x080923F9
+	ldr r0, _0809231C @ =Krook_StateTurnStanding+1
 	str r0, [r4, #0x20]
 _08092316:
 	pop {r4}
@@ -4559,13 +4562,13 @@ Krook_StateWaitForHook:
 	str r0, [r1, #0x1c]
 _08092336:
 	ldr r0, [r2, #0x18]
-	ldr r1, _08092344 @ =0x087E1FF0
+	ldr r1, _08092344 @ =gAnim_Krook_WaitForHook
 	movs r2, #0x30
 	bl AnimChannel_SetScriptKeepTime
 	pop {r0}
 	bx r0
 _08092344:
-	.word 0x087E1FF0
+	.word gAnim_Krook_WaitForHook
 
 	thumb_func_start Krook_StateCatchHook
 Krook_StateCatchHook:
@@ -4582,12 +4585,12 @@ Krook_StateCatchHook:
 	str r0, [r1, #0x1c]
 _0809235E:
 	ldr r0, [r4, #0x18]
-	ldr r1, _08092378 @ =0x087E2030
+	ldr r1, _08092378 @ =gAnim_Krook_CatchHook
 	movs r2, #0x30
 	bl AnimChannel_SetScript
 	cmp r0, #0
 	beq _08092370
-	ldr r0, _0809237C @ =0x08092381
+	ldr r0, _0809237C @ =Krook_StateAfterCatch+1
 	str r0, [r4, #0x20]
 _08092370:
 	pop {r4}
@@ -4595,7 +4598,7 @@ _08092370:
 	bx r0
 	.hword 0x0000 @ alignment padding
 _08092378:
-	.word 0x087E2030
+	.word gAnim_Krook_CatchHook
 _0809237C:
 	.word Krook_StateAfterCatch+1
 
@@ -4615,7 +4618,7 @@ Krook_StateAfterCatch:
 	str r0, [r4, #0x78]
 _08092398:
 	ldr r0, [r4, #0x18]
-	ldr r1, _080923B8 @ =0x087E1FE4
+	ldr r1, _080923B8 @ =gAnim_Krook_AfterCatch
 	movs r2, #0x24
 	bl AnimChannel_SetScriptKeepTime
 	ldr r0, [r4, #0x78]
@@ -4627,14 +4630,14 @@ _08092398:
 	ldrsh r0, [r4, r1]
 	cmp r0, #0x8f
 	bne _080923C0
-	ldr r0, _080923BC @ =0x080922AD
+	ldr r0, _080923BC @ =Krook_StateStand+1
 	b _080923EA
 _080923B8:
-	.word 0x087E1FE4
+	.word gAnim_Krook_AfterCatch
 _080923BC:
 	.word Krook_StateStand+1
 _080923C0:
-	ldr r0, _080923DC @ =0x08092205
+	ldr r0, _080923DC @ =Krook_StateWalk+1
 	str r0, [r4, #0x20]
 	ldr r0, [r4, #0xc]
 	movs r1, #1
@@ -4656,7 +4659,7 @@ _080923E0:
 	cmp r0, #1
 	bne _080923EC
 _080923E8:
-	ldr r0, _080923F4 @ =0x0809241D
+	ldr r0, _080923F4 @ =Krook_StateTurn+1
 _080923EA:
 	str r0, [r4, #0x20]
 _080923EC:
@@ -4673,10 +4676,10 @@ Krook_StateTurnStanding:
 	adds r4, r0, #0
 	bl Krook_StateTurn
 	ldr r1, [r4, #0x20]
-	ldr r0, _08092414 @ =0x080923F9
+	ldr r0, _08092414 @ =Krook_StateTurnStanding+1
 	cmp r1, r0
 	beq _0809240C
-	ldr r0, _08092418 @ =0x08092499
+	ldr r0, _08092418 @ =Krook_StateAim+1
 	str r0, [r4, #0x20]
 _0809240C:
 	pop {r4}
@@ -4711,7 +4714,7 @@ _08092434:
 	b _08092474
 _08092440:
 	ldr r0, [r5, #0x18]
-	ldr r1, _0809245C @ =0x087E203C
+	ldr r1, _0809245C @ =gAnim_Krook_Turn
 	movs r2, #0x30
 	bl AnimChannel_SetScript
 	cmp r0, #0
@@ -4724,16 +4727,16 @@ _08092440:
 	b _08092474
 	.hword 0x0000 @ alignment padding
 _0809245C:
-	.word 0x087E203C
+	.word gAnim_Krook_Turn
 _08092460:
 	ldr r0, [r5, #0x18]
-	ldr r1, _08092490 @ =0x087E203C
+	ldr r1, _08092490 @ =gAnim_Krook_Turn
 	movs r2, #0x30
 	rsbs r2, r2, #0
 	bl AnimChannel_SetScript
 	cmp r0, #0
 	beq _08092474
-	ldr r0, _08092494 @ =0x08092205
+	ldr r0, _08092494 @ =Krook_StateWalk+1
 	str r0, [r5, #0x20]
 _08092474:
 	adds r4, r5, #0
@@ -4749,7 +4752,7 @@ _08092474:
 	bx r0
 	.hword 0x0000 @ alignment padding
 _08092490:
-	.word 0x087E203C
+	.word gAnim_Krook_Turn
 _08092494:
 	.word Krook_StateWalk+1
 
@@ -4785,18 +4788,18 @@ _080924BE:
 	str r0, [r1, #0x1c]
 _080924CC:
 	ldr r0, [r4, #0x18]
-	ldr r1, _080924E4 @ =0x087E1FE4
+	ldr r1, _080924E4 @ =gAnim_Krook_AfterCatch
 	movs r2, #0x24
 	bl AnimChannel_SetScriptKeepTime
 	ldr r0, [r4, #0x78]
 	cmp r0, #0
 	bne _080924EC
-	ldr r0, _080924E8 @ =0x080924F9
+	ldr r0, _080924E8 @ =Krook_StateThrowHook+1
 	str r0, [r4, #0x20]
 	b _080924F0
 	.hword 0x0000 @ alignment padding
 _080924E4:
-	.word 0x087E1FE4
+	.word gAnim_Krook_AfterCatch
 _080924E8:
 	.word Krook_StateThrowHook+1
 _080924EC:
@@ -4824,7 +4827,7 @@ Krook_StateThrowHook:
 	str r0, [r1, #0x1c]
 _08092510:
 	ldr r0, [r4, #0x18]
-	ldr r1, _08092530 @ =0x087E2024
+	ldr r1, _08092530 @ =gAnim_Krook_ThrowHook
 	movs r2, #0x50
 	bl AnimChannel_SetScript
 	cmp r0, #0
@@ -4839,7 +4842,7 @@ _08092510:
 	b _0809253A
 	.hword 0x0000 @ alignment padding
 _08092530:
-	.word 0x087E2024
+	.word gAnim_Krook_ThrowHook
 _08092534:
 	ldr r0, [r4, #0x10]
 	movs r1, #0x12
@@ -4862,7 +4865,7 @@ _0809253A:
 	str r5, [sp]
 	adds r0, r4, #0
 	bl Krook_SpawnHook
-	ldr r0, _08092574 @ =0x08092321
+	ldr r0, _08092574 @ =Krook_StateWaitForHook+1
 	str r0, [r4, #0x20]
 _08092566:
 	add sp, #4
@@ -4940,7 +4943,7 @@ _080925F2:
 	adds r0, r6, #0
 	bl Motion_Apply
 	ldr r0, [r6, #0x18]
-	ldr r1, _08092648 @ =0x087E2000
+	ldr r1, _08092648 @ =gAnim_Krook_Defeated
 	movs r2, #0x20
 	bl AnimChannel_SetScript
 	ldr r0, [r4]
@@ -4971,7 +4974,7 @@ _08092640:
 _08092644:
 	.word 0x0000B980
 _08092648:
-	.word 0x087E2000
+	.word gAnim_Krook_Defeated
 
 	thumb_func_start KrookHook_StateFlyOut
 KrookHook_StateFlyOut:
@@ -5000,7 +5003,7 @@ _08092672:
 	ldr r1, [r6, #0xc]
 	cmp r0, r1
 	ble _08092680
-	ldr r0, _08092688 @ =0x0809268D
+	ldr r0, _08092688 @ =KrookHook_StateReturn+1
 	str r0, [r5, #0x20]
 _08092680:
 	pop {r4, r5, r6}
@@ -5037,7 +5040,7 @@ _080926AE:
 	bl Motion_Apply
 	ldr r2, [r5, #4]
 	ldr r1, [r2, #0x20]
-	ldr r0, _080926E8 @ =0x08092579
+	ldr r0, _080926E8 @ =Krook_StateDefeated+1
 	cmp r1, r0
 	beq _08092702
 	ldr r0, [r6]
@@ -5098,7 +5101,7 @@ _08092720:
 
 	thumb_func_start KRoolShot_Reset
 KRoolShot_Reset:
-	ldr r1, _08092744 @ =0x03003678
+	ldr r1, _08092744 @ =gKRoolAttack
 	ldr r1, [r1]
 	lsls r0, r0, #2
 	adds r1, #4
@@ -5107,13 +5110,13 @@ KRoolShot_Reset:
 	bx lr
 	.hword 0x0000 @ alignment padding
 _08092744:
-	.word 0x03003678
+	.word gKRoolAttack
 
 	thumb_func_start KRool_ResetPositions
 KRool_ResetPositions:
 	push {lr}
 	adds r1, r0, #0
-	ldr r0, _08092768 @ =0x03003674
+	ldr r0, _08092768 @ =gKRool
 	ldr r0, [r0]
 	str r1, [r0, #0x18]
 	ldr r0, _0809276C @ =gBackground
@@ -5128,7 +5131,7 @@ KRool_ResetPositions:
 	beq _08092798
 	b _080927A2
 _08092768:
-	.word 0x03003674
+	.word gKRool
 _0809276C:
 	.word gBackground
 _08092770:
@@ -5136,28 +5139,28 @@ _08092770:
 	beq _08092788
 	b _080927A2
 _08092776:
-	ldr r0, _08092780 @ =0x03003678
+	ldr r0, _08092780 @ =gKRoolAttack
 	lsls r1, r1, #4
-	ldr r2, _08092784 @ =0x080D50B0
+	ldr r2, _08092784 @ =gKRoolAttacksAirship
 	b _0809279E
 	.hword 0x0000 @ alignment padding
 _08092780:
-	.word 0x03003678
+	.word gKRoolAttack
 _08092784:
-	.word 0x080D50B0
+	.word gKRoolAttacksAirship
 _08092788:
-	ldr r0, _08092790 @ =0x03003678
+	ldr r0, _08092790 @ =gKRoolAttack
 	lsls r1, r1, #4
-	ldr r2, _08092794 @ =0x080D5BC0
+	ldr r2, _08092794 @ =gKRoolAttacksKore
 	b _0809279E
 _08092790:
-	.word 0x03003678
+	.word gKRoolAttack
 _08092794:
-	.word 0x080D5BC0
+	.word gKRoolAttacksKore
 _08092798:
-	ldr r0, _080927A8 @ =0x03003678
+	ldr r0, _080927A8 @ =gKRoolAttack
 	lsls r1, r1, #4
-	ldr r2, _080927AC @ =0x080D6140
+	ldr r2, _080927AC @ =gKRoolAttacksStronghold
 _0809279E:
 	adds r1, r1, r2
 	str r1, [r0]
@@ -5166,9 +5169,9 @@ _080927A2:
 	bx r0
 	.hword 0x0000 @ alignment padding
 _080927A8:
-	.word 0x03003678
+	.word gKRoolAttack
 _080927AC:
-	.word 0x080D6140
+	.word gKRoolAttacksStronghold
 
 	thumb_func_start KRool_Init
 KRool_Init:
@@ -5228,7 +5231,7 @@ _0809280E:
 	ldr r0, [r7, #0x18]
 	strh r4, [r0, #0x16]
 	ldr r1, [r7, #0x18]
-	ldr r5, _08092918 @ =0x0300013C
+	ldr r5, _08092918 @ =gSpritePriority
 	ldr r0, [r5]
 	strb r0, [r1, #0x11]
 	ldr r1, [r7, #0x18]
@@ -5276,7 +5279,7 @@ _0809280E:
 	str r0, [r7, #0xc]
 	ldr r0, _08092920 @ =0x000400FF
 	str r0, [r7, #0x6c]
-	ldr r5, _08092924 @ =0x03003674
+	ldr r5, _08092924 @ =gKRool
 	movs r0, #0xa8
 	movs r1, #8
 	bl AllocA
@@ -5321,7 +5324,7 @@ _0809280E:
 	ldr r2, [r7, #4]
 	bl Terrain_GetGroundY
 	str r0, [r7, #4]
-	ldr r0, _0809292C @ =0x03003678
+	ldr r0, _0809292C @ =gKRoolAttack
 	ldr r0, [r0]
 	ldr r0, [r0]
 	str r0, [r7, #0x20]
@@ -5340,17 +5343,17 @@ _08092910:
 _08092914:
 	.word 0x0000FFD8
 _08092918:
-	.word 0x0300013C
+	.word gSpritePriority
 _0809291C:
 	.word 0x00000157
 _08092920:
 	.word 0x000400FF
 _08092924:
-	.word 0x03003674
+	.word gKRool
 _08092928:
 	.word gTerrain
 _0809292C:
-	.word 0x03003678
+	.word gKRoolAttack
 
 	thumb_func_start KRool_Spawn
 KRool_Spawn:
@@ -5362,7 +5365,7 @@ KRool_Spawn:
 	adds r1, r3, #0
 	adds r2, r4, #0
 	bl Actor_Spawn
-	ldr r2, _08092964 @ =0x0300016C
+	ldr r2, _08092964 @ =gActors
 	movs r1, #0x9c
 	muls r1, r0, r1
 	ldr r0, [r2]
@@ -5381,13 +5384,13 @@ _0809295C:
 	bx r1
 	.hword 0x0000 @ alignment padding
 _08092964:
-	.word 0x0300016C
+	.word gActors
 
 	thumb_func_start KRool_Update
 KRool_Update:
 	push {r4, lr}
 	adds r4, r0, #0
-	ldr r0, _080929CC @ =0x03003674
+	ldr r0, _080929CC @ =gKRool
 	ldr r2, [r0]
 	ldr r0, [r4, #0xc]
 	movs r1, #1
@@ -5428,7 +5431,7 @@ _08092988:
 	bx r0
 	.hword 0x0000 @ alignment padding
 _080929CC:
-	.word 0x03003674
+	.word gKRool
 _080929D0:
 	.word gPlayerActor
 
@@ -5448,7 +5451,7 @@ KRool_Destroy:
 	thumb_func_start KRool_StartFight
 KRool_StartFight:
 	push {r4, lr}
-	ldr r0, _08092A0C @ =0x0300016C
+	ldr r0, _08092A0C @ =gActors
 	ldr r4, [r0]
 	movs r0, #0xd3
 	adds r1, r4, #0
@@ -5461,7 +5464,7 @@ KRool_StartFight:
 	pop {r0}
 	bx r0
 _08092A0C:
-	.word 0x0300016C
+	.word gActors
 
 	thumb_func_start KRool_UpdateExplodedGun
 KRool_UpdateExplodedGun:
@@ -5471,10 +5474,10 @@ KRool_UpdateExplodedGun:
 	cmp r0, #0x12
 	bne _08092AAE
 	ldr r1, [r5, #0x20]
-	ldr r0, _08092AB8 @ =0x08093CA1
+	ldr r0, _08092AB8 @ =KRool_StateVacuum+1
 	cmp r1, r0
 	bne _08092AAE
-	ldr r4, _08092ABC @ =0x03003674
+	ldr r4, _08092ABC @ =gKRool
 	ldr r2, [r4]
 	ldr r0, [r2, #0x5c]
 	ldr r1, [r5, #4]
@@ -5503,7 +5506,7 @@ _08092A52:
 	movs r1, #0xff
 	bl PlaySfx
 	bl KRool_DestroyCannonball
-	ldr r6, _08092ABC @ =0x03003674
+	ldr r6, _08092ABC @ =gKRool
 	ldr r0, [r6]
 	ldr r4, [r0, #0x78]
 	cmp r4, #0
@@ -5528,7 +5531,7 @@ _08092A52:
 	str r0, [r1, #0x78]
 _08092A98:
 	ldr r0, [r5, #0x20]
-	ldr r1, _08092AC4 @ =0x080942BD
+	ldr r1, _08092AC4 @ =KRool_StateHitByCannonball+1
 	cmp r0, r1
 	beq _08092AAE
 	adds r4, r1, #0
@@ -5547,7 +5550,7 @@ _08092AAE:
 _08092AB8:
 	.word KRool_StateVacuum+1
 _08092ABC:
-	.word 0x03003674
+	.word gKRool
 _08092AC0:
 	.word 0xFFFFDC00
 _08092AC4:
@@ -5557,7 +5560,7 @@ _08092AC4:
 KRool_UpdateFade:
 	push {lr}
 	sub sp, #4
-	ldr r3, _08092B24 @ =0x03003674
+	ldr r3, _08092B24 @ =gKRool
 	ldr r1, [r3]
 	ldr r0, [r1, #0x10]
 	ldr r2, [r1, #0x14]
@@ -5578,7 +5581,7 @@ _08092AE2:
 	movs r3, #0
 	bl Blend_LerpAlpha
 _08092AF4:
-	ldr r3, _08092B24 @ =0x03003674
+	ldr r3, _08092B24 @ =gKRool
 	ldr r1, [r3]
 	ldr r0, [r1, #0x10]
 	ldr r2, [r1, #0x14]
@@ -5604,13 +5607,13 @@ _08092B1C:
 	bx r0
 	.hword 0x0000 @ alignment padding
 _08092B24:
-	.word 0x03003674
+	.word gKRool
 
 	thumb_func_start KRool_UpdateCamera
 KRool_UpdateCamera:
 	push {r4, lr}
 	adds r4, r0, #0
-	ldr r0, _08092B50 @ =0x03003674
+	ldr r0, _08092B50 @ =gKRool
 	ldr r1, [r0]
 	adds r0, r1, #0
 	adds r0, #0xa0
@@ -5627,7 +5630,7 @@ KRool_UpdateCamera:
 	b _08092B72
 	.hword 0x0000 @ alignment padding
 _08092B50:
-	.word 0x03003674
+	.word gKRool
 _08092B54:
 	.word gPlayerActor
 _08092B58:
@@ -5764,7 +5767,7 @@ KRool_InitBlend:
 	movs r0, #0x3f
 	movs r1, #0x10
 	bl Blend_SetSecondTarget
-	ldr r0, _08092C80 @ =0x03003674
+	ldr r0, _08092C80 @ =gKRool
 	ldr r1, [r0]
 	movs r0, #0xff
 	str r0, [r1, #0x10]
@@ -5785,7 +5788,7 @@ _08092C76:
 	str r0, [r4, #0xc]
 	b _08092C90
 _08092C80:
-	.word 0x03003674
+	.word gKRool
 _08092C84:
 	.word gBackground
 _08092C88:
@@ -5838,7 +5841,7 @@ KRoolShot314_Init:
 	adds r0, r4, #0
 	movs r1, #1
 	bl Actor_SetDespawnShape
-	ldr r0, _08092CF8 @ =0x08092D25
+	ldr r0, _08092CF8 @ =KRoolShot314_StateNone+1
 	str r0, [r4, #0x20]
 	pop {r4, r5}
 	pop {r0}
@@ -5859,14 +5862,14 @@ KRoolShot314_Update:
 	adds r0, r4, #0
 	bl Mover_Move
 	ldr r0, [r4, #0x18]
-	ldr r1, _08092D1C @ =0x087E2114
+	ldr r1, _08092D1C @ =gAnim_KRoolShot314_Update
 	movs r2, #0x30
 	bl AnimChannel_SetScriptKeepTime
 	pop {r4}
 	pop {r0}
 	bx r0
 _08092D1C:
-	.word 0x087E2114
+	.word gAnim_KRoolShot314_Update
 
 	thumb_func_start KRoolShot314_Destroy
 KRoolShot314_Destroy:
@@ -5883,7 +5886,7 @@ KRoolShot314_Spawn:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	adds r5, r1, #0
-	ldr r0, _08092D44 @ =0x03003674
+	ldr r0, _08092D44 @ =gKRool
 	ldr r0, [r0]
 	ldr r0, [r0]
 	cmp r0, #0
@@ -5895,7 +5898,7 @@ KRoolShot314_Spawn:
 	subs r1, #0x14
 	b _08092D52
 _08092D44:
-	.word 0x03003674
+	.word gKRool
 _08092D48:
 	movs r0, #0x9d
 	lsls r0, r0, #1
@@ -5908,9 +5911,9 @@ _08092D52:
 	subs r2, #8
 	bl Actor_Spawn
 	adds r1, r0, #0
-	ldr r0, _08092DA0 @ =0x03003674
+	ldr r0, _08092DA0 @ =gKRool
 	ldr r2, [r0]
-	ldr r3, _08092DA4 @ =0x0300016C
+	ldr r3, _08092DA4 @ =gActors
 	movs r0, #0x9c
 	muls r1, r0, r1
 	ldr r0, [r3]
@@ -5941,9 +5944,9 @@ _08092D52:
 	b _08092DBA
 	.hword 0x0000 @ alignment padding
 _08092DA0:
-	.word 0x03003674
+	.word gKRool
 _08092DA4:
-	.word 0x0300016C
+	.word gActors
 _08092DA8:
 	.word 0xFFFFFD00
 _08092DAC:
@@ -5954,7 +5957,7 @@ _08092DAC:
 	lsls r1, r1, #2
 	bl Motion_SetVelX
 _08092DBA:
-	ldr r0, _08092DD0 @ =0x03003674
+	ldr r0, _08092DD0 @ =gKRool
 	ldr r0, [r0]
 	ldr r0, [r0, #0x5c]
 	adds r0, #0x80
@@ -5965,12 +5968,12 @@ _08092DBA:
 	pop {r0}
 	bx r0
 _08092DD0:
-	.word 0x03003674
+	.word gKRool
 
 	thumb_func_start KRool_DestroyCannonball
 KRool_DestroyCannonball:
 	push {r4, lr}
-	ldr r4, _08092E04 @ =0x03003674
+	ldr r4, _08092E04 @ =gKRool
 	ldr r0, [r4]
 	ldr r2, [r0, #0x5c]
 	ldr r0, _08092E08 @ =gPlayerData
@@ -5994,14 +5997,14 @@ _08092DEE:
 	pop {r0}
 	bx r0
 _08092E04:
-	.word 0x03003674
+	.word gKRool
 _08092E08:
 	.word gPlayerData
 
 	thumb_func_start KRool_UpdateCannonball
 KRool_UpdateCannonball:
 	push {r4, lr}
-	ldr r4, _08092EC4 @ =0x03003674
+	ldr r4, _08092EC4 @ =gKRool
 	ldr r2, [r4]
 	ldr r0, [r2, #0x5c]
 	ldr r1, [r0, #8]
@@ -6090,7 +6093,7 @@ _08092E8A:
 	b _08093104
 	.hword 0x0000 @ alignment padding
 _08092EC4:
-	.word 0x03003674
+	.word gKRool
 _08092EC8:
 	movs r2, #0x90
 	lsls r2, r2, #8
@@ -6138,12 +6141,13 @@ _08092F1A:
 	b _08093104
 _08092F26:
 	lsls r0, r0, #2
-	ldr r1, _08092F30 @ =0x08092F34
+	ldr r1, _08092F30 @ =_08092F34
 	adds r0, r0, r1
 	ldr r0, [r0]
 	mov pc, r0
 _08092F30:
-	.word 0x08092F34
+	.word _08092F34
+_08092F34: @ jump table
 	.word _080930FC
 	.word _08093104
 	.word _08093104
@@ -6256,14 +6260,14 @@ _08092F30:
 	.word _08093104
 	.word _080930F0
 _080930F0:
-	ldr r0, _080930F8 @ =0x03003674
+	ldr r0, _080930F8 @ =gKRool
 	ldr r1, [r0]
 	movs r0, #0
 	b _08093102
 _080930F8:
-	.word 0x03003674
+	.word gKRool
 _080930FC:
-	ldr r0, _0809310C @ =0x03003674
+	ldr r0, _0809310C @ =gKRool
 	ldr r1, [r0]
 	movs r0, #1
 _08093102:
@@ -6274,7 +6278,7 @@ _08093104:
 	bx r0
 	.hword 0x0000 @ alignment padding
 _0809310C:
-	.word 0x03003674
+	.word gKRool
 
 	thumb_func_start KRool_ShatterCannonball
 KRool_ShatterCannonball:
@@ -6308,9 +6312,9 @@ KRool_SpawnCannonball:
 	adds r1, r3, #0
 	adds r2, r4, #0
 	bl Actor_Spawn
-	ldr r1, _08093170 @ =0x03003674
+	ldr r1, _08093170 @ =gKRool
 	ldr r2, [r1]
-	ldr r3, _08093174 @ =0x0300016C
+	ldr r3, _08093174 @ =gActors
 	movs r1, #0x9c
 	muls r1, r0, r1
 	ldr r0, [r3]
@@ -6326,9 +6330,9 @@ KRool_SpawnCannonball:
 	bx r0
 	.hword 0x0000 @ alignment padding
 _08093170:
-	.word 0x03003674
+	.word gKRool
 _08093174:
-	.word 0x0300016C
+	.word gActors
 
 	thumb_func_start KRool_ReplaceShotWithBall
 KRool_ReplaceShotWithBall:
@@ -6355,7 +6359,7 @@ KRool_PlayGunHitSfx:
 	movs r0, #0xd4
 	movs r1, #0x46
 	bl PlaySfx
-	ldr r4, _080931C4 @ =0x03003674
+	ldr r4, _080931C4 @ =gKRool
 	ldr r1, [r4]
 	adds r1, #0x80
 	str r0, [r1]
@@ -6370,13 +6374,13 @@ KRool_PlayGunHitSfx:
 	pop {r0}
 	bx r0
 _080931C4:
-	.word 0x03003674
+	.word gKRool
 
 	thumb_func_start KRool_GetSuctionSpeed
 KRool_GetSuctionSpeed:
 	push {lr}
 	adds r2, r0, #0
-	ldr r0, _080931E0 @ =0x03003674
+	ldr r0, _080931E0 @ =gKRool
 	ldr r0, [r0]
 	ldr r0, [r0, #0x68]
 	cmp r0, #0
@@ -6387,7 +6391,7 @@ KRool_GetSuctionSpeed:
 	ands r0, r1
 	b _080931EA
 _080931E0:
-	.word 0x03003674
+	.word gKRool
 _080931E4:
 	ldr r0, [r2, #0xc]
 	movs r1, #0x40
@@ -6400,7 +6404,7 @@ _080931EA:
 	thumb_func_start KRool_IsPlayerInSuction
 KRool_IsPlayerInSuction:
 	push {lr}
-	ldr r0, _08093210 @ =0x03003674
+	ldr r0, _08093210 @ =gKRool
 	ldr r2, [r0]
 	ldr r0, [r2, #0x78]
 	cmp r0, #0
@@ -6417,13 +6421,13 @@ _0809320A:
 	bx r0
 	.hword 0x0000 @ alignment padding
 _08093210:
-	.word 0x03003674
+	.word gKRool
 
 	thumb_func_start KRool_UpdateVacuumSfx
 KRool_UpdateVacuumSfx:
 	push {r4, r5, lr}
 	adds r5, r0, #0
-	ldr r4, _08093258 @ =0x03003674
+	ldr r4, _08093258 @ =gKRool
 	ldr r0, [r4]
 	adds r0, #0x88
 	ldr r0, [r0]
@@ -6454,7 +6458,7 @@ KRool_UpdateVacuumSfx:
 	b _08093280
 	.hword 0x0000 @ alignment padding
 _08093258:
-	.word 0x03003674
+	.word gKRool
 _0809325C:
 	ldr r0, [r4]
 	adds r0, #0x84
@@ -6482,12 +6486,12 @@ _08093280:
 KRool_GoToNextPhase:
 	push {r4, r5, lr}
 	adds r5, r0, #0
-	ldr r4, _080932B8 @ =0x03003674
+	ldr r4, _080932B8 @ =gKRool
 	ldr r0, [r4]
 	ldr r0, [r0, #0x18]
 	adds r0, #1
 	bl KRool_ResetPositions
-	ldr r0, _080932BC @ =0x03003678
+	ldr r0, _080932BC @ =gKRoolAttack
 	ldr r0, [r0]
 	ldr r2, [r0]
 	str r2, [r5, #0x20]
@@ -6505,14 +6509,14 @@ _080932B2:
 	pop {r0}
 	bx r0
 _080932B8:
-	.word 0x03003674
+	.word gKRool
 _080932BC:
-	.word 0x03003678
+	.word gKRoolAttack
 
 	thumb_func_start KRool_StateNextA
 KRool_StateNextA:
 	push {lr}
-	ldr r1, _080932D4 @ =0x03003674
+	ldr r1, _080932D4 @ =gKRool
 	ldr r2, [r1]
 	ldr r1, [r2, #0x18]
 	str r1, [r2, #0x1c]
@@ -6521,12 +6525,12 @@ KRool_StateNextA:
 	bx r0
 	.hword 0x0000 @ alignment padding
 _080932D4:
-	.word 0x03003674
+	.word gKRool
 
 	thumb_func_start KRool_StateNextB
 KRool_StateNextB:
 	push {lr}
-	ldr r1, _080932EC @ =0x03003674
+	ldr r1, _080932EC @ =gKRool
 	ldr r2, [r1]
 	ldr r1, [r2, #0x1c]
 	str r1, [r2, #0x18]
@@ -6535,7 +6539,7 @@ KRool_StateNextB:
 	bx r0
 	.hword 0x0000 @ alignment padding
 _080932EC:
-	.word 0x03003674
+	.word gKRool
 
 	thumb_func_start KRool_SpawnGunExplosion
 KRool_SpawnGunExplosion:
@@ -6549,7 +6553,7 @@ KRool_SpawnGunExplosion:
 	lsls r1, r1, #4
 	orrs r0, r1
 	str r0, [r2, #0x14]
-	ldr r0, _08093318 @ =0x03003674
+	ldr r0, _08093318 @ =gKRool
 	ldr r0, [r0]
 	ldr r0, [r0]
 	cmp r0, #0
@@ -6559,7 +6563,7 @@ KRool_SpawnGunExplosion:
 	b _08093326
 	.hword 0x0000 @ alignment padding
 _08093318:
-	.word 0x03003674
+	.word gKRool
 _0809331C:
 	.word 0xFFFFF800
 _08093320:
@@ -6631,7 +6635,7 @@ _08093398:
 	thumb_func_start KRoolSparks_PlaySfx
 KRoolSparks_PlaySfx:
 	push {r4, r5, lr}
-	ldr r5, _080933E0 @ =0x03003674
+	ldr r5, _080933E0 @ =gKRool
 	ldr r0, [r5]
 	adds r0, #0x98
 	ldr r0, [r0]
@@ -6662,7 +6666,7 @@ _080933D8:
 	bx r0
 	.hword 0x0000 @ alignment padding
 _080933E0:
-	.word 0x03003674
+	.word gKRool
 _080933E4:
 	.word 0xFFFFF800
 
@@ -6687,16 +6691,16 @@ _08093400:
 	thumb_func_start KRool_IsShooting
 KRool_IsShooting:
 	push {lr}
-	ldr r0, _08093430 @ =0x0300016C
+	ldr r0, _08093430 @ =gActors
 	ldr r1, [r0]
 	movs r0, #0xd3
 	bl Actor_FindByClass
 	movs r2, #0
 	ldr r1, [r0, #0x20]
-	ldr r0, _08093434 @ =0x08093CA1
+	ldr r0, _08093434 @ =KRool_StateVacuum+1
 	cmp r1, r0
 	bne _0809342A
-	ldr r0, _08093438 @ =0x03003674
+	ldr r0, _08093438 @ =gKRool
 	ldr r0, [r0]
 	ldr r0, [r0, #0x20]
 	cmp r0, #1
@@ -6707,25 +6711,25 @@ _0809342A:
 	pop {r1}
 	bx r1
 _08093430:
-	.word 0x0300016C
+	.word gActors
 _08093434:
 	.word KRool_StateVacuum+1
 _08093438:
-	.word 0x03003674
+	.word gKRool
 
 	thumb_func_start KRool_IsVacuuming
 KRool_IsVacuuming:
 	push {lr}
-	ldr r0, _08093464 @ =0x0300016C
+	ldr r0, _08093464 @ =gActors
 	ldr r1, [r0]
 	movs r0, #0xd3
 	bl Actor_FindByClass
 	movs r2, #0
 	ldr r1, [r0, #0x20]
-	ldr r0, _08093468 @ =0x08093CA1
+	ldr r0, _08093468 @ =KRool_StateVacuum+1
 	cmp r1, r0
 	bne _0809345E
-	ldr r0, _0809346C @ =0x03003674
+	ldr r0, _0809346C @ =gKRool
 	ldr r0, [r0]
 	ldr r0, [r0, #0x20]
 	cmp r0, #2
@@ -6736,25 +6740,25 @@ _0809345E:
 	pop {r1}
 	bx r1
 _08093464:
-	.word 0x0300016C
+	.word gActors
 _08093468:
 	.word KRool_StateVacuum+1
 _0809346C:
-	.word 0x03003674
+	.word gKRool
 
 	thumb_func_start KRool_FindFromPlayer
 KRool_FindFromPlayer:
 	push {lr}
-	ldr r0, _08093494 @ =0x0300016C
+	ldr r0, _08093494 @ =gActors
 	ldr r1, [r0]
 	movs r0, #0xd3
 	bl Actor_FindByClass
 	movs r2, #0
 	ldr r1, [r0, #0x20]
-	ldr r0, _08093498 @ =0x080942BD
+	ldr r0, _08093498 @ =KRool_StateHitByCannonball+1
 	cmp r1, r0
 	beq _0809348C
-	ldr r0, _0809349C @ =0x080954F1
+	ldr r0, _0809349C @ =EndingKRool_StateFallInWater+1
 	cmp r1, r0
 	bne _0809348E
 _0809348C:
@@ -6764,7 +6768,7 @@ _0809348E:
 	pop {r1}
 	bx r1
 _08093494:
-	.word 0x0300016C
+	.word gActors
 _08093498:
 	.word KRool_StateHitByCannonball+1
 _0809349C:
@@ -6773,7 +6777,7 @@ _0809349C:
 	thumb_func_start KRool_StopSfx
 KRool_StopSfx:
 	push {r4, r5, lr}
-	ldr r4, _0809353C @ =0x03003674
+	ldr r4, _0809353C @ =gKRool
 	ldr r0, [r4]
 	ldr r0, [r0, #0x7c]
 	bl Sfx_IsPlaying
@@ -6846,7 +6850,7 @@ _08093530:
 	pop {r0}
 	bx r0
 _0809353C:
-	.word 0x03003674
+	.word gKRool
 
 	thumb_func_start KRool_Stub
 KRool_Stub:
@@ -6882,7 +6886,7 @@ _0809356A:
 	ldr r0, [r2, #0x1c]
 	str r0, [r1, #0x1c]
 _08093570:
-	ldr r0, _08093588 @ =0x03003678
+	ldr r0, _08093588 @ =gKRoolAttack
 	ldr r0, [r0]
 	ldr r0, [r0, #4]
 	str r0, [r5, #0x78]
@@ -6895,12 +6899,12 @@ _08093578:
 	b _080935A8
 	.hword 0x0000 @ alignment padding
 _08093588:
-	.word 0x03003678
+	.word gKRoolAttack
 _0809358C:
 	subs r0, #1
 	str r0, [r5, #0x78]
 	ldr r0, [r5, #0x18]
-	ldr r4, _080935B0 @ =0x087E2098
+	ldr r4, _080935B0 @ =gAnim_KRool_Wait
 	adds r1, r4, #0
 	movs r2, #0x30
 	bl AnimChannel_SetScriptKeepTime
@@ -6915,7 +6919,7 @@ _080935A8:
 	bx r0
 	.hword 0x0000 @ alignment padding
 _080935B0:
-	.word 0x087E2098
+	.word gAnim_KRool_Wait
 
 	thumb_func_start KRool_StateIntroDialog
 KRool_StateIntroDialog:
@@ -6936,13 +6940,14 @@ _080935C8:
 	b _08093786
 _080935D0:
 	lsls r0, r0, #2
-	ldr r1, _080935DC @ =0x080935E0
+	ldr r1, _080935DC @ =_080935E0
 	adds r0, r0, r1
 	ldr r0, [r0]
 	mov pc, r0
 	.hword 0x0000 @ alignment padding
 _080935DC:
-	.word 0x080935E0
+	.word _080935E0
+_080935E0: @ jump table
 	.word _080935F8
 	.word _08093606
 	.word _0809367C
@@ -6959,7 +6964,7 @@ _080935F8:
 	str r0, [r5, #0x78]
 _08093606:
 	ldr r0, [r5, #0x18]
-	ldr r4, _0809366C @ =0x087E20D4
+	ldr r4, _0809366C @ =gAnim_KRool_Turn_3
 	adds r1, r4, #0
 	movs r2, #0x30
 	bl AnimChannel_SetScript
@@ -6972,7 +6977,7 @@ _08093606:
 	bne _08093624
 	b _08093786
 _08093624:
-	ldr r0, _08093670 @ =0x03003678
+	ldr r0, _08093670 @ =gKRoolAttack
 	ldr r0, [r0]
 	ldr r6, [r0, #4]
 	ldr r0, [r5, #0xc]
@@ -6996,7 +7001,7 @@ _08093638:
 	adds r3, r4, #0
 	adds r0, r6, #0
 	bl DialogBox_CreateFromId
-	ldr r1, _08093678 @ =0x03003674
+	ldr r1, _08093678 @ =gKRool
 	ldr r1, [r1]
 	adds r1, #0xa4
 	str r0, [r1]
@@ -7009,15 +7014,15 @@ _08093638:
 	str r0, [r5, #0x78]
 	b _08093786
 _0809366C:
-	.word 0x087E20D4
+	.word gAnim_KRool_Turn_3
 _08093670:
-	.word 0x03003678
+	.word gKRoolAttack
 _08093674:
 	.word gCamera
 _08093678:
-	.word 0x03003674
+	.word gKRool
 _0809367C:
-	ldr r4, _080936A4 @ =0x03003674
+	ldr r4, _080936A4 @ =gKRool
 	ldr r0, [r4]
 	adds r0, #0xa4
 	ldr r0, [r0]
@@ -7037,10 +7042,10 @@ _0809367C:
 	b _08093786
 	.hword 0x0000 @ alignment padding
 _080936A4:
-	.word 0x03003674
+	.word gKRool
 _080936A8:
 	ldr r0, [r5, #0x18]
-	ldr r4, _080936C4 @ =0x087E2098
+	ldr r4, _080936C4 @ =gAnim_KRool_Wait
 	adds r1, r4, #0
 	movs r2, #0x30
 	bl AnimChannel_SetScriptKeepTime
@@ -7052,10 +7057,10 @@ _080936A8:
 	b _08093786
 	.hword 0x0000 @ alignment padding
 _080936C4:
-	.word 0x087E2098
+	.word gAnim_KRool_Wait
 _080936C8:
 	ldr r0, [r5, #0x18]
-	ldr r4, _080936F4 @ =0x087E20C8
+	ldr r4, _080936F4 @ =gAnim_KRool_RunAcross_1
 	adds r1, r4, #0
 	movs r2, #0x30
 	bl AnimChannel_SetScript
@@ -7075,10 +7080,10 @@ _080936C8:
 	str r0, [r5, #0x78]
 	b _08093786
 _080936F4:
-	.word 0x087E20C8
+	.word gAnim_KRool_RunAcross_1
 _080936F8:
 	ldr r0, [r5, #0x18]
-	ldr r1, _08093724 @ =0x087E20A4
+	ldr r1, _08093724 @ =gAnim_KRool_Turn_1
 	movs r2, #0x48
 	bl AnimChannel_SetScript
 	cmp r0, #0
@@ -7100,10 +7105,10 @@ _08093712:
 	bne _08093786
 	b _0809377C
 _08093724:
-	.word 0x087E20A4
+	.word gAnim_KRool_Turn_1
 _08093728:
 	ldr r0, [r5, #0x18]
-	ldr r1, _0809375C @ =0x087E20A4
+	ldr r1, _0809375C @ =gAnim_KRool_Turn_1
 	movs r2, #0x48
 	rsbs r2, r2, #0
 	bl AnimChannel_SetScript
@@ -7128,7 +7133,7 @@ _08093748:
 	b _08093786
 	.hword 0x0000 @ alignment padding
 _0809375C:
-	.word 0x087E20A4
+	.word gAnim_KRool_Turn_1
 _08093760:
 	ldr r0, [r1, #0x34]
 	ldr r1, [r0, #4]
@@ -7136,13 +7141,13 @@ _08093760:
 	rsbs r2, r2, #0
 	ands r1, r2
 	str r1, [r0, #4]
-	ldr r1, _08093778 @ =0x087E20BC
+	ldr r1, _08093778 @ =gAnim_KRool_Turn_2
 	movs r2, #0x48
 	bl AnimChannel_SetScript
 	b _08093786
 	.hword 0x0000 @ alignment padding
 _08093778:
-	.word 0x087E20BC
+	.word gAnim_KRool_Turn_2
 _0809377C:
 	ldr r0, [r1, #0x34]
 	ldr r1, [r0, #4]
@@ -7171,7 +7176,7 @@ KRool_StateRunIn:
 	str r5, [r0, #0x1c]
 	ldr r0, _08093814 @ =0x0000015B
 	bl Sprite_CreateDefault
-	ldr r4, _08093818 @ =0x03003674
+	ldr r4, _08093818 @ =gKRool
 	ldr r1, [r4]
 	str r0, [r1, #0x24]
 	movs r1, #0x4b
@@ -7212,7 +7217,7 @@ KRool_StateRunIn:
 	adds r4, r6, #0
 	adds r4, #0x80
 	ldr r0, [r4]
-	ldr r1, _0809381C @ =0x03003678
+	ldr r1, _0809381C @ =gKRoolAttack
 	ldr r1, [r1]
 	ldr r1, [r1, #4]
 	rsbs r1, r1, #0
@@ -7222,14 +7227,14 @@ KRool_StateRunIn:
 _08093814:
 	.word 0x0000015B
 _08093818:
-	.word 0x03003674
+	.word gKRool
 _0809381C:
-	.word 0x03003678
+	.word gKRoolAttack
 _08093820:
 	adds r4, r6, #0
 	adds r4, #0x80
 	ldr r0, [r4]
-	ldr r1, _08093860 @ =0x03003678
+	ldr r1, _08093860 @ =gKRoolAttack
 	ldr r1, [r1]
 	ldr r1, [r1, #4]
 	bl Motion_SetTargetVelX
@@ -7249,7 +7254,7 @@ _0809383C:
 	ands r0, r1
 	cmp r0, #0
 	beq _08093864
-	ldr r0, _08093860 @ =0x03003678
+	ldr r0, _08093860 @ =gKRoolAttack
 	ldr r0, [r0]
 	ldr r0, [r0, #0xc]
 	lsls r0, r0, #8
@@ -7259,11 +7264,11 @@ _0809383C:
 	b _08093880
 	.hword 0x0000 @ alignment padding
 _08093860:
-	.word 0x03003678
+	.word gKRoolAttack
 _08093864:
 	ldr r0, _08093898 @ =gBackground
 	ldr r2, [r0]
-	ldr r0, _0809389C @ =0x03003678
+	ldr r0, _0809389C @ =gKRoolAttack
 	ldr r1, [r0]
 	ldr r0, [r2, #0xc]
 	ldr r1, [r1, #0xc]
@@ -7291,9 +7296,9 @@ _08093880:
 _08093898:
 	.word gBackground
 _0809389C:
-	.word 0x03003678
+	.word gKRoolAttack
 _080938A0:
-	ldr r5, _080938D8 @ =0x03003674
+	ldr r5, _080938D8 @ =gKRool
 	ldr r0, [r5]
 	ldr r0, [r0, #0x7c]
 	movs r6, #1
@@ -7313,15 +7318,15 @@ _080938C2:
 	movs r1, #0
 	bl Motion_SetTargetVelX
 	ldr r0, [r4]
-	ldr r1, _080938DC @ =0x03003678
+	ldr r1, _080938DC @ =gKRoolAttack
 	ldr r1, [r1]
 	ldr r1, [r1, #8]
 	bl Motion_SetDecelX
 	b _0809397A
 _080938D8:
-	.word 0x03003674
+	.word gKRool
 _080938DC:
-	.word 0x03003678
+	.word gKRoolAttack
 _080938E0:
 	ldr r0, [r6]
 	ldr r1, [r6, #4]
@@ -7330,7 +7335,7 @@ _080938E0:
 	movs r2, #0x64
 	bl GetPositionalVolume
 	adds r1, r0, #0
-	ldr r4, _08093920 @ =0x03003674
+	ldr r4, _08093920 @ =gKRool
 	ldr r0, [r4]
 	ldr r0, [r0, #0x7c]
 	bl Sfx_SetVolume
@@ -7352,7 +7357,7 @@ _080938E0:
 	b _08093932
 	.hword 0x0000 @ alignment padding
 _08093920:
-	.word 0x03003674
+	.word gKRool
 _08093924:
 	ldr r0, [r4]
 	ldr r0, [r0, #0x24]
@@ -7374,7 +7379,7 @@ _08093932:
 	lsls r0, r0, #4
 	orrs r1, r0
 	str r1, [r2, #0x14]
-	ldr r0, _08093980 @ =0x03003674
+	ldr r0, _08093980 @ =gKRool
 	ldr r0, [r0]
 	ldr r0, [r0]
 	cmp r0, #0
@@ -7402,7 +7407,7 @@ _0809397A:
 	pop {r0}
 	bx r0
 _08093980:
-	.word 0x03003674
+	.word gKRool
 
 	thumb_func_start KRool_StateRunAcross
 KRool_StateRunAcross:
@@ -7412,7 +7417,7 @@ KRool_StateRunAcross:
 	movs r7, #0x80
 	lsls r7, r7, #9
 	ands r0, r7
-	ldr r6, _080939E4 @ =0x03003674
+	ldr r6, _080939E4 @ =gKRool
 	cmp r0, #0
 	beq _080939A6
 	ldr r0, [r5, #0x18]
@@ -7458,11 +7463,11 @@ _080939BA:
 	b _08093A84
 	.hword 0x0000 @ alignment padding
 _080939E4:
-	.word 0x03003674
+	.word gKRool
 _080939E8:
 	ldr r0, [r5, #0x18]
 	ldr r0, [r0, #0x34]
-	ldr r4, _08093A58 @ =0x087E20C8
+	ldr r4, _08093A58 @ =gAnim_KRool_RunAcross_1
 	adds r1, r4, #0
 	movs r2, #0x30
 	bl AnimChannel_SetScript
@@ -7503,7 +7508,7 @@ _08093A06:
 	adds r4, r5, #0
 	adds r4, #0x80
 	ldr r0, [r4]
-	ldr r1, _08093A60 @ =0x03003678
+	ldr r1, _08093A60 @ =gKRoolAttack
 	ldr r1, [r1]
 	ldr r1, [r1, #4]
 	rsbs r1, r1, #0
@@ -7511,16 +7516,16 @@ _08093A06:
 	b _08093A74
 	.hword 0x0000 @ alignment padding
 _08093A58:
-	.word 0x087E20C8
+	.word gAnim_KRool_RunAcross_1
 _08093A5C:
 	.word 0x0000015B
 _08093A60:
-	.word 0x03003678
+	.word gKRoolAttack
 _08093A64:
 	adds r4, r5, #0
 	adds r4, #0x80
 	ldr r0, [r4]
-	ldr r1, _08093A80 @ =0x03003678
+	ldr r1, _08093A80 @ =gKRoolAttack
 	ldr r1, [r1]
 	ldr r1, [r1, #4]
 	bl Motion_SetTargetVelX
@@ -7531,7 +7536,7 @@ _08093A74:
 	b _08093BCA
 	.hword 0x0000 @ alignment padding
 _08093A80:
-	.word 0x03003678
+	.word gKRoolAttack
 _08093A84:
 	ldr r0, [r5, #0x78]
 	cmp r0, #0x46
@@ -7541,7 +7546,7 @@ _08093A84:
 	str r2, [r0, #0x1c]
 	ldr r1, [r0, #0x34]
 	str r2, [r1, #0x1c]
-	ldr r4, _08093AC4 @ =0x087E20E0
+	ldr r4, _08093AC4 @ =gAnim_KRool_RunAcross_2
 	adds r1, r4, #0
 	movs r2, #0x30
 	bl AnimChannel_SetScript
@@ -7565,7 +7570,7 @@ _08093AAA:
 	ble _08093AD6
 	b _08093B30
 _08093AC4:
-	.word 0x087E20E0
+	.word gAnim_KRool_RunAcross_2
 _08093AC8:
 	.word 0x000063FF
 _08093ACC:
@@ -7587,7 +7592,7 @@ _08093AD6:
 	bl KRool_GoToNextPhase
 	b _08093BCA
 _08093AEE:
-	ldr r5, _08093B28 @ =0x03003674
+	ldr r5, _08093B28 @ =gKRool
 	ldr r0, [r5]
 	ldr r0, [r0, #0x7c]
 	movs r6, #1
@@ -7607,16 +7612,16 @@ _08093B10:
 	movs r1, #0
 	bl Motion_SetTargetVelX
 	ldr r0, [r4]
-	ldr r1, _08093B2C @ =0x03003678
+	ldr r1, _08093B2C @ =gKRoolAttack
 	ldr r1, [r1]
 	ldr r1, [r1, #8]
 	bl Motion_SetDecelX
 	b _08093BCA
 	.hword 0x0000 @ alignment padding
 _08093B28:
-	.word 0x03003674
+	.word gKRool
 _08093B2C:
-	.word 0x03003678
+	.word gKRoolAttack
 _08093B30:
 	ldr r0, [r5]
 	ldr r1, [r5, #4]
@@ -7625,7 +7630,7 @@ _08093B30:
 	movs r2, #0x64
 	bl GetPositionalVolume
 	adds r1, r0, #0
-	ldr r4, _08093B70 @ =0x03003674
+	ldr r4, _08093B70 @ =gKRool
 	ldr r0, [r4]
 	ldr r0, [r0, #0x7c]
 	bl Sfx_SetVolume
@@ -7647,7 +7652,7 @@ _08093B30:
 	b _08093B82
 	.hword 0x0000 @ alignment padding
 _08093B70:
-	.word 0x03003674
+	.word gKRool
 _08093B74:
 	ldr r0, [r4]
 	ldr r0, [r0, #0x24]
@@ -7669,7 +7674,7 @@ _08093B82:
 	lsls r0, r0, #4
 	orrs r1, r0
 	str r1, [r2, #0x14]
-	ldr r0, _08093BD0 @ =0x03003674
+	ldr r0, _08093BD0 @ =gKRool
 	ldr r0, [r0]
 	ldr r0, [r0]
 	cmp r0, #0
@@ -7697,7 +7702,7 @@ _08093BCA:
 	pop {r0}
 	bx r0
 _08093BD0:
-	.word 0x03003674
+	.word gKRool
 
 	thumb_func_start KRool_StateTurn
 KRool_StateTurn:
@@ -7707,7 +7712,7 @@ KRool_StateTurn:
 	movs r1, #0x80
 	lsls r1, r1, #9
 	ands r0, r1
-	ldr r6, _08093C04 @ =0x03003674
+	ldr r6, _08093C04 @ =gKRool
 	cmp r0, #0
 	beq _08093BF4
 	ldr r0, [r5, #0x18]
@@ -7727,10 +7732,10 @@ _08093BF4:
 	b _08093C96
 	.hword 0x0000 @ alignment padding
 _08093C04:
-	.word 0x03003674
+	.word gKRool
 _08093C08:
 	ldr r0, [r5, #0x18]
-	ldr r1, _08093C38 @ =0x087E20A4
+	ldr r1, _08093C38 @ =gAnim_KRool_Turn_1
 	movs r2, #0x48
 	bl AnimChannel_SetScript
 	cmp r0, #0
@@ -7753,7 +7758,7 @@ _08093C08:
 	b _08093C96
 	.hword 0x0000 @ alignment padding
 _08093C38:
-	.word 0x087E20A4
+	.word gAnim_KRool_Turn_1
 _08093C3C:
 	ldr r1, [r5, #0x18]
 	ldrh r0, [r1, #0x16]
@@ -7771,12 +7776,12 @@ _08093C4E:
 	rsbs r2, r2, #0
 	ands r1, r2
 	str r1, [r0, #4]
-	ldr r1, _08093C64 @ =0x087E20BC
+	ldr r1, _08093C64 @ =gAnim_KRool_Turn_2
 	movs r2, #0x48
 	bl AnimChannel_SetScript
 	b _08093C96
 _08093C64:
-	.word 0x087E20BC
+	.word gAnim_KRool_Turn_2
 _08093C68:
 	ldr r0, [r1, #0x34]
 	ldr r1, [r0, #4]
@@ -7786,7 +7791,7 @@ _08093C68:
 	b _08093C96
 _08093C74:
 	ldr r0, [r5, #0x18]
-	ldr r4, _08093C9C @ =0x087E20D4
+	ldr r4, _08093C9C @ =gAnim_KRool_Turn_3
 	adds r1, r4, #0
 	movs r2, #0x30
 	bl AnimChannel_SetScript
@@ -7805,7 +7810,7 @@ _08093C96:
 	pop {r0}
 	bx r0
 _08093C9C:
-	.word 0x087E20D4
+	.word gAnim_KRool_Turn_3
 
 	thumb_func_start KRool_StateVacuum
 KRool_StateVacuum:
@@ -7823,7 +7828,7 @@ KRool_StateVacuum:
 	ldr r1, [r5, #0x18]
 	movs r0, #0
 	str r0, [r1, #0x1c]
-	ldr r0, _08093D04 @ =0x03003678
+	ldr r0, _08093D04 @ =gKRoolAttack
 	ldr r0, [r0]
 	ldr r0, [r0, #4]
 	str r0, [r5, #0x78]
@@ -7832,7 +7837,7 @@ _08093CC6:
 	movs r0, #0xad
 	lsls r0, r0, #1
 	bl Sprite_CreateDefault
-	ldr r4, _08093D08 @ =0x03003674
+	ldr r4, _08093D08 @ =gKRool
 	ldr r1, [r4]
 	lsls r2, r6, #2
 	adds r1, #0x28
@@ -7848,7 +7853,7 @@ _08093CC6:
 	movs r0, #0
 	str r0, [r1, #0x20]
 _08093CEE:
-	ldr r4, _08093D08 @ =0x03003674
+	ldr r4, _08093D08 @ =gKRool
 	ldr r1, [r4]
 	ldr r2, [r1, #0x20]
 	cmp r2, #1
@@ -7861,9 +7866,9 @@ _08093CFA:
 	beq _08093D1A
 	b _08093F60
 _08093D04:
-	.word 0x03003678
+	.word gKRoolAttack
 _08093D08:
-	.word 0x03003674
+	.word gKRool
 _08093D0C:
 	cmp r2, #2
 	bne _08093D12
@@ -7892,7 +7897,7 @@ _08093D1A:
 	ldr r0, [r4]
 	str r6, [r0, #0x7c]
 _08093D3E:
-	ldr r0, _08093D50 @ =0x03003674
+	ldr r0, _08093D50 @ =gKRool
 	ldr r0, [r0]
 	bl KRool_RemoveCannonball
 	adds r0, r5, #0
@@ -7900,12 +7905,12 @@ _08093D3E:
 	b _08093F60
 	.hword 0x0000 @ alignment padding
 _08093D50:
-	.word 0x03003674
+	.word gKRool
 _08093D54:
 	subs r0, #1
 	str r0, [r5, #0x78]
 	ldr r0, [r5, #0x18]
-	ldr r1, _08093DB4 @ =0x087E20EC
+	ldr r1, _08093DB4 @ =gAnim_KRool_Vacuum_1
 	movs r2, #0x40
 	bl AnimChannel_SetScriptKeepTime
 	ldr r1, [r4]
@@ -7918,7 +7923,7 @@ _08093D54:
 	ble _08093D74
 	str r2, [r1, #0x64]
 _08093D74:
-	ldr r4, _08093DB8 @ =0x03003674
+	ldr r4, _08093DB8 @ =gKRool
 	ldr r0, [r4]
 	ldr r0, [r0, #0x7c]
 	bl Sfx_IsPlaying
@@ -7939,7 +7944,7 @@ _08093D92:
 	ldr r0, [r0, #4]
 	cmp r0, #0
 	beq _08093DC0
-	ldr r0, _08093DBC @ =0x03003678
+	ldr r0, _08093DBC @ =gKRoolAttack
 	ldr r0, [r0]
 	ldr r0, [r0, #8]
 	rsbs r0, r0, #0
@@ -7948,19 +7953,19 @@ _08093D92:
 	b _08093DCC
 	.hword 0x0000 @ alignment padding
 _08093DB4:
-	.word 0x087E20EC
+	.word gAnim_KRool_Vacuum_1
 _08093DB8:
-	.word 0x03003674
+	.word gKRool
 _08093DBC:
-	.word 0x03003678
+	.word gKRoolAttack
 _08093DC0:
-	ldr r0, _08093E24 @ =0x03003678
+	ldr r0, _08093E24 @ =gKRoolAttack
 	ldr r0, [r0]
 	ldr r0, [r0, #8]
 	movs r1, #0
 	bl PlayerKongs_SetPushVelocity
 _08093DCC:
-	ldr r1, _08093E28 @ =0x080D50A4
+	ldr r1, _08093E28 @ =gKRoolVacuumPush
 	ldr r0, [r5, #0x18]
 	ldrh r0, [r0, #0x16]
 	lsls r0, r0, #0x10
@@ -7971,7 +7976,7 @@ _08093DCC:
 	lsls r0, r0, #8
 	mov r8, r0
 	movs r6, #0
-	ldr r0, _08093E2C @ =0x03003674
+	ldr r0, _08093E2C @ =gKRool
 	mov sb, r0
 	movs r7, #0
 _08093DE8:
@@ -8004,11 +8009,11 @@ _08093DE8:
 	b _08093E4E
 	.hword 0x0000 @ alignment padding
 _08093E24:
-	.word 0x03003678
+	.word gKRoolAttack
 _08093E28:
-	.word 0x080D50A4
+	.word gKRoolVacuumPush
 _08093E2C:
-	.word 0x03003674
+	.word gKRool
 _08093E30:
 	.word 0xFFFFEA00
 _08093E34:
@@ -8040,7 +8045,7 @@ _08093E4E:
 	ldr r1, _08093EB4 @ =0x000027FF
 	cmp r0, r1
 	bgt _08093F60
-	ldr r4, _08093EB8 @ =0x03003674
+	ldr r4, _08093EB8 @ =gKRool
 	ldr r0, [r4]
 	ldr r0, [r0, #0x7c]
 	movs r6, #1
@@ -8061,7 +8066,7 @@ _08093E90:
 	ldr r0, [r5, #0x18]
 	movs r1, #0
 	str r1, [r0, #0x1c]
-	ldr r4, _08093EB8 @ =0x03003674
+	ldr r4, _08093EB8 @ =gKRool
 	ldr r0, [r4]
 	str r1, [r0, #0x64]
 	bl KRool_RemoveCannonball
@@ -8076,7 +8081,7 @@ _08093EB0:
 _08093EB4:
 	.word 0x000027FF
 _08093EB8:
-	.word 0x03003674
+	.word gKRool
 _08093EBC:
 	ldr r0, _08093ED4 @ =gPlayerActor
 	ldr r0, [r0]
@@ -8098,7 +8103,7 @@ _08093ED8:
 _08093EDC:
 	str r0, [r5, #0xc]
 	ldr r0, [r5, #0x18]
-	ldr r1, _08093F18 @ =0x087E2250
+	ldr r1, _08093F18 @ =gAnim_KRool_Vacuum_3
 	movs r2, #0x58
 	bl AnimChannel_SetScript
 	ldr r6, [r5, #0x78]
@@ -8119,21 +8124,21 @@ _08093EDC:
 	str r0, [r5, #0x78]
 	ldr r0, [r5, #0x18]
 	str r6, [r0, #0x1c]
-	ldr r0, _08093F1C @ =0x03003674
+	ldr r0, _08093F1C @ =gKRool
 	ldr r1, [r0]
 	b _08093F38
 	.hword 0x0000 @ alignment padding
 _08093F18:
-	.word 0x087E2250
+	.word gAnim_KRool_Vacuum_3
 _08093F1C:
-	.word 0x03003674
+	.word gKRool
 _08093F20:
 	subs r0, r6, #1
 	str r0, [r5, #0x78]
 	b _08093F60
 _08093F26:
 	ldr r0, [r5, #0x18]
-	ldr r1, _08093F40 @ =0x087E2228
+	ldr r1, _08093F40 @ =gAnim_KRool_Vacuum_2
 	movs r2, #0x58
 	bl AnimChannel_SetScript
 	ldr r0, [r5, #0x78]
@@ -8146,14 +8151,14 @@ _08093F38:
 	str r0, [r1, #0x20]
 	b _08093F60
 _08093F40:
-	.word 0x087E2228
+	.word gAnim_KRool_Vacuum_2
 _08093F44:
 	subs r0, #1
 	str r0, [r5, #0x78]
 	b _08093F60
 _08093F4A:
 	ldr r0, [r5, #0x18]
-	ldr r1, _08093F7C @ =0x087E2228
+	ldr r1, _08093F7C @ =gAnim_KRool_Vacuum_2
 	movs r2, #0x2c
 	rsbs r2, r2, #0
 	bl AnimChannel_SetScript
@@ -8177,7 +8182,7 @@ _08093F60:
 	pop {r0}
 	bx r0
 _08093F7C:
-	.word 0x087E2228
+	.word gAnim_KRool_Vacuum_2
 
 	thumb_func_start KRool_StateShoot
 KRool_StateShoot:
@@ -8185,7 +8190,7 @@ KRool_StateShoot:
 	mov r7, r8
 	push {r7}
 	adds r7, r0, #0
-	ldr r0, _08093F9C @ =0x03003674
+	ldr r0, _08093F9C @ =gKRool
 	ldr r0, [r0]
 	ldr r0, [r0]
 	cmp r0, #0
@@ -8196,7 +8201,7 @@ KRool_StateShoot:
 	subs r6, #0x14
 	b _08093FA8
 _08093F9C:
-	.word 0x03003674
+	.word gKRool
 _08093FA0:
 	ldr r0, [r7]
 	asrs r0, r0, #8
@@ -8215,7 +8220,7 @@ _08093FA8:
 	bne _08093FBE
 	b _0809426A
 _08093FBE:
-	ldr r0, _08093FD4 @ =0x03003678
+	ldr r0, _08093FD4 @ =gKRoolAttack
 	ldr r0, [r0]
 	ldr r0, [r0, #4]
 	cmp r0, #0x16
@@ -8226,7 +8231,7 @@ _08093FBE:
 	b _08093FE0
 	.hword 0x0000 @ alignment padding
 _08093FD4:
-	.word 0x03003678
+	.word gKRoolAttack
 _08093FD8:
 	movs r0, #0xa0
 	movs r1, #0x7f
@@ -8240,7 +8245,7 @@ _08093FE0:
 	lsls r1, r1, #4
 	orrs r0, r1
 	str r0, [r2, #0x14]
-	ldr r0, _08094004 @ =0x03003674
+	ldr r0, _08094004 @ =gKRool
 	ldr r0, [r0]
 	ldr r0, [r0]
 	cmp r0, #0
@@ -8250,7 +8255,7 @@ _08093FE0:
 	b _08094012
 	.hword 0x0000 @ alignment padding
 _08094004:
-	.word 0x03003674
+	.word gKRool
 _08094008:
 	.word 0xFFFFEC00
 _0809400C:
@@ -8284,9 +8289,9 @@ _0809403C:
 	str r1, [r0, #0x1c]
 	ldr r0, [r0, #0x34]
 	str r1, [r0, #0x1c]
-	ldr r0, _08094068 @ =0x03003674
+	ldr r0, _08094068 @ =gKRool
 	ldr r2, [r0]
-	ldr r0, _0809406C @ =0x03003678
+	ldr r0, _0809406C @ =gKRoolAttack
 	ldr r1, [r0]
 	ldr r0, [r1, #0xc]
 	str r0, [r2, #0xc]
@@ -8296,7 +8301,7 @@ _0809403C:
 	b _0809426A
 _08094058:
 	lsls r0, r0, #2
-	ldr r1, _08094070 @ =0x08094074
+	ldr r1, _08094070 @ =_08094074
 	adds r0, r0, r1
 	ldr r0, [r0]
 	mov pc, r0
@@ -8304,11 +8309,12 @@ _08094058:
 _08094064:
 	.word 0xFFFFEC00
 _08094068:
-	.word 0x03003674
+	.word gKRool
 _0809406C:
-	.word 0x03003678
+	.word gKRoolAttack
 _08094070:
-	.word 0x08094074
+	.word _08094074
+_08094074: @ jump table
 	.word _080940D0
 	.word _080940DC
 	.word _080940E4
@@ -8357,12 +8363,12 @@ _080940E4:
 	adds r4, r0, #0
 	movs r0, #2
 	bl RandomBelow
-	ldr r1, _0809411C @ =0x03003674
+	ldr r1, _0809411C @ =gKRool
 	ldr r3, [r1]
 	str r0, [r3, #0x74]
 	cmp r0, #0
 	beq _08094124
-	ldr r2, _08094120 @ =0x0300016C
+	ldr r2, _08094120 @ =gActors
 	movs r0, #0x9c
 	adds r1, r4, #0
 	muls r1, r0, r1
@@ -8370,11 +8376,11 @@ _080940E4:
 _08094118:
 	.word 0x0000013F
 _0809411C:
-	.word 0x03003674
+	.word gKRool
 _08094120:
-	.word 0x0300016C
+	.word gActors
 _08094124:
-	ldr r2, _08094134 @ =0x0300016C
+	ldr r2, _08094134 @ =gActors
 	movs r0, #0x9c
 	mov r1, r8
 	muls r1, r0, r1
@@ -8384,7 +8390,7 @@ _0809412C:
 	str r0, [r3, #0x70]
 	b _0809426A
 _08094134:
-	.word 0x0300016C
+	.word gActors
 _08094138:
 	subs r5, #0xc
 	movs r0, #0xa0
@@ -8422,7 +8428,7 @@ _08094168:
 	adds r2, r5, #0
 	bl Actor_Spawn
 	adds r1, r0, #0
-	ldr r2, _0809418C @ =0x0300016C
+	ldr r2, _0809418C @ =gActors
 	movs r0, #0x9c
 	muls r1, r0, r1
 	ldr r0, [r2]
@@ -8433,7 +8439,7 @@ _08094168:
 	bl Motion_SetVelY
 	b _0809426A
 _0809418C:
-	.word 0x0300016C
+	.word gActors
 _08094190:
 	.word 0xFFFFFB60
 _08094194:
@@ -8443,7 +8449,7 @@ _08094194:
 	adds r2, r5, #0
 	bl Actor_Spawn
 	adds r1, r0, #0
-	ldr r2, _080941B8 @ =0x0300016C
+	ldr r2, _080941B8 @ =gActors
 	movs r0, #0x9c
 	muls r1, r0, r1
 	ldr r0, [r2]
@@ -8454,7 +8460,7 @@ _08094194:
 	bl Motion_SetVelY
 	b _0809426A
 _080941B8:
-	.word 0x0300016C
+	.word gActors
 _080941BC:
 	.word 0xFFFFFD80
 _080941C0:
@@ -8464,7 +8470,7 @@ _080941C0:
 	adds r2, r5, #0
 	bl Actor_Spawn
 	adds r1, r0, #0
-	ldr r2, _080941E8 @ =0x0300016C
+	ldr r2, _080941E8 @ =gActors
 	movs r0, #0x9c
 	muls r1, r0, r1
 	ldr r0, [r2]
@@ -8477,7 +8483,7 @@ _080941C0:
 	b _0809426A
 	.hword 0x0000 @ alignment padding
 _080941E8:
-	.word 0x0300016C
+	.word gActors
 _080941EC:
 	ldr r0, _080941F0 @ =0x00000143
 	b _08094228
@@ -8548,7 +8554,7 @@ _08094232:
 _0809426A:
 	ldr r0, [r7, #0x18]
 	ldr r0, [r0, #0x34]
-	ldr r4, _08094298 @ =0x087E2104
+	ldr r4, _08094298 @ =gAnim_KRool_Shoot
 	adds r1, r4, #0
 	movs r2, #0x60
 	bl AnimChannel_SetScript
@@ -8557,7 +8563,7 @@ _0809426A:
 	movs r2, #0x60
 	bl AnimChannel_SetScript
 	adds r2, r0, #0
-	ldr r0, _0809429C @ =0x03003674
+	ldr r0, _0809429C @ =gKRool
 	ldr r1, [r0]
 	ldr r0, [r1, #0xc]
 	movs r3, #1
@@ -8568,9 +8574,9 @@ _0809426A:
 	beq _080942B2
 	b _080942A6
 _08094298:
-	.word 0x087E2104
+	.word gAnim_KRool_Shoot
 _0809429C:
-	.word 0x03003674
+	.word gKRool
 _080942A0:
 	cmp r0, #0
 	bne _080942AE
@@ -8616,13 +8622,13 @@ KRool_StateHitByCannonball:
 	ldr r0, [r0, #0x34]
 	str r1, [r0, #0x1c]
 	strh r1, [r0, #0x16]
-	ldr r0, _08094310 @ =0x03003674
+	ldr r0, _08094310 @ =gKRool
 	ldr r0, [r0]
 	str r1, [r0, #0x20]
 	str r1, [r7, #0x78]
 	bl KRool_RemoveCannonball
 _080942FA:
-	ldr r0, _08094310 @ =0x03003674
+	ldr r0, _08094310 @ =gKRool
 	ldr r0, [r0]
 	ldr r0, [r0, #0x20]
 	cmp r0, #4
@@ -8630,14 +8636,15 @@ _080942FA:
 	b _0809470C
 _08094306:
 	lsls r0, r0, #2
-	ldr r1, _08094314 @ =0x08094318
+	ldr r1, _08094314 @ =_08094318
 	adds r0, r0, r1
 	ldr r0, [r0]
 	mov pc, r0
 _08094310:
-	.word 0x03003674
+	.word gKRool
 _08094314:
-	.word 0x08094318
+	.word _08094318
+_08094318: @ jump table
 	.word _0809432C
 	.word _0809437C
 	.word _080945A4
@@ -8646,7 +8653,7 @@ _08094314:
 _0809432C:
 	ldr r0, [r7, #0x18]
 	ldr r0, [r0, #0x34]
-	ldr r4, _08094378 @ =0x087E2128
+	ldr r4, _08094378 @ =gAnim_KRool_HitByCannonball_1
 	adds r1, r4, #0
 	movs r2, #0x40
 	bl AnimChannel_SetScript
@@ -8681,7 +8688,7 @@ _0809434A:
 	b _08094660
 	.hword 0x0000 @ alignment padding
 _08094378:
-	.word 0x087E2128
+	.word gAnim_KRool_HitByCannonball_1
 _0809437C:
 	ldr r0, [r7, #0x78]
 	cmp r0, #2
@@ -8711,7 +8718,7 @@ _08094386:
 	movs r4, #0
 	movs r6, #0xa0
 	strh r6, [r3, #0x24]
-	ldr r5, _08094440 @ =0x0300013C
+	ldr r5, _08094440 @ =gSpritePriority
 	ldr r0, [r5]
 	strb r0, [r3, #1]
 	ldr r0, [r7, #0x18]
@@ -8740,7 +8747,7 @@ _08094386:
 	ldrb r0, [r0, #0x10]
 	subs r0, #1
 	strb r0, [r2]
-	ldr r0, _08094448 @ =0x03003674
+	ldr r0, _08094448 @ =gKRool
 	ldr r0, [r0]
 	ldr r0, [r0]
 	ldr r3, [sp]
@@ -8767,7 +8774,7 @@ _0809440A:
 	movs r1, #0x7f
 	bl PlaySfx
 _08094426:
-	ldr r0, _08094450 @ =0x03003678
+	ldr r0, _08094450 @ =gKRoolAttack
 	ldr r1, [r0]
 	ldr r1, [r1, #4]
 	adds r2, r0, #0
@@ -8781,15 +8788,15 @@ _08094426:
 _0809443C:
 	.word 0xFFFFF000
 _08094440:
-	.word 0x0300013C
+	.word gSpritePriority
 _08094444:
 	.word 0xFFFFE400
 _08094448:
-	.word 0x03003674
+	.word gKRool
 _0809444C:
 	.word 0x00016E40
 _08094450:
-	.word 0x03003678
+	.word gKRoolAttack
 _08094454:
 	ldr r0, [r7, #0x78]
 	cmp r0, #0xaf
@@ -8836,7 +8843,7 @@ _08094494:
 	ldr r0, [r1, #0x14]
 	orrs r0, r4
 	str r0, [r1, #0x14]
-	ldr r0, _080944C4 @ =0x03003674
+	ldr r0, _080944C4 @ =gKRool
 	ldr r0, [r0]
 	ldr r0, [r0]
 	cmp r0, #0
@@ -8848,7 +8855,7 @@ _08094494:
 _080944C0:
 	.word 0xFFFFEC00
 _080944C4:
-	.word 0x03003674
+	.word gKRool
 _080944C8:
 	ldr r0, [r7]
 	movs r2, #0xa0
@@ -8870,7 +8877,7 @@ _080944D0:
 	strb r0, [r1]
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
-	ldr r2, _08094544 @ =0x03003678
+	ldr r2, _08094544 @ =gKRoolAttack
 	cmp r0, #0xf8
 	bls _080944F8
 	movs r0, #0
@@ -8882,7 +8889,7 @@ _080944F8:
 	beq _0809454C
 	ldr r0, [r7, #0x18]
 	ldr r0, [r0, #0x34]
-	ldr r4, _08094548 @ =0x087E2158
+	ldr r4, _08094548 @ =gAnim_KRool_HitByCannonball_3
 	adds r1, r4, #0
 	movs r2, #0xd
 	bl AnimChannel_PlayScript
@@ -8912,13 +8919,13 @@ _0809452C:
 _08094540:
 	.word 0xFFFFEC00
 _08094544:
-	.word 0x03003678
+	.word gKRoolAttack
 _08094548:
-	.word 0x087E2158
+	.word gAnim_KRool_HitByCannonball_3
 _0809454C:
 	ldr r0, [r7, #0x18]
 	ldr r0, [r0, #0x34]
-	ldr r4, _08094580 @ =0x087E2138
+	ldr r4, _08094580 @ =gAnim_KRool_HitByCannonball_2
 	adds r1, r4, #0
 	movs r2, #8
 	bl AnimChannel_PlayScript
@@ -8941,11 +8948,11 @@ _08094566:
 	b _08094592
 	.hword 0x0000 @ alignment padding
 _08094580:
-	.word 0x087E2138
+	.word gAnim_KRool_HitByCannonball_2
 _08094584:
 	.word gBackground
 _08094588:
-	ldr r0, _08094598 @ =0x03003674
+	ldr r0, _08094598 @ =gKRool
 	ldr r1, [r0]
 	ldr r0, [r1, #0x20]
 	adds r0, #1
@@ -8955,7 +8962,7 @@ _08094592:
 	str r0, [r7, #0x78]
 	b _0809470C
 _08094598:
-	.word 0x03003674
+	.word gKRool
 _0809459C:
 	ldr r0, [r7, #0x78]
 	adds r0, #1
@@ -8967,7 +8974,7 @@ _080945A4:
 	movs r0, #0xf
 	movs r1, #0xaa
 	bl PlaySfx
-	ldr r0, _080945D0 @ =0x03003674
+	ldr r0, _080945D0 @ =gKRool
 	ldr r0, [r0]
 	ldr r0, [r0]
 	cmp r0, #0
@@ -8983,7 +8990,7 @@ _080945A4:
 	b _080945EA
 	.hword 0x0000 @ alignment padding
 _080945D0:
-	.word 0x03003674
+	.word gKRool
 _080945D4:
 	.word 0x0000013B
 _080945D8:
@@ -9042,7 +9049,7 @@ _08094640:
 	ldr r0, [r7, #0x18]
 	ldr r0, [r0, #0x34]
 	ldr r0, [r0, #0x34]
-	ldr r1, _0809466C @ =0x087E21A4
+	ldr r1, _0809466C @ =gAnim_KRool_HitByCannonball_4
 	movs r2, #0x20
 	bl AnimChannel_PlayScript
 	cmp r0, #0
@@ -9053,18 +9060,18 @@ _08094640:
 	movs r0, #0x1e
 	str r0, [r7, #0x78]
 _08094660:
-	ldr r0, _08094670 @ =0x03003674
+	ldr r0, _08094670 @ =gKRool
 	ldr r1, [r0]
 	ldr r0, [r1, #0x20]
 	adds r0, #1
 	str r0, [r1, #0x20]
 	b _0809470C
 _0809466C:
-	.word 0x087E21A4
+	.word gAnim_KRool_HitByCannonball_4
 _08094670:
-	.word 0x03003674
+	.word gKRool
 _08094674:
-	ldr r5, _08094694 @ =0x087E218E
+	ldr r5, _08094694 @ =gKRoolHitFlash
 	ldr r0, [r7, #0x18]
 	ldr r0, [r0, #0x34]
 	ldr r2, [r0, #0x34]
@@ -9081,7 +9088,7 @@ _08094674:
 	str r0, [r2, #4]
 	b _0809470C
 _08094694:
-	.word 0x087E218E
+	.word gKRoolHitFlash
 _08094698:
 	ldr r0, [r2, #4]
 	movs r1, #0x40
@@ -9168,7 +9175,7 @@ KRool_StateDonkeyKongFinale:
 	str r1, [r0, #0x1c]
 	ldr r0, [r0, #0x34]
 	str r1, [r0, #0x1c]
-	ldr r0, _08094768 @ =0x03003674
+	ldr r0, _08094768 @ =gKRool
 	ldr r0, [r0]
 	str r1, [r0, #0x20]
 	ldr r0, [r0, #4]
@@ -9180,7 +9187,7 @@ KRool_StateDonkeyKongFinale:
 	movs r1, #0x78
 	bl Actor_Spawn
 	adds r1, r0, #0
-	ldr r0, _0809476C @ =0x0300016C
+	ldr r0, _0809476C @ =gActors
 	ldr r2, [r0]
 	movs r0, #0x9c
 	muls r1, r0, r1
@@ -9191,11 +9198,11 @@ KRool_StateDonkeyKongFinale:
 	str r0, [r1, #0xc]
 	b _0809479E
 _08094768:
-	.word 0x03003674
+	.word gKRool
 _0809476C:
-	.word 0x0300016C
+	.word gActors
 _08094770:
-	ldr r0, _0809478C @ =0x03003678
+	ldr r0, _0809478C @ =gKRoolAttack
 	ldr r0, [r0]
 	ldr r0, [r0, #8]
 	cmp r0, #1
@@ -9209,7 +9216,7 @@ _08094770:
 	b _0809479E
 	.hword 0x0000 @ alignment padding
 _0809478C:
-	.word 0x03003678
+	.word gKRoolAttack
 _08094790:
 	movs r1, #0x8c
 	lsls r1, r1, #1
@@ -9219,7 +9226,7 @@ _08094790:
 	bl Actor_Spawn
 _0809479E:
 	bl CapturedDonkeyKong_StartFall
-	ldr r4, _080947F0 @ =0x03003678
+	ldr r4, _080947F0 @ =gKRoolAttack
 	ldr r0, [r4]
 	ldr r0, [r0, #8]
 	cmp r0, #1
@@ -9234,9 +9241,9 @@ _080947B6:
 	movs r2, #0x46
 	bl Actor_Spawn
 	adds r1, r0, #0
-	ldr r0, _080947F8 @ =0x03003674
+	ldr r0, _080947F8 @ =gKRool
 	ldr r3, [r0]
-	ldr r2, _080947FC @ =0x0300016C
+	ldr r2, _080947FC @ =gActors
 	movs r0, #0x9c
 	muls r1, r0, r1
 	ldr r0, [r2]
@@ -9246,7 +9253,7 @@ _080947B6:
 	ldr r0, [r0, #4]
 	str r0, [r5, #0x78]
 _080947D8:
-	ldr r1, _080947F8 @ =0x03003674
+	ldr r1, _080947F8 @ =gKRool
 	ldr r0, [r1]
 	ldr r0, [r0, #0x20]
 	adds r2, r1, #0
@@ -9255,20 +9262,21 @@ _080947D8:
 	b _080949EC
 _080947E6:
 	lsls r0, r0, #2
-	ldr r1, _08094800 @ =0x08094804
+	ldr r1, _08094800 @ =_08094804
 	adds r0, r0, r1
 	ldr r0, [r0]
 	mov pc, r0
 _080947F0:
-	.word 0x03003678
+	.word gKRoolAttack
 _080947F4:
 	.word 0xFFFFEC00
 _080947F8:
-	.word 0x03003674
+	.word gKRool
 _080947FC:
-	.word 0x0300016C
+	.word gActors
 _08094800:
-	.word 0x08094804
+	.word _08094804
+_08094804: @ jump table
 	.word _08094818
 	.word _08094858
 	.word _0809488A
@@ -9277,7 +9285,7 @@ _08094800:
 _08094818:
 	ldr r0, [r5, #0x18]
 	ldr r0, [r0, #0x34]
-	ldr r4, _0809484C @ =0x087E21BC
+	ldr r4, _0809484C @ =gAnim_KRool_DonkeyKongFinale_1
 	adds r1, r4, #0
 	movs r2, #0x30
 	bl AnimChannel_SetScript
@@ -9289,23 +9297,23 @@ _08094818:
 	bne _08094836
 	b _080949EC
 _08094836:
-	ldr r0, _08094850 @ =0x03003674
+	ldr r0, _08094850 @ =gKRool
 	ldr r1, [r0]
 	ldr r0, [r1, #0x20]
 	adds r0, #1
 	str r0, [r1, #0x20]
-	ldr r0, _08094854 @ =0x03003678
+	ldr r0, _08094854 @ =gKRoolAttack
 	ldr r0, [r0]
 	ldr r0, [r0, #4]
 	str r0, [r5, #0x78]
 	b _080949EC
 	.hword 0x0000 @ alignment padding
 _0809484C:
-	.word 0x087E21BC
+	.word gAnim_KRool_DonkeyKongFinale_1
 _08094850:
-	.word 0x03003674
+	.word gKRool
 _08094854:
-	.word 0x03003678
+	.word gKRoolAttack
 _08094858:
 	ldr r1, [r5, #0x78]
 	cmp r1, #0
@@ -9318,7 +9326,7 @@ _08094858:
 	ldr r0, [r1, #0x20]
 	adds r0, #1
 	str r0, [r1, #0x20]
-	ldr r0, _08094880 @ =0x03003678
+	ldr r0, _08094880 @ =gKRoolAttack
 	ldr r0, [r0]
 	ldr r0, [r0, #8]
 	cmp r0, #0
@@ -9328,7 +9336,7 @@ _0809487A:
 	bl CapturedDonkeyKong_StartHit
 	b _080949EC
 _08094880:
-	.word 0x03003678
+	.word gKRoolAttack
 _08094884:
 	subs r0, r1, #1
 	str r0, [r5, #0x78]
@@ -9336,7 +9344,7 @@ _08094884:
 _0809488A:
 	ldr r0, [r5, #0x18]
 	ldr r0, [r0, #0x34]
-	ldr r4, _080948C0 @ =0x087E21D8
+	ldr r4, _080948C0 @ =gAnim_KRool_DonkeyKongFinale_2
 	adds r1, r4, #0
 	movs r2, #0x30
 	bl AnimChannel_SetScript
@@ -9346,7 +9354,7 @@ _0809488A:
 	bl AnimChannel_SetScript
 	cmp r0, #0
 	beq _080948EE
-	ldr r0, _080948C4 @ =0x03003678
+	ldr r0, _080948C4 @ =gKRoolAttack
 	ldr r0, [r0]
 	ldr r0, [r0, #8]
 	cmp r0, #1
@@ -9359,9 +9367,9 @@ _0809488A:
 	bl KRool_GoToNextPhase
 	b _080948EE
 _080948C0:
-	.word 0x087E21D8
+	.word gAnim_KRool_DonkeyKongFinale_2
 _080948C4:
-	.word 0x03003678
+	.word gKRoolAttack
 _080948C8:
 	movs r0, #0x87
 	lsls r0, r0, #1
@@ -9370,7 +9378,7 @@ _080948C8:
 	movs r1, #0x7f
 	bl PlaySfx
 	bl CapturedDonkeyKong_StartBreakFree
-	ldr r0, _08094904 @ =0x03003674
+	ldr r0, _08094904 @ =gKRool
 	ldr r1, [r0]
 	movs r0, #3
 	str r0, [r1, #0x20]
@@ -9393,7 +9401,7 @@ _080948EE:
 	b _080949EC
 	.hword 0x0000 @ alignment padding
 _08094904:
-	.word 0x03003674
+	.word gKRool
 _08094908:
 	cmp r0, #0x37
 	beq _0809492C
@@ -9404,7 +9412,7 @@ _0809490E:
 	movs r0, #0xe7
 	b _08094932
 _08094916:
-	ldr r0, _08094928 @ =0x03003678
+	ldr r0, _08094928 @ =gKRoolAttack
 	ldr r0, [r0]
 	ldr r0, [r0, #8]
 	cmp r0, #1
@@ -9414,7 +9422,7 @@ _08094916:
 	movs r0, #0xde
 	b _08094932
 _08094928:
-	.word 0x03003678
+	.word gKRoolAttack
 _0809492C:
 	movs r2, #0xb0
 	lsls r2, r2, #8
@@ -9426,7 +9434,7 @@ _08094932:
 _0809493A:
 	ldr r0, [r5, #0x18]
 	ldr r0, [r0, #0x34]
-	ldr r4, _08094984 @ =0x087E2218
+	ldr r4, _08094984 @ =gAnim_KRool_DonkeyKongFinale_3
 	adds r1, r4, #0
 	movs r2, #0x2c
 	bl AnimChannel_PlayScript
@@ -9442,7 +9450,7 @@ _0809493A:
 	movs r1, #0x8c
 	bl PlaySfx
 	bl CapturedDonkeyKong_StartPunch
-	ldr r0, _08094988 @ =0x03003674
+	ldr r0, _08094988 @ =gKRool
 	ldr r1, [r0]
 	ldr r0, [r1, #0x20]
 	adds r0, #1
@@ -9459,9 +9467,9 @@ _08094970:
 	beq _08094992
 	b _080949EC
 _08094984:
-	.word 0x087E2218
+	.word gAnim_KRool_DonkeyKongFinale_3
 _08094988:
-	.word 0x03003674
+	.word gKRool
 _0809498C:
 	cmp r0, #0x5a
 	beq _080949AE
@@ -9520,7 +9528,7 @@ _080949F4:
 KRool_StatePhaseEnd:
 	push {lr}
 	adds r2, r0, #0
-	ldr r0, _08094A10 @ =0x03003678
+	ldr r0, _08094A10 @ =gKRoolAttack
 	ldr r0, [r0]
 	ldr r0, [r0, #4]
 	cmp r0, #1
@@ -9531,28 +9539,28 @@ KRool_StatePhaseEnd:
 	beq _08094A1A
 	b _08094A3C
 _08094A10:
-	.word 0x03003678
+	.word gKRoolAttack
 _08094A14:
 	cmp r0, #2
 	beq _08094A34
 	b _08094A3C
 _08094A1A:
-	ldr r0, _08094A24 @ =0x03003674
+	ldr r0, _08094A24 @ =gKRool
 	ldr r1, [r0]
 	movs r0, #0x80
 	lsls r0, r0, #1
 	b _08094A3A
 _08094A24:
-	.word 0x03003674
+	.word gKRool
 _08094A28:
-	ldr r0, _08094A30 @ =0x03003674
+	ldr r0, _08094A30 @ =gKRool
 	ldr r1, [r0]
 	movs r0, #0x80
 	b _08094A3A
 _08094A30:
-	.word 0x03003674
+	.word gKRool
 _08094A34:
-	ldr r0, _08094A48 @ =0x03003674
+	ldr r0, _08094A48 @ =gKRool
 	ldr r1, [r0]
 	movs r0, #0
 _08094A3A:
@@ -9564,7 +9572,7 @@ _08094A3C:
 	bx r0
 	.hword 0x0000 @ alignment padding
 _08094A48:
-	.word 0x03003674
+	.word gKRool
 
 	thumb_func_start KRool_StateGunJammed
 KRool_StateGunJammed:
@@ -9574,7 +9582,7 @@ KRool_StateGunJammed:
 	movs r5, #0x80
 	lsls r5, r5, #9
 	ands r0, r5
-	ldr r3, _08094A80 @ =0x03003674
+	ldr r3, _08094A80 @ =gKRool
 	cmp r0, #0
 	beq _08094A6E
 	ldr r0, [r4, #0x18]
@@ -9596,7 +9604,7 @@ _08094A6E:
 	beq _08094A90
 	b _08094BC0
 _08094A80:
-	.word 0x03003674
+	.word gKRool
 _08094A84:
 	cmp r0, #2
 	beq _08094B22
@@ -9617,7 +9625,7 @@ _08094A9A:
 	rsbs r1, r1, #0
 	ands r0, r1
 	str r0, [r4, #0x24]
-	ldr r0, _08094AFC @ =0x03003678
+	ldr r0, _08094AFC @ =gKRoolAttack
 	ldr r0, [r0]
 	ldr r0, [r0, #4]
 	cmp r0, #0
@@ -9659,17 +9667,17 @@ _08094A9A:
 	b _08094B02
 	.hword 0x0000 @ alignment padding
 _08094AFC:
-	.word 0x03003678
+	.word gKRoolAttack
 _08094B00:
 	movs r0, #0x78
 _08094B02:
 	str r0, [r4, #0x78]
-	ldr r0, _08094B0C @ =0x03003674
+	ldr r0, _08094B0C @ =gKRool
 	ldr r1, [r0]
 	b _08094BA2
 	.hword 0x0000 @ alignment padding
 _08094B0C:
-	.word 0x03003674
+	.word gKRool
 _08094B10:
 	ldr r0, [r4, #0x78]
 	cmp r0, #0
@@ -9682,7 +9690,7 @@ _08094B1C:
 	str r0, [r4, #0x78]
 	b _08094BC0
 _08094B22:
-	ldr r0, _08094B54 @ =0x03003678
+	ldr r0, _08094B54 @ =gKRoolAttack
 	ldr r0, [r0]
 	ldr r0, [r0, #4]
 	ldr r2, _08094B58 @ =gPlayerActor
@@ -9708,7 +9716,7 @@ _08094B4A:
 	ldr r2, _08094B5C @ =0xFFFFC400
 	b _08094B6A
 _08094B54:
-	.word 0x03003678
+	.word gKRoolAttack
 _08094B58:
 	.word gPlayerActor
 _08094B5C:
@@ -9726,7 +9734,7 @@ _08094B6A:
 	ldr r1, [r4, #0x74]
 	ldr r0, [r4]
 	str r0, [r1]
-	ldr r3, _08094B90 @ =0x03003674
+	ldr r3, _08094B90 @ =gKRool
 _08094B78:
 	ldr r0, [r2]
 	ldr r1, [r4]
@@ -9741,7 +9749,7 @@ _08094B78:
 _08094B8C:
 	.word gPlayerActor
 _08094B90:
-	.word 0x03003674
+	.word gKRool
 _08094B94:
 	ldr r0, [r4, #0xc]
 	movs r1, #1
@@ -9781,7 +9789,7 @@ KRool_StateGunExplode:
 	movs r1, #0x80
 	lsls r1, r1, #9
 	ands r0, r1
-	ldr r4, _08094BFC @ =0x03003674
+	ldr r4, _08094BFC @ =gKRool
 	cmp r0, #0
 	beq _08094BEA
 	ldr r0, [r5, #0x18]
@@ -9804,9 +9812,9 @@ _08094BF8:
 	b _08094ECC
 	.hword 0x0000 @ alignment padding
 _08094BFC:
-	.word 0x03003674
+	.word gKRool
 _08094C00:
-	ldr r0, _08094C24 @ =0x03003678
+	ldr r0, _08094C24 @ =gKRoolAttack
 	ldr r0, [r0]
 	ldr r1, [r5, #0x78]
 	ldr r0, [r0, #4]
@@ -9823,7 +9831,7 @@ _08094C00:
 	str r0, [r1, #0x20]
 	b _08094ECC
 _08094C24:
-	.word 0x03003678
+	.word gKRoolAttack
 _08094C28:
 	adds r0, r1, #1
 	str r0, [r5, #0x78]
@@ -9832,12 +9840,13 @@ _08094C28:
 	b _08094E82
 _08094C32:
 	lsls r0, r1, #2
-	ldr r1, _08094C3C @ =0x08094C40
+	ldr r1, _08094C3C @ =_08094C40
 	adds r0, r0, r1
 	ldr r0, [r0]
 	mov pc, r0
 _08094C3C:
-	.word 0x08094C40
+	.word _08094C40
+_08094C40: @ jump table
 	.word _08094D80
 	.word _08094E82
 	.word _08094E82
@@ -10047,7 +10056,7 @@ _08094E76:
 	bl PlaySfx
 _08094E82:
 	ldr r0, [r5, #0x18]
-	ldr r4, _08094E9C @ =0x087E21E8
+	ldr r4, _08094E9C @ =gAnim_KRool_GunExplode
 	adds r1, r4, #0
 	movs r2, #0x20
 	bl AnimChannel_SetScriptKeepTime
@@ -10058,7 +10067,7 @@ _08094E82:
 	bl AnimChannel_SetScriptKeepTime
 	b _08094ECC
 _08094E9C:
-	.word 0x087E21E8
+	.word gAnim_KRool_GunExplode
 _08094EA0:
 	ldr r0, [r5, #0x78]
 	cmp r0, #0
@@ -10122,7 +10131,7 @@ KRool_StateRecover:
 	ldr r0, [r4, #0x18]
 	ldr r0, [r0, #0x34]
 	str r1, [r0, #0x1c]
-	ldr r0, _08094F2C @ =0x03003678
+	ldr r0, _08094F2C @ =gKRoolAttack
 	ldr r0, [r0]
 	ldr r0, [r0, #4]
 	str r0, [r4, #0x78]
@@ -10135,7 +10144,7 @@ _08094F1C:
 	b _08094F58
 	.hword 0x0000 @ alignment padding
 _08094F2C:
-	.word 0x03003678
+	.word gKRoolAttack
 _08094F30:
 	cmp r0, #0x46
 	bne _08094F40
@@ -10185,7 +10194,7 @@ KRool_SpawnDebris:
 	asrs r2, r2, #8
 	adds r0, r3, #0
 	bl Actor_Spawn
-	ldr r2, _08094FDC @ =0x0300016C
+	ldr r2, _08094FDC @ =gActors
 	movs r1, #0x9c
 	muls r0, r1, r0
 	ldr r4, [r2]
@@ -10222,7 +10231,7 @@ KRool_SpawnDebris:
 _08094FD8:
 	.word 0x0000014B
 _08094FDC:
-	.word 0x0300016C
+	.word gActors
 _08094FE0:
 	.word 0xFFFFFB80
 _08094FE4:
@@ -10293,7 +10302,7 @@ KRool_StateKnockedOut:
 	ldr r0, [r4]
 	movs r1, #4
 	bl Motion_SetDecelY
-	ldr r0, _080950A0 @ =0x03003674
+	ldr r0, _080950A0 @ =gKRool
 	ldr r1, [r0]
 	adds r0, r1, #0
 	adds r0, #0xa0
@@ -10302,7 +10311,7 @@ KRool_StateKnockedOut:
 	movs r0, #0x83
 	bl SetGameFlag
 _08095084:
-	ldr r6, _080950A0 @ =0x03003674
+	ldr r6, _080950A0 @ =gKRool
 	ldr r0, [r6]
 	ldr r4, [r0, #0x20]
 	cmp r4, #1
@@ -10317,7 +10326,7 @@ _08095098:
 _0809509C:
 	.word 0xFFFFFE60
 _080950A0:
-	.word 0x03003674
+	.word gKRool
 _080950A4:
 	cmp r4, #2
 	bne _080950AA
@@ -10423,7 +10432,7 @@ _08095160:
 	movs r1, #0x4b
 	movs r2, #1
 	bl Sprite_CopyAttributes
-	ldr r0, _080951B8 @ =0x0300016C
+	ldr r0, _080951B8 @ =gActors
 	ldr r1, [r0]
 	movs r0, #0x55
 	bl Actor_FindByClass
@@ -10441,11 +10450,11 @@ _08095160:
 	b _080951C4
 	.hword 0x0000 @ alignment padding
 _080951B8:
-	.word 0x0300016C
+	.word gActors
 _080951BC:
 	.word gBackground
 _080951C0:
-	ldr r0, _0809520C @ =0x08052B55
+	ldr r0, _0809520C @ =Kremkoin_StateIdle+1
 	str r0, [r4, #0x20]
 _080951C4:
 	ldr r0, _08095210 @ =gPlayerActor
@@ -10467,7 +10476,7 @@ _080951E2:
 	ldr r0, [r7, #0x78]
 	cmp r0, #0xf
 	ble _0809521C
-	ldr r4, _08095214 @ =0x03003674
+	ldr r4, _08095214 @ =gKRool
 	ldr r0, [r4]
 	ldr r0, [r0, #0x28]
 	movs r1, #0x80
@@ -10488,11 +10497,11 @@ _0809520C:
 _08095210:
 	.word gPlayerActor
 _08095214:
-	.word 0x03003674
+	.word gKRool
 _08095218:
 	.word 0xFFFFE200
 _0809521C:
-	ldr r0, _0809525C @ =0x03003674
+	ldr r0, _0809525C @ =gKRool
 	ldr r0, [r0]
 	ldr r0, [r0, #0x28]
 	ldr r1, [r7]
@@ -10503,7 +10512,7 @@ _0809522C:
 	ldr r0, [r7, #0x78]
 	cmp r0, #0x14
 	ble _08095264
-	ldr r4, _0809525C @ =0x03003674
+	ldr r4, _0809525C @ =gKRool
 	ldr r0, [r4]
 	ldr r0, [r0, #0x2c]
 	movs r1, #0x80
@@ -10523,11 +10532,11 @@ _0809522C:
 	b _08095274
 	.hword 0x0000 @ alignment padding
 _0809525C:
-	.word 0x03003674
+	.word gKRool
 _08095260:
 	.word 0xFFFFEC00
 _08095264:
-	ldr r0, _080952C8 @ =0x03003674
+	ldr r0, _080952C8 @ =gKRool
 	ldr r0, [r0]
 	ldr r0, [r0, #0x2c]
 	ldr r1, [r7]
@@ -10551,7 +10560,7 @@ _08095274:
 	bl HudPhoto_Collect
 _08095294:
 	bl CapturedDonkeyKong_StartWaveBack
-	ldr r0, _080952C8 @ =0x03003674
+	ldr r0, _080952C8 @ =gKRool
 	ldr r0, [r0]
 	adds r0, #0xa0
 	movs r1, #0
@@ -10568,14 +10577,14 @@ _080952A2:
 	cmp r0, #0
 	beq _080952D4
 	bl BossLevel_SetDefeated
-	ldr r0, _080952C8 @ =0x03003674
+	ldr r0, _080952C8 @ =gKRool
 	ldr r1, [r0]
 	movs r0, #2
 	str r0, [r1, #0x20]
 	b _080952DC
 	.hword 0x0000 @ alignment padding
 _080952C8:
-	.word 0x03003674
+	.word gKRool
 _080952CC:
 	.word gPlayerActor
 _080952D0:
@@ -10602,7 +10611,7 @@ _080952DC:
 	adds r0, r7, #0
 	bl Actor_Destroy
 	bl CapturedDonkeyKong_Remove
-	ldr r1, _0809531C @ =0x030000E4
+	ldr r1, _0809531C @ =gNextGameMode
 	movs r0, #0xc
 	str r0, [r1]
 _0809530E:
@@ -10614,7 +10623,7 @@ _0809530E:
 _08095318:
 	.word gBackground
 _0809531C:
-	.word 0x030000E4
+	.word gNextGameMode
 _08095320:
 	adds r0, r7, #0
 	bl Actor_Destroy
@@ -10780,7 +10789,7 @@ _08095450:
 	str r0, [r5, #0x78]
 _08095454:
 	ldr r0, [r5, #0x18]
-	ldr r4, _08095474 @ =0x087E21E8
+	ldr r4, _08095474 @ =gAnim_KRool_GunExplode
 	adds r1, r4, #0
 	movs r2, #0x20
 	bl AnimChannel_SetScriptKeepTime
@@ -10794,13 +10803,13 @@ _08095454:
 	bx r0
 	.hword 0x0000 @ alignment padding
 _08095474:
-	.word 0x087E21E8
+	.word gAnim_KRool_GunExplode
 
 	thumb_func_start EndingKRool_UpdateFallSfx
 EndingKRool_UpdateFallSfx:
 	push {r4, r5, lr}
 	adds r4, r0, #0
-	ldr r2, _080954B0 @ =0x03003674
+	ldr r2, _080954B0 @ =gKRool
 	ldr r3, [r2]
 	adds r0, r3, #0
 	adds r0, #0x8c
@@ -10827,7 +10836,7 @@ EndingKRool_UpdateFallSfx:
 	b _080954C8
 	.hword 0x0000 @ alignment padding
 _080954B0:
-	.word 0x03003674
+	.word gKRool
 _080954B4:
 	adds r1, r3, #0
 	adds r1, #0x94
@@ -10904,7 +10913,7 @@ EndingKRool_StateFallInWater:
 	movs r0, #0x87
 	lsls r0, r0, #1
 	bl Sprite_CreateDefault
-	ldr r4, _080955B4 @ =0x03003674
+	ldr r4, _080955B4 @ =gKRool
 	ldr r1, [r4]
 	str r0, [r1, #0x58]
 	movs r1, #0x1f
@@ -10926,10 +10935,10 @@ EndingKRool_StateFallInWater:
 	ldr r0, [r4]
 	str r5, [r0, #0x20]
 _08095578:
-	ldr r0, _080955B8 @ =0x03000480
+	ldr r0, _080955B8 @ =gPauseAllowed
 	movs r1, #0
 	strb r1, [r0]
-	ldr r5, _080955B4 @ =0x03003674
+	ldr r5, _080955B4 @ =gKRool
 	ldr r1, [r5]
 	ldr r0, [r1, #0x20]
 	cmp r0, #2
@@ -10957,9 +10966,9 @@ _080955AC:
 _080955B0:
 	.word 0xFFFFFE00
 _080955B4:
-	.word 0x03003674
+	.word gKRool
 _080955B8:
-	.word 0x03000480
+	.word gPauseAllowed
 _080955BC:
 	cmp r0, #2
 	bne _080955C2
@@ -11028,7 +11037,7 @@ _08095636:
 	movs r1, #1
 	adds r2, r5, #0
 	bl PlaySfx
-	ldr r4, _0809567C @ =0x03003674
+	ldr r4, _0809567C @ =gKRool
 	ldr r1, [r4]
 	adds r2, r1, #0
 	adds r2, #0x8c
@@ -11054,7 +11063,7 @@ _08095636:
 _08095678:
 	.word 0xFFFFF600
 _0809567C:
-	.word 0x03003674
+	.word gKRool
 _08095680:
 	movs r0, #1
 	bl EndingKRool_UpdateFallSfx
@@ -11251,7 +11260,7 @@ KRool_StateFirstIntro:
 	adds r6, r0, #0
 	cmp r6, #0
 	beq _08095824
-	ldr r0, _08095820 @ =0x08093549
+	ldr r0, _08095820 @ =KRool_StateWait+1
 	str r0, [r5, #0x20]
 	b _08095C0C
 	.hword 0x0000 @ alignment padding
@@ -11264,10 +11273,10 @@ _08095824:
 	movs r0, #0xe1
 	movs r2, #0x96
 	bl Actor_Spawn
-	ldr r4, _0809586C @ =0x03003674
+	ldr r4, _0809586C @ =gKRool
 	ldr r2, [r4]
 	adds r2, #0x9c
-	ldr r3, _08095870 @ =0x0300016C
+	ldr r3, _08095870 @ =gActors
 	movs r1, #0x9c
 	muls r1, r0, r1
 	ldr r0, [r3]
@@ -11279,7 +11288,7 @@ _08095824:
 	ldr r0, [r4]
 	str r6, [r0, #0x20]
 _08095850:
-	ldr r0, _0809586C @ =0x03003674
+	ldr r0, _0809586C @ =gKRool
 	ldr r1, [r0]
 	adds r0, r1, #0
 	adds r0, #0x9c
@@ -11290,16 +11299,17 @@ _08095850:
 	b _08095BFC
 _08095862:
 	lsls r0, r0, #2
-	ldr r1, _08095874 @ =0x08095878
+	ldr r1, _08095874 @ =_08095878
 	adds r0, r0, r1
 	ldr r0, [r0]
 	mov pc, r0
 _0809586C:
-	.word 0x03003674
+	.word gKRool
 _08095870:
-	.word 0x0300016C
+	.word gActors
 _08095874:
-	.word 0x08095878
+	.word _08095878
+_08095878: @ jump table
 	.word _080958BC
 	.word _08095910
 	.word _0809595C
@@ -11319,7 +11329,7 @@ _08095874:
 	.word _08095BC6
 _080958BC:
 	ldr r0, [r5, #0x18]
-	ldr r1, _08095904 @ =0x087E2238
+	ldr r1, _08095904 @ =gAnim_KRool_FirstIntro_1
 	movs r2, #0x2c
 	rsbs r2, r2, #0
 	bl AnimChannel_SetScript
@@ -11338,7 +11348,7 @@ _080958D0:
 	movs r1, #0x7f
 	adds r2, r4, #0
 	bl PlaySfx
-	ldr r0, _08095908 @ =0x03003674
+	ldr r0, _08095908 @ =gKRool
 	ldr r1, [r0]
 	ldr r0, [r1, #0x20]
 	adds r0, #1
@@ -11353,14 +11363,14 @@ _080958F8:
 	bl PlaySfx
 	b _08095BFC
 _08095904:
-	.word 0x087E2238
+	.word gAnim_KRool_FirstIntro_1
 _08095908:
-	.word 0x03003674
+	.word gKRool
 _0809590C:
 	.word 0x0000010D
 _08095910:
 	ldr r0, [r5, #0x18]
-	ldr r1, _08095954 @ =0x087E225C
+	ldr r1, _08095954 @ =gAnim_KRool_FirstIntro_3
 	movs r2, #0x40
 	bl AnimChannel_SetScript
 	cmp r0, #0
@@ -11392,24 +11402,24 @@ _08095920:
 	bl CapturedDonkeyKong_Push
 	b _08095BAA
 _08095954:
-	.word 0x087E225C
+	.word gAnim_KRool_FirstIntro_3
 _08095958:
 	.word 0xFFFFEC00
 _0809595C:
 	ldr r0, [r5, #0x18]
-	ldr r1, _080959D4 @ =0x087E225C
+	ldr r1, _080959D4 @ =gAnim_KRool_FirstIntro_3
 	movs r2, #0x40
 	rsbs r2, r2, #0
 	bl AnimChannel_SetScript
 	cmp r0, #0
 	beq _08095980
-	ldr r0, _080959D8 @ =0x03003674
+	ldr r0, _080959D8 @ =gKRool
 	ldr r0, [r0]
 	ldr r0, [r0, #0x20]
 	cmp r0, #4
 	bne _08095980
 	ldr r0, [r5, #0x18]
-	ldr r1, _080959DC @ =0x087E2238
+	ldr r1, _080959DC @ =gAnim_KRool_FirstIntro_1
 	movs r2, #0
 	bl AnimChannel_SetScript
 _08095980:
@@ -11435,7 +11445,7 @@ _0809599E:
 	str r0, [r1, #0x1c]
 	movs r0, #0x1e
 	str r0, [r5, #0x78]
-	ldr r0, _080959D8 @ =0x03003674
+	ldr r0, _080959D8 @ =gKRool
 	ldr r1, [r0]
 	ldr r0, [r1, #0x20]
 	adds r0, #1
@@ -11457,11 +11467,11 @@ _080959B8:
 	b _08095BFC
 	.hword 0x0000 @ alignment padding
 _080959D4:
-	.word 0x087E225C
+	.word gAnim_KRool_FirstIntro_3
 _080959D8:
-	.word 0x03003674
+	.word gKRool
 _080959DC:
-	.word 0x087E2238
+	.word gAnim_KRool_FirstIntro_1
 _080959E0:
 	.word 0xFFFFC400
 _080959E4:
@@ -11484,7 +11494,7 @@ _080959EC:
 	b _08095BAA
 _08095A08:
 	ldr r0, [r5, #0x18]
-	ldr r1, _08095A34 @ =0x087E2238
+	ldr r1, _08095A34 @ =gAnim_KRool_FirstIntro_1
 	movs r2, #0x58
 	bl AnimChannel_SetScript
 	adds r4, r0, #0
@@ -11505,7 +11515,7 @@ _08095A08:
 	b _08095A80
 	.hword 0x0000 @ alignment padding
 _08095A34:
-	.word 0x087E2238
+	.word gAnim_KRool_FirstIntro_1
 _08095A38:
 	movs r0, #0x87
 	lsls r0, r0, #1
@@ -11551,19 +11561,19 @@ _08095A86:
 	ldr r0, [r5, #0x18]
 	movs r1, #0
 	str r1, [r0, #0x1c]
-	ldr r1, _08095A9C @ =0x087E2244
+	ldr r1, _08095A9C @ =gAnim_KRool_FirstIntro_2
 	movs r2, #0
 	bl AnimChannel_SetScript
 	b _08095BAA
 	.hword 0x0000 @ alignment padding
 _08095A9C:
-	.word 0x087E2244
+	.word gAnim_KRool_FirstIntro_2
 _08095AA0:
 	ldr r4, [r5, #0x78]
 	cmp r4, #0
 	bne _08095AC8
 	ldr r0, [r5, #0x18]
-	ldr r1, _08095AC4 @ =0x087E2244
+	ldr r1, _08095AC4 @ =gAnim_KRool_FirstIntro_2
 	movs r2, #0x58
 	bl AnimChannel_SetScript
 	cmp r0, #0
@@ -11578,14 +11588,14 @@ _08095AB6:
 	str r0, [r5, #0x78]
 	b _08095BAA
 _08095AC4:
-	.word 0x087E2244
+	.word gAnim_KRool_FirstIntro_2
 _08095AC8:
 	subs r0, r4, #1
 	str r0, [r5, #0x78]
 	b _08095BFC
 _08095ACE:
 	ldr r0, [r5, #0x18]
-	ldr r1, _08095AEC @ =0x087E2098
+	ldr r1, _08095AEC @ =gAnim_KRool_Wait
 	movs r2, #0x30
 	bl AnimChannel_SetScript
 	ldr r2, [r5, #0x78]
@@ -11599,7 +11609,7 @@ _08095ACE:
 	b _08095BAA
 	.hword 0x0000 @ alignment padding
 _08095AEC:
-	.word 0x087E2098
+	.word gAnim_KRool_Wait
 _08095AF0:
 	subs r0, r2, #1
 	str r0, [r5, #0x78]
@@ -11655,7 +11665,7 @@ _08095B5C:
 	.word 0xFFFFEC00
 _08095B60:
 	ldr r0, [r5, #0x18]
-	ldr r1, _08095B80 @ =0x087E2104
+	ldr r1, _08095B80 @ =gAnim_KRool_Shoot
 	movs r2, #0xc0
 	bl AnimChannel_SetScript
 	ldr r1, [r5, #0x78]
@@ -11670,14 +11680,14 @@ _08095B60:
 	b _08095BAA
 	.hword 0x0000 @ alignment padding
 _08095B80:
-	.word 0x087E2104
+	.word gAnim_KRool_Shoot
 _08095B84:
 	subs r0, r1, #1
 	str r0, [r5, #0x78]
 	b _08095BFC
 _08095B8A:
 	ldr r0, [r5, #0x18]
-	ldr r1, _08095BB8 @ =0x087E2098
+	ldr r1, _08095BB8 @ =gAnim_KRool_Wait
 	movs r2, #0x30
 	bl AnimChannel_SetScript
 	ldr r0, [r5, #0x78]
@@ -11690,7 +11700,7 @@ _08095B8A:
 	bl Motion_SetTargetVelX
 	bl CapturedDonkeyKong_StartRise
 _08095BAA:
-	ldr r0, _08095BBC @ =0x03003674
+	ldr r0, _08095BBC @ =gKRool
 	ldr r1, [r0]
 	ldr r0, [r1, #0x20]
 	adds r0, #1
@@ -11698,16 +11708,16 @@ _08095BAA:
 	b _08095BFC
 	.hword 0x0000 @ alignment padding
 _08095BB8:
-	.word 0x087E2098
+	.word gAnim_KRool_Wait
 _08095BBC:
-	.word 0x03003674
+	.word gKRool
 _08095BC0:
 	subs r0, #1
 	str r0, [r5, #0x78]
 	b _08095BFC
 _08095BC6:
 	ldr r0, [r5, #0x18]
-	ldr r1, _08095C14 @ =0x087E2098
+	ldr r1, _08095C14 @ =gAnim_KRool_Wait
 	movs r2, #0x30
 	bl AnimChannel_SetScriptKeepTime
 	ldr r0, [r4, #4]
@@ -11715,12 +11725,12 @@ _08095BC6:
 	bge _08095BFC
 	movs r0, #0x82
 	bl SetGameFlag
-	ldr r0, _08095C18 @ =0x0300016C
+	ldr r0, _08095C18 @ =gActors
 	ldr r1, [r0]
 	movs r0, #0xe1
 	bl Actor_FindByClass
 	bl Actor_Destroy
-	ldr r0, _08095C1C @ =0x03003674
+	ldr r0, _08095C1C @ =gKRool
 	ldr r0, [r0]
 	adds r0, #0x9c
 	movs r1, #0
@@ -11743,18 +11753,18 @@ _08095C0C:
 	bx r0
 	.hword 0x0000 @ alignment padding
 _08095C14:
-	.word 0x087E2098
+	.word gAnim_KRool_Wait
 _08095C18:
-	.word 0x0300016C
+	.word gActors
 _08095C1C:
-	.word 0x03003674
+	.word gKRool
 
 	thumb_func_start KRool_ResetEntry
 KRool_ResetEntry:
 	push {lr}
 	movs r2, #0
 	ldr r1, [r0, #0x20]
-	ldr r0, _08095C34 @ =0x08093545
+	ldr r0, _08095C34 @ =KRool_StateNone+1
 	cmp r1, r0
 	bne _08095C2E
 	movs r2, #1
@@ -12029,7 +12039,7 @@ KRoolShot315_Init:
 	adds r4, #0x80
 	ldr r0, [r4]
 	bl Motion_Reset
-	ldr r0, _08095E6C @ =0x03003674
+	ldr r0, _08095E6C @ =gKRool
 	ldr r0, [r0]
 	ldr r0, [r0]
 	cmp r0, #0
@@ -12046,7 +12056,7 @@ KRoolShot315_Init:
 _08095E68:
 	.word 0x0000FFD8
 _08095E6C:
-	.word 0x03003674
+	.word gKRool
 _08095E70:
 	ldr r4, [r4]
 	movs r0, #1
@@ -12107,7 +12117,7 @@ _08095EDE:
 	bl Actor_Destroy
 _08095EE4:
 	ldr r0, [r4, #0x18]
-	ldr r1, _08095EFC @ =0x087E2114
+	ldr r1, _08095EFC @ =gAnim_KRoolShot314_Update
 	movs r2, #0x30
 	bl AnimChannel_SetScriptKeepTime
 	pop {r4}
@@ -12118,7 +12128,7 @@ _08095EF4:
 _08095EF8:
 	.word gBackground
 _08095EFC:
-	.word 0x087E2114
+	.word gAnim_KRoolShot314_Update
 
 	thumb_func_start KRoolShot315_Destroy
 KRoolShot315_Destroy:
@@ -12186,7 +12196,7 @@ KRoolShot316_Update:
 	adds r6, #0x80
 	ldr r2, [r6]
 	bl Motion_Apply
-	ldr r0, _08096034 @ =0x0300016C
+	ldr r0, _08096034 @ =gActors
 	ldr r1, [r0]
 	movs r0, #0xe1
 	bl Actor_FindByClass
@@ -12264,18 +12274,18 @@ _0809600E:
 	bl Actor_Destroy
 _08096024:
 	ldr r0, [r5, #0x18]
-	ldr r1, _0809603C @ =0x087E2114
+	ldr r1, _0809603C @ =gAnim_KRoolShot314_Update
 	movs r2, #0x30
 	bl AnimChannel_SetScriptKeepTime
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
 _08096034:
-	.word 0x0300016C
+	.word gActors
 _08096038:
 	.word gBackground
 _0809603C:
-	.word 0x087E2114
+	.word gAnim_KRoolShot314_Update
 
 	thumb_func_start KRoolShot316_Destroy
 KRoolShot316_Destroy:
@@ -12335,7 +12345,7 @@ KRoolShot317_Init:
 	adds r4, #0x80
 	ldr r0, [r4]
 	bl Motion_Reset
-	ldr r0, _080960D4 @ =0x03003674
+	ldr r0, _080960D4 @ =gKRool
 	ldr r0, [r0]
 	ldr r0, [r0]
 	cmp r0, #0
@@ -12352,7 +12362,7 @@ KRoolShot317_Init:
 _080960D0:
 	.word 0x0000FFD8
 _080960D4:
-	.word 0x03003674
+	.word gKRool
 _080960D8:
 	ldr r4, [r4]
 	movs r0, #1
@@ -12463,7 +12473,7 @@ _0809619E:
 	bl PlaySfx
 _080961B2:
 	ldr r0, [r4, #0x18]
-	ldr r1, _080961E0 @ =0x087E2278
+	ldr r1, _080961E0 @ =gAnim_KRoolShot317_Update
 	movs r2, #0x30
 	bl AnimChannel_SetScript
 	cmp r0, #0
@@ -12472,7 +12482,7 @@ _080961B2:
 	lsls r1, r1, #1
 	adds r0, r4, #0
 	bl KRool_ReplaceShotWithBall
-	ldr r0, _080961E4 @ =0x03003674
+	ldr r0, _080961E4 @ =gKRool
 	ldr r1, [r0]
 	ldr r0, [r1, #0x70]
 	cmp r0, r4
@@ -12484,9 +12494,9 @@ _080961B2:
 _080961DC:
 	.word 0x0000013F
 _080961E0:
-	.word 0x087E2278
+	.word gAnim_KRoolShot317_Update
 _080961E4:
-	.word 0x03003674
+	.word gKRool
 _080961E8:
 	adds r0, r4, #0
 	adds r0, #0x80
@@ -12495,7 +12505,7 @@ _080961E8:
 	cmp r0, #0
 	bne _080961FE
 	ldr r0, [r4, #0x18]
-	ldr r1, _08096204 @ =0x087E2268
+	ldr r1, _08096204 @ =gAnim_KRoolShot318_Update
 	movs r2, #0x30
 	bl AnimChannel_SetScript
 _080961FE:
@@ -12503,7 +12513,7 @@ _080961FE:
 	pop {r0}
 	bx r0
 _08096204:
-	.word 0x087E2268
+	.word gAnim_KRoolShot318_Update
 
 	thumb_func_start KRoolShot317_Destroy
 KRoolShot317_Destroy:
@@ -12519,7 +12529,7 @@ KRoolShot318_Init:
 	adds r4, #0x80
 	ldr r0, [r4]
 	bl Motion_Reset
-	ldr r0, _08096234 @ =0x03003674
+	ldr r0, _08096234 @ =gKRool
 	ldr r0, [r0]
 	ldr r0, [r0]
 	cmp r0, #0
@@ -12530,7 +12540,7 @@ KRoolShot318_Init:
 	b _08096246
 	.hword 0x0000 @ alignment padding
 _08096234:
-	.word 0x03003674
+	.word gKRool
 _08096238:
 	.word 0xFFFFFE40
 _0809623C:
@@ -12552,7 +12562,7 @@ _08096246:
 KRoolShot318_Update:
 	push {r4, r5, lr}
 	adds r4, r0, #0
-	ldr r0, _08096270 @ =0x03003674
+	ldr r0, _08096270 @ =gKRool
 	ldr r0, [r0]
 	ldr r0, [r0, #0x74]
 	cmp r0, #0
@@ -12562,7 +12572,7 @@ KRoolShot318_Update:
 	b _080962C2
 	.hword 0x0000 @ alignment padding
 _08096270:
-	.word 0x03003674
+	.word gKRool
 _08096274:
 	adds r0, r4, #0
 	bl KRool_GetSuctionSpeed
@@ -12595,7 +12605,7 @@ _080962B0:
 	cmp r0, #0
 	bne _080962C2
 	ldr r0, [r4, #0x18]
-	ldr r1, _080962C8 @ =0x087E2268
+	ldr r1, _080962C8 @ =gAnim_KRoolShot318_Update
 	movs r2, #0x30
 	bl AnimChannel_SetScript
 _080962C2:
@@ -12603,7 +12613,7 @@ _080962C2:
 	pop {r0}
 	bx r0
 _080962C8:
-	.word 0x087E2268
+	.word gAnim_KRoolShot318_Update
 
 	thumb_func_start KRoolShot318_Destroy
 KRoolShot318_Destroy:
@@ -12619,7 +12629,7 @@ KRoolShot319_Init:
 	adds r4, #0x80
 	ldr r0, [r4]
 	bl Motion_Reset
-	ldr r0, _080962F8 @ =0x03003674
+	ldr r0, _080962F8 @ =gKRool
 	ldr r0, [r0]
 	ldr r0, [r0]
 	cmp r0, #0
@@ -12630,7 +12640,7 @@ KRoolShot319_Init:
 	b _0809630A
 	.hword 0x0000 @ alignment padding
 _080962F8:
-	.word 0x03003674
+	.word gKRool
 _080962FC:
 	.word 0xFFFFFCC8
 _08096300:
@@ -12652,7 +12662,7 @@ _0809630A:
 KRoolShot319_Update:
 	push {r4, r5, lr}
 	adds r4, r0, #0
-	ldr r0, _08096334 @ =0x03003674
+	ldr r0, _08096334 @ =gKRool
 	ldr r0, [r0]
 	ldr r0, [r0, #0x74]
 	cmp r0, #0
@@ -12662,7 +12672,7 @@ KRoolShot319_Update:
 	b _08096386
 	.hword 0x0000 @ alignment padding
 _08096334:
-	.word 0x03003674
+	.word gKRool
 _08096338:
 	adds r0, r4, #0
 	bl KRool_GetSuctionSpeed
@@ -12695,7 +12705,7 @@ _08096374:
 	cmp r0, #0
 	bne _08096386
 	ldr r0, [r4, #0x18]
-	ldr r1, _0809638C @ =0x087E2268
+	ldr r1, _0809638C @ =gAnim_KRoolShot318_Update
 	movs r2, #0x30
 	bl AnimChannel_SetScript
 _08096386:
@@ -12703,7 +12713,7 @@ _08096386:
 	pop {r0}
 	bx r0
 _0809638C:
-	.word 0x087E2268
+	.word gAnim_KRoolShot318_Update
 
 	thumb_func_start KRoolShot319_Destroy
 KRoolShot319_Destroy:
@@ -12740,7 +12750,7 @@ KRoolShot320_Init:
 	adds r4, #0x80
 	ldr r0, [r4]
 	bl Motion_Reset
-	ldr r0, _080963F8 @ =0x03003674
+	ldr r0, _080963F8 @ =gKRool
 	ldr r0, [r0]
 	ldr r0, [r0]
 	cmp r0, #0
@@ -12760,7 +12770,7 @@ KRoolShot320_Init:
 _080963F4:
 	.word 0x0000FFD8
 _080963F8:
-	.word 0x03003674
+	.word gKRool
 _080963FC:
 	ldr r4, [r4]
 	movs r0, #1
@@ -12815,7 +12825,7 @@ _0809645E:
 	bl Actor_Destroy
 _08096464:
 	ldr r0, [r4, #0x18]
-	ldr r1, _0809647C @ =0x087E2268
+	ldr r1, _0809647C @ =gAnim_KRoolShot318_Update
 	movs r2, #0x30
 	bl AnimChannel_SetScript
 	pop {r4}
@@ -12826,7 +12836,7 @@ _08096474:
 _08096478:
 	.word gBackground
 _0809647C:
-	.word 0x087E2268
+	.word gAnim_KRoolShot318_Update
 
 	thumb_func_start KRoolShot320_Destroy
 KRoolShot320_Destroy:
@@ -12872,7 +12882,7 @@ _080964C2:
 	bl Actor_Destroy
 _080964C8:
 	ldr r0, [r4, #0x18]
-	ldr r1, _08096500 @ =0x087E2288
+	ldr r1, _08096500 @ =gAnim_KRoolShot321_Update
 	movs r2, #0x40
 	bl AnimChannel_SetScriptKeepTime
 	ldr r0, [r4, #0x28]
@@ -12898,7 +12908,7 @@ _080964F8:
 _080964FC:
 	.word gBackground
 _08096500:
-	.word 0x087E2288
+	.word gAnim_KRoolShot321_Update
 
 	thumb_func_start KRoolShot321_Destroy
 KRoolShot321_Destroy:
@@ -12935,7 +12945,7 @@ KRoolShot322_Init:
 	adds r4, #0x80
 	ldr r0, [r4]
 	bl Motion_Reset
-	ldr r0, _08096564 @ =0x03003674
+	ldr r0, _08096564 @ =gKRool
 	ldr r0, [r0]
 	ldr r0, [r0]
 	cmp r0, #0
@@ -12951,7 +12961,7 @@ KRoolShot322_Init:
 _08096560:
 	.word 0x0000FFD8
 _08096564:
-	.word 0x03003674
+	.word gKRool
 _08096568:
 	ldr r4, [r4]
 	movs r0, #1
@@ -13002,14 +13012,14 @@ KRoolShot322_Update:
 	adds r4, r0, #0
 	bl KRoolShot_UpdateBouncing
 	ldr r0, [r4, #0x18]
-	ldr r1, _080965DC @ =0x087E2268
+	ldr r1, _080965DC @ =gAnim_KRoolShot318_Update
 	movs r2, #0x30
 	bl AnimChannel_SetScript
 	pop {r4}
 	pop {r0}
 	bx r0
 _080965DC:
-	.word 0x087E2268
+	.word gAnim_KRoolShot318_Update
 
 	thumb_func_start KRoolShot322_Destroy
 KRoolShot322_Destroy:
@@ -13036,7 +13046,7 @@ KRoolShot323_Update:
 	adds r4, r0, #0
 	bl KRoolShot_UpdateBouncing
 	ldr r0, [r4, #0x18]
-	ldr r1, _08096634 @ =0x087E2288
+	ldr r1, _08096634 @ =gAnim_KRoolShot321_Update
 	movs r2, #0x40
 	bl AnimChannel_SetScriptKeepTime
 	ldr r0, [r4, #0x28]
@@ -13058,7 +13068,7 @@ _0809662E:
 	pop {r0}
 	bx r0
 _08096634:
-	.word 0x087E2288
+	.word gAnim_KRoolShot321_Update
 
 	thumb_func_start KRoolShot323_Destroy
 KRoolShot323_Destroy:
@@ -13101,7 +13111,7 @@ KRoolShot324_Init:
 	cmp r0, #8
 	bhi _080966DE
 	lsls r0, r0, #2
-	ldr r1, _08096690 @ =0x08096694
+	ldr r1, _08096690 @ =_08096694
 	adds r0, r0, r1
 	ldr r0, [r0]
 	mov pc, r0
@@ -13109,7 +13119,8 @@ KRoolShot324_Init:
 _0809668C:
 	.word 0x0000FFD8
 _08096690:
-	.word 0x08096694
+	.word _08096694
+_08096694: @ jump table
 	.word _080966B8
 	.word _080966D6
 	.word _080966C2
@@ -13147,7 +13158,7 @@ _080966DE:
 	adds r4, #0x80
 	ldr r0, [r4]
 	bl Motion_Reset
-	ldr r0, _08096708 @ =0x03003674
+	ldr r0, _08096708 @ =gKRool
 	ldr r0, [r0]
 	ldr r0, [r0]
 	adds r6, r4, #0
@@ -13162,7 +13173,7 @@ _080966DE:
 	bl Motion_SetVelX
 	b _0809671C
 _08096708:
-	.word 0x03003674
+	.word gKRool
 _0809670C:
 	ldr r4, [r6]
 	movs r0, #1
@@ -13171,7 +13182,7 @@ _0809670C:
 	adds r0, r4, #0
 	bl Motion_SetVelX
 _0809671C:
-	ldr r0, _08096738 @ =0x03003674
+	ldr r0, _08096738 @ =gKRool
 	ldr r0, [r0]
 	ldr r0, [r0]
 	cmp r0, #0
@@ -13185,7 +13196,7 @@ _0809671C:
 	b _0809674A
 	.hword 0x0000 @ alignment padding
 _08096738:
-	.word 0x03003674
+	.word gKRool
 _0809673C:
 	ldr r0, [r6]
 	movs r3, #0x80
@@ -13212,7 +13223,7 @@ _0809674A:
 	adds r0, r5, #0
 	movs r1, #1
 	bl Actor_SetDespawnShape
-	ldr r4, _080967AC @ =0x03003674
+	ldr r4, _080967AC @ =gKRool
 	ldr r0, [r4]
 	adds r0, #0x84
 	ldr r0, [r0]
@@ -13242,7 +13253,7 @@ _08096798:
 	pop {r0}
 	bx r0
 _080967AC:
-	.word 0x03003674
+	.word gKRool
 
 	thumb_func_start KRoolShot324_Update
 KRoolShot324_Update:
@@ -13250,14 +13261,14 @@ KRoolShot324_Update:
 	adds r4, r0, #0
 	bl KRoolShot_UpdateFlying
 	ldr r0, [r4, #0x18]
-	ldr r1, _080967C8 @ =0x087E2268
+	ldr r1, _080967C8 @ =gAnim_KRoolShot318_Update
 	movs r2, #0x30
 	bl AnimChannel_SetScript
 	pop {r4}
 	pop {r0}
 	bx r0
 _080967C8:
-	.word 0x087E2268
+	.word gAnim_KRoolShot318_Update
 
 	thumb_func_start KRoolShot324_Destroy
 KRoolShot324_Destroy:
@@ -13284,7 +13295,7 @@ KRoolShot325_Update:
 	adds r4, r0, #0
 	bl KRoolShot_UpdateFlying
 	ldr r0, [r4, #0x18]
-	ldr r1, _0809682C @ =0x087E2288
+	ldr r1, _0809682C @ =gAnim_KRoolShot321_Update
 	movs r2, #0x40
 	bl AnimChannel_SetScriptKeepTime
 	ldr r0, [r4, #0x28]
@@ -13292,7 +13303,7 @@ KRoolShot325_Update:
 	ands r0, r1
 	cmp r0, #0
 	beq _08096826
-	ldr r0, _08096830 @ =0x03003674
+	ldr r0, _08096830 @ =gKRool
 	ldr r0, [r0]
 	adds r0, #0x84
 	ldr r0, [r0]
@@ -13311,9 +13322,9 @@ _08096826:
 	pop {r0}
 	bx r0
 _0809682C:
-	.word 0x087E2288
+	.word gAnim_KRoolShot321_Update
 _08096830:
-	.word 0x03003674
+	.word gKRool
 
 	thumb_func_start KRoolShot325_Destroy
 KRoolShot325_Destroy:
@@ -13361,7 +13372,7 @@ _0809687C:
 	bl Actor_Destroy
 _08096882:
 	ldr r0, [r4, #0x18]
-	ldr r1, _0809689C @ =0x087E2298
+	ldr r1, _0809689C @ =gAnim_KRoolGas326_Update
 	movs r2, #0x50
 	bl AnimChannel_SetScriptKeepTime
 	pop {r4}
@@ -13373,7 +13384,7 @@ _08096894:
 _08096898:
 	.word gBackground
 _0809689C:
-	.word 0x087E2298
+	.word gAnim_KRoolGas326_Update
 
 	thumb_func_start KRoolGas326_Destroy
 KRoolGas326_Destroy:
@@ -13441,7 +13452,7 @@ _0809690C:
 	bl Actor_Destroy
 _08096912:
 	ldr r0, [r4, #0x18]
-	ldr r1, _0809692C @ =0x087E2298
+	ldr r1, _0809692C @ =gAnim_KRoolGas326_Update
 	movs r2, #0x50
 	bl AnimChannel_SetScriptKeepTime
 	pop {r4}
@@ -13453,7 +13464,7 @@ _08096924:
 _08096928:
 	.word gBackground
 _0809692C:
-	.word 0x087E2298
+	.word gAnim_KRoolGas326_Update
 
 	thumb_func_start KRoolGas327_Destroy
 KRoolGas327_Destroy:
@@ -13495,7 +13506,7 @@ _0809696C:
 	bl Actor_Destroy
 _08096972:
 	ldr r0, [r4, #0x18]
-	ldr r1, _0809698C @ =0x087E2298
+	ldr r1, _0809698C @ =gAnim_KRoolGas326_Update
 	movs r2, #0x50
 	bl AnimChannel_SetScriptKeepTime
 	pop {r4}
@@ -13507,7 +13518,7 @@ _08096984:
 _08096988:
 	.word gBackground
 _0809698C:
-	.word 0x087E2298
+	.word gAnim_KRoolGas326_Update
 
 	thumb_func_start KRoolGas328_Destroy
 KRoolGas328_Destroy:
@@ -13557,7 +13568,7 @@ KRoolPart329_Init:
 	adds r0, r4, #0
 	movs r1, #1
 	bl Actor_SetDespawnShape
-	ldr r0, _08096A00 @ =0x08096A05
+	ldr r0, _08096A00 @ =KRoolPart329_StateBounce+1
 	str r0, [r4, #0x20]
 	pop {r4, r5}
 	pop {r0}
@@ -13574,19 +13585,19 @@ KRoolPart329_StateBounce:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, [r4, #0x18]
-	ldr r1, _08096A20 @ =0x087E22A8
+	ldr r1, _08096A20 @ =gAnim_KRoolPart329_Bounce
 	movs r2, #0x30
 	bl AnimChannel_SetScript
 	cmp r0, #0
 	beq _08096A1A
-	ldr r0, _08096A24 @ =0x08096A29
+	ldr r0, _08096A24 @ =KRoolPart329_StateFall+1
 	str r0, [r4, #0x20]
 _08096A1A:
 	pop {r4}
 	pop {r0}
 	bx r0
 _08096A20:
-	.word 0x087E22A8
+	.word gAnim_KRoolPart329_Bounce
 _08096A24:
 	.word KRoolPart329_StateFall+1
 
@@ -13614,7 +13625,7 @@ KRoolPart329_StateFall:
 	ldr r0, [r5, #0x18]
 	movs r1, #0
 	str r1, [r0, #0x1c]
-	ldr r0, _08096A64 @ =0x08096A69
+	ldr r0, _08096A64 @ =KRoolPart329_StateLand+1
 	str r0, [r5, #0x20]
 _08096A5E:
 	pop {r4, r5}
@@ -13628,7 +13639,7 @@ KRoolPart329_StateLand:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, [r4, #0x18]
-	ldr r1, _08096A88 @ =0x087E22B4
+	ldr r1, _08096A88 @ =gAnim_KRoolPart329_Land
 	movs r2, #0x30
 	bl AnimChannel_SetScript
 	cmp r0, #0
@@ -13641,7 +13652,7 @@ _08096A80:
 	bx r0
 	.hword 0x0000 @ alignment padding
 _08096A88:
-	.word 0x087E22B4
+	.word gAnim_KRoolPart329_Land
 
 	thumb_func_start KRoolPart329_Update
 KRoolPart329_Update:
@@ -13800,7 +13811,7 @@ _08096B7C:
 	bl Motion_SetTargetVelY
 _08096BCA:
 	ldr r0, [r5, #0x18]
-	ldr r1, _08096BDC @ =0x087E22CC
+	ldr r1, _08096BDC @ =gAnim_KRoolDrop_Update
 	movs r2, #0x60
 	bl AnimChannel_SetScript
 	pop {r4, r5, r6}
@@ -13808,7 +13819,7 @@ _08096BCA:
 	bx r0
 	.hword 0x0000 @ alignment padding
 _08096BDC:
-	.word 0x087E22CC
+	.word gAnim_KRoolDrop_Update
 
 	thumb_func_start KRoolDrop_Destroy
 KRoolDrop_Destroy:
@@ -13945,8 +13956,8 @@ MessageScroll_Init:
 	orrs r0, r6
 	str r0, [r7, #0xc]
 	str r4, [r7, #0x24]
-	ldr r1, _08096D18 @ =0x087E06B8
-	ldr r0, _08096D1C @ =0x080D3CFC
+	ldr r1, _08096D18 @ =gSensorGroupsHazard
+	ldr r0, _08096D1C @ =gSensorGroupsHazardCount
 	ldr r2, [r0]
 	adds r0, r7, #0
 	bl Sensor_AddGroups
@@ -13969,9 +13980,9 @@ _08096D0E:
 _08096D14:
 	.word 0x0000FFD8
 _08096D18:
-	.word 0x087E06B8
+	.word gSensorGroupsHazard
 _08096D1C:
-	.word 0x080D3CFC
+	.word gSensorGroupsHazardCount
 
 	thumb_func_start MessageScroll_Update
 MessageScroll_Update:
@@ -14047,7 +14058,7 @@ _08096D9E:
 	b _08096EB2
 _08096DA6:
 	lsls r0, r0, #2
-	ldr r1, _08096DBC @ =0x08096DC0
+	ldr r1, _08096DBC @ =_08096DC0
 	adds r0, r0, r1
 	ldr r0, [r0]
 	mov pc, r0
@@ -14058,7 +14069,8 @@ _08096DB4:
 _08096DB8:
 	.word 0x0000FFFF
 _08096DBC:
-	.word 0x08096DC0
+	.word _08096DC0
+_08096DC0: @ jump table
 	.word _08096DD8
 	.word _08096DFC
 	.word _08096E48
@@ -14096,10 +14108,10 @@ _08096DFC:
 	bl TextSprite_CreateFromId
 	movs r1, #0
 	strh r0, [r4]
-	ldr r0, _08096E40 @ =0x030001BC
+	ldr r0, _08096E40 @ =gTextWidth
 	ldrh r0, [r0]
 	strh r0, [r4, #2]
-	ldr r0, _08096E44 @ =0x0300004C
+	ldr r0, _08096E44 @ =gTextHeight
 	ldrh r0, [r0]
 	strh r0, [r4, #4]
 	strh r1, [r4, #0x14]
@@ -14119,9 +14131,9 @@ _08096E24:
 	b _08096EB2
 	.hword 0x0000 @ alignment padding
 _08096E40:
-	.word 0x030001BC
+	.word gTextWidth
 _08096E44:
-	.word 0x0300004C
+	.word gTextHeight
 _08096E48:
 	ldr r0, _08096E5C @ =gKeysNew
 	ldrh r1, [r0]
@@ -14216,7 +14228,7 @@ _08096EE2:
 	bl BgPalette_Flush
 	bl ObjPalette_Flush
 	bl Background_Update
-	ldr r0, _08096F24 @ =0x030000C4
+	ldr r0, _08096F24 @ =gNoDma
 	ldrb r0, [r0]
 	cmp r0, #0
 	beq _08096F28
@@ -14225,7 +14237,7 @@ _08096EE2:
 _08096F20:
 	.word 0x0000FFFF
 _08096F24:
-	.word 0x030000C4
+	.word gNoDma
 _08096F28:
 	bl SpriteGfx_FlushDma
 _08096F2C:
@@ -14260,7 +14272,7 @@ Krow_Init:
 	adds r0, r4, #0
 	mov r2, sl
 	bl SineOffset_Init
-	ldr r0, _08097034 @ =0x087E2368
+	ldr r0, _08097034 @ =gKrowPattern
 	str r0, [r4, #0x34]
 	movs r5, #0
 	str r5, [r4, #0x3c]
@@ -14349,7 +14361,7 @@ Krow_Init:
 	str r0, [r7, #0xc]
 	movs r0, #0x54
 	str r0, [r7, #0x24]
-	ldr r0, _08097040 @ =0x08097849
+	ldr r0, _08097040 @ =Krow_StateNone+1
 	str r0, [r7, #0x20]
 	pop {r3, r4, r5}
 	mov r8, r3
@@ -14359,7 +14371,7 @@ Krow_Init:
 	pop {r0}
 	bx r0
 _08097034:
-	.word 0x087E2368
+	.word gKrowPattern
 _08097038:
 	.word 0x0000015F
 _0809703C:
@@ -14500,7 +14512,7 @@ KrowGhost_Init:
 	movs r2, #0x10
 	movs r3, #0
 	bl Blend_LerpAlpha
-	ldr r0, _08097194 @ =0x0300016C
+	ldr r0, _08097194 @ =gActors
 	ldr r1, [r0]
 	movs r0, #0xcb
 	bl Actor_FindByClass
@@ -14519,7 +14531,7 @@ _08097172:
 	adds r0, r5, #0
 	movs r1, #1
 	bl Actor_SetDespawnShape
-	ldr r0, _08097198 @ =0x080971BD
+	ldr r0, _08097198 @ =KrowGhost_StateRise+1
 	str r0, [r5, #0x20]
 	add sp, #4
 	pop {r4, r5, r6, r7}
@@ -14529,7 +14541,7 @@ _08097172:
 _08097190:
 	.word 0x0000FFD8
 _08097194:
-	.word 0x0300016C
+	.word gActors
 _08097198:
 	.word KrowGhost_StateRise+1
 
@@ -14625,7 +14637,7 @@ _0809723A:
 	adds r0, r6, #0
 	bl Motion_Apply
 	ldr r0, [r6, #0x18]
-	ldr r1, _080972D0 @ =0x087E22E0
+	ldr r1, _080972D0 @ =gAnim_KrowGhost_Rise
 	movs r2, #0x60
 	bl AnimChannel_SetScript
 	cmp r0, #0
@@ -14690,23 +14702,23 @@ _080972C8:
 	bx r0
 	.hword 0x0000 @ alignment padding
 _080972D0:
-	.word 0x087E22E0
+	.word gAnim_KrowGhost_Rise
 
 	thumb_func_start Krow_StartFight
 Krow_StartFight:
 	push {lr}
-	ldr r0, _080972EC @ =0x0300016C
+	ldr r0, _080972EC @ =gActors
 	ldr r1, [r0]
 	movs r0, #0xcb
 	bl Actor_FindByClass
 	adds r1, r0, #0
-	ldr r0, _080972F0 @ =0x0809784D
+	ldr r0, _080972F0 @ =Krow_StateEnter+1
 	str r0, [r1, #0x20]
 	pop {r0}
 	bx r0
 	.hword 0x0000 @ alignment padding
 _080972EC:
-	.word 0x0300016C
+	.word gActors
 _080972F0:
 	.word Krow_StateEnter+1
 
@@ -14789,13 +14801,14 @@ _0809736C:
 	b _0809765A
 _08097374:
 	lsls r0, r0, #2
-	ldr r1, _08097380 @ =0x08097384
+	ldr r1, _08097380 @ =_08097384
 	adds r0, r0, r1
 	ldr r0, [r0]
 	mov pc, r0
 	.hword 0x0000 @ alignment padding
 _08097380:
-	.word 0x08097384
+	.word _08097384
+_08097384: @ jump table
 	.word _080973A0
 	.word _0809740C
 	.word _08097470
@@ -14806,11 +14819,11 @@ _08097380:
 _080973A0:
 	ldr r0, [r4, #0x18]
 	ldr r0, [r0, #0x34]
-	ldr r1, _08097404 @ =0x087E2314
+	ldr r1, _08097404 @ =gAnim_Krow_Animate_4
 	movs r2, #0x60
 	bl AnimChannel_SetScriptKeepTime
 	ldr r0, [r4, #0x18]
-	ldr r1, _08097408 @ =0x087E22E0
+	ldr r1, _08097408 @ =gAnim_KrowGhost_Rise
 	movs r2, #0x60
 	bl AnimChannel_SetScript
 	cmp r0, #0
@@ -14855,17 +14868,17 @@ _080973FE:
 	str r0, [r5, #0x3c]
 	b _0809765A
 _08097404:
-	.word 0x087E2314
+	.word gAnim_Krow_Animate_4
 _08097408:
-	.word 0x087E22E0
+	.word gAnim_KrowGhost_Rise
 _0809740C:
 	ldr r0, [r4, #0x18]
 	ldr r0, [r0, #0x34]
-	ldr r1, _08097460 @ =0x087E2320
+	ldr r1, _08097460 @ =gAnim_Krow_Animate_5
 	movs r2, #0x30
 	bl AnimChannel_SetScript
 	ldr r0, [r4, #0x18]
-	ldr r1, _08097464 @ =0x087E22EC
+	ldr r1, _08097464 @ =gAnim_Krow_Animate_1
 	movs r2, #0x30
 	bl AnimChannel_SetScript
 	cmp r0, #0
@@ -14882,12 +14895,12 @@ _08097428:
 	ldr r1, [r2, #0x1c]
 	adds r1, r1, r3
 	str r1, [r2, #0x1c]
-	ldr r1, _08097468 @ =0x087E22E0
+	ldr r1, _08097468 @ =gAnim_KrowGhost_Rise
 	movs r2, #0x60
 	bl AnimChannel_SetScriptKeepTime
 	ldr r0, [r4, #0x18]
 	ldr r0, [r0, #0x34]
-	ldr r1, _0809746C @ =0x087E2314
+	ldr r1, _0809746C @ =gAnim_Krow_Animate_4
 	movs r2, #0x60
 	bl AnimChannel_SetScriptKeepTime
 	ldr r0, [r4, #0xc]
@@ -14899,13 +14912,13 @@ _08097428:
 	b _0809765A
 	.hword 0x0000 @ alignment padding
 _08097460:
-	.word 0x087E2320
+	.word gAnim_Krow_Animate_5
 _08097464:
-	.word 0x087E22EC
+	.word gAnim_Krow_Animate_1
 _08097468:
-	.word 0x087E22E0
+	.word gAnim_KrowGhost_Rise
 _0809746C:
-	.word 0x087E2314
+	.word gAnim_Krow_Animate_4
 _08097470:
 	cmp r3, #0
 	beq _0809747C
@@ -14932,12 +14945,12 @@ _0809747C:
 	bl PlaySfx
 _080974A0:
 	ldr r0, [r4, #0x18]
-	ldr r1, _080974C8 @ =0x087E22E0
+	ldr r1, _080974C8 @ =gAnim_KrowGhost_Rise
 	movs r2, #0xc0
 	bl AnimChannel_SetScriptKeepTime
 	ldr r0, [r4, #0x18]
 	ldr r0, [r0, #0x34]
-	ldr r1, _080974CC @ =0x087E2350
+	ldr r1, _080974CC @ =gAnim_Krow_Defeated
 	movs r2, #0x18
 	bl AnimChannel_SetScript
 	cmp r0, #0
@@ -14951,9 +14964,9 @@ _080974BC:
 	str r0, [r5, #0x3c]
 	b _0809765A
 _080974C8:
-	.word 0x087E22E0
+	.word gAnim_KrowGhost_Rise
 _080974CC:
-	.word 0x087E2350
+	.word gAnim_Krow_Defeated
 _080974D0:
 	cmp r3, #0
 	beq _080974DC
@@ -14963,7 +14976,7 @@ _080974D0:
 	str r0, [r1, #0x1c]
 _080974DC:
 	ldr r0, [r4, #0x18]
-	ldr r1, _0809753C @ =0x087E22E0
+	ldr r1, _0809753C @ =gAnim_KrowGhost_Rise
 	movs r2, #0x60
 	bl AnimChannel_SetScript
 	cmp r0, #0
@@ -15005,14 +15018,14 @@ _08097524:
 _0809752E:
 	ldr r0, [r4, #0x18]
 	ldr r0, [r0, #0x34]
-	ldr r1, _08097540 @ =0x087E235C
+	ldr r1, _08097540 @ =gAnim_Krow_Animate_8
 	movs r2, #0x20
 	bl AnimChannel_SetScript
 	b _0809759C
 _0809753C:
-	.word 0x087E22E0
+	.word gAnim_KrowGhost_Rise
 _08097540:
-	.word 0x087E235C
+	.word gAnim_Krow_Animate_8
 _08097544:
 	ldr r2, [r4, #0x18]
 	cmp r3, #0
@@ -15022,11 +15035,11 @@ _08097544:
 	str r0, [r1, #0x1c]
 _08097550:
 	ldr r0, [r2, #0x34]
-	ldr r1, _080975A8 @ =0x087E2320
+	ldr r1, _080975A8 @ =gAnim_Krow_Animate_5
 	movs r2, #0x30
 	bl AnimChannel_SetScript
 	ldr r0, [r4, #0x18]
-	ldr r1, _080975AC @ =0x087E22EC
+	ldr r1, _080975AC @ =gAnim_Krow_Animate_1
 	movs r2, #0x30
 	bl AnimChannel_SetScript
 	cmp r0, #0
@@ -15041,12 +15054,12 @@ _08097550:
 	ldr r1, [r2, #0x1c]
 	adds r1, r1, r3
 	str r1, [r2, #0x1c]
-	ldr r1, _080975B0 @ =0x087E22E0
+	ldr r1, _080975B0 @ =gAnim_KrowGhost_Rise
 	movs r2, #0x60
 	bl AnimChannel_SetScriptKeepTime
 	ldr r0, [r4, #0x18]
 	ldr r0, [r0, #0x34]
-	ldr r1, _080975B4 @ =0x087E2314
+	ldr r1, _080975B4 @ =gAnim_Krow_Animate_4
 	movs r2, #0x60
 	bl AnimChannel_SetScriptKeepTime
 	ldr r0, [r4, #0xc]
@@ -15062,13 +15075,13 @@ _0809759C:
 	b _0809765A
 	.hword 0x0000 @ alignment padding
 _080975A8:
-	.word 0x087E2320
+	.word gAnim_Krow_Animate_5
 _080975AC:
-	.word 0x087E22EC
+	.word gAnim_Krow_Animate_1
 _080975B0:
-	.word 0x087E22E0
+	.word gAnim_KrowGhost_Rise
 _080975B4:
-	.word 0x087E2314
+	.word gAnim_Krow_Animate_4
 _080975B8:
 	ldr r2, [r4, #0x18]
 	cmp r3, #0
@@ -15078,21 +15091,21 @@ _080975B8:
 	ldr r0, [r2, #0x34]
 	str r1, [r0, #0x1c]
 _080975C6:
-	ldr r1, _080975E0 @ =0x087E233C
+	ldr r1, _080975E0 @ =gAnim_Krow_Animate_7
 	adds r0, r2, #0
 	movs r2, #0x30
 	bl AnimChannel_SetScript
 	ldr r0, [r4, #0x18]
 	ldr r0, [r0, #0x34]
-	ldr r1, _080975E4 @ =0x087E2308
+	ldr r1, _080975E4 @ =gAnim_Krow_Animate_3
 	movs r2, #0x30
 	bl AnimChannel_SetScript
 	b _0809765A
 	.hword 0x0000 @ alignment padding
 _080975E0:
-	.word 0x087E233C
+	.word gAnim_Krow_Animate_7
 _080975E4:
-	.word 0x087E2308
+	.word gAnim_Krow_Animate_3
 _080975E8:
 	cmp r3, #0
 	beq _080975F6
@@ -15114,7 +15127,7 @@ _080975F6:
 	movs r0, #1
 	b _08097620
 _0809760E:
-	ldr r1, _08097640 @ =0x087E22F8
+	ldr r1, _08097640 @ =gAnim_Krow_Animate_2
 	adds r0, r2, #0
 	movs r2, #0x10
 	bl AnimChannel_SetScript
@@ -15140,9 +15153,9 @@ _08097622:
 	b _08097658
 	.hword 0x0000 @ alignment padding
 _08097640:
-	.word 0x087E22F8
+	.word gAnim_Krow_Animate_2
 _08097644:
-	ldr r1, _08097660 @ =0x087E232C
+	ldr r1, _08097660 @ =gAnim_Krow_Animate_6
 	adds r0, r2, #0
 	movs r2, #0x10
 	bl AnimChannel_SetScript
@@ -15158,7 +15171,7 @@ _0809765A:
 	pop {r0}
 	bx r0
 _08097660:
-	.word 0x087E232C
+	.word gAnim_Krow_Animate_6
 
 	thumb_func_start Krow_AnimateCarry
 Krow_AnimateCarry:
@@ -15213,7 +15226,7 @@ Krow_SetSwoopTarget:
 	cmp r0, #0
 	beq _080976E0
 	ldr r3, [r2, #0x54]
-	ldr r1, _080976DC @ =0x087E238C
+	ldr r1, _080976DC @ =gKrowClawX
 	ldr r2, [r4, #0x18]
 	ldrh r0, [r2, #0x16]
 	lsls r0, r0, #0x10
@@ -15227,10 +15240,10 @@ Krow_SetSwoopTarget:
 	subs r0, r0, r1
 	b _080976FA
 _080976DC:
-	.word 0x087E238C
+	.word gKrowClawX
 _080976E0:
 	ldr r3, [r2, #0x54]
-	ldr r1, _0809771C @ =0x087E238C
+	ldr r1, _0809771C @ =gKrowClawX
 	ldr r2, [r4, #0x18]
 	ldrh r0, [r2, #0x16]
 	lsls r0, r0, #0x10
@@ -15244,7 +15257,7 @@ _080976E0:
 	adds r0, r0, r1
 _080976FA:
 	str r0, [r3]
-	ldr r1, _08097720 @ =0x087E23A4
+	ldr r1, _08097720 @ =gKrowClawY
 	ldrh r0, [r2, #0x16]
 	lsls r0, r0, #0x10
 	asrs r0, r0, #0x18
@@ -15261,9 +15274,9 @@ _080976FA:
 	bx r0
 	.hword 0x0000 @ alignment padding
 _0809771C:
-	.word 0x087E238C
+	.word gKrowClawX
 _08097720:
-	.word 0x087E23A4
+	.word gKrowClawY
 
 	thumb_func_start Krow_ResetAttackCounter
 Krow_ResetAttackCounter:
@@ -15300,7 +15313,7 @@ Krow_ChooseAttack:
 	ldr r1, [r3]
 	cmp r1, r0
 	ble _08097778
-	ldr r2, _08097774 @ =0x08097EC9
+	ldr r2, _08097774 @ =Krow_StateChooseHurtPath+1
 	adds r0, r3, #0
 	adds r1, r5, #0
 	bl Krow_StartPath1
@@ -15312,10 +15325,10 @@ _08097774:
 	.word Krow_StateChooseHurtPath+1
 _08097778:
 	ldr r1, [r3, #0x20]
-	ldr r0, _0809778C @ =0x08098195
+	ldr r0, _0809778C @ =Krow_StateFollowPath4+1
 	cmp r1, r0
 	bne _08097794
-	ldr r2, _08097790 @ =0x08097EC9
+	ldr r2, _08097790 @ =Krow_StateChooseHurtPath+1
 	adds r0, r3, #0
 	adds r1, r5, #0
 	bl Krow_StartPath0
@@ -15325,7 +15338,7 @@ _0809778C:
 _08097790:
 	.word Krow_StateChooseHurtPath+1
 _08097794:
-	ldr r2, _080977F0 @ =0x08097EC9
+	ldr r2, _080977F0 @ =Krow_StateChooseHurtPath+1
 	adds r0, r3, #0
 	adds r1, r5, #0
 	bl Krow_StartPath1
@@ -15339,7 +15352,7 @@ _080977A2:
 	movs r1, #0x9c
 	movs r2, #0x46
 	bl Actor_Spawn
-	ldr r2, _080977F4 @ =0x0300016C
+	ldr r2, _080977F4 @ =gActors
 	movs r1, #0x9c
 	muls r1, r0, r1
 	ldr r0, [r2]
@@ -15372,7 +15385,7 @@ _080977A2:
 _080977F0:
 	.word Krow_StateChooseHurtPath+1
 _080977F4:
-	.word 0x0300016C
+	.word gActors
 _080977F8:
 	.word 0xFFFFFD00
 _080977FC:
@@ -15475,7 +15488,7 @@ _080978B2:
 	ldr r0, [r5, #0x10]
 	cmp r0, #0
 	bne _080978C2
-	ldr r0, _080978E0 @ =0x080978E5
+	ldr r0, _080978E0 @ =Krow_StateWait+1
 	str r0, [r6, #0x20]
 _080978C2:
 	movs r0, #0
@@ -15630,9 +15643,9 @@ _080979CC:
 
 	thumb_func_start Krow_StartFlyToPoint
 Krow_StartFlyToPoint:
-	ldr r2, _080979E0 @ =0x08097911
+	ldr r2, _080979E0 @ =Krow_StateFlyToPoint+1
 	str r2, [r0, #0x20]
-	ldr r0, _080979E4 @ =0x080979E9
+	ldr r0, _080979E4 @ =Krow_StateSwoopToEgg+1
 	str r0, [r1, #0x7c]
 	bx lr
 	.hword 0x0000 @ alignment padding
@@ -15699,7 +15712,7 @@ _08097A4A:
 	ldrsh r0, [r2, r1]
 	cmp r0, #0
 	bne _08097A60
-	ldr r0, _08097A68 @ =0x08097A6D
+	ldr r0, _08097A68 @ =Krow_StateGrabEgg+1
 	str r0, [r5, #0x20]
 _08097A60:
 	pop {r4, r5}
@@ -15726,7 +15739,7 @@ Krow_StateGrabEgg:
 	asrs r2, r2, #8
 	movs r0, #0xcc
 	bl Actor_Spawn
-	ldr r2, _08097AF0 @ =0x0300016C
+	ldr r2, _08097AF0 @ =gActors
 	movs r1, #0x9c
 	muls r1, r0, r1
 	ldr r0, [r2]
@@ -15770,17 +15783,17 @@ _08097AD2:
 	ldr r1, [r6, #0x78]
 	cmp r1, #0
 	beq _08097AFC
-	ldr r0, _08097AF8 @ =0x08097B11
+	ldr r0, _08097AF8 @ =Krow_StateSwoopBack+1
 	b _08097AFE
 	.hword 0x0000 @ alignment padding
 _08097AF0:
-	.word 0x0300016C
+	.word gActors
 _08097AF4:
 	.word 0xFFFFFE80
 _08097AF8:
 	.word Krow_StateSwoopBack+1
 _08097AFC:
-	ldr r0, _08097B0C @ =0x08097BC1
+	ldr r0, _08097B0C @ =Krow_StateSwoopUp+1
 _08097AFE:
 	str r0, [r5, #0x20]
 	movs r0, #1
@@ -15859,7 +15872,7 @@ _08097B88:
 	cmp r0, #0
 	bne _08097BA8
 	str r0, [r5, #0x38]
-	ldr r0, _08097BA4 @ =0x08097C71
+	ldr r0, _08097BA4 @ =Krow_StateDropEgg+1
 	str r0, [r6, #0x20]
 	b _08097BB8
 _08097B9C:
@@ -15949,7 +15962,7 @@ _08097C38:
 	cmp r0, #0
 	bne _08097C58
 	str r4, [r5, #0x38]
-	ldr r0, _08097C54 @ =0x08097C71
+	ldr r0, _08097C54 @ =Krow_StateDropEgg+1
 	str r0, [r6, #0x20]
 	b _08097C68
 _08097C4C:
@@ -16015,7 +16028,7 @@ _08097C9C:
 	ands r0, r5
 	cmp r0, #0
 	beq _08097CEC
-	ldr r0, _08097CD4 @ =0x08097CF9
+	ldr r0, _08097CD4 @ =Krow_StateSwoopEnd+1
 	str r0, [r4, #0x20]
 	ldr r0, [r6, #0x54]
 	movs r1, #1
@@ -16030,7 +16043,7 @@ _08097CD8:
 	ands r0, r5
 	cmp r0, #0
 	bne _08097CEC
-	ldr r0, _08097CF4 @ =0x08097CF9
+	ldr r0, _08097CF4 @ =Krow_StateSwoopEnd+1
 	str r0, [r4, #0x20]
 	ldr r0, [r6, #0x54]
 	movs r1, #0
@@ -16068,7 +16081,7 @@ Krow_StateSwoopEnd:
 	ldr r1, [r5]
 	cmp r1, r0
 	bge _08097D44
-	ldr r2, _08097D40 @ =0x080979E9
+	ldr r2, _08097D40 @ =Krow_StateSwoopToEgg+1
 	adds r0, r5, #0
 	adds r1, r4, #0
 	bl Krow_StartPath1
@@ -16081,7 +16094,7 @@ _08097D3C:
 _08097D40:
 	.word Krow_StateSwoopToEgg+1
 _08097D44:
-	ldr r2, _08097D54 @ =0x080979E9
+	ldr r2, _08097D54 @ =Krow_StateSwoopToEgg+1
 	adds r0, r5, #0
 	adds r1, r4, #0
 	bl Krow_StartPath0
@@ -16101,7 +16114,7 @@ Krow_StartPath0:
 	adds r5, r0, #0
 	adds r4, r1, #0
 	mov r8, r2
-	ldr r0, _08097DB0 @ =0x08097991
+	ldr r0, _08097DB0 @ =Krow_StateFlyLine+1
 	str r0, [r5, #0x20]
 	movs r0, #0
 	bl PathPoints_FindById
@@ -16118,7 +16131,7 @@ Krow_StartPath0:
 	str r0, [sp]
 	adds r0, r6, #0
 	bl LineStep_Init
-	ldr r0, _08097DB4 @ =0x08097E71
+	ldr r0, _08097DB4 @ =Krow_StateFollowPath0+1
 	str r0, [r4, #0x7c]
 	movs r0, #0
 	str r0, [r4, #0x10]
@@ -16150,7 +16163,7 @@ Krow_StartPath1:
 	adds r5, r0, #0
 	adds r4, r1, #0
 	mov r8, r2
-	ldr r0, _08097E10 @ =0x08097991
+	ldr r0, _08097E10 @ =Krow_StateFlyLine+1
 	str r0, [r5, #0x20]
 	movs r0, #1
 	bl PathPoints_FindById
@@ -16167,7 +16180,7 @@ Krow_StartPath1:
 	str r0, [sp]
 	adds r0, r6, #0
 	bl LineStep_Init
-	ldr r0, _08097E14 @ =0x08097E19
+	ldr r0, _08097E14 @ =Krow_StateFollowPath1+1
 	str r0, [r4, #0x7c]
 	movs r0, #0
 	str r0, [r4, #0x10]
@@ -16315,7 +16328,7 @@ Krow_StartPath2:
 	sub sp, #4
 	adds r4, r0, #0
 	adds r5, r1, #0
-	ldr r0, _08097F3C @ =0x08097991
+	ldr r0, _08097F3C @ =Krow_StateFlyLine+1
 	str r0, [r4, #0x20]
 	movs r0, #2
 	bl PathPoints_FindById
@@ -16332,7 +16345,7 @@ Krow_StartPath2:
 	str r0, [sp]
 	adds r0, r6, #0
 	bl LineStep_Init
-	ldr r0, _08097F40 @ =0x08097FF9
+	ldr r0, _08097F40 @ =Krow_StateFollowPath2+1
 	str r0, [r5, #0x7c]
 	movs r0, #0
 	str r0, [r5, #0x10]
@@ -16356,7 +16369,7 @@ Krow_StartPath3:
 	sub sp, #4
 	adds r4, r0, #0
 	adds r5, r1, #0
-	ldr r0, _08097F8C @ =0x08097991
+	ldr r0, _08097F8C @ =Krow_StateFlyLine+1
 	str r0, [r4, #0x20]
 	movs r0, #3
 	bl PathPoints_FindById
@@ -16373,7 +16386,7 @@ Krow_StartPath3:
 	str r0, [sp]
 	adds r0, r6, #0
 	bl LineStep_Init
-	ldr r0, _08097F90 @ =0x08097F95
+	ldr r0, _08097F90 @ =Krow_StateFollowPath3+1
 	str r0, [r5, #0x7c]
 	movs r0, #0
 	str r0, [r5, #0x10]
@@ -16434,7 +16447,7 @@ _08097FCE:
 	bl MapNav_Step
 	cmp r0, #0
 	beq _08097FEC
-	ldr r0, _08097FF4 @ =0x0809805D
+	ldr r0, _08097FF4 @ =Krow_StateHurt+1
 	str r0, [r5, #0x20]
 _08097FEC:
 	pop {r4, r5}
@@ -16487,7 +16500,7 @@ _08098032:
 	bl MapNav_Step
 	cmp r0, #0
 	beq _08098050
-	ldr r0, _08098058 @ =0x0809805D
+	ldr r0, _08098058 @ =Krow_StateHurt+1
 	str r0, [r5, #0x20]
 _08098050:
 	pop {r4, r5}
@@ -16579,7 +16592,7 @@ _080980F2:
 	ldrsh r0, [r0, r7]
 	cmp r0, #0
 	bne _08098180
-	ldr r0, _08098144 @ =0x08097991
+	ldr r0, _08098144 @ =Krow_StateFlyLine+1
 	str r0, [r5, #0x20]
 	ldr r0, [r6, #0x38]
 	cmp r0, #1
@@ -16599,7 +16612,7 @@ _080980F2:
 	str r0, [sp]
 	adds r0, r4, #0
 	bl LineStep_Init
-	ldr r0, _08098148 @ =0x08098195
+	ldr r0, _08098148 @ =Krow_StateFollowPath4+1
 	b _08098170
 	.hword 0x0000 @ alignment padding
 _0809813C:
@@ -16626,7 +16639,7 @@ _0809814C:
 	str r0, [sp]
 	adds r0, r4, #0
 	bl LineStep_Init
-	ldr r0, _08098190 @ =0x080981E1
+	ldr r0, _08098190 @ =Krow_StateFollowPath5+1
 _08098170:
 	str r0, [r6, #0x7c]
 	movs r0, #0
@@ -16766,7 +16779,7 @@ _08098256:
 _08098272:
 	ldr r0, [r5, #0x18]
 	ldr r0, [r0, #0x34]
-	ldr r1, _080982A4 @ =0x087E2350
+	ldr r1, _080982A4 @ =gAnim_Krow_Defeated
 	movs r2, #0x18
 	bl AnimChannel_SetScript
 	adds r0, r4, #0
@@ -16788,7 +16801,7 @@ _0809829E:
 	pop {r0}
 	bx r0
 _080982A4:
-	.word 0x087E2350
+	.word gAnim_Krow_Defeated
 
 	thumb_func_start Krow_StateDefeatedFall
 Krow_StateDefeatedFall:
@@ -16891,7 +16904,7 @@ _08098342:
 	ldr r0, _0809837C @ =0x0000F7FF
 	ands r0, r1
 	strh r0, [r2]
-	ldr r0, _08098380 @ =0x08098385
+	ldr r0, _08098380 @ =Krow_StateSpawnPrize+1
 	str r0, [r5, #0x20]
 _08098374:
 	add sp, #4
@@ -16979,7 +16992,7 @@ KrowEgg_Init:
 	adds r0, r4, #0
 	movs r1, #4
 	bl Actor_SetDespawnShape
-	ldr r0, _08098430 @ =0x08098AC5
+	ldr r0, _08098430 @ =KrowEgg_StateCarried+1
 	str r0, [r4, #0x20]
 	pop {r4, r5}
 	pop {r0}
@@ -17063,13 +17076,14 @@ _080984AE:
 	cmp r0, #0x1d
 	bhi _08098560
 	lsls r0, r0, #2
-	ldr r1, _080984C0 @ =0x080984C4
+	ldr r1, _080984C0 @ =_080984C4
 	adds r0, r0, r1
 	ldr r0, [r0]
 	mov pc, r0
 	.hword 0x0000 @ alignment padding
 _080984C0:
-	.word 0x080984C4
+	.word _080984C4
+_080984C4: @ jump table
 	.word _08098560
 	.word _08098560
 	.word _08098560
@@ -17115,7 +17129,7 @@ _0809853C:
 	ldr r0, [r5, #0xc]
 	orrs r0, r4
 	str r0, [r5, #0xc]
-	ldr r0, _080985A8 @ =0x08098DA9
+	ldr r0, _080985A8 @ =KrowEgg_StateKnocked+1
 	str r0, [r5, #0x20]
 _08098560:
 	cmp r7, #0
@@ -17173,7 +17187,7 @@ KrowEgg_StartFall:
 	lsls r2, r2, #9
 	movs r0, #0x65
 	bl PlaySfx
-	ldr r0, _080985E4 @ =0x08098AE9
+	ldr r0, _080985E4 @ =KrowEgg_StateFall+1
 	str r0, [r5, #0x20]
 	cmp r4, #0
 	beq _080985DE
@@ -17219,7 +17233,7 @@ _0809861C:
 Krow_SetCarriedEgg:
 	push {lr}
 	ldr r1, [r0, #0x20]
-	ldr r0, _08098630 @ =0x080988D1
+	ldr r0, _08098630 @ =KrowEgg_StateIdle+1
 	cmp r1, r0
 	beq _08098634
 	movs r0, #0
@@ -17242,7 +17256,7 @@ KrowEgg_StartToss:
 	adds r1, r2, #0
 	adds r6, r3, #0
 	ldr r7, [sp, #0x14]
-	ldr r0, _0809866C @ =0x08098C11
+	ldr r0, _0809866C @ =KrowEgg_StateToss+1
 	str r0, [r4, #0x20]
 	adds r4, #0x80
 	ldr r0, [r4]
@@ -17268,7 +17282,7 @@ KrowEgg_StartRoll:
 	adds r1, r2, #0
 	adds r6, r3, #0
 	ldr r7, [sp, #0x14]
-	ldr r0, _080986A0 @ =0x08098CA9
+	ldr r0, _080986A0 @ =KrowEgg_StateRoll+1
 	str r0, [r4, #0x20]
 	adds r4, #0x80
 	ldr r0, [r4]
@@ -17497,7 +17511,7 @@ _0809885C:
 KrowEgg_ResetHitTimer:
 	push {lr}
 	ldr r1, [r0, #0x20]
-	ldr r0, _08098870 @ =0x080988AD
+	ldr r0, _08098870 @ =KrowEgg_StateHeld+1
 	cmp r1, r0
 	beq _08098874
 	movs r0, #0
@@ -17514,7 +17528,7 @@ _08098876:
 
 	thumb_func_start KrowEgg_SetDropState
 KrowEgg_SetDropState:
-	ldr r1, _08098884 @ =0x080989F5
+	ldr r1, _08098884 @ =KrowEgg_StateDropped+1
 	str r1, [r0, #0x20]
 	bx lr
 	.hword 0x0000 @ alignment padding
@@ -17523,7 +17537,7 @@ _08098884:
 
 	thumb_func_start KrowEgg_SetHeldState
 KrowEgg_SetHeldState:
-	ldr r1, _08098890 @ =0x080988AD
+	ldr r1, _08098890 @ =KrowEgg_StateHeld+1
 	str r1, [r0, #0x20]
 	bx lr
 	.hword 0x0000 @ alignment padding
@@ -17532,7 +17546,7 @@ _08098890:
 
 	thumb_func_start KrowEgg_SetPutDownState
 KrowEgg_SetPutDownState:
-	ldr r1, _0809889C @ =0x080988D1
+	ldr r1, _0809889C @ =KrowEgg_StateIdle+1
 	str r1, [r0, #0x20]
 	bx lr
 	.hword 0x0000 @ alignment padding
@@ -17541,7 +17555,7 @@ _0809889C:
 
 	thumb_func_start KrowEgg_SetThrownState
 KrowEgg_SetThrownState:
-	ldr r1, _080988A8 @ =0x08098925
+	ldr r1, _080988A8 @ =KrowEgg_StateThrown+1
 	str r1, [r0, #0x20]
 	bx lr
 	.hword 0x0000 @ alignment padding
@@ -17606,7 +17620,7 @@ _08098908:
 	lsls r1, r1, #1
 	cmp r0, r1
 	bne _0809891A
-	ldr r0, _08098920 @ =0x08098E39
+	ldr r0, _08098920 @ =KrowEgg_StateHatch+1
 	str r0, [r4, #0x20]
 _0809891A:
 	pop {r4}
@@ -17944,7 +17958,7 @@ _08098B96:
 	movs r0, #8
 	movs r1, #0xe9
 	bl PlaySfxDelayed
-	ldr r0, _08098C0C @ =0x080988D1
+	ldr r0, _08098C0C @ =KrowEgg_StateIdle+1
 	str r0, [r6, #0x20]
 _08098BD6:
 	adds r4, r5, #0
@@ -18146,7 +18160,7 @@ _08098D2E:
 	adds r2, r4, #0
 	adds r3, r5, #0
 	bl PlaySfxDelayed
-	ldr r0, _08098DA0 @ =0x080988D1
+	ldr r0, _08098DA0 @ =KrowEgg_StateIdle+1
 	str r0, [r6, #0x20]
 _08098D70:
 	ldr r0, [r7]
@@ -18241,7 +18255,7 @@ _08098DD4:
 	adds r2, r4, #0
 	adds r3, r6, #0
 	bl PlaySfxDelayed
-	ldr r0, _08098E34 @ =0x080988D1
+	ldr r0, _08098E34 @ =KrowEgg_StateIdle+1
 	str r0, [r5, #0x20]
 _08098E2E:
 	pop {r4, r5, r6}
@@ -18317,11 +18331,11 @@ Kruncha_HandleContacts:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	ldr r0, [r4, #0x28]
-	ldr r5, _08098ED0 @ =0x08099431
+	ldr r5, _08098ED0 @ =Kruncha_StateDefeated+1
 	cmp r0, #0x1d
 	bhi _08098F7A
 	lsls r0, r0, #2
-	ldr r1, _08098ED4 @ =0x08098ED8
+	ldr r1, _08098ED4 @ =_08098ED8
 	adds r0, r0, r1
 	ldr r0, [r0]
 	mov pc, r0
@@ -18329,7 +18343,8 @@ Kruncha_HandleContacts:
 _08098ED0:
 	.word Kruncha_StateDefeated+1
 _08098ED4:
-	.word 0x08098ED8
+	.word _08098ED8
+_08098ED8: @ jump table
 	.word _08098F7A
 	.word _08098F7A
 	.word _08098F7A
@@ -18366,7 +18381,7 @@ _08098F50:
 	lsls r1, r1, #9
 	orrs r0, r1
 	str r0, [r4, #0xc]
-	ldr r0, _08098F64 @ =0x08099431
+	ldr r0, _08098F64 @ =Kruncha_StateDefeated+1
 	str r0, [r4, #0x1c]
 	str r0, [r4, #0x20]
 	adds r5, r0, #0
@@ -18379,10 +18394,10 @@ _08098F68:
 	lsls r1, r1, #9
 	orrs r0, r1
 	str r0, [r4, #0xc]
-	ldr r0, _08098FA4 @ =0x080992C9
+	ldr r0, _08098FA4 @ =Kruncha_StateGetAngry+1
 	str r0, [r4, #0x1c]
 	str r0, [r4, #0x20]
-	ldr r5, _08098FA8 @ =0x08099431
+	ldr r5, _08098FA8 @ =Kruncha_StateDefeated+1
 _08098F7A:
 	ldr r0, [r4, #0x20]
 	cmp r0, r5
@@ -18462,8 +18477,8 @@ _08098FC4:
 	ldr r2, [r4, #4]
 	bl Terrain_GetGroundY
 	str r0, [r4, #4]
-	ldr r1, _08099044 @ =0x087DEA20
-	ldr r0, _08099048 @ =0x080D3CE8
+	ldr r1, _08099044 @ =gSolidTypesEnemy
+	ldr r0, _08099048 @ =gSolidTypesEnemyCount
 	ldr r2, [r0]
 	adds r0, r4, #0
 	bl Mover_AddSolidTypes
@@ -18474,7 +18489,7 @@ _08098FC4:
 	strh r0, [r1, #0x24]
 	adds r0, r4, #0
 	bl Photo_InitIconStub
-	ldr r0, _0809904C @ =0x080991B1
+	ldr r0, _0809904C @ =Kruncha_StateWalk+1
 	str r0, [r4, #0x20]
 	pop {r4}
 	pop {r0}
@@ -18487,9 +18502,9 @@ _0809903C:
 _08099040:
 	.word gTerrain
 _08099044:
-	.word 0x087DEA20
+	.word gSolidTypesEnemy
 _08099048:
-	.word 0x080D3CE8
+	.word gSolidTypesEnemyCount
 _0809904C:
 	.word Kruncha_StateWalk+1
 
@@ -18522,7 +18537,7 @@ _08099076:
 	subs r1, r1, r0
 	asrs r1, r1, #6
 	str r1, [r4, #0x78]
-	ldr r0, _08099094 @ =0x08099181
+	ldr r0, _08099094 @ =Kruncha_StateWait+1
 	str r0, [r4, #0x20]
 _0809908C:
 	pop {r4}
@@ -18561,7 +18576,7 @@ _080990BE:
 	subs r1, r1, r0
 	asrs r1, r1, #6
 	str r1, [r4, #0x78]
-	ldr r0, _080990DC @ =0x08099181
+	ldr r0, _080990DC @ =Kruncha_StateWait+1
 	str r0, [r4, #0x20]
 _080990D4:
 	pop {r4}
@@ -18664,18 +18679,18 @@ Kruncha_StateWait:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, [r4, #0x18]
-	ldr r1, _0809919C @ =0x087E23D4
+	ldr r1, _0809919C @ =gAnim_Kruncha_Angry
 	movs r2, #0x45
 	bl AnimChannel_SetScriptKeepTime
 	ldr r0, [r4, #0x78]
 	cmp r0, #0
 	bne _080991A4
-	ldr r0, _080991A0 @ =0x080991B1
+	ldr r0, _080991A0 @ =Kruncha_StateWalk+1
 	str r0, [r4, #0x20]
 	b _080991A8
 	.hword 0x0000 @ alignment padding
 _0809919C:
-	.word 0x087E23D4
+	.word gAnim_Kruncha_Angry
 _080991A0:
 	.word Kruncha_StateWalk+1
 _080991A4:
@@ -18702,7 +18717,7 @@ Kruncha_StateWalk:
 	str r0, [r1, #0x1c]
 _080991C6:
 	ldr r0, [r6, #0x18]
-	ldr r1, _08099244 @ =0x087E23D4
+	ldr r1, _08099244 @ =gAnim_Kruncha_Angry
 	movs r2, #0x45
 	bl AnimChannel_SetScriptKeepTime
 	adds r4, r6, #0
@@ -18754,7 +18769,7 @@ _0809922C:
 	ands r0, r1
 	cmp r0, #0
 	beq _0809923C
-	ldr r0, _08099248 @ =0x0809924D
+	ldr r0, _08099248 @ =Kruncha_StateTurn+1
 	str r0, [r6, #0x20]
 _0809923C:
 	pop {r4, r5, r6, r7}
@@ -18762,7 +18777,7 @@ _0809923C:
 	bx r0
 	.hword 0x0000 @ alignment padding
 _08099244:
-	.word 0x087E23D4
+	.word gAnim_Kruncha_Angry
 _08099248:
 	.word Kruncha_StateTurn+1
 
@@ -18788,7 +18803,7 @@ _08099264:
 	beq _08099290
 	b _080992A4
 _08099270:
-	ldr r1, _0809928C @ =0x087E23C0
+	ldr r1, _0809928C @ =gAnim_Kruncha_Turn
 	adds r0, r5, #0
 	movs r2, #0x50
 	bl Actor_SetScript
@@ -18802,16 +18817,16 @@ _08099270:
 	b _080992A4
 	.hword 0x0000 @ alignment padding
 _0809928C:
-	.word 0x087E23C0
+	.word gAnim_Kruncha_Turn
 _08099290:
-	ldr r1, _080992C0 @ =0x087E23C0
+	ldr r1, _080992C0 @ =gAnim_Kruncha_Turn
 	movs r2, #0x50
 	rsbs r2, r2, #0
 	adds r0, r5, #0
 	bl Actor_SetScript
 	cmp r0, #0
 	beq _080992A4
-	ldr r0, _080992C4 @ =0x080991B1
+	ldr r0, _080992C4 @ =Kruncha_StateWalk+1
 	str r0, [r5, #0x20]
 _080992A4:
 	adds r4, r5, #0
@@ -18827,7 +18842,7 @@ _080992A4:
 	bx r0
 	.hword 0x0000 @ alignment padding
 _080992C0:
-	.word 0x087E23C0
+	.word gAnim_Kruncha_Turn
 _080992C4:
 	.word Kruncha_StateWalk+1
 
@@ -18873,12 +18888,12 @@ Kruncha_StateGetAngry:
 	bl PlaySfxDelayed
 _0809931C:
 	ldr r0, [r4, #0x18]
-	ldr r1, _08099344 @ =0x087E240C
+	ldr r1, _08099344 @ =gAnim_Kruncha_GetAngry
 	movs r2, #0x60
 	bl AnimChannel_SetScript
 	cmp r0, #0
 	beq _08099356
-	ldr r0, _08099348 @ =0x0809935D
+	ldr r0, _08099348 @ =Kruncha_StateAngry+1
 	str r0, [r4, #0x20]
 	adds r0, r4, #0
 	adds r0, #0x80
@@ -18892,7 +18907,7 @@ _0809931C:
 	b _08099354
 	.hword 0x0000 @ alignment padding
 _08099344:
-	.word 0x087E240C
+	.word gAnim_Kruncha_GetAngry
 _08099348:
 	.word Kruncha_StateAngry+1
 _0809934C:
@@ -18972,7 +18987,7 @@ _080993C0:
 	eors r0, r2
 	str r0, [r5, #0xc]
 _080993D4:
-	ldr r1, _08099428 @ =0x087E23D4
+	ldr r1, _08099428 @ =gAnim_Kruncha_Angry
 	adds r0, r5, #0
 	movs r2, #0x8a
 	bl Actor_SetScriptKeepTime
@@ -19002,7 +19017,7 @@ _080993D4:
 	lsls r0, r0, #0x10
 	asrs r0, r0, #0x11
 	strh r0, [r1]
-	ldr r0, _0809942C @ =0x080991B1
+	ldr r0, _0809942C @ =Kruncha_StateWalk+1
 	str r0, [r5, #0x20]
 	str r0, [r5, #0x1c]
 _08099422:
@@ -19010,7 +19025,7 @@ _08099422:
 	pop {r0}
 	bx r0
 _08099428:
-	.word 0x087E23D4
+	.word gAnim_Kruncha_Angry
 _0809942C:
 	.word Kruncha_StateWalk+1
 
@@ -19078,7 +19093,7 @@ _080994AA:
 	ldr r2, [r4]
 	adds r0, r6, #0
 	bl Motion_Apply
-	ldr r1, _080994F8 @ =0x087E23E4
+	ldr r1, _080994F8 @ =gAnim_Kruncha_Defeated
 	adds r0, r6, #0
 	movs r2, #0x30
 	bl Actor_SetScript
@@ -19106,12 +19121,12 @@ _080994F0:
 _080994F4:
 	.word 0x0000CA40
 _080994F8:
-	.word 0x087E23E4
+	.word gAnim_Kruncha_Defeated
 
 	thumb_func_start Kudgel_StartFight
 Kudgel_StartFight:
 	push {lr}
-	ldr r0, _08099518 @ =0x0300016C
+	ldr r0, _08099518 @ =gActors
 	ldr r2, [r0]
 	movs r0, #0xd2
 	adds r1, r2, #0
@@ -19123,7 +19138,7 @@ Kudgel_StartFight:
 	bx r0
 	.hword 0x0000 @ alignment padding
 _08099518:
-	.word 0x0300016C
+	.word gActors
 
 	thumb_func_start Kudgel_Init
 Kudgel_Init:
@@ -19133,7 +19148,7 @@ Kudgel_Init:
 	movs r1, #8
 	bl AllocA
 	str r0, [r4, #0x7c]
-	ldr r1, _080995BC @ =0x080D6180
+	ldr r1, _080995BC @ =gKudgelPattern
 	str r1, [r0, #0xc]
 	movs r0, #0xe4
 	bl AnimBank_Load
@@ -19196,13 +19211,13 @@ Kudgel_Init:
 	adds r0, r4, #0
 	movs r1, #1
 	bl Actor_SetDespawnShape
-	ldr r0, _080995C8 @ =0x080996F1
+	ldr r0, _080995C8 @ =Kudgel_StateNone+1
 	str r0, [r4, #0x20]
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
 _080995BC:
-	.word 0x080D6180
+	.word gKudgelPattern
 _080995C0:
 	.word 0x0000FFD8
 _080995C4:
@@ -19335,7 +19350,7 @@ Kudgel_NextPhase:
 	adds r4, r0, #0
 	ldr r2, [r1, #0xc]
 	ldr r0, [r2]
-	ldr r3, _080996C4 @ =0x080996E1
+	ldr r3, _080996C4 @ =Kudgel_StateIdle+1
 	cmp r0, r3
 	beq _080996B6
 _080996AA:
@@ -19466,7 +19481,7 @@ _08099786:
 	adds r0, r5, #0
 	bl Motion_Apply
 	ldr r0, [r5, #0x18]
-	ldr r1, _080997D8 @ =0x087E246C
+	ldr r1, _080997D8 @ =gAnim_Kudgel_KnockedBack
 	movs r2, #0x30
 	bl AnimChannel_SetScript
 	cmp r0, #0
@@ -19496,7 +19511,7 @@ _080997D0:
 _080997D4:
 	.word 0x000400FF
 _080997D8:
-	.word 0x087E246C
+	.word gAnim_Kudgel_KnockedBack
 
 	thumb_func_start Kudgel_StateRaiseClub
 Kudgel_StateRaiseClub:
@@ -19538,7 +19553,7 @@ _080997FA:
 	bl PlaySfx
 _08099826:
 	ldr r0, [r4, #0x18]
-	ldr r1, _08099840 @ =0x087E2420
+	ldr r1, _08099840 @ =gAnim_Kudgel_RaiseClub
 	movs r2, #0x30
 	bl AnimChannel_SetScriptKeepTime
 	ldr r0, [r4, #0x78]
@@ -19549,7 +19564,7 @@ _08099826:
 	bl Kudgel_StorePosition
 	b _08099848
 _08099840:
-	.word 0x087E2420
+	.word gAnim_Kudgel_RaiseClub
 _08099844:
 	subs r0, #1
 	str r0, [r4, #0x78]
@@ -19589,7 +19604,7 @@ _0809987C:
 	adds r0, r5, #0
 	bl Motion_Apply
 	ldr r0, [r5, #0x18]
-	ldr r1, _080998AC @ =0x087E242C
+	ldr r1, _080998AC @ =gAnim_Kudgel_Hop
 	movs r2, #0x30
 	bl AnimChannel_SetScript
 	ldr r0, [r5, #4]
@@ -19605,7 +19620,7 @@ _080998A2:
 _080998A8:
 	.word 0xFFFFFD00
 _080998AC:
-	.word 0x087E242C
+	.word gAnim_Kudgel_Hop
 
 	thumb_func_start Kudgel_StateLandFirst
 Kudgel_StateLandFirst:
@@ -19658,7 +19673,7 @@ _080998EE:
 	movs r0, #0x1a
 	movs r1, #0xd2
 	bl PlaySfx
-	ldr r0, _08099928 @ =0x08099AE9
+	ldr r0, _08099928 @ =Kudgel_StateLanded+1
 	str r0, [r4, #0x20]
 	bl RoomFxOverlay_Init
 _0809991E:
@@ -19751,7 +19766,7 @@ _08099996:
 	bl PlaySfx
 	movs r0, #0x54
 	str r0, [r4, #0x24]
-	ldr r0, _080999E4 @ =0x08099AE9
+	ldr r0, _080999E4 @ =Kudgel_StateLanded+1
 	str r0, [r4, #0x20]
 _080999D2:
 	pop {r4}
@@ -19880,7 +19895,7 @@ _08099A9E:
 	lsls r2, r2, #7
 	movs r0, #0x1a
 	bl PlaySfx
-	ldr r0, _08099AE4 @ =0x08099AE9
+	ldr r0, _08099AE4 @ =Kudgel_StateLanded+1
 	str r0, [r5, #0x20]
 _08099AD6:
 	pop {r4, r5, r6}
@@ -19956,7 +19971,7 @@ Kudgel_StateLanded:
 	str r4, [r0, #0x1c]
 _08099B62:
 	ldr r0, [r7, #0x18]
-	ldr r1, _08099B88 @ =0x087E2438
+	ldr r1, _08099B88 @ =gAnim_Kudgel_Landed
 	movs r2, #0x60
 	bl AnimChannel_SetScript
 	cmp r0, #0
@@ -19974,7 +19989,7 @@ _08099B78:
 _08099B84:
 	.word 0x0000FF40
 _08099B88:
-	.word 0x087E2438
+	.word gAnim_Kudgel_Landed
 
 	thumb_func_start Kudgel_StateShockwave
 Kudgel_StateShockwave:
@@ -20029,7 +20044,7 @@ Kudgel_StateSwingClub:
 	str r0, [r1, #0x1c]
 _08099BEE:
 	ldr r0, [r4, #0x18]
-	ldr r1, _08099C80 @ =0x087E244C
+	ldr r1, _08099C80 @ =gAnim_Kudgel_SwingClub
 	movs r2, #0x40
 	bl AnimChannel_SetScript
 	cmp r0, #0
@@ -20072,7 +20087,7 @@ _08099C28:
 	movs r0, #0x66
 	bl PlaySfx
 _08099C4C:
-	ldr r1, _08099C84 @ =0x087E248C
+	ldr r1, _08099C84 @ =gKudgelClubHitboxes
 	ldr r0, [r4, #0x18]
 	ldrh r0, [r0, #0x16]
 	lsls r0, r0, #0x10
@@ -20098,9 +20113,9 @@ _08099C4C:
 	bx r0
 	.hword 0x0000 @ alignment padding
 _08099C80:
-	.word 0x087E244C
+	.word gAnim_Kudgel_SwingClub
 _08099C84:
-	.word 0x087E248C
+	.word gKudgelClubHitboxes
 
 	thumb_func_start Kudgel_StateHop
 Kudgel_StateHop:
@@ -20143,7 +20158,7 @@ _08099CCE:
 	adds r0, r5, #0
 	bl Motion_Apply
 	ldr r0, [r5, #0x18]
-	ldr r1, _08099D24 @ =0x087E242C
+	ldr r1, _08099D24 @ =gAnim_Kudgel_Hop
 	movs r2, #0x30
 	bl AnimChannel_SetScript
 	adds r0, r5, #0
@@ -20165,7 +20180,7 @@ _08099CCE:
 	bl PlaySfx
 	movs r0, #0x10
 	bl ScreenShake_Start
-	ldr r0, _08099D28 @ =0x08099AE9
+	ldr r0, _08099D28 @ =Kudgel_StateLanded+1
 	str r0, [r5, #0x20]
 _08099D16:
 	pop {r4, r5}
@@ -20176,7 +20191,7 @@ _08099D1C:
 _08099D20:
 	.word 0x000400FF
 _08099D24:
-	.word 0x087E242C
+	.word gAnim_Kudgel_Hop
 _08099D28:
 	.word Kudgel_StateLanded+1
 
@@ -20203,7 +20218,7 @@ _08099D40:
 	rsbs r2, r2, #0
 	movs r0, #0xf
 	bl Actor_Spawn
-	ldr r2, _08099D78 @ =0x0300016C
+	ldr r2, _08099D78 @ =gActors
 	movs r1, #0x9c
 	muls r1, r0, r1
 	ldr r0, [r2]
@@ -20221,7 +20236,7 @@ _08099D66:
 _08099D74:
 	.word gBackground
 _08099D78:
-	.word 0x0300016C
+	.word gActors
 
 	thumb_func_start Kudgel_StateWindUp
 Kudgel_StateWindUp:
@@ -20265,7 +20280,7 @@ _08099DA8:
 	str r2, [r4, #0xc]
 _08099DC4:
 	ldr r0, [r4, #0x18]
-	ldr r1, _08099E0C @ =0x087E2420
+	ldr r1, _08099E0C @ =gAnim_Kudgel_RaiseClub
 	movs r2, #0x30
 	bl AnimChannel_SetScriptKeepTime
 	ldr r1, [r4, #0x18]
@@ -20298,7 +20313,7 @@ _08099DF8:
 _08099E08:
 	.word gPlayerActor
 _08099E0C:
-	.word 0x087E2420
+	.word gAnim_Kudgel_RaiseClub
 _08099E10:
 	subs r0, #1
 	str r0, [r4, #0x78]
@@ -20306,7 +20321,7 @@ _08099E10:
 	bl Kudgel_FacePlayer
 	cmp r0, #0
 	beq _08099E22
-	ldr r0, _08099E28 @ =0x08099BD5
+	ldr r0, _08099E28 @ =Kudgel_StateSwingClub+1
 	str r0, [r4, #0x20]
 _08099E22:
 	pop {r4, r5}
@@ -20388,7 +20403,7 @@ _08099E82:
 	str r1, [r5, #0xc]
 _08099EBE:
 	ldr r0, [r5, #0x18]
-	ldr r1, _08099F24 @ =0x087E242C
+	ldr r1, _08099F24 @ =gAnim_Kudgel_Hop
 	movs r2, #0x30
 	bl AnimChannel_SetScript
 	adds r6, r5, #0
@@ -20421,7 +20436,7 @@ _08099EBE:
 	adds r1, r4, #0
 	bl PlaySfx
 _08099F0A:
-	ldr r0, _08099F28 @ =0x08099AE9
+	ldr r0, _08099F28 @ =Kudgel_StateLanded+1
 	str r0, [r5, #0x20]
 	movs r0, #0
 	str r0, [r5, #0x6c]
@@ -20435,7 +20450,7 @@ _08099F1C:
 _08099F20:
 	.word 0x000400FF
 _08099F24:
-	.word 0x087E242C
+	.word gAnim_Kudgel_Hop
 _08099F28:
 	.word Kudgel_StateLanded+1
 _08099F2C:
@@ -20504,7 +20519,7 @@ _08099F98:
 	adds r0, r5, #0
 	bl Motion_Apply
 	ldr r0, [r5, #0x18]
-	ldr r1, _08099FD4 @ =0x087E2478
+	ldr r1, _08099FD4 @ =gAnim_Kudgel_LeapOffscreen
 	movs r2, #0x30
 	bl AnimChannel_SetScript
 	ldr r0, [r5, #4]
@@ -20522,7 +20537,7 @@ _08099FCC:
 _08099FD0:
 	.word 0xFFFFF3FF
 _08099FD4:
-	.word 0x087E2478
+	.word gAnim_Kudgel_LeapOffscreen
 
 	thumb_func_start Kudgel_StateFallWithSfx
 Kudgel_StateFallWithSfx:
@@ -20586,7 +20601,7 @@ _0809A032:
 	adds r0, r5, #0
 	bl Motion_Apply
 	ldr r0, [r5, #0x18]
-	ldr r1, _0809A0D8 @ =0x087E2484
+	ldr r1, _0809A0D8 @ =gAnim_Kudgel_FallWithSfx
 	movs r2, #0x40
 	bl AnimChannel_SetScriptKeepTime
 	movs r0, #3
@@ -20645,7 +20660,7 @@ _0809A0D2:
 	pop {r0}
 	bx r0
 _0809A0D8:
-	.word 0x087E2484
+	.word gAnim_Kudgel_FallWithSfx
 _0809A0DC:
 	.word 0xFFFFF800
 _0809A0E0:
@@ -20656,11 +20671,11 @@ Kutlass_HandleContacts:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	ldr r0, [r4, #0x28]
-	ldr r5, _0809A0FC @ =0x0809A859
+	ldr r5, _0809A0FC @ =Kutlass_StateDefeated+1
 	cmp r0, #0x1d
 	bhi _0809A18E
 	lsls r0, r0, #2
-	ldr r1, _0809A100 @ =0x0809A104
+	ldr r1, _0809A100 @ =_0809A104
 	adds r0, r0, r1
 	ldr r0, [r0]
 	mov pc, r0
@@ -20668,7 +20683,8 @@ Kutlass_HandleContacts:
 _0809A0FC:
 	.word Kutlass_StateDefeated+1
 _0809A100:
-	.word 0x0809A104
+	.word _0809A104
+_0809A104: @ jump table
 	.word _0809A18E
 	.word _0809A18E
 	.word _0809A18E
@@ -20705,7 +20721,7 @@ _0809A17C:
 	lsls r1, r1, #9
 	orrs r0, r1
 	str r0, [r4, #0xc]
-	ldr r0, _0809A1B8 @ =0x0809A859
+	ldr r0, _0809A1B8 @ =Kutlass_StateDefeated+1
 	str r0, [r4, #0x1c]
 	str r0, [r4, #0x20]
 	adds r5, r0, #0
@@ -20823,8 +20839,8 @@ _0809A21C:
 	ldr r2, [r5, #4]
 	bl Terrain_GetGroundY
 	str r0, [r5, #4]
-	ldr r1, _0809A29C @ =0x087DEA20
-	ldr r0, _0809A2A0 @ =0x080D3CE8
+	ldr r1, _0809A29C @ =gSolidTypesEnemy
+	ldr r0, _0809A2A0 @ =gSolidTypesEnemyCount
 	ldr r2, [r0]
 	adds r0, r5, #0
 	bl Mover_AddSolidTypes
@@ -20840,7 +20856,7 @@ _0809A21C:
 	cmp r0, #0
 	beq _0809A2A8
 _0809A28C:
-	ldr r0, _0809A2A4 @ =0x0809A455
+	ldr r0, _0809A2A4 @ =Kutlass_StateWalk+1
 	b _0809A2AA
 _0809A290:
 	.word 0x0000FFD8
@@ -20849,13 +20865,13 @@ _0809A294:
 _0809A298:
 	.word gTerrain
 _0809A29C:
-	.word 0x087DEA20
+	.word gSolidTypesEnemy
 _0809A2A0:
-	.word 0x080D3CE8
+	.word gSolidTypesEnemyCount
 _0809A2A4:
 	.word Kutlass_StateWalk+1
 _0809A2A8:
-	ldr r0, _0809A2B8 @ =0x0809A4D1
+	ldr r0, _0809A2B8 @ =Kutlass_StateFall+1
 _0809A2AA:
 	str r0, [r5, #0x20]
 	adds r0, r5, #0
@@ -20934,8 +20950,8 @@ Kutlass_Destroy:
 Kutlass_IsPlayerInSwingRange:
 	push {r4, r5, lr}
 	adds r5, r0, #0
-	ldr r2, _0809A36C @ =0x0300016C
-	ldr r0, _0809A370 @ =0x030003C4
+	ldr r2, _0809A36C @ =gActors
+	ldr r0, _0809A370 @ =gPlayerActorIndex
 	ldr r1, [r0]
 	movs r0, #0x9c
 	muls r1, r0, r1
@@ -20961,9 +20977,9 @@ _0809A368:
 	movs r0, #1
 	b _0809A37E
 _0809A36C:
-	.word 0x0300016C
+	.word gActors
 _0809A370:
-	.word 0x030003C4
+	.word gPlayerActorIndex
 _0809A374:
 	ldr r2, _0809A384 @ =0xFFFFD800
 	adds r0, r0, r2
@@ -20982,8 +20998,8 @@ _0809A384:
 Kutlass_IsPlayerNear:
 	push {r4, r5, lr}
 	adds r5, r0, #0
-	ldr r2, _0809A3C0 @ =0x0300016C
-	ldr r0, _0809A3C4 @ =0x030003C4
+	ldr r2, _0809A3C0 @ =gActors
+	ldr r0, _0809A3C4 @ =gPlayerActorIndex
 	ldr r1, [r0]
 	movs r0, #0x9c
 	muls r1, r0, r1
@@ -21009,9 +21025,9 @@ _0809A3BC:
 	movs r0, #1
 	b _0809A3D2
 _0809A3C0:
-	.word 0x0300016C
+	.word gActors
 _0809A3C4:
-	.word 0x030003C4
+	.word gPlayerActorIndex
 _0809A3C8:
 	ldr r2, _0809A3D8 @ =0xFFFFD800
 	adds r0, r0, r2
@@ -21054,7 +21070,7 @@ _0809A404:
 	movs r0, #1
 	str r0, [r2, #0xc]
 _0809A40C:
-	ldr r0, _0809A44C @ =0x0809A455
+	ldr r0, _0809A44C @ =Kutlass_StateWalk+1
 	mov r1, ip
 	str r0, [r1, #0x20]
 	adds r1, #0x80
@@ -21069,7 +21085,7 @@ _0809A40C:
 	ands r0, r1
 	cmp r0, #0
 	bne _0809A42E
-	ldr r0, _0809A450 @ =0x0809A521
+	ldr r0, _0809A450 @ =Kutlass_StateTurn+1
 	str r0, [r4, #0x20]
 _0809A42E:
 	ldr r0, [r2]
@@ -21081,7 +21097,7 @@ _0809A42E:
 	ands r0, r1
 	cmp r0, #0
 	beq _0809A444
-	ldr r0, _0809A450 @ =0x0809A521
+	ldr r0, _0809A450 @ =Kutlass_StateTurn+1
 	str r0, [r2, #0x20]
 _0809A444:
 	pop {r4}
@@ -21108,7 +21124,7 @@ Kutlass_StateWalk:
 	str r0, [r1, #0x1c]
 _0809A46A:
 	ldr r0, [r6, #0x18]
-	ldr r1, _0809A4A8 @ =0x087E2508
+	ldr r1, _0809A4A8 @ =gAnim_Kutlass_Charge
 	movs r2, #0x40
 	bl AnimChannel_SetScriptKeepTime
 	adds r5, r6, #4
@@ -21130,12 +21146,12 @@ _0809A46A:
 	ands r0, r1
 	cmp r0, #0
 	beq _0809A4B0
-	ldr r0, _0809A4AC @ =0x0809A521
+	ldr r0, _0809A4AC @ =Kutlass_StateTurn+1
 	str r0, [r6, #0x20]
 	b _0809A4B8
 	.hword 0x0000 @ alignment padding
 _0809A4A8:
-	.word 0x087E2508
+	.word gAnim_Kutlass_Charge
 _0809A4AC:
 	.word Kutlass_StateTurn+1
 _0809A4B0:
@@ -21147,7 +21163,7 @@ _0809A4B8:
 	bl Kutlass_IsPlayerNear
 	cmp r0, #0
 	beq _0809A4C6
-	ldr r0, _0809A4CC @ =0x0809A59D
+	ldr r0, _0809A4CC @ =Kutlass_StateCharge+1
 	str r0, [r6, #0x20]
 _0809A4C6:
 	pop {r4, r5, r6}
@@ -21186,7 +21202,7 @@ _0809A4F6:
 	adds r0, r5, #0
 	bl Motion_Apply
 	ldr r0, [r5, #0x18]
-	ldr r1, _0809A51C @ =0x087E2508
+	ldr r1, _0809A51C @ =gAnim_Kutlass_Charge
 	movs r2, #0x40
 	bl AnimChannel_SetScriptKeepTime
 	pop {r4, r5}
@@ -21194,7 +21210,7 @@ _0809A4F6:
 	bx r0
 	.hword 0x0000 @ alignment padding
 _0809A51C:
-	.word 0x087E2508
+	.word gAnim_Kutlass_Charge
 
 	thumb_func_start Kutlass_StateTurn
 Kutlass_StateTurn:
@@ -21219,7 +21235,7 @@ _0809A538:
 	b _0809A578
 _0809A544:
 	ldr r0, [r5, #0x18]
-	ldr r1, _0809A560 @ =0x087E24F0
+	ldr r1, _0809A560 @ =gAnim_Kutlass_Turn
 	movs r2, #0x40
 	bl AnimChannel_SetScript
 	cmp r0, #0
@@ -21232,16 +21248,16 @@ _0809A544:
 	b _0809A578
 	.hword 0x0000 @ alignment padding
 _0809A560:
-	.word 0x087E24F0
+	.word gAnim_Kutlass_Turn
 _0809A564:
 	ldr r0, [r5, #0x18]
-	ldr r1, _0809A594 @ =0x087E24F0
+	ldr r1, _0809A594 @ =gAnim_Kutlass_Turn
 	movs r2, #0x40
 	rsbs r2, r2, #0
 	bl AnimChannel_SetScript
 	cmp r0, #0
 	beq _0809A578
-	ldr r0, _0809A598 @ =0x0809A455
+	ldr r0, _0809A598 @ =Kutlass_StateWalk+1
 	str r0, [r5, #0x20]
 _0809A578:
 	adds r4, r5, #0
@@ -21257,7 +21273,7 @@ _0809A578:
 	bx r0
 	.hword 0x0000 @ alignment padding
 _0809A594:
-	.word 0x087E24F0
+	.word gAnim_Kutlass_Turn
 _0809A598:
 	.word Kutlass_StateWalk+1
 
@@ -21314,7 +21330,7 @@ _0809A5EA:
 	bl PlaySfx
 _0809A602:
 	ldr r0, [r5, #0x18]
-	ldr r1, _0809A648 @ =0x087E2508
+	ldr r1, _0809A648 @ =gAnim_Kutlass_Charge
 	movs r2, #0x80
 	bl AnimChannel_SetScriptKeepTime
 	adds r4, r5, #0
@@ -21337,7 +21353,7 @@ _0809A602:
 	cmp r0, #0
 	beq _0809A63C
 _0809A638:
-	ldr r0, _0809A64C @ =0x0809A651
+	ldr r0, _0809A64C @ =Kutlass_StateWindUp+1
 	str r0, [r5, #0x20]
 _0809A63C:
 	pop {r4, r5}
@@ -21347,7 +21363,7 @@ _0809A63C:
 _0809A644:
 	.word 0x00000123
 _0809A648:
-	.word 0x087E2508
+	.word gAnim_Kutlass_Charge
 _0809A64C:
 	.word Kutlass_StateWindUp+1
 
@@ -21402,12 +21418,12 @@ _0809A67C:
 	bl PlaySfxDelayed
 _0809A6B8:
 	ldr r0, [r5, #0x18]
-	ldr r1, _0809A714 @ =0x087E2528
+	ldr r1, _0809A714 @ =gAnim_Kutlass_WindUp
 	movs r2, #0x60
 	bl AnimChannel_SetScript
 	cmp r0, #0
 	beq _0809A6E0
-	ldr r0, _0809A718 @ =0x0809A725
+	ldr r0, _0809A718 @ =Kutlass_StateSwing+1
 	str r0, [r5, #0x20]
 	movs r1, #0x14
 	ldrsh r0, [r5, r1]
@@ -21417,10 +21433,10 @@ _0809A6B8:
 	bl Kutlass_IsPlayerNear
 	cmp r0, #0
 	bne _0809A6E0
-	ldr r0, _0809A71C @ =0x0809A805
+	ldr r0, _0809A71C @ =Kutlass_StateRecover+1
 	str r0, [r5, #0x20]
 _0809A6E0:
-	ldr r1, _0809A720 @ =0x087E258C
+	ldr r1, _0809A720 @ =gKutlassSwordHitboxes
 	ldr r0, [r5, #0x18]
 	ldrh r0, [r0, #0x16]
 	lsls r0, r0, #0x10
@@ -21446,13 +21462,13 @@ _0809A6E0:
 	bx r0
 	.hword 0x0000 @ alignment padding
 _0809A714:
-	.word 0x087E2528
+	.word gAnim_Kutlass_WindUp
 _0809A718:
 	.word Kutlass_StateSwing+1
 _0809A71C:
 	.word Kutlass_StateRecover+1
 _0809A720:
-	.word 0x087E258C
+	.word gKutlassSwordHitboxes
 
 	thumb_func_start Kutlass_StateSwing
 Kutlass_StateSwing:
@@ -21548,7 +21564,7 @@ _0809A7C6:
 	adds r0, r5, #0
 	bl Motion_Apply
 	ldr r0, [r5, #0x18]
-	ldr r1, _0809A800 @ =0x087E2558
+	ldr r1, _0809A800 @ =gAnim_Kutlass_Swing
 	movs r2, #0x40
 	bl AnimChannel_SetScript
 	cmp r0, #0
@@ -21563,7 +21579,7 @@ _0809A7FA:
 	pop {r0}
 	bx r0
 _0809A800:
-	.word 0x087E2558
+	.word gAnim_Kutlass_Swing
 
 	thumb_func_start Kutlass_StateRecover
 Kutlass_StateRecover:
@@ -21591,7 +21607,7 @@ _0809A820:
 	adds r0, r5, #0
 	bl Motion_Apply
 	ldr r0, [r5, #0x18]
-	ldr r1, _0809A854 @ =0x087E2568
+	ldr r1, _0809A854 @ =gAnim_Kutlass_Recover
 	movs r2, #0x40
 	bl AnimChannel_SetScript
 	cmp r0, #0
@@ -21606,7 +21622,7 @@ _0809A84E:
 	pop {r0}
 	bx r0
 _0809A854:
-	.word 0x087E2568
+	.word gAnim_Kutlass_Recover
 
 	thumb_func_start Kutlass_StateDefeated
 Kutlass_StateDefeated:
@@ -21673,7 +21689,7 @@ _0809A8D2:
 	adds r0, r6, #0
 	bl Motion_Apply
 	ldr r0, [r6, #0x18]
-	ldr r1, _0809A928 @ =0x087E2574
+	ldr r1, _0809A928 @ =gAnim_Kutlass_Defeated
 	movs r2, #0x20
 	bl AnimChannel_SetScript
 	ldr r0, [r4]
@@ -21704,7 +21720,7 @@ _0809A920:
 _0809A924:
 	.word 0x00024DC0
 _0809A928:
-	.word 0x087E2574
+	.word gAnim_Kutlass_Defeated
 
 	thumb_func_start Lockjaw_HandleContacts
 Lockjaw_HandleContacts:
@@ -21714,12 +21730,13 @@ Lockjaw_HandleContacts:
 	cmp r0, #0x1b
 	bhi _0809A9C4
 	lsls r0, r0, #2
-	ldr r1, _0809A940 @ =0x0809A944
+	ldr r1, _0809A940 @ =_0809A944
 	adds r0, r0, r1
 	ldr r0, [r0]
 	mov pc, r0
 _0809A940:
-	.word 0x0809A944
+	.word _0809A944
+_0809A944: @ jump table
 	.word _0809A9C4
 	.word _0809A9C4
 	.word _0809A9C4
@@ -21754,7 +21771,7 @@ _0809A9B4:
 	lsls r1, r1, #9
 	orrs r0, r1
 	str r0, [r2, #0xc]
-	ldr r0, _0809A9CC @ =0x0809AFAD
+	ldr r0, _0809A9CC @ =Lockjaw_StateDefeated+1
 	str r0, [r2, #0x1c]
 	str r0, [r2, #0x20]
 _0809A9C4:
@@ -21831,7 +21848,7 @@ _0809A9E8:
 	str r0, [r5, #0x24]
 	adds r0, r5, #0
 	bl Photo_InitIconStub
-	ldr r0, _0809AA64 @ =0x0809AB71
+	ldr r0, _0809AA64 @ =Lockjaw_StateSwim+1
 	str r0, [r5, #0x20]
 	pop {r4, r5}
 	pop {r0}
@@ -21903,8 +21920,8 @@ Lockjaw_Destroy:
 Lockjaw_IsPlayerInSight:
 	push {r4, r5, lr}
 	adds r5, r0, #0
-	ldr r2, _0809AB10 @ =0x0300016C
-	ldr r0, _0809AB14 @ =0x030003C4
+	ldr r2, _0809AB10 @ =gActors
+	ldr r0, _0809AB14 @ =gPlayerActorIndex
 	ldr r1, [r0]
 	movs r0, #0x9c
 	muls r1, r0, r1
@@ -21928,9 +21945,9 @@ Lockjaw_IsPlayerInSight:
 	b _0809AB1A
 	.hword 0x0000 @ alignment padding
 _0809AB10:
-	.word 0x0300016C
+	.word gActors
 _0809AB14:
-	.word 0x030003C4
+	.word gPlayerActorIndex
 _0809AB18:
 	movs r0, #0
 _0809AB1A:
@@ -21942,14 +21959,14 @@ _0809AB1A:
 Lockjaw_StartAttack:
 	push {lr}
 	adds r3, r0, #0
-	ldr r2, _0809AB4C @ =0x0300016C
-	ldr r0, _0809AB50 @ =0x030003C4
+	ldr r2, _0809AB4C @ =gActors
+	ldr r0, _0809AB50 @ =gPlayerActorIndex
 	ldr r1, [r0]
 	movs r0, #0x9c
 	muls r1, r0, r1
 	ldr r0, [r2]
 	adds r0, r0, r1
-	ldr r1, _0809AB54 @ =0x0809AD95
+	ldr r1, _0809AB54 @ =Lockjaw_StateBackUp+1
 	str r1, [r3, #0x20]
 	ldr r1, [r0]
 	ldr r0, [r3]
@@ -21963,9 +21980,9 @@ Lockjaw_StartAttack:
 	b _0809AB62
 	.hword 0x0000 @ alignment padding
 _0809AB4C:
-	.word 0x0300016C
+	.word gActors
 _0809AB50:
-	.word 0x030003C4
+	.word gPlayerActorIndex
 _0809AB54:
 	.word Lockjaw_StateBackUp+1
 _0809AB58:
@@ -21975,7 +21992,7 @@ _0809AB58:
 	cmp r0, #0
 	bne _0809AB66
 _0809AB62:
-	ldr r0, _0809AB6C @ =0x0809ACC5
+	ldr r0, _0809AB6C @ =Lockjaw_StateAttackTurn+1
 	str r0, [r3, #0x20]
 _0809AB66:
 	pop {r0}
@@ -22000,7 +22017,7 @@ Lockjaw_StateSwim:
 	str r0, [r1, #0x1c]
 _0809AB88:
 	ldr r0, [r6, #0x18]
-	ldr r1, _0809ABCC @ =0x087E2678
+	ldr r1, _0809ABCC @ =gAnim_Lockjaw_Swim
 	movs r2, #0x40
 	bl AnimChannel_SetScriptKeepTime
 	adds r4, r6, #4
@@ -22031,7 +22048,7 @@ _0809AB88:
 	subs r0, r2, r0
 	b _0809ABDE
 _0809ABCC:
-	.word 0x087E2678
+	.word gAnim_Lockjaw_Swim
 _0809ABD0:
 	subs r2, #0x40
 	str r2, [r6, #4]
@@ -22081,7 +22098,7 @@ _0809AC28:
 	ands r0, r1
 	cmp r0, #0
 	beq _0809AC38
-	ldr r0, _0809AC54 @ =0x0809AC59
+	ldr r0, _0809AC54 @ =Lockjaw_StateTurn+1
 	str r0, [r6, #0x20]
 _0809AC38:
 	adds r0, r6, #0
@@ -22127,17 +22144,17 @@ _0809AC70:
 	adds r1, r4, #0
 	bl SineOffset_Apply
 	ldr r0, [r5, #0x18]
-	ldr r1, _0809ACB8 @ =0x087E2664
+	ldr r1, _0809ACB8 @ =gAnim_Lockjaw_AttackTurn
 	movs r2, #0x40
 	bl AnimChannel_SetScript
 	cmp r0, #0
 	beq _0809ACB2
-	ldr r0, _0809ACBC @ =0x0809AB71
+	ldr r0, _0809ACBC @ =Lockjaw_StateSwim+1
 	str r0, [r5, #0x20]
 	ldr r0, [r5, #0x18]
 	movs r1, #0
 	str r1, [r0, #0x1c]
-	ldr r1, _0809ACC0 @ =0x087E2678
+	ldr r1, _0809ACC0 @ =gAnim_Lockjaw_Swim
 	movs r2, #0x40
 	bl AnimChannel_SetScriptKeepTime
 	ldr r0, [r5, #0xc]
@@ -22149,11 +22166,11 @@ _0809ACB2:
 	pop {r0}
 	bx r0
 _0809ACB8:
-	.word 0x087E2664
+	.word gAnim_Lockjaw_AttackTurn
 _0809ACBC:
 	.word Lockjaw_StateSwim+1
 _0809ACC0:
-	.word 0x087E2678
+	.word gAnim_Lockjaw_Swim
 
 	thumb_func_start Lockjaw_StateAttackTurn
 Lockjaw_StateAttackTurn:
@@ -22166,8 +22183,8 @@ Lockjaw_StateAttackTurn:
 	ands r0, r3
 	cmp r0, #0
 	beq _0809AD3C
-	ldr r2, _0809AD04 @ =0x0300016C
-	ldr r0, _0809AD08 @ =0x030003C4
+	ldr r2, _0809AD04 @ =gActors
+	ldr r0, _0809AD08 @ =gPlayerActorIndex
 	ldr r1, [r0]
 	movs r0, #0x9c
 	muls r1, r0, r1
@@ -22189,9 +22206,9 @@ Lockjaw_StateAttackTurn:
 	b _0809AD1E
 	.hword 0x0000 @ alignment padding
 _0809AD04:
-	.word 0x0300016C
+	.word gActors
 _0809AD08:
-	.word 0x030003C4
+	.word gPlayerActorIndex
 _0809AD0C:
 	.word 0xFFFFFE00
 _0809AD10:
@@ -22228,18 +22245,18 @@ _0809AD3C:
 	adds r1, r4, #0
 	bl SineOffset_Apply
 	ldr r0, [r5, #0x18]
-	ldr r1, _0809AD88 @ =0x087E2664
+	ldr r1, _0809AD88 @ =gAnim_Lockjaw_AttackTurn
 	movs r2, #0x40
 	bl AnimChannel_SetScript
 	cmp r0, #0
 	beq _0809AD80
-	ldr r0, _0809AD8C @ =0x0809AD95
+	ldr r0, _0809AD8C @ =Lockjaw_StateBackUp+1
 	str r0, [r5, #0x20]
 	str r0, [r5, #0x1c]
 	ldr r0, [r5, #0x18]
 	movs r1, #0
 	str r1, [r0, #0x1c]
-	ldr r1, _0809AD90 @ =0x087E26B4
+	ldr r1, _0809AD90 @ =gAnim_Lockjaw_BackUp
 	movs r2, #0x40
 	bl AnimChannel_SetScriptKeepTime
 	ldr r0, [r5, #0xc]
@@ -22252,11 +22269,11 @@ _0809AD80:
 	bx r0
 	.hword 0x0000 @ alignment padding
 _0809AD88:
-	.word 0x087E2664
+	.word gAnim_Lockjaw_AttackTurn
 _0809AD8C:
 	.word Lockjaw_StateBackUp+1
 _0809AD90:
-	.word 0x087E26B4
+	.word gAnim_Lockjaw_BackUp
 
 	thumb_func_start Lockjaw_StateBackUp
 Lockjaw_StateBackUp:
@@ -22269,8 +22286,8 @@ Lockjaw_StateBackUp:
 	ands r0, r3
 	cmp r0, #0
 	beq _0809AE00
-	ldr r2, _0809ADD4 @ =0x0300016C
-	ldr r0, _0809ADD8 @ =0x030003C4
+	ldr r2, _0809ADD4 @ =gActors
+	ldr r0, _0809ADD8 @ =gPlayerActorIndex
 	ldr r1, [r0]
 	movs r0, #0x9c
 	muls r1, r0, r1
@@ -22292,9 +22309,9 @@ Lockjaw_StateBackUp:
 	bl Motion_SetVelX
 	b _0809ADE8
 _0809ADD4:
-	.word 0x0300016C
+	.word gActors
 _0809ADD8:
-	.word 0x030003C4
+	.word gPlayerActorIndex
 _0809ADDC:
 	adds r0, r5, #0
 	adds r0, #0x80
@@ -22326,12 +22343,12 @@ _0809AE00:
 	adds r1, r4, #0
 	bl SineOffset_Apply
 	ldr r0, [r5, #0x18]
-	ldr r1, _0809AE5C @ =0x087E26B4
+	ldr r1, _0809AE5C @ =gAnim_Lockjaw_BackUp
 	movs r2, #0x40
 	bl AnimChannel_SetScript
 	cmp r0, #0
 	beq _0809AE2C
-	ldr r0, _0809AE60 @ =0x0809AE65
+	ldr r0, _0809AE60 @ =Lockjaw_StateLunge+1
 	str r0, [r5, #0x20]
 _0809AE2C:
 	ldr r0, [r5, #0x18]
@@ -22358,7 +22375,7 @@ _0809AE50:
 _0809AE58:
 	.word 0xFFFFFE80
 _0809AE5C:
-	.word 0x087E26B4
+	.word gAnim_Lockjaw_BackUp
 _0809AE60:
 	.word Lockjaw_StateLunge+1
 
@@ -22402,12 +22419,12 @@ _0809AEA6:
 	cmp r0, #0x3b
 	bgt _0809AEC0
 	ldr r0, [r5, #0x18]
-	ldr r1, _0809AEBC @ =0x087E2694
+	ldr r1, _0809AEBC @ =gAnim_Lockjaw_Lunge_1
 	movs r2, #0x30
 	bl AnimChannel_SetScript
 	b _0809AEFC
 _0809AEBC:
-	.word 0x087E2694
+	.word gAnim_Lockjaw_Lunge_1
 _0809AEC0:
 	ldr r2, [r5, #0x18]
 	cmp r0, #0x3c
@@ -22415,7 +22432,7 @@ _0809AEC0:
 	movs r0, #0
 	str r0, [r2, #0x1c]
 _0809AECA:
-	ldr r1, _0809AF64 @ =0x087E26A0
+	ldr r1, _0809AF64 @ =gAnim_Lockjaw_Lunge_2
 	adds r0, r2, #0
 	movs r2, #0x30
 	bl AnimChannel_SetScript
@@ -22481,7 +22498,7 @@ _0809AF16:
 	str r0, [r3, #8]
 	ldr r0, [r2]
 	strh r4, [r0, #2]
-	ldr r0, _0809AF68 @ =0x0809AB71
+	ldr r0, _0809AF68 @ =Lockjaw_StateSwim+1
 	str r0, [r5, #0x20]
 	ldr r1, [r2]
 	ldr r3, [r1, #8]
@@ -22492,7 +22509,7 @@ _0809AF16:
 	b _0809AF74
 	.hword 0x0000 @ alignment padding
 _0809AF64:
-	.word 0x087E26A0
+	.word gAnim_Lockjaw_Lunge_2
 _0809AF68:
 	.word Lockjaw_StateSwim+1
 _0809AF6C:
@@ -22510,7 +22527,7 @@ _0809AF74:
 	ands r0, r1
 	cmp r0, #0
 	bne _0809AF8A
-	ldr r0, _0809AFA8 @ =0x0809AC59
+	ldr r0, _0809AFA8 @ =Lockjaw_StateTurn+1
 	str r0, [r5, #0x20]
 _0809AF8A:
 	ldr r0, [r2]
@@ -22521,7 +22538,7 @@ _0809AF8A:
 	ands r0, r2
 	cmp r0, #0
 	beq _0809AF9E
-	ldr r0, _0809AFA8 @ =0x0809AC59
+	ldr r0, _0809AFA8 @ =Lockjaw_StateTurn+1
 	str r0, [r5, #0x20]
 _0809AF9E:
 	add sp, #4
@@ -22556,9 +22573,9 @@ Lockjaw_StateDefeated:
 	ldr r0, [r4]
 	ldr r1, _0809B04C @ =0xFFFFFE00
 	bl Motion_SetVelY
-	ldr r0, _0809B050 @ =0x030003C4
+	ldr r0, _0809B050 @ =gPlayerActorIndex
 	ldr r2, [r0]
-	ldr r0, _0809B054 @ =0x0300016C
+	ldr r0, _0809B054 @ =gActors
 	ldr r1, [r0]
 	movs r0, #0x9c
 	muls r0, r2, r0
@@ -22590,7 +22607,7 @@ _0809B010:
 	adds r0, r5, #0
 	bl Motion_Apply
 	ldr r0, [r5, #0x18]
-	ldr r1, _0809B05C @ =0x087E2684
+	ldr r1, _0809B05C @ =gAnim_Lockjaw_Defeated
 	movs r2, #0x40
 	bl AnimChannel_SetScript
 	ldr r0, [r5, #0x18]
@@ -22611,13 +22628,13 @@ _0809B048:
 _0809B04C:
 	.word 0xFFFFFE00
 _0809B050:
-	.word 0x030003C4
+	.word gPlayerActorIndex
 _0809B054:
-	.word 0x0300016C
+	.word gActors
 _0809B058:
 	.word 0xFFFFFA00
 _0809B05C:
-	.word 0x087E2684
+	.word gAnim_Lockjaw_Defeated
 
 	thumb_func_start MiniNecky_HandleContacts
 MiniNecky_HandleContacts:
@@ -22627,12 +22644,13 @@ MiniNecky_HandleContacts:
 	cmp r0, #0x1d
 	bhi _0809B100
 	lsls r0, r0, #2
-	ldr r1, _0809B074 @ =0x0809B078
+	ldr r1, _0809B074 @ =_0809B078
 	adds r0, r0, r1
 	ldr r0, [r0]
 	mov pc, r0
 _0809B074:
-	.word 0x0809B078
+	.word _0809B078
+_0809B078: @ jump table
 	.word _0809B100
 	.word _0809B100
 	.word _0809B100
@@ -22669,7 +22687,7 @@ _0809B0F0:
 	lsls r1, r1, #9
 	orrs r0, r1
 	str r0, [r2, #0xc]
-	ldr r0, _0809B108 @ =0x0809B5E5
+	ldr r0, _0809B108 @ =MiniNecky_StateDefeated+1
 	str r0, [r2, #0x1c]
 	str r0, [r2, #0x20]
 _0809B100:
@@ -22749,7 +22767,7 @@ _0809B146:
 	ldrsh r0, [r0, r1]
 	cmp r0, #0x20
 	bne _0809B1A0
-	ldr r0, _0809B19C @ =0x0809B2AD
+	ldr r0, _0809B19C @ =MiniNecky_StateFlyIn+1
 	b _0809B1A2
 _0809B194:
 	.word 0x0000FFD8
@@ -22758,7 +22776,7 @@ _0809B198:
 _0809B19C:
 	.word MiniNecky_StateFlyIn+1
 _0809B1A0:
-	ldr r0, _0809B1B8 @ =0x0809B255
+	ldr r0, _0809B1B8 @ =MiniNecky_StateWait+1
 _0809B1A2:
 	str r0, [r4, #0x20]
 	ldr r0, _0809B1BC @ =gBackground
@@ -22887,7 +22905,7 @@ _0809B280:
 	adds r0, r4, #0
 	bl Actor_Destroy
 _0809B298:
-	ldr r0, _0809B2A8 @ =0x0809B2AD
+	ldr r0, _0809B2A8 @ =MiniNecky_StateFlyIn+1
 	str r0, [r4, #0x20]
 	pop {r4}
 	pop {r0}
@@ -22964,7 +22982,7 @@ _0809B2FE:
 	str r0, [r4, #0xc]
 _0809B32C:
 	ldr r0, [r4, #0x18]
-	ldr r1, _0809B37C @ =0x087E26C8
+	ldr r1, _0809B37C @ =gAnim_MiniNecky_FlyIn
 	movs r2, #0x80
 	bl AnimChannel_SetScriptKeepTime
 	adds r1, r4, #4
@@ -23001,7 +23019,7 @@ _0809B374:
 _0809B378:
 	.word gBackground
 _0809B37C:
-	.word 0x087E26C8
+	.word gAnim_MiniNecky_FlyIn
 _0809B380:
 	ldr r0, [r5]
 	movs r1, #0
@@ -23014,7 +23032,7 @@ _0809B380:
 	adds r0, r4, #0
 	movs r1, #2
 	bl Actor_SetDespawnShape
-	ldr r0, _0809B3A4 @ =0x0809B3A9
+	ldr r0, _0809B3A4 @ =MiniNecky_StateHover+1
 	str r0, [r4, #0x20]
 _0809B39E:
 	pop {r4, r5}
@@ -23054,7 +23072,7 @@ _0809B3D8:
 	str r0, [r4, #0x78]
 _0809B3DA:
 	ldr r0, [r4, #0x18]
-	ldr r1, _0809B424 @ =0x087E26C8
+	ldr r1, _0809B424 @ =gAnim_MiniNecky_FlyIn
 	movs r2, #0x80
 	bl AnimChannel_SetScriptKeepTime
 	adds r1, r4, #4
@@ -23083,12 +23101,12 @@ _0809B416:
 	ldr r0, [r4, #0x78]
 	cmp r0, #0
 	bne _0809B42C
-	ldr r0, _0809B428 @ =0x0809B439
+	ldr r0, _0809B428 @ =MiniNecky_StateBackUp+1
 	str r0, [r4, #0x20]
 	b _0809B430
 	.hword 0x0000 @ alignment padding
 _0809B424:
-	.word 0x087E26C8
+	.word gAnim_MiniNecky_FlyIn
 _0809B428:
 	.word MiniNecky_StateBackUp+1
 _0809B42C:
@@ -23175,14 +23193,14 @@ _0809B4AC:
 	movs r2, #0x40
 _0809B4CA:
 	ldr r0, [r5, #0x18]
-	ldr r1, _0809B4EC @ =0x087E26E0
+	ldr r1, _0809B4EC @ =gAnim_MiniNecky_BackUp
 	bl AnimChannel_SetScript
 	ldr r0, [r4]
 	movs r1, #0x2c
 	ldrsh r0, [r0, r1]
 	cmp r0, #0
 	bne _0809B4E0
-	ldr r0, _0809B4F0 @ =0x0809B4F5
+	ldr r0, _0809B4F0 @ =MiniNecky_StateSwoop+1
 	str r0, [r5, #0x20]
 _0809B4E0:
 	pop {r4, r5}
@@ -23192,7 +23210,7 @@ _0809B4E0:
 _0809B4E8:
 	.word gBackground
 _0809B4EC:
-	.word 0x087E26E0
+	.word gAnim_MiniNecky_BackUp
 _0809B4F0:
 	.word MiniNecky_StateSwoop+1
 
@@ -23301,7 +23319,7 @@ _0809B5C0:
 	adds r0, r5, #0
 	bl Motion_Apply
 	ldr r0, [r5, #0x18]
-	ldr r1, _0809B5E0 @ =0x087E26F0
+	ldr r1, _0809B5E0 @ =gAnim_MiniNecky_Swoop
 	movs r2, #0x20
 	bl AnimChannel_SetScript
 	pop {r4, r5, r6}
@@ -23309,7 +23327,7 @@ _0809B5C0:
 	bx r0
 	.hword 0x0000 @ alignment padding
 _0809B5E0:
-	.word 0x087E26F0
+	.word gAnim_MiniNecky_Swoop
 
 	thumb_func_start MiniNecky_StateDefeated
 MiniNecky_StateDefeated:
@@ -23422,7 +23440,7 @@ _0809B6BA:
 	ldr r0, [r4]
 	bl Motion_ApplyGravity
 	ldr r0, [r5, #0x18]
-	ldr r1, _0809B710 @ =0x087E26D4
+	ldr r1, _0809B710 @ =gAnim_MiniNecky_Defeated
 	movs r2, #0x10
 	bl AnimChannel_SetScript
 	ldr r0, [r4]
@@ -23454,18 +23472,18 @@ _0809B708:
 _0809B70C:
 	.word 0x00010500
 _0809B710:
-	.word 0x087E26D4
+	.word gAnim_MiniNecky_Defeated
 
 	thumb_func_start Neek_HandleContacts
 Neek_HandleContacts:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	ldr r0, [r4, #0x28]
-	ldr r5, _0809B72C @ =0x0809BAC1
+	ldr r5, _0809B72C @ =Neek_StateDefeated+1
 	cmp r0, #0x1d
 	bhi _0809B7BE
 	lsls r0, r0, #2
-	ldr r1, _0809B730 @ =0x0809B734
+	ldr r1, _0809B730 @ =_0809B734
 	adds r0, r0, r1
 	ldr r0, [r0]
 	mov pc, r0
@@ -23473,7 +23491,8 @@ Neek_HandleContacts:
 _0809B72C:
 	.word Neek_StateDefeated+1
 _0809B730:
-	.word 0x0809B734
+	.word _0809B734
+_0809B734: @ jump table
 	.word _0809B7BE
 	.word _0809B7BE
 	.word _0809B7BE
@@ -23510,7 +23529,7 @@ _0809B7AC:
 	lsls r1, r1, #9
 	orrs r0, r1
 	str r0, [r4, #0xc]
-	ldr r0, _0809B7E8 @ =0x0809BAC1
+	ldr r0, _0809B7E8 @ =Neek_StateDefeated+1
 	str r0, [r4, #0x1c]
 	str r0, [r4, #0x20]
 	adds r5, r0, #0
@@ -23595,8 +23614,8 @@ _0809B80E:
 	ldr r2, [r4, #4]
 	bl Terrain_GetGroundY
 	str r0, [r4, #4]
-	ldr r1, _0809B88C @ =0x087DEA20
-	ldr r0, _0809B890 @ =0x080D3CE8
+	ldr r1, _0809B88C @ =gSolidTypesEnemy
+	ldr r0, _0809B890 @ =gSolidTypesEnemyCount
 	ldr r2, [r0]
 	adds r0, r4, #0
 	bl Mover_AddSolidTypes
@@ -23607,7 +23626,7 @@ _0809B80E:
 	strh r0, [r1, #0x24]
 	adds r0, r4, #0
 	bl Photo_InitIconStub
-	ldr r0, _0809B894 @ =0x0809B959
+	ldr r0, _0809B894 @ =Neek_StateWalk+1
 	str r0, [r4, #0x20]
 	pop {r4}
 	pop {r0}
@@ -23619,9 +23638,9 @@ _0809B884:
 _0809B888:
 	.word gTerrain
 _0809B88C:
-	.word 0x087DEA20
+	.word gSolidTypesEnemy
 _0809B890:
-	.word 0x080D3CE8
+	.word gSolidTypesEnemyCount
 _0809B894:
 	.word Neek_StateWalk+1
 
@@ -23774,7 +23793,7 @@ _0809B97A:
 	adds r0, #0xf
 	str r0, [r6, #0x78]
 _0809B9C6:
-	ldr r1, _0809BA3C @ =0x087E270C
+	ldr r1, _0809BA3C @ =gAnim_Neek_Walk
 	adds r0, r6, #0
 	movs r2, #0x40
 	bl Actor_SetScriptKeepTime
@@ -23824,7 +23843,7 @@ _0809BA24:
 	ands r0, r1
 	cmp r0, #0
 	beq _0809BA34
-	ldr r0, _0809BA40 @ =0x0809BA45
+	ldr r0, _0809BA40 @ =Neek_StateTurn+1
 	str r0, [r6, #0x20]
 _0809BA34:
 	pop {r4, r5, r6, r7}
@@ -23832,7 +23851,7 @@ _0809BA34:
 	bx r0
 	.hword 0x0000 @ alignment padding
 _0809BA3C:
-	.word 0x087E270C
+	.word gAnim_Neek_Walk
 _0809BA40:
 	.word Neek_StateTurn+1
 
@@ -23858,7 +23877,7 @@ _0809BA5C:
 	beq _0809BA88
 	b _0809BA9C
 _0809BA68:
-	ldr r1, _0809BA84 @ =0x087E26FC
+	ldr r1, _0809BA84 @ =gAnim_Neek_Turn
 	adds r0, r5, #0
 	movs r2, #0x80
 	bl Actor_SetScript
@@ -23872,16 +23891,16 @@ _0809BA68:
 	b _0809BA9C
 	.hword 0x0000 @ alignment padding
 _0809BA84:
-	.word 0x087E26FC
+	.word gAnim_Neek_Turn
 _0809BA88:
-	ldr r1, _0809BAB8 @ =0x087E26FC
+	ldr r1, _0809BAB8 @ =gAnim_Neek_Turn
 	movs r2, #0x80
 	rsbs r2, r2, #0
 	adds r0, r5, #0
 	bl Actor_SetScript
 	cmp r0, #0
 	beq _0809BA9C
-	ldr r0, _0809BABC @ =0x0809B959
+	ldr r0, _0809BABC @ =Neek_StateWalk+1
 	str r0, [r5, #0x20]
 _0809BA9C:
 	adds r4, r5, #0
@@ -23897,7 +23916,7 @@ _0809BA9C:
 	bx r0
 	.hword 0x0000 @ alignment padding
 _0809BAB8:
-	.word 0x087E26FC
+	.word gAnim_Neek_Turn
 _0809BABC:
 	.word Neek_StateWalk+1
 
@@ -23967,7 +23986,7 @@ _0809BB3A:
 	ldr r2, [r4]
 	adds r0, r6, #0
 	bl Motion_Apply
-	ldr r1, _0809BB94 @ =0x087E271C
+	ldr r1, _0809BB94 @ =gAnim_Neek_Defeated
 	adds r0, r6, #0
 	movs r2, #0x20
 	bl Actor_SetScript
@@ -23998,7 +24017,7 @@ _0809BB8C:
 _0809BB90:
 	.word 0xFFFFFD00
 _0809BB94:
-	.word 0x087E271C
+	.word gAnim_Neek_Defeated
 
 	thumb_func_start PlainActor_Init
 PlainActor_Init:
@@ -24108,7 +24127,7 @@ DecorLavaBubbles_Init:
 	push {r4, lr}
 	adds r4, r0, #0
 	bl Decor_InitCommon
-	ldr r0, _0809BC6C @ =0x0809BECD
+	ldr r0, _0809BC6C @ =DecorLavaBubbles_StateAnimate+1
 	str r0, [r4, #0x20]
 	movs r0, #0x78
 	bl RandomBelow
@@ -24125,7 +24144,7 @@ DecorHoneyGrub_Init:
 	push {r4, lr}
 	adds r4, r0, #0
 	bl Decor_InitCommon
-	ldr r0, _0809BC84 @ =0x0809BFF5
+	ldr r0, _0809BC84 @ =DecorHoneyGrub_StateHidden+1
 	str r0, [r4, #0x20]
 	pop {r4}
 	pop {r0}
@@ -24139,7 +24158,7 @@ DecorHoneyDrip_Init:
 	push {r4, lr}
 	adds r4, r0, #0
 	bl Decor_InitCommon
-	ldr r0, _0809BC9C @ =0x0809BEBD
+	ldr r0, _0809BC9C @ =DecorHoneyDrip_StateAnimate+1
 	str r0, [r4, #0x20]
 	pop {r4}
 	pop {r0}
@@ -24153,7 +24172,7 @@ DecorPirateFlag_Init:
 	push {r4, lr}
 	adds r4, r0, #0
 	bl Decor_InitCommon
-	ldr r0, _0809BCB4 @ =0x0809BEAD
+	ldr r0, _0809BCB4 @ =DecorPirateFlag_StateAnimate+1
 	str r0, [r4, #0x20]
 	pop {r4}
 	pop {r0}
@@ -24167,7 +24186,7 @@ DecorPlain_Init:
 	push {r4, lr}
 	adds r4, r0, #0
 	bl Decor_InitCommon
-	ldr r0, _0809BCE0 @ =0x0809BF89
+	ldr r0, _0809BCE0 @ =DecorFlame_StateBurn+1
 	str r0, [r4, #0x20]
 	ldr r0, [r4, #0x10]
 	ldrh r1, [r0]
@@ -24192,7 +24211,7 @@ DecorTorch_Init:
 	push {r4, lr}
 	adds r4, r0, #0
 	bl Decor_InitCommon
-	ldr r0, _0809BD0C @ =0x0809BF89
+	ldr r0, _0809BD0C @ =DecorFlame_StateBurn+1
 	str r0, [r4, #0x20]
 	ldr r0, [r4, #0x10]
 	ldrh r1, [r0]
@@ -24217,7 +24236,7 @@ DecorFlame_Init:
 	push {r4, lr}
 	adds r4, r0, #0
 	bl Decor_InitCommon
-	ldr r0, _0809BD38 @ =0x0809BF89
+	ldr r0, _0809BD38 @ =DecorFlame_StateBurn+1
 	str r0, [r4, #0x20]
 	ldr r0, [r4, #0x10]
 	ldrh r1, [r0]
@@ -24266,7 +24285,7 @@ DecorKroctreeSpray_Init:
 	strh r4, [r0, #0x16]
 	ldr r0, [r7, #0x18]
 	ldr r1, [r0, #0x34]
-	ldr r6, _0809BE5C @ =0x0300013C
+	ldr r6, _0809BE5C @ =gSpritePriority
 	ldr r0, [r6]
 	strb r0, [r1, #0x11]
 	ldr r0, [r7, #0x18]
@@ -24357,7 +24376,7 @@ DecorKroctreeSpray_Init:
 	ldr r0, [r1, #4]
 	orrs r0, r2
 	str r0, [r1, #4]
-	ldr r0, _0809BE60 @ =0x0809BFBD
+	ldr r0, _0809BE60 @ =DecorKroctreeSpray_StateAnimate+1
 	str r0, [r7, #0x20]
 	ldr r0, [r7, #0x10]
 	ldrh r1, [r0]
@@ -24379,7 +24398,7 @@ _0809BE4C:
 	bx r0
 	.hword 0x0000 @ alignment padding
 _0809BE5C:
-	.word 0x0300013C
+	.word gSpritePriority
 _0809BE60:
 	.word DecorKroctreeSpray_StateAnimate+1
 
@@ -24605,14 +24624,14 @@ DecorHoneyGrub_StateHidden:
 	bl RandomBelow
 	cmp r0, #0
 	bne _0809C006
-	ldr r0, _0809C01C @ =0x0809C0B1
+	ldr r0, _0809C01C @ =DecorHoneyGrub_StatePeek+1
 	str r0, [r4, #0x20]
 _0809C006:
 	movs r0, #0x64
 	bl RandomBelow
 	cmp r0, #0
 	bne _0809C014
-	ldr r0, _0809C020 @ =0x0809C079
+	ldr r0, _0809C020 @ =DecorHoneyGrub_StateEmerge+1
 	str r0, [r4, #0x20]
 _0809C014:
 	pop {r4}
@@ -24632,7 +24651,7 @@ DecorHoneyGrub_StateOut:
 	bl RandomBelow
 	cmp r0, #0
 	bne _0809C036
-	ldr r0, _0809C03C @ =0x0809C041
+	ldr r0, _0809C03C @ =DecorHoneyGrub_StateRetreat+1
 	str r0, [r4, #0x20]
 _0809C036:
 	pop {r4}
@@ -24656,12 +24675,12 @@ DecorHoneyGrub_StateRetreat:
 	str r0, [r1, #0x1c]
 _0809C056:
 	ldr r0, [r4, #0x18]
-	ldr r1, _0809C070 @ =0x087E2728
+	ldr r1, _0809C070 @ =gAnim_DecorHoneyGrub_Retreat
 	movs r2, #0x30
 	bl AnimChannel_SetScript
 	cmp r0, #0
 	beq _0809C068
-	ldr r0, _0809C074 @ =0x0809BFF5
+	ldr r0, _0809C074 @ =DecorHoneyGrub_StateHidden+1
 	str r0, [r4, #0x20]
 _0809C068:
 	pop {r4}
@@ -24669,7 +24688,7 @@ _0809C068:
 	bx r0
 	.hword 0x0000 @ alignment padding
 _0809C070:
-	.word 0x087E2728
+	.word gAnim_DecorHoneyGrub_Retreat
 _0809C074:
 	.word DecorHoneyGrub_StateHidden+1
 
@@ -24688,12 +24707,12 @@ DecorHoneyGrub_StateEmerge:
 	str r0, [r1, #0x1c]
 _0809C08E:
 	ldr r0, [r4, #0x18]
-	ldr r1, _0809C0A8 @ =0x087E2734
+	ldr r1, _0809C0A8 @ =gAnim_DecorHoneyGrub_Emerge
 	movs r2, #0x30
 	bl AnimChannel_SetScript
 	cmp r0, #0
 	beq _0809C0A0
-	ldr r0, _0809C0AC @ =0x0809C025
+	ldr r0, _0809C0AC @ =DecorHoneyGrub_StateOut+1
 	str r0, [r4, #0x20]
 _0809C0A0:
 	pop {r4}
@@ -24701,7 +24720,7 @@ _0809C0A0:
 	bx r0
 	.hword 0x0000 @ alignment padding
 _0809C0A8:
-	.word 0x087E2734
+	.word gAnim_DecorHoneyGrub_Emerge
 _0809C0AC:
 	.word DecorHoneyGrub_StateOut+1
 
@@ -24720,12 +24739,12 @@ DecorHoneyGrub_StatePeek:
 	str r0, [r1, #0x1c]
 _0809C0C6:
 	ldr r0, [r4, #0x18]
-	ldr r1, _0809C0E0 @ =0x087E2744
+	ldr r1, _0809C0E0 @ =gAnim_DecorHoneyGrub_Peek
 	movs r2, #0x30
 	bl AnimChannel_SetScript
 	cmp r0, #0
 	beq _0809C0D8
-	ldr r0, _0809C0E4 @ =0x0809BFF5
+	ldr r0, _0809C0E4 @ =DecorHoneyGrub_StateHidden+1
 	str r0, [r4, #0x20]
 _0809C0D8:
 	pop {r4}
@@ -24733,7 +24752,7 @@ _0809C0D8:
 	bx r0
 	.hword 0x0000 @ alignment padding
 _0809C0E0:
-	.word 0x087E2744
+	.word gAnim_DecorHoneyGrub_Peek
 _0809C0E4:
 	.word DecorHoneyGrub_StateHidden+1
 
@@ -24765,8 +24784,8 @@ PlusBarrel_Init:
 	lsls r2, r2, #3
 	orrs r1, r2
 	str r1, [r0, #0xc]
-	ldr r1, _0809C130 @ =0x087E06B8
-	ldr r2, _0809C134 @ =0x080D3CFC
+	ldr r1, _0809C130 @ =gSensorGroupsHazard
+	ldr r2, _0809C134 @ =gSensorGroupsHazardCount
 	ldr r2, [r2]
 	bl Sensor_AddGroups
 	pop {r4, r5}
@@ -24775,9 +24794,9 @@ PlusBarrel_Init:
 _0809C12C:
 	.word 0x0000FFD8
 _0809C130:
-	.word 0x087E06B8
+	.word gSensorGroupsHazard
 _0809C134:
-	.word 0x080D3CFC
+	.word gSensorGroupsHazardCount
 
 	thumb_func_start PlusBarrel_Update
 PlusBarrel_Update:
@@ -24843,8 +24862,8 @@ MinusBarrel_Init:
 	lsls r2, r2, #3
 	orrs r1, r2
 	str r1, [r0, #0xc]
-	ldr r1, _0809C1C4 @ =0x087E06B8
-	ldr r2, _0809C1C8 @ =0x080D3CFC
+	ldr r1, _0809C1C4 @ =gSensorGroupsHazard
+	ldr r2, _0809C1C8 @ =gSensorGroupsHazardCount
 	ldr r2, [r2]
 	bl Sensor_AddGroups
 	pop {r4, r5}
@@ -24853,9 +24872,9 @@ MinusBarrel_Init:
 _0809C1C0:
 	.word 0x0000FFD8
 _0809C1C4:
-	.word 0x087E06B8
+	.word gSensorGroupsHazard
 _0809C1C8:
-	.word 0x080D3CFC
+	.word gSensorGroupsHazardCount
 
 	thumb_func_start MinusBarrel_Update
 MinusBarrel_Update:
@@ -24901,12 +24920,13 @@ Puftup_HandleContacts:
 	cmp r0, #0x1e
 	bhi _0809C2B4
 	lsls r0, r0, #2
-	ldr r1, _0809C224 @ =0x0809C228
+	ldr r1, _0809C224 @ =_0809C228
 	adds r0, r0, r1
 	ldr r0, [r0]
 	mov pc, r0
 _0809C224:
-	.word 0x0809C228
+	.word _0809C228
+_0809C228: @ jump table
 	.word _0809C2B4
 	.word _0809C2B4
 	.word _0809C2B4
@@ -24944,7 +24964,7 @@ _0809C2A4:
 	lsls r1, r1, #9
 	orrs r0, r1
 	str r0, [r2, #0xc]
-	ldr r0, _0809C2BC @ =0x0809CBC1
+	ldr r0, _0809C2BC @ =Puftup_StateDefeated+1
 	str r0, [r2, #0x1c]
 	str r0, [r2, #0x20]
 _0809C2B4:
@@ -25020,16 +25040,16 @@ Puftup_Init126:
 	adds r4, r0, #0
 	bl Puftup_InitCommon
 	ldr r0, [r4, #0x18]
-	ldr r1, _0809C350 @ =0x087E27B0
+	ldr r1, _0809C350 @ =gAnim_Puftup_GetPuffSpeed
 	movs r2, #0
 	bl AnimChannel_SetScriptKeepTime
-	ldr r0, _0809C354 @ =0x0809C87D
+	ldr r0, _0809C354 @ =Puftup_StateDrift+1
 	str r0, [r4, #0x20]
 	pop {r4}
 	pop {r0}
 	bx r0
 _0809C350:
-	.word 0x087E27B0
+	.word gAnim_Puftup_GetPuffSpeed
 _0809C354:
 	.word Puftup_StateDrift+1
 
@@ -25038,7 +25058,7 @@ Puftup_Init127:
 	push {r4, lr}
 	adds r4, r0, #0
 	bl Puftup_InitCommon
-	ldr r0, _0809C36C @ =0x0809C855
+	ldr r0, _0809C36C @ =Puftup_StateIdle+1
 	str r0, [r4, #0x20]
 	pop {r4}
 	pop {r0}
@@ -25052,7 +25072,7 @@ Puftup_Init128:
 	push {r4, lr}
 	adds r4, r0, #0
 	bl Puftup_InitCommon
-	ldr r0, _0809C384 @ =0x0809C9B5
+	ldr r0, _0809C384 @ =Puftup_StateWaitForPlayer+1
 	str r0, [r4, #0x20]
 	pop {r4}
 	pop {r0}
@@ -25076,7 +25096,7 @@ Puftup_Init130:
 	bl Motion_SetPatrolAccel
 	adds r0, r5, #0
 	bl Puftup_InitCommon
-	ldr r0, _0809C3D0 @ =0x0809C7A9
+	ldr r0, _0809C3D0 @ =Puftup_StateSwim+1
 	str r0, [r5, #0x20]
 	ldr r4, [r5, #0x7c]
 	adds r0, r5, #0
@@ -25087,7 +25107,7 @@ Puftup_Init130:
 	movs r0, #2
 	str r0, [r4, #4]
 	ldr r0, [r5, #0x18]
-	ldr r1, _0809C3D4 @ =0x087E27B0
+	ldr r1, _0809C3D4 @ =gAnim_Puftup_GetPuffSpeed
 	movs r2, #0
 	bl AnimChannel_SetScriptKeepTime
 _0809C3C8:
@@ -25098,7 +25118,7 @@ _0809C3C8:
 _0809C3D0:
 	.word Puftup_StateSwim+1
 _0809C3D4:
-	.word 0x087E27B0
+	.word gAnim_Puftup_GetPuffSpeed
 
 	thumb_func_start Puftup_Init129
 Puftup_Init129:
@@ -25115,7 +25135,7 @@ Puftup_Init129:
 	bl Motion_SetPatrolAccel
 	adds r0, r5, #0
 	bl Puftup_InitCommon
-	ldr r0, _0809C420 @ =0x0809C821
+	ldr r0, _0809C420 @ =Puftup_StateSwimNoBob+1
 	str r0, [r5, #0x20]
 	ldr r4, [r5, #0x7c]
 	adds r0, r5, #0
@@ -25126,7 +25146,7 @@ Puftup_Init129:
 	movs r0, #2
 	str r0, [r4, #4]
 	ldr r0, [r5, #0x18]
-	ldr r1, _0809C424 @ =0x087E27B0
+	ldr r1, _0809C424 @ =gAnim_Puftup_GetPuffSpeed
 	movs r2, #0
 	bl AnimChannel_SetScriptKeepTime
 _0809C418:
@@ -25137,7 +25157,7 @@ _0809C418:
 _0809C420:
 	.word Puftup_StateSwimNoBob+1
 _0809C424:
-	.word 0x087E27B0
+	.word gAnim_Puftup_GetPuffSpeed
 
 	thumb_func_start Puftup_Init131
 Puftup_Init131:
@@ -25148,7 +25168,7 @@ Puftup_Init131:
 	bl Motion_Reset
 	adds r0, r4, #0
 	bl Puftup_InitCommon
-	ldr r0, _0809C444 @ =0x0809C891
+	ldr r0, _0809C444 @ =Puftup_StateRise+1
 	str r0, [r4, #0x20]
 	pop {r4}
 	pop {r0}
@@ -25207,7 +25227,7 @@ Puftup_CheckExplode:
 	ldrb r0, [r3, #0x14]
 	cmp r0, #1
 	bne _0809C4F8
-	ldr r1, _0809C4F4 @ =0x087E27C0
+	ldr r1, _0809C4F4 @ =gPuftupSpikesB
 	ldrh r0, [r3, #0x16]
 	lsls r0, r0, #0x10
 	asrs r0, r0, #0x18
@@ -25244,9 +25264,9 @@ Puftup_CheckExplode:
 	ldrsh r0, [r0, r1]
 	b _0809C516
 _0809C4F4:
-	.word 0x087E27C0
+	.word gPuftupSpikesB
 _0809C4F8:
-	ldr r1, _0809C520 @ =0x087E27B8
+	ldr r1, _0809C520 @ =gPuftupSpikesA
 	movs r3, #0
 	ldrsh r0, [r1, r3]
 	lsls r0, r0, #8
@@ -25268,7 +25288,7 @@ _0809C516:
 	pop {r0}
 	bx r0
 _0809C520:
-	.word 0x087E27B8
+	.word gPuftupSpikesA
 
 	thumb_func_start Puftup_AnimatePuff
 Puftup_AnimatePuff:
@@ -25296,7 +25316,7 @@ _0809C53A:
 	b _0809C5EA
 _0809C54E:
 	ldr r0, [r4, #0x18]
-	ldr r1, _0809C560 @ =0x087E279C
+	ldr r1, _0809C560 @ =gAnim_Puftup_Inflate
 	movs r2, #0x50
 	bl AnimChannel_SetScript
 	cmp r0, #0
@@ -25304,10 +25324,10 @@ _0809C54E:
 	movs r0, #2
 	b _0809C5E8
 _0809C560:
-	.word 0x087E279C
+	.word gAnim_Puftup_Inflate
 _0809C564:
 	ldr r0, [r4, #0x18]
-	ldr r1, _0809C578 @ =0x087E27B0
+	ldr r1, _0809C578 @ =gAnim_Puftup_GetPuffSpeed
 	movs r2, #0x50
 	bl AnimChannel_SetScript
 	cmp r0, #0
@@ -25316,10 +25336,10 @@ _0809C564:
 	b _0809C5E8
 	.hword 0x0000 @ alignment padding
 _0809C578:
-	.word 0x087E27B0
+	.word gAnim_Puftup_GetPuffSpeed
 _0809C57C:
 	ldr r1, [r4, #0x18]
-	ldr r0, _0809C5B4 @ =0x087E279C
+	ldr r0, _0809C5B4 @ =gAnim_Puftup_Inflate
 	movs r2, #2
 	ldrsh r0, [r0, r2]
 	lsls r0, r0, #8
@@ -25344,10 +25364,10 @@ _0809C57C:
 	b _0809C5E8
 	.hword 0x0000 @ alignment padding
 _0809C5B4:
-	.word 0x087E279C
+	.word gAnim_Puftup_Inflate
 _0809C5B8:
 	ldr r0, [r4, #0x18]
-	ldr r1, _0809C5F0 @ =0x087E276C
+	ldr r1, _0809C5F0 @ =gAnim_Puftup_Idle
 	movs r2, #0x30
 	bl AnimChannel_SetScriptKeepTime
 	adds r0, r4, #0
@@ -25373,13 +25393,13 @@ _0809C5EA:
 	pop {r0}
 	bx r0
 _0809C5F0:
-	.word 0x087E276C
+	.word gAnim_Puftup_Idle
 
 	thumb_func_start Puftup_GetPuffSpeed
 Puftup_GetPuffSpeed:
 	push {r4, r5, lr}
 	adds r5, r0, #0
-	ldr r0, _0809C620 @ =0x087E27B0
+	ldr r0, _0809C620 @ =gAnim_Puftup_GetPuffSpeed
 	movs r2, #2
 	ldrsh r1, [r0, r2]
 	lsls r1, r1, #0x10
@@ -25398,7 +25418,7 @@ Puftup_GetPuffSpeed:
 	pop {r1}
 	bx r1
 _0809C620:
-	.word 0x087E27B0
+	.word gAnim_Puftup_GetPuffSpeed
 
 	thumb_func_start Puftup_IsPuffedUp
 Puftup_IsPuffedUp:
@@ -25547,8 +25567,8 @@ _0809C70C:
 Puftup_IsPlayerInBurstRange:
 	push {r4, r5, lr}
 	adds r4, r0, #0
-	ldr r2, _0809C750 @ =0x0300016C
-	ldr r0, _0809C754 @ =0x030003C4
+	ldr r2, _0809C750 @ =gActors
+	ldr r0, _0809C754 @ =gPlayerActorIndex
 	ldr r1, [r0]
 	movs r0, #0x9c
 	muls r1, r0, r1
@@ -25576,9 +25596,9 @@ Puftup_IsPlayerInBurstRange:
 	movs r0, #1
 	b _0809C75A
 _0809C750:
-	.word 0x0300016C
+	.word gActors
 _0809C754:
-	.word 0x030003C4
+	.word gPlayerActorIndex
 _0809C758:
 	movs r0, #0
 _0809C75A:
@@ -25590,8 +25610,8 @@ _0809C75A:
 Puftup_IsPlayerNear:
 	push {r4, r5, lr}
 	adds r5, r0, #0
-	ldr r2, _0809C798 @ =0x0300016C
-	ldr r0, _0809C79C @ =0x030003C4
+	ldr r2, _0809C798 @ =gActors
+	ldr r0, _0809C79C @ =gPlayerActorIndex
 	ldr r1, [r0]
 	movs r0, #0x9c
 	muls r1, r0, r1
@@ -25615,9 +25635,9 @@ Puftup_IsPlayerNear:
 	b _0809C7A2
 	.hword 0x0000 @ alignment padding
 _0809C798:
-	.word 0x0300016C
+	.word gActors
 _0809C79C:
-	.word 0x030003C4
+	.word gPlayerActorIndex
 _0809C7A0:
 	movs r0, #0
 _0809C7A2:
@@ -25654,7 +25674,7 @@ Puftup_StateSwim:
 	bl Puftup_GetPuffDelay
 	cmp r0, #0
 	bne _0809C7E8
-	ldr r0, _0809C81C @ =0x0809CB55
+	ldr r0, _0809C81C @ =Puftup_StateTurn+1
 	str r0, [r6, #0x20]
 _0809C7E8:
 	adds r0, r6, #0
@@ -25672,7 +25692,7 @@ _0809C7E8:
 	bl Puftup_GetPuffDelay
 	cmp r0, #0
 	bne _0809C80C
-	ldr r0, _0809C81C @ =0x0809CB55
+	ldr r0, _0809C81C @ =Puftup_StateTurn+1
 	str r0, [r6, #0x20]
 _0809C80C:
 	adds r0, r6, #0
@@ -25719,7 +25739,7 @@ Puftup_StateIdle:
 	adds r4, r0, #0
 	adds r5, r1, #0
 	ldr r0, [r4, #0x18]
-	ldr r1, _0809C878 @ =0x087E276C
+	ldr r1, _0809C878 @ =gAnim_Puftup_Idle
 	movs r2, #0x30
 	bl AnimChannel_SetScriptKeepTime
 	adds r5, #0xc
@@ -25732,7 +25752,7 @@ Puftup_StateIdle:
 	bx r0
 	.hword 0x0000 @ alignment padding
 _0809C878:
-	.word 0x087E276C
+	.word gAnim_Puftup_Idle
 
 	thumb_func_start Puftup_StateDrift
 Puftup_StateDrift:
@@ -25790,7 +25810,7 @@ _0809C8CC:
 	ldr r1, [r5, #4]
 	cmp r1, r0
 	bge _0809C8F0
-	ldr r0, _0809C90C @ =0x0809C94D
+	ldr r0, _0809C90C @ =Puftup_StateFloatAtTop+1
 	str r0, [r5, #0x20]
 _0809C8F0:
 	ldr r0, [r5, #0x78]
@@ -25799,7 +25819,7 @@ _0809C8F0:
 	cmp r0, #0xc7
 	bgt _0809C914
 	ldr r0, [r5, #0x18]
-	ldr r1, _0809C910 @ =0x087E279C
+	ldr r1, _0809C910 @ =gAnim_Puftup_Inflate
 	movs r2, #0x50
 	bl AnimChannel_SetScript
 	b _0809C940
@@ -25809,7 +25829,7 @@ _0809C908:
 _0809C90C:
 	.word Puftup_StateFloatAtTop+1
 _0809C910:
-	.word 0x087E279C
+	.word gAnim_Puftup_Inflate
 _0809C914:
 	cmp r0, #0xc8
 	bne _0809C936
@@ -25828,7 +25848,7 @@ _0809C914:
 	b _0809C940
 _0809C936:
 	ldr r0, [r5, #0x18]
-	ldr r1, _0809C948 @ =0x087E27B0
+	ldr r1, _0809C948 @ =gAnim_Puftup_GetPuffSpeed
 	movs r2, #0x50
 	bl AnimChannel_SetScript
 _0809C940:
@@ -25837,7 +25857,7 @@ _0809C940:
 	bx r0
 	.hword 0x0000 @ alignment padding
 _0809C948:
-	.word 0x087E27B0
+	.word gAnim_Puftup_GetPuffSpeed
 
 	thumb_func_start Puftup_StateFloatAtTop
 Puftup_StateFloatAtTop:
@@ -25856,7 +25876,7 @@ Puftup_StateFloatAtTop:
 	ldr r1, [r4, #4]
 	cmp r1, r0
 	ble _0809C970
-	ldr r0, _0809C98C @ =0x0809C891
+	ldr r0, _0809C98C @ =Puftup_StateRise+1
 	str r0, [r4, #0x20]
 _0809C970:
 	ldr r0, [r4, #0x78]
@@ -25865,7 +25885,7 @@ _0809C970:
 	cmp r0, #0xc7
 	bgt _0809C994
 	ldr r0, [r4, #0x18]
-	ldr r1, _0809C990 @ =0x087E279C
+	ldr r1, _0809C990 @ =gAnim_Puftup_Inflate
 	movs r2, #0x50
 	bl AnimChannel_SetScript
 	b _0809C9AA
@@ -25875,7 +25895,7 @@ _0809C988:
 _0809C98C:
 	.word Puftup_StateRise+1
 _0809C990:
-	.word 0x087E279C
+	.word gAnim_Puftup_Inflate
 _0809C994:
 	cmp r0, #0xc8
 	bne _0809C9A0
@@ -25885,7 +25905,7 @@ _0809C994:
 	b _0809C9AA
 _0809C9A0:
 	ldr r0, [r4, #0x18]
-	ldr r1, _0809C9B0 @ =0x087E27B0
+	ldr r1, _0809C9B0 @ =gAnim_Puftup_GetPuffSpeed
 	movs r2, #0x50
 	bl AnimChannel_SetScript
 _0809C9AA:
@@ -25893,7 +25913,7 @@ _0809C9AA:
 	pop {r0}
 	bx r0
 _0809C9B0:
-	.word 0x087E27B0
+	.word gAnim_Puftup_GetPuffSpeed
 
 	thumb_func_start Puftup_StateWaitForPlayer
 Puftup_StateWaitForPlayer:
@@ -25911,7 +25931,7 @@ Puftup_StateWaitForPlayer:
 	str r0, [r1, #0x1c]
 _0809C9CC:
 	ldr r0, [r4, #0x18]
-	ldr r1, _0809C9F8 @ =0x087E276C
+	ldr r1, _0809C9F8 @ =gAnim_Puftup_Idle
 	movs r2, #0x30
 	bl AnimChannel_SetScriptKeepTime
 	adds r0, r5, #0
@@ -25923,7 +25943,7 @@ _0809C9CC:
 	bl Puftup_IsPlayerNear
 	cmp r0, #0
 	beq _0809C9F0
-	ldr r0, _0809C9FC @ =0x0809CA01
+	ldr r0, _0809C9FC @ =Puftup_StateInflate+1
 	str r0, [r4, #0x20]
 _0809C9F0:
 	pop {r4, r5}
@@ -25931,7 +25951,7 @@ _0809C9F0:
 	bx r0
 	.hword 0x0000 @ alignment padding
 _0809C9F8:
-	.word 0x087E276C
+	.word gAnim_Puftup_Idle
 _0809C9FC:
 	.word Puftup_StateInflate+1
 
@@ -25965,7 +25985,7 @@ _0809CA30:
 	adds r1, r4, #4
 	bl SineOffset_Apply
 	ldr r0, [r4, #0x18]
-	ldr r1, _0809CA60 @ =0x087E279C
+	ldr r1, _0809CA60 @ =gAnim_Puftup_Inflate
 	movs r2, #0x50
 	bl AnimChannel_SetScript
 	cmp r0, #0
@@ -25975,7 +25995,7 @@ _0809CA30:
 	movs r0, #1
 	rsbs r0, r0, #0
 	str r0, [r5]
-	ldr r0, _0809CA64 @ =0x0809CA69
+	ldr r0, _0809CA64 @ =Puftup_StateBurst+1
 	str r0, [r4, #0x20]
 _0809CA58:
 	pop {r4, r5, r6}
@@ -25983,7 +26003,7 @@ _0809CA58:
 	bx r0
 	.hword 0x0000 @ alignment padding
 _0809CA60:
-	.word 0x087E279C
+	.word gAnim_Puftup_Inflate
 _0809CA64:
 	.word Puftup_StateBurst+1
 
@@ -26004,7 +26024,7 @@ Puftup_StateBurst:
 	str r0, [r6, #0x78]
 _0809CA82:
 	ldr r0, [r6, #0x18]
-	ldr r1, _0809CAB4 @ =0x087E2788
+	ldr r1, _0809CAB4 @ =gAnim_Puftup_Burst
 	movs r2, #0x40
 	bl AnimChannel_SetScriptKeepTime
 	adds r0, r4, #0
@@ -26026,7 +26046,7 @@ _0809CA82:
 	b _0809CB28
 	.hword 0x0000 @ alignment padding
 _0809CAB4:
-	.word 0x087E2788
+	.word gAnim_Puftup_Burst
 _0809CAB8:
 	ldr r0, [r6]
 	ldr r1, [r6, #4]
@@ -26125,17 +26145,17 @@ _0809CB6C:
 	adds r1, r4, #0
 	bl SineOffset_Apply
 	ldr r0, [r5, #0x18]
-	ldr r1, _0809CBB4 @ =0x087E2754
+	ldr r1, _0809CBB4 @ =gAnim_Puftup_Turn
 	movs r2, #0x30
 	bl AnimChannel_SetScript
 	cmp r0, #0
 	beq _0809CBAE
-	ldr r0, _0809CBB8 @ =0x0809C7A9
+	ldr r0, _0809CBB8 @ =Puftup_StateSwim+1
 	str r0, [r5, #0x20]
 	ldr r0, [r5, #0x18]
 	movs r1, #0
 	str r1, [r0, #0x1c]
-	ldr r1, _0809CBBC @ =0x087E276C
+	ldr r1, _0809CBBC @ =gAnim_Puftup_Idle
 	movs r2, #0x30
 	bl AnimChannel_SetScriptKeepTime
 	ldr r0, [r5, #0xc]
@@ -26147,11 +26167,11 @@ _0809CBAE:
 	pop {r0}
 	bx r0
 _0809CBB4:
-	.word 0x087E2754
+	.word gAnim_Puftup_Turn
 _0809CBB8:
 	.word Puftup_StateSwim+1
 _0809CBBC:
-	.word 0x087E276C
+	.word gAnim_Puftup_Idle
 
 	thumb_func_start Puftup_StateDefeated
 Puftup_StateDefeated:
@@ -26178,9 +26198,9 @@ Puftup_StateDefeated:
 	ldr r0, [r4]
 	ldr r1, _0809CC8C @ =0xFFFFFE00
 	bl Motion_SetVelY
-	ldr r0, _0809CC90 @ =0x030003C4
+	ldr r0, _0809CC90 @ =gPlayerActorIndex
 	ldr r2, [r0]
-	ldr r0, _0809CC94 @ =0x0300016C
+	ldr r0, _0809CC94 @ =gActors
 	ldr r1, [r0]
 	movs r0, #0x9c
 	muls r0, r2, r0
@@ -26232,7 +26252,7 @@ _0809CC50:
 	adds r0, r5, #0
 	bl Motion_Apply
 	ldr r0, [r5, #0x18]
-	ldr r1, _0809CC9C @ =0x087E2778
+	ldr r1, _0809CC9C @ =gAnim_Puftup_Defeated
 	movs r2, #0x30
 	bl AnimChannel_SetScript
 	ldr r0, [r5, #0x18]
@@ -26253,13 +26273,13 @@ _0809CC88:
 _0809CC8C:
 	.word 0xFFFFFE00
 _0809CC90:
-	.word 0x030003C4
+	.word gPlayerActorIndex
 _0809CC94:
-	.word 0x0300016C
+	.word gActors
 _0809CC98:
 	.word 0xFFFFFA00
 _0809CC9C:
-	.word 0x087E2778
+	.word gAnim_Puftup_Defeated
 
 	thumb_func_start PuftupSpine_Spawn
 PuftupSpine_Spawn:
@@ -26276,7 +26296,7 @@ PuftupSpine_Spawn:
 	adds r1, r4, #0
 	adds r2, r5, #0
 	bl Actor_Spawn
-	ldr r2, _0809CCE4 @ =0x0300016C
+	ldr r2, _0809CCE4 @ =gActors
 	movs r1, #0x9c
 	muls r0, r1, r0
 	ldr r4, [r2]
@@ -26295,7 +26315,7 @@ PuftupSpine_Spawn:
 	bx r0
 	.hword 0x0000 @ alignment padding
 _0809CCE4:
-	.word 0x0300016C
+	.word gActors
 
 	thumb_func_start PuftupSpine_Init
 PuftupSpine_Init:
@@ -26394,14 +26414,14 @@ TargetLight_Init:
 	bl TargetTerrorGate_IsHeadingTo
 	cmp r0, #0
 	beq _0809CDA8
-	ldr r0, _0809CDA4 @ =0x0809CDC9
+	ldr r0, _0809CDA4 @ =TargetLight_StateOn+1
 	b _0809CDAA
 _0809CDA0:
 	.word 0x0000FFD8
 _0809CDA4:
 	.word TargetLight_StateOn+1
 _0809CDA8:
-	ldr r0, _0809CDB4 @ =0x0809CDFD
+	ldr r0, _0809CDB4 @ =TargetLight_StateOff+1
 _0809CDAA:
 	str r0, [r5, #0x20]
 	pop {r4, r5}
@@ -26445,7 +26465,7 @@ _0809CDE0:
 	bl TargetLight_FindGate
 	cmp r0, #0
 	beq _0809CDF2
-	ldr r0, _0809CDF8 @ =0x0809CE79
+	ldr r0, _0809CDF8 @ =TargetLight_StateDelayOff+1
 	str r0, [r4, #0x20]
 _0809CDF2:
 	pop {r4}
@@ -26474,7 +26494,7 @@ _0809CE12:
 	bl TargetLight_FindGate
 	cmp r0, #0
 	bne _0809CE24
-	ldr r0, _0809CE2C @ =0x0809CE31
+	ldr r0, _0809CE2C @ =TargetLight_StateDelayOn+1
 	str r0, [r4, #0x20]
 _0809CE24:
 	pop {r4}
@@ -26507,7 +26527,7 @@ _0809CE44:
 	str r1, [r2, #0x78]
 	cmp r1, #0
 	bne _0809CE64
-	ldr r0, _0809CE60 @ =0x0809CDC9
+	ldr r0, _0809CE60 @ =TargetLight_StateOn+1
 	str r0, [r2, #0x20]
 	b _0809CE72
 	.hword 0x0000 @ alignment padding
@@ -26549,7 +26569,7 @@ _0809CE8C:
 	str r1, [r2, #0x78]
 	cmp r1, #0
 	bne _0809CEAC
-	ldr r0, _0809CEA8 @ =0x0809CDFD
+	ldr r0, _0809CEA8 @ =TargetLight_StateOff+1
 	str r0, [r2, #0x20]
 	b _0809CEBA
 	.hword 0x0000 @ alignment padding
@@ -26607,9 +26627,9 @@ StartLight_Init:
 	ldr r1, [r5, #0x18]
 	movs r0, #1
 	strb r0, [r1, #0x10]
-	ldr r0, _0809CF74 @ =0x0809D23D
+	ldr r0, _0809CF74 @ =StartLight_StateWait+1
 	str r0, [r5, #0x20]
-	ldr r0, _0809CF78 @ =0x030004B0
+	ldr r0, _0809CF78 @ =gPlacementList
 	ldr r2, [r0, #8]
 	ldr r0, [r0]
 	cmp r0, #0
@@ -26618,7 +26638,7 @@ StartLight_Init:
 	mov ip, r1
 	ldr r7, _0809CF80 @ =gPlayerActor
 	mov r8, r7
-	ldr r4, _0809CF84 @ =0x0809D471
+	ldr r4, _0809CF84 @ =StartLight_StateDone+1
 	adds r3, r0, #0
 _0809CF2A:
 	movs r1, #2
@@ -26663,7 +26683,7 @@ _0809CF70:
 _0809CF74:
 	.word StartLight_StateWait+1
 _0809CF78:
-	.word 0x030004B0
+	.word gPlacementList
 _0809CF7C:
 	.word gActorClasses
 _0809CF80:
@@ -26699,7 +26719,7 @@ StartLight_Destroy:
 	thumb_func_start StartLight_Find
 StartLight_Find:
 	push {lr}
-	ldr r0, _0809CFC8 @ =0x0300016C
+	ldr r0, _0809CFC8 @ =gActors
 	ldr r1, [r0]
 	movs r0, #0xbd
 	bl Actor_FindByClass
@@ -26708,13 +26728,13 @@ StartLight_Find:
 	pop {r1}
 	bx r1
 _0809CFC8:
-	.word 0x0300016C
+	.word gActors
 
 	thumb_func_start StartLight_Trigger
 StartLight_Trigger:
 	push {r4, r5, lr}
 	adds r4, r0, #0
-	ldr r0, _0809D018 @ =0x0300016C
+	ldr r0, _0809D018 @ =gActors
 	ldr r1, [r0]
 	movs r0, #0xbd
 	bl Actor_FindByClass
@@ -26733,7 +26753,7 @@ StartLight_Trigger:
 	ldr r0, [r1, #8]
 	subs r0, #1
 	str r0, [r1, #8]
-	ldr r0, _0809D01C @ =0x0809D3C5
+	ldr r0, _0809D01C @ =StartLight_StateShowSprites+1
 	str r0, [r2, #0x20]
 	str r3, [r1, #0x10]
 	ldr r0, _0809D020 @ =0x0000FFFF
@@ -26752,7 +26772,7 @@ _0809D010:
 	bx r0
 	.hword 0x0000 @ alignment padding
 _0809D018:
-	.word 0x0300016C
+	.word gActors
 _0809D01C:
 	.word StartLight_StateShowSprites+1
 _0809D020:
@@ -26762,7 +26782,7 @@ _0809D020:
 SkullCartB_GivePrize:
 	push {r4, r5, lr}
 	adds r4, r0, #0
-	ldr r0, _0809D048 @ =0x0300016C
+	ldr r0, _0809D048 @ =gActors
 	ldr r1, [r0]
 	movs r0, #0xbd
 	bl Actor_FindByClass
@@ -26773,14 +26793,15 @@ SkullCartB_GivePrize:
 	cmp r0, #8
 	bhi _0809D086
 	lsls r0, r0, #2
-	ldr r1, _0809D04C @ =0x0809D050
+	ldr r1, _0809D04C @ =_0809D050
 	adds r0, r0, r1
 	ldr r0, [r0]
 	mov pc, r0
 _0809D048:
-	.word 0x0300016C
+	.word gActors
 _0809D04C:
-	.word 0x0809D050
+	.word _0809D050
+_0809D050: @ jump table
 	.word _0809D084
 	.word _0809D080
 	.word _0809D07C
@@ -26808,12 +26829,13 @@ _0809D086:
 	cmp r1, #4
 	bhi _0809D12A
 	lsls r0, r1, #2
-	ldr r1, _0809D094 @ =0x0809D098
+	ldr r1, _0809D094 @ =_0809D098
 	adds r0, r0, r1
 	ldr r0, [r0]
 	mov pc, r0
 _0809D094:
-	.word 0x0809D098
+	.word _0809D098
+_0809D098: @ jump table
 	.word _0809D0AC
 	.word _0809D0CC
 	.word _0809D0DC
@@ -26886,7 +26908,7 @@ _0809D12A:
 SkullCartB_SetupRace:
 	push {r4, lr}
 	adds r4, r0, #0
-	ldr r0, _0809D158 @ =0x0300016C
+	ldr r0, _0809D158 @ =gActors
 	ldr r1, [r0]
 	movs r0, #0xbd
 	bl Actor_FindByClass
@@ -26898,15 +26920,16 @@ SkullCartB_SetupRace:
 	cmp r0, #8
 	bhi _0809D234
 	lsls r0, r0, #2
-	ldr r1, _0809D15C @ =0x0809D160
+	ldr r1, _0809D15C @ =_0809D160
 	adds r0, r0, r1
 	ldr r0, [r0]
 	mov pc, r0
 	.hword 0x0000 @ alignment padding
 _0809D158:
-	.word 0x0300016C
+	.word gActors
 _0809D15C:
-	.word 0x0809D160
+	.word _0809D160
+_0809D160: @ jump table
 	.word _0809D220
 	.word _0809D208
 	.word _0809D1F4
@@ -27042,7 +27065,7 @@ _0809D252:
 	ldrb r0, [r0]
 	cmp r0, #0
 	beq _0809D264
-	ldr r0, _0809D270 @ =0x0809D275
+	ldr r0, _0809D270 @ =StartLight_StateDescend+1
 	str r0, [r2, #0x20]
 _0809D264:
 	pop {r0}
@@ -27095,7 +27118,7 @@ _0809D2AA:
 	ldr r0, _0809D2D4 @ =0x00001FFF
 	cmp r1, r0
 	ble _0809D2CA
-	ldr r0, _0809D2D8 @ =0x0809D2DD
+	ldr r0, _0809D2D8 @ =StartLight_StateCountdown+1
 	str r0, [r4, #0x20]
 _0809D2CA:
 	pop {r4}
@@ -27132,7 +27155,7 @@ _0809D2F2:
 	bl AnimChannel_Advance
 	cmp r0, #0
 	beq _0809D30E
-	ldr r0, _0809D320 @ =0x0809D369
+	ldr r0, _0809D320 @ =StartLight_StateLeave+1
 	str r0, [r4, #0x20]
 _0809D30E:
 	ldr r0, [r4, #0x18]
@@ -27215,7 +27238,7 @@ _0809D388:
 	ldr r0, _0809D3B0 @ =0xFFFFE000
 	cmp r1, r0
 	bgt _0809D3BC
-	ldr r0, _0809D3B4 @ =0x0809D471
+	ldr r0, _0809D3B4 @ =StartLight_StateDone+1
 	str r0, [r4, #0x20]
 	b _0809D3BC
 	.hword 0x0000 @ alignment padding
@@ -27278,7 +27301,7 @@ _0809D414:
 	str r1, [r5, #0x78]
 	cmp r1, #0
 	bne _0809D428
-	ldr r0, _0809D424 @ =0x0809D471
+	ldr r0, _0809D424 @ =StartLight_StateDone+1
 	str r0, [r5, #0x20]
 	b _0809D46A
 _0809D424:
@@ -27369,14 +27392,14 @@ CastleFloor_Init:
 	str r0, [r7, #0x24]
 	movs r0, #2
 	str r0, [r7, #0x64]
-	ldr r1, _0809D500 @ =0x087E2820
+	ldr r1, _0809D500 @ =gSensorGroupsCastleFloor
 	adds r0, r7, #0
 	movs r2, #0xe
 	bl Sensor_AddGroups
 	adds r0, r7, #0
 	movs r1, #1
 	bl Actor_SetDespawnShape
-	ldr r0, _0809D504 @ =0x0809D709
+	ldr r0, _0809D504 @ =CastleFloor_StateRise+1
 	str r0, [r7, #0x20]
 	ldr r0, _0809D508 @ =0x00000131
 	movs r1, #1
@@ -27384,18 +27407,18 @@ CastleFloor_Init:
 	bl LoopSfx_Acquire
 	movs r0, #1
 	str r0, [r5, #8]
-	ldr r0, _0809D50C @ =0x0300016C
+	ldr r0, _0809D50C @ =gActors
 	ldr r1, [r0]
 	b _0809D514
 	.hword 0x0000 @ alignment padding
 _0809D500:
-	.word 0x087E2820
+	.word gSensorGroupsCastleFloor
 _0809D504:
 	.word CastleFloor_StateRise+1
 _0809D508:
 	.word 0x00000131
 _0809D50C:
-	.word 0x0300016C
+	.word gActors
 _0809D510:
 	adds r1, r0, #0
 	adds r1, #0x9c
@@ -27501,7 +27524,7 @@ CastleFloorStop_Destroy:
 	thumb_func_start CastleFloor_Find
 CastleFloor_Find:
 	push {lr}
-	ldr r0, _0809D5DC @ =0x0300016C
+	ldr r0, _0809D5DC @ =gActors
 	ldr r1, [r0]
 	movs r0, #0xa5
 	bl Actor_FindByClass
@@ -27510,21 +27533,21 @@ CastleFloor_Find:
 	bx r1
 	.hword 0x0000 @ alignment padding
 _0809D5DC:
-	.word 0x0300016C
+	.word gActors
 
 	thumb_func_start CastleFloor_StartRising
 CastleFloor_StartRising:
 	push {lr}
-	ldr r0, _0809D5F4 @ =0x0300016C
+	ldr r0, _0809D5F4 @ =gActors
 	ldr r1, [r0]
 	movs r0, #0xa5
 	bl Actor_FindByClass
-	ldr r1, _0809D5F8 @ =0x0809D779
+	ldr r1, _0809D5F8 @ =CastleFloor_StateJolt+1
 	str r1, [r0, #0x20]
 	pop {r0}
 	bx r0
 _0809D5F4:
-	.word 0x0300016C
+	.word gActors
 _0809D5F8:
 	.word CastleFloor_StateJolt+1
 
@@ -27650,12 +27673,12 @@ _0809D6C4:
 CastleFloor_CheckStop:
 	push {r4, lr}
 	adds r4, r0, #0
-	ldr r0, _0809D6D4 @ =0x0300016C
+	ldr r0, _0809D6D4 @ =gActors
 	ldr r1, [r0]
 	b _0809D6F2
 	.hword 0x0000 @ alignment padding
 _0809D6D4:
-	.word 0x0300016C
+	.word gActors
 _0809D6D8:
 	ldr r1, [r4, #4]
 	ldr r0, [r2, #4]
@@ -27768,7 +27791,7 @@ _0809D79A:
 	ldr r0, [r4, #0x78]
 	cmp r0, #0
 	bne _0809D7B8
-	ldr r0, _0809D7B4 @ =0x0809D7C5
+	ldr r0, _0809D7B4 @ =CastleFloor_StatePause+1
 	str r0, [r4, #0x20]
 	b _0809D7BC
 _0809D7B4:
@@ -27800,7 +27823,7 @@ _0809D7D8:
 	str r0, [r2, #0x78]
 	cmp r0, #0
 	bne _0809D7E6
-	ldr r0, _0809D7EC @ =0x0809D709
+	ldr r0, _0809D7EC @ =CastleFloor_StateRise+1
 	str r0, [r2, #0x20]
 _0809D7E6:
 	pop {r0}
@@ -27840,7 +27863,7 @@ GhostRope_Init:
 	strb r0, [r1, #0x10]
 	adds r0, r4, #0
 	bl GhostRope_ReadPlacement
-	ldr r0, _0809D83C @ =0x0809D881
+	ldr r0, _0809D83C @ =GhostRope_StateHidden+1
 	str r0, [r4, #0x20]
 	pop {r4, r5}
 	pop {r0}
@@ -27909,7 +27932,7 @@ _0809D894:
 	ldr r0, [r4, #8]
 	cmp r1, r0
 	bne _0809D8AC
-	ldr r2, _0809D8B4 @ =0x0809D8B9
+	ldr r2, _0809D8B4 @ =GhostRope_StateFadeIn+1
 	str r2, [r3, #0x20]
 	movs r0, #0
 	str r0, [r3, #0x78]
@@ -27932,7 +27955,7 @@ GhostRope_StateFadeIn:
 	ldr r1, [r4, #0x78]
 	cmp r1, #0
 	bne _0809D8E0
-	ldr r0, _0809D904 @ =0x087E286C
+	ldr r0, _0809D904 @ =gAnim_GhostRope_FadeIn
 	str r0, [r5, #4]
 	ldr r0, [r4, #0x18]
 	str r1, [r0, #0x1c]
@@ -27952,7 +27975,7 @@ _0809D8E0:
 	bl Actor_SetScript
 	cmp r0, #0
 	beq _0809D8FE
-	ldr r2, _0809D90C @ =0x0809D911
+	ldr r2, _0809D90C @ =GhostRope_StateSolid+1
 	str r2, [r4, #0x20]
 	movs r0, #0
 	str r0, [r4, #0x78]
@@ -27964,7 +27987,7 @@ _0809D8FE:
 	pop {r0}
 	bx r0
 _0809D904:
-	.word 0x087E286C
+	.word gAnim_GhostRope_FadeIn
 _0809D908:
 	.word 0x00025940
 _0809D90C:
@@ -27994,7 +28017,7 @@ _0809D930:
 	ldr r0, [r3, #0x78]
 	cmp r0, r1
 	bne _0809D94A
-	ldr r2, _0809D950 @ =0x0809D955
+	ldr r2, _0809D950 @ =GhostRope_StateFadeOut+1
 	str r2, [r3, #0x20]
 	movs r0, #0
 	str r0, [r3, #0x78]
@@ -28017,13 +28040,14 @@ GhostRope_StateFadeOut:
 	cmp r0, #0x2a
 	bhi _0809DA2C
 	lsls r0, r0, #2
-	ldr r1, _0809D96C @ =0x0809D970
+	ldr r1, _0809D96C @ =_0809D970
 	adds r0, r0, r1
 	ldr r0, [r0]
 	mov pc, r0
 	.hword 0x0000 @ alignment padding
 _0809D96C:
-	.word 0x0809D970
+	.word _0809D970
+_0809D970: @ jump table
 	.word _0809DA1C
 	.word _0809DA2C
 	.word _0809DA2C
@@ -28103,7 +28127,7 @@ _0809DA46:
 	cmp r0, #0
 	beq _0809DA74
 	ldr r4, [r5, #0x10]
-	ldr r2, _0809DA80 @ =0x0809D881
+	ldr r2, _0809DA80 @ =GhostRope_StateHidden+1
 	str r2, [r5, #0x20]
 	movs r0, #0
 	str r0, [r5, #0x78]
@@ -28197,7 +28221,7 @@ Cattail_Update:
 	ldr r1, [r5, #0x18]
 	ldrb r1, [r1, #0x10]
 	subs r1, #1
-	ldr r2, _0809DB30 @ =0x0300013C
+	ldr r2, _0809DB30 @ =gSpritePriority
 	ldr r2, [r2]
 	bl Sprite_CopyAttributes
 _0809DB1E:
@@ -28210,7 +28234,7 @@ _0809DB1E:
 	b _0809DB3C
 	.hword 0x0000 @ alignment padding
 _0809DB30:
-	.word 0x0300013C
+	.word gSpritePriority
 _0809DB34:
 	adds r0, r4, #0
 	adds r0, #8
@@ -28233,7 +28257,7 @@ _0809DB4E:
 	b _0809DB74
 _0809DB5C:
 	ldr r0, [r4, #4]
-	ldr r1, _0809DB80 @ =0x087E2874
+	ldr r1, _0809DB80 @ =gAnim_Cattail_Update
 	cmp r0, r1
 	beq _0809DB6A
 	str r1, [r4, #4]
@@ -28252,7 +28276,7 @@ _0809DB74:
 	pop {r0}
 	bx r0
 _0809DB80:
-	.word 0x087E2874
+	.word gAnim_Cattail_Update
 
 	thumb_func_start Cattail_Destroy
 Cattail_Destroy:
@@ -28384,7 +28408,7 @@ _0809DC4A:
 	adds r0, r0, r1
 	mov r2, r8
 	str r0, [r2, #0x18]
-	ldr r0, _0809DC9C @ =0x0809E0A9
+	ldr r0, _0809DC9C @ =Screech_StateWaitCamera+1
 	str r0, [r7, #0x20]
 	pop {r3}
 	mov r8, r3
@@ -28453,7 +28477,7 @@ Screech_DrawTimer:
 	movs r1, #0
 	bl TextSprite_CreateFromId
 	strh r0, [r4, #0x20]
-	ldr r0, _0809DD60 @ =0x030001BC
+	ldr r0, _0809DD60 @ =gTextWidth
 	ldrh r0, [r0]
 	strh r0, [r4, #0x22]
 	adds r0, r4, #0
@@ -28498,7 +28522,7 @@ _0809DD30:
 	pop {r0}
 	bx r0
 _0809DD60:
-	.word 0x030001BC
+	.word gTextWidth
 _0809DD64:
 	.word 0x0000016D
 _0809DD68:
@@ -28507,7 +28531,7 @@ _0809DD68:
 	thumb_func_start Screech_Find
 Screech_Find:
 	push {lr}
-	ldr r0, _0809DD80 @ =0x0300016C
+	ldr r0, _0809DD80 @ =gActors
 	ldr r1, [r0]
 	movs r0, #0x93
 	bl Actor_FindByClass
@@ -28516,7 +28540,7 @@ Screech_Find:
 	pop {r1}
 	bx r1
 _0809DD80:
-	.word 0x0300016C
+	.word gActors
 
 	thumb_func_start Screech_GetPlayerProgress
 Screech_GetPlayerProgress:
@@ -28605,7 +28629,7 @@ _0809DE0C:
 	movs r1, #0
 	bl TextSprite_CreateFromId
 	strh r0, [r4, #0x20]
-	ldr r0, _0809DE6C @ =0x030001BC
+	ldr r0, _0809DE6C @ =gTextWidth
 	ldrh r0, [r0]
 	strh r0, [r4, #0x22]
 	movs r0, #0xf0
@@ -28648,7 +28672,7 @@ _0809DE64:
 	bl TimerDisplay_Draw
 	b _0809DEF8
 _0809DE6C:
-	.word 0x030001BC
+	.word gTextWidth
 _0809DE70:
 	adds r6, r4, #0
 	adds r6, #0x48
@@ -28658,7 +28682,7 @@ _0809DE70:
 	movs r1, #0
 	bl TextSprite_CreateFromId
 	strh r0, [r4, #0x20]
-	ldr r0, _0809DF00 @ =0x030001BC
+	ldr r0, _0809DF00 @ =gTextWidth
 	ldrh r0, [r0]
 	strh r0, [r4, #0x22]
 	movs r0, #0xf0
@@ -28722,7 +28746,7 @@ _0809DEF8:
 	pop {r0}
 	bx r0
 _0809DF00:
-	.word 0x030001BC
+	.word gTextWidth
 _0809DF04:
 	.word 0x0000016D
 _0809DF08:
@@ -28741,13 +28765,13 @@ Screech_AnimateFlight:
 	b _0809DF6C
 _0809DF1E:
 	ldr r0, [r4, #0x18]
-	ldr r1, _0809DF2C @ =0x087E2888
+	ldr r1, _0809DF2C @ =gAnim_Screech_Flight_1
 	movs r2, #0x40
 	bl AnimChannel_SetScriptKeepTime
 	b _0809DF6C
 	.hword 0x0000 @ alignment padding
 _0809DF2C:
-	.word 0x087E2888
+	.word gAnim_Screech_Flight_1
 _0809DF30:
 	ldr r0, [r4, #0x78]
 	cmp r0, #0
@@ -28756,7 +28780,7 @@ _0809DF30:
 	beq _0809DF58
 	b _0809DF6C
 _0809DF3C:
-	ldr r1, _0809DF54 @ =0x087E2894
+	ldr r1, _0809DF54 @ =gAnim_Screech_Flight_2
 	adds r0, r4, #0
 	movs r2, #0x40
 	bl Actor_SetScript
@@ -28768,9 +28792,9 @@ _0809DF3C:
 	str r5, [r4, #0x78]
 	b _0809DF6C
 _0809DF54:
-	.word 0x087E2894
+	.word gAnim_Screech_Flight_2
 _0809DF58:
-	ldr r1, _0809DF74 @ =0x087E2894
+	ldr r1, _0809DF74 @ =gAnim_Screech_Flight_2
 	movs r2, #0x40
 	rsbs r2, r2, #0
 	adds r0, r4, #0
@@ -28785,7 +28809,7 @@ _0809DF6C:
 	bx r0
 	.hword 0x0000 @ alignment padding
 _0809DF74:
-	.word 0x087E2894
+	.word gAnim_Screech_Flight_2
 
 	thumb_func_start Screech_StartTurn
 Screech_StartTurn:
@@ -28962,7 +28986,7 @@ Screech_StateWaitCamera:
 	ldr r1, _0809E0D0 @ =0x000063FF
 	cmp r0, r1
 	ble _0809E0C0
-	ldr r0, _0809E0D4 @ =0x0809E0D9
+	ldr r0, _0809E0D4 @ =Screech_StateShowStartLight+1
 	str r0, [r2, #0x20]
 _0809E0C0:
 	adds r0, r2, #0
@@ -29022,7 +29046,7 @@ _0809E10E:
 	ldr r1, _0809E160 @ =0x1FFF0000
 	cmp r0, r1
 	ble _0809E136
-	ldr r0, _0809E164 @ =0x0809E169
+	ldr r0, _0809E164 @ =Screech_StateCountdown+1
 	str r0, [r5, #0x20]
 _0809E136:
 	movs r1, #0
@@ -29077,7 +29101,7 @@ _0809E182:
 	ldr r0, [r6, #0x78]
 	cmp r0, #0
 	bne _0809E218
-	ldr r2, _0809E1D4 @ =0x03000140
+	ldr r2, _0809E1D4 @ =gSprites
 	movs r1, #0
 	ldrsh r0, [r7, r1]
 	movs r1, #0x34
@@ -29105,7 +29129,7 @@ _0809E182:
 _0809E1D0:
 	.word gPlayerData
 _0809E1D4:
-	.word 0x03000140
+	.word gSprites
 _0809E1D8:
 	cmp r0, #3
 	beq _0809E1F0
@@ -29141,7 +29165,7 @@ _0809E218:
 	str r0, [r6, #0x78]
 	cmp r0, #0x1d
 	ble _0809E224
-	ldr r0, _0809E25C @ =0x0809E261
+	ldr r0, _0809E25C @ =Screech_StateStart+1
 	str r0, [r6, #0x20]
 _0809E224:
 	adds r0, r6, #0
@@ -29187,7 +29211,7 @@ Screech_StateStart:
 	ldr r1, _0809E2AC @ =0xFFFFE000
 	cmp r0, r1
 	bgt _0809E27E
-	ldr r0, _0809E2B0 @ =0x0809E2B5
+	ldr r0, _0809E2B0 @ =Screech_StateRace+1
 	str r0, [r5, #0x20]
 _0809E27E:
 	movs r1, #0
@@ -29241,7 +29265,7 @@ Screech_StateRace:
 	movs r0, #1
 	strb r0, [r4, #6]
 _0809E2E8:
-	ldr r0, _0809E2F4 @ =0x0809E359
+	ldr r0, _0809E2F4 @ =Screech_StateFinishGlide+1
 	str r0, [r5, #0x20]
 	b _0809E316
 	.hword 0x0000 @ alignment padding
@@ -29339,7 +29363,7 @@ _0809E38E:
 	ldrsh r0, [r0, r1]
 	cmp r0, #0
 	bne _0809E3B2
-	ldr r0, _0809E3BC @ =0x0809E3C1
+	ldr r0, _0809E3BC @ =Screech_StateFinished+1
 	str r0, [r5, #0x20]
 _0809E3B2:
 	pop {r4, r5, r6}
@@ -29411,8 +29435,8 @@ _0809E3FE:
 	lsls r1, r1, #3
 	orrs r0, r1
 	str r0, [r5, #0xc]
-	ldr r1, _0809E460 @ =0x087E06B8
-	ldr r0, _0809E464 @ =0x080D3CFC
+	ldr r1, _0809E460 @ =gSensorGroupsHazard
+	ldr r0, _0809E464 @ =gSensorGroupsHazardCount
 	ldr r2, [r0]
 	adds r0, r5, #0
 	bl Sensor_AddGroups
@@ -29432,9 +29456,9 @@ _0809E456:
 _0809E45C:
 	.word 0x0000FFD8
 _0809E460:
-	.word 0x087E06B8
+	.word gSensorGroupsHazard
 _0809E464:
-	.word 0x080D3CFC
+	.word gSensorGroupsHazardCount
 _0809E468:
 	.word gGameState
 
@@ -29473,19 +29497,19 @@ _0809E48E:
 	asrs r2, r2, #8
 	movs r0, #4
 	bl Actor_Spawn
-	ldr r2, _0809E4CC @ =0x0300016C
+	ldr r2, _0809E4CC @ =gActors
 	movs r1, #0x9c
 	muls r1, r0, r1
 	ldr r0, [r2]
 	adds r0, r0, r1
-	ldr r1, _0809E4D0 @ =0x0804742D
+	ldr r1, _0809E4D0 @ =ExtraLifeBalloon_StateCollected+1
 	str r1, [r0, #0x20]
 	b _0809E4DE
 	.hword 0x0000 @ alignment padding
 _0809E4C8:
 	.word gPlayerActor
 _0809E4CC:
-	.word 0x0300016C
+	.word gActors
 _0809E4D0:
 	.word ExtraLifeBalloon_StateCollected+1
 _0809E4D4:
@@ -29573,12 +29597,13 @@ Shuri_HandleContacts:
 	cmp r0, #0x1e
 	bhi _0809E608
 	lsls r0, r0, #2
-	ldr r1, _0809E578 @ =0x0809E57C
+	ldr r1, _0809E578 @ =_0809E57C
 	adds r0, r0, r1
 	ldr r0, [r0]
 	mov pc, r0
 _0809E578:
-	.word 0x0809E57C
+	.word _0809E57C
+_0809E57C: @ jump table
 	.word _0809E608
 	.word _0809E608
 	.word _0809E608
@@ -29616,7 +29641,7 @@ _0809E5F8:
 	lsls r1, r1, #9
 	orrs r0, r1
 	str r0, [r2, #0xc]
-	ldr r0, _0809E610 @ =0x0809EA6D
+	ldr r0, _0809E610 @ =Shuri_StateDefeated+1
 	str r0, [r2, #0x1c]
 	str r0, [r2, #0x20]
 _0809E608:
@@ -29678,7 +29703,7 @@ Shuri_Init137:
 	ldr r1, [r4, #0x18]
 	movs r0, #0
 	strb r0, [r1, #0x14]
-	ldr r0, _0809E688 @ =0x0809E8DD
+	ldr r0, _0809E688 @ =Shuri_StateWait+1
 	str r0, [r4, #0x20]
 	ldr r1, [r4, #0x18]
 	movs r0, #0x85
@@ -29713,7 +29738,7 @@ Shuri_Init138:
 	ldrsh r0, [r0, r1]
 	lsls r0, r0, #8
 	str r0, [r4, #4]
-	ldr r0, _0809E6CC @ =0x0809EA39
+	ldr r0, _0809E6CC @ =Shuri_StateFollowPath+1
 	str r0, [r4, #0x20]
 	adds r0, r4, #0
 	bl Shuri_InitSpin
@@ -29848,7 +29873,7 @@ _0809E7AC:
 _0809E7C2:
 	ldr r0, _0809E7D8 @ =0x000400FF
 	str r0, [r6, #0x6c]
-	ldr r0, _0809E7DC @ =0x0809E9D1
+	ldr r0, _0809E7DC @ =Shuri_StateFly+1
 	str r0, [r6, #0x20]
 	adds r0, r6, #0
 	bl Shuri_InitSpin
@@ -29954,8 +29979,8 @@ _0809E87E:
 Shuri_IsPlayerNear:
 	push {r4, r5, lr}
 	adds r5, r0, #0
-	ldr r2, _0809E8CC @ =0x0300016C
-	ldr r0, _0809E8D0 @ =0x030003C4
+	ldr r2, _0809E8CC @ =gActors
+	ldr r0, _0809E8D0 @ =gPlayerActorIndex
 	ldr r1, [r0]
 	movs r0, #0x9c
 	muls r1, r0, r1
@@ -29979,9 +30004,9 @@ Shuri_IsPlayerNear:
 	b _0809E8D6
 	.hword 0x0000 @ alignment padding
 _0809E8CC:
-	.word 0x0300016C
+	.word gActors
 _0809E8D0:
-	.word 0x030003C4
+	.word gPlayerActorIndex
 _0809E8D4:
 	movs r0, #0
 _0809E8D6:
@@ -29994,14 +30019,14 @@ Shuri_StateWait:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, [r4, #0x18]
-	ldr r1, _0809E900 @ =0x087E28B0
+	ldr r1, _0809E900 @ =gAnim_Shuri_Wait
 	movs r2, #0x30
 	bl AnimChannel_SetScriptKeepTime
 	adds r0, r4, #0
 	bl Shuri_IsPlayerNear
 	cmp r0, #0
 	beq _0809E8F8
-	ldr r0, _0809E904 @ =0x0809E909
+	ldr r0, _0809E904 @ =Shuri_StateSpinUp+1
 	str r0, [r4, #0x20]
 _0809E8F8:
 	pop {r4}
@@ -30009,7 +30034,7 @@ _0809E8F8:
 	bx r0
 	.hword 0x0000 @ alignment padding
 _0809E900:
-	.word 0x087E28B0
+	.word gAnim_Shuri_Wait
 _0809E904:
 	.word Shuri_StateSpinUp+1
 
@@ -30037,7 +30062,7 @@ _0809E928:
 	adds r0, r0, r1
 	str r0, [r5, #0x44]
 	ldr r0, [r4, #0x18]
-	ldr r1, _0809E958 @ =0x087E28C8
+	ldr r1, _0809E958 @ =gAnim_Shuri_Fly
 	movs r2, #0x60
 	bl AnimChannel_SetScriptKeepTime
 	ldr r0, [r4, #0x78]
@@ -30047,7 +30072,7 @@ _0809E928:
 	ble _0809E94E
 	movs r0, #0
 	str r0, [r5, #0x44]
-	ldr r0, _0809E95C @ =0x0809E961
+	ldr r0, _0809E95C @ =Shuri_StateLunge+1
 	str r0, [r4, #0x20]
 _0809E94E:
 	pop {r4, r5}
@@ -30056,7 +30081,7 @@ _0809E94E:
 _0809E954:
 	.word 0xFFFFC000
 _0809E958:
-	.word 0x087E28C8
+	.word gAnim_Shuri_Fly
 _0809E95C:
 	.word Shuri_StateLunge+1
 
@@ -30072,8 +30097,8 @@ Shuri_StateLunge:
 	ands r0, r1
 	cmp r0, #0
 	beq _0809E994
-	ldr r2, _0809E9C4 @ =0x0300016C
-	ldr r0, _0809E9C8 @ =0x030003C4
+	ldr r2, _0809E9C4 @ =gActors
+	ldr r0, _0809E9C8 @ =gPlayerActorIndex
 	ldr r1, [r0]
 	movs r0, #0x9c
 	muls r0, r1, r0
@@ -30094,7 +30119,7 @@ _0809E994:
 	adds r1, #0x44
 	bl SineOffset_Apply
 	ldr r0, [r5, #0x18]
-	ldr r1, _0809E9CC @ =0x087E28C8
+	ldr r1, _0809E9CC @ =gAnim_Shuri_Fly
 	movs r2, #0x60
 	bl AnimChannel_SetScriptKeepTime
 	adds r0, r6, #0
@@ -30110,11 +30135,11 @@ _0809E994:
 	bx r0
 	.hword 0x0000 @ alignment padding
 _0809E9C4:
-	.word 0x0300016C
+	.word gActors
 _0809E9C8:
-	.word 0x030003C4
+	.word gPlayerActorIndex
 _0809E9CC:
-	.word 0x087E28C8
+	.word gAnim_Shuri_Fly
 
 	thumb_func_start Shuri_StateFly
 Shuri_StateFly:
@@ -30122,7 +30147,7 @@ Shuri_StateFly:
 	adds r5, r0, #0
 	adds r4, r1, #0
 	ldr r0, [r5, #0x18]
-	ldr r1, _0809EA34 @ =0x087E28C8
+	ldr r1, _0809EA34 @ =gAnim_Shuri_Fly
 	movs r2, #0x40
 	bl AnimChannel_SetScriptKeepTime
 	adds r0, r4, #0
@@ -30166,7 +30191,7 @@ _0809EA24:
 	pop {r0}
 	bx r0
 _0809EA34:
-	.word 0x087E28C8
+	.word gAnim_Shuri_Fly
 
 	thumb_func_start Shuri_StateFollowPath
 Shuri_StateFollowPath:
@@ -30179,7 +30204,7 @@ Shuri_StateFollowPath:
 	adds r1, #0x44
 	bl SineOffset_Apply
 	ldr r0, [r4, #0x18]
-	ldr r1, _0809EA68 @ =0x087E28C8
+	ldr r1, _0809EA68 @ =gAnim_Shuri_Fly
 	movs r2, #0x40
 	bl AnimChannel_SetScriptKeepTime
 	adds r0, r6, #4
@@ -30192,7 +30217,7 @@ Shuri_StateFollowPath:
 	pop {r0}
 	bx r0
 _0809EA68:
-	.word 0x087E28C8
+	.word gAnim_Shuri_Fly
 
 	thumb_func_start Shuri_StateDefeated
 Shuri_StateDefeated:
@@ -30228,9 +30253,9 @@ Shuri_StateDefeated:
 	ldr r0, [r4]
 	ldr r1, _0809EB48 @ =0xFFFFFE00
 	bl Motion_SetVelY
-	ldr r0, _0809EB4C @ =0x030003C4
+	ldr r0, _0809EB4C @ =gPlayerActorIndex
 	ldr r2, [r0]
-	ldr r0, _0809EB50 @ =0x0300016C
+	ldr r0, _0809EB50 @ =gActors
 	ldr r1, [r0]
 	movs r0, #0x9c
 	muls r0, r2, r0
@@ -30277,7 +30302,7 @@ _0809EB08:
 	adds r0, r5, #0
 	bl Motion_Apply
 	ldr r0, [r5, #0x18]
-	ldr r1, _0809EB58 @ =0x087E28A0
+	ldr r1, _0809EB58 @ =gAnim_Shuri_Defeated
 	movs r2, #0
 	bl AnimChannel_SetScript
 	ldr r0, [r5, #0x18]
@@ -30300,24 +30325,24 @@ _0809EB44:
 _0809EB48:
 	.word 0xFFFFFE00
 _0809EB4C:
-	.word 0x030003C4
+	.word gPlayerActorIndex
 _0809EB50:
-	.word 0x0300016C
+	.word gActors
 _0809EB54:
 	.word 0xFFFFFA00
 _0809EB58:
-	.word 0x087E28A0
+	.word gAnim_Shuri_Defeated
 
 	thumb_func_start Spiny_HandleContacts
 Spiny_HandleContacts:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	ldr r0, [r4, #0x28]
-	ldr r5, _0809EB74 @ =0x0809EFB5
+	ldr r5, _0809EB74 @ =Spiny_StateDefeated+1
 	cmp r0, #0x1d
 	bhi _0809EC06
 	lsls r0, r0, #2
-	ldr r1, _0809EB78 @ =0x0809EB7C
+	ldr r1, _0809EB78 @ =_0809EB7C
 	adds r0, r0, r1
 	ldr r0, [r0]
 	mov pc, r0
@@ -30325,7 +30350,8 @@ Spiny_HandleContacts:
 _0809EB74:
 	.word Spiny_StateDefeated+1
 _0809EB78:
-	.word 0x0809EB7C
+	.word _0809EB7C
+_0809EB7C: @ jump table
 	.word _0809EC06
 	.word _0809EC06
 	.word _0809EC06
@@ -30362,7 +30388,7 @@ _0809EBF4:
 	lsls r1, r1, #9
 	orrs r0, r1
 	str r0, [r4, #0xc]
-	ldr r0, _0809EC30 @ =0x0809EFB5
+	ldr r0, _0809EC30 @ =Spiny_StateDefeated+1
 	str r0, [r4, #0x1c]
 	str r0, [r4, #0x20]
 	adds r5, r0, #0
@@ -30403,7 +30429,7 @@ Spiny_SpawnThrown:
 	adds r1, r3, #0
 	adds r2, r4, #0
 	bl Actor_Spawn
-	ldr r2, _0809EC70 @ =0x0300016C
+	ldr r2, _0809EC70 @ =gActors
 	movs r1, #0x9c
 	muls r1, r0, r1
 	ldr r0, [r2]
@@ -30422,7 +30448,7 @@ Spiny_SpawnThrown:
 	bl Motion_SetVelX
 	b _0809EC86
 _0809EC70:
-	.word 0x0300016C
+	.word gActors
 _0809EC74:
 	.word 0xFFFFFF00
 _0809EC78:
@@ -30500,8 +30526,8 @@ _0809ECBE:
 	ldr r2, [r4, #4]
 	bl Terrain_GetGroundY
 	str r0, [r4, #4]
-	ldr r1, _0809ED44 @ =0x087DEA20
-	ldr r0, _0809ED48 @ =0x080D3CE8
+	ldr r1, _0809ED44 @ =gSolidTypesEnemy
+	ldr r0, _0809ED48 @ =gSolidTypesEnemyCount
 	ldr r2, [r0]
 	adds r0, r4, #0
 	bl Mover_AddSolidTypes
@@ -30510,7 +30536,7 @@ _0809ECBE:
 	ldr r1, [r0]
 	movs r0, #0x20
 	strh r0, [r1, #0x24]
-	ldr r0, _0809ED4C @ =0x0809EEA5
+	ldr r0, _0809ED4C @ =Spiny_StateWalk+1
 	str r0, [r4, #0x20]
 	ldr r0, [r4, #0x10]
 	cmp r0, #0
@@ -30529,9 +30555,9 @@ _0809ED3C:
 _0809ED40:
 	.word gTerrain
 _0809ED44:
-	.word 0x087DEA20
+	.word gSolidTypesEnemy
 _0809ED48:
-	.word 0x080D3CE8
+	.word gSolidTypesEnemyCount
 _0809ED4C:
 	.word Spiny_StateWalk+1
 
@@ -30569,7 +30595,7 @@ _0809ED76:
 	subs r1, r1, r0
 	asrs r1, r1, #6
 	str r1, [r4, #0x78]
-	ldr r0, _0809ED9C @ =0x0809EE75
+	ldr r0, _0809ED9C @ =Spiny_StateWait+1
 	str r0, [r4, #0x20]
 _0809ED96:
 	pop {r4}
@@ -30600,7 +30626,7 @@ Spiny_Init111:
 	subs r1, r1, r0
 	asrs r1, r1, #6
 	str r1, [r4, #0x78]
-	ldr r0, _0809EDD8 @ =0x0809EE75
+	ldr r0, _0809EDD8 @ =Spiny_StateWait+1
 	str r0, [r4, #0x20]
 _0809EDD0:
 	pop {r4}
@@ -30691,18 +30717,18 @@ Spiny_StateWait:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, [r4, #0x18]
-	ldr r1, _0809EE90 @ =0x087E28E4
+	ldr r1, _0809EE90 @ =gAnim_Spiny_Wait
 	movs r2, #0x40
 	bl AnimChannel_SetScriptKeepTime
 	ldr r0, [r4, #0x78]
 	cmp r0, #0
 	bne _0809EE98
-	ldr r0, _0809EE94 @ =0x0809EEA5
+	ldr r0, _0809EE94 @ =Spiny_StateWalk+1
 	str r0, [r4, #0x20]
 	b _0809EE9C
 	.hword 0x0000 @ alignment padding
 _0809EE90:
-	.word 0x087E28E4
+	.word gAnim_Spiny_Wait
 _0809EE94:
 	.word Spiny_StateWalk+1
 _0809EE98:
@@ -30729,7 +30755,7 @@ Spiny_StateWalk:
 	str r0, [r1, #0x1c]
 _0809EEBA:
 	ldr r0, [r6, #0x18]
-	ldr r1, _0809EF30 @ =0x087E28E4
+	ldr r1, _0809EF30 @ =gAnim_Spiny_Wait
 	movs r2, #0x40
 	bl AnimChannel_SetScriptKeepTime
 	adds r5, r6, #4
@@ -30778,7 +30804,7 @@ _0809EF18:
 	ands r0, r1
 	cmp r0, #0
 	beq _0809EF28
-	ldr r0, _0809EF34 @ =0x0809EF39
+	ldr r0, _0809EF34 @ =Spiny_StateTurn+1
 	str r0, [r6, #0x20]
 _0809EF28:
 	pop {r4, r5, r6, r7}
@@ -30786,7 +30812,7 @@ _0809EF28:
 	bx r0
 	.hword 0x0000 @ alignment padding
 _0809EF30:
-	.word 0x087E28E4
+	.word gAnim_Spiny_Wait
 _0809EF34:
 	.word Spiny_StateTurn+1
 
@@ -30812,7 +30838,7 @@ _0809EF50:
 	beq _0809EF7C
 	b _0809EF90
 _0809EF5C:
-	ldr r1, _0809EF78 @ =0x087E28D4
+	ldr r1, _0809EF78 @ =gAnim_Spiny_Turn
 	adds r0, r5, #0
 	movs r2, #0x40
 	bl Actor_SetScript
@@ -30826,16 +30852,16 @@ _0809EF5C:
 	b _0809EF90
 	.hword 0x0000 @ alignment padding
 _0809EF78:
-	.word 0x087E28D4
+	.word gAnim_Spiny_Turn
 _0809EF7C:
-	ldr r1, _0809EFAC @ =0x087E28D4
+	ldr r1, _0809EFAC @ =gAnim_Spiny_Turn
 	movs r2, #0x40
 	rsbs r2, r2, #0
 	adds r0, r5, #0
 	bl Actor_SetScript
 	cmp r0, #0
 	beq _0809EF90
-	ldr r0, _0809EFB0 @ =0x0809EEA5
+	ldr r0, _0809EFB0 @ =Spiny_StateWalk+1
 	str r0, [r5, #0x20]
 _0809EF90:
 	adds r4, r5, #0
@@ -30851,7 +30877,7 @@ _0809EF90:
 	bx r0
 	.hword 0x0000 @ alignment padding
 _0809EFAC:
-	.word 0x087E28D4
+	.word gAnim_Spiny_Turn
 _0809EFB0:
 	.word Spiny_StateWalk+1
 
@@ -30924,7 +30950,7 @@ _0809F036:
 	ldr r2, [r4]
 	adds r0, r5, #0
 	bl Motion_Apply
-	ldr r1, _0809F088 @ =0x087E28F4
+	ldr r1, _0809F088 @ =gAnim_Spiny_Defeated
 	adds r0, r5, #0
 	movs r2, #0x20
 	bl Actor_SetScript
@@ -30954,7 +30980,7 @@ _0809F080:
 _0809F084:
 	.word 0xFFFFFD00
 _0809F088:
-	.word 0x087E28F4
+	.word gAnim_Spiny_Defeated
 
 	thumb_func_start RoomDebris_Spawn
 RoomDebris_Spawn:
@@ -30971,14 +30997,15 @@ RoomDebris_Spawn:
 	b _0809F36E
 _0809F0A2:
 	lsls r0, r0, #2
-	ldr r1, _0809F0B0 @ =0x0809F0B4
+	ldr r1, _0809F0B0 @ =_0809F0B4
 	adds r0, r0, r1
 	ldr r0, [r0]
 	mov pc, r0
 _0809F0AC:
 	.word gBackground
 _0809F0B0:
-	.word 0x0809F0B4
+	.word _0809F0B4
+_0809F0B4: @ jump table
 	.word _0809F354
 	.word _0809F36E
 	.word _0809F354
@@ -31512,8 +31539,8 @@ TickBarrel_Init:
 	lsls r1, r1, #3
 	orrs r0, r1
 	str r0, [r5, #0xc]
-	ldr r1, _0809F63C @ =0x087E06B8
-	ldr r0, _0809F640 @ =0x080D3CFC
+	ldr r1, _0809F63C @ =gSensorGroupsHazard
+	ldr r0, _0809F640 @ =gSensorGroupsHazardCount
 	ldr r2, [r0]
 	adds r0, r5, #0
 	bl Sensor_AddGroups
@@ -31522,19 +31549,19 @@ TickBarrel_Init:
 	ldrsh r0, [r0, r1]
 	cmp r0, #0
 	beq _0809F648
-	ldr r0, _0809F644 @ =0x0809F705
+	ldr r0, _0809F644 @ =TickBarrel_StateOpen+1
 	b _0809F64A
 	.hword 0x0000 @ alignment padding
 _0809F638:
 	.word 0x0000FFD8
 _0809F63C:
-	.word 0x087E06B8
+	.word gSensorGroupsHazard
 _0809F640:
-	.word 0x080D3CFC
+	.word gSensorGroupsHazardCount
 _0809F644:
 	.word TickBarrel_StateOpen+1
 _0809F648:
-	ldr r0, _0809F654 @ =0x0809F781
+	ldr r0, _0809F654 @ =TickBarrel_StateClosed+1
 _0809F64A:
 	str r0, [r5, #0x20]
 	pop {r4, r5}
@@ -31561,15 +31588,15 @@ TickBarrel_Destroy:
 TargetTerrorGate_IsHeadingTo:
 	push {r4, r5, r6, lr}
 	adds r4, r0, #0
-	ldr r0, _0809F69C @ =0x0300016C
+	ldr r0, _0809F69C @ =gActors
 	ldr r1, [r0]
 	movs r2, #0
-	ldr r0, _0809F6A0 @ =0x03000030
+	ldr r0, _0809F6A0 @ =gActorSlotCount
 	movs r3, #0
 	ldrsh r0, [r0, r3]
 	cmp r2, r0
 	bge _0809F6B0
-	ldr r5, _0809F6A4 @ =0x0809F705
+	ldr r5, _0809F6A4 @ =TickBarrel_StateOpen+1
 	adds r3, r0, #0
 _0809F680:
 	movs r6, #0x14
@@ -31587,9 +31614,9 @@ _0809F680:
 	movs r0, #1
 	b _0809F6B2
 _0809F69C:
-	.word 0x0300016C
+	.word gActors
 _0809F6A0:
-	.word 0x03000030
+	.word gActorSlotCount
 _0809F6A4:
 	.word TickBarrel_StateOpen+1
 _0809F6A8:
@@ -31608,15 +31635,15 @@ _0809F6B2:
 TargetTerrorGate_CheckTrigger:
 	push {r4, r5, r6, lr}
 	adds r4, r0, #0
-	ldr r0, _0809F6E4 @ =0x0300016C
+	ldr r0, _0809F6E4 @ =gActors
 	ldr r1, [r0]
 	movs r2, #0
-	ldr r3, _0809F6E8 @ =0x03000030
+	ldr r3, _0809F6E8 @ =gActorSlotCount
 	movs r5, #0
 	ldrsh r0, [r3, r5]
 	cmp r2, r0
 	bge _0809F6FC
-	ldr r5, _0809F6EC @ =0x0809F781
+	ldr r5, _0809F6EC @ =TickBarrel_StateClosed+1
 _0809F6CE:
 	movs r6, #0x14
 	ldrsh r0, [r1, r6]
@@ -31630,9 +31657,9 @@ _0809F6CE:
 	str r5, [r1, #0x20]
 	b _0809F6FC
 _0809F6E4:
-	.word 0x0300016C
+	.word gActors
 _0809F6E8:
-	.word 0x03000030
+	.word gActorSlotCount
 _0809F6EC:
 	.word TickBarrel_StateClosed+1
 _0809F6F0:
@@ -31676,7 +31703,7 @@ _0809F720:
 	movs r0, #0x11
 	movs r1, #0x96
 	bl PlaySfx
-	ldr r0, _0809F778 @ =0x0809F781
+	ldr r0, _0809F778 @ =TickBarrel_StateClosed+1
 	str r0, [r4, #0x20]
 	ldr r0, [r4, #0xc]
 	ldr r1, _0809F77C @ =0xFFFFF3FF
@@ -31739,7 +31766,7 @@ _0809F79E:
 	movs r0, #0x11
 	movs r1, #0x96
 	bl PlaySfx
-	ldr r0, _0809F7F0 @ =0x0809F705
+	ldr r0, _0809F7F0 @ =TickBarrel_StateOpen+1
 	str r0, [r4, #0x20]
 	ldr r0, [r4, #0xc]
 	ldr r1, _0809F7F4 @ =0xFFFFF3FF
@@ -31783,7 +31810,7 @@ RollingTireSpawner_SpawnTire:
 	adds r1, r4, #0
 	adds r2, r5, #0
 	bl Actor_Spawn
-	ldr r2, _0809F82C @ =0x0300016C
+	ldr r2, _0809F82C @ =gActors
 	movs r1, #0x9c
 	muls r1, r0, r1
 	ldr r0, [r2]
@@ -31797,7 +31824,7 @@ RollingTireSpawner_SpawnTire:
 	bl Motion_SetVelX
 	b _0809F83C
 _0809F82C:
-	.word 0x0300016C
+	.word gActors
 _0809F830:
 	adds r0, r4, #0
 	adds r0, #0x80
@@ -31881,7 +31908,7 @@ _0809F894:
 	ldr r0, [r5, #0x10]
 	cmp r0, #0
 	beq _0809F8FC
-	ldr r0, _0809F8F4 @ =0x0809F9C5
+	ldr r0, _0809F8F4 @ =RollingTire_StateRoll+1
 	str r0, [r5, #0x20]
 	ldr r0, _0809F8F8 @ =gTerrain
 	ldr r0, [r0]
@@ -31900,7 +31927,7 @@ _0809F8F4:
 _0809F8F8:
 	.word gTerrain
 _0809F8FC:
-	ldr r0, _0809F908 @ =0x0809FA91
+	ldr r0, _0809F908 @ =RollingTire_StateBounce+1
 	str r0, [r5, #0x20]
 _0809F900:
 	pop {r4, r5}
@@ -32171,7 +32198,7 @@ _0809FAB2:
 	ldr r0, [r5]
 	movs r1, #0x10
 	bl Motion_SetDecelX
-	ldr r0, _0809FB28 @ =0x0809F9C5
+	ldr r0, _0809FB28 @ =RollingTire_StateRoll+1
 	str r0, [r4, #0x20]
 _0809FB0A:
 	ldr r0, [r5]
@@ -32267,13 +32294,14 @@ WaterArea_Update:
 	b _0809FD6E
 _0809FBBC:
 	lsls r0, r0, #2
-	ldr r1, _0809FBC8 @ =0x0809FBCC
+	ldr r1, _0809FBC8 @ =_0809FBCC
 	adds r0, r0, r1
 	ldr r0, [r0]
 	mov pc, r0
 	.hword 0x0000 @ alignment padding
 _0809FBC8:
-	.word 0x0809FBCC
+	.word _0809FBCC
+_0809FBCC: @ jump table
 	.word _0809FBE0
 	.word _0809FC10
 	.word _0809FC3C
@@ -32666,7 +32694,7 @@ WindZone_Init:
 	movs r1, #0x40
 	orrs r0, r1
 	str r0, [r4, #0xc]
-	ldr r0, _0809FEC0 @ =0x0809FEE1
+	ldr r0, _0809FEC0 @ =WindZone_StateWait+1
 	str r0, [r4, #0x20]
 	pop {r4, r5}
 	pop {r0}
@@ -32729,7 +32757,7 @@ _0809FF14:
 _0809FF16:
 	strh r0, [r6, #2]
 _0809FF18:
-	ldr r2, _0809FF30 @ =0x0809FF89
+	ldr r2, _0809FF30 @ =WindZone_StateActive+1
 	str r2, [r4, #0x20]
 	movs r0, #0
 	str r0, [r4, #0x78]
@@ -32821,7 +32849,7 @@ _0809FFB2:
 	bl WindZone_IsPlayerInBox
 	cmp r0, #0
 	bne _0809FFD0
-	ldr r2, _0809FFCC @ =0x0809FEE1
+	ldr r2, _0809FFCC @ =WindZone_StateWait+1
 	str r2, [r5, #0x20]
 	str r0, [r5, #0x78]
 	adds r0, r5, #0

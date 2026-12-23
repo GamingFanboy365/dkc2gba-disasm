@@ -19,6 +19,7 @@ The output is meant to be regenerated as analysis improves (more symbols -> more
 more code found). Hand edits belong in symbols/ and docs/, not in asm/.
 """
 import hashlib
+import bisect
 import os
 import re
 import subprocess
@@ -67,6 +68,12 @@ class Disasm:
         self.thumb_traps = set() # offsets of Thumb 0xEFFF assert traps
         allsyms = read_syms(ver)
         self.data_syms = {a: n for a, n, c in allsyms if c.startswith("data")}   # absolute value -> name
+        # "size 0xNN" in a data comment: addresses inside the object are shown as name+0xNN ("before 0xNN": also
+        # the bytes just before it, for loops that count from one record early)
+        self.data_ranges = sorted((a, a + int(m.group(1), 16), n) for a, n, c in allsyms if c.startswith("data")
+                                  for m in [re.search(r"\bsize (0x[0-9A-Fa-f]+)", c)] if m)
+        self.data_before = [(a, int(m.group(1), 16), n) for a, n, c in allsyms if c.startswith("data")
+                            for m in [re.search(r"\bbefore (0x[0-9A-Fa-f]+)", c)] if m]
         # 'local.' symbols name an address inside a function (an epilogue or label reached by a long bl used
         # as a goto): emitted as a plain label, never as a function entry
         self.local_syms = {a - ROM_BASE: n for a, n, c in allsyms if c.startswith("local")}
@@ -323,7 +330,6 @@ class Disasm:
                 self.funcs.add(off)
         # a ROM data symbol inside the code area covers everything up to the next symbol: pointer-like words found
         # by the scan below that land there are chance matches, not functions
-        import bisect
         rom_data = {a - ROM_BASE for a in self.data_syms if ROM_BASE <= a < ROM_BASE + CODE_LIMIT}
         marks = sorted(set(self.syms) | set(self.local_syms) | rom_data)
 
@@ -481,6 +487,39 @@ class Disasm:
         self.items = out
         self.boundaries = {it[0] for it in out}
 
+    def value_name(self, v):
+        """The symbol for a literal or table value (exact, or name+offset inside a sized object), or None."""
+        if v in self.data_syms:
+            return self.data_syms[v]
+        for a, back, n in self.data_before:
+            if a - back <= v < a:
+                return "%s-0x%X" % (n, a - v)
+        k = bisect.bisect_right(self.data_ranges, (v, 1 << 33, "")) - 1
+        if k >= 0 and self.data_ranges[k][0] < v < self.data_ranges[k][1]:
+            return "%s+0x%X" % (self.data_ranges[k][2], v - self.data_ranges[k][0])
+        t = v - ROM_BASE
+        if v & 1 and 0 <= t < CODE_LIMIT and t - 1 in self.boundaries and t - 1 in self.funcs:
+            return "%s+1" % self.label_name(t - 1)
+        if v & 1 and t - 1 in self.local_syms and t - 1 in self.boundaries:
+            return "%s+1" % self.local_syms[t - 1]
+        if t in self.code_refs and t in self.boundaries:
+            return self.label_name(t) if t in self.arm_syms or t in self.local_syms else "_%08X" % v
+        return None
+
+    def label_code_refs(self):
+        """Label the code-area addresses that literals point at: jump tables, raw tables, ARM and copied code."""
+        self.code_refs = set()
+        for kind, v in list(self.words.values()):
+            t = v - ROM_BASE
+            if kind == "lit" and not v & 1 and 0x100 <= t < CODE_LIMIT and v not in self.data_syms \
+                    and not any(a < v < e for a, e, _ in self.data_ranges) \
+                    and (t in self.insn or t in self.words or t in self.arm_syms or not self.covered(t)):
+                self.code_refs.add(t)
+                self.labels.setdefault(t, None)
+
+    def covered(self, t):
+        return any(t - k in self.insn and self.insn[t - k][0] > k or t - k in self.words for k in (1, 2, 3))
+
     def fmt_insn(self, off, size, mode, mn, ops):
         if mn in ("bl",) or is_branch(mn) or (mode == "a" and mn.startswith("bl") and mn[2:] in CONDS):
             t = self.target(ops)
@@ -494,7 +533,7 @@ class Disasm:
                 lit = (((off + 4) & ~3) + imm) if mode == "t" else off + 8 + imm
                 if lit in self.boundaries and lit in self.words and lit % 4 == 0 and (mode == "a" or lit > off):
                     v = u32(self.d, lit)
-                    shown = self.data_syms.get(v, "0x%08X" % v)
+                    shown = self.value_name(v) or "0x%08X" % v
                     return "ldr %s, _%08X @ =%s" % (m.group(1), ROM_BASE + lit, shown)
         if mode == "t" and mn == "add":
             m = re.match(r"(r\d+), sp, \1$", ops)
@@ -537,7 +576,8 @@ class Disasm:
                     elif kind in ("insn", "forced"):
                         lines.append("\tarm_func_start %s" % name)
                         mode = "a"
-                lines.append("%s:" % name)
+                lines.append("%s:%s" % (name, " @ jump table" if off in self.code_refs and kind == "word"
+                                        and payload[0] == "table" else ""))
                 if off in self.labels and name != "_%08X" % (ROM_BASE + off):
                     lines.append("_%08X:" % (ROM_BASE + off))      # plain alias (no Thumb bit) for tables
             if kind == "insn":
@@ -574,12 +614,11 @@ class Disasm:
                     lines.append("\t.word 0x%08X @ undefined instruction (assert trap)" % v)
                 elif payload[0] == "table" and 0 <= t < CODE_LIMIT and t in self.boundaries and not v & 1:
                     lines.append("\t.word _%08X" % (ROM_BASE + t))
-                elif v & 1 and 0 <= t < CODE_LIMIT and t in self.boundaries and t in self.funcs:
-                    lines.append("\t.word %s+1" % self.label_name(t))
-                elif v in self.data_syms:
-                    lines.append("\t.word %s" % self.data_syms[v])
                 else:
-                    lines.append("\t.word 0x%08X" % v)
+                    shown = self.value_name(v) or "0x%08X" % v
+                    if shown == "_%08X" % v and t in self.funcs:       # even address of a Thumb function: a code end
+                        shown += " @ address of %s" % self.label_name(t)
+                    lines.append("\t.word %s" % shown)
                 continue
             if kind == "raw":
                 lines.append('\t.incbin "%s", 0x%X, 0x%X' % (baserom, off, size))
@@ -626,6 +665,7 @@ def main():
     ver = sys.argv[1]
     g = Disasm(ver)
     g.run()
+    g.label_code_refs()
     for it in range(12):
         g.layout()
         g.emit()

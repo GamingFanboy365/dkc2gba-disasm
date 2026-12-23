@@ -104,6 +104,42 @@ with 2, Diddy's palette is loaded and Dixie's is not. In DKC3 the second value i
 
 Link state is at `*0x03000A58` (`+0x2C` player count, `+0xEB` own player id, `+0xD4` error).
 
+## Variables, tables and pointers
+
+`symbols/<ver>.sym` names every RAM variable, ROM table and hardware register the code loads as a constant. Lines whose
+comment starts with `data` are data symbols. All 275 RAM variables sit at the same address in the three versions; ROM
+tables move.
+
+| RAM | Contents |
+|---|---|
+| `0x02000000`-`0x0203FFF8` | EWRAM heap (`gEwramHeapEnd`): rooms, tiles, decompressed data |
+| `0x03000000`-`0x030005CF` | engine: input, interrupts, actors, sprites, camera, terrain, text |
+| `0x030005D0`-`0x03000983` | `gGameState`, 0x3B4 bytes |
+| `0x03000990`-`0x03000C1F` | screen effects, link cable, save slot copy (`gCurrentSaveSlot`), HUD, menus and shops |
+| `0x03000C20`-`0x03003647` | sound driver: `gSndTrack...` arrays (16 songs at once), channels, mix buffer, its code |
+| `0x03003648`-`0x03003717` | state of single bosses, mini-games and cutscenes |
+| `0x03003718`-`0x030077FF` | IWRAM heap (`gIwramHeap`) |
+| `0x03007800`-`0x03007FFF` | stacks and the interrupt vector (`gIrqVector`) |
+
+* `size 0xNN` in a comment gives the size of an object. The generator then writes an address inside it as
+  `gGameState+0x82`. `before 0xNN` does the same for loops that start one record early.
+* `gAnim_<actor>_<action>`: 568 animation scripts. A script is known by its shape (frame data, then flags, length and a
+  pointer back). **The name comes from the function that uses it**, not from looking at the picture, so `Dixie_TeamIdle`
+  means "used by Dixie's team-up idle state". When one function uses several they are numbered in ROM order.
+  `gAnim_HeldDixie_...` are the poses of a barrel in Dixie's hands.
+* `gBananas_<level>_<room>`: 124 banana layouts, named from the table in `Bananas_InitForRoom`. `BR1`, `BR2`, `BR3` are
+  bonus rooms and `LW` is the Lost World, as in the game's own room names. `gBananas_None` is the empty one.
+* `gStr...`: strings, with the text in the comment.
+* Families that differ only by a letter (`gKannonPatternA` to `G`, `gMapDecorAX`) are told apart by order, because what
+  sets them apart is not settled.
+* `REG_...`: hardware registers, with the names used in GBATEK.
+
+Names marked `[read]` come from reading the code that uses the address. Europe and Japan were filled in by pairing the
+constants of each function with the same function in the USA version, then comparing the contents.
+
+Still plain numbers: fields inside objects (`+0x24` from a register), which need structures to be worked out one by one,
+and ordinary constants that only look like addresses, such as the copy lengths passed to `Bios_CpuSet` (`0x04000027`).
+
 ## How sure are the names?
 
 Functions marked `[read]` in the `.sym` files were named by hand from their code, callers and strings, not from Rare's
@@ -115,7 +151,7 @@ is not settled. `GetField14`-style names mean only the offset is known.
 
 Every function found has a name and is decoded. The remaining `.incbin`s there are data and padding: the cartridge
 header, two sound jump tables, alignment bytes, and a 66 KB block at `0x080332B0` (sound pitch, envelope and vibrato
-tables, sound driver error messages, background tile animations and the banana layouts used by `Bananas_InitForRoom`).
+tables, sound driver error messages, background tile animations and the banana layouts `gBananas_...`).
 
 Labels ending in `_Lxxxx` are places inside a function that a long jump lands on, so they are not counted as functions.
 

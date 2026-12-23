@@ -60,18 +60,18 @@ _08030042:
 	adds r2, #0x22
 	movs r0, #0
 	ldrsb r0, [r2, r0]
-	ldr r1, _08030094 @ =0x0300013C
+	ldr r1, _08030094 @ =gSpritePriority
 	ldr r2, [r1]
 	movs r1, #3
 	bl Sprite_CopyAttributes
 	b _080300C8
 	.hword 0x0000 @ alignment padding
 _0803008C:
-	.word 0x03000C04
+	.word gScrapbook
 _08030090:
-	.word 0x08532658
+	.word gScrapbookPages
 _08030094:
-	.word 0x0300013C
+	.word gSpritePriority
 _08030098:
 	movs r0, #0x53
 	bl Sprite_CreateDefault
@@ -91,7 +91,7 @@ _08030098:
 	adds r2, #0x23
 	movs r0, #0
 	ldrsb r0, [r2, r0]
-	ldr r1, _080300D4 @ =0x0300013C
+	ldr r1, _080300D4 @ =gSpritePriority
 	ldr r2, [r1]
 	movs r1, #3
 	bl Sprite_CopyAttributes
@@ -103,13 +103,13 @@ _080300C8:
 	b _08030188
 	.hword 0x0000 @ alignment padding
 _080300D4:
-	.word 0x0300013C
+	.word gSpritePriority
 _080300D8:
 	movs r1, #0
 	ldrsh r3, [r4, r1]
 	movs r2, #2
 	ldrsh r0, [r4, r2]
-	ldr r1, _08030110 @ =0x03000C04
+	ldr r1, _08030110 @ =gScrapbook
 	mov r8, r1
 	cmp r3, r0
 	bgt _08030104
@@ -136,7 +136,7 @@ _08030104:
 	b _080301C2
 	.hword 0x0000 @ alignment padding
 _08030110:
-	.word 0x03000C04
+	.word gScrapbook
 _08030114:
 	movs r1, #0
 	ldrsh r0, [r4, r1]
@@ -162,7 +162,7 @@ _08030114:
 	adds r1, #0x22
 	movs r0, #0
 	ldrsb r0, [r1, r0]
-	ldr r1, _08030158 @ =0x0300013C
+	ldr r1, _08030158 @ =gSpritePriority
 	ldr r2, [r1]
 	movs r1, #3
 	bl Sprite_CopyAttributes
@@ -171,7 +171,7 @@ _08030114:
 	movs r5, #1
 	b _080301C2
 _08030158:
-	.word 0x0300013C
+	.word gSpritePriority
 _0803015C:
 	movs r0, #0x53
 	bl Sprite_CreateDefault
@@ -189,7 +189,7 @@ _0803015C:
 	adds r1, #0x23
 	movs r0, #0
 	ldrsb r0, [r1, r0]
-	ldr r1, _08030190 @ =0x0300013C
+	ldr r1, _08030190 @ =gSpritePriority
 	ldr r2, [r1]
 	movs r1, #3
 	bl Sprite_CopyAttributes
@@ -199,7 +199,7 @@ _08030188:
 	adds r5, r7, #1
 	b _080301C2
 _08030190:
-	.word 0x0300013C
+	.word gSpritePriority
 _08030194:
 	movs r0, #0
 	ldrsh r3, [r4, r0]
@@ -210,7 +210,7 @@ _08030194:
 	adds r5, r7, #1
 	cmp r3, r0
 	bgt _080301C2
-	ldr r7, _080301F4 @ =0x03000C04
+	ldr r7, _080301F4 @ =gScrapbook
 	movs r2, #1
 	mov ip, r2
 _080301AC:
@@ -235,7 +235,7 @@ _080301C2:
 	bge _080301D2
 	b _08030022
 _080301D2:
-	ldr r0, _080301F4 @ =0x03000C04
+	ldr r0, _080301F4 @ =gScrapbook
 	ldr r1, [r0]
 	ldr r0, _080301F8 @ =0x0000FFFF
 	strh r0, [r1, #0x1c]
@@ -253,7 +253,7 @@ _080301D2:
 	bx r0
 	.hword 0x0000 @ alignment padding
 _080301F4:
-	.word 0x03000C04
+	.word gScrapbook
 _080301F8:
 	.word 0x0000FFFF
 
@@ -412,14 +412,14 @@ Scrapbook_IsPageComplete:
 	lsls r1, r0, #3
 	adds r1, r1, r0
 	lsls r1, r1, #3
-	ldr r0, _08030308 @ =0x08532658
+	ldr r0, _08030308 @ =gScrapbookPages
 	adds r6, r1, r0
 	adds r4, r6, #0
 	adds r4, #8
 	movs r5, #0
 	b _08030320
 _08030308:
-	.word 0x08532658
+	.word gScrapbookPages
 _0803030C:
 	ldr r0, [r4, #4]
 	bl Photo_IsTaken
@@ -465,7 +465,7 @@ _08030342:
 	thumb_func_start Scrapbook_IsPageCoinCollected
 Scrapbook_IsPageCoinCollected:
 	push {lr}
-	ldr r2, _08030368 @ =0x08532658
+	ldr r2, _08030368 @ =gScrapbookPages
 	lsls r1, r0, #3
 	adds r1, r1, r0
 	lsls r1, r1, #3
@@ -476,7 +476,7 @@ Scrapbook_IsPageCoinCollected:
 	pop {r1}
 	bx r1
 _08030368:
-	.word 0x08532658
+	.word gScrapbookPages
 
 	thumb_func_start Scrapbook_CountPageCoins
 Scrapbook_CountPageCoins:
@@ -511,7 +511,7 @@ EnterGameMode3:
 	bl GameMode_ResetGlobals
 	bl RoomFxState_Alloc
 	bl Level_AllocState
-	ldr r7, _08030514 @ =0x030001DC
+	ldr r7, _08030514 @ =gWarpRoom
 	movs r1, #0
 	ldrsh r0, [r7, r1]
 	bl LoadBackground
@@ -537,7 +537,7 @@ EnterGameMode3:
 	adds r1, r4, #0
 	orrs r0, r1
 	strh r0, [r2]
-	ldr r1, _08030518 @ =0x0400004A
+	ldr r1, _08030518 @ =REG_WINOUT
 	ldr r2, _0803051C @ =0x00003F3F
 	adds r0, r2, #0
 	strh r0, [r1]
@@ -586,8 +586,8 @@ EnterGameMode3:
 	ldrsh r0, [r0, r2]
 	bl Bananas_InitForRoom
 	bl Hud_Init
-	ldr r2, _0803052C @ =0x0300016C
-	ldr r0, _08030530 @ =0x030003C4
+	ldr r2, _0803052C @ =gActors
+	ldr r0, _08030530 @ =gPlayerActorIndex
 	ldr r1, [r0]
 	movs r0, #0x9c
 	muls r1, r0, r1
@@ -622,14 +622,14 @@ _0803049E:
 	beq _080304AE
 	bl Player_RemountSavedAnimal
 _080304AE:
-	ldr r1, _08030534 @ =0x030000F4
+	ldr r1, _08030534 @ =gLastBonusRoom
 	ldrh r0, [r7]
 	strh r0, [r1]
 	bl DashCombo_Init
 	bl BonusRoom_Init
 	bl Actors_UpdateStreaming
 	bl RoomFx_Init
-	ldr r0, _08030538 @ =0x030000E4
+	ldr r0, _08030538 @ =gNextGameMode
 	ldr r0, [r0]
 	cmp r0, r4
 	beq _080304CE
@@ -662,9 +662,9 @@ _0803050C:
 	b _0803054C
 	.hword 0x0000 @ alignment padding
 _08030514:
-	.word 0x030001DC
+	.word gWarpRoom
 _08030518:
-	.word 0x0400004A
+	.word REG_WINOUT
 _0803051C:
 	.word 0x00003F3F
 _08030520:
@@ -674,13 +674,13 @@ _08030524:
 _08030528:
 	.word gBackground
 _0803052C:
-	.word 0x0300016C
+	.word gActors
 _08030530:
-	.word 0x030003C4
+	.word gPlayerActorIndex
 _08030534:
-	.word 0x030000F4
+	.word gLastBonusRoom
 _08030538:
-	.word 0x030000E4
+	.word gNextGameMode
 _0803053C:
 	.word gGameState
 _08030540:
@@ -725,7 +725,7 @@ _0803058C:
 	ldr r0, [r0]
 	adds r0, #0x2c
 	bl PaletteFade_Apply
-	ldr r0, _08030638 @ =0x0300002C
+	ldr r0, _08030638 @ =gLinkActive
 	ldrb r0, [r0]
 	cmp r0, #0
 	beq _080305C6
@@ -737,7 +737,7 @@ _0803058C:
 	bne _080305C6
 	bl Link_ClearFrameFlag
 _080305C6:
-	ldr r0, _0803063C @ =0x030000E4
+	ldr r0, _0803063C @ =gNextGameMode
 	ldr r1, [r0]
 	movs r0, #1
 	rsbs r0, r0, #0
@@ -754,7 +754,7 @@ _080305D4:
 	bl AdvanceFrame
 	bl RoomFx_Reset
 	bl BonusRoom_FlushFrame
-	ldr r0, _0803063C @ =0x030000E4
+	ldr r0, _0803063C @ =gNextGameMode
 	ldr r1, [r0]
 	cmp r1, #3
 	beq _08030608
@@ -766,7 +766,7 @@ _080305D4:
 	cmp r0, #0
 	beq _08030648
 _08030608:
-	ldr r1, _08030640 @ =0x03000490
+	ldr r1, _08030640 @ =gSavedPlacementList
 	ldr r0, [r1, #8]
 	cmp r0, #0
 	beq _08030620
@@ -791,17 +791,17 @@ _08030630:
 _08030634:
 	.word gBonusRoom
 _08030638:
-	.word 0x0300002C
+	.word gLinkActive
 _0803063C:
-	.word 0x030000E4
+	.word gNextGameMode
 _08030640:
-	.word 0x03000490
+	.word gSavedPlacementList
 _08030644:
 	.word gGameState
 _08030648:
 	cmp r1, #1
 	bne _0803066A
-	ldr r0, _080306A0 @ =0x030001DC
+	ldr r0, _080306A0 @ =gWarpRoom
 	movs r1, #0
 	ldrsh r0, [r0, r1]
 	bl BonusRoom_GetTimeLimit
@@ -815,7 +815,7 @@ _08030648:
 	beq _0803066A
 	bl Player_SaveRiddenAnimal
 _0803066A:
-	ldr r0, _080306A8 @ =0x030000E4
+	ldr r0, _080306A8 @ =gNextGameMode
 	ldr r4, [r0]
 	cmp r4, #0
 	bne _08030682
@@ -842,11 +842,11 @@ _08030682:
 	pop {r0}
 	bx r0
 _080306A0:
-	.word 0x030001DC
+	.word gWarpRoom
 _080306A4:
 	.word gBackground
 _080306A8:
-	.word 0x030000E4
+	.word gNextGameMode
 _080306AC:
 	.word gGameState
 _080306B0:
@@ -859,14 +859,14 @@ BonusRoom_FlushFrame:
 	bl BgPalette_Flush
 	bl ObjPalette_Flush
 	bl Background_Update
-	ldr r0, _080306D4 @ =0x030000C4
+	ldr r0, _080306D4 @ =gNoDma
 	ldrb r0, [r0]
 	cmp r0, #0
 	beq _080306D8
 	bl SpriteGfx_FlushCpu
 	b _080306DC
 _080306D4:
-	.word 0x030000C4
+	.word gNoDma
 _080306D8:
 	bl SpriteGfx_FlushDma
 _080306DC:
@@ -935,14 +935,15 @@ _08030738:
 	cmp r0, #5
 	bhi _08030798
 	lsls r0, r0, #2
-	ldr r1, _08030760 @ =0x08030764
+	ldr r1, _08030760 @ =_08030764
 	adds r0, r0, r1
 	ldr r0, [r0]
 	mov pc, r0
 _0803075C:
 	.word gBonusRoom
 _08030760:
-	.word 0x08030764
+	.word _08030764
+_08030764: @ jump table
 	.word _08030798
 	.word _08030798
 	.word _0803077C
@@ -1064,7 +1065,7 @@ _0803082C:
 	thumb_func_start BonusRoom_Exit
 BonusRoom_Exit:
 	push {lr}
-	ldr r0, _08030844 @ =0x0300002C
+	ldr r0, _08030844 @ =gLinkActive
 	ldrb r0, [r0]
 	cmp r0, #0
 	beq _0803084C
@@ -1074,7 +1075,7 @@ BonusRoom_Exit:
 	b _08030852
 	.hword 0x0000 @ alignment padding
 _08030844:
-	.word 0x0300002C
+	.word gLinkActive
 _08030848:
 	.word gBonusRoom
 _0803084C:
@@ -1127,7 +1128,7 @@ BonusRoom_Init:
 	movs r1, #1
 	rsbs r1, r1, #0
 	strh r1, [r0, #0x20]
-	ldr r0, _080308DC @ =0x030001DC
+	ldr r0, _080308DC @ =gWarpRoom
 	movs r1, #0
 	ldrsh r0, [r0, r1]
 	bl BonusRoom_FindRecord
@@ -1143,7 +1144,7 @@ _080308C2:
 	cmp r0, #5
 	bhi _08030950
 	lsls r0, r0, #2
-	ldr r1, _080308E4 @ =0x080308E8
+	ldr r1, _080308E4 @ =_080308E8
 	adds r0, r0, r1
 	ldr r0, [r0]
 	mov pc, r0
@@ -1153,11 +1154,12 @@ _080308D4:
 _080308D8:
 	.word 0x0000FFFF
 _080308DC:
-	.word 0x030001DC
+	.word gWarpRoom
 _080308E0:
 	.word gGameState
 _080308E4:
-	.word 0x080308E8
+	.word _080308E8
+_080308E8: @ jump table
 	.word _08030950
 	.word _08030950
 	.word _08030900
@@ -1246,14 +1248,15 @@ _08030988:
 	b _08030B52
 _08030992:
 	lsls r0, r0, #2
-	ldr r1, _080309A0 @ =0x080309A4
+	ldr r1, _080309A0 @ =_080309A4
 	adds r0, r0, r1
 	ldr r0, [r0]
 	mov pc, r0
 _0803099C:
 	.word gBonusRoom
 _080309A0:
-	.word 0x080309A4
+	.word _080309A4
+_080309A4: @ jump table
 	.word _080309C0
 	.word _080309FC
 	.word _08030A12
@@ -1319,14 +1322,14 @@ _08030A24:
 	ldr r1, [r5]
 	movs r0, #0
 	strh r0, [r1, #0x30]
-	ldr r1, _08030A3C @ =0x030000E4
+	ldr r1, _08030A3C @ =gNextGameMode
 	movs r0, #1
 	str r0, [r1]
 _08030A38:
 	ldr r0, [r4]
 	b _08030AF6
 _08030A3C:
-	.word 0x030000E4
+	.word gNextGameMode
 _08030A40:
 	ldr r4, _08030A74 @ =gBonusRoom
 	ldr r0, [r4]
@@ -1350,7 +1353,7 @@ _08030A52:
 	ldrsh r0, [r1, r3]
 	cmp r0, #2
 	bne _08030A80
-	ldr r0, _08030A7C @ =0x030000E4
+	ldr r0, _08030A7C @ =gNextGameMode
 	str r2, [r0]
 	b _08030AF2
 _08030A74:
@@ -1358,14 +1361,14 @@ _08030A74:
 _08030A78:
 	.word gGameState
 _08030A7C:
-	.word 0x030000E4
+	.word gNextGameMode
 _08030A80:
-	ldr r1, _08030A88 @ =0x030000E4
+	ldr r1, _08030A88 @ =gNextGameMode
 	movs r0, #3
 	b _08030AF0
 	.hword 0x0000 @ alignment padding
 _08030A88:
-	.word 0x030000E4
+	.word gNextGameMode
 _08030A8C:
 	ldr r0, _08030AA4 @ =gCurrentRoom
 	movs r3, #0
@@ -1414,7 +1417,7 @@ _08030ADC:
 	ldr r1, [r0]
 	movs r0, #0
 	strh r0, [r1, #0x30]
-	ldr r1, _08030B08 @ =0x030000E4
+	ldr r1, _08030B08 @ =gNextGameMode
 	movs r0, #1
 _08030AF0:
 	str r0, [r1]
@@ -1431,7 +1434,7 @@ _08030AF6:
 _08030B04:
 	.word gBonusRoom
 _08030B08:
-	.word 0x030000E4
+	.word gNextGameMode
 _08030B0C:
 	ldr r4, _08030B58 @ =gBonusRoom
 	ldr r0, [r4]
@@ -1448,7 +1451,7 @@ _08030B1E:
 	ldr r1, [r4]
 	movs r0, #0
 	strh r0, [r1, #0x30]
-	ldr r2, _08030B5C @ =0x030000E4
+	ldr r2, _08030B5C @ =gNextGameMode
 	movs r0, #1
 	str r0, [r2]
 	ldr r0, [r1, #0x10]
@@ -1475,7 +1478,7 @@ _08030B52:
 _08030B58:
 	.word gBonusRoom
 _08030B5C:
-	.word 0x030000E4
+	.word gNextGameMode
 
 	thumb_func_start BonusRoom_IsIntro
 BonusRoom_IsIntro:
@@ -1764,7 +1767,7 @@ _08030D70:
 	thumb_func_start BonusIntro_Init
 BonusIntro_Init:
 	push {r4, r5, r6, r7, lr}
-	ldr r0, _08030D9C @ =0x030001DC
+	ldr r0, _08030D9C @ =gWarpRoom
 	movs r1, #0
 	ldrsh r0, [r0, r1]
 	bl BonusRoom_GetType
@@ -1775,15 +1778,16 @@ BonusIntro_Init:
 	cmp r7, #5
 	bhi _08030DD2
 	lsls r0, r7, #2
-	ldr r1, _08030DA0 @ =0x08030DA4
+	ldr r1, _08030DA0 @ =_08030DA4
 	adds r0, r0, r1
 	ldr r0, [r0]
 	mov pc, r0
 	.hword 0x0000 @ alignment padding
 _08030D9C:
-	.word 0x030001DC
+	.word gWarpRoom
 _08030DA0:
-	.word 0x08030DA4
+	.word _08030DA4
+_08030DA4: @ jump table
 	.word _08030DD2
 	.word _08030DD2
 	.word _08030DBC
@@ -1806,7 +1810,7 @@ _08030DCE:
 	movs r6, #3
 	movs r5, #0xa5
 _08030DD2:
-	ldr r4, _08030E10 @ =0x03000104
+	ldr r4, _08030E10 @ =gBonusIntro
 	movs r0, #0x50
 	movs r1, #8
 	bl AllocA
@@ -1832,7 +1836,7 @@ _08030DD2:
 	pop {r0}
 	bx r0
 _08030E10:
-	.word 0x03000104
+	.word gBonusIntro
 _08030E14:
 	.word 0x00001001
 
@@ -1845,11 +1849,11 @@ BonusIntro_Update:
 	push {r5, r6, r7}
 	movs r0, #0
 	mov sl, r0
-	ldr r4, _08030E98 @ =0x03000104
+	ldr r4, _08030E98 @ =gBonusIntro
 	ldr r0, [r4]
 	movs r1, #0
 	ldrsh r0, [r0, r1]
-	ldr r1, _08030E9C @ =0x030001BC
+	ldr r1, _08030E9C @ =gTextWidth
 	movs r3, #0
 	ldrsh r2, [r1, r3]
 	lsrs r1, r2, #0x1f
@@ -1902,9 +1906,9 @@ _08030E6A:
 	b _08030EAA
 	.hword 0x0000 @ alignment padding
 _08030E98:
-	.word 0x03000104
+	.word gBonusIntro
 _08030E9C:
-	.word 0x030001BC
+	.word gTextWidth
 _08030EA0:
 	.word 0x0000FFFF
 _08030EA4:
@@ -2000,7 +2004,7 @@ _08030F52:
 	cmp r3, #0
 	bge _08030E6A
 _08030F60:
-	ldr r4, _08030F98 @ =0x03000104
+	ldr r4, _08030F98 @ =gBonusIntro
 	ldr r0, [r4]
 	adds r0, #0x2c
 	movs r5, #0
@@ -2030,7 +2034,7 @@ _08030F82:
 _08030F94:
 	.word 0xFFFFF800
 _08030F98:
-	.word 0x03000104
+	.word gBonusIntro
 _08030F9C:
 	adds r0, r2, #0
 	adds r0, #0x2c
@@ -2097,7 +2101,7 @@ _08031004:
 	thumb_func_start BonusIntro_Run
 BonusIntro_Run:
 	push {r4, r5, lr}
-	ldr r0, _0803109C @ =0x030001DC
+	ldr r0, _0803109C @ =gWarpRoom
 	movs r1, #0
 	ldrsh r0, [r0, r1]
 	bl BonusRoom_GetType
@@ -2117,7 +2121,7 @@ BonusIntro_Run:
 	bl BonusIntro_Init
 	movs r0, #0x20
 	bl Actors_Init
-	ldr r1, _080310A0 @ =0x04000050
+	ldr r1, _080310A0 @ =REG_BLDCNT
 	movs r0, #0
 	strh r0, [r1]
 	movs r0, #0
@@ -2136,7 +2140,7 @@ _08031070:
 	bl BgPalette_Flush
 	bl ObjPalette_Flush
 	bl Background_Update
-	ldr r0, _080310A4 @ =0x030000C4
+	ldr r0, _080310A4 @ =gNoDma
 	ldrb r0, [r0]
 	cmp r0, #0
 	beq _080310A8
@@ -2144,11 +2148,11 @@ _08031070:
 	b _080310AC
 	.hword 0x0000 @ alignment padding
 _0803109C:
-	.word 0x030001DC
+	.word gWarpRoom
 _080310A0:
-	.word 0x04000050
+	.word REG_BLDCNT
 _080310A4:
-	.word 0x030000C4
+	.word gNoDma
 _080310A8:
 	bl SpriteGfx_FlushDma
 _080310AC:
@@ -2164,7 +2168,7 @@ _080310BA:
 	bl Effect_Update
 	bl Sprites_BuildOam
 	bl Oam_FinishFrame
-	ldr r4, _08031110 @ =0x03000104
+	ldr r4, _08031110 @ =gBonusIntro
 	ldr r0, [r4]
 	adds r0, #0x3c
 	bl PaletteFade_Apply
@@ -2188,13 +2192,13 @@ _08031108:
 	bx r0
 	.hword 0x0000 @ alignment padding
 _08031110:
-	.word 0x03000104
+	.word gBonusIntro
 
 	thumb_func_start BonusRoom_FindRecord
 BonusRoom_FindRecord:
 	push {lr}
 	adds r3, r0, #0
-	ldr r1, _08031128 @ =0x08532A90
+	ldr r1, _08031128 @ =gBonusRooms
 	movs r2, #0
 _0803111C:
 	ldr r0, [r1, #4]
@@ -2204,7 +2208,7 @@ _0803111C:
 	b _08031136
 	.hword 0x0000 @ alignment padding
 _08031128:
-	.word 0x08532A90
+	.word gBonusRooms
 _0803112C:
 	adds r1, #0x28
 	adds r2, #1
@@ -2225,7 +2229,7 @@ BonusRooms_GetAreaStatus:
 	adds r6, r1, #0
 	adds r5, r2, #0
 	bl Room_GetArea
-	ldr r4, _0803118C @ =0x08532A90
+	ldr r4, _0803118C @ =gBonusRooms
 	cmp r0, #7
 	bne _08031190
 	movs r7, #0x57
@@ -2258,7 +2262,7 @@ _08031182:
 	bge _08031154
 	b _080311C8
 _0803118C:
-	.word 0x08532A90
+	.word gBonusRooms
 _08031190:
 	movs r7, #0x57
 _08031192:
@@ -2382,7 +2386,7 @@ DashCombo_Init:
 	ldrsh r0, [r0, r1]
 	cmp r0, #2
 	bne _08031278
-	ldr r4, _08031284 @ =0x03000C08
+	ldr r4, _08031284 @ =gDashCombo
 	movs r0, #0xd4
 	movs r1, #8
 	bl AllocA
@@ -2407,7 +2411,7 @@ _08031278:
 _08031280:
 	.word gGameState
 _08031284:
-	.word 0x03000C08
+	.word gDashCombo
 
 	thumb_func_start DashCombo_Finish
 DashCombo_Finish:
@@ -2418,7 +2422,7 @@ DashCombo_Finish:
 	ldrsh r0, [r0, r1]
 	cmp r0, #2
 	bne _080312AE
-	ldr r5, _080312B8 @ =0x03000C08
+	ldr r5, _080312B8 @ =gDashCombo
 	ldr r0, [r5]
 	adds r1, r0, r4
 	ldrb r0, [r1]
@@ -2437,7 +2441,7 @@ _080312AE:
 _080312B4:
 	.word gGameState
 _080312B8:
-	.word 0x03000C08
+	.word gDashCombo
 
 	thumb_func_start DashCombo_Clear
 DashCombo_Clear:
@@ -2448,7 +2452,7 @@ DashCombo_Clear:
 	cmp r0, #2
 	bne _080312DA
 	movs r1, #0
-	ldr r3, _080312E4 @ =0x03000C08
+	ldr r3, _080312E4 @ =gDashCombo
 	movs r2, #0
 _080312CE:
 	ldr r0, [r3]
@@ -2464,7 +2468,7 @@ _080312DA:
 _080312E0:
 	.word gGameState
 _080312E4:
-	.word 0x03000C08
+	.word gDashCombo
 
 	thumb_func_start DashCombo_AddHit
 DashCombo_AddHit:
@@ -2503,7 +2507,7 @@ DashCombo_AddHit:
 	beq _080313C6
 _0803132A:
 	movs r2, #0
-	ldr r5, _080313B8 @ =0x03000C08
+	ldr r5, _080313B8 @ =gDashCombo
 	ldr r0, [r5]
 	ldr r3, [r6, #8]
 	adds r1, r0, #0
@@ -2576,7 +2580,7 @@ _08031368:
 _080313B4:
 	.word gGameState
 _080313B8:
-	.word 0x03000C08
+	.word gDashCombo
 _080313BC:
 	.word 0x0000FFFF
 _080313C0:
@@ -2602,7 +2606,7 @@ DashCombo_Draw:
 	cmp r0, #2
 	bne _080314BA
 	movs r7, #0
-	ldr r2, _080314A4 @ =0x03000C08
+	ldr r2, _080314A4 @ =gDashCombo
 	mov r8, r2
 	movs r4, #1
 	rsbs r4, r4, #0
@@ -2698,7 +2702,7 @@ _0803147A:
 _080314A0:
 	.word gGameState
 _080314A4:
-	.word 0x03000C08
+	.word gDashCombo
 _080314A8:
 	.word 0xFFFFE000
 _080314AC:
@@ -2730,13 +2734,14 @@ Bananas_InitForRoom:
 	bl Bananas_InitStub
 _080314D8:
 	lsls r0, r0, #2
-	ldr r1, _080314E4 @ =0x080314E8
+	ldr r1, _080314E4 @ =_080314E8
 	adds r0, r0, r1
 	ldr r0, [r0]
 	mov pc, r0
 	.hword 0x0000 @ alignment padding
 _080314E4:
-	.word 0x080314E8
+	.word _080314E8
+_080314E8: @ jump table
 	.word _08031854
 	.word _08031984
 	.word _08031864
@@ -2949,1166 +2954,1166 @@ _080314E4:
 	.word _08032014
 	.word _08031AC4
 _08031834:
-	ldr r1, _0803183C @ =0x0300059C
-	ldr r0, _08031840 @ =0x080444D0
+	ldr r1, _0803183C @ =gBananaLayout
+	ldr r0, _08031840 @ =gBananas_INVALID_147
 	bl Bananas_LoadGraphics
 _0803183C:
-	.word 0x0300059C
+	.word gBananaLayout
 _08031840:
-	.word 0x080444D0
+	.word gBananas_INVALID_147
 _08031844:
-	ldr r1, _0803184C @ =0x0300059C
-	ldr r0, _08031850 @ =0x080444F0
+	ldr r1, _0803184C @ =gBananaLayout
+	ldr r0, _08031850 @ =gBananas_INVALID_148
 	bl Bananas_LoadGraphics
 _0803184C:
-	.word 0x0300059C
+	.word gBananaLayout
 _08031850:
-	.word 0x080444F0
+	.word gBananas_INVALID_148
 _08031854:
-	ldr r1, _0803185C @ =0x0300059C
-	ldr r0, _08031860 @ =0x08039750
+	ldr r1, _0803185C @ =gBananaLayout
+	ldr r0, _08031860 @ =gBananas_PiratePanic_1
 	bl Bananas_LoadGraphics
 _0803185C:
-	.word 0x0300059C
+	.word gBananaLayout
 _08031860:
-	.word 0x08039750
+	.word gBananas_PiratePanic_1
 _08031864:
-	ldr r1, _0803186C @ =0x0300059C
-	ldr r0, _08031870 @ =0x080399E0
+	ldr r1, _0803186C @ =gBananaLayout
+	ldr r0, _08031870 @ =gBananas_GangplankGalley_3
 	bl Bananas_LoadGraphics
 _0803186C:
-	.word 0x0300059C
+	.word gBananaLayout
 _08031870:
-	.word 0x080399E0
+	.word gBananas_GangplankGalley_3
 _08031874:
-	ldr r1, _0803187C @ =0x0300059C
-	ldr r0, _08031880 @ =0x08039BB0
+	ldr r1, _0803187C @ =gBananaLayout
+	ldr r0, _08031880 @ =gBananas_RattleBattle_16
 	bl Bananas_LoadGraphics
 _0803187C:
-	.word 0x0300059C
+	.word gBananaLayout
 _08031880:
-	.word 0x08039BB0
+	.word gBananas_RattleBattle_16
 _08031884:
-	ldr r1, _0803188C @ =0x0300059C
-	ldr r0, _08031890 @ =0x08039E10
+	ldr r1, _0803188C @ =gBananaLayout
+	ldr r0, _08031890 @ =gBananas_ExitToGlimmersGalleon_168
 	bl Bananas_LoadGraphics
 _0803188C:
-	.word 0x0300059C
+	.word gBananaLayout
 _08031890:
-	.word 0x08039E10
+	.word gBananas_ExitToGlimmersGalleon_168
 _08031894:
-	ldr r1, _0803189C @ =0x0300059C
-	ldr r0, _080318A0 @ =0x08039E20
+	ldr r1, _0803189C @ =gBananaLayout
+	ldr r0, _080318A0 @ =gBananas_WRPiratePanic_67
 	bl Bananas_LoadGraphics
 _0803189C:
-	.word 0x0300059C
+	.word gBananaLayout
 _080318A0:
-	.word 0x08039E20
+	.word gBananas_WRPiratePanic_67
 _080318A4:
-	ldr r1, _080318AC @ =0x0300059C
-	ldr r0, _080318B0 @ =0x08039E80
+	ldr r1, _080318AC @ =gBananaLayout
+	ldr r0, _080318B0 @ =gBananas_BR1PiratePanic_65
 	bl Bananas_LoadGraphics
 _080318AC:
-	.word 0x0300059C
+	.word gBananaLayout
 _080318B0:
-	.word 0x08039E80
+	.word gBananas_BR1PiratePanic_65
 _080318B4:
-	ldr r1, _080318BC @ =0x0300059C
-	ldr r0, _080318C0 @ =0x08039EB0
+	ldr r1, _080318BC @ =gBananaLayout
+	ldr r0, _080318C0 @ =gBananas_BR2GangplankGalley_74
 	bl Bananas_LoadGraphics
 _080318BC:
-	.word 0x0300059C
+	.word gBananaLayout
 _080318C0:
-	.word 0x08039EB0
+	.word gBananas_BR2GangplankGalley_74
 _080318C4:
-	ldr r1, _080318CC @ =0x0300059C
-	ldr r0, _080318D0 @ =0x08039EE0
+	ldr r1, _080318CC @ =gBananaLayout
+	ldr r0, _080318D0 @ =gBananas_BR1RattleBattle_101
 	bl Bananas_LoadGraphics
 _080318CC:
-	.word 0x0300059C
+	.word gBananaLayout
 _080318D0:
-	.word 0x08039EE0
+	.word gBananas_BR1RattleBattle_101
 _080318D4:
-	ldr r1, _080318DC @ =0x0300059C
-	ldr r0, _080318E0 @ =0x08039F60
+	ldr r1, _080318DC @ =gBananaLayout
+	ldr r0, _080318E0 @ =gBananas_BR3RattleBattle_104
 	bl Bananas_LoadGraphics
 _080318DC:
-	.word 0x0300059C
+	.word gBananaLayout
 _080318E0:
-	.word 0x08039F60
+	.word gBananas_BR3RattleBattle_104
 _080318E4:
-	ldr r1, _080318EC @ =0x0300059C
-	ldr r0, _080318F0 @ =0x0803A0C0
+	ldr r1, _080318EC @ =gBananaLayout
+	ldr r0, _080318F0 @ =gBananas_WRGangplankGalley_75
 	bl Bananas_LoadGraphics
 _080318EC:
-	.word 0x0300059C
+	.word gBananaLayout
 _080318F0:
-	.word 0x0803A0C0
+	.word gBananas_WRGangplankGalley_75
 _080318F4:
-	ldr r1, _080318FC @ =0x0300059C
-	ldr r0, _08031900 @ =0x0803A120
+	ldr r1, _080318FC @ =gBananaLayout
+	ldr r0, _08031900 @ =gBananas_BR1GangplankGalley_73
 	bl Bananas_LoadGraphics
 _080318FC:
-	.word 0x0300059C
+	.word gBananaLayout
 _08031900:
-	.word 0x0803A120
+	.word gBananas_BR1GangplankGalley_73
 _08031904:
-	ldr r1, _0803190C @ =0x0300059C
-	ldr r0, _08031910 @ =0x0803A130
+	ldr r1, _0803190C @ =gBananaLayout
+	ldr r0, _08031910 @ =gBananas_RattleBattleChange_102
 	bl Bananas_LoadGraphics
 _0803190C:
-	.word 0x0300059C
+	.word gBananaLayout
 _08031910:
-	.word 0x0803A130
+	.word gBananas_RattleBattleChange_102
 _08031914:
-	ldr r1, _0803191C @ =0x0300059C
-	ldr r0, _08031920 @ =0x0803A150
+	ldr r1, _0803191C @ =gBananaLayout
+	ldr r0, _08031920 @ =gBananas_GlimmersGalleon_14
 	b Bananas_LoadGraphics
 	.hword 0x0000 @ alignment padding
 _0803191C:
-	.word 0x0300059C
+	.word gBananaLayout
 _08031920:
-	.word 0x0803A150
+	.word gBananas_GlimmersGalleon_14
 _08031924:
-	ldr r1, _0803192C @ =0x0300059C
-	ldr r0, _08031930 @ =0x0803A7E0
+	ldr r1, _0803192C @ =gBananaLayout
+	ldr r0, _08031930 @ =gBananas_LavaLagoon_9
 	b Bananas_LoadGraphics
 	.hword 0x0000 @ alignment padding
 _0803192C:
-	.word 0x0300059C
+	.word gBananaLayout
 _08031930:
-	.word 0x0803A7E0
+	.word gBananas_LavaLagoon_9
 _08031934:
-	ldr r1, _0803193C @ =0x0300059C
-	ldr r0, _08031940 @ =0x0803AC10
+	ldr r1, _0803193C @ =gBananaLayout
+	ldr r0, _08031940 @ =gBananas_LockjawsLocker_4
 	b Bananas_LoadGraphics
 	.hword 0x0000 @ alignment padding
 _0803193C:
-	.word 0x0300059C
+	.word gBananaLayout
 _08031940:
-	.word 0x0803AC10
+	.word gBananas_LockjawsLocker_4
 _08031944:
-	ldr r1, _0803194C @ =0x0300059C
-	ldr r0, _08031950 @ =0x0803B080
+	ldr r1, _0803194C @ =gBananaLayout
+	ldr r0, _08031950 @ =gBananas_BR1LockjawsLocker_76
 	b Bananas_LoadGraphics
 	.hword 0x0000 @ alignment padding
 _0803194C:
-	.word 0x0300059C
+	.word gBananaLayout
 _08031950:
-	.word 0x0803B080
+	.word gBananas_BR1LockjawsLocker_76
 _08031954:
-	ldr r1, _0803195C @ =0x0300059C
-	ldr r0, _08031960 @ =0x0803B1A0
+	ldr r1, _0803195C @ =gBananaLayout
+	ldr r0, _08031960 @ =gBananas_BR2GlimmersGalleon_99
 	b Bananas_LoadGraphics
 	.hword 0x0000 @ alignment padding
 _0803195C:
-	.word 0x0300059C
+	.word gBananaLayout
 _08031960:
-	.word 0x0803B1A0
+	.word gBananas_BR2GlimmersGalleon_99
 _08031964:
-	ldr r1, _0803196C @ =0x0300059C
-	ldr r0, _08031970 @ =0x0803B250
+	ldr r1, _0803196C @ =gBananaLayout
+	ldr r0, _08031970 @ =gBananas_WRLockjawsLocker_77
 	b Bananas_LoadGraphics
 	.hword 0x0000 @ alignment padding
 _0803196C:
-	.word 0x0300059C
+	.word gBananaLayout
 _08031970:
-	.word 0x0803B250
+	.word gBananas_WRLockjawsLocker_77
 _08031974:
-	ldr r1, _0803197C @ =0x0300059C
-	ldr r0, _08031980 @ =0x0803B2A0
+	ldr r1, _0803197C @ =gBananaLayout
+	ldr r0, _08031980 @ =gBananas_WRLAVALAGOON_88
 	b Bananas_LoadGraphics
 	.hword 0x0000 @ alignment padding
 _0803197C:
-	.word 0x0300059C
+	.word gBananaLayout
 _08031980:
-	.word 0x0803B2A0
+	.word gBananas_WRLAVALAGOON_88
 _08031984:
-	ldr r1, _0803198C @ =0x0300059C
-	ldr r0, _08031990 @ =0x0803B300
+	ldr r1, _0803198C @ =gBananaLayout
+	ldr r0, _08031990 @ =gBananas_MainbraceMayhem_2
 	b Bananas_LoadGraphics
 	.hword 0x0000 @ alignment padding
 _0803198C:
-	.word 0x0300059C
+	.word gBananaLayout
 _08031990:
-	.word 0x0803B300
+	.word gBananas_MainbraceMayhem_2
 _08031994:
-	ldr r1, _0803199C @ =0x0300059C
-	ldr r0, _080319A0 @ =0x0803B5A0
+	ldr r1, _0803199C @ =gBananaLayout
+	ldr r0, _080319A0 @ =gBananas_TopsailTrouble_5
 	b Bananas_LoadGraphics
 	.hword 0x0000 @ alignment padding
 _0803199C:
-	.word 0x0300059C
+	.word gBananaLayout
 _080319A0:
-	.word 0x0803B5A0
+	.word gBananas_TopsailTrouble_5
 _080319A4:
-	ldr r1, _080319AC @ =0x0300059C
-	ldr r0, _080319B0 @ =0x0803B840
+	ldr r1, _080319AC @ =gBananaLayout
+	ldr r0, _080319B0 @ =gBananas_SlimeClimb_17
 	b Bananas_LoadGraphics
 	.hword 0x0000 @ alignment padding
 _080319AC:
-	.word 0x0300059C
+	.word gBananaLayout
 _080319B0:
-	.word 0x0803B840
+	.word gBananas_SlimeClimb_17
 _080319B4:
-	ldr r1, _080319BC @ =0x0300059C
-	ldr r0, _080319C0 @ =0x0803BBF0
+	ldr r1, _080319BC @ =gBananaLayout
+	ldr r0, _080319C0 @ =gBananas_BOSSKreepyKrow_32
 	b Bananas_LoadGraphics
 	.hword 0x0000 @ alignment padding
 _080319BC:
-	.word 0x0300059C
+	.word gBananaLayout
 _080319C0:
-	.word 0x0803BBF0
+	.word gBananas_BOSSKreepyKrow_32
 _080319C4:
-	ldr r1, _080319CC @ =0x0300059C
-	ldr r0, _080319D0 @ =0x0803BC50
+	ldr r1, _080319CC @ =gBananaLayout
+	ldr r0, _080319D0 @ =gBananas_BOSSKrowsNest_6
 	b Bananas_LoadGraphics
 	.hword 0x0000 @ alignment padding
 _080319CC:
-	.word 0x0300059C
+	.word gBananaLayout
 _080319D0:
-	.word 0x0803BC50
+	.word gBananas_BOSSKrowsNest_6
 _080319D4:
-	ldr r1, _080319DC @ =0x0300059C
-	ldr r0, _080319E0 @ =0x0803BC60
+	ldr r1, _080319DC @ =gBananaLayout
+	ldr r0, _080319E0 @ =gBananas_BR3MainbraceMayhem_71
 	b Bananas_LoadGraphics
 	.hword 0x0000 @ alignment padding
 _080319DC:
-	.word 0x0300059C
+	.word gBananaLayout
 _080319E0:
-	.word 0x0803BC60
+	.word gBananas_BR3MainbraceMayhem_71
 _080319E4:
-	ldr r1, _080319EC @ =0x0300059C
-	ldr r0, _080319F0 @ =0x0803BDC0
+	ldr r1, _080319EC @ =gBananaLayout
+	ldr r0, _080319F0 @ =gBananas_BR1MainbraceMayhem_69
 	b Bananas_LoadGraphics
 	.hword 0x0000 @ alignment padding
 _080319EC:
-	.word 0x0300059C
+	.word gBananaLayout
 _080319F0:
-	.word 0x0803BDC0
+	.word gBananas_BR1MainbraceMayhem_69
 _080319F4:
-	ldr r1, _080319FC @ =0x0300059C
-	ldr r0, _08031A00 @ =0x0803BE80
+	ldr r1, _080319FC @ =gBananaLayout
+	ldr r0, _08031A00 @ =gBananas_BR1SlimeClimb_105
 	b Bananas_LoadGraphics
 	.hword 0x0000 @ alignment padding
 _080319FC:
-	.word 0x0300059C
+	.word gBananaLayout
 _08031A00:
-	.word 0x0803BE80
+	.word gBananas_BR1SlimeClimb_105
 _08031A04:
-	ldr r1, _08031A0C @ =0x0300059C
-	ldr r0, _08031A10 @ =0x0803BFB0
+	ldr r1, _08031A0C @ =gBananaLayout
+	ldr r0, _08031A10 @ =gBananas_WRMainbraceMayhem_72
 	b Bananas_LoadGraphics
 	.hword 0x0000 @ alignment padding
 _08031A0C:
-	.word 0x0300059C
+	.word gBananaLayout
 _08031A10:
-	.word 0x0803BFB0
+	.word gBananas_WRMainbraceMayhem_72
 _08031A14:
-	ldr r1, _08031A1C @ =0x0300059C
-	ldr r0, _08031A20 @ =0x0803C010
+	ldr r1, _08031A1C @ =gBananaLayout
+	ldr r0, _08031A20 @ =gBananas_WRTopsailTrouble_80
 	b Bananas_LoadGraphics
 	.hword 0x0000 @ alignment padding
 _08031A1C:
-	.word 0x0300059C
+	.word gBananaLayout
 _08031A20:
-	.word 0x0803C010
+	.word gBananas_WRTopsailTrouble_80
 _08031A24:
-	ldr r1, _08031A2C @ =0x0300059C
-	ldr r0, _08031A30 @ =0x0803C070
+	ldr r1, _08031A2C @ =gBananaLayout
+	ldr r0, _08031A30 @ =gBananas_BR2TopsailTrouble_79
 	b Bananas_LoadGraphics
 	.hword 0x0000 @ alignment padding
 _08031A2C:
-	.word 0x0300059C
+	.word gBananaLayout
 _08031A30:
-	.word 0x0803C070
+	.word gBananas_BR2TopsailTrouble_79
 _08031A34:
-	ldr r1, _08031A3C @ =0x0300059C
-	ldr r0, _08031A40 @ =0x0803C090
+	ldr r1, _08031A3C @ =gBananaLayout
+	ldr r0, _08031A40 @ =gBananas_SquawksShaft_11
 	b Bananas_LoadGraphics
 	.hword 0x0000 @ alignment padding
 _08031A3C:
-	.word 0x0300059C
+	.word gBananaLayout
 _08031A40:
-	.word 0x0803C090
+	.word gBananas_SquawksShaft_11
 _08031A44:
-	ldr r1, _08031A4C @ =0x0300059C
-	ldr r0, _08031A50 @ =0x0803C3C0
+	ldr r1, _08031A4C @ =gBananaLayout
+	ldr r0, _08031A50 @ =gBananas_KannonsKlaim_8
 	b Bananas_LoadGraphics
 	.hword 0x0000 @ alignment padding
 _08031A4C:
-	.word 0x0300059C
+	.word gBananaLayout
 _08031A50:
-	.word 0x0803C3C0
+	.word gBananas_KannonsKlaim_8
 _08031A54:
-	ldr r1, _08031A5C @ =0x0300059C
-	ldr r0, _08031A60 @ =0x0803C670
+	ldr r1, _08031A5C @ =gBananaLayout
+	ldr r0, _08031A60 @ =gBananas_WindyWell_34
 	b Bananas_LoadGraphics
 	.hword 0x0000 @ alignment padding
 _08031A5C:
-	.word 0x0300059C
+	.word gBananaLayout
 _08031A60:
-	.word 0x0803C670
+	.word gBananas_WindyWell_34
 _08031A64:
-	ldr r1, _08031A6C @ =0x0300059C
-	ldr r0, _08031A70 @ =0x0803CA00
+	ldr r1, _08031A6C @ =gBananaLayout
+	ldr r0, _08031A70 @ =gBananas_BR2SquawksShaft_93
 	b Bananas_LoadGraphics
 	.hword 0x0000 @ alignment padding
 _08031A6C:
-	.word 0x0300059C
+	.word gBananaLayout
 _08031A70:
-	.word 0x0803CA00
+	.word gBananas_BR2SquawksShaft_93
 _08031A74:
-	ldr r1, _08031A7C @ =0x0300059C
-	ldr r0, _08031A80 @ =0x0803CA80
+	ldr r1, _08031A7C @ =gBananaLayout
+	ldr r0, _08031A80 @ =gBananas_BR1KannonsKlaim_84
 	b Bananas_LoadGraphics
 	.hword 0x0000 @ alignment padding
 _08031A7C:
-	.word 0x0300059C
+	.word gBananaLayout
 _08031A80:
-	.word 0x0803CA80
+	.word gBananas_BR1KannonsKlaim_84
 _08031A84:
-	ldr r1, _08031A8C @ =0x0300059C
-	ldr r0, _08031A90 @ =0x0803CAE0
+	ldr r1, _08031A8C @ =gBananaLayout
+	ldr r0, _08031A90 @ =gBananas_BR1SquawksShaft_92
 	b Bananas_LoadGraphics
 	.hword 0x0000 @ alignment padding
 _08031A8C:
-	.word 0x0300059C
+	.word gBananaLayout
 _08031A90:
-	.word 0x0803CAE0
+	.word gBananas_BR1SquawksShaft_92
 _08031A94:
-	ldr r1, _08031A9C @ =0x0300059C
-	ldr r0, _08031AA0 @ =0x0803CAF0
+	ldr r1, _08031A9C @ =gBananaLayout
+	ldr r0, _08031AA0 @ =gBananas_WRKannonsKlaim_86
 	b Bananas_LoadGraphics
 	.hword 0x0000 @ alignment padding
 _08031A9C:
-	.word 0x0300059C
+	.word gBananaLayout
 _08031AA0:
-	.word 0x0803CAF0
+	.word gBananas_WRKannonsKlaim_86
 _08031AA4:
-	ldr r1, _08031AAC @ =0x0300059C
-	ldr r0, _08031AB0 @ =0x0803CB50
+	ldr r1, _08031AAC @ =gBananaLayout
+	ldr r0, _08031AB0 @ =gBananas_WRSquawksShaft_95
 	b Bananas_LoadGraphics
 	.hword 0x0000 @ alignment padding
 _08031AAC:
-	.word 0x0300059C
+	.word gBananaLayout
 _08031AB0:
-	.word 0x0803CB50
+	.word gBananas_WRSquawksShaft_95
 _08031AB4:
-	ldr r1, _08031ABC @ =0x0300059C
-	ldr r0, _08031AC0 @ =0x0803CBB0
+	ldr r1, _08031ABC @ =gBananaLayout
+	ldr r0, _08031AC0 @ =gBananas_BR1WindyWell_134
 	b Bananas_LoadGraphics
 	.hword 0x0000 @ alignment padding
 _08031ABC:
-	.word 0x0300059C
+	.word gBananaLayout
 _08031AC0:
-	.word 0x0803CBB0
+	.word gBananas_BR1WindyWell_134
 _08031AC4:
-	ldr r1, _08031ACC @ =0x0300059C
-	ldr r0, _08031AD0 @ =0x0803CBE0
+	ldr r1, _08031ACC @ =gBananaLayout
+	ldr r0, _08031AD0 @ =gBananas_BR2KannonsKlaim_211
 	b Bananas_LoadGraphics
 	.hword 0x0000 @ alignment padding
 _08031ACC:
-	.word 0x0300059C
+	.word gBananaLayout
 _08031AD0:
-	.word 0x0803CBE0
+	.word gBananas_BR2KannonsKlaim_211
 _08031AD4:
-	ldr r1, _08031ADC @ =0x0300059C
-	ldr r0, _08031AE0 @ =0x0803CC80
+	ldr r1, _08031ADC @ =gBananaLayout
+	ldr r0, _08031AE0 @ =gBananas_HotHeadHop_7
 	b Bananas_LoadGraphics
 	.hword 0x0000 @ alignment padding
 _08031ADC:
-	.word 0x0300059C
+	.word gBananaLayout
 _08031AE0:
-	.word 0x0803CC80
+	.word gBananas_HotHeadHop_7
 _08031AE4:
-	ldr r1, _08031AEC @ =0x0300059C
-	ldr r0, _08031AF0 @ =0x0803CF40
+	ldr r1, _08031AEC @ =gBananaLayout
+	ldr r0, _08031AF0 @ =gBananas_RedHotRide_10
 	b Bananas_LoadGraphics
 	.hword 0x0000 @ alignment padding
 _08031AEC:
-	.word 0x0300059C
+	.word gBananaLayout
 _08031AF0:
-	.word 0x0803CF40
+	.word gBananas_RedHotRide_10
 _08031AF4:
-	ldr r1, _08031AFC @ =0x0300059C
-	ldr r0, _08031B00 @ =0x0803D1E0
+	ldr r1, _08031AFC @ =gBananaLayout
+	ldr r0, _08031B00 @ =gBananas_LWFieryFurnace_45
 	b Bananas_LoadGraphics
 	.hword 0x0000 @ alignment padding
 _08031AFC:
-	.word 0x0300059C
+	.word gBananaLayout
 _08031B00:
-	.word 0x0803D1E0
+	.word gBananas_LWFieryFurnace_45
 _08031B04:
-	ldr r1, _08031B0C @ =0x0300059C
-	ldr r0, _08031B10 @ =0x0803D580
+	ldr r1, _08031B0C @ =gBananaLayout
+	ldr r0, _08031B10 @ =gBananas_WRHotHeadHop_83
 	b Bananas_LoadGraphics
 	.hword 0x0000 @ alignment padding
 _08031B0C:
-	.word 0x0300059C
+	.word gBananaLayout
 _08031B10:
-	.word 0x0803D580
+	.word gBananas_WRHotHeadHop_83
 _08031B14:
-	ldr r1, _08031B1C @ =0x0300059C
-	ldr r0, _08031B20 @ =0x0803D5E0
+	ldr r1, _08031B1C @ =gBananaLayout
+	ldr r0, _08031B20 @ =gBananas_BOSSKleeversKiln_12
 	b Bananas_LoadGraphics
 	.hword 0x0000 @ alignment padding
 _08031B1C:
-	.word 0x0300059C
+	.word gBananaLayout
 _08031B20:
-	.word 0x0803D5E0
+	.word gBananas_BOSSKleeversKiln_12
 _08031B24:
-	ldr r1, _08031B2C @ =0x0300059C
-	ldr r0, _08031B30 @ =0x0803D5F0
+	ldr r1, _08031B2C @ =gBananaLayout
+	ldr r0, _08031B30 @ =gBananas_BR3HotHeadHop_167
 	b Bananas_LoadGraphics
 	.hword 0x0000 @ alignment padding
 _08031B2C:
-	.word 0x0300059C
+	.word gBananaLayout
 _08031B30:
-	.word 0x0803D5F0
+	.word gBananas_BR3HotHeadHop_167
 _08031B34:
-	ldr r1, _08031B3C @ =0x0300059C
-	ldr r0, _08031B40 @ =0x0803D640
+	ldr r1, _08031B3C @ =gBananaLayout
+	ldr r0, _08031B40 @ =gBananas_BR1HotHeadHop_81
 	b Bananas_LoadGraphics
 	.hword 0x0000 @ alignment padding
 _08031B3C:
-	.word 0x0300059C
+	.word gBananaLayout
 _08031B40:
-	.word 0x0803D640
+	.word gBananas_BR1HotHeadHop_81
 _08031B44:
-	ldr r1, _08031B4C @ =0x0300059C
-	ldr r0, _08031B50 @ =0x0803D750
+	ldr r1, _08031B4C @ =gBananaLayout
+	ldr r0, _08031B50 @ =gBananas_BR1REDHOTRIDE_89
 	b Bananas_LoadGraphics
 	.hword 0x0000 @ alignment padding
 _08031B4C:
-	.word 0x0300059C
+	.word gBananaLayout
 _08031B50:
-	.word 0x0803D750
+	.word gBananas_BR1REDHOTRIDE_89
 _08031B54:
-	ldr r1, _08031B5C @ =0x0300059C
-	ldr r0, _08031B60 @ =0x0803D7A0
+	ldr r1, _08031B5C @ =gBananaLayout
+	ldr r0, _08031B60 @ =gBananas_BR2REDHOTRIDE_90
 	b Bananas_LoadGraphics
 	.hword 0x0000 @ alignment padding
 _08031B5C:
-	.word 0x0300059C
+	.word gBananaLayout
 _08031B60:
-	.word 0x0803D7A0
+	.word gBananas_BR2REDHOTRIDE_90
 _08031B64:
-	ldr r1, _08031B6C @ =0x0300059C
-	ldr r0, _08031B70 @ =0x0803D880
+	ldr r1, _08031B6C @ =gBananaLayout
+	ldr r0, _08031B70 @ =gBananas_BR2HotHeadHop_82
 	b Bananas_LoadGraphics
 	.hword 0x0000 @ alignment padding
 _08031B6C:
-	.word 0x0300059C
+	.word gBananaLayout
 _08031B70:
-	.word 0x0803D880
+	.word gBananas_BR2HotHeadHop_82
 _08031B74:
-	ldr r1, _08031B7C @ =0x0300059C
-	ldr r0, _08031B80 @ =0x0803D8C0
+	ldr r1, _08031B7C @ =gBananaLayout
+	ldr r0, _08031B80 @ =gBananas_WRREDHOTRIDE_91
 	b Bananas_LoadGraphics
 	.hword 0x0000 @ alignment padding
 _08031B7C:
-	.word 0x0300059C
+	.word gBananaLayout
 _08031B80:
-	.word 0x0803D8C0
+	.word gBananas_WRREDHOTRIDE_91
 _08031B84:
-	ldr r1, _08031B8C @ =0x0300059C
-	ldr r0, _08031B90 @ =0x0803D920
+	ldr r1, _08031B8C @ =gBananaLayout
+	ldr r0, _08031B90 @ =gBananas_BarrelBayou_13
 	b Bananas_LoadGraphics
 	.hword 0x0000 @ alignment padding
 _08031B8C:
-	.word 0x0300059C
+	.word gBananaLayout
 _08031B90:
-	.word 0x0803D920
+	.word gBananas_BarrelBayou_13
 _08031B94:
-	ldr r1, _08031B9C @ =0x0300059C
-	ldr r0, _08031BA0 @ =0x0803DBC0
+	ldr r1, _08031B9C @ =gBananaLayout
+	ldr r0, _08031BA0 @ =gBananas_KrockheadKlamber_15
 	b Bananas_LoadGraphics
 	.hword 0x0000 @ alignment padding
 _08031B9C:
-	.word 0x0300059C
+	.word gBananaLayout
 _08031BA0:
-	.word 0x0803DBC0
+	.word gBananas_KrockheadKlamber_15
 _08031BA4:
-	ldr r1, _08031BAC @ =0x0300059C
-	ldr r0, _08031BB0 @ =0x0803DF10
+	ldr r1, _08031BAC @ =gBananaLayout
+	ldr r0, _08031BB0 @ =gBananas_MudholeMarsh_24
 	b Bananas_LoadGraphics
 	.hword 0x0000 @ alignment padding
 _08031BAC:
-	.word 0x0300059C
+	.word gBananaLayout
 _08031BB0:
-	.word 0x0803DF10
+	.word gBananas_MudholeMarsh_24
 _08031BB4:
-	ldr r1, _08031BBC @ =0x0300059C
-	ldr r0, _08031BC0 @ =0x0803E210
+	ldr r1, _08031BBC @ =gBananaLayout
+	ldr r0, _08031BC0 @ =gBananas_BOSSKudgelsKontest_19
 	b Bananas_LoadGraphics
 	.hword 0x0000 @ alignment padding
 _08031BBC:
-	.word 0x0300059C
+	.word gBananaLayout
 _08031BC0:
-	.word 0x0803E210
+	.word gBananas_BOSSKudgelsKontest_19
 _08031BC4:
-	ldr r1, _08031BCC @ =0x0300059C
-	ldr r0, _08031BD0 @ =0x0803E220
+	ldr r1, _08031BCC @ =gBananaLayout
+	ldr r0, _08031BD0 @ =gBananas_BR2BarrelBayou_97
 	b Bananas_LoadGraphics
 	.hword 0x0000 @ alignment padding
 _08031BCC:
-	.word 0x0300059C
+	.word gBananaLayout
 _08031BD0:
-	.word 0x0803E220
+	.word gBananas_BR2BarrelBayou_97
 _08031BD4:
-	ldr r1, _08031BDC @ =0x0300059C
-	ldr r0, _08031BE0 @ =0x0803E270
+	ldr r1, _08031BDC @ =gBananaLayout
+	ldr r0, _08031BE0 @ =gBananas_BR1MudholeMarsh_116
 	b Bananas_LoadGraphics
 	.hword 0x0000 @ alignment padding
 _08031BDC:
-	.word 0x0300059C
+	.word gBananaLayout
 _08031BE0:
-	.word 0x0803E270
+	.word gBananas_BR1MudholeMarsh_116
 _08031BE4:
-	ldr r1, _08031BEC @ =0x0300059C
-	ldr r0, _08031BF0 @ =0x0803E310
+	ldr r1, _08031BEC @ =gBananaLayout
+	ldr r0, _08031BF0 @ =gBananas_BR2MudholeMarsh_117
 	b Bananas_LoadGraphics
 	.hword 0x0000 @ alignment padding
 _08031BEC:
-	.word 0x0300059C
+	.word gBananaLayout
 _08031BF0:
-	.word 0x0803E310
+	.word gBananas_BR2MudholeMarsh_117
 _08031BF4:
-	ldr r1, _08031BFC @ =0x0300059C
-	ldr r0, _08031C00 @ =0x0803E360
+	ldr r1, _08031BFC @ =gBananaLayout
+	ldr r0, _08031C00 @ =gBananas_HornetHole_20
 	b Bananas_LoadGraphics
 	.hword 0x0000 @ alignment padding
 _08031BFC:
-	.word 0x0300059C
+	.word gBananaLayout
 _08031C00:
-	.word 0x0803E360
+	.word gBananas_HornetHole_20
 _08031C04:
-	ldr r1, _08031C0C @ =0x0300059C
-	ldr r0, _08031C10 @ =0x0803E800
+	ldr r1, _08031C0C @ =gBananaLayout
+	ldr r0, _08031C10 @ =gBananas_RambiRumble_25
 	b Bananas_LoadGraphics
 	.hword 0x0000 @ alignment padding
 _08031C0C:
-	.word 0x0300059C
+	.word gBananaLayout
 _08031C10:
-	.word 0x0803E800
+	.word gBananas_RambiRumble_25
 _08031C14:
-	ldr r1, _08031C1C @ =0x0300059C
-	ldr r0, _08031C20 @ =0x0803EBD0
+	ldr r1, _08031C1C @ =gBananaLayout
+	ldr r0, _08031C20 @ =gBananas_ParrotChutePanic_30
 	b Bananas_LoadGraphics
 	.hword 0x0000 @ alignment padding
 _08031C1C:
-	.word 0x0300059C
+	.word gBananaLayout
 _08031C20:
-	.word 0x0803EBD0
+	.word gBananas_ParrotChutePanic_30
 _08031C24:
-	ldr r1, _08031C2C @ =0x0300059C
-	ldr r0, _08031C30 @ =0x0803F120
+	ldr r1, _08031C2C @ =gBananaLayout
+	ldr r0, _08031C30 @ =gBananas_BOSSKingZingSting_26
 	b Bananas_LoadGraphics
 	.hword 0x0000 @ alignment padding
 _08031C2C:
-	.word 0x0300059C
+	.word gBananaLayout
 _08031C30:
-	.word 0x0803F120
+	.word gBananas_BOSSKingZingSting_26
 _08031C34:
-	ldr r1, _08031C3C @ =0x0300059C
-	ldr r0, _08031C40 @ =0x0803F140
+	ldr r1, _08031C3C @ =gBananaLayout
+	ldr r0, _08031C40 @ =gBananas_ShortCutParrotChutePanic_129
 	b Bananas_LoadGraphics
 	.hword 0x0000 @ alignment padding
 _08031C3C:
-	.word 0x0300059C
+	.word gBananaLayout
 _08031C40:
-	.word 0x0803F140
+	.word gBananas_ShortCutParrotChutePanic_129
 _08031C44:
-	ldr r1, _08031C4C @ =0x0300059C
-	ldr r0, _08031C50 @ =0x0803F1D0
+	ldr r1, _08031C4C @ =gBananaLayout
+	ldr r0, _08031C50 @ =gBananas_RambiRumbleChangeRoom_166
 	b Bananas_LoadGraphics
 	.hword 0x0000 @ alignment padding
 _08031C4C:
-	.word 0x0300059C
+	.word gBananaLayout
 _08031C50:
-	.word 0x0803F1D0
+	.word gBananas_RambiRumbleChangeRoom_166
 _08031C54:
-	ldr r1, _08031C5C @ =0x0300059C
-	ldr r0, _08031C60 @ =0x0803F1F0
+	ldr r1, _08031C5C @ =gBananaLayout
+	ldr r0, _08031C60 @ =gBananas_BR1RambiRumble_118
 	b Bananas_LoadGraphics
 	.hword 0x0000 @ alignment padding
 _08031C5C:
-	.word 0x0300059C
+	.word gBananaLayout
 _08031C60:
-	.word 0x0803F1F0
+	.word gBananas_BR1RambiRumble_118
 _08031C64:
-	ldr r1, _08031C6C @ =0x0300059C
-	ldr r0, _08031C70 @ =0x0803F250
+	ldr r1, _08031C6C @ =gBananaLayout
+	ldr r0, _08031C70 @ =gBananas_BR3HornetHole_111
 	b Bananas_LoadGraphics
 	.hword 0x0000 @ alignment padding
 _08031C6C:
-	.word 0x0300059C
+	.word gBananaLayout
 _08031C70:
-	.word 0x0803F250
+	.word gBananas_BR3HornetHole_111
 _08031C74:
-	ldr r1, _08031C7C @ =0x0300059C
-	ldr r0, _08031C80 @ =0x0803F290
+	ldr r1, _08031C7C @ =gBananaLayout
+	ldr r0, _08031C80 @ =gBananas_BR1ParrotChutePanic_127
 	b Bananas_LoadGraphics
 	.hword 0x0000 @ alignment padding
 _08031C7C:
-	.word 0x0300059C
+	.word gBananaLayout
 _08031C80:
-	.word 0x0803F290
+	.word gBananas_BR1ParrotChutePanic_127
 _08031C84:
-	ldr r1, _08031C8C @ =0x0300059C
-	ldr r0, _08031C90 @ =0x0803F300
+	ldr r1, _08031C8C @ =gBananaLayout
+	ldr r0, _08031C90 @ =gBananas_BR2RambiRumble_119
 	b Bananas_LoadGraphics
 	.hword 0x0000 @ alignment padding
 _08031C8C:
-	.word 0x0300059C
+	.word gBananaLayout
 _08031C90:
-	.word 0x0803F300
+	.word gBananas_BR2RambiRumble_119
 _08031C94:
-	ldr r1, _08031C9C @ =0x0300059C
-	ldr r0, _08031CA0 @ =0x0803F370
+	ldr r1, _08031C9C @ =gBananaLayout
+	ldr r0, _08031CA0 @ =gBananas_BR1HornetHole_109
 	b Bananas_LoadGraphics
 	.hword 0x0000 @ alignment padding
 _08031C9C:
-	.word 0x0300059C
+	.word gBananaLayout
 _08031CA0:
-	.word 0x0803F370
+	.word gBananas_BR1HornetHole_109
 _08031CA4:
-	ldr r1, _08031CAC @ =0x0300059C
-	ldr r0, _08031CB0 @ =0x0803F3A0
+	ldr r1, _08031CAC @ =gBananaLayout
+	ldr r0, _08031CB0 @ =gBananas_BR2ParrotChutePanic_128
 	b Bananas_LoadGraphics
 	.hword 0x0000 @ alignment padding
 _08031CAC:
-	.word 0x0300059C
+	.word gBananaLayout
 _08031CB0:
-	.word 0x0803F3A0
+	.word gBananas_BR2ParrotChutePanic_128
 _08031CB4:
-	ldr r1, _08031CBC @ =0x0300059C
-	ldr r0, _08031CC0 @ =0x0803F3F0
+	ldr r1, _08031CBC @ =gBananaLayout
+	ldr r0, _08031CC0 @ =gBananas_TargetTerror_21
 	b Bananas_LoadGraphics
 	.hword 0x0000 @ alignment padding
 _08031CBC:
-	.word 0x0300059C
+	.word gBananaLayout
 _08031CC0:
-	.word 0x0803F3F0
+	.word gBananas_TargetTerror_21
 _08031CC4:
-	ldr r1, _08031CCC @ =0x0300059C
-	ldr r0, _08031CD0 @ =0x0803F6E0
+	ldr r1, _08031CCC @ =gBananaLayout
+	ldr r0, _08031CD0 @ =gBananas_RicketyRace_23
 	b Bananas_LoadGraphics
 	.hword 0x0000 @ alignment padding
 _08031CCC:
-	.word 0x0300059C
+	.word gBananaLayout
 _08031CD0:
-	.word 0x0803F6E0
+	.word gBananas_RicketyRace_23
 _08031CD4:
-	ldr r1, _08031CDC @ =0x0300059C
-	ldr r0, _08031CE0 @ =0x0803F960
+	ldr r1, _08031CDC @ =gBananaLayout
+	ldr r0, _08031CE0 @ =gBananas_HauntedHall_28
 	b Bananas_LoadGraphics
 	.hword 0x0000 @ alignment padding
 _08031CDC:
-	.word 0x0300059C
+	.word gBananaLayout
 _08031CE0:
-	.word 0x0803F960
+	.word gBananas_HauntedHall_28
 _08031CE4:
-	ldr r1, _08031CEC @ =0x0300059C
-	ldr r0, _08031CF0 @ =0x0803FCC0
+	ldr r1, _08031CEC @ =gBananaLayout
+	ldr r0, _08031CF0 @ =gBananas_BR3HauntedHall_124
 	b Bananas_LoadGraphics
 	.hword 0x0000 @ alignment padding
 _08031CEC:
-	.word 0x0300059C
+	.word gBananaLayout
 _08031CF0:
-	.word 0x0803FCC0
+	.word gBananas_BR3HauntedHall_124
 _08031CF4:
-	ldr r1, _08031CFC @ =0x0300059C
-	ldr r0, _08031D00 @ =0x0803FDA0
+	ldr r1, _08031CFC @ =gBananaLayout
+	ldr r0, _08031D00 @ =gBananas_BR2TargetTerror_113
 	b Bananas_LoadGraphics
 	.hword 0x0000 @ alignment padding
 _08031CFC:
-	.word 0x0300059C
+	.word gBananaLayout
 _08031D00:
-	.word 0x0803FDA0
+	.word gBananas_BR2TargetTerror_113
 _08031D04:
-	ldr r1, _08031D0C @ =0x0300059C
-	ldr r0, _08031D10 @ =0x0803FE60
+	ldr r1, _08031D0C @ =gBananaLayout
+	ldr r0, _08031D10 @ =gBananas_BR1HauntedHall_122
 	b Bananas_LoadGraphics
 	.hword 0x0000 @ alignment padding
 _08031D0C:
-	.word 0x0300059C
+	.word gBananaLayout
 _08031D10:
-	.word 0x0803FE60
+	.word gBananas_BR1HauntedHall_122
 _08031D14:
-	ldr r1, _08031D1C @ =0x0300059C
-	ldr r0, _08031D20 @ =0x080401B0
+	ldr r1, _08031D1C @ =gBananaLayout
+	ldr r0, _08031D20 @ =gBananas_BR2HauntedHall_123
 	b Bananas_LoadGraphics
 	.hword 0x0000 @ alignment padding
 _08031D1C:
-	.word 0x0300059C
+	.word gBananaLayout
 _08031D20:
-	.word 0x080401B0
+	.word gBananas_BR2HauntedHall_123
 _08031D24:
-	ldr r1, _08031D2C @ =0x0300059C
-	ldr r0, _08031D30 @ =0x08040270
+	ldr r1, _08031D2C @ =gBananaLayout
+	ldr r0, _08031D30 @ =gBananas_EndToTargetTerror_169
 	b Bananas_LoadGraphics
 	.hword 0x0000 @ alignment padding
 _08031D2C:
-	.word 0x0300059C
+	.word gBananaLayout
 _08031D30:
-	.word 0x08040270
+	.word gBananas_EndToTargetTerror_169
 _08031D34:
-	ldr r1, _08031D3C @ =0x0300059C
-	ldr r0, _08031D40 @ =0x08040280
+	ldr r1, _08031D3C @ =gBananaLayout
+	ldr r0, _08031D40 @ =gBananas_EndToRicketyRace_170
 	b Bananas_LoadGraphics
 	.hword 0x0000 @ alignment padding
 _08031D3C:
-	.word 0x0300059C
+	.word gBananaLayout
 _08031D40:
-	.word 0x08040280
+	.word gBananas_EndToRicketyRace_170
 _08031D44:
-	ldr r1, _08031D4C @ =0x0300059C
-	ldr r0, _08031D50 @ =0x080402D0
+	ldr r1, _08031D4C @ =gBananaLayout
+	ldr r0, _08031D50 @ =gBananas_BrambleBlast_18
 	b Bananas_LoadGraphics
 	.hword 0x0000 @ alignment padding
 _08031D4C:
-	.word 0x0300059C
+	.word gBananaLayout
 _08031D50:
-	.word 0x080402D0
+	.word gBananas_BrambleBlast_18
 _08031D54:
-	ldr r1, _08031D5C @ =0x0300059C
-	ldr r0, _08031D60 @ =0x080406C0
+	ldr r1, _08031D5C @ =gBananaLayout
+	ldr r0, _08031D60 @ =gBananas_BrambleScramble_22
 	b Bananas_LoadGraphics
 	.hword 0x0000 @ alignment padding
 _08031D5C:
-	.word 0x0300059C
+	.word gBananaLayout
 _08031D60:
-	.word 0x080406C0
+	.word gBananas_BrambleScramble_22
 _08031D64:
-	ldr r1, _08031D6C @ =0x0300059C
-	ldr r0, _08031D70 @ =0x08040B60
+	ldr r1, _08031D6C @ =gBananaLayout
+	ldr r0, _08031D70 @ =gBananas_ScreechsSprint_40
 	b Bananas_LoadGraphics
 	.hword 0x0000 @ alignment padding
 _08031D6C:
-	.word 0x0300059C
+	.word gBananaLayout
 _08031D70:
-	.word 0x08040B60
+	.word gBananas_ScreechsSprint_40
 _08031D74:
-	ldr r1, _08031D7C @ =0x0300059C
-	ldr r0, _08031D80 @ =0x08041030
+	ldr r1, _08031D7C @ =gBananaLayout
+	ldr r0, _08031D80 @ =gBananas_LWAnimalAnt4_49
 	b Bananas_LoadGraphics
 	.hword 0x0000 @ alignment padding
 _08031D7C:
-	.word 0x0300059C
+	.word gBananaLayout
 _08031D80:
-	.word 0x08041030
+	.word gBananas_LWAnimalAnt4_49
 _08031D84:
-	ldr r1, _08031D8C @ =0x0300059C
-	ldr r0, _08031D90 @ =0x080411E0
+	ldr r1, _08031D8C @ =gBananaLayout
+	ldr r0, _08031D90 @ =gBananas_BR1BrambleBlast_107
 	b Bananas_LoadGraphics
 	.hword 0x0000 @ alignment padding
 _08031D8C:
-	.word 0x0300059C
+	.word gBananaLayout
 _08031D90:
-	.word 0x080411E0
+	.word gBananas_BR1BrambleBlast_107
 _08031D94:
-	ldr r1, _08031D9C @ =0x0300059C
-	ldr r0, _08031DA0 @ =0x08041220
+	ldr r1, _08031D9C @ =gBananaLayout
+	ldr r0, _08031DA0 @ =gBananas_BR2BrambleBlast_108
 	b Bananas_LoadGraphics
 	.hword 0x0000 @ alignment padding
 _08031D9C:
-	.word 0x0300059C
+	.word gBananaLayout
 _08031DA0:
-	.word 0x08041220
+	.word gBananas_BR2BrambleBlast_108
 _08031DA4:
-	ldr r1, _08031DAC @ =0x0300059C
-	ldr r0, _08031DB0 @ =0x080412C0
+	ldr r1, _08031DAC @ =gBananaLayout
+	ldr r0, _08031DB0 @ =gBananas_BR1TargetTerror_112
 	b Bananas_LoadGraphics
 	.hword 0x0000 @ alignment padding
 _08031DAC:
-	.word 0x0300059C
+	.word gBananaLayout
 _08031DB0:
-	.word 0x080412C0
+	.word gBananas_BR1TargetTerror_112
 _08031DB4:
-	ldr r1, _08031DBC @ =0x0300059C
-	ldr r0, _08031DC0 @ =0x080412D0
+	ldr r1, _08031DBC @ =gBananaLayout
+	ldr r0, _08031DC0 @ =gBananas_BR1BrambleScramble_114
 	b Bananas_LoadGraphics
 	.hword 0x0000 @ alignment padding
 _08031DBC:
-	.word 0x0300059C
+	.word gBananaLayout
 _08031DC0:
-	.word 0x080412D0
+	.word gBananas_BR1BrambleScramble_114
 _08031DC4:
-	ldr r1, _08031DCC @ =0x0300059C
-	ldr r0, _08031DD0 @ =0x080413D0
+	ldr r1, _08031DCC @ =gBananaLayout
+	ldr r0, _08031DD0 @ =gBananas_BR1WebWoods_130
 	b Bananas_LoadGraphics
 	.hword 0x0000 @ alignment padding
 _08031DCC:
-	.word 0x0300059C
+	.word gBananaLayout
 _08031DD0:
-	.word 0x080413D0
+	.word gBananas_BR1WebWoods_130
 _08031DD4:
-	ldr r1, _08031DDC @ =0x0300059C
-	ldr r0, _08031DE0 @ =0x08041430
+	ldr r1, _08031DDC @ =gBananaLayout
+	ldr r0, _08031DE0 @ =gBananas_BR1FieryFurnace_162
 	b Bananas_LoadGraphics
 	.hword 0x0000 @ alignment padding
 _08031DDC:
-	.word 0x0300059C
+	.word gBananaLayout
 _08031DE0:
-	.word 0x08041430
+	.word gBananas_BR1FieryFurnace_162
 _08031DE4:
-	ldr r1, _08031DEC @ =0x0300059C
-	ldr r0, _08031DF0 @ =0x080414D0
+	ldr r1, _08031DEC @ =gBananaLayout
+	ldr r0, _08031DF0 @ =gBananas_BR2WindyWell_135
 	b Bananas_LoadGraphics
 	.hword 0x0000 @ alignment padding
 _08031DEC:
-	.word 0x0300059C
+	.word gBananaLayout
 _08031DF0:
-	.word 0x080414D0
+	.word gBananas_BR2WindyWell_135
 _08031DF4:
-	ldr r1, _08031DFC @ =0x0300059C
-	ldr r0, _08031E00 @ =0x08041650
+	ldr r1, _08031DFC @ =gBananaLayout
+	ldr r0, _08031E00 @ =gBananas_BR1ToxicTower_157
 	b Bananas_LoadGraphics
 	.hword 0x0000 @ alignment padding
 _08031DFC:
-	.word 0x0300059C
+	.word gBananaLayout
 _08031E00:
-	.word 0x08041650
+	.word gBananas_BR1ToxicTower_157
 _08031E04:
-	ldr r1, _08031E0C @ =0x0300059C
-	ldr r0, _08031E10 @ =0x080416E0
+	ldr r1, _08031E0C @ =gBananaLayout
+	ldr r0, _08031E10 @ =gBananas_BR1ScreechsSprint_158
 	b Bananas_LoadGraphics
 	.hword 0x0000 @ alignment padding
 _08031E0C:
-	.word 0x0300059C
+	.word gBananaLayout
 _08031E10:
-	.word 0x080416E0
+	.word gBananas_BR1ScreechsSprint_158
 _08031E14:
-	ldr r1, _08031E1C @ =0x0300059C
-	ldr r0, _08031E20 @ =0x080417F0
+	ldr r1, _08031E1C @ =gBananaLayout
+	ldr r0, _08031E20 @ =gBananas_WebWoods_31
 	b Bananas_LoadGraphics
 	.hword 0x0000 @ alignment padding
 _08031E1C:
-	.word 0x0300059C
+	.word gBananaLayout
 _08031E20:
-	.word 0x080417F0
+	.word gBananas_WebWoods_31
 _08031E24:
-	ldr r1, _08031E2C @ =0x0300059C
-	ldr r0, _08031E30 @ =0x08041AE0
+	ldr r1, _08031E2C @ =gBananaLayout
+	ldr r0, _08031E30 @ =gBananas_GustyGlade_29
 	b Bananas_LoadGraphics
 	.hword 0x0000 @ alignment padding
 _08031E2C:
-	.word 0x0300059C
+	.word gBananaLayout
 _08031E30:
-	.word 0x08041AE0
+	.word gBananas_GustyGlade_29
 _08031E34:
-	ldr r1, _08031E3C @ =0x0300059C
-	ldr r0, _08031E40 @ =0x08041E20
+	ldr r1, _08031E3C @ =gBananaLayout
+	ldr r0, _08031E40 @ =gBananas_GhostlyGrove_27
 	b Bananas_LoadGraphics
 	.hword 0x0000 @ alignment padding
 _08031E3C:
-	.word 0x0300059C
+	.word gBananaLayout
 _08031E40:
-	.word 0x08041E20
+	.word gBananas_GhostlyGrove_27
 _08031E44:
-	ldr r1, _08031E4C @ =0x0300059C
-	ldr r0, _08031E50 @ =0x08042060
+	ldr r1, _08031E4C @ =gBananaLayout
+	ldr r0, _08031E50 @ =gBananas_BR2GustyGlade_126
 	b Bananas_LoadGraphics
 	.hword 0x0000 @ alignment padding
 _08031E4C:
-	.word 0x0300059C
+	.word gBananaLayout
 _08031E50:
-	.word 0x08042060
+	.word gBananas_BR2GustyGlade_126
 _08031E54:
-	ldr r1, _08031E5C @ =0x0300059C
-	ldr r0, _08031E60 @ =0x08042190
+	ldr r1, _08031E5C @ =gBananaLayout
+	ldr r0, _08031E60 @ =gBananas_BR2GhostlyGrove_121
 	b Bananas_LoadGraphics
 	.hword 0x0000 @ alignment padding
 _08031E5C:
-	.word 0x0300059C
+	.word gBananaLayout
 _08031E60:
-	.word 0x08042190
+	.word gBananas_BR2GhostlyGrove_121
 _08031E64:
-	ldr r1, _08031E6C @ =0x0300059C
-	ldr r0, _08031E70 @ =0x080421F0
+	ldr r1, _08031E6C @ =gBananaLayout
+	ldr r0, _08031E70 @ =gBananas_BR2WebWoods_131
 	b Bananas_LoadGraphics
 	.hword 0x0000 @ alignment padding
 _08031E6C:
-	.word 0x0300059C
+	.word gBananaLayout
 _08031E70:
-	.word 0x080421F0
+	.word gBananas_BR2WebWoods_131
 _08031E74:
-	ldr r1, _08031E7C @ =0x0300059C
-	ldr r0, _08031E80 @ =0x08042290
+	ldr r1, _08031E7C @ =gBananaLayout
+	ldr r0, _08031E80 @ =gBananas_BR1GustyGlade_125
 	b Bananas_LoadGraphics
 	.hword 0x0000 @ alignment padding
 _08031E7C:
-	.word 0x0300059C
+	.word gBananaLayout
 _08031E80:
-	.word 0x08042290
+	.word gBananas_BR1GustyGlade_125
 _08031E84:
-	ldr r1, _08031E8C @ =0x0300059C
-	ldr r0, _08031E90 @ =0x080422F0
+	ldr r1, _08031E8C @ =gBananaLayout
+	ldr r0, _08031E90 @ =gBananas_LWBlackIceBattle_43
 	b Bananas_LoadGraphics
 	.hword 0x0000 @ alignment padding
 _08031E8C:
-	.word 0x0300059C
+	.word gBananaLayout
 _08031E90:
-	.word 0x080422F0
+	.word gBananas_LWBlackIceBattle_43
 _08031E94:
-	ldr r1, _08031E9C @ =0x0300059C
-	ldr r0, _08031EA0 @ =0x08042590
+	ldr r1, _08031E9C @ =gBananaLayout
+	ldr r0, _08031EA0 @ =gBananas_ArcticAbyss_33
 	b Bananas_LoadGraphics
 	.hword 0x0000 @ alignment padding
 _08031E9C:
-	.word 0x0300059C
+	.word gBananaLayout
 _08031EA0:
-	.word 0x08042590
+	.word gBananas_ArcticAbyss_33
 _08031EA4:
-	ldr r1, _08031EAC @ =0x0300059C
-	ldr r0, _08031EB0 @ =0x08042830
+	ldr r1, _08031EAC @ =gBananaLayout
+	ldr r0, _08031EB0 @ =gBananas_ClappersCavern_36
 	b Bananas_LoadGraphics
 	.hword 0x0000 @ alignment padding
 _08031EAC:
-	.word 0x0300059C
+	.word gBananaLayout
 _08031EB0:
-	.word 0x08042830
+	.word gBananas_ClappersCavern_36
 _08031EB4:
-	ldr r1, _08031EBC @ =0x0300059C
-	ldr r0, _08031EC0 @ =0x08042A10
+	ldr r1, _08031EBC @ =gBananaLayout
+	ldr r0, _08031EC0 @ =gBananas_LWAnimalAnt2_47
 	b Bananas_LoadGraphics
 	.hword 0x0000 @ alignment padding
 _08031EBC:
-	.word 0x0300059C
+	.word gBananaLayout
 _08031EC0:
-	.word 0x08042A10
+	.word gBananas_LWAnimalAnt2_47
 _08031EC4:
-	ldr r1, _08031ECC @ =0x0300059C
-	ldr r0, _08031ED0 @ =0x08042B60
+	ldr r1, _08031ECC @ =gBananaLayout
+	ldr r0, _08031ED0 @ =gBananas_BR1ClappersCavern_138
 	b Bananas_LoadGraphics
 	.hword 0x0000 @ alignment padding
 _08031ECC:
-	.word 0x0300059C
+	.word gBananaLayout
 _08031ED0:
-	.word 0x08042B60
+	.word gBananas_BR1ClappersCavern_138
 _08031ED4:
-	ldr r1, _08031EDC @ =0x0300059C
-	ldr r0, _08031EE0 @ =0x08042BC0
+	ldr r1, _08031EDC @ =gBananaLayout
+	ldr r0, _08031EE0 @ =gBananas_BR2ClappersCavern_139
 	b Bananas_LoadGraphics
 	.hword 0x0000 @ alignment padding
 _08031EDC:
-	.word 0x0300059C
+	.word gBananaLayout
 _08031EE0:
-	.word 0x08042BC0
+	.word gBananas_BR2ClappersCavern_139
 _08031EE4:
-	ldr r1, _08031EEC @ =0x0300059C
-	ldr r0, _08031EF0 @ =0x08042C50
+	ldr r1, _08031EEC @ =gBananaLayout
+	ldr r0, _08031EF0 @ =gBananas_BR1ArcticAbyss_132
 	b Bananas_LoadGraphics
 	.hword 0x0000 @ alignment padding
 _08031EEC:
-	.word 0x0300059C
+	.word gBananaLayout
 _08031EF0:
-	.word 0x08042C50
+	.word gBananas_BR1ArcticAbyss_132
 _08031EF4:
-	ldr r1, _08031EFC @ =0x0300059C
-	ldr r0, _08031F00 @ =0x08042F40
+	ldr r1, _08031EFC @ =gBananaLayout
+	ldr r0, _08031F00 @ =gBananas_BR1BlackIceBattle_160
 	b Bananas_LoadGraphics
 	.hword 0x0000 @ alignment padding
 _08031EFC:
-	.word 0x0300059C
+	.word gBananaLayout
 _08031F00:
-	.word 0x08042F40
+	.word gBananas_BR1BlackIceBattle_160
 _08031F04:
-	ldr r1, _08031F0C @ =0x0300059C
-	ldr r0, _08031F10 @ =0x08042F90
+	ldr r1, _08031F0C @ =gBananaLayout
+	ldr r0, _08031F10 @ =gBananas_BR2ArcticAbyss_133
 	b Bananas_LoadGraphics
 	.hword 0x0000 @ alignment padding
 _08031F0C:
-	.word 0x0300059C
+	.word gBananaLayout
 _08031F10:
-	.word 0x08042F90
+	.word gBananas_BR2ArcticAbyss_133
 _08031F14:
-	ldr r1, _08031F1C @ =0x0300059C
-	ldr r0, _08031F20 @ =0x08042FE0
+	ldr r1, _08031F1C @ =gBananaLayout
+	ldr r0, _08031F20 @ =gBananas_CastleCrush_35
 	b Bananas_LoadGraphics
 	.hword 0x0000 @ alignment padding
 _08031F1C:
-	.word 0x0300059C
+	.word gBananaLayout
 _08031F20:
-	.word 0x08042FE0
+	.word gBananas_CastleCrush_35
 _08031F24:
-	ldr r1, _08031F2C @ =0x0300059C
-	ldr r0, _08031F30 @ =0x08043440
+	ldr r1, _08031F2C @ =gBananaLayout
+	ldr r0, _08031F30 @ =gBananas_ChainLinkChamber_37
 	b Bananas_LoadGraphics
 	.hword 0x0000 @ alignment padding
 _08031F2C:
-	.word 0x0300059C
+	.word gBananaLayout
 _08031F30:
-	.word 0x08043440
+	.word gBananas_ChainLinkChamber_37
 _08031F34:
-	ldr r1, _08031F3C @ =0x0300059C
-	ldr r0, _08031F40 @ =0x08043710
+	ldr r1, _08031F3C @ =gBananaLayout
+	ldr r0, _08031F40 @ =gBananas_ToxicTower_38
 	b Bananas_LoadGraphics
 	.hword 0x0000 @ alignment padding
 _08031F3C:
-	.word 0x0300059C
+	.word gBananaLayout
 _08031F40:
-	.word 0x08043710
+	.word gBananas_ToxicTower_38
 _08031F44:
-	ldr r1, _08031F4C @ =0x0300059C
-	ldr r0, _08031F50 @ =0x08043B00
+	ldr r1, _08031F4C @ =gBananaLayout
+	ldr r0, _08031F50 @ =gBananas_StrongholdShowdown_39
 	b Bananas_LoadGraphics
 	.hword 0x0000 @ alignment padding
 _08031F4C:
-	.word 0x0300059C
+	.word gBananaLayout
 _08031F50:
-	.word 0x08043B00
+	.word gBananas_StrongholdShowdown_39
 _08031F54:
-	ldr r1, _08031F5C @ =0x0300059C
-	ldr r0, _08031F60 @ =0x08043B10
+	ldr r1, _08031F5C @ =gBananaLayout
+	ldr r0, _08031F60 @ =gBananas_BR1ChainlinkChamber_140
 	b Bananas_LoadGraphics
 	.hword 0x0000 @ alignment padding
 _08031F5C:
-	.word 0x0300059C
+	.word gBananaLayout
 _08031F60:
-	.word 0x08043B10
+	.word gBananas_BR1ChainlinkChamber_140
 _08031F64:
-	ldr r1, _08031F6C @ =0x0300059C
-	ldr r0, _08031F70 @ =0x08043B70
+	ldr r1, _08031F6C @ =gBananaLayout
+	ldr r0, _08031F70 @ =gBananas_BR2ChainlinkChamber_141
 	b Bananas_LoadGraphics
 	.hword 0x0000 @ alignment padding
 _08031F6C:
-	.word 0x0300059C
+	.word gBananaLayout
 _08031F70:
-	.word 0x08043B70
+	.word gBananas_BR2ChainlinkChamber_141
 _08031F74:
-	ldr r1, _08031F7C @ =0x0300059C
-	ldr r0, _08031F80 @ =0x08043BD0
+	ldr r1, _08031F7C @ =gBananaLayout
+	ldr r0, _08031F80 @ =gBananas_BR2CastleCrush_137
 	b Bananas_LoadGraphics
 	.hword 0x0000 @ alignment padding
 _08031F7C:
-	.word 0x0300059C
+	.word gBananaLayout
 _08031F80:
-	.word 0x08043BD0
+	.word gBananas_BR2CastleCrush_137
 _08031F84:
-	ldr r1, _08031F8C @ =0x0300059C
-	ldr r0, _08031F90 @ =0x08043C90
+	ldr r1, _08031F8C @ =gBananaLayout
+	ldr r0, _08031F90 @ =gBananas_LWKlobberKarnage_44
 	b Bananas_LoadGraphics
 	.hword 0x0000 @ alignment padding
 _08031F8C:
-	.word 0x0300059C
+	.word gBananaLayout
 _08031F90:
-	.word 0x08043C90
+	.word gBananas_LWKlobberKarnage_44
 _08031F94:
-	ldr r1, _08031F9C @ =0x0300059C
-	ldr r0, _08031FA0 @ =0x08043F80
+	ldr r1, _08031F9C @ =gBananaLayout
+	ldr r0, _08031FA0 @ =gBananas_LWJungleJinx_42
 	b Bananas_LoadGraphics
 	.hword 0x0000 @ alignment padding
 _08031F9C:
-	.word 0x0300059C
+	.word gBananaLayout
 _08031FA0:
-	.word 0x08043F80
+	.word gBananas_LWJungleJinx_42
 _08031FA4:
-	ldr r1, _08031FAC @ =0x0300059C
-	ldr r0, _08031FB0 @ =0x080442C0
+	ldr r1, _08031FAC @ =gBananaLayout
+	ldr r0, _08031FB0 @ =gBananas_LWAnimalAnt1_46
 	b Bananas_LoadGraphics
 	.hword 0x0000 @ alignment padding
 _08031FAC:
-	.word 0x0300059C
+	.word gBananaLayout
 _08031FB0:
-	.word 0x080442C0
+	.word gBananas_LWAnimalAnt1_46
 _08031FB4:
-	ldr r1, _08031FBC @ =0x0300059C
-	ldr r0, _08031FC0 @ =0x08044340
+	ldr r1, _08031FBC @ =gBananaLayout
+	ldr r0, _08031FC0 @ =gBananas_LWAnimalAnt3_48
 	b Bananas_LoadGraphics
 	.hword 0x0000 @ alignment padding
 _08031FBC:
-	.word 0x0300059C
+	.word gBananaLayout
 _08031FC0:
-	.word 0x08044340
+	.word gBananas_LWAnimalAnt3_48
 _08031FC4:
-	ldr r1, _08031FCC @ =0x0300059C
-	ldr r0, _08031FD0 @ =0x08044420
+	ldr r1, _08031FCC @ =gBananaLayout
+	ldr r0, _08031FD0 @ =gBananas_LWAnimalAnt5_50
 	b Bananas_LoadGraphics
 	.hword 0x0000 @ alignment padding
 _08031FCC:
-	.word 0x0300059C
+	.word gBananaLayout
 _08031FD0:
-	.word 0x08044420
+	.word gBananas_LWAnimalAnt5_50
 _08031FD4:
-	ldr r1, _08031FDC @ =0x0300059C
-	ldr r0, _08031FE0 @ =0x080444C0
+	ldr r1, _08031FDC @ =gBananaLayout
+	ldr r0, _08031FE0 @ =gBananas_None
 	b Bananas_LoadGraphics
 	.hword 0x0000 @ alignment padding
 _08031FDC:
-	.word 0x0300059C
+	.word gBananaLayout
 _08031FE0:
-	.word 0x080444C0
+	.word gBananas_None
 _08031FE4:
-	ldr r1, _08031FEC @ =0x0300059C
-	ldr r0, _08031FF0 @ =0x080444C0
+	ldr r1, _08031FEC @ =gBananaLayout
+	ldr r0, _08031FF0 @ =gBananas_None
 	b Bananas_LoadGraphics
 	.hword 0x0000 @ alignment padding
 _08031FEC:
-	.word 0x0300059C
+	.word gBananaLayout
 _08031FF0:
-	.word 0x080444C0
+	.word gBananas_None
 _08031FF4:
-	ldr r1, _08031FFC @ =0x0300059C
-	ldr r0, _08032000 @ =0x080444C0
+	ldr r1, _08031FFC @ =gBananaLayout
+	ldr r0, _08032000 @ =gBananas_None
 	b Bananas_LoadGraphics
 	.hword 0x0000 @ alignment padding
 _08031FFC:
-	.word 0x0300059C
+	.word gBananaLayout
 _08032000:
-	.word 0x080444C0
+	.word gBananas_None
 _08032004:
-	ldr r1, _0803200C @ =0x0300059C
-	ldr r0, _08032010 @ =0x080444C0
+	ldr r1, _0803200C @ =gBananaLayout
+	ldr r0, _08032010 @ =gBananas_None
 	b Bananas_LoadGraphics
 	.hword 0x0000 @ alignment padding
 _0803200C:
-	.word 0x0300059C
+	.word gBananaLayout
 _08032010:
-	.word 0x080444C0
+	.word gBananas_None
 _08032014:
-	ldr r1, _0803201C @ =0x0300059C
-	ldr r0, _08032020 @ =0x080444C0
+	ldr r1, _0803201C @ =gBananaLayout
+	ldr r0, _08032020 @ =gBananas_None
 	b Bananas_LoadGraphics
 	.hword 0x0000 @ alignment padding
 _0803201C:
-	.word 0x0300059C
+	.word gBananaLayout
 _08032020:
-	.word 0x080444C0
+	.word gBananas_None
 
 	thumb_func_start Bananas_InitStub
 Bananas_InitStub:
 _08032024:
-	ldr r1, _08032044 @ =0x0300059C
+	ldr r1, _08032044 @ =gBananaLayout
 	movs r0, #0
 
 	thumb_func_start Bananas_LoadGraphics
 Bananas_LoadGraphics:
 _08032028:
 	str r0, [r1]
-	ldr r0, _08032044 @ =0x0300059C
+	ldr r0, _08032044 @ =gBananaLayout
 	ldr r1, [r0]
 	cmp r1, #0
 	beq _0803204C
 	movs r2, #2
 	ldrsh r0, [r1, r2]
-	ldr r4, _08032048 @ =0x030005A4
+	ldr r4, _08032048 @ =gBananasTaken
 	adds r0, #1
 	movs r1, #8
 	bl AllocA
 	str r0, [r4]
 	b _08032050
 _08032044:
-	.word 0x0300059C
+	.word gBananaLayout
 _08032048:
-	.word 0x030005A4
+	.word gBananasTaken
 _0803204C:
-	ldr r0, _08032094 @ =0x030005A4
+	ldr r0, _08032094 @ =gBananasTaken
 	str r1, [r0]
 _08032050:
-	ldr r4, _08032098 @ =0x030005B0
+	ldr r4, _08032098 @ =gBananaTile
 	movs r0, #0x10
 	bl ObjVram_Alloc
 	lsls r0, r0, #1
@@ -4118,9 +4123,9 @@ _08032050:
 	movs r1, #0
 	ldrsh r0, [r4, r1]
 	movs r6, #0
-	ldr r5, _0803209C @ =0x040000D4
+	ldr r5, _0803209C @ =REG_DMA3SAD
 	lsls r0, r0, #5
-	ldr r2, _080320A0 @ =0x06010000
+	ldr r2, _080320A0 @ =OBJ_VRAM
 	adds r4, r0, r2
 _08032070:
 	adds r0, r7, #0
@@ -4141,13 +4146,13 @@ _08032070:
 	bx r0
 	.hword 0x0000 @ alignment padding
 _08032094:
-	.word 0x030005A4
+	.word gBananasTaken
 _08032098:
-	.word 0x030005B0
+	.word gBananaTile
 _0803209C:
-	.word 0x040000D4
+	.word REG_DMA3SAD
 _080320A0:
-	.word 0x06010000
+	.word OBJ_VRAM
 _080320A4:
 	.word 0x84000020
 
@@ -4219,7 +4224,7 @@ Bananas_SetFlagsInRect:
 	lsls r0, r0, #0x10
 	lsrs r0, r0, #0x10
 	str r0, [sp, #0xc]
-	ldr r6, _08032250 @ =0x0300059C
+	ldr r6, _08032250 @ =gBananaLayout
 	ldr r0, [r6]
 	cmp r0, #0
 	bne _0803212A
@@ -4287,7 +4292,7 @@ _0803217E:
 	ldrsh r5, [r2, r4]
 	cmp r0, #0
 	ble _080321E2
-	ldr r7, _08032254 @ =0x030005A4
+	ldr r7, _08032254 @ =gBananasTaken
 	mov ip, r7
 	adds r2, r0, #0
 _080321AC:
@@ -4339,7 +4344,7 @@ _080321E2:
 	ldrsh r0, [r2, r7]
 	cmp r0, r8
 	ble _08032226
-	ldr r0, _08032250 @ =0x0300059C
+	ldr r0, _08032250 @ =gBananaLayout
 	ldr r1, [r0]
 	movs r0, #0
 	ldrsh r4, [r1, r0]
@@ -4381,14 +4386,14 @@ _0803223E:
 	bx r0
 	.hword 0x0000 @ alignment padding
 _08032250:
-	.word 0x0300059C
+	.word gBananaLayout
 _08032254:
-	.word 0x030005A4
+	.word gBananasTaken
 
 	thumb_func_start Bananas_UpdateAnimSprite
 Bananas_UpdateAnimSprite:
 	push {r4, lr}
-	ldr r4, _080322A8 @ =0x030005A0
+	ldr r4, _080322A8 @ =gBananaAnimSprite
 	movs r0, #0
 	ldrsh r1, [r4, r0]
 	movs r0, #1
@@ -4400,7 +4405,7 @@ Bananas_UpdateAnimSprite:
 	strh r0, [r4]
 	movs r1, #0
 	ldrsh r0, [r4, r1]
-	ldr r1, _080322AC @ =0x0300013C
+	ldr r1, _080322AC @ =gSpritePriority
 	ldr r2, [r1]
 	movs r1, #0x41
 	bl Sprite_CopyAttributes
@@ -4426,16 +4431,16 @@ _080322A0:
 	bx r0
 	.hword 0x0000 @ alignment padding
 _080322A8:
-	.word 0x030005A0
+	.word gBananaAnimSprite
 _080322AC:
-	.word 0x0300013C
+	.word gSpritePriority
 _080322B0:
 	.word gGamePaused
 
 	thumb_func_start Bananas_CreateDrawSprite
 Bananas_CreateDrawSprite:
 	push {r4, lr}
-	ldr r4, _080322F4 @ =0x03000598
+	ldr r4, _080322F4 @ =gBananaDrawSprite
 	movs r0, #0
 	ldrsh r1, [r4, r0]
 	movs r0, #1
@@ -4447,7 +4452,7 @@ Bananas_CreateDrawSprite:
 	strh r0, [r4]
 	movs r1, #0
 	ldrsh r0, [r4, r1]
-	ldr r1, _080322F8 @ =0x0300013C
+	ldr r1, _080322F8 @ =gSpritePriority
 	ldr r2, [r1]
 	movs r1, #0x51
 	bl Sprite_CopyAttributes
@@ -4464,9 +4469,9 @@ _080322DA:
 	bx r0
 	.hword 0x0000 @ alignment padding
 _080322F4:
-	.word 0x03000598
+	.word gBananaDrawSprite
 _080322F8:
-	.word 0x0300013C
+	.word gSpritePriority
 
 	thumb_func_start Bananas_Draw
 Bananas_Draw:
@@ -4476,7 +4481,7 @@ Bananas_Draw:
 	mov r5, r8
 	push {r5, r6, r7}
 	sub sp, #0x58
-	ldr r0, _0803253C @ =0x0300059C
+	ldr r0, _0803253C @ =gBananaLayout
 	ldr r0, [r0]
 	cmp r0, #0
 	bne _08032312
@@ -4581,10 +4586,10 @@ _080323B0:
 	str r0, [sp, #8]
 	adds r4, r0, r4
 	str r4, [sp, #0xc]
-	ldr r0, _0803254C @ =0x030005A0
+	ldr r0, _0803254C @ =gBananaAnimSprite
 	movs r3, #0
 	ldrsh r1, [r0, r3]
-	ldr r0, _08032550 @ =0x03000140
+	ldr r0, _08032550 @ =gSprites
 	ldr r2, [r0]
 	movs r0, #0x34
 	muls r1, r0, r1
@@ -4593,7 +4598,7 @@ _080323B0:
 	ldrsb r0, [r1, r0]
 	lsls r0, r0, #0xc
 	str r0, [sp, #0x18]
-	ldr r0, _08032554 @ =0x030005B0
+	ldr r0, _08032554 @ =gBananaTile
 	movs r7, #0
 	ldrsh r4, [r0, r7]
 	str r4, [sp, #0x1c]
@@ -4607,7 +4612,7 @@ _080323B0:
 	str r0, [sp, #0x44]
 	movs r5, #0
 _0803240A:
-	ldr r0, _0803253C @ =0x0300059C
+	ldr r0, _0803253C @ =gBananaLayout
 	ldr r1, [r0]
 	lsls r2, r5, #2
 	adds r1, #4
@@ -4644,11 +4649,11 @@ _08032432:
 _08032448:
 	movs r0, #8
 	ldrsh r4, [r6, r0]
-	ldr r0, _0803255C @ =0x030000FC
+	ldr r0, _0803255C @ =gOamNext
 	lsls r2, r4, #3
 	ldr r1, [r0]
 	adds r1, r1, r2
-	ldr r0, _08032560 @ =0x03000280
+	ldr r0, _08032560 @ =gOamEnd
 	ldr r0, [r0]
 	adds r5, #1
 	str r5, [sp, #0x54]
@@ -4686,7 +4691,7 @@ _08032494:
 	mov r3, r8
 	ldrh r4, [r3, #2]
 	lsrs r7, r4, #1
-	ldr r0, _08032564 @ =0x030005A4
+	ldr r0, _08032564 @ =gBananasTaken
 	ldr r0, [r0]
 	adds r0, r0, r7
 	ldrb r0, [r0]
@@ -4767,13 +4772,13 @@ _08032528:
 	adds r0, r5, #0
 	adds r1, r3, #0
 	bl FlyingBanana_Add
-	ldr r0, _08032564 @ =0x030005A4
+	ldr r0, _08032564 @ =gBananasTaken
 	ldr r0, [r0]
 	adds r0, r0, r7
 	strb r4, [r0]
 	b _08032614
 _0803253C:
-	.word 0x0300059C
+	.word gBananaLayout
 _08032540:
 	.word gBackground
 _08032544:
@@ -4781,19 +4786,19 @@ _08032544:
 _08032548:
 	.word gPartnerActor
 _0803254C:
-	.word 0x030005A0
+	.word gBananaAnimSprite
 _08032550:
-	.word 0x03000140
+	.word gSprites
 _08032554:
-	.word 0x030005B0
+	.word gBananaTile
 _08032558:
 	.word gFrameCount
 _0803255C:
-	.word 0x030000FC
+	.word gOamNext
 _08032560:
-	.word 0x03000280
+	.word gOamEnd
 _08032564:
-	.word 0x030005A4
+	.word gBananasTaken
 _08032568:
 	.word gGameState
 _0803256C:
@@ -4859,7 +4864,7 @@ _080325D4:
 	adds r1, r1, r2
 	movs r2, #0xa
 	bl BananaBunchCollected_Spawn
-	ldr r0, _080325F4 @ =0x030005A4
+	ldr r0, _080325F4 @ =gBananasTaken
 	ldr r1, [r0]
 	adds r1, r1, r7
 	movs r0, #1
@@ -4867,7 +4872,7 @@ _080325D4:
 	b _08032614
 	.hword 0x0000 @ alignment padding
 _080325F4:
-	.word 0x030005A4
+	.word gBananasTaken
 _080325F8:
 	adds r0, r3, #0
 	subs r0, #0xd
@@ -4894,7 +4899,7 @@ _08032614:
 	b _08032494
 _08032626:
 	ldr r5, [sp, #0x54]
-	ldr r0, _08032698 @ =0x0300059C
+	ldr r0, _08032698 @ =gBananaLayout
 	ldr r2, [r0]
 	movs r4, #0
 	ldrsh r3, [r2, r4]
@@ -4956,7 +4961,7 @@ _08032684:
 _08032694:
 	.word 0x000001FF
 _08032698:
-	.word 0x0300059C
+	.word gBananaLayout
 
 	thumb_func_start FlyingBananas_DrawAndCollect
 FlyingBananas_DrawAndCollect:
@@ -4965,7 +4970,7 @@ FlyingBananas_DrawAndCollect:
 	mov r6, sb
 	mov r5, r8
 	push {r5, r6, r7}
-	ldr r0, _08032760 @ =0x030005B0
+	ldr r0, _08032760 @ =gBananaTile
 	movs r2, #0
 	ldrsh r1, [r0, r2]
 	mov sl, r1
@@ -4973,10 +4978,10 @@ FlyingBananas_DrawAndCollect:
 	ldr r0, [r0]
 	asrs r0, r0, #2
 	mov sb, r0
-	ldr r0, _08032768 @ =0x030005A0
+	ldr r0, _08032768 @ =gBananaAnimSprite
 	movs r1, #0
 	ldrsh r2, [r0, r1]
-	ldr r0, _0803276C @ =0x03000140
+	ldr r0, _0803276C @ =gSprites
 	ldr r1, [r0]
 	movs r0, #0x34
 	muls r0, r2, r0
@@ -4986,7 +4991,7 @@ FlyingBananas_DrawAndCollect:
 	asrs r0, r0, #0x18
 	lsls r0, r0, #0xc
 	mov r8, r0
-	ldr r0, _08032770 @ =0x03000594
+	ldr r0, _08032770 @ =gFlyingBananas
 	ldr r4, [r0]
 	movs r7, #0x18
 _080326D6:
@@ -5060,15 +5065,15 @@ _0803274A:
 	pop {r0}
 	bx r0
 _08032760:
-	.word 0x030005B0
+	.word gBananaTile
 _08032764:
 	.word gFrameCount
 _08032768:
-	.word 0x030005A0
+	.word gBananaAnimSprite
 _0803276C:
-	.word 0x03000140
+	.word gSprites
 _08032770:
-	.word 0x03000594
+	.word gFlyingBananas
 _08032774:
 	.word 0x000001FF
 
@@ -5120,7 +5125,7 @@ FlyingBanana_Add:
 	push {r7}
 	adds r3, r0, #0
 	mov r8, r2
-	ldr r0, _0803280C @ =0x03000594
+	ldr r0, _0803280C @ =gFlyingBananas
 	ldr r4, [r0]
 	movs r2, #0
 	movs r0, #0x14
@@ -5151,7 +5156,7 @@ _080327DA:
 	str r0, [r4, #0x14]
 	b _08032818
 _0803280C:
-	.word 0x03000594
+	.word gFlyingBananas
 _08032810:
 	adds r4, #0x18
 	adds r2, #1
@@ -5175,7 +5180,7 @@ BananaBunchCollected_Spawn:
 	adds r1, r3, #0
 	adds r2, r4, #0
 	bl Actor_Spawn
-	ldr r2, _0803284C @ =0x0300016C
+	ldr r2, _0803284C @ =gActors
 	movs r1, #0x9c
 	muls r1, r0, r1
 	ldr r0, [r2]
@@ -5187,12 +5192,12 @@ BananaBunchCollected_Spawn:
 	bx r0
 	.hword 0x0000 @ alignment padding
 _0803284C:
-	.word 0x0300016C
+	.word gActors
 
 	thumb_func_start FlyingBanana_FlushAll
 FlyingBanana_FlushAll:
 	push {r4, r5, lr}
-	ldr r0, _08032878 @ =0x03000594
+	ldr r0, _08032878 @ =gFlyingBananas
 	ldr r0, [r0]
 	cmp r0, #0
 	beq _08032872
@@ -5214,7 +5219,7 @@ _08032872:
 	pop {r0}
 	bx r0
 _08032878:
-	.word 0x03000594
+	.word gFlyingBananas
 
 	thumb_func_start SoundInit
 SoundInit:
@@ -5257,6 +5262,7 @@ _080328B2:
 
 	arm_func_start SndArm_StartChannel
 SndArm_StartChannel:
+_080328BC:
 	stmdb sp!, {lr}
 	strb r3, [r5, #3]
 	str r1, [r5, #0x24]
@@ -5279,12 +5285,12 @@ SndArm_StartChannel:
 SndArm_Mix:
 	sub sp, sp, #0x24
 	str lr, [sp, #8]
-	ldr r5, _08033150 @ =0x03001FC0
+	ldr r5, _08033150 @ =gSndMixBuffer
 	str r5, [sp, #4]
-	ldr r1, _08033154 @ =0x03000D70
+	ldr r1, _08033154 @ =gSndMaxMixChannels
 	ldr r1, [r1]
 	str r1, [sp, #0x10]
-	ldr r2, _08033158 @ =0x080D3CD8
+	ldr r2, _08033158 @ =gSndSfxChannelsSize
 	ldr r2, [r2]
 	ldr r0, _0803315C @ =gSfxChannels
 	add r0, r0, r2
@@ -5294,7 +5300,7 @@ _0803292C:
 	bleq SndArm_MixChannel
 	subs r2, r2, #0x28
 	bgt _0803292C
-	ldr r2, _08033160 @ =0x080D3CD8
+	ldr r2, _08033160 @ =gSndSfxChannelsSize
 	ldr r2, [r2]
 _08032948:
 	ldrb r5, [r0, -r2]
@@ -5302,13 +5308,13 @@ _08032948:
 	bleq SndArm_MixChannel
 	subs r2, r2, #0x28
 	bgt _08032948
-	ldr r0, _08033164 @ =0x03000D48
+	ldr r0, _08033164 @ =gSndMusicPaused
 	ldr r1, [r0]
 	cmp r1, #1
 	beq _080329AC
-	ldr r2, _08033168 @ =0x080D3CD0
+	ldr r2, _08033168 @ =gSndMusicChannelsSize
 	ldr r2, [r2]
-	ldr r0, _0803316C @ =0x03000E20
+	ldr r0, _0803316C @ =gSndMusicChannels
 	add r0, r0, r2
 _0803297C:
 	ldrb r5, [r0, -r2]
@@ -5316,7 +5322,7 @@ _0803297C:
 	bleq SndArm_MixChannel
 	subs r2, r2, #0x28
 	bgt _0803297C
-	ldr r2, _08033170 @ =0x080D3CD0
+	ldr r2, _08033170 @ =gSndMusicChannelsSize
 	ldr r2, [r2]
 _08032998:
 	ldrb r5, [r0, -r2]
@@ -5326,24 +5332,24 @@ _08032998:
 	bgt _08032998
 _080329AC:
 	ldr r0, [sp, #0x10]
-	ldr r1, _08033174 @ =0x03000D70
+	ldr r1, _08033174 @ =gSndMaxMixChannels
 	ldr r1, [r1]
 	cmp r0, r1
 	bne _080329CC
-	ldr r0, _08033178 @ =0x0803405B
+	ldr r0, _08033178 @ =SndMix_ClearBuffer+1
 	add lr, pc, #0
 	bx r0
 _080329CC:
-	ldr r0, _0803317C @ =0x03003650
+	ldr r0, _0803317C @ =gSndDmaBufferIndex
 	ldr r2, [r0]
-	ldr r1, _08033180 @ =0x080D3CC0
+	ldr r1, _08033180 @ =gSndDmaBuffersA
 	cmp r2, #0
 	bne _080329E4
-	ldr r1, _08033184 @ =0x080D3CC8
+	ldr r1, _08033184 @ =gSndDmaBuffersB
 _080329E4:
 	ldr r1, [r1]
-	ldr r0, _08033188 @ =0x03001FC0
-	ldr r2, _0803318C @ =0x03000C14
+	ldr r0, _08033188 @ =gSndMixBuffer
+	ldr r2, _0803318C @ =gSndMixSamples
 	ldr r2, [r2]
 	stmdb sp!, {r4}
 	mov r4, #0x800000
@@ -5387,7 +5393,7 @@ SndArm_MixChannel:
 	arm_func_start SndArm_AdvanceSfxChannels
 SndArm_AdvanceSfxChannels:
 	stmdb sp!, {lr}
-	ldr fp, _08033190 @ =0x080D3CD8
+	ldr fp, _08033190 @ =gSndSfxChannelsSize
 	ldr fp, [fp]
 	ldr sl, _08033194 @ =gSfxChannels
 	add sl, sl, fp
@@ -5396,9 +5402,9 @@ SndArm_AdvanceSfxChannels:
 	arm_func_start SndArm_AdvanceMusicChannels
 SndArm_AdvanceMusicChannels:
 	stmdb sp!, {lr}
-	ldr fp, _08033198 @ =0x080D3CD0
+	ldr fp, _08033198 @ =gSndMusicChannelsSize
 	ldr fp, [fp]
-	ldr sl, _0803319C @ =0x03000E20
+	ldr sl, _0803319C @ =gSndMusicChannels
 	add sl, sl, fp
 _08032AA8:
 	ldrb r2, [sl, -fp]
@@ -5421,7 +5427,7 @@ SndArm_AdvanceChannel:
 	bl SndArm_CalcChannelStep
 	pop {sl, fp, lr}
 _08032AE8:
-	ldr r1, _080331A0 @ =0x03000C14
+	ldr r1, _080331A0 @ =gSndMixSamples
 	ldr r1, [r1]
 	ldr r2, [r0, #0x10]
 	ldr r3, [r0, #0xc]
@@ -5475,7 +5481,7 @@ _08032B90:
 	arm_func_start SndArm_UpdateSfxEnvelopes
 SndArm_UpdateSfxEnvelopes:
 	stmdb sp!, {lr}
-	ldr fp, _080331A8 @ =0x080D3CD8
+	ldr fp, _080331A8 @ =gSndSfxChannelsSize
 	ldr fp, [fp]
 	ldr sl, _080331AC @ =gSfxChannels
 	add sl, sl, fp
@@ -5484,9 +5490,9 @@ SndArm_UpdateSfxEnvelopes:
 	arm_func_start SndArm_UpdateMusicEnvelopes
 SndArm_UpdateMusicEnvelopes:
 	stmdb sp!, {lr}
-	ldr fp, _080331B0 @ =0x080D3CD0
+	ldr fp, _080331B0 @ =gSndMusicChannelsSize
 	ldr fp, [fp]
-	ldr sl, _080331B4 @ =0x03000E20
+	ldr sl, _080331B4 @ =gSndMusicChannels
 	add sl, sl, fp
 _08032BC8:
 	ldrb r2, [sl, -fp]
@@ -5655,7 +5661,7 @@ SndArm_SongEvTempo:
 SndArm_SetTempo:
 	stmdb sp!, {lr}
 	bic r0, r1, #0xff000000
-	ldr r2, _080331C0 @ =0x0300364C
+	ldr r2, _080331C0 @ =gSndTempo
 	str r0, [r2]
 	ldr r0, _080331C4 @ =0x03938700
 	mov r1, #0xe10
@@ -5665,17 +5671,17 @@ SndArm_SetTempo:
 	mov r1, #0xe10
 	bl SndArm_UDiv16
 	orr r0, r4, r0, lsr #8
-	ldr r2, _080331C8 @ =0x03000CF4
+	ldr r2, _080331C8 @ =gSndTicksPerFrame
 	str r0, [r2]
 	ldm sp!, {lr}
 	bx lr
 
 	arm_func_start SndArm_SongEvWait8
 SndArm_SongEvWait8:
-	ldr r5, _080331CC @ =0x03000D40
+	ldr r5, _080331CC @ =gSndTicksPerBeat
 	ldr r5, [r5]
 	ldrb r1, [fp], #1
-	ldr r0, _080331D0 @ =0x0300364C
+	ldr r0, _080331D0 @ =gSndTempo
 	ldr r2, [r0]
 	mul r1, r2, r1
 	mov r0, #0
@@ -5688,7 +5694,7 @@ SndArm_SongEvWait8:
 	orr r1, r4, r0, lsr #8
 	mov r2, #0
 	ldr r5, [sp]
-	ldr r0, _080331D4 @ =0x03001F40
+	ldr r0, _080331D4 @ =gSndTrackWait
 	add r0, r0, r5, lsl #3
 	ldm r0, {r3, r4}
 	adds r1, r3, r1
@@ -5698,12 +5704,12 @@ SndArm_SongEvWait8:
 
 	arm_func_start SndArm_SongEvWait16
 SndArm_SongEvWait16:
-	ldr r5, _080331D8 @ =0x03000D40
+	ldr r5, _080331D8 @ =gSndTicksPerBeat
 	ldr r5, [r5]
 	ldrb r0, [fp], #1
 	ldrb r1, [fp], #1
 	orr r1, r0, r1, lsl #8
-	ldr r0, _080331DC @ =0x0300364C
+	ldr r0, _080331DC @ =gSndTempo
 	ldr r2, [r0]
 	umull r1, r0, r2, r1
 	mov r2, r5
@@ -5716,7 +5722,7 @@ SndArm_SongEvWait16:
 	orr r1, r4, r0, lsr #8
 	mov r2, r6
 	ldr r5, [sp]
-	ldr r0, _080331E0 @ =0x03001F40
+	ldr r0, _080331E0 @ =gSndTrackWait
 	add r0, r0, r5, lsl #3
 	ldm r0, {r3, r4}
 	adds r1, r3, r1
@@ -5735,10 +5741,10 @@ SndArm_SongEvWait24:
 	orrne r1, r1, r3, lsl r2
 	add fp, fp, #3
 	bic r1, r1, #0xff000000
-	ldr r0, _080331E4 @ =0x0300364C
+	ldr r0, _080331E4 @ =gSndTempo
 	ldr r2, [r0]
 	umull r1, r0, r2, r1
-	ldr r5, _080331E8 @ =0x03000D40
+	ldr r5, _080331E8 @ =gSndTicksPerBeat
 	ldr r5, [r5]
 	mov r2, r5
 	bl SndArm_SDiv64
@@ -5750,7 +5756,7 @@ SndArm_SongEvWait24:
 	orr r1, r4, r0, lsr #8
 	mov r2, r6
 	ldr r5, [sp]
-	ldr r0, _080331EC @ =0x03001F40
+	ldr r0, _080331EC @ =gSndTrackWait
 	add r0, r0, r5, lsl #3
 	ldm r0, {r3, r4}
 	adds r1, r3, r1
@@ -5760,14 +5766,14 @@ SndArm_SongEvWait24:
 
 	arm_func_start SndArm_SongEvNoteOn
 SndArm_SongEvNoteOn:
-	ldr r4, _080331F0 @ =0x080D3CD4
+	ldr r4, _080331F0 @ =gSndTrackChannelsSize
 	ldr r4, [r4]
-	ldr r3, _080331F4 @ =0x03000E20
+	ldr r3, _080331F4 @ =gSndMusicChannels
 	add r3, r3, r4
 	mla r5, r1, r4, r3
-	ldr r2, _080331F8 @ =0x080D3CD4
+	ldr r2, _080331F8 @ =gSndTrackChannelsSize
 	ldr r2, [r2]
-	ldr r0, _080331FC @ =0x03000E10
+	ldr r0, _080331FC @ =gSndTrackMono
 	ldrb r0, [r0, r1]
 	cmp r0, #0
 	bne _08032FC8
@@ -5777,7 +5783,7 @@ _08032F8C:
 	beq _08032FC8
 	subs r2, r2, #0x28
 	bgt _08032F8C
-	ldr r2, _08033200 @ =0x080D3CD4
+	ldr r2, _08033200 @ =gSndTrackChannelsSize
 	ldr r2, [r2]
 _08032FA8:
 	ldrb r0, [r5, -r2]
@@ -5793,7 +5799,7 @@ _08032FC8:
 	ldrb r4, [fp], #1
 	mov sb, r4
 	mov r7, #4
-	ldr r6, _08033204 @ =0x03000DD0
+	ldr r6, _08033204 @ =gSndTrackInstrument
 	mla r2, r1, r7, r6
 	ldr r2, [r2]
 	ldr r7, [r2]
@@ -5838,16 +5844,16 @@ SndArm_UpdateSong:
 	b _080330E0
 _08033068:
 	str r0, [sp]
-	ldr r4, _08033208 @ =0x03001F40
+	ldr r4, _08033208 @ =gSndTrackWait
 	add r4, r4, r0, lsl #3
-	ldr r1, _0803320C @ =0x03000CF4
+	ldr r1, _0803320C @ =gSndTicksPerFrame
 	ldm r4, {r2, r3}
 	ldr r5, [r1]
 	subs r2, r2, r5
 	sbcs r3, r3, #0
 	stm r4, {r2, r3}
 	bpl _080330E0
-	ldr fp, _08033210 @ =0x03000D00
+	ldr fp, _08033210 @ =gSndTrackPos
 	ldr r0, [sp]
 	ldr fp, [fp, r0, lsl #2]
 _0803309C:
@@ -5861,7 +5867,7 @@ _080330A0:
 SndArm_UpdateSong_L21A0:
 _080330B4:
 	ldr r0, [sp]
-	ldr r1, _08033214 @ =0x03001F44
+	ldr r1, _08033214 @ =gSndTrackWait+0x4
 	ldr r1, [r1, r0, lsl #3]
 	cmp r1, #0
 	bmi _080330CC
@@ -5872,10 +5878,10 @@ _080330D0:
 	mov r0, r0
 _080330D4:
 	ldr r0, [sp]
-	ldr r2, _08033218 @ =0x03000D00
+	ldr r2, _08033218 @ =gSndTrackPos
 	str fp, [r2, r0, lsl #2]
 _080330E0:
-	ldr r1, _0803321C @ =0x03000C10
+	ldr r1, _0803321C @ =gSndSongTrackCount
 	ldr r1, [r1]
 	ldr r0, [sp]
 	adds r0, r0, #1
@@ -5893,109 +5899,109 @@ _08033110:
 	bx lr
 	.incbin "baserom_jp.gba", 0x3311C, 0x34
 _08033150:
-	.word 0x03001FC0
+	.word gSndMixBuffer
 _08033154:
-	.word 0x03000D70
+	.word gSndMaxMixChannels
 _08033158:
-	.word 0x080D3CD8
+	.word gSndSfxChannelsSize
 _0803315C:
 	.word gSfxChannels
 _08033160:
-	.word 0x080D3CD8
+	.word gSndSfxChannelsSize
 _08033164:
-	.word 0x03000D48
+	.word gSndMusicPaused
 _08033168:
-	.word 0x080D3CD0
+	.word gSndMusicChannelsSize
 _0803316C:
-	.word 0x03000E20
+	.word gSndMusicChannels
 _08033170:
-	.word 0x080D3CD0
+	.word gSndMusicChannelsSize
 _08033174:
-	.word 0x03000D70
+	.word gSndMaxMixChannels
 _08033178:
 	.word SndMix_ClearBuffer+1
 _0803317C:
-	.word 0x03003650
+	.word gSndDmaBufferIndex
 _08033180:
-	.word 0x080D3CC0
+	.word gSndDmaBuffersA
 _08033184:
-	.word 0x080D3CC8
+	.word gSndDmaBuffersB
 _08033188:
-	.word 0x03001FC0
+	.word gSndMixBuffer
 _0803318C:
-	.word 0x03000C14
+	.word gSndMixSamples
 _08033190:
-	.word 0x080D3CD8
+	.word gSndSfxChannelsSize
 _08033194:
 	.word gSfxChannels
 _08033198:
-	.word 0x080D3CD0
+	.word gSndMusicChannelsSize
 _0803319C:
-	.word 0x03000E20
+	.word gSndMusicChannels
 _080331A0:
-	.word 0x03000C14
+	.word gSndMixSamples
 _080331A4:
 	.word 0x007FFFFF
 _080331A8:
-	.word 0x080D3CD8
+	.word gSndSfxChannelsSize
 _080331AC:
 	.word gSfxChannels
 _080331B0:
-	.word 0x080D3CD0
+	.word gSndMusicChannelsSize
 _080331B4:
-	.word 0x03000E20
+	.word gSndMusicChannels
 _080331B8:
 	.word gSndEnvRateTable
 _080331BC:
 	.word gSndEnvRateTable
 _080331C0:
-	.word 0x0300364C
+	.word gSndTempo
 _080331C4:
 	.word 0x03938700
 _080331C8:
-	.word 0x03000CF4
+	.word gSndTicksPerFrame
 _080331CC:
-	.word 0x03000D40
+	.word gSndTicksPerBeat
 _080331D0:
-	.word 0x0300364C
+	.word gSndTempo
 _080331D4:
-	.word 0x03001F40
+	.word gSndTrackWait
 _080331D8:
-	.word 0x03000D40
+	.word gSndTicksPerBeat
 _080331DC:
-	.word 0x0300364C
+	.word gSndTempo
 _080331E0:
-	.word 0x03001F40
+	.word gSndTrackWait
 _080331E4:
-	.word 0x0300364C
+	.word gSndTempo
 _080331E8:
-	.word 0x03000D40
+	.word gSndTicksPerBeat
 _080331EC:
-	.word 0x03001F40
+	.word gSndTrackWait
 _080331F0:
-	.word 0x080D3CD4
+	.word gSndTrackChannelsSize
 _080331F4:
-	.word 0x03000E20
+	.word gSndMusicChannels
 _080331F8:
-	.word 0x080D3CD4
+	.word gSndTrackChannelsSize
 _080331FC:
-	.word 0x03000E10
+	.word gSndTrackMono
 _08033200:
-	.word 0x080D3CD4
+	.word gSndTrackChannelsSize
 _08033204:
-	.word 0x03000DD0
+	.word gSndTrackInstrument
 _08033208:
-	.word 0x03001F40
+	.word gSndTrackWait
 _0803320C:
-	.word 0x03000CF4
+	.word gSndTicksPerFrame
 _08033210:
-	.word 0x03000D00
+	.word gSndTrackPos
 _08033214:
-	.word 0x03001F44
+	.word gSndTrackWait+0x4
 _08033218:
-	.word 0x03000D00
+	.word gSndTrackPos
 _0803321C:
-	.word 0x03000C10
+	.word gSndSongTrackCount
 _08033220:
 	.word gCurrentSong
 
@@ -6003,12 +6009,12 @@ _08033220:
 SndArm_SongEvNoteOff:
 	ldrb r6, [fp], #1
 	ldrb r7, [fp], #1
-	ldr r4, _080335E4 @ =0x080D3CD4
+	ldr r4, _080335E4 @ =gSndTrackChannelsSize
 	ldr r4, [r4]
-	ldr r3, _080335E8 @ =0x03000E20
+	ldr r3, _080335E8 @ =gSndMusicChannels
 	add r3, r3, r4
 	mla r5, r1, r4, r3
-	ldr r2, _080335EC @ =0x080D3CD4
+	ldr r2, _080335EC @ =gSndTrackChannelsSize
 	ldr r2, [r2]
 _08033248:
 	ldrb r0, [r5, -r2]
@@ -6048,36 +6054,36 @@ SndArm_SongEvControl:
 	beq _0803331C
 	b _0803332C
 _080332C0:
-	ldr r5, _080335F0 @ =0x03000C70
+	ldr r5, _080335F0 @ =gSndTrackVibrato
 	mov r2, #8
 	mla r5, r1, r2, r5
 	str r3, [r5]
 	b _0803332C
 _080332D4:
-	ldr r5, _080335F4 @ =0x03000D60
+	ldr r5, _080335F4 @ =gSndTrackVolume
 	strb r3, [r5, r1]
 	b _0803332C
 _080332E0:
-	ldr r5, _080335F8 @ =0x03000D50
+	ldr r5, _080335F8 @ =gSndTrackControl100
 	strb r3, [r5, r1]
 	b _0803332C
 _080332EC:
 	ldr r4, [sp]
-	ldr r5, _080335FC @ =0x03000C30
+	ldr r5, _080335FC @ =gSndTrackLoopPos
 	str fp, [r5, r4, lsl #2]
 	b _0803332C
 _080332FC:
 	ldr r4, [sp]
-	ldr r5, _08033600 @ =0x03000C30
+	ldr r5, _08033600 @ =gSndTrackLoopPos
 	ldr fp, [r5, r4, lsl #2]
 	b _0803332C
 _0803330C:
-	ldr r5, _08033604 @ =0x03000E10
+	ldr r5, _08033604 @ =gSndTrackMono
 	mov r3, #1
 	strb r3, [r5, r1]
 	b _0803332C
 _0803331C:
-	ldr r5, _08033608 @ =0x03000E10
+	ldr r5, _08033608 @ =gSndTrackMono
 	mov r3, #0
 	strb r3, [r5, r1]
 	b _0803332C
@@ -6087,13 +6093,13 @@ _0803332C:
 	arm_func_start SndArm_SongEvProgram
 SndArm_SongEvProgram:
 	ldrb r3, [fp], #1
-	ldr r2, _0803360C @ =0x03000C1C
+	ldr r2, _0803360C @ =gSndProgramMap
 	ldr r2, [r2]
 	ldrb r2, [r2, r3]
-	ldr r3, _08033610 @ =0x03002180
+	ldr r3, _08033610 @ =gSndInstrumentTable
 	ldr r3, [r3]
 	ldr r4, [r3, r2, lsl #2]
-	ldr r8, _08033614 @ =0x03000DD0
+	ldr r8, _08033614 @ =gSndTrackInstrument
 	mov r2, #4
 	mla r8, r2, r1, r8
 	str r4, [r8]
@@ -6110,7 +6116,7 @@ SndArm_SongEvPitchBend:
 	ldrb r0, [fp], #1
 	ldrb r1, [fp], #1
 	orr r1, r0, r1, lsl #8
-	ldr r2, _08033618 @ =0x03000D80
+	ldr r2, _08033618 @ =gSndTrackPitchBend
 	str r1, [r2, r3, lsl #2]
 	sub pc, pc, #0x2e8
 
@@ -6279,33 +6285,33 @@ _08033450:
 	rsbhs r0, r0, #0
 	bx lr
 _080335E4:
-	.word 0x080D3CD4
+	.word gSndTrackChannelsSize
 _080335E8:
-	.word 0x03000E20
+	.word gSndMusicChannels
 _080335EC:
-	.word 0x080D3CD4
+	.word gSndTrackChannelsSize
 _080335F0:
-	.word 0x03000C70
+	.word gSndTrackVibrato
 _080335F4:
-	.word 0x03000D60
+	.word gSndTrackVolume
 _080335F8:
-	.word 0x03000D50
+	.word gSndTrackControl100
 _080335FC:
-	.word 0x03000C30
+	.word gSndTrackLoopPos
 _08033600:
-	.word 0x03000C30
+	.word gSndTrackLoopPos
 _08033604:
-	.word 0x03000E10
+	.word gSndTrackMono
 _08033608:
-	.word 0x03000E10
+	.word gSndTrackMono
 _0803360C:
-	.word 0x03000C1C
+	.word gSndProgramMap
 _08033610:
-	.word 0x03002180
+	.word gSndInstrumentTable
 _08033614:
-	.word 0x03000DD0
+	.word gSndTrackInstrument
 _08033618:
-	.word 0x03000D80
+	.word gSndTrackPitchBend
 
 	arm_func_start SndArm_MixChannelSamples
 SndArm_MixChannelSamples:
@@ -6315,13 +6321,13 @@ SndArm_MixChannelSamples:
 	str r7, [r0, #8]
 	ldrsb r6, [r0, #6]
 	cmp r6, #0
-	ldr r1, _0803393C @ =0x03000D44
+	ldr r1, _0803393C @ =gSfxVolume
 	bmi _08033640
-	ldr r1, _08033940 @ =0x03001D20
+	ldr r1, _08033940 @ =gMusicVolume
 _08033640:
 	ldr r4, [r1]
 	bmi _0803365C
-	ldr r3, _08033944 @ =0x03000D60
+	ldr r3, _08033944 @ =gSndTrackVolume
 	ldrb r3, [r3, r6]
 	add r3, r3, #1
 	mul r4, r3, r4
@@ -6339,7 +6345,7 @@ _0803365C:
 	add r7, r7, sl, lsl #16
 	mov r6, #0
 	mov r3, #0
-	ldr sb, _08033948 @ =0x03000C14
+	ldr sb, _08033948 @ =gSndMixSamples
 	ldr sb, [sb]
 	add sb, r5, sb, lsl #1
 	ldr r6, [r0, #0x10]
@@ -6347,7 +6353,7 @@ _0803365C:
 	ldr sl, [sl, #0x18]
 	ldr r0, [r0, #0xc]
 	ldr fp, _0803394C @ =0x007FFFFF
-	ldr r3, _08033950 @ =0x03000D70
+	ldr r3, _08033950 @ =gSndMaxMixChannels
 	ldr r3, [r3]
 	ldr r8, [sp, #0x10]
 	cmp r3, r8
@@ -6450,14 +6456,14 @@ _080337F8:
 	b _080338D8
 _0803380C:
 	mov r7, #4
-	ldr r6, _08033958 @ =0x03000DD0
+	ldr r6, _08033958 @ =gSndTrackInstrument
 	mla r2, r8, r7, r6
 	ldr r2, [r2]
 	ldr r3, [r2, #0x38]
 	mov r7, #0x80000
 	mul r3, r7, r3
 	ldrsb r7, [r0, #6]
-	ldr r8, _0803395C @ =0x03000D80
+	ldr r8, _0803395C @ =gSndTrackPitchBend
 	mov r1, #4
 	mla r8, r7, r1, r8
 	ldr r7, [r8]
@@ -6466,13 +6472,13 @@ _0803380C:
 	push {r1, r2}
 	ldrsb r8, [r0, #6]
 	mov r7, #4
-	ldr r6, _08033960 @ =0x03000DD0
+	ldr r6, _08033960 @ =gSndTrackInstrument
 	mla r2, r8, r7, r6
 	ldr r2, [r2]
 	ldr r2, [r2, #0x40]
 	ldrsb r8, [r0, #6]
 	mov r7, #8
-	ldr sb, _08033964 @ =0x03000C70
+	ldr sb, _08033964 @ =gSndTrackVibrato
 	mla r8, r7, r8, sb
 	mov r1, #0
 	mov r2, #0
@@ -6494,7 +6500,7 @@ _0803380C:
 	mul sb, r1, sb
 	ldrsb r8, [r0, #6]
 	mov r7, #4
-	ldr r6, _0803396C @ =0x03000DD0
+	ldr r6, _0803396C @ =gSndTrackInstrument
 	mla r2, r8, r7, r6
 	ldr r2, [r2]
 	ldr r2, [r2, #0x40]
@@ -6511,13 +6517,13 @@ _080338D8:
 	ldrb sb, [r0, #5]
 	sub r3, sb, r3
 	add r3, r3, r2
-	ldr r6, _08033970 @ =0x080342C4
+	ldr r6, _08033970 @ =gSndPitchTable+0x100
 	add r2, r6, r3, lsl #2
 	ldm r2, {r3, r7}
 	sub r2, r7, r3
 	umull sb, sl, r1, r2
 	add r7, r3, sl
-	ldr r1, _08033974 @ =0x03000DC0
+	ldr r1, _08033974 @ =gSndRateFactor
 	ldr r1, [r1]
 	ldr r2, [r4, #8]
 	umull r8, sb, r1, r2
@@ -6528,35 +6534,35 @@ _080338D8:
 	orr r7, sl, r4, lsl #8
 	bx lr
 _0803393C:
-	.word 0x03000D44
+	.word gSfxVolume
 _08033940:
-	.word 0x03001D20
+	.word gMusicVolume
 _08033944:
-	.word 0x03000D60
+	.word gSndTrackVolume
 _08033948:
-	.word 0x03000C14
+	.word gSndMixSamples
 _0803394C:
 	.word 0x007FFFFF
 _08033950:
-	.word 0x03000D70
+	.word gSndMaxMixChannels
 _08033954:
 	.word 0x028F5C29
 _08033958:
-	.word 0x03000DD0
+	.word gSndTrackInstrument
 _0803395C:
-	.word 0x03000D80
+	.word gSndTrackPitchBend
 _08033960:
-	.word 0x03000DD0
+	.word gSndTrackInstrument
 _08033964:
-	.word 0x03000C70
+	.word gSndTrackVibrato
 _08033968:
 	.word gSndVibratoTable
 _0803396C:
-	.word 0x03000DD0
+	.word gSndTrackInstrument
 _08033970:
-	.word 0x080342C4
+	.word gSndPitchTable+0x100
 _08033974:
-	.word 0x03000DC0
+	.word gSndRateFactor
 
 	thumb_func_start Snd_RequestSong
 Snd_RequestSong:
@@ -6567,7 +6573,7 @@ Snd_RequestSong:
 	mov r6, fp
 	mov r7, ip
 	push {r3, r4, r5, r6, r7}
-	ldr r1, _08033B9C @ =0x03000DC4
+	ldr r1, _08033B9C @ =gSongRequest
 	str r0, [r1]
 	pop {r3, r4, r5, r6, r7}
 	mov r8, r3
@@ -6581,24 +6587,24 @@ Snd_RequestSong:
 
 	thumb_func_start Snd_VBlankSwapBuffers
 Snd_VBlankSwapBuffers:
-	ldr r0, _08033BA0 @ =0x03003650
+	ldr r0, _08033BA0 @ =gSndDmaBufferIndex
 	ldr r2, [r0]
 	mvns r2, r2
 	str r2, [r0]
-	ldr r1, _08033BA4 @ =0x080D3CC0
+	ldr r1, _08033BA4 @ =gSndDmaBuffersA
 	cmp r2, #0
 	beq _080339AC
-	ldr r1, _08033BA8 @ =0x080D3CC8
+	ldr r1, _08033BA8 @ =gSndDmaBuffersB
 _080339AC:
 	ldr r1, [r1]
-	ldr r0, _08033BAC @ =0x040000C6
+	ldr r0, _08033BAC @ =REG_DMA1CNT_H
 	movs r2, #0
 	strh r2, [r0]
-	ldr r2, _08033BB0 @ =0x040000A0
+	ldr r2, _08033BB0 @ =REG_FIFO_A
 	ldr r3, _08033BB4 @ =0xF6000000
-	ldr r0, _08033BB8 @ =0x040000BC
+	ldr r0, _08033BB8 @ =REG_DMA1SAD
 	stm r0!, {r1, r2, r3}
-	ldr r0, _08033BBC @ =0x04000084
+	ldr r0, _08033BBC @ =REG_SOUNDCNT_X
 	movs r1, #0x80
 	strh r1, [r0]
 	bx lr
@@ -6613,58 +6619,58 @@ Snd_Init:
 	mov r7, ip
 	push {r3, r4, r5, r6, r7}
 	sub sp, #4
-	ldr r0, _08033BBC @ =0x04000084
+	ldr r0, _08033BBC @ =REG_SOUNDCNT_X
 	movs r1, #0
 	strh r1, [r0]
-	ldr r0, _08033BAC @ =0x040000C6
+	ldr r0, _08033BAC @ =REG_DMA1CNT_H
 	movs r2, #0
 	strh r2, [r0]
-	ldr r0, _08033BC0 @ =0x04000102
+	ldr r0, _08033BC0 @ =REG_TM0CNT_H
 	movs r1, #0
 	strh r1, [r0]
 	movs r0, #0
 	str r0, [sp]
 	mov r1, sp
-	ldr r2, _08033BC4 @ =0x080D3CC8
+	ldr r2, _08033BC4 @ =gSndDmaBuffersB
 	ldr r2, [r2]
 	ldr r3, _08033BC8 @ =0x85000038
-	ldr r0, _08033BB8 @ =0x040000BC
+	ldr r0, _08033BB8 @ =REG_DMA1SAD
 	stm r0!, {r1, r2, r3}
 	movs r0, #0
 	str r0, [sp]
 	mov r1, sp
-	ldr r2, _08033BCC @ =0x080D3CC0
+	ldr r2, _08033BCC @ =gSndDmaBuffersA
 	ldr r2, [r2]
 	ldr r3, _08033BC8 @ =0x85000038
-	ldr r0, _08033BB8 @ =0x040000BC
+	ldr r0, _08033BB8 @ =REG_DMA1SAD
 	stm r0!, {r1, r2, r3}
-	ldr r0, _08033BD0 @ =0x03003650
+	ldr r0, _08033BD0 @ =gSndDmaBufferIndex
 	movs r1, #0
 	str r1, [r0]
 	movs r1, #0
 	mvns r1, r1
-	ldr r0, _08033BD4 @ =0x03000DC4
+	ldr r0, _08033BD4 @ =gSongRequest
 	str r1, [r0]
 	ldr r0, _08033BD8 @ =gCurrentSong
 	str r1, [r0]
-	ldr r0, _08033BDC @ =0x04000082
+	ldr r0, _08033BDC @ =REG_SOUNDCNT_H
 	movs r1, #0
 	strh r1, [r0]
 	ldrh r1, [r0]
 	ldr r2, _08033BE0 @ =0x00008800
 	orrs r1, r2
 	strh r1, [r0]
-	ldr r0, _08033BB0 @ =0x040000A0
+	ldr r0, _08033BB0 @ =REG_FIFO_A
 	movs r1, #0x80
 	strb r1, [r0]
 	movs r1, #0x80
 	strb r1, [r0, #4]
-	ldr r0, _08033BDC @ =0x04000082
+	ldr r0, _08033BDC @ =REG_SOUNDCNT_H
 	ldr r1, [r0]
 	ldr r2, _08033BE4 @ =0x0000030C
 	orrs r1, r2
 	strh r1, [r0]
-	ldr r0, _08033BE8 @ =0x04000089
+	ldr r0, _08033BE8 @ =REG_SOUNDBIAS+0x1
 	ldr r1, [r0]
 	movs r2, #0xc0
 	bics r1, r2
@@ -6679,9 +6685,9 @@ Snd_Init:
 	bl Snd_SetSfxVolume
 	bl Snd_ResetTrackVolumes
 	bl Snd_ResetTrackPans
-	ldr r1, _08033BEC @ =0x080328BC
-	ldr r2, _08033BF0 @ =0x03002190
-	ldr r3, _08033BF4 @ =0x080328B8
+	ldr r1, _08033BEC @ =SndArm_StartChannel
+	ldr r2, _08033BF0 @ =gSndCodeRam
+	ldr r3, _08033BF4 @ =gSndArmCodeSize
 	ldr r3, [r3]
 	ldr r4, _08033BF8 @ =0x000013EC
 	cmp r3, r4
@@ -6690,14 +6696,14 @@ _08033A72:
 	lsrs r3, r3, #2
 	ldr r0, _08033BFC @ =0x84000000
 	orrs r3, r0
-	ldr r0, _08033BB8 @ =0x040000BC
+	ldr r0, _08033BB8 @ =REG_DMA1SAD
 	stm r0!, {r1, r2, r3}
 	bl WaitForVBlankStart
-	ldr r0, _08033C00 @ =0x03003654
-	ldr r1, _08033C04 @ =0x08533F70
+	ldr r0, _08033C00 @ =gSndSongTablePtr
+	ldr r1, _08033C04 @ =gSongTable
 	str r1, [r0]
-	ldr r0, _08033C08 @ =0x03000CF0
-	ldr r1, _08033C0C @ =0x08533A70
+	ldr r0, _08033C08 @ =gSndSfxTablePtr
+	ldr r1, _08033C0C @ =gSfxTable
 	str r1, [r0]
 	ldr r0, _08033C10 @ =0x00003443
 	bl Snd_SetMixRate
@@ -6723,7 +6729,7 @@ Snd_ProcessSongRequest:
 	mov r6, fp
 	mov r7, ip
 	push {r3, r4, r5, r6, r7}
-	ldr r0, _08033C14 @ =0x03000DC4
+	ldr r0, _08033C14 @ =gSongRequest
 	ldr r1, [r0]
 	cmp r1, #0
 	bmi _08033B28
@@ -6732,25 +6738,25 @@ Snd_ProcessSongRequest:
 	str r2, [r0]
 	ldr r0, _08033C18 @ =gCurrentSong
 	str r1, [r0]
-	ldr r0, _08033C1C @ =0x03001F40
+	ldr r0, _08033C1C @ =gSndTrackWait
 	movs r2, #0x80
 	movs r3, #0
 _08033AD2:
 	subs r2, #4
 	str r3, [r0, r2]
 	bne _08033AD2
-	ldr r0, _08033C20 @ =0x03003654
+	ldr r0, _08033C20 @ =gSndSongTablePtr
 	ldr r0, [r0]
 	lsls r1, r1, #2
 	ldr r0, [r0, r1]
 	ldr r3, [r0]
-	ldr r2, _08033C24 @ =0x03000C10
+	ldr r2, _08033C24 @ =gSndSongTrackCount
 	str r3, [r2]
 	ldr r1, [r0, #4]
-	ldr r2, _08033C28 @ =0x03000D40
+	ldr r2, _08033C28 @ =gSndTicksPerBeat
 	str r1, [r2]
 	ldr r1, [r0, #8]
-	ldr r2, _08033C2C @ =0x03000D00
+	ldr r2, _08033C2C @ =gSndTrackPos
 	ldm r1!, {r3, r4, r5, r6, r7}
 	stm r2!, {r3, r4, r5, r6, r7}
 	ldm r1!, {r3, r4, r5, r6, r7}
@@ -6758,19 +6764,19 @@ _08033AD2:
 	ldm r1, {r1, r3, r4, r5, r6, r7}
 	stm r2!, {r1, r3, r4, r5, r6, r7}
 	ldr r1, [r0, #0xc]
-	ldr r2, _08033C30 @ =0x03000C1C
+	ldr r2, _08033C30 @ =gSndProgramMap
 	str r1, [r2]
 	ldr r1, [r0, #0x10]
-	ldr r2, _08033C34 @ =0x03002180
+	ldr r2, _08033C34 @ =gSndInstrumentTable
 	str r1, [r2]
-	ldr r0, _08033C38 @ =0x03001F40
+	ldr r0, _08033C38 @ =gSndTrackWait
 	movs r1, #0
 	adds r2, r1, #0
 	stm r0!, {r1, r2}
-	ldr r0, _08033C3C @ =0x03000CF4
+	ldr r0, _08033C3C @ =gSndTicksPerFrame
 	movs r1, #1
 	str r1, [r0]
-	ldr r0, _08033C40 @ =0x0300364C
+	ldr r0, _08033C40 @ =gSndTempo
 	movs r1, #0
 	str r1, [r0]
 	bl Snd_ResetMusicChannels
@@ -6778,7 +6784,7 @@ _08033AD2:
 	bl Snd_ClearTrackVibrato
 _08033B28:
 	bl SndMix_ClearBuffer
-	ldr r0, _08033C44 @ =0x03000D48
+	ldr r0, _08033C44 @ =gSndMusicPaused
 	ldr r1, [r0]
 	cmp r1, #1
 	beq _08033B54
@@ -6789,43 +6795,43 @@ _08033B28:
 	mov r0, pc
 	adds r0, #7
 	mov lr, r0
-	ldr r0, _08033C4C @ =0x03002920
+	ldr r0, _08033C4C @ =gSndCodeRam_UpdateSong
 	bx r0
 _08033B46:
 	bl Snd_UpdateVibratoPhases
 	mov r0, pc
 	adds r0, #7
 	mov lr, r0
-	ldr r0, _08033C50 @ =0x03002488
+	ldr r0, _08033C50 @ =gSndCodeRam_UpdateMusicEnvelopes
 	bx r0
 _08033B54:
 	bl Snd_UpdateTimedSfx
 	mov r0, pc
 	adds r0, #7
 	mov lr, r0
-	ldr r0, _08033C54 @ =0x03002470
+	ldr r0, _08033C54 @ =gSndCodeRam_UpdateSfxEnvelopes
 	bx r0
 _08033B62:
 	mov r0, pc
 	adds r0, #7
 	mov lr, r0
-	ldr r0, _08033C58 @ =0x030021D4
+	ldr r0, _08033C58 @ =gSndCodeRam_Mix
 	bx r0
 _08033B6C:
-	ldr r0, _08033C5C @ =0x03000D48
+	ldr r0, _08033C5C @ =gSndMusicPaused
 	ldr r1, [r0]
 	cmp r1, #1
 	beq _08033B7E
 	mov r0, pc
 	adds r0, #7
 	mov lr, r0
-	ldr r0, _08033C60 @ =0x03002368
+	ldr r0, _08033C60 @ =gSndCodeRam_AdvanceMusicChannels
 	bx r0
 _08033B7E:
 	mov r0, pc
 	adds r0, #7
 	mov lr, r0
-	ldr r0, _08033C64 @ =0x03002350
+	ldr r0, _08033C64 @ =gSndCodeRam_AdvanceSfxChannels
 	bx r0
 _08033B88:
 	pop {r3, r4, r5, r6, r7}
@@ -6839,112 +6845,112 @@ _08033B88:
 	bx r1
 	.hword 0x0000 @ alignment padding
 _08033B9C:
-	.word 0x03000DC4
+	.word gSongRequest
 _08033BA0:
-	.word 0x03003650
+	.word gSndDmaBufferIndex
 _08033BA4:
-	.word 0x080D3CC0
+	.word gSndDmaBuffersA
 _08033BA8:
-	.word 0x080D3CC8
+	.word gSndDmaBuffersB
 _08033BAC:
-	.word 0x040000C6
+	.word REG_DMA1CNT_H
 _08033BB0:
-	.word 0x040000A0
+	.word REG_FIFO_A
 _08033BB4:
 	.word 0xF6000000
 _08033BB8:
-	.word 0x040000BC
+	.word REG_DMA1SAD
 _08033BBC:
-	.word 0x04000084
+	.word REG_SOUNDCNT_X
 _08033BC0:
-	.word 0x04000102
+	.word REG_TM0CNT_H
 _08033BC4:
-	.word 0x080D3CC8
+	.word gSndDmaBuffersB
 _08033BC8:
 	.word 0x85000038
 _08033BCC:
-	.word 0x080D3CC0
+	.word gSndDmaBuffersA
 _08033BD0:
-	.word 0x03003650
+	.word gSndDmaBufferIndex
 _08033BD4:
-	.word 0x03000DC4
+	.word gSongRequest
 _08033BD8:
 	.word gCurrentSong
 _08033BDC:
-	.word 0x04000082
+	.word REG_SOUNDCNT_H
 _08033BE0:
 	.word 0x00008800
 _08033BE4:
 	.word 0x0000030C
 _08033BE8:
-	.word 0x04000089
+	.word REG_SOUNDBIAS+0x1
 _08033BEC:
-	.word 0x080328BC
+	.word SndArm_StartChannel
 _08033BF0:
-	.word 0x03002190
+	.word gSndCodeRam
 _08033BF4:
-	.word 0x080328B8
+	.word gSndArmCodeSize
 _08033BF8:
 	.word 0x000013EC
 _08033BFC:
 	.word 0x84000000
 _08033C00:
-	.word 0x03003654
+	.word gSndSongTablePtr
 _08033C04:
-	.word 0x08533F70
+	.word gSongTable
 _08033C08:
-	.word 0x03000CF0
+	.word gSndSfxTablePtr
 _08033C0C:
-	.word 0x08533A70
+	.word gSfxTable
 _08033C10:
 	.word 0x00003443
 _08033C14:
-	.word 0x03000DC4
+	.word gSongRequest
 _08033C18:
 	.word gCurrentSong
 _08033C1C:
-	.word 0x03001F40
+	.word gSndTrackWait
 _08033C20:
-	.word 0x03003654
+	.word gSndSongTablePtr
 _08033C24:
-	.word 0x03000C10
+	.word gSndSongTrackCount
 _08033C28:
-	.word 0x03000D40
+	.word gSndTicksPerBeat
 _08033C2C:
-	.word 0x03000D00
+	.word gSndTrackPos
 _08033C30:
-	.word 0x03000C1C
+	.word gSndProgramMap
 _08033C34:
-	.word 0x03002180
+	.word gSndInstrumentTable
 _08033C38:
-	.word 0x03001F40
+	.word gSndTrackWait
 _08033C3C:
-	.word 0x03000CF4
+	.word gSndTicksPerFrame
 _08033C40:
-	.word 0x0300364C
+	.word gSndTempo
 _08033C44:
-	.word 0x03000D48
+	.word gSndMusicPaused
 _08033C48:
 	.word gCurrentSong
 _08033C4C:
-	.word 0x03002920
+	.word gSndCodeRam_UpdateSong
 _08033C50:
-	.word 0x03002488
+	.word gSndCodeRam_UpdateMusicEnvelopes
 _08033C54:
-	.word 0x03002470
+	.word gSndCodeRam_UpdateSfxEnvelopes
 _08033C58:
-	.word 0x030021D4
+	.word gSndCodeRam_Mix
 _08033C5C:
-	.word 0x03000D48
+	.word gSndMusicPaused
 _08033C60:
-	.word 0x03002368
+	.word gSndCodeRam_AdvanceMusicChannels
 _08033C64:
-	.word 0x03002350
+	.word gSndCodeRam_AdvanceSfxChannels
 
 	thumb_func_start Snd_UpdateVibratoPhases
 Snd_UpdateVibratoPhases:
-	ldr r0, _08033EEC @ =0x03000C68
-	ldr r7, _08033EF0 @ =0x03000C6C
+	ldr r0, _08033EEC @ =gSndTrackVibrato-0x8
+	ldr r7, _08033EF0 @ =gSndTrackVibrato-0x4
 	movs r1, #0x80
 	movs r6, #0
 _08033C70:
@@ -6959,7 +6965,7 @@ _08033C78:
 _08033C7E:
 	lsrs r3, r1, #3
 	subs r3, #1
-	ldr r4, _08033EF4 @ =0x03000DD0
+	ldr r4, _08033EF4 @ =gSndTrackInstrument
 	movs r5, #4
 	muls r5, r3, r5
 	ldr r3, [r4, r5]
@@ -6976,7 +6982,7 @@ _08033C7E:
 Snd_UpdateTimedSfx:
 	ldr r5, _08033EFC @ =gSfxChannels
 	movs r3, #0
-	ldr r6, _08033F00 @ =0x080D3CD8
+	ldr r6, _08033F00 @ =gSndSfxChannelsSize
 	ldr r6, [r6]
 	ldr r0, _08033F04 @ =gSfxTimers
 _08033CA4:
@@ -7005,7 +7011,7 @@ Snd_AllocSfxChannel:
 	push {lr}
 	ldr r5, _08033F08 @ =gSfxChannels
 	movs r3, #0
-	ldr r6, _08033F0C @ =0x080D3CD8
+	ldr r6, _08033F0C @ =gSndSfxChannelsSize
 	ldr r6, [r6]
 _08033CCE:
 	ldrb r4, [r5, r3]
@@ -7036,7 +7042,7 @@ _08033CF8:
 	subs r3, #0x28
 	bne _08033CF8
 	push {r4}
-	ldr r3, _08033F10 @ =0x0300357C
+	ldr r3, _08033F10 @ =gSfxLastHandle
 	ldr r7, [r3]
 	adds r7, #1
 	movs r6, #1
@@ -7050,7 +7056,7 @@ _08033D0E:
 	str r7, [r3, r4]
 	push {r7}
 	lsls r0, r0, #2
-	ldr r4, _08033F18 @ =0x03000CF0
+	ldr r4, _08033F18 @ =gSndSfxTablePtr
 	ldr r4, [r4]
 	ldr r3, [r4, r0]
 	ldr r0, [r3, #0xc]
@@ -7064,7 +7070,7 @@ _08033D0E:
 	mov r0, pc
 	adds r0, #7
 	mov lr, r0
-	ldr r0, _08033F1C @ =0x03002190
+	ldr r0, _08033F1C @ =gSndCodeRam
 	bx r0
 _08033D3A:
 	pop {r0}
@@ -7098,7 +7104,7 @@ Snd_FindSfxChannel:
 	movs r6, #0
 	ldr r2, _08033F20 @ =gSfxChannels
 	movs r3, #0
-	ldr r5, _08033F24 @ =0x080D3CD8
+	ldr r5, _08033F24 @ =gSndSfxChannelsSize
 	ldr r5, [r5]
 _08033D70:
 	ldrb r4, [r2, r3]
@@ -7131,7 +7137,7 @@ Sfx_SetPitch:
 	bl Snd_FindSfxChannel
 	cmp r0, #0
 	beq _08033DA8
-	ldr r2, _08033F2C @ =0x030035A4
+	ldr r2, _08033F2C @ =gSfxChannels+0x24
 	str r1, [r2, r3]
 _08033DA8:
 	pop {r3, r4, r5, r6, r7}
@@ -7156,7 +7162,7 @@ Sfx_SetVolume:
 	bl Snd_FindSfxChannel
 	cmp r0, #0
 	beq _08033DD4
-	ldr r2, _08033F30 @ =0x03003583
+	ldr r2, _08033F30 @ =gSfxChannels+0x3
 	strb r1, [r2, r3]
 _08033DD4:
 	pop {r3, r4, r5, r6, r7}
@@ -7241,19 +7247,19 @@ Snd_StopSong:
 
 	thumb_func_start Snd_SetMusicVolume
 Snd_SetMusicVolume:
-	ldr r1, _08033F3C @ =0x03001D20
+	ldr r1, _08033F3C @ =gMusicVolume
 	str r0, [r1]
 	bx lr
 
 	thumb_func_start Snd_SetSfxVolume
 Snd_SetSfxVolume:
-	ldr r1, _08033F40 @ =0x03000D44
+	ldr r1, _08033F40 @ =gSfxVolume
 	str r0, [r1]
 	bx lr
 
 	thumb_func_start Snd_GetTempo
 Snd_GetTempo:
-	ldr r1, _08033F44 @ =0x0300364C
+	ldr r1, _08033F44 @ =gSndTempo
 	ldr r0, [r1]
 	bx lr
 
@@ -7270,7 +7276,7 @@ Snd_SetTempo:
 	mov r0, pc
 	adds r0, #7
 	mov lr, r0
-	ldr r0, _08033F48 @ =0x030026B8
+	ldr r0, _08033F48 @ =gSndCodeRam_SetTempo
 	bx r0
 _08033E90:
 	pop {r3, r4, r5, r6, r7}
@@ -7286,14 +7292,14 @@ _08033E90:
 	thumb_func_start Snd_PauseMusic
 Snd_PauseMusic:
 	movs r1, #1
-	ldr r0, _08033F4C @ =0x03000D48
+	ldr r0, _08033F4C @ =gSndMusicPaused
 	str r1, [r0]
 	bx lr
 
 	thumb_func_start Snd_ResumeMusic
 Snd_ResumeMusic:
 	movs r1, #0
-	ldr r0, _08033F50 @ =0x03000D48
+	ldr r0, _08033F50 @ =gSndMusicPaused
 	str r1, [r0]
 	bx lr
 
@@ -7335,57 +7341,57 @@ PlaySfx:
 PlaySfxTimed:
 	b _08033F58
 _08033EEC:
-	.word 0x03000C68
+	.word gSndTrackVibrato-0x8
 _08033EF0:
-	.word 0x03000C6C
+	.word gSndTrackVibrato-0x4
 _08033EF4:
-	.word 0x03000DD0
+	.word gSndTrackInstrument
 _08033EF8:
 	.word 0x00FFFFFF
 _08033EFC:
 	.word gSfxChannels
 _08033F00:
-	.word 0x080D3CD8
+	.word gSndSfxChannelsSize
 _08033F04:
 	.word gSfxTimers
 _08033F08:
 	.word gSfxChannels
 _08033F0C:
-	.word 0x080D3CD8
+	.word gSndSfxChannelsSize
 _08033F10:
-	.word 0x0300357C
+	.word gSfxLastHandle
 _08033F14:
 	.word gSfxHandles
 _08033F18:
-	.word 0x03000CF0
+	.word gSndSfxTablePtr
 _08033F1C:
-	.word 0x03002190
+	.word gSndCodeRam
 _08033F20:
 	.word gSfxChannels
 _08033F24:
-	.word 0x080D3CD8
+	.word gSndSfxChannelsSize
 _08033F28:
 	.word gSfxHandles
 _08033F2C:
-	.word 0x030035A4
+	.word gSfxChannels+0x24
 _08033F30:
-	.word 0x03003583
+	.word gSfxChannels+0x3
 _08033F34:
 	.word gSfxChannels
 _08033F38:
 	.word gCurrentSong
 _08033F3C:
-	.word 0x03001D20
+	.word gMusicVolume
 _08033F40:
-	.word 0x03000D44
+	.word gSfxVolume
 _08033F44:
-	.word 0x0300364C
+	.word gSndTempo
 _08033F48:
-	.word 0x030026B8
+	.word gSndCodeRam_SetTempo
 _08033F4C:
-	.word 0x03000D48
+	.word gSndMusicPaused
 _08033F50:
-	.word 0x03000D48
+	.word gSndMusicPaused
 _08033F54:
 	.word gSfxChannels
 _08033F58:
@@ -7425,10 +7431,10 @@ _08033F86:
 
 	thumb_func_start SaveIo_StopSound
 SaveIo_StopSound:
-	ldr r0, _0803412C @ =0x040000C6
+	ldr r0, _0803412C @ =REG_DMA1CNT_H
 	movs r2, #0
 	strh r2, [r0]
-	ldr r0, _08034130 @ =0x04000084
+	ldr r0, _08034130 @ =REG_SOUNDCNT_X
 	movs r1, #0
 	strh r1, [r0]
 	bx lr
@@ -7449,7 +7455,7 @@ Snd_SetMixRate:
 	mvns r0, r0
 	b _0803400E
 _08033FC0:
-	ldr r1, _08034138 @ =0x03003648
+	ldr r1, _08034138 @ =gSndMixRate
 	str r0, [r1]
 	ldr r1, _0803413C @ =0x00002910
 	ldr r2, _08034140 @ =0xFFFFF9C4
@@ -7476,14 +7482,14 @@ _08033FC0:
 	cmp r0, r1
 	beq _08033FF4
 _08033FF4:
-	ldr r7, _08034170 @ =0x03000C18
+	ldr r7, _08034170 @ =gSndTimerReload
 	str r2, [r7]
-	ldr r7, _08034174 @ =0x03000DC0
+	ldr r7, _08034174 @ =gSndRateFactor
 	str r3, [r7]
-	ldr r7, _08034178 @ =0x03000C14
+	ldr r7, _08034178 @ =gSndMixSamples
 	str r4, [r7]
-	ldr r0, _0803417C @ =0x04000100
-	ldr r1, _08034180 @ =0x03000C18
+	ldr r0, _0803417C @ =REG_TM0CNT_L
+	ldr r1, _08034180 @ =gSndTimerReload
 	ldr r1, [r1]
 	strh r1, [r0]
 	movs r1, #0x80
@@ -7508,13 +7514,13 @@ Snd_GetCurrentSong:
 
 	thumb_func_start Snd_SetMaxMixChannels
 Snd_SetMaxMixChannels:
-	ldr r1, _08034188 @ =0x03000D70
+	ldr r1, _08034188 @ =gSndMaxMixChannels
 	str r0, [r1]
 	bx lr
 
 	thumb_func_start WaitForVBlankStart
 WaitForVBlankStart:
-	ldr r0, _0803418C @ =0x04000006
+	ldr r0, _0803418C @ =REG_VCOUNT
 _0803402E:
 	ldrb r1, [r0]
 	cmp r1, #0xa0
@@ -7529,7 +7535,7 @@ _08034034:
 Snd_ResetTrackPitchBends:
 	movs r1, #0x20
 	lsls r1, r1, #8
-	ldr r0, _08034190 @ =0x03000D80
+	ldr r0, _08034190 @ =gSndTrackPitchBend
 	movs r2, #0x40
 _08034044:
 	subs r2, #4
@@ -7540,7 +7546,7 @@ _08034044:
 	thumb_func_start Snd_ClearTrackVibrato
 Snd_ClearTrackVibrato:
 	movs r1, #0
-	ldr r0, _08034194 @ =0x03000C70
+	ldr r0, _08034194 @ =gSndTrackVibrato
 	movs r2, #0x80
 _08034052:
 	subs r2, #8
@@ -7556,8 +7562,8 @@ SndMix_ClearBuffer:
 	movs r4, #0
 	movs r5, #0
 	movs r6, #0
-	ldr r0, _08034198 @ =0x03001FC0
-	ldr r7, _0803419C @ =0x03000C14
+	ldr r0, _08034198 @ =gSndMixBuffer
+	ldr r7, _0803419C @ =gSndMixSamples
 	ldr r7, [r7]
 	lsrs r7, r7, #1
 	cmp r7, #0x58
@@ -7615,20 +7621,20 @@ _080340CA:
 
 	thumb_func_start Snd_ResetMusicChannels
 Snd_ResetMusicChannels:
-	ldr r0, _080341A0 @ =0x03000E20
-	ldr r3, _080341A4 @ =0x03000E26
-	ldr r6, _080341A8 @ =0x03000E28
+	ldr r0, _080341A0 @ =gSndMusicChannels
+	ldr r3, _080341A4 @ =gSndMusicChannels+0x6
+	ldr r6, _080341A8 @ =gSndMusicChannels+0x8
 	movs r7, #0
 	movs r4, #1
 	movs r5, #0x10
 	movs r1, #0x10
-	ldr r2, _080341AC @ =0x080D3CD0
+	ldr r2, _080341AC @ =gSndMusicChannelsSize
 	ldr r2, [r2]
 _080340DE:
 	subs r4, #1
 	bne _080340E8
 	subs r5, #1
-	ldr r4, _080341B0 @ =0x080D3CE4
+	ldr r4, _080341B0 @ =gSndChannelsPerTrack
 	ldr r4, [r4]
 _080340E8:
 	subs r2, #0x28
@@ -7643,7 +7649,7 @@ Snd_ResetSfxChannels:
 	ldr r0, _080341B4 @ =gSfxChannels
 	movs r5, #0
 	mvns r5, r5
-	ldr r1, _080341B8 @ =0x080D3CDC
+	ldr r1, _080341B8 @ =gSndSfxChannelCount
 	ldr r1, [r1]
 	movs r2, #0x10
 _08034100:
@@ -7656,7 +7662,7 @@ _08034100:
 
 	thumb_func_start Snd_ResetTrackVolumes
 Snd_ResetTrackVolumes:
-	ldr r0, _080341BC @ =0x03000D60
+	ldr r0, _080341BC @ =gSndTrackVolume
 	movs r1, #0x10
 	movs r2, #0x7f
 _08034112:
@@ -7667,7 +7673,7 @@ _08034112:
 
 	thumb_func_start Snd_ResetTrackPans
 Snd_ResetTrackPans:
-	ldr r0, _080341C0 @ =0x03000E10
+	ldr r0, _080341C0 @ =gSndTrackMono
 	movs r1, #0x10
 	movs r2, #0
 _08034120:
@@ -7678,13 +7684,13 @@ _08034120:
 _08034128:
 	.word gSfxTimers
 _0803412C:
-	.word 0x040000C6
+	.word REG_DMA1CNT_H
 _08034130:
-	.word 0x04000084
+	.word REG_SOUNDCNT_X
 _08034134:
 	.word 0x00003443
 _08034138:
-	.word 0x03003648
+	.word gSndMixRate
 _0803413C:
 	.word 0x00002910
 _08034140:
@@ -7712,45 +7718,45 @@ _08034168:
 _0803416C:
 	.word 0x00000160
 _08034170:
-	.word 0x03000C18
+	.word gSndTimerReload
 _08034174:
-	.word 0x03000DC0
+	.word gSndRateFactor
 _08034178:
-	.word 0x03000C14
+	.word gSndMixSamples
 _0803417C:
-	.word 0x04000100
+	.word REG_TM0CNT_L
 _08034180:
-	.word 0x03000C18
+	.word gSndTimerReload
 _08034184:
 	.word gCurrentSong
 _08034188:
-	.word 0x03000D70
+	.word gSndMaxMixChannels
 _0803418C:
-	.word 0x04000006
+	.word REG_VCOUNT
 _08034190:
-	.word 0x03000D80
+	.word gSndTrackPitchBend
 _08034194:
-	.word 0x03000C70
+	.word gSndTrackVibrato
 _08034198:
-	.word 0x03001FC0
+	.word gSndMixBuffer
 _0803419C:
-	.word 0x03000C14
+	.word gSndMixSamples
 _080341A0:
-	.word 0x03000E20
+	.word gSndMusicChannels
 _080341A4:
-	.word 0x03000E26
+	.word gSndMusicChannels+0x6
 _080341A8:
-	.word 0x03000E28
+	.word gSndMusicChannels+0x8
 _080341AC:
-	.word 0x080D3CD0
+	.word gSndMusicChannelsSize
 _080341B0:
-	.word 0x080D3CE4
+	.word gSndChannelsPerTrack
 _080341B4:
 	.word gSfxChannels
 _080341B8:
-	.word 0x080D3CDC
+	.word gSndSfxChannelCount
 _080341BC:
-	.word 0x03000D60
+	.word gSndTrackVolume
 _080341C0:
-	.word 0x03000E10
+	.word gSndTrackMono
 	.incbin "baserom_jp.gba", 0x341C4, 0x10330

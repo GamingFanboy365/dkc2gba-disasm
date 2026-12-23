@@ -72,7 +72,7 @@ Dixie_StateEnguardeAttack:
 	b _08060198
 _08060086:
 	ldr r1, [r2]
-	ldr r0, _080600B8 @ =0x087FA130
+	ldr r0, _080600B8 @ =gAnim_Enguarde_Attack_1
 	ldr r7, [r4, #0x18]
 	cmp r1, r0
 	bne _08060180
@@ -97,7 +97,7 @@ _08060086:
 	ldr r0, [r5, #0xc]
 	b _080600F0
 _080600B8:
-	.word 0x087FA130
+	.word gAnim_Enguarde_Attack_1
 _080600BC:
 	ldr r0, [r5, #0xc]
 	movs r1, #2
@@ -209,7 +209,7 @@ _08060176:
 _0806017E:
 	str r0, [r4, #0xc]
 _08060180:
-	ldr r0, _080601CC @ =0x087FA138
+	ldr r0, _080601CC @ =gAnim_Enguarde_Attack_2
 	mov r2, r8
 	str r0, [r2]
 	movs r0, #0
@@ -238,7 +238,7 @@ _08060198:
 	bl Actor_SetScript
 	cmp r0, #0
 	beq _080601D4
-	ldr r2, _080601D0 @ =0x0805FD69
+	ldr r2, _080601D0 @ =Dixie_StateEnguardeMove+1
 	str r2, [r5, #0x20]
 	str r7, [r5, #0x78]
 	adds r0, r5, #0
@@ -246,7 +246,7 @@ _08060198:
 	bl CallViaR2
 	b _08060290
 _080601CC:
-	.word 0x087FA138
+	.word gAnim_Enguarde_Attack_2
 _080601D0:
 	.word Dixie_StateEnguardeMove+1
 _080601D4:
@@ -375,7 +375,7 @@ Dixie_StateEnguardeCharge:
 	cmp r0, #0
 	bne _08060324
 	ldr r1, [r2]
-	ldr r0, _080602F0 @ =0x087FA130
+	ldr r0, _080602F0 @ =gAnim_Enguarde_Attack_1
 	ldr r2, [r6, #0x18]
 	cmp r1, r0
 	bne _08060312
@@ -401,7 +401,7 @@ Dixie_StateEnguardeCharge:
 	ands r0, r1
 	b _08060310
 _080602F0:
-	.word 0x087FA130
+	.word gAnim_Enguarde_Attack_1
 _080602F4:
 	movs r3, #0xc2
 	lsls r3, r3, #1
@@ -421,7 +421,7 @@ _0806030C:
 _08060310:
 	str r0, [r6, #0xc]
 _08060312:
-	ldr r0, _08060360 @ =0x087FA148
+	ldr r0, _08060360 @ =gAnim_Enguarde_Charge
 	mov r1, sb
 	str r0, [r1]
 	movs r0, #0
@@ -459,15 +459,15 @@ _08060338:
 	ldrb r0, [r0]
 	cmp r0, #1
 	bls _08060368
-	ldr r2, _08060364 @ =0x0806043D
+	ldr r2, _08060364 @ =Dixie_StateEnguardeSuperDash+1
 	b _0806036A
 	.hword 0x0000 @ alignment padding
 _08060360:
-	.word 0x087FA148
+	.word gAnim_Enguarde_Charge
 _08060364:
 	.word Dixie_StateEnguardeSuperDash+1
 _08060368:
-	ldr r2, _08060378 @ =0x0805FD69
+	ldr r2, _08060378 @ =Dixie_StateEnguardeMove+1
 _0806036A:
 	str r2, [r7, #0x20]
 	str r1, [r7, #0x78]
@@ -480,7 +480,7 @@ _08060378:
 _0806037C:
 	mov r0, sb
 	ldr r1, [r0]
-	ldr r0, _080603F8 @ =0x087FA148
+	ldr r0, _080603F8 @ =gAnim_Enguarde_Charge
 	cmp r1, r0
 	bne _080603DE
 	mov r8, r2
@@ -539,7 +539,7 @@ _080603DE:
 	b _0806040C
 	.hword 0x0000 @ alignment padding
 _080603F8:
-	.word 0x087FA148
+	.word gAnim_Enguarde_Charge
 _080603FC:
 	.word gGameState
 _08060400:
@@ -587,7 +587,7 @@ Dixie_StateEnguardeSuperDash:
 	ldr r1, [r4, #0x78]
 	cmp r1, #0
 	bne _0806048C
-	ldr r0, _08060484 @ =0x087FA128
+	ldr r0, _08060484 @ =gAnim_Enguarde_Wait
 	str r0, [r3]
 	ldr r0, [r2, #0x18]
 	str r1, [r0, #0x1c]
@@ -611,7 +611,7 @@ Dixie_StateEnguardeSuperDash:
 	b _0806048A
 	.hword 0x0000 @ alignment padding
 _08060484:
-	.word 0x087FA128
+	.word gAnim_Enguarde_Wait
 _08060488:
 	ldr r0, _080604A4 @ =0xFFFFFA00
 _0806048A:
@@ -626,7 +626,7 @@ _0806048C:
 	beq _080604AC
 	movs r0, #0
 	str r0, [r5, #0x24]
-	ldr r2, _080604A8 @ =0x0805FAA5
+	ldr r2, _080604A8 @ =Dixie_StateEnguardeIdle+1
 	str r2, [r4, #0x20]
 	b _080604E6
 _080604A4:
@@ -662,7 +662,7 @@ _080604D2:
 	cmp r0, #0
 	beq _080604F8
 _080604E0:
-	ldr r2, _080604F4 @ =0x0805FAA5
+	ldr r2, _080604F4 @ =Dixie_StateEnguardeIdle+1
 	str r2, [r4, #0x20]
 	movs r0, #0
 _080604E6:
@@ -927,7 +927,7 @@ _080606A4:
 	cmp r3, #0
 	beq _080606CC
 _080606C4:
-	ldr r2, _080606C8 @ =0x0806100D
+	ldr r2, _080606C8 @ =Dixie_StateRattlyJump+1
 	b _080606FC
 _080606C8:
 	.word Dixie_StateRattlyJump+1
@@ -944,7 +944,7 @@ _080606CC:
 	ands r0, r1
 	cmp r0, #0
 	beq _080606F0
-	ldr r2, _080606EC @ =0x0806128D
+	ldr r2, _080606EC @ =Dixie_StateRattlySuperJumpCharge+1
 	str r2, [r5, #0x20]
 	str r3, [r5, #0x78]
 	b _08060702
@@ -956,7 +956,7 @@ _080606F0:
 	ands r4, r0
 	cmp r4, #0
 	beq _08060710
-	ldr r2, _0806070C @ =0x080608F5
+	ldr r2, _0806070C @ =Dixie_StateRattlyWalk+1
 _080606FC:
 	str r2, [r5, #0x20]
 	movs r0, #0
@@ -977,33 +977,33 @@ _08060710:
 	cmp r0, #0x1f
 	bgt _0806074C
 	ldr r1, [r6, #0x58]
-	ldr r2, _08060790 @ =0x087FB230
+	ldr r2, _08060790 @ =gAnim_Dixie_RattlyHop
 	cmp r1, r2
 	beq _0806074C
-	ldr r0, _08060794 @ =0x087FB238
+	ldr r0, _08060794 @ =gAnim_Dixie_RattlyLanding_1
 	cmp r1, r0
 	beq _0806074C
-	ldr r0, _08060798 @ =0x087FB240
+	ldr r0, _08060798 @ =gAnim_Dixie_RattlyLanding_2
 	cmp r1, r0
 	beq _0806074C
-	ldr r0, _0806079C @ =0x087FB248
+	ldr r0, _0806079C @ =gAnim_Dixie_RattlyLanding_3
 	cmp r1, r0
 	beq _0806074C
 	str r2, [r6, #0x58]
 	ldr r0, [r5, #0x18]
 	str r4, [r0, #0x1c]
-	ldr r0, _080607A0 @ =0x087FA158
+	ldr r0, _080607A0 @ =gAnim_Rattly_RunAway_1
 	str r0, [r7]
 	mov r1, sb
 	ldr r0, [r1, #0x18]
 	str r4, [r0, #0x1c]
 _0806074C:
 	ldr r1, [r7]
-	ldr r0, _080607A4 @ =0x087FA188
-	ldr r2, _080607A0 @ =0x087FA158
+	ldr r0, _080607A4 @ =gAnim_Rattly_Hop
+	ldr r2, _080607A0 @ =gAnim_Rattly_RunAway_1
 	cmp r1, r0
 	bne _08060768
-	ldr r0, _08060790 @ =0x087FB230
+	ldr r0, _08060790 @ =gAnim_Dixie_RattlyHop
 	str r0, [r6, #0x58]
 	ldr r0, [r5, #0x18]
 	movs r1, #0
@@ -1033,26 +1033,26 @@ _08060782:
 	b _0806087E
 	.hword 0x0000 @ alignment padding
 _08060790:
-	.word 0x087FB230
+	.word gAnim_Dixie_RattlyHop
 _08060794:
-	.word 0x087FB238
+	.word gAnim_Dixie_RattlyLanding_1
 _08060798:
-	.word 0x087FB240
+	.word gAnim_Dixie_RattlyLanding_2
 _0806079C:
-	.word 0x087FB248
+	.word gAnim_Dixie_RattlyLanding_3
 _080607A0:
-	.word 0x087FA158
+	.word gAnim_Rattly_RunAway_1
 _080607A4:
-	.word 0x087FA188
+	.word gAnim_Rattly_Hop
 _080607A8:
 	ldr r1, [r6, #0x58]
-	ldr r0, _080607D8 @ =0x087FB238
+	ldr r0, _080607D8 @ =gAnim_Dixie_RattlyLanding_1
 	cmp r1, r0
 	beq _080607BC
-	ldr r0, _080607DC @ =0x087FB248
+	ldr r0, _080607DC @ =gAnim_Dixie_RattlyLanding_3
 	cmp r1, r0
 	beq _080607BC
-	ldr r0, _080607E0 @ =0x087FA160
+	ldr r0, _080607E0 @ =gAnim_Rattly_Landing_1
 	cmp r4, r0
 	bne _080607EC
 _080607BC:
@@ -1061,33 +1061,33 @@ _080607BC:
 	bl Dixie_RattlyAnimLanding
 	cmp r0, #0
 	beq _0806087E
-	ldr r0, _080607E4 @ =0x087FB230
+	ldr r0, _080607E4 @ =gAnim_Dixie_RattlyHop
 	str r0, [r6, #0x58]
 	ldr r0, [r5, #0x18]
 	movs r1, #0
 	str r1, [r0, #0x1c]
-	ldr r0, _080607E8 @ =0x087FA158
+	ldr r0, _080607E8 @ =gAnim_Rattly_RunAway_1
 	str r0, [r7]
 	b _08060878
 _080607D8:
-	.word 0x087FB238
+	.word gAnim_Dixie_RattlyLanding_1
 _080607DC:
-	.word 0x087FB248
+	.word gAnim_Dixie_RattlyLanding_3
 _080607E0:
-	.word 0x087FA160
+	.word gAnim_Rattly_Landing_1
 _080607E4:
-	.word 0x087FB230
+	.word gAnim_Dixie_RattlyHop
 _080607E8:
-	.word 0x087FA158
+	.word gAnim_Rattly_RunAway_1
 _080607EC:
-	ldr r0, _0806080C @ =0x087FB250
+	ldr r0, _0806080C @ =gAnim_Dixie_Blasted_2
 	cmp r1, r0
 	beq _080607F8
-	ldr r0, _08060810 @ =0x087FA190
+	ldr r0, _08060810 @ =gAnim_Rattly_SuperJumpCharge
 	cmp r4, r0
 	bne _08060818
 _080607F8:
-	ldr r0, _08060814 @ =0x087FB230
+	ldr r0, _08060814 @ =gAnim_Dixie_RattlyHop
 	str r0, [r6, #0x58]
 	ldr r0, [r5, #0x18]
 	movs r1, #0
@@ -1098,13 +1098,13 @@ _080607F8:
 	b _0806087C
 	.hword 0x0000 @ alignment padding
 _0806080C:
-	.word 0x087FB250
+	.word gAnim_Dixie_Blasted_2
 _08060810:
-	.word 0x087FA190
+	.word gAnim_Rattly_SuperJumpCharge
 _08060814:
-	.word 0x087FB230
+	.word gAnim_Dixie_RattlyHop
 _08060818:
-	ldr r0, _08060840 @ =0x087FA180
+	ldr r0, _08060840 @ =gAnim_Rattly_Turn
 	mov r8, r0
 	cmp r4, r8
 	bne _08060848
@@ -1115,7 +1115,7 @@ _08060818:
 	ldr r2, [sp]
 	cmp r0, #0
 	beq _0806087E
-	ldr r0, _08060844 @ =0x087FB230
+	ldr r0, _08060844 @ =gAnim_Dixie_RattlyHop
 	str r0, [r6, #0x58]
 	ldr r0, [r5, #0x18]
 	movs r1, #0
@@ -1124,11 +1124,11 @@ _08060818:
 	b _08060878
 	.hword 0x0000 @ alignment padding
 _08060840:
-	.word 0x087FA180
+	.word gAnim_Rattly_Turn
 _08060844:
-	.word 0x087FB230
+	.word gAnim_Dixie_RattlyHop
 _08060848:
-	ldr r0, _080608C8 @ =0x087FA178
+	ldr r0, _080608C8 @ =gAnim_Rattly_RunAway_2
 	cmp r4, r0
 	bne _0806087E
 	adds r0, r5, #0
@@ -1144,7 +1144,7 @@ _08060848:
 	ldr r0, [r7]
 	cmp r0, r8
 	beq _0806087E
-	ldr r0, _080608CC @ =0x087FB230
+	ldr r0, _080608CC @ =gAnim_Dixie_RattlyHop
 	str r0, [r6, #0x58]
 	ldr r0, [r5, #0x18]
 	movs r1, #0
@@ -1194,9 +1194,9 @@ _080608BA:
 	pop {r0}
 	bx r0
 _080608C8:
-	.word 0x087FA178
+	.word gAnim_Rattly_RunAway_2
 _080608CC:
-	.word 0x087FB230
+	.word gAnim_Dixie_RattlyHop
 
 	thumb_func_start Dixie_RattlySlowDownX
 Dixie_RattlySlowDownX:
@@ -1274,7 +1274,7 @@ _08060936:
 	cmp r1, #0
 	beq _08060964
 _08060956:
-	ldr r2, _08060960 @ =0x0806100D
+	ldr r2, _08060960 @ =Dixie_StateRattlyJump+1
 	str r2, [r4, #0x20]
 	movs r0, #0
 	str r0, [r4, #0x78]
@@ -1288,7 +1288,7 @@ _08060964:
 	lsrs r3, r0, #0x10
 	cmp r3, #0
 	beq _0806097C
-	ldr r2, _08060978 @ =0x08060BDD
+	ldr r2, _08060978 @ =Dixie_StateRattlyRun+1
 	str r2, [r4, #0x20]
 	str r1, [r4, #0x78]
 	b _080609AE
@@ -1307,7 +1307,7 @@ _0806097C:
 	ands r0, r1
 	cmp r0, #0
 	beq _0806099C
-	ldr r2, _08060998 @ =0x0806128D
+	ldr r2, _08060998 @ =Dixie_StateRattlySuperJumpCharge+1
 	b _080609AA
 _08060998:
 	.word Dixie_StateRattlySuperJumpCharge+1
@@ -1318,7 +1318,7 @@ _0806099C:
 	ands r3, r0
 	cmp r3, #0
 	bne _080609BC
-	ldr r2, _080609B8 @ =0x08060651
+	ldr r2, _080609B8 @ =Dixie_StateRattlyIdle+1
 _080609AA:
 	str r2, [r4, #0x20]
 	str r3, [r4, #0x78]
@@ -1400,16 +1400,16 @@ _08060A28:
 	cmp r0, #0
 	beq _08060A94
 	ldr r0, [r6]
-	ldr r1, _08060AE4 @ =0x087FA180
+	ldr r1, _08060AE4 @ =gAnim_Rattly_Turn
 	mov ip, r1
 	cmp r0, ip
 	bne _08060A56
-	ldr r0, _08060AE8 @ =0x087FB230
+	ldr r0, _08060AE8 @ =gAnim_Dixie_RattlyHop
 	str r0, [r5, #0x58]
 	ldr r0, [r4, #0x18]
 	movs r1, #0
 	str r1, [r0, #0x1c]
-	ldr r0, _08060AEC @ =0x087FA158
+	ldr r0, _08060AEC @ =gAnim_Rattly_RunAway_1
 	str r0, [r6]
 	ldr r0, [r7, #0x18]
 	str r1, [r0, #0x1c]
@@ -1424,12 +1424,12 @@ _08060A56:
 	cmp r0, #0
 	blt _08060A94
 	ldr r0, [r6]
-	ldr r2, _08060AF0 @ =0x087FA178
+	ldr r2, _08060AF0 @ =gAnim_Rattly_RunAway_2
 	cmp r0, r2
 	beq _08060A94
 	cmp r0, ip
 	beq _08060A94
-	ldr r0, _08060AE8 @ =0x087FB230
+	ldr r0, _08060AE8 @ =gAnim_Dixie_RattlyHop
 	str r0, [r5, #0x58]
 	ldr r0, [r4, #0x18]
 	movs r1, #0
@@ -1453,10 +1453,10 @@ _08060A94:
 	cmp r0, #0
 	blt _08060ABA
 	ldr r0, [r6]
-	ldr r2, _08060AE4 @ =0x087FA180
+	ldr r2, _08060AE4 @ =gAnim_Rattly_Turn
 	cmp r0, r2
 	beq _08060ABA
-	ldr r0, _08060AE8 @ =0x087FB230
+	ldr r0, _08060AE8 @ =gAnim_Dixie_RattlyHop
 	str r0, [r5, #0x58]
 	ldr r0, [r4, #0x18]
 	movs r1, #0
@@ -1466,7 +1466,7 @@ _08060A94:
 	str r1, [r0, #0x1c]
 _08060ABA:
 	ldr r1, [r5, #0x58]
-	ldr r0, _08060AF8 @ =0x087FB248
+	ldr r0, _08060AF8 @ =gAnim_Dixie_RattlyLanding_3
 	cmp r1, r0
 	bne _08060AFC
 	adds r0, r4, #0
@@ -1474,32 +1474,32 @@ _08060ABA:
 	bl Dixie_RattlyAnimLanding
 	cmp r0, #0
 	beq _08060B22
-	ldr r0, _08060AE8 @ =0x087FB230
+	ldr r0, _08060AE8 @ =gAnim_Dixie_RattlyHop
 	str r0, [r5, #0x58]
 	ldr r0, [r4, #0x18]
 	movs r1, #0
 	str r1, [r0, #0x1c]
-	ldr r0, _08060AEC @ =0x087FA158
+	ldr r0, _08060AEC @ =gAnim_Rattly_RunAway_1
 	str r0, [r6]
 	ldr r0, [r7, #0x18]
 	str r1, [r0, #0x1c]
 	b _08060B22
 	.hword 0x0000 @ alignment padding
 _08060AE4:
-	.word 0x087FA180
+	.word gAnim_Rattly_Turn
 _08060AE8:
-	.word 0x087FB230
+	.word gAnim_Dixie_RattlyHop
 _08060AEC:
-	.word 0x087FA158
+	.word gAnim_Rattly_RunAway_1
 _08060AF0:
-	.word 0x087FA178
+	.word gAnim_Rattly_RunAway_2
 _08060AF4:
 	.word 0xFFFFFD00
 _08060AF8:
-	.word 0x087FB248
+	.word gAnim_Dixie_RattlyLanding_3
 _08060AFC:
 	ldr r1, [r6]
-	ldr r0, _08060B10 @ =0x087FA178
+	ldr r0, _08060B10 @ =gAnim_Rattly_RunAway_2
 	cmp r1, r0
 	bne _08060B14
 	adds r0, r4, #0
@@ -1508,9 +1508,9 @@ _08060AFC:
 	b _08060B22
 	.hword 0x0000 @ alignment padding
 _08060B10:
-	.word 0x087FA178
+	.word gAnim_Rattly_RunAway_2
 _08060B14:
-	ldr r0, _08060B68 @ =0x087FA180
+	ldr r0, _08060B68 @ =gAnim_Rattly_Turn
 	cmp r1, r0
 	bne _08060B22
 	adds r0, r4, #0
@@ -1552,7 +1552,7 @@ _08060B5C:
 	bx r0
 	.hword 0x0000 @ alignment padding
 _08060B68:
-	.word 0x087FA180
+	.word gAnim_Rattly_Turn
 
 	thumb_func_start Dixie_RattlyAnimAdvance
 Dixie_RattlyAnimAdvance:
@@ -1588,7 +1588,7 @@ Dixie_RattlyAnimTurn:
 	ldr r6, [r0]
 	ldr r5, [r6, #0x7c]
 	ldr r1, [r5]
-	ldr r0, _08060BD0 @ =0x087FA180
+	ldr r0, _08060BD0 @ =gAnim_Rattly_Turn
 	cmp r1, r0
 	bne _08060BD4
 	ldr r1, [r2, #0x58]
@@ -1606,7 +1606,7 @@ Dixie_RattlyAnimTurn:
 	movs r0, #1
 	b _08060BD6
 _08060BD0:
-	.word 0x087FA180
+	.word gAnim_Rattly_Turn
 _08060BD4:
 	movs r0, #0
 _08060BD6:
@@ -1666,7 +1666,7 @@ _08060C20:
 	cmp r3, #0
 	beq _08060C4C
 _08060C3E:
-	ldr r2, _08060C48 @ =0x0806100D
+	ldr r2, _08060C48 @ =Dixie_StateRattlyJump+1
 	str r2, [r4, #0x20]
 	movs r0, #0
 	b _08060C94
@@ -1686,7 +1686,7 @@ _08060C4C:
 	ands r0, r1
 	cmp r0, #0
 	beq _08060C70
-	ldr r2, _08060C6C @ =0x0806128D
+	ldr r2, _08060C6C @ =Dixie_StateRattlySuperJumpCharge+1
 	str r2, [r4, #0x20]
 	str r3, [r4, #0x78]
 	b _08060C96
@@ -1699,7 +1699,7 @@ _08060C70:
 	ands r0, r1
 	cmp r0, #0
 	bne _08060C84
-	ldr r2, _08060C80 @ =0x08060651
+	ldr r2, _08060C80 @ =Dixie_StateRattlyIdle+1
 	b _08060C92
 _08060C80:
 	.word Dixie_StateRattlyIdle+1
@@ -1710,7 +1710,7 @@ _08060C84:
 	lsrs r0, r0, #0x10
 	cmp r0, #0
 	bne _08060CA4
-	ldr r2, _08060CA0 @ =0x080608F5
+	ldr r2, _08060CA0 @ =Dixie_StateRattlyWalk+1
 _08060C92:
 	str r2, [r4, #0x20]
 _08060C94:
@@ -1793,16 +1793,16 @@ _08060D10:
 	cmp r0, #0
 	beq _08060D7C
 	ldr r0, [r6]
-	ldr r1, _08060DCC @ =0x087FA180
+	ldr r1, _08060DCC @ =gAnim_Rattly_Turn
 	mov r8, r1
 	cmp r0, r8
 	bne _08060D3E
-	ldr r0, _08060DD0 @ =0x087FB230
+	ldr r0, _08060DD0 @ =gAnim_Dixie_RattlyHop
 	str r0, [r5, #0x58]
 	ldr r0, [r4, #0x18]
 	movs r1, #0
 	str r1, [r0, #0x1c]
-	ldr r0, _08060DD4 @ =0x087FA158
+	ldr r0, _08060DD4 @ =gAnim_Rattly_RunAway_1
 	str r0, [r6]
 	ldr r0, [r7, #0x18]
 	str r1, [r0, #0x1c]
@@ -1817,12 +1817,12 @@ _08060D3E:
 	cmp r0, #0
 	blt _08060D7C
 	ldr r0, [r6]
-	ldr r2, _08060DD8 @ =0x087FA178
+	ldr r2, _08060DD8 @ =gAnim_Rattly_RunAway_2
 	cmp r0, r2
 	beq _08060D7C
 	cmp r0, r8
 	beq _08060D7C
-	ldr r0, _08060DD0 @ =0x087FB230
+	ldr r0, _08060DD0 @ =gAnim_Dixie_RattlyHop
 	str r0, [r5, #0x58]
 	ldr r0, [r4, #0x18]
 	movs r1, #0
@@ -1846,10 +1846,10 @@ _08060D7C:
 	cmp r0, #0
 	blt _08060DA2
 	ldr r0, [r6]
-	ldr r2, _08060DCC @ =0x087FA180
+	ldr r2, _08060DCC @ =gAnim_Rattly_Turn
 	cmp r0, r2
 	beq _08060DA2
-	ldr r0, _08060DD0 @ =0x087FB230
+	ldr r0, _08060DD0 @ =gAnim_Dixie_RattlyHop
 	str r0, [r5, #0x58]
 	ldr r0, [r4, #0x18]
 	movs r1, #0
@@ -1859,7 +1859,7 @@ _08060D7C:
 	str r1, [r0, #0x1c]
 _08060DA2:
 	ldr r1, [r5, #0x58]
-	ldr r0, _08060DE0 @ =0x087FB248
+	ldr r0, _08060DE0 @ =gAnim_Dixie_RattlyLanding_3
 	cmp r1, r0
 	bne _08060DE4
 	adds r0, r4, #0
@@ -1867,32 +1867,32 @@ _08060DA2:
 	bl Dixie_RattlyAnimLanding
 	cmp r0, #0
 	beq _08060E0A
-	ldr r0, _08060DD0 @ =0x087FB230
+	ldr r0, _08060DD0 @ =gAnim_Dixie_RattlyHop
 	str r0, [r5, #0x58]
 	ldr r0, [r4, #0x18]
 	movs r1, #0
 	str r1, [r0, #0x1c]
-	ldr r0, _08060DD4 @ =0x087FA158
+	ldr r0, _08060DD4 @ =gAnim_Rattly_RunAway_1
 	str r0, [r6]
 	ldr r0, [r7, #0x18]
 	str r1, [r0, #0x1c]
 	b _08060E0A
 	.hword 0x0000 @ alignment padding
 _08060DCC:
-	.word 0x087FA180
+	.word gAnim_Rattly_Turn
 _08060DD0:
-	.word 0x087FB230
+	.word gAnim_Dixie_RattlyHop
 _08060DD4:
-	.word 0x087FA158
+	.word gAnim_Rattly_RunAway_1
 _08060DD8:
-	.word 0x087FA178
+	.word gAnim_Rattly_RunAway_2
 _08060DDC:
 	.word 0xFFFFFD00
 _08060DE0:
-	.word 0x087FB248
+	.word gAnim_Dixie_RattlyLanding_3
 _08060DE4:
 	ldr r1, [r6]
-	ldr r0, _08060DF8 @ =0x087FA178
+	ldr r0, _08060DF8 @ =gAnim_Rattly_RunAway_2
 	cmp r1, r0
 	bne _08060DFC
 	adds r0, r4, #0
@@ -1901,9 +1901,9 @@ _08060DE4:
 	b _08060E0A
 	.hword 0x0000 @ alignment padding
 _08060DF8:
-	.word 0x087FA178
+	.word gAnim_Rattly_RunAway_2
 _08060DFC:
-	ldr r0, _08060E50 @ =0x087FA180
+	ldr r0, _08060E50 @ =gAnim_Rattly_Turn
 	cmp r1, r0
 	bne _08060E0A
 	adds r0, r4, #0
@@ -1945,7 +1945,7 @@ _08060E44:
 	pop {r0}
 	bx r0
 _08060E50:
-	.word 0x087FA180
+	.word gAnim_Rattly_Turn
 
 	thumb_func_start Dixie_RattlyRunAccelX
 Dixie_RattlyRunAccelX:
@@ -2010,7 +2010,7 @@ Dixie_RattlyAnimHop:
 	ldr r6, [r0]
 	ldr r7, [r6, #0x7c]
 	ldr r0, [r7]
-	ldr r2, _08060F20 @ =0x087FA188
+	ldr r2, _08060F20 @ =gAnim_Rattly_Hop
 	cmp r0, r2
 	bne _08060ECE
 	ldr r1, [r5, #4]
@@ -2021,7 +2021,7 @@ Dixie_RattlyAnimHop:
 	cmp r0, #0
 	blt _08060EFC
 _08060ECE:
-	ldr r0, _08060F24 @ =0x087FB230
+	ldr r0, _08060F24 @ =gAnim_Dixie_RattlyHop
 	str r0, [r4, #0x58]
 	ldr r0, [r5, #0x18]
 	movs r1, #0
@@ -2061,9 +2061,9 @@ _08060EFC:
 	pop {r0}
 	bx r0
 _08060F20:
-	.word 0x087FA188
+	.word gAnim_Rattly_Hop
 _08060F24:
-	.word 0x087FB230
+	.word gAnim_Dixie_RattlyHop
 _08060F28:
 	.word 0xFFFFFE00
 
@@ -2078,20 +2078,20 @@ Dixie_RattlyAnimLanding:
 	ldr r3, [r0]
 	ldr r4, [r3, #0x7c]
 	ldr r1, [r5, #0x58]
-	ldr r0, _08060F84 @ =0x087FB238
+	ldr r0, _08060F84 @ =gAnim_Dixie_RattlyLanding_1
 	cmp r1, r0
 	beq _08060F4C
-	ldr r0, _08060F88 @ =0x087FB240
-	ldr r2, _08060F8C @ =0x087FB248
+	ldr r0, _08060F88 @ =gAnim_Dixie_RattlyLanding_2
+	ldr r2, _08060F8C @ =gAnim_Dixie_RattlyLanding_3
 	cmp r1, r0
 	bne _08060F5E
 _08060F4C:
-	ldr r2, _08060F8C @ =0x087FB248
+	ldr r2, _08060F8C @ =gAnim_Dixie_RattlyLanding_3
 	str r2, [r5, #0x58]
 	ldr r0, [r6, #0x18]
 	movs r1, #0
 	str r1, [r0, #0x1c]
-	ldr r0, _08060F90 @ =0x087FA168
+	ldr r0, _08060F90 @ =gAnim_Rattly_Landing_2
 	str r0, [r4]
 	ldr r0, [r3, #0x18]
 	str r1, [r0, #0x1c]
@@ -2114,13 +2114,13 @@ _08060F5E:
 	movs r0, #1
 	b _08060F96
 _08060F84:
-	.word 0x087FB238
+	.word gAnim_Dixie_RattlyLanding_1
 _08060F88:
-	.word 0x087FB240
+	.word gAnim_Dixie_RattlyLanding_2
 _08060F8C:
-	.word 0x087FB248
+	.word gAnim_Dixie_RattlyLanding_3
 _08060F90:
-	.word 0x087FA168
+	.word gAnim_Rattly_Landing_2
 _08060F94:
 	movs r0, #0
 _08060F96:
@@ -2225,7 +2225,7 @@ Dixie_StateRattlyJump:
 	strh r0, [r1]
 	mov r0, r8
 	ldr r1, [r0]
-	ldr r0, _08061058 @ =0x087FA190
+	ldr r0, _08061058 @ =gAnim_Rattly_SuperJumpCharge
 	cmp r1, r0
 	bne _08061060
 	ldr r0, _0806105C @ =0xFFFFF5E0
@@ -2237,7 +2237,7 @@ Dixie_StateRattlyJump:
 	b _0806106A
 	.hword 0x0000 @ alignment padding
 _08061058:
-	.word 0x087FA190
+	.word gAnim_Rattly_SuperJumpCharge
 _0806105C:
 	.word 0xFFFFF5E0
 _08061060:
@@ -2252,12 +2252,12 @@ _0806106A:
 	movs r0, #0x2d
 	movs r1, #0x64
 	bl PlaySfx
-	ldr r0, _080610C0 @ =0x087FB238
+	ldr r0, _080610C0 @ =gAnim_Dixie_RattlyLanding_1
 	str r0, [r5, #0x58]
 	ldr r0, [r6, #0x18]
 	movs r1, #0
 	str r1, [r0, #0x1c]
-	ldr r0, _080610C4 @ =0x087FA160
+	ldr r0, _080610C4 @ =gAnim_Rattly_Landing_1
 	mov r2, r8
 	str r0, [r2]
 	mov r2, sb
@@ -2290,9 +2290,9 @@ _0806108C:
 _080610BC:
 	.word 0xFFFFFA00
 _080610C0:
-	.word 0x087FB238
+	.word gAnim_Dixie_RattlyLanding_1
 _080610C4:
-	.word 0x087FA160
+	.word gAnim_Rattly_Landing_1
 _080610C8:
 	adds r2, r5, #0
 	adds r2, #0x7c
@@ -2364,7 +2364,7 @@ _08061130:
 	ands r4, r0
 	cmp r4, #0
 	beq _08061164
-	ldr r2, _08061160 @ =0x08060651
+	ldr r2, _08061160 @ =Dixie_StateRattlyIdle+1
 	str r2, [r6, #0x20]
 	movs r0, #0
 	str r0, [r6, #0x78]
@@ -2378,7 +2378,7 @@ _08061160:
 _08061164:
 	mov r1, r8
 	ldr r0, [r1]
-	ldr r7, _08061190 @ =0x087FA158
+	ldr r7, _08061190 @ =gAnim_Rattly_RunAway_1
 	cmp r0, r7
 	beq _0806120C
 	adds r0, r6, #0
@@ -2386,7 +2386,7 @@ _08061164:
 	bl Dixie_RattlyAnimLanding
 	cmp r0, #0
 	beq _0806120C
-	ldr r0, _08061194 @ =0x087FB230
+	ldr r0, _08061194 @ =gAnim_Dixie_RattlyHop
 	str r0, [r5, #0x58]
 	ldr r0, [r6, #0x18]
 	str r4, [r0, #0x1c]
@@ -2398,12 +2398,12 @@ _08061164:
 	b _0806120C
 	.hword 0x0000 @ alignment padding
 _08061190:
-	.word 0x087FA158
+	.word gAnim_Rattly_RunAway_1
 _08061194:
-	.word 0x087FB230
+	.word gAnim_Dixie_RattlyHop
 _08061198:
 	ldr r1, [r5, #0x58]
-	ldr r0, _080611C8 @ =0x087FB238
+	ldr r0, _080611C8 @ =gAnim_Dixie_RattlyLanding_1
 	cmp r1, r0
 	bne _080611D0
 	movs r4, #0x80
@@ -2418,18 +2418,18 @@ _08061198:
 	bl Actor_SetScript
 	cmp r0, #0
 	beq _0806120C
-	ldr r0, _080611CC @ =0x087FB240
+	ldr r0, _080611CC @ =gAnim_Dixie_RattlyLanding_2
 	str r0, [r5, #0x58]
 	ldr r1, [r6, #0x18]
 	movs r0, #0
 	str r0, [r1, #0x1c]
 	b _0806120C
 _080611C8:
-	.word 0x087FB238
+	.word gAnim_Dixie_RattlyLanding_1
 _080611CC:
-	.word 0x087FB240
+	.word gAnim_Dixie_RattlyLanding_2
 _080611D0:
-	ldr r0, _080611E0 @ =0x087FB240
+	ldr r0, _080611E0 @ =gAnim_Dixie_RattlyLanding_2
 	cmp r1, r0
 	bne _080611E4
 	adds r0, r6, #0
@@ -2437,9 +2437,9 @@ _080611D0:
 	bl Dixie_RattlyAnimJump
 	b _0806120C
 _080611E0:
-	.word 0x087FB240
+	.word gAnim_Dixie_RattlyLanding_2
 _080611E4:
-	ldr r0, _08061244 @ =0x087FB248
+	ldr r0, _08061244 @ =gAnim_Dixie_RattlyLanding_3
 	cmp r1, r0
 	bne _0806120C
 	adds r0, r6, #0
@@ -2447,12 +2447,12 @@ _080611E4:
 	bl Dixie_RattlyAnimLanding
 	cmp r0, #0
 	beq _0806120C
-	ldr r0, _08061248 @ =0x087FB230
+	ldr r0, _08061248 @ =gAnim_Dixie_RattlyHop
 	str r0, [r5, #0x58]
 	ldr r0, [r6, #0x18]
 	movs r1, #0
 	str r1, [r0, #0x1c]
-	ldr r0, _0806124C @ =0x087FA158
+	ldr r0, _0806124C @ =gAnim_Rattly_RunAway_1
 	mov r2, r8
 	str r0, [r2]
 	mov r2, sb
@@ -2484,11 +2484,11 @@ _08061238:
 	pop {r0}
 	bx r0
 _08061244:
-	.word 0x087FB248
+	.word gAnim_Dixie_RattlyLanding_3
 _08061248:
-	.word 0x087FB230
+	.word gAnim_Dixie_RattlyHop
 _0806124C:
-	.word 0x087FA158
+	.word gAnim_Rattly_RunAway_1
 
 	thumb_func_start Dixie_RattlyAnimJump
 Dixie_RattlyAnimJump:
@@ -2539,11 +2539,11 @@ Dixie_StateRattlySuperJumpCharge:
 	ldr r1, [r5, #0x78]
 	cmp r1, #0
 	bne _080612C6
-	ldr r0, _080612EC @ =0x087FB230
+	ldr r0, _080612EC @ =gAnim_Dixie_RattlyHop
 	str r0, [r4, #0x58]
 	ldr r0, [r5, #0x18]
 	str r1, [r0, #0x1c]
-	ldr r0, _080612F0 @ =0x087FA190
+	ldr r0, _080612F0 @ =gAnim_Rattly_SuperJumpCharge
 	str r0, [r7]
 	mov r2, r8
 	ldr r0, [r2, #0x18]
@@ -2570,17 +2570,17 @@ _080612C6:
 	ldrb r0, [r0]
 	cmp r0, #3
 	bls _080612F8
-	ldr r2, _080612F4 @ =0x0806100D
+	ldr r2, _080612F4 @ =Dixie_StateRattlyJump+1
 	b _080612FA
 	.hword 0x0000 @ alignment padding
 _080612EC:
-	.word 0x087FB230
+	.word gAnim_Dixie_RattlyHop
 _080612F0:
-	.word 0x087FA190
+	.word gAnim_Rattly_SuperJumpCharge
 _080612F4:
 	.word Dixie_StateRattlyJump+1
 _080612F8:
-	ldr r2, _08061308 @ =0x08060651
+	ldr r2, _08061308 @ =Dixie_StateRattlyIdle+1
 _080612FA:
 	str r2, [r5, #0x20]
 	str r1, [r5, #0x78]
@@ -2592,7 +2592,7 @@ _08061308:
 	.word Dixie_StateRattlyIdle+1
 _0806130C:
 	ldr r1, [r7]
-	ldr r0, _08061398 @ =0x087FA190
+	ldr r0, _08061398 @ =gAnim_Rattly_SuperJumpCharge
 	cmp r1, r0
 	bne _0806136E
 	mov sb, r2
@@ -2658,7 +2658,7 @@ _0806138A:
 	bx r0
 	.hword 0x0000 @ alignment padding
 _08061398:
-	.word 0x087FA190
+	.word gAnim_Rattly_SuperJumpCharge
 
 	thumb_func_start Dixie_StateSquitterIdle
 Dixie_StateSquitterIdle:
@@ -2721,7 +2721,7 @@ _08061404:
 	ldrsh r0, [r0, r1]
 	cmp r0, #0
 	bne _08061420
-	ldr r2, _0806141C @ =0x08061C4D
+	ldr r2, _0806141C @ =Dixie_StateSquitterJump+1
 	str r2, [r4, #0x20]
 	str r0, [r4, #0x78]
 	b _08061456
@@ -2742,7 +2742,7 @@ _08061420:
 	ands r0, r1
 	cmp r0, #0
 	beq _08061464
-	ldr r2, _08061444 @ =0x0806195D
+	ldr r2, _08061444 @ =Dixie_StateSquitterRun+1
 	str r2, [r4, #0x20]
 	movs r0, #0
 	str r0, [r4, #0x78]
@@ -2754,7 +2754,7 @@ _08061448:
 	ands r0, r1
 	cmp r0, #0
 	beq _08061464
-	ldr r2, _08061460 @ =0x08061771
+	ldr r2, _08061460 @ =Dixie_StateSquitterWalk+1
 	str r2, [r4, #0x20]
 	str r3, [r4, #0x78]
 _08061456:
@@ -2781,39 +2781,39 @@ _0806147A:
 	cmp r0, #0x1f
 	bgt _080614AC
 	ldr r1, [r6]
-	ldr r0, _080614A0 @ =0x087FA198
+	ldr r0, _080614A0 @ =gAnim_Squitter_Wait
 	mov ip, r0
 	cmp r1, ip
 	beq _080614DC
-	ldr r3, _080614A4 @ =0x087FA1B0
+	ldr r3, _080614A4 @ =gAnim_Squitter_Jump_1
 	cmp r1, r3
 	beq _080614D2
-	ldr r0, _080614A8 @ =0x087FA1B8
+	ldr r0, _080614A8 @ =gAnim_Squitter_Jump_2
 	cmp r1, r0
 	beq _080614D2
 	mov r1, ip
 	str r1, [r6]
 	b _080614CC
 _080614A0:
-	.word 0x087FA198
+	.word gAnim_Squitter_Wait
 _080614A4:
-	.word 0x087FA1B0
+	.word gAnim_Squitter_Jump_1
 _080614A8:
-	.word 0x087FA1B8
+	.word gAnim_Squitter_Jump_2
 _080614AC:
 	ldr r1, [r6]
-	ldr r0, _080614F0 @ =0x087FA198
+	ldr r0, _080614F0 @ =gAnim_Squitter_Wait
 	mov ip, r0
-	ldr r3, _080614F4 @ =0x087FA1B0
+	ldr r3, _080614F4 @ =gAnim_Squitter_Jump_1
 	cmp r1, r3
 	beq _080614D2
-	ldr r0, _080614F8 @ =0x087FA1B8
+	ldr r0, _080614F8 @ =gAnim_Squitter_Jump_2
 	cmp r1, r0
 	beq _080614D2
-	ldr r2, _080614FC @ =0x087FA1A0
+	ldr r2, _080614FC @ =gAnim_Squitter_RunAway
 	cmp r1, r2
 	beq _080614D2
-	ldr r0, _08061500 @ =0x087FA1A8
+	ldr r0, _08061500 @ =gAnim_Squitter_Run
 	cmp r1, r0
 	beq _080614D2
 	str r2, [r6]
@@ -2837,17 +2837,17 @@ _080614DC:
 	b _0806156C
 	.hword 0x0000 @ alignment padding
 _080614F0:
-	.word 0x087FA198
+	.word gAnim_Squitter_Wait
 _080614F4:
-	.word 0x087FA1B0
+	.word gAnim_Squitter_Jump_1
 _080614F8:
-	.word 0x087FA1B8
+	.word gAnim_Squitter_Jump_2
 _080614FC:
-	.word 0x087FA1A0
+	.word gAnim_Squitter_RunAway
 _08061500:
-	.word 0x087FA1A8
+	.word gAnim_Squitter_Run
 _08061504:
-	ldr r0, _08061514 @ =0x087FA1A0
+	ldr r0, _08061514 @ =gAnim_Squitter_RunAway
 	cmp r2, r0
 	bne _08061518
 	adds r0, r4, #0
@@ -2855,9 +2855,9 @@ _08061504:
 	bl Dixie_SquitterAnimWalk
 	b _0806156C
 _08061514:
-	.word 0x087FA1A0
+	.word gAnim_Squitter_RunAway
 _08061518:
-	ldr r0, _08061528 @ =0x087FA1A8
+	ldr r0, _08061528 @ =gAnim_Squitter_Run
 	cmp r2, r0
 	bne _0806152C
 	adds r0, r4, #0
@@ -2865,11 +2865,11 @@ _08061518:
 	bl Dixie_SquitterAnimRun
 	b _0806156C
 _08061528:
-	.word 0x087FA1A8
+	.word gAnim_Squitter_Run
 _0806152C:
 	cmp r2, r3
 	beq _08061536
-	ldr r0, _08061550 @ =0x087FA1B8
+	ldr r0, _08061550 @ =gAnim_Squitter_Jump_2
 	cmp r2, r0
 	bne _08061554
 _08061536:
@@ -2886,9 +2886,9 @@ _08061536:
 	b _0806156C
 	.hword 0x0000 @ alignment padding
 _08061550:
-	.word 0x087FA1B8
+	.word gAnim_Squitter_Jump_2
 _08061554:
-	ldr r0, _080615B0 @ =0x087FA1C0
+	ldr r0, _080615B0 @ =gAnim_Squitter_Idle
 	cmp r2, r0
 	bne _0806156C
 	mov r0, ip
@@ -2934,7 +2934,7 @@ _08061598:
 	b _080615C2
 	.hword 0x0000 @ alignment padding
 _080615B0:
-	.word 0x087FA1C0
+	.word gAnim_Squitter_Idle
 _080615B4:
 	.word gGameState
 _080615B8:
@@ -3021,7 +3021,7 @@ _08061632:
 	asrs r2, r2, #8
 	movs r0, #0x3f
 	bl Actor_Spawn
-	ldr r2, _08061668 @ =0x0300016C
+	ldr r2, _08061668 @ =gActors
 	movs r1, #0x9c
 	muls r1, r0, r1
 	ldr r0, [r2]
@@ -3030,7 +3030,7 @@ _08061632:
 	b _0806172C
 	.hword 0x0000 @ alignment padding
 _08061668:
-	.word 0x0300016C
+	.word gActors
 _0806166C:
 	ldr r1, [r0, #0x7c]
 	movs r0, #1
@@ -3197,13 +3197,13 @@ Dixie_StateSquitterWalk:
 	cmp r2, #0
 	bne _080617B0
 	ldr r1, [r0]
-	ldr r3, _080617E0 @ =0x087FA1A0
+	ldr r3, _080617E0 @ =gAnim_Squitter_RunAway
 	cmp r1, r3
 	beq _080617B0
-	ldr r0, _080617E4 @ =0x087FA1B0
+	ldr r0, _080617E4 @ =gAnim_Squitter_Jump_1
 	cmp r1, r0
 	beq _080617B0
-	ldr r0, _080617E8 @ =0x087FA1A8
+	ldr r0, _080617E8 @ =gAnim_Squitter_Run
 	cmp r1, r0
 	beq _080617AC
 	mov r1, sb
@@ -3237,11 +3237,11 @@ _080617B0:
 	b _08061916
 	.hword 0x0000 @ alignment padding
 _080617E0:
-	.word 0x087FA1A0
+	.word gAnim_Squitter_RunAway
 _080617E4:
-	.word 0x087FA1B0
+	.word gAnim_Squitter_Jump_1
 _080617E8:
-	.word 0x087FA1A8
+	.word gAnim_Squitter_Run
 _080617EC:
 	adds r2, r5, #0
 	adds r2, #0x4c
@@ -3265,7 +3265,7 @@ _08061808:
 	ldrsh r0, [r0, r1]
 	cmp r0, #0
 	bne _08061824
-	ldr r2, _08061820 @ =0x08061C4D
+	ldr r2, _08061820 @ =Dixie_StateSquitterJump+1
 	str r2, [r4, #0x20]
 	str r0, [r4, #0x78]
 	b _0806185C
@@ -3282,7 +3282,7 @@ _08061824:
 	lsrs r7, r0, #0x10
 	cmp r7, #0
 	beq _08061844
-	ldr r2, _08061840 @ =0x0806195D
+	ldr r2, _08061840 @ =Dixie_StateSquitterRun+1
 	str r2, [r4, #0x20]
 	movs r0, #0
 	str r0, [r4, #0x78]
@@ -3298,7 +3298,7 @@ _08061844:
 	ands r0, r1
 	cmp r0, #0
 	bne _0806186C
-	ldr r2, _08061868 @ =0x0806139D
+	ldr r2, _08061868 @ =Dixie_StateSquitterIdle+1
 	str r2, [r4, #0x20]
 	str r7, [r4, #0x78]
 _0806185C:
@@ -3312,7 +3312,7 @@ _08061868:
 _0806186C:
 	mov r0, r8
 	ldr r1, [r0]
-	ldr r6, _08061880 @ =0x087FA1A0
+	ldr r6, _08061880 @ =gAnim_Squitter_RunAway
 	cmp r1, r6
 	bne _08061884
 	adds r0, r4, #0
@@ -3320,12 +3320,12 @@ _0806186C:
 	bl Dixie_SquitterAnimWalk
 	b _080618A6
 _08061880:
-	.word 0x087FA1A0
+	.word gAnim_Squitter_RunAway
 _08061884:
-	ldr r0, _080618F0 @ =0x087FA1B0
+	ldr r0, _080618F0 @ =gAnim_Squitter_Jump_1
 	cmp r1, r0
 	beq _08061890
-	ldr r0, _080618F4 @ =0x087FA1B8
+	ldr r0, _080618F4 @ =gAnim_Squitter_Jump_2
 	cmp r1, r0
 	bne _080618A6
 _08061890:
@@ -3376,9 +3376,9 @@ _080618D2:
 	bl Hitbox_Init
 	b _08061906
 _080618F0:
-	.word 0x087FA1B0
+	.word gAnim_Squitter_Jump_1
 _080618F4:
-	.word 0x087FA1B8
+	.word gAnim_Squitter_Jump_2
 _080618F8:
 	.word gGameState
 _080618FC:
@@ -3449,10 +3449,10 @@ Dixie_StateSquitterRun:
 	cmp r2, #0
 	bne _08061990
 	ldr r1, [r6]
-	ldr r3, _080619C0 @ =0x087FA1A8
+	ldr r3, _080619C0 @ =gAnim_Squitter_Run
 	cmp r1, r3
 	beq _08061990
-	ldr r0, _080619C4 @ =0x087FA1A0
+	ldr r0, _080619C4 @ =gAnim_Squitter_RunAway
 	cmp r1, r0
 	beq _0806198E
 	mov r1, r8
@@ -3485,9 +3485,9 @@ _08061990:
 	b _08061AE6
 	.hword 0x0000 @ alignment padding
 _080619C0:
-	.word 0x087FA1A8
+	.word gAnim_Squitter_Run
 _080619C4:
-	.word 0x087FA1A0
+	.word gAnim_Squitter_RunAway
 _080619C8:
 	adds r2, r5, #0
 	adds r2, #0x4c
@@ -3511,7 +3511,7 @@ _080619E4:
 	ldrsh r0, [r0, r1]
 	cmp r0, #0
 	bne _080619FC
-	ldr r2, _080619F8 @ =0x08061C4D
+	ldr r2, _080619F8 @ =Dixie_StateSquitterJump+1
 	b _08061A22
 	.hword 0x0000 @ alignment padding
 _080619F8:
@@ -3524,7 +3524,7 @@ _080619FC:
 	ands r0, r1
 	cmp r0, #0
 	bne _08061A14
-	ldr r2, _08061A10 @ =0x0806139D
+	ldr r2, _08061A10 @ =Dixie_StateSquitterIdle+1
 	b _08061A22
 	.hword 0x0000 @ alignment padding
 _08061A10:
@@ -3536,7 +3536,7 @@ _08061A14:
 	lsrs r0, r0, #0x10
 	cmp r0, #0
 	bne _08061A34
-	ldr r2, _08061A30 @ =0x08061771
+	ldr r2, _08061A30 @ =Dixie_StateSquitterWalk+1
 _08061A22:
 	str r2, [r4, #0x20]
 	str r0, [r4, #0x78]
@@ -3551,7 +3551,7 @@ _08061A34:
 	adds r1, r5, #0
 	bl Dixie_SquitterRunAccelX
 	ldr r1, [r6]
-	ldr r7, _08061A50 @ =0x087FA1A8
+	ldr r7, _08061A50 @ =gAnim_Squitter_Run
 	cmp r1, r7
 	bne _08061A54
 	adds r0, r4, #0
@@ -3560,12 +3560,12 @@ _08061A34:
 	b _08061A76
 	.hword 0x0000 @ alignment padding
 _08061A50:
-	.word 0x087FA1A8
+	.word gAnim_Squitter_Run
 _08061A54:
-	ldr r0, _08061AC0 @ =0x087FA1B0
+	ldr r0, _08061AC0 @ =gAnim_Squitter_Jump_1
 	cmp r1, r0
 	beq _08061A60
-	ldr r0, _08061AC4 @ =0x087FA1B8
+	ldr r0, _08061AC4 @ =gAnim_Squitter_Jump_2
 	cmp r1, r0
 	bne _08061A76
 _08061A60:
@@ -3616,9 +3616,9 @@ _08061AA2:
 	bl Hitbox_Init
 	b _08061AD6
 _08061AC0:
-	.word 0x087FA1B0
+	.word gAnim_Squitter_Jump_1
 _08061AC4:
-	.word 0x087FA1B8
+	.word gAnim_Squitter_Jump_2
 _08061AC8:
 	.word gGameState
 _08061ACC:
@@ -3733,17 +3733,17 @@ Player_SquitterAnimLanding:
 	ldr r4, [r5, #0x7c]
 	bl Player_RambiAnimMove
 	ldr r1, [r4]
-	ldr r0, _08061BBC @ =0x087FA1B0
+	ldr r0, _08061BBC @ =gAnim_Squitter_Jump_1
 	cmp r1, r0
 	bne _08061BA2
 	ldr r0, [r5, #0x18]
 	movs r1, #0
 	str r1, [r0, #0x1c]
-	ldr r0, _08061BC0 @ =0x087FA1B8
+	ldr r0, _08061BC0 @ =gAnim_Squitter_Jump_2
 	str r0, [r4]
 _08061BA2:
 	ldr r1, [r4]
-	ldr r0, _08061BC0 @ =0x087FA1B8
+	ldr r0, _08061BC0 @ =gAnim_Squitter_Jump_2
 	cmp r1, r0
 	bne _08061BC4
 	movs r2, #0x80
@@ -3755,9 +3755,9 @@ _08061BA2:
 	movs r0, #1
 	b _08061BC6
 _08061BBC:
-	.word 0x087FA1B0
+	.word gAnim_Squitter_Jump_1
 _08061BC0:
-	.word 0x087FA1B8
+	.word gAnim_Squitter_Jump_2
 _08061BC4:
 	movs r0, #0
 _08061BC6:
@@ -3855,7 +3855,7 @@ Dixie_StateSquitterJump:
 	ldr r1, [r5, #0x78]
 	cmp r1, #0
 	bne _08061CC4
-	ldr r0, _08061CA8 @ =0x087FA1B0
+	ldr r0, _08061CA8 @ =gAnim_Squitter_Jump_1
 	str r0, [r2]
 	ldr r0, [r7, #0x18]
 	str r1, [r0, #0x1c]
@@ -3888,7 +3888,7 @@ Dixie_StateSquitterJump:
 	b _08061CB6
 	.hword 0x0000 @ alignment padding
 _08061CA8:
-	.word 0x087FA1B0
+	.word gAnim_Squitter_Jump_1
 _08061CAC:
 	ldr r0, _08061CF4 @ =0xFFFFFB80
 	str r0, [r4, #0x28]
@@ -4009,7 +4009,7 @@ _08061D74:
 	ands r0, r1
 	cmp r0, #0
 	beq _08061DA8
-	ldr r2, _08061DA4 @ =0x0806139D
+	ldr r2, _08061DA4 @ =Dixie_StateSquitterIdle+1
 	str r2, [r5, #0x20]
 	movs r0, #0
 	str r0, [r5, #0x78]
@@ -4028,7 +4028,7 @@ _08061DA8:
 _08061DB2:
 	mov r0, r8
 	ldr r1, [r0]
-	ldr r0, _08061DD0 @ =0x087FA1B0
+	ldr r0, _08061DD0 @ =gAnim_Squitter_Jump_1
 	cmp r1, r0
 	bne _08061DD4
 	movs r2, #0x80
@@ -4040,9 +4040,9 @@ _08061DB2:
 	bl Player_RambiAnimMove
 	b _08061DE2
 _08061DD0:
-	.word 0x087FA1B0
+	.word gAnim_Squitter_Jump_1
 _08061DD4:
-	ldr r0, _08061E34 @ =0x087FA1B8
+	ldr r0, _08061E34 @ =gAnim_Squitter_Jump_2
 	cmp r1, r0
 	bne _08061DE2
 	adds r0, r5, #0
@@ -4088,7 +4088,7 @@ _08061E0E:
 	bl Hitbox_Init
 	b _08061E46
 _08061E34:
-	.word 0x087FA1B8
+	.word gAnim_Squitter_Jump_2
 _08061E38:
 	.word gGameState
 _08061E3C:
@@ -4128,7 +4128,7 @@ Dixie_StateSquawks:
 	cmp r1, #0
 	bne _08061E9C
 	ldr r0, [r2]
-	ldr r2, _08061ED8 @ =0x087FA1C8
+	ldr r2, _08061ED8 @ =gAnim_Squawks_Wait
 	cmp r0, r2
 	beq _08061E8E
 	mov r3, r8
@@ -4137,7 +4137,7 @@ Dixie_StateSquawks:
 	str r1, [r0, #0x1c]
 _08061E8E:
 	ldr r0, [r4, #0x58]
-	ldr r2, _08061EDC @ =0x087FB04C
+	ldr r2, _08061EDC @ =gAnim_Dixie_Squawks
 	cmp r0, r2
 	beq _08061E9C
 	str r2, [r4, #0x58]
@@ -4174,9 +4174,9 @@ _08061E9C:
 	b _080621C2
 	.hword 0x0000 @ alignment padding
 _08061ED8:
-	.word 0x087FA1C8
+	.word gAnim_Squawks_Wait
 _08061EDC:
-	.word 0x087FB04C
+	.word gAnim_Dixie_Squawks
 _08061EE0:
 	movs r1, #0xc0
 	lsls r1, r1, #1
@@ -4207,7 +4207,7 @@ _08061EE0:
 	adds r0, r5, #0
 	adds r1, r4, #0
 	bl Player_LeaveAnimalDefault
-	ldr r0, _08061F24 @ =0x08045D01
+	ldr r0, _08061F24 @ =Squawks_StateLeave+1
 	str r0, [r6, #0x20]
 	str r7, [r6, #0x78]
 	b _080621C2
@@ -4350,7 +4350,7 @@ _08061FFE:
 	ldrsh r1, [r2, r0]
 	cmp r1, #0
 	bne _08062030
-	ldr r0, _08062050 @ =0x087FA1D8
+	ldr r0, _08062050 @ =gAnim_Squawks_Stand
 	mov r3, r8
 	str r0, [r3]
 	ldr r0, [r6, #0x18]
@@ -4360,7 +4360,7 @@ _08061FFE:
 _08062030:
 	mov r0, r8
 	ldr r1, [r0]
-	ldr r7, _08062054 @ =0x087FA1C8
+	ldr r7, _08062054 @ =gAnim_Squawks_Wait
 	cmp r1, r7
 	bne _08062074
 	movs r1, #0xe4
@@ -4374,9 +4374,9 @@ _08062030:
 	bl Dixie_SquawksAnimFlap
 	b _08062100
 _08062050:
-	.word 0x087FA1D8
+	.word gAnim_Squawks_Stand
 _08062054:
-	.word 0x087FA1C8
+	.word gAnim_Squawks_Wait
 _08062058:
 	ldr r1, [r4, #0x58]
 	movs r2, #0x80
@@ -4391,7 +4391,7 @@ _08062058:
 	bl Actor_SetScriptKeepTime
 	b _08062100
 _08062074:
-	ldr r0, _080620A0 @ =0x087FA1D8
+	ldr r0, _080620A0 @ =gAnim_Squawks_Stand
 	cmp r1, r0
 	bne _08062100
 	adds r0, r5, #0
@@ -4412,7 +4412,7 @@ _08062074:
 	b _08062100
 	.hword 0x0000 @ alignment padding
 _080620A0:
-	.word 0x087FA1D8
+	.word gAnim_Squawks_Stand
 _080620A4:
 	ldr r1, [r6, #0x18]
 	ldr r0, [r1, #0x1c]
@@ -4836,14 +4836,15 @@ _08062380:
 	cmp r0, #5
 	bhi _0806241A
 	lsls r0, r0, #2
-	ldr r1, _080623AC @ =0x080623B0
+	ldr r1, _080623AC @ =_080623B0
 	adds r0, r0, r1
 	ldr r0, [r0]
 	mov pc, r0
 _080623A8:
 	.word gPlayerData
 _080623AC:
-	.word 0x080623B0
+	.word _080623B0
+_080623B0: @ jump table
 	.word _080623C8
 	.word _080623DC
 	.word _080623D2
@@ -4925,18 +4926,18 @@ _08062448:
 	ldr r4, [r0]
 	cmp r4, #0
 	bne _08062470
-	ldr r0, _08062468 @ =0x087FB260
+	ldr r0, _08062468 @ =gAnim_Dixie_BarrelPickUp
 	str r0, [r7, #0x58]
 	adds r0, r5, #0
 	movs r1, #0x40
 	movs r2, #0x30
 	bl Player_RecordActionMasked
-	ldr r2, _0806246C @ =0x080585B1
+	ldr r2, _0806246C @ =Dixie_StateStand+1
 	str r2, [r5, #0x20]
 	str r4, [r5, #0x78]
 	b _08062608
 _08062468:
-	.word 0x087FB260
+	.word gAnim_Dixie_BarrelPickUp
 _0806246C:
 	.word Dixie_StateStand+1
 _08062470:
@@ -4948,7 +4949,7 @@ _08062470:
 	beq _08062480
 	b _080625BC
 _08062480:
-	ldr r0, _080624A4 @ =0x087FB258
+	ldr r0, _080624A4 @ =gAnim_Dixie_BarrelSetDown
 	str r0, [r7, #0x58]
 	ldr r0, [r5, #0x18]
 	str r1, [r0, #0x1c]
@@ -4966,7 +4967,7 @@ _08062480:
 	b _080624AE
 	.hword 0x0000 @ alignment padding
 _080624A4:
-	.word 0x087FB258
+	.word gAnim_Dixie_BarrelSetDown
 _080624A8:
 	ldr r1, _080624D0 @ =0xFFFFFF00
 	cmp r0, r1
@@ -5015,9 +5016,9 @@ _080624EC:
 	beq _08062584
 	b _08062598
 _080624FA:
-	ldr r0, _0806250C @ =0x08049D99
+	ldr r0, _0806250C @ =Barrel_StateHeld+1
 	str r0, [r4, #0x20]
-	ldr r0, _08062510 @ =0x087FA2F4
+	ldr r0, _08062510 @ =gAnim_HeldDixie_SetDown_1
 	str r0, [r6, #0x14]
 	ldr r1, [r4, #0x18]
 	movs r0, #0
@@ -5027,11 +5028,11 @@ _080624FA:
 _0806250C:
 	.word Barrel_StateHeld+1
 _08062510:
-	.word 0x087FA2F4
+	.word gAnim_HeldDixie_SetDown_1
 _08062514:
-	ldr r0, _08062524 @ =0x080496D1
+	ldr r0, _08062524 @ =Crate_StateHeld+1
 	str r0, [r4, #0x20]
-	ldr r0, _08062528 @ =0x087FA324
+	ldr r0, _08062528 @ =gAnim_HeldDixie_SetDown_2
 	str r0, [r6, #0x14]
 	ldr r1, [r4, #0x18]
 	movs r0, #0
@@ -5040,11 +5041,11 @@ _08062514:
 _08062524:
 	.word Crate_StateHeld+1
 _08062528:
-	.word 0x087FA324
+	.word gAnim_HeldDixie_SetDown_2
 _0806252C:
-	ldr r0, _0806253C @ =0x0804C5D9
+	ldr r0, _0806253C @ =TntBarrel_StateHeld+1
 	str r0, [r4, #0x20]
-	ldr r0, _08062540 @ =0x087FA354
+	ldr r0, _08062540 @ =gAnim_HeldDixie_SetDown_3
 	str r0, [r6, #0x14]
 	ldr r1, [r4, #0x18]
 	movs r0, #0
@@ -5053,11 +5054,11 @@ _0806252C:
 _0806253C:
 	.word TntBarrel_StateHeld+1
 _08062540:
-	.word 0x087FA354
+	.word gAnim_HeldDixie_SetDown_3
 _08062544:
-	ldr r0, _08062554 @ =0x0804CF71
+	ldr r0, _08062554 @ =DkBarrel_StateHeld+1
 	str r0, [r4, #0x20]
-	ldr r0, _08062558 @ =0x087FA384
+	ldr r0, _08062558 @ =gAnim_HeldDixie_SetDown_4
 	str r0, [r6, #0x14]
 	ldr r1, [r4, #0x18]
 	movs r0, #0
@@ -5066,11 +5067,11 @@ _08062544:
 _08062554:
 	.word DkBarrel_StateHeld+1
 _08062558:
-	.word 0x087FA384
+	.word gAnim_HeldDixie_SetDown_4
 _0806255C:
-	ldr r0, _0806256C @ =0x08048DC1
+	ldr r0, _0806256C @ =Cannonball_StateHeld+1
 	str r0, [r4, #0x20]
-	ldr r0, _08062570 @ =0x087FA3B4
+	ldr r0, _08062570 @ =gAnim_HeldDixie_SetDown_5
 	str r0, [r6, #0x14]
 	ldr r1, [r4, #0x18]
 	movs r0, #0
@@ -5079,9 +5080,9 @@ _0806255C:
 _0806256C:
 	.word Cannonball_StateHeld+1
 _08062570:
-	.word 0x087FA3B4
+	.word gAnim_HeldDixie_SetDown_5
 _08062574:
-	ldr r0, _08062580 @ =0x08048601
+	ldr r0, _08062580 @ =KrowEggProp_StateHeld+1
 	str r0, [r4, #0x20]
 _08062578:
 	adds r0, r6, #0
@@ -5095,7 +5096,7 @@ _08062584:
 	bl HeldEnemy_SetHeldState
 	b _08062598
 _0806258E:
-	ldr r0, _080625DC @ =0x08047C39
+	ldr r0, _080625DC @ =TreasureChest_StateHeld+1
 	str r0, [r4, #0x20]
 	adds r0, r6, #0
 	bl CarriedObject_Reset
@@ -5150,7 +5151,7 @@ _080625F0:
 	bl AnimChannel_SetScript
 	cmp r0, #0
 	beq _08062618
-	ldr r2, _08062614 @ =0x0806264D
+	ldr r2, _08062614 @ =Dixie_StateBarrelCarryIdle+1
 	str r2, [r5, #0x20]
 	movs r0, #0
 	str r0, [r5, #0x78]
@@ -5205,7 +5206,7 @@ Dixie_StateBarrelCarryIdle:
 	ldr r4, [r0]
 	cmp r4, #0
 	bne _08062698
-	ldr r1, _08062690 @ =0x087FB260
+	ldr r1, _08062690 @ =gAnim_Dixie_BarrelPickUp
 	str r1, [r5, #0x58]
 	ldr r2, [r6, #0x18]
 	movs r3, #2
@@ -5220,12 +5221,12 @@ Dixie_StateBarrelCarryIdle:
 	movs r1, #0x40
 	movs r2, #0x30
 	bl Player_RecordActionMasked
-	ldr r2, _08062694 @ =0x080585B1
+	ldr r2, _08062694 @ =Dixie_StateStand+1
 	str r2, [r6, #0x20]
 	str r4, [r6, #0x78]
 	b _080627DE
 _08062690:
-	.word 0x087FB260
+	.word gAnim_Dixie_BarrelPickUp
 _08062694:
 	.word Dixie_StateStand+1
 _08062698:
@@ -5263,12 +5264,12 @@ _080626B2:
 	ands r0, r1
 	cmp r0, #0
 	beq _080626E4
-	ldr r2, _080626E0 @ =0x08062C2D
+	ldr r2, _080626E0 @ =Dixie_StateBarrelSetDown+1
 	b _080627DA
 _080626E0:
 	.word Dixie_StateBarrelSetDown+1
 _080626E4:
-	ldr r2, _080626F0 @ =0x080634C1
+	ldr r2, _080626F0 @ =Dixie_StateBarrelThrow+1
 	str r2, [r6, #0x20]
 	movs r0, #0
 	str r0, [r6, #0x78]
@@ -5302,7 +5303,7 @@ _080626F4:
 	cmp r0, #0
 	beq _08062730
 _08062726:
-	ldr r2, _0806272C @ =0x080632ED
+	ldr r2, _0806272C @ =Dixie_StateBarrelCarryJump+1
 	b _080627DA
 	.hword 0x0000 @ alignment padding
 _0806272C:
@@ -5370,7 +5371,7 @@ _0806277C:
 _080627AC:
 	.word gPlayerData
 _080627B0:
-	ldr r2, _080627BC @ =0x08062EAD
+	ldr r2, _080627BC @ =Dixie_StateBarrelCarryWalk+1
 	str r2, [r6, #0x20]
 	movs r0, #0
 	str r0, [r6, #0x78]
@@ -5391,7 +5392,7 @@ _080627C0:
 	lsls r0, r0, #2
 	cmp r1, r0
 	ble _080627F4
-	ldr r2, _080627E8 @ =0x080632A5
+	ldr r2, _080627E8 @ =Dixie_StateBarrelCarryFall+1
 _080627DA:
 	str r2, [r6, #0x20]
 	str r3, [r6, #0x78]
@@ -5408,12 +5409,12 @@ _080627EC:
 	bl Dixie_BarrelCarryDecelX
 _080627F4:
 	ldr r1, [r5, #0x58]
-	ldr r7, _0806285C @ =0x087FB270
+	ldr r7, _0806285C @ =gAnim_Dixie_BarrelCarryWalk_1
 	cmp r1, r7
 	bne _080627FE
 	b _080629B0
 _080627FE:
-	ldr r0, _08062860 @ =0x087FB278
+	ldr r0, _08062860 @ =gAnim_Dixie_BarrelCarryWalk_2
 	cmp r1, r0
 	bne _080628EC
 	ldr r0, [r5, #0x24]
@@ -5423,7 +5424,7 @@ _080627FE:
 	b _080629A8
 _08062810:
 	ldr r1, [r5, #0x58]
-	ldr r0, _08062864 @ =0x087FB268
+	ldr r0, _08062864 @ =gAnim_Dixie_BarrelCarryIdle_2
 	cmp r1, r0
 	bne _0806281A
 	b _080629A8
@@ -5464,11 +5465,11 @@ _08062848:
 	b _080629A8
 	.hword 0x0000 @ alignment padding
 _0806285C:
-	.word 0x087FB270
+	.word gAnim_Dixie_BarrelCarryWalk_1
 _08062860:
-	.word 0x087FB278
+	.word gAnim_Dixie_BarrelCarryWalk_2
 _08062864:
-	.word 0x087FB268
+	.word gAnim_Dixie_BarrelCarryIdle_2
 _08062868:
 	cmp r0, #0x14
 	beq _0806288C
@@ -5476,7 +5477,7 @@ _08062868:
 	beq _080628D4
 	b _080629A8
 _08062872:
-	ldr r1, _08062888 @ =0x087FA304
+	ldr r1, _08062888 @ =gAnim_HeldDixie_CarryWalk_1
 	mov r2, r8
 	str r1, [r2, #0x14]
 	ldr r2, [r4, #0x18]
@@ -5488,9 +5489,9 @@ _08062872:
 	b _0806296E
 	.hword 0x0000 @ alignment padding
 _08062888:
-	.word 0x087FA304
+	.word gAnim_HeldDixie_CarryWalk_1
 _0806288C:
-	ldr r1, _080628A0 @ =0x087FA334
+	ldr r1, _080628A0 @ =gAnim_HeldDixie_CarryWalk_3
 	mov r0, r8
 	str r1, [r0, #0x14]
 	ldr r2, [r4, #0x18]
@@ -5501,9 +5502,9 @@ _0806288C:
 	str r0, [r2, #0x1c]
 	b _0806296E
 _080628A0:
-	.word 0x087FA334
+	.word gAnim_HeldDixie_CarryWalk_3
 _080628A4:
-	ldr r1, _080628B8 @ =0x087FA364
+	ldr r1, _080628B8 @ =gAnim_HeldDixie_CarryWalk_5
 	mov r0, r8
 	str r1, [r0, #0x14]
 	ldr r2, [r4, #0x18]
@@ -5514,9 +5515,9 @@ _080628A4:
 	str r0, [r2, #0x1c]
 	b _0806296E
 _080628B8:
-	.word 0x087FA364
+	.word gAnim_HeldDixie_CarryWalk_5
 _080628BC:
-	ldr r1, _080628D0 @ =0x087FA394
+	ldr r1, _080628D0 @ =gAnim_HeldDixie_CarryWalk_7
 	mov r0, r8
 	str r1, [r0, #0x14]
 	ldr r2, [r4, #0x18]
@@ -5527,9 +5528,9 @@ _080628BC:
 	str r0, [r2, #0x1c]
 	b _0806296E
 _080628D0:
-	.word 0x087FA394
+	.word gAnim_HeldDixie_CarryWalk_7
 _080628D4:
-	ldr r1, _080628E8 @ =0x087FA3C4
+	ldr r1, _080628E8 @ =gAnim_HeldDixie_CarryWalk_9
 	mov r0, r8
 	str r1, [r0, #0x14]
 	ldr r2, [r4, #0x18]
@@ -5540,12 +5541,12 @@ _080628D4:
 	str r0, [r2, #0x1c]
 	b _0806296E
 _080628E8:
-	.word 0x087FA3C4
+	.word gAnim_HeldDixie_CarryWalk_9
 _080628EC:
-	ldr r0, _08062924 @ =0x087FB258
+	ldr r0, _08062924 @ =gAnim_Dixie_BarrelSetDown
 	cmp r1, r0
 	bne _0806297C
-	ldr r1, _08062928 @ =0x087FB268
+	ldr r1, _08062928 @ =gAnim_Dixie_BarrelCarryIdle_2
 	str r1, [r5, #0x58]
 	ldr r0, [r6, #0x18]
 	movs r7, #0
@@ -5570,9 +5571,9 @@ _080628EC:
 	b _080629A8
 	.hword 0x0000 @ alignment padding
 _08062924:
-	.word 0x087FB258
+	.word gAnim_Dixie_BarrelSetDown
 _08062928:
-	.word 0x087FB268
+	.word gAnim_Dixie_BarrelCarryIdle_2
 _0806292C:
 	cmp r0, #0x14
 	beq _08062944
@@ -5580,34 +5581,34 @@ _0806292C:
 	beq _08062964
 	b _080629A8
 _08062936:
-	ldr r1, _08062940 @ =0x087FA2FC
+	ldr r1, _08062940 @ =gAnim_HeldDixie_CarryIdle_1
 	mov r2, r8
 	str r1, [r2, #0x14]
 	b _0806296A
 	.hword 0x0000 @ alignment padding
 _08062940:
-	.word 0x087FA2FC
+	.word gAnim_HeldDixie_CarryIdle_1
 _08062944:
-	ldr r1, _08062948 @ =0x087FA32C
+	ldr r1, _08062948 @ =gAnim_HeldDixie_CarryIdle_2
 	b _08062966
 _08062948:
-	.word 0x087FA32C
+	.word gAnim_HeldDixie_CarryIdle_2
 _0806294C:
-	ldr r1, _08062954 @ =0x087FA35C
+	ldr r1, _08062954 @ =gAnim_HeldDixie_CarryIdle_3
 	mov r0, r8
 	str r1, [r0, #0x14]
 	b _0806296A
 _08062954:
-	.word 0x087FA35C
+	.word gAnim_HeldDixie_CarryIdle_3
 _08062958:
-	ldr r1, _08062960 @ =0x087FA38C
+	ldr r1, _08062960 @ =gAnim_HeldDixie_CarryIdle_4
 	mov r2, r8
 	str r1, [r2, #0x14]
 	b _0806296A
 _08062960:
-	.word 0x087FA38C
+	.word gAnim_HeldDixie_CarryIdle_4
 _08062964:
-	ldr r1, _08062978 @ =0x087FA3BC
+	ldr r1, _08062978 @ =gAnim_HeldDixie_CarryIdle_5
 _08062966:
 	mov r3, r8
 	str r1, [r3, #0x14]
@@ -5620,9 +5621,9 @@ _0806296E:
 	bl Actor_SetScriptKeepTime
 	b _080629A8
 _08062978:
-	.word 0x087FA3BC
+	.word gAnim_HeldDixie_CarryIdle_5
 _0806297C:
-	ldr r0, _080629D0 @ =0x087FB268
+	ldr r0, _080629D0 @ =gAnim_Dixie_BarrelCarryIdle_2
 	cmp r1, r0
 	bne _080629A8
 	adds r0, r5, #0
@@ -5630,7 +5631,7 @@ _0806297C:
 	ldrb r0, [r0]
 	cmp r0, #0
 	beq _080629A8
-	ldr r2, _080629D4 @ =0x087FB024
+	ldr r2, _080629D4 @ =gAnim_Dixie_BarrelCarryIdle_1
 	cmp r1, r2
 	beq _080629A8
 	adds r0, r5, #0
@@ -5646,7 +5647,7 @@ _0806297C:
 	str r0, [r1, #0x1c]
 _080629A8:
 	ldr r1, [r5, #0x58]
-	ldr r0, _080629D8 @ =0x087FB270
+	ldr r0, _080629D8 @ =gAnim_Dixie_BarrelCarryWalk_1
 	cmp r1, r0
 	bne _08062A94
 _080629B0:
@@ -5667,11 +5668,11 @@ _080629B0:
 	b _080629EE
 	.hword 0x0000 @ alignment padding
 _080629D0:
-	.word 0x087FB268
+	.word gAnim_Dixie_BarrelCarryIdle_2
 _080629D4:
-	.word 0x087FB024
+	.word gAnim_Dixie_BarrelCarryIdle_1
 _080629D8:
-	.word 0x087FB270
+	.word gAnim_Dixie_BarrelCarryWalk_1
 _080629DC:
 	cmp r0, #0x2a
 	bne _080629EE
@@ -5692,7 +5693,7 @@ _080629EE:
 	bne _08062A00
 	b _08062BF4
 _08062A00:
-	ldr r1, _08062A34 @ =0x087FB268
+	ldr r1, _08062A34 @ =gAnim_Dixie_BarrelCarryIdle_2
 	str r1, [r5, #0x58]
 	ldr r0, [r6, #0x18]
 	movs r5, #0
@@ -5720,7 +5721,7 @@ _08062A22:
 	beq _08062A74
 	b _08062BF4
 _08062A34:
-	.word 0x087FB268
+	.word gAnim_Dixie_BarrelCarryIdle_2
 _08062A38:
 	cmp r0, #0x14
 	beq _08062A54
@@ -5728,7 +5729,7 @@ _08062A38:
 	beq _08062A84
 	b _08062BF4
 _08062A42:
-	ldr r1, _08062A50 @ =0x087FA2FC
+	ldr r1, _08062A50 @ =gAnim_HeldDixie_CarryIdle_1
 	mov r0, r8
 	str r1, [r0, #0x14]
 	ldr r0, [r4, #0x18]
@@ -5736,45 +5737,45 @@ _08062A42:
 	b _08062B92
 	.hword 0x0000 @ alignment padding
 _08062A50:
-	.word 0x087FA2FC
+	.word gAnim_HeldDixie_CarryIdle_1
 _08062A54:
-	ldr r1, _08062A60 @ =0x087FA32C
+	ldr r1, _08062A60 @ =gAnim_HeldDixie_CarryIdle_2
 	mov r2, r8
 	str r1, [r2, #0x14]
 	ldr r0, [r4, #0x18]
 	str r5, [r0, #0x1c]
 	b _08062B92
 _08062A60:
-	.word 0x087FA32C
+	.word gAnim_HeldDixie_CarryIdle_2
 _08062A64:
-	ldr r1, _08062A70 @ =0x087FA35C
+	ldr r1, _08062A70 @ =gAnim_HeldDixie_CarryIdle_3
 	mov r3, r8
 	str r1, [r3, #0x14]
 	ldr r0, [r4, #0x18]
 	str r5, [r0, #0x1c]
 	b _08062B92
 _08062A70:
-	.word 0x087FA35C
+	.word gAnim_HeldDixie_CarryIdle_3
 _08062A74:
-	ldr r1, _08062A80 @ =0x087FA38C
+	ldr r1, _08062A80 @ =gAnim_HeldDixie_CarryIdle_4
 	mov r0, r8
 	str r1, [r0, #0x14]
 	ldr r0, [r4, #0x18]
 	str r5, [r0, #0x1c]
 	b _08062B92
 _08062A80:
-	.word 0x087FA38C
+	.word gAnim_HeldDixie_CarryIdle_4
 _08062A84:
-	ldr r1, _08062A90 @ =0x087FA3BC
+	ldr r1, _08062A90 @ =gAnim_HeldDixie_CarryIdle_5
 	mov r2, r8
 	str r1, [r2, #0x14]
 	ldr r0, [r4, #0x18]
 	str r5, [r0, #0x1c]
 	b _08062B92
 _08062A90:
-	.word 0x087FA3BC
+	.word gAnim_HeldDixie_CarryIdle_5
 _08062A94:
-	ldr r0, _08062AA4 @ =0x087FB278
+	ldr r0, _08062AA4 @ =gAnim_Dixie_BarrelCarryWalk_2
 	cmp r1, r0
 	bne _08062AA8
 	adds r0, r6, #0
@@ -5782,9 +5783,9 @@ _08062A94:
 	bl Dixie_BarrelCarryAnimWalk
 	b _08062BF4
 _08062AA4:
-	.word 0x087FB278
+	.word gAnim_Dixie_BarrelCarryWalk_2
 _08062AA8:
-	ldr r7, _08062ACC @ =0x087FB268
+	ldr r7, _08062ACC @ =gAnim_Dixie_BarrelCarryIdle_2
 	cmp r1, r7
 	bne _08062AEC
 	movs r3, #0x14
@@ -5803,7 +5804,7 @@ _08062AA8:
 	beq _08062AD4
 	b _08062AE0
 _08062ACC:
-	.word 0x087FB268
+	.word gAnim_Dixie_BarrelCarryIdle_2
 _08062AD0:
 	cmp r0, #0x2a
 	bne _08062AE0
@@ -5820,10 +5821,10 @@ _08062AE0:
 	bl Actor_SetScriptKeepTime
 	b _08062BF4
 _08062AEC:
-	ldr r0, _08062B38 @ =0x087FB280
+	ldr r0, _08062B38 @ =gAnim_Dixie_BarrelCarryFall
 	cmp r1, r0
 	beq _08062AF8
-	ldr r0, _08062B3C @ =0x087FB288
+	ldr r0, _08062B3C @ =gAnim_Dixie_BarrelCarryJump
 	cmp r1, r0
 	bne _08062BA0
 _08062AF8:
@@ -5859,9 +5860,9 @@ _08062B06:
 	b _08062BF4
 	.hword 0x0000 @ alignment padding
 _08062B38:
-	.word 0x087FB280
+	.word gAnim_Dixie_BarrelCarryFall
 _08062B3C:
-	.word 0x087FB288
+	.word gAnim_Dixie_BarrelCarryJump
 _08062B40:
 	cmp r0, #0x14
 	beq _08062B5C
@@ -5871,42 +5872,42 @@ _08062B40:
 _08062B4A:
 	ldr r0, [r4, #0x18]
 	str r5, [r0, #0x1c]
-	ldr r1, _08062B58 @ =0x087FA2FC
+	ldr r1, _08062B58 @ =gAnim_HeldDixie_CarryIdle_1
 	mov r2, r8
 	str r1, [r2, #0x14]
 	b _08062B92
 	.hword 0x0000 @ alignment padding
 _08062B58:
-	.word 0x087FA2FC
+	.word gAnim_HeldDixie_CarryIdle_1
 _08062B5C:
 	ldr r0, [r4, #0x18]
 	str r5, [r0, #0x1c]
-	ldr r1, _08062B64 @ =0x087FA32C
+	ldr r1, _08062B64 @ =gAnim_HeldDixie_CarryIdle_2
 	b _08062B8E
 _08062B64:
-	.word 0x087FA32C
+	.word gAnim_HeldDixie_CarryIdle_2
 _08062B68:
 	ldr r0, [r4, #0x18]
 	str r5, [r0, #0x1c]
-	ldr r1, _08062B74 @ =0x087FA35C
+	ldr r1, _08062B74 @ =gAnim_HeldDixie_CarryIdle_3
 	mov r0, r8
 	str r1, [r0, #0x14]
 	b _08062B92
 _08062B74:
-	.word 0x087FA35C
+	.word gAnim_HeldDixie_CarryIdle_3
 _08062B78:
 	ldr r0, [r4, #0x18]
 	str r5, [r0, #0x1c]
-	ldr r1, _08062B84 @ =0x087FA38C
+	ldr r1, _08062B84 @ =gAnim_HeldDixie_CarryIdle_4
 	mov r2, r8
 	str r1, [r2, #0x14]
 	b _08062B92
 _08062B84:
-	.word 0x087FA38C
+	.word gAnim_HeldDixie_CarryIdle_4
 _08062B88:
 	ldr r0, [r4, #0x18]
 	str r5, [r0, #0x1c]
-	ldr r1, _08062B9C @ =0x087FA3BC
+	ldr r1, _08062B9C @ =gAnim_HeldDixie_CarryIdle_5
 _08062B8E:
 	mov r3, r8
 	str r1, [r3, #0x14]
@@ -5916,9 +5917,9 @@ _08062B92:
 	bl Actor_SetScriptKeepTime
 	b _08062BF4
 _08062B9C:
-	.word 0x087FA3BC
+	.word gAnim_HeldDixie_CarryIdle_5
 _08062BA0:
-	ldr r0, _08062C24 @ =0x087FB024
+	ldr r0, _08062C24 @ =gAnim_Dixie_BarrelCarryIdle_1
 	cmp r1, r0
 	bne _08062BF4
 	ldr r0, [r6, #0x18]
@@ -5954,7 +5955,7 @@ _08062BDC:
 	bl Actor_SetScript
 	cmp r0, #0
 	beq _08062BF4
-	ldr r0, _08062C28 @ =0x087FB268
+	ldr r0, _08062C28 @ =gAnim_Dixie_BarrelCarryIdle_2
 	str r0, [r5, #0x58]
 	ldr r1, [r6, #0x18]
 	movs r0, #0
@@ -5984,9 +5985,9 @@ _08062C12:
 	bx r0
 	.hword 0x0000 @ alignment padding
 _08062C24:
-	.word 0x087FB024
+	.word gAnim_Dixie_BarrelCarryIdle_1
 _08062C28:
-	.word 0x087FB268
+	.word gAnim_Dixie_BarrelCarryIdle_2
 
 	thumb_func_start Dixie_StateBarrelSetDown
 Dixie_StateBarrelSetDown:
@@ -6007,7 +6008,7 @@ _08062C48:
 	ldr r0, [r5, #0x78]
 	cmp r0, #0
 	bne _08062D18
-	ldr r0, _08062C84 @ =0x087FB258
+	ldr r0, _08062C84 @ =gAnim_Dixie_BarrelSetDown
 	str r0, [r7, #0x58]
 	ldr r1, [r5, #0x18]
 	movs r2, #2
@@ -6035,7 +6036,7 @@ _08062C48:
 	b _08062CDC
 	.hword 0x0000 @ alignment padding
 _08062C84:
-	.word 0x087FB258
+	.word gAnim_Dixie_BarrelSetDown
 _08062C88:
 	.word 0xFFFFFF00
 _08062C8C:
@@ -6047,36 +6048,36 @@ _08062C8C:
 _08062C96:
 	ldr r2, [r4, #0x18]
 	mov ip, r2
-	ldr r1, _08062CA0 @ =0x087FA2F4
+	ldr r1, _08062CA0 @ =gAnim_HeldDixie_SetDown_1
 	b _08062CCE
 	.hword 0x0000 @ alignment padding
 _08062CA0:
-	.word 0x087FA2F4
+	.word gAnim_HeldDixie_SetDown_1
 _08062CA4:
 	ldr r0, [r4, #0x18]
 	mov ip, r0
-	ldr r1, _08062CAC @ =0x087FA324
+	ldr r1, _08062CAC @ =gAnim_HeldDixie_SetDown_2
 	b _08062CCE
 _08062CAC:
-	.word 0x087FA324
+	.word gAnim_HeldDixie_SetDown_2
 _08062CB0:
 	ldr r0, [r4, #0x18]
 	mov ip, r0
-	ldr r1, _08062CB8 @ =0x087FA354
+	ldr r1, _08062CB8 @ =gAnim_HeldDixie_SetDown_3
 	b _08062CCE
 _08062CB8:
-	.word 0x087FA354
+	.word gAnim_HeldDixie_SetDown_3
 _08062CBC:
 	ldr r0, [r4, #0x18]
 	mov ip, r0
-	ldr r1, _08062CC4 @ =0x087FA384
+	ldr r1, _08062CC4 @ =gAnim_HeldDixie_SetDown_4
 	b _08062CCE
 _08062CC4:
-	.word 0x087FA384
+	.word gAnim_HeldDixie_SetDown_4
 _08062CC8:
 	ldr r0, [r4, #0x18]
 	mov ip, r0
-	ldr r1, _08062D0C @ =0x087FA3B4
+	ldr r1, _08062D0C @ =gAnim_HeldDixie_SetDown_5
 _08062CCE:
 	movs r2, #2
 	ldrsh r0, [r1, r2]
@@ -6108,7 +6109,7 @@ _08062CFC:
 	ble _08062D18
 	b _08062D16
 _08062D0C:
-	.word 0x087FA3B4
+	.word gAnim_HeldDixie_SetDown_5
 _08062D10:
 	ldr r1, _08062D3C @ =0xFFFFFF00
 	cmp r0, r1
@@ -6152,7 +6153,7 @@ _08062D4E:
 	adds r2, r0, #0
 	cmp r2, #0
 	beq _08062D84
-	ldr r4, _08062D80 @ =0x080585B1
+	ldr r4, _08062D80 @ =Dixie_StateStand+1
 	str r4, [r5, #0x20]
 	movs r0, #0
 	str r0, [r5, #0x78]
@@ -6225,7 +6226,7 @@ _08062DDE:
 	strb r2, [r0, #0x14]
 	ldr r0, [r4, #0x18]
 	strh r2, [r0, #0x16]
-	ldr r0, _08062DF0 @ =0x08049D45
+	ldr r0, _08062DF0 @ =Barrel_StateIdle+1
 	b _08062E5E
 	.hword 0x0000 @ alignment padding
 _08062DF0:
@@ -6237,7 +6238,7 @@ _08062DF4:
 	strb r2, [r0, #0x14]
 	ldr r0, [r4, #0x18]
 	strh r2, [r0, #0x16]
-	ldr r0, _08062E04 @ =0x0804967D
+	ldr r0, _08062E04 @ =Crate_StateIdle+1
 	b _08062E5E
 _08062E04:
 	.word Crate_StateIdle+1
@@ -6248,7 +6249,7 @@ _08062E08:
 	strb r2, [r0, #0x14]
 	ldr r0, [r4, #0x18]
 	strh r2, [r0, #0x16]
-	ldr r0, _08062E18 @ =0x0804C585
+	ldr r0, _08062E18 @ =TntBarrel_StateIdle+1
 	b _08062E5E
 _08062E18:
 	.word TntBarrel_StateIdle+1
@@ -6260,7 +6261,7 @@ _08062E1C:
 	strb r0, [r1, #0x14]
 	ldr r0, [r4, #0x18]
 	strh r2, [r0, #0x16]
-	ldr r0, _08062E30 @ =0x0804CF09
+	ldr r0, _08062E30 @ =DkBarrel_StateIdle+1
 	b _08062E5E
 	.hword 0x0000 @ alignment padding
 _08062E30:
@@ -6272,7 +6273,7 @@ _08062E34:
 	strb r2, [r0, #0x14]
 	ldr r0, [r4, #0x18]
 	strh r2, [r0, #0x16]
-	ldr r0, _08062E44 @ =0x08048D5D
+	ldr r0, _08062E44 @ =Cannonball_StateIdle+1
 	b _08062E5E
 _08062E44:
 	.word Cannonball_StateIdle+1
@@ -6282,13 +6283,13 @@ _08062E48:
 	bl HeldEnemy_SetPutDownState
 	b _08062E60
 _08062E52:
-	ldr r0, _08062E58 @ =0x08047BD5
+	ldr r0, _08062E58 @ =TreasureChest_StateIdle+1
 	b _08062E5E
 	.hword 0x0000 @ alignment padding
 _08062E58:
 	.word TreasureChest_StateIdle+1
 _08062E5C:
-	ldr r0, _08062EA4 @ =0x080485B1
+	ldr r0, _08062EA4 @ =KrowEggProp_StateIdle+1
 _08062E5E:
 	str r0, [r4, #0x20]
 _08062E60:
@@ -6343,7 +6344,7 @@ Dixie_StateBarrelCarryWalk:
 	ldr r5, [r0]
 	cmp r5, #0
 	bne _08062EF0
-	ldr r1, _08062EE8 @ =0x087FB260
+	ldr r1, _08062EE8 @ =gAnim_Dixie_BarrelPickUp
 	str r1, [r6, #0x58]
 	ldr r2, [r4, #0x18]
 	movs r3, #2
@@ -6358,12 +6359,12 @@ Dixie_StateBarrelCarryWalk:
 	movs r1, #0x40
 	movs r2, #0x30
 	bl Player_RecordActionMasked
-	ldr r2, _08062EEC @ =0x080585B1
+	ldr r2, _08062EEC @ =Dixie_StateStand+1
 	str r2, [r4, #0x20]
 	str r5, [r4, #0x78]
 	b _0806306A
 _08062EE8:
-	.word 0x087FB260
+	.word gAnim_Dixie_BarrelPickUp
 _08062EEC:
 	.word Dixie_StateStand+1
 _08062EF0:
@@ -6374,10 +6375,10 @@ _08062EF0:
 	cmp r1, #0
 	bne _08062F8E
 	ldr r2, [r6, #0x58]
-	ldr r7, _08062F30 @ =0x087FB270
+	ldr r7, _08062F30 @ =gAnim_Dixie_BarrelCarryWalk_1
 	cmp r2, r7
 	beq _08062F8E
-	ldr r0, _08062F34 @ =0x087FB278
+	ldr r0, _08062F34 @ =gAnim_Dixie_BarrelCarryWalk_2
 	cmp r2, r0
 	beq _08062F8E
 	ldr r0, [r4, #0x18]
@@ -6399,9 +6400,9 @@ _08062EF0:
 	beq _08062F74
 	b _08062F8E
 _08062F30:
-	.word 0x087FB270
+	.word gAnim_Dixie_BarrelCarryWalk_1
 _08062F34:
-	.word 0x087FB278
+	.word gAnim_Dixie_BarrelCarryWalk_2
 _08062F38:
 	cmp r0, #0x14
 	beq _08062F5C
@@ -6419,31 +6420,31 @@ _08062F42:
 _08062F50:
 	ldr r0, [r5, #0x18]
 	str r1, [r0, #0x1c]
-	ldr r0, _08062F58 @ =0x087FA304
+	ldr r0, _08062F58 @ =gAnim_HeldDixie_CarryWalk_1
 	b _08062F8C
 _08062F58:
-	.word 0x087FA304
+	.word gAnim_HeldDixie_CarryWalk_1
 _08062F5C:
 	ldr r0, [r5, #0x18]
 	str r1, [r0, #0x1c]
-	ldr r0, _08062F64 @ =0x087FA334
+	ldr r0, _08062F64 @ =gAnim_HeldDixie_CarryWalk_3
 	b _08062F8C
 _08062F64:
-	.word 0x087FA334
+	.word gAnim_HeldDixie_CarryWalk_3
 _08062F68:
 	ldr r0, [r5, #0x18]
 	str r1, [r0, #0x1c]
-	ldr r0, _08062F70 @ =0x087FA364
+	ldr r0, _08062F70 @ =gAnim_HeldDixie_CarryWalk_5
 	b _08062F8C
 _08062F70:
-	.word 0x087FA364
+	.word gAnim_HeldDixie_CarryWalk_5
 _08062F74:
 	ldr r0, [r5, #0x18]
 	str r1, [r0, #0x1c]
-	ldr r0, _08062F7C @ =0x087FA394
+	ldr r0, _08062F7C @ =gAnim_HeldDixie_CarryWalk_7
 	b _08062F8C
 _08062F7C:
-	.word 0x087FA394
+	.word gAnim_HeldDixie_CarryWalk_7
 _08062F80:
 	ldr r0, [r5, #0x18]
 	b _08062F88
@@ -6452,7 +6453,7 @@ _08062F84:
 	movs r1, #0
 _08062F88:
 	str r1, [r0, #0x1c]
-	ldr r0, _08062FB4 @ =0x087FA3C4
+	ldr r0, _08062FB4 @ =gAnim_HeldDixie_CarryWalk_9
 _08062F8C:
 	str r0, [r3, #0x14]
 _08062F8E:
@@ -6471,13 +6472,13 @@ _08062F8E:
 	cmp r0, #0
 	beq _08062FBC
 _08062FAA:
-	ldr r2, _08062FB8 @ =0x080632ED
+	ldr r2, _08062FB8 @ =Dixie_StateBarrelCarryJump+1
 	str r2, [r4, #0x20]
 	movs r0, #0
 	str r0, [r4, #0x78]
 	b _0806306A
 _08062FB4:
-	.word 0x087FA3C4
+	.word gAnim_HeldDixie_CarryWalk_9
 _08062FB8:
 	.word Dixie_StateBarrelCarryJump+1
 _08062FBC:
@@ -6502,13 +6503,13 @@ _08062FBC:
 	ands r0, r1
 	cmp r0, #0
 	beq _08062FF0
-	ldr r2, _08062FEC @ =0x08062C2D
+	ldr r2, _08062FEC @ =Dixie_StateBarrelSetDown+1
 	b _08063066
 	.hword 0x0000 @ alignment padding
 _08062FEC:
 	.word Dixie_StateBarrelSetDown+1
 _08062FF0:
-	ldr r2, _08062FFC @ =0x080634C1
+	ldr r2, _08062FFC @ =Dixie_StateBarrelThrow+1
 	str r2, [r4, #0x20]
 	movs r0, #0
 	str r0, [r4, #0x78]
@@ -6548,7 +6549,7 @@ _08063022:
 	cmp r0, #0
 	bne _0806304C
 _0806303E:
-	ldr r2, _08063048 @ =0x0806264D
+	ldr r2, _08063048 @ =Dixie_StateBarrelCarryIdle+1
 	str r2, [r4, #0x20]
 	movs r0, #0
 	str r0, [r4, #0x78]
@@ -6568,7 +6569,7 @@ _0806304C:
 	lsls r0, r0, #2
 	cmp r1, r0
 	ble _08063078
-	ldr r2, _08063074 @ =0x080632A5
+	ldr r2, _08063074 @ =Dixie_StateBarrelCarryFall+1
 _08063066:
 	str r2, [r4, #0x20]
 	str r3, [r4, #0x78]
@@ -6584,7 +6585,7 @@ _08063078:
 	adds r1, r6, #0
 	bl Dixie_BarrelCarryAccelX
 	ldr r1, [r6, #0x58]
-	ldr r0, _08063094 @ =0x087FB270
+	ldr r0, _08063094 @ =gAnim_Dixie_BarrelCarryWalk_1
 	cmp r1, r0
 	bne _08063098
 	adds r0, r4, #0
@@ -6593,9 +6594,9 @@ _08063078:
 	b _080630A6
 	.hword 0x0000 @ alignment padding
 _08063094:
-	.word 0x087FB270
+	.word gAnim_Dixie_BarrelCarryWalk_1
 _08063098:
-	ldr r0, _080630D4 @ =0x087FB278
+	ldr r0, _080630D4 @ =gAnim_Dixie_BarrelCarryWalk_2
 	cmp r1, r0
 	bne _080630A6
 	adds r0, r4, #0
@@ -6624,7 +6625,7 @@ _080630CC:
 	pop {r0}
 	bx r0
 _080630D4:
-	.word 0x087FB278
+	.word gAnim_Dixie_BarrelCarryWalk_2
 
 	thumb_func_start Dixie_BarrelCarryDecelX
 Dixie_BarrelCarryDecelX:
@@ -6675,7 +6676,7 @@ _08063122:
 	bl Abs
 	adds r7, r0, #0
 	ldr r1, [r6, #0x58]
-	ldr r0, _08063150 @ =0x087FB270
+	ldr r0, _08063150 @ =gAnim_Dixie_BarrelCarryWalk_1
 	cmp r1, r0
 	bne _080631DC
 	movs r1, #0x14
@@ -6694,7 +6695,7 @@ _08063122:
 	beq _08063158
 	b _08063162
 _08063150:
-	.word 0x087FB270
+	.word gAnim_Dixie_BarrelCarryWalk_1
 _08063154:
 	cmp r0, #0x2a
 	bne _08063162
@@ -6710,7 +6711,7 @@ _08063162:
 	bl Actor_SetScript
 	cmp r0, #0
 	beq _08063212
-	ldr r0, _0806319C @ =0x087FB278
+	ldr r0, _0806319C @ =gAnim_Dixie_BarrelCarryWalk_2
 	str r0, [r6, #0x58]
 	mov r2, r8
 	ldr r0, [r2, #0x18]
@@ -6733,7 +6734,7 @@ _08063162:
 	b _08063212
 	.hword 0x0000 @ alignment padding
 _0806319C:
-	.word 0x087FB278
+	.word gAnim_Dixie_BarrelCarryWalk_2
 _080631A0:
 	cmp r0, #0x14
 	beq _080631B4
@@ -6741,28 +6742,28 @@ _080631A0:
 	beq _080631CC
 	b _08063212
 _080631AA:
-	ldr r0, _080631B0 @ =0x087FA30C
+	ldr r0, _080631B0 @ =gAnim_HeldDixie_CarryWalk_2
 	b _080631CE
 	.hword 0x0000 @ alignment padding
 _080631B0:
-	.word 0x087FA30C
+	.word gAnim_HeldDixie_CarryWalk_2
 _080631B4:
-	ldr r0, _080631B8 @ =0x087FA33C
+	ldr r0, _080631B8 @ =gAnim_HeldDixie_CarryWalk_4
 	b _080631CE
 _080631B8:
-	.word 0x087FA33C
+	.word gAnim_HeldDixie_CarryWalk_4
 _080631BC:
-	ldr r0, _080631C0 @ =0x087FA36C
+	ldr r0, _080631C0 @ =gAnim_HeldDixie_CarryWalk_6
 	b _080631CE
 _080631C0:
-	.word 0x087FA36C
+	.word gAnim_HeldDixie_CarryWalk_6
 _080631C4:
-	ldr r0, _080631C8 @ =0x087FA39C
+	ldr r0, _080631C8 @ =gAnim_HeldDixie_CarryWalk_8
 	b _080631CE
 _080631C8:
-	.word 0x087FA39C
+	.word gAnim_HeldDixie_CarryWalk_8
 _080631CC:
-	ldr r0, _080631D8 @ =0x087FA3CC
+	ldr r0, _080631D8 @ =gAnim_HeldDixie_CarryWalk_10
 _080631CE:
 	str r0, [r5, #0x14]
 	ldr r0, [r4, #0x18]
@@ -6770,7 +6771,7 @@ _080631CE:
 	b _08063212
 	.hword 0x0000 @ alignment padding
 _080631D8:
-	.word 0x087FA3CC
+	.word gAnim_HeldDixie_CarryWalk_10
 _080631DC:
 	movs r1, #0x14
 	ldrsh r0, [r4, r1]
@@ -6891,7 +6892,7 @@ Dixie_StateBarrelCarryFall:
 	push {r4, r5, r6, lr}
 	adds r4, r0, #0
 	adds r5, r1, #0
-	ldr r0, _080632E4 @ =0x087FB280
+	ldr r0, _080632E4 @ =gAnim_Dixie_BarrelCarryFall
 	str r0, [r5, #0x58]
 	ldr r0, [r4, #0x18]
 	movs r1, #0
@@ -6905,7 +6906,7 @@ Dixie_StateBarrelCarryFall:
 	adds r0, r5, #0
 	adds r0, #0x70
 	strh r1, [r0]
-	ldr r6, _080632E8 @ =0x080632ED
+	ldr r6, _080632E8 @ =Dixie_StateBarrelCarryJump+1
 	str r6, [r4, #0x20]
 	str r2, [r4, #0x78]
 	adds r0, r4, #0
@@ -6919,7 +6920,7 @@ Dixie_StateBarrelCarryFall:
 	pop {r0}
 	bx r0
 _080632E4:
-	.word 0x087FB280
+	.word gAnim_Dixie_BarrelCarryFall
 _080632E8:
 	.word Dixie_StateBarrelCarryJump+1
 
@@ -6933,7 +6934,7 @@ Dixie_StateBarrelCarryJump:
 	ldr r0, [r0]
 	cmp r0, #0
 	bne _08063338
-	ldr r1, _08063330 @ =0x087FB160
+	ldr r1, _08063330 @ =gAnim_Dixie_Fall
 	str r1, [r6, #0x58]
 	ldr r2, [r5, #0x18]
 	movs r3, #2
@@ -6944,7 +6945,7 @@ Dixie_StateBarrelCarryJump:
 	adds r0, r5, #0
 	movs r2, #0
 	bl Actor_SetScript
-	ldr r4, _08063334 @ =0x080594B5
+	ldr r4, _08063334 @ =Dixie_StateJump+1
 	str r4, [r5, #0x20]
 	movs r0, #1
 	str r0, [r5, #0x78]
@@ -6957,14 +6958,14 @@ Dixie_StateBarrelCarryJump:
 	bl CallViaR4
 	b _080634B6
 _08063330:
-	.word 0x087FB160
+	.word gAnim_Dixie_Fall
 _08063334:
 	.word Dixie_StateJump+1
 _08063338:
 	ldr r1, [r5, #0x78]
 	cmp r1, #0
 	bne _080633A0
-	ldr r0, _08063388 @ =0x087FB280
+	ldr r0, _08063388 @ =gAnim_Dixie_BarrelCarryFall
 	str r0, [r6, #0x58]
 	ldr r0, [r5, #0x18]
 	str r1, [r0, #0x1c]
@@ -7001,7 +7002,7 @@ _08063338:
 	b _080633A0
 	.hword 0x0000 @ alignment padding
 _08063388:
-	.word 0x087FB280
+	.word gAnim_Dixie_BarrelCarryFall
 _0806338C:
 	ldr r0, _080633BC @ =0xFFFFFAB0
 	str r0, [r6, #0x28]
@@ -7023,7 +7024,7 @@ _080633A0:
 	lsrs r0, r0, #0x10
 	cmp r0, #0
 	bne _080633C4
-	ldr r2, _080633C0 @ =0x080634C1
+	ldr r2, _080633C0 @ =Dixie_StateBarrelThrow+1
 	str r2, [r5, #0x20]
 	b _0806344A
 	.hword 0x0000 @ alignment padding
@@ -7100,7 +7101,7 @@ _08063428:
 	ands r0, r1
 	cmp r0, #0
 	beq _0806345C
-	ldr r2, _08063458 @ =0x0806264D
+	ldr r2, _08063458 @ =Dixie_StateBarrelCarryIdle+1
 	str r2, [r5, #0x20]
 	movs r0, #0
 _0806344A:
@@ -7119,7 +7120,7 @@ _0806345C:
 	b _0806348A
 _08063466:
 	ldr r1, [r6, #0x58]
-	ldr r0, _08063478 @ =0x087FB280
+	ldr r0, _08063478 @ =gAnim_Dixie_BarrelCarryFall
 	cmp r1, r0
 	bne _0806347C
 	adds r0, r5, #0
@@ -7127,9 +7128,9 @@ _08063466:
 	bl Actor_SetScript
 	b _0806348A
 _08063478:
-	.word 0x087FB280
+	.word gAnim_Dixie_BarrelCarryFall
 _0806347C:
-	ldr r0, _080634BC @ =0x087FB288
+	ldr r0, _080634BC @ =gAnim_Dixie_BarrelCarryJump
 	cmp r1, r0
 	bne _0806348A
 	adds r0, r5, #0
@@ -7159,7 +7160,7 @@ _080634B6:
 	pop {r0}
 	bx r0
 _080634BC:
-	.word 0x087FB288
+	.word gAnim_Dixie_BarrelCarryJump
 
 	thumb_func_start Dixie_StateBarrelThrow
 Dixie_StateBarrelThrow:
@@ -7178,7 +7179,7 @@ _080634D8:
 	ldr r1, [r6, #0x78]
 	cmp r1, #0
 	bne _080634E6
-	ldr r0, _08063538 @ =0x087FB290
+	ldr r0, _08063538 @ =gAnim_Dixie_BarrelThrow
 	str r0, [r7, #0x58]
 	ldr r0, [r6, #0x18]
 	str r1, [r0, #0x1c]
@@ -7226,7 +7227,7 @@ _0806350C:
 	b _080635A6
 	.hword 0x0000 @ alignment padding
 _08063538:
-	.word 0x087FB290
+	.word gAnim_Dixie_BarrelThrow
 _0806353C:
 	.word 0x000003E7
 _08063540:
@@ -7252,33 +7253,33 @@ _08063558:
 	beq _08063598
 	b _080635A6
 _08063566:
-	ldr r0, _0806356C @ =0x08049DF9
+	ldr r0, _0806356C @ =Barrel_StateThrown+1
 	b _080635A4
 	.hword 0x0000 @ alignment padding
 _0806356C:
 	.word Barrel_StateThrown+1
 _08063570:
-	ldr r0, _08063574 @ =0x08049775
+	ldr r0, _08063574 @ =Crate_StateThrown+1
 	b _080635A4
 _08063574:
 	.word Crate_StateThrown+1
 _08063578:
-	ldr r0, _0806357C @ =0x0804C609
+	ldr r0, _0806357C @ =TntBarrel_StateThrown+1
 	b _080635A4
 _0806357C:
 	.word TntBarrel_StateThrown+1
 _08063580:
-	ldr r0, _08063584 @ =0x0804CFA1
+	ldr r0, _08063584 @ =DkBarrel_StateThrown+1
 	b _080635A4
 _08063584:
 	.word DkBarrel_StateThrown+1
 _08063588:
-	ldr r0, _0806358C @ =0x08048E25
+	ldr r0, _0806358C @ =Cannonball_StateThrown+1
 	b _080635A4
 _0806358C:
 	.word Cannonball_StateThrown+1
 _08063590:
-	ldr r0, _08063594 @ =0x08048631
+	ldr r0, _08063594 @ =KrowEggProp_StateThrown+1
 	b _080635A4
 _08063594:
 	.word KrowEggProp_StateThrown+1
@@ -7288,7 +7289,7 @@ _08063598:
 	bl HeldEnemy_SetThrownState
 	b _080635A6
 _080635A2:
-	ldr r0, _080635F8 @ =0x08047C69
+	ldr r0, _080635F8 @ =TreasureChest_StateThrown+1
 _080635A4:
 	str r0, [r5, #0x20]
 _080635A6:
@@ -7324,7 +7325,7 @@ _080635D0:
 	ands r1, r0
 	cmp r1, #0
 	bne _08063600
-	ldr r2, _080635FC @ =0x080591A9
+	ldr r2, _080635FC @ =Dixie_StateFall+1
 	str r2, [r6, #0x20]
 	str r1, [r6, #0x78]
 	b _08063612
@@ -7338,7 +7339,7 @@ _08063600:
 	movs r1, #0x40
 	movs r2, #0x30
 	bl Player_RecordActionMasked
-	ldr r2, _0806361C @ =0x080585B1
+	ldr r2, _0806361C @ =Dixie_StateStand+1
 	str r2, [r6, #0x20]
 	movs r0, #0
 	str r0, [r6, #0x78]
@@ -7410,7 +7411,7 @@ Dixie_TryPickUpBarrel:
 	ands r0, r1
 	cmp r0, #0
 	beq _080636AC
-	ldr r2, _080636A8 @ =0x08062431
+	ldr r2, _080636A8 @ =Dixie_StateBarrelPickUp+1
 	str r2, [r3, #0x20]
 	movs r0, #0
 	str r0, [r3, #0x78]
@@ -7474,7 +7475,7 @@ _080636F0:
 	cmp r0, #5
 	bhi _0806379C
 	lsls r0, r0, #2
-	ldr r1, _08063714 @ =0x08063718
+	ldr r1, _08063714 @ =_08063718
 	adds r0, r0, r1
 	ldr r0, [r0]
 	mov pc, r0
@@ -7482,7 +7483,8 @@ _080636F0:
 _08063710:
 	.word gTerrain
 _08063714:
-	.word 0x08063718
+	.word _08063718
+_08063718: @ jump table
 	.word _08063730
 	.word _0806379C
 	.word _0806373C
@@ -7491,21 +7493,21 @@ _08063714:
 	.word _08063748
 _08063730:
 	ldr r0, [r6]
-	ldr r1, _08063738 @ =0x087FA0E0
+	ldr r1, _08063738 @ =gAnim_Rambi_Walk
 	b _0806374C
 	.hword 0x0000 @ alignment padding
 _08063738:
-	.word 0x087FA0E0
+	.word gAnim_Rambi_Walk
 _0806373C:
 	ldr r0, [r6]
-	ldr r1, _08063744 @ =0x087FA128
+	ldr r1, _08063744 @ =gAnim_Enguarde_Wait
 	b _0806374C
 	.hword 0x0000 @ alignment padding
 _08063744:
-	.word 0x087FA128
+	.word gAnim_Enguarde_Wait
 _08063748:
 	ldr r0, [r6]
-	ldr r1, _0806375C @ =0x087FA1A0
+	ldr r1, _0806375C @ =gAnim_Squitter_RunAway
 _0806374C:
 	cmp r0, r1
 	beq _0806379C
@@ -7516,13 +7518,13 @@ _0806374C:
 	b _0806379C
 	.hword 0x0000 @ alignment padding
 _0806375C:
-	.word 0x087FA1A0
+	.word gAnim_Squitter_RunAway
 _08063760:
 	ldr r0, [r6]
-	ldr r2, _0806377C @ =0x087FA1C8
+	ldr r2, _0806377C @ =gAnim_Squawks_Wait
 	cmp r0, r2
 	beq _0806379C
-	ldr r0, _08063780 @ =0x087FB04C
+	ldr r0, _08063780 @ =gAnim_Dixie_Squawks
 	str r0, [r5, #0x58]
 	ldr r0, [r4, #0x18]
 	movs r1, #0
@@ -7533,20 +7535,20 @@ _08063760:
 	b _0806379C
 	.hword 0x0000 @ alignment padding
 _0806377C:
-	.word 0x087FA1C8
+	.word gAnim_Squawks_Wait
 _08063780:
-	.word 0x087FB04C
+	.word gAnim_Dixie_Squawks
 _08063784:
 	mov r1, r8
 	ldrb r0, [r1]
 	cmp r0, #0
 	beq _08063794
-	ldr r0, _08063790 @ =0x087FB094
+	ldr r0, _08063790 @ =gAnim_Dixie_TagInSwim
 	b _08063796
 _08063790:
-	.word 0x087FB094
+	.word gAnim_Dixie_TagInSwim
 _08063794:
-	ldr r0, _080637B8 @ =0x087FB08C
+	ldr r0, _080637B8 @ =gAnim_Dixie_Run
 _08063796:
 	str r0, [r5, #0x58]
 	ldr r0, [r4, #0x18]
@@ -7567,7 +7569,7 @@ _0806379C:
 	lsls r0, r0, #2
 	b _080637BE
 _080637B8:
-	.word 0x087FB08C
+	.word gAnim_Dixie_Run
 _080637BC:
 	ldr r0, _08063804 @ =0xFFFFFD80
 _080637BE:
@@ -7648,12 +7650,13 @@ _0806382C:
 	cmp r0, #5
 	bhi _0806390A
 	lsls r0, r0, #2
-	ldr r1, _08063858 @ =0x0806385C
+	ldr r1, _08063858 @ =_0806385C
 	adds r0, r0, r1
 	ldr r0, [r0]
 	mov pc, r0
 _08063858:
-	.word 0x0806385C
+	.word _0806385C
+_0806385C: @ jump table
 	.word _08063874
 	.word _0806387C
 	.word _080638E4
@@ -7661,27 +7664,27 @@ _08063858:
 	.word _0806388C
 	.word _08063884
 _08063874:
-	ldr r2, _08063878 @ =0x0805E711
+	ldr r2, _08063878 @ =Dixie_StateRambiIdle+1
 	b _080638E6
 _08063878:
 	.word Dixie_StateRambiIdle+1
 _0806387C:
-	ldr r2, _08063880 @ =0x08060651
+	ldr r2, _08063880 @ =Dixie_StateRattlyIdle+1
 	b _080638E6
 _08063880:
 	.word Dixie_StateRattlyIdle+1
 _08063884:
-	ldr r2, _08063888 @ =0x0806139D
+	ldr r2, _08063888 @ =Dixie_StateSquitterIdle+1
 	b _080638E6
 _08063888:
 	.word Dixie_StateSquitterIdle+1
 _0806388C:
-	ldr r2, _08063890 @ =0x08061E61
+	ldr r2, _08063890 @ =Dixie_StateSquawks+1
 	b _080638E6
 _08063890:
 	.word Dixie_StateSquawks+1
 _08063894:
-	ldr r2, _0806389C @ =0x080585B1
+	ldr r2, _0806389C @ =Dixie_StateStand+1
 	str r2, [r4, #0x20]
 	b _080638EA
 	.hword 0x0000 @ alignment padding
@@ -7704,12 +7707,13 @@ _080638A0:
 	cmp r0, #5
 	bhi _0806390A
 	lsls r0, r0, #2
-	ldr r1, _080638C8 @ =0x080638CC
+	ldr r1, _080638C8 @ =_080638CC
 	adds r0, r0, r1
 	ldr r0, [r0]
 	mov pc, r0
 _080638C8:
-	.word 0x080638CC
+	.word _080638CC
+_080638CC: @ jump table
 	.word _0806390A
 	.word _0806390A
 	.word _080638E4
@@ -7717,7 +7721,7 @@ _080638C8:
 	.word _0806390A
 	.word _0806390A
 _080638E4:
-	ldr r2, _080638F8 @ =0x0805FAA5
+	ldr r2, _080638F8 @ =Dixie_StateEnguardeIdle+1
 _080638E6:
 	str r2, [r4, #0x20]
 	movs r0, #0
@@ -7731,7 +7735,7 @@ _080638EA:
 _080638F8:
 	.word Dixie_StateEnguardeIdle+1
 _080638FC:
-	ldr r2, _08063920 @ =0x08058295
+	ldr r2, _08063920 @ =Dixie_StateSwim+1
 	str r2, [r4, #0x20]
 	str r0, [r4, #0x78]
 	adds r0, r4, #0
@@ -7805,7 +7809,7 @@ _08063984:
 	.word 0x000100C3
 _08063988:
 	ldr r1, [r5, #0x58]
-	ldr r0, _0806399C @ =0x087FB08C
+	ldr r0, _0806399C @ =gAnim_Dixie_Run
 	cmp r1, r0
 	bne _080639A0
 	adds r0, r4, #0
@@ -7814,9 +7818,9 @@ _08063988:
 	b _080639AE
 	.hword 0x0000 @ alignment padding
 _0806399C:
-	.word 0x087FB08C
+	.word gAnim_Dixie_Run
 _080639A0:
-	ldr r0, _080639D8 @ =0x087FB094
+	ldr r0, _080639D8 @ =gAnim_Dixie_TagInSwim
 	cmp r1, r0
 	bne _080639AE
 	adds r0, r4, #0
@@ -7838,15 +7842,16 @@ _080639AE:
 	cmp r0, #5
 	bhi _08063A32
 	lsls r0, r0, #2
-	ldr r1, _080639DC @ =0x080639E0
+	ldr r1, _080639DC @ =_080639E0
 	adds r0, r0, r1
 	ldr r0, [r0]
 	mov pc, r0
 	.hword 0x0000 @ alignment padding
 _080639D8:
-	.word 0x087FB094
+	.word gAnim_Dixie_TagInSwim
 _080639DC:
-	.word 0x080639E0
+	.word _080639E0
+_080639E0: @ jump table
 	.word _080639F8
 	.word _08063A0C
 	.word _08063A02
@@ -7964,7 +7969,7 @@ _08063A96:
 	ldrb r6, [r0]
 	cmp r6, #0
 	beq _08063AE8
-	ldr r2, _08063AE4 @ =0x08063BCD
+	ldr r2, _08063AE4 @ =Dixie_StateVictoryPose+1
 	str r2, [r4, #0x20]
 	str r7, [r4, #0x78]
 	b _08063AFC
@@ -7978,7 +7983,7 @@ _08063AE8:
 	bl Snd_RequestSong
 	bl Music_GetVolume
 	bl Snd_SetMusicVolume
-	ldr r2, _08063B08 @ =0x08063CAD
+	ldr r2, _08063B08 @ =Dixie_StateRunOffAfterLevel+1
 	str r2, [r4, #0x20]
 	str r6, [r4, #0x78]
 _08063AFC:
@@ -8056,7 +8061,7 @@ _08063B80:
 	orrs r2, r0
 _08063B84:
 	str r2, [r4, #0xc]
-	ldr r1, _08063BA8 @ =0x030004A8
+	ldr r1, _08063BA8 @ =gLevelEnding
 	movs r0, #1
 	strb r0, [r1]
 	movs r2, #0xf2
@@ -8072,7 +8077,7 @@ _08063B84:
 	b _08063BC2
 	.hword 0x0000 @ alignment padding
 _08063BA8:
-	.word 0x030004A8
+	.word gLevelEnding
 _08063BAC:
 	adds r0, r4, #0
 	adds r0, #0x70
@@ -8099,7 +8104,7 @@ Dixie_StateVictoryPose:
 	ldr r1, [r5, #0x78]
 	cmp r1, #0
 	bne _08063BF6
-	ldr r0, _08063C18 @ =0x087FB0A4
+	ldr r0, _08063C18 @ =gAnim_Dixie_VictoryPose
 	str r0, [r6, #0x58]
 	ldr r0, [r5, #0x18]
 	str r1, [r0, #0x1c]
@@ -8118,7 +8123,7 @@ _08063BF6:
 	bl AnimChannel_SetScript
 	cmp r0, #0
 	beq _08063C20
-	ldr r2, _08063C1C @ =0x08063CAD
+	ldr r2, _08063C1C @ =Dixie_StateRunOffAfterLevel+1
 	str r2, [r5, #0x20]
 	movs r0, #0
 	str r0, [r5, #0x78]
@@ -8128,7 +8133,7 @@ _08063BF6:
 	b _08063C9C
 	.hword 0x0000 @ alignment padding
 _08063C18:
-	.word 0x087FB0A4
+	.word gAnim_Dixie_VictoryPose
 _08063C1C:
 	.word Dixie_StateRunOffAfterLevel+1
 _08063C20:
@@ -8151,7 +8156,7 @@ _08063C20:
 	strb r0, [r4]
 	movs r0, #0
 	ldrsb r0, [r4, r0]
-	ldr r1, _08063C74 @ =0x0300013C
+	ldr r1, _08063C74 @ =gSpritePriority
 	ldr r2, [r1]
 	movs r1, #0x1f
 	bl Sprite_CopyAttributes
@@ -8172,7 +8177,7 @@ _08063C52:
 _08063C70:
 	.word 0x000020FF
 _08063C74:
-	.word 0x0300013C
+	.word gSpritePriority
 _08063C78:
 	adds r0, r6, #0
 	adds r0, #0xdc
@@ -8183,9 +8188,9 @@ _08063C80:
 	movs r2, #0
 	movs r0, #0xa
 	strh r0, [r1]
-	ldr r0, _08063CA4 @ =0x03000480
+	ldr r0, _08063CA4 @ =gPauseAllowed
 	strb r2, [r0]
-	ldr r1, _08063CA8 @ =0x030004A8
+	ldr r1, _08063CA8 @ =gLevelEnding
 	movs r0, #1
 	strb r0, [r1]
 	adds r0, r5, #0
@@ -8197,9 +8202,9 @@ _08063C9C:
 	bx r0
 	.hword 0x0000 @ alignment padding
 _08063CA4:
-	.word 0x03000480
+	.word gPauseAllowed
 _08063CA8:
-	.word 0x030004A8
+	.word gLevelEnding
 
 	thumb_func_start Dixie_StateRunOffAfterLevel
 Dixie_StateRunOffAfterLevel:
@@ -8209,7 +8214,7 @@ Dixie_StateRunOffAfterLevel:
 	ldr r1, [r4, #0x78]
 	cmp r1, #0
 	bne _08063CC8
-	ldr r0, _08063D18 @ =0x087FB08C
+	ldr r0, _08063D18 @ =gAnim_Dixie_Run
 	str r0, [r5, #0x58]
 	ldr r0, [r4, #0x18]
 	str r1, [r0, #0x1c]
@@ -8255,7 +8260,7 @@ _08063CC8:
 	movs r0, #5
 	b _08063D2E
 _08063D18:
-	.word 0x087FB08C
+	.word gAnim_Dixie_Run
 _08063D1C:
 	.word 0x000100C3
 _08063D20:
@@ -8301,7 +8306,7 @@ _08063D66:
 	adds r1, #0xe0
 	movs r0, #0xa
 	strh r0, [r1]
-	ldr r1, _08063D94 @ =0x030004A8
+	ldr r1, _08063D94 @ =gLevelEnding
 	movs r0, #1
 	strb r0, [r1]
 	movs r0, #4
@@ -8319,7 +8324,7 @@ _08063D8C:
 _08063D90:
 	.word 0x00000113
 _08063D94:
-	.word 0x030004A8
+	.word gLevelEnding
 
 	thumb_func_start Dixie_StateStunned
 Dixie_StateStunned:
@@ -8380,7 +8385,7 @@ _08063DFE:
 	ldr r0, [r4, #0x78]
 	cmp r0, #0x59
 	ble _08063E20
-	ldr r2, _08063E1C @ =0x080585B1
+	ldr r2, _08063E1C @ =Dixie_StateStand+1
 	str r2, [r4, #0x20]
 	movs r0, #0
 	str r0, [r4, #0x78]
@@ -8416,7 +8421,7 @@ Dixie_StateStunnedEnd:
 	ldr r1, [r4, #0x78]
 	cmp r1, #0
 	bne _08063E52
-	ldr r0, _08063E74 @ =0x087FB034
+	ldr r0, _08063E74 @ =gAnim_Dixie_FacingKRool
 	str r0, [r5, #0x58]
 	ldr r0, [r4, #0x18]
 	str r1, [r0, #0x1c]
@@ -8428,7 +8433,7 @@ _08063E52:
 	bl Actor_SetScript
 	cmp r0, #0
 	beq _08063E7C
-	ldr r2, _08063E78 @ =0x080585B1
+	ldr r2, _08063E78 @ =Dixie_StateStand+1
 	str r2, [r4, #0x20]
 	movs r0, #0
 	str r0, [r4, #0x78]
@@ -8438,7 +8443,7 @@ _08063E52:
 	b _08063EA6
 	.hword 0x0000 @ alignment padding
 _08063E74:
-	.word 0x087FB034
+	.word gAnim_Dixie_FacingKRool
 _08063E78:
 	.word Dixie_StateStand+1
 _08063E7C:
@@ -8475,7 +8480,7 @@ Dixie_StateSkullCart:
 	cmp r5, #0
 	bne _08063F04
 	ldr r0, [r6, #0x58]
-	ldr r1, _08063EE8 @ =0x087FB01C
+	ldr r1, _08063EE8 @ =gAnim_Dixie_SkullCart
 	cmp r0, r1
 	beq _08063EC6
 	str r1, [r6, #0x58]
@@ -8499,7 +8504,7 @@ _08063EC6:
 	orrs r0, r1
 	b _08063EFC
 _08063EE8:
-	.word 0x087FB01C
+	.word gAnim_Dixie_SkullCart
 _08063EEC:
 	movs r0, #0x40
 	ands r0, r1
@@ -8536,7 +8541,7 @@ _08063F04:
 	beq _08063F6C
 	ldr r0, _08063F38 @ =0xFFFFFE80
 	str r0, [r6, #0x24]
-	ldr r2, _08063F3C @ =0x080594B5
+	ldr r2, _08063F3C @ =Dixie_StateJump+1
 	str r2, [r4, #0x20]
 	str r3, [r4, #0x78]
 	b _08063F5C
@@ -8556,7 +8561,7 @@ _08063F40:
 	movs r0, #0xc0
 	lsls r0, r0, #1
 	str r0, [r6, #0x24]
-	ldr r2, _08063F68 @ =0x080594B5
+	ldr r2, _08063F68 @ =Dixie_StateJump+1
 	str r2, [r4, #0x20]
 	movs r0, #0
 	str r0, [r4, #0x78]
@@ -8570,7 +8575,7 @@ _08063F68:
 	.word Dixie_StateJump+1
 _08063F6C:
 	ldr r1, [r6, #0x58]
-	ldr r0, _08063F90 @ =0x087FB01C
+	ldr r0, _08063F90 @ =gAnim_Dixie_SkullCart
 	cmp r1, r0
 	bne _08063F7C
 	adds r0, r4, #0
@@ -8588,7 +8593,7 @@ _08063F88:
 	bx r0
 	.hword 0x0000 @ alignment padding
 _08063F90:
-	.word 0x087FB01C
+	.word gAnim_Dixie_SkullCart
 
 	thumb_func_start Dixie_StateWalkOut
 Dixie_StateWalkOut:
@@ -8639,21 +8644,21 @@ _08063FE2:
 	b _08064012
 _08063FEC:
 	ldr r0, [r7]
-	ldr r1, _08063FF4 @ =0x087FA0E0
+	ldr r1, _08063FF4 @ =gAnim_Rambi_Walk
 	b _08064008
 	.hword 0x0000 @ alignment padding
 _08063FF4:
-	.word 0x087FA0E0
+	.word gAnim_Rambi_Walk
 _08063FF8:
 	ldr r0, [r7]
-	ldr r1, _08064000 @ =0x087FA128
+	ldr r1, _08064000 @ =gAnim_Enguarde_Wait
 	b _08064008
 	.hword 0x0000 @ alignment padding
 _08064000:
-	.word 0x087FA128
+	.word gAnim_Enguarde_Wait
 _08064004:
 	ldr r0, [r7]
-	ldr r1, _08064038 @ =0x087FA1A0
+	ldr r1, _08064038 @ =gAnim_Squitter_RunAway
 _08064008:
 	cmp r0, r1
 	beq _08064012
@@ -8681,7 +8686,7 @@ _08064012:
 	mov r8, r0
 	b _08064080
 _08064038:
-	.word 0x087FA1A0
+	.word gAnim_Squitter_RunAway
 _0806403C:
 	ldr r0, [r4, #0xc]
 	movs r1, #1
@@ -8697,17 +8702,17 @@ _0806404C:
 	cmp r0, #0
 	beq _08064060
 	ldr r0, [r5, #0x58]
-	ldr r1, _0806405C @ =0x087FB094
+	ldr r1, _0806405C @ =gAnim_Dixie_TagInSwim
 	b _0806406C
 	.hword 0x0000 @ alignment padding
 _0806405C:
-	.word 0x087FB094
+	.word gAnim_Dixie_TagInSwim
 _08064060:
 	bl Room_IsSkullCartRoom
 	cmp r0, #0
 	bne _08064076
 	ldr r0, [r5, #0x58]
-	ldr r1, _08064100 @ =0x087FB084
+	ldr r1, _08064100 @ =gAnim_Dixie_Walk
 _0806406C:
 	cmp r0, r1
 	beq _08064076
@@ -8787,7 +8792,7 @@ _080640EE:
 	bl PlayerKong_AnimSwimSpeed
 	b _08064120
 _08064100:
-	.word 0x087FB084
+	.word gAnim_Dixie_Walk
 _08064104:
 	bl Room_IsSkullCartRoom
 	cmp r0, #0
@@ -8906,7 +8911,7 @@ Dixie_StateUpdraft:
 	ldr r0, _08064230 @ =gGameState
 	adds r0, #0x25
 	strb r1, [r0]
-	ldr r0, _08064234 @ =0x087FB010
+	ldr r0, _08064234 @ =gAnim_Dixie_Updraft_3
 	str r0, [r4, #0x58]
 	ldr r0, [r5, #0x18]
 	str r1, [r0, #0x1c]
@@ -8945,7 +8950,7 @@ _08064214:
 _08064230:
 	.word gGameState
 _08064234:
-	.word 0x087FB010
+	.word gAnim_Dixie_Updraft_3
 _08064238:
 	.word 0x000002FF
 _0806423C:
@@ -9022,17 +9027,17 @@ _080642B2:
 	bne _080642CE
 _080642BC:
 	ldr r1, [r4, #0x58]
-	ldr r0, _080642F4 @ =0x087FB008
+	ldr r0, _080642F4 @ =gAnim_Dixie_Updraft_2
 	cmp r1, r0
 	bne _080642CE
-	ldr r0, _080642F8 @ =0x087FAFFC
+	ldr r0, _080642F8 @ =gAnim_Dixie_Updraft_1
 	str r0, [r4, #0x58]
 	ldr r1, [r5, #0x18]
 	movs r0, #0
 	str r0, [r1, #0x1c]
 _080642CE:
 	ldr r1, [r4, #0x58]
-	ldr r0, _080642FC @ =0x087FB010
+	ldr r0, _080642FC @ =gAnim_Dixie_Updraft_3
 	cmp r1, r0
 	bne _08064300
 	adds r0, r5, #0
@@ -9040,7 +9045,7 @@ _080642CE:
 	bl Actor_PlayScript
 	cmp r0, #0
 	beq _08064344
-	ldr r0, _080642F4 @ =0x087FB008
+	ldr r0, _080642F4 @ =gAnim_Dixie_Updraft_2
 	str r0, [r4, #0x58]
 	ldr r1, [r5, #0x18]
 	movs r0, #0
@@ -9050,16 +9055,16 @@ _080642CE:
 _080642F0:
 	.word 0x00000103
 _080642F4:
-	.word 0x087FB008
+	.word gAnim_Dixie_Updraft_2
 _080642F8:
-	.word 0x087FAFFC
+	.word gAnim_Dixie_Updraft_1
 _080642FC:
-	.word 0x087FB010
+	.word gAnim_Dixie_Updraft_3
 _08064300:
-	ldr r0, _08064330 @ =0x087FB008
+	ldr r0, _08064330 @ =gAnim_Dixie_Updraft_2
 	cmp r1, r0
 	beq _0806433C
-	ldr r0, _08064334 @ =0x087FAFFC
+	ldr r0, _08064334 @ =gAnim_Dixie_Updraft_1
 	cmp r1, r0
 	bne _08064344
 	adds r0, r5, #0
@@ -9070,7 +9075,7 @@ _08064300:
 	ldr r0, [r4, #0x28]
 	cmp r0, #0
 	ble _08064344
-	ldr r2, _08064338 @ =0x08059281
+	ldr r2, _08064338 @ =Dixie_StateUpdraftFall+1
 	str r2, [r5, #0x20]
 	movs r0, #0
 	str r0, [r5, #0x78]
@@ -9079,9 +9084,9 @@ _08064300:
 	bl CallViaR2
 	b _0806437C
 _08064330:
-	.word 0x087FB008
+	.word gAnim_Dixie_Updraft_2
 _08064334:
-	.word 0x087FAFFC
+	.word gAnim_Dixie_Updraft_1
 _08064338:
 	.word Dixie_StateUpdraftFall+1
 _0806433C:
@@ -9208,7 +9213,7 @@ Dixie_StateFrozen:
 	ldr r2, [r5, #0x78]
 	cmp r2, #0
 	bne _0806442E
-	ldr r1, _08064450 @ =0x087FAF74
+	ldr r1, _08064450 @ =gAnim_Dixie_Frozen
 	str r1, [r4, #0x58]
 	ldr r0, [r5, #0x18]
 	str r2, [r0, #0x1c]
@@ -9242,7 +9247,7 @@ _0806442E:
 	pop {r0}
 	bx r0
 _08064450:
-	.word 0x087FAF74
+	.word gAnim_Dixie_Frozen
 _08064454:
 	.word 0xFFFFF3FF
 _08064458:
@@ -9261,7 +9266,7 @@ Dixie_StateTeamUp:
 	ldr r6, [r7, #0x78]
 	cmp r6, #0
 	bne _08064500
-	ldr r1, _08064558 @ =0x030000F0
+	ldr r1, _08064558 @ =gActorFreezeRequest
 	movs r0, #1
 	strb r0, [r1]
 	ldr r0, _0806455C @ =gGameState
@@ -9318,12 +9323,12 @@ Dixie_StateTeamUp:
 	adds r1, r2, r3
 	ldr r0, _08064568 @ =0xFFFFFC00
 	str r0, [r1]
-	ldr r0, _0806456C @ =0x087FAFAC
+	ldr r0, _0806456C @ =gAnim_Dixie_TeamThrow_2
 	mov r1, r8
 	str r0, [r1, #0x58]
 	ldr r0, [r7, #0x18]
 	str r6, [r0, #0x1c]
-	ldr r0, _08064570 @ =0x087FBA2C
+	ldr r0, _08064570 @ =gAnim_Diddy_Carried_3
 	str r0, [r2, #0x58]
 	mov r2, sb
 	ldr r0, [r2]
@@ -9375,7 +9380,7 @@ _08064500:
 	b _080645AA
 	.hword 0x0000 @ alignment padding
 _08064558:
-	.word 0x030000F0
+	.word gActorFreezeRequest
 _0806455C:
 	.word gGameState
 _08064560:
@@ -9385,13 +9390,13 @@ _08064564:
 _08064568:
 	.word 0xFFFFFC00
 _0806456C:
-	.word 0x087FAFAC
+	.word gAnim_Dixie_TeamThrow_2
 _08064570:
-	.word 0x087FBA2C
+	.word gAnim_Diddy_Carried_3
 _08064574:
 	cmp r0, #0x28
 	bne _080645AA
-	ldr r1, _080645B8 @ =0x03000258
+	ldr r1, _080645B8 @ =gActorUnfreezeRequest
 	movs r0, #1
 	strb r0, [r1]
 	movs r2, #0x80
@@ -9401,14 +9406,14 @@ _08064574:
 	bl PlaySfx
 	ldr r0, _080645BC @ =gPartnerData
 	ldr r1, [r0]
-	ldr r0, _080645C0 @ =0x087FBA24
+	ldr r0, _080645C0 @ =gAnim_Diddy_ReturnToLead
 	str r0, [r1, #0x58]
 	ldr r0, _080645C4 @ =gPartnerActor
 	ldr r0, [r0]
 	ldr r0, [r0, #0x18]
 	movs r1, #0
 	str r1, [r0, #0x1c]
-	ldr r2, _080645C8 @ =0x08064725
+	ldr r2, _080645C8 @ =Dixie_StateTeamIdle+1
 	str r2, [r7, #0x20]
 	str r1, [r7, #0x78]
 	adds r0, r7, #0
@@ -9423,11 +9428,11 @@ _080645AA:
 	bx r0
 	.hword 0x0000 @ alignment padding
 _080645B8:
-	.word 0x03000258
+	.word gActorUnfreezeRequest
 _080645BC:
 	.word gPartnerData
 _080645C0:
-	.word 0x087FBA24
+	.word gAnim_Diddy_ReturnToLead
 _080645C4:
 	.word gPartnerActor
 _080645C8:
@@ -9444,7 +9449,7 @@ Dixie_StateTeamSplit:
 	ldr r6, [r7, #0x78]
 	cmp r6, #0
 	bne _08064654
-	ldr r1, _080646AC @ =0x030000F0
+	ldr r1, _080646AC @ =gActorFreezeRequest
 	movs r0, #1
 	strb r0, [r1]
 	ldr r0, _080646B0 @ =gPartnerActor
@@ -9493,7 +9498,7 @@ Dixie_StateTeamSplit:
 	adds r1, r2, r5
 	ldr r0, _080646BC @ =0xFFFFFC00
 	str r0, [r1]
-	ldr r0, _080646C0 @ =0x087FBA1C
+	ldr r0, _080646C0 @ =gAnim_Diddy_Carried_2
 	str r0, [r2, #0x58]
 	mov r1, sb
 	ldr r0, [r1]
@@ -9546,7 +9551,7 @@ _08064654:
 	b _08064706
 	.hword 0x0000 @ alignment padding
 _080646AC:
-	.word 0x030000F0
+	.word gActorFreezeRequest
 _080646B0:
 	.word gPartnerActor
 _080646B4:
@@ -9556,7 +9561,7 @@ _080646B8:
 _080646BC:
 	.word 0xFFFFFC00
 _080646C0:
-	.word 0x087FBA1C
+	.word gAnim_Diddy_Carried_2
 _080646C4:
 	cmp r0, #0x27
 	bne _08064706
@@ -9572,7 +9577,7 @@ _080646C4:
 	stm r1!, {r3, r4, r5}
 	ldm r0!, {r3, r4, r5}
 	stm r1!, {r3, r4, r5}
-	ldr r1, _08064718 @ =0x03000258
+	ldr r1, _08064718 @ =gActorUnfreezeRequest
 	movs r0, #1
 	strb r0, [r1]
 	ldr r0, _0806471C @ =gGameState
@@ -9584,7 +9589,7 @@ _080646C4:
 	str r0, [r1]
 	ldr r0, [r7, #4]
 	str r0, [r1, #4]
-	ldr r2, _08064720 @ =0x080585B1
+	ldr r2, _08064720 @ =Dixie_StateStand+1
 	str r2, [r7, #0x20]
 	str r3, [r7, #0x78]
 	adds r0, r7, #0
@@ -9601,7 +9606,7 @@ _08064706:
 _08064714:
 	.word gPartnerActor
 _08064718:
-	.word 0x03000258
+	.word gActorUnfreezeRequest
 _0806471C:
 	.word gGameState
 _08064720:
@@ -9628,7 +9633,7 @@ _08064740:
 	adds r6, r0, #0
 	cmp r6, #0
 	beq _08064758
-	ldr r2, _08064754 @ =0x080585B1
+	ldr r2, _08064754 @ =Dixie_StateStand+1
 	str r2, [r4, #0x20]
 	movs r0, #0
 	str r0, [r4, #0x78]
@@ -9657,7 +9662,7 @@ _08064758:
 	ands r0, r1
 	cmp r0, #0
 	beq _08064790
-	ldr r2, _0806478C @ =0x080645CD
+	ldr r2, _0806478C @ =Dixie_StateTeamSplit+1
 	str r2, [r4, #0x20]
 	str r6, [r4, #0x78]
 	b _080648A2
@@ -9674,7 +9679,7 @@ _08064790:
 	ands r0, r1
 	cmp r0, #0
 	beq _080647B4
-	ldr r2, _080647B0 @ =0x08064FF1
+	ldr r2, _080647B0 @ =Dixie_StateTeamThrow+1
 	str r2, [r4, #0x20]
 	movs r0, #0
 	str r0, [r4, #0x78]
@@ -9707,7 +9712,7 @@ _080647B4:
 	cmp r0, #0
 	beq _080647F0
 _080647E6:
-	ldr r2, _080647EC @ =0x08064DBD
+	ldr r2, _080647EC @ =Dixie_StateTeamJump+1
 	b _0806489E
 	.hword 0x0000 @ alignment padding
 _080647EC:
@@ -9777,7 +9782,7 @@ _08064840:
 _08064870:
 	.word gPlayerData
 _08064874:
-	ldr r2, _08064880 @ =0x08064AF9
+	ldr r2, _08064880 @ =Dixie_StateTeamWalk+1
 	str r2, [r4, #0x20]
 	movs r0, #0
 	str r0, [r4, #0x78]
@@ -9798,7 +9803,7 @@ _08064884:
 	lsls r0, r0, #2
 	cmp r1, r0
 	ble _080648B8
-	ldr r2, _080648AC @ =0x08064D45
+	ldr r2, _080648AC @ =Dixie_StateTeamFall+1
 _0806489E:
 	str r2, [r4, #0x20]
 	str r3, [r4, #0x78]
@@ -9815,10 +9820,10 @@ _080648B0:
 	bl Dixie_TeamDecelX
 _080648B8:
 	ldr r1, [r5, #0x58]
-	ldr r0, _080648DC @ =0x087FAFB4
+	ldr r0, _080648DC @ =gAnim_Dixie_TeamWalk
 	cmp r1, r0
 	beq _080648C6
-	ldr r0, _080648E0 @ =0x087FAF8C
+	ldr r0, _080648E0 @ =gAnim_Dixie_TeamThrow_1
 	cmp r1, r0
 	bne _080648E8
 _080648C6:
@@ -9827,19 +9832,19 @@ _080648C6:
 	cmp r0, #0x1f
 	bgt _08064928
 	ldr r0, [r5, #0x58]
-	ldr r1, _080648E4 @ =0x087FAFAC
+	ldr r1, _080648E4 @ =gAnim_Dixie_TeamThrow_2
 	cmp r0, r1
 	beq _08064928
 	str r1, [r5, #0x58]
 	b _0806490E
 _080648DC:
-	.word 0x087FAFB4
+	.word gAnim_Dixie_TeamWalk
 _080648E0:
-	.word 0x087FAF8C
+	.word gAnim_Dixie_TeamThrow_1
 _080648E4:
-	.word 0x087FAFAC
+	.word gAnim_Dixie_TeamThrow_2
 _080648E8:
-	ldr r0, _08064918 @ =0x087FAFAC
+	ldr r0, _08064918 @ =gAnim_Dixie_TeamThrow_2
 	cmp r1, r0
 	bne _08064920
 	adds r0, r5, #0
@@ -9847,7 +9852,7 @@ _080648E8:
 	ldrb r0, [r0]
 	cmp r0, #0
 	beq _08064928
-	ldr r2, _0806491C @ =0x087FAFA4
+	ldr r2, _0806491C @ =gAnim_Dixie_TeamIdle
 	cmp r1, r2
 	beq _08064928
 	adds r0, r5, #0
@@ -9865,17 +9870,17 @@ _0806490E:
 	b _08064928
 	.hword 0x0000 @ alignment padding
 _08064918:
-	.word 0x087FAFAC
+	.word gAnim_Dixie_TeamThrow_2
 _0806491C:
-	.word 0x087FAFA4
+	.word gAnim_Dixie_TeamIdle
 _08064920:
-	ldr r0, _0806493C @ =0x087FAFA4
+	ldr r0, _0806493C @ =gAnim_Dixie_TeamIdle
 	cmp r1, r0
 	beq _08064928
-	ldr r0, _08064940 @ =0x087FAF94
+	ldr r0, _08064940 @ =gAnim_Dixie_TeamFall
 _08064928:
 	ldr r1, [r5, #0x58]
-	ldr r0, _08064944 @ =0x087FAFB4
+	ldr r0, _08064944 @ =gAnim_Dixie_TeamWalk
 	cmp r1, r0
 	bne _08064948
 	adds r0, r4, #0
@@ -9884,13 +9889,13 @@ _08064928:
 	b _08064A1E
 	.hword 0x0000 @ alignment padding
 _0806493C:
-	.word 0x087FAFA4
+	.word gAnim_Dixie_TeamIdle
 _08064940:
-	.word 0x087FAF94
+	.word gAnim_Dixie_TeamFall
 _08064944:
-	.word 0x087FAFB4
+	.word gAnim_Dixie_TeamWalk
 _08064948:
-	ldr r6, _08064958 @ =0x087FAFAC
+	ldr r6, _08064958 @ =gAnim_Dixie_TeamThrow_2
 	cmp r1, r6
 	bne _0806495C
 	adds r0, r4, #0
@@ -9898,12 +9903,12 @@ _08064948:
 	bl Dixie_TeamAnimPlay
 	b _08064A1E
 _08064958:
-	.word 0x087FAFAC
+	.word gAnim_Dixie_TeamThrow_2
 _0806495C:
-	ldr r0, _08064984 @ =0x087FAF94
+	ldr r0, _08064984 @ =gAnim_Dixie_TeamFall
 	cmp r1, r0
 	beq _08064968
-	ldr r0, _08064988 @ =0x087FAF9C
+	ldr r0, _08064988 @ =gAnim_Dixie_TeamJump
 	cmp r1, r0
 	bne _0806498C
 _08064968:
@@ -9921,11 +9926,11 @@ _08064968:
 	b _080649E2
 	.hword 0x0000 @ alignment padding
 _08064984:
-	.word 0x087FAF94
+	.word gAnim_Dixie_TeamFall
 _08064988:
-	.word 0x087FAF9C
+	.word gAnim_Dixie_TeamJump
 _0806498C:
-	ldr r0, _080649EC @ =0x087FAFA4
+	ldr r0, _080649EC @ =gAnim_Dixie_TeamIdle
 	cmp r1, r0
 	bne _080649F4
 	ldr r0, [r4, #0x18]
@@ -9961,7 +9966,7 @@ _080649C8:
 	bl Actor_SetScript
 	cmp r0, #0
 	beq _08064A1E
-	ldr r1, _080649F0 @ =0x087FAFAC
+	ldr r1, _080649F0 @ =gAnim_Dixie_TeamThrow_2
 	str r1, [r5, #0x58]
 	ldr r2, [r4, #0x18]
 	movs r0, #0
@@ -9973,14 +9978,14 @@ _080649E2:
 	b _08064A1E
 	.hword 0x0000 @ alignment padding
 _080649EC:
-	.word 0x087FAFA4
+	.word gAnim_Dixie_TeamIdle
 _080649F0:
-	.word 0x087FAFAC
+	.word gAnim_Dixie_TeamThrow_2
 _080649F4:
-	ldr r0, _08064A34 @ =0x087FAF7C
+	ldr r0, _08064A34 @ =gAnim_Dixie_TeamHardFall_1
 	cmp r1, r0
 	beq _08064A00
-	ldr r0, _08064A38 @ =0x087FAF84
+	ldr r0, _08064A38 @ =gAnim_Dixie_TeamHardFall_2
 	cmp r1, r0
 	bne _08064A1E
 _08064A00:
@@ -10011,9 +10016,9 @@ _08064A28:
 	bx r0
 	.hword 0x0000 @ alignment padding
 _08064A34:
-	.word 0x087FAF7C
+	.word gAnim_Dixie_TeamHardFall_1
 _08064A38:
-	.word 0x087FAF84
+	.word gAnim_Dixie_TeamHardFall_2
 
 	thumb_func_start Dixie_TeamAnimTurn
 Dixie_TeamAnimTurn:
@@ -10021,7 +10026,7 @@ Dixie_TeamAnimTurn:
 	adds r4, r0, #0
 	adds r5, r1, #0
 	ldr r0, [r5, #0x58]
-	ldr r1, _08064A90 @ =0x087FAF64
+	ldr r1, _08064A90 @ =gAnim_Dixie_TeamTurn
 	cmp r0, r1
 	beq _08064A52
 	str r1, [r5, #0x58]
@@ -10060,7 +10065,7 @@ _08064A7A:
 	bl Actor_AdvanceAnim
 	b _08064AAC
 _08064A90:
-	.word 0x087FAF64
+	.word gAnim_Dixie_TeamTurn
 _08064A94:
 	.word gPlayerData
 _08064A98:
@@ -10131,7 +10136,7 @@ Dixie_StateTeamWalk:
 	cmp r6, #0
 	bne _08064B30
 	ldr r0, [r5, #0x58]
-	ldr r1, _08064B44 @ =0x087FAFB4
+	ldr r1, _08064B44 @ =gAnim_Dixie_TeamWalk
 	cmp r0, r1
 	beq _08064B12
 	str r1, [r5, #0x58]
@@ -10144,7 +10149,7 @@ _08064B12:
 	ldr r0, _08064B48 @ =gPartnerData
 	ldr r1, [r0]
 	ldr r0, [r1, #0x58]
-	ldr r2, _08064B4C @ =0x087FBA24
+	ldr r2, _08064B4C @ =gAnim_Diddy_ReturnToLead
 	cmp r0, r2
 	beq _08064B30
 	str r2, [r1, #0x58]
@@ -10157,17 +10162,17 @@ _08064B30:
 	adds r7, r0, #0
 	cmp r7, #0
 	beq _08064B58
-	ldr r2, _08064B54 @ =0x080585B1
+	ldr r2, _08064B54 @ =Dixie_StateStand+1
 	str r2, [r4, #0x20]
 	movs r0, #0
 	str r0, [r4, #0x78]
 	b _08064C4A
 _08064B44:
-	.word 0x087FAFB4
+	.word gAnim_Dixie_TeamWalk
 _08064B48:
 	.word gPartnerData
 _08064B4C:
-	.word 0x087FBA24
+	.word gAnim_Diddy_ReturnToLead
 _08064B50:
 	.word gPartnerActor
 _08064B54:
@@ -10194,7 +10199,7 @@ _08064B58:
 	ands r0, r1
 	cmp r0, #0
 	beq _08064B90
-	ldr r2, _08064B8C @ =0x080645CD
+	ldr r2, _08064B8C @ =Dixie_StateTeamSplit+1
 	str r2, [r4, #0x20]
 	str r7, [r4, #0x78]
 	b _08064C4A
@@ -10213,7 +10218,7 @@ _08064B90:
 	cmp r7, #0
 	beq _08064BB4
 _08064BA6:
-	ldr r2, _08064BB0 @ =0x08064DBD
+	ldr r2, _08064BB0 @ =Dixie_StateTeamJump+1
 	str r2, [r4, #0x20]
 	movs r0, #0
 	str r0, [r4, #0x78]
@@ -10229,7 +10234,7 @@ _08064BB4:
 	ands r0, r1
 	cmp r0, #0
 	beq _08064BD4
-	ldr r2, _08064BD0 @ =0x08064FF1
+	ldr r2, _08064BD0 @ =Dixie_StateTeamThrow+1
 	str r2, [r4, #0x20]
 	str r7, [r4, #0x78]
 	b _08064C4A
@@ -10273,7 +10278,7 @@ _08064C00:
 	cmp r0, #0
 	bne _08064C2C
 _08064C1C:
-	ldr r2, _08064C28 @ =0x08064725
+	ldr r2, _08064C28 @ =Dixie_StateTeamIdle+1
 	str r2, [r4, #0x20]
 	movs r0, #0
 	str r0, [r4, #0x78]
@@ -10294,7 +10299,7 @@ _08064C2C:
 	lsls r0, r0, #2
 	cmp r1, r0
 	ble _08064C58
-	ldr r2, _08064C54 @ =0x08064D45
+	ldr r2, _08064C54 @ =Dixie_StateTeamFall+1
 	str r2, [r4, #0x20]
 	str r3, [r4, #0x78]
 _08064C4A:
@@ -10309,7 +10314,7 @@ _08064C58:
 	adds r1, r5, #0
 	bl Dixie_TeamAccelX
 	ldr r1, [r5, #0x58]
-	ldr r0, _08064C88 @ =0x087FAFB4
+	ldr r0, _08064C88 @ =gAnim_Dixie_TeamWalk
 	cmp r1, r0
 	bne _08064C70
 	adds r0, r4, #0
@@ -10329,7 +10334,7 @@ _08064C82:
 	pop {r0}
 	bx r0
 _08064C88:
-	.word 0x087FAFB4
+	.word gAnim_Dixie_TeamWalk
 
 	thumb_func_start Dixie_TeamAnimWalk
 Dixie_TeamAnimWalk:
@@ -10439,7 +10444,7 @@ _08064D3E:
 	thumb_func_start Dixie_StateTeamFall
 Dixie_StateTeamFall:
 	push {r4, lr}
-	ldr r2, _08064D74 @ =0x087FAF94
+	ldr r2, _08064D74 @ =gAnim_Dixie_TeamFall
 	str r2, [r1, #0x58]
 	ldr r2, [r0, #0x18]
 	movs r3, #0
@@ -10453,7 +10458,7 @@ Dixie_StateTeamFall:
 	adds r2, r1, #0
 	adds r2, #0x70
 	strh r3, [r2]
-	ldr r2, _08064D78 @ =0x08064DBD
+	ldr r2, _08064D78 @ =Dixie_StateTeamJump+1
 	str r2, [r0, #0x20]
 	str r4, [r0, #0x78]
 	bl CallViaR2
@@ -10462,7 +10467,7 @@ Dixie_StateTeamFall:
 	bx r0
 	.hword 0x0000 @ alignment padding
 _08064D74:
-	.word 0x087FAF94
+	.word gAnim_Dixie_TeamFall
 _08064D78:
 	.word Dixie_StateTeamJump+1
 
@@ -10471,7 +10476,7 @@ Dixie_StateTeamKnockUp:
 	push {r4, r5, r6, lr}
 	adds r4, r0, #0
 	adds r5, r1, #0
-	ldr r0, _08064DB0 @ =0x087FAF6C
+	ldr r0, _08064DB0 @ =gAnim_Dixie_TeamKnockUp
 	str r0, [r5, #0x58]
 	ldr r0, [r4, #0x18]
 	movs r6, #0
@@ -10482,7 +10487,7 @@ Dixie_StateTeamKnockUp:
 	ldr r1, _08064DB4 @ =0xFFFFFD00
 	adds r0, r0, r1
 	str r0, [r5, #0x24]
-	ldr r2, _08064DB8 @ =0x08064DBD
+	ldr r2, _08064DB8 @ =Dixie_StateTeamJump+1
 	str r2, [r4, #0x20]
 	str r6, [r4, #0x78]
 	adds r0, r4, #0
@@ -10493,7 +10498,7 @@ Dixie_StateTeamKnockUp:
 	bx r0
 	.hword 0x0000 @ alignment padding
 _08064DB0:
-	.word 0x087FAF6C
+	.word gAnim_Dixie_TeamKnockUp
 _08064DB4:
 	.word 0xFFFFFD00
 _08064DB8:
@@ -10513,7 +10518,7 @@ Dixie_StateTeamJump:
 	ldr r0, _08064E20 @ =gPartnerData
 	ldr r1, [r0]
 	ldr r0, [r1, #0x58]
-	ldr r2, _08064E24 @ =0x087FBA24
+	ldr r2, _08064E24 @ =gAnim_Diddy_ReturnToLead
 	cmp r0, r2
 	beq _08064DE6
 	str r2, [r1, #0x58]
@@ -10554,7 +10559,7 @@ _08064DE6:
 _08064E20:
 	.word gPartnerData
 _08064E24:
-	.word 0x087FBA24
+	.word gAnim_Diddy_ReturnToLead
 _08064E28:
 	.word gPartnerActor
 _08064E2C:
@@ -10569,7 +10574,7 @@ _08064E2C:
 	adds r1, #0x68
 	movs r0, #1
 	strh r0, [r1]
-	ldr r0, _08064E50 @ =0x087FAF94
+	ldr r0, _08064E50 @ =gAnim_Dixie_TeamFall
 	str r0, [r4, #0x58]
 	ldr r0, [r5, #0x18]
 	str r3, [r0, #0x1c]
@@ -10577,10 +10582,10 @@ _08064E2C:
 _08064E4C:
 	.word 0xFFFFFC00
 _08064E50:
-	.word 0x087FAF94
+	.word gAnim_Dixie_TeamFall
 _08064E54:
 	ldr r1, [r4, #0x58]
-	ldr r0, _08064E6C @ =0x087FAF6C
+	ldr r0, _08064E6C @ =gAnim_Dixie_TeamKnockUp
 	cmp r1, r0
 	bne _08064E74
 	ldr r0, _08064E70 @ =0xFFFFFAB0
@@ -10592,7 +10597,7 @@ _08064E54:
 	b _08064E86
 	.hword 0x0000 @ alignment padding
 _08064E6C:
-	.word 0x087FAF6C
+	.word gAnim_Dixie_TeamKnockUp
 _08064E70:
 	.word 0xFFFFFAB0
 _08064E74:
@@ -10602,7 +10607,7 @@ _08064E74:
 	adds r0, #0x68
 	strh r2, [r0]
 _08064E7E:
-	ldr r0, _08064E98 @ =0x087FAF94
+	ldr r0, _08064E98 @ =gAnim_Dixie_TeamFall
 	str r0, [r4, #0x58]
 	ldr r0, [r5, #0x18]
 	str r2, [r0, #0x1c]
@@ -10611,17 +10616,17 @@ _08064E86:
 	adds r6, r0, #0
 	cmp r6, #0
 	beq _08064EA0
-	ldr r2, _08064E9C @ =0x080591A9
+	ldr r2, _08064E9C @ =Dixie_StateFall+1
 	b _08064F60
 _08064E94:
 	.word 0xFFFFFB00
 _08064E98:
-	.word 0x087FAF94
+	.word gAnim_Dixie_TeamFall
 _08064E9C:
 	.word Dixie_StateFall+1
 _08064EA0:
 	ldr r1, [r4, #0x58]
-	ldr r0, _08064EC8 @ =0x087FAF6C
+	ldr r0, _08064EC8 @ =gAnim_Dixie_TeamKnockUp
 	cmp r1, r0
 	beq _08064ED0
 	bl Partner_IsCarried
@@ -10634,13 +10639,13 @@ _08064EA0:
 	ands r0, r1
 	cmp r0, #0
 	beq _08064ED0
-	ldr r2, _08064ECC @ =0x08064FF1
+	ldr r2, _08064ECC @ =Dixie_StateTeamThrow+1
 	str r2, [r5, #0x20]
 	str r6, [r5, #0x78]
 	b _08064F66
 	.hword 0x0000 @ alignment padding
 _08064EC8:
-	.word 0x087FAF6C
+	.word gAnim_Dixie_TeamKnockUp
 _08064ECC:
 	.word Dixie_StateTeamThrow+1
 _08064ED0:
@@ -10698,7 +10703,7 @@ _08064F1E:
 	b _08064F42
 _08064F32:
 	ldr r1, [r4, #0x58]
-	ldr r0, _08064F70 @ =0x087FAF6C
+	ldr r0, _08064F70 @ =gAnim_Dixie_TeamKnockUp
 	cmp r1, r0
 	beq _08064F42
 	adds r0, r5, #0
@@ -10719,7 +10724,7 @@ _08064F42:
 	ands r0, r1
 	cmp r0, #0
 	beq _08064F78
-	ldr r2, _08064F74 @ =0x08064725
+	ldr r2, _08064F74 @ =Dixie_StateTeamIdle+1
 _08064F60:
 	str r2, [r5, #0x20]
 	movs r0, #0
@@ -10730,7 +10735,7 @@ _08064F66:
 	bl CallViaR2
 	b _08064FE0
 _08064F70:
-	.word 0x087FAF6C
+	.word gAnim_Dixie_TeamKnockUp
 _08064F74:
 	.word Dixie_StateTeamIdle+1
 _08064F78:
@@ -10740,10 +10745,10 @@ _08064F78:
 	b _08064FB2
 _08064F82:
 	ldr r1, [r4, #0x58]
-	ldr r0, _08064F9C @ =0x087FAF94
+	ldr r0, _08064F9C @ =gAnim_Dixie_TeamFall
 	cmp r1, r0
 	beq _08064F90
-	ldr r0, _08064FA0 @ =0x087FAF6C
+	ldr r0, _08064FA0 @ =gAnim_Dixie_TeamKnockUp
 	cmp r1, r0
 	bne _08064FA4
 _08064F90:
@@ -10753,11 +10758,11 @@ _08064F90:
 	b _08064FB2
 	.hword 0x0000 @ alignment padding
 _08064F9C:
-	.word 0x087FAF94
+	.word gAnim_Dixie_TeamFall
 _08064FA0:
-	.word 0x087FAF6C
+	.word gAnim_Dixie_TeamKnockUp
 _08064FA4:
-	ldr r0, _08064FE8 @ =0x087FAF9C
+	ldr r0, _08064FE8 @ =gAnim_Dixie_TeamJump
 	cmp r1, r0
 	bne _08064FB2
 	adds r0, r5, #0
@@ -10765,7 +10770,7 @@ _08064FA4:
 	bl PlayerKong_AnimLanding
 _08064FB2:
 	ldr r1, [r4, #0x58]
-	ldr r0, _08064FEC @ =0x087FAF6C
+	ldr r0, _08064FEC @ =gAnim_Dixie_TeamKnockUp
 	cmp r1, r0
 	bne _08064FBE
 	movs r0, #0x28
@@ -10791,9 +10796,9 @@ _08064FE0:
 	bx r0
 	.hword 0x0000 @ alignment padding
 _08064FE8:
-	.word 0x087FAF9C
+	.word gAnim_Dixie_TeamJump
 _08064FEC:
-	.word 0x087FAF6C
+	.word gAnim_Dixie_TeamKnockUp
 
 	thumb_func_start Dixie_StateTeamThrow
 Dixie_StateTeamThrow:
@@ -10803,7 +10808,7 @@ Dixie_StateTeamThrow:
 	adds r4, r0, #0
 	adds r5, r1, #0
 	ldr r3, [r4, #0x78]
-	ldr r6, _080650B8 @ =0x087FAF8C
+	ldr r6, _080650B8 @ =gAnim_Dixie_TeamThrow_1
 	cmp r3, #0
 	bne _0806502A
 	str r6, [r5, #0x58]
@@ -10811,7 +10816,7 @@ Dixie_StateTeamThrow:
 	str r3, [r0, #0x1c]
 	ldr r2, _080650BC @ =gPartnerData
 	ldr r1, [r2]
-	ldr r0, _080650C0 @ =0x087FBA14
+	ldr r0, _080650C0 @ =gAnim_Diddy_Carried_1
 	str r0, [r1, #0x58]
 	ldr r0, _080650C4 @ =gPartnerActor
 	ldr r0, [r0]
@@ -10862,7 +10867,7 @@ _0806505E:
 	bl PlaySfx
 	ldr r0, _080650C4 @ =gPartnerActor
 	ldr r1, [r0]
-	ldr r0, _080650CC @ =0x0807F051
+	ldr r0, _080650CC @ =DiddyPartner_StateThrown+1
 	str r0, [r1, #0x20]
 	movs r0, #0
 	str r0, [r1, #0x78]
@@ -10893,18 +10898,18 @@ _0806508E:
 	ldrb r3, [r0]
 	cmp r3, #0
 	beq _080650D4
-	ldr r0, _080650D0 @ =0x087FAFAC
+	ldr r0, _080650D0 @ =gAnim_Dixie_TeamThrow_2
 	str r0, [r5, #0x58]
 	ldr r1, [r4, #0x18]
 	movs r0, #0
 	str r0, [r1, #0x1c]
 	b _08065152
 _080650B8:
-	.word 0x087FAF8C
+	.word gAnim_Dixie_TeamThrow_1
 _080650BC:
 	.word gPartnerData
 _080650C0:
-	.word 0x087FBA14
+	.word gAnim_Diddy_Carried_1
 _080650C4:
 	.word gPartnerActor
 _080650C8:
@@ -10912,9 +10917,9 @@ _080650C8:
 _080650CC:
 	.word DiddyPartner_StateThrown+1
 _080650D0:
-	.word 0x087FAFAC
+	.word gAnim_Dixie_TeamThrow_2
 _080650D4:
-	ldr r0, _080650FC @ =0x087FAFAC
+	ldr r0, _080650FC @ =gAnim_Dixie_TeamThrow_2
 	str r0, [r5, #0x58]
 	ldr r0, [r4, #0x18]
 	str r3, [r0, #0x1c]
@@ -10930,18 +10935,18 @@ _080650D4:
 	ldrb r0, [r0]
 	cmp r0, #0
 	beq _08065108
-	ldr r2, _08065104 @ =0x08064D45
+	ldr r2, _08065104 @ =Dixie_StateTeamFall+1
 	str r2, [r4, #0x20]
 	str r3, [r4, #0x78]
 	b _08065136
 _080650FC:
-	.word 0x087FAFAC
+	.word gAnim_Dixie_TeamThrow_2
 _08065100:
 	.word gGameState
 _08065104:
 	.word Dixie_StateTeamFall+1
 _08065108:
-	ldr r2, _08065110 @ =0x080591A9
+	ldr r2, _08065110 @ =Dixie_StateFall+1
 	str r2, [r4, #0x20]
 	str r3, [r4, #0x78]
 	b _08065136
@@ -10953,7 +10958,7 @@ _08065114:
 	ldrb r0, [r0]
 	cmp r0, #0
 	beq _08065130
-	ldr r2, _0806512C @ =0x08064725
+	ldr r2, _0806512C @ =Dixie_StateTeamIdle+1
 	str r2, [r4, #0x20]
 	str r3, [r4, #0x78]
 	b _08065136
@@ -10963,7 +10968,7 @@ _08065128:
 _0806512C:
 	.word Dixie_StateTeamIdle+1
 _08065130:
-	ldr r2, _08065140 @ =0x080585B1
+	ldr r2, _08065140 @ =Dixie_StateStand+1
 	str r2, [r4, #0x20]
 	str r0, [r4, #0x78]
 _08065136:
@@ -10974,7 +10979,7 @@ _08065136:
 _08065140:
 	.word Dixie_StateStand+1
 _08065144:
-	ldr r0, _08065178 @ =0x087FAFAC
+	ldr r0, _08065178 @ =gAnim_Dixie_TeamThrow_2
 	cmp r1, r0
 	bne _08065152
 	adds r0, r4, #0
@@ -11002,7 +11007,7 @@ _0806516E:
 	pop {r0}
 	bx r0
 _08065178:
-	.word 0x087FAFAC
+	.word gAnim_Dixie_TeamThrow_2
 
 	thumb_func_start Dixie_StateFlyToPartner
 Dixie_StateFlyToPartner:
@@ -11017,7 +11022,7 @@ Dixie_StateFlyToPartner:
 	ldr r1, [r7, #0x78]
 	cmp r1, #0
 	bne _0806519A
-	ldr r0, _080651F0 @ =0x087FB1C0
+	ldr r0, _080651F0 @ =gAnim_Dixie_FlyToPartner
 	str r0, [r6, #0x58]
 	ldr r0, [r7, #0x18]
 	str r1, [r0, #0x1c]
@@ -11065,7 +11070,7 @@ _080651BA:
 	b _080651FE
 	.hword 0x0000 @ alignment padding
 _080651F0:
-	.word 0x087FB1C0
+	.word gAnim_Dixie_FlyToPartner
 _080651F4:
 	.word gPartnerData
 _080651F8:
@@ -11242,7 +11247,7 @@ _08065338:
 _0806533C:
 	.word gPlayerData
 _08065340:
-	ldr r2, _08065358 @ =0x080585B1
+	ldr r2, _08065358 @ =Dixie_StateStand+1
 	str r2, [r7, #0x20]
 	str r0, [r7, #0x78]
 	adds r0, r7, #0
@@ -11265,7 +11270,7 @@ _08065360:
 	adds r1, r6, #0
 	bl Player_FaceMoveDirection
 	ldr r1, [r6, #0x58]
-	ldr r0, _08065398 @ =0x087FB1C0
+	ldr r0, _08065398 @ =gAnim_Dixie_FlyToPartner
 	cmp r1, r0
 	bne _0806537C
 	adds r0, r7, #0
@@ -11288,7 +11293,7 @@ _08065388:
 	pop {r0}
 	bx r0
 _08065398:
-	.word 0x087FB1C0
+	.word gAnim_Dixie_FlyToPartner
 _0806539C:
 	.word 0xFFFFF3FF
 
@@ -11300,7 +11305,7 @@ Dixie_StateTeamHardFall:
 	ldr r6, [r4, #0x78]
 	cmp r6, #0
 	bne _080653FC
-	ldr r0, _08065408 @ =0x087FAF7C
+	ldr r0, _08065408 @ =gAnim_Dixie_TeamHardFall_1
 	str r0, [r5, #0x58]
 	ldr r0, [r4, #0x18]
 	str r6, [r0, #0x1c]
@@ -11310,7 +11315,7 @@ Dixie_StateTeamHardFall:
 	ldr r0, _0806540C @ =gPartnerData
 	ldr r1, [r0]
 	ldr r0, [r1, #0x58]
-	ldr r2, _08065410 @ =0x087FBA24
+	ldr r2, _08065410 @ =gAnim_Diddy_ReturnToLead
 	cmp r0, r2
 	beq _080653D2
 	str r2, [r1, #0x58]
@@ -11343,14 +11348,14 @@ _080653FC:
 	bl Partner_HasLandedFromThrow
 	cmp r0, #0
 	beq _0806541C
-	ldr r2, _08065418 @ =0x080585B1
+	ldr r2, _08065418 @ =Dixie_StateStand+1
 	b _08065462
 _08065408:
-	.word 0x087FAF7C
+	.word gAnim_Dixie_TeamHardFall_1
 _0806540C:
 	.word gPartnerData
 _08065410:
-	.word 0x087FBA24
+	.word gAnim_Diddy_ReturnToLead
 _08065414:
 	.word gPartnerActor
 _08065418:
@@ -11392,7 +11397,7 @@ _08065452:
 	ands r0, r1
 	cmp r0, #0
 	beq _08065478
-	ldr r2, _08065474 @ =0x08064725
+	ldr r2, _08065474 @ =Dixie_StateTeamIdle+1
 _08065462:
 	str r2, [r4, #0x20]
 	movs r0, #0
@@ -11411,7 +11416,7 @@ _08065478:
 	b _080654AA
 _08065482:
 	ldr r1, [r5, #0x58]
-	ldr r0, _08065498 @ =0x087FAF7C
+	ldr r0, _08065498 @ =gAnim_Dixie_TeamHardFall_1
 	cmp r1, r0
 	bne _0806549C
 	movs r2, #0x80
@@ -11421,9 +11426,9 @@ _08065482:
 	b _080654AA
 	.hword 0x0000 @ alignment padding
 _08065498:
-	.word 0x087FAF7C
+	.word gAnim_Dixie_TeamHardFall_1
 _0806549C:
-	ldr r0, _080654C8 @ =0x087FAF84
+	ldr r0, _080654C8 @ =gAnim_Dixie_TeamHardFall_2
 	cmp r1, r0
 	bne _080654AA
 	adds r0, r4, #0
@@ -11445,7 +11450,7 @@ _080654C2:
 	pop {r0}
 	bx r0
 _080654C8:
-	.word 0x087FAF84
+	.word gAnim_Dixie_TeamHardFall_2
 
 	thumb_func_start Dixie_StateKnockedAway
 Dixie_StateKnockedAway:
@@ -11567,7 +11572,7 @@ _08065578:
 	movs r0, #0xb5
 	movs r1, #0x7f
 	bl PlaySfx
-	ldr r2, _080655CC @ =0x080585B1
+	ldr r2, _080655CC @ =Dixie_StateStand+1
 	str r2, [r6, #0x20]
 	str r4, [r6, #0x78]
 	adds r0, r6, #0
@@ -11688,7 +11693,7 @@ _08065690:
 	orrs r0, r1
 _08065696:
 	str r0, [r5, #0xc]
-	ldr r0, _0806570C @ =0x087FB034
+	ldr r0, _0806570C @ =gAnim_Dixie_FacingKRool
 	str r0, [r4, #0x58]
 	ldr r0, [r5, #0x18]
 	movs r2, #0
@@ -11717,7 +11722,7 @@ _080656AC:
 	bl PlayerKong_DropHeldObject
 _080656CE:
 	ldr r1, [r4, #0x58]
-	ldr r0, _0806570C @ =0x087FB034
+	ldr r0, _0806570C @ =gAnim_Dixie_FacingKRool
 	cmp r1, r0
 	bne _080656EE
 	adds r0, r5, #0
@@ -11746,7 +11751,7 @@ _080656EE:
 	bx r0
 	.hword 0x0000 @ alignment padding
 _0806570C:
-	.word 0x087FB034
+	.word gAnim_Dixie_FacingKRool
 _08065710:
 	.word gGameState
 
@@ -11830,7 +11835,7 @@ PlayerKong_InitDiddyState:
 	bl Room_IsBonusRoom
 	cmp r0, #0
 	bne _080657E6
-	ldr r0, _080657BC @ =0x08067135
+	ldr r0, _080657BC @ =Diddy_StateSwim+1
 	b _0806580E
 _080657B8:
 	.word gBackground
@@ -11856,7 +11861,7 @@ _080657DE:
 	cmp r0, #0
 	bne _0806580C
 _080657E6:
-	ldr r0, _08065808 @ =0x08071D79
+	ldr r0, _08065808 @ =Diddy_StateRoomEntry+1
 	str r0, [r6, #0x20]
 	ldrh r1, [r4, #0xa]
 	adds r0, r5, #0
@@ -11876,7 +11881,7 @@ _08065804:
 _08065808:
 	.word Diddy_StateRoomEntry+1
 _0806580C:
-	ldr r0, _08065818 @ =0x08067451
+	ldr r0, _08065818 @ =Diddy_StateStand+1
 _0806580E:
 	str r0, [r6, #0x20]
 _08065810:
@@ -11893,7 +11898,7 @@ PlayerKong_UpdateDiddy:
 	adds r7, r0, #0
 	adds r6, r1, #0
 	ldr r1, [r7, #0x20]
-	ldr r0, _080658E4 @ =0x08067451
+	ldr r0, _080658E4 @ =Diddy_StateStand+1
 	cmp r1, r0
 	beq _0806583E
 	adds r0, r6, #0
@@ -11957,7 +11962,7 @@ _0806583E:
 	beq _080658CC
 	adds r0, r7, #0
 	bl WaterLevel_SpawnSplash
-	ldr r0, _080658E8 @ =0x08067135
+	ldr r0, _080658E8 @ =Diddy_StateSwim+1
 	str r0, [r7, #0x20]
 	str r4, [r7, #0x78]
 _080658CC:
@@ -12100,7 +12105,7 @@ _080659A0:
 	ldrsb r0, [r1, r0]
 	cmp r0, #0
 	beq _080659E0
-	ldr r0, _08065A2C @ =0x08069F51
+	ldr r0, _08065A2C @ =Diddy_StateLevelEnd+1
 	str r0, [r4, #0x20]
 	movs r0, #0
 	str r0, [r4, #0x78]
@@ -12271,7 +12276,7 @@ _08065B12:
 	ldrb r1, [r0]
 	cmp r1, #0
 	beq _08065B44
-	ldr r0, _08065B40 @ =0x0806CD41
+	ldr r0, _08065B40 @ =Diddy_StateFallInPitSkullCart+1
 	str r0, [r5, #0x20]
 	str r4, [r5, #0x78]
 	b _08065B4A
@@ -12282,7 +12287,7 @@ _08065B3C:
 _08065B40:
 	.word Diddy_StateFallInPitSkullCart+1
 _08065B44:
-	ldr r0, _08065BD8 @ =0x0806CC39
+	ldr r0, _08065BD8 @ =Diddy_StateFallInPit+1
 	str r0, [r5, #0x20]
 	str r1, [r5, #0x78]
 _08065B4A:
@@ -12354,7 +12359,7 @@ _08065BB2:
 _08065BCC:
 	adds r0, r6, #0
 	bl PlayerKong_MaybeChatterLoud
-	ldr r0, _08065BDC @ =0x08070D4D
+	ldr r0, _08065BDC @ =Diddy_StateBarrelCarryIdle+1
 	b _08065CD0
 	.hword 0x0000 @ alignment padding
 _08065BD8:
@@ -12412,14 +12417,14 @@ _08065C48:
 _08065C52:
 	adds r0, r6, #0
 	bl PlayerKong_MaybeChatterLoud
-	ldr r0, _08065C5C @ =0x08072E21
+	ldr r0, _08065C5C @ =Diddy_StateTeamIdle+1
 	b _08065D32
 _08065C5C:
 	.word Diddy_StateTeamIdle+1
 _08065C60:
 	adds r0, r6, #0
 	bl PlayerKong_MaybeChatterLoud
-	ldr r0, _08065C6C @ =0x08067451
+	ldr r0, _08065C6C @ =Diddy_StateStand+1
 	b _08065CD0
 	.hword 0x0000 @ alignment padding
 _08065C6C:
@@ -12465,7 +12470,7 @@ _08065C96:
 	ands r0, r1
 	cmp r0, #0
 	beq _08065D44
-	ldr r0, _08065CD8 @ =0x080725A9
+	ldr r0, _08065CD8 @ =Diddy_StateSkullCart+1
 _08065CD0:
 	str r0, [r5, #0x20]
 	str r4, [r5, #0x78]
@@ -12509,7 +12514,7 @@ _08065CF4:
 	cmp r0, #0
 	beq _08065D40
 _08065D30:
-	ldr r0, _08065D3C @ =0x080725A9
+	ldr r0, _08065D3C @ =Diddy_StateSkullCart+1
 _08065D32:
 	str r0, [r5, #0x20]
 	movs r0, #0
@@ -12631,7 +12636,7 @@ _08065DF0:
 	adds r0, r6, r3
 	subs r1, #2
 	str r1, [r0]
-	ldr r0, _08065F44 @ =0x0806BCF1
+	ldr r0, _08065F44 @ =Diddy_StateClimb+1
 	str r0, [r5, #0x20]
 	str r4, [r5, #0x78]
 _08065E2C:
@@ -12658,7 +12663,7 @@ _08065E50:
 	ands r0, r1
 	cmp r0, #0
 	beq _08065E66
-	ldr r0, _08065F48 @ =0x08068019
+	ldr r0, _08065F48 @ =Diddy_StateJumpAlt2+1
 	str r0, [r5, #0x20]
 	movs r0, #0
 	str r0, [r5, #0x78]
@@ -12727,7 +12732,7 @@ _08065E9A:
 	lsls r3, r3, #1
 	adds r0, r6, r3
 	str r4, [r0]
-	ldr r0, _08065F50 @ =0x0806C60D
+	ldr r0, _08065F50 @ =Diddy_StateHang+1
 	str r0, [r5, #0x20]
 	str r4, [r5, #0x78]
 _08065EF4:
@@ -12769,7 +12774,7 @@ _08065F28:
 	ldr r4, [r0]
 	cmp r4, #0
 	beq _08065F58
-	ldr r0, _08065F54 @ =0x080719BD
+	ldr r0, _08065F54 @ =Diddy_StateBarrelCarryJump+1
 	b _08065F96
 _08065F44:
 	.word Diddy_StateClimb+1
@@ -12786,7 +12791,7 @@ _08065F58:
 	adds r2, r0, #0
 	cmp r2, #0
 	beq _08065F6C
-	ldr r0, _08065F68 @ =0x08073415
+	ldr r0, _08065F68 @ =Diddy_StateTeamJump+1
 	b _0806606E
 	.hword 0x0000 @ alignment padding
 _08065F68:
@@ -12808,13 +12813,13 @@ _08065F6C:
 	beq _08065F94
 	b _080660C8
 _08065F8A:
-	ldr r0, _08065F90 @ =0x0806D8D1
+	ldr r0, _08065F90 @ =Diddy_StateRambiJump+1
 	b _08065F96
 	.hword 0x0000 @ alignment padding
 _08065F90:
 	.word Diddy_StateRambiJump+1
 _08065F94:
-	ldr r0, _08065F9C @ =0x080702B9
+	ldr r0, _08065F9C @ =Diddy_StateSquitterJump+1
 _08065F96:
 	str r0, [r5, #0x20]
 	str r2, [r5, #0x78]
@@ -12822,7 +12827,7 @@ _08065F96:
 _08065F9C:
 	.word Diddy_StateSquitterJump+1
 _08065FA0:
-	ldr r0, _08065FA8 @ =0x0806890D
+	ldr r0, _08065FA8 @ =Diddy_StateStompBounce+1
 	str r0, [r5, #0x20]
 	str r1, [r5, #0x78]
 	b _080660C8
@@ -12876,13 +12881,13 @@ _08065FFC:
 	beq _08066018
 	b _080660C8
 _0806600E:
-	ldr r0, _08066014 @ =0x0806CDB9
+	ldr r0, _08066014 @ =Diddy_StateRambiIdle+1
 	b _080660C2
 	.hword 0x0000 @ alignment padding
 _08066014:
 	.word Diddy_StateRambiIdle+1
 _08066018:
-	ldr r0, _0806601C @ =0x0806FAD9
+	ldr r0, _0806601C @ =Diddy_StateSquitterIdle+1
 	b _080660C2
 _0806601C:
 	.word Diddy_StateSquitterIdle+1
@@ -12903,7 +12908,7 @@ _08066020:
 	cmp r0, #0
 	beq _0806604C
 _08066044:
-	ldr r0, _08066048 @ =0x08070D4D
+	ldr r0, _08066048 @ =Diddy_StateBarrelCarryIdle+1
 	b _0806606E
 _08066048:
 	.word Diddy_StateBarrelCarryIdle+1
@@ -12922,7 +12927,7 @@ _08066052:
 	cmp r0, #0
 	beq _08066078
 _0806606C:
-	ldr r0, _08066074 @ =0x08072E21
+	ldr r0, _08066074 @ =Diddy_StateTeamIdle+1
 _0806606E:
 	str r0, [r5, #0x20]
 	str r4, [r5, #0x78]
@@ -12958,7 +12963,7 @@ _08066078:
 	cmp r0, #0
 	beq _080660C8
 _080660C0:
-	ldr r0, _080661DC @ =0x08067451
+	ldr r0, _080661DC @ =Diddy_StateStand+1
 _080660C2:
 	str r0, [r5, #0x20]
 	movs r0, #0
@@ -12985,7 +12990,7 @@ _080660C8:
 	cmp r0, #0
 	beq _08066100
 _080660F8:
-	ldr r0, _080661E4 @ =0x080728D1
+	ldr r0, _080661E4 @ =Diddy_StateUpdraft+1
 	str r0, [r5, #0x20]
 	movs r0, #0
 	str r0, [r5, #0x78]
@@ -13140,7 +13145,7 @@ _08066216:
 	strh r4, [r1]
 	adds r1, #2
 	strh r4, [r1]
-	ldr r1, _08066230 @ =0x08069F51
+	ldr r1, _08066230 @ =Diddy_StateLevelEnd+1
 	str r1, [r5, #0x20]
 	str r4, [r5, #0x78]
 	mov r1, r8
@@ -13310,7 +13315,7 @@ Diddy_StateTagInSwim:
 	lsls r2, r2, #1
 	adds r1, r6, r2
 	str r0, [r1]
-	ldr r0, _080663FC @ =0x087FBAD4
+	ldr r0, _080663FC @ =gAnim_Diddy_TagInSwim
 	str r0, [r6, #0x58]
 	ldr r0, [r5, #0x18]
 	str r7, [r0, #0x1c]
@@ -13353,7 +13358,7 @@ _08066396:
 	bl Player_PromptStartToContinue
 	cmp r0, #0
 	beq _08066408
-	ldr r1, _08066400 @ =0x03000258
+	ldr r1, _08066400 @ =gActorUnfreezeRequest
 	movs r0, #1
 	strb r0, [r1]
 	adds r2, r6, #0
@@ -13361,7 +13366,7 @@ _08066396:
 	movs r1, #0
 	movs r0, #0x82
 	strh r0, [r2]
-	ldr r2, _08066404 @ =0x08067135
+	ldr r2, _08066404 @ =Diddy_StateSwim+1
 	str r2, [r5, #0x20]
 	str r1, [r5, #0x78]
 	adds r0, r5, #0
@@ -13372,9 +13377,9 @@ _08066396:
 _080663F8:
 	.word gPartnerActor
 _080663FC:
-	.word 0x087FBAD4
+	.word gAnim_Diddy_TagInSwim
 _08066400:
-	.word 0x03000258
+	.word gActorUnfreezeRequest
 _08066404:
 	.word Diddy_StateSwim+1
 _08066408:
@@ -13487,7 +13492,7 @@ _080664A6:
 	lsls r2, r2, #1
 	adds r1, r6, r2
 	str r0, [r1]
-	ldr r0, _08066554 @ =0x087FBBF8
+	ldr r0, _08066554 @ =gAnim_Diddy_Ball
 	str r0, [r6, #0x58]
 	ldr r0, [r5, #0x18]
 	movs r1, #0
@@ -13530,7 +13535,7 @@ _080664F0:
 	bl Player_PromptStartToContinue
 	cmp r0, #0
 	beq _08066560
-	ldr r1, _08066558 @ =0x03000258
+	ldr r1, _08066558 @ =gActorUnfreezeRequest
 	movs r0, #1
 	strb r0, [r1]
 	adds r2, r6, #0
@@ -13538,7 +13543,7 @@ _080664F0:
 	movs r1, #0
 	movs r0, #0x82
 	strh r0, [r2]
-	ldr r2, _0806655C @ =0x08068175
+	ldr r2, _0806655C @ =Diddy_StateJump+1
 	str r2, [r5, #0x20]
 	str r1, [r5, #0x78]
 	adds r0, r5, #0
@@ -13548,9 +13553,9 @@ _080664F0:
 _08066550:
 	.word gBackground
 _08066554:
-	.word 0x087FBBF8
+	.word gAnim_Diddy_Ball
 _08066558:
-	.word 0x03000258
+	.word gActorUnfreezeRequest
 _0806655C:
 	.word Diddy_StateJump+1
 _08066560:
@@ -13614,7 +13619,7 @@ _080665C4:
 	adds r2, r0, #0
 	cmp r2, #0
 	beq _08066600
-	ldr r1, _080665F8 @ =0x03000258
+	ldr r1, _080665F8 @ =gActorUnfreezeRequest
 	movs r0, #1
 	strb r0, [r1]
 	adds r1, r4, #0
@@ -13625,7 +13630,7 @@ _080665C4:
 	adds r1, #2
 	movs r0, #0xa
 	strh r0, [r1]
-	ldr r2, _080665FC @ =0x08068175
+	ldr r2, _080665FC @ =Diddy_StateJump+1
 	str r2, [r5, #0x20]
 	str r3, [r5, #0x78]
 	adds r0, r5, #0
@@ -13633,7 +13638,7 @@ _080665C4:
 	bl CallViaR2
 	b _08066612
 _080665F8:
-	.word 0x03000258
+	.word gActorUnfreezeRequest
 _080665FC:
 	.word Diddy_StateJump+1
 _08066600:
@@ -13667,7 +13672,7 @@ Diddy_StateSwapOut:
 	mov sl, r0
 	cmp r0, #0
 	bne _08066700
-	ldr r1, _08066744 @ =0x030000F0
+	ldr r1, _08066744 @ =gActorFreezeRequest
 	movs r0, #1
 	strb r0, [r1]
 	ldr r1, _08066748 @ =gPartnerActor
@@ -13682,14 +13687,14 @@ Diddy_StateSwapOut:
 	ands r0, r1
 	orrs r2, r0
 	str r2, [r3, #0xc]
-	ldr r0, _0806674C @ =0x087FBB6C
+	ldr r0, _0806674C @ =gAnim_Diddy_SwapOut_1
 	str r0, [r6, #0x58]
 	ldr r0, [r7, #0x18]
 	mov r2, sl
 	str r2, [r0, #0x1c]
 	ldr r4, _08066750 @ =gPartnerData
 	ldr r1, [r4]
-	ldr r0, _08066754 @ =0x087FB11C
+	ldr r0, _08066754 @ =gAnim_Dixie_SwapOut_1
 	str r0, [r1, #0x58]
 	ldr r0, [r3, #0x18]
 	str r2, [r0, #0x1c]
@@ -13769,7 +13774,7 @@ Diddy_StateSwapOut:
 	strb r1, [r0]
 _08066700:
 	ldr r1, [r6, #0x58]
-	ldr r0, _0806674C @ =0x087FBB6C
+	ldr r0, _0806674C @ =gAnim_Diddy_SwapOut_1
 	cmp r1, r0
 	bne _08066764
 	adds r0, r7, #0
@@ -13786,13 +13791,13 @@ _08066700:
 	bne _08066726
 	b _080668FA
 _08066726:
-	ldr r0, _0806675C @ =0x087FBB74
+	ldr r0, _0806675C @ =gAnim_Diddy_SwapOut_2
 	str r0, [r6, #0x58]
 	ldr r0, [r7, #0x18]
 	movs r2, #0
 	str r2, [r0, #0x1c]
 	ldr r1, [r4]
-	ldr r0, _08066760 @ =0x087FB124
+	ldr r0, _08066760 @ =gAnim_Dixie_SwapOut_2
 	str r0, [r1, #0x58]
 	ldr r0, [r5]
 	ldr r0, [r0, #0x18]
@@ -13802,26 +13807,26 @@ _08066726:
 	str r0, [r7, #0x78]
 	b _080668FA
 _08066744:
-	.word 0x030000F0
+	.word gActorFreezeRequest
 _08066748:
 	.word gPartnerActor
 _0806674C:
-	.word 0x087FBB6C
+	.word gAnim_Diddy_SwapOut_1
 _08066750:
 	.word gPartnerData
 _08066754:
-	.word 0x087FB11C
+	.word gAnim_Dixie_SwapOut_1
 _08066758:
 	.word 0xFFFFFC00
 _0806675C:
-	.word 0x087FBB74
+	.word gAnim_Diddy_SwapOut_2
 _08066760:
-	.word 0x087FB124
+	.word gAnim_Dixie_SwapOut_2
 _08066764:
-	ldr r0, _08066858 @ =0x087FBB74
+	ldr r0, _08066858 @ =gAnim_Diddy_SwapOut_2
 	cmp r1, r0
 	beq _08066772
-	ldr r0, _0806685C @ =0x087FB13C
+	ldr r0, _0806685C @ =gAnim_Dixie_Roll_1
 	cmp r1, r0
 	beq _08066772
 	b _080668FA
@@ -13871,14 +13876,14 @@ _08066772:
 	bl PlayerKong_ApplyKongSprite
 	movs r0, #2
 	str r0, [r4]
-	ldr r0, _0806685C @ =0x087FB13C
+	ldr r0, _0806685C @ =gAnim_Dixie_Roll_1
 	str r0, [r6, #0x58]
 	ldr r0, [r7, #0x18]
 	movs r2, #0
 	str r2, [r0, #0x1c]
 	mov r0, r8
 	ldr r1, [r0]
-	ldr r0, _0806686C @ =0x087FBB7C
+	ldr r0, _0806686C @ =gAnim_Diddy_Roll_1
 	str r0, [r1, #0x58]
 	ldr r0, [r5]
 	ldr r0, [r0, #0x18]
@@ -13900,7 +13905,7 @@ _080667FE:
 	bl Player_PromptStartToContinue
 	cmp r0, #0
 	beq _080668FA
-	ldr r1, _08066874 @ =0x03000258
+	ldr r1, _08066874 @ =gActorUnfreezeRequest
 	movs r0, #1
 	strb r0, [r1]
 	ldr r0, _08066868 @ =gGameState
@@ -13920,7 +13925,7 @@ _080667FE:
 	bl PlayerKong_ApplyKongSprite
 	ldr r0, [r4]
 	bl PlayerKong_ApplyKongSprite
-	ldr r2, _08066878 @ =0x080585B1
+	ldr r2, _08066878 @ =Dixie_StateStand+1
 	str r2, [r7, #0x20]
 	movs r5, #0
 	str r5, [r7, #0x78]
@@ -13928,14 +13933,14 @@ _080667FE:
 	adds r1, r6, #0
 	bl CallViaR2
 	ldr r1, [r4]
-	ldr r0, _0806687C @ =0x0807CA61
+	ldr r0, _0806687C @ =DiddyPartner_StateIdle+1
 	str r0, [r1, #0x20]
 	str r5, [r1, #0x78]
 	b _08066920
 _08066858:
-	.word 0x087FBB74
+	.word gAnim_Diddy_SwapOut_2
 _0806685C:
-	.word 0x087FB13C
+	.word gAnim_Dixie_Roll_1
 _08066860:
 	.word gPartnerActor
 _08066864:
@@ -13943,11 +13948,11 @@ _08066864:
 _08066868:
 	.word gGameState
 _0806686C:
-	.word 0x087FBB7C
+	.word gAnim_Diddy_Roll_1
 _08066870:
 	.word 0x0000040F
 _08066874:
-	.word 0x03000258
+	.word gActorUnfreezeRequest
 _08066878:
 	.word Dixie_StateStand+1
 _0806687C:
@@ -14113,7 +14118,7 @@ _0806699E:
 	bl Animal_SetKnockedOffPose
 _080669BE:
 	ldr r1, [r5, #0x20]
-	ldr r0, _080669D4 @ =0x0806693D
+	ldr r0, _080669D4 @ =Diddy_StateHurt2+1
 	cmp r1, r0
 	bne _080669D8
 	movs r3, #0xc0
@@ -14154,7 +14159,7 @@ _080669F6:
 	ldrb r0, [r0]
 	cmp r0, #0
 	bne _08066A18
-	ldr r1, _08066A4C @ =0x030000F0
+	ldr r1, _08066A4C @ =gActorFreezeRequest
 	movs r0, #1
 	strb r0, [r1]
 _08066A18:
@@ -14184,7 +14189,7 @@ _08066A46:
 	bl BonusRoom_Fail
 	b _08066C2E
 _08066A4C:
-	.word 0x030000F0
+	.word gActorFreezeRequest
 _08066A50:
 	.word gBackground
 _08066A54:
@@ -14209,7 +14214,7 @@ _08066A66:
 	b _08066B44
 _08066A7C:
 	ldr r1, [r5, #0x20]
-	ldr r0, _08066AF8 @ =0x0806693D
+	ldr r0, _08066AF8 @ =Diddy_StateHurt2+1
 	cmp r1, r0
 	beq _08066B44
 	ldr r4, _08066AFC @ =gGameState
@@ -14258,7 +14263,7 @@ _08066A7C:
 	ands r0, r3
 	orrs r1, r0
 	str r1, [r2, #0xc]
-	ldr r0, _08066B08 @ =0x0807C4D9
+	ldr r0, _08066B08 @ =DiddyPartner_KnockAway+1
 	str r0, [r2, #0x20]
 	mov r0, r8
 	str r0, [r2, #0x78]
@@ -14284,7 +14289,7 @@ _08066B0C:
 	mov r1, r8
 	strb r1, [r0]
 	ldr r1, [r7]
-	ldr r0, _08066B3C @ =0x0807C84D
+	ldr r0, _08066B3C @ =DiddyPartner_Hide+1
 	str r0, [r1, #0x20]
 	adds r2, r6, #0
 	adds r2, #0xde
@@ -14295,7 +14300,7 @@ _08066B0C:
 	adds r0, #0x4c
 	strb r1, [r0]
 _08066B2A:
-	ldr r2, _08066B40 @ =0x08057CFD
+	ldr r2, _08066B40 @ =Dixie_StateTagIn+1
 	str r2, [r5, #0x20]
 	movs r0, #0
 	str r0, [r5, #0x78]
@@ -14312,7 +14317,7 @@ _08066B44:
 	cmp r0, #0x1d
 	ble _08066C2E
 	ldr r1, [r5, #0x20]
-	ldr r0, _08066BD4 @ =0x0806693D
+	ldr r0, _08066BD4 @ =Diddy_StateHurt2+1
 	cmp r1, r0
 	bne _08066C2E
 	ldr r0, [r5, #0x18]
@@ -14366,7 +14371,7 @@ _08066B44:
 	ands r0, r3
 	orrs r1, r0
 	str r1, [r2, #0xc]
-	ldr r0, _08066BE4 @ =0x0807C4D9
+	ldr r0, _08066BE4 @ =DiddyPartner_KnockAway+1
 	str r0, [r2, #0x20]
 	mov r0, sb
 	str r0, [r2, #0x78]
@@ -14393,7 +14398,7 @@ _08066BE8:
 	mov r1, sb
 	strb r1, [r0]
 	ldr r1, [r7]
-	ldr r0, _08066C54 @ =0x0807C84D
+	ldr r0, _08066C54 @ =DiddyPartner_Hide+1
 	str r0, [r1, #0x20]
 	adds r1, r6, #0
 	adds r1, #0xde
@@ -14414,7 +14419,7 @@ _08066C08:
 	ldr r4, [r5, #4]
 	bl Player_TransformIntoAnimal
 	str r4, [r5, #4]
-	ldr r1, _08066C58 @ =0x03000258
+	ldr r1, _08066C58 @ =gActorUnfreezeRequest
 	movs r0, #1
 	strb r0, [r1]
 	movs r1, #0
@@ -14446,7 +14451,7 @@ _08066C46:
 _08066C54:
 	.word DiddyPartner_Hide+1
 _08066C58:
-	.word 0x03000258
+	.word gActorUnfreezeRequest
 _08066C5C:
 	.word gGameState
 _08066C60:
@@ -14471,7 +14476,7 @@ Diddy_LoseLeadToDixie:
 	strb r2, [r1]
 	adds r0, #0x22
 	strb r3, [r0]
-	ldr r0, _08066D2C @ =0x030000F0
+	ldr r0, _08066D2C @ =gActorFreezeRequest
 	strb r2, [r0]
 	ldr r1, [r7, #0x18]
 	movs r0, #0x15
@@ -14528,7 +14533,7 @@ _08066CC0:
 	add r1, sl
 	ldr r0, [r7, #4]
 	str r0, [r1]
-	ldr r2, _08066D40 @ =0x08057E55
+	ldr r2, _08066D40 @ =Dixie_StateReviveInSkullCart+1
 	str r2, [r7, #0x20]
 	movs r5, #0
 	str r5, [r7, #0x78]
@@ -14537,7 +14542,7 @@ _08066CC0:
 	bl CallViaR2
 	mov r0, r8
 	ldr r2, [r0]
-	ldr r0, _08066D44 @ =0x0807C4D9
+	ldr r0, _08066D44 @ =DiddyPartner_KnockAway+1
 	str r0, [r2, #0x20]
 	str r5, [r2, #0x78]
 	mov r1, sb
@@ -14553,7 +14558,7 @@ _08066CC0:
 _08066D28:
 	.word gGameState
 _08066D2C:
-	.word 0x030000F0
+	.word gActorFreezeRequest
 _08066D30:
 	.word 0x00000105
 _08066D34:
@@ -14629,7 +14634,7 @@ _08066DB4:
 	bl Music_GetVolume
 	bl Snd_SetMusicVolume
 _08066DC2:
-	ldr r1, _08066E54 @ =0x030000F0
+	ldr r1, _08066E54 @ =gActorFreezeRequest
 	movs r0, #1
 	strb r0, [r1]
 	ldr r1, [r7, #0x18]
@@ -14678,7 +14683,7 @@ _08066DE0:
 	adds r1, r1, r5
 	ldr r0, [r7, #4]
 	str r0, [r1]
-	ldr r2, _08066E68 @ =0x08057BF5
+	ldr r2, _08066E68 @ =Dixie_StateTagInSwim+1
 	str r2, [r7, #0x20]
 	str r6, [r7, #0x78]
 	adds r0, r7, #0
@@ -14686,7 +14691,7 @@ _08066DE0:
 	bl CallViaR2
 	mov r0, sl
 	ldr r2, [r0]
-	ldr r0, _08066E6C @ =0x0807C4D9
+	ldr r0, _08066E6C @ =DiddyPartner_KnockAway+1
 	str r0, [r2, #0x20]
 	str r6, [r2, #0x78]
 	mov r1, r8
@@ -14699,7 +14704,7 @@ _08066DE0:
 	str r0, [r2, #4]
 	b _08066E9A
 _08066E54:
-	.word 0x030000F0
+	.word gActorFreezeRequest
 _08066E58:
 	.word gBackground
 _08066E5C:
@@ -14757,7 +14762,7 @@ Diddy_StateSwitchSwim:
 	mov sl, r0
 	cmp r0, #0
 	bne _08066F90
-	ldr r1, _08067070 @ =0x030000F0
+	ldr r1, _08067070 @ =gActorFreezeRequest
 	movs r0, #1
 	strb r0, [r1]
 	ldr r1, _08067074 @ =gPartnerActor
@@ -14773,7 +14778,7 @@ Diddy_StateSwitchSwim:
 	orrs r2, r0
 	str r2, [r3, #0xc]
 	ldr r0, [r6, #0x58]
-	ldr r1, _08067078 @ =0x087FBAD4
+	ldr r1, _08067078 @ =gAnim_Diddy_TagInSwim
 	cmp r0, r1
 	beq _08066EF2
 	str r1, [r6, #0x58]
@@ -14784,7 +14789,7 @@ _08066EF2:
 	ldr r5, _0806707C @ =gPartnerData
 	ldr r1, [r5]
 	ldr r0, [r1, #0x58]
-	ldr r2, _08067080 @ =0x087FB094
+	ldr r2, _08067080 @ =gAnim_Dixie_TagInSwim
 	cmp r0, r2
 	beq _08066F0A
 	str r2, [r1, #0x58]
@@ -14932,11 +14937,11 @@ _08066FEC:
 	bl PlayerKong_ApplyKongSprite
 	movs r0, #2
 	str r0, [r4]
-	ldr r0, _08067080 @ =0x087FB094
+	ldr r0, _08067080 @ =gAnim_Dixie_TagInSwim
 	str r0, [r6, #0x58]
 	mov r2, sb
 	ldr r1, [r2]
-	ldr r0, _08067078 @ =0x087FBAD4
+	ldr r0, _08067078 @ =gAnim_Diddy_TagInSwim
 	str r0, [r1, #0x58]
 	ldr r2, [r7, #0x18]
 	ldr r3, [r2, #0x1c]
@@ -14951,7 +14956,7 @@ _08066FEC:
 	bl Player_PromptStartToContinue
 	cmp r0, #0
 	beq _08067100
-	ldr r0, _08067088 @ =0x03000258
+	ldr r0, _08067088 @ =gActorUnfreezeRequest
 	strb r5, [r0]
 	ldr r2, _0806708C @ =gPlayerHistoryRead
 	ldr r4, [r2]
@@ -14963,35 +14968,35 @@ _08066FEC:
 _08067060:
 	ldr r1, [r2]
 	ldr r2, [r1, #0x28]
-	ldr r0, _08067078 @ =0x087FBAD4
+	ldr r0, _08067078 @ =gAnim_Diddy_TagInSwim
 	cmp r2, r0
 	bne _08067094
-	ldr r0, _08067080 @ =0x087FB094
+	ldr r0, _08067080 @ =gAnim_Dixie_TagInSwim
 	b _0806709C
 	.hword 0x0000 @ alignment padding
 _08067070:
-	.word 0x030000F0
+	.word gActorFreezeRequest
 _08067074:
 	.word gPartnerActor
 _08067078:
-	.word 0x087FBAD4
+	.word gAnim_Diddy_TagInSwim
 _0806707C:
 	.word gPartnerData
 _08067080:
-	.word 0x087FB094
+	.word gAnim_Dixie_TagInSwim
 _08067084:
 	.word gGameState
 _08067088:
-	.word 0x03000258
+	.word gActorUnfreezeRequest
 _0806708C:
 	.word gPlayerHistoryRead
 _08067090:
 	.word gPlayerHistoryWrite
 _08067094:
-	ldr r0, _080670E4 @ =0x087FBADC
+	ldr r0, _080670E4 @ =gAnim_Diddy_Swim
 	cmp r2, r0
 	bne _0806709E
-	ldr r0, _080670E8 @ =0x087FB09C
+	ldr r0, _080670E8 @ =gAnim_Dixie_Swim
 _0806709C:
 	str r0, [r1, #0x28]
 _0806709E:
@@ -15015,7 +15020,7 @@ _080670B0:
 	ldr r5, _080670F4 @ =gPartnerActor
 	ldr r0, [r5]
 	bl PlayerKong_ApplyKongSprite
-	ldr r2, _080670F8 @ =0x08058295
+	ldr r2, _080670F8 @ =Dixie_StateSwim+1
 	str r2, [r7, #0x20]
 	movs r4, #0
 	str r4, [r7, #0x78]
@@ -15023,14 +15028,14 @@ _080670B0:
 	adds r1, r6, #0
 	bl CallViaR2
 	ldr r1, [r5]
-	ldr r0, _080670FC @ =0x0807C9AD
+	ldr r0, _080670FC @ =DiddyPartner_StateSwim+1
 	str r0, [r1, #0x20]
 	str r4, [r1, #0x78]
 	b _08067120
 _080670E4:
-	.word 0x087FBADC
+	.word gAnim_Diddy_Swim
 _080670E8:
-	.word 0x087FB09C
+	.word gAnim_Dixie_Swim
 _080670EC:
 	.word gPlayerHistoryRead
 _080670F0:
@@ -15082,7 +15087,7 @@ Diddy_StateSwim:
 	cmp r2, #0
 	bne _0806716E
 	ldr r0, [r5, #0x58]
-	ldr r1, _08067190 @ =0x087FBAD4
+	ldr r1, _08067190 @ =gAnim_Diddy_TagInSwim
 	cmp r0, r1
 	beq _08067154
 	str r1, [r5, #0x58]
@@ -15114,12 +15119,12 @@ _0806716E:
 	bl Player_IsBelowWater
 	cmp r0, #0
 	bne _08067198
-	ldr r2, _08067194 @ =0x08068105
+	ldr r2, _08067194 @ =Diddy_StateSwimExit+1
 	str r2, [r6, #0x20]
 	b _08067306
 	.hword 0x0000 @ alignment padding
 _08067190:
-	.word 0x087FBAD4
+	.word gAnim_Diddy_TagInSwim
 _08067194:
 	.word Diddy_StateSwimExit+1
 _08067198:
@@ -15228,7 +15233,7 @@ _08067230:
 	bl PlaySfx
 _08067262:
 	ldr r0, [r5, #0x58]
-	ldr r2, _08067288 @ =0x087FBADC
+	ldr r2, _08067288 @ =gAnim_Diddy_Swim
 	cmp r0, r2
 	beq _080672B2
 	ldrh r1, [r7]
@@ -15247,7 +15252,7 @@ _08067262:
 	b _080672B2
 	.hword 0x0000 @ alignment padding
 _08067288:
-	.word 0x087FBADC
+	.word gAnim_Diddy_Swim
 _0806728C:
 	ldr r0, [r6, #0xc]
 	mov r3, r8
@@ -15273,7 +15278,7 @@ _080672A4:
 	str r0, [r1, #0x1c]
 _080672B2:
 	ldr r0, [r5, #0x58]
-	ldr r4, _080672C4 @ =0x087FBAD4
+	ldr r4, _080672C4 @ =gAnim_Diddy_TagInSwim
 	cmp r0, r4
 	bne _080672C8
 	adds r0, r6, #0
@@ -15281,7 +15286,7 @@ _080672B2:
 	bl Diddy_AnimSwimSpeed
 	b _080672E0
 _080672C4:
-	.word 0x087FBAD4
+	.word gAnim_Diddy_TagInSwim
 _080672C8:
 	cmp r0, r2
 	bne _080672E0
@@ -15311,7 +15316,7 @@ _080672E0:
 	ands r1, r0
 	cmp r1, #0
 	beq _0806731C
-	ldr r2, _08067318 @ =0x08067451
+	ldr r2, _08067318 @ =Diddy_StateStand+1
 	str r2, [r6, #0x20]
 	movs r0, #0
 _08067306:
@@ -15522,10 +15527,10 @@ _08067466:
 	cmp r2, #0
 	bne _08067488
 	ldr r1, [r4, #0x58]
-	ldr r0, _080674C0 @ =0x087FB9AC
+	ldr r0, _080674C0 @ =gAnim_Diddy_Frozen
 	cmp r1, r0
 	bne _0806747C
-	ldr r0, _080674C4 @ =0x087FBB7C
+	ldr r0, _080674C4 @ =gAnim_Diddy_Roll_1
 	str r0, [r4, #0x58]
 	ldr r0, [r5, #0x18]
 	str r2, [r0, #0x1c]
@@ -15561,14 +15566,14 @@ _080674AA:
 	ldrsh r0, [r0, r1]
 	cmp r0, #0
 	bne _080674CC
-	ldr r2, _080674C8 @ =0x08068175
+	ldr r2, _080674C8 @ =Diddy_StateJump+1
 	str r2, [r5, #0x20]
 	b _0806763C
 	.hword 0x0000 @ alignment padding
 _080674C0:
-	.word 0x087FB9AC
+	.word gAnim_Diddy_Frozen
 _080674C4:
-	.word 0x087FBB7C
+	.word gAnim_Diddy_Roll_1
 _080674C8:
 	.word Diddy_StateJump+1
 _080674CC:
@@ -15602,7 +15607,7 @@ _080674EA:
 	cmp r0, #0
 	beq _08067510
 _08067502:
-	ldr r2, _0806750C @ =0x08068B81
+	ldr r2, _0806750C @ =Diddy_StateRoll+1
 	str r2, [r5, #0x20]
 	str r3, [r5, #0x78]
 	b _0806763E
@@ -15650,7 +15655,7 @@ _08067544:
 	cmp r0, #0
 	beq _08067568
 _08067560:
-	ldr r2, _08067564 @ =0x08067C11
+	ldr r2, _08067564 @ =Diddy_StateRun+1
 	b _08067638
 _08067564:
 	.word Diddy_StateRun+1
@@ -15711,7 +15716,7 @@ _080675A8:
 _080675D8:
 	.word gPlayerData
 _080675DC:
-	ldr r2, _080675E0 @ =0x08067A05
+	ldr r2, _080675E0 @ =Diddy_StateWalk+1
 	b _08067638
 _080675E0:
 	.word Diddy_StateWalk+1
@@ -15738,7 +15743,7 @@ _080675E4:
 	ands r0, r1
 	cmp r0, #0
 	beq _0806761C
-	ldr r2, _08067618 @ =0x08068F09
+	ldr r2, _08067618 @ =Diddy_StateCrouch+1
 	str r2, [r5, #0x20]
 	str r3, [r5, #0x78]
 	b _0806763E
@@ -15759,7 +15764,7 @@ _0806762C:
 	lsls r0, r0, #2
 	cmp r1, r0
 	ble _08067654
-	ldr r2, _08067648 @ =0x08067E69
+	ldr r2, _08067648 @ =Diddy_StateFall+1
 _08067638:
 	str r2, [r5, #0x20]
 	movs r0, #0
@@ -15791,7 +15796,7 @@ _08067666:
 	cmp r0, #0
 	beq _08067692
 	ldr r0, [r4, #0x58]
-	ldr r3, _080676FC @ =0x087FBA6C
+	ldr r3, _080676FC @ =gAnim_Diddy_Stand
 	cmp r0, r3
 	beq _08067692
 	ldr r2, [r5, #0x18]
@@ -15814,22 +15819,22 @@ _08067692:
 	cmp r0, #0x1f
 	ble _080676B8
 	ldr r1, [r4, #0x58]
-	ldr r0, _08067700 @ =0x087FBA34
+	ldr r0, _08067700 @ =gAnim_Diddy_UpdraftFall
 	cmp r1, r0
 	beq _080676B8
-	ldr r0, _08067704 @ =0x087FB9EC
+	ldr r0, _08067704 @ =gAnim_Diddy_TeamWalk
 	cmp r1, r0
 	beq _080676B8
-	ldr r0, _08067708 @ =0x087FB9B4
+	ldr r0, _08067708 @ =gAnim_Diddy_TeamHardFall_1
 	cmp r1, r0
 	beq _080676B8
-	ldr r0, _0806770C @ =0x087FB9BC
+	ldr r0, _0806770C @ =gAnim_Diddy_TeamHardFall_2
 	ldr r2, [r5, #0x18]
 	cmp r1, r0
 	bne _080676EA
 _080676B8:
 	ldr r1, [r4, #0x58]
-	ldr r3, _08067710 @ =0x087FBB7C
+	ldr r3, _08067710 @ =gAnim_Diddy_Roll_1
 	ldr r2, [r5, #0x18]
 	cmp r1, r3
 	beq _080676EA
@@ -15838,16 +15843,16 @@ _080676B8:
 	beq _080676F0
 	cmp r0, #3
 	beq _080676EA
-	ldr r0, _08067714 @ =0x087FBD08
+	ldr r0, _08067714 @ =gAnim_Diddy_BarrelPickUp
 	cmp r1, r0
 	beq _080676EA
-	ldr r0, _08067718 @ =0x087FBBE8
+	ldr r0, _08067718 @ =gAnim_Diddy_Teeter_1
 	cmp r1, r0
 	beq _080676EA
-	ldr r0, _0806771C @ =0x087FBBF0
+	ldr r0, _0806771C @ =gAnim_Diddy_Teeter_2
 	cmp r1, r0
 	beq _080676EA
-	ldr r0, _080676FC @ =0x087FBA6C
+	ldr r0, _080676FC @ =gAnim_Diddy_Stand
 	cmp r1, r0
 	beq _080676EA
 	str r3, [r4, #0x58]
@@ -15864,31 +15869,31 @@ _080676F0:
 	bl PlayerKong_AnimTurn
 	b _080677DC
 _080676FC:
-	.word 0x087FBA6C
+	.word gAnim_Diddy_Stand
 _08067700:
-	.word 0x087FBA34
+	.word gAnim_Diddy_UpdraftFall
 _08067704:
-	.word 0x087FB9EC
+	.word gAnim_Diddy_TeamWalk
 _08067708:
-	.word 0x087FB9B4
+	.word gAnim_Diddy_TeamHardFall_1
 _0806770C:
-	.word 0x087FB9BC
+	.word gAnim_Diddy_TeamHardFall_2
 _08067710:
-	.word 0x087FBB7C
+	.word gAnim_Diddy_Roll_1
 _08067714:
-	.word 0x087FBD08
+	.word gAnim_Diddy_BarrelPickUp
 _08067718:
-	.word 0x087FBBE8
+	.word gAnim_Diddy_Teeter_1
 _0806771C:
-	.word 0x087FBBF0
+	.word gAnim_Diddy_Teeter_2
 _08067720:
 	cmp r3, #0x14
 	beq _08067808
 	ldr r1, [r4, #0x58]
-	ldr r0, _0806773C @ =0x087FBAD4
+	ldr r0, _0806773C @ =gAnim_Diddy_TagInSwim
 	cmp r1, r0
 	beq _08067808
-	ldr r0, _08067740 @ =0x087FBAC4
+	ldr r0, _08067740 @ =gAnim_Diddy_Walk
 	cmp r1, r0
 	bne _08067744
 	adds r0, r5, #0
@@ -15896,11 +15901,11 @@ _08067720:
 	bl Diddy_AnimWalk
 	b _08067810
 _0806773C:
-	.word 0x087FBAD4
+	.word gAnim_Diddy_TagInSwim
 _08067740:
-	.word 0x087FBAC4
+	.word gAnim_Diddy_Walk
 _08067744:
-	ldr r0, _08067754 @ =0x087FBACC
+	ldr r0, _08067754 @ =gAnim_Diddy_Run
 	cmp r1, r0
 	bne _08067758
 	adds r0, r5, #0
@@ -15908,9 +15913,9 @@ _08067744:
 	bl Diddy_AnimRun
 	b _08067810
 _08067754:
-	.word 0x087FBACC
+	.word gAnim_Diddy_Run
 _08067758:
-	ldr r0, _0806779C @ =0x087FBA6C
+	ldr r0, _0806779C @ =gAnim_Diddy_Stand
 	cmp r1, r0
 	bne _080677A0
 	ldr r0, [r2, #0x1c]
@@ -15945,7 +15950,7 @@ _08067792:
 	b _080677D8
 	.hword 0x0000 @ alignment padding
 _0806779C:
-	.word 0x087FBA6C
+	.word gAnim_Diddy_Stand
 _080677A0:
 	cmp r3, #3
 	bne _080677AE
@@ -15954,23 +15959,23 @@ _080677A0:
 	bl Diddy_AnimLanding
 	b _080677DC
 _080677AE:
-	ldr r0, _080677EC @ =0x087FBBE8
+	ldr r0, _080677EC @ =gAnim_Diddy_Teeter_1
 	cmp r1, r0
 	beq _08067810
-	ldr r0, _080677F0 @ =0x087FBBF0
+	ldr r0, _080677F0 @ =gAnim_Diddy_Teeter_2
 	cmp r1, r0
 	beq _08067810
 	cmp r3, #7
 	beq _08067808
-	ldr r0, _080677F4 @ =0x087FBB88
+	ldr r0, _080677F4 @ =gAnim_Diddy_Crouch_1
 	cmp r1, r0
 	beq _08067810
-	ldr r0, _080677F8 @ =0x087FBB90
+	ldr r0, _080677F8 @ =gAnim_Diddy_Crouch_2
 	cmp r1, r0
 	beq _08067810
 	cmp r3, #0x12
 	bne _08067810
-	ldr r0, _080677FC @ =0x087FBD08
+	ldr r0, _080677FC @ =gAnim_Diddy_BarrelPickUp
 	cmp r1, r0
 	bne _08067808
 	ldr r2, _08067800 @ =0xFFFFFF00
@@ -15980,40 +15985,40 @@ _080677D8:
 _080677DC:
 	cmp r0, #0
 	beq _08067810
-	ldr r0, _08067804 @ =0x087FBB7C
+	ldr r0, _08067804 @ =gAnim_Diddy_Roll_1
 	str r0, [r4, #0x58]
 	ldr r1, [r5, #0x18]
 	movs r0, #0
 	str r0, [r1, #0x1c]
 	b _08067810
 _080677EC:
-	.word 0x087FBBE8
+	.word gAnim_Diddy_Teeter_1
 _080677F0:
-	.word 0x087FBBF0
+	.word gAnim_Diddy_Teeter_2
 _080677F4:
-	.word 0x087FBB88
+	.word gAnim_Diddy_Crouch_1
 _080677F8:
-	.word 0x087FBB90
+	.word gAnim_Diddy_Crouch_2
 _080677FC:
-	.word 0x087FBD08
+	.word gAnim_Diddy_BarrelPickUp
 _08067800:
 	.word 0xFFFFFF00
 _08067804:
-	.word 0x087FBB7C
+	.word gAnim_Diddy_Roll_1
 _08067808:
-	ldr r0, _08067860 @ =0x087FBB7C
+	ldr r0, _08067860 @ =gAnim_Diddy_Roll_1
 	str r0, [r4, #0x58]
 	movs r0, #0
 	str r0, [r2, #0x1c]
 _08067810:
 	ldr r1, [r4, #0x58]
-	ldr r0, _08067860 @ =0x087FBB7C
+	ldr r0, _08067860 @ =gAnim_Diddy_Roll_1
 	cmp r1, r0
 	beq _08067824
-	ldr r0, _08067864 @ =0x087FBBE8
+	ldr r0, _08067864 @ =gAnim_Diddy_Teeter_1
 	cmp r1, r0
 	beq _08067824
-	ldr r0, _08067868 @ =0x087FBBF0
+	ldr r0, _08067868 @ =gAnim_Diddy_Teeter_2
 	cmp r1, r0
 	bne _08067874
 _08067824:
@@ -16048,11 +16053,11 @@ _08067850:
 	b _08067874
 	.hword 0x0000 @ alignment padding
 _08067860:
-	.word 0x087FBB7C
+	.word gAnim_Diddy_Roll_1
 _08067864:
-	.word 0x087FBBE8
+	.word gAnim_Diddy_Teeter_1
 _08067868:
-	.word 0x087FBBF0
+	.word gAnim_Diddy_Teeter_2
 _0806786C:
 	adds r0, r5, #0
 	adds r1, r4, #0
@@ -16080,10 +16085,10 @@ Diddy_AnimTeeter:
 	adds r5, r0, #0
 	adds r4, r1, #0
 	ldr r0, [r4, #0x58]
-	ldr r2, _080678F8 @ =0x087FBBE8
+	ldr r2, _080678F8 @ =gAnim_Diddy_Teeter_1
 	cmp r0, r2
 	beq _080678B6
-	ldr r3, _080678FC @ =0x087FBBF0
+	ldr r3, _080678FC @ =gAnim_Diddy_Teeter_2
 	cmp r0, r3
 	beq _080678B0
 	str r2, [r4, #0x58]
@@ -16116,7 +16121,7 @@ _080678D4:
 	bl Actor_SetScript
 	cmp r0, #0
 	beq _0806790C
-	ldr r1, _080678FC @ =0x087FBBF0
+	ldr r1, _080678FC @ =gAnim_Diddy_Teeter_2
 	str r1, [r4, #0x58]
 	ldr r2, [r5, #0x18]
 	movs r0, #0
@@ -16127,9 +16132,9 @@ _080678D4:
 	b _0806790C
 	.hword 0x0000 @ alignment padding
 _080678F8:
-	.word 0x087FBBE8
+	.word gAnim_Diddy_Teeter_1
 _080678FC:
-	.word 0x087FBBF0
+	.word gAnim_Diddy_Teeter_2
 _08067900:
 	cmp r1, r3
 	bne _0806790C
@@ -16148,15 +16153,15 @@ Diddy_AnimIdle:
 	adds r5, r0, #0
 	adds r3, r1, #0
 	ldr r1, [r3, #0x58]
-	ldr r0, _0806799C @ =0x087FBBE8
+	ldr r0, _0806799C @ =gAnim_Diddy_Teeter_1
 	cmp r1, r0
 	beq _0806792A
-	ldr r0, _080679A0 @ =0x087FBBF0
-	ldr r2, _080679A4 @ =0x087FBB7C
+	ldr r0, _080679A0 @ =gAnim_Diddy_Teeter_2
+	ldr r2, _080679A4 @ =gAnim_Diddy_Roll_1
 	cmp r1, r0
 	bne _08067934
 _0806792A:
-	ldr r2, _080679A4 @ =0x087FBB7C
+	ldr r2, _080679A4 @ =gAnim_Diddy_Roll_1
 	str r2, [r3, #0x58]
 	ldr r1, [r5, #0x18]
 	movs r0, #0
@@ -16220,11 +16225,11 @@ _08067994:
 	bx r0
 	.hword 0x0000 @ alignment padding
 _0806799C:
-	.word 0x087FBBE8
+	.word gAnim_Diddy_Teeter_1
 _080679A0:
-	.word 0x087FBBF0
+	.word gAnim_Diddy_Teeter_2
 _080679A4:
-	.word 0x087FBB7C
+	.word gAnim_Diddy_Roll_1
 
 	thumb_func_start Diddy_DecelX
 Diddy_DecelX:
@@ -16291,7 +16296,7 @@ Diddy_StateWalk:
 	cmp r2, #0
 	bne _08067A26
 	ldr r0, [r5, #0x58]
-	ldr r3, _08067A58 @ =0x087FBAC4
+	ldr r3, _08067A58 @ =gAnim_Diddy_Walk
 	cmp r0, r3
 	beq _08067A26
 	ldr r1, [r4, #0x18]
@@ -16322,13 +16327,13 @@ _08067A40:
 	ldrsh r0, [r0, r1]
 	cmp r0, #0
 	bne _08067A60
-	ldr r2, _08067A5C @ =0x08068175
+	ldr r2, _08067A5C @ =Diddy_StateJump+1
 	str r2, [r4, #0x20]
 	str r0, [r4, #0x78]
 	b _08067AE6
 	.hword 0x0000 @ alignment padding
 _08067A58:
-	.word 0x087FBAC4
+	.word gAnim_Diddy_Walk
 _08067A5C:
 	.word Diddy_StateJump+1
 _08067A60:
@@ -16344,7 +16349,7 @@ _08067A60:
 	cmp r3, #0
 	beq _08067A84
 _08067A76:
-	ldr r2, _08067A80 @ =0x08068B81
+	ldr r2, _08067A80 @ =Diddy_StateRoll+1
 	str r2, [r4, #0x20]
 	movs r0, #0
 	str r0, [r4, #0x78]
@@ -16367,7 +16372,7 @@ _08067A84:
 	ands r0, r1
 	cmp r0, #0
 	beq _08067AAC
-	ldr r2, _08067AA8 @ =0x08068F09
+	ldr r2, _08067AA8 @ =Diddy_StateCrouch+1
 	b _08067AE2
 	.hword 0x0000 @ alignment padding
 _08067AA8:
@@ -16382,7 +16387,7 @@ _08067AAC:
 	cmp r0, #0
 	beq _08067ACC
 _08067ABE:
-	ldr r2, _08067AC8 @ =0x08067451
+	ldr r2, _08067AC8 @ =Diddy_StateStand+1
 	str r2, [r4, #0x20]
 	movs r0, #0
 	str r0, [r4, #0x78]
@@ -16400,7 +16405,7 @@ _08067ACC:
 	lsls r0, r0, #2
 	cmp r1, r0
 	ble _08067AF4
-	ldr r2, _08067AF0 @ =0x08067E69
+	ldr r2, _08067AF0 @ =Diddy_StateFall+1
 _08067AE2:
 	str r2, [r4, #0x20]
 	str r3, [r4, #0x78]
@@ -16460,7 +16465,7 @@ _08067B2E:
 	str r0, [r5, #0x50]
 _08067B4A:
 	ldr r0, [r5, #0x58]
-	ldr r6, _08067B5C @ =0x087FBAC4
+	ldr r6, _08067B5C @ =gAnim_Diddy_Walk
 	cmp r0, r6
 	bne _08067B60
 	adds r0, r4, #0
@@ -16468,7 +16473,7 @@ _08067B4A:
 	bl Diddy_AnimWalk
 	b _08067B8C
 _08067B5C:
-	.word 0x087FBAC4
+	.word gAnim_Diddy_Walk
 _08067B60:
 	ldr r0, [r4, #0x18]
 	ldrb r0, [r0, #0x14]
@@ -16585,7 +16590,7 @@ _08067C22:
 	cmp r2, #0
 	bne _08067C36
 	ldr r0, [r5, #0x58]
-	ldr r1, _08067C68 @ =0x087FBACC
+	ldr r1, _08067C68 @ =gAnim_Diddy_Run
 	cmp r0, r1
 	beq _08067C36
 	str r1, [r5, #0x58]
@@ -16613,13 +16618,13 @@ _08067C50:
 	ldrsh r0, [r0, r1]
 	cmp r0, #0
 	bne _08067C70
-	ldr r2, _08067C6C @ =0x08068175
+	ldr r2, _08067C6C @ =Diddy_StateJump+1
 	str r2, [r4, #0x20]
 	str r0, [r4, #0x78]
 	b _08067D18
 	.hword 0x0000 @ alignment padding
 _08067C68:
-	.word 0x087FBACC
+	.word gAnim_Diddy_Run
 _08067C6C:
 	.word Diddy_StateJump+1
 _08067C70:
@@ -16659,7 +16664,7 @@ _08067C9C:
 	cmp r0, #0
 	bne _08067CC8
 _08067CB8:
-	ldr r2, _08067CC4 @ =0x08067451
+	ldr r2, _08067CC4 @ =Diddy_StateStand+1
 	str r2, [r4, #0x20]
 	movs r0, #0
 	str r0, [r4, #0x78]
@@ -16675,7 +16680,7 @@ _08067CC8:
 	lsrs r0, r0, #0x10
 	cmp r0, #0
 	bne _08067CE4
-	ldr r2, _08067CE0 @ =0x08067A05
+	ldr r2, _08067CE0 @ =Diddy_StateWalk+1
 	str r2, [r4, #0x20]
 	str r0, [r4, #0x78]
 	b _08067D18
@@ -16694,7 +16699,7 @@ _08067CE4:
 	ands r0, r1
 	cmp r0, #0
 	beq _08067D28
-	ldr r2, _08067D04 @ =0x08068F09
+	ldr r2, _08067D04 @ =Diddy_StateCrouch+1
 	str r2, [r4, #0x20]
 	movs r0, #0
 	str r0, [r4, #0x78]
@@ -16707,7 +16712,7 @@ _08067D08:
 	lsls r0, r0, #2
 	cmp r1, r0
 	ble _08067D28
-	ldr r2, _08067D24 @ =0x08067E69
+	ldr r2, _08067D24 @ =Diddy_StateFall+1
 	str r2, [r4, #0x20]
 	str r3, [r4, #0x78]
 _08067D18:
@@ -16767,7 +16772,7 @@ _08067D62:
 	str r0, [r5, #0x50]
 _08067D7E:
 	ldr r0, [r5, #0x58]
-	ldr r6, _08067D90 @ =0x087FBACC
+	ldr r6, _08067D90 @ =gAnim_Diddy_Run
 	cmp r0, r6
 	bne _08067D94
 	adds r0, r4, #0
@@ -16775,7 +16780,7 @@ _08067D7E:
 	bl Diddy_AnimRun
 	b _08067DB2
 _08067D90:
-	.word 0x087FBACC
+	.word gAnim_Diddy_Run
 _08067D94:
 	ldr r0, [r4, #0x18]
 	ldrb r0, [r0, #0x14]
@@ -16901,7 +16906,7 @@ Diddy_StateFall:
 	push {r4, r5, r6, lr}
 	adds r4, r0, #0
 	adds r5, r1, #0
-	ldr r0, _08067EA8 @ =0x087FBBA0
+	ldr r0, _08067EA8 @ =gAnim_Diddy_Fall
 	str r0, [r5, #0x58]
 	ldr r0, [r4, #0x18]
 	movs r1, #0
@@ -16915,7 +16920,7 @@ Diddy_StateFall:
 	adds r0, r5, #0
 	adds r0, #0x70
 	strh r1, [r0]
-	ldr r6, _08067EAC @ =0x08068175
+	ldr r6, _08067EAC @ =Diddy_StateJump+1
 	str r6, [r4, #0x20]
 	str r2, [r4, #0x78]
 	adds r0, r4, #0
@@ -16929,7 +16934,7 @@ Diddy_StateFall:
 	bx r0
 	.hword 0x0000 @ alignment padding
 _08067EA8:
-	.word 0x087FBBA0
+	.word gAnim_Diddy_Fall
 _08067EAC:
 	.word Diddy_StateJump+1
 
@@ -16938,7 +16943,7 @@ Diddy_StateFallAlt:
 	push {r4, r5, r6, lr}
 	adds r4, r0, #0
 	adds r5, r1, #0
-	ldr r0, _08067EF0 @ =0x087FBBA0
+	ldr r0, _08067EF0 @ =gAnim_Diddy_Fall
 	str r0, [r5, #0x58]
 	ldr r0, [r4, #0x18]
 	movs r1, #0
@@ -16952,7 +16957,7 @@ Diddy_StateFallAlt:
 	adds r0, r5, #0
 	adds r0, #0x70
 	strh r1, [r0]
-	ldr r6, _08067EF4 @ =0x08068175
+	ldr r6, _08067EF4 @ =Diddy_StateJump+1
 	str r6, [r4, #0x20]
 	str r2, [r4, #0x78]
 	adds r0, r4, #0
@@ -16966,7 +16971,7 @@ Diddy_StateFallAlt:
 	bx r0
 	.hword 0x0000 @ alignment padding
 _08067EF0:
-	.word 0x087FBBA0
+	.word gAnim_Diddy_Fall
 _08067EF4:
 	.word Diddy_StateJump+1
 
@@ -16975,7 +16980,7 @@ Diddy_StateFallRecorded:
 	push {r4, r5, r6, lr}
 	adds r4, r0, #0
 	adds r5, r1, #0
-	ldr r0, _08067F38 @ =0x087FBBA0
+	ldr r0, _08067F38 @ =gAnim_Diddy_Fall
 	str r0, [r5, #0x58]
 	ldr r0, [r4, #0x18]
 	movs r1, #0
@@ -16989,7 +16994,7 @@ Diddy_StateFallRecorded:
 	adds r0, r5, #0
 	adds r0, #0x70
 	strh r1, [r0]
-	ldr r6, _08067F3C @ =0x08068175
+	ldr r6, _08067F3C @ =Diddy_StateJump+1
 	str r6, [r4, #0x20]
 	str r2, [r4, #0x78]
 	adds r0, r4, #0
@@ -17003,7 +17008,7 @@ Diddy_StateFallRecorded:
 	bx r0
 	.hword 0x0000 @ alignment padding
 _08067F38:
-	.word 0x087FBBA0
+	.word gAnim_Diddy_Fall
 _08067F3C:
 	.word Diddy_StateJump+1
 
@@ -17012,7 +17017,7 @@ Diddy_StateUpdraftFall:
 	push {r4, r5, r6, lr}
 	adds r4, r0, #0
 	adds r5, r1, #0
-	ldr r0, _08067F80 @ =0x087FBA34
+	ldr r0, _08067F80 @ =gAnim_Diddy_UpdraftFall
 	str r0, [r5, #0x58]
 	ldr r0, [r4, #0x18]
 	movs r1, #0
@@ -17026,7 +17031,7 @@ Diddy_StateUpdraftFall:
 	adds r0, r5, #0
 	adds r0, #0x70
 	strh r1, [r0]
-	ldr r6, _08067F84 @ =0x08068175
+	ldr r6, _08067F84 @ =Diddy_StateJump+1
 	str r6, [r4, #0x20]
 	str r2, [r4, #0x78]
 	adds r0, r4, #0
@@ -17040,19 +17045,19 @@ Diddy_StateUpdraftFall:
 	bx r0
 	.hword 0x0000 @ alignment padding
 _08067F80:
-	.word 0x087FBA34
+	.word gAnim_Diddy_UpdraftFall
 _08067F84:
 	.word Diddy_StateJump+1
 
 	thumb_func_start Diddy_StateJumpLow
 Diddy_StateJumpLow:
 	push {lr}
-	ldr r2, _08067FA4 @ =0x087FBC80
+	ldr r2, _08067FA4 @ =gAnim_Diddy_JumpLow
 	str r2, [r1, #0x58]
 	ldr r2, [r0, #0x18]
 	movs r3, #0
 	str r3, [r2, #0x1c]
-	ldr r2, _08067FA8 @ =0x08068175
+	ldr r2, _08067FA8 @ =Diddy_StateJump+1
 	str r2, [r0, #0x20]
 	str r3, [r0, #0x78]
 	bl CallViaR2
@@ -17060,19 +17065,19 @@ Diddy_StateJumpLow:
 	bx r0
 	.hword 0x0000 @ alignment padding
 _08067FA4:
-	.word 0x087FBC80
+	.word gAnim_Diddy_JumpLow
 _08067FA8:
 	.word Diddy_StateJump+1
 
 	thumb_func_start Diddy_StateClimbJump
 Diddy_StateClimbJump:
 	push {lr}
-	ldr r2, _08067FC8 @ =0x087FBBA8
+	ldr r2, _08067FC8 @ =gAnim_Diddy_ClimbJump
 	str r2, [r1, #0x58]
 	ldr r2, [r0, #0x18]
 	movs r3, #0
 	str r3, [r2, #0x1c]
-	ldr r2, _08067FCC @ =0x08068175
+	ldr r2, _08067FCC @ =Diddy_StateJump+1
 	str r2, [r0, #0x20]
 	str r3, [r0, #0x78]
 	bl CallViaR2
@@ -17080,19 +17085,19 @@ Diddy_StateClimbJump:
 	bx r0
 	.hword 0x0000 @ alignment padding
 _08067FC8:
-	.word 0x087FBBA8
+	.word gAnim_Diddy_ClimbJump
 _08067FCC:
 	.word Diddy_StateJump+1
 
 	thumb_func_start Diddy_StateJumpAlt
 Diddy_StateJumpAlt:
 	push {lr}
-	ldr r2, _08067FEC @ =0x087FBBB0
+	ldr r2, _08067FEC @ =gAnim_Diddy_JumpAlt
 	str r2, [r1, #0x58]
 	ldr r2, [r0, #0x18]
 	movs r3, #0
 	str r3, [r2, #0x1c]
-	ldr r2, _08067FF0 @ =0x08068175
+	ldr r2, _08067FF0 @ =Diddy_StateJump+1
 	str r2, [r0, #0x20]
 	str r3, [r0, #0x78]
 	bl CallViaR2
@@ -17100,19 +17105,19 @@ Diddy_StateJumpAlt:
 	bx r0
 	.hword 0x0000 @ alignment padding
 _08067FEC:
-	.word 0x087FBBB0
+	.word gAnim_Diddy_JumpAlt
 _08067FF0:
 	.word Diddy_StateJump+1
 
 	thumb_func_start Diddy_StateHop
 Diddy_StateHop:
 	push {lr}
-	ldr r2, _08068010 @ =0x087FBBB8
+	ldr r2, _08068010 @ =gAnim_Diddy_Hop
 	str r2, [r1, #0x58]
 	ldr r2, [r0, #0x18]
 	movs r3, #0
 	str r3, [r2, #0x1c]
-	ldr r2, _08068014 @ =0x08068175
+	ldr r2, _08068014 @ =Diddy_StateJump+1
 	str r2, [r0, #0x20]
 	str r3, [r0, #0x78]
 	bl CallViaR2
@@ -17120,19 +17125,19 @@ Diddy_StateHop:
 	bx r0
 	.hword 0x0000 @ alignment padding
 _08068010:
-	.word 0x087FBBB8
+	.word gAnim_Diddy_Hop
 _08068014:
 	.word Diddy_StateJump+1
 
 	thumb_func_start Diddy_StateJumpAlt2
 Diddy_StateJumpAlt2:
 	push {lr}
-	ldr r2, _08068034 @ =0x087FBBC0
+	ldr r2, _08068034 @ =gAnim_Diddy_JumpAlt2
 	str r2, [r1, #0x58]
 	ldr r2, [r0, #0x18]
 	movs r3, #0
 	str r3, [r2, #0x1c]
-	ldr r2, _08068038 @ =0x08068175
+	ldr r2, _08068038 @ =Diddy_StateJump+1
 	str r2, [r0, #0x20]
 	str r3, [r0, #0x78]
 	bl CallViaR2
@@ -17140,14 +17145,14 @@ Diddy_StateJumpAlt2:
 	bx r0
 	.hword 0x0000 @ alignment padding
 _08068034:
-	.word 0x087FBBC0
+	.word gAnim_Diddy_JumpAlt2
 _08068038:
 	.word Diddy_StateJump+1
 
 	thumb_func_start Diddy_StateClimbFall
 Diddy_StateClimbFall:
 	push {lr}
-	ldr r3, _08068050 @ =0x08068175
+	ldr r3, _08068050 @ =Diddy_StateJump+1
 	str r3, [r0, #0x20]
 	movs r2, #0
 	str r2, [r0, #0x78]
@@ -17172,7 +17177,7 @@ Diddy_StateHookJump:
 	lsrs r1, r0, #0x10
 	cmp r1, #0
 	beq _08068084
-	ldr r0, _08068080 @ =0x087FBAEC
+	ldr r0, _08068080 @ =gAnim_Diddy_HookJump_1
 	str r0, [r4, #0x58]
 	ldr r1, [r3, #0x18]
 	movs r0, #0
@@ -17183,9 +17188,9 @@ Diddy_StateHookJump:
 	b _08068092
 	.hword 0x0000 @ alignment padding
 _08068080:
-	.word 0x087FBAEC
+	.word gAnim_Diddy_HookJump_1
 _08068084:
-	ldr r0, _080680AC @ =0x087FBAF8
+	ldr r0, _080680AC @ =gAnim_Diddy_HookJump_2
 	str r0, [r4, #0x58]
 	ldr r0, [r3, #0x18]
 	str r1, [r0, #0x1c]
@@ -17195,7 +17200,7 @@ _08068084:
 _08068092:
 	adds r0, r0, r1
 	str r0, [r3, #4]
-	ldr r2, _080680B0 @ =0x08068175
+	ldr r2, _080680B0 @ =Diddy_StateJump+1
 	str r2, [r3, #0x20]
 	movs r0, #0
 	str r0, [r3, #0x78]
@@ -17206,7 +17211,7 @@ _08068092:
 	pop {r0}
 	bx r0
 _080680AC:
-	.word 0x087FBAF8
+	.word gAnim_Diddy_HookJump_2
 _080680B0:
 	.word Diddy_StateJump+1
 
@@ -17224,21 +17229,21 @@ Diddy_StateHangDrop:
 	lsrs r1, r0, #0x10
 	cmp r1, #0
 	beq _080680DC
-	ldr r0, _080680D8 @ =0x087FBA9C
+	ldr r0, _080680D8 @ =gAnim_Diddy_HangDrop_1
 	str r0, [r4, #0x58]
 	ldr r1, [r3, #0x18]
 	movs r0, #0
 	str r0, [r1, #0x1c]
 	b _080680E4
 _080680D8:
-	.word 0x087FBA9C
+	.word gAnim_Diddy_HangDrop_1
 _080680DC:
-	ldr r0, _080680FC @ =0x087FBAA4
+	ldr r0, _080680FC @ =gAnim_Diddy_HangDrop_2
 	str r0, [r4, #0x58]
 	ldr r0, [r3, #0x18]
 	str r1, [r0, #0x1c]
 _080680E4:
-	ldr r2, _08068100 @ =0x08068175
+	ldr r2, _08068100 @ =Diddy_StateJump+1
 	str r2, [r3, #0x20]
 	movs r0, #0
 	str r0, [r3, #0x78]
@@ -17250,7 +17255,7 @@ _080680E4:
 	bx r0
 	.hword 0x0000 @ alignment padding
 _080680FC:
-	.word 0x087FBAA4
+	.word gAnim_Diddy_HangDrop_2
 _08068100:
 	.word Diddy_StateJump+1
 
@@ -17260,12 +17265,12 @@ Diddy_StateSwimExit:
 	adds r4, r0, #0
 	adds r5, r1, #0
 	bl Water_SpawnSplash
-	ldr r0, _0806812C @ =0x087FBA94
+	ldr r0, _0806812C @ =gAnim_Diddy_SwimExit
 	str r0, [r5, #0x58]
 	ldr r0, [r4, #0x18]
 	movs r1, #0
 	str r1, [r0, #0x1c]
-	ldr r2, _08068130 @ =0x08068175
+	ldr r2, _08068130 @ =Diddy_StateJump+1
 	str r2, [r4, #0x20]
 	str r1, [r4, #0x78]
 	adds r0, r4, #0
@@ -17275,7 +17280,7 @@ Diddy_StateSwimExit:
 	pop {r0}
 	bx r0
 _0806812C:
-	.word 0x087FBA94
+	.word gAnim_Diddy_SwimExit
 _08068130:
 	.word Diddy_StateJump+1
 
@@ -17284,7 +17289,7 @@ Diddy_StateKnockUp:
 	push {r4, r5, r6, lr}
 	adds r4, r0, #0
 	adds r5, r1, #0
-	ldr r0, _08068168 @ =0x087FBAAC
+	ldr r0, _08068168 @ =gAnim_Diddy_KnockUp
 	str r0, [r5, #0x58]
 	ldr r0, [r4, #0x18]
 	movs r6, #0
@@ -17295,7 +17300,7 @@ Diddy_StateKnockUp:
 	ldr r1, _0806816C @ =0xFFFFFD00
 	adds r0, r0, r1
 	str r0, [r5, #0x24]
-	ldr r2, _08068170 @ =0x08068175
+	ldr r2, _08068170 @ =Diddy_StateJump+1
 	str r2, [r4, #0x20]
 	str r6, [r4, #0x78]
 	adds r0, r4, #0
@@ -17306,7 +17311,7 @@ Diddy_StateKnockUp:
 	bx r0
 	.hword 0x0000 @ alignment padding
 _08068168:
-	.word 0x087FBAAC
+	.word gAnim_Diddy_KnockUp
 _0806816C:
 	.word 0xFFFFFD00
 _08068170:
@@ -17326,31 +17331,31 @@ _08068182:
 	ldrb r0, [r0, #0x14]
 	cmp r0, #4
 	bne _08068194
-	ldr r0, _08068190 @ =0x087FBBC8
+	ldr r0, _08068190 @ =gAnim_Diddy_BarrelJump_1
 	b _080681B6
 	.hword 0x0000 @ alignment padding
 _08068190:
-	.word 0x087FBBC8
+	.word gAnim_Diddy_BarrelJump_1
 _08068194:
 	ldr r1, [r4, #0x58]
-	ldr r0, _080681A0 @ =0x087FBACC
+	ldr r0, _080681A0 @ =gAnim_Diddy_Run
 	cmp r1, r0
 	bne _080681A8
-	ldr r0, _080681A4 @ =0x087FBBD0
+	ldr r0, _080681A4 @ =gAnim_Diddy_BarrelJump_2
 	b _080681B6
 _080681A0:
-	.word 0x087FBACC
+	.word gAnim_Diddy_Run
 _080681A4:
-	.word 0x087FBBD0
+	.word gAnim_Diddy_BarrelJump_2
 _080681A8:
-	ldr r0, _080681C4 @ =0x087FBB88
+	ldr r0, _080681C4 @ =gAnim_Diddy_Crouch_1
 	cmp r1, r0
 	beq _080681B4
-	ldr r0, _080681C8 @ =0x087FBB90
+	ldr r0, _080681C8 @ =gAnim_Diddy_Crouch_2
 	cmp r1, r0
 	bne _080681D0
 _080681B4:
-	ldr r0, _080681CC @ =0x087FBBD8
+	ldr r0, _080681CC @ =gAnim_Diddy_BarrelJump_3
 _080681B6:
 	str r0, [r4, #0x58]
 	adds r0, r5, #0
@@ -17359,13 +17364,13 @@ _080681B6:
 	b _080682B4
 	.hword 0x0000 @ alignment padding
 _080681C4:
-	.word 0x087FBB88
+	.word gAnim_Diddy_Crouch_1
 _080681C8:
-	.word 0x087FBB90
+	.word gAnim_Diddy_Crouch_2
 _080681CC:
-	.word 0x087FBBD8
+	.word gAnim_Diddy_BarrelJump_3
 _080681D0:
-	ldr r0, _080681E0 @ =0x087FBC80
+	ldr r0, _080681E0 @ =gAnim_Diddy_JumpLow
 	cmp r1, r0
 	bne _080681E4
 	adds r0, r5, #0
@@ -17373,9 +17378,9 @@ _080681D0:
 	bl Player_RecordAction
 	b _080682B4
 _080681E0:
-	.word 0x087FBC80
+	.word gAnim_Diddy_JumpLow
 _080681E4:
-	ldr r0, _080681F4 @ =0x087FBBA8
+	ldr r0, _080681F4 @ =gAnim_Diddy_ClimbJump
 	cmp r1, r0
 	bne _080681F8
 	adds r0, r5, #0
@@ -17383,9 +17388,9 @@ _080681E4:
 	bl Player_RecordAction
 	b _080682B4
 _080681F4:
-	.word 0x087FBBA8
+	.word gAnim_Diddy_ClimbJump
 _080681F8:
-	ldr r0, _08068208 @ =0x087FBBB0
+	ldr r0, _08068208 @ =gAnim_Diddy_JumpAlt
 	cmp r1, r0
 	bne _0806820C
 	adds r0, r5, #0
@@ -17393,26 +17398,26 @@ _080681F8:
 	bl Player_RecordAction
 	b _080682B4
 _08068208:
-	.word 0x087FBBB0
+	.word gAnim_Diddy_JumpAlt
 _0806820C:
-	ldr r0, _08068220 @ =0x087FBBB8
+	ldr r0, _08068220 @ =gAnim_Diddy_Hop
 	cmp r1, r0
 	bne _08068228
-	ldr r0, _08068224 @ =0x087FBBA0
+	ldr r0, _08068224 @ =gAnim_Diddy_Fall
 	str r0, [r4, #0x58]
 	adds r0, r5, #0
 	movs r1, #8
 	bl Player_RecordAction
 	b _080682B4
 _08068220:
-	.word 0x087FBBB8
+	.word gAnim_Diddy_Hop
 _08068224:
-	.word 0x087FBBA0
+	.word gAnim_Diddy_Fall
 _08068228:
-	ldr r0, _08068240 @ =0x087FBAF8
+	ldr r0, _08068240 @ =gAnim_Diddy_HookJump_2
 	cmp r1, r0
 	beq _08068234
-	ldr r0, _08068244 @ =0x087FBAEC
+	ldr r0, _08068244 @ =gAnim_Diddy_HookJump_1
 	cmp r1, r0
 	bne _08068248
 _08068234:
@@ -17422,14 +17427,14 @@ _08068234:
 	b _080682B4
 	.hword 0x0000 @ alignment padding
 _08068240:
-	.word 0x087FBAF8
+	.word gAnim_Diddy_HookJump_2
 _08068244:
-	.word 0x087FBAEC
+	.word gAnim_Diddy_HookJump_1
 _08068248:
-	ldr r0, _08068260 @ =0x087FBAA4
+	ldr r0, _08068260 @ =gAnim_Diddy_HangDrop_2
 	cmp r1, r0
 	beq _08068254
-	ldr r0, _08068264 @ =0x087FBA9C
+	ldr r0, _08068264 @ =gAnim_Diddy_HangDrop_1
 	cmp r1, r0
 	bne _08068268
 _08068254:
@@ -17439,12 +17444,12 @@ _08068254:
 	b _080682B4
 	.hword 0x0000 @ alignment padding
 _08068260:
-	.word 0x087FBAA4
+	.word gAnim_Diddy_HangDrop_2
 _08068264:
-	.word 0x087FBA9C
+	.word gAnim_Diddy_HangDrop_1
 _08068268:
 	ldr r1, [r4, #0x58]
-	ldr r0, _0806827C @ =0x087FBBC0
+	ldr r0, _0806827C @ =gAnim_Diddy_JumpAlt2
 	cmp r1, r0
 	bne _08068280
 	adds r0, r5, #0
@@ -17453,9 +17458,9 @@ _08068268:
 	b _080682B4
 	.hword 0x0000 @ alignment padding
 _0806827C:
-	.word 0x087FBBC0
+	.word gAnim_Diddy_JumpAlt2
 _08068280:
-	ldr r0, _08068290 @ =0x087FBA94
+	ldr r0, _08068290 @ =gAnim_Diddy_SwimExit
 	cmp r1, r0
 	bne _08068294
 	adds r0, r5, #0
@@ -17463,9 +17468,9 @@ _08068280:
 	bl Player_RecordAction
 	b _080682B4
 _08068290:
-	.word 0x087FBA94
+	.word gAnim_Diddy_SwimExit
 _08068294:
-	ldr r0, _080682A4 @ =0x087FBAAC
+	ldr r0, _080682A4 @ =gAnim_Diddy_KnockUp
 	cmp r1, r0
 	bne _080682A8
 	adds r0, r5, #0
@@ -17473,9 +17478,9 @@ _08068294:
 	bl Player_RecordAction
 	b _080682B4
 _080682A4:
-	.word 0x087FBAAC
+	.word gAnim_Diddy_KnockUp
 _080682A8:
-	ldr r0, _080682E0 @ =0x087FBBA0
+	ldr r0, _080682E0 @ =gAnim_Diddy_Fall
 	str r0, [r4, #0x58]
 	adds r0, r5, #0
 	movs r1, #0xb
@@ -17497,29 +17502,29 @@ _080682B4:
 	movs r0, #2
 	strh r0, [r1]
 	ldr r1, [r4, #0x58]
-	ldr r0, _080682E4 @ =0x087FBC80
+	ldr r0, _080682E4 @ =gAnim_Diddy_JumpLow
 	cmp r1, r0
 	bne _080682EC
 	ldr r0, _080682E8 @ =0xFFFFFC80
 	str r0, [r4, #0x28]
 	b _08068306
 _080682E0:
-	.word 0x087FBBA0
+	.word gAnim_Diddy_Fall
 _080682E4:
-	.word 0x087FBC80
+	.word gAnim_Diddy_JumpLow
 _080682E8:
 	.word 0xFFFFFC80
 _080682EC:
-	ldr r0, _0806830C @ =0x087FBAF8
+	ldr r0, _0806830C @ =gAnim_Diddy_HookJump_2
 	cmp r1, r0
 	beq _08068354
-	ldr r0, _08068310 @ =0x087FBAEC
+	ldr r0, _08068310 @ =gAnim_Diddy_HookJump_1
 	cmp r1, r0
 	beq _08068304
-	ldr r0, _08068314 @ =0x087FBAA4
+	ldr r0, _08068314 @ =gAnim_Diddy_HangDrop_2
 	cmp r1, r0
 	beq _08068354
-	ldr r0, _08068318 @ =0x087FBA9C
+	ldr r0, _08068318 @ =gAnim_Diddy_HangDrop_1
 	cmp r1, r0
 	bne _0806831C
 _08068304:
@@ -17529,15 +17534,15 @@ _08068306:
 	strh r0, [r3]
 	b _08068358
 _0806830C:
-	.word 0x087FBAF8
+	.word gAnim_Diddy_HookJump_2
 _08068310:
-	.word 0x087FBAEC
+	.word gAnim_Diddy_HookJump_1
 _08068314:
-	.word 0x087FBAA4
+	.word gAnim_Diddy_HangDrop_2
 _08068318:
-	.word 0x087FBA9C
+	.word gAnim_Diddy_HangDrop_1
 _0806831C:
-	ldr r0, _08068330 @ =0x087FBBC0
+	ldr r0, _08068330 @ =gAnim_Diddy_JumpAlt2
 	cmp r1, r0
 	bne _08068338
 	str r2, [r4, #0x24]
@@ -17548,22 +17553,22 @@ _0806831C:
 	strh r2, [r0]
 	b _08068358
 _08068330:
-	.word 0x087FBBC0
+	.word gAnim_Diddy_JumpAlt2
 _08068334:
 	.word 0xFFFFFF00
 _08068338:
-	ldr r0, _08068348 @ =0x087FBA94
+	ldr r0, _08068348 @ =gAnim_Diddy_SwimExit
 	cmp r1, r0
 	beq _08068354
-	ldr r0, _0806834C @ =0x087FBAAC
+	ldr r0, _0806834C @ =gAnim_Diddy_KnockUp
 	cmp r1, r0
 	bne _08068354
 	ldr r0, _08068350 @ =0xFFFFF9B0
 	b _08068356
 _08068348:
-	.word 0x087FBA94
+	.word gAnim_Diddy_SwimExit
 _0806834C:
-	.word 0x087FBAAC
+	.word gAnim_Diddy_KnockUp
 _08068350:
 	.word 0xFFFFF9B0
 _08068354:
@@ -17572,7 +17577,7 @@ _08068356:
 	str r0, [r4, #0x28]
 _08068358:
 	ldr r1, [r4, #0x58]
-	ldr r0, _080683DC @ =0x087FBBC0
+	ldr r0, _080683DC @ =gAnim_Diddy_JumpAlt2
 	adds r6, r4, #0
 	adds r6, #0x4a
 	cmp r1, r0
@@ -17642,7 +17647,7 @@ _080683BA:
 _080683D8:
 	.word 0xFFFFFAB0
 _080683DC:
-	.word 0x087FBBC0
+	.word gAnim_Diddy_JumpAlt2
 _080683E0:
 	adds r0, r5, #0
 	adds r1, r4, #0
@@ -17650,7 +17655,7 @@ _080683E0:
 	b _080683FA
 _080683EA:
 	ldr r1, [r4, #0x58]
-	ldr r0, _08068444 @ =0x087FBAAC
+	ldr r0, _08068444 @ =gAnim_Diddy_KnockUp
 	cmp r1, r0
 	beq _080683FA
 	adds r0, r5, #0
@@ -17686,7 +17691,7 @@ _08068422:
 	ands r0, r1
 	cmp r0, #0
 	beq _0806844C
-	ldr r2, _08068448 @ =0x08067451
+	ldr r2, _08068448 @ =Diddy_StateStand+1
 	str r2, [r5, #0x20]
 	movs r0, #0
 	str r0, [r5, #0x78]
@@ -17696,7 +17701,7 @@ _08068422:
 	b _080684C2
 	.hword 0x0000 @ alignment padding
 _08068444:
-	.word 0x087FBAAC
+	.word gAnim_Diddy_KnockUp
 _08068448:
 	.word Diddy_StateStand+1
 _0806844C:
@@ -17710,7 +17715,7 @@ _08068456:
 	bl Diddy_AnimAirborne
 _0806845E:
 	ldr r1, [r4, #0x58]
-	ldr r0, _080684C8 @ =0x087FBAAC
+	ldr r0, _080684C8 @ =gAnim_Diddy_KnockUp
 	cmp r1, r0
 	bne _0806846A
 	movs r0, #0x28
@@ -17726,7 +17731,7 @@ _0806846A:
 	adds r1, r4, #0
 	bl PlayerKong_BufferRoll
 	ldr r1, [r4, #0x58]
-	ldr r0, _080684CC @ =0x087FBC80
+	ldr r0, _080684CC @ =gAnim_Diddy_JumpLow
 	cmp r1, r0
 	bne _0806849C
 	ldr r0, [r4, #0x28]
@@ -17741,7 +17746,7 @@ _0806846A:
 _0806849C:
 	movs r1, #9
 	str r1, [r5, #0x24]
-	ldr r4, _080684D4 @ =0x0300046C
+	ldr r4, _080684D4 @ =gPlayerExtraHitbox
 	ldr r0, [r4]
 	str r1, [r0, #0x24]
 	adds r1, #0xf7
@@ -17761,13 +17766,13 @@ _080684C2:
 	pop {r0}
 	bx r0
 _080684C8:
-	.word 0x087FBAAC
+	.word gAnim_Diddy_KnockUp
 _080684CC:
-	.word 0x087FBC80
+	.word gAnim_Diddy_JumpLow
 _080684D0:
 	.word 0xFFFFF3FF
 _080684D4:
-	.word 0x0300046C
+	.word gPlayerExtraHitbox
 
 	thumb_func_start Diddy_AnimAirborne
 Diddy_AnimAirborne:
@@ -17784,17 +17789,17 @@ Diddy_AnimAirborne:
 	beq _080684F0
 	movs r4, #0x80
 _080684F0:
-	ldr r0, _08068514 @ =0x087FBBA0
+	ldr r0, _08068514 @ =gAnim_Diddy_Fall
 	ldr r1, [r2, #0x58]
 	cmp r1, r0
 	beq _0806850A
-	ldr r0, _08068518 @ =0x087FBBC8
+	ldr r0, _08068518 @ =gAnim_Diddy_BarrelJump_1
 	cmp r1, r0
 	beq _0806850A
-	ldr r0, _0806851C @ =0x087FBBD0
+	ldr r0, _0806851C @ =gAnim_Diddy_BarrelJump_2
 	cmp r1, r0
 	beq _0806850A
-	ldr r0, _08068520 @ =0x087FBBD8
+	ldr r0, _08068520 @ =gAnim_Diddy_BarrelJump_3
 	cmp r1, r0
 	bne _08068524
 _0806850A:
@@ -17804,15 +17809,15 @@ _0806850A:
 	b _0806857C
 	.hword 0x0000 @ alignment padding
 _08068514:
-	.word 0x087FBBA0
+	.word gAnim_Diddy_Fall
 _08068518:
-	.word 0x087FBBC8
+	.word gAnim_Diddy_BarrelJump_1
 _0806851C:
-	.word 0x087FBBD0
+	.word gAnim_Diddy_BarrelJump_2
 _08068520:
-	.word 0x087FBBD8
+	.word gAnim_Diddy_BarrelJump_3
 _08068524:
-	ldr r0, _08068534 @ =0x087FBA94
+	ldr r0, _08068534 @ =gAnim_Diddy_SwimExit
 	cmp r1, r0
 	bne _08068538
 	lsls r2, r4, #3
@@ -17821,24 +17826,24 @@ _08068524:
 	b _0806857C
 	.hword 0x0000 @ alignment padding
 _08068534:
-	.word 0x087FBA94
+	.word gAnim_Diddy_SwimExit
 _08068538:
-	ldr r0, _08068544 @ =0x087FBA34
+	ldr r0, _08068544 @ =gAnim_Diddy_UpdraftFall
 	cmp r1, r0
 	bne _08068548
 	lsrs r2, r4, #1
 	b _0806857C
 	.hword 0x0000 @ alignment padding
 _08068544:
-	.word 0x087FBA34
+	.word gAnim_Diddy_UpdraftFall
 _08068548:
-	ldr r0, _08068564 @ =0x087FBBA8
+	ldr r0, _08068564 @ =gAnim_Diddy_ClimbJump
 	cmp r1, r0
 	beq _0806855A
-	ldr r0, _08068568 @ =0x087FBBC0
+	ldr r0, _08068568 @ =gAnim_Diddy_JumpAlt2
 	cmp r1, r0
 	beq _0806855A
-	ldr r0, _0806856C @ =0x087FBBB0
+	ldr r0, _0806856C @ =gAnim_Diddy_JumpAlt
 	cmp r1, r0
 	bne _08068570
 _0806855A:
@@ -17848,13 +17853,13 @@ _0806855A:
 	b _0806857C
 	.hword 0x0000 @ alignment padding
 _08068564:
-	.word 0x087FBBA8
+	.word gAnim_Diddy_ClimbJump
 _08068568:
-	.word 0x087FBBC0
+	.word gAnim_Diddy_JumpAlt2
 _0806856C:
-	.word 0x087FBBB0
+	.word gAnim_Diddy_JumpAlt
 _08068570:
-	ldr r0, _08068584 @ =0x087FBC80
+	ldr r0, _08068584 @ =gAnim_Diddy_JumpLow
 	cmp r1, r0
 	bne _08068588
 	lsls r2, r4, #3
@@ -17865,12 +17870,12 @@ _0806857C:
 	bl Actor_SetScript
 	b _080685F6
 _08068584:
-	.word 0x087FBC80
+	.word gAnim_Diddy_JumpLow
 _08068588:
-	ldr r0, _080685A0 @ =0x087FBBE0
+	ldr r0, _080685A0 @ =gAnim_Diddy_RunOffAfterLevel
 	cmp r1, r0
 	beq _08068594
-	ldr r0, _080685A4 @ =0x087FBC88
+	ldr r0, _080685A4 @ =gAnim_Diddy_BarrelJump_4
 	cmp r1, r0
 	bne _080685A8
 _08068594:
@@ -17880,14 +17885,14 @@ _08068594:
 	b _080685F6
 	.hword 0x0000 @ alignment padding
 _080685A0:
-	.word 0x087FBBE0
+	.word gAnim_Diddy_RunOffAfterLevel
 _080685A4:
-	.word 0x087FBC88
+	.word gAnim_Diddy_BarrelJump_4
 _080685A8:
-	ldr r0, _080685C0 @ =0x087FBAF8
+	ldr r0, _080685C0 @ =gAnim_Diddy_HookJump_2
 	cmp r1, r0
 	beq _080685B4
-	ldr r0, _080685C4 @ =0x087FBAEC
+	ldr r0, _080685C4 @ =gAnim_Diddy_HookJump_1
 	cmp r1, r0
 	bne _080685C8
 _080685B4:
@@ -17897,14 +17902,14 @@ _080685B4:
 	b _080685F6
 	.hword 0x0000 @ alignment padding
 _080685C0:
-	.word 0x087FBAF8
+	.word gAnim_Diddy_HookJump_2
 _080685C4:
-	.word 0x087FBAEC
+	.word gAnim_Diddy_HookJump_1
 _080685C8:
-	ldr r0, _080685E0 @ =0x087FBAA4
+	ldr r0, _080685E0 @ =gAnim_Diddy_HangDrop_2
 	cmp r1, r0
 	beq _080685D4
-	ldr r0, _080685E4 @ =0x087FBA9C
+	ldr r0, _080685E4 @ =gAnim_Diddy_HangDrop_1
 	cmp r1, r0
 	bne _080685E8
 _080685D4:
@@ -17914,11 +17919,11 @@ _080685D4:
 	b _080685F6
 	.hword 0x0000 @ alignment padding
 _080685E0:
-	.word 0x087FBAA4
+	.word gAnim_Diddy_HangDrop_2
 _080685E4:
-	.word 0x087FBA9C
+	.word gAnim_Diddy_HangDrop_1
 _080685E8:
-	ldr r0, _080685FC @ =0x087FBAAC
+	ldr r0, _080685FC @ =gAnim_Diddy_KnockUp
 	cmp r1, r0
 	bne _080685F6
 	ldr r0, [r3, #0x18]
@@ -17929,7 +17934,7 @@ _080685F6:
 	pop {r0}
 	bx r0
 _080685FC:
-	.word 0x087FBAAC
+	.word gAnim_Diddy_KnockUp
 
 	thumb_func_start Diddy_AnimLanding
 Diddy_AnimLanding:
@@ -17946,170 +17951,170 @@ Diddy_AnimLanding:
 	beq _08068618
 	movs r5, #0x80
 _08068618:
-	ldr r0, _08068678 @ =0x087FBBA0
+	ldr r0, _08068678 @ =gAnim_Diddy_Fall
 	ldr r1, [r2, #0x58]
 	cmp r1, r0
 	beq _08068668
-	ldr r0, _0806867C @ =0x087FBBC8
+	ldr r0, _0806867C @ =gAnim_Diddy_BarrelJump_1
 	cmp r1, r0
 	beq _08068668
-	ldr r0, _08068680 @ =0x087FBBD0
+	ldr r0, _08068680 @ =gAnim_Diddy_BarrelJump_2
 	cmp r1, r0
 	beq _08068668
-	ldr r0, _08068684 @ =0x087FBBD8
+	ldr r0, _08068684 @ =gAnim_Diddy_BarrelJump_3
 	cmp r1, r0
 	beq _08068668
-	ldr r0, _08068688 @ =0x087FBBA8
+	ldr r0, _08068688 @ =gAnim_Diddy_ClimbJump
 	cmp r1, r0
 	beq _08068668
-	ldr r0, _0806868C @ =0x087FBBB0
+	ldr r0, _0806868C @ =gAnim_Diddy_JumpAlt
 	cmp r1, r0
 	beq _08068668
-	ldr r0, _08068690 @ =0x087FBAF8
+	ldr r0, _08068690 @ =gAnim_Diddy_HookJump_2
 	cmp r1, r0
 	beq _08068668
-	ldr r0, _08068694 @ =0x087FBAEC
+	ldr r0, _08068694 @ =gAnim_Diddy_HookJump_1
 	cmp r1, r0
 	beq _08068668
-	ldr r0, _08068698 @ =0x087FBAA4
+	ldr r0, _08068698 @ =gAnim_Diddy_HangDrop_2
 	cmp r1, r0
 	beq _08068668
-	ldr r0, _0806869C @ =0x087FBA9C
+	ldr r0, _0806869C @ =gAnim_Diddy_HangDrop_1
 	cmp r1, r0
 	beq _08068668
-	ldr r0, _080686A0 @ =0x087FBA94
+	ldr r0, _080686A0 @ =gAnim_Diddy_SwimExit
 	cmp r1, r0
 	beq _08068668
-	ldr r0, _080686A4 @ =0x087FBA34
+	ldr r0, _080686A4 @ =gAnim_Diddy_UpdraftFall
 	cmp r1, r0
 	beq _08068668
-	ldr r0, _080686A8 @ =0x087FBAAC
+	ldr r0, _080686A8 @ =gAnim_Diddy_KnockUp
 	cmp r1, r0
 	bne _080686B0
 _08068668:
 	ldr r0, [r4, #0x18]
 	movs r1, #0
 	str r1, [r0, #0x1c]
-	ldr r0, _080686AC @ =0x087FBBE0
+	ldr r0, _080686AC @ =gAnim_Diddy_RunOffAfterLevel
 	str r0, [r2, #0x58]
 	adds r6, r0, #0
 	b _08068766
 	.hword 0x0000 @ alignment padding
 _08068678:
-	.word 0x087FBBA0
+	.word gAnim_Diddy_Fall
 _0806867C:
-	.word 0x087FBBC8
+	.word gAnim_Diddy_BarrelJump_1
 _08068680:
-	.word 0x087FBBD0
+	.word gAnim_Diddy_BarrelJump_2
 _08068684:
-	.word 0x087FBBD8
+	.word gAnim_Diddy_BarrelJump_3
 _08068688:
-	.word 0x087FBBA8
+	.word gAnim_Diddy_ClimbJump
 _0806868C:
-	.word 0x087FBBB0
+	.word gAnim_Diddy_JumpAlt
 _08068690:
-	.word 0x087FBAF8
+	.word gAnim_Diddy_HookJump_2
 _08068694:
-	.word 0x087FBAEC
+	.word gAnim_Diddy_HookJump_1
 _08068698:
-	.word 0x087FBAA4
+	.word gAnim_Diddy_HangDrop_2
 _0806869C:
-	.word 0x087FBA9C
+	.word gAnim_Diddy_HangDrop_1
 _080686A0:
-	.word 0x087FBA94
+	.word gAnim_Diddy_SwimExit
 _080686A4:
-	.word 0x087FBA34
+	.word gAnim_Diddy_UpdraftFall
 _080686A8:
-	.word 0x087FBAAC
+	.word gAnim_Diddy_KnockUp
 _080686AC:
-	.word 0x087FBBE0
+	.word gAnim_Diddy_RunOffAfterLevel
 _080686B0:
-	ldr r0, _080686C0 @ =0x087FBC80
+	ldr r0, _080686C0 @ =gAnim_Diddy_JumpLow
 	cmp r1, r0
 	bne _080686C8
 	ldr r0, [r4, #0x18]
 	movs r1, #0
 	str r1, [r0, #0x1c]
-	ldr r0, _080686C4 @ =0x087FBC88
+	ldr r0, _080686C4 @ =gAnim_Diddy_BarrelJump_4
 	b _080686F4
 _080686C0:
-	.word 0x087FBC80
+	.word gAnim_Diddy_JumpLow
 _080686C4:
-	.word 0x087FBC88
+	.word gAnim_Diddy_BarrelJump_4
 _080686C8:
-	ldr r0, _080686D8 @ =0x087FBD28
+	ldr r0, _080686D8 @ =gAnim_Diddy_BarrelCarryFall
 	cmp r1, r0
 	bne _080686E0
 	ldr r0, [r4, #0x18]
 	movs r1, #0
 	str r1, [r0, #0x1c]
-	ldr r0, _080686DC @ =0x087FBD30
+	ldr r0, _080686DC @ =gAnim_Diddy_BarrelCarryJump
 	b _080686F4
 _080686D8:
-	.word 0x087FBD28
+	.word gAnim_Diddy_BarrelCarryFall
 _080686DC:
-	.word 0x087FBD30
+	.word gAnim_Diddy_BarrelCarryJump
 _080686E0:
-	ldr r0, _080686FC @ =0x087FB9CC
+	ldr r0, _080686FC @ =gAnim_Diddy_TeamFall
 	cmp r1, r0
 	beq _080686EC
-	ldr r0, _08068700 @ =0x087FB9A4
+	ldr r0, _08068700 @ =gAnim_Diddy_TeamKnockUp
 	cmp r1, r0
 	bne _0806870C
 _080686EC:
 	ldr r0, [r4, #0x18]
 	movs r1, #0
 	str r1, [r0, #0x1c]
-	ldr r0, _08068704 @ =0x087FB9D4
+	ldr r0, _08068704 @ =gAnim_Diddy_TeamJump
 _080686F4:
 	str r0, [r2, #0x58]
-	ldr r6, _08068708 @ =0x087FBBE0
+	ldr r6, _08068708 @ =gAnim_Diddy_RunOffAfterLevel
 	b _08068766
 	.hword 0x0000 @ alignment padding
 _080686FC:
-	.word 0x087FB9CC
+	.word gAnim_Diddy_TeamFall
 _08068700:
-	.word 0x087FB9A4
+	.word gAnim_Diddy_TeamKnockUp
 _08068704:
-	.word 0x087FB9D4
+	.word gAnim_Diddy_TeamJump
 _08068708:
-	.word 0x087FBBE0
+	.word gAnim_Diddy_RunOffAfterLevel
 _0806870C:
-	ldr r6, _08068730 @ =0x087FBBE0
+	ldr r6, _08068730 @ =gAnim_Diddy_RunOffAfterLevel
 	cmp r1, r6
 	beq _0806876E
-	ldr r0, _08068734 @ =0x087FBD30
+	ldr r0, _08068734 @ =gAnim_Diddy_BarrelCarryJump
 	cmp r1, r0
 	beq _08068766
-	ldr r0, _08068738 @ =0x087FB9D4
+	ldr r0, _08068738 @ =gAnim_Diddy_TeamJump
 	cmp r1, r0
 	beq _08068766
-	ldr r0, _0806873C @ =0x087FBC88
+	ldr r0, _0806873C @ =gAnim_Diddy_BarrelJump_4
 	cmp r1, r0
 	beq _08068766
-	ldr r0, _08068740 @ =0x087FBC28
+	ldr r0, _08068740 @ =gAnim_Diddy_HardFall_1
 	cmp r1, r0
 	bne _08068748
-	ldr r0, _08068744 @ =0x087FBC30
+	ldr r0, _08068744 @ =gAnim_Diddy_HardFall_2
 	b _08068750
 	.hword 0x0000 @ alignment padding
 _08068730:
-	.word 0x087FBBE0
+	.word gAnim_Diddy_RunOffAfterLevel
 _08068734:
-	.word 0x087FBD30
+	.word gAnim_Diddy_BarrelCarryJump
 _08068738:
-	.word 0x087FB9D4
+	.word gAnim_Diddy_TeamJump
 _0806873C:
-	.word 0x087FBC88
+	.word gAnim_Diddy_BarrelJump_4
 _08068740:
-	.word 0x087FBC28
+	.word gAnim_Diddy_HardFall_1
 _08068744:
-	.word 0x087FBC30
+	.word gAnim_Diddy_HardFall_2
 _08068748:
-	ldr r0, _0806875C @ =0x087FB9B4
+	ldr r0, _0806875C @ =gAnim_Diddy_TeamHardFall_1
 	cmp r1, r0
 	bne _08068764
-	ldr r0, _08068760 @ =0x087FB9BC
+	ldr r0, _08068760 @ =gAnim_Diddy_TeamHardFall_2
 _08068750:
 	str r0, [r2, #0x58]
 	ldr r1, [r4, #0x18]
@@ -18118,11 +18123,11 @@ _08068750:
 	b _08068766
 	.hword 0x0000 @ alignment padding
 _0806875C:
-	.word 0x087FB9B4
+	.word gAnim_Diddy_TeamHardFall_1
 _08068760:
-	.word 0x087FB9BC
+	.word gAnim_Diddy_TeamHardFall_2
 _08068764:
-	ldr r0, _0806877C @ =0x087FBC30
+	ldr r0, _0806877C @ =gAnim_Diddy_HardFall_2
 _08068766:
 	ldr r3, [r2, #0x58]
 	adds r1, r3, #0
@@ -18137,27 +18142,27 @@ _0806876E:
 	b _080687C6
 	.hword 0x0000 @ alignment padding
 _0806877C:
-	.word 0x087FBC30
+	.word gAnim_Diddy_HardFall_2
 _08068780:
-	ldr r0, _0806878C @ =0x087FBD30
+	ldr r0, _0806878C @ =gAnim_Diddy_BarrelCarryJump
 	cmp r3, r0
 	bne _08068790
 	adds r2, r5, #0
 	b _080687C2
 	.hword 0x0000 @ alignment padding
 _0806878C:
-	.word 0x087FBD30
+	.word gAnim_Diddy_BarrelCarryJump
 _08068790:
-	ldr r0, _0806879C @ =0x087FB9D4
+	ldr r0, _0806879C @ =gAnim_Diddy_TeamJump
 	cmp r3, r0
 	bne _080687A0
 	adds r2, r5, #0
 	b _080687C2
 	.hword 0x0000 @ alignment padding
 _0806879C:
-	.word 0x087FB9D4
+	.word gAnim_Diddy_TeamJump
 _080687A0:
-	ldr r0, _080687B0 @ =0x087FBC88
+	ldr r0, _080687B0 @ =gAnim_Diddy_BarrelJump_4
 	cmp r3, r0
 	bne _080687B4
 	lsls r2, r5, #1
@@ -18166,12 +18171,12 @@ _080687A0:
 	b _080687C2
 	.hword 0x0000 @ alignment padding
 _080687B0:
-	.word 0x087FBC88
+	.word gAnim_Diddy_BarrelJump_4
 _080687B4:
-	ldr r0, _080687D4 @ =0x087FBC30
+	ldr r0, _080687D4 @ =gAnim_Diddy_HardFall_2
 	cmp r3, r0
 	beq _080687C0
-	ldr r0, _080687D8 @ =0x087FB9BC
+	ldr r0, _080687D8 @ =gAnim_Diddy_TeamHardFall_2
 	cmp r3, r0
 	bne _080687DC
 _080687C0:
@@ -18187,22 +18192,22 @@ _080687C6:
 	b _08068804
 	.hword 0x0000 @ alignment padding
 _080687D4:
-	.word 0x087FBC30
+	.word gAnim_Diddy_HardFall_2
 _080687D8:
-	.word 0x087FB9BC
+	.word gAnim_Diddy_TeamHardFall_2
 _080687DC:
-	ldr r0, _080687EC @ =0x087FBBC0
+	ldr r0, _080687EC @ =gAnim_Diddy_JumpAlt2
 	cmp r3, r0
 	beq _080687F4
-	ldr r0, _080687F0 @ =0x087FBA1C
+	ldr r0, _080687F0 @ =gAnim_Diddy_Carried_2
 	cmp r3, r0
 	bne _08068802
 	movs r0, #1
 	b _08068804
 _080687EC:
-	.word 0x087FBBC0
+	.word gAnim_Diddy_JumpAlt2
 _080687F0:
-	.word 0x087FBA1C
+	.word gAnim_Diddy_Carried_2
 _080687F4:
 	ldr r0, [r4, #0x18]
 	lsls r2, r5, #3
@@ -18226,7 +18231,7 @@ Diddy_StateHardFall:
 	ldr r1, [r4, #0x78]
 	cmp r1, #0
 	bne _08068852
-	ldr r0, _080688A8 @ =0x087FBC28
+	ldr r0, _080688A8 @ =gAnim_Diddy_HardFall_1
 	str r0, [r5, #0x58]
 	ldr r0, [r4, #0x18]
 	str r1, [r0, #0x1c]
@@ -18290,7 +18295,7 @@ _08068888:
 	ands r0, r1
 	cmp r0, #0
 	beq _080688B0
-	ldr r2, _080688AC @ =0x08067451
+	ldr r2, _080688AC @ =Diddy_StateStand+1
 	str r2, [r4, #0x20]
 	movs r0, #0
 	str r0, [r4, #0x78]
@@ -18299,7 +18304,7 @@ _08068888:
 	bl CallViaR2
 	b _08068902
 _080688A8:
-	.word 0x087FBC28
+	.word gAnim_Diddy_HardFall_1
 _080688AC:
 	.word Diddy_StateStand+1
 _080688B0:
@@ -18309,7 +18314,7 @@ _080688B0:
 	b _080688E2
 _080688BA:
 	ldr r1, [r5, #0x58]
-	ldr r0, _080688D0 @ =0x087FBC28
+	ldr r0, _080688D0 @ =gAnim_Diddy_HardFall_1
 	cmp r1, r0
 	bne _080688D4
 	movs r2, #0x80
@@ -18319,9 +18324,9 @@ _080688BA:
 	b _080688E2
 	.hword 0x0000 @ alignment padding
 _080688D0:
-	.word 0x087FBC28
+	.word gAnim_Diddy_HardFall_1
 _080688D4:
-	ldr r0, _08068908 @ =0x087FBC30
+	ldr r0, _08068908 @ =gAnim_Diddy_HardFall_2
 	cmp r1, r0
 	bne _080688E2
 	adds r0, r4, #0
@@ -18346,7 +18351,7 @@ _08068902:
 	pop {r0}
 	bx r0
 _08068908:
-	.word 0x087FBC30
+	.word gAnim_Diddy_HardFall_2
 
 	thumb_func_start Diddy_StateStompBounce
 Diddy_StateStompBounce:
@@ -18356,7 +18361,7 @@ Diddy_StateStompBounce:
 	ldr r4, [r6, #0x78]
 	cmp r4, #0
 	bne _08068976
-	ldr r0, _0806894C @ =0x087FBBF8
+	ldr r0, _0806894C @ =gAnim_Diddy_Ball
 	str r0, [r5, #0x58]
 	ldr r0, [r6, #0x18]
 	str r4, [r0, #0x1c]
@@ -18382,7 +18387,7 @@ Diddy_StateStompBounce:
 	b _0806895C
 	.hword 0x0000 @ alignment padding
 _0806894C:
-	.word 0x087FBBF8
+	.word gAnim_Diddy_Ball
 _08068950:
 	adds r0, r5, #0
 	adds r0, #0xf6
@@ -18500,7 +18505,7 @@ _08068A0E:
 	ands r0, r1
 	cmp r0, #0
 	beq _08068A40
-	ldr r2, _08068A3C @ =0x08067451
+	ldr r2, _08068A3C @ =Diddy_StateStand+1
 	str r2, [r6, #0x20]
 	movs r0, #0
 	str r0, [r6, #0x78]
@@ -18544,7 +18549,7 @@ _08068A76:
 _08068A82:
 	movs r1, #0xa
 	str r1, [r6, #0x24]
-	ldr r4, _08068AB8 @ =0x0300046C
+	ldr r4, _08068AB8 @ =gPlayerExtraHitbox
 	ldr r0, [r4]
 	str r1, [r0, #0x24]
 	adds r1, #0xf6
@@ -18568,14 +18573,14 @@ _08068AB0:
 	bx r0
 	.hword 0x0000 @ alignment padding
 _08068AB8:
-	.word 0x0300046C
+	.word gPlayerExtraHitbox
 
 	thumb_func_start Diddy_AnimBall
 Diddy_AnimBall:
 	push {lr}
 	adds r2, r0, #0
 	ldr r1, [r1, #0x58]
-	ldr r0, _08068AD4 @ =0x087FBBF8
+	ldr r0, _08068AD4 @ =gAnim_Diddy_Ball
 	cmp r1, r0
 	bne _08068AD0
 	adds r0, r2, #0
@@ -18585,7 +18590,7 @@ _08068AD0:
 	pop {r0}
 	bx r0
 _08068AD4:
-	.word 0x087FBBF8
+	.word gAnim_Diddy_Ball
 
 	thumb_func_start Diddy_StateRollChain
 Diddy_StateRollChain:
@@ -18669,7 +18674,7 @@ _08068B58:
 	movs r0, #1
 	str r0, [r4, #0x78]
 _08068B68:
-	ldr r2, _08068B7C @ =0x08068B81
+	ldr r2, _08068B7C @ =Diddy_StateRoll+1
 	str r2, [r4, #0x20]
 	adds r0, r4, #0
 	adds r1, r3, #0
@@ -18701,7 +18706,7 @@ _08068B96:
 	strh r1, [r0, #0x16]
 	ldr r0, [r5, #0x18]
 	str r1, [r0, #0x1c]
-	ldr r0, _08068C2C @ =0x087FBB98
+	ldr r0, _08068C2C @ =gAnim_Diddy_Roll_2
 	str r0, [r4, #0x58]
 	adds r0, r5, #0
 	movs r1, #0x11
@@ -18772,13 +18777,13 @@ _08068C1C:
 	adds r0, r0, r2
 	b _08068C34
 _08068C2C:
-	.word 0x087FBB98
+	.word gAnim_Diddy_Roll_2
 _08068C30:
 	ldr r1, _08068C40 @ =0xFFFFFF00
 	adds r0, r0, r1
 _08068C34:
 	str r0, [r4, #0x24]
-	ldr r2, _08068C44 @ =0x08068B81
+	ldr r2, _08068C44 @ =Diddy_StateRoll+1
 	str r2, [r5, #0x20]
 	movs r0, #0
 	str r0, [r5, #0x78]
@@ -18809,7 +18814,7 @@ _08068C62:
 	ldrsh r0, [r0, r2]
 	cmp r0, #0
 	bne _08068C7C
-	ldr r2, _08068C78 @ =0x08068175
+	ldr r2, _08068C78 @ =Diddy_StateJump+1
 	str r2, [r5, #0x20]
 	str r0, [r5, #0x78]
 	b _08068EDC
@@ -19135,11 +19140,11 @@ _08068EC0:
 	cmp r1, #0
 	bne _08068EF0
 _08068ECE:
-	ldr r0, _08068EE8 @ =0x087FBB7C
+	ldr r0, _08068EE8 @ =gAnim_Diddy_Roll_1
 	str r0, [r4, #0x58]
 	ldr r0, [r5, #0x18]
 	str r1, [r0, #0x1c]
-	ldr r2, _08068EEC @ =0x08067451
+	ldr r2, _08068EEC @ =Diddy_StateStand+1
 	str r2, [r5, #0x20]
 	str r1, [r5, #0x78]
 _08068EDC:
@@ -19149,7 +19154,7 @@ _08068EDC:
 	b _08068EFC
 	.hword 0x0000 @ alignment padding
 _08068EE8:
-	.word 0x087FBB7C
+	.word gAnim_Diddy_Roll_1
 _08068EEC:
 	.word Diddy_StateStand+1
 _08068EF0:
@@ -19180,7 +19185,7 @@ _08068F18:
 	cmp r1, #0
 	bne _08068F38
 	ldr r0, [r4, #0x58]
-	ldr r2, _08068F68 @ =0x087FBB88
+	ldr r2, _08068F68 @ =gAnim_Diddy_Crouch_1
 	cmp r0, r2
 	beq _08068F30
 	ldr r0, [r5, #0x18]
@@ -19214,12 +19219,12 @@ _08068F52:
 	ldrsh r0, [r0, r1]
 	cmp r0, #0
 	bne _08068F70
-	ldr r2, _08068F6C @ =0x08068175
+	ldr r2, _08068F6C @ =Diddy_StateJump+1
 	str r2, [r5, #0x20]
 	str r0, [r5, #0x78]
 	b _0806901A
 _08068F68:
-	.word 0x087FBB88
+	.word gAnim_Diddy_Crouch_1
 _08068F6C:
 	.word Diddy_StateJump+1
 _08068F70:
@@ -19247,7 +19252,7 @@ _08068F70:
 	cmp r0, #0
 	beq _08068FAC
 _08068F9E:
-	ldr r2, _08068FA8 @ =0x08068B81
+	ldr r2, _08068FA8 @ =Diddy_StateRoll+1
 	str r2, [r5, #0x20]
 	str r3, [r5, #0x78]
 	b _0806901A
@@ -19287,10 +19292,10 @@ _08068FD6:
 	cmp r6, #0
 	bne _08069038
 	ldr r1, [r4, #0x58]
-	ldr r0, _08069024 @ =0x087FBB90
+	ldr r0, _08069024 @ =gAnim_Diddy_Crouch_2
 	cmp r1, r0
 	bne _08068FFE
-	ldr r0, _08069028 @ =0x087FBB88
+	ldr r0, _08069028 @ =gAnim_Diddy_Crouch_1
 	str r0, [r4, #0x58]
 	ldr r1, [r5, #0x18]
 	movs r2, #2
@@ -19304,11 +19309,11 @@ _08068FFE:
 	bl Actor_SetScript
 	cmp r0, #0
 	beq _08069040
-	ldr r0, _08069030 @ =0x087FBB7C
+	ldr r0, _08069030 @ =gAnim_Diddy_Roll_1
 	str r0, [r4, #0x58]
 	ldr r0, [r5, #0x18]
 	str r6, [r0, #0x1c]
-	ldr r2, _08069034 @ =0x08067451
+	ldr r2, _08069034 @ =Diddy_StateStand+1
 	str r2, [r5, #0x20]
 	str r6, [r5, #0x78]
 _0806901A:
@@ -19317,13 +19322,13 @@ _0806901A:
 	bl CallViaR2
 	b _08069054
 _08069024:
-	.word 0x087FBB90
+	.word gAnim_Diddy_Crouch_2
 _08069028:
-	.word 0x087FBB88
+	.word gAnim_Diddy_Crouch_1
 _0806902C:
 	.word 0xFFFFFF00
 _08069030:
-	.word 0x087FBB7C
+	.word gAnim_Diddy_Roll_1
 _08069034:
 	.word Diddy_StateStand+1
 _08069038:
@@ -19351,7 +19356,7 @@ Diddy_AnimCrouch:
 	adds r4, r0, #0
 	adds r5, r1, #0
 	ldr r1, [r5, #0x58]
-	ldr r0, _08069084 @ =0x087FBB88
+	ldr r0, _08069084 @ =gAnim_Diddy_Crouch_1
 	cmp r1, r0
 	bne _0806908C
 	adds r0, r4, #0
@@ -19359,7 +19364,7 @@ Diddy_AnimCrouch:
 	bl Actor_SetScript
 	cmp r0, #0
 	beq _0806909A
-	ldr r0, _08069088 @ =0x087FBB90
+	ldr r0, _08069088 @ =gAnim_Diddy_Crouch_2
 	str r0, [r5, #0x58]
 	ldr r1, [r4, #0x18]
 	movs r0, #0
@@ -19367,11 +19372,11 @@ Diddy_AnimCrouch:
 	b _0806909A
 	.hword 0x0000 @ alignment padding
 _08069084:
-	.word 0x087FBB88
+	.word gAnim_Diddy_Crouch_1
 _08069088:
-	.word 0x087FBB90
+	.word gAnim_Diddy_Crouch_2
 _0806908C:
-	ldr r0, _080690A0 @ =0x087FBB90
+	ldr r0, _080690A0 @ =gAnim_Diddy_Crouch_2
 	cmp r1, r0
 	bne _0806909A
 	adds r0, r4, #0
@@ -19382,7 +19387,7 @@ _0806909A:
 	pop {r0}
 	bx r0
 _080690A0:
-	.word 0x087FBB90
+	.word gAnim_Diddy_Crouch_2
 
 	thumb_func_start Diddy_StateDie
 Diddy_StateDie:
@@ -19400,7 +19405,7 @@ Diddy_StateDie:
 	adds r4, r6, r1
 	ldr r1, [r4]
 	bl Animal_SetKnockedOffPose
-	ldr r1, _08069134 @ =0x030000F0
+	ldr r1, _08069134 @ =gActorFreezeRequest
 	movs r0, #1
 	strb r0, [r1]
 	adds r0, r6, #0
@@ -19431,7 +19436,7 @@ Diddy_StateDie:
 	bl Music_GetVolume
 	bl Snd_SetMusicVolume
 _08069108:
-	ldr r0, _08069134 @ =0x030000F0
+	ldr r0, _08069134 @ =gActorFreezeRequest
 	ldrb r0, [r0]
 	cmp r0, #0
 	bne _08069118
@@ -19453,7 +19458,7 @@ _08069118:
 	bl BonusRoom_Fail
 	b _0806918E
 _08069134:
-	.word 0x030000F0
+	.word gActorFreezeRequest
 _08069138:
 	.word gBackground
 _0806913C:
@@ -19461,7 +19466,7 @@ _0806913C:
 _08069140:
 	.word gActorFreeze
 _08069144:
-	ldr r1, _0806915C @ =0x03000258
+	ldr r1, _0806915C @ =gActorUnfreezeRequest
 	movs r0, #1
 	strb r0, [r1]
 	ldr r0, [r7, #0xc]
@@ -19474,7 +19479,7 @@ _08069144:
 	b _08069162
 	.hword 0x0000 @ alignment padding
 _0806915C:
-	.word 0x03000258
+	.word gActorUnfreezeRequest
 _08069160:
 	ldr r0, _08069178 @ =0xFFFFFF00
 _08069162:
@@ -19500,7 +19505,7 @@ _08069180:
 	movs r0, #4
 	bl Camera_SetStyle
 _0806918E:
-	ldr r0, _080691F4 @ =0x03000258
+	ldr r0, _080691F4 @ =gActorUnfreezeRequest
 	ldrb r0, [r0]
 	cmp r0, #0
 	bne _0806919E
@@ -19509,7 +19514,7 @@ _0806918E:
 	cmp r0, #0
 	bne _080691D2
 _0806919E:
-	ldr r0, _080691FC @ =0x030000F0
+	ldr r0, _080691FC @ =gActorFreezeRequest
 	ldrb r0, [r0]
 	cmp r0, #0
 	bne _080691D2
@@ -19542,7 +19547,7 @@ _080691D2:
 	str r0, [r7, #0xc]
 	movs r2, #0
 	str r2, [r7, #0x24]
-	ldr r1, _08069208 @ =0x030004A8
+	ldr r1, _08069208 @ =gLevelEnding
 	movs r0, #1
 	strb r0, [r1]
 	str r2, [r7, #0x6c]
@@ -19554,17 +19559,17 @@ _080691EC:
 	bx r0
 	.hword 0x0000 @ alignment padding
 _080691F4:
-	.word 0x03000258
+	.word gActorUnfreezeRequest
 _080691F8:
 	.word gActorFreeze
 _080691FC:
-	.word 0x030000F0
+	.word gActorFreezeRequest
 _08069200:
 	.word gGameState
 _08069204:
 	.word 0xFFFFF3FF
 _08069208:
-	.word 0x030004A8
+	.word gLevelEnding
 
 	thumb_func_start Diddy_StateDieAlt
 Diddy_StateDieAlt:
@@ -19648,7 +19653,7 @@ _080692A8:
 	ldrb r0, [r0]
 	cmp r0, #0
 	bne _080692D0
-	ldr r1, _080692CC @ =0x030000F0
+	ldr r1, _080692CC @ =gActorFreezeRequest
 	movs r0, #1
 	strb r0, [r1]
 	b _08069306
@@ -19661,7 +19666,7 @@ _080692C4:
 _080692C8:
 	.word 0xFFFFEC00
 _080692CC:
-	.word 0x030000F0
+	.word gActorFreezeRequest
 _080692D0:
 	movs r0, #0x3c
 	movs r1, #2
@@ -19727,7 +19732,7 @@ _08069344:
 _08069348:
 	.word gGameState
 _0806934C:
-	ldr r0, _0806937C @ =0x030000F0
+	ldr r0, _0806937C @ =gActorFreezeRequest
 	ldrb r0, [r0]
 	cmp r0, #0
 	bne _0806935C
@@ -19751,7 +19756,7 @@ _0806935C:
 	b _080693C4
 	.hword 0x0000 @ alignment padding
 _0806937C:
-	.word 0x030000F0
+	.word gActorFreezeRequest
 _08069380:
 	.word gActorFreeze
 _08069384:
@@ -19759,12 +19764,12 @@ _08069384:
 _08069388:
 	ldr r0, [r6, #0x18]
 	str r1, [r0, #0x1c]
-	ldr r1, _080693B0 @ =0x087FBC00
+	ldr r1, _080693B0 @ =gAnim_Diddy_DieAlt_1
 	str r1, [r5, #0x58]
 	adds r0, r6, #0
 	movs r2, #0
 	bl Actor_SetScript
-	ldr r1, _080693B4 @ =0x03000258
+	ldr r1, _080693B4 @ =gActorUnfreezeRequest
 	movs r0, #1
 	strb r0, [r1]
 	ldr r0, [r6, #0xc]
@@ -19777,9 +19782,9 @@ _08069388:
 	b _080693BA
 	.hword 0x0000 @ alignment padding
 _080693B0:
-	.word 0x087FBC00
+	.word gAnim_Diddy_DieAlt_1
 _080693B4:
-	.word 0x03000258
+	.word gActorUnfreezeRequest
 _080693B8:
 	ldr r0, _08069448 @ =0xFFFFFF00
 _080693BA:
@@ -19800,7 +19805,7 @@ _080693C4:
 	movs r0, #4
 	bl Camera_SetStyle
 _080693DA:
-	ldr r0, _08069450 @ =0x03000258
+	ldr r0, _08069450 @ =gActorUnfreezeRequest
 	ldrb r0, [r0]
 	cmp r0, #0
 	bne _080693EC
@@ -19810,7 +19815,7 @@ _080693DA:
 	beq _080693EC
 	b _08069564
 _080693EC:
-	ldr r0, _08069458 @ =0x030000F0
+	ldr r0, _08069458 @ =gActorFreezeRequest
 	ldrb r0, [r0]
 	cmp r0, #0
 	beq _080693F6
@@ -19835,18 +19840,18 @@ _080693F6:
 	ldr r1, [r5, #0x58]
 	cmp r0, #0
 	bne _08069428
-	ldr r0, _0806945C @ =0x087FBC10
+	ldr r0, _0806945C @ =gAnim_Diddy_DieAlt_3
 	cmp r1, r0
 	beq _08069428
-	ldr r0, _08069460 @ =0x087FBC18
+	ldr r0, _08069460 @ =gAnim_Diddy_DieAlt_4
 	cmp r1, r0
 	bne _080694B2
 _08069428:
 	adds r2, r1, #0
-	ldr r0, _08069464 @ =0x087FBC00
+	ldr r0, _08069464 @ =gAnim_Diddy_DieAlt_1
 	cmp r2, r0
 	bne _08069470
-	ldr r0, _08069468 @ =0x087FBC08
+	ldr r0, _08069468 @ =gAnim_Diddy_DieAlt_2
 	str r0, [r5, #0x58]
 	ldr r1, [r6, #0x18]
 	movs r0, #0
@@ -19863,26 +19868,26 @@ _08069448:
 _0806944C:
 	.word 0xFFFFFC00
 _08069450:
-	.word 0x03000258
+	.word gActorUnfreezeRequest
 _08069454:
 	.word gActorFreeze
 _08069458:
-	.word 0x030000F0
+	.word gActorFreezeRequest
 _0806945C:
-	.word 0x087FBC10
+	.word gAnim_Diddy_DieAlt_3
 _08069460:
-	.word 0x087FBC18
+	.word gAnim_Diddy_DieAlt_4
 _08069464:
-	.word 0x087FBC00
+	.word gAnim_Diddy_DieAlt_1
 _08069468:
-	.word 0x087FBC08
+	.word gAnim_Diddy_DieAlt_2
 _0806946C:
 	.word 0xFFFFFDC0
 _08069470:
-	ldr r0, _08069488 @ =0x087FBC08
+	ldr r0, _08069488 @ =gAnim_Diddy_DieAlt_2
 	cmp r2, r0
 	bne _08069490
-	ldr r0, _0806948C @ =0x087FBC10
+	ldr r0, _0806948C @ =gAnim_Diddy_DieAlt_3
 	str r0, [r5, #0x58]
 	ldr r1, [r6, #0x18]
 	movs r0, #0
@@ -19892,14 +19897,14 @@ _08069470:
 	str r0, [r6, #0x78]
 	b _080694B2
 _08069488:
-	.word 0x087FBC08
+	.word gAnim_Diddy_DieAlt_2
 _0806948C:
-	.word 0x087FBC10
+	.word gAnim_Diddy_DieAlt_3
 _08069490:
-	ldr r0, _080694CC @ =0x087FBC10
+	ldr r0, _080694CC @ =gAnim_Diddy_DieAlt_3
 	cmp r1, r0
 	beq _080694B2
-	ldr r0, _080694D0 @ =0x087FBC18
+	ldr r0, _080694D0 @ =gAnim_Diddy_DieAlt_4
 	cmp r1, r0
 	bne _080694B2
 	ldr r0, [r6, #0x78]
@@ -19914,10 +19919,10 @@ _08069490:
 	beq _0806958C
 _080694B2:
 	ldr r1, [r5, #0x58]
-	ldr r0, _080694D8 @ =0x087FBC00
+	ldr r0, _080694D8 @ =gAnim_Diddy_DieAlt_1
 	cmp r1, r0
 	beq _080694C0
-	ldr r0, _080694DC @ =0x087FBC08
+	ldr r0, _080694DC @ =gAnim_Diddy_DieAlt_2
 	cmp r1, r0
 	bne _080694E0
 _080694C0:
@@ -19927,17 +19932,17 @@ _080694C0:
 	b _08069564
 	.hword 0x0000 @ alignment padding
 _080694CC:
-	.word 0x087FBC10
+	.word gAnim_Diddy_DieAlt_3
 _080694D0:
-	.word 0x087FBC18
+	.word gAnim_Diddy_DieAlt_4
 _080694D4:
 	.word gGameState
 _080694D8:
-	.word 0x087FBC00
+	.word gAnim_Diddy_DieAlt_1
 _080694DC:
-	.word 0x087FBC08
+	.word gAnim_Diddy_DieAlt_2
 _080694E0:
-	ldr r0, _0806951C @ =0x087FBC10
+	ldr r0, _0806951C @ =gAnim_Diddy_DieAlt_3
 	cmp r1, r0
 	bne _08069528
 	adds r0, r6, #0
@@ -19945,7 +19950,7 @@ _080694E0:
 	bl Actor_SetScript
 	cmp r0, #0
 	beq _08069564
-	ldr r0, _08069520 @ =0x087FBC18
+	ldr r0, _08069520 @ =gAnim_Diddy_DieAlt_4
 	str r0, [r5, #0x58]
 	ldr r1, [r6, #0x18]
 	movs r0, #0
@@ -19965,13 +19970,13 @@ _080694E0:
 	bl Player_SpawnHeadEffect
 	b _08069564
 _0806951C:
-	.word 0x087FBC10
+	.word gAnim_Diddy_DieAlt_3
 _08069520:
-	.word 0x087FBC18
+	.word gAnim_Diddy_DieAlt_4
 _08069524:
 	.word gGameState
 _08069528:
-	ldr r0, _08069594 @ =0x087FBC18
+	ldr r0, _08069594 @ =gAnim_Diddy_DieAlt_4
 	cmp r1, r0
 	bne _08069564
 	adds r0, r6, #0
@@ -19999,10 +20004,10 @@ _08069528:
 	bl PlaySfx
 _08069564:
 	ldr r1, [r5, #0x58]
-	ldr r0, _0806959C @ =0x087FBC10
+	ldr r0, _0806959C @ =gAnim_Diddy_DieAlt_3
 	cmp r1, r0
 	beq _08069572
-	ldr r0, _08069594 @ =0x087FBC18
+	ldr r0, _08069594 @ =gAnim_Diddy_DieAlt_4
 	cmp r1, r0
 	bne _0806957A
 _08069572:
@@ -20017,7 +20022,7 @@ _0806957A:
 	str r0, [r6, #0xc]
 	movs r0, #0
 	str r0, [r6, #0x24]
-	ldr r1, _080695A4 @ =0x030004A8
+	ldr r1, _080695A4 @ =gLevelEnding
 	movs r0, #1
 	strb r0, [r1]
 _0806958C:
@@ -20026,15 +20031,15 @@ _0806958C:
 	bx r0
 	.hword 0x0000 @ alignment padding
 _08069594:
-	.word 0x087FBC18
+	.word gAnim_Diddy_DieAlt_4
 _08069598:
 	.word gFrameCount
 _0806959C:
-	.word 0x087FBC10
+	.word gAnim_Diddy_DieAlt_3
 _080695A0:
 	.word 0xFFFFF3FF
 _080695A4:
-	.word 0x030004A8
+	.word gLevelEnding
 
 	thumb_func_start Diddy_StateDieFallBack
 Diddy_StateDieFallBack:
@@ -20048,7 +20053,7 @@ Diddy_StateDieFallBack:
 	strh r1, [r0, #0x16]
 	ldr r0, [r5, #0x18]
 	str r1, [r0, #0x1c]
-	ldr r0, _080695D0 @ =0x087FBC00
+	ldr r0, _080695D0 @ =gAnim_Diddy_DieAlt_1
 	str r0, [r4, #0x58]
 	ldr r0, [r5, #0xc]
 	movs r1, #1
@@ -20059,7 +20064,7 @@ Diddy_StateDieFallBack:
 	lsls r0, r0, #1
 	b _080695D6
 _080695D0:
-	.word 0x087FBC00
+	.word gAnim_Diddy_DieAlt_1
 _080695D4:
 	ldr r0, _08069638 @ =0xFFFFFF00
 _080695D6:
@@ -20086,7 +20091,7 @@ _080695F0:
 	bl PlayerKong_DropHeldObject
 _08069602:
 	ldr r0, [r4, #0x28]
-	ldr r3, _08069640 @ =0x087FBC00
+	ldr r3, _08069640 @ =gAnim_Diddy_DieAlt_1
 	cmp r0, #0
 	blt _08069660
 	adds r0, r5, #0
@@ -20100,7 +20105,7 @@ _08069602:
 	ldr r1, [r4, #0x58]
 	cmp r1, r3
 	bne _0806964C
-	ldr r0, _08069644 @ =0x087FBC08
+	ldr r0, _08069644 @ =gAnim_Diddy_DieAlt_2
 	str r0, [r4, #0x58]
 	ldr r1, [r5, #0x18]
 	movs r0, #0
@@ -20117,16 +20122,16 @@ _08069638:
 _0806963C:
 	.word 0xFFFFFC00
 _08069640:
-	.word 0x087FBC00
+	.word gAnim_Diddy_DieAlt_1
 _08069644:
-	.word 0x087FBC08
+	.word gAnim_Diddy_DieAlt_2
 _08069648:
 	.word 0xFFFFFDC0
 _0806964C:
-	ldr r0, _08069678 @ =0x087FBC08
+	ldr r0, _08069678 @ =gAnim_Diddy_DieAlt_2
 	cmp r1, r0
 	bne _08069660
-	ldr r0, _0806967C @ =0x087FBC10
+	ldr r0, _0806967C @ =gAnim_Diddy_DieAlt_3
 	str r0, [r4, #0x58]
 	ldr r1, [r5, #0x18]
 	movs r0, #0
@@ -20137,7 +20142,7 @@ _08069660:
 	ldr r1, [r4, #0x58]
 	cmp r1, r3
 	beq _0806966C
-	ldr r0, _08069678 @ =0x087FBC08
+	ldr r0, _08069678 @ =gAnim_Diddy_DieAlt_2
 	cmp r1, r0
 	bne _08069680
 _0806966C:
@@ -20147,11 +20152,11 @@ _0806966C:
 	b _080696F6
 	.hword 0x0000 @ alignment padding
 _08069678:
-	.word 0x087FBC08
+	.word gAnim_Diddy_DieAlt_2
 _0806967C:
-	.word 0x087FBC10
+	.word gAnim_Diddy_DieAlt_3
 _08069680:
-	ldr r0, _080696AC @ =0x087FBC10
+	ldr r0, _080696AC @ =gAnim_Diddy_DieAlt_3
 	cmp r1, r0
 	bne _080696B4
 	adds r0, r5, #0
@@ -20159,7 +20164,7 @@ _08069680:
 	bl Actor_SetScript
 	cmp r0, #0
 	beq _080696F6
-	ldr r0, _080696B0 @ =0x087FBC18
+	ldr r0, _080696B0 @ =gAnim_Diddy_DieAlt_4
 	str r0, [r4, #0x58]
 	ldr r1, [r5, #0x18]
 	movs r0, #0
@@ -20172,11 +20177,11 @@ _08069680:
 	b _080696F6
 	.hword 0x0000 @ alignment padding
 _080696AC:
-	.word 0x087FBC10
+	.word gAnim_Diddy_DieAlt_3
 _080696B0:
-	.word 0x087FBC18
+	.word gAnim_Diddy_DieAlt_4
 _080696B4:
-	ldr r0, _08069708 @ =0x087FBC18
+	ldr r0, _08069708 @ =gAnim_Diddy_DieAlt_4
 	cmp r1, r0
 	bne _080696F6
 	adds r0, r5, #0
@@ -20216,7 +20221,7 @@ _080696F6:
 	pop {r0}
 	bx r0
 _08069708:
-	.word 0x087FBC18
+	.word gAnim_Diddy_DieAlt_4
 _0806970C:
 	.word gFrameCount
 _08069710:
@@ -20278,42 +20283,42 @@ _08069768:
 	b _080697BE
 _08069772:
 	ldr r0, [r5, #0x58]
-	ldr r1, _08069784 @ =0x087FBC40
+	ldr r1, _08069784 @ =gAnim_Diddy_RambiWalk_1
 	cmp r0, r1
 	beq _080697BE
 	str r1, [r5, #0x58]
 	ldr r0, [r4, #0x18]
 	str r6, [r0, #0x1c]
-	ldr r0, _08069788 @ =0x087FA0E0
+	ldr r0, _08069788 @ =gAnim_Rambi_Walk
 	b _080697B8
 _08069784:
-	.word 0x087FBC40
+	.word gAnim_Diddy_RambiWalk_1
 _08069788:
-	.word 0x087FA0E0
+	.word gAnim_Rambi_Walk
 _0806978C:
 	ldr r0, [r5, #0x58]
-	ldr r1, _080697A0 @ =0x087FBC98
+	ldr r1, _080697A0 @ =gAnim_Diddy_EnguardeSuperDash
 	cmp r0, r1
 	beq _080697BE
 	str r1, [r5, #0x58]
 	ldr r0, [r4, #0x18]
 	str r6, [r0, #0x1c]
-	ldr r0, _080697A4 @ =0x087FA128
+	ldr r0, _080697A4 @ =gAnim_Enguarde_Wait
 	b _080697B8
 	.hword 0x0000 @ alignment padding
 _080697A0:
-	.word 0x087FBC98
+	.word gAnim_Diddy_EnguardeSuperDash
 _080697A4:
-	.word 0x087FA128
+	.word gAnim_Enguarde_Wait
 _080697A8:
 	ldr r0, [r5, #0x58]
-	ldr r1, _080697E4 @ =0x087FBCD8
+	ldr r1, _080697E4 @ =gAnim_Diddy_SquitterRun_1
 	cmp r0, r1
 	beq _080697BE
 	str r1, [r5, #0x58]
 	ldr r0, [r4, #0x18]
 	str r6, [r0, #0x1c]
-	ldr r0, _080697E8 @ =0x087FA1A0
+	ldr r0, _080697E8 @ =gAnim_Squitter_RunAway
 _080697B8:
 	str r0, [r2]
 	ldr r0, [r7, #0x18]
@@ -20339,9 +20344,9 @@ _080697BE:
 	b _08069830
 	.hword 0x0000 @ alignment padding
 _080697E4:
-	.word 0x087FBCD8
+	.word gAnim_Diddy_SquitterRun_1
 _080697E8:
-	.word 0x087FA1A0
+	.word gAnim_Squitter_RunAway
 _080697EC:
 	ldr r0, [r4, #0xc]
 	movs r1, #2
@@ -20358,20 +20363,20 @@ _080697FE:
 	cmp r0, #0
 	beq _08069818
 	ldr r0, [r5, #0x58]
-	ldr r1, _08069814 @ =0x087FBAD4
+	ldr r1, _08069814 @ =gAnim_Diddy_TagInSwim
 	cmp r0, r1
 	beq _08069828
 	str r1, [r5, #0x58]
 	b _08069824
 	.hword 0x0000 @ alignment padding
 _08069814:
-	.word 0x087FBAD4
+	.word gAnim_Diddy_TagInSwim
 _08069818:
 	ldr r1, [r5, #0x58]
-	ldr r0, _080698AC @ =0x087FBAD4
+	ldr r0, _080698AC @ =gAnim_Diddy_TagInSwim
 	cmp r1, r0
 	beq _08069828
-	ldr r0, _080698B0 @ =0x087FBAC4
+	ldr r0, _080698B0 @ =gAnim_Diddy_Walk
 	str r0, [r5, #0x58]
 _08069824:
 	ldr r0, [r4, #0x18]
@@ -20445,9 +20450,9 @@ _08069898:
 	b _080698C0
 	.hword 0x0000 @ alignment padding
 _080698AC:
-	.word 0x087FBAD4
+	.word gAnim_Diddy_TagInSwim
 _080698B0:
-	.word 0x087FBAC4
+	.word gAnim_Diddy_Walk
 _080698B4:
 	.word 0xFFFFFF00
 _080698B8:
@@ -20548,12 +20553,13 @@ Diddy_AnimMove:
 	cmp r0, #5
 	bhi _080699E2
 	lsls r0, r0, #2
-	ldr r1, _08069978 @ =0x0806997C
+	ldr r1, _08069978 @ =_0806997C
 	adds r0, r0, r1
 	ldr r0, [r0]
 	mov pc, r0
 _08069978:
-	.word 0x0806997C
+	.word _0806997C
+_0806997C: @ jump table
 	.word _08069994
 	.word _080699A8
 	.word _0806999E
@@ -20655,7 +20661,7 @@ _08069A38:
 	b _08069A98
 _08069A42:
 	ldr r0, [r5, #0x58]
-	ldr r1, _08069A58 @ =0x087FBC40
+	ldr r1, _08069A58 @ =gAnim_Diddy_RambiWalk_1
 	cmp r0, r1
 	beq _08069A50
 	str r1, [r5, #0x58]
@@ -20663,16 +20669,16 @@ _08069A42:
 	str r6, [r0, #0x1c]
 _08069A50:
 	ldr r0, [r2]
-	ldr r1, _08069A5C @ =0x087FA0E0
+	ldr r1, _08069A5C @ =gAnim_Rambi_Walk
 	b _08069A8E
 	.hword 0x0000 @ alignment padding
 _08069A58:
-	.word 0x087FBC40
+	.word gAnim_Diddy_RambiWalk_1
 _08069A5C:
-	.word 0x087FA0E0
+	.word gAnim_Rambi_Walk
 _08069A60:
 	ldr r0, [r5, #0x58]
-	ldr r1, _08069A74 @ =0x087FBC98
+	ldr r1, _08069A74 @ =gAnim_Diddy_EnguardeSuperDash
 	cmp r0, r1
 	beq _08069A6E
 	str r1, [r5, #0x58]
@@ -20680,15 +20686,15 @@ _08069A60:
 	str r6, [r0, #0x1c]
 _08069A6E:
 	ldr r0, [r2]
-	ldr r1, _08069A78 @ =0x087FA128
+	ldr r1, _08069A78 @ =gAnim_Enguarde_Wait
 	b _08069A8E
 _08069A74:
-	.word 0x087FBC98
+	.word gAnim_Diddy_EnguardeSuperDash
 _08069A78:
-	.word 0x087FA128
+	.word gAnim_Enguarde_Wait
 _08069A7C:
 	ldr r0, [r5, #0x58]
-	ldr r1, _08069AC0 @ =0x087FBCD8
+	ldr r1, _08069AC0 @ =gAnim_Diddy_SquitterRun_1
 	cmp r0, r1
 	beq _08069A8A
 	str r1, [r5, #0x58]
@@ -20696,7 +20702,7 @@ _08069A7C:
 	str r6, [r0, #0x1c]
 _08069A8A:
 	ldr r0, [r2]
-	ldr r1, _08069AC4 @ =0x087FA1A0
+	ldr r1, _08069AC4 @ =gAnim_Squitter_RunAway
 _08069A8E:
 	cmp r0, r1
 	beq _08069A98
@@ -20725,9 +20731,9 @@ _08069A98:
 	b _08069B12
 	.hword 0x0000 @ alignment padding
 _08069AC0:
-	.word 0x087FBCD8
+	.word gAnim_Diddy_SquitterRun_1
 _08069AC4:
-	.word 0x087FA1A0
+	.word gAnim_Squitter_RunAway
 _08069AC8:
 	ldr r0, [r4, #0xc]
 	movs r1, #1
@@ -20743,22 +20749,22 @@ _08069AD8:
 	cmp r0, #0
 	beq _08069AF0
 	ldr r0, [r5, #0x58]
-	ldr r1, _08069AEC @ =0x087FBAD4
+	ldr r1, _08069AEC @ =gAnim_Diddy_TagInSwim
 	cmp r0, r1
 	beq _08069B08
 	str r1, [r5, #0x58]
 	b _08069B04
 _08069AEC:
-	.word 0x087FBAD4
+	.word gAnim_Diddy_TagInSwim
 _08069AF0:
 	bl Room_IsSkullCartRoom
 	cmp r0, #0
 	bne _08069B08
 	ldr r1, [r5, #0x58]
-	ldr r0, _08069B78 @ =0x087FBAD4
+	ldr r0, _08069B78 @ =gAnim_Diddy_TagInSwim
 	cmp r1, r0
 	beq _08069B08
-	ldr r0, _08069B7C @ =0x087FBAC4
+	ldr r0, _08069B7C @ =gAnim_Diddy_Walk
 	str r0, [r5, #0x58]
 _08069B04:
 	ldr r0, [r4, #0x18]
@@ -20820,9 +20826,9 @@ _08069B4E:
 	b _08069B9A
 	.hword 0x0000 @ alignment padding
 _08069B78:
-	.word 0x087FBAD4
+	.word gAnim_Diddy_TagInSwim
 _08069B7C:
-	.word 0x087FBAC4
+	.word gAnim_Diddy_Walk
 _08069B80:
 	ldr r0, [r4, #0x78]
 	cmp r0, #0x1f
@@ -21059,12 +21065,13 @@ _08069D1E:
 	cmp r0, #5
 	bhi _08069DDC
 	lsls r0, r0, #2
-	ldr r1, _08069D44 @ =0x08069D48
+	ldr r1, _08069D44 @ =_08069D48
 	adds r0, r0, r1
 	ldr r0, [r0]
 	mov pc, r0
 _08069D44:
-	.word 0x08069D48
+	.word _08069D48
+_08069D48: @ jump table
 	.word _08069D60
 	.word _08069DDC
 	.word _08069D7C
@@ -21073,44 +21080,44 @@ _08069D44:
 	.word _08069D98
 _08069D60:
 	ldr r0, [r5, #0x58]
-	ldr r1, _08069D74 @ =0x087FBC40
+	ldr r1, _08069D74 @ =gAnim_Diddy_RambiWalk_1
 	cmp r0, r1
 	beq _08069DDC
 	str r1, [r5, #0x58]
 	ldr r0, [r4, #0x18]
 	movs r1, #0
 	str r1, [r0, #0x1c]
-	ldr r0, _08069D78 @ =0x087FA0E0
+	ldr r0, _08069D78 @ =gAnim_Rambi_Walk
 	b _08069DAA
 _08069D74:
-	.word 0x087FBC40
+	.word gAnim_Diddy_RambiWalk_1
 _08069D78:
-	.word 0x087FA0E0
+	.word gAnim_Rambi_Walk
 _08069D7C:
 	ldr r0, [r5, #0x58]
-	ldr r1, _08069D90 @ =0x087FBC98
+	ldr r1, _08069D90 @ =gAnim_Diddy_EnguardeSuperDash
 	cmp r0, r1
 	beq _08069DDC
 	str r1, [r5, #0x58]
 	ldr r0, [r4, #0x18]
 	movs r1, #0
 	str r1, [r0, #0x1c]
-	ldr r0, _08069D94 @ =0x087FA128
+	ldr r0, _08069D94 @ =gAnim_Enguarde_Wait
 	b _08069DAA
 _08069D90:
-	.word 0x087FBC98
+	.word gAnim_Diddy_EnguardeSuperDash
 _08069D94:
-	.word 0x087FA128
+	.word gAnim_Enguarde_Wait
 _08069D98:
 	ldr r0, [r5, #0x58]
-	ldr r1, _08069DB4 @ =0x087FBCD8
+	ldr r1, _08069DB4 @ =gAnim_Diddy_SquitterRun_1
 	cmp r0, r1
 	beq _08069DDC
 	str r1, [r5, #0x58]
 	ldr r0, [r4, #0x18]
 	movs r1, #0
 	str r1, [r0, #0x1c]
-	ldr r0, _08069DB8 @ =0x087FA1A0
+	ldr r0, _08069DB8 @ =gAnim_Squitter_RunAway
 _08069DAA:
 	str r0, [r7]
 	ldr r0, [r6, #0x18]
@@ -21118,12 +21125,12 @@ _08069DAA:
 	b _08069DDC
 	.hword 0x0000 @ alignment padding
 _08069DB4:
-	.word 0x087FBCD8
+	.word gAnim_Diddy_SquitterRun_1
 _08069DB8:
-	.word 0x087FA1A0
+	.word gAnim_Squitter_RunAway
 _08069DBC:
 	ldr r0, [r7]
-	ldr r1, _08069DF8 @ =0x087FA1C8
+	ldr r1, _08069DF8 @ =gAnim_Squawks_Wait
 	cmp r0, r1
 	beq _08069DCC
 	str r1, [r7]
@@ -21132,7 +21139,7 @@ _08069DBC:
 	str r0, [r1, #0x1c]
 _08069DCC:
 	ldr r0, [r5, #0x58]
-	ldr r1, _08069DFC @ =0x087FBA8C
+	ldr r1, _08069DFC @ =gAnim_Diddy_Squawks
 	cmp r0, r1
 	beq _08069DDC
 	str r1, [r5, #0x58]
@@ -21155,9 +21162,9 @@ _08069DDC:
 	ldr r0, [r4, #0xc]
 	b _08069E0E
 _08069DF8:
-	.word 0x087FA1C8
+	.word gAnim_Squawks_Wait
 _08069DFC:
-	.word 0x087FBA8C
+	.word gAnim_Diddy_Squawks
 _08069E00:
 	ldr r0, [r4, #0xc]
 	movs r1, #1
@@ -21187,13 +21194,13 @@ _08069E24:
 	cmp r0, #0
 	bne _08069E3C
 	ldr r0, [r5, #0x58]
-	ldr r1, _08069E38 @ =0x087FBAC4
+	ldr r1, _08069E38 @ =gAnim_Diddy_Walk
 	b _08069E40
 _08069E38:
-	.word 0x087FBAC4
+	.word gAnim_Diddy_Walk
 _08069E3C:
 	ldr r0, [r5, #0x58]
-	ldr r1, _08069EEC @ =0x087FBAD4
+	ldr r1, _08069EEC @ =gAnim_Diddy_TagInSwim
 _08069E40:
 	cmp r0, r1
 	beq _08069E4A
@@ -21278,16 +21285,17 @@ _08069EC4:
 	cmp r0, #5
 	bhi _08069F4A
 	lsls r0, r0, #2
-	ldr r1, _08069EF4 @ =0x08069EF8
+	ldr r1, _08069EF4 @ =_08069EF8
 	adds r0, r0, r1
 	ldr r0, [r0]
 	mov pc, r0
 _08069EEC:
-	.word 0x087FBAD4
+	.word gAnim_Diddy_TagInSwim
 _08069EF0:
 	.word 0xFFFFF3FF
 _08069EF4:
-	.word 0x08069EF8
+	.word _08069EF8
+_08069EF8: @ jump table
 	.word _08069F10
 	.word _08069F24
 	.word _08069F1A
@@ -21361,12 +21369,13 @@ _08069F6E:
 	cmp r0, #5
 	bhi _08069FF8
 	lsls r0, r0, #2
-	ldr r1, _08069F94 @ =0x08069F98
+	ldr r1, _08069F94 @ =_08069F98
 	adds r0, r0, r1
 	ldr r0, [r0]
 	mov pc, r0
 _08069F94:
-	.word 0x08069F98
+	.word _08069F98
+_08069F98: @ jump table
 	.word _08069FB0
 	.word _08069FF8
 	.word _08069FBC
@@ -21375,21 +21384,21 @@ _08069F94:
 	.word _08069FC8
 _08069FB0:
 	ldr r0, [r6]
-	ldr r1, _08069FB8 @ =0x087FA0E0
+	ldr r1, _08069FB8 @ =gAnim_Rambi_Walk
 	b _08069FCC
 	.hword 0x0000 @ alignment padding
 _08069FB8:
-	.word 0x087FA0E0
+	.word gAnim_Rambi_Walk
 _08069FBC:
 	ldr r0, [r6]
-	ldr r1, _08069FC4 @ =0x087FA128
+	ldr r1, _08069FC4 @ =gAnim_Enguarde_Wait
 	b _08069FCC
 	.hword 0x0000 @ alignment padding
 _08069FC4:
-	.word 0x087FA128
+	.word gAnim_Enguarde_Wait
 _08069FC8:
 	ldr r0, [r6]
-	ldr r1, _08069FDC @ =0x087FA1A0
+	ldr r1, _08069FDC @ =gAnim_Squitter_RunAway
 _08069FCC:
 	cmp r0, r1
 	beq _08069FF8
@@ -21400,13 +21409,13 @@ _08069FCC:
 	b _08069FF8
 	.hword 0x0000 @ alignment padding
 _08069FDC:
-	.word 0x087FA1A0
+	.word gAnim_Squitter_RunAway
 _08069FE0:
 	ldr r0, [r6]
-	ldr r2, _0806A014 @ =0x087FA1C8
+	ldr r2, _0806A014 @ =gAnim_Squawks_Wait
 	cmp r0, r2
 	beq _08069FF8
-	ldr r0, _0806A018 @ =0x087FBA8C
+	ldr r0, _0806A018 @ =gAnim_Diddy_Squawks
 	str r0, [r5, #0x58]
 	ldr r0, [r4, #0x18]
 	movs r1, #0
@@ -21430,9 +21439,9 @@ _08069FF8:
 	ldr r0, [r4, #0xc]
 	b _0806A046
 _0806A014:
-	.word 0x087FA1C8
+	.word gAnim_Squawks_Wait
 _0806A018:
-	.word 0x087FBA8C
+	.word gAnim_Diddy_Squawks
 _0806A01C:
 	ldr r0, [r4, #0xc]
 	movs r1, #1
@@ -21444,13 +21453,13 @@ _0806A024:
 	ldrb r0, [r0]
 	cmp r0, #0
 	beq _0806A038
-	ldr r0, _0806A034 @ =0x087FBAD4
+	ldr r0, _0806A034 @ =gAnim_Diddy_TagInSwim
 	b _0806A03A
 	.hword 0x0000 @ alignment padding
 _0806A034:
-	.word 0x087FBAD4
+	.word gAnim_Diddy_TagInSwim
 _0806A038:
-	ldr r0, _0806A0D4 @ =0x087FBAC4
+	ldr r0, _0806A0D4 @ =gAnim_Diddy_Walk
 _0806A03A:
 	str r0, [r5, #0x58]
 	ldr r0, [r4, #0x18]
@@ -21529,7 +21538,7 @@ _0806A0A8:
 	b _0806A0F6
 	.hword 0x0000 @ alignment padding
 _0806A0D4:
-	.word 0x087FBAC4
+	.word gAnim_Diddy_Walk
 _0806A0D8:
 	.word gBackground
 _0806A0DC:
@@ -21557,7 +21566,7 @@ _0806A106:
 	movs r2, #0
 	str r2, [r5, #0x24]
 	ldr r0, [r5, #0x58]
-	ldr r1, _0806A128 @ =0x087FBB7C
+	ldr r1, _0806A128 @ =gAnim_Diddy_Roll_1
 	cmp r0, r1
 	beq _0806A118
 	str r1, [r5, #0x58]
@@ -21572,7 +21581,7 @@ _0806A118:
 _0806A124:
 	.word gBackground
 _0806A128:
-	.word 0x087FBB7C
+	.word gAnim_Diddy_Roll_1
 _0806A12C:
 	adds r0, r4, #0
 	adds r1, r5, #0
@@ -21604,14 +21613,15 @@ _0806A148:
 	cmp r0, #5
 	bhi _0806A1CA
 	lsls r0, r0, #2
-	ldr r1, _0806A174 @ =0x0806A178
+	ldr r1, _0806A174 @ =_0806A178
 	adds r0, r0, r1
 	ldr r0, [r0]
 	mov pc, r0
 _0806A170:
 	.word 0xFFFFF3FF
 _0806A174:
-	.word 0x0806A178
+	.word _0806A178
+_0806A178: @ jump table
 	.word _0806A190
 	.word _0806A1A4
 	.word _0806A19A
@@ -21722,12 +21732,13 @@ _0806A23E:
 	b _0806A364
 _0806A24E:
 	lsls r0, r0, #2
-	ldr r1, _0806A258 @ =0x0806A25C
+	ldr r1, _0806A258 @ =_0806A25C
 	adds r0, r0, r1
 	ldr r0, [r0]
 	mov pc, r0
 _0806A258:
-	.word 0x0806A25C
+	.word _0806A25C
+_0806A25C: @ jump table
 	.word _0806A298
 	.word _0806A2A0
 	.word _0806A2B2
@@ -21866,7 +21877,7 @@ _0806A362:
 	str r0, [r4, #0x28]
 _0806A364:
 	bl PlayerHistory_Resync
-	ldr r2, _0806A37C @ =0x0806B3E5
+	ldr r2, _0806A37C @ =Diddy_StateBlasted+1
 	str r2, [r7, #0x20]
 	movs r0, #0
 	str r0, [r7, #0x78]
@@ -22017,13 +22028,14 @@ _0806A47E:
 	cmp r0, #7
 	bhi _0806A508
 	lsls r0, r0, #2
-	ldr r1, _0806A494 @ =0x0806A498
+	ldr r1, _0806A494 @ =_0806A498
 	adds r0, r0, r1
 	ldr r0, [r0]
 	mov pc, r0
 	.hword 0x0000 @ alignment padding
 _0806A494:
-	.word 0x0806A498
+	.word _0806A498
+_0806A498: @ jump table
 	.word _0806A4B8
 	.word _0806A4C0
 	.word _0806A4CE
@@ -22094,7 +22106,7 @@ _0806A508:
 	adds r1, r5, r2
 	strb r0, [r1]
 	bl PlayerHistory_Resync
-	ldr r2, _0806A530 @ =0x0806B3E5
+	ldr r2, _0806A530 @ =Diddy_StateBlasted+1
 	str r2, [r6, #0x20]
 	str r4, [r6, #0x78]
 	adds r0, r6, #0
@@ -22248,7 +22260,7 @@ _0806A638:
 	movs r0, #1
 	strb r0, [r1]
 	bl PlayerHistory_Resync
-	ldr r2, _0806A660 @ =0x0806B3E5
+	ldr r2, _0806A660 @ =Diddy_StateBlasted+1
 	str r2, [r4, #0x20]
 	str r7, [r4, #0x78]
 	adds r0, r4, #0
@@ -22378,13 +22390,14 @@ _0806A736:
 	cmp r0, #7
 	bhi _0806A7C0
 	lsls r0, r0, #2
-	ldr r1, _0806A74C @ =0x0806A750
+	ldr r1, _0806A74C @ =_0806A750
 	adds r0, r0, r1
 	ldr r0, [r0]
 	mov pc, r0
 	.hword 0x0000 @ alignment padding
 _0806A74C:
-	.word 0x0806A750
+	.word _0806A750
+_0806A750: @ jump table
 	.word _0806A770
 	.word _0806A778
 	.word _0806A786
@@ -22445,7 +22458,7 @@ _0806A7BE:
 	str r0, [r4, #0x28]
 _0806A7C0:
 	bl PlayerHistory_Resync
-	ldr r2, _0806A7D8 @ =0x0806B3E5
+	ldr r2, _0806A7D8 @ =Diddy_StateBlasted+1
 	str r2, [r5, #0x20]
 	movs r0, #0
 	str r0, [r5, #0x78]
@@ -22647,13 +22660,14 @@ _0806A936:
 	b _0806AAD4
 _0806A940:
 	lsls r0, r0, #2
-	ldr r1, _0806A94C @ =0x0806A950
+	ldr r1, _0806A94C @ =_0806A950
 	adds r0, r0, r1
 	ldr r0, [r0]
 	mov pc, r0
 	.hword 0x0000 @ alignment padding
 _0806A94C:
-	.word 0x0806A950
+	.word _0806A950
+_0806A950: @ jump table
 	.word _0806A990
 	.word _0806A998
 	.word _0806A9AA
@@ -22782,13 +22796,14 @@ _0806AA4A:
 	cmp r0, #7
 	bhi _0806AAD4
 	lsls r0, r0, #2
-	ldr r1, _0806AA60 @ =0x0806AA64
+	ldr r1, _0806AA60 @ =_0806AA64
 	adds r0, r0, r1
 	ldr r0, [r0]
 	mov pc, r0
 	.hword 0x0000 @ alignment padding
 _0806AA60:
-	.word 0x0806AA64
+	.word _0806AA64
+_0806AA64: @ jump table
 	.word _0806AA84
 	.word _0806AA8C
 	.word _0806AA9A
@@ -22849,7 +22864,7 @@ _0806AAD2:
 	str r0, [r5, #0x28]
 _0806AAD4:
 	bl PlayerHistory_Resync
-	ldr r2, _0806AAEC @ =0x0806B3E5
+	ldr r2, _0806AAEC @ =Diddy_StateBlasted+1
 	str r2, [r7, #0x20]
 	movs r0, #0
 	str r0, [r7, #0x78]
@@ -22947,7 +22962,7 @@ Diddy_StateToAnimal:
 	bl Player_DismountAnimalNoRun
 	adds r0, r4, #0
 	bl Actor_Destroy
-	ldr r0, _0806ABFC @ =0x0806AB59
+	ldr r0, _0806ABFC @ =Diddy_StateToAnimal+1
 	str r0, [r5, #0x20]
 _0806AB9C:
 	adds r0, r7, #0
@@ -22989,7 +23004,7 @@ _0806ABAE:
 	cmp r0, #5
 	bhi _0806AC4A
 	lsls r0, r0, #2
-	ldr r1, _0806AC00 @ =0x0806AC04
+	ldr r1, _0806AC00 @ =_0806AC04
 	adds r0, r0, r1
 	ldr r0, [r0]
 	mov pc, r0
@@ -22999,7 +23014,8 @@ _0806ABF8:
 _0806ABFC:
 	.word Diddy_StateToAnimal+1
 _0806AC00:
-	.word 0x0806AC04
+	.word _0806AC04
+_0806AC04: @ jump table
 	.word _0806AC1C
 	.word _0806AC2C
 	.word _0806AC30
@@ -23040,7 +23056,7 @@ _0806AC4A:
 	asrs r2, r2, #8
 	adds r0, r3, #0
 	bl Actor_Spawn
-	ldr r2, _0806ACAC @ =0x0300016C
+	ldr r2, _0806ACAC @ =gActors
 	movs r1, #0x9c
 	muls r1, r0, r1
 	ldr r0, [r2]
@@ -23080,7 +23096,7 @@ _0806AC98:
 	b _0806ACD6
 	.hword 0x0000 @ alignment padding
 _0806ACAC:
-	.word 0x0300016C
+	.word gActors
 _0806ACB0:
 	.word gGameState
 _0806ACB4:
@@ -23315,7 +23331,7 @@ _0806AE5A:
 	str r0, [r4, #0x28]
 _0806AE5C:
 	bl PlayerHistory_Resync
-	ldr r2, _0806AE74 @ =0x0806B3E5
+	ldr r2, _0806AE74 @ =Diddy_StateBlasted+1
 	str r2, [r6, #0x20]
 	movs r0, #0
 	str r0, [r6, #0x78]
@@ -23565,7 +23581,7 @@ _0806B032:
 	str r0, [r4, #0x28]
 _0806B034:
 	bl PlayerHistory_Resync
-	ldr r2, _0806B04C @ =0x0806B3E5
+	ldr r2, _0806B04C @ =Diddy_StateBlasted+1
 	str r2, [r7, #0x20]
 	movs r0, #0
 	str r0, [r7, #0x78]
@@ -23815,7 +23831,7 @@ _0806B20A:
 	str r0, [r4, #0x28]
 _0806B20C:
 	bl PlayerHistory_Resync
-	ldr r2, _0806B224 @ =0x0806B3E5
+	ldr r2, _0806B224 @ =Diddy_StateBlasted+1
 	str r2, [r7, #0x20]
 	movs r0, #0
 	str r0, [r7, #0x78]
@@ -24109,12 +24125,13 @@ _0806B402:
 	cmp r0, #5
 	bhi _0806B4D4
 	lsls r0, r0, #2
-	ldr r1, _0806B428 @ =0x0806B42C
+	ldr r1, _0806B428 @ =_0806B42C
 	adds r0, r0, r1
 	ldr r0, [r0]
 	mov pc, r0
 _0806B428:
-	.word 0x0806B42C
+	.word _0806B42C
+_0806B42C: @ jump table
 	.word _0806B444
 	.word _0806B474
 	.word _0806B45C
@@ -24122,64 +24139,64 @@ _0806B428:
 	.word _0806B4A4
 	.word _0806B48C
 _0806B444:
-	ldr r0, _0806B454 @ =0x087FBC90
+	ldr r0, _0806B454 @ =gAnim_Diddy_Blasted_2
 	str r0, [r5, #0x58]
 	ldr r0, [r4, #0x18]
 	movs r1, #0
 	str r1, [r0, #0x1c]
-	ldr r0, _0806B458 @ =0x087FA120
+	ldr r0, _0806B458 @ =gAnim_Rambi_Idle_2
 	b _0806B4B0
 	.hword 0x0000 @ alignment padding
 _0806B454:
-	.word 0x087FBC90
+	.word gAnim_Diddy_Blasted_2
 _0806B458:
-	.word 0x087FA120
+	.word gAnim_Rambi_Idle_2
 _0806B45C:
-	ldr r0, _0806B46C @ =0x087FBCB8
+	ldr r0, _0806B46C @ =gAnim_Diddy_EnguardeIdle
 	str r0, [r5, #0x58]
 	ldr r0, [r4, #0x18]
 	movs r1, #0
 	str r1, [r0, #0x1c]
-	ldr r0, _0806B470 @ =0x087FA140
+	ldr r0, _0806B470 @ =gAnim_Enguarde_Idle
 	b _0806B4B0
 	.hword 0x0000 @ alignment padding
 _0806B46C:
-	.word 0x087FBCB8
+	.word gAnim_Diddy_EnguardeIdle
 _0806B470:
-	.word 0x087FA140
+	.word gAnim_Enguarde_Idle
 _0806B474:
-	ldr r0, _0806B484 @ =0x087FBCC0
+	ldr r0, _0806B484 @ =gAnim_Diddy_RattlyHop
 	str r0, [r5, #0x58]
 	ldr r0, [r4, #0x18]
 	movs r1, #0
 	str r1, [r0, #0x1c]
-	ldr r0, _0806B488 @ =0x087FA170
+	ldr r0, _0806B488 @ =gAnim_Rattly_Idle
 	b _0806B4B0
 	.hword 0x0000 @ alignment padding
 _0806B484:
-	.word 0x087FBCC0
+	.word gAnim_Diddy_RattlyHop
 _0806B488:
-	.word 0x087FA170
+	.word gAnim_Rattly_Idle
 _0806B48C:
-	ldr r0, _0806B49C @ =0x087FBCF8
+	ldr r0, _0806B49C @ =gAnim_Diddy_Blasted_4
 	str r0, [r5, #0x58]
 	ldr r0, [r4, #0x18]
 	movs r1, #0
 	str r1, [r0, #0x1c]
-	ldr r0, _0806B4A0 @ =0x087FA1C0
+	ldr r0, _0806B4A0 @ =gAnim_Squitter_Idle
 	b _0806B4B0
 	.hword 0x0000 @ alignment padding
 _0806B49C:
-	.word 0x087FBCF8
+	.word gAnim_Diddy_Blasted_4
 _0806B4A0:
-	.word 0x087FA1C0
+	.word gAnim_Squitter_Idle
 _0806B4A4:
-	ldr r0, _0806B4C4 @ =0x087FBA84
+	ldr r0, _0806B4C4 @ =gAnim_Diddy_SquawksRider
 	str r0, [r5, #0x58]
 	ldr r0, [r4, #0x18]
 	movs r1, #0
 	str r1, [r0, #0x1c]
-	ldr r0, _0806B4C8 @ =0x087FA1E0
+	ldr r0, _0806B4C8 @ =gAnim_Squawks_Blasted
 _0806B4B0:
 	str r0, [r7]
 	ldr r0, [r6, #0x18]
@@ -24192,11 +24209,11 @@ _0806B4B0:
 	b _0806B4D4
 	.hword 0x0000 @ alignment padding
 _0806B4C4:
-	.word 0x087FBA84
+	.word gAnim_Diddy_SquawksRider
 _0806B4C8:
-	.word 0x087FA1E0
+	.word gAnim_Squawks_Blasted
 _0806B4CC:
-	ldr r0, _0806B544 @ =0x087FBC20
+	ldr r0, _0806B544 @ =gAnim_Diddy_Blasted_1
 	str r0, [r5, #0x58]
 	ldr r0, [r4, #0x18]
 	str r6, [r0, #0x1c]
@@ -24258,7 +24275,7 @@ _0806B52C:
 	bl PlayerKong_WalkAccelX
 	b _0806B55C
 _0806B544:
-	.word 0x087FBC20
+	.word gAnim_Diddy_Blasted_1
 _0806B548:
 	.word gBackground
 _0806B54C:
@@ -24356,7 +24373,7 @@ _0806B5EC:
 	beq _0806B600
 	b _0806B738
 _0806B600:
-	ldr r2, _0806B604 @ =0x0806E24D
+	ldr r2, _0806B604 @ =Diddy_StateEnguardeIdle+1
 	b _0806B73A
 _0806B604:
 	.word Diddy_StateEnguardeIdle+1
@@ -24376,7 +24393,7 @@ _0806B608:
 	beq _0806B624
 	b _0806B710
 _0806B624:
-	ldr r2, _0806B62C @ =0x08070561
+	ldr r2, _0806B62C @ =Diddy_StateSquawks+1
 	str r2, [r4, #0x20]
 	str r0, [r4, #0x78]
 	b _0806B73E
@@ -24431,7 +24448,7 @@ _0806B670:
 	cmp r0, #5
 	bhi _0806B6F6
 	lsls r0, r0, #2
-	ldr r1, _0806B69C @ =0x0806B6A0
+	ldr r1, _0806B69C @ =_0806B6A0
 	adds r0, r0, r1
 	ldr r0, [r0]
 	mov pc, r0
@@ -24440,7 +24457,8 @@ _0806B694:
 _0806B698:
 	.word gPartnerData
 _0806B69C:
-	.word 0x0806B6A0
+	.word _0806B6A0
+_0806B6A0: @ jump table
 	.word _0806B6B8
 	.word _0806B6C8
 	.word _0806B6C0
@@ -24448,22 +24466,22 @@ _0806B69C:
 	.word _0806B6F6
 	.word _0806B6D0
 _0806B6B8:
-	ldr r2, _0806B6BC @ =0x0806CDB9
+	ldr r2, _0806B6BC @ =Diddy_StateRambiIdle+1
 	b _0806B6D2
 _0806B6BC:
 	.word Diddy_StateRambiIdle+1
 _0806B6C0:
-	ldr r2, _0806B6C4 @ =0x0806E24D
+	ldr r2, _0806B6C4 @ =Diddy_StateEnguardeIdle+1
 	b _0806B6D2
 _0806B6C4:
 	.word Diddy_StateEnguardeIdle+1
 _0806B6C8:
-	ldr r2, _0806B6CC @ =0x0806EE49
+	ldr r2, _0806B6CC @ =Diddy_StateRattlyIdle+1
 	b _0806B6D2
 _0806B6CC:
 	.word Diddy_StateRattlyIdle+1
 _0806B6D0:
-	ldr r2, _0806B6E4 @ =0x0806FAD9
+	ldr r2, _0806B6E4 @ =Diddy_StateSquitterIdle+1
 _0806B6D2:
 	str r2, [r4, #0x20]
 	movs r0, #0
@@ -24476,7 +24494,7 @@ _0806B6D2:
 _0806B6E4:
 	.word Diddy_StateSquitterIdle+1
 _0806B6E8:
-	ldr r2, _0806B70C @ =0x08067451
+	ldr r2, _0806B70C @ =Diddy_StateStand+1
 	str r2, [r4, #0x20]
 	str r0, [r4, #0x78]
 	adds r0, r4, #0
@@ -24513,12 +24531,12 @@ _0806B710:
 	ldr r0, [r0]
 	cmp r0, #0x18
 	bne _0806B738
-	ldr r2, _0806B734 @ =0x0806E24D
+	ldr r2, _0806B734 @ =Diddy_StateEnguardeIdle+1
 	b _0806B73A
 _0806B734:
 	.word Diddy_StateEnguardeIdle+1
 _0806B738:
-	ldr r2, _0806B748 @ =0x08067135
+	ldr r2, _0806B748 @ =Diddy_StateSwim+1
 _0806B73A:
 	str r2, [r4, #0x20]
 	str r1, [r4, #0x78]
@@ -24699,7 +24717,7 @@ Diddy_StateGrabRope:
 	rsbs r1, r1, #0
 	ands r0, r1
 	str r0, [r4, #0xc]
-	ldr r0, _0806B8C0 @ =0x087FBA7C
+	ldr r0, _0806B8C0 @ =gAnim_Diddy_GrabRope
 	str r0, [r5, #0x58]
 	ldr r0, [r4, #0x18]
 	str r2, [r0, #0x1c]
@@ -24712,7 +24730,7 @@ _0806B8A4:
 	ldrb r0, [r0]
 	cmp r0, #0
 	bne _0806B8D0
-	ldr r2, _0806B8CC @ =0x08067451
+	ldr r2, _0806B8CC @ =Diddy_StateStand+1
 	str r2, [r4, #0x20]
 	str r0, [r4, #0x78]
 	adds r0, r4, #0
@@ -24721,7 +24739,7 @@ _0806B8A4:
 	b _0806B900
 	.hword 0x0000 @ alignment padding
 _0806B8C0:
-	.word 0x087FBA7C
+	.word gAnim_Diddy_GrabRope
 _0806B8C4:
 	.word gGameState
 _0806B8C8:
@@ -24778,7 +24796,7 @@ Diddy_StateClimbGhostRope:
 	adds r0, r4, r2
 	ldr r2, [r0]
 	str r2, [r1]
-	ldr r0, _0806B9A0 @ =0x087FBB1C
+	ldr r0, _0806B9A0 @ =gAnim_Diddy_ClimbCattail_1
 	str r0, [r4, #0x58]
 	ldr r0, [r5, #0x18]
 	str r3, [r0, #0x1c]
@@ -24816,7 +24834,7 @@ _0806B940:
 	movs r0, #0x14
 	strh r0, [r1]
 	str r3, [r2]
-	ldr r2, _0806B9A4 @ =0x08067FF5
+	ldr r2, _0806B9A4 @ =Diddy_StateHop+1
 	str r2, [r5, #0x20]
 	str r3, [r5, #0x78]
 	adds r0, r5, #0
@@ -24836,7 +24854,7 @@ _0806B998:
 	b _0806B9C2
 	.hword 0x0000 @ alignment padding
 _0806B9A0:
-	.word 0x087FBB1C
+	.word gAnim_Diddy_ClimbCattail_1
 _0806B9A4:
 	.word Diddy_StateHop+1
 _0806B9A8:
@@ -24883,7 +24901,7 @@ _0806B9E4:
 	lsls r2, r2, #1
 	adds r0, r4, r2
 	str r1, [r0]
-	ldr r2, _0806BA20 @ =0x08067EF9
+	ldr r2, _0806BA20 @ =Diddy_StateFallRecorded+1
 	str r2, [r5, #0x20]
 	str r1, [r5, #0x78]
 	adds r0, r5, #0
@@ -25020,7 +25038,7 @@ _0806BAF0:
 	str r1, [r4, #0x28]
 _0806BAF2:
 	ldr r0, [r4, #0x58]
-	ldr r2, _0806BB14 @ =0x087FBB2C
+	ldr r2, _0806BB14 @ =gAnim_Diddy_ClimbCattail_3
 	cmp r0, r2
 	beq _0806BB2E
 	ldr r0, [r5, #0xc]
@@ -25037,7 +25055,7 @@ _0806BAF2:
 	bne _0806BB26
 	b _0806BB2E
 _0806BB14:
-	.word 0x087FBB2C
+	.word gAnim_Diddy_ClimbCattail_3
 _0806BB18:
 	adds r0, r4, #0
 	adds r0, #0x4c
@@ -25053,24 +25071,24 @@ _0806BB26:
 	str r0, [r1, #0x1c]
 _0806BB2E:
 	ldr r1, [r4, #0x58]
-	ldr r6, _0806BB48 @ =0x087FBB1C
+	ldr r6, _0806BB48 @ =gAnim_Diddy_ClimbCattail_1
 	cmp r1, r6
 	bne _0806BB50
 	ldr r0, [r4, #0x28]
 	cmp r0, #0
 	beq _0806BB70
-	ldr r0, _0806BB4C @ =0x087FBB24
+	ldr r0, _0806BB4C @ =gAnim_Diddy_ClimbCattail_2
 	str r0, [r4, #0x58]
 	ldr r1, [r5, #0x18]
 	movs r0, #0
 	str r0, [r1, #0x1c]
 	b _0806BB70
 _0806BB48:
-	.word 0x087FBB1C
+	.word gAnim_Diddy_ClimbCattail_1
 _0806BB4C:
-	.word 0x087FBB24
+	.word gAnim_Diddy_ClimbCattail_2
 _0806BB50:
-	ldr r0, _0806BB90 @ =0x087FBB24
+	ldr r0, _0806BB90 @ =gAnim_Diddy_ClimbCattail_2
 	cmp r1, r0
 	bne _0806BB70
 	ldr r0, [r4, #0x28]
@@ -25103,7 +25121,7 @@ _0806BB70:
 	b _0806BC34
 	.hword 0x0000 @ alignment padding
 _0806BB90:
-	.word 0x087FBB24
+	.word gAnim_Diddy_ClimbCattail_2
 _0806BB94:
 	.word 0xFFFFFF00
 _0806BB98:
@@ -25118,7 +25136,7 @@ _0806BB98:
 	adds r0, r4, r2
 	movs r1, #0
 	str r1, [r0]
-	ldr r2, _0806BBD4 @ =0x08067EF9
+	ldr r2, _0806BBD4 @ =Diddy_StateFallRecorded+1
 	str r2, [r5, #0x20]
 	str r1, [r5, #0x78]
 	adds r0, r5, #0
@@ -25169,7 +25187,7 @@ _0806BC0A:
 	ldr r0, _0806BC28 @ =gPartnerActor
 	ldr r0, [r0]
 	ldr r1, [r0, #0x20]
-	ldr r0, _0806BC2C @ =0x0807C85D
+	ldr r0, _0806BC2C @ =DiddyPartner_StateCatchUp+1
 	cmp r1, r0
 	bne _0806BCE6
 	bl PlayerHistory_StepBack
@@ -25188,7 +25206,7 @@ _0806BC30:
 	.word gPlayerHistoryRead
 _0806BC34:
 	ldr r3, [r4, #0x58]
-	ldr r6, _0806BC48 @ =0x087FBB1C
+	ldr r6, _0806BC48 @ =gAnim_Diddy_ClimbCattail_1
 	cmp r3, r6
 	bne _0806BC4C
 	adds r0, r5, #0
@@ -25197,9 +25215,9 @@ _0806BC34:
 	bl Actor_SetScriptKeepTime
 	b _0806BCC6
 _0806BC48:
-	.word 0x087FBB1C
+	.word gAnim_Diddy_ClimbCattail_1
 _0806BC4C:
-	ldr r0, _0806BC78 @ =0x087FBB24
+	ldr r0, _0806BC78 @ =gAnim_Diddy_ClimbCattail_2
 	cmp r3, r0
 	bne _0806BC7C
 	ldrh r1, [r7]
@@ -25222,9 +25240,9 @@ _0806BC6C:
 	bl AnimChannel_SetScriptKeepTime
 	b _0806BCC6
 _0806BC78:
-	.word 0x087FBB24
+	.word gAnim_Diddy_ClimbCattail_2
 _0806BC7C:
-	ldr r0, _0806BCA8 @ =0x087FBB2C
+	ldr r0, _0806BCA8 @ =gAnim_Diddy_ClimbCattail_3
 	cmp r3, r0
 	bne _0806BCC6
 	movs r2, #0x80
@@ -25247,7 +25265,7 @@ _0806BC90:
 	b _0806BCC6
 	.hword 0x0000 @ alignment padding
 _0806BCA8:
-	.word 0x087FBB2C
+	.word gAnim_Diddy_ClimbCattail_3
 _0806BCAC:
 	ldr r1, [r5, #0x18]
 	ldr r0, [r1, #0x1c]
@@ -25294,7 +25312,7 @@ Diddy_StateClimb:
 	ldr r1, [r5, #0x78]
 	cmp r1, #0
 	bne _0806BD90
-	ldr r0, _0806BD2C @ =0x087FBB1C
+	ldr r0, _0806BD2C @ =gAnim_Diddy_ClimbCattail_1
 	str r0, [r6, #0x58]
 	ldr r0, [r5, #0x18]
 	str r1, [r0, #0x1c]
@@ -25315,7 +25333,7 @@ Diddy_StateClimb:
 	b _0806BD3A
 	.hword 0x0000 @ alignment padding
 _0806BD2C:
-	.word 0x087FBB1C
+	.word gAnim_Diddy_ClimbCattail_1
 _0806BD30:
 	.word 0xFFFFFDB0
 _0806BD34:
@@ -25373,13 +25391,13 @@ _0806BD80:
 	str r0, [r5]
 _0806BD90:
 	ldr r1, [r6, #0x58]
-	ldr r0, _0806BDDC @ =0x087FBB1C
+	ldr r0, _0806BDDC @ =gAnim_Diddy_ClimbCattail_1
 	cmp r1, r0
 	beq _0806BDA4
-	ldr r0, _0806BDE0 @ =0x087FBB24
+	ldr r0, _0806BDE0 @ =gAnim_Diddy_ClimbCattail_2
 	cmp r1, r0
 	beq _0806BDA4
-	ldr r0, _0806BDE4 @ =0x087FBB2C
+	ldr r0, _0806BDE4 @ =gAnim_Diddy_ClimbCattail_3
 	cmp r1, r0
 	bne _0806BDEC
 _0806BDA4:
@@ -25406,17 +25424,17 @@ _0806BDA4:
 	movs r3, #0
 	movs r0, #0xa
 	strh r0, [r1]
-	ldr r2, _0806BDE8 @ =0x08067FAD
+	ldr r2, _0806BDE8 @ =Diddy_StateClimbJump+1
 	str r2, [r5, #0x20]
 	str r3, [r5, #0x78]
 	b _0806C37E
 	.hword 0x0000 @ alignment padding
 _0806BDDC:
-	.word 0x087FBB1C
+	.word gAnim_Diddy_ClimbCattail_1
 _0806BDE0:
-	.word 0x087FBB24
+	.word gAnim_Diddy_ClimbCattail_2
 _0806BDE4:
-	.word 0x087FBB2C
+	.word gAnim_Diddy_ClimbCattail_3
 _0806BDE8:
 	.word Diddy_StateClimbJump+1
 _0806BDEC:
@@ -25426,13 +25444,13 @@ _0806BDEC:
 	cmp r0, #0
 	beq _0806BE44
 	ldr r1, [r6, #0x58]
-	ldr r0, _0806BE20 @ =0x087FBB54
+	ldr r0, _0806BE20 @ =gAnim_Diddy_Climb_5
 	cmp r1, r0
 	beq _0806BE0C
-	ldr r0, _0806BE24 @ =0x087FBB44
+	ldr r0, _0806BE24 @ =gAnim_Diddy_Climb_3
 	cmp r1, r0
 	beq _0806BE0C
-	ldr r0, _0806BE28 @ =0x087FBB4C
+	ldr r0, _0806BE28 @ =gAnim_Diddy_Climb_4
 	cmp r1, r0
 	bne _0806BE3A
 _0806BE0C:
@@ -25447,11 +25465,11 @@ _0806BE0C:
 	b _0806BE38
 	.hword 0x0000 @ alignment padding
 _0806BE20:
-	.word 0x087FBB54
+	.word gAnim_Diddy_Climb_5
 _0806BE24:
-	.word 0x087FBB44
+	.word gAnim_Diddy_Climb_3
 _0806BE28:
-	.word 0x087FBB4C
+	.word gAnim_Diddy_Climb_4
 _0806BE2C:
 	.word 0xFFFFF400
 _0806BE30:
@@ -25462,17 +25480,17 @@ _0806BE30:
 _0806BE38:
 	str r0, [r5]
 _0806BE3A:
-	ldr r2, _0806BE40 @ =0x0806803D
+	ldr r2, _0806BE40 @ =Diddy_StateClimbFall+1
 	b _0806C378
 	.hword 0x0000 @ alignment padding
 _0806BE40:
 	.word Diddy_StateClimbFall+1
 _0806BE44:
 	ldr r1, [r6, #0x58]
-	ldr r0, _0806BE6C @ =0x087FBB1C
+	ldr r0, _0806BE6C @ =gAnim_Diddy_ClimbCattail_1
 	cmp r1, r0
 	beq _0806BE58
-	ldr r0, _0806BE70 @ =0x087FBB24
+	ldr r0, _0806BE70 @ =gAnim_Diddy_ClimbCattail_2
 	movs r2, #0x4a
 	adds r2, r2, r6
 	mov r8, r2
@@ -25490,9 +25508,9 @@ _0806BE58:
 	movs r7, #0x20
 	b _0806BE88
 _0806BE6C:
-	.word 0x087FBB1C
+	.word gAnim_Diddy_ClimbCattail_1
 _0806BE70:
-	.word 0x087FBB24
+	.word gAnim_Diddy_ClimbCattail_2
 _0806BE74:
 	.word 0xFFFFF400
 _0806BE78:
@@ -25541,7 +25559,7 @@ _0806BE88:
 	adds r0, r6, r1
 	movs r1, #0
 	str r1, [r0]
-	ldr r2, _0806BEE0 @ =0x0806C60D
+	ldr r2, _0806BEE0 @ =Diddy_StateHang+1
 	str r2, [r5, #0x20]
 	str r1, [r5, #0x78]
 	b _0806C37E
@@ -25576,13 +25594,13 @@ _0806BEFE:
 	bl Zones_IsClimbRopeAt
 	adds r7, r0, #0
 	ldr r1, [r6, #0x58]
-	ldr r0, _0806BF5C @ =0x087FBB44
+	ldr r0, _0806BF5C @ =gAnim_Diddy_Climb_3
 	cmp r1, r0
 	beq _0806BF2A
-	ldr r0, _0806BF60 @ =0x087FBB4C
+	ldr r0, _0806BF60 @ =gAnim_Diddy_Climb_4
 	cmp r1, r0
 	beq _0806BF2A
-	ldr r0, _0806BF64 @ =0x087FBB54
+	ldr r0, _0806BF64 @ =gAnim_Diddy_Climb_5
 	cmp r1, r0
 	bne _0806BF8C
 _0806BF2A:
@@ -25612,11 +25630,11 @@ _0806BF2A:
 	movs r0, #0x20
 	b _0806BF86
 _0806BF5C:
-	.word 0x087FBB44
+	.word gAnim_Diddy_Climb_3
 _0806BF60:
-	.word 0x087FBB4C
+	.word gAnim_Diddy_Climb_4
 _0806BF64:
-	.word 0x087FBB54
+	.word gAnim_Diddy_Climb_5
 _0806BF68:
 	cmp r7, #0
 	beq _0806BF8C
@@ -25639,10 +25657,10 @@ _0806BF86:
 	strh r0, [r1]
 _0806BF8C:
 	ldr r1, [r6, #0x58]
-	ldr r0, _0806BFCC @ =0x087FBB1C
+	ldr r0, _0806BFCC @ =gAnim_Diddy_ClimbCattail_1
 	cmp r1, r0
 	beq _0806BF9A
-	ldr r0, _0806BFD0 @ =0x087FBB24
+	ldr r0, _0806BFD0 @ =gAnim_Diddy_ClimbCattail_2
 	cmp r1, r0
 	bne _0806C06C
 _0806BF9A:
@@ -25665,30 +25683,30 @@ _0806BF9A:
 	mov r2, sb
 	cmp r2, #0
 	beq _0806C024
-	ldr r0, _0806BFD4 @ =0x087FBB34
+	ldr r0, _0806BFD4 @ =gAnim_Diddy_Climb_1
 	str r0, [r6, #0x58]
 	ldr r0, [r5, #0x18]
 	str r1, [r0, #0x1c]
 	b _0806C024
 _0806BFCC:
-	.word 0x087FBB1C
+	.word gAnim_Diddy_ClimbCattail_1
 _0806BFD0:
-	.word 0x087FBB24
+	.word gAnim_Diddy_ClimbCattail_2
 _0806BFD4:
-	.word 0x087FBB34
+	.word gAnim_Diddy_Climb_1
 _0806BFD8:
 	movs r0, #0x10
 	ands r0, r2
 	cmp r0, #0
 	beq _0806C024
-	ldr r0, _0806BFEC @ =0x087FBB2C
+	ldr r0, _0806BFEC @ =gAnim_Diddy_ClimbCattail_3
 	str r0, [r6, #0x58]
 	ldr r0, [r5, #0x18]
 	str r3, [r0, #0x1c]
 	b _0806C024
 	.hword 0x0000 @ alignment padding
 _0806BFEC:
-	.word 0x087FBB2C
+	.word gAnim_Diddy_ClimbCattail_3
 _0806BFF0:
 	mov r0, r8
 	ldrh r1, [r0]
@@ -25698,14 +25716,14 @@ _0806BFF0:
 	lsrs r2, r0, #0x10
 	cmp r2, #0
 	beq _0806C010
-	ldr r0, _0806C00C @ =0x087FBB2C
+	ldr r0, _0806C00C @ =gAnim_Diddy_ClimbCattail_3
 	str r0, [r6, #0x58]
 	ldr r1, [r5, #0x18]
 	movs r0, #0
 	str r0, [r1, #0x1c]
 	b _0806C024
 _0806C00C:
-	.word 0x087FBB2C
+	.word gAnim_Diddy_ClimbCattail_3
 _0806C010:
 	movs r0, #0x10
 	ands r0, r1
@@ -25713,13 +25731,13 @@ _0806C010:
 	beq _0806C024
 	cmp r7, #0
 	beq _0806C024
-	ldr r0, _0806C038 @ =0x087FBB34
+	ldr r0, _0806C038 @ =gAnim_Diddy_Climb_1
 	str r0, [r6, #0x58]
 	ldr r0, [r5, #0x18]
 	str r2, [r0, #0x1c]
 _0806C024:
 	ldr r1, [r6, #0x58]
-	ldr r4, _0806C03C @ =0x087FBB1C
+	ldr r4, _0806C03C @ =gAnim_Diddy_ClimbCattail_1
 	cmp r1, r4
 	bne _0806C044
 	ldr r0, [r6, #0x28]
@@ -25727,16 +25745,16 @@ _0806C024:
 	bne _0806C034
 	b _0806C1E6
 _0806C034:
-	ldr r0, _0806C040 @ =0x087FBB24
+	ldr r0, _0806C040 @ =gAnim_Diddy_ClimbCattail_2
 	b _0806C176
 _0806C038:
-	.word 0x087FBB34
+	.word gAnim_Diddy_Climb_1
 _0806C03C:
-	.word 0x087FBB1C
+	.word gAnim_Diddy_ClimbCattail_1
 _0806C040:
-	.word 0x087FBB24
+	.word gAnim_Diddy_ClimbCattail_2
 _0806C044:
-	ldr r0, _0806C068 @ =0x087FBB24
+	ldr r0, _0806C068 @ =gAnim_Diddy_ClimbCattail_2
 	cmp r1, r0
 	beq _0806C04C
 	b _0806C1E6
@@ -25757,9 +25775,9 @@ _0806C058:
 _0806C066:
 	b _0806C1D0
 _0806C068:
-	.word 0x087FBB24
+	.word gAnim_Diddy_ClimbCattail_2
 _0806C06C:
-	ldr r0, _0806C07C @ =0x087FBB3C
+	ldr r0, _0806C07C @ =gAnim_Diddy_Climb_2
 	cmp r1, r0
 	bne _0806C080
 	adds r0, r5, #0
@@ -25767,9 +25785,9 @@ _0806C06C:
 	bl Diddy_ClimbDecelY
 	b _0806C1E6
 _0806C07C:
-	.word 0x087FBB3C
+	.word gAnim_Diddy_Climb_2
 _0806C080:
-	ldr r0, _0806C090 @ =0x087FBB34
+	ldr r0, _0806C090 @ =gAnim_Diddy_Climb_1
 	cmp r1, r0
 	bne _0806C094
 	adds r0, r5, #0
@@ -25777,15 +25795,15 @@ _0806C080:
 	bl Diddy_ClimbAccelY
 	b _0806C1E6
 _0806C090:
-	.word 0x087FBB34
+	.word gAnim_Diddy_Climb_1
 _0806C094:
-	ldr r0, _0806C0E0 @ =0x087FBB44
+	ldr r0, _0806C0E0 @ =gAnim_Diddy_Climb_3
 	cmp r1, r0
 	beq _0806C0A8
-	ldr r0, _0806C0E4 @ =0x087FBB4C
+	ldr r0, _0806C0E4 @ =gAnim_Diddy_Climb_4
 	cmp r1, r0
 	beq _0806C0A8
-	ldr r0, _0806C0E8 @ =0x087FBB54
+	ldr r0, _0806C0E8 @ =gAnim_Diddy_Climb_5
 	cmp r1, r0
 	beq _0806C0A8
 	b _0806C1E6
@@ -25806,7 +25824,7 @@ _0806C0A8:
 	lsrs r3, r0, #0x10
 	cmp r3, #0
 	beq _0806C0F4
-	ldr r0, _0806C0EC @ =0x087FBB3C
+	ldr r0, _0806C0EC @ =gAnim_Diddy_Climb_2
 	str r0, [r6, #0x58]
 	ldr r0, [r5, #0x18]
 	str r1, [r0, #0x1c]
@@ -25818,13 +25836,13 @@ _0806C0A8:
 	b _0806C14C
 	.hword 0x0000 @ alignment padding
 _0806C0E0:
-	.word 0x087FBB44
+	.word gAnim_Diddy_Climb_3
 _0806C0E4:
-	.word 0x087FBB4C
+	.word gAnim_Diddy_Climb_4
 _0806C0E8:
-	.word 0x087FBB54
+	.word gAnim_Diddy_Climb_5
 _0806C0EC:
-	.word 0x087FBB3C
+	.word gAnim_Diddy_Climb_2
 _0806C0F0:
 	.word 0xFFFFE800
 _0806C0F4:
@@ -25832,14 +25850,14 @@ _0806C0F4:
 	ands r0, r2
 	cmp r0, #0
 	beq _0806C150
-	ldr r0, _0806C108 @ =0x087FBB3C
+	ldr r0, _0806C108 @ =gAnim_Diddy_Climb_2
 	str r0, [r6, #0x58]
 	ldr r0, [r5, #0x18]
 	str r3, [r0, #0x1c]
 	b _0806C150
 	.hword 0x0000 @ alignment padding
 _0806C108:
-	.word 0x087FBB3C
+	.word gAnim_Diddy_Climb_2
 _0806C10C:
 	mov r2, r8
 	ldrh r1, [r2]
@@ -25849,20 +25867,20 @@ _0806C10C:
 	lsrs r2, r0, #0x10
 	cmp r2, #0
 	beq _0806C12C
-	ldr r0, _0806C128 @ =0x087FBB3C
+	ldr r0, _0806C128 @ =gAnim_Diddy_Climb_2
 	str r0, [r6, #0x58]
 	ldr r1, [r5, #0x18]
 	movs r0, #0
 	str r0, [r1, #0x1c]
 	b _0806C150
 _0806C128:
-	.word 0x087FBB3C
+	.word gAnim_Diddy_Climb_2
 _0806C12C:
 	movs r0, #0x10
 	ands r0, r1
 	cmp r0, #0
 	beq _0806C150
-	ldr r0, _0806C164 @ =0x087FBB3C
+	ldr r0, _0806C164 @ =gAnim_Diddy_Climb_2
 	str r0, [r6, #0x58]
 	ldr r0, [r5, #0x18]
 	str r2, [r0, #0x1c]
@@ -25879,25 +25897,25 @@ _0806C14C:
 	str r0, [r5]
 _0806C150:
 	ldr r1, [r6, #0x58]
-	ldr r4, _0806C168 @ =0x087FBB54
+	ldr r4, _0806C168 @ =gAnim_Diddy_Climb_5
 	cmp r1, r4
 	bne _0806C184
 	ldr r0, [r6, #0x28]
 	cmp r0, #0
 	ble _0806C170
-	ldr r0, _0806C16C @ =0x087FBB4C
+	ldr r0, _0806C16C @ =gAnim_Diddy_Climb_4
 	b _0806C176
 	.hword 0x0000 @ alignment padding
 _0806C164:
-	.word 0x087FBB3C
+	.word gAnim_Diddy_Climb_2
 _0806C168:
-	.word 0x087FBB54
+	.word gAnim_Diddy_Climb_5
 _0806C16C:
-	.word 0x087FBB4C
+	.word gAnim_Diddy_Climb_4
 _0806C170:
 	cmp r0, #0
 	bge _0806C1E6
-	ldr r0, _0806C180 @ =0x087FBB44
+	ldr r0, _0806C180 @ =gAnim_Diddy_Climb_3
 _0806C176:
 	str r0, [r6, #0x58]
 	ldr r1, [r5, #0x18]
@@ -25905,9 +25923,9 @@ _0806C176:
 	str r0, [r1, #0x1c]
 	b _0806C1E6
 _0806C180:
-	.word 0x087FBB44
+	.word gAnim_Diddy_Climb_3
 _0806C184:
-	ldr r0, _0806C1AC @ =0x087FBB44
+	ldr r0, _0806C1AC @ =gAnim_Diddy_Climb_3
 	cmp r1, r0
 	bne _0806C1B4
 	ldr r0, [r6, #0x28]
@@ -25924,15 +25942,15 @@ _0806C1A0:
 	ldr r0, [r6, #0x28]
 	cmp r0, #0
 	ble _0806C1E6
-	ldr r0, _0806C1B0 @ =0x087FBB4C
+	ldr r0, _0806C1B0 @ =gAnim_Diddy_Climb_4
 	b _0806C1E4
 	.hword 0x0000 @ alignment padding
 _0806C1AC:
-	.word 0x087FBB44
+	.word gAnim_Diddy_Climb_3
 _0806C1B0:
-	.word 0x087FBB4C
+	.word gAnim_Diddy_Climb_4
 _0806C1B4:
-	ldr r0, _0806C1D8 @ =0x087FBB4C
+	ldr r0, _0806C1D8 @ =gAnim_Diddy_Climb_4
 	cmp r1, r0
 	bne _0806C1E6
 	ldr r0, [r6, #0x28]
@@ -25951,12 +25969,12 @@ _0806C1D0:
 	str r1, [r0, #0x1c]
 	b _0806C1E6
 _0806C1D8:
-	.word 0x087FBB4C
+	.word gAnim_Diddy_Climb_4
 _0806C1DC:
 	ldr r0, [r6, #0x28]
 	cmp r0, #0
 	bge _0806C1E6
-	ldr r0, _0806C204 @ =0x087FBB44
+	ldr r0, _0806C204 @ =gAnim_Diddy_Climb_3
 _0806C1E4:
 	str r0, [r6, #0x58]
 _0806C1E6:
@@ -25976,7 +25994,7 @@ _0806C1E6:
 	b _0806C214
 	.hword 0x0000 @ alignment padding
 _0806C204:
-	.word 0x087FBB44
+	.word gAnim_Diddy_Climb_3
 _0806C208:
 	cmp r0, #0
 	ble _0806C216
@@ -25988,19 +26006,19 @@ _0806C214:
 	str r1, [r6, #0x28]
 _0806C216:
 	ldr r1, [r6, #0x58]
-	ldr r0, _0806C270 @ =0x087FBB1C
+	ldr r0, _0806C270 @ =gAnim_Diddy_ClimbCattail_1
 	cmp r1, r0
 	beq _0806C236
-	ldr r0, _0806C274 @ =0x087FBB24
+	ldr r0, _0806C274 @ =gAnim_Diddy_ClimbCattail_2
 	cmp r1, r0
 	beq _0806C236
-	ldr r0, _0806C278 @ =0x087FBB2C
+	ldr r0, _0806C278 @ =gAnim_Diddy_ClimbCattail_3
 	cmp r1, r0
 	beq _0806C236
-	ldr r0, _0806C27C @ =0x087FBB34
+	ldr r0, _0806C27C @ =gAnim_Diddy_Climb_1
 	cmp r1, r0
 	beq _0806C236
-	ldr r0, _0806C280 @ =0x087FBB3C
+	ldr r0, _0806C280 @ =gAnim_Diddy_Climb_2
 	cmp r1, r0
 	bne _0806C2A8
 _0806C236:
@@ -26033,15 +26051,15 @@ _0806C252:
 	str r0, [r6, #0x28]
 	b _0806C38C
 _0806C270:
-	.word 0x087FBB1C
+	.word gAnim_Diddy_ClimbCattail_1
 _0806C274:
-	.word 0x087FBB24
+	.word gAnim_Diddy_ClimbCattail_2
 _0806C278:
-	.word 0x087FBB2C
+	.word gAnim_Diddy_ClimbCattail_3
 _0806C27C:
-	.word 0x087FBB34
+	.word gAnim_Diddy_Climb_1
 _0806C280:
-	.word 0x087FBB3C
+	.word gAnim_Diddy_Climb_2
 _0806C284:
 	.word 0xFFFFFF00
 _0806C288:
@@ -26056,20 +26074,20 @@ _0806C28E:
 	beq _0806C29C
 	b _0806C38C
 _0806C29C:
-	ldr r2, _0806C2A4 @ =0x08067EB1
+	ldr r2, _0806C2A4 @ =Diddy_StateFallAlt+1
 	str r2, [r5, #0x20]
 	b _0806C37C
 	.hword 0x0000 @ alignment padding
 _0806C2A4:
 	.word Diddy_StateFallAlt+1
 _0806C2A8:
-	ldr r0, _0806C2D0 @ =0x087FBB54
+	ldr r0, _0806C2D0 @ =gAnim_Diddy_Climb_5
 	cmp r1, r0
 	beq _0806C2BA
-	ldr r0, _0806C2D4 @ =0x087FBB44
+	ldr r0, _0806C2D4 @ =gAnim_Diddy_Climb_3
 	cmp r1, r0
 	beq _0806C2BA
-	ldr r0, _0806C2D8 @ =0x087FBB4C
+	ldr r0, _0806C2D8 @ =gAnim_Diddy_Climb_4
 	cmp r1, r0
 	bne _0806C38C
 _0806C2BA:
@@ -26085,11 +26103,11 @@ _0806C2BA:
 	movs r7, #0
 	b _0806C2E6
 _0806C2D0:
-	.word 0x087FBB54
+	.word gAnim_Diddy_Climb_5
 _0806C2D4:
-	.word 0x087FBB44
+	.word gAnim_Diddy_Climb_3
 _0806C2D8:
-	.word 0x087FBB4C
+	.word gAnim_Diddy_Climb_4
 _0806C2DC:
 	.word 0xFFFFE800
 _0806C2E0:
@@ -26168,7 +26186,7 @@ _0806C36C:
 	adds r0, r0, r2
 _0806C374:
 	str r0, [r5]
-	ldr r2, _0806C388 @ =0x08067EB1
+	ldr r2, _0806C388 @ =Diddy_StateFallAlt+1
 _0806C378:
 	str r2, [r5, #0x20]
 	movs r0, #0
@@ -26183,10 +26201,10 @@ _0806C388:
 	.word Diddy_StateFallAlt+1
 _0806C38C:
 	ldr r3, [r6, #0x58]
-	ldr r4, _0806C3C4 @ =0x087FBB1C
+	ldr r4, _0806C3C4 @ =gAnim_Diddy_ClimbCattail_1
 	cmp r3, r4
 	beq _0806C476
-	ldr r0, _0806C3C8 @ =0x087FBB24
+	ldr r0, _0806C3C8 @ =gAnim_Diddy_ClimbCattail_2
 	cmp r3, r0
 	bne _0806C3CC
 	mov r0, r8
@@ -26212,11 +26230,11 @@ _0806C3B8:
 	bl AnimChannel_SetScriptKeepTime
 	b _0806C4BE
 _0806C3C4:
-	.word 0x087FBB1C
+	.word gAnim_Diddy_ClimbCattail_1
 _0806C3C8:
-	.word 0x087FBB24
+	.word gAnim_Diddy_ClimbCattail_2
 _0806C3CC:
-	ldr r0, _0806C40C @ =0x087FBB2C
+	ldr r0, _0806C40C @ =gAnim_Diddy_ClimbCattail_3
 	cmp r3, r0
 	bne _0806C410
 	movs r2, #0x80
@@ -26249,9 +26267,9 @@ _0806C3E2:
 	b _0806C4BE
 	.hword 0x0000 @ alignment padding
 _0806C40C:
-	.word 0x087FBB2C
+	.word gAnim_Diddy_ClimbCattail_3
 _0806C410:
-	ldr r0, _0806C438 @ =0x087FBB34
+	ldr r0, _0806C438 @ =gAnim_Diddy_Climb_1
 	cmp r3, r0
 	bne _0806C440
 	movs r2, #0xa0
@@ -26268,15 +26286,15 @@ _0806C426:
 	bl AnimChannel_SetScript
 	cmp r0, #0
 	beq _0806C4BE
-	ldr r0, _0806C43C @ =0x087FBB54
+	ldr r0, _0806C43C @ =gAnim_Diddy_Climb_5
 	str r0, [r6, #0x58]
 	b _0806C464
 _0806C438:
-	.word 0x087FBB34
+	.word gAnim_Diddy_Climb_1
 _0806C43C:
-	.word 0x087FBB54
+	.word gAnim_Diddy_Climb_5
 _0806C440:
-	ldr r0, _0806C46C @ =0x087FBB3C
+	ldr r0, _0806C46C @ =gAnim_Diddy_Climb_2
 	cmp r3, r0
 	bne _0806C470
 	movs r2, #0xa0
@@ -26301,9 +26319,9 @@ _0806C464:
 	str r0, [r1, #0x1c]
 	b _0806C4BE
 _0806C46C:
-	.word 0x087FBB3C
+	.word gAnim_Diddy_Climb_2
 _0806C470:
-	ldr r0, _0806C484 @ =0x087FBB54
+	ldr r0, _0806C484 @ =gAnim_Diddy_Climb_5
 	cmp r3, r0
 	bne _0806C488
 _0806C476:
@@ -26314,12 +26332,12 @@ _0806C476:
 	b _0806C4BE
 	.hword 0x0000 @ alignment padding
 _0806C484:
-	.word 0x087FBB54
+	.word gAnim_Diddy_Climb_5
 _0806C488:
-	ldr r0, _0806C4E8 @ =0x087FBB44
+	ldr r0, _0806C4E8 @ =gAnim_Diddy_Climb_3
 	cmp r3, r0
 	beq _0806C494
-	ldr r0, _0806C4EC @ =0x087FBB4C
+	ldr r0, _0806C4EC @ =gAnim_Diddy_Climb_4
 	cmp r3, r0
 	bne _0806C4BE
 _0806C494:
@@ -26345,16 +26363,16 @@ _0806C4AE:
 	bl AnimChannel_SetScriptKeepTime
 _0806C4BE:
 	ldr r1, [r6, #0x58]
-	ldr r0, _0806C4F0 @ =0x087FBB54
+	ldr r0, _0806C4F0 @ =gAnim_Diddy_Climb_5
 	cmp r1, r0
 	beq _0806C4D8
-	ldr r0, _0806C4F4 @ =0x087FBB34
+	ldr r0, _0806C4F4 @ =gAnim_Diddy_Climb_1
 	cmp r1, r0
 	beq _0806C4D8
-	ldr r0, _0806C4E8 @ =0x087FBB44
+	ldr r0, _0806C4E8 @ =gAnim_Diddy_Climb_3
 	cmp r1, r0
 	beq _0806C4D8
-	ldr r0, _0806C4EC @ =0x087FBB4C
+	ldr r0, _0806C4EC @ =gAnim_Diddy_Climb_4
 	cmp r1, r0
 	bne _0806C4F8
 _0806C4D8:
@@ -26366,13 +26384,13 @@ _0806C4D8:
 	b _0806C504
 	.hword 0x0000 @ alignment padding
 _0806C4E8:
-	.word 0x087FBB44
+	.word gAnim_Diddy_Climb_3
 _0806C4EC:
-	.word 0x087FBB4C
+	.word gAnim_Diddy_Climb_4
 _0806C4F0:
-	.word 0x087FBB54
+	.word gAnim_Diddy_Climb_5
 _0806C4F4:
-	.word 0x087FBB34
+	.word gAnim_Diddy_Climb_1
 _0806C4F8:
 	movs r1, #0x80
 	lsls r1, r1, #1
@@ -26540,7 +26558,7 @@ Diddy_StateHang:
 	ldr r1, [r6, #0x78]
 	cmp r1, #0
 	bne _0806C642
-	ldr r0, _0806C65C @ =0x087FBAB4
+	ldr r0, _0806C65C @ =gAnim_Diddy_Hang_1
 	str r0, [r5, #0x58]
 	ldr r0, [r6, #0x18]
 	str r1, [r0, #0x1c]
@@ -26569,10 +26587,10 @@ _0806C642:
 	adds r1, r5, r2
 	subs r0, #2
 	str r0, [r1]
-	ldr r2, _0806C660 @ =0x0806BCF1
+	ldr r2, _0806C660 @ =Diddy_StateClimb+1
 	b _0806C684
 _0806C65C:
-	.word 0x087FBAB4
+	.word gAnim_Diddy_Hang_1
 _0806C660:
 	.word Diddy_StateClimb+1
 _0806C664:
@@ -26591,7 +26609,7 @@ _0806C664:
 	adds r1, r5, r0
 	movs r0, #0xa
 	str r0, [r1]
-	ldr r2, _0806C694 @ =0x080680B5
+	ldr r2, _0806C694 @ =Diddy_StateHangDrop+1
 _0806C684:
 	str r2, [r6, #0x20]
 	movs r0, #0
@@ -26714,8 +26732,8 @@ _0806C75A:
 	cmp r1, #0
 	bne _0806C794
 	ldr r0, [r5, #0x58]
-	ldr r2, _0806C78C @ =0x087FBAB4
-	ldr r3, _0806C790 @ =0x087FBABC
+	ldr r2, _0806C78C @ =gAnim_Diddy_Hang_1
+	ldr r3, _0806C790 @ =gAnim_Diddy_Hang_2
 	cmp r0, r2
 	beq _0806C7A4
 	str r2, [r5, #0x58]
@@ -26728,12 +26746,12 @@ _0806C784:
 _0806C788:
 	.word 0x0000FFCF
 _0806C78C:
-	.word 0x087FBAB4
+	.word gAnim_Diddy_Hang_1
 _0806C790:
-	.word 0x087FBABC
+	.word gAnim_Diddy_Hang_2
 _0806C794:
 	ldr r0, [r5, #0x58]
-	ldr r3, _0806C7C8 @ =0x087FBABC
+	ldr r3, _0806C7C8 @ =gAnim_Diddy_Hang_2
 	cmp r0, r3
 	beq _0806C7AA
 	str r3, [r5, #0x58]
@@ -26760,9 +26778,9 @@ _0806C7BC:
 	bl AnimChannel_SetScriptKeepTime
 	b _0806C7DA
 _0806C7C8:
-	.word 0x087FBABC
+	.word gAnim_Diddy_Hang_2
 _0806C7CC:
-	ldr r0, _0806C810 @ =0x087FBAB4
+	ldr r0, _0806C810 @ =gAnim_Diddy_Hang_1
 	cmp r1, r0
 	bne _0806C7DA
 	ldr r0, [r6, #0x18]
@@ -26794,7 +26812,7 @@ _0806C806:
 	pop {r0}
 	bx r0
 _0806C810:
-	.word 0x087FBAB4
+	.word gAnim_Diddy_Hang_1
 
 	thumb_func_start Diddy_HangAccelX
 Diddy_HangAccelX:
@@ -26875,7 +26893,7 @@ Diddy_StateHangHook:
 	ldr r1, [r4, #0x78]
 	cmp r1, #0
 	bne _0806C8C2
-	ldr r0, _0806C8F0 @ =0x087FBB04
+	ldr r0, _0806C8F0 @ =gAnim_Diddy_HangHook_1
 	str r0, [r5, #0x58]
 	ldr r0, [r4, #0x18]
 	str r1, [r0, #0x1c]
@@ -26913,7 +26931,7 @@ _0806C8C2:
 	movs r3, #0
 	movs r0, #0x14
 	strh r0, [r1]
-	ldr r2, _0806C8F4 @ =0x08068055
+	ldr r2, _0806C8F4 @ =Diddy_StateHookJump+1
 	str r2, [r4, #0x20]
 	str r3, [r4, #0x78]
 	adds r0, r4, #0
@@ -26921,12 +26939,12 @@ _0806C8C2:
 	bl CallViaR2
 	b _0806C9AC
 _0806C8F0:
-	.word 0x087FBB04
+	.word gAnim_Diddy_HangHook_1
 _0806C8F4:
 	.word Diddy_StateHookJump+1
 _0806C8F8:
 	ldr r1, [r5, #0x58]
-	ldr r0, _0806C930 @ =0x087FBB04
+	ldr r0, _0806C930 @ =gAnim_Diddy_HangHook_1
 	cmp r1, r0
 	bne _0806C93C
 	ldr r0, [r4, #0x18]
@@ -26938,7 +26956,7 @@ _0806C8F8:
 	movs r0, #0x98
 	movs r1, #0x50
 	bl PlaySfx
-	ldr r0, _0806C938 @ =0x087FBB0C
+	ldr r0, _0806C938 @ =gAnim_Diddy_HangHook_2
 	str r0, [r5, #0x58]
 	ldr r1, [r4, #0x18]
 	movs r0, #0
@@ -26952,13 +26970,13 @@ _0806C920:
 	b _0806C956
 	.hword 0x0000 @ alignment padding
 _0806C930:
-	.word 0x087FBB04
+	.word gAnim_Diddy_HangHook_1
 _0806C934:
 	.word 0x00015900
 _0806C938:
-	.word 0x087FBB0C
+	.word gAnim_Diddy_HangHook_2
 _0806C93C:
-	ldr r0, _0806C9B4 @ =0x087FBB0C
+	ldr r0, _0806C9B4 @ =gAnim_Diddy_HangHook_2
 	cmp r1, r0
 	bne _0806C956
 	ldr r0, [r4, #0x18]
@@ -27018,7 +27036,7 @@ _0806C9AC:
 	bx r0
 	.hword 0x0000 @ alignment padding
 _0806C9B4:
-	.word 0x087FBB0C
+	.word gAnim_Diddy_HangHook_2
 
 	thumb_func_start Diddy_StateClimbCattail
 Diddy_StateClimbCattail:
@@ -27038,7 +27056,7 @@ Diddy_StateClimbCattail:
 	adds r0, r4, r2
 	ldr r2, [r0]
 	str r2, [r1]
-	ldr r0, _0806CA3C @ =0x087FBB1C
+	ldr r0, _0806CA3C @ =gAnim_Diddy_ClimbCattail_1
 	str r0, [r4, #0x58]
 	ldr r0, [r6, #0x18]
 	str r5, [r0, #0x1c]
@@ -27079,7 +27097,7 @@ _0806C9F0:
 	movs r0, #0x14
 	strh r0, [r1]
 	str r3, [r2]
-	ldr r2, _0806CA40 @ =0x08067FD1
+	ldr r2, _0806CA40 @ =Diddy_StateJumpAlt+1
 	str r2, [r6, #0x20]
 	str r3, [r6, #0x78]
 	adds r0, r6, #0
@@ -27088,7 +27106,7 @@ _0806C9F0:
 	b _0806CC2E
 	.hword 0x0000 @ alignment padding
 _0806CA3C:
-	.word 0x087FBB1C
+	.word gAnim_Diddy_ClimbCattail_1
 _0806CA40:
 	.word Diddy_StateJumpAlt+1
 _0806CA44:
@@ -27171,7 +27189,7 @@ _0806CACC:
 	str r1, [r4, #0x28]
 _0806CACE:
 	ldr r0, [r4, #0x58]
-	ldr r2, _0806CAF0 @ =0x087FBB2C
+	ldr r2, _0806CAF0 @ =gAnim_Diddy_ClimbCattail_3
 	cmp r0, r2
 	beq _0806CB0A
 	ldr r0, [r6, #0xc]
@@ -27188,7 +27206,7 @@ _0806CACE:
 	bne _0806CB02
 	b _0806CB0A
 _0806CAF0:
-	.word 0x087FBB2C
+	.word gAnim_Diddy_ClimbCattail_3
 _0806CAF4:
 	adds r0, r4, #0
 	adds r0, #0x4c
@@ -27204,24 +27222,24 @@ _0806CB02:
 	str r0, [r1, #0x1c]
 _0806CB0A:
 	ldr r1, [r4, #0x58]
-	ldr r5, _0806CB24 @ =0x087FBB1C
+	ldr r5, _0806CB24 @ =gAnim_Diddy_ClimbCattail_1
 	cmp r1, r5
 	bne _0806CB2C
 	ldr r0, [r4, #0x28]
 	cmp r0, #0
 	beq _0806CB4C
-	ldr r0, _0806CB28 @ =0x087FBB24
+	ldr r0, _0806CB28 @ =gAnim_Diddy_ClimbCattail_2
 	str r0, [r4, #0x58]
 	ldr r1, [r6, #0x18]
 	movs r0, #0
 	str r0, [r1, #0x1c]
 	b _0806CB4C
 _0806CB24:
-	.word 0x087FBB1C
+	.word gAnim_Diddy_ClimbCattail_1
 _0806CB28:
-	.word 0x087FBB24
+	.word gAnim_Diddy_ClimbCattail_2
 _0806CB2C:
-	ldr r0, _0806CB64 @ =0x087FBB24
+	ldr r0, _0806CB64 @ =gAnim_Diddy_ClimbCattail_2
 	cmp r1, r0
 	bne _0806CB4C
 	ldr r0, [r4, #0x28]
@@ -27250,7 +27268,7 @@ _0806CB4C:
 	bge _0806CB7E
 	b _0806CB78
 _0806CB64:
-	.word 0x087FBB24
+	.word gAnim_Diddy_ClimbCattail_2
 _0806CB68:
 	.word 0xFFFFFF00
 _0806CB6C:
@@ -27266,7 +27284,7 @@ _0806CB78:
 	str r0, [r4, #0x28]
 _0806CB7E:
 	ldr r3, [r4, #0x58]
-	ldr r5, _0806CB94 @ =0x087FBB1C
+	ldr r5, _0806CB94 @ =gAnim_Diddy_ClimbCattail_1
 	cmp r3, r5
 	bne _0806CB98
 	adds r0, r6, #0
@@ -27276,9 +27294,9 @@ _0806CB7E:
 	b _0806CC12
 	.hword 0x0000 @ alignment padding
 _0806CB94:
-	.word 0x087FBB1C
+	.word gAnim_Diddy_ClimbCattail_1
 _0806CB98:
-	ldr r0, _0806CBC4 @ =0x087FBB24
+	ldr r0, _0806CBC4 @ =gAnim_Diddy_ClimbCattail_2
 	cmp r3, r0
 	bne _0806CBC8
 	ldrh r1, [r7]
@@ -27301,9 +27319,9 @@ _0806CBB8:
 	bl AnimChannel_SetScriptKeepTime
 	b _0806CC12
 _0806CBC4:
-	.word 0x087FBB24
+	.word gAnim_Diddy_ClimbCattail_2
 _0806CBC8:
-	ldr r0, _0806CBF4 @ =0x087FBB2C
+	ldr r0, _0806CBF4 @ =gAnim_Diddy_ClimbCattail_3
 	cmp r3, r0
 	bne _0806CC12
 	movs r2, #0x80
@@ -27326,7 +27344,7 @@ _0806CBDC:
 	b _0806CC12
 	.hword 0x0000 @ alignment padding
 _0806CBF4:
-	.word 0x087FBB2C
+	.word gAnim_Diddy_ClimbCattail_3
 _0806CBF8:
 	ldr r1, [r6, #0x18]
 	ldr r0, [r1, #0x1c]
@@ -27472,7 +27490,7 @@ _0806CD14:
 	str r0, [r4, #0xc]
 	str r5, [r4, #0x24]
 	str r5, [r4, #0x6c]
-	ldr r1, _0806CD3C @ =0x030004A8
+	ldr r1, _0806CD3C @ =gLevelEnding
 	movs r0, #1
 	strb r0, [r1]
 	adds r0, r4, #0
@@ -27487,7 +27505,7 @@ _0806CD34:
 _0806CD38:
 	.word 0xFFFFF3FF
 _0806CD3C:
-	.word 0x030004A8
+	.word gLevelEnding
 
 	thumb_func_start Diddy_StateFallInPitSkullCart
 Diddy_StateFallInPitSkullCart:
@@ -27532,7 +27550,7 @@ _0806CD92:
 	movs r0, #0
 	str r0, [r4, #0x24]
 	str r0, [r4, #0x6c]
-	ldr r1, _0806CDB4 @ =0x030004A8
+	ldr r1, _0806CDB4 @ =gLevelEnding
 	movs r0, #1
 	strb r0, [r1]
 	adds r0, r4, #0
@@ -27547,7 +27565,7 @@ _0806CDAC:
 _0806CDB0:
 	.word gGameState
 _0806CDB4:
-	.word 0x030004A8
+	.word gLevelEnding
 
 	thumb_func_start Diddy_StateRambiIdle
 Diddy_StateRambiIdle:
@@ -27611,7 +27629,7 @@ _0806CE22:
 	ldrsh r0, [r0, r2]
 	cmp r0, #0
 	bne _0806CE3C
-	ldr r2, _0806CE38 @ =0x0806D8D1
+	ldr r2, _0806CE38 @ =Diddy_StateRambiJump+1
 	str r2, [r6, #0x20]
 	str r0, [r6, #0x78]
 	b _0806CF72
@@ -27690,16 +27708,16 @@ _0806CEA8:
 	beq _0806CF08
 _0806CEC2:
 	ldr r1, [r7]
-	ldr r0, _0806CED4 @ =0x087FA0F0
+	ldr r0, _0806CED4 @ =gAnim_Rambi_RunAway
 	cmp r1, r0
 	beq _0806CF08
-	ldr r2, _0806CED8 @ =0x0806DB09
+	ldr r2, _0806CED8 @ =Diddy_StateRambiAttack+1
 	str r2, [r6, #0x20]
 	movs r0, #0
 	str r0, [r6, #0x78]
 	b _0806CF72
 _0806CED4:
-	.word 0x087FA0F0
+	.word gAnim_Rambi_RunAway
 _0806CED8:
 	.word Diddy_StateRambiAttack+1
 _0806CEDC:
@@ -27718,7 +27736,7 @@ _0806CEDC:
 	bl Player_RambiMoveToTarget
 	cmp r0, #0
 	bne _0806CF08
-	ldr r2, _0806CF04 @ =0x0806D441
+	ldr r2, _0806CF04 @ =Diddy_StateRambiRun+1
 	str r2, [r6, #0x20]
 	str r0, [r6, #0x78]
 	b _0806CF72
@@ -27739,7 +27757,7 @@ _0806CF08:
 	ands r0, r1
 	cmp r0, #0
 	beq _0806CF34
-	ldr r2, _0806CF30 @ =0x0806DD0D
+	ldr r2, _0806CF30 @ =Diddy_StateRambiChargeUp+1
 	str r2, [r6, #0x20]
 	movs r0, #0
 	str r0, [r6, #0x78]
@@ -27774,7 +27792,7 @@ _0806CF64:
 	bl Player_RambiMoveToTargetLeft
 	cmp r0, #0
 	bne _0806CF80
-	ldr r2, _0806CF7C @ =0x0806D12D
+	ldr r2, _0806CF7C @ =Diddy_StateRambiWalk+1
 	str r2, [r6, #0x20]
 	str r4, [r6, #0x78]
 _0806CF72:
@@ -27810,16 +27828,16 @@ _0806CFA8:
 	cmp r0, #0x1f
 	bgt _0806CFF2
 	ldr r1, [r5, #0x58]
-	ldr r2, _0806D014 @ =0x087FBC38
+	ldr r2, _0806D014 @ =gAnim_Diddy_RambiChargeUp
 	cmp r1, r2
 	beq _0806CFD4
-	ldr r0, _0806D018 @ =0x087FBC50
+	ldr r0, _0806D018 @ =gAnim_Diddy_RambiWalk_2
 	cmp r1, r0
 	beq _0806CFD4
-	ldr r0, _0806D01C @ =0x087FBC58
+	ldr r0, _0806D01C @ =gAnim_Diddy_RambiTurn_1
 	cmp r1, r0
 	beq _0806CFD4
-	ldr r0, _0806D020 @ =0x087FBC68
+	ldr r0, _0806D020 @ =gAnim_Diddy_RambiLanding_1
 	cmp r1, r0
 	beq _0806CFD4
 	str r2, [r5, #0x58]
@@ -27828,13 +27846,13 @@ _0806CFA8:
 	str r0, [r1, #0x1c]
 _0806CFD4:
 	ldr r1, [r7]
-	ldr r2, _0806D024 @ =0x087FA0D8
+	ldr r2, _0806D024 @ =gAnim_Rambi_Idle_1
 	cmp r1, r2
 	beq _0806CFF2
-	ldr r0, _0806D028 @ =0x087FA0F0
+	ldr r0, _0806D028 @ =gAnim_Rambi_RunAway
 	cmp r1, r0
 	beq _0806CFF2
-	ldr r0, _0806D02C @ =0x087FA0F8
+	ldr r0, _0806D02C @ =gAnim_Rambi_Landing_1
 	cmp r1, r0
 	beq _0806CFF2
 	str r2, [r7]
@@ -27844,7 +27862,7 @@ _0806CFD4:
 	str r0, [r1, #0x1c]
 _0806CFF2:
 	ldr r1, [r5, #0x58]
-	ldr r4, _0806D014 @ =0x087FBC38
+	ldr r4, _0806D014 @ =gAnim_Diddy_RambiChargeUp
 	cmp r1, r4
 	bne _0806D030
 	adds r0, r6, #0
@@ -27859,21 +27877,21 @@ _0806CFF2:
 _0806D010:
 	.word gPlayerData
 _0806D014:
-	.word 0x087FBC38
+	.word gAnim_Diddy_RambiChargeUp
 _0806D018:
-	.word 0x087FBC50
+	.word gAnim_Diddy_RambiWalk_2
 _0806D01C:
-	.word 0x087FBC58
+	.word gAnim_Diddy_RambiTurn_1
 _0806D020:
-	.word 0x087FBC68
+	.word gAnim_Diddy_RambiLanding_1
 _0806D024:
-	.word 0x087FA0D8
+	.word gAnim_Rambi_Idle_1
 _0806D028:
-	.word 0x087FA0F0
+	.word gAnim_Rambi_RunAway
 _0806D02C:
-	.word 0x087FA0F8
+	.word gAnim_Rambi_Landing_1
 _0806D030:
-	ldr r0, _0806D048 @ =0x087FBC50
+	ldr r0, _0806D048 @ =gAnim_Diddy_RambiWalk_2
 	cmp r1, r0
 	bne _0806D04C
 	adds r0, r6, #0
@@ -27885,9 +27903,9 @@ _0806D030:
 	b _0806D0BC
 	.hword 0x0000 @ alignment padding
 _0806D048:
-	.word 0x087FBC50
+	.word gAnim_Diddy_RambiWalk_2
 _0806D04C:
-	ldr r0, _0806D05C @ =0x087FBC40
+	ldr r0, _0806D05C @ =gAnim_Diddy_RambiWalk_1
 	cmp r1, r0
 	bne _0806D060
 	adds r0, r6, #0
@@ -27895,9 +27913,9 @@ _0806D04C:
 	bl Diddy_RambiAnimWalk
 	b _0806D0CE
 _0806D05C:
-	.word 0x087FBC40
+	.word gAnim_Diddy_RambiWalk_1
 _0806D060:
-	ldr r0, _0806D070 @ =0x087FBC48
+	ldr r0, _0806D070 @ =gAnim_Diddy_RambiCharge
 	cmp r1, r0
 	bne _0806D074
 	adds r0, r6, #0
@@ -27905,18 +27923,18 @@ _0806D060:
 	bl Diddy_RambiAnimRun
 	b _0806D0CE
 _0806D070:
-	.word 0x087FBC48
+	.word gAnim_Diddy_RambiCharge
 _0806D074:
-	ldr r0, _0806D098 @ =0x087FBC58
+	ldr r0, _0806D098 @ =gAnim_Diddy_RambiTurn_1
 	cmp r1, r0
 	beq _0806D08C
-	ldr r0, _0806D09C @ =0x087FBC68
+	ldr r0, _0806D09C @ =gAnim_Diddy_RambiLanding_1
 	cmp r1, r0
 	beq _0806D08C
-	ldr r0, _0806D0A0 @ =0x087FBC60
+	ldr r0, _0806D0A0 @ =gAnim_Diddy_RambiTurn_2
 	cmp r1, r0
 	beq _0806D08C
-	ldr r0, _0806D0A4 @ =0x087FBC70
+	ldr r0, _0806D0A4 @ =gAnim_Diddy_RambiLanding_2
 	cmp r1, r0
 	bne _0806D0A8
 _0806D08C:
@@ -27926,22 +27944,22 @@ _0806D08C:
 	b _0806D0CE
 	.hword 0x0000 @ alignment padding
 _0806D098:
-	.word 0x087FBC58
+	.word gAnim_Diddy_RambiTurn_1
 _0806D09C:
-	.word 0x087FBC68
+	.word gAnim_Diddy_RambiLanding_1
 _0806D0A0:
-	.word 0x087FBC60
+	.word gAnim_Diddy_RambiTurn_2
 _0806D0A4:
-	.word 0x087FBC70
+	.word gAnim_Diddy_RambiLanding_2
 _0806D0A8:
-	ldr r0, _0806D0F8 @ =0x087FBC90
+	ldr r0, _0806D0F8 @ =gAnim_Diddy_Blasted_2
 	cmp r1, r0
 	beq _0806D0BC
 	ldr r1, [r7]
-	ldr r0, _0806D0FC @ =0x087FA110
+	ldr r0, _0806D0FC @ =gAnim_Rambi_ChargeUp_1
 	cmp r1, r0
 	beq _0806D0BC
-	ldr r0, _0806D100 @ =0x087FA118
+	ldr r0, _0806D100 @ =gAnim_Rambi_ChargeUp_2
 	cmp r1, r0
 	bne _0806D0CE
 _0806D0BC:
@@ -27949,7 +27967,7 @@ _0806D0BC:
 	ldr r0, [r6, #0x18]
 	movs r1, #0
 	str r1, [r0, #0x1c]
-	ldr r0, _0806D104 @ =0x087FA0D8
+	ldr r0, _0806D104 @ =gAnim_Rambi_Idle_1
 	str r0, [r7]
 	mov r2, r8
 	ldr r0, [r2, #0x18]
@@ -27975,13 +27993,13 @@ _0806D0EA:
 	bx r0
 	.hword 0x0000 @ alignment padding
 _0806D0F8:
-	.word 0x087FBC90
+	.word gAnim_Diddy_Blasted_2
 _0806D0FC:
-	.word 0x087FA110
+	.word gAnim_Rambi_ChargeUp_1
 _0806D100:
-	.word 0x087FA118
+	.word gAnim_Rambi_ChargeUp_2
 _0806D104:
-	.word 0x087FA0D8
+	.word gAnim_Rambi_Idle_1
 
 	thumb_func_start Diddy_SlowDownX
 Diddy_SlowDownX:
@@ -28024,19 +28042,19 @@ Diddy_StateRambiWalk:
 	cmp r2, #0
 	bne _0806D16C
 	ldr r1, [r4, #0x58]
-	ldr r3, _0806D19C @ =0x087FBC40
+	ldr r3, _0806D19C @ =gAnim_Diddy_RambiWalk_1
 	cmp r1, r3
 	beq _0806D16C
-	ldr r0, _0806D1A0 @ =0x087FBC58
+	ldr r0, _0806D1A0 @ =gAnim_Diddy_RambiTurn_1
 	cmp r1, r0
 	beq _0806D16C
-	ldr r0, _0806D1A4 @ =0x087FBC68
+	ldr r0, _0806D1A4 @ =gAnim_Diddy_RambiLanding_1
 	cmp r1, r0
 	beq _0806D16C
 	str r3, [r4, #0x58]
 	ldr r0, [r5, #0x18]
 	str r2, [r0, #0x1c]
-	ldr r0, _0806D1A8 @ =0x087FA0E0
+	ldr r0, _0806D1A8 @ =gAnim_Rambi_Walk
 	str r0, [r7]
 	mov r3, r8
 	ldr r0, [r3, #0x18]
@@ -28066,13 +28084,13 @@ _0806D16C:
 	b _0806D3B8
 	.hword 0x0000 @ alignment padding
 _0806D19C:
-	.word 0x087FBC40
+	.word gAnim_Diddy_RambiWalk_1
 _0806D1A0:
-	.word 0x087FBC58
+	.word gAnim_Diddy_RambiTurn_1
 _0806D1A4:
-	.word 0x087FBC68
+	.word gAnim_Diddy_RambiLanding_1
 _0806D1A8:
-	.word 0x087FA0E0
+	.word gAnim_Rambi_Walk
 _0806D1AC:
 	adds r2, r4, #0
 	adds r2, #0x4c
@@ -28095,7 +28113,7 @@ _0806D1C6:
 	ldrsh r0, [r0, r3]
 	cmp r0, #0
 	bne _0806D1E0
-	ldr r2, _0806D1DC @ =0x0806D8D1
+	ldr r2, _0806D1DC @ =Diddy_StateRambiJump+1
 	str r2, [r5, #0x20]
 	b _0806D298
 	.hword 0x0000 @ alignment padding
@@ -28152,13 +28170,13 @@ _0806D224:
 	beq _0806D250
 _0806D23C:
 	ldr r1, [r7]
-	ldr r0, _0806D248 @ =0x087FA0F0
+	ldr r0, _0806D248 @ =gAnim_Rambi_RunAway
 	cmp r1, r0
 	beq _0806D250
-	ldr r2, _0806D24C @ =0x0806DB09
+	ldr r2, _0806D24C @ =Diddy_StateRambiAttack+1
 	b _0806D294
 _0806D248:
-	.word 0x087FA0F0
+	.word gAnim_Rambi_RunAway
 _0806D24C:
 	.word Diddy_StateRambiAttack+1
 _0806D250:
@@ -28175,7 +28193,7 @@ _0806D250:
 	ands r0, r1
 	cmp r0, #0
 	beq _0806D274
-	ldr r2, _0806D270 @ =0x0806DD0D
+	ldr r2, _0806D270 @ =Diddy_StateRambiChargeUp+1
 	b _0806D294
 	.hword 0x0000 @ alignment padding
 _0806D270:
@@ -28195,7 +28213,7 @@ _0806D274:
 	cmp r0, #0
 	beq _0806D2A8
 _0806D292:
-	ldr r2, _0806D2A4 @ =0x0806CDB9
+	ldr r2, _0806D2A4 @ =Diddy_StateRambiIdle+1
 _0806D294:
 	str r2, [r5, #0x20]
 	movs r0, #0
@@ -28209,7 +28227,7 @@ _0806D2A4:
 	.word Diddy_StateRambiIdle+1
 _0806D2A8:
 	ldr r0, [r4, #0x58]
-	ldr r2, _0806D2D4 @ =0x087FBC50
+	ldr r2, _0806D2D4 @ =gAnim_Diddy_RambiWalk_2
 	cmp r0, r2
 	beq _0806D320
 	movs r3, #0
@@ -28231,7 +28249,7 @@ _0806D2A8:
 	b _0806D302
 	.hword 0x0000 @ alignment padding
 _0806D2D4:
-	.word 0x087FBC50
+	.word gAnim_Diddy_RambiWalk_2
 _0806D2D8:
 	ldr r0, [r5, #0xc]
 	movs r1, #1
@@ -28269,14 +28287,14 @@ _0806D306:
 	ldr r0, [r5, #0x18]
 	movs r1, #0
 	str r1, [r0, #0x1c]
-	ldr r0, _0806D334 @ =0x087FA0F0
+	ldr r0, _0806D334 @ =gAnim_Rambi_RunAway
 	str r0, [r7]
 	mov r3, r8
 	ldr r0, [r3, #0x18]
 	str r1, [r0, #0x1c]
 _0806D320:
 	ldr r1, [r4, #0x58]
-	ldr r6, _0806D338 @ =0x087FBC40
+	ldr r6, _0806D338 @ =gAnim_Diddy_RambiWalk_1
 	cmp r1, r6
 	bne _0806D33C
 	adds r0, r5, #0
@@ -28285,9 +28303,9 @@ _0806D320:
 	b _0806D39C
 	.hword 0x0000 @ alignment padding
 _0806D334:
-	.word 0x087FA0F0
+	.word gAnim_Rambi_RunAway
 _0806D338:
-	.word 0x087FBC40
+	.word gAnim_Diddy_RambiWalk_1
 _0806D33C:
 	cmp r1, r2
 	bne _0806D364
@@ -28301,24 +28319,24 @@ _0806D33C:
 	ldr r0, [r5, #0x18]
 	movs r1, #0
 	str r1, [r0, #0x1c]
-	ldr r0, _0806D360 @ =0x087FA0E0
+	ldr r0, _0806D360 @ =gAnim_Rambi_Walk
 	str r0, [r7]
 	mov r2, r8
 	ldr r0, [r2, #0x18]
 	b _0806D39A
 _0806D360:
-	.word 0x087FA0E0
+	.word gAnim_Rambi_Walk
 _0806D364:
-	ldr r0, _0806D3C4 @ =0x087FBC58
+	ldr r0, _0806D3C4 @ =gAnim_Diddy_RambiTurn_1
 	cmp r1, r0
 	beq _0806D37C
-	ldr r0, _0806D3C8 @ =0x087FBC68
+	ldr r0, _0806D3C8 @ =gAnim_Diddy_RambiLanding_1
 	cmp r1, r0
 	beq _0806D37C
-	ldr r0, _0806D3CC @ =0x087FBC60
+	ldr r0, _0806D3CC @ =gAnim_Diddy_RambiTurn_2
 	cmp r1, r0
 	beq _0806D37C
-	ldr r0, _0806D3D0 @ =0x087FBC70
+	ldr r0, _0806D3D0 @ =gAnim_Diddy_RambiLanding_2
 	cmp r1, r0
 	bne _0806D39C
 _0806D37C:
@@ -28327,12 +28345,12 @@ _0806D37C:
 	bl Diddy_RambiAnimLanding
 	cmp r0, #0
 	beq _0806D39C
-	ldr r0, _0806D3D4 @ =0x087FBC40
+	ldr r0, _0806D3D4 @ =gAnim_Diddy_RambiWalk_1
 	str r0, [r4, #0x58]
 	ldr r0, [r5, #0x18]
 	movs r1, #0
 	str r1, [r0, #0x1c]
-	ldr r0, _0806D3D8 @ =0x087FA0E0
+	ldr r0, _0806D3D8 @ =gAnim_Rambi_Walk
 	str r0, [r7]
 	mov r3, r8
 	ldr r0, [r3, #0x18]
@@ -28358,17 +28376,17 @@ _0806D3B8:
 	bx r0
 	.hword 0x0000 @ alignment padding
 _0806D3C4:
-	.word 0x087FBC58
+	.word gAnim_Diddy_RambiTurn_1
 _0806D3C8:
-	.word 0x087FBC68
+	.word gAnim_Diddy_RambiLanding_1
 _0806D3CC:
-	.word 0x087FBC60
+	.word gAnim_Diddy_RambiTurn_2
 _0806D3D0:
-	.word 0x087FBC70
+	.word gAnim_Diddy_RambiLanding_2
 _0806D3D4:
-	.word 0x087FBC40
+	.word gAnim_Diddy_RambiWalk_1
 _0806D3D8:
-	.word 0x087FA0E0
+	.word gAnim_Rambi_Walk
 
 	thumb_func_start Diddy_RambiAnimWalk
 Diddy_RambiAnimWalk:
@@ -28438,10 +28456,10 @@ Diddy_StateRambiRun:
 	cmp r1, #0
 	bne _0806D47A
 	ldr r2, [r4, #0x58]
-	ldr r3, _0806D4A8 @ =0x087FBC48
+	ldr r3, _0806D4A8 @ =gAnim_Diddy_RambiCharge
 	cmp r2, r3
 	beq _0806D47A
-	ldr r0, _0806D4AC @ =0x087FBC40
+	ldr r0, _0806D4AC @ =gAnim_Diddy_RambiWalk_1
 	cmp r2, r0
 	beq _0806D474
 	ldr r0, [r5, #0x18]
@@ -28451,7 +28469,7 @@ Diddy_StateRambiRun:
 	str r1, [r0, #0x1c]
 _0806D474:
 	str r3, [r4, #0x58]
-	ldr r0, _0806D4B0 @ =0x087FA0E8
+	ldr r0, _0806D4B0 @ =gAnim_Rambi_Charge
 	str r0, [r7]
 _0806D47A:
 	ldr r0, [r5, #0x78]
@@ -28477,11 +28495,11 @@ _0806D47A:
 	bl Player_LeaveAnimalDefault
 	b _0806D6D0
 _0806D4A8:
-	.word 0x087FBC48
+	.word gAnim_Diddy_RambiCharge
 _0806D4AC:
-	.word 0x087FBC40
+	.word gAnim_Diddy_RambiWalk_1
 _0806D4B0:
-	.word 0x087FA0E8
+	.word gAnim_Rambi_Charge
 _0806D4B4:
 	movs r1, #0xc3
 	lsls r1, r1, #1
@@ -28528,16 +28546,16 @@ _0806D4EE:
 	beq _0806D520
 _0806D506:
 	ldr r1, [r7]
-	ldr r0, _0806D518 @ =0x087FA0F0
+	ldr r0, _0806D518 @ =gAnim_Rambi_RunAway
 	cmp r1, r0
 	beq _0806D520
-	ldr r2, _0806D51C @ =0x0806DB09
+	ldr r2, _0806D51C @ =Diddy_StateRambiAttack+1
 	str r2, [r5, #0x20]
 	movs r0, #0
 	b _0806D5AE
 	.hword 0x0000 @ alignment padding
 _0806D518:
-	.word 0x087FA0F0
+	.word gAnim_Rambi_RunAway
 _0806D51C:
 	.word Diddy_StateRambiAttack+1
 _0806D520:
@@ -28562,7 +28580,7 @@ _0806D53A:
 	ldrsh r0, [r0, r1]
 	cmp r0, #0
 	bne _0806D550
-	ldr r2, _0806D54C @ =0x0806D8D1
+	ldr r2, _0806D54C @ =Diddy_StateRambiJump+1
 	b _0806D5AC
 _0806D54C:
 	.word Diddy_StateRambiJump+1
@@ -28580,7 +28598,7 @@ _0806D550:
 	ands r0, r1
 	cmp r0, #0
 	beq _0806D578
-	ldr r2, _0806D574 @ =0x0806DD0D
+	ldr r2, _0806D574 @ =Diddy_StateRambiChargeUp+1
 	str r2, [r5, #0x20]
 	movs r0, #0
 	b _0806D5AE
@@ -28599,7 +28617,7 @@ _0806D578:
 	cmp r0, #0
 	beq _0806D59C
 _0806D58E:
-	ldr r2, _0806D598 @ =0x0806CDB9
+	ldr r2, _0806D598 @ =Diddy_StateRambiIdle+1
 	str r2, [r5, #0x20]
 	movs r0, #0
 	b _0806D5AE
@@ -28614,7 +28632,7 @@ _0806D59C:
 	lsrs r0, r0, #0x10
 	cmp r0, #0
 	bne _0806D5C0
-	ldr r2, _0806D5BC @ =0x0806D12D
+	ldr r2, _0806D5BC @ =Diddy_StateRambiWalk+1
 _0806D5AC:
 	str r2, [r5, #0x20]
 _0806D5AE:
@@ -28631,7 +28649,7 @@ _0806D5C0:
 	adds r1, r4, #0
 	bl Diddy_RambiRunAccelX
 	ldr r1, [r4, #0x58]
-	ldr r0, _0806D5F4 @ =0x087FBC50
+	ldr r0, _0806D5F4 @ =gAnim_Diddy_RambiWalk_2
 	cmp r1, r0
 	beq _0806D642
 	movs r2, #0
@@ -28653,7 +28671,7 @@ _0806D5C0:
 	b _0806D622
 	.hword 0x0000 @ alignment padding
 _0806D5F4:
-	.word 0x087FBC50
+	.word gAnim_Diddy_RambiWalk_2
 _0806D5F8:
 	ldr r0, [r5, #0xc]
 	movs r1, #1
@@ -28687,19 +28705,19 @@ _0806D626:
 	movs r1, #1
 	orrs r0, r1
 	str r0, [r4, #0x50]
-	ldr r0, _0806D654 @ =0x087FBC50
+	ldr r0, _0806D654 @ =gAnim_Diddy_RambiWalk_2
 	str r0, [r4, #0x58]
 	ldr r0, [r5, #0x18]
 	movs r1, #0
 	str r1, [r0, #0x1c]
-	ldr r0, _0806D658 @ =0x087FA0F0
+	ldr r0, _0806D658 @ =gAnim_Rambi_RunAway
 	str r0, [r7]
 	mov r2, r8
 	ldr r0, [r2, #0x18]
 	str r1, [r0, #0x1c]
 _0806D642:
 	ldr r1, [r4, #0x58]
-	ldr r6, _0806D65C @ =0x087FBC48
+	ldr r6, _0806D65C @ =gAnim_Diddy_RambiCharge
 	cmp r1, r6
 	bne _0806D660
 	adds r0, r5, #0
@@ -28707,13 +28725,13 @@ _0806D642:
 	bl Diddy_RambiAnimRun
 	b _0806D6B4
 _0806D654:
-	.word 0x087FBC50
+	.word gAnim_Diddy_RambiWalk_2
 _0806D658:
-	.word 0x087FA0F0
+	.word gAnim_Rambi_RunAway
 _0806D65C:
-	.word 0x087FBC48
+	.word gAnim_Diddy_RambiCharge
 _0806D660:
-	ldr r0, _0806D678 @ =0x087FBC50
+	ldr r0, _0806D678 @ =gAnim_Diddy_RambiWalk_2
 	cmp r1, r0
 	bne _0806D67C
 	adds r0, r5, #0
@@ -28725,18 +28743,18 @@ _0806D660:
 	str r6, [r4, #0x58]
 	b _0806D6A4
 _0806D678:
-	.word 0x087FBC50
+	.word gAnim_Diddy_RambiWalk_2
 _0806D67C:
-	ldr r0, _0806D6DC @ =0x087FBC58
+	ldr r0, _0806D6DC @ =gAnim_Diddy_RambiTurn_1
 	cmp r1, r0
 	beq _0806D694
-	ldr r0, _0806D6E0 @ =0x087FBC68
+	ldr r0, _0806D6E0 @ =gAnim_Diddy_RambiLanding_1
 	cmp r1, r0
 	beq _0806D694
-	ldr r0, _0806D6E4 @ =0x087FBC60
+	ldr r0, _0806D6E4 @ =gAnim_Diddy_RambiTurn_2
 	cmp r1, r0
 	beq _0806D694
-	ldr r0, _0806D6E8 @ =0x087FBC70
+	ldr r0, _0806D6E8 @ =gAnim_Diddy_RambiLanding_2
 	cmp r1, r0
 	bne _0806D6B4
 _0806D694:
@@ -28745,13 +28763,13 @@ _0806D694:
 	bl Diddy_RambiAnimLanding
 	cmp r0, #0
 	beq _0806D6B4
-	ldr r0, _0806D6EC @ =0x087FBC48
+	ldr r0, _0806D6EC @ =gAnim_Diddy_RambiCharge
 	str r0, [r4, #0x58]
 _0806D6A4:
 	ldr r0, [r5, #0x18]
 	movs r1, #0
 	str r1, [r0, #0x1c]
-	ldr r0, _0806D6F0 @ =0x087FA0E8
+	ldr r0, _0806D6F0 @ =gAnim_Rambi_Charge
 	str r0, [r7]
 	mov r2, r8
 	ldr r0, [r2, #0x18]
@@ -28776,17 +28794,17 @@ _0806D6D0:
 	bx r0
 	.hword 0x0000 @ alignment padding
 _0806D6DC:
-	.word 0x087FBC58
+	.word gAnim_Diddy_RambiTurn_1
 _0806D6E0:
-	.word 0x087FBC68
+	.word gAnim_Diddy_RambiLanding_1
 _0806D6E4:
-	.word 0x087FBC60
+	.word gAnim_Diddy_RambiTurn_2
 _0806D6E8:
-	.word 0x087FBC70
+	.word gAnim_Diddy_RambiLanding_2
 _0806D6EC:
-	.word 0x087FBC48
+	.word gAnim_Diddy_RambiCharge
 _0806D6F0:
-	.word 0x087FA0E8
+	.word gAnim_Rambi_Charge
 
 	thumb_func_start Diddy_RambiRunAccelX
 Diddy_RambiRunAccelX:
@@ -28902,10 +28920,10 @@ Diddy_RambiAnimLanding:
 	ldr r2, [r0]
 	ldr r5, [r2, #0x7c]
 	ldr r1, [r4, #0x58]
-	ldr r0, _0806D7E0 @ =0x087FBC58
+	ldr r0, _0806D7E0 @ =gAnim_Diddy_RambiTurn_1
 	cmp r1, r0
 	beq _0806D7CA
-	ldr r0, _0806D7E4 @ =0x087FBC68
+	ldr r0, _0806D7E4 @ =gAnim_Diddy_RambiLanding_1
 	cmp r1, r0
 	bne _0806D810
 _0806D7CA:
@@ -28916,20 +28934,20 @@ _0806D7CA:
 	ldrsh r0, [r0, r1]
 	cmp r0, #0
 	beq _0806D7F0
-	ldr r0, _0806D7E8 @ =0x087FBC70
+	ldr r0, _0806D7E8 @ =gAnim_Diddy_RambiLanding_2
 	str r0, [r4, #0x58]
-	ldr r3, _0806D7EC @ =0x087FBC60
+	ldr r3, _0806D7EC @ =gAnim_Diddy_RambiTurn_2
 	b _0806D7F6
 _0806D7E0:
-	.word 0x087FBC58
+	.word gAnim_Diddy_RambiTurn_1
 _0806D7E4:
-	.word 0x087FBC68
+	.word gAnim_Diddy_RambiLanding_1
 _0806D7E8:
-	.word 0x087FBC70
+	.word gAnim_Diddy_RambiLanding_2
 _0806D7EC:
-	.word 0x087FBC60
+	.word gAnim_Diddy_RambiTurn_2
 _0806D7F0:
-	ldr r0, _0806D808 @ =0x087FBC60
+	ldr r0, _0806D808 @ =gAnim_Diddy_RambiTurn_2
 	str r0, [r4, #0x58]
 	adds r3, r0, #0
 _0806D7F6:
@@ -28938,23 +28956,23 @@ _0806D7F6:
 	str r1, [r0, #0x1c]
 	ldr r0, [r2, #0x18]
 	str r1, [r0, #0x1c]
-	ldr r0, _0806D80C @ =0x087FA100
+	ldr r0, _0806D80C @ =gAnim_Rambi_Landing_2
 	str r0, [r5]
 	b _0806D816
 	.hword 0x0000 @ alignment padding
 _0806D808:
-	.word 0x087FBC60
+	.word gAnim_Diddy_RambiTurn_2
 _0806D80C:
-	.word 0x087FA100
+	.word gAnim_Rambi_Landing_2
 _0806D810:
-	ldr r3, _0806D840 @ =0x087FBC60
+	ldr r3, _0806D840 @ =gAnim_Diddy_RambiTurn_2
 	cmp r1, r3
 	beq _0806D822
 _0806D816:
 	ldr r1, [r4, #0x58]
 	cmp r1, r3
 	beq _0806D822
-	ldr r0, _0806D844 @ =0x087FBC70
+	ldr r0, _0806D844 @ =gAnim_Diddy_RambiLanding_2
 	cmp r1, r0
 	bne _0806D848
 _0806D822:
@@ -28972,9 +28990,9 @@ _0806D822:
 	b _0806D84A
 	.hword 0x0000 @ alignment padding
 _0806D840:
-	.word 0x087FBC60
+	.word gAnim_Diddy_RambiTurn_2
 _0806D844:
-	.word 0x087FBC70
+	.word gAnim_Diddy_RambiLanding_2
 _0806D848:
 	movs r0, #0
 _0806D84A:
@@ -29076,18 +29094,18 @@ Diddy_StateRambiJump:
 	ldrsh r0, [r0, r1]
 	cmp r0, #0
 	beq _0806D8FC
-	ldr r0, _0806D8F8 @ =0x087FBC68
+	ldr r0, _0806D8F8 @ =gAnim_Diddy_RambiLanding_1
 	b _0806D8FE
 _0806D8F8:
-	.word 0x087FBC68
+	.word gAnim_Diddy_RambiLanding_1
 _0806D8FC:
-	ldr r0, _0806D944 @ =0x087FBC58
+	ldr r0, _0806D944 @ =gAnim_Diddy_RambiTurn_1
 _0806D8FE:
 	str r0, [r4, #0x58]
 	ldr r0, [r5, #0x18]
 	movs r1, #0
 	str r1, [r0, #0x1c]
-	ldr r0, _0806D948 @ =0x087FA0F8
+	ldr r0, _0806D948 @ =gAnim_Rambi_Landing_1
 	str r0, [r7]
 	ldr r0, [r6, #0x18]
 	str r1, [r0, #0x1c]
@@ -29119,9 +29137,9 @@ _0806D8FE:
 	strh r0, [r1]
 	b _0806D962
 _0806D944:
-	.word 0x087FBC58
+	.word gAnim_Diddy_RambiTurn_1
 _0806D948:
-	.word 0x087FA0F8
+	.word gAnim_Rambi_Landing_1
 _0806D94C:
 	ldr r0, _0806D990 @ =0xFFFFFB80
 	str r0, [r4, #0x28]
@@ -29186,7 +29204,7 @@ _0806D994:
 	cmp r0, #0
 	beq _0806D9D0
 _0806D9C8:
-	ldr r2, _0806D9CC @ =0x0806DB09
+	ldr r2, _0806D9CC @ =Diddy_StateRambiAttack+1
 	b _0806DA6A
 _0806D9CC:
 	.word Diddy_StateRambiAttack+1
@@ -29271,7 +29289,7 @@ _0806DA4C:
 	ands r0, r1
 	cmp r0, #0
 	beq _0806DA80
-	ldr r2, _0806DA7C @ =0x0806CDB9
+	ldr r2, _0806DA7C @ =Diddy_StateRambiIdle+1
 _0806DA6A:
 	str r2, [r5, #0x20]
 	movs r0, #0
@@ -29290,10 +29308,10 @@ _0806DA80:
 	b _0806DACC
 _0806DA8A:
 	ldr r1, [r4, #0x58]
-	ldr r0, _0806DAB0 @ =0x087FBC58
+	ldr r0, _0806DAB0 @ =gAnim_Diddy_RambiTurn_1
 	cmp r1, r0
 	beq _0806DA98
-	ldr r0, _0806DAB4 @ =0x087FBC68
+	ldr r0, _0806DAB4 @ =gAnim_Diddy_RambiLanding_1
 	cmp r1, r0
 	bne _0806DAB8
 _0806DA98:
@@ -29308,14 +29326,14 @@ _0806DA98:
 	b _0806DACC
 	.hword 0x0000 @ alignment padding
 _0806DAB0:
-	.word 0x087FBC58
+	.word gAnim_Diddy_RambiTurn_1
 _0806DAB4:
-	.word 0x087FBC68
+	.word gAnim_Diddy_RambiLanding_1
 _0806DAB8:
-	ldr r0, _0806DB00 @ =0x087FBC60
+	ldr r0, _0806DB00 @ =gAnim_Diddy_RambiTurn_2
 	cmp r1, r0
 	beq _0806DAC4
-	ldr r0, _0806DB04 @ =0x087FBC70
+	ldr r0, _0806DB04 @ =gAnim_Diddy_RambiLanding_2
 	cmp r1, r0
 	bne _0806DACC
 _0806DAC4:
@@ -29346,9 +29364,9 @@ _0806DAF8:
 	bx r0
 	.hword 0x0000 @ alignment padding
 _0806DB00:
-	.word 0x087FBC60
+	.word gAnim_Diddy_RambiTurn_2
 _0806DB04:
-	.word 0x087FBC70
+	.word gAnim_Diddy_RambiLanding_2
 
 	thumb_func_start Diddy_StateRambiAttack
 Diddy_StateRambiAttack:
@@ -29367,11 +29385,11 @@ Diddy_StateRambiAttack:
 	ldr r1, [r5, #0x78]
 	cmp r1, #0
 	bne _0806DBA8
-	ldr r0, _0806DB90 @ =0x087FBC78
+	ldr r0, _0806DB90 @ =gAnim_Diddy_RambiAttack
 	str r0, [r4, #0x58]
 	ldr r0, [r5, #0x18]
 	str r1, [r0, #0x1c]
-	ldr r0, _0806DB94 @ =0x087FA108
+	ldr r0, _0806DB94 @ =gAnim_Rambi_Attack
 	str r0, [r2]
 	ldr r0, [r7, #0x18]
 	str r1, [r0, #0x1c]
@@ -29422,9 +29440,9 @@ _0806DB62:
 	movs r0, #1
 	b _0806DBA6
 _0806DB90:
-	.word 0x087FBC78
+	.word gAnim_Diddy_RambiAttack
 _0806DB94:
-	.word 0x087FA108
+	.word gAnim_Rambi_Attack
 _0806DB98:
 	.word 0xFFFFFD80
 _0806DB9C:
@@ -29477,7 +29495,7 @@ _0806DBDE:
 	cmp r6, #0
 	beq _0806DC08
 _0806DBF8:
-	ldr r2, _0806DC04 @ =0x0806DB09
+	ldr r2, _0806DC04 @ =Diddy_StateRambiAttack+1
 	str r2, [r5, #0x20]
 	movs r0, #0
 	str r0, [r5, #0x78]
@@ -29514,16 +29532,16 @@ _0806DC08:
 	ands r0, r1
 	cmp r0, #0
 	beq _0806DC74
-	ldr r0, _0806DC68 @ =0x087FBC48
+	ldr r0, _0806DC68 @ =gAnim_Diddy_RambiCharge
 	str r0, [r4, #0x58]
 	ldr r0, [r5, #0x18]
 	str r6, [r0, #0x1c]
-	ldr r0, _0806DC6C @ =0x087FA0E8
+	ldr r0, _0806DC6C @ =gAnim_Rambi_Charge
 	mov r1, r8
 	str r0, [r1]
 	ldr r0, [r7, #0x18]
 	str r6, [r0, #0x1c]
-	ldr r2, _0806DC70 @ =0x0806CDB9
+	ldr r2, _0806DC70 @ =Diddy_StateRambiIdle+1
 	str r2, [r5, #0x20]
 	str r6, [r5, #0x78]
 _0806DC5C:
@@ -29533,9 +29551,9 @@ _0806DC5C:
 	b _0806DCFE
 	.hword 0x0000 @ alignment padding
 _0806DC68:
-	.word 0x087FBC48
+	.word gAnim_Diddy_RambiCharge
 _0806DC6C:
-	.word 0x087FA0E8
+	.word gAnim_Rambi_Charge
 _0806DC70:
 	.word Diddy_StateRambiIdle+1
 _0806DC74:
@@ -29631,14 +29649,14 @@ Diddy_StateRambiChargeUp:
 	cmp r1, #0
 	bne _0806DD4C
 	ldr r0, [r6, #0x58]
-	ldr r2, _0806DD70 @ =0x087FBC38
+	ldr r2, _0806DD70 @ =gAnim_Diddy_RambiChargeUp
 	cmp r0, r2
 	beq _0806DD38
 	str r2, [r6, #0x58]
 	ldr r0, [r5, #0x18]
 	str r1, [r0, #0x1c]
 _0806DD38:
-	ldr r0, _0806DD74 @ =0x087FA110
+	ldr r0, _0806DD74 @ =gAnim_Rambi_ChargeUp_1
 	mov r2, sb
 	str r0, [r2]
 	ldr r0, [r7, #0x18]
@@ -29665,16 +29683,16 @@ _0806DD4C:
 	ldrb r0, [r0]
 	cmp r0, #1
 	bls _0806DD7C
-	ldr r2, _0806DD78 @ =0x0806DEE1
+	ldr r2, _0806DD78 @ =Diddy_StateRambiCharge+1
 	b _0806DD7E
 _0806DD70:
-	.word 0x087FBC38
+	.word gAnim_Diddy_RambiChargeUp
 _0806DD74:
-	.word 0x087FA110
+	.word gAnim_Rambi_ChargeUp_1
 _0806DD78:
 	.word Diddy_StateRambiCharge+1
 _0806DD7C:
-	ldr r2, _0806DD8C @ =0x0806CDB9
+	ldr r2, _0806DD8C @ =Diddy_StateRambiIdle+1
 _0806DD7E:
 	str r2, [r5, #0x20]
 	str r1, [r5, #0x78]
@@ -29687,7 +29705,7 @@ _0806DD8C:
 _0806DD90:
 	mov r0, sb
 	ldr r1, [r0]
-	ldr r0, _0806DDC4 @ =0x087FA110
+	ldr r0, _0806DDC4 @ =gAnim_Rambi_ChargeUp_1
 	cmp r1, r0
 	bne _0806DDCC
 	ldr r1, [r6, #0x58]
@@ -29703,7 +29721,7 @@ _0806DD90:
 	bne _0806DDB6
 	b _0806DEB6
 _0806DDB6:
-	ldr r0, _0806DDC8 @ =0x087FA118
+	ldr r0, _0806DDC8 @ =gAnim_Rambi_ChargeUp_2
 	mov r1, sb
 	str r0, [r1]
 	ldr r1, [r7, #0x18]
@@ -29711,11 +29729,11 @@ _0806DDB6:
 	str r0, [r1, #0x1c]
 	b _0806DEB6
 _0806DDC4:
-	.word 0x087FA110
+	.word gAnim_Rambi_ChargeUp_1
 _0806DDC8:
-	.word 0x087FA118
+	.word gAnim_Rambi_ChargeUp_2
 _0806DDCC:
-	ldr r0, _0806DE3C @ =0x087FA118
+	ldr r0, _0806DE3C @ =gAnim_Rambi_ChargeUp_2
 	cmp r1, r0
 	bne _0806DEB6
 	movs r2, #0xcd
@@ -29771,7 +29789,7 @@ _0806DDCC:
 	ldr r0, _0806DE40 @ =0x0000FFC0
 	b _0806DE46
 _0806DE3C:
-	.word 0x087FA118
+	.word gAnim_Rambi_ChargeUp_2
 _0806DE40:
 	.word 0x0000FFC0
 _0806DE44:
@@ -29883,14 +29901,14 @@ _0806DF10:
 	str r0, [r5, #0x24]
 _0806DF12:
 	ldr r0, [r5, #0x58]
-	ldr r1, _0806DF5C @ =0x087FBC48
+	ldr r1, _0806DF5C @ =gAnim_Diddy_RambiCharge
 	cmp r0, r1
 	beq _0806DF2A
 	str r1, [r5, #0x58]
 	ldr r0, [r4, #0x18]
 	movs r1, #0
 	str r1, [r0, #0x1c]
-	ldr r0, _0806DF60 @ =0x087FA0E8
+	ldr r0, _0806DF60 @ =gAnim_Rambi_Charge
 	str r0, [r7]
 	ldr r0, [r6, #0x18]
 	str r1, [r0, #0x1c]
@@ -29917,14 +29935,14 @@ _0806DF2A:
 	cmp r6, #0
 	beq _0806DF68
 _0806DF54:
-	ldr r2, _0806DF64 @ =0x0806E065
+	ldr r2, _0806DF64 @ =Diddy_StateRambiChargeJump+1
 	b _0806DFB4
 _0806DF58:
 	.word 0xFFFFFC80
 _0806DF5C:
-	.word 0x087FBC48
+	.word gAnim_Diddy_RambiCharge
 _0806DF60:
-	.word 0x087FA0E8
+	.word gAnim_Rambi_Charge
 _0806DF64:
 	.word Diddy_StateRambiChargeJump+1
 _0806DF68:
@@ -29940,7 +29958,7 @@ _0806DF68:
 	beq _0806DF8C
 _0806DF7E:
 	str r6, [r5, #0x24]
-	ldr r2, _0806DF88 @ =0x0806CDB9
+	ldr r2, _0806DF88 @ =Diddy_StateRambiIdle+1
 	str r2, [r4, #0x20]
 	str r6, [r4, #0x78]
 	b _0806DFBA
@@ -29968,7 +29986,7 @@ _0806DFA4:
 	cmp r0, #0
 	beq _0806DFC8
 _0806DFB2:
-	ldr r2, _0806DFC4 @ =0x0806CDB9
+	ldr r2, _0806DFC4 @ =Diddy_StateRambiIdle+1
 _0806DFB4:
 	str r2, [r4, #0x20]
 	movs r0, #0
@@ -29982,7 +30000,7 @@ _0806DFC4:
 	.word Diddy_StateRambiIdle+1
 _0806DFC8:
 	ldr r1, [r5, #0x58]
-	ldr r0, _0806DFFC @ =0x087FBC48
+	ldr r0, _0806DFFC @ =gAnim_Diddy_RambiCharge
 	cmp r1, r0
 	bne _0806DFD8
 	adds r0, r4, #0
@@ -30006,7 +30024,7 @@ _0806DFF4:
 	bx r0
 	.hword 0x0000 @ alignment padding
 _0806DFFC:
-	.word 0x087FBC48
+	.word gAnim_Diddy_RambiCharge
 
 	thumb_func_start Diddy_RambiAnimCharge
 Diddy_RambiAnimCharge:
@@ -30076,11 +30094,11 @@ Diddy_StateRambiChargeJump:
 	ldr r4, [r6, #0x78]
 	cmp r4, #0
 	bne _0806E0CA
-	ldr r0, _0806E0DC @ =0x087FBC58
+	ldr r0, _0806E0DC @ =gAnim_Diddy_RambiTurn_1
 	str r0, [r5, #0x58]
 	ldr r0, [r6, #0x18]
 	str r4, [r0, #0x1c]
-	ldr r0, _0806E0E0 @ =0x087FA0F8
+	ldr r0, _0806E0E0 @ =gAnim_Rambi_Landing_1
 	str r0, [r3]
 	ldr r0, [r7, #0x18]
 	str r4, [r0, #0x1c]
@@ -30119,12 +30137,12 @@ _0806E0CA:
 	ldrsh r3, [r0, r1]
 	cmp r3, #0
 	beq _0806E0EC
-	ldr r2, _0806E0E8 @ =0x0806E065
+	ldr r2, _0806E0E8 @ =Diddy_StateRambiChargeJump+1
 	b _0806E1AA
 _0806E0DC:
-	.word 0x087FBC58
+	.word gAnim_Diddy_RambiTurn_1
 _0806E0E0:
-	.word 0x087FA0F8
+	.word gAnim_Rambi_Landing_1
 _0806E0E4:
 	.word 0xFFFFFB80
 _0806E0E8:
@@ -30139,7 +30157,7 @@ _0806E0EC:
 	cmp r0, #0
 	beq _0806E10C
 	str r3, [r5, #0x24]
-	ldr r2, _0806E108 @ =0x0806CDB9
+	ldr r2, _0806E108 @ =Diddy_StateRambiIdle+1
 	str r2, [r6, #0x20]
 	str r3, [r6, #0x78]
 	b _0806E1B0
@@ -30171,7 +30189,7 @@ _0806E128:
 	cmp r0, #0
 	beq _0806E144
 _0806E138:
-	ldr r2, _0806E140 @ =0x0806D8D1
+	ldr r2, _0806E140 @ =Diddy_StateRambiJump+1
 	str r2, [r6, #0x20]
 	b _0806E1B0
 	.hword 0x0000 @ alignment padding
@@ -30232,7 +30250,7 @@ _0806E18E:
 	ands r0, r1
 	cmp r0, #0
 	beq _0806E1C0
-	ldr r2, _0806E1BC @ =0x0806DEE1
+	ldr r2, _0806E1BC @ =Diddy_StateRambiCharge+1
 _0806E1AA:
 	str r2, [r6, #0x20]
 	movs r0, #0
@@ -30252,10 +30270,10 @@ _0806E1C0:
 	b _0806E20C
 _0806E1CA:
 	ldr r1, [r5, #0x58]
-	ldr r0, _0806E1F0 @ =0x087FBC58
+	ldr r0, _0806E1F0 @ =gAnim_Diddy_RambiTurn_1
 	cmp r1, r0
 	beq _0806E1D8
-	ldr r0, _0806E1F4 @ =0x087FBC68
+	ldr r0, _0806E1F4 @ =gAnim_Diddy_RambiLanding_1
 	cmp r1, r0
 	bne _0806E1F8
 _0806E1D8:
@@ -30270,14 +30288,14 @@ _0806E1D8:
 	bl Actor_SetScript
 	b _0806E20C
 _0806E1F0:
-	.word 0x087FBC58
+	.word gAnim_Diddy_RambiTurn_1
 _0806E1F4:
-	.word 0x087FBC68
+	.word gAnim_Diddy_RambiLanding_1
 _0806E1F8:
-	ldr r0, _0806E244 @ =0x087FBC60
+	ldr r0, _0806E244 @ =gAnim_Diddy_RambiTurn_2
 	cmp r1, r0
 	beq _0806E204
-	ldr r0, _0806E248 @ =0x087FBC70
+	ldr r0, _0806E248 @ =gAnim_Diddy_RambiLanding_2
 	cmp r1, r0
 	bne _0806E20C
 _0806E204:
@@ -30310,9 +30328,9 @@ _0806E238:
 	pop {r0}
 	bx r0
 _0806E244:
-	.word 0x087FBC60
+	.word gAnim_Diddy_RambiTurn_2
 _0806E248:
-	.word 0x087FBC70
+	.word gAnim_Diddy_RambiLanding_2
 
 	thumb_func_start Diddy_StateEnguardeIdle
 Diddy_StateEnguardeIdle:
@@ -30378,7 +30396,7 @@ _0806E2B6:
 	cmp r0, #0
 	beq _0806E2CC
 _0806E2C4:
-	ldr r2, _0806E2C8 @ =0x0806E805
+	ldr r2, _0806E2C8 @ =Diddy_StateEnguardeAttack+1
 	b _0806E2FC
 _0806E2C8:
 	.word Diddy_StateEnguardeAttack+1
@@ -30394,7 +30412,7 @@ _0806E2CC:
 	ldr r0, [r0]
 	cmp r0, #0
 	bne _0806E2EC
-	ldr r2, _0806E2E8 @ =0x0806EA6D
+	ldr r2, _0806E2E8 @ =Diddy_StateEnguardeCharge+1
 	str r2, [r5, #0x20]
 	b _0806E300
 _0806E2E8:
@@ -30407,7 +30425,7 @@ _0806E2EC:
 	ands r0, r1
 	cmp r0, #0
 	beq _0806E310
-	ldr r2, _0806E30C @ =0x0806E4ED
+	ldr r2, _0806E30C @ =Diddy_StateEnguardeMove+1
 _0806E2FC:
 	str r2, [r5, #0x20]
 	movs r0, #0
@@ -30427,20 +30445,20 @@ _0806E310:
 	adds r1, r4, #0
 	bl Diddy_EnguardeSlowDownX
 	ldr r1, [r4, #0x58]
-	ldr r0, _0806E38C @ =0x087FBCA8
+	ldr r0, _0806E38C @ =gAnim_Diddy_EnguardeAttack_1
 	cmp r1, r0
 	beq _0806E338
-	ldr r0, _0806E390 @ =0x087FBCB0
+	ldr r0, _0806E390 @ =gAnim_Diddy_EnguardeAttack_2
 	cmp r1, r0
 	beq _0806E338
 	ldr r1, [r7]
-	ldr r0, _0806E394 @ =0x087FA148
-	ldr r2, _0806E398 @ =0x087FBC98
+	ldr r0, _0806E394 @ =gAnim_Enguarde_Charge
+	ldr r2, _0806E398 @ =gAnim_Diddy_EnguardeSuperDash
 	cmp r1, r0
 	bne _0806E354
 _0806E338:
 	ldr r0, [r4, #0x58]
-	ldr r2, _0806E398 @ =0x087FBC98
+	ldr r2, _0806E398 @ =gAnim_Diddy_EnguardeSuperDash
 	cmp r0, r2
 	beq _0806E348
 	str r2, [r4, #0x58]
@@ -30448,7 +30466,7 @@ _0806E338:
 	movs r0, #0
 	str r0, [r1, #0x1c]
 _0806E348:
-	ldr r0, _0806E39C @ =0x087FA128
+	ldr r0, _0806E39C @ =gAnim_Enguarde_Wait
 	str r0, [r7]
 	mov r0, r8
 	ldr r1, [r0, #0x18]
@@ -30459,7 +30477,7 @@ _0806E354:
 	adds r6, r2, #0
 	cmp r1, r6
 	beq _0806E382
-	ldr r0, _0806E3A0 @ =0x087FBCA0
+	ldr r0, _0806E3A0 @ =gAnim_Diddy_EnguardeMove
 	cmp r1, r0
 	bne _0806E3A4
 	adds r0, r5, #0
@@ -30472,7 +30490,7 @@ _0806E354:
 	ldr r0, [r5, #0x18]
 	movs r1, #0
 	str r1, [r0, #0x1c]
-	ldr r0, _0806E39C @ =0x087FA128
+	ldr r0, _0806E39C @ =gAnim_Enguarde_Wait
 	str r0, [r7]
 	mov r2, r8
 	ldr r0, [r2, #0x18]
@@ -30483,26 +30501,26 @@ _0806E382:
 	bl Diddy_EnguardeAnimSwim
 	b _0806E3C4
 _0806E38C:
-	.word 0x087FBCA8
+	.word gAnim_Diddy_EnguardeAttack_1
 _0806E390:
-	.word 0x087FBCB0
+	.word gAnim_Diddy_EnguardeAttack_2
 _0806E394:
-	.word 0x087FA148
+	.word gAnim_Enguarde_Charge
 _0806E398:
-	.word 0x087FBC98
+	.word gAnim_Diddy_EnguardeSuperDash
 _0806E39C:
-	.word 0x087FA128
+	.word gAnim_Enguarde_Wait
 _0806E3A0:
-	.word 0x087FBCA0
+	.word gAnim_Diddy_EnguardeMove
 _0806E3A4:
-	ldr r0, _0806E3F0 @ =0x087FBCB8
+	ldr r0, _0806E3F0 @ =gAnim_Diddy_EnguardeIdle
 	cmp r1, r0
 	bne _0806E3C4
 	str r2, [r4, #0x58]
 	ldr r0, [r5, #0x18]
 	movs r1, #0
 	str r1, [r0, #0x1c]
-	ldr r0, _0806E3F4 @ =0x087FA128
+	ldr r0, _0806E3F4 @ =gAnim_Enguarde_Wait
 	str r0, [r7]
 	mov r2, r8
 	ldr r0, [r2, #0x18]
@@ -30534,9 +30552,9 @@ _0806E3D6:
 	b _0806E408
 	.hword 0x0000 @ alignment padding
 _0806E3F0:
-	.word 0x087FBCB8
+	.word gAnim_Diddy_EnguardeIdle
 _0806E3F4:
-	.word 0x087FA128
+	.word gAnim_Enguarde_Wait
 _0806E3F8:
 	.word gGameState
 _0806E3FC:
@@ -30695,10 +30713,10 @@ Diddy_StateEnguardeMove:
 	cmp r2, #0
 	bne _0806E53C
 	ldr r1, [r5, #0x58]
-	ldr r0, _0806E578 @ =0x087FBCA0
+	ldr r0, _0806E578 @ =gAnim_Diddy_EnguardeMove
 	cmp r1, r0
 	beq _0806E520
-	ldr r0, _0806E57C @ =0x087FBC98
+	ldr r0, _0806E57C @ =gAnim_Diddy_EnguardeSuperDash
 	cmp r1, r0
 	beq _0806E520
 	str r0, [r5, #0x58]
@@ -30707,10 +30725,10 @@ Diddy_StateEnguardeMove:
 _0806E520:
 	mov r0, r8
 	ldr r1, [r0]
-	ldr r2, _0806E580 @ =0x087FA128
+	ldr r2, _0806E580 @ =gAnim_Enguarde_Wait
 	cmp r1, r2
 	beq _0806E53C
-	ldr r0, _0806E584 @ =0x087FA130
+	ldr r0, _0806E584 @ =gAnim_Enguarde_Attack_1
 	cmp r1, r0
 	beq _0806E53C
 	mov r1, r8
@@ -30750,13 +30768,13 @@ _0806E53C:
 	b _0806E7F8
 	.hword 0x0000 @ alignment padding
 _0806E578:
-	.word 0x087FBCA0
+	.word gAnim_Diddy_EnguardeMove
 _0806E57C:
-	.word 0x087FBC98
+	.word gAnim_Diddy_EnguardeSuperDash
 _0806E580:
-	.word 0x087FA128
+	.word gAnim_Enguarde_Wait
 _0806E584:
-	.word 0x087FA130
+	.word gAnim_Enguarde_Attack_1
 _0806E588:
 	adds r1, r5, #0
 	adds r1, #0x4c
@@ -30781,7 +30799,7 @@ _0806E5A4:
 	cmp r0, #0
 	beq _0806E5C0
 _0806E5B2:
-	ldr r2, _0806E5BC @ =0x0806E805
+	ldr r2, _0806E5BC @ =Diddy_StateEnguardeAttack+1
 	str r2, [r4, #0x20]
 	movs r0, #0
 	b _0806E66A
@@ -30800,7 +30818,7 @@ _0806E5C0:
 	ldr r0, [r0]
 	cmp r0, #0
 	bne _0806E5E0
-	ldr r2, _0806E5DC @ =0x0806EA6D
+	ldr r2, _0806E5DC @ =Diddy_StateEnguardeCharge+1
 	b _0806E668
 	.hword 0x0000 @ alignment padding
 _0806E5DC:
@@ -30870,7 +30888,7 @@ _0806E65C:
 	ands r0, r2
 	cmp r0, #0
 	bne _0806E67C
-	ldr r2, _0806E678 @ =0x0806E24D
+	ldr r2, _0806E678 @ =Diddy_StateEnguardeIdle+1
 _0806E668:
 	str r2, [r4, #0x20]
 _0806E66A:
@@ -30884,7 +30902,7 @@ _0806E678:
 	.word Diddy_StateEnguardeIdle+1
 _0806E67C:
 	ldr r0, [r5, #0x58]
-	ldr r3, _0806E6C4 @ =0x087FBCA0
+	ldr r3, _0806E6C4 @ =gAnim_Diddy_EnguardeMove
 	cmp r0, r3
 	beq _0806E750
 	movs r0, #0x30
@@ -30921,7 +30939,7 @@ _0806E6BA:
 	beq _0806E738
 	b _0806E70E
 _0806E6C4:
-	.word 0x087FBCA0
+	.word gAnim_Diddy_EnguardeMove
 _0806E6C8:
 	movs r0, #0x20
 	ands r0, r2
@@ -30993,7 +31011,7 @@ _0806E73C:
 	ldr r0, [r4, #0x18]
 	movs r1, #0
 	str r1, [r0, #0x1c]
-	ldr r0, _0806E764 @ =0x087FA130
+	ldr r0, _0806E764 @ =gAnim_Enguarde_Attack_1
 	mov r2, r8
 	str r0, [r2]
 	mov r2, sb
@@ -31001,7 +31019,7 @@ _0806E73C:
 	str r1, [r0, #0x1c]
 _0806E750:
 	ldr r0, [r5, #0x58]
-	ldr r6, _0806E768 @ =0x087FBC98
+	ldr r6, _0806E768 @ =gAnim_Diddy_EnguardeSuperDash
 	cmp r0, r6
 	bne _0806E76C
 	adds r0, r4, #0
@@ -31010,9 +31028,9 @@ _0806E750:
 	b _0806E79A
 	.hword 0x0000 @ alignment padding
 _0806E764:
-	.word 0x087FA130
+	.word gAnim_Enguarde_Attack_1
 _0806E768:
-	.word 0x087FBC98
+	.word gAnim_Diddy_EnguardeSuperDash
 _0806E76C:
 	cmp r0, r3
 	bne _0806E79A
@@ -31026,7 +31044,7 @@ _0806E76C:
 	ldr r0, [r4, #0x18]
 	movs r1, #0
 	str r1, [r0, #0x1c]
-	ldr r0, _0806E7C4 @ =0x087FA128
+	ldr r0, _0806E7C4 @ =gAnim_Enguarde_Wait
 	mov r2, r8
 	str r0, [r2]
 	mov r2, sb
@@ -31058,7 +31076,7 @@ _0806E7AC:
 	bl Hitbox_Init
 	b _0806E7D8
 _0806E7C4:
-	.word 0x087FA128
+	.word gAnim_Enguarde_Wait
 _0806E7C8:
 	.word gGameState
 _0806E7CC:
@@ -31111,7 +31129,7 @@ Diddy_StateEnguardeAttack:
 	b _0806E958
 _0806E824:
 	ldr r1, [r2]
-	ldr r0, _0806E858 @ =0x087FA130
+	ldr r0, _0806E858 @ =gAnim_Enguarde_Attack_1
 	ldr r4, [r5, #0x18]
 	cmp r1, r0
 	bne _0806E920
@@ -31137,7 +31155,7 @@ _0806E824:
 	b _0806E890
 	.hword 0x0000 @ alignment padding
 _0806E858:
-	.word 0x087FA130
+	.word gAnim_Enguarde_Attack_1
 _0806E85C:
 	ldr r0, [r7, #0xc]
 	movs r1, #2
@@ -31256,19 +31274,19 @@ _0806E920:
 	ldrsh r0, [r0, r1]
 	cmp r0, #0
 	bne _0806E938
-	ldr r0, _0806E934 @ =0x087FBCA8
+	ldr r0, _0806E934 @ =gAnim_Diddy_EnguardeAttack_1
 	b _0806E93A
 	.hword 0x0000 @ alignment padding
 _0806E934:
-	.word 0x087FBCA8
+	.word gAnim_Diddy_EnguardeAttack_1
 _0806E938:
-	ldr r0, _0806E998 @ =0x087FBCB0
+	ldr r0, _0806E998 @ =gAnim_Diddy_EnguardeAttack_2
 _0806E93A:
 	str r0, [r6, #0x58]
 	ldr r0, [r7, #0x18]
 	movs r1, #0
 	str r1, [r0, #0x1c]
-	ldr r0, _0806E99C @ =0x087FA138
+	ldr r0, _0806E99C @ =gAnim_Enguarde_Attack_2
 	mov r2, sb
 	str r0, [r2]
 	str r1, [r4, #0x1c]
@@ -31300,7 +31318,7 @@ _0806E958:
 	bl Actor_SetScript
 	cmp r0, #0
 	beq _0806E9A4
-	ldr r2, _0806E9A0 @ =0x0806E4ED
+	ldr r2, _0806E9A0 @ =Diddy_StateEnguardeMove+1
 	str r2, [r7, #0x20]
 	mov r0, r8
 	str r0, [r7, #0x78]
@@ -31310,9 +31328,9 @@ _0806E958:
 	b _0806EA60
 	.hword 0x0000 @ alignment padding
 _0806E998:
-	.word 0x087FBCB0
+	.word gAnim_Diddy_EnguardeAttack_2
 _0806E99C:
-	.word 0x087FA138
+	.word gAnim_Enguarde_Attack_2
 _0806E9A0:
 	.word Diddy_StateEnguardeMove+1
 _0806E9A4:
@@ -31441,7 +31459,7 @@ Diddy_StateEnguardeCharge:
 	cmp r0, #0
 	bne _0806EB04
 	ldr r1, [r2]
-	ldr r0, _0806EAC0 @ =0x087FA130
+	ldr r0, _0806EAC0 @ =gAnim_Enguarde_Attack_1
 	ldr r2, [r6, #0x18]
 	cmp r1, r0
 	bne _0806EAE2
@@ -31467,7 +31485,7 @@ Diddy_StateEnguardeCharge:
 	ands r0, r1
 	b _0806EAE0
 _0806EAC0:
-	.word 0x087FA130
+	.word gAnim_Enguarde_Attack_1
 _0806EAC4:
 	movs r3, #0xc2
 	lsls r3, r3, #1
@@ -31488,7 +31506,7 @@ _0806EAE0:
 	str r0, [r6, #0xc]
 _0806EAE2:
 	ldr r0, [r5, #0x58]
-	ldr r1, _0806EB40 @ =0x087FBC98
+	ldr r1, _0806EB40 @ =gAnim_Diddy_EnguardeSuperDash
 	cmp r0, r1
 	beq _0806EAF2
 	str r1, [r5, #0x58]
@@ -31496,7 +31514,7 @@ _0806EAE2:
 	movs r0, #0
 	str r0, [r1, #0x1c]
 _0806EAF2:
-	ldr r0, _0806EB44 @ =0x087FA148
+	ldr r0, _0806EB44 @ =gAnim_Enguarde_Charge
 	mov r1, r8
 	str r0, [r1]
 	movs r0, #0
@@ -31534,17 +31552,17 @@ _0806EB18:
 	ldrb r0, [r0]
 	cmp r0, #1
 	bls _0806EB4C
-	ldr r2, _0806EB48 @ =0x0806EC25
+	ldr r2, _0806EB48 @ =Diddy_StateEnguardeSuperDash+1
 	b _0806EB4E
 	.hword 0x0000 @ alignment padding
 _0806EB40:
-	.word 0x087FBC98
+	.word gAnim_Diddy_EnguardeSuperDash
 _0806EB44:
-	.word 0x087FA148
+	.word gAnim_Enguarde_Charge
 _0806EB48:
 	.word Diddy_StateEnguardeSuperDash+1
 _0806EB4C:
-	ldr r2, _0806EB5C @ =0x0806E4ED
+	ldr r2, _0806EB5C @ =Diddy_StateEnguardeMove+1
 _0806EB4E:
 	str r2, [r7, #0x20]
 	str r1, [r7, #0x78]
@@ -31557,7 +31575,7 @@ _0806EB5C:
 _0806EB60:
 	mov r0, r8
 	ldr r1, [r0]
-	ldr r0, _0806EBE0 @ =0x087FA148
+	ldr r0, _0806EBE0 @ =gAnim_Enguarde_Charge
 	cmp r1, r0
 	bne _0806EBC8
 	mov sb, r2
@@ -31617,7 +31635,7 @@ _0806EBC8:
 	bl Hitbox_Init
 	b _0806EBF4
 _0806EBE0:
-	.word 0x087FA148
+	.word gAnim_Enguarde_Charge
 _0806EBE4:
 	.word gGameState
 _0806EBE8:
@@ -31666,14 +31684,14 @@ Diddy_StateEnguardeSuperDash:
 	cmp r1, #0
 	bne _0806EC84
 	ldr r0, [r5, #0x58]
-	ldr r2, _0806EC78 @ =0x087FBC98
+	ldr r2, _0806EC78 @ =gAnim_Diddy_EnguardeSuperDash
 	cmp r0, r2
 	beq _0806EC48
 	str r2, [r5, #0x58]
 	ldr r0, [r4, #0x18]
 	str r1, [r0, #0x1c]
 _0806EC48:
-	ldr r0, _0806EC7C @ =0x087FA128
+	ldr r0, _0806EC7C @ =gAnim_Enguarde_Wait
 	str r0, [r6]
 	ldr r0, [r3, #0x18]
 	str r1, [r0, #0x1c]
@@ -31696,9 +31714,9 @@ _0806EC48:
 	lsls r0, r0, #3
 	b _0806EC82
 _0806EC78:
-	.word 0x087FBC98
+	.word gAnim_Diddy_EnguardeSuperDash
 _0806EC7C:
-	.word 0x087FA128
+	.word gAnim_Enguarde_Wait
 _0806EC80:
 	ldr r0, _0806EC9C @ =0xFFFFFB00
 _0806EC82:
@@ -31713,7 +31731,7 @@ _0806EC84:
 	beq _0806ECA4
 	movs r0, #0
 	str r0, [r5, #0x24]
-	ldr r2, _0806ECA0 @ =0x0806E24D
+	ldr r2, _0806ECA0 @ =Diddy_StateEnguardeIdle+1
 	str r2, [r4, #0x20]
 	b _0806ECDE
 _0806EC9C:
@@ -31749,7 +31767,7 @@ _0806ECCA:
 	cmp r0, #0
 	beq _0806ECF0
 _0806ECD8:
-	ldr r2, _0806ECEC @ =0x0806E24D
+	ldr r2, _0806ECEC @ =Diddy_StateEnguardeIdle+1
 	str r2, [r4, #0x20]
 	movs r0, #0
 _0806ECDE:
@@ -32014,7 +32032,7 @@ _0806EE9C:
 	cmp r3, #0
 	beq _0806EEC4
 _0806EEBC:
-	ldr r2, _0806EEC0 @ =0x0806F7BD
+	ldr r2, _0806EEC0 @ =Diddy_StateRattlyJump+1
 	b _0806EEF4
 _0806EEC0:
 	.word Diddy_StateRattlyJump+1
@@ -32031,7 +32049,7 @@ _0806EEC4:
 	ands r0, r1
 	cmp r0, #0
 	beq _0806EEE8
-	ldr r2, _0806EEE4 @ =0x0806F9C9
+	ldr r2, _0806EEE4 @ =Diddy_StateRattlySuperJumpCharge+1
 	str r2, [r5, #0x20]
 	str r3, [r5, #0x78]
 	b _0806EEFA
@@ -32043,7 +32061,7 @@ _0806EEE8:
 	ands r4, r0
 	cmp r4, #0
 	beq _0806EF08
-	ldr r2, _0806EF04 @ =0x0806F0B9
+	ldr r2, _0806EF04 @ =Diddy_StateRattlyWalk+1
 _0806EEF4:
 	str r2, [r5, #0x20]
 	movs r0, #0
@@ -32064,16 +32082,16 @@ _0806EF08:
 	cmp r0, #0x1f
 	bgt _0806EF3E
 	ldr r1, [r7]
-	ldr r2, _0806EF80 @ =0x087FA158
+	ldr r2, _0806EF80 @ =gAnim_Rattly_RunAway_1
 	cmp r1, r2
 	beq _0806EF3E
-	ldr r0, _0806EF84 @ =0x087FA160
+	ldr r0, _0806EF84 @ =gAnim_Rattly_Landing_1
 	cmp r1, r0
 	beq _0806EF3E
-	ldr r0, _0806EF88 @ =0x087FA168
+	ldr r0, _0806EF88 @ =gAnim_Rattly_Landing_2
 	cmp r1, r0
 	beq _0806EF3E
-	ldr r0, _0806EF8C @ =0x087FBCC0
+	ldr r0, _0806EF8C @ =gAnim_Diddy_RattlyHop
 	str r0, [r6, #0x58]
 	ldr r0, [r5, #0x18]
 	str r4, [r0, #0x1c]
@@ -32083,11 +32101,11 @@ _0806EF08:
 	str r4, [r0, #0x1c]
 _0806EF3E:
 	ldr r1, [r7]
-	ldr r0, _0806EF90 @ =0x087FA188
-	ldr r2, _0806EF80 @ =0x087FA158
+	ldr r0, _0806EF90 @ =gAnim_Rattly_Hop
+	ldr r2, _0806EF80 @ =gAnim_Rattly_RunAway_1
 	cmp r1, r0
 	bne _0806EF5A
-	ldr r0, _0806EF8C @ =0x087FBCC0
+	ldr r0, _0806EF8C @ =gAnim_Diddy_RattlyHop
 	str r0, [r6, #0x58]
 	ldr r0, [r5, #0x18]
 	movs r1, #0
@@ -32115,20 +32133,20 @@ _0806EF5A:
 	b _0806F042
 	.hword 0x0000 @ alignment padding
 _0806EF80:
-	.word 0x087FA158
+	.word gAnim_Rattly_RunAway_1
 _0806EF84:
-	.word 0x087FA160
+	.word gAnim_Rattly_Landing_1
 _0806EF88:
-	.word 0x087FA168
+	.word gAnim_Rattly_Landing_2
 _0806EF8C:
-	.word 0x087FBCC0
+	.word gAnim_Diddy_RattlyHop
 _0806EF90:
-	.word 0x087FA188
+	.word gAnim_Rattly_Hop
 _0806EF94:
-	ldr r0, _0806EFBC @ =0x087FA160
+	ldr r0, _0806EFBC @ =gAnim_Rattly_Landing_1
 	cmp r4, r0
 	beq _0806EFA0
-	ldr r0, _0806EFC0 @ =0x087FA168
+	ldr r0, _0806EFC0 @ =gAnim_Rattly_Landing_2
 	cmp r4, r0
 	bne _0806EFC8
 _0806EFA0:
@@ -32137,7 +32155,7 @@ _0806EFA0:
 	bl Diddy_RattlyAnimLanding
 	cmp r0, #0
 	beq _0806F042
-	ldr r0, _0806EFC4 @ =0x087FBCC0
+	ldr r0, _0806EFC4 @ =gAnim_Diddy_RattlyHop
 	str r0, [r6, #0x58]
 	ldr r0, [r5, #0x18]
 	movs r1, #0
@@ -32146,19 +32164,19 @@ _0806EFA0:
 	str r0, [r7]
 	b _0806F03C
 _0806EFBC:
-	.word 0x087FA160
+	.word gAnim_Rattly_Landing_1
 _0806EFC0:
-	.word 0x087FA168
+	.word gAnim_Rattly_Landing_2
 _0806EFC4:
-	.word 0x087FBCC0
+	.word gAnim_Diddy_RattlyHop
 _0806EFC8:
-	ldr r0, _0806EFFC @ =0x087FA170
+	ldr r0, _0806EFFC @ =gAnim_Rattly_Idle
 	cmp r4, r0
 	beq _0806F02E
-	ldr r0, _0806F000 @ =0x087FA190
+	ldr r0, _0806F000 @ =gAnim_Rattly_SuperJumpCharge
 	cmp r4, r0
 	beq _0806F02E
-	ldr r3, _0806F004 @ =0x087FA180
+	ldr r3, _0806F004 @ =gAnim_Rattly_Turn
 	mov r8, r3
 	cmp r4, r8
 	bne _0806F00C
@@ -32169,7 +32187,7 @@ _0806EFC8:
 	ldr r2, [sp]
 	cmp r0, #0
 	beq _0806F042
-	ldr r0, _0806F008 @ =0x087FBCC0
+	ldr r0, _0806F008 @ =gAnim_Diddy_RattlyHop
 	str r0, [r6, #0x58]
 	ldr r0, [r5, #0x18]
 	movs r1, #0
@@ -32178,15 +32196,15 @@ _0806EFC8:
 	b _0806F03C
 	.hword 0x0000 @ alignment padding
 _0806EFFC:
-	.word 0x087FA170
+	.word gAnim_Rattly_Idle
 _0806F000:
-	.word 0x087FA190
+	.word gAnim_Rattly_SuperJumpCharge
 _0806F004:
-	.word 0x087FA180
+	.word gAnim_Rattly_Turn
 _0806F008:
-	.word 0x087FBCC0
+	.word gAnim_Diddy_RattlyHop
 _0806F00C:
-	ldr r0, _0806F08C @ =0x087FA178
+	ldr r0, _0806F08C @ =gAnim_Rattly_RunAway_2
 	cmp r4, r0
 	bne _0806F042
 	adds r0, r5, #0
@@ -32203,7 +32221,7 @@ _0806F00C:
 	cmp r0, r8
 	beq _0806F042
 _0806F02E:
-	ldr r0, _0806F090 @ =0x087FBCC0
+	ldr r0, _0806F090 @ =gAnim_Diddy_RattlyHop
 	str r0, [r6, #0x58]
 	ldr r0, [r5, #0x18]
 	movs r1, #0
@@ -32252,9 +32270,9 @@ _0806F07E:
 	pop {r0}
 	bx r0
 _0806F08C:
-	.word 0x087FA178
+	.word gAnim_Rattly_RunAway_2
 _0806F090:
-	.word 0x087FBCC0
+	.word gAnim_Diddy_RattlyHop
 
 	thumb_func_start Diddy_RattlySlowDownX
 Diddy_RattlySlowDownX:
@@ -32332,7 +32350,7 @@ _0806F0FA:
 	cmp r1, #0
 	beq _0806F128
 _0806F11A:
-	ldr r2, _0806F124 @ =0x0806F7BD
+	ldr r2, _0806F124 @ =Diddy_StateRattlyJump+1
 	str r2, [r4, #0x20]
 	movs r0, #0
 	str r0, [r4, #0x78]
@@ -32346,7 +32364,7 @@ _0806F128:
 	lsrs r3, r0, #0x10
 	cmp r3, #0
 	beq _0806F140
-	ldr r2, _0806F13C @ =0x0806F39D
+	ldr r2, _0806F13C @ =Diddy_StateRattlyRun+1
 	str r2, [r4, #0x20]
 	str r1, [r4, #0x78]
 	b _0806F172
@@ -32365,7 +32383,7 @@ _0806F140:
 	ands r0, r1
 	cmp r0, #0
 	beq _0806F160
-	ldr r2, _0806F15C @ =0x0806F9C9
+	ldr r2, _0806F15C @ =Diddy_StateRattlySuperJumpCharge+1
 	b _0806F16E
 _0806F15C:
 	.word Diddy_StateRattlySuperJumpCharge+1
@@ -32376,7 +32394,7 @@ _0806F160:
 	ands r3, r0
 	cmp r3, #0
 	bne _0806F180
-	ldr r2, _0806F17C @ =0x0806EE49
+	ldr r2, _0806F17C @ =Diddy_StateRattlyIdle+1
 _0806F16E:
 	str r2, [r4, #0x20]
 	str r3, [r4, #0x78]
@@ -32458,16 +32476,16 @@ _0806F1EC:
 	cmp r0, #0
 	beq _0806F258
 	ldr r0, [r6]
-	ldr r1, _0806F2A8 @ =0x087FA180
+	ldr r1, _0806F2A8 @ =gAnim_Rattly_Turn
 	mov ip, r1
 	cmp r0, ip
 	bne _0806F21A
-	ldr r0, _0806F2AC @ =0x087FBCC0
+	ldr r0, _0806F2AC @ =gAnim_Diddy_RattlyHop
 	str r0, [r5, #0x58]
 	ldr r0, [r4, #0x18]
 	movs r1, #0
 	str r1, [r0, #0x1c]
-	ldr r0, _0806F2B0 @ =0x087FA158
+	ldr r0, _0806F2B0 @ =gAnim_Rattly_RunAway_1
 	str r0, [r6]
 	ldr r0, [r7, #0x18]
 	str r1, [r0, #0x1c]
@@ -32482,12 +32500,12 @@ _0806F21A:
 	cmp r0, #0
 	blt _0806F258
 	ldr r0, [r6]
-	ldr r2, _0806F2B4 @ =0x087FA178
+	ldr r2, _0806F2B4 @ =gAnim_Rattly_RunAway_2
 	cmp r0, r2
 	beq _0806F258
 	cmp r0, ip
 	beq _0806F258
-	ldr r0, _0806F2AC @ =0x087FBCC0
+	ldr r0, _0806F2AC @ =gAnim_Diddy_RattlyHop
 	str r0, [r5, #0x58]
 	ldr r0, [r4, #0x18]
 	movs r1, #0
@@ -32511,10 +32529,10 @@ _0806F258:
 	cmp r0, #0
 	blt _0806F27E
 	ldr r0, [r6]
-	ldr r2, _0806F2A8 @ =0x087FA180
+	ldr r2, _0806F2A8 @ =gAnim_Rattly_Turn
 	cmp r0, r2
 	beq _0806F27E
-	ldr r0, _0806F2AC @ =0x087FBCC0
+	ldr r0, _0806F2AC @ =gAnim_Diddy_RattlyHop
 	str r0, [r5, #0x58]
 	ldr r0, [r4, #0x18]
 	movs r1, #0
@@ -32524,7 +32542,7 @@ _0806F258:
 	str r1, [r0, #0x1c]
 _0806F27E:
 	ldr r1, [r6]
-	ldr r0, _0806F2BC @ =0x087FA168
+	ldr r0, _0806F2BC @ =gAnim_Rattly_Landing_2
 	cmp r1, r0
 	bne _0806F2C0
 	adds r0, r4, #0
@@ -32532,31 +32550,31 @@ _0806F27E:
 	bl Diddy_RattlyAnimLanding
 	cmp r0, #0
 	beq _0806F2E2
-	ldr r0, _0806F2AC @ =0x087FBCC0
+	ldr r0, _0806F2AC @ =gAnim_Diddy_RattlyHop
 	str r0, [r5, #0x58]
 	ldr r0, [r4, #0x18]
 	movs r1, #0
 	str r1, [r0, #0x1c]
-	ldr r0, _0806F2B0 @ =0x087FA158
+	ldr r0, _0806F2B0 @ =gAnim_Rattly_RunAway_1
 	str r0, [r6]
 	ldr r0, [r7, #0x18]
 	str r1, [r0, #0x1c]
 	b _0806F2E2
 	.hword 0x0000 @ alignment padding
 _0806F2A8:
-	.word 0x087FA180
+	.word gAnim_Rattly_Turn
 _0806F2AC:
-	.word 0x087FBCC0
+	.word gAnim_Diddy_RattlyHop
 _0806F2B0:
-	.word 0x087FA158
+	.word gAnim_Rattly_RunAway_1
 _0806F2B4:
-	.word 0x087FA178
+	.word gAnim_Rattly_RunAway_2
 _0806F2B8:
 	.word 0xFFFFFD00
 _0806F2BC:
-	.word 0x087FA168
+	.word gAnim_Rattly_Landing_2
 _0806F2C0:
-	ldr r0, _0806F2D0 @ =0x087FA178
+	ldr r0, _0806F2D0 @ =gAnim_Rattly_RunAway_2
 	cmp r1, r0
 	bne _0806F2D4
 	adds r0, r4, #0
@@ -32564,9 +32582,9 @@ _0806F2C0:
 	bl Diddy_RattlyAnimAdvance
 	b _0806F2E2
 _0806F2D0:
-	.word 0x087FA178
+	.word gAnim_Rattly_RunAway_2
 _0806F2D4:
-	ldr r0, _0806F328 @ =0x087FA180
+	ldr r0, _0806F328 @ =gAnim_Rattly_Turn
 	cmp r1, r0
 	bne _0806F2E2
 	adds r0, r4, #0
@@ -32608,7 +32626,7 @@ _0806F31C:
 	bx r0
 	.hword 0x0000 @ alignment padding
 _0806F328:
-	.word 0x087FA180
+	.word gAnim_Rattly_Turn
 
 	thumb_func_start Diddy_RattlyAnimAdvance
 Diddy_RattlyAnimAdvance:
@@ -32644,7 +32662,7 @@ Diddy_RattlyAnimTurn:
 	ldr r6, [r0]
 	ldr r5, [r6, #0x7c]
 	ldr r1, [r5]
-	ldr r0, _0806F390 @ =0x087FA180
+	ldr r0, _0806F390 @ =gAnim_Rattly_Turn
 	cmp r1, r0
 	bne _0806F394
 	ldr r1, [r2, #0x58]
@@ -32662,7 +32680,7 @@ Diddy_RattlyAnimTurn:
 	movs r0, #1
 	b _0806F396
 _0806F390:
-	.word 0x087FA180
+	.word gAnim_Rattly_Turn
 _0806F394:
 	movs r0, #0
 _0806F396:
@@ -32722,7 +32740,7 @@ _0806F3E0:
 	cmp r3, #0
 	beq _0806F40C
 _0806F3FE:
-	ldr r2, _0806F408 @ =0x0806F7BD
+	ldr r2, _0806F408 @ =Diddy_StateRattlyJump+1
 	str r2, [r4, #0x20]
 	movs r0, #0
 	b _0806F454
@@ -32742,7 +32760,7 @@ _0806F40C:
 	ands r0, r1
 	cmp r0, #0
 	beq _0806F430
-	ldr r2, _0806F42C @ =0x0806F9C9
+	ldr r2, _0806F42C @ =Diddy_StateRattlySuperJumpCharge+1
 	str r2, [r4, #0x20]
 	str r3, [r4, #0x78]
 	b _0806F456
@@ -32755,7 +32773,7 @@ _0806F430:
 	ands r0, r1
 	cmp r0, #0
 	bne _0806F444
-	ldr r2, _0806F440 @ =0x0806EE49
+	ldr r2, _0806F440 @ =Diddy_StateRattlyIdle+1
 	b _0806F452
 _0806F440:
 	.word Diddy_StateRattlyIdle+1
@@ -32766,7 +32784,7 @@ _0806F444:
 	lsrs r0, r0, #0x10
 	cmp r0, #0
 	bne _0806F464
-	ldr r2, _0806F460 @ =0x0806F0B9
+	ldr r2, _0806F460 @ =Diddy_StateRattlyWalk+1
 _0806F452:
 	str r2, [r4, #0x20]
 _0806F454:
@@ -32849,16 +32867,16 @@ _0806F4D0:
 	cmp r0, #0
 	beq _0806F53C
 	ldr r0, [r6]
-	ldr r1, _0806F58C @ =0x087FA180
+	ldr r1, _0806F58C @ =gAnim_Rattly_Turn
 	mov r8, r1
 	cmp r0, r8
 	bne _0806F4FE
-	ldr r0, _0806F590 @ =0x087FBCC0
+	ldr r0, _0806F590 @ =gAnim_Diddy_RattlyHop
 	str r0, [r5, #0x58]
 	ldr r0, [r4, #0x18]
 	movs r1, #0
 	str r1, [r0, #0x1c]
-	ldr r0, _0806F594 @ =0x087FA158
+	ldr r0, _0806F594 @ =gAnim_Rattly_RunAway_1
 	str r0, [r6]
 	ldr r0, [r7, #0x18]
 	str r1, [r0, #0x1c]
@@ -32873,12 +32891,12 @@ _0806F4FE:
 	cmp r0, #0
 	blt _0806F53C
 	ldr r0, [r6]
-	ldr r2, _0806F598 @ =0x087FA178
+	ldr r2, _0806F598 @ =gAnim_Rattly_RunAway_2
 	cmp r0, r2
 	beq _0806F53C
 	cmp r0, r8
 	beq _0806F53C
-	ldr r0, _0806F590 @ =0x087FBCC0
+	ldr r0, _0806F590 @ =gAnim_Diddy_RattlyHop
 	str r0, [r5, #0x58]
 	ldr r0, [r4, #0x18]
 	movs r1, #0
@@ -32902,10 +32920,10 @@ _0806F53C:
 	cmp r0, #0
 	blt _0806F562
 	ldr r0, [r6]
-	ldr r2, _0806F58C @ =0x087FA180
+	ldr r2, _0806F58C @ =gAnim_Rattly_Turn
 	cmp r0, r2
 	beq _0806F562
-	ldr r0, _0806F590 @ =0x087FBCC0
+	ldr r0, _0806F590 @ =gAnim_Diddy_RattlyHop
 	str r0, [r5, #0x58]
 	ldr r0, [r4, #0x18]
 	movs r1, #0
@@ -32915,7 +32933,7 @@ _0806F53C:
 	str r1, [r0, #0x1c]
 _0806F562:
 	ldr r1, [r6]
-	ldr r0, _0806F5A0 @ =0x087FA168
+	ldr r0, _0806F5A0 @ =gAnim_Rattly_Landing_2
 	cmp r1, r0
 	bne _0806F5A4
 	adds r0, r4, #0
@@ -32923,31 +32941,31 @@ _0806F562:
 	bl Diddy_RattlyAnimLanding
 	cmp r0, #0
 	beq _0806F5C6
-	ldr r0, _0806F590 @ =0x087FBCC0
+	ldr r0, _0806F590 @ =gAnim_Diddy_RattlyHop
 	str r0, [r5, #0x58]
 	ldr r0, [r4, #0x18]
 	movs r1, #0
 	str r1, [r0, #0x1c]
-	ldr r0, _0806F594 @ =0x087FA158
+	ldr r0, _0806F594 @ =gAnim_Rattly_RunAway_1
 	str r0, [r6]
 	ldr r0, [r7, #0x18]
 	str r1, [r0, #0x1c]
 	b _0806F5C6
 	.hword 0x0000 @ alignment padding
 _0806F58C:
-	.word 0x087FA180
+	.word gAnim_Rattly_Turn
 _0806F590:
-	.word 0x087FBCC0
+	.word gAnim_Diddy_RattlyHop
 _0806F594:
-	.word 0x087FA158
+	.word gAnim_Rattly_RunAway_1
 _0806F598:
-	.word 0x087FA178
+	.word gAnim_Rattly_RunAway_2
 _0806F59C:
 	.word 0xFFFFFD00
 _0806F5A0:
-	.word 0x087FA168
+	.word gAnim_Rattly_Landing_2
 _0806F5A4:
-	ldr r0, _0806F5B4 @ =0x087FA178
+	ldr r0, _0806F5B4 @ =gAnim_Rattly_RunAway_2
 	cmp r1, r0
 	bne _0806F5B8
 	adds r0, r4, #0
@@ -32955,9 +32973,9 @@ _0806F5A4:
 	bl Diddy_RattlyAnimAdvance
 	b _0806F5C6
 _0806F5B4:
-	.word 0x087FA178
+	.word gAnim_Rattly_RunAway_2
 _0806F5B8:
-	ldr r0, _0806F60C @ =0x087FA180
+	ldr r0, _0806F60C @ =gAnim_Rattly_Turn
 	cmp r1, r0
 	bne _0806F5C6
 	adds r0, r4, #0
@@ -32999,7 +33017,7 @@ _0806F600:
 	pop {r0}
 	bx r0
 _0806F60C:
-	.word 0x087FA180
+	.word gAnim_Rattly_Turn
 
 	thumb_func_start Diddy_RattlyRunAccelX
 Diddy_RattlyRunAccelX:
@@ -33064,7 +33082,7 @@ Diddy_RattlyAnimHop:
 	ldr r6, [r0]
 	ldr r7, [r6, #0x7c]
 	ldr r0, [r7]
-	ldr r2, _0806F6DC @ =0x087FA188
+	ldr r2, _0806F6DC @ =gAnim_Rattly_Hop
 	cmp r0, r2
 	bne _0806F68A
 	ldr r1, [r5, #4]
@@ -33075,7 +33093,7 @@ Diddy_RattlyAnimHop:
 	cmp r0, #0
 	blt _0806F6B8
 _0806F68A:
-	ldr r0, _0806F6E0 @ =0x087FBCC0
+	ldr r0, _0806F6E0 @ =gAnim_Diddy_RattlyHop
 	str r0, [r4, #0x58]
 	ldr r0, [r5, #0x18]
 	movs r1, #0
@@ -33115,9 +33133,9 @@ _0806F6B8:
 	pop {r0}
 	bx r0
 _0806F6DC:
-	.word 0x087FA188
+	.word gAnim_Rattly_Hop
 _0806F6E0:
-	.word 0x087FBCC0
+	.word gAnim_Diddy_RattlyHop
 _0806F6E4:
 	.word 0xFFFFFE00
 
@@ -33132,11 +33150,11 @@ Diddy_RattlyAnimLanding:
 	ldr r6, [r0]
 	ldr r5, [r6, #0x7c]
 	ldr r1, [r5]
-	ldr r0, _0806F738 @ =0x087FA160
-	ldr r3, _0806F73C @ =0x087FA168
+	ldr r0, _0806F738 @ =gAnim_Rattly_Landing_1
+	ldr r3, _0806F73C @ =gAnim_Rattly_Landing_2
 	cmp r1, r0
 	bne _0806F712
-	ldr r0, _0806F740 @ =0x087FBCC0
+	ldr r0, _0806F740 @ =gAnim_Diddy_RattlyHop
 	str r0, [r2, #0x58]
 	ldr r0, [r7, #0x18]
 	movs r1, #0
@@ -33163,11 +33181,11 @@ _0806F712:
 	movs r0, #1
 	b _0806F746
 _0806F738:
-	.word 0x087FA160
+	.word gAnim_Rattly_Landing_1
 _0806F73C:
-	.word 0x087FA168
+	.word gAnim_Rattly_Landing_2
 _0806F740:
-	.word 0x087FBCC0
+	.word gAnim_Diddy_RattlyHop
 _0806F744:
 	movs r0, #0
 _0806F746:
@@ -33272,7 +33290,7 @@ Diddy_StateRattlyJump:
 	strh r0, [r1]
 	mov r0, r8
 	ldr r1, [r0]
-	ldr r0, _0806F808 @ =0x087FA190
+	ldr r0, _0806F808 @ =gAnim_Rattly_SuperJumpCharge
 	cmp r1, r0
 	bne _0806F810
 	ldr r0, _0806F80C @ =0xFFFFF5E0
@@ -33284,7 +33302,7 @@ Diddy_StateRattlyJump:
 	b _0806F81A
 	.hword 0x0000 @ alignment padding
 _0806F808:
-	.word 0x087FA190
+	.word gAnim_Rattly_SuperJumpCharge
 _0806F80C:
 	.word 0xFFFFF5E0
 _0806F810:
@@ -33299,12 +33317,12 @@ _0806F81A:
 	movs r0, #0x2d
 	movs r1, #0x64
 	bl PlaySfx
-	ldr r0, _0806F870 @ =0x087FBCC0
+	ldr r0, _0806F870 @ =gAnim_Diddy_RattlyHop
 	str r0, [r5, #0x58]
 	ldr r0, [r6, #0x18]
 	movs r1, #0
 	str r1, [r0, #0x1c]
-	ldr r0, _0806F874 @ =0x087FA160
+	ldr r0, _0806F874 @ =gAnim_Rattly_Landing_1
 	mov r2, r8
 	str r0, [r2]
 	mov r2, sb
@@ -33337,9 +33355,9 @@ _0806F83C:
 _0806F86C:
 	.word 0xFFFFFA00
 _0806F870:
-	.word 0x087FBCC0
+	.word gAnim_Diddy_RattlyHop
 _0806F874:
-	.word 0x087FA160
+	.word gAnim_Rattly_Landing_1
 _0806F878:
 	adds r2, r5, #0
 	adds r2, #0x7c
@@ -33411,7 +33429,7 @@ _0806F8E0:
 	ands r4, r0
 	cmp r4, #0
 	beq _0806F914
-	ldr r2, _0806F910 @ =0x0806EE49
+	ldr r2, _0806F910 @ =Diddy_StateRattlyIdle+1
 	str r2, [r6, #0x20]
 	movs r0, #0
 	str r0, [r6, #0x78]
@@ -33425,7 +33443,7 @@ _0806F910:
 _0806F914:
 	mov r1, r8
 	ldr r0, [r1]
-	ldr r7, _0806F938 @ =0x087FA158
+	ldr r7, _0806F938 @ =gAnim_Rattly_RunAway_1
 	cmp r0, r7
 	beq _0806F988
 	adds r0, r6, #0
@@ -33441,11 +33459,11 @@ _0806F914:
 	b _0806F988
 	.hword 0x0000 @ alignment padding
 _0806F938:
-	.word 0x087FA158
+	.word gAnim_Rattly_RunAway_1
 _0806F93C:
 	mov r2, r8
 	ldr r1, [r2]
-	ldr r0, _0806F964 @ =0x087FA160
+	ldr r0, _0806F964 @ =gAnim_Rattly_Landing_1
 	cmp r1, r0
 	bne _0806F968
 	ldr r1, [r5, #0x58]
@@ -33462,9 +33480,9 @@ _0806F93C:
 	b _0806F988
 	.hword 0x0000 @ alignment padding
 _0806F964:
-	.word 0x087FA160
+	.word gAnim_Rattly_Landing_1
 _0806F968:
-	ldr r0, _0806F9C0 @ =0x087FA168
+	ldr r0, _0806F9C0 @ =gAnim_Rattly_Landing_2
 	cmp r1, r0
 	bne _0806F988
 	adds r0, r6, #0
@@ -33472,7 +33490,7 @@ _0806F968:
 	bl Diddy_RattlyAnimLanding
 	cmp r0, #0
 	beq _0806F988
-	ldr r0, _0806F9C4 @ =0x087FA158
+	ldr r0, _0806F9C4 @ =gAnim_Rattly_RunAway_1
 	mov r1, r8
 	str r0, [r1]
 	mov r2, sb
@@ -33505,9 +33523,9 @@ _0806F9B4:
 	pop {r0}
 	bx r0
 _0806F9C0:
-	.word 0x087FA168
+	.word gAnim_Rattly_Landing_2
 _0806F9C4:
-	.word 0x087FA158
+	.word gAnim_Rattly_RunAway_1
 
 	thumb_func_start Diddy_StateRattlySuperJumpCharge
 Diddy_StateRattlySuperJumpCharge:
@@ -33526,11 +33544,11 @@ Diddy_StateRattlySuperJumpCharge:
 	ldr r1, [r5, #0x78]
 	cmp r1, #0
 	bne _0806FA02
-	ldr r0, _0806FA28 @ =0x087FBCC0
+	ldr r0, _0806FA28 @ =gAnim_Diddy_RattlyHop
 	str r0, [r4, #0x58]
 	ldr r0, [r5, #0x18]
 	str r1, [r0, #0x1c]
-	ldr r0, _0806FA2C @ =0x087FA190
+	ldr r0, _0806FA2C @ =gAnim_Rattly_SuperJumpCharge
 	str r0, [r7]
 	mov r2, r8
 	ldr r0, [r2, #0x18]
@@ -33557,17 +33575,17 @@ _0806FA02:
 	ldrb r0, [r0]
 	cmp r0, #3
 	bls _0806FA34
-	ldr r2, _0806FA30 @ =0x0806F7BD
+	ldr r2, _0806FA30 @ =Diddy_StateRattlyJump+1
 	b _0806FA36
 	.hword 0x0000 @ alignment padding
 _0806FA28:
-	.word 0x087FBCC0
+	.word gAnim_Diddy_RattlyHop
 _0806FA2C:
-	.word 0x087FA190
+	.word gAnim_Rattly_SuperJumpCharge
 _0806FA30:
 	.word Diddy_StateRattlyJump+1
 _0806FA34:
-	ldr r2, _0806FA44 @ =0x0806EE49
+	ldr r2, _0806FA44 @ =Diddy_StateRattlyIdle+1
 _0806FA36:
 	str r2, [r5, #0x20]
 	str r1, [r5, #0x78]
@@ -33579,7 +33597,7 @@ _0806FA44:
 	.word Diddy_StateRattlyIdle+1
 _0806FA48:
 	ldr r1, [r7]
-	ldr r0, _0806FAD4 @ =0x087FA190
+	ldr r0, _0806FAD4 @ =gAnim_Rattly_SuperJumpCharge
 	cmp r1, r0
 	bne _0806FAAA
 	mov sb, r2
@@ -33645,7 +33663,7 @@ _0806FAC6:
 	bx r0
 	.hword 0x0000 @ alignment padding
 _0806FAD4:
-	.word 0x087FA190
+	.word gAnim_Rattly_SuperJumpCharge
 
 	thumb_func_start Diddy_StateSquitterIdle
 Diddy_StateSquitterIdle:
@@ -33709,7 +33727,7 @@ _0806FB42:
 	ldrsh r0, [r0, r1]
 	cmp r0, #0
 	bne _0806FB5C
-	ldr r2, _0806FB58 @ =0x080702B9
+	ldr r2, _0806FB58 @ =Diddy_StateSquitterJump+1
 	str r2, [r5, #0x20]
 	str r0, [r5, #0x78]
 	b _0806FB92
@@ -33729,7 +33747,7 @@ _0806FB5C:
 	ands r0, r1
 	cmp r0, #0
 	beq _0806FBA0
-	ldr r2, _0806FB80 @ =0x0806FFD1
+	ldr r2, _0806FB80 @ =Diddy_StateSquitterRun+1
 	str r2, [r5, #0x20]
 	movs r0, #0
 	str r0, [r5, #0x78]
@@ -33741,7 +33759,7 @@ _0806FB84:
 	ands r0, r1
 	cmp r0, #0
 	beq _0806FBA0
-	ldr r2, _0806FB9C @ =0x0806FDA1
+	ldr r2, _0806FB9C @ =Diddy_StateSquitterWalk+1
 	str r2, [r5, #0x20]
 	str r3, [r5, #0x78]
 _0806FB92:
@@ -33768,11 +33786,11 @@ _0806FBB6:
 	cmp r0, #0x1f
 	bgt _0806FC0C
 	ldr r1, [r4, #0x58]
-	ldr r0, _0806FBF8 @ =0x087FBCD0
+	ldr r0, _0806FBF8 @ =gAnim_Diddy_ResetToIdleState
 	mov ip, r0
 	cmp r1, ip
 	beq _0806FBDA
-	ldr r0, _0806FBFC @ =0x087FBCE8
+	ldr r0, _0806FBFC @ =gAnim_Diddy_SquitterJump
 	cmp r1, r0
 	beq _0806FBDA
 	mov r1, ip
@@ -33782,14 +33800,14 @@ _0806FBB6:
 	str r0, [r1, #0x1c]
 _0806FBDA:
 	ldr r1, [r6]
-	ldr r0, _0806FC00 @ =0x087FA198
+	ldr r0, _0806FC00 @ =gAnim_Squitter_Wait
 	mov sl, r0
 	cmp r1, sl
 	beq _0806FC54
-	ldr r3, _0806FC04 @ =0x087FA1B0
+	ldr r3, _0806FC04 @ =gAnim_Squitter_Jump_1
 	cmp r1, r3
 	beq _0806FC4C
-	ldr r0, _0806FC08 @ =0x087FA1B8
+	ldr r0, _0806FC08 @ =gAnim_Squitter_Jump_2
 	cmp r1, r0
 	beq _0806FC4C
 	mov r1, sl
@@ -33797,22 +33815,22 @@ _0806FBDA:
 	b _0806FC46
 	.hword 0x0000 @ alignment padding
 _0806FBF8:
-	.word 0x087FBCD0
+	.word gAnim_Diddy_ResetToIdleState
 _0806FBFC:
-	.word 0x087FBCE8
+	.word gAnim_Diddy_SquitterJump
 _0806FC00:
-	.word 0x087FA198
+	.word gAnim_Squitter_Wait
 _0806FC04:
-	.word 0x087FA1B0
+	.word gAnim_Squitter_Jump_1
 _0806FC08:
-	.word 0x087FA1B8
+	.word gAnim_Squitter_Jump_2
 _0806FC0C:
 	ldr r1, [r4, #0x58]
-	ldr r0, _0806FC6C @ =0x087FBCD0
+	ldr r0, _0806FC6C @ =gAnim_Diddy_ResetToIdleState
 	mov ip, r0
 	cmp r1, ip
 	beq _0806FC26
-	ldr r0, _0806FC70 @ =0x087FBCE8
+	ldr r0, _0806FC70 @ =gAnim_Diddy_SquitterJump
 	cmp r1, r0
 	beq _0806FC26
 	mov r1, ip
@@ -33822,18 +33840,18 @@ _0806FC0C:
 	str r0, [r1, #0x1c]
 _0806FC26:
 	ldr r1, [r6]
-	ldr r0, _0806FC74 @ =0x087FA198
+	ldr r0, _0806FC74 @ =gAnim_Squitter_Wait
 	mov sl, r0
-	ldr r3, _0806FC78 @ =0x087FA1B0
+	ldr r3, _0806FC78 @ =gAnim_Squitter_Jump_1
 	cmp r1, r3
 	beq _0806FC4C
-	ldr r0, _0806FC7C @ =0x087FA1B8
+	ldr r0, _0806FC7C @ =gAnim_Squitter_Jump_2
 	cmp r1, r0
 	beq _0806FC4C
-	ldr r2, _0806FC80 @ =0x087FA1A0
+	ldr r2, _0806FC80 @ =gAnim_Squitter_RunAway
 	cmp r1, r2
 	beq _0806FC4C
-	ldr r0, _0806FC84 @ =0x087FA1A8
+	ldr r0, _0806FC84 @ =gAnim_Squitter_Run
 	cmp r1, r0
 	beq _0806FC4C
 	str r2, [r6]
@@ -33858,21 +33876,21 @@ _0806FC54:
 	b _0806FCF4
 	.hword 0x0000 @ alignment padding
 _0806FC6C:
-	.word 0x087FBCD0
+	.word gAnim_Diddy_ResetToIdleState
 _0806FC70:
-	.word 0x087FBCE8
+	.word gAnim_Diddy_SquitterJump
 _0806FC74:
-	.word 0x087FA198
+	.word gAnim_Squitter_Wait
 _0806FC78:
-	.word 0x087FA1B0
+	.word gAnim_Squitter_Jump_1
 _0806FC7C:
-	.word 0x087FA1B8
+	.word gAnim_Squitter_Jump_2
 _0806FC80:
-	.word 0x087FA1A0
+	.word gAnim_Squitter_RunAway
 _0806FC84:
-	.word 0x087FA1A8
+	.word gAnim_Squitter_Run
 _0806FC88:
-	ldr r0, _0806FC98 @ =0x087FA1A0
+	ldr r0, _0806FC98 @ =gAnim_Squitter_RunAway
 	cmp r1, r0
 	bne _0806FC9C
 	adds r0, r5, #0
@@ -33880,9 +33898,9 @@ _0806FC88:
 	bl Diddy_SquitterAnimWalk
 	b _0806FCF4
 _0806FC98:
-	.word 0x087FA1A0
+	.word gAnim_Squitter_RunAway
 _0806FC9C:
-	ldr r0, _0806FCAC @ =0x087FA1A8
+	ldr r0, _0806FCAC @ =gAnim_Squitter_Run
 	cmp r1, r0
 	bne _0806FCB0
 	adds r0, r5, #0
@@ -33890,11 +33908,11 @@ _0806FC9C:
 	bl Diddy_SquitterAnimRun
 	b _0806FCF4
 _0806FCAC:
-	.word 0x087FA1A8
+	.word gAnim_Squitter_Run
 _0806FCB0:
 	cmp r1, r3
 	beq _0806FCBA
-	ldr r0, _0806FCD4 @ =0x087FA1B8
+	ldr r0, _0806FCD4 @ =gAnim_Squitter_Jump_2
 	cmp r1, r0
 	bne _0806FCDC
 _0806FCBA:
@@ -33903,7 +33921,7 @@ _0806FCBA:
 	bl Diddy_SquitterAnimLanding
 	cmp r0, #0
 	beq _0806FCF4
-	ldr r0, _0806FCD8 @ =0x087FBCD0
+	ldr r0, _0806FCD8 @ =gAnim_Diddy_ResetToIdleState
 	str r0, [r4, #0x58]
 	ldr r0, [r5, #0x18]
 	movs r1, #0
@@ -33911,11 +33929,11 @@ _0806FCBA:
 	mov r0, r8
 	b _0806FCEE
 _0806FCD4:
-	.word 0x087FA1B8
+	.word gAnim_Squitter_Jump_2
 _0806FCD8:
-	.word 0x087FBCD0
+	.word gAnim_Diddy_ResetToIdleState
 _0806FCDC:
-	ldr r0, _0806FD38 @ =0x087FA1C0
+	ldr r0, _0806FD38 @ =gAnim_Squitter_Idle
 	cmp r1, r0
 	bne _0806FCF4
 	mov r1, ip
@@ -33963,7 +33981,7 @@ _0806FD20:
 	b _0806FD4A
 	.hword 0x0000 @ alignment padding
 _0806FD38:
-	.word 0x087FA1C0
+	.word gAnim_Squitter_Idle
 _0806FD3C:
 	.word gGameState
 _0806FD40:
@@ -34042,13 +34060,13 @@ Diddy_StateSquitterWalk:
 	cmp r2, #0
 	bne _0806FDF6
 	ldr r1, [r0]
-	ldr r3, _0806FE24 @ =0x087FA1A0
+	ldr r3, _0806FE24 @ =gAnim_Squitter_RunAway
 	cmp r1, r3
 	beq _0806FDE0
-	ldr r0, _0806FE28 @ =0x087FA1B0
+	ldr r0, _0806FE28 @ =gAnim_Squitter_Jump_1
 	cmp r1, r0
 	beq _0806FDE0
-	ldr r0, _0806FE2C @ =0x087FA1A8
+	ldr r0, _0806FE2C @ =gAnim_Squitter_Run
 	cmp r1, r0
 	beq _0806FDDC
 	mov r1, sb
@@ -34059,10 +34077,10 @@ _0806FDDC:
 	str r3, [r0]
 _0806FDE0:
 	ldr r1, [r5, #0x58]
-	ldr r2, _0806FE30 @ =0x087FBCD8
+	ldr r2, _0806FE30 @ =gAnim_Diddy_SquitterRun_1
 	cmp r1, r2
 	beq _0806FDF6
-	ldr r0, _0806FE34 @ =0x087FBCE0
+	ldr r0, _0806FE34 @ =gAnim_Diddy_SquitterRun_2
 	cmp r1, r0
 	beq _0806FDF4
 	ldr r1, [r4, #0x18]
@@ -34094,15 +34112,15 @@ _0806FDF6:
 	bl Player_LeaveAnimalDefault
 	b _0806FF6E
 _0806FE24:
-	.word 0x087FA1A0
+	.word gAnim_Squitter_RunAway
 _0806FE28:
-	.word 0x087FA1B0
+	.word gAnim_Squitter_Jump_1
 _0806FE2C:
-	.word 0x087FA1A8
+	.word gAnim_Squitter_Run
 _0806FE30:
-	.word 0x087FBCD8
+	.word gAnim_Diddy_SquitterRun_1
 _0806FE34:
-	.word 0x087FBCE0
+	.word gAnim_Diddy_SquitterRun_2
 _0806FE38:
 	adds r2, r5, #0
 	adds r2, #0x4c
@@ -34126,7 +34144,7 @@ _0806FE54:
 	ldrsh r0, [r0, r1]
 	cmp r0, #0
 	bne _0806FE70
-	ldr r2, _0806FE6C @ =0x080702B9
+	ldr r2, _0806FE6C @ =Diddy_StateSquitterJump+1
 	str r2, [r4, #0x20]
 	str r0, [r4, #0x78]
 	b _0806FEA8
@@ -34143,7 +34161,7 @@ _0806FE70:
 	lsrs r6, r0, #0x10
 	cmp r6, #0
 	beq _0806FE90
-	ldr r2, _0806FE8C @ =0x0806FFD1
+	ldr r2, _0806FE8C @ =Diddy_StateSquitterRun+1
 	str r2, [r4, #0x20]
 	movs r0, #0
 	str r0, [r4, #0x78]
@@ -34159,7 +34177,7 @@ _0806FE90:
 	ands r0, r1
 	cmp r0, #0
 	bne _0806FEB8
-	ldr r2, _0806FEB4 @ =0x0806FAD9
+	ldr r2, _0806FEB4 @ =Diddy_StateSquitterIdle+1
 	str r2, [r4, #0x20]
 	str r6, [r4, #0x78]
 _0806FEA8:
@@ -34173,7 +34191,7 @@ _0806FEB4:
 _0806FEB8:
 	mov r0, r8
 	ldr r1, [r0]
-	ldr r7, _0806FECC @ =0x087FA1A0
+	ldr r7, _0806FECC @ =gAnim_Squitter_RunAway
 	cmp r1, r7
 	bne _0806FED0
 	adds r0, r4, #0
@@ -34181,12 +34199,12 @@ _0806FEB8:
 	bl Diddy_SquitterAnimWalk
 	b _0806FEFA
 _0806FECC:
-	.word 0x087FA1A0
+	.word gAnim_Squitter_RunAway
 _0806FED0:
-	ldr r0, _0806FF44 @ =0x087FA1B0
+	ldr r0, _0806FF44 @ =gAnim_Squitter_Jump_1
 	cmp r1, r0
 	beq _0806FEDC
-	ldr r0, _0806FF48 @ =0x087FA1B8
+	ldr r0, _0806FF48 @ =gAnim_Squitter_Jump_2
 	cmp r1, r0
 	bne _0806FEFA
 _0806FEDC:
@@ -34195,7 +34213,7 @@ _0806FEDC:
 	bl Diddy_SquitterAnimLanding
 	cmp r0, #0
 	beq _0806FEFA
-	ldr r0, _0806FF4C @ =0x087FBCD8
+	ldr r0, _0806FF4C @ =gAnim_Diddy_SquitterRun_1
 	str r0, [r5, #0x58]
 	ldr r0, [r4, #0x18]
 	str r6, [r0, #0x1c]
@@ -34241,11 +34259,11 @@ _0806FF26:
 	bl Hitbox_Init
 	b _0806FF5E
 _0806FF44:
-	.word 0x087FA1B0
+	.word gAnim_Squitter_Jump_1
 _0806FF48:
-	.word 0x087FA1B8
+	.word gAnim_Squitter_Jump_2
 _0806FF4C:
-	.word 0x087FBCD8
+	.word gAnim_Diddy_SquitterRun_1
 _0806FF50:
 	.word gGameState
 _0806FF54:
@@ -34329,10 +34347,10 @@ Diddy_StateSquitterRun:
 	cmp r2, #0
 	bne _08070016
 	ldr r1, [r6]
-	ldr r3, _08070044 @ =0x087FA1A8
+	ldr r3, _08070044 @ =gAnim_Squitter_Run
 	cmp r1, r3
 	beq _08070000
-	ldr r0, _08070048 @ =0x087FA1A0
+	ldr r0, _08070048 @ =gAnim_Squitter_RunAway
 	cmp r1, r0
 	beq _0806FFFE
 	ldr r0, [r7, #0x18]
