@@ -159,7 +159,7 @@ How far each one was checked (USA version, situations set up in memory):
 * **reproduced**: seen in the original ROM, gone in the fixed one;
 * **forced**: the state that causes it was set by hand, which shows the cause and the fix, not that it comes up in play.
 
-Europe and Japan have the same code at these places. Their fixed ROMs were only run from power-on into Pirate Panic,
+Except for Klubba's greeting, Europe and Japan have the same code at these places. Their fixed ROMs were only run from power-on into Pirate Panic,
 where they look the same as the originals, and through the start-up and save tests.
 
 ### Fixed
@@ -194,6 +194,11 @@ where they look the same as the originals, and through the start-up and save tes
 * **Chest carried along as Squitter in Web Woods, Diddy's Dash** (`fixes/web_woods_held_item.s`, forced).
   `PlayerKong_EnterAnimalBarrel` leaves the held object in the Kong's hands. The other transformations drop it.
 
+* **Klubba never introduces himself, USA only** (`fixes/klubba_greeting.s`, reproduced). On a new save the first visit to
+  the toll bridge gives a short random greeting instead of string 783, in which he says his name, the price and that there is a game.
+  `KlubbaRoom_Update` tests game flag 8 the wrong way round, so the flag that remembers the meeting is never set.
+  With the fix the first visit gives the introduction, as the Europe ROM does under the same conditions, and later visits the
+  random greetings. The tests went from the first world map straight into Klubba's room.
 * **White screen when interrupts are left on at start-up** (`fixes/hardware_start.s`, reproduced), and fast cartridge timing
   set without a test. See [`hardware.md`](hardware.md).
 

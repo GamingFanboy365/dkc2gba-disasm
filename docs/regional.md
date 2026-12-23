@@ -2,7 +2,7 @@
 
 What differs between the USA, Europe and Japan ROMs, found by comparing the data archives, the text and the code of all
 three. **Data and text** differences are certain: they are in the ROMs. **Code** differences are read from the
-disassembly and were *not* tried out in play, so treat what they do in the game as an expectation.
+disassembly and, apart from Klubba's greeting, *not* tried out in play, so treat what they do in the game as an expectation.
 
 In short: Europe and Japan are nearly the same game. The USA version is the odd one out, with older level data, shorter
 credits, an older text engine and several small bugs that the other two don't have.
@@ -102,11 +102,11 @@ differ in a few names too. Europe and Japan have the same credits.
 
 ## Code: fixed in Europe and Japan, not in USA
 
-From the disassembly, not tested in play.
+From the disassembly. Only the first row was tried out in an emulator.
 
 | Where | What the later code does |
 |---|---|
-| `KlubbaRoom_Update` | USA tests a flag the wrong way round, so Klubba's long first greeting (string 783) probably never plays in the USA version |
+| `KlubbaRoom_Update` | USA tests a flag the wrong way round, so Klubba's introduction (string 783) never plays. Seen in the emulator on a new save in USA and Europe; `make fixed` repairs it |
 | partner's return, `PlayerKong_HandleContacts` | don't act while the Kong is being knocked away |
 | `StateKnockedAway` | drops what the Kong is holding first |
 | tagging in, taking over | wait while actors are frozen |
@@ -127,4 +127,4 @@ Also different:
 * **Only in USA**: `Racer_SaveState` and `Racer_LoadState`, the `RaceSync_*` functions, `Race_SetAllInputModes`, `Expresso_ApplyDrag`.
 * **Japan**: its own kana drawing and name-entry keyboard.
 
-The bugs repaired by `make fixed` ([`fixes.md`](fixes.md)) are in all three versions.
+The bugs repaired by `make fixed` ([`fixes.md`](fixes.md)) are in all three versions, except Klubba's missing introduction, which is a USA bug.

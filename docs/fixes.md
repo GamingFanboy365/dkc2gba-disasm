@@ -101,3 +101,20 @@ the ground below the player instead.
 
 * `EnterLevel`: the test for WELLARD and ROCKARD, which brings the second Kong along, now comes after a test for game mode 2.
 * `PlayerKong_EnterAnimalBarrel` +0x10A: calls `PlayerKong_DropHeldObject`, where the original only turned the held object round.
+
+## Klubba's introduction (USA only)
+
+`KlubbaRoom_Update` `0x0801C254` picks the first text box when the Kongs arrive. Game flag 8 (bit 0 of `0x0300067F`) stands for
+"has met Klubba":
+
+| | USA | Europe, Japan |
+|---|---|---|
+| flag 8 not set | random greeting | set flag 8, show string 783 (the introduction) |
+| flag 8 set | set flag 8, show string 783 | random greeting |
+
+`KlubbaRoom_Update` is the only code that sets the flag with a constant number, and in the USA version it only does so when the flag is set already. It
+stays 0 for good and the introduction can't come up. The fix changes one instruction at `0x0801C360`, `beq` to `bne`, which is one byte
+in the ROM (`08 D0` to `08 D1`) and what the other versions have. The site is marked `(us)`, so the Europe and Japan
+patches don't change.
+
+The introduction should also come up once in an existing USA save, on the next visit, because the flag was never set there.

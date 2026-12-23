@@ -80,6 +80,7 @@ stays byte-identical; only `make fixed` uses them.
 | Kudgel's Kontest | the fight also ends when the last hit lands in mid-air |
 | Kerozene | his flames no longer hurt once he is beaten |
 | Cranky | no longer walks in through the air after a boss |
+| Klubba (USA only) | introduces himself on the first visit, as in Europe and Japan |
 | Start-up | starts when a flash cart leaves interrupts on, and tests whether the cart can run at full speed. Hold only Select at power-on to force the slow setting |
 | Diddy's Dash | no Dixie with WELLARD or ROCKARD; Squitter no longer carries a chest in Web Woods |
 
