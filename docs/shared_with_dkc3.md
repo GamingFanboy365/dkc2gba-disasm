@@ -257,3 +257,14 @@ Sprite banks that share at least one frame (frames of 4 or more tiles):
 | 375 | 9 | 9 | 116 |
 
 891 of 4167 sprite frames are shared (21.4%).
+
+Two more banks are shared, but their frames are a single tile each, too small for the table and the count above. They were
+compared separately, tile by tile:
+
+| DKC2 bank | shared frames | of | DKC3 banks | |
+|---|---|---|---|---|
+| 280 | 1 | 1 | 111 | white plus sign |
+| 281 | 4 | 4 | 112 | white and red corner cursors |
+
+With 282 (a large white X, DKC3 bank 113) they sit side by side in both games. Of the three DKC2 versions only Japan has them, and
+no code that uses them was found in DKC3.
