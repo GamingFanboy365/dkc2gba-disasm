@@ -150,5 +150,35 @@ contains its developer error messages; see `unused.md`.
 
 ## In-game bugs found
 
-None logged yet. In-game bugs are recorded here as they turn up, and will be fixed after the disassembly is complete or
-close to it. Nothing in this repository changes the game.
+`make` still builds the original games. `make fixed` builds `build/<ver>_fixed.gba` with every fix in `fixes/`.
+"Emulator" means that the bug was reproduced in the original ROM and gone in the fixed one, by setting up the
+situation in memory (USA version). The patched code is the same in Europe and Japan, which were not run.
+
+### Fixed
+
+* **Kudgel's Kontest never ends** (`fixes/kudgel_midair_defeat.s`, emulator). If the sixth hit lands while Kudgel is in
+  the air, his collision with the floor stays on (+0x6C, set by the hop and drop states). Landing or the knock-back would
+  clear it, but the last hit skips both. His final fall in `Kudgel_StateFallWithSfx` then stops on the floor, so
+  `BossLevel_SetDefeated` is never called: no Kremkoin, no way out, and the falling sound keeps looping.
+* **Dixie in Diddy's Dash** (`fixes/dash_no_dixie.s`, emulator). With WELLARD or ROCKARD on, `EnterLevel` brings the partner
+  along because there are no DK Barrels, without checking the game mode.
+
+### Known, not fixed
+
+* **Bonus Barrels in Diddy's Dash** are still there, although bonus rooms are not part of the mode.
+  `Player_EnterBonusRoom` handles it on purpose: it puts Diddy back at the exit of the bonus room, so only time is lost.
+  Other entrances (`RoomWarp28_Init`, `KongCannon_Init`) check the mode and remove themselves. A design choice to revisit.
+
+### Not in this version
+
+* **No Animal Sign counting as a beaten enemy** in "Destroy Them All" rooms: `BonusRoom_IsEnemyGoalMet` counts only the
+  classes in `Class_IsDefeatableEnemy`, and no animal is one of them. From the code, not played.
+
+### Reported for the Super NES game, not checked here yet
+
+Kutlass running backwards in Gusty Glade; end target failing in Lava Lagoon after a Klobber hit during a team-up throw;
+thrown chest walking along a wall; wrong Kong palette after a switch; Diddy and Rattly mixed up in Topsail Trouble;
+golden instruments in Hot-Head Hop; Klobber falling from the sky after being dropped in a pit; Krockhead bounce in
+Mudhole Marsh; Rambi floating after Dixie's spin; crushed partner surviving the tire in Jungle Jinx; partner thrown over
+the cabin door in Pirate Panic. The barrel glitch in Castle Crush, the flag crash in Rickety Race and the skipped race in
+Screech's Sprint are reported as fixed or absent in the GBA version.

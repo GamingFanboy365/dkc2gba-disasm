@@ -1,0 +1,71 @@
+#!/usr/bin/env python3
+"""Apply the bug fixes in fixes/ to a built ROM.
+
+    tools/apply_fixes.py us                  build/us.gba -> build/us_fixed.gba, with every fix
+    tools/apply_fixes.py us --only NAME,...  only these (file names without .s)
+
+A fix is Thumb code that replaces instructions in place: "@ site: Function+offset" says where, and "@ was: ..." gives
+the original bytes ("...." for a call, which differs per version). It must have the same length and use `base` for the
+address of the function. Function names from symbols/<ver>.sym can be called.
+"""
+import glob
+import os
+import re
+import subprocess
+import sys
+import tempfile
+
+from common import REPO_ROOT
+
+
+def assemble(body, base, off, syms):
+    with tempfile.TemporaryDirectory() as t:
+        src, obj, elf, out = (os.path.join(t, x) for x in ("f.s", "f.o", "f.elf", "f.bin"))
+        calls = "".join("\t.thumb_set %s, base + (0x%08X - 0x%08X)\n" % (n, syms[n], base)
+                        for n in sorted(set(re.findall(r"\bbl\s+(\w+)", body))))
+        with open(src, "w") as f:
+            f.write("\t.syntax unified\n\t.thumb\n\t.balign 4\nbase:\n%s\t.space 0x%X\n%s\t.ascii \"<END>\"\n" % (calls, off, body))
+        subprocess.run(["arm-none-eabi-as", "-mcpu=arm7tdmi", "-o", obj, src], check=True)
+        subprocess.run(["arm-none-eabi-ld", "-Ttext=0x%08X" % base, "-e", "0", "-o", elf, obj], check=True)
+        subprocess.run(["arm-none-eabi-objcopy", "-O", "binary", "-j", ".text", elf, out], check=True)
+        with open(out, "rb") as f:
+            return f.read()[off:].split(b"<END>")[0]
+
+
+def main():
+    ver = sys.argv[1]
+    only = sys.argv[3].split(",") if "--only" in sys.argv else None
+    syms = {}
+    with open(os.path.join(REPO_ROOT, "symbols", ver + ".sym")) as f:
+        for m in re.finditer(r"^(08[0-9A-F]{6}) (\w+)", f.read(), re.M):
+            syms[m[2]] = int(m[1], 16)
+    with open(os.path.join(REPO_ROOT, "build", ver + ".gba"), "rb") as f:
+        rom = bytearray(f.read())
+    done = 0
+    for p in sorted(glob.glob(os.path.join(REPO_ROOT, "fixes", "*.s"))):
+        name = os.path.basename(p)[:-2]
+        if only and name not in only:
+            continue
+        with open(p) as f:
+            s = f.read()
+        fn, off = re.search(r"^@ site: (\w+)\+(0x[0-9A-F]+)", s, re.M).groups()
+        was = re.search(r"^@ was: (.+)", s, re.M)[1].split()
+        off = int(off, 16)
+        at = syms[fn] - 0x08000000 + off
+        old = rom[at:at + 2 * len(was)]
+        if any(w != "...." and w != old[2 * i:2 * i + 2].hex() for i, w in enumerate(was)):
+            sys.exit("%s: %s does not hold the expected code in %s" % (name, fn, ver))
+        new = assemble(s, syms[fn], off, syms)
+        if len(new) != len(old):
+            sys.exit("%s: %d bytes, must be %d" % (name, len(new), len(old)))
+        rom[at:at + len(new)] = new
+        done += 1
+        print("%s: %s at 0x%08X" % (ver, name, at + 0x08000000))
+    if only and done != len(only):
+        sys.exit("unknown fix in --only")
+    with open(os.path.join(REPO_ROOT, "build", ver + "_fixed.gba"), "wb") as f:
+        f.write(rom)
+
+
+if __name__ == "__main__":
+    main()

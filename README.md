@@ -39,6 +39,7 @@ ROMs are **not** included and must never be committed (`*.gba` is git-ignored). 
 
 ```bash
 make            # build all three ROMs and check their SHA-1
+make fixed      # build/<ver>_fixed.gba, with the bug fixes in fixes/
 make regen      # regenerate asm/ after editing symbols/, refresh the progress table
 make check      # symbol sanity: duplicates, and names of things that only exist in DKC3
 ```
@@ -64,6 +65,11 @@ python3 tools/extract.py us --only sprites,text
 | raw | every archive entry, decompressed |
 
 The output is ROM-derived: `extracted/` is git-ignored and must not be committed.
+
+## Bug fixes
+
+`fixes/` holds small patches for bugs of the original game, each with an explanation. They are only used by `make fixed`;
+the normal build stays byte-identical. The bug list is in [`docs/notes.md`](docs/notes.md#in-game-bugs-found).
 
 ## Documentation
 
