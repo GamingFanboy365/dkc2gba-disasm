@@ -1172,7 +1172,7 @@
 0802AD6C thumb Dash_InitTimer
 0802ADB8 thumb LinkPlay_DrawPartner
 0802AF90 thumb DashRecords_GetTargets
-0802AFAC thumb Dash_DrawGetSetGo
+0802AFAC thumb Dash_DrawClockFrozen
 0802B0B4 thumb Dash_DrawTimesUp
 0802B17C thumb DashLink_IsPointVisible
 0802B1B0 thumb LinkPlay_SendReceive
@@ -4066,7 +4066,7 @@
 080A7688 thumb Flights_AssignPalettes
 080A7734 thumb FlightsBiplane_SetSprite
 080A776C thumb FlightsBiplane_TakeHit
-080A7898 thumb FlightsBiplane_CollectFuel
+080A7898 thumb FlightsBiplane_CollectItem
 080A7950 thumb FlightsBiplane_AddAmmoFromItem
 080A796C thumb Flights_ResetPlane
 080A7A80 thumb Flights_PlacePlaneAtStart
@@ -4140,16 +4140,16 @@
 080A954C thumb FlightsArrow_StateIdle
 080A9578 thumb FlightsArrow_StateSpawn
 080A95CC thumb FlightsArrow_Respawn
-080A95E8 thumb FlightsCar_Init
-080A96A8 thumb FlightsCar_Update
-080A9714 thumb FlightsCar_Destroy
-080A9748 thumb FlightsCar_BuildWobble
-080A9790 thumb FlightsCar_StateCollected
-080A97B4 thumb FlightsCar_StateGone
-080A97D8 thumb FlightsCar_HandleMessage
+080A95E8 thumb FlightsItem_Init
+080A96A8 thumb FlightsItem_Update
+080A9714 thumb FlightsItem_Destroy
+080A9748 thumb FlightsItem_BuildWobble
+080A9790 thumb FlightsItem_StateCollected
+080A97B4 thumb FlightsItem_StateGone
+080A97D8 thumb FlightsItem_HandleMessage
 080A9864 thumb Flights_GetItemTypeCount
-080A9870 thumb FlightsCar_SetType
-080A9970 thumb FlightsCar_Collect
+080A9870 thumb FlightsItem_SetType
+080A9970 thumb FlightsItem_Collect
 080A99BC thumb FlightsShadow_Spawn unreferenced
 080A9A2C thumb FlightsRing_CreateSprites
 080A9AFC thumb FlightsRing_Draw

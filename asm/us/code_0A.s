@@ -3137,7 +3137,7 @@ _080A16FC:
 	ldr r0, [r2]
 	adds r0, r0, r1
 	movs r1, #0
-	bl FlightsCar_SetType
+	bl FlightsItem_SetType
 	b _080A1786
 _080A1710:
 	.word 0x0300016C
@@ -3149,7 +3149,7 @@ _080A1714:
 	ldr r0, [r2]
 	adds r0, r0, r1
 	movs r1, #1
-	bl FlightsCar_SetType
+	bl FlightsItem_SetType
 	b _080A1786
 _080A1728:
 	.word 0x0300016C
@@ -3161,7 +3161,7 @@ _080A172C:
 	ldr r0, [r2]
 	adds r0, r0, r1
 	movs r1, #2
-	bl FlightsCar_SetType
+	bl FlightsItem_SetType
 	b _080A1786
 _080A1740:
 	.word 0x0300016C
@@ -3173,7 +3173,7 @@ _080A1744:
 	ldr r0, [r2]
 	adds r0, r0, r1
 	movs r1, #4
-	bl FlightsCar_SetType
+	bl FlightsItem_SetType
 	b _080A1786
 _080A1758:
 	.word 0x0300016C
@@ -3185,7 +3185,7 @@ _080A175C:
 	ldr r0, [r2]
 	adds r0, r0, r1
 	movs r1, #3
-	bl FlightsCar_SetType
+	bl FlightsItem_SetType
 	b _080A1786
 _080A1770:
 	.word 0x0300016C
@@ -3197,7 +3197,7 @@ _080A1774:
 	ldr r0, [r2]
 	adds r0, r0, r1
 	movs r1, #5
-	bl FlightsCar_SetType
+	bl FlightsItem_SetType
 _080A1786:
 	movs r0, #0x78
 	movs r1, #0xf0
@@ -11795,14 +11795,14 @@ _080A5808:
 	.word _080A58F0
 _080A58BC:
 	adds r0, r4, #0
-	bl FlightsCar_Collect
+	bl FlightsItem_Collect
 	adds r1, r0, #0
 	movs r0, #1
 	rsbs r0, r0, #0
 	cmp r1, r0
 	beq _080A59AA
 	adds r0, r6, #0
-	bl FlightsBiplane_CollectFuel
+	bl FlightsBiplane_CollectItem
 	b _080A59AA
 _080A58D4:
 	adds r0, r6, #0
@@ -13709,8 +13709,8 @@ _080A6700:
 _080A6704:
 	.word 0x03003680
 
-	thumb_func_start FlightsBiplane_CollectFuel
-FlightsBiplane_CollectFuel:
+	thumb_func_start FlightsBiplane_CollectItem
+FlightsBiplane_CollectItem:
 	push {lr}
 	ldr r2, [r0, #0x7c]
 	cmp r1, #6
@@ -17579,8 +17579,8 @@ _080A83E8:
 _080A83EC:
 	.word FlightsArrow_StateSpawn+1
 
-	thumb_func_start FlightsCar_Init
-FlightsCar_Init:
+	thumb_func_start FlightsItem_Init
+FlightsItem_Init:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	ldr r0, [r5, #0x18]
@@ -17650,7 +17650,7 @@ _080A844C:
 	movs r2, #8
 	ldrsh r1, [r0, r2]
 	adds r0, r5, #0
-	bl FlightsCar_SetType
+	bl FlightsItem_SetType
 _080A8480:
 	ldr r0, [r5]
 	asrs r0, r0, #8
@@ -17673,12 +17673,12 @@ _080A8480:
 	bx r0
 	.hword 0x0000 @ alignment padding
 _080A84A8:
-	.word FlightsCar_BuildWobble+1
+	.word FlightsItem_BuildWobble+1
 _080A84AC:
 	.word 0x03003680
 
-	thumb_func_start FlightsCar_Update
-FlightsCar_Update:
+	thumb_func_start FlightsItem_Update
+FlightsItem_Update:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	ldr r5, [r4, #0x7c]
@@ -17715,7 +17715,7 @@ _080A84D0:
 _080A84EE:
 	adds r0, r4, #0
 	adds r1, r5, #0
-	bl FlightsCar_HandleMessage
+	bl FlightsItem_HandleMessage
 	ldr r2, [r4, #0x20]
 	adds r0, r4, #0
 	adds r1, r5, #0
@@ -17735,8 +17735,8 @@ _080A8512:
 _080A8518:
 	.word gSineTable
 
-	thumb_func_start FlightsCar_Destroy
-FlightsCar_Destroy:
+	thumb_func_start FlightsItem_Destroy
+FlightsItem_Destroy:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, [r4, #0x18]
@@ -17764,8 +17764,8 @@ _080A8536:
 _080A854C:
 	.word 0x03003680
 
-	thumb_func_start FlightsCar_BuildWobble
-FlightsCar_BuildWobble:
+	thumb_func_start FlightsItem_BuildWobble
+FlightsItem_BuildWobble:
 	push {r4, r5, lr}
 	adds r3, r0, #0
 	adds r4, r1, #0
@@ -17806,8 +17806,8 @@ _080A858E:
 _080A8594:
 	.word gSineTable
 
-	thumb_func_start FlightsCar_StateCollected
-FlightsCar_StateCollected:
+	thumb_func_start FlightsItem_StateCollected
+FlightsItem_StateCollected:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, [r4, #0x78]
@@ -17827,8 +17827,8 @@ _080A85B4:
 	bx r0
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start FlightsCar_StateGone
-FlightsCar_StateGone:
+	thumb_func_start FlightsItem_StateGone
+FlightsItem_StateGone:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, [r4, #0x78]
@@ -17848,8 +17848,8 @@ _080A85D8:
 	bx r0
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start FlightsCar_HandleMessage
-FlightsCar_HandleMessage:
+	thumb_func_start FlightsItem_HandleMessage
+FlightsItem_HandleMessage:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	adds r5, r1, #0
@@ -17914,11 +17914,11 @@ _080A8654:
 	bx r0
 	.hword 0x0000 @ alignment padding
 _080A8660:
-	.word FlightsCar_BuildWobble+1
+	.word FlightsItem_BuildWobble+1
 _080A8664:
 	.word 0x00000119
 _080A8668:
-	.word FlightsCar_StateGone+1
+	.word FlightsItem_StateGone+1
 
 	thumb_func_start Flights_GetItemTypeCount
 Flights_GetItemTypeCount:
@@ -17929,8 +17929,8 @@ Flights_GetItemTypeCount:
 	str r0, [r2]
 	bx lr
 
-	thumb_func_start FlightsCar_SetType
-FlightsCar_SetType:
+	thumb_func_start FlightsItem_SetType
+FlightsItem_SetType:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -18061,8 +18061,8 @@ _080A876A:
 _080A8774:
 	.word 0x0300002C
 
-	thumb_func_start FlightsCar_Collect
-FlightsCar_Collect:
+	thumb_func_start FlightsItem_Collect
+FlightsItem_Collect:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	ldr r2, [r5, #0x7c]
@@ -18074,7 +18074,7 @@ FlightsCar_Collect:
 	rsbs r0, r0, #0
 	b _080A87B4
 _080A878C:
-	.word FlightsCar_BuildWobble+1
+	.word FlightsItem_BuildWobble+1
 _080A8790:
 	ldr r4, [r2, #0x18]
 	ldr r0, [r5]
@@ -18100,7 +18100,7 @@ _080A87B4:
 _080A87BC:
 	.word 0x00014500
 _080A87C0:
-	.word FlightsCar_StateCollected+1
+	.word FlightsItem_StateCollected+1
 
 	thumb_func_start FlightsShadow_Spawn
 FlightsShadow_Spawn:

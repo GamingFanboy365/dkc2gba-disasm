@@ -18953,7 +18953,7 @@ _080293FA:
 	cmp r0, #0
 	beq _0802940C
 _08029408:
-	bl Dash_DrawGetSetGo
+	bl Dash_DrawClockFrozen
 _0802940C:
 	bl LinkPlay_DrawPartner
 	ldr r0, _08029478 @ =0x03000BDC
@@ -21703,8 +21703,8 @@ DashRecords_GetTargets:
 _0802A900:
 	.word 0x08549A84
 
-	thumb_func_start Dash_DrawGetSetGo
-Dash_DrawGetSetGo:
+	thumb_func_start Dash_DrawClockFrozen
+Dash_DrawClockFrozen:
 	push {r4, r5, lr}
 	sub sp, #8
 	ldr r4, _0802A9D8 @ =0x03000BDC

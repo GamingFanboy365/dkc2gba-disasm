@@ -140,13 +140,14 @@ contains its developer error messages; see `unused.md`.
 
 ## Regional differences
 
-* Europe has 6 text banks (5 languages and the staff roll) against 2.
-* Europe and Japan add a room 231, a third `FF Options Menu`.
-* Europe adds two strings: a congratulation for finding every Hero Coin while K. Rool is still undefeated (865), and
-  "Communication error! Incompatible version." (866). Japan has equivalents.
-* Europe marks repeated level names with A/B in lists 405-410 ("Pirate Panic A"), where USA repeats the same name.
-* Europe splits several of Cranky's speeches over more pages.
-* Japan has 3 more animation banks, 3 more palettes and a few more backgrounds.
+[`regional.md`](regional.md) lists them: Europe and Japan are nearly the same game, USA has older level data, text code and
+several small bugs that the others don't have. For the text, `learn/` compares the translations.
+
+* The five European languages share string numbers 0-866. USA stops at 864. Japan has two extra strings, 18 and 144:
+  European `i` is Japanese `i` below 18, `i+1` up to 142, `i+2` from 143. `tools/parallel_text.py` converts.
+* European text is Windows-1252: Italian uses byte 0x92 as its apostrophe.
+* `gLanguage`: 0 English, 1 French, 2 German, 3 Italian, 4 Spanish.
+* Sprite banks from 193 on are numbered 14 lower in Europe than in USA, and 11 lower in Japan at least from 339 on.
 
 ## In-game bugs found
 

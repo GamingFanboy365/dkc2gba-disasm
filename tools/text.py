@@ -127,7 +127,7 @@ def bank_strings(d, off):
                 out[i] = (head, jp_decode(data, rec + 4))
                 continue
             end = data.find(b"\0", rec + 4)
-            out[i] = (head, data[rec + 4:end if end >= 0 else len(data)].decode("latin1"))
+            out[i] = (head, data[rec + 4:end if end >= 0 else len(data)].decode("cp1252", "replace"))
     return out
 
 

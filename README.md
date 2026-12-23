@@ -63,6 +63,7 @@ python3 tools/extract.py us --only sprites,text
 | audio | 47 songs as MIDI, a SoundFont, 399 samples and 320 sound effects as WAV; `--wav` also renders the songs to WAV |
 | text | every string of every language, JSON and TXT |
 | levels | JSON for all rooms, with every actor placed in them |
+| unused | the graphics that nothing in the game uses; for Japan also two leftover test rooms |
 | raw | every archive entry, decompressed |
 
 The output is ROM-derived: `extracted/` is git-ignored and must not be committed.
@@ -98,7 +99,10 @@ carts: [`docs/hardware.md`](docs/hardware.md).
 ## Documentation
 
 * [`wiki/`](wiki/README.md): an article for every level, enemy, character, item and more, in GitHub and MediaWiki markup
-* [`docs/notes.md`](docs/notes.md): formats, engine structures, tables, regional differences, in-game bug list
+* [`learn/`](learn/README.md): learn French, German, Italian, Spanish or Japanese with the game's script: phrases, dictionaries, puns
+  and translation slips. `python3 tools/parallel_text.py` puts all six languages side by side from your own ROMs
+* [`docs/notes.md`](docs/notes.md): formats, engine structures, tables, in-game bug list
+* [`docs/regional.md`](docs/regional.md): what differs between USA, Europe and Japan
 * [`docs/fixes.md`](docs/fixes.md): how the bug fixes work
 * [`docs/hardware.md`](docs/hardware.md): checks for real GBAs and flash carts
 * [`docs/unused.md`](docs/unused.md): unused and leftover content

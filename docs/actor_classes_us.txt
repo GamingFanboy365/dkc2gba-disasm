@@ -286,7 +286,7 @@
 284  FlightsCargo            121  080A03C4 080A04D4 080A05BC
 285  FlightsRing               -  080A8A0C 080A8AA4 080A8B04
 286  FlightsRing               -  080A8A0C 080A8AA4 080A8B04
-287  FlightsCar              100  080A83F0 080A84B0 080A851C
+287  FlightsItem             100  080A83F0 080A84B0 080A851C
 288  FlightsArrow             86  080A82D4 080A8340 080A8350
 289  FlightsBarrel            31  080A75D4 080A7648 080A7694
 290  FlightsKloak            314  080A7820 080A78A4 080A78F8

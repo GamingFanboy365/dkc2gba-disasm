@@ -1263,7 +1263,7 @@
 08029E98 Dash_InitTimer                  ; [read]
 08029EE4 LinkPlay_DrawPartner            ; [read]
 0802A0BC DashRecords_GetTargets          ; [read]
-0802A0D8 Dash_DrawGetSetGo               ; [read]
+0802A0D8 Dash_DrawClockFrozen            ; [read]
 0802A1DC Dash_DrawTimesUp                ; [read]
 0802A2A4 DashLink_IsPointVisible         ; [read]
 0802A2D8 LinkPlay_SendReceive            ; [read]
@@ -4188,7 +4188,7 @@
 080A64F8 Flights_AssignPalettes          ; [read]
 080A65A4 FlightsBiplane_SetSprite        ; [read]
 080A65DC FlightsBiplane_TakeHit          ; [read]
-080A6708 FlightsBiplane_CollectFuel      ; [read]
+080A6708 FlightsBiplane_CollectItem      ; [read]
 080A67C0 FlightsBiplane_AddAmmoFromItem  ; [read]
 080A67DC Flights_ResetPlane              ; [read]
 080A68F0 Flights_PlacePlaneAtStart       ; [read]
@@ -4261,16 +4261,16 @@
 080A8354 FlightsArrow_StateIdle          ; [read]
 080A8380 FlightsArrow_StateSpawn         ; [read]
 080A83D4 FlightsArrow_Respawn            ; [read]
-080A83F0 FlightsCar_Init                 ; actor class 287
-080A84B0 FlightsCar_Update               ; actor class 287
-080A851C FlightsCar_Destroy              ; actor class 287
-080A8550 FlightsCar_BuildWobble          ; [read]
-080A8598 FlightsCar_StateCollected       ; [read]
-080A85BC FlightsCar_StateGone            ; [read]
-080A85E0 FlightsCar_HandleMessage        ; [read]
+080A83F0 FlightsItem_Init                ; actor class 287
+080A84B0 FlightsItem_Update              ; actor class 287
+080A851C FlightsItem_Destroy             ; actor class 287
+080A8550 FlightsItem_BuildWobble         ; [read]
+080A8598 FlightsItem_StateCollected      ; [read]
+080A85BC FlightsItem_StateGone           ; [read]
+080A85E0 FlightsItem_HandleMessage       ; [read]
 080A866C Flights_GetItemTypeCount        ; [read]
-080A8678 FlightsCar_SetType              ; [read]
-080A8778 FlightsCar_Collect              ; [read]
+080A8678 FlightsItem_SetType             ; [read]
+080A8778 FlightsItem_Collect             ; [read]
 080A87C4 FlightsShadow_Spawn             ; [read]
 080A8834 FlightsRing_CreateSprites       ; [read]
 080A8904 FlightsRing_Draw                ; [read]

@@ -47,7 +47,7 @@ CLASSES = {
     241: "NpcSwanky", 242: "NpcCandy", 243: "NpcWrinkly", 251: "CrankyStand", 252: "NpcKlubba", 253: "KlubbaBarrel",
     254: "DecorPirateFlag", 255: "DecorLavaBubbles", 256: "DecorHoneyGrub", 257: "DecorHoneyDrip",
     258: "DecorTorch", 259: "DecorFlame", 260: "DecorKroctreeSpray",
-    272: "MapZinger", 273: "MapBat", 274: "FlightsBiplane", 275: "FlightsFlag", 287: "FlightsCar",
+    272: "MapZinger", 273: "MapBat", 274: "FlightsBiplane", 275: "FlightsFlag", 287: "FlightsItem",
     288: "FlightsArrow", 289: "FlightsBarrel", 290: "FlightsKloak", 291: "FlightsNpc291", 292: "FlightsCarrier",
     293: "FlightsZinger", 294: "FlightsFlitter", 303: "WorldMapKong", 306: "Expresso", 308: "RaceFeather",
 }
