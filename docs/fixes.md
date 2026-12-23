@@ -17,6 +17,7 @@ in the ROM refers to, and the place to be fixed calls it:
 | `Room_CountPlacedEnemies` `0x08045E6C` | contact type of Kerozene's flames |
 | `Diddy_StateDieFallBack` `0x080695A8` | the ground for Cranky |
 | `Player_IsInUpdraftDup` `0x08081CA4` | "is a swap going on?" |
+| `Grid_CellAt` `0x08015FCC` | the lowest place for the camera |
 
 `tools/make_ips.py` then compares original and fixed ROM and writes only the bytes that differ.
 
@@ -101,6 +102,36 @@ the ground below the player instead.
 
 * `EnterLevel`: the test for WELLARD and ROCKARD, which brings the second Kong along, now comes after a test for game mode 2.
 * `PlayerKong_EnterAnimalBarrel` +0x10A: calls `PlayerKong_DropHeldObject`, where the original only turned the held object round.
+
+## The camera below the level
+
+`Camera_Update` `0x080004A4` works out where the top left corner of the screen should go and hands the way there, from the point of
+the frame before (`gCamera` +0x20/+0x24), to `Camera_ApplyZones` `0x08000B50`. That function follows the way of each of the four
+corners of the screen. A corner that crosses a camera line from its inner side is pushed back out along the line's normal, and
+the pushes of the corners are combined into one.
+
+Lines beside a gap are slanted, so their push also has a vertical part, which grows with the distance behind the line. A walking
+Kong moves the point a few pixels per frame. When the partner takes over after a hit, it can jump by 130 pixels or more. Then
+the push is large enough to move the point from y = 218 to 256 or lower, past the lines of the floor and below the last
+row of the level. From there every way up crosses the floor lines from the outside, which does not count.
+
+The call now goes through a small function in the place of `Grid_CellAt`. If the result is lower than the level's height minus the
+160 lines of the screen, it puts back the height of the frame before. The sideways part of the result stays. In a simulation of this code
+with 590,000 random jumps, the alternatives (two passes, or many small steps) also changed the camera in many ordinary cases.
+
+## Joining a thrown partner
+
+`Dixie_StateFlyToPartner` `0x0806517C` and `Diddy_StateFlyToPartner` `0x080737A8` move the lead to the partner with collision switched off (+0x6C).
+On arrival (+0x142) they copy the partner's position. But collision is not checked at a position, only on the way between two:
+`Mover_Move` goes from the last place, kept in the mover (+0x74), to the new one, and a line stops only what crosses it
+from the front. That last place was still the final step of the flight, which can lie inside a wall. The next move then begins
+behind the wall's line and is free. The fix copies the partner's position into the mover as well.
+
+## Barrels off the screen
+
+`Partner_HandleContacts` `0x080780FC` first checks whether a thrown partner has left the screen and notes that it has to return to the
+lead. It still goes through the list of touched objects. For a barrel (+0x24C) it plays the sound and stores the barrel as the
+place to join (partner data +0x208). At the end the return wins. The fix skips the barrel when the return is already noted.
 
 ## Klubba's introduction (USA only)
 

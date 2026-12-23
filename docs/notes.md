@@ -199,20 +199,38 @@ where they look the same as the originals, and through the start-up and save tes
   `KlubbaRoom_Update` tests game flag 8 the wrong way round, so the flag that remembers the meeting is never set.
   With the fix the first visit gives the introduction, as the Europe ROM does under the same conditions, and later visits the
   random greetings. The tests went from the first world map straight into Klubba's room.
+* **Camera stuck at the bottom of the level** (`fixes/camera_below_level.s`, reproduced in Gangplank Galley). When a hit ends
+  the lead's turn, the partner takes over where it stands. Near the end of the level, at the Kaboing beside the last gap,
+  the two can be far apart, so the point the camera follows jumps more than a hundred pixels in one frame.
+  `Camera_ApplyZones` can then push it down through the camera floor to below the level, and it never comes back up.
+  400 runs with random buttons around that gap: 4 with a stuck camera in the original, none in the fixed ROM.
+* **Walking through the wall next to a steel keg in Lockjaw's Locker** (`fixes/join_partner_in_wall.s`, reproduced). After a
+  throw the lead joins the partner in a straight line, through anything in the way, and can still count as being inside
+  the wall when it arrives. Random throws with Dixie in the lead at the first keg (wall at x = 1128): 6 of 1,200 got through
+  in the original, none in the fixed ROM. The second keg (x = 444), the one in one of the recordings, never let a Kong
+  through in 600 throws with the original either. The recording shows the same kind of join just before, so the cause is
+  probably the same, but that is not proven.
+* **Barrel sound off screen** (`fixes/barrel_sound_off_screen.s`, forced in Mainbrace Mayhem). A Kong thrown off the screen comes
+  back to the lead, but a barrel touched there still played its sound. Barrels on the screen work as before.
 * **White screen when interrupts are left on at start-up** (`fixes/hardware_start.s`, reproduced), and fast cartridge timing
   set without a test. See [`hardware.md`](hardware.md).
 
-### Known, not fixed
+### Seen in recordings, not reproduced
 
-Seen in recordings of the GBA game; the cause is not found yet:
-* Lockjaw's Locker: the wall next to the steel keg alcove can be walked through.
-* Gangplank Galley: the camera stays low when walking back to the left from the end of the level.
-* Mainbrace Mayhem: throwing Diddy into a barrel that is off screen plays its sound.
-* Pirate Panic: the partner runs away from the lead next to Rambi.
-* Team-up throw on the water surface, a dazed Dixie in Topsail Trouble, and swimming over an Animal Barrel in the ice level
-  each go wrong now and then.
+* **Animal Barrel in Arctic Abyss.** Dixie, alone, swims over the Enguarde Barrel at (706, 990) and nothing happens. In the
+  emulator the barrel took the Kong in every time it was touched: 936 random approaches in raised water, from both sides, with
+  either Kong, alone or together (401 touched it), and 12 more with one of the three timers in the player data at +0xDE to
+  +0xE2 running.
+  `PlayerKong_HandleContacts` skips a barrel only if it is the one just left (+0x15C) or the Kong is in a barrel already.
+* **Late partner on Rambi in Pirate Panic.** After being blasted onto Rambi, Dixie runs behind him for about two seconds
+  before she gets on. In 56 landings, 40 of them in the blasted state, she was on after 21 frames at most.
+* **Team-up on the water surface in Lockjaw's Locker.** The recording shows the Kongs still teamed up at the surface. Not
+  looked into any further.
 
-A design choice to revisit:
+Not a bug: the dazed Dixie in Topsail Trouble. A partner who was thrown and has landed waits there until the lead comes back.
+
+### Design choice to revisit
+
 * **Bonus Barrels in Diddy's Dash** are still there, although bonus rooms are not part of the mode.
   `Player_EnterBonusRoom` handles it on purpose: it puts Diddy back at the exit of the bonus room, so only time is lost.
   Other entrances (`RoomWarp28_Init`, `KongCannon_Init`) check the mode and remove themselves.

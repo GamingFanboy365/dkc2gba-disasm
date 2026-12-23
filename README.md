@@ -79,6 +79,9 @@ stays byte-identical; only `make fixed` uses them.
 | Swap into water | swapping Kongs while the partner is in the water no longer freezes the level |
 | Kudgel's Kontest | the fight also ends when the last hit lands in mid-air |
 | Kerozene | his flames no longer hurt once he is beaten |
+| Camera | no longer gets stuck at the bottom of the level after a hit (Gangplank Galley) |
+| Joining a thrown partner | no longer leaves the Kongs inside a wall they can walk through (Lockjaw's Locker) |
+| Barrels off screen | no longer make a sound when a thrown Kong touches them there and comes back |
 | Cranky | no longer walks in through the air after a boss |
 | Klubba (USA only) | introduces himself on the first visit, as in Europe and Japan |
 | Start-up | starts when a flash cart leaves interrupts on, and tests whether the cart can run at full speed. Hold only Select at power-on to force the slow setting |
