@@ -13,9 +13,9 @@ computed indices can still use a candidate, so do not quote those as unused.
   `requested playback freq exceeds max freq`.
 * **Unreferenced functions**: 180 functions in the USA version that no branch or pointer in the ROM refers to. They are
   marked `unreferenced` in `asm/<ver>/functions.txt`. The largest group is in `0x08003C3C`-`0x08004784` (30 functions).
+  They include `Snd_PauseMusic`, `Snd_ResumeMusic` and `Snd_SetTempo`. ARM functions are not checked.
   `make fixed` puts new code in three of them: `Player_IsInUpdraftDup`, `Room_CountPlacedEnemies`,
   `Diddy_StateDieFallBack`.
-  They include `Snd_PauseMusic`, `Snd_ResumeMusic` and `Snd_SetTempo`. ARM functions are not checked.
 
 ## Candidates
 
