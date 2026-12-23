@@ -1,0 +1,227 @@
+# gActorClasses @ 0x0853FC2C, 338 classes
+  3 (162 rooms): Pirate Panic; Mainbrace Mayhem; Gangplank Galley; Lockjaws Locker; Topsail Trouble; BOSS - Krows Nest; Hot Head Hop; Kannons Klaim; Lava Lagoon; Red Hot Ride; Squawks Shaft; BOSS- Kleevers Kiln; Barre
+  4 ( 4 rooms): Bramble Blast; Arctic Abyss; Screechs Sprint; LW - Klobber Karnage
+  6 ( 1 rooms): Topsail Trouble
+  7 ( 7 rooms): Topsail Trouble; Glimmers Galleon; Target Terror; Windy Well; Screechs Sprint; LW - Black Ice Battle; (Krool Message) Pirate Panic
+  8 ( 3 rooms): Mainbrace Mayhem; Web Woods; Toxic Tower
+  9 ( 3 rooms): Bramble Scramble; Ghostly Grove; LW - Animal Ant 4
+ 10 (36 rooms): Pirate Panic; Mainbrace Mayhem; Gangplank Galley; Lockjaws Locker; Topsail Trouble; Kannons Klaim; Lava Lagoon; Red Hot Ride; Barrel Bayou; Glimmers Galleon; Krockhead Klamber; Rattle Battle; Slime Cl
+ 11 (38 rooms): Pirate Panic; Mainbrace Mayhem; Gangplank Galley; Lockjaws Locker; Topsail Trouble; Hot Head Hop; Kannons Klaim; Lava Lagoon; Red Hot Ride; Squawks Shaft; Barrel Bayou; Glimmers Galleon; Krockhead Kla
+ 12 (36 rooms): Pirate Panic; Mainbrace Mayhem; Gangplank Galley; Lockjaws Locker; Topsail Trouble; Hot Head Hop; Kannons Klaim; Lava Lagoon; Red Hot Ride; Squawks Shaft; Barrel Bayou; Glimmers Galleon; Krockhead Kla
+ 13 (28 rooms): Pirate Panic; Mainbrace Mayhem; Lockjaws Locker; Hot Head Hop; Lava Lagoon; Red Hot Ride; Barrel Bayou; Glimmers Galleon; Rattle Battle; Slime Climb; Bramble Blast; Target Terror; Rickety Race; Mudhol
+ 14 (39 rooms): Pirate Panic; Mainbrace Mayhem; Gangplank Galley; Lockjaws Locker; Topsail Trouble; Hot Head Hop; Kannons Klaim; Lava Lagoon; Red Hot Ride; Squawks Shaft; Barrel Bayou; Glimmers Galleon; Krockhead Kla
+ 15 ( 3 rooms): Kannons Klaim; Red Hot Ride; LW - Fiery Furnace
+ 16 (25 rooms): Pirate Panic; Mainbrace Mayhem; Gangplank Galley; Topsail Trouble; Hot Head Hop; Kannons Klaim; Red Hot Ride; Squawks Shaft; Barrel Bayou; Krockhead Klamber; Rattle Battle; Slime Climb; Bramble Blast;
+ 17 (25 rooms): Pirate Panic; Gangplank Galley; Lockjaws Locker; Hot Head Hop; Kannons Klaim; Red Hot Ride; Squawks Shaft; Barrel Bayou; Krockhead Klamber; Slime Climb; Hornet Hole; Target Terror; Bramble Scramble; G
+ 18 (47 rooms): Pirate Panic; Mainbrace Mayhem; Gangplank Galley; Lockjaws Locker; Topsail Trouble; Kannons Klaim; Lava Lagoon; Red Hot Ride; Squawks Shaft; Barrel Bayou; Glimmers Galleon; Krockhead Klamber; Rattle B
+ 19 ( 9 rooms): Mainbrace Mayhem; Lava Lagoon; Barrel Bayou; Hornet Hole; Ghostly Grove; Castle Crush; Clappers Cavern; LW - Klobber Karnage; BR 2 Mainbrace Mayhem
+ 20 (10 rooms): Pirate Panic; Mainbrace Mayhem; Topsail Trouble; Krockhead Klamber; Slime Climb; Mudhole Marsh; Parrot Chute Panic; Web Woods; Chain Link Chamber; BR 2 Mainbrace Mayhem
+ 21 (40 rooms): Pirate Panic; Mainbrace Mayhem; Gangplank Galley; Lockjaws Locker; Topsail Trouble; Hot Head Hop; Kannons Klaim; Lava Lagoon; Red Hot Ride; Squawks Shaft; Barrel Bayou; Krockhead Klamber; Rattle Battl
+ 23 ( 1 rooms): BR 1 Topsail Trouble
+ 24 ( 1 rooms): BR 1 LAVA LAGOON
+ 25 ( 6 rooms): Bramble Blast; BR 1 Target Terror; BR 1 Bramble Scramble; BR 1 Parrot Chute Panic; BR 2 Parrot Chute Panic; BR 2 Windy Well
+ 26 ( 1 rooms): Parrot Chute Panic
+ 27 ( 3 rooms): BR 2 Hot-Head Hop; BR 1 Krockhead Klamber; BR3 Hot Head Hop
+ 28 ( 4 rooms): Pirate Panic; Rambi Rumble; Parrot Chute Panic; Chain Link Chamber
+ 29 (10 rooms): Glimmers Galleon; Rattle Battle; Hornet Hole; Target Terror; Rambi Rumble; Haunted Hall; Parrot Chute Panic; Web Woods; Arctic Abyss; Clappers Cavern
+ 30 (10 rooms): Pirate Panic; Mainbrace Mayhem; Gangplank Galley; Lockjaws Locker; Topsail Trouble; Hot Head Hop; Kannons Klaim; Lava Lagoon; Red Hot Ride; Squawks Shaft
+ 34 (21 rooms): Gangplank Galley; Lockjaws Locker; Squawks Shaft; Slime Climb; Bramble Blast; Hornet Hole; Bramble Scramble; Rambi Rumble; Gusty Glade; Web Woods; Windy Well; Chain Link Chamber; Screechs Sprint; LW -
+ 35 (28 rooms): Pirate Panic; Gangplank Galley; Hot Head Hop; Kannons Klaim; Lava Lagoon; Squawks Shaft; Barrel Bayou; Krockhead Klamber; Rattle Battle; Slime Climb; Bramble Blast; Target Terror; Bramble Scramble; Ri
+ 37 (16 rooms): WR Pirate Panic; (Krool Message) Pirate Panic; WR Mainbrace Mayhem; WR Gangplank Galley; WR Lockjaws Locker; WR Topsail Trouble; WR Hot-Head Hop; WR Kannons Klaim; WR LAVA LAGOON; WR RED HOT RIDE; WR 
+ 38 (21 rooms): Mainbrace Mayhem; Topsail Trouble; Kannons Klaim; Lava Lagoon; Barrel Bayou; Glimmers Galleon; Krockhead Klamber; Bramble Blast; Hornet Hole; Target Terror; Bramble Scramble; Rambi Rumble; Windy Well;
+ 39 ( 7 rooms): Barrel Bayou; Bramble Blast; Parrot Chute Panic; Chain Link Chamber; LW - Klobber Karnage; BR 2 Barrel Bayou; BR 2 Chainlink Chamber
+ 41 (18 rooms): Gangplank Galley; Topsail Trouble; Kannons Klaim; Hornet Hole; Mudhole Marsh; Rambi Rumble; Ghostly Grove; Haunted Hall; Gusty Glade; Parrot Chute Panic; Windy Well; Clappers Cavern; Chain Link Chambe
+ 42 (10 rooms): Mainbrace Mayhem; Slime Climb; Mudhole Marsh; Chain Link Chamber; Screechs Sprint; BR 2 Mainbrace Mayhem; BR 1 Barrel Bayou; BR 2 Slime Climb; BR 2 Mudhole Marsh; BR 1 Chainlink Chamber
+ 44 (16 rooms): Lockjaws Locker; Lava Lagoon; Glimmers Galleon; Slime Climb; Arctic Abyss; Clappers Cavern; Toxic Tower; LW - Animal Ant 2; BR 1 Lockjaws Locker; WR Lockjaws Locker; BR 1 LAVA LAGOON; WR LAVA LAGOON; 
+ 45 (18 rooms): Gangplank Galley; Topsail Trouble; Hot Head Hop; Kannons Klaim; Squawks Shaft; Krockhead Klamber; Hornet Hole; Mudhole Marsh; Ghostly Grove; Gusty Glade; Web Woods; Screechs Sprint; LW - Black Ice Bat
+ 47 ( 1 rooms): Clappers Cavern
+ 48 ( 1 rooms): Castle Crush
+ 49 ( 7 rooms): Castle Crush; Chain Link Chamber; BR 1 Hot-Head Hop; BR 1 Castle Crush; BR 2 Castle Crush; BR 1 Chainlink Chamber; BR 2 Chainlink Chamber
+ 50 ( 4 rooms): Pirate Panic; Rattle Battle; WR Pirate Panic; WR Gangplank Galley
+ 51 ( 7 rooms): LW - Jungle Jinx; LW - Klobber Karnage; LW - Animal Ant 1; LW - Animal Ant 3; LW - Animal Ant 5; BR 1 Jungle Jinx; BR 1 Klobber Karnage
+ 52 ( 8 rooms): Ghostly Grove; Gusty Glade; Web Woods; BR 1 Ghostly Grove; BR 2 Ghostly Grove; BR 2 Gusty Glade; BR 2 Web Woods; Change Room Web Woods
+ 53 ( 9 rooms): Hornet Hole; Rambi Rumble; BOSS - King Zing Sting; Ghostly Grove; Parrot Chute Panic; Web Woods; BR 2 Hornet Hole; Short Cut Parrot Chute Panic; Rambi Rumble Change Room
+ 54 ( 5 rooms): Lockjaws Locker; Lava Lagoon; Glimmers Galleon; Arctic Abyss; BR 1 RED HOT RIDE
+ 55 ( 9 rooms): Arctic Abyss; Clappers Cavern; LW - Black Ice Battle; LW - Animal Ant 2; BR 1 Arctic Abyss; BR 2 Arctic Abyss; BR 1 Clappers Cavern; BR 2 Clappers Cavern; BR 1 Black Ice Battle
+ 56 ( 1 rooms): Red Hot Ride
+ 57 ( 2 rooms): Lockjaws Locker; Lava Lagoon
+ 58 ( 1 rooms): Pirate Panic
+ 59 ( 2 rooms): Rambi Rumble; Parrot Chute Panic
+ 60 ( 1 rooms): Web Woods
+ 61 (12 rooms): Pirate Panic; Lockjaws Locker; Topsail Trouble; Hot Head Hop; Lava Lagoon; Red Hot Ride; Squawks Shaft; Barrel Bayou; Hornet Hole; Bramble Scramble; Gusty Glade; Clappers Cavern
+ 65 (29 rooms): Pirate Panic; Lockjaws Locker; Topsail Trouble; Hot Head Hop; Lava Lagoon; Red Hot Ride; Squawks Shaft; Barrel Bayou; Krockhead Klamber; Rattle Battle; Hornet Hole; Bramble Scramble; Rambi Rumble; Gus
+ 67 (14 rooms): Bramble Scramble; BOSS - King Zing Sting; Arctic Abyss; Castle Crush; Toxic Tower; Screechs Sprint; LW - Animal Ant 1; LW - Animal Ant 2; LW - Animal Ant 3; LW - Animal Ant 4; Rattle Battle (change); 
+ 68 ( 9 rooms): Gangplank Galley; Lava Lagoon; Glimmers Galleon; Slime Climb; Bramble Scramble; Mudhole Marsh; Clappers Cavern; Chain Link Chamber; BR 1 Klobber Karnage
+ 70 ( 8 rooms): Lava Lagoon; Squawks Shaft; Rattle Battle; Haunted Hall; Clappers Cavern; LW - Jungle Jinx; LW - Klobber Karnage; BR 1 Kannons Klaim
+ 71 ( 4 rooms): Kannons Klaim; Bramble Scramble; LW - Klobber Karnage; BR 1 Kannons Klaim
+ 72 ( 2 rooms): Krockhead Klamber; Mudhole Marsh
+ 73 ( 9 rooms): Mainbrace Mayhem; Hot Head Hop; Barrel Bayou; Slime Climb; Mudhole Marsh; Gusty Glade; Chain Link Chamber; Screechs Sprint; LW - Black Ice Battle
+ 74 ( 2 rooms): Ghostly Grove; BR 2 Ghostly Grove
+ 75 ( 1 rooms): Parrot Chute Panic
+ 76 ( 1 rooms): Arctic Abyss
+ 77 ( 1 rooms): Ghostly Grove
+ 78 ( 1 rooms): Red Hot Ride
+ 79 ( 5 rooms): Target Terror; Rickety Race; Haunted Hall; LW - Animal Ant 1; LW - Animal Ant 2
+ 80 ( 2 rooms): LW - Fiery Furnace; BR 1 Fiery Furnace
+ 81 ( 2 rooms): Gusty Glade; LW - Animal Ant 4
+ 82 ( 2 rooms): Windy Well; BR 1 Windy Well
+ 83 ( 2 rooms): Glimmers Galleon; BR 2 Glimmers Galleon
+ 84 ( 3 rooms): Arctic Abyss; Windy Well; Clappers Cavern
+ 85 (70 rooms): BOSS - Krows Nest; BOSS- Kleevers Kiln; BOSS - Kudgels Kontest; BOSS - King Zing Sting; BOSS - Kreepy Krow; Stronghold Showdown; Krool's Airship; BR 1 Pirate Panic; BR 2 Pirate Panic; BR 1 Mainbrace M
+ 86 (43 rooms): Pirate Panic; Mainbrace Mayhem; Gangplank Galley; Lockjaws Locker; Topsail Trouble; BOSS - Krows Nest; Hot Head Hop; Kannons Klaim; Lava Lagoon; Red Hot Ride; Squawks Shaft; BOSS- Kleevers Kiln; Barre
+ 87 (34 rooms): Pirate Panic; Mainbrace Mayhem; Gangplank Galley; Lockjaws Locker; Topsail Trouble; Hot Head Hop; Lava Lagoon; Red Hot Ride; Squawks Shaft; Glimmers Galleon; Rattle Battle; Slime Climb; Bramble Blast;
+ 88 (38 rooms): Pirate Panic; Mainbrace Mayhem; Gangplank Galley; Lockjaws Locker; Topsail Trouble; Kannons Klaim; Lava Lagoon; Red Hot Ride; Squawks Shaft; Barrel Bayou; Glimmers Galleon; Krockhead Klamber; Rattle B
+ 89 (52 rooms): Topsail Trouble; Hot Head Hop; Kannons Klaim; Red Hot Ride; Squawks Shaft; Barrel Bayou; Krockhead Klamber; Rattle Battle; Slime Climb; Bramble Blast; Hornet Hole; Target Terror; Bramble Scramble; Mud
+ 90 (27 rooms): Topsail Trouble; Hot Head Hop; Kannons Klaim; Squawks Shaft; Krockhead Klamber; Rattle Battle; Slime Climb; Hornet Hole; Bramble Scramble; Mudhole Marsh; Rambi Rumble; Parrot Chute Panic; Windy Well; 
+ 91 (31 rooms): Topsail Trouble; Hot Head Hop; Kannons Klaim; Red Hot Ride; Barrel Bayou; Krockhead Klamber; Rattle Battle; Slime Climb; Bramble Blast; Hornet Hole; Target Terror; Bramble Scramble; Mudhole Marsh; Ram
+ 92 ( 6 rooms): Barrel Bayou; Krockhead Klamber; Bramble Blast; Hornet Hole; Bramble Scramble; W5 FUNKYS DOGFIGHT
+ 93 (21 rooms): Kannons Klaim; Krockhead Klamber; Rattle Battle; Bramble Blast; Target Terror; Bramble Scramble; Rambi Rumble; Parrot Chute Panic; Web Woods; Windy Well; Castle Crush; Clappers Cavern; Chain Link Cham
+ 94 ( 2 rooms): Bramble Scramble; LW - Animal Ant 3
+ 95 (39 rooms): Pirate Panic; Mainbrace Mayhem; Gangplank Galley; Lockjaws Locker; Topsail Trouble; Hot Head Hop; Kannons Klaim; Lava Lagoon; Red Hot Ride; Squawks Shaft; Barrel Bayou; Krockhead Klamber; Rattle Battl
+ 96 (13 rooms): Pirate Panic; Mainbrace Mayhem; Gangplank Galley; Topsail Trouble; Hot Head Hop; Kannons Klaim; Lava Lagoon; Barrel Bayou; Slime Climb; Web Woods; Castle Crush; Clappers Cavern; LW - Animal Ant 1
+ 97 ( 5 rooms): Red Hot Ride; Gusty Glade; Web Woods; LW - Black Ice Battle; BR 2 Pirate Panic
+ 98 ( 6 rooms): Pirate Panic; Hot Head Hop; Lava Lagoon; Barrel Bayou; Ghostly Grove; LW - Klobber Karnage
+ 99 ( 8 rooms): Red Hot Ride; Barrel Bayou; Slime Climb; Windy Well; Chain Link Chamber; LW - Jungle Jinx; LW - Black Ice Battle; LW - Klobber Karnage
+100 ( 3 rooms): Chain Link Chamber; LW - Black Ice Battle; LW - Klobber Karnage
+101 ( 4 rooms): Ghostly Grove; Web Woods; Arctic Abyss; LW - Klobber Karnage
+102 ( 2 rooms): Pirate Panic; Ghostly Grove
+103 (12 rooms): Pirate Panic; Mainbrace Mayhem; Gangplank Galley; Lockjaws Locker; Topsail Trouble; Kannons Klaim; Squawks Shaft; Barrel Bayou; Glimmers Galleon; Slime Climb; BR 2 Pirate Panic; BR 1 RED HOT RIDE
+104 ( 7 rooms): Mainbrace Mayhem; Topsail Trouble; Lava Lagoon; Slime Climb; Hornet Hole; Gusty Glade; Clappers Cavern
+105 (10 rooms): Mainbrace Mayhem; Topsail Trouble; Lava Lagoon; Red Hot Ride; Slime Climb; Bramble Blast; Bramble Scramble; Mudhole Marsh; Parrot Chute Panic; Windy Well
+106 ( 2 rooms): Castle Crush; Clappers Cavern
+107 (12 rooms): Gangplank Galley; Topsail Trouble; Hot Head Hop; Kannons Klaim; Red Hot Ride; Slime Climb; Ghostly Grove; Web Woods; Windy Well; Castle Crush; Clappers Cavern; BR 2 Rambi Rumble
+108 (10 rooms): Hot Head Hop; Lava Lagoon; Ghostly Grove; Gusty Glade; Castle Crush; Clappers Cavern; Toxic Tower; LW - Jungle Jinx; LW - Black Ice Battle; LW - Fiery Furnace
+109 (13 rooms): Hot Head Hop; Lava Lagoon; Squawks Shaft; Bramble Blast; Rambi Rumble; Ghostly Grove; Gusty Glade; Parrot Chute Panic; Windy Well; Castle Crush; LW - Black Ice Battle; LW - Fiery Furnace; LW - Animal 
+110 ( 7 rooms): Hornet Hole; Ghostly Grove; Castle Crush; Clappers Cavern; LW - Jungle Jinx; LW - Black Ice Battle; LW - Fiery Furnace
+111 (10 rooms): Hornet Hole; Ghostly Grove; Gusty Glade; Parrot Chute Panic; Windy Well; Castle Crush; Clappers Cavern; LW - Black Ice Battle; LW - Fiery Furnace; Exit to Glimmers Galleon
+112 ( 7 rooms): Mainbrace Mayhem; Topsail Trouble; Krockhead Klamber; Slime Climb; Chain Link Chamber; Screechs Sprint; BR 2 Mainbrace Mayhem
+113 ( 4 rooms): Red Hot Ride; Bramble Scramble; Mudhole Marsh; LW - Animal Ant 4
+114 (21 rooms): Topsail Trouble; Kannons Klaim; Red Hot Ride; Barrel Bayou; Krockhead Klamber; Slime Climb; Bramble Blast; Target Terror; Mudhole Marsh; Ghostly Grove; Clappers Cavern; LW - Black Ice Battle; LW - Fie
+115 (10 rooms): Krockhead Klamber; Rattle Battle; Slime Climb; Bramble Blast; Screechs Sprint; LW - Jungle Jinx; BR 2 Topsail Trouble; BR 2 Mudhole Marsh; BR 1 Jungle Jinx; W7 FUNKYS DOGFIGHT
+116 ( 3 rooms): Krockhead Klamber; Slime Climb; Mudhole Marsh
+117 ( 1 rooms): Krockhead Klamber
+118 ( 4 rooms): Hot Head Hop; Barrel Bayou; Krockhead Klamber; Mudhole Marsh
+119 ( 4 rooms): Hot Head Hop; Krockhead Klamber; Mudhole Marsh; BR 1 Hot-Head Hop
+120 ( 1 rooms): Krockhead Klamber
+121 ( 1 rooms): Krockhead Klamber
+122 ( 6 rooms): Lockjaws Locker; Lava Lagoon; Glimmers Galleon; Arctic Abyss; Clappers Cavern; BR 1 LAVA LAGOON
+123 ( 5 rooms): Lockjaws Locker; Lava Lagoon; Glimmers Galleon; Arctic Abyss; LW - Animal Ant 2
+125 ( 5 rooms): Lockjaws Locker; Lava Lagoon; Glimmers Galleon; Arctic Abyss; LW - Animal Ant 2
+126 ( 1 rooms): W2 FUNKYS DOGFIGHT
+127 ( 2 rooms): Clappers Cavern; BR 1 LAVA LAGOON
+128 ( 5 rooms): Glimmers Galleon; Arctic Abyss; Clappers Cavern; LW - Animal Ant 2; W2 FUNKYS DOGFIGHT
+129 ( 3 rooms): Lava Lagoon; Arctic Abyss; W2 FUNKYS DOGFIGHT
+130 ( 2 rooms): Arctic Abyss; Clappers Cavern
+131 ( 2 rooms): Lava Lagoon; Glimmers Galleon
+133 ( 9 rooms): Gangplank Galley; Topsail Trouble; Lava Lagoon; Krockhead Klamber; Rattle Battle; Web Woods; Toxic Tower; LW - Animal Ant 1; LW - Animal Ant 3
+134 ( 1 rooms): Krockhead Klamber
+135 ( 2 rooms): Lockjaws Locker; W2 FUNKYS DOGFIGHT
+136 ( 1 rooms): Arctic Abyss
+137 ( 4 rooms): Glimmers Galleon; Arctic Abyss; Clappers Cavern; LW - Animal Ant 2
+138 ( 1 rooms): Arctic Abyss
+139 ( 9 rooms): Kannons Klaim; Squawks Shaft; Bramble Scramble; Mudhole Marsh; Web Woods; Castle Crush; Chain Link Chamber; Screechs Sprint; LW - Animal Ant 4
+140 ( 3 rooms): Mudhole Marsh; Screechs Sprint; LW - Fiery Furnace
+141 ( 5 rooms): Web Woods; Windy Well; Castle Crush; Chain Link Chamber; LW - Fiery Furnace
+142 ( 5 rooms): Krockhead Klamber; Rambi Rumble; Gusty Glade; Chain Link Chamber; LW - Jungle Jinx
+143 ( 9 rooms): Squawks Shaft; Hornet Hole; Bramble Scramble; Web Woods; Windy Well; Castle Crush; Chain Link Chamber; LW - Black Ice Battle; LW - Fiery Furnace
+144 ( 1 rooms): Squawks Shaft
+146 ( 1 rooms): Rambi Rumble
+147 ( 1 rooms): Screechs Sprint
+149 (13 rooms): Kannons Klaim; Squawks Shaft; Rattle Battle; Slime Climb; Bramble Scramble; Mudhole Marsh; Rambi Rumble; Gusty Glade; Web Woods; Windy Well; Chain Link Chamber; Toxic Tower; LW - Animal Ant 2
+152 ( 4 rooms): Barrel Bayou; Bramble Scramble; Ghostly Grove; Screechs Sprint
+161 ( 1 rooms): LW - Jungle Jinx
+162 ( 1 rooms): LW - Jungle Jinx
+163 ( 2 rooms): Red Hot Ride; BR 2 RED HOT RIDE
+164 ( 2 rooms): Red Hot Ride; BR 2 RED HOT RIDE
+165 ( 3 rooms): Castle Crush; BR 1 Castle Crush; BR 2 Castle Crush
+166 ( 3 rooms): Castle Crush; BR 1 Castle Crush; BR 2 Castle Crush
+167 ( 2 rooms): Lava Lagoon; Clappers Cavern
+168 ( 1 rooms): (Krool Message) Pirate Panic
+169 ( 9 rooms): Barrel Bayou; Glimmers Galleon; Bramble Scramble; Gusty Glade; Arctic Abyss; Clappers Cavern; LW - Jungle Jinx; LW - Animal Ant 4; Exit from Haunted Halll
+170 (18 rooms): Squawks Shaft; Glimmers Galleon; Bramble Blast; Bramble Scramble; Rambi Rumble; Parrot Chute Panic; Arctic Abyss; Windy Well; Castle Crush; Clappers Cavern; Chain Link Chamber; Toxic Tower; Screechs S
+171 (42 rooms): Pirate Panic; Mainbrace Mayhem; Gangplank Galley; Lockjaws Locker; Topsail Trouble; Hot Head Hop; Kannons Klaim; Lava Lagoon; Red Hot Ride; Squawks Shaft; Barrel Bayou; Glimmers Galleon; Krockhead Kla
+173 ( 1 rooms): Screechs Sprint
+174 ( 2 rooms): Target Terror; BR 2 Target Terror
+175 ( 1 rooms): Rickety Race
+176 ( 2 rooms): Haunted Hall; BR 1 Rickety Race
+177 ( 1 rooms): Haunted Hall
+178 ( 1 rooms): Target Terror
+179 ( 1 rooms): Target Terror
+180 ( 1 rooms): Target Terror
+181 ( 1 rooms): Haunted Hall
+182 ( 1 rooms): Haunted Hall
+183 ( 1 rooms): Haunted Hall
+184 ( 1 rooms): BR 1 Rickety Race
+185 ( 1 rooms): Rickety Race
+186 ( 1 rooms): Target Terror
+187 ( 1 rooms): Target Terror
+189 ( 1 rooms): Rickety Race
+190 ( 1 rooms): Rickety Race
+191 ( 1 rooms): BR 2 Haunted Hall
+193 ( 1 rooms): BR 1 Haunted Hall
+194 ( 1 rooms): BR 2 Haunted Hall
+195 ( 1 rooms): Haunted Hall
+196 ( 1 rooms): BR 3 Haunted Hall
+197 ( 1 rooms): Stronghold Showdown
+202 ( 1 rooms): Stronghold Showdown
+203 ( 1 rooms): BOSS - Krows Nest
+205 ( 1 rooms): BOSS- Kleevers Kiln
+207 ( 2 rooms): BOSS- Kleevers Kiln; BOSS - Kreepy Krow
+210 ( 1 rooms): BOSS - Kudgels Kontest
+211 ( 2 rooms): Krool's Airship; Krocodile Kore
+212 ( 1 rooms): BOSS - King Zing Sting
+213 ( 1 rooms): BOSS - Kreepy Krow
+215 ( 1 rooms): Intro Island
+216 ( 1 rooms): Intro Island
+217 ( 1 rooms): Krool's Airship (intro)
+218 ( 1 rooms): Krool's Airship (intro)
+219 ( 1 rooms): Krool's Airship (intro)
+220 ( 1 rooms): Krool's Airship (intro)
+221 ( 1 rooms): Intro Island
+224 ( 4 rooms): Crankys Barrel; Intro Island; Video Hero Mode; Krool's Airship (ending)
+226 ( 3 rooms): Funkys Room; W2 FUNKYS DOGFIGHT; W5 FUNKYS DOGFIGHT
+230 ( 1 rooms): Intro Island
+231 ( 1 rooms): Ending Island
+232 ( 1 rooms): Krool's Airship (ending)
+233 ( 1 rooms): Krool's Airship (ending)
+234 ( 1 rooms): Krool's Airship (ending)
+241 ( 2 rooms): Swankys Room; Swankys Welcome Room
+242 ( 1 rooms): Swankys Room
+243 ( 7 rooms): Wrinkys House World 1; Wrinkys House World 2; Wrinkys House World 3; Wrinkys House World 4; Wrinkys House World 5; Wrinkys House World 6; Wrinkys House World 7
+251 ( 1 rooms): Crankys Barrel
+252 ( 6 rooms): K.Toll W2; K.Toll W3; K.Toll W4; K.Toll W5; K.Toll W6; Bug Options Menu
+253 ( 6 rooms): K.Toll W2; K.Toll W3; K.Toll W4; K.Toll W5; K.Toll W6; Bug Options Menu
+254 ( 9 rooms): Mainbrace Mayhem; Topsail Trouble; Slime Climb; BOSS - Kreepy Krow; BR 1 Mainbrace Mayhem; BR 1 Topsail Trouble; BR 2 Rattle Battle; BR 1 Slime Climb; BR 2 Slime Climb
+255 (11 rooms): Hot Head Hop; Red Hot Ride; BOSS- Kleevers Kiln; LW - Fiery Furnace; BR 1 Hot-Head Hop; BR 2 Hot-Head Hop; WR Hot-Head Hop; BR 1 RED HOT RIDE; BR 2 RED HOT RIDE; WR RED HOT RIDE; BR3 Hot Head Hop
+256 ( 8 rooms): Hornet Hole; Rambi Rumble; BOSS - King Zing Sting; Parrot Chute Panic; BR 2 Hornet Hole; BR 1 Parrot Chute Panic; Short Cut Parrot Chute Panic; W4 FUNKYS DOGFIGHT
+257 ( 9 rooms): Hornet Hole; Rambi Rumble; BOSS - King Zing Sting; Parrot Chute Panic; BR 1 Hornet Hole; BR 2 Hornet Hole; BR 3 Hornet Hole; BR 1 Parrot Chute Panic; W4 FUNKYS DOGFIGHT
+259 ( 7 rooms): Castle Crush; Chain Link Chamber; Toxic Tower; Krools Keep; Krools Island; W3 FUNKYS DOGFIGHT; W7 FUNKYS DOGFIGHT
+260 ( 1 rooms): Krocodile Kore
+261 ( 2 rooms): Lockjaws Locker; Glimmers Galleon
+262 ( 2 rooms): Lockjaws Locker; Glimmers Galleon
+263 ( 3 rooms): Lockjaws Locker; Glimmers Galleon; BR 1 LAVA LAGOON
+265 ( 1 rooms): Web Woods
+267 ( 6 rooms): Barrel Bayou; Krockhead Klamber; BOSS - Kudgels Kontest; Mudhole Marsh; Crankys Barrel; BR 1 Barrel Bayou
+268 ( 1 rooms): Pirate Panic
+269 ( 3 rooms): Ghostly Grove; Web Woods; LW - Klobber Karnage
+270 ( 3 rooms): Castle Crush; Chain Link Chamber; Toxic Tower
+271 ( 1 rooms): Web Woods
+272 ( 3 rooms): Krazy Kremland ; Gloomy Gulch; Krools Island
+273 ( 2 rooms): Gloomy Gulch; Krools Island
+274 ( 8 rooms): W1 FUNKYS DOGFIGHT; W2 FUNKYS DOGFIGHT; W3 FUNKYS DOGFIGHT; W4 FUNKYS DOGFIGHT; W5 FUNKYS DOGFIGHT; W6 FUNKYS DOGFIGHT; W7 FUNKYS DOGFIGHT; MULTIPLAYER MAP 1
+283 ( 2 rooms): W3 FUNKYS DOGFIGHT; W7 FUNKYS DOGFIGHT
+284 ( 4 rooms): W2 FUNKYS DOGFIGHT; W3 FUNKYS DOGFIGHT; W5 FUNKYS DOGFIGHT; W7 FUNKYS DOGFIGHT
+285 ( 1 rooms): W1 FUNKYS DOGFIGHT
+286 ( 1 rooms): W1 FUNKYS DOGFIGHT
+287 ( 6 rooms): W2 FUNKYS DOGFIGHT; W3 FUNKYS DOGFIGHT; W4 FUNKYS DOGFIGHT; W5 FUNKYS DOGFIGHT; W6 FUNKYS DOGFIGHT; W7 FUNKYS DOGFIGHT
+288 ( 2 rooms): W4 FUNKYS DOGFIGHT; W6 FUNKYS DOGFIGHT
+290 ( 1 rooms): W5 FUNKYS DOGFIGHT
+291 ( 2 rooms): W4 FUNKYS DOGFIGHT; W6 FUNKYS DOGFIGHT
+292 ( 8 rooms): W1 FUNKYS DOGFIGHT; W2 FUNKYS DOGFIGHT; W3 FUNKYS DOGFIGHT; W4 FUNKYS DOGFIGHT; W5 FUNKYS DOGFIGHT; W6 FUNKYS DOGFIGHT; W7 FUNKYS DOGFIGHT; MULTIPLAYER MAP 2
+295 ( 3 rooms): W5 FUNKYS DOGFIGHT; W6 FUNKYS DOGFIGHT; W7 FUNKYS DOGFIGHT
+296 ( 4 rooms): W2 FUNKYS DOGFIGHT; W5 FUNKYS DOGFIGHT; W6 FUNKYS DOGFIGHT; W7 FUNKYS DOGFIGHT
+297 ( 1 rooms): W2 FUNKYS DOGFIGHT
+298 ( 1 rooms): W6 FUNKYS DOGFIGHT
+299 ( 2 rooms): W2 FUNKYS DOGFIGHT; W6 FUNKYS DOGFIGHT
+301 ( 2 rooms): W1 FUNKYS DOGFIGHT; W2 FUNKYS DOGFIGHT
+302 ( 2 rooms): W1 FUNKYS DOGFIGHT; W2 FUNKYS DOGFIGHT

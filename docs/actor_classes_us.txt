@@ -1,0 +1,339 @@
+# gActorClasses @ 0x08543E2C, 338 classes; id, name, sprite bank, init, update, destroy
+  0  ?                         -  0809AA80 0809AAB8 0809AABC
+  1  PlayerKong                0  08052044 0805225C 0805281C
+  2  PartnerKong               -  08075408 0807557C 0807568C
+  3  EntryMarker               -  00000000 00000000 00000000
+  4  ExtraLifeBalloon         18  080461B0 080463B8 080464A4
+  5  ExtraLifeBalloon         18  08046278 080463B8 080464A4
+  6  ExtraLifeBalloon         18  08046318 080463B8 080464A4
+  7  ExtraLifeBalloon         18  080461B0 080463B8 080464A4
+  8  ExtraLifeBalloon         18  08046278 080463B8 080464A4
+  9  ExtraLifeBalloon         18  08046318 080463B8 080464A4
+ 10  KongLetter               20  0808F3F0 0808F648 0808F668
+ 11  KongLetter               20  0808F480 0808F648 0808F668
+ 12  KongLetter               20  0808F510 0808F648 0808F668
+ 13  KongLetter               20  0808F5A0 0808F648 0808F668
+ 14  StarBarrel               30  0804B554 0804B5F4 0804B610
+ 15  TntBarrel                37  0804C170 0804C234 0804C31C
+ 16  BonusBarrel              44  0804BDE4 0804BE48 0804BED4
+ 17  DkBarrel17               31  0804C8BC 0804C9B8 0804CC74
+ 18  DkBarrel18               31  0804D170 0804D228 0804D250
+ 19  Barrel                   31  0804991C 080499E4 08049AC8
+ 20  Crate                    33  080492B0 08049368 08049448
+ 21  ReturnBarrel              -  0804A2C8 0804A31C 0804A384
+ 22  Rambi                     7  0804513C 080451FC 080452C0
+ 23  Rattly                    8  08044684 08044750 08044814
+ 24  Enguarde                  9  08044B5C 08044BEC 08044C78
+ 25  Squawks                  10  08045AB4 08045B50 08045C4C
+ 26  Squawks                  10  08045AB4 08045B50 08045C4C
+ 27  Squitter                 12  0804570C 08045808 080458C0
+ 28  RoomWarp28                -  08083574 080835F4 08083600
+ 29  RoomWarp29                -  08083604 08083684 08083690
+ 30  WarpBarrel               44  0804BF44 0804BFCC 0804C094
+ 31  BananaBunchPickup        23  0804E534 0804E59C 0804E6AC
+ 32  BananaBunchCollected     23  0804E70C 0804E79C 0804E830
+ 33  Banana                   22  0804E844 0804E88C 0804E8F4
+ 34  BarrelCannon             44  0804A4A4 0804A510 0804A570
+ 35  AutoFireBarrel           43  0804AD20 0804AD8C 0804AE44
+ 36  ?                         -  08083694 080836EC 08083704
+ 37  ?                         -  08083708 08083760 080837B8
+ 38  ArrowBarrel             259  0804B24C 0804B2A8 0804B348
+ 39  RotatableBarrel          44  0804708C 080470F0 080471A0
+ 40  SmokePuff                28  0804A428 0804A470 0804A4A0
+ 41  Hook                     45  08083D74 08083DE0 08083DE4
+ 42  Cannonball              227  08048824 080488F8 08048A34
+ 43  KrowEggProp             228  08048354 080483F8 080484C4
+ 44  WaterArea                 -  0809EA18 0809EA98 0809EC6C
+ 45  TreasureChest            34  080477C4 08047888 08047998
+ 46  ?                         -  080480DC 08048148 080481E8
+ 47  BreakableWall           277  0808346C 08083534 08083570
+ 48  BreakableWall           279  0808346C 08083534 08083570
+ 49  DarkCover               280  0804DF04 0804DF70 0804DF74
+ 50  DarkCover               281  0804DF04 0804DF70 0804DF74
+ 51  DarkCover               292  0804DF04 0804DF70 0804DF74
+ 52  DarkCover               282  0804DF04 0804DF70 0804DF74
+ 53  DarkCover               283  0804DF04 0804DF70 0804DF74
+ 54  DarkCover               284  0804DF04 0804DF70 0804DF74
+ 55  DarkCover               285  0804DF04 0804DF70 0804DF74
+ 56  DarkCover               293  0804DF04 0804DF70 0804DF74
+ 57  BreakableWall           286  0808346C 08083534 08083570
+ 58  BreakableWall           287  0808346C 08083534 08083570
+ 59  BreakableWall           288  0808346C 08083534 08083570
+ 60  BreakableWall           289  0808346C 08083534 08083570
+ 61  AnimalCrate             260  08043EDC 08043F64 08043FF8
+ 62  SquitterWeb              13  0807F738 0807F814 0807F88C
+ 63  SquitterWebPlatform      13  0807F8E0 0807F9C4 0807FA4C
+ 64  SquawksEgg               11  0807FBA0 0807FC54 0807FCA4
+ 65  NoAnimalSign            266  08043944 0804399C 08043B5C
+ 66  NoAnimalSignPrize         -  08043CF4 08043D4C 08043DF4
+ 67  AnimalBarrel             44  0804371C 0804378C 0804385C
+ 68  InvincibilityBarrel     269  08046FF4 08047048 0804705C
+ 69  PlayerExtraHitbox         -  0807F6CC 0807F70C 0807F734
+ 70  Barrel70                 44  08046D00 08046D0C 08046D18
+ 71  Barrel71                 44  08046D1C 08046D28 08046D34
+ 72  Cattail                 334  0809C96C 0809C9C8 0809CA6C
+ 73  KongCannon              297  08046614 080466A8 0804681C
+ 74  GhostRope               331  0809C6D8 0809C728 0809C748
+ 75  ?                         -  08043688 080436D4 08043718
+ 76  BreakableWall           291  0808346C 08083534 08083570
+ 77  BreakableWall           290  0808346C 08083534 08083570
+ 78  BreakableWall           278  0808346C 08083534 08083570
+ 79  ExitRoomWarp              -  080833F4 08083430 0808343C
+ 80  Barrel80                 44  08046948 080469A0 08046A14
+ 81  WindZone                  -  0809ED68 0809EDB0 0809EDC8
+ 82  WindUpdraft               -  0809ECA4 0809ECD8 0809ED10
+ 83  Glimmer                  14  08044194 08044218 08044440
+ 84  BananaBunch               -  0804E6B0 0804E6C0 0804E708
+ 85  Kremkoin                294  08051A80 08051B20 08051B40
+ 86  BananaCoin              294  08051D40 08051DBC 08051E24
+ 87  DkCoin                  294  08051804 080518C8 080518DC
+ 88  GoldenFeather           232  08074518 080745BC 08074608
+ 89  Zinger                  330  0809F0D8 0809F2A8 0809F2F4
+ 90  Zinger                  330  0809F1EC 0809F2A8 0809F2F4
+ 91  Zinger                  330  0809F244 0809F2A8 0809F2F4
+ 92  Zinger                  330  0809F1B0 0809F2A8 0809F2F4
+ 93  Zinger                  330  0809F180 0809F2A8 0809F2F4
+ 94  Zinger                  330  0809F12C 0809F2A8 0809F2F4
+ 95  LevelTarget             245  0807460C 080746B0 080746D0
+ 96  Neek                    325  0809A780 0809A7B8 0809A828
+ 97  Neek                    325  0809A79C 0809A7B8 0809A828
+ 98  Klobber                 315  0808E190 0808E1B4 0808E208
+ 99  Klobber                 315  0808E0BC 0808E1B4 0808E208
+100  Klobber                 315  0808E0E8 0808E1B4 0808E208
+101  Kaboom                  316  0808E150 0808E1B4 0808E208
+102  Klomp                   317  0808EE1C 0808EE54 0808EE8C
+103  Klomp                   317  0808EE38 0808EE54 0808EE8C
+104  ClickClack              307  08051004 08051054 080510A8
+105  ClickClack              307  08051038 08051054 080510A8
+106  Kruncha                 320  08097F50 08097FE0 08098020
+107  Kruncha                 320  08097F98 08097FE0 08098020
+108  Klampon                 312  0808A0AC 0808A11C 0808A154
+109  Klampon                 312  0808A0E4 0808A11C 0808A154
+110  Spiny                   329  0809DC38 0809DCC4 0809DD3C
+111  Spiny                   329  0809DC88 0809DCC4 0809DD3C
+112  Klinger                 313  0808C984 0808C9A0 0808C9D8
+113  Flitter                 306  08074C48 08074CEC 08074D30
+114  Flitter                 306  08074C64 08074CEC 08074D30
+115  Flitter                 306  08074C9C 08074CEC 08074D30
+116  Flitter                 306  08074CC4 08074CEC 08074D30
+117  Flitter                 306  08074C80 08074CEC 08074D30
+118  Krockhead               318  080906C0 08090740 08090758
+119  Krockhead               318  080906A0 08090740 08090758
+120  Krockhead               318  08090684 08090740 08090758
+121  ?                        31  08090B70 08090BDC 08090C6C
+122  Flotsam                 308  08075158 08075198 0807521C
+123  Flotsam                 308  08075174 08075198 0807521C
+124  Lockjaw124              323  0804E048 0804E0E0 0804E134
+125  Lockjaw                 323  08099968 08099984 080999C0
+126  Puftup                  326  0809B21C 0809B330 0809B370
+127  Puftup                  326  0809B240 0809B330 0809B370
+128  Puftup                  326  0809B258 0809B330 0809B370
+129  Puftup                  326  0809B2C0 0809B330 0809B370
+130  Puftup                  326  0809B270 0809B330 0809B370
+131  Puftup                  326  0809B310 0809B330 0809B370
+132  PuftupSpine             326  0809BBD0 0809BC20 0809BC40
+133  Kaboing                 309  080843D4 0808454C 08084584
+134  Kaboing                 309  080844C4 0808454C 08084584
+135  Shuri                   328  0809D5B8 0809D6C8 0809D72C
+136  Shuri                   328  0809D5B8 0809D6C8 0809D72C
+137  Shuri                   328  0809D550 0809D6C8 0809D72C
+138  Shuri                   328  0809D574 0809D6C8 0809D754
+139  MiniNecky               324  0809A0C0 0809A0CC 0809A104
+140  CatO9Tails              305  0804FEB8 0804FEC4 0804FEFC
+141  Kutlass                 321  080991BC 080991DC 08099218
+142  Kutlass                 321  080991C8 080991DC 08099218
+143  Krook                   319  08090DF4 08090E38 08090E70
+144  Krook                   319  08090E14 08090E38 08090E70
+145  KrookHook               319  08090E7C 08090EF4 08090F94
+146  KingZingChase           345  080831F0 080832B4 080832F0
+147  Screech                 327  0809CA88 0809CB88 0809CBB4
+148  ?                       375  0809E260 0809E344 0809E378
+149  Kannon                  311  080853F8 08085404 08085440
+150  KannonBall              227  08085A5C 08085AD8 08085BB8
+151  KannonBarrel             31  08085F80 08085FE4 08086044
+152  Kloak                   314  0808CEDC 0808CEE8 0808CF0C
+153  KloakThrown              33  0808D96C 0808DA88 0808DABC
+154  KloakThrown              23  0808D990 0808DA88 0808DABC
+155  KloakThrown              31  0808D9B0 0808DA88 0808DABC
+156  KloakThrown             330  0808D9D4 0808DA88 0808DABC
+157  KloakThrown             307  0808D9F8 0808DA88 0808DABC
+158  KloakThrown             329  0808DA1C 0808DA88 0808DABC
+159  KloakThrown              34  0808DA40 0808DA88 0808DABC
+160  KloakThrown              37  0808DA64 0808DA88 0808DABC
+161  RollingTire             373  0809E738 0809E7F8 0809E834
+162  RollingTireSpawner        -  0809E838 0809E848 0809E8AC
+163  HotAirBalloon           332  08084084 08084128 08084154
+164  SteamJet                333  0809E37C 0809E464 0809E4B8
+165  ?                         -  0809C35C 0809C41C 0809C474
+166  ?                         -  0809C49C 0809C4A8 0809C4AC
+167  Clapper                 336  08050A60 08050AE4 08050AFC
+168  MessageScroll           295  08095B88 08095C20 08095C68
+169  PhotoCamera              27  0804E970 0804EA04 0804EA3C
+170  ?                         -  08050784 080508A8 080509B8
+171  ?                         -  08050784 080508A8 080509B8
+172  BonusStar               296  080509CC 08050A04 08050A5C
+173  ?                         -  0809D2B4 0809D354 0809D418
+174  SkullCart                 2  0804EBA8 0804ED40 0804EE74
+175  SkullCart                 2  0804EBC4 0804ED40 0804EE74
+176  SkullCart                 2  0804EC64 0804ED40 0804EE74
+177  HauntedHallGate         370  0804F964 0804F9E4 0804F9FC
+178  TargetTerrorGate        371  0804FA9C 0804FB10 0804FB40
+179  TickBarrel              304  0809E4D4 0809E544 0809E550
+180  TargetLight             372  0809BC44 0809BCA0 0809BCAC
+181  Kackle                  310  08084D70 08084E5C 08084EC0
+182  PlusBarrel              301  0809AFD0 0809B020 0809B060
+183  MinusBarrel             302  0809B064 0809B0B4 0809B0F4
+184  SkullCartB                2  0808A500 0808A620 0808A724
+185  SkullCartB                2  0808A584 0808A620 0808A724
+186  SkullCartB                2  0808A5F4 0808A620 0808A724
+187  ?                         -  0808A75C 0808A768 0808A76C
+188  ?                        31  0808A770 0808A7D8 0808A844
+189  StartLight              188  0809BDA8 0809BE70 0809BE80
+190  ?                       301  0804FC98 0804FCF0 0804FD14
+191  ?                       301  0804FC98 0804FCF0 0804FD14
+192  Klank                   322  0808AFB8 0808B038 0808B084
+193  SkullCart                 2  0804ECA8 0804ED40 0804EE74
+194  SkullCart                 2  0804ECC8 0804ED40 0804EE74
+195  SkullCart                 2  0804ECE8 0804ED40 0804EE74
+196  SkullCart                 2  0804ED20 0804ED40 0804EE74
+197  KerozeneHead            365  080860C8 080861E8 08086364
+198  KerozeneHand            364  08086D94 08086E00 08086E30
+199  KerozeneFlame           367  080874C8 0808751C 0808756C
+200  KerozeneKleever         346  08087724 08087780 080877A8
+201  KerozeneFireball        350  08087570 080875E8 0808760C
+202  StrongholdStatue        136  08088A20 08088A8C 08088AB0
+203  Krow                    362  08095E3C 08095F44 08095F90
+204  KrowEgg                 228  080972D8 08097334 08097364
+205  Kleever                 346  0808B0A8 0808B214 0808B2BC
+206  KleeverFireball         350  0808C518 0808C5B8 0808C6C4
+207  BossHook                 45  08083EDC 08083F38 08083F44
+208  ?                       352  0808C6D4 0808C70C 0808C71C
+209  ?                       347  0808C720 0808C7CC 0808C858
+210  Kudgel                  242  0809841C 080984CC 080984FC
+211  KRool                   353  080916BC 08091874 080918E0
+212  KingZing                345  08088BD8 08088D50 08088DD0
+213  KreepyKrow              362  0808FA54 0808FB34 0808FB88
+214  ?                       377  0808FD10 0808FDBC 0808FDF0
+215  IntroDonkeyKong         254  080AD1A8 080AD200 080AD210
+216  IntroFunky              249  080AD8C8 080AD958 080AD978
+217  IntroKRool              353  080AF9D0 080AFA40 080AFA60
+218  IntroKannon             311  080AF784 080AF7CC 080AF7D8
+219  IntroKaboing            309  080AF6CC 080AF714 080AF720
+220  IntroKrook              319  080AF918 080AF960 080AF96C
+221  IntroFlyingKrock        256  080ACC74 080ACCEC 080ACD6C
+222  ?                       257  080ACDB4 080ACE0C 080ACE1C
+223  IntroKlinger            313  080AF83C 080AF890 080AF89C
+224  NpcCranky               226  08051E28 08051EA0 08051EB0
+225  CapturedDonkeyKong      247  08073DB0 08073E2C 08073ED8
+226  NpcFunky                251  080AD5D0 080AD694 080AD6B0
+227  ?                       255  080AD554 080AD5A4 080AD5A8
+228  IntroKutlass            321  080AFAD4 080AFB54 080AFB6C
+229  CutsceneEnguarde          9  080AD410 080AD46C 080AD478
+230  IntroRadio              253  080AFD84 080AFDB8 080AFDC4
+231  EndingFlyingKrock       256  080B0A18 080B0ADC 080B0AF4
+232  EndingDiddy               0  080B15AC 080B15DC 080B15E8
+233  EndingDixie               1  080B15F4 080B1624 080B1630
+234  EndingDonkeyKong        247  080B163C 080B1670 080B167C
+235  EndingBiplane            85  080B1688 080B1870 080B18E8
+236  EndingCranky            226  080B19A4 080B19D4 080B19E0
+237  EndingKRool             353  080B1EEC 080B1F98 080B1FBC
+238  EndingShip              361  080B1FDC 080B2030 080B203C
+239  EndingCannonball        227  080B192C 080B1984 080B1990
+240  EndingKRoolIsland       385  080B2040 080B20B0 080B20BC
+241  NpcSwanky               234  0801631C 0801638C 08016398
+242  NpcCandy                235  08016050 080160B0 080160C0
+243  NpcWrinkly              230  0801648C 080164F0 080164FC
+244  CrankyTrophy            224  08016ECC 08016ED8 08016EDC
+245  CrankyTrophy            224  08016ECC 08016ED8 08016EDC
+246  CrankyTrophy            224  08016ECC 08016ED8 08016EDC
+247  CrankyTrophy            224  08016ECC 08016ED8 08016EDC
+248  CrankyTrophy            224  08016ECC 08016ED8 08016EDC
+249  CrankyTrophy            224  08016ECC 08016ED8 08016EDC
+250  CrankyTrophy            224  08016ECC 08016ED8 08016EDC
+251  CrankyStand             225  08016D44 08016D5C 08016D90
+252  NpcKlubba               242  080166C8 08016750 08016770
+253  KlubbaBarrel            173  0801CB08 0801CB64 0801CBE8
+254  DecorPirateFlag         132  0809AB88 0809AD58 0809AD64
+255  DecorLavaBubbles        133  0809AB38 0809AD58 0809AD64
+256  DecorHoneyGrub          134  0809AB58 0809AD58 0809AD64
+257  DecorHoneyDrip          135  0809AB70 0809AD58 0809AD64
+258  DecorTorch              137  0809ABCC 0809AD58 0809AD64
+259  DecorFlame              138  0809ABF8 0809AD58 0809AD64
+260  DecorKroctreeSpray      141  0809AC24 0809AD58 0809AD64
+261  AmbientFish             142  0804DE54 0804DE70 0804DEA8
+262  AmbientFish             143  0804DE54 0804DE70 0804DEA8
+263  AmbientFish             144  0804DE54 0804DE70 0804DEA8
+264  AmbientCritter          150  0804D5E0 0804D640 0804D658
+265  AmbientCritter          152  0804D610 0804D640 0804D658
+266  AmbientCritter          151  0804D628 0804D640 0804D658
+267  AmbientCritter          149  0804D5F8 0804D640 0804D658
+268  AmbientCritter          147  0804D59C 0804D640 0804D658
+269  AmbientFlyer            148  0804DBC0 0804DBF0 0804DBFC
+270  AmbientFlyer            145  0804DBD8 0804DBF0 0804DBFC
+271  PathCritter             146  0804DC70 0804DCEC 0804DCFC
+272  MapZinger               330  08024990 08024A0C 08024A34
+273  MapBat                  145  08024B98 08024C28 08024C64
+274  FlightsBiplane           85  080A48E8 080A4AD0 080A4C64
+275  FlightsFlag              87  080A26D4 080A2744 080A2754
+276  ?                       118  080A8D64 080A8DD4 080A8E3C
+277  ?                       117  0809F65C 0809F6D0 0809F824
+278  ?                       117  0809F828 0809F89C 0809FA24
+279  ?                        94  0809FA28 0809FA9C 0809FBD8
+280  ?                        95  0809FE20 0809FE88 0809FEF0
+281  ?                        95  080A006C 080A00DC 080A01B0
+282  ?                        13  080A01B4 080A01C8 080A01FC
+283  ?                       125  080A9950 080A99B4 080A99C4
+284  ?                       121  080A03C4 080A04D4 080A05BC
+285  ?                         -  080A8A0C 080A8AA4 080A8B04
+286  ?                         -  080A8A0C 080A8AA4 080A8B04
+287  FlightsCar              100  080A83F0 080A84B0 080A851C
+288  FlightsArrow             86  080A82D4 080A8340 080A8350
+289  FlightsBarrel            31  080A75D4 080A7648 080A7694
+290  FlightsKloak            314  080A7820 080A78A4 080A78F8
+291  FlightsNpc291           119  080A7F24 080A7FB0 080A7FD4
+292  FlightsCarrier           97  080A9BFC 080A9CA8 080A9CCC
+293  FlightsZinger           330  080AA340 080AA400 080AA458
+294  FlightsFlitter          306  080AAB14 080AABA4 080AABCC
+295  ?                       126  080A9D18 080A9E28 080A9E50
+296  ?                         -  00000000 00000000 00000000
+297  ?                       127  080A243C 080A24C8 080A2548
+298  ?                       127  080A243C 080A24C8 080A2548
+299  ?                         -  080A7B84 080A7C5C 080A7CB0
+300  ?                       381  080A7CCC 080A7D5C 080A7D84
+301  ?                       128  080A9530 080A963C 080A9694
+302  ?                       128  080A9530 080A963C 080A9694
+303  WorldMapKong             15  080237D8 08023880 080238D0
+304  ?                       178  08024004 08024080 080240B8
+305  ?                         2  080240CC 08024164 08024280
+306  Expresso                187  080C6DB8 080C6FE4 080C7138
+307  ?                       191  080C6CE8 080C6D38 080C6D3C
+308  RaceFeather             232  080C89AC 080C8A04 080C8A14
+309  ?                       340  080C69C4 080C6A1C 080C6A2C
+310  ?                       340  080C6AA8 080C6AAC 080C6AB0
+311  ?                       342  080AB328 080AB3D0 080AB3EC
+312  ?                       344  080AB954 080AB9D4 080AB9E4
+313  ?                       269  080AB258 080AB2AC 080AB2B8
+314  KRoolShot314            227  08091BA4 08091C08 08091C2C
+315  KRoolShot315            227  08094CFC 08094DB4 08094DFC
+316  KRoolShot316            227  08094E00 08094E68 08094F3C
+317  KRoolShot317            227  08094F60 08095028 08095104
+318  KRoolShot318            227  08095108 08095154 080951C8
+319  KRoolShot319            227  080951CC 08095218 0809528C
+320  KRoolShot320            227  08095290 08095334 0809537C
+321  KRoolShot321             31  08095380 08095398 08095400
+322  KRoolShot322            227  08095404 080954C0 080954DC
+323  KRoolShot323             31  080954E0 080954F8 08095534
+324  KRoolShot324            227  08095538 080956AC 080956C8
+325  KRoolShot325             31  080956CC 080956E4 08095730
+326  KRoolGas326             360  08095734 0809574C 0809579C
+327  KRoolGas327             360  080957C0 080957E4 0809582C
+328  KRoolGas328             360  08095830 08095844 0809588C
+329  ?                       355  08095890 0809598C 08095998
+330  ?                       356  0809599C 08095A54 08095AE0
+331  ?                       347  08095AE4 08095B3C 08095B84
+332  ?                       345  08088F9C 08089004 08089034
+333  ?                       326  08089044 080890AC 080890D8
+334  ?                       330  080890DC 080891F4 08089218
+335  ?                       228  0808FC44 0808FCB0 0808FD0C
+336  ?                         0  080B300C 080B306C 080B3090
+337  ?                       362  08095FC0 0809609C 080960A8

@@ -1,0 +1,21 @@
+# Never commit ROMs or ROM-derived binaries
+*.gba
+*.sav
+*.bin
+baserom*
+build/
+__pycache__/
+*.pyc
+bg_out/
+*.png
+tools/mgba_harness/harness
+*.state
+*.ppm
+*.harness
+extracted/
+*.gif
+*.wav
+*.mid
+anim_out/
+*.sf2
+wiki_images/

@@ -1,0 +1,2345 @@
+# us symbols. Format: <address> <name> [; comment]
+# A comment starting with "data" makes a data symbol; one starting with "local" a label inside a function.
+03000004 gMusicPrevChannelStatus         ; data. [dkc3 literals x2]
+03000010 gRandomState                    ; data. [dkc3 literals x2]
+03000014 gRandomStateHi                  ; data. [dkc3 literals x2]
+03000034 gFrameCount                     ; data. [dkc3 literals x4]
+03000038 gSoundVBlankDisabled            ; data. [dkc3 literals x4]
+0300003C gVBlankFlag                     ; data. [dkc3 literals x2]
+03000050 gCurrentRoom                    ; data. [dkc3 literals x2]
+03000054 gSoftResetDisabled              ; data. [dkc3 literals x2]
+030000B0 gObjPalRefs                     ; data. [dkc3 literals x6]
+030000D4 gBackground                     ; data. [dkc3 literals x91]
+03000110 gObjPalIds                      ; data. [dkc3 literals x7]
+03000144 gKeysNew                        ; data. [dkc3 literals x3]
+03000150 gObjPalFlags                    ; data. [dkc3 literals x13]
+03000160 gObjPalWork                     ; data. [dkc3 literals x5]
+03000168 gBonusRoom                      ; data. [dkc3 literals x4]
+030001AC gSharedTiles                    ; data. [dkc3 literals x2]
+030001B0 gObjPalBuffer                   ; data. [dkc3 literals x6]
+030001CC gSaveInProgress                 ; data. [dkc3 literals x2]
+030001D4 gKeysHeld                       ; data. [dkc3 literals x2]
+030001E0 gKongLetters                    ; data. [dkc3 literals x8]
+0300024C gLevelState                     ; data. [dkc3 literals x13]
+03000250 gLoadedAnimBanks                ; data. [dkc3 literals x6]
+03000264 gLoadedAnimBankCount            ; data. [dkc3 literals x5]
+03000288 gLanguage                       ; data. [dkc3 literals x2]
+0300029C gActorFreeze                    ; data. [dkc3 literals x2]
+030003C8 gCameraBoundGrid                ; data. [dkc3 literals x5]
+030003CC gPlayerActor                    ; data. [dkc3 literals x63]
+030003D0 gZoneEdges                      ; data. [dkc3 literals x4]
+030003D4 gPlayerHistoryWrite             ; data. [dkc3 literals x8]
+030003D8 gCameraLineSegments             ; data. [dkc3 literals x7]
+030003DC gZonePointCountPass             ; data. [dkc3 literals x2]
+030003E0 gZoneEdgeCount                  ; data. [dkc3 literals x2]
+030003E4 gCameraLineSegmentCount         ; data. [dkc3 literals x4]
+030003F0 gCamera                         ; data. [dkc3 literals x10]
+03000438 gPlayerData                     ; data. [dkc3 literals x24]
+03000440 gCameraLinePointCountPass       ; data. [dkc3 literals x2]
+03000448 gCameraLines                    ; data. [dkc3 literals x3]
+0300044C gCameraLineCountPass            ; data. [dkc3 literals x3]
+03000450 gPlayerHistory                  ; data. [dkc3 literals x5]
+03000454 gPlayerHistoryRead              ; data. [dkc3 literals x24]
+03000458 gZoneCount                      ; data. [dkc3 literals x4]
+0300045C gPartnerActor                   ; data. [dkc3 literals x46]
+03000460 gZones                          ; data. [dkc3 literals x5]
+03000464 gCameraLineCount                ; data. [dkc3 literals x2]
+03000468 gZoneCountPass                  ; data. [dkc3 literals x2]
+03000470 gPartnerData                    ; data. [dkc3 literals x10]
+03000488 gGamePaused                     ; data. [dkc3 literals x6]
+030004A4 gRoomLeaving                    ; data. [dkc3 literals x2]
+030004D0 gTextCache                      ; data. [dkc3 literals x3]
+03000500 gTerrainSegmentCountPass        ; data. [dkc3 literals x2]
+03000504 gTerrainPolygonCount            ; data. [dkc3 literals x2]
+03000508 gTerrainSegmentCount            ; data. [dkc3 literals x4]
+0300050C gTerrainPolygons                ; data. [dkc3 literals x3]
+03000510 gTerrainPolygonCountPass        ; data. [dkc3 literals x3]
+03000514 gTerrainSegments                ; data. [dkc3 literals x6]
+03000518 gTerrain                        ; data. [dkc3 literals x7]
+03000540 gPalFadeExempt                  ; data. [dkc3 literals x3]
+030005A8 gIrisWipe                       ; data. [dkc3 literals x2]
+030005AC gSpriteList                     ; data. [dkc3 literals x2]
+030005D0 gGameState                      ; data. [dkc3 literals x33]
+03000A08 gParticlePool                   ; data. [dkc3 literals x6]
+03000A0C gAdaptiveHuffmanState           ; data. [dkc3 literals x2]
+03000A90 gBgTileAnimLayers               ; data. [dkc3 literals x3]
+03000AB0 gBgTileAnimTimers               ; data. [dkc3 literals x3]
+03000BD0 gLevelPauseMenu                 ; data. [dkc3 literals x2]
+03000BE4 gHudKremkoin                    ; data. [dkc3 literals x2; DKC3 name gHudBonusCoin]
+03000BEC gHudEnemyCount                  ; data. [dkc3 literals x2]
+03000BF8 gHudBananaCoin                  ; data. [dkc3 literals x4; DKC3 name gHudBearCoin]
+03000C20 gCurrentSong                    ; data. [dkc3 literals x2]
+03001D30 gSfxHandles                     ; data. [dkc3 literals x2]
+03001D50 gSfxTimers                      ; data. [dkc3 literals x2]
+03003580 gSfxChannels                    ; data. [dkc3 literals x6]
+03003658 gObjGroup4Count                 ; data. [dkc3 literals x4]
+0300365C gObjGroup4Grid                  ; data. [dkc3 literals x4]
+03003660 gObjGroup4Built                 ; data. [dkc3 literals x4]
+03003664 gObjGroup4Segments              ; data. [dkc3 literals x6]
+03003708 gRoomFxState                    ; data. [dkc3 literals x3]
+03003714 gEepromType                     ; data. [dkc3 literals x12]
+08000234 main                            ; [dkc3 neigh 1.00]
+08000240 GameMain                        ; [dkc3 global 0.92]
+0800035C IrqVBlank                       ; [dkc3 call 0.70]
+080003B0 IrqVBlank_sub_080003B0          ; auto.
+080003C8 AdvanceFrame_sub_080003C8       ; auto.
+080003E0 IrqVCount                       ; [dkc3 exact 1.00]
+08000458 Camera_Init                     ; [dkc3 exact 1.00]
+0800048C Camera_SetTracking              ; [dkc3 call 1.00]
+080004A4 Camera_Update                   ; [dkc3 call 0.76]
+08000AF4 Camera_SweepPoint               ; [dkc3 exact 1.00]
+08000B50 Camera_ApplyZones               ; [dkc3 call 0.80]
+08000DA4 Camera_sub_08000DA4             ; auto.
+08000E68 Camera_sub_08000E68             ; auto.
+08000F74 Camera_sub_08000F74             ; auto.
+0800110C Effects_Init                    ; [dkc3 global 0.93]
+0800119C Effect_Update                   ; [dkc3 global 0.89]
+08001560 Effect_Spawn                    ; [dkc3 global 0.96]
+08001688 Effects_DestroyAll              ; [dkc3 exact 1.00]
+080016AC Vec2_CosAngle                   ; [dkc3 global 0.79]
+080016D0 StrCmp                          ; [dkc3 exact 1.00]
+08001738 StrCpy                          ; [dkc3 exact 1.00]
+08001758 SPrintf                         ; [dkc3 exact 1.00]
+08001840 SPrintf_PutString               ; [dkc3 global 0.94]
+08001874 SPrintf_PutInt                  ; [dkc3 exact 1.00]
+08001914 StrLen                          ; [dkc3 exact 1.00]
+0800192C CharIsLower                     ; [dkc3 exact 1.00]
+08001950 CharIsUpper                     ; [dkc3 exact 1.00]
+0800197C FormatFrameTime                 ; [dkc3 exact 1.00]
+08001AF0 MemFill32                       ; [dkc3 exact 1.00]
+08001B4C ClearAllVram                    ; [dkc3 neigh 1.00]
+08001B5C ClearBgVram                     ; [dkc3 exact 1.00]
+08001B7C ClearObjVram                    ; [dkc3 exact 1.00]
+08001B9C InitSystem                      ; [dkc3 call 1.00]
+08001BAC ClearWorkRam                    ; [dkc3 exact 1.00]
+08001BE8 ClearVideoMemory                ; [dkc3 neigh 1.00]
+08001BFC ClearPaletteRam                 ; [dkc3 exact 1.00]
+08001C1C ResetOam                        ; [dkc3 exact 1.00]
+08001C80 RandomBelow                     ; [dkc3 call 1.00]
+08001C8C RandomRange                     ; [dkc3 exact 1.00]
+08001CC4 SeedRandom                      ; [dkc3 call 1.00]
+08001D50 Divide                          ; [dkc3 call 1.00]
+08001D5C Modulo                          ; [dkc3 call 1.00]
+08001D68 Reciprocal16                    ; [dkc3 exact 1.00]
+08001D80 Sin                             ; [dkc3 exact 1.00]
+08001DC0 Cos                             ; [dkc3 exact 1.00]
+08001E04 SinCosLerp                      ; [dkc3 exact 1.00]
+08001E74 InitKeys                        ; [dkc3 exact 1.00]
+08001EA0 UpdateKeys                      ; [dkc3 exact 1.00]
+08001EF0 MusicPlayer_TrackHasNewNotes    ; [dkc3 exact 1.00]
+08001F60 InitStackGuard                  ; [dkc3 exact 1.00]
+08001F80 AdvanceFrame                    ; [dkc3 exact 1.00]
+08001FA4 Abs                             ; [dkc3 call 1.00]
+08001FD0 GetResource                     ; [dkc3 exact 1.00]
+08001FF0 LoadResource                    ; [dkc3 call 0.90]
+080020B8 AllocLoadResource               ; [dkc3 exact 1.00]
+080021D4 Resource_LoadUnpacked           ; [dkc3 exact 1.00]
+080022D4 Palette_GetResource             ; [dkc3 exact 1.00]
+08002318 TextCache_Reset                 ; [dkc3 exact 1.00]
+0800238C TextCache_LoadGroup             ; [dkc3 exact 1.00]
+08002558 GetText                         ; [dkc3 exact 1.00]
+080025EC Room_LoadObjectList             ; [dkc3 global 1.00]
+08002650 Grid_GatherLineCells            ; [dkc3 exact 1.00]
+080027D0 Grid_CountLineCells             ; [dkc3 call 1.00]
+080028AC Grid_InsertLine                 ; [dkc3 call 1.00]
+080028E0 Segment_FlagsFromAngle          ; [dkc3 exact 1.00]
+08002964 Terrain_Sweep                   ; [dkc3 global 0.81]
+08002D0C Terrain_FindSegmentOnLine       ; [dkc3 global 0.92]
+08002E18 Mover_ReflectAngle              ; [dkc3 global 1.00]
+08002E50 Terrain_GetGroundY              ; [dkc3 global 0.97]
+08002E70 Terrain_GetGroundDistanceEx     ; [dkc3 exact 1.00]
+08002E90 Terrain_FindGroundBelow         ; [dkc3 call 0.88]
+08002F78 Terrain_FindCeilingAbove        ; [dkc3 global 1.00]
+0800318C Terrain_GetGroundFlags          ; [dkc3 neigh 0.98]
+08003270 Zones_CollectAt                 ; [dkc3 global 0.88]
+080032D4 Zones_SetTypeById               ; [dkc3 exact 1.00]
+080032F4 Zones_FindAt                    ; [dkc3 exact 1.00]
+0800330C Zones_FindNext                  ; [dkc3 exact 1.00]
+08003390 Polygon_ContainsPoint           ; [dkc3 exact 1.00]
+08003420 Polygon32_ContainsPoint         ; [dkc3 exact 1.00]
+080034A4 Terrain_FindSolidPolygonAt      ; [dkc3 exact 1.00]
+080034F0 Segments_FindCrossedByLine      ; [dkc3 exact 1.00]
+080035B4 Grid_SweepPointPushOut          ; [dkc3 call 0.84]
+080037A8 Segment_YAtX                    ; [dkc3 exact 1.00]
+080037E8 Edge_PushOut                    ; [dkc3 global 1.00]
+08003830 InitHeap                        ; [dkc3 exact 1.00]
+080038A4 AllocA                          ; [dkc3 call 1.00]
+080038B4 AllocB                          ; [dkc3 call 1.00]
+080038C4 HeapAlloc                       ; [dkc3 global 0.98]
+08003AF8 Heap_ClearKeep                  ; [dkc3 exact 1.00]
+08003B40 Heap_SetKeep                    ; [dkc3 exact 1.00]
+08003B84 Free                            ; [dkc3 exact 1.00]
+08003C74 Heap_ReleaseUnkept              ; [dkc3 exact 1.00]
+08003D08 Heap_ReleaseAllUnkept           ; [dkc3 exact 1.00]
+08003D2C FreeIfHeapPtr                   ; [dkc3 exact 1.00]
+08003D6C Heap_DebugHook                  ; [dkc3 call 1.00]
+08003F20 Angle8_TurnDir                  ; [dkc3 exact 1.00]
+08003F44 Angle8_PickNearer               ; [dkc3 exact 1.00]
+08003F84 FixedSqrt                       ; [dkc3 exact 1.00]
+08003FB4 Vec2_Length                     ; [dkc3 neigh 1.00]
+08004040 Vec2_Dot                        ; [dkc3 exact 1.00]
+080043D0 Angle8_Delta                    ; [dkc3 exact 1.00]
+080043F4 ApproxDistance                  ; [dkc3 exact 1.00]
+08004648 PathFollower_Init               ; [dkc3 global 0.97]
+0800468C MapNav_Step                     ; [dkc3 global 0.80]
+08004E0C TextFrame_Create                ; [dkc3 exact 1.00]
+08004E44 LineStep_Init                   ; [dkc3 exact 1.00]
+08004EE0 LineStep_Advance                ; [dkc3 global 0.99]
+0800500C PlacementList_ReleaseSaved      ; [dkc3 global 0.80]
+0800504C EnterGameMode_sub_0800504C      ; auto.
+080052FC Actors_UpdateStreaming          ; [dkc3 call 1.00]
+080059FC MessageScroll_sub_080059FC      ; auto.
+08005DD4 Actor_IsPlacementDone           ; [dkc3 neigh 1.00]
+08005DEC Actor_MarkPlacementDone         ; [dkc3 call 1.00]
+08005FEC Sensor_ClearGroups              ; [dkc3 neigh 1.00]
+08006004 Sensor_AddGroup                 ; [dkc3 call 1.00]
+0800601C Sensor_HasGroup                 ; [dkc3 neigh 0.82]
+08006034 Sensor_AddGroups                ; [dkc3 neigh 0.84]
+080060A0 Mover_AddSolidTypes             ; [dkc3 neigh 1.00]
+080060D8 HotAirBalloon_sub_080060D8      ; auto.
+08006A70 Solids_GetTopAt                 ; [dkc3 call 0.82]
+08006BAC Motion_SyncFacingFlag           ; [dkc3 global 0.88]
+08006C60 StarBarrel_sub_08006C60         ; auto.
+08006C6C Actor_GetAnimFrameCount         ; [dkc3 global 0.92]
+08006CEC Palettes_Init                   ; [dkc3 exact 1.00]
+08006D48 Palette_IsFadeExempt            ; [dkc3 exact 1.00]
+08006D6C Palette_SetFadeExempt           ; [dkc3 exact 1.00]
+08006DD0 Palette_ClearFadeExempt         ; [dkc3 global 1.00]
+08006E08 BgPalette_StartCrossFade        ; [dkc3 exact 1.00]
+08006EC4 BgPalette_StartCrossFadeSteps   ; [dkc3 exact 1.00]
+08006FB4 BgPalette_CrossFadeStep         ; [dkc3 exact 1.00]
+08006FDC BgPalette_CrossFadeApply        ; [dkc3 global 0.99]
+08007124 Palette_RotateRange             ; [dkc3 exact 1.00]
+080071F8 ObjPalette_RotateRange          ; [dkc3 exact 1.00]
+08007238 ObjPalette_FindSlot             ; [dkc3 exact 1.00]
+08007264 ObjPaletteFade_Init             ; [dkc3 exact 1.00]
+080072F0 ObjPaletteFade_Advance          ; [dkc3 exact 1.00]
+08007310 ObjPaletteFade_Apply            ; [dkc3 exact 1.00]
+0800743C ObjPaletteFade_Finish           ; [dkc3 call 0.89]
+0800747C Color_Pack                      ; [dkc3 exact 1.00]
+08007498 ObjPalettes_MarkFollowFade      ; [dkc3 call 1.00]
+08007504 ObjPalettes_SetTint             ; [dkc3 exact 1.00]
+08007574 ObjPalettes_SetBrightness       ; [dkc3 exact 1.00]
+080075D8 ObjPalette_ApplyTint            ; [dkc3 exact 1.00]
+08007640 BgPalettes_SetTint              ; [dkc3 exact 1.00]
+08007658 BgPalettes_SetBrightness        ; [dkc3 exact 1.00]
+08007674 BgPalettes_ApplyTint            ; [dkc3 exact 1.00]
+08007704 ObjPalette_ApplyOffset          ; [dkc3 exact 1.00]
+080077A0 BgPalette_Load                  ; [dkc3 exact 1.00]
+080077D8 BgPalette_LoadFromBuffer        ; [dkc3 exact 1.00]
+08007814 ObjPalette_LoadSlot             ; [dkc3 exact 1.00]
+08007854 BgPalette_Flush                 ; [dkc3 exact 1.00]
+080078B4 ObjPalette_Flush                ; [dkc3 exact 1.00]
+080078FC ObjPalette_Acquire              ; [dkc3 exact 1.00]
+080079B4 ObjPalette_Release              ; [dkc3 exact 1.00]
+080079E4 PaletteFade_Apply               ; [dkc3 exact 1.00]
+08007AFC Palette_LoadExpanded            ; [dkc3 exact 1.00]
+08007B54 Palette_BuildBlendSteps         ; [dkc3 exact 1.00]
+08007BF0 DigitCounter_SetValue           ; [dkc3 global 1.00]
+08007C78 DigitCounter_Init               ; [dkc3 call 0.78]
+08007CC4 DigitCounter_Draw               ; [dkc3 call 0.91]
+08007D60 DigitCounter_InitWithValue      ; [dkc3 global 1.00]
+08007D8C DigitCounter_DrawThunk          ; [dkc3 neigh 1.00]
+08007D98 TimerDisplay_Init               ; [dkc3 global 0.77]
+08007E20 TimerDisplay_Draw               ; [dkc3 global 0.83]
+08007FDC SaveIo_Begin                    ; [dkc3 exact 1.00]
+08008010 SaveIo_End                      ; [dkc3 exact 1.00]
+0800805C GlobalSave_Validate             ; [dkc3 global 0.96]
+080080D0 SaveSlot_Validate               ; [dkc3 neigh 0.88]
+080082E0 SaveSlot_Checksum               ; [dkc3 call 0.79]
+08008310 GlobalSave_Checksum             ; [dkc3 call 0.79]
+080083A4 SaveSlotSelect_sub_080083A4     ; auto.
+08008410 SaveWriteBlocks                 ; [dkc3 global 0.98]
+08008488 SaveReadBlocks                  ; [dkc3 global 0.98]
+080084F0 LoopSfx_Init                    ; [dkc3 exact 1.00]
+08008544 LoopSfx_UpdateAll               ; [dkc3 exact 1.00]
+08008600 LoopSfx_Acquire                 ; [dkc3 exact 1.00]
+080086C8 LoopSfx_ReleaseAndStop          ; [dkc3 neigh 1.00]
+08008708 LoopSfx_Release                 ; [dkc3 call 1.00]
+08008748 LoopSfx_RequestVolume           ; [dkc3 exact 1.00]
+0800876C LoopSfx_RequestPitch            ; [dkc3 exact 1.00]
+080087BC LoopSfx_Find                    ; [dkc3 exact 1.00]
+080087EC LoopSfx_FindFree                ; [dkc3 exact 1.00]
+0800881C LoopSfx_PauseAll                ; [dkc3 exact 1.00]
+0800884C LoopSfx_ResumeAll               ; [dkc3 exact 1.00]
+08008868 PlaySfxDelayed                  ; [dkc3 exact 1.00]
+080088AC GetPositionalVolume             ; [dkc3 call 0.84]
+08008968 SpriteSystem_sub_08008968       ; auto.
+080089A4 AnimBank_GetFrameData           ; [dkc3 global 0.93]
+080089D0 SpriteSystem_Init               ; [dkc3 call 0.75]
+08008A9C ObjPalette_ResetAll             ; [dkc3 exact 1.00]
+08008ADC Sprite_CreateDefault            ; [dkc3 call 0.86]
+08008AF0 TextSprite_sub_08008AF0         ; auto.
+08008EA4 AnimBank_GetFrameCount          ; [dkc3 exact 1.00]
+08008FAC SpriteList_Remove               ; [dkc3 global 0.94]
+08008FE0 SpriteList_InsertAfter          ; [dkc3 global 0.86]
+08009010 SpriteList_InsertBefore         ; [dkc3 global 0.87]
+08009048 Sprite_SetScale                 ; [dkc3 call 0.71]
+0800908C Particles_sub_0800908C          ; auto.
+080090C4 AnimBank_GetFrameTile           ; [dkc3 global 0.93]
+0800A160 Sprite_UpdatePalette            ; [dkc3 global 0.90]
+0800A640 Sprites_DestroyAll              ; [dkc3 neigh 0.96]
+0800A714 Sprite_Destroy                  ; [dkc3 call 0.71]
+0800A790 Oam_FinishFrame                 ; [dkc3 call 0.75]
+0800A890 SpriteGfx_FlushDma              ; [dkc3 exact 1.00]
+0800A96C SpriteGfx_FlushCpu              ; [dkc3 exact 1.00]
+0800AA30 SharedTiles_Init                ; [dkc3 exact 1.00]
+0800AA70 SharedTiles_Find                ; [dkc3 global 0.74]
+0800ACEC SharedTiles_Release             ; [dkc3 global 0.91]
+0800AD7C SharedTiles_GetFirstTile        ; [dkc3 exact 1.00]
+0800ADAC AnimBanks_Init                  ; [dkc3 exact 1.00]
+0800ADEC AnimBank_NeedsLoading           ; [dkc3 exact 1.00]
+0800AE34 AnimBank_IsLoaded               ; [dkc3 exact 1.00]
+0800AE74 AnimBank_Load                   ; [dkc3 exact 1.00]
+0800AED8 AnimBanks_UnloadAll             ; [dkc3 global 0.98]
+0800AF6C AnimBank_Unload                 ; [dkc3 exact 1.00]
+0800AFB8 AnimBank_GetLoaded              ; [dkc3 exact 1.00]
+0800AFE4 Sprite_GetFrameCount            ; [dkc3 global 0.83]
+0800B014 ObjVram_ClearMap                ; [dkc3 exact 1.00]
+0800B044 ObjVram_MarkRange               ; [dkc3 call 0.85]
+0800B0B0 ObjVram_FindFromStart           ; [dkc3 call 0.84]
+0800B188 ObjVram_FindFromEnd             ; [dkc3 call 0.85]
+0800B264 ObjVram_Alloc                   ; [dkc3 neigh 1.00]
+0800B278 ObjVram_Free                    ; [dkc3 call 1.00]
+0800B424 GetAnimBank                     ; [dkc3 exact 1.00]
+0800B640 Sprite_AdvanceFrame             ; [dkc3 global 0.75]
+0800B738 Sprite_AdvanceFrameLooped       ; [dkc3 call 0.81]
+0800B858 Sprite_AdvanceFramePingPong     ; [dkc3 call 0.75]
+0800BA8C Anim_CreateSingleFrame          ; [dkc3 global 0.77]
+0800BAC0 ObjSize_FromDims                ; [dkc3 exact 1.00]
+0800BB04 TextSprite_sub_0800BB04         ; auto.
+0800BB60 AnimBank_GetAnim                ; [dkc3 call 1.00]
+0800BB70 Anim_GetFrameRecord             ; [dkc3 call 1.00]
+0800BB78 TextSprite_sub_0800BB78         ; auto.
+0800BC18 AnimChannel_New                 ; [dkc3 global 0.92]
+0800BC48 ActorList_RemoveAndFree         ; [dkc3 neigh 1.00]
+0800BC5C ActorList_Append                ; [dkc3 global 1.00]
+0800BC7C ActorList_Remove                ; [dkc3 neigh 1.00]
+0800BDC8 AnimChannel_HideSprite          ; [dkc3 call 0.78]
+0800BDDC AnimChannel_Advance             ; [dkc3 global 0.81]
+0800BEA0 AnimChannel_AdvanceLooped       ; [dkc3 global 0.79]
+0800BF94 AnimChannel_AdvancePingPong     ; [dkc3 global 0.81]
+0800C000 AnimChannel_AdvanceRange        ; [dkc3 global 0.85]
+0800C168 AnimChannel_SetScriptKeepTime   ; [dkc3 call 0.80]
+0800C1DC AnimChannel_SetScript           ; [dkc3 global 0.91]
+0800C260 AnimChannel_PlayScriptLooped    ; [dkc3 global 0.91]
+0800C2D0 AnimChannel_PlayScript          ; [dkc3 global 0.91]
+0800C354 ClearGameFlags                  ; [dkc3 neigh 0.92]
+0800C370 GetGameFlag                     ; [dkc3 call 1.00]
+0800C38C SetGameFlag                     ; [dkc3 neigh 1.00]
+0800C3A8 ClearGameFlag                   ; [dkc3 neigh 1.00]
+0800C3D0 TextIcons_Init                  ; [dkc3 global 0.87]
+0800C50C TextIcon_AllocSlot              ; [dkc3 global 0.93]
+0800C530 TextIcon_GetWidth               ; [dkc3 global 0.95]
+0800C5C8 TextLayer_Init                  ; [dkc3 global 0.99]
+0800C75C DispCnt_EnableBg                ; [dkc3 call 0.76]
+0800C848 DialogBox_sub_0800C848          ; auto.
+0800CA68 Text_CenterInRect               ; [dkc3 exact 1.00]
+0800CAE4 TextFrame_Draw                  ; [dkc3 global 0.93]
+0800D118 TextBox_CreateFromId            ; [dkc3 neigh 0.84]
+0800D174 TextBox_Create                  ; [dkc3 global 0.78]
+0800D1F8 TextBox_Update                  ; [dkc3 call 0.71]
+0800D464 TextBox_Destroy                 ; [dkc3 exact 1.00]
+0800D538 DialogBox_Update                ; [dkc3 global 0.92]
+0800D868 Text_CopyToBuffer               ; [dkc3 exact 1.00]
+0800D894 Text_CopyLine                   ; [dkc3 exact 1.00]
+0800D8EC Text_CountLines                 ; [dkc3 exact 1.00]
+0800D914 IntToStr                        ; [dkc3 exact 1.00]
+0800DA20 TextSprite_Wave                 ; [dkc3 global 0.83]
+0800DAA0 TextSprite_ResetWave            ; [dkc3 call 0.75]
+0800DAF4 TextSprite_sub_0800DAF4         ; auto.
+0800DCBC TextSprite_Create               ; [dkc3 call 0.85]
+0800DE4C TextSprite_CreateFromLine       ; [dkc3 call 0.74]
+0800DE90 TextSprite_CreateFromId         ; [dkc3 neigh 0.92]
+0800DEB0 Text_GetAlignOffset             ; [dkc3 exact 1.00]
+0800DEEC Text_MeasureLine                ; [dkc3 exact 1.00]
+0800DF34 MeasureText                     ; [dkc3 exact 1.00]
+0800DFDC TextSprite_PickSize             ; [dkc3 exact 1.00]
+0800E020 Text_DrawGlyph                  ; [dkc3 call 0.89]
+0800E1E0 TextSprite_BlitGlyph            ; [dkc3 call 0.89]
+0800E338 Background_Init                 ; [dkc3 global 0.98]
+0800E7DC LoadBackground                  ; [dkc3 global 0.91]
+0800E8FC Background_UnusedInitWrapper    ; [dkc3 neigh 1.00]
+0800E908 BgLayer_RedrawAll               ; [dkc3 call 0.88]
+0800E9FC BgLayer_WriteBgCnt              ; [dkc3 exact 1.00]
+0800EA38 Background_Free                 ; [dkc3 exact 1.00]
+0800EB34 Background_LoadLayer            ; [dkc3 call 0.89]
+0800EC74 Background_sub_0800EC74         ; auto.
+0800EDDC BgLayer_DrawStaticMap           ; [dkc3 global 0.74]
+0800F02C Background_Update               ; [dkc3 exact 1.00]
+0800F108 BgLayer_StreamRows              ; [dkc3 global 1.00]
+0800FB50 BgLayer_sub_0800FB50            ; auto.
+0800FB60 BgLayer_StreamColumns           ; [dkc3 global 1.00]
+080103D0 BgLayer_sub_080103D0            ; auto.
+080103E0 Background_sub_080103E0         ; auto.
+08010F88 Background_sub_08010F88         ; auto.
+08011A18 Background_sub_08011A18         ; auto.
+0801242E Background_sub_0801242E         ; auto.
+08012D68 HDma_Init                       ; [dkc3 exact 1.00]
+08012D8C HDma_ResetAll                   ; [dkc3 global 0.97]
+08012DE0 HDma_Setup                      ; [dkc3 global 0.88]
+08012EE0 HDma_SwapBuffers                ; [dkc3 exact 1.00]
+08012F00 HDma_FrameUpdate                ; [dkc3 exact 1.00]
+08012F4C HDma_Stop                       ; [dkc3 exact 1.00]
+08012FC4 HDma_FillColumn                 ; [dkc3 exact 1.00]
+08012FE8 ParticlePool_AllocEmitter       ; [dkc3 global 0.95]
+080130FC ParticleEmitter_Init            ; [dkc3 global 0.91]
+080131B8 ParticleEmitter_sub_080131B8    ; auto.
+080132B8 ParticlePool_Init               ; [dkc3 global 0.96]
+08013324 ParticleEmitter_Update          ; [dkc3 global 1.00]
+080134C8 ParticlePool_UpdateAll          ; [dkc3 global 0.91]
+08013584 ParticleEmitter_Prewarm         ; [dkc3 exact 1.00]
+080135A0 ParticlePool_Free               ; [dkc3 exact 1.00]
+080135DC ParticleEmitter_Free            ; [dkc3 global 0.93]
+0801362C ParticlePool_FreeAllEmitters    ; [dkc3 exact 1.00]
+08013668 Blend_SetEffect                 ; [dkc3 exact 1.00]
+080136A8 Blend_SetFirstTarget            ; [dkc3 exact 1.00]
+0801373C Blend_sub_0801373C              ; auto.
+08013758 Blend_SetSecondTarget           ; [dkc3 exact 1.00]
+08013808 Blend_SetEvb                    ; [dkc3 exact 1.00]
+08013840 Blend_LerpAlpha                 ; [dkc3 exact 1.00]
+08013870 AdaptiveHuffman_Setup           ; [dkc3 exact 1.00]
+080138E4 AdaptiveHuffman_DecodeToWram    ; [dkc3 call 1.00]
+08013930 AdaptiveHuffman_DecodeToVram    ; [dkc3 neigh 1.00]
+0801397C AdaptiveHuffman_Teardown        ; [dkc3 exact 1.00]
+080139A8 AdaptiveHuffman_InitTree        ; [dkc3 exact 1.00]
+08013A44 AdaptiveHuffman_Rescale         ; [dkc3 exact 1.00]
+08013BA0 StaticHuffman_Setup             ; [dkc3 exact 1.00]
+08013C30 StaticHuffman_DecodeToWram      ; [dkc3 call 1.00]
+08013C88 StaticHuffman_DecodeToVram      ; [dkc3 neigh 1.00]
+08013CE0 StaticHuffman_Teardown          ; [dkc3 exact 1.00]
+08013D18 StaticHuffman_ReadCounts        ; [dkc3 exact 1.00]
+08013D94 StaticHuffman_BuildTree         ; [dkc3 exact 1.00]
+080142C8 Vec2_Length_impl                ; [dkc3 exact 1.00]
+0801435C Lfsr33Step                      ; arm. [dkc3 neigh 0.80]
+08014390 FixedMul16_Thumb                ; [dkc3 call 1.00]
+080143F0 Dma_Stop                        ; [dkc3 global 0.97]
+08014420 HDma_Start                      ; [dkc3 call 0.84]
+08014934 IrqVBlank_sub_08014934          ; auto.
+08014D68 SpriteWave_Free                 ; [dkc3 global 0.77]
+08015E7C Particles_BuildOam              ; [dkc3 global 0.89]
+08015F20 Grid_Create                     ; [dkc3 global 1.00]
+08015F94 Grid_Destroy                    ; [dkc3 exact 1.00]
+08015FF8 Grid_CellX                      ; [dkc3 exact 1.00]
+08016018 Grid_CellY                      ; [dkc3 exact 1.00]
+08016038 Grid_GetCell                    ; [dkc3 exact 1.00]
+08016050 NpcCandy_Init                   ; actor class 242
+080160B0 NpcCandy_Update                 ; actor class 242
+080160C0 NpcCandy_Destroy                ; actor class 242
+0801631C NpcSwanky_Init                  ; actor class 241
+0801638C NpcSwanky_Update                ; actor class 241
+08016398 NpcSwanky_Destroy               ; actor class 241
+0801648C NpcWrinkly_Init                 ; actor class 243
+080164F0 NpcWrinkly_Update               ; actor class 243
+080164FC NpcWrinkly_Destroy              ; actor class 243
+08016644 NpcWrinkly_State_08016644       ; auto.
+080166C8 NpcKlubba_Init                  ; actor class 252
+08016750 NpcKlubba_Update                ; actor class 252
+08016770 NpcKlubba_Destroy               ; actor class 252
+08016CF4 CrankyStand_sub_08016CF4        ; auto.
+08016D44 CrankyStand_Init                ; actor class 251
+08016D5C CrankyStand_Update              ; actor class 251
+08016D90 CrankyStand_Destroy             ; actor class 251
+08016E30 CrankyTrophy_sub_08016E30       ; auto.
+08016ECC CrankyTrophy_Init               ; actor class 244, 245, 246, 247, 248, 249, 250
+08016ED8 CrankyTrophy_Update             ; actor class 244, 245, 246, 247, 248, 249, 250
+08016EDC CrankyTrophy_Destroy            ; actor class 244, 245, 246, 247, 248, 249, 250
+0801B8B0 NoAnimalSign_GetAnimalClass     ; [dkc3 global 0.87]
+0801CA8C FunkyGame_InitChallenge         ; [dkc3 global 0.83]
+0801CB08 KlubbaBarrel_Init               ; actor class 253
+0801CB64 KlubbaBarrel_Update             ; actor class 253
+0801CBE8 KlubbaBarrel_Destroy            ; actor class 253
+0801CC0C BoxShape8_PlacementInRange      ; [dkc3 exact 1.00]
+0801CC80 BoxShape8_ActorInRange          ; [dkc3 global 1.00]
+0801CCF4 BoxShape2_PlacementInRange      ; [dkc3 neigh 1.00]
+0801CD2C BoxShape2_ActorInRange          ; [dkc3 exact 1.00]
+0801CD64 View_PointNear                  ; [dkc3 exact 1.00]
+0801CD94 BoxShape3_PlacementInRange      ; [dkc3 exact 1.00]
+0801CDD0 BoxShape3_ActorInRange          ; [dkc3 exact 1.00]
+0801CE0C BoxShape6_PlacementInRange      ; [dkc3 global 0.95]
+0801CE3C BoxShape6_ActorInRange          ; [dkc3 global 0.95]
+0801CE6C View_PointVisible               ; [dkc3 global 0.94]
+0801CE94 BoxShape7_PlacementInRange      ; [dkc3 exact 1.00]
+0801CECC BoxShape7_ActorInRange          ; [dkc3 exact 1.00]
+0801CF00 Level_ContainsPoint             ; [dkc3 exact 1.00]
+0801CF2C BoxShape16_PlacementInRange     ; [dkc3 neigh 0.93]
+0801CF70 BoxShape16_ActorInRange         ; [dkc3 neigh 0.93]
+0801CFB4 BoxShape4_PlacementInRange      ; [dkc3 exact 1.00]
+0801CFF0 BoxShape4_ActorInRange          ; [dkc3 exact 1.00]
+0801D084 BoxShape5_PlacementInRange      ; [dkc3 global 1.00]
+0801D0C8 BoxShape5_ActorInRange          ; [dkc3 neigh 1.00]
+0801D1D0 BoxShape10_PlacementInRange     ; [dkc3 exact 1.00]
+0801D220 BoxShape9_PlacementInRange      ; [dkc3 exact 1.00]
+0801D248 BoxShape9_ActorInRange          ; [dkc3 exact 1.00]
+0801D270 BoxShape12_PlacementInRange     ; [dkc3 global 1.00]
+0801D2AC BoxShape12_ActorInRange         ; [dkc3 neigh 1.00]
+0801D3D0 BoxShape15_PlacementInRange     ; [dkc3 global 0.79]
+0801D418 BoxShape15_ActorInRange         ; [dkc3 global 0.79]
+0801D49C View_PointInRange150            ; [dkc3 global 0.88]
+0801D4D8 Motion_InitFromPlacement        ; [dkc3 exact 1.00]
+0801D50C Motion_Reset                    ; [dkc3 call 0.77]
+0801D52C KRoolShot_sub_0801D52C          ; auto.
+0801D53C Motion_Init                     ; [dkc3 global 0.94]
+0801D62C Motion_Apply                    ; [dkc3 exact 1.00]
+0801D6F0 Motion_AccelToSpeed             ; [dkc3 exact 1.00]
+0801D730 Motion_UpdatePatrol             ; [dkc3 global 0.95]
+0801D948 Motion_ApplyGravity             ; [dkc3 global 0.87]
+0801D978 Motion_Reverse                  ; [dkc3 exact 1.00]
+0801D9D4 Motion_SetPatrolAccel           ; [dkc3 global 0.98]
+0801DA70 SineOffset_Apply                ; [dkc3 exact 1.00]
+0801DAAC Background_sub_0801DAAC         ; auto.
+0801EE78 FlushHook_Run                   ; [dkc3 call 1.00]
+0801F014 Level_sub_0801F014              ; auto.
+0801F03C LateFrameHook_Run               ; [dkc3 call 1.00]
+0801F054 BgTileAnim_ClearTimers          ; [dkc3 exact 1.00]
+0801F08C BgTileAnim_SetFrame             ; [dkc3 exact 1.00]
+0801F118 BgTileAnim_Advance              ; [dkc3 exact 1.00]
+08020968 SaveSlotSelect_sub_08020968     ; auto.
+08020B34 GlobalState_SetDefaults         ; [dkc3 global 0.73]
+08020C64 LevelStatus_Count               ; [dkc3 global 1.00]
+08020D08 SaveGlobalData                  ; [dkc3 call 0.76]
+08021A34 WorldMap_FlushVideo             ; [dkc3 global 1.00]
+08022104 Room_GetParentMapIndex          ; [dkc3 global 0.86]
+08022248 Room_SetLevelStatus             ; [dkc3 global 0.89]
+08022288 Room_GetLevelStatus             ; [dkc3 call 0.88]
+080237D8 WorldMapKong_Init               ; actor class 303
+08023880 WorldMapKong_Update             ; actor class 303
+080238D0 WorldMapKong_Destroy            ; actor class 303
+080238D4 WorldMapKong_sub_080238D4       ; auto.
+080239C0 WorldMapKong_State_080239C0     ; auto.
+08024990 MapZinger_Init                  ; actor class 272
+08024A0C MapZinger_Update                ; actor class 272
+08024A34 MapZinger_Destroy               ; actor class 272
+08024AF4 MapBat_sub_08024AF4             ; auto.
+08024B98 MapBat_Init                     ; actor class 273
+08024C28 MapBat_Update                   ; actor class 273
+08024C64 MapBat_Destroy                  ; actor class 273
+08025A70 IrisWipe_GetKindMirror          ; [dkc3 global 0.88]
+08025A98 IrisWipe_GetKindAnim            ; [dkc3 global 0.88]
+08026030 IrisWipe_ApplyWindow            ; [dkc3 global 0.98]
+080260B4 IrisWipe_IsActive               ; [dkc3 exact 1.00]
+080260E4 Level_AllocState                ; [dkc3 global 0.82]
+080268B0 Level_FlushFrame                ; [dkc3 neigh 0.97]
+0802693C Level_UpdateTransition          ; [dkc3 global 0.76]
+08026AA8 Level_sub_08026AA8              ; auto.
+08026BE8 WorldMap_IsRoamExitNode         ; [dkc3 global 0.81]
+080272EC ScreenShake_Update              ; [dkc3 global 1.00]
+080273DC ScreenShake_Start               ; [dkc3 neigh 1.00]
+080273F4 ScreenShake_StartLayers         ; [dkc3 neigh 1.00]
+0802752C Level_IsOpening                 ; [dkc3 exact 1.00]
+08027548 Checkpoint_ClearForLevel        ; [dkc3 global 1.00]
+080275A8 LevelPause_sub_080275A8         ; auto.
+080275D4 PlayTime_Tick                   ; [dkc3 call 0.78]
+080276D4 Checkpoint_IsSavedStale         ; [dkc3 global 1.00]
+08027710 Room_GetLevelSlot               ; [dkc3 call 0.82]
+08027778 LevelPause_sub_08027778         ; auto.
+0802785C Room_sub_0802785C               ; auto.
+08027B88 Music_GetVolume                 ; [dkc3 call 0.88]
+08027D3C Hud_sub_08027D3C                ; auto.
+08027E64 LevelPause_Reset                ; [dkc3 exact 1.00]
+08027EA4 LevelPause_sub_08027EA4         ; auto.
+08027ECC LevelPause_Update               ; [dkc3 call 0.75]
+080280CC LevelPause_Open                 ; [dkc3 call 0.78]
+0802819C LevelPause_sub_0802819C         ; auto.
+0802826C LevelPause_Close                ; [dkc3 call 0.94]
+080282B0 LevelPause_StepOpen             ; [dkc3 neigh 1.00]
+080282BC LevelPause_sub_080282BC         ; auto.
+080282C8 LevelPause_StepClose            ; [dkc3 neigh 1.00]
+080282D4 LevelPause_sub_080282D4         ; auto.
+08028338 LevelPause_sub_08028338         ; auto.
+080285C0 LevelPause_sub_080285C0         ; auto.
+080286A4 LevelPause_sub_080286A4         ; auto.
+080286EC Pause_CreatePausedSprite        ; [dkc3 global 0.93]
+08028D2C LevelPause_sub_08028D2C         ; auto.
+08028DA8 LevelPause_sub_08028DA8         ; auto.
+08028DB8 LevelPause_sub_08028DB8         ; auto.
+08028E00 Level_sub_08028E00              ; auto.
+08028E9C WaterArea_sub_08028E9C          ; auto.
+08029DB0 GlobalState_sub_08029DB0        ; auto.
+0802AF74 Room_IsLevelCleared2            ; [dkc3 exact 1.00]
+0802B000 PlayerKong_sub_0802B000         ; auto.
+0802B17C BossVictory_Free                ; [dkc3 exact 1.00]
+0802C0A8 Frontend_Alloc                  ; [dkc3 global 0.76]
+0802C2DC WaterLevel_Update               ; [dkc3 global 0.98]
+0802C370 WaterLevel_IsSubmerged          ; [dkc3 exact 1.00]
+0802C420 WaterLevel_UpdateActorInWater   ; [dkc3 global 0.82]
+0802C49C WaterLevel_SpawnSplash          ; [dkc3 global 0.84]
+0802C4F0 Water_SpawnSplash               ; [dkc3 call 0.84]
+0802C544 WaterLevel_KeepBelowSurface     ; [dkc3 exact 1.00]
+0802C700 Hud_Update                      ; [dkc3 call 0.76]
+0802C7EC HudAnimalIcon_Update            ; [dkc3 global 0.75]
+0802C91C HudLives_Update                 ; [dkc3 global 0.88]
+0802CBE8 HudFly_Step                     ; [dkc3 call 0.75]
+0802CC3C HudPanel_Init                   ; [dkc3 exact 1.00]
+0802CC58 HudPanel_Update                 ; [dkc3 global 0.95]
+0802CCF8 HudPanel_sub_0802CCF8           ; auto.
+0802CEC4 HudKremkoin_IsFlyingId          ; [dkc3 global 0.81; DKC3 name HudBonusCoin_IsFlyingId]
+0802CF0C HudKremkoin_Init                ; [dkc3 neigh 0.84; DKC3 name HudBonusCoin_Init]
+0802CF7C HudKremkoin_Collect             ; [dkc3 global 0.96; DKC3 name HudBonusCoin_Collect]
+0802CFD4 Hud_sub_0802CFD4                ; auto.
+0802D114 Kremkoin_SetCollected           ; [dkc3 call 1.00; DKC3 name BonusCoin_SetCollected]
+0802D130 Kremkoin_IsCollected            ; [dkc3 neigh 1.00; DKC3 name BonusCoin_IsCollected]
+0802D14C Room_IsKremkoinCollected        ; [dkc3 neigh 1.00; DKC3 name Room_IsBonusCoinCollected]
+0802D16C Kremkoins_Count                 ; [dkc3 call 1.00; DKC3 name BonusCoins_Count]
+0802D2C4 Hud_sub_0802D2C4                ; auto.
+0802D598 Hud_sub_0802D598                ; auto.
+0802D7FC HudBananaCoin_Show              ; [dkc3 global 0.79; DKC3 name HudBearCoin_Show]
+0802D838 HudBananaCoin_Init              ; [dkc3 call 0.70; DKC3 name HudBearCoin_Init]
+0802D87C HudBananaCoin_Collect           ; [dkc3 global 0.87; DKC3 name HudBearCoin_Collect]
+0802D8D4 HudBananaCoin_Update            ; [dkc3 global 0.92; DKC3 name HudBearCoin_Update]
+0802D974 HudBananaCoin_sub_0802D974      ; auto.
+0802D9C0 Hud_sub_0802D9C0                ; auto.
+0802DC00 HudKongLetters_Update           ; [dkc3 global 0.91]
+0802E080 Hud_sub_0802E080                ; auto.
+0802E1D8 Hud_sub_0802E1D8                ; auto.
+0802E2B0 ExtraLife_Queue                 ; [dkc3 global 0.88]
+0802E2EC ExtraLife_FlushQueue            ; [dkc3 exact 1.00]
+0802E320 BananaCoins_Add1                ; [dkc3 global 1.00; DKC3 name BearCoins_Add1]
+0802E344 Lives_Add1                      ; [dkc3 call 1.00]
+0802E360 HudLives_sub_0802E360           ; auto.
+0802E370 FlyingIcon_Start                ; [dkc3 global 0.89]
+0802E3EC Hud_sub_0802E3EC                ; auto.
+0802E690 FlyingIcon_AllDone              ; [dkc3 global 1.00]
+0802E6B8 Hud_sub_0802E6B8                ; auto.
+0802E8F0 Hud_sub_0802E8F0                ; auto.
+0802E930 Hud_sub_0802E930                ; auto.
+0802E9A4 Hud_sub_0802E9A4                ; auto.
+0802E9EC HudEnemyCount_Init              ; [dkc3 exact 1.00]
+0802EA0C EnterGameMode_sub_0802EA0C      ; auto.
+0802EA2C HudEnemyCount_Update            ; [dkc3 global 0.77]
+0802EA94 HudEnemyCount_GetCount          ; [dkc3 call 1.00]
+0802F384 Hud_sub_0802F384                ; auto.
+0802F480 EnterGameMode3                  ; [dkc3 global 0.79]
+0802F7A8 BonusRoom_FlushFrame            ; [dkc3 call 1.00]
+0802F810 Bonus_IsChallengeComplete       ; [dkc3 global 0.78]
+0802F8C4 LevelPause_sub_0802F8C4         ; auto.
+0802F914 BonusRoom_Fail                  ; [dkc3 call 0.80]
+0802F924 BonusRoom_Exit                  ; [dkc3 global 0.93]
+0802F950 BonusRoom_StopTimer             ; [dkc3 call 1.00]
+0802F960 EnterGameMode_sub_0802F960      ; auto.
+0802F984 EnterGameMode_sub_0802F984      ; auto.
+0802FA5C EnterGameMode_sub_0802FA5C      ; auto.
+0802FC90 EnterGameMode_sub_0802FC90      ; auto.
+0802FD2C BonusRoom_DrawTimer             ; [dkc3 call 0.72]
+0802FE6C BonusIntro_sub_0802FE6C         ; auto.
+0802FF0C BonusIntro_sub_0802FF0C         ; auto.
+08030104 BonusIntro_Run                  ; [dkc3 global 0.88]
+08030318 EnterGameMode_sub_08030318      ; auto.
+080305BC Bananas_InitForRoom             ; [dkc3 global 0.93]
+08031114 Bananas_sub_08031114            ; auto.
+08031118 Bananas_sub_08031118            ; auto.
+08031348 Bananas_UpdateAnimSprite        ; [dkc3 global 0.73]
+080313EC Bananas_Draw                    ; [dkc3 global 0.84]
+0803178C FlyingBananas_DrawAndCollect    ; [dkc3 global 0.80]
+080318B0 FlyingBanana_Add                ; [dkc3 exact 1.00]
+08031910 BananaBunchCollected_Spawn      ; [dkc3 call 0.71]
+0803193C FlyingBanana_FlushAll           ; [dkc3 global 0.93]
+08031968 SoundInit                       ; [dkc3 call 1.00]
+08031974 SoundVBlank                     ; [dkc3 neigh 1.00]
+08031980 SoundVCount                     ; [dkc3 call 1.00]
+08032A64 Snd_RequestSong                 ; [dkc3 exact 1.00]
+08032A88 Snd_VBlankSwapBuffers           ; [dkc3 call 0.75]
+08032AB0 Snd_Init                        ; [dkc3 global 0.97]
+08032B98 Snd_ProcessSongRequest          ; [dkc3 global 0.95]
+08032D54 Snd_UpdateVibratoPhases         ; [dkc3 exact 1.00]
+08032D86 Snd_UpdateTimedSfx              ; [dkc3 exact 1.00]
+08032DB0 Snd_AllocSfxChannel             ; [dkc3 exact 1.00]
+08032E2E Sfx_IsPlaying                   ; [dkc3 call 1.00]
+08032E52 Snd_FindSfxChannel              ; [dkc3 exact 1.00]
+08032E7A Sfx_SetPitch                    ; [dkc3 exact 1.00]
+08032EA6 Sfx_SetVolume                   ; [dkc3 exact 1.00]
+08032ED2 Sfx_Stop                        ; [dkc3 exact 1.00]
+08032F00 Sfx_StopAll                     ; [dkc3 neigh 1.00]
+08032F24 Snd_StopSong                    ; [dkc3 exact 1.00]
+08032F50 Snd_SetMusicVolume              ; [dkc3 call 1.00]
+08032F56 Snd_SetSfxVolume                ; [dkc3 call 1.00]
+08032F9E Sfx_Release                     ; [dkc3 exact 1.00]
+08032FD2 PlaySfx                         ; [dkc3 call 1.00]
+08032FD6 PlaySfxTimed                    ; [dkc3 exact 1.00]
+08033084 SaveIo_sub_08033084             ; auto.
+08033092 Snd_SetMixRate                  ; [dkc3 exact 1.00]
+0803310C Snd_GetCurrentSong              ; [dkc3 call 1.00]
+08033112 Snd_SetMaxMixChannels           ; [dkc3 call 1.00]
+08033128 Snd_sub_08033128                ; auto.
+08033138 Snd_sub_08033138                ; auto.
+08033146 SndMix_ClearBuffer              ; [dkc3 exact 1.00]
+080331B8 Snd_ResetMusicChannels          ; [dkc3 exact 1.00]
+080331E0 Snd_ResetSfxChannels            ; [dkc3 exact 1.00]
+080331F8 Snd_ResetTrackVolumes           ; [dkc3 call 1.00]
+08033206 Snd_ResetTrackPans              ; [dkc3 call 0.86]
+080435E4 GetFont                         ; [dkc3 call 1.00]
+0804371C AnimalBarrel_Init               ; actor class 67
+0804378C AnimalBarrel_Update             ; actor class 67
+0804385C AnimalBarrel_Destroy            ; actor class 67
+08043860 AnimalBarrel_sub_08043860       ; auto.
+080438B0 AnimalBarrel_State_080438B0     ; auto.
+080438B4 AnimalBarrel_StateEntered       ; [dkc3 global 0.87; DKC3 name EnguardeBarrel_StateEntered]
+08043944 NoAnimalSign_Init               ; actor class 65
+0804399C NoAnimalSign_Update             ; actor class 65
+08043B5C NoAnimalSign_Destroy            ; actor class 65
+08043B60 NoAnimalSign_sub_08043B60       ; auto.
+08043B9C AnimalBuddy_sub_08043B9C        ; auto.
+08043CF4 NoAnimalSignPrize_Init          ; actor class 66
+08043D4C NoAnimalSignPrize_Update        ; actor class 66
+08043DF4 NoAnimalSignPrize_Destroy       ; actor class 66
+08043DF8 NoAnimalSignPrize_sub_08043DF8  ; auto.
+08043EDC AnimalCrate_Init                ; actor class 61
+08043F64 AnimalCrate_Update              ; actor class 61
+08043FF8 AnimalCrate_Destroy             ; actor class 61
+08043FFC AnimalCrate_GetIconBank         ; [dkc3 global 0.74; DKC3 name EllieCrate_GetIconBank]
+08044050 AnimalCrate_sub_08044050        ; auto.
+08044194 Glimmer_Init                    ; actor class 83
+08044218 Glimmer_Update                  ; actor class 83
+08044248 Glimmer_CalcScreenLines         ; [dkc3 global 0.95; DKC3 name UnusedFollower_CalcScreenLines]
+08044440 Glimmer_Destroy                 ; actor class 83
+08044444 Glimmer_StateFollow             ; [dkc3 global 0.81; DKC3 name UnusedFollower_StateFollow]
+08044594 Glimmer_sub_08044594            ; auto.
+080445AC Glimmer_MoveToward              ; [dkc3 global 0.88; DKC3 name UnusedFollower_MoveToward]
+08044684 Rattly_Init                     ; actor class 23
+08044750 Rattly_Update                   ; actor class 23
+08044814 Rattly_Destroy                  ; actor class 23
+08044818 Rattly_sub_08044818             ; auto.
+08044B5C Enguarde_Init                   ; actor class 24
+08044BEC Enguarde_Update                 ; actor class 24
+08044C78 Enguarde_Destroy                ; actor class 24
+08044C7C Enguarde_sub_08044C7C           ; auto.
+08044E04 Enguarde_StateIdle              ; [dkc3 global 0.83]
+08044F3C Enguarde_StateSwimAway          ; [dkc3 global 0.88]
+0804509C Enguarde_UpdateSwimAnim         ; [dkc3 call 0.90]
+080450C8 Enguarde_sub_080450C8           ; auto.
+080450F0 Enguarde_SwimAwayAccel          ; [dkc3 call 0.79]
+08045138 Enguarde_SwimAwayStub           ; [dkc3 call 1.00]
+0804513C Rambi_Init                      ; actor class 22
+080451FC Rambi_Update                    ; actor class 22
+080452C0 Rambi_Destroy                   ; actor class 22
+080452C4 Rambi_sub_080452C4              ; auto.
+080454AC Rambi_StateRunAway              ; [dkc3 global 0.81; DKC3 name Ellie_StateRunAway]
+080455E4 Rambi_UpdateWalkAnim            ; [dkc3 neigh 0.91; DKC3 name Ellie_UpdateWalkAnim]
+08045618 Rambi_sub_08045618              ; auto.
+0804566C Rambi_RunAwayAccel              ; [dkc3 call 0.79; DKC3 name Ellie_RunAwayAccel]
+0804570C Squitter_Init                   ; actor class 27
+08045808 Squitter_Update                 ; actor class 27
+080458C0 Squitter_Destroy                ; actor class 27
+080458C4 Squitter_sub_080458C4           ; auto.
+0804595C Squitter_StateRunAway           ; [dkc3 global 0.82]
+08045A40 Squitter_UpdateWalkAnim         ; [dkc3 global 0.90]
+08045A6C Squitter_RunAwayAccel           ; [dkc3 call 0.79]
+08045AB4 Squawks_Init                    ; actor class 25, 26
+08045B50 Squawks_Update                  ; actor class 25, 26
+08045C4C Squawks_Destroy                 ; actor class 25, 26
+08045C50 Squawks_PreStateStub            ; [dkc3 call 1.00]
+08045DA0 AnimalBuddy_CheckNoAnimalSign   ; [dkc3 call 0.72]
+08045DEC Actor_IsNearView                ; [dkc3 call 1.00]
+08045E2C Squitter_FaceMoveDirection      ; [dkc3 call 0.78]
+08045E50 BonusRoom_IsEnemyGoalMet        ; [dkc3 exact 1.00]
+08045F98 Class_IsDefeatableEnemy         ; [dkc3 neigh 1.00]
+080461B0 ExtraLifeBalloon_Init4          ; actor class 4, 7
+08046278 ExtraLifeBalloon_Init5          ; actor class 5, 8
+08046318 ExtraLifeBalloon_Init6          ; actor class 6, 9
+080463B8 ExtraLifeBalloon_Update         ; actor class 4, 5, 6, 7, 8, 9
+080464A4 ExtraLifeBalloon_Destroy        ; actor class 4, 5, 6, 7, 8, 9
+080464A8 ExtraLifeBalloon_sub_080464A8   ; auto.
+080464CC ExtraLifeBalloon_StateFloat     ; [dkc3 global 0.81]
+080464F4 ExtraLifeBalloon_StateCollected ; [dkc3 global 0.79]
+08046614 KongCannon_Init                 ; actor class 73
+080466A8 KongCannon_Update               ; actor class 73
+0804681C KongCannon_Destroy              ; actor class 73
+0804682C KongCannon_sub_0804682C         ; auto.
+08046840 KongCannon_sub_08046840         ; auto.
+08046870 KongCannon_State_08046870       ; auto.
+0804687C KongCannon_sub_0804687C         ; auto.
+08046900 KongCannon_sub_08046900         ; auto.
+08046948 Barrel80_Init                   ; actor class 80
+080469A0 Barrel80_Update                 ; actor class 80
+08046A14 Barrel80_Destroy                ; actor class 80
+08046A18 Barrel_sub_08046A18             ; auto.
+08046A48 Barrel_sub_08046A48             ; auto.
+08046A78 Barrel_State_08046A78           ; auto.
+08046AF8 Barrel_State_08046AF8           ; auto.
+08046BF0 Barrel_sub_08046BF0             ; auto.
+08046C58 Barrel_sub_08046C58             ; auto.
+08046D00 Barrel70_Init                   ; actor class 70
+08046D0C Barrel70_Update                 ; actor class 70
+08046D18 Barrel70_Destroy                ; actor class 70
+08046D1C Barrel71_Init                   ; actor class 71
+08046D28 Barrel71_Update                 ; actor class 71
+08046D34 Barrel71_Destroy                ; actor class 71
+08046D40 Barrel_sub_08046D40             ; auto.
+08046DAC Barrel_sub_08046DAC             ; auto.
+08046E70 Barrel_sub_08046E70             ; auto.
+08046E74 Barrel_sub_08046E74             ; auto.
+08046E98 Barrel_sub_08046E98             ; auto.
+08046EC4 Barrel_State_08046EC4           ; auto.
+08046ED0 Barrel_sub_08046ED0             ; auto.
+08046EF4 Barrel_sub_08046EF4             ; auto.
+08046FF4 InvincibilityBarrel_Init        ; actor class 68
+08047048 InvincibilityBarrel_Update      ; actor class 68
+0804705C InvincibilityBarrel_Destroy     ; actor class 68
+08047060 InvincibilityBarrel_sub_08047060; auto.
+0804708C RotatableBarrel_Init            ; actor class 39
+080470F0 RotatableBarrel_Update          ; actor class 39
+080471A0 RotatableBarrel_Destroy         ; actor class 39
+080471A4 RotatableBarrel_ReadPlacement   ; [dkc3 global 0.99]
+08047250 RotatableBarrel_sub_08047250    ; auto.
+08047288 RotatableBarrel_StateIdle       ; [dkc3 global 0.91]
+0804731C RotatableBarrel_StateOccupied   ; [dkc3 global 0.84]
+0804749C RotatableBarrel_sub_0804749C    ; auto.
+08047508 RotatableBarrel_DrawDigitOverlay; [dkc3 call 0.70]
+080475B8 RotatableBarrel_UpdatePath      ; [dkc3 exact 1.00]
+08047674 RotatableBarrel_StepPathX       ; [dkc3 call 1.00]
+0804771C RotatableBarrel_StepPathY       ; [dkc3 call 1.00]
+080477C4 TreasureChest_Init              ; actor class 45
+08047888 TreasureChest_Update            ; actor class 45
+08047998 TreasureChest_Destroy           ; actor class 45
+0804799C TreasureChest_sub_0804799C      ; auto.
+08047DF0 TreasureChest_State_08047DF0    ; auto.
+08047E70 TreasureChest_sub_08047E70      ; auto.
+080481EC TreasureChest_sub_080481EC      ; auto.
+08048354 KrowEggProp_Init                ; actor class 43
+080483F8 KrowEggProp_Update              ; actor class 43
+080484C4 KrowEggProp_Destroy             ; actor class 43
+080484C8 KrowEggProp_sub_080484C8        ; auto.
+08048824 Cannonball_Init                 ; actor class 42
+080488F8 Cannonball_Update               ; actor class 42
+08048A34 Cannonball_Destroy              ; actor class 42
+08048A38 Cannonball_sub_08048A38         ; auto.
+080490CC Cannonball_State_080490CC       ; auto.
+08049264 KerozeneHead_sub_08049264       ; auto.
+080492B0 Crate_Init                      ; actor class 20
+08049368 Crate_Update                    ; actor class 20
+08049448 Crate_Destroy                   ; actor class 20
+0804944C Crate_sub_0804944C              ; auto.
+0804991C Barrel_Init                     ; actor class 19
+080499E4 Barrel_Update                   ; actor class 19
+08049AC8 Barrel_Destroy                  ; actor class 19
+08049ADC Barrel_sub_08049ADC             ; auto.
+08049D98 Barrel_StateHeld                ; [dkc3 global 0.74; DKC3 name Barrel20_StateHeld]
+08049DD8 Barrel_Drop                     ; [dkc3 neigh 1.00; DKC3 name Barrel20_Drop]
+08049DF8 Barrel_StateThrown              ; [dkc3 global 0.74; DKC3 name Barrel20_StateThrown]
+08049F3C Barrel_UpdateRollSfx            ; [dkc3 global 1.00; DKC3 name Barrel20_UpdateRollSfx]
+08049F94 Barrel_StateRoll                ; [dkc3 neigh 0.83; DKC3 name Barrel20_StateRoll]
+0804A084 Barrel_SpawnBreakEffects        ; [dkc3 global 1.00]
+0804A0DC Barrel_SpawnBreakDebris         ; [dkc3 global 1.00]
+0804A10C Barrel_SpawnDebris              ; [dkc3 call 1.00]
+0804A2C8 ReturnBarrel_Init               ; actor class 21
+0804A31C ReturnBarrel_Update             ; actor class 21
+0804A384 ReturnBarrel_Destroy            ; actor class 21
+0804A388 ReturnBarrel_sub_0804A388       ; auto.
+0804A3B0 ReturnBarrel_ReadPlacement      ; [dkc3 global 0.94]
+0804A3F4 ReturnBarrel_UpdateFireTimer    ; [dkc3 global 0.95]
+0804A420 ReturnBarrel_sub_0804A420       ; auto.
+0804A428 SmokePuff_Init                  ; actor class 40
+0804A470 SmokePuff_Update                ; actor class 40
+0804A4A0 SmokePuff_Destroy               ; actor class 40
+0804A4A4 BarrelCannon_Init               ; actor class 34
+0804A510 BarrelCannon_Update             ; actor class 34
+0804A570 BarrelCannon_Destroy            ; actor class 34
+0804A574 BarrelCannon_ReadPlacement      ; [dkc3 global 0.99; DKC3 name Barrel32_ReadPlacement]
+0804A654 BarrelCannon_UpdatePath         ; [dkc3 exact 1.00; DKC3 name Barrel32_UpdatePath]
+0804A710 BarrelCannon_StepPathX          ; [dkc3 call 1.00; DKC3 name Barrel32_StepPathX]
+0804A7B8 BarrelCannon_StepPathY          ; [dkc3 call 1.00; DKC3 name Barrel32_StepPathY]
+0804A860 BarrelCannon_RotateBetween      ; [dkc3 call 0.82; DKC3 name Barrel32_RotateBetween]
+0804A9B0 BarrelCannon_sub_0804A9B0       ; auto.
+0804AAF4 BarrelCannon_StateMain          ; [dkc3 neigh 1.00; DKC3 name Barrel32_StateMain]
+0804AB0C BarrelCannon_HandleMessage      ; [dkc3 call 0.84; DKC3 name Barrel32_HandleMessage]
+0804AB38 Barrel_GetAimDir8               ; [dkc3 global 0.98]
+0804ABD4 Barrel_GetDiagonalDir           ; [dkc3 global 0.97]
+0804AD20 AutoFireBarrel_Init             ; actor class 35
+0804AD8C AutoFireBarrel_Update           ; actor class 35
+0804AE44 AutoFireBarrel_Destroy          ; actor class 35
+0804AE48 AutoFireBarrel_ReadPlacement    ; [dkc3 global 0.96]
+0804AF54 AutoFireBarrel_UpdatePath       ; [dkc3 exact 1.00]
+0804B010 AutoFireBarrel_StepPathX        ; [dkc3 exact 1.00]
+0804B0B8 AutoFireBarrel_StepPathY        ; [dkc3 exact 1.00]
+0804B160 AutoFireBarrel_sub_0804B160     ; auto.
+0804B208 AutoFireBarrel_StateMain        ; [dkc3 neigh 1.00]
+0804B220 AutoFireBarrel_HandleMessage    ; [dkc3 call 0.84]
+0804B24C ArrowBarrel_Init                ; actor class 38
+0804B2A8 ArrowBarrel_Update              ; actor class 38
+0804B348 ArrowBarrel_Destroy             ; actor class 38
+0804B34C ArrowBarrel_ReadPlacement       ; [dkc3 global 0.90]
+0804B3EC ArrowBarrel_UpdateFireTimer     ; [dkc3 global 0.96]
+0804B424 ArrowBarrel_StateMain           ; [dkc3 neigh 1.00]
+0804B430 ArrowBarrel_HandleMessage       ; [dkc3 call 0.81]
+0804B454 ArrowBarrel_sub_0804B454        ; auto.
+0804B554 StarBarrel_Init                 ; actor class 14
+0804B5F4 StarBarrel_Update               ; actor class 14
+0804B610 StarBarrel_Destroy              ; actor class 14
+0804B614 StarBarrel_HandleMessage        ; [dkc3 global 0.91]
+0804B678 StarBarrel_StateRestart         ; [dkc3 global 0.77]
+0804B99C StarBarrel_State_0804B99C       ; auto.
+0804B9A8 StarBarrel_SetCheckpoint        ; [dkc3 global 0.89]
+0804B9EC StarBarrel_State_0804B9EC       ; auto.
+0804BC0C StarBarrel_sub_0804BC0C         ; auto.
+0804BCF8 StarBarrel_sub_0804BCF8         ; auto.
+0804BD5C StarBarrel_sub_0804BD5C         ; auto.
+0804BDE4 BonusBarrel_Init                ; actor class 16
+0804BE48 BonusBarrel_Update              ; actor class 16
+0804BED4 BonusBarrel_Destroy             ; actor class 16
+0804BEF0 BonusBarrel_sub_0804BEF0        ; auto.
+0804BF44 WarpBarrel_Init                 ; actor class 30
+0804BFCC WarpBarrel_Update               ; actor class 30
+0804C094 WarpBarrel_Destroy              ; actor class 30
+0804C0B0 WarpBarrel_sub_0804C0B0         ; auto.
+0804C170 TntBarrel_Init                  ; actor class 15
+0804C234 TntBarrel_Update                ; actor class 15
+0804C31C TntBarrel_Destroy               ; actor class 15
+0804C320 TntBarrel_sub_0804C320          ; auto.
+0804C608 TntBarrel_StateThrown           ; [dkc3 global 0.89]
+0804C6C8 TntBarrel_StateDropped          ; [dkc3 global 0.86]
+0804C79C TntBarrel_StateExplode          ; [dkc3 global 0.80]
+0804C8BC DkBarrel17_Init                 ; actor class 17
+0804C9B8 DkBarrel17_Update               ; actor class 17
+0804CC74 DkBarrel17_Destroy              ; actor class 17
+0804CC90 DkBarrel_sub_0804CC90           ; auto.
+0804D170 DkBarrel18_Init                 ; actor class 18
+0804D228 DkBarrel18_Update               ; actor class 18
+0804D250 DkBarrel18_Destroy              ; actor class 18
+0804D278 DkBarrel_sub_0804D278           ; auto.
+0804D2DC AnimalBuddy_GetHudIconAnim      ; [dkc3 global 0.81]
+0804D378 DkBarrel_CanRestorePartner      ; [dkc3 global 0.91]
+0804D410 Barrel_InitHeldHitbox           ; [dkc3 global 0.78]
+0804D440 Barrel_UpdateThrownVelX         ; [dkc3 global 0.94]
+0804D494 Barrel_ApplyFriction            ; [dkc3 call 1.00]
+0804D4BC Barrel_SetStateThrown           ; [dkc3 neigh 1.00]
+0804D4E0 Barrel_SetStateRoll             ; [dkc3 neigh 1.00]
+0804D504 Barrel_BreakOrExplode           ; [dkc3 global 0.85]
+0804D538 AmbientCritter_sub_0804D538     ; auto.
+0804D59C AmbientCritter_Init268          ; actor class 268
+0804D5E0 AmbientCritter_Init264          ; actor class 264
+0804D5F8 AmbientCritter_Init267          ; actor class 267
+0804D610 AmbientCritter_Init265          ; actor class 265
+0804D628 AmbientCritter_Init266          ; actor class 266
+0804D640 AmbientCritter_Update           ; actor class 264, 265, 266, 267, 268
+0804D658 AmbientCritter_Destroy          ; actor class 264, 265, 266, 267, 268
+0804D65C AmbientCritter_State_0804D65C   ; auto.
+0804D6D0 AmbientCritter_State_0804D6D0   ; auto.
+0804D788 AmbientCritter_StateIdleC       ; [dkc3 global 0.88; DKC3 name UnusedCritter_StateIdleC]
+0804D7D4 AmbientCritter_StateWalkB       ; [dkc3 neigh 0.80; DKC3 name UnusedCritter_StateWalkB]
+0804D848 AmbientCritter_StateWalkE       ; [dkc3 neigh 0.75; DKC3 name UnusedCritter_StateWalkE]
+0804D8D8 AmbientCritter_StateWalkA       ; [dkc3 global 0.76; DKC3 name UnusedCritter_StateWalkA]
+0804D970 AmbientCritter_State_0804D970   ; auto.
+0804D9F8 AmbientCritter_StateTurnB       ; [dkc3 neigh 0.76; DKC3 name UnusedCritter_StateTurnB]
+0804DA74 AmbientCritter_StateTurnE       ; [dkc3 neigh 0.76; DKC3 name UnusedCritter_StateTurnE]
+0804DAF0 AmbientCritter_StateTurnA       ; [dkc3 neigh 0.76; DKC3 name UnusedCritter_StateTurnA]
+0804DB6C AmbientFlyer_sub_0804DB6C       ; auto.
+0804DBC0 AmbientFlyer_Init269            ; actor class 269
+0804DBD8 AmbientFlyer_Init270            ; actor class 270
+0804DBF0 AmbientFlyer_Update             ; actor class 269, 270
+0804DBFC AmbientFlyer_Destroy            ; actor class 269, 270
+0804DC00 AmbientFlyer_State_0804DC00     ; auto.
+0804DC38 AmbientFlyer_State_0804DC38     ; auto.
+0804DC70 PathCritter_Init                ; actor class 271
+0804DCEC PathCritter_Update              ; actor class 271
+0804DCFC PathCritter_Destroy             ; actor class 271
+0804DD00 PathCritter_StateFollow         ; [dkc3 global 0.82; DKC3 name UnusedPathCritter_StateFollow]
+0804DD70 PathCritter_StatePause          ; [dkc3 global 0.75; DKC3 name UnusedPathCritter_StatePause]
+0804DDB0 PathCritter_StateDrift          ; [dkc3 global 0.85; DKC3 name UnusedPathCritter_StateDrift]
+0804DDEC AmbientFish_sub_0804DDEC        ; auto.
+0804DE54 AmbientFish_Init                ; actor class 261, 262, 263
+0804DE70 AmbientFish_Update              ; actor class 261, 262, 263
+0804DEA8 AmbientFish_Destroy             ; actor class 261, 262, 263
+0804DEAC AmbientFish_State_0804DEAC      ; auto.
+0804DF04 DarkCover_Init                  ; actor class 49, 50, 51, 52, 53, 54, 55, 56
+0804DF70 DarkCover_Update                ; actor class 49, 50, 51, 52, 53, 54, 55, 56
+0804DF74 DarkCover_Destroy               ; actor class 49, 50, 51, 52, 53, 54, 55, 56
+0804DFFC ActorList_UnhideFound           ; [dkc3 call 0.85]
+0804E034 Actor_SetFlag40                 ; [dkc3 call 0.80]
+0804E048 Lockjaw124_Init                 ; actor class 124
+0804E0E0 Lockjaw124_Update               ; actor class 124
+0804E134 Lockjaw124_Destroy              ; actor class 124
+0804E148 WaterArea_sub_0804E148          ; auto.
+0804E1BC WaterArea_sub_0804E1BC          ; auto.
+0804E290 Lockjaw_sub_0804E290            ; auto.
+0804E500 WaterArea_State_0804E500        ; auto.
+0804E534 BananaBunchPickup_Init          ; actor class 31
+0804E59C BananaBunchPickup_Update        ; actor class 31
+0804E674 BananaBunchPickup_sub_0804E674  ; auto.
+0804E6AC BananaBunchPickup_Destroy       ; actor class 31
+0804E6B0 BananaBunch_Init                ; actor class 84
+0804E6C0 BananaBunch_Update              ; actor class 84
+0804E6CC BananaBunch_CheckCollected      ; [dkc3 call 0.71]
+0804E708 BananaBunch_Destroy             ; actor class 84
+0804E70C BananaBunchCollected_Init       ; actor class 32
+0804E79C BananaBunchCollected_Update     ; actor class 32
+0804E830 BananaBunchCollected_Destroy    ; actor class 32
+0804E844 Banana_Init                     ; actor class 33
+0804E88C Banana_Update                   ; actor class 33
+0804E8A4 Banana_CheckCollected           ; [dkc3 global 0.93]
+0804E8F4 Banana_Destroy                  ; actor class 33
+0804E970 PhotoCamera_Init                ; actor class 169
+0804EA04 PhotoCamera_Update              ; actor class 169
+0804EA3C PhotoCamera_Destroy             ; actor class 169
+0804EA40 CarriedObject_sub_0804EA40      ; auto.
+0804EA44 HeldEnemy_SetDropState          ; [dkc3 neigh 0.82]
+0804EA78 HeldEnemy_SetHeldState          ; [dkc3 neigh 0.82]
+0804EAAC HeldEnemy_SetPutDownState       ; [dkc3 call 0.82]
+0804EAE0 HeldEnemy_SetThrownState        ; [dkc3 neigh 0.82]
+0804EB14 SkullCart_sub_0804EB14          ; auto.
+0804EBA8 SkullCart_Init174               ; actor class 174
+0804EBC4 SkullCart_Init175               ; actor class 175
+0804EC64 SkullCart_Init176               ; actor class 176
+0804ECA8 SkullCart_Init193               ; actor class 193
+0804ECC8 SkullCart_Init194               ; actor class 194
+0804ECE8 SkullCart_Init195               ; actor class 195
+0804ED20 SkullCart_Init196               ; actor class 196
+0804ED40 SkullCart_Update                ; actor class 174, 175, 176, 193, 194, 195, 196
+0804EE74 SkullCart_Destroy               ; actor class 174, 175, 176, 193, 194, 195, 196
+0804EE9C SkullCart_sub_0804EE9C          ; auto.
+0804EF00 SkullCart_sub_0804EF00          ; auto.
+0804EF50 SkullCart_sub_0804EF50          ; auto.
+0804EF70 SkullCart_sub_0804EF70          ; auto.
+0804F040 SkullCart_TurnToward            ; [dkc3 global 0.77; DKC3 name UnusedToboggan_TurnToward]
+0804F1B0 SkullCart_CheckRiderJump        ; [dkc3 global 0.96; DKC3 name UnusedToboggan_CheckRiderJump]
+0804F1F0 SkullCart_sub_0804F1F0          ; auto.
+0804F27C SkullCart_StartRide             ; [dkc3 global 0.95; DKC3 name UnusedToboggan_StartRide]
+0804F594 SkullCart_StateFall             ; [dkc3 global 0.73; DKC3 name UnusedToboggan_StateFall]
+0804F6D0 SkullCart_State_0804F6D0        ; auto.
+0804F8D8 SkullCart_State_0804F8D8        ; auto.
+0804F964 HauntedHallGate_Init            ; actor class 177
+0804F9E4 HauntedHallGate_Update          ; actor class 177
+0804F9FC HauntedHallGate_Destroy         ; actor class 177
+0804FA9C TargetTerrorGate_Init           ; actor class 178
+0804FB10 TargetTerrorGate_Update         ; actor class 178
+0804FB40 TargetTerrorGate_Destroy        ; actor class 178
+0804FD18 CatO9Tails_sub_0804FD18         ; auto.
+0804FDD8 CatO9Tails_sub_0804FDD8         ; auto.
+0804FEB8 CatO9Tails_Init                 ; actor class 140
+0804FEC4 CatO9Tails_Update               ; actor class 140
+0804FEFC CatO9Tails_Destroy              ; actor class 140
+08050360 CatO9Tails_State_08050360       ; auto.
+0805060C CatO9Tails_State_0805060C       ; auto.
+080509CC BonusStar_Init                  ; actor class 172
+08050A04 BonusStar_Update                ; actor class 172
+08050A5C BonusStar_Destroy               ; actor class 172
+08050A60 Clapper_Init                    ; actor class 167
+08050AE4 Clapper_Update                  ; actor class 167
+08050AFC Clapper_Destroy                 ; actor class 167
+08050B00 Clapper_sub_08050B00            ; auto.
+08050BEC Clapper_State_08050BEC          ; auto.
+08050C58 Clapper_State_08050C58          ; auto.
+08050D14 Clapper_State_08050D14          ; auto.
+08050D80 ClickClack_sub_08050D80         ; auto.
+08050F38 ClickClack_sub_08050F38         ; auto.
+08051004 ClickClack_Init104              ; actor class 104
+08051038 ClickClack_Init105              ; actor class 105
+08051054 ClickClack_Update               ; actor class 104, 105
+080510A8 ClickClack_Destroy              ; actor class 104, 105
+080510EC HeldEnemy_sub_080510EC          ; auto.
+08051108 HeldEnemy_sub_08051108          ; auto.
+08051114 HeldEnemy_sub_08051114          ; auto.
+08051130 HeldEnemy_sub_08051130          ; auto.
+08051208 ClickClack_State_08051208       ; auto.
+0805126C HeldEnemy_State_0805126C        ; auto.
+08051338 HeldEnemy_State_08051338        ; auto.
+0805158C ClickClack_State_0805158C       ; auto.
+08051664 ClickClack_State_08051664       ; auto.
+08051804 DkCoin_Init                     ; actor class 87
+080518C8 DkCoin_Update                   ; actor class 87
+080518DC DkCoin_Destroy                  ; actor class 87
+080518E0 DkCoin_State_080518E0           ; auto.
+08051920 DkCoin_State_08051920           ; auto.
+080519AC DkCoin_State_080519AC           ; auto.
+08051A1C DkCoin_State_08051A1C           ; auto.
+08051A6C DkCoin_sub_08051A6C             ; auto.
+08051A80 Kremkoin_Init                   ; actor class 85
+08051B20 Kremkoin_Update                 ; actor class 85
+08051B40 Kremkoin_Destroy                ; actor class 85
+08051B44 Kremkoin_State_08051B44         ; auto.
+08051C58 Kremkoin_State_08051C58         ; auto.
+08051CDC Kremkoin_StopBonusTimer         ; [dkc3 global 1.00; DKC3 name BonusCoin_StopBonusTimer]
+08051D08 Kremkoin_State_08051D08         ; auto.
+08051D40 BananaCoin_Init                 ; actor class 86
+08051DBC BananaCoin_Update               ; actor class 86
+08051E24 BananaCoin_Destroy              ; actor class 86
+08051E28 NpcCranky_Init                  ; actor class 224
+08051EA0 NpcCranky_Update                ; actor class 224
+08051EB0 NpcCranky_Destroy               ; actor class 224
+08051EFC NpcCranky_SetKeys               ; [dkc3 neigh 0.80]
+08051F1C NpcCranky_StartAnim             ; [dkc3 neigh 1.00]
+08051F30 NpcCranky_StateIdle             ; [dkc3 neigh 0.76]
+08051F70 NpcCranky_StateWalk             ; [dkc3 global 0.72]
+0805200C NpcCranky_StatePlayAnim         ; [dkc3 neigh 0.91]
+08052044 PlayerKong_Init                 ; actor class 1
+08052198 PlayerKong_InitLeadState        ; [dkc3 global 0.90]
+080521C4 PlayerKong_InitDixieState       ; [dkc3 call 0.89]
+0805225C PlayerKong_Update               ; actor class 1
+0805281C PlayerKong_Destroy              ; actor class 1
+08052844 PlayerKong_sub_08052844         ; auto.
+08052980 PlayerKong_sub_08052980         ; auto.
+08052A64 PlayerKong_sub_08052A64         ; auto.
+08053374 PlayerKong_ApplyIceSlide        ; [dkc3 global 0.96]
+08053430 PlayerKong_sub_08053430         ; auto.
+080534CC Partner_UpdateIceSlide          ; [dkc3 neigh 1.00]
+080534E8 Partner_GetIceSlide             ; [dkc3 call 0.87]
+0805358C PlayerKong_GetSlopeSlide        ; [dkc3 global 0.94]
+080535EC PlayerKong_CheckTeamUp          ; [dkc3 global 0.84]
+080536CC PlayerKong_CheckSwitchKongs     ; [dkc3 global 0.91]
+08053874 PlayerKong_sub_08053874         ; auto.
+080538BC Actor_IsPointInFront            ; [dkc3 global 0.95]
+0805738C PlayerKong_CanStomp             ; [dkc3 neigh 1.00]
+08057398 PlayerKong_CanStompImpl         ; [dkc3 global 0.88]
+080573EC Hitbox_IsBottomAbove            ; [dkc3 global 0.98]
+0805741C Dixie_StateLoseKong2            ; [dkc3 neigh 1.00]
+08057428 Dixie_StateLoseKong             ; [dkc3 call 0.74]
+08057834 Dixie_StateLoseKongSkullCart    ; [dkc3 neigh 0.80; DKC3 name Dixie_StateLoseKongToboggan]
+08057EE0 Dixie_StateSwitch               ; [dkc3 neigh 0.89]
+08058294 Dixie_StateSwim                 ; [dkc3 neigh 0.83]
+080584A0 Dixie_sub_080584A0              ; auto.
+080584D8 PlayerKong_AnimSwimSpeed        ; [dkc3 neigh 0.96]
+08058518 PlayerKong_SwimDecelX           ; [dkc3 neigh 0.88]
+0805853C PlayerKong_SwimAccelX           ; [dkc3 neigh 1.00]
+08058AB0 PlayerKong_AnimIdle             ; [dkc3 call 0.83]
+08058BB0 PlayerKong_GetGroundYAhead      ; [dkc3 call 0.84]
+08058C70 PlayerKong_DecelX               ; [dkc3 neigh 1.00]
+08058C94 PlayerKong_AnimWalk             ; [dkc3 call 0.90]
+08058EA0 PlayerKong_WalkAccelX           ; [dkc3 call 1.00]
+08058F08 Dixie_StateRun                  ; [dkc3 neigh 0.83]
+08059110 PlayerKong_RunAccelX            ; [dkc3 neigh 1.00]
+08059170 PlayerKong_AnimRun              ; [dkc3 call 0.90]
+080591A8 Dixie_StateFall                 ; [dkc3 neigh 0.92]
+080591F0 Dixie_StateFallAlt              ; [dkc3 neigh 0.92]
+080592C8 Dixie_StateJumpLow              ; [dkc3 neigh 1.00]
+080592EC Dixie_StateClimbJump            ; [dkc3 neigh 1.00]
+08059310 Dixie_StateJumpAlt              ; [dkc3 neigh 1.00]
+08059334 Dixie_StateHop                  ; [dkc3 neigh 1.00]
+08059358 PlayerKong_State_08059358       ; auto.
+0805937C Dixie_StateClimbFall            ; [dkc3 neigh 1.00]
+08059394 Dixie_StateHangDrop             ; [dkc3 neigh 0.89]
+080593F4 Dixie_State_080593F4            ; auto.
+08059444 Dixie_StateSwimExit             ; [dkc3 neigh 1.00]
+08059474 CatO9Tails_State_08059474       ; auto.
+080594B4 Dixie_StateJump                 ; [dkc3 global 0.73]
+08059904 PlayerKong_BufferSpin           ; [dkc3 global 0.79]
+08059954 PlayerKong_SpinAccelX           ; [dkc3 neigh 1.00]
+080599BC PlayerKong_SpinDecelX           ; [dkc3 neigh 1.00]
+080599E0 PlayerKong_AnimAirborne         ; [dkc3 call 0.81]
+08059B74 PlayerKong_AnimLanding          ; [dkc3 call 0.90]
+08059DA4 Dixie_StateHardFall             ; [dkc3 neigh 0.80]
+0805A130 Player_UpdateJumpBuffer         ; [dkc3 global 0.85]
+0805A1A0 Dixie_StateRollChain            ; [dkc3 global 0.92]
+0805A248 Dixie_StateRoll                 ; [dkc3 neigh 0.81]
+0805A5B0 PlayerKong_BufferRoll           ; [dkc3 global 0.94]
+0805A608 Dixie_StateCrouch               ; [dkc3 neigh 0.81]
+0805A75C Dixie_sub_0805A75C              ; auto.
+0805A7A4 Dixie_StateDie                  ; [dkc3 neigh 0.84]
+0805AE6C PlayerKong_AnimMoveForMount     ; [dkc3 neigh 0.88]
+0805DAE0 PlayerKong_ClimbAccelY          ; [dkc3 neigh 1.00]
+0805DB50 Dixie_StateHang                 ; [dkc3 neigh 0.78]
+0805DD58 PlayerKong_HangAccelX           ; [dkc3 neigh 0.84]
+0805DEFC Dixie_StateClimbFuse            ; [dkc3 neigh 0.91]
+0805E284 Dixie_StateFallInPitSkullCart   ; [dkc3 global 0.86; DKC3 name Dixie_StateFallInPitToboggan]
+0805E308 Player_DismountAnimalNoRun      ; [dkc3 neigh 1.00]
+0805E320 Player_LeaveAnimal              ; [dkc3 call 0.78]
+0805EA1C Player_SlowDownX                ; [dkc3 neigh 0.88]
+0805FC58 Player_EnguardeAnimSwim         ; [dkc3 neigh 0.84]
+0805FCC0 Player_EnguardeAnimTurn         ; [dkc3 global 0.79]
+0805FD20 Dixie_EnguardeSlowDownX         ; [dkc3 neigh 1.00]
+0805FD44 Dixie_EnguardeSlowDownY         ; [dkc3 neigh 1.00]
+0805FD68 Dixie_StateEnguardeMove         ; [dkc3 neigh 0.74]
+0806029C Dixie_StateEnguardeCharge       ; [dkc3 neigh 0.79]
+08060550 Dixie_EnguardeAccelX            ; [dkc3 call 1.00]
+080605D0 Dixie_EnguardeAccelY            ; [dkc3 call 1.00]
+08060EA8 PlayerKong_sub_08060EA8         ; auto.
+080615E0 Player_SquitterShootWeb         ; [dkc3 global 0.96]
+08061618 Player_SquitterWebPlatform      ; [dkc3 global 0.81]
+0806235C Dixie_StateCheckpointStart      ; [dkc3 neigh 0.76]
+08062EAC Dixie_StateBarrelCarryWalk      ; [dkc3 neigh 0.86]
+080630D8 Dixie_BarrelCarryDecelX         ; [dkc3 call 1.00]
+0806321C Dixie_BarrelCarryAccelX         ; [dkc3 call 0.97]
+080632A4 Dixie_StateBarrelCarryFall      ; [dkc3 neigh 0.95]
+080632EC Dixie_StateBarrelCarryJump      ; [dkc3 neigh 0.86]
+080634C0 Dixie_StateBarrelThrow          ; [dkc3 neigh 0.81]
+08063674 Dixie_TryPickUpBarrel           ; [dkc3 call 0.93]
+08063E3C PlayerKong_State_08063E3C       ; auto.
+08064460 PlayerKong_State_08064460       ; auto.
+08064AD4 Dixie_TeamDecelX                ; [dkc3 neigh 1.00]
+08064AF8 Dixie_StateTeamWalk             ; [dkc3 neigh 0.89]
+08064C8C Dixie_TeamAnimWalk              ; [dkc3 global 0.86]
+08064CC4 Dixie_TeamAccelX                ; [dkc3 neigh 0.82]
+08064D7C CatO9Tails_State_08064D7C       ; auto.
+0806517C Dixie_StateFlyToPartner         ; [dkc3 neigh 0.80]
+080653A0 Dixie_StateTeamHardFall         ; [dkc3 neigh 0.82]
+08065634 Dixie_StateOffstage             ; [dkc3 neigh 0.91]
+08065784 PlayerKong_InitDiddyState       ; [dkc3 call 0.89; DKC3 name PlayerKong_InitKiddyState]
+0806581C PlayerKong_sub_0806581C         ; auto.
+08065944 PlayerKong_sub_08065944         ; auto.
+08065A30 PlayerKong_sub_08065A30         ; auto.
+08066330 Diddy_StateTagInSwim            ; [dkc3 neigh 0.84; DKC3 name Kiddy_StateTagInSwim]
+08066438 Diddy_StateTakeOver             ; [dkc3 neigh 0.84; DKC3 name Kiddy_StateTakeOver]
+0806661C Diddy_StateSwapOut              ; [dkc3 global 0.88; DKC3 name Kiddy_StateSwapOut]
+0806693C Diddy_StateHurt2                ; [dkc3 neigh 1.00; DKC3 name Kiddy_StateHurt2]
+08066948 Diddy_StateHurt                 ; [dkc3 global 0.74; DKC3 name Kiddy_StateHurt]
+08066D74 Diddy_StateHurtSkullCart        ; [dkc3 global 0.80; DKC3 name Kiddy_StateHurtToboggan]
+08067134 Diddy_StateSwim                 ; [dkc3 neigh 0.82; DKC3 name Kiddy_StateSwim]
+08067340 Diddy_sub_08067340              ; auto.
+08067378 Diddy_AnimSwimSpeed             ; [dkc3 neigh 0.96; DKC3 name Kiddy_AnimSwimSpeed]
+080673B8 Diddy_SwimDecelX                ; [dkc3 neigh 1.00; DKC3 name Kiddy_SwimDecelX]
+080673DC Diddy_SwimAccelX                ; [dkc3 global 1.00; DKC3 name Kiddy_SwimAccelX]
+080679A8 Diddy_DecelX                    ; [dkc3 call 1.00; DKC3 name Kiddy_DecelX]
+080679CC Diddy_AnimWalk                  ; [dkc3 call 0.71; DKC3 name Kiddy_AnimWalk]
+08067BA8 Diddy_WalkAccelX                ; [dkc3 call 1.00; DKC3 name Kiddy_WalkAccelX]
+08067C10 Diddy_StateRun                  ; [dkc3 neigh 0.82; DKC3 name Kiddy_StateRun]
+08067DD0 Diddy_RunAccelX                 ; [dkc3 call 1.00; DKC3 name Kiddy_RunAccelX]
+08067E30 Diddy_AnimRun                   ; [dkc3 neigh 0.90; DKC3 name Kiddy_AnimRun]
+08067E68 Diddy_StateFall                 ; [dkc3 neigh 0.92; DKC3 name Kiddy_StateFall]
+08067EB0 Diddy_StateFallAlt              ; [dkc3 neigh 0.92; DKC3 name Kiddy_StateFallAlt]
+08067F88 Diddy_StateJumpLow              ; [dkc3 neigh 1.00; DKC3 name Kiddy_StateJumpLow]
+08067FAC Diddy_StateClimbJump            ; [dkc3 neigh 1.00; DKC3 name Kiddy_StateClimbJump]
+08067FD0 Diddy_StateJumpAlt              ; [dkc3 neigh 1.00; DKC3 name Kiddy_StateJumpAlt]
+08067FF4 Diddy_StateHop                  ; [dkc3 neigh 1.00; DKC3 name Kiddy_StateHop]
+08068018 PlayerKong_State_08068018       ; auto.
+08068054 Diddy_StateHangDrop             ; [dkc3 neigh 0.89; DKC3 name Kiddy_StateHangDrop]
+08068104 Diddy_StateSwimExit             ; [dkc3 neigh 1.00; DKC3 name Kiddy_StateSwimExit]
+08068134 CatO9Tails_State_08068134       ; auto.
+080684D8 Diddy_AnimAirborne              ; [dkc3 call 0.75; DKC3 name Kiddy_AnimAirborne]
+08068600 Diddy_AnimLanding               ; [dkc3 call 0.83; DKC3 name Kiddy_AnimLanding]
+0806880C Diddy_StateHardFall             ; [dkc3 neigh 0.79; DKC3 name Kiddy_StateHardFall]
+08068AD8 Diddy_StateRollChain            ; [dkc3 global 0.85; DKC3 name Kiddy_StateRollChain]
+08068F08 Diddy_StateCrouch               ; [dkc3 neigh 0.82; DKC3 name Kiddy_StateCrouch]
+080690A4 Diddy_StateDie                  ; [dkc3 neigh 0.84; DKC3 name Kiddy_StateDie]
+08069950 Diddy_AnimMove                  ; [dkc3 neigh 0.88; DKC3 name Kiddy_AnimMove]
+0806C9B8 Diddy_StateClimbFuse            ; [dkc3 global 0.90; DKC3 name Kiddy_StateClimbFuse]
+0806CD40 Diddy_StateFallInPitSkullCart   ; [dkc3 global 0.85; DKC3 name Kiddy_StateFallInPitToboggan]
+0806D108 Diddy_SlowDownX                 ; [dkc3 neigh 0.88; DKC3 name Kiddy_SlowDownX]
+0806F664 Diddy_sub_0806F664              ; auto.
+08071590 Diddy_StateBarrelCarryWalk      ; [dkc3 neigh 0.88; DKC3 name Kiddy_StateBarrelCarryWalk]
+080717A8 Diddy_BarrelCarryDecelX         ; [dkc3 call 1.00; DKC3 name Kiddy_BarrelCarryDecelX]
+080718EC Diddy_BarrelCarryAccelX         ; [dkc3 call 0.97; DKC3 name Kiddy_BarrelCarryAccelX]
+08071974 Diddy_StateBarrelCarryFall      ; [dkc3 neigh 0.95; DKC3 name Kiddy_StateBarrelCarryFall]
+080719BC Diddy_StateBarrelCarryJump      ; [dkc3 neigh 0.86; DKC3 name Kiddy_StateBarrelCarryJump]
+08071D38 Diddy_TryPickUpBarrel           ; [dkc3 call 0.93; DKC3 name Kiddy_TryPickUpBarrel]
+08072538 PlayerKong_State_08072538       ; auto.
+08072B5C PlayerKong_State_08072B5C       ; auto.
+08073140 Diddy_TeamDecelX                ; [dkc3 neigh 1.00; DKC3 name Kiddy_TeamDecelX]
+08073164 Diddy_StateTeamWalk             ; [dkc3 neigh 0.90; DKC3 name Kiddy_StateTeamWalk]
+0807331C Diddy_TeamAccelX                ; [dkc3 call 0.86; DKC3 name Kiddy_TeamAccelX]
+080733D4 CatO9Tails_State_080733D4       ; auto.
+080737A8 Diddy_StateFlyToPartner         ; [dkc3 global 0.78; DKC3 name Kiddy_StateFlyToPartner]
+080739CC Diddy_StateTeamHardFall         ; [dkc3 neigh 0.82; DKC3 name Kiddy_StateTeamHardFall]
+08073C60 Diddy_StateOffstage             ; [dkc3 global 0.91; DKC3 name Kiddy_StateOffstage]
+08073DB0 CapturedDonkeyKong_Init         ; actor class 225
+08073E2C CapturedDonkeyKong_Update       ; actor class 225
+08073ED8 CapturedDonkeyKong_Destroy      ; actor class 225
+08074518 GoldenFeather_Init              ; actor class 88
+080745BC GoldenFeather_Update            ; actor class 88
+08074608 GoldenFeather_Destroy           ; actor class 88
+0807460C LevelTarget_Init                ; actor class 95
+080746B0 LevelTarget_Update              ; actor class 95
+080746D0 LevelTarget_Destroy             ; actor class 95
+080746D4 LevelTarget_sub_080746D4        ; auto.
+080747AC LevelTarget_sub_080747AC        ; auto.
+08074900 LevelTarget_sub_08074900        ; auto.
+0807492C LevelTarget_State_0807492C      ; auto.
+08074AE8 Flitter_sub_08074AE8            ; auto.
+08074B98 Flitter_sub_08074B98            ; auto.
+08074C48 Flitter_Init113                 ; actor class 113
+08074C64 Flitter_Init114                 ; actor class 114
+08074C80 Flitter_Init117                 ; actor class 117
+08074C9C Flitter_Init115                 ; actor class 115
+08074CC4 Flitter_Init116                 ; actor class 116
+08074CEC Flitter_Update                  ; actor class 113, 114, 115, 116, 117
+08074D30 Flitter_Destroy                 ; actor class 113, 114, 115, 116, 117
+08074F0C Flitter_State_08074F0C          ; auto.
+08074FE0 Flitter_State_08074FE0          ; auto.
+0807503C Flotsam_sub_0807503C            ; auto.
+080750E0 Flotsam_sub_080750E0            ; auto.
+08075158 Flotsam_Init122                 ; actor class 122
+08075174 Flotsam_Init123                 ; actor class 123
+08075198 Flotsam_Update                  ; actor class 122, 123
+0807521C Flotsam_Destroy                 ; actor class 122, 123
+08075354 Flotsam_State_08075354          ; auto.
+08075408 PartnerKong_Init                ; actor class 2
+0807557C PartnerKong_Update              ; actor class 2
+0807568C PartnerKong_Destroy             ; actor class 2
+08075690 PartnerKong_sub_08075690        ; auto.
+08075778 PlayerHistory_ApplyDelta        ; [dkc3 global 1.00]
+0807579C PartnerKong_sub_0807579C        ; auto.
+080771E0 Partner_ReplaySnapshot          ; [dkc3 global 0.79]
+08077B92 Partner_sub_08077B92            ; auto.
+08077B94 Partner_sub_08077B94            ; auto.
+08077BA0 Partner_BlockUnsafeWalk         ; [dkc3 global 0.97]
+08077D6C PlayerHistory_FindGroundX       ; [dkc3 global 1.00]
+08077F90 DixiePartner_MoveSwimming       ; [dkc3 neigh 0.85]
+08078A00 PlayerKong_State_08078A00       ; auto.
+08078A0C PlayerKong_State_08078A0C       ; auto.
+08078A24 DixiePartner_MatchSwimAnim      ; [dkc3 neigh 1.00]
+08078A84 DixiePartner_MatchWalkAnim      ; [dkc3 neigh 1.00]
+08078ACC DixiePartner_StateIdle          ; [dkc3 neigh 0.93]
+08078D24 DixiePartner_MatchIdleAnim      ; [dkc3 neigh 0.96]
+08078D84 DixiePartner_StateWalk          ; [dkc3 neigh 0.90]
+08078E90 Partner_State_08078E90          ; auto.
+08078E9C Partner_State_08078E9C          ; auto.
+08078EB4 Partner_State_08078EB4          ; auto.
+08078EC0 Partner_State_08078EC0          ; auto.
+08078ECC Partner_State_08078ECC          ; auto.
+08078ED8 Partner_State_08078ED8          ; auto.
+08078EE4 Partner_State_08078EE4          ; auto.
+08078EF0 Partner_State_08078EF0          ; auto.
+08078EFC Partner_State_08078EFC          ; auto.
+08079118 DixiePartner_RejoinAnim         ; [dkc3 global 0.92]
+08079280 DixiePartner_MatchAirAnim       ; [dkc3 neigh 1.00]
+080792F0 DixiePartner_StateRoll          ; [dkc3 neigh 1.00]
+08079334 DixiePartner_StateRun           ; [dkc3 neigh 0.89]
+08079400 DixiePartner_StateBallJump      ; [dkc3 neigh 1.00]
+0807949C DixiePartner_MatchClimbAnim     ; [dkc3 neigh 0.93]
+080795E8 DixiePartner_StateHang          ; [dkc3 neigh 0.82]
+080795FC DixiePartner_MatchHangAnim      ; [dkc3 neigh 1.00]
+0807965C DixiePartner_StateHardFall      ; [dkc3 neigh 1.00]
+080796B4 DixiePartner_StateCrouch        ; [dkc3 global 0.96]
+08079D64 Partner_State_08079D64          ; auto.
+08079D78 Partner_sub_08079D78            ; auto.
+08079DF8 Partner_State_08079DF8          ; auto.
+08079E04 Partner_State_08079E04          ; auto.
+08079E10 Partner_State_08079E10          ; auto.
+08079E1C Partner_State_08079E1C          ; auto.
+08079E28 Partner_State_08079E28          ; auto.
+08079E34 Partner_State_08079E34          ; auto.
+08079E40 Partner_State_08079E40          ; auto.
+08079E4C Partner_State_08079E4C          ; auto.
+08079E58 Partner_State_08079E58          ; auto.
+0807A468 Partner_State_0807A468          ; auto.
+0807A628 Partner_State_0807A628          ; auto.
+0807A900 Partner_State_0807A900          ; auto.
+0807A934 Partner_State_0807A934          ; auto.
+0807A940 Partner_State_0807A940          ; auto.
+0807A988 Partner_State_0807A988          ; auto.
+0807A9D0 Partner_State_0807A9D0          ; auto.
+0807AA0C Partner_State_0807AA0C          ; auto.
+0807AA54 Partner_State_0807AA54          ; auto.
+0807AB88 Partner_State_0807AB88          ; auto.
+0807ABD0 Partner_State_0807ABD0          ; auto.
+0807ABE4 Partner_sub_0807ABE4            ; auto.
+0807B528 Partner_State_0807B528          ; auto.
+0807B5CC Player_PlayAnimalCrySfx         ; [dkc3 global 0.83]
+0807B634 PlayerKong_sub_0807B634         ; auto.
+0807B780 Player_RemoveAnimal             ; [dkc3 global 0.84]
+0807B7B8 Player_ReleaseAnimal            ; [dkc3 neigh 0.83]
+0807B814 Partner_MatchAnimSpeed          ; [dkc3 global 0.91]
+0807B8B8 Anim_RescaleTimeAlt             ; [dkc3 exact 1.00]
+0807B8E0 Anim_RescaleTime                ; [dkc3 exact 1.00]
+0807B908 Partner_HasLandedFromThrow      ; [dkc3 global 0.93]
+0807B92C Partner_HasAnimal               ; [dkc3 neigh 0.93]
+0807B950 Partner_IsRidingObject          ; [dkc3 neigh 1.00]
+0807B97C Partner_IsCarried               ; [dkc3 neigh 1.00]
+0807B9A8 Partner_IsThrown                ; [dkc3 neigh 0.91]
+0807B9DC Partner_IsReturningToLead       ; [dkc3 neigh 1.00]
+0807BA08 Partner_IsEnteringRoom          ; [dkc3 call 1.00]
+0807BA34 Partner_IsThrownDup             ; [dkc3 neigh 1.00]
+0807BA60 Partner_IsFrozen                ; [dkc3 neigh 1.00]
+0807BA8C Partner_IsCatchingUp            ; [dkc3 neigh 1.00]
+0807BAE4 PartnerKong_sub_0807BAE4        ; auto.
+0807BB10 Partner_IsSwimming              ; [dkc3 neigh 1.00]
+0807BB3C Partner_IsRejoining             ; [dkc3 neigh 1.00]
+0807BB68 Partner_IsBlasted               ; [dkc3 neigh 1.00]
+0807BB94 Partner_IsIdle                  ; [dkc3 call 1.00]
+0807BBC0 Partner_IsHidden                ; [dkc3 neigh 0.96]
+0807BC9C Partner_IsWalking               ; [dkc3 call 1.00]
+0807BCF4 Partner_IsRunning               ; [dkc3 call 1.00]
+0807BD78 Partner_IsRolling               ; [dkc3 call 1.00]
+0807BDA4 Partner_IsBarrelWalking         ; [dkc3 neigh 1.00]
+0807BDFC Partner_IsCarriedDup            ; [dkc3 neigh 1.00]
+0807BE28 Partner_IsHitWhileThrown        ; [dkc3 neigh 1.00]
+0807BE80 Partner_IsClimbingFuse          ; [dkc3 neigh 1.00]
+0807BEAC Partner_IsHiddenToAnimal        ; [dkc3 neigh 1.00]
+0807BED8 Partner_IsHiddenInObject        ; [dkc3 neigh 1.00]
+0807BF04 Partner_IsHiddenInBlast         ; [dkc3 neigh 1.00]
+0807BF30 Partner_IsHiddenInBarrel35      ; [dkc3 neigh 1.00]
+0807BF5C Partner_IsHiddenInBarrel33      ; [dkc3 neigh 1.00]
+0807BF88 Partner_IsHiddenInBarrel93      ; [dkc3 neigh 1.00]
+0807BFB4 Partner_IsHiddenInWarpBarrel    ; [dkc3 neigh 1.00]
+0807C038 Partner_IsRidingEnguarde        ; [dkc3 neigh 1.00]
+0807C064 Partner_IsRidingSquitter        ; [dkc3 neigh 1.00]
+0807C090 Partner_IsRidingSquawks         ; [dkc3 neigh 1.00]
+0807C0BC PlayerHistory_Init              ; [dkc3 global 0.96]
+0807C10C Player_RecordActionAtMasked     ; [dkc3 exact 1.00]
+0807C124 Player_RecordActionMasked       ; [dkc3 exact 1.00]
+0807C140 Player_RecordActionAtXY         ; [dkc3 exact 1.00]
+0807C158 Player_RecordAction             ; [dkc3 exact 1.00]
+0807C178 Player_RecordActionAt           ; [dkc3 call 0.83]
+0807C238 PlayerHistory_Advance           ; [dkc3 global 0.93]
+0807C2B0 PlayerHistory_CountPending      ; [dkc3 global 0.96]
+0807C2F0 PlayerHistory_ReadNext          ; [dkc3 global 0.96]
+0807C330 PlayerHistory_StepBack          ; [dkc3 neigh 0.93]
+0807C358 PlayerHistory_Resync            ; [dkc3 call 1.00]
+0807C36C DiddyPartner_MoveSwimming       ; [dkc3 neigh 0.85; DKC3 name KiddyPartner_MoveSwimming]
+0807C994 PlayerKong_State_0807C994       ; auto.
+0807C9A0 PlayerKong_State_0807C9A0       ; auto.
+0807C9B8 DiddyPartner_MatchSwimAnim      ; [dkc3 neigh 1.00; DKC3 name KiddyPartner_MatchSwimAnim]
+0807CA18 DiddyPartner_MatchWalkAnim      ; [dkc3 neigh 1.00; DKC3 name KiddyPartner_MatchWalkAnim]
+0807CA60 DiddyPartner_StateIdle          ; [dkc3 global 0.79; DKC3 name KiddyPartner_StateIdle]
+0807CCB8 DiddyPartner_MatchIdleAnim      ; [dkc3 neigh 1.00; DKC3 name KiddyPartner_MatchIdleAnim]
+0807CD18 DiddyPartner_StateWalk          ; [dkc3 global 0.85; DKC3 name KiddyPartner_StateWalk]
+0807CE1C Partner_State_0807CE1C          ; auto.
+0807CE28 Partner_State_0807CE28          ; auto.
+0807CE40 Partner_State_0807CE40          ; auto.
+0807CE4C Partner_State_0807CE4C          ; auto.
+0807CE58 Partner_State_0807CE58          ; auto.
+0807CE64 Partner_State_0807CE64          ; auto.
+0807CE70 Partner_State_0807CE70          ; auto.
+0807CE7C Partner_State_0807CE7C          ; auto.
+0807CE88 Partner_State_0807CE88          ; auto.
+0807D0C8 Partner_sub_0807D0C8            ; auto.
+0807D258 DiddyPartner_MatchAirAnim       ; [dkc3 neigh 1.00; DKC3 name KiddyPartner_MatchAirAnim]
+0807D2C8 DiddyPartner_StateRoll          ; [dkc3 neigh 1.00; DKC3 name KiddyPartner_StateRoll]
+0807D30C DiddyPartner_StateRun           ; [dkc3 neigh 0.85; DKC3 name KiddyPartner_StateRun]
+0807D3D8 DiddyPartner_StateBallJump      ; [dkc3 neigh 1.00; DKC3 name KiddyPartner_StateBallJump]
+0807D4E8 DiddyPartner_MatchClimbAnim     ; [dkc3 neigh 0.76; DKC3 name KiddyPartner_MatchClimbAnim]
+0807D644 DiddyPartner_StateHardFall      ; [dkc3 neigh 1.00; DKC3 name KiddyPartner_StateHardFall]
+0807D69C DiddyPartner_StateCrouch        ; [dkc3 neigh 0.96; DKC3 name KiddyPartner_StateCrouch]
+0807DE7C Partner_State_0807DE7C          ; auto.
+0807DE90 Partner_sub_0807DE90            ; auto.
+0807DF10 Partner_State_0807DF10          ; auto.
+0807DF1C Partner_State_0807DF1C          ; auto.
+0807DF28 Partner_State_0807DF28          ; auto.
+0807DF34 Partner_State_0807DF34          ; auto.
+0807DF40 Partner_State_0807DF40          ; auto.
+0807DF4C Partner_State_0807DF4C          ; auto.
+0807DF58 Partner_State_0807DF58          ; auto.
+0807DF64 Partner_State_0807DF64          ; auto.
+0807DF70 Partner_State_0807DF70          ; auto.
+0807E060 Dixie_StateStand                ; [dkc3 global 0.73]
+0807E5A4 Partner_State_0807E5A4          ; auto.
+0807E764 Partner_State_0807E764          ; auto.
+0807EA64 Partner_State_0807EA64          ; auto.
+0807EA98 Partner_State_0807EA98          ; auto.
+0807EA9C Partner_State_0807EA9C          ; auto.
+0807EAE4 Partner_State_0807EAE4          ; auto.
+0807EB2C Partner_State_0807EB2C          ; auto.
+0807EB68 Partner_State_0807EB68          ; auto.
+0807EBB0 Partner_State_0807EBB0          ; auto.
+0807ECE4 Partner_State_0807ECE4          ; auto.
+0807ED2C Partner_State_0807ED2C          ; auto.
+0807ED38 Partner_sub_0807ED38            ; auto.
+0807F660 Partner_State_0807F660          ; auto.
+0807F6CC PlayerExtraHitbox_Init          ; actor class 69
+0807F70C PlayerExtraHitbox_Update        ; actor class 69
+0807F734 PlayerExtraHitbox_Destroy       ; actor class 69
+0807F738 SquitterWeb_Init                ; actor class 62
+0807F814 SquitterWeb_Update              ; actor class 62
+0807F88C SquitterWeb_Destroy             ; actor class 62
+0807F890 SquitterWeb_sub_0807F890        ; auto.
+0807F8E0 SquitterWebPlatform_Init        ; actor class 63
+0807F9C4 SquitterWebPlatform_Update      ; actor class 63
+0807FA4C SquitterWebPlatform_Destroy     ; actor class 63
+0807FA90 SquitterWebPlatform_State_0807FA90; auto.
+0807FABC SquitterWebPlatform_State_0807FABC; auto.
+0807FAF0 SquitterWebPlatform_StatePlatform; [dkc3 global 0.84]
+0807FBA0 SquawksEgg_Init                 ; actor class 64
+0807FC54 SquawksEgg_Update               ; actor class 64
+0807FCA4 SquawksEgg_Destroy              ; actor class 64
+0807FCA8 SquawksEgg_sub_0807FCA8         ; auto.
+0807FDEC Partner_WarpToScreenEdge        ; [dkc3 exact 1.00]
+0807FEB0 View_PointInScreenLoose         ; [dkc3 exact 1.00]
+080802E4 PlayerKongs_SetPushVelocity     ; [dkc3 global 1.00]
+0808036C PlayerKong_sub_0808036C         ; auto.
+08080768 Player_TransformIntoAnimal      ; [dkc3 global 0.86]
+08080A50 PlayerKong_sub_08080A50         ; auto.
+08080ACC Water_IsBelowSurface            ; [dkc3 call 0.79]
+08080AF8 CarriedObject_GetCarryData      ; [dkc3 call 0.72]
+08080B68 PlayerKong_sub_08080B68         ; auto.
+08080B6C Player_PromptStartToContinue    ; [dkc3 call 0.76]
+08080EDC Player_RemountSavedAnimal       ; [dkc3 global 0.83]
+080810F0 Level_SetBossExitType           ; [dkc3 global 0.78]
+080811C8 Enguarde_sub_080811C8           ; auto.
+080811F4 Player_IsInBarrel21             ; [dkc3 neigh 1.00]
+08081220 Rambi_sub_08081220              ; auto.
+08081278 Player_IsInLevelEnd             ; [dkc3 neigh 1.00]
+080812A4 Player_IsEnteringRoom           ; [dkc3 call 1.00]
+080812D0 Player_IsHanging                ; [dkc3 neigh 1.00]
+080812FC Player_IsClimbing               ; [dkc3 neigh 1.00]
+08081328 Player_IsInBonusBarrel          ; [dkc3 neigh 1.00]
+08081354 Player_IsSwitchingSwim          ; [dkc3 neigh 0.83]
+080813D4 Player_IsInBarrel28             ; [dkc3 neigh 1.00]
+08081400 Player_IsSwimming               ; [dkc3 neigh 0.88]
+08081454 Player_IsSwappingKongs          ; [dkc3 neigh 1.00]
+08081480 Player_IsTaggingInSwim          ; [dkc3 neigh 1.00]
+08081530 PlayerKong_sub_08081530         ; auto.
+0808155C Player_IsRolling                ; [dkc3 call 1.00]
+0808159C Player_IsBarrelBlasted          ; [dkc3 neigh 1.00]
+080815C8 Player_IsFallingInPit           ; [dkc3 neigh 1.00]
+08081608 Player_IsRidingSkullCart        ; [dkc3 neigh 1.00; DKC3 name Player_IsRidingToboggan]
+08081660 PlayerKong_sub_08081660         ; auto.
+0808168C PlayerKong_sub_0808168C         ; auto.
+080816E4 Player_IsBarrelCarryJumping     ; [dkc3 neigh 1.00]
+08081710 Player_IsPuttingDownBarrel      ; [dkc3 neigh 1.00]
+0808173C Player_IsWalking                ; [dkc3 call 0.91]
+080817E4 Player_IsRunning                ; [dkc3 call 0.97]
+0808188C Player_IsClearingLevel          ; [dkc3 neigh 0.83]
+080818CC Player_IsJumping                ; [dkc3 global 0.93]
+0808199C PlayerKong_sub_0808199C         ; auto.
+080819F0 Player_IsIdle                   ; [dkc3 global 0.87]
+08081A98 Player_IsLowJumping             ; [dkc3 neigh 1.00]
+08081AF0 Player_IsHurt                   ; [dkc3 global 0.86]
+08081C4C PlayerKong_sub_08081C4C         ; auto.
+08081C78 PlayerKong_sub_08081C78         ; auto.
+08081CA4 PlayerKong_sub_08081CA4         ; auto.
+08081CFC Player_IsInBarrel               ; [dkc3 neigh 0.93]
+08081E64 Player_IsCrouching              ; [dkc3 call 1.00]
+08081E90 Player_IsThrowing               ; [dkc3 neigh 1.00]
+08081EFC Player_IsDying                  ; [dkc3 global 0.96]
+08081F7C Player_IsRidingAnimal           ; [dkc3 neigh 0.93]
+08082034 Dixie_ResetToIdleState          ; [dkc3 call 0.82]
+08082194 Diddy_ResetToIdleState          ; [dkc3 call 0.77; DKC3 name Kiddy_ResetToIdleState]
+0808230C Player_ResetToIdleState         ; [dkc3 global 0.90]
+080823C0 Player_SetScriptedInput         ; [dkc3 global 0.94]
+080823E8 PlayerKongs_SetMoverFlags       ; [dkc3 global 0.80]
+08082420 Player_UpdateHurtFlicker        ; [dkc3 global 0.80]
+080824B4 Player_UpdateInvincibility      ; [dkc3 global 0.78]
+0808259C Player_BlastFromBarrel          ; [dkc3 global 0.79]
+0808272C SkullCart_sub_0808272C          ; auto.
+08082AFC Mover_IsInPitZone               ; [dkc3 call 0.75]
+08082B4C PlayerKong_sub_08082B4C         ; auto.
+08082C38 PlayerKong_sub_08082C38         ; auto.
+080831F0 KingZingChase_Init              ; actor class 146
+080832B4 KingZingChase_Update            ; actor class 146
+080832F0 KingZingChase_Destroy           ; actor class 146
+08083314 KingZingChase_sub_08083314      ; auto.
+08083380 KingZingChase_sub_08083380      ; auto.
+0808339C KingZingChase_State_0808339C    ; auto.
+080833F4 ExitRoomWarp_Init               ; actor class 79
+08083430 ExitRoomWarp_Update             ; actor class 79
+0808343C ExitRoomWarp_Destroy            ; actor class 79
+08083440 ExitRoomWarp_HandleMessage      ; [dkc3 global 0.75]
+0808346C BreakableWall_Init              ; actor class 47, 48, 57, 58, 59, 60, 76, 77, 78
+08083534 BreakableWall_Update            ; actor class 47, 48, 57, 58, 59, 60, 76, 77, 78
+08083570 BreakableWall_Destroy           ; actor class 47, 48, 57, 58, 59, 60, 76, 77, 78
+08083574 RoomWarp28_Init                 ; actor class 28
+080835F4 RoomWarp28_Update               ; actor class 28
+08083600 RoomWarp28_Destroy              ; actor class 28
+08083604 RoomWarp29_Init                 ; actor class 29
+08083684 RoomWarp29_Update               ; actor class 29
+08083690 RoomWarp29_Destroy              ; actor class 29
+080837BC BreakableWall_State_080837BC    ; auto.
+08083948 BreakableWall_State_08083948    ; auto.
+08083D74 Hook_Init                       ; actor class 41
+08083DE0 Hook_Update                     ; actor class 41
+08083DE4 Hook_Destroy                    ; actor class 41
+08083EDC BossHook_Init                   ; actor class 207
+08083F38 BossHook_Update                 ; actor class 207
+08083F44 BossHook_Destroy                ; actor class 207
+08083F48 BossHook_State_08083F48         ; auto.
+08084034 BossHook_State_08084034         ; auto.
+08084084 HotAirBalloon_Init              ; actor class 163
+08084128 HotAirBalloon_Update            ; actor class 163
+08084154 HotAirBalloon_Destroy           ; actor class 163
+08084168 HotAirBalloon_sub_08084168      ; auto.
+08084204 HotAirBalloon_State_08084204    ; auto.
+08084288 Kaboing_sub_08084288            ; auto.
+08084334 Kaboing_sub_08084334            ; auto.
+080843D4 Kaboing_Init133                 ; actor class 133
+080844C4 Kaboing_Init134                 ; actor class 134
+0808454C Kaboing_Update                  ; actor class 133, 134
+08084584 Kaboing_Destroy                 ; actor class 133, 134
+08084B88 Kaboing_State_08084B88          ; auto.
+08084CA0 MinusBarrel_sub_08084CA0        ; auto.
+08084D08 PlusBarrel_sub_08084D08         ; auto.
+08084D70 Kackle_Init                     ; actor class 181
+08084E5C Kackle_Update                   ; actor class 181
+08084EC0 Kackle_Destroy                  ; actor class 181
+080850E0 Kackle_State_080850E0           ; auto.
+080851D0 Kannon_sub_080851D0             ; auto.
+0808527C Kannon_sub_0808527C             ; auto.
+080853F8 Kannon_Init                     ; actor class 149
+08085404 Kannon_Update                   ; actor class 149
+08085440 Kannon_Destroy                  ; actor class 149
+08085458 Kannon_State_08085458           ; auto.
+080854BC Kannon_sub_080854BC             ; auto.
+080858A0 Kannon_State_080858A0           ; auto.
+08085A18 KannonBall_sub_08085A18         ; auto.
+08085A5C KannonBall_Init                 ; actor class 150
+08085AD8 KannonBall_Update               ; actor class 150
+08085BB8 KannonBall_Destroy              ; actor class 150
+08085E98 KannonBarrel_sub_08085E98       ; auto.
+08085F80 KannonBarrel_Init               ; actor class 151
+08085FE4 KannonBarrel_Update             ; actor class 151
+08086044 KannonBarrel_Destroy            ; actor class 151
+08086058 KerozeneHead_sub_08086058       ; auto.
+080860C8 KerozeneHead_Init               ; actor class 197
+080861E8 KerozeneHead_Update             ; actor class 197
+08086364 KerozeneHead_Destroy            ; actor class 197
+08086390 KerozeneHead_sub_08086390       ; auto.
+08086408 KerozeneHead_State_08086408     ; auto.
+080864A8 KerozeneHead_State_080864A8     ; auto.
+0808651C KerozeneHead_State_0808651C     ; auto.
+080865A4 KerozeneHead_State_080865A4     ; auto.
+08086610 KerozeneHead_State_08086610     ; auto.
+08086700 KerozeneHead_State_08086700     ; auto.
+08086704 KerozeneHead_State_08086704     ; auto.
+08086758 KerozeneHead_State_08086758     ; auto.
+08086808 KerozeneHead_State_08086808     ; auto.
+08086924 KerozeneHead_State_08086924     ; auto.
+080869FC KerozeneHead_State_080869FC     ; auto.
+08086AD0 KerozeneHead_State_08086AD0     ; auto.
+08086D94 KerozeneHand_Init               ; actor class 198
+08086E00 KerozeneHand_Update             ; actor class 198
+08086E30 KerozeneHand_Destroy            ; actor class 198
+08086E34 KerozeneHead_sub_08086E34       ; auto.
+08086E70 KerozeneHead_sub_08086E70       ; auto.
+08086EB0 KerozeneHand_State_08086EB0     ; auto.
+08087144 KerozeneHead_sub_08087144       ; auto.
+08087180 KerozeneHead_sub_08087180       ; auto.
+080871C8 KerozeneHead_sub_080871C8       ; auto.
+08087204 KerozeneHead_sub_08087204       ; auto.
+0808724C KerozeneHead_sub_0808724C       ; auto.
+08087264 KerozeneHead_sub_08087264       ; auto.
+080874C8 KerozeneFlame_Init              ; actor class 199
+0808751C KerozeneFlame_Update            ; actor class 199
+0808756C KerozeneFlame_Destroy           ; actor class 199
+08087570 KerozeneFireball_Init           ; actor class 201
+080875E8 KerozeneFireball_Update         ; actor class 201
+0808760C KerozeneFireball_Destroy        ; actor class 201
+08087610 KerozeneFireball_State_08087610 ; auto.
+08087660 KerozeneFireball_State_08087660 ; auto.
+080876EC KerozeneKleever_sub_080876EC    ; auto.
+08087724 KerozeneKleever_Init            ; actor class 200
+08087780 KerozeneKleever_Update          ; actor class 200
+080877A8 KerozeneKleever_Destroy         ; actor class 200
+080877C8 KerozeneKleever_State_080877C8  ; auto.
+080882D4 KerozeneHead_sub_080882D4       ; auto.
+08088350 KerozeneHead_sub_08088350       ; auto.
+0808837C KerozeneHead_sub_0808837C       ; auto.
+08088408 KerozeneHead_sub_08088408       ; auto.
+080889B4 KerozeneFlame_sub_080889B4      ; auto.
+08088A20 StrongholdStatue_Init           ; actor class 202
+08088A8C StrongholdStatue_Update         ; actor class 202
+08088AB0 StrongholdStatue_Destroy        ; actor class 202
+08088ACC StrongholdStatue_State_08088ACC ; auto.
+08088AD0 StrongholdStatue_State_08088AD0 ; auto.
+08088B90 StrongholdStatue_sub_08088B90   ; auto.
+08088BD8 KingZing_Init                   ; actor class 212
+08088CB0 KingZing_sub_08088CB0           ; auto.
+08088D50 KingZing_Update                 ; actor class 212
+08088DD0 KingZing_Destroy                ; actor class 212
+08088E74 KingZing_sub_08088E74           ; auto.
+08088E9C KingZing_sub_08088E9C           ; auto.
+080894F4 KingZing_State_080894F4         ; auto.
+080896D0 KingZing_State_080896D0         ; auto.
+08089D74 KingZing_State_08089D74         ; auto.
+08089F18 Klampon_sub_08089F18            ; auto.
+08089FF0 Klampon_sub_08089FF0            ; auto.
+0808A0AC Klampon_Init108                 ; actor class 108
+0808A0E4 Klampon_Init109                 ; actor class 109
+0808A11C Klampon_Update                  ; actor class 108, 109
+0808A154 Klampon_Destroy                 ; actor class 108, 109
+0808A160 Klampon_State_0808A160          ; auto.
+0808A2C4 Klampon_State_0808A2C4          ; auto.
+0808A394 SkullCartB_sub_0808A394         ; auto.
+0808A468 SkullCartB_sub_0808A468         ; auto.
+0808A500 SkullCartB_Init184              ; actor class 184
+0808A584 SkullCartB_Init185              ; actor class 185
+0808A5F4 SkullCartB_Init186              ; actor class 186
+0808A620 SkullCartB_Update               ; actor class 184, 185, 186
+0808A724 SkullCartB_Destroy              ; actor class 184, 185, 186
+0808AB14 SkullCartB_State_0808AB14       ; auto.
+0808AE00 SkullCartB_State_0808AE00       ; auto.
+0808AFB8 Klank_Init                      ; actor class 192
+0808B038 Klank_Update                    ; actor class 192
+0808B084 Klank_Destroy                   ; actor class 192
+0808B0A8 Kleever_Init                    ; actor class 205
+0808B214 Kleever_Update                  ; actor class 205
+0808B2BC Kleever_Destroy                 ; actor class 205
+0808B2F0 Kleever_sub_0808B2F0            ; auto.
+0808B350 Kleever_State_0808B350          ; auto.
+0808B3A8 Kleever_sub_0808B3A8            ; auto.
+0808B5B0 Kleever_sub_0808B5B0            ; auto.
+0808B6B0 Kleever_State_0808B6B0          ; auto.
+0808C518 KleeverFireball_Init            ; actor class 206
+0808C5B8 KleeverFireball_Update          ; actor class 206
+0808C6C4 KleeverFireball_Destroy         ; actor class 206
+0808C85C Klinger_sub_0808C85C            ; auto.
+0808C908 Klinger_sub_0808C908            ; auto.
+0808C984 Klinger_Init                    ; actor class 112
+0808C9A0 Klinger_Update                  ; actor class 112
+0808C9D8 Klinger_Destroy                 ; actor class 112
+0808CCB4 Klinger_State_0808CCB4          ; auto.
+0808CD88 Kloak_sub_0808CD88              ; auto.
+0808CE34 Kloak_sub_0808CE34              ; auto.
+0808CEDC Kloak_Init                      ; actor class 152
+0808CEE8 Kloak_Update                    ; actor class 152
+0808CF0C Kloak_Destroy                   ; actor class 152
+0808CF7C Kloak_sub_0808CF7C              ; auto.
+0808D4B4 Kloak_State_0808D4B4            ; auto.
+0808D668 KloakThrown_sub_0808D668        ; auto.
+0808D900 KloakThrown_sub_0808D900        ; auto.
+0808D96C KloakThrown_Init153             ; actor class 153
+0808D990 KloakThrown_Init154             ; actor class 154
+0808D9B0 KloakThrown_Init155             ; actor class 155
+0808D9D4 KloakThrown_Init156             ; actor class 156
+0808D9F8 KloakThrown_Init157             ; actor class 157
+0808DA1C KloakThrown_Init158             ; actor class 158
+0808DA40 KloakThrown_Init159             ; actor class 159
+0808DA64 KloakThrown_Init160             ; actor class 160
+0808DA88 KloakThrown_Update              ; actor class 153, 154, 155, 156, 157, 158, 159, 160
+0808DABC KloakThrown_Destroy             ; actor class 153, 154, 155, 156, 157, 158, 159, 160
+0808DAE4 KloakThrown_State_0808DAE4      ; auto.
+0808E0BC Klobber_Init99                  ; actor class 99
+0808E0E8 Klobber_Init100                 ; actor class 100
+0808E150 Kaboom_Init                     ; actor class 101
+0808E190 Klobber_Init98                  ; actor class 98
+0808E254 HeldEnemy_sub_0808E254          ; auto.
+0808E2E0 HeldEnemy_sub_0808E2E0          ; auto.
+0808E2EC HeldEnemy_sub_0808E2EC          ; auto.
+0808E2F8 HeldEnemy_sub_0808E2F8          ; auto.
+0808ECCC Klomp_sub_0808ECCC              ; auto.
+0808ED78 Klomp_sub_0808ED78              ; auto.
+0808EE1C Klomp_Init102                   ; actor class 102
+0808EE38 Klomp_Init103                   ; actor class 103
+0808EE54 Klomp_Update                    ; actor class 102, 103
+0808EE8C Klomp_Destroy                   ; actor class 102, 103
+0808F2B4 Klomp_State_0808F2B4            ; auto.
+0808F38C KongLetter_SpawnCollected       ; [dkc3 global 0.94]
+0808F3F0 KongLetter_Init10               ; actor class 10
+0808F480 KongLetter_Init11               ; actor class 11
+0808F510 KongLetter_Init12               ; actor class 12
+0808F5A0 KongLetter_Init13               ; actor class 13
+0808F648 KongLetter_Update               ; actor class 10, 11, 12, 13
+0808F668 KongLetter_Destroy              ; actor class 10, 11, 12, 13
+0808F66C KongLetter_sub_0808F66C         ; auto.
+0808F690 KongLetter_State_0808F690       ; auto.
+0808F69C KongLetter_StateCollected       ; [dkc3 global 0.86]
+0808F850 KongLetter_DespawnIfCollected   ; [dkc3 exact 1.00]
+0808F878 KongLetter_IsCollected          ; [dkc3 global 1.00]
+0808F8A8 KongLetters_AllCollected        ; [dkc3 exact 1.00]
+0808F954 KongLetters_SnapshotCheckpoint  ; [dkc3 exact 1.00]
+0808F980 KongLetters_SnapshotSaved       ; [dkc3 exact 1.00]
+0808F9AC KongLetters_RestoreCheckpoint   ; [dkc3 neigh 1.00]
+0808F9FC KongLetters_RestoreSaved        ; [dkc3 neigh 1.00]
+0808FA50 KongLetter_sub_0808FA50         ; auto.
+0808FA54 KreepyKrow_Init                 ; actor class 213
+0808FB34 KreepyKrow_Update               ; actor class 213
+0808FB88 KreepyKrow_Destroy              ; actor class 213
+0808FC00 KreepyKrow_sub_0808FC00         ; auto.
+0808FE14 MiniNecky_sub_0808FE14          ; auto.
+0808FE3C MiniNecky_sub_0808FE3C          ; auto.
+0808FE58 MiniNecky_sub_0808FE58          ; auto.
+0808FE78 MiniNecky_sub_0808FE78          ; auto.
+0808FFAC KreepyKrow_State_0808FFAC       ; auto.
+0808FFC8 KreepyKrow_State_0808FFC8       ; auto.
+080905F8 Krockhead_sub_080905F8          ; auto.
+08090684 Krockhead_Init120               ; actor class 120
+080906A0 Krockhead_Init119               ; actor class 119
+080906C0 Krockhead_Init118               ; actor class 118
+08090740 Krockhead_Update                ; actor class 118, 119, 120
+08090758 Krockhead_Destroy               ; actor class 118, 119, 120
+08090804 SteelBarrel_IsAnim27            ; [dkc3 global 0.75]
+08090830 Krockhead_sub_08090830          ; auto.
+08090C80 Krook_sub_08090C80              ; auto.
+08090D58 Krook_sub_08090D58              ; auto.
+08090DF4 Krook_Init143                   ; actor class 143
+08090E14 Krook_Init144                   ; actor class 144
+08090E38 Krook_Update                    ; actor class 143, 144
+08090E70 Krook_Destroy                   ; actor class 143, 144
+08090E7C KrookHook_Init                  ; actor class 145
+08090EF4 KrookHook_Update                ; actor class 145
+08090F94 KrookHook_Destroy               ; actor class 145
+08090FA8 KrookHook_sub_08090FA8          ; auto.
+0809107C KrookHook_sub_0809107C          ; auto.
+08091254 KrookHook_State_08091254        ; auto.
+0809128C KrookHook_State_0809128C        ; auto.
+08091558 KrookHook_State_08091558        ; auto.
+08091598 KrookHook_State_08091598        ; auto.
+08091614 KrookHook_State_08091614        ; auto.
+08091640 KRoolShot_sub_08091640          ; auto.
+080916BC KRool_Init                      ; actor class 211
+08091874 KRool_Update                    ; actor class 211
+080918E0 KRool_Destroy                   ; actor class 211
+0809191C KRool_sub_0809191C              ; auto.
+080919D4 KRool_sub_080919D4              ; auto.
+08091A34 KRool_sub_08091A34              ; auto.
+08091AB8 PlayerKong_sub_08091AB8         ; auto.
+08091AF0 PlayerKong_sub_08091AF0         ; auto.
+08091BA4 KRoolShot314_Init               ; actor class 314
+08091C08 KRoolShot314_Update             ; actor class 314
+08091C2C KRoolShot314_Destroy            ; actor class 314
+08091C30 KRoolShot_State_08091C30        ; auto.
+08091CE0 KRool_sub_08091CE0              ; auto.
+08091D18 KRool_sub_08091D18              ; auto.
+080920FC KRool_sub_080920FC              ; auto.
+08092120 KRool_sub_08092120              ; auto.
+0809237C PlayerKong_sub_0809237C         ; auto.
+08094380 PlayerKong_sub_08094380         ; auto.
+080943F8 PlayerKong_State_080943F8       ; auto.
+08094B34 KRoolShot_sub_08094B34          ; auto.
+08094B68 KRoolShot_sub_08094B68          ; auto.
+08094CFC KRoolShot315_Init               ; actor class 315
+08094DB4 KRoolShot315_Update             ; actor class 315
+08094DFC KRoolShot315_Destroy            ; actor class 315
+08094E00 KRoolShot316_Init               ; actor class 316
+08094E68 KRoolShot316_Update             ; actor class 316
+08094F3C KRoolShot316_Destroy            ; actor class 316
+08094F60 KRoolShot317_Init               ; actor class 317
+08095028 KRoolShot317_Update             ; actor class 317
+08095104 KRoolShot317_Destroy            ; actor class 317
+08095108 KRoolShot318_Init               ; actor class 318
+08095154 KRoolShot318_Update             ; actor class 318
+080951C8 KRoolShot318_Destroy            ; actor class 318
+080951CC KRoolShot319_Init               ; actor class 319
+08095218 KRoolShot319_Update             ; actor class 319
+0809528C KRoolShot319_Destroy            ; actor class 319
+08095290 KRoolShot320_Init               ; actor class 320
+08095334 KRoolShot320_Update             ; actor class 320
+0809537C KRoolShot320_Destroy            ; actor class 320
+08095380 KRoolShot321_Init               ; actor class 321
+08095398 KRoolShot321_Update             ; actor class 321
+08095400 KRoolShot321_Destroy            ; actor class 321
+08095404 KRoolShot322_Init               ; actor class 322
+080954C0 KRoolShot322_Update             ; actor class 322
+080954DC KRoolShot322_Destroy            ; actor class 322
+080954E0 KRoolShot323_Init               ; actor class 323
+080954F8 KRoolShot323_Update             ; actor class 323
+08095534 KRoolShot323_Destroy            ; actor class 323
+08095538 KRoolShot324_Init               ; actor class 324
+080956AC KRoolShot324_Update             ; actor class 324
+080956C8 KRoolShot324_Destroy            ; actor class 324
+080956CC KRoolShot325_Init               ; actor class 325
+080956E4 KRoolShot325_Update             ; actor class 325
+08095730 KRoolShot325_Destroy            ; actor class 325
+08095734 KRoolGas326_Init                ; actor class 326
+0809574C KRoolGas326_Update              ; actor class 326
+0809579C KRoolGas326_Destroy             ; actor class 326
+080957A0 KRoolGas_sub_080957A0           ; auto.
+080957C0 KRoolGas327_Init                ; actor class 327
+080957E4 KRoolGas327_Update              ; actor class 327
+0809582C KRoolGas327_Destroy             ; actor class 327
+08095830 KRoolGas328_Init                ; actor class 328
+08095844 KRoolGas328_Update              ; actor class 328
+0809588C KRoolGas328_Destroy             ; actor class 328
+08095B88 MessageScroll_Init              ; actor class 168
+08095C20 MessageScroll_Update            ; actor class 168
+08095C68 MessageScroll_Destroy           ; actor class 168
+08095C6C MessageScroll_sub_08095C6C      ; auto.
+08095E3C Krow_Init                       ; actor class 203
+08095F44 Krow_Update                     ; actor class 203
+08095F90 Krow_Destroy                    ; actor class 203
+080961F4 Krow_sub_080961F4               ; auto.
+08096258 Krow_sub_08096258               ; auto.
+08096564 Krow_sub_08096564               ; auto.
+08096748 Krow_State_08096748             ; auto.
+080972D8 KrowEgg_Init                    ; actor class 204
+08097334 KrowEgg_Update                  ; actor class 204
+08097364 KrowEgg_Destroy                 ; actor class 204
+08097368 KrowEgg_sub_08097368            ; auto.
+0809777C HeldEnemy_sub_0809777C          ; auto.
+08097788 HeldEnemy_sub_08097788          ; auto.
+08097794 HeldEnemy_sub_08097794          ; auto.
+080977A0 HeldEnemy_sub_080977A0          ; auto.
+08097824 HeldEnemy_State_08097824        ; auto.
+080978F4 HeldEnemy_State_080978F4        ; auto.
+080979C4 KrowEgg_State_080979C4          ; auto.
+08097CA8 KrowEgg_State_08097CA8          ; auto.
+08097DB8 Kruncha_sub_08097DB8            ; auto.
+08097EAC Kruncha_sub_08097EAC            ; auto.
+08097F50 Kruncha_Init106                 ; actor class 106
+08097F98 Kruncha_Init107                 ; actor class 107
+08097FE0 Kruncha_Update                  ; actor class 106, 107
+08098020 Kruncha_Destroy                 ; actor class 106, 107
+0809802C Kruncha_sub_0809802C            ; auto.
+08098080 Kruncha_State_08098080          ; auto.
+080981C8 Kruncha_State_080981C8          ; auto.
+0809825C Kruncha_State_0809825C          ; auto.
+08098330 Kruncha_State_08098330          ; auto.
+0809841C Kudgel_Init                     ; actor class 210
+080984CC Kudgel_Update                   ; actor class 210
+080984FC Kudgel_Destroy                  ; actor class 210
+08098510 Kudgel_sub_08098510             ; auto.
+0809859C Kudgel_sub_0809859C             ; auto.
+080985E0 Kudgel_State_080985E0           ; auto.
+080985F0 Kudgel_State_080985F0           ; auto.
+08098FE4 Kutlass_sub_08098FE4            ; auto.
+080990BC Kutlass_sub_080990BC            ; auto.
+080991BC Kutlass_Init141                 ; actor class 141
+080991C8 Kutlass_Init142                 ; actor class 142
+080991DC Kutlass_Update                  ; actor class 141, 142
+08099218 Kutlass_Destroy                 ; actor class 141, 142
+080993D0 Kutlass_State_080993D0          ; auto.
+08099758 Kutlass_State_08099758          ; auto.
+0809982C Lockjaw_sub_0809982C            ; auto.
+080998D0 Lockjaw_sub_080998D0            ; auto.
+08099968 Lockjaw_Init                    ; actor class 125
+08099984 Lockjaw_Update                  ; actor class 125
+080999C0 Lockjaw_Destroy                 ; actor class 125
+08099EAC Lockjaw_State_08099EAC          ; auto.
+08099F60 MiniNecky_sub_08099F60          ; auto.
+0809A00C MiniNecky_sub_0809A00C          ; auto.
+0809A0C0 MiniNecky_Init                  ; actor class 139
+0809A0CC MiniNecky_Update                ; actor class 139
+0809A104 MiniNecky_Destroy               ; actor class 139
+0809A13C MiniNecky_State_0809A13C        ; auto.
+0809A194 MiniNecky_State_0809A194        ; auto.
+0809A290 MiniNecky_State_0809A290        ; auto.
+0809A320 MiniNecky_State_0809A320        ; auto.
+0809A3DC MiniNecky_State_0809A3DC        ; auto.
+0809A4CC MiniNecky_State_0809A4CC        ; auto.
+0809A5FC Neek_sub_0809A5FC               ; auto.
+0809A6D4 Neek_sub_0809A6D4               ; auto.
+0809A780 Neek_Init96                     ; actor class 96
+0809A79C Neek_Init97                     ; actor class 97
+0809A7B8 Neek_Update                     ; actor class 96, 97
+0809A828 Neek_Destroy                    ; actor class 96, 97
+0809A9A8 Neek_State_0809A9A8             ; auto.
+0809AB38 DecorLavaBubbles_Init           ; actor class 255
+0809AB58 DecorHoneyGrub_Init             ; actor class 256
+0809AB70 DecorHoneyDrip_Init             ; actor class 257
+0809AB88 DecorPirateFlag_Init            ; actor class 254
+0809ABCC DecorTorch_Init                 ; actor class 258
+0809ABF8 DecorFlame_Init                 ; actor class 259
+0809AC24 DecorKroctreeSpray_Init         ; actor class 260
+0809AD94 DecorPirateFlag_State_0809AD94  ; auto.
+0809ADA4 DecorHoneyDrip_State_0809ADA4   ; auto.
+0809ADB4 DecorLavaBubbles_State_0809ADB4 ; auto.
+0809AEA4 DecorKroctreeSpray_State_0809AEA4; auto.
+0809AFD0 PlusBarrel_Init                 ; actor class 182
+0809B020 PlusBarrel_Update               ; actor class 182
+0809B060 PlusBarrel_Destroy              ; actor class 182
+0809B064 MinusBarrel_Init                ; actor class 183
+0809B0B4 MinusBarrel_Update              ; actor class 183
+0809B0F4 MinusBarrel_Destroy             ; actor class 183
+0809B0F8 Puftup_sub_0809B0F8             ; auto.
+0809B1A8 Puftup_sub_0809B1A8             ; auto.
+0809B21C Puftup_Init126                  ; actor class 126
+0809B240 Puftup_Init127                  ; actor class 127
+0809B258 Puftup_Init128                  ; actor class 128
+0809B270 Puftup_Init130                  ; actor class 130
+0809B2C0 Puftup_Init129                  ; actor class 129
+0809B310 Puftup_Init131                  ; actor class 131
+0809B330 Puftup_Update                   ; actor class 126, 127, 128, 129, 130, 131
+0809B370 Puftup_Destroy                  ; actor class 126, 127, 128, 129, 130, 131
+0809B388 Puftup_sub_0809B388             ; auto.
+0809B5F8 Puftup_sub_0809B5F8             ; auto.
+0809B648 Puftup_sub_0809B648             ; auto.
+0809B708 Puftup_State_0809B708           ; auto.
+0809B73C Puftup_State_0809B73C           ; auto.
+0809B764 Puftup_State_0809B764           ; auto.
+0809B89C Puftup_State_0809B89C           ; auto.
+0809B8E8 Puftup_State_0809B8E8           ; auto.
+0809B950 Puftup_State_0809B950           ; auto.
+0809BAA8 Puftup_State_0809BAA8           ; auto.
+0809BBD0 PuftupSpine_Init                ; actor class 132
+0809BC20 PuftupSpine_Update              ; actor class 132
+0809BC40 PuftupSpine_Destroy             ; actor class 132
+0809BC44 TargetLight_Init                ; actor class 180
+0809BCA0 TargetLight_Update              ; actor class 180
+0809BCAC TargetLight_Destroy             ; actor class 180
+0809BDA8 StartLight_Init                 ; actor class 189
+0809BE70 StartLight_Update               ; actor class 189
+0809BE80 StartLight_Destroy              ; actor class 189
+0809BF0C SkullCartB_sub_0809BF0C         ; auto.
+0809C018 SkullCartB_sub_0809C018         ; auto.
+0809C124 StartLight_State_0809C124       ; auto.
+0809C15C StartLight_State_0809C15C       ; auto.
+0809C1C4 StartLight_State_0809C1C4       ; auto.
+0809C250 StartLight_State_0809C250       ; auto.
+0809C6D8 GhostRope_Init                  ; actor class 74
+0809C728 GhostRope_Update                ; actor class 74
+0809C748 GhostRope_Destroy               ; actor class 74
+0809C74C GhostRope_sub_0809C74C          ; auto.
+0809C760 GhostRope_sub_0809C760          ; auto.
+0809C96C Cattail_Init                    ; actor class 72
+0809C9C8 Cattail_Update                  ; actor class 72
+0809CA6C Cattail_Destroy                 ; actor class 72
+0809CA70 Cattail_sub_0809CA70            ; auto.
+0809CA80 Cattail_sub_0809CA80            ; auto.
+0809CA88 Screech_Init                    ; actor class 147
+0809CB88 Screech_Update                  ; actor class 147
+0809CBB4 Screech_Destroy                 ; actor class 147
+0809CBD0 Screech_sub_0809CBD0            ; auto.
+0809CC6C Screech_sub_0809CC6C            ; auto.
+0809CC7C Screech_sub_0809CC7C            ; auto.
+0809CC8C Screech_sub_0809CC8C            ; auto.
+0809CDF4 Screech_sub_0809CDF4            ; auto.
+0809CE60 Screech_sub_0809CE60            ; auto.
+0809CE7C Screech_sub_0809CE7C            ; auto.
+0809CEE0 Screech_sub_0809CEE0            ; auto.
+0809CF58 Screech_sub_0809CF58            ; auto.
+0809CF90 Screech_State_0809CF90          ; auto.
+0809CFC0 Screech_State_0809CFC0          ; auto.
+0809D050 Screech_State_0809D050          ; auto.
+0809D148 Screech_State_0809D148          ; auto.
+0809D19C Screech_State_0809D19C          ; auto.
+0809D240 Screech_State_0809D240          ; auto.
+0809D2A8 Screech_State_0809D2A8          ; auto.
+0809D41C Shuri_sub_0809D41C              ; auto.
+0809D44C Shuri_sub_0809D44C              ; auto.
+0809D4FC Shuri_sub_0809D4FC              ; auto.
+0809D550 Shuri_Init137                   ; actor class 137
+0809D574 Shuri_Init138                   ; actor class 138
+0809D5B8 Shuri_Init135                   ; actor class 135, 136
+0809D6C8 Shuri_Update                    ; actor class 135, 136, 137, 138
+0809D72C Shuri_Destroy135                ; actor class 135, 136, 137
+0809D754 Shuri_Destroy138                ; actor class 138
+0809D77C Shuri_sub_0809D77C              ; auto.
+0809D7C4 Shuri_State_0809D7C4            ; auto.
+0809D7F0 Shuri_State_0809D7F0            ; auto.
+0809D848 Shuri_State_0809D848            ; auto.
+0809D8B8 Shuri_State_0809D8B8            ; auto.
+0809D920 Shuri_State_0809D920            ; auto.
+0809D954 Shuri_State_0809D954            ; auto.
+0809DA44 Spiny_sub_0809DA44              ; auto.
+0809DB80 Spiny_sub_0809DB80              ; auto.
+0809DC38 Spiny_Init110                   ; actor class 110
+0809DC88 Spiny_Init111                   ; actor class 111
+0809DCC4 Spiny_Update                    ; actor class 110, 111
+0809DD3C Spiny_Destroy                   ; actor class 110, 111
+0809DD5C Spiny_State_0809DD5C            ; auto.
+0809DE9C Spiny_State_0809DE9C            ; auto.
+0809E37C SteamJet_Init                   ; actor class 164
+0809E464 SteamJet_Update                 ; actor class 164
+0809E4B8 SteamJet_Destroy                ; actor class 164
+0809E4D4 TickBarrel_Init                 ; actor class 179
+0809E544 TickBarrel_Update               ; actor class 179
+0809E550 TickBarrel_Destroy              ; actor class 179
+0809E5A4 TargetTerrorGate_sub_0809E5A4   ; auto.
+0809E6E4 RollingTireSpawner_sub_0809E6E4 ; auto.
+0809E738 RollingTire_Init                ; actor class 161
+0809E7F8 RollingTire_Update              ; actor class 161
+0809E834 RollingTire_Destroy             ; actor class 161
+0809E838 RollingTireSpawner_Init         ; actor class 162
+0809E848 RollingTireSpawner_Update       ; actor class 162
+0809E8AC RollingTireSpawner_Destroy      ; actor class 162
+0809E8B0 RollingTire_State_0809E8B0      ; auto.
+0809E97C RollingTire_State_0809E97C      ; auto.
+0809EA18 WaterArea_Init                  ; actor class 44
+0809EA98 WaterArea_Update                ; actor class 44
+0809EC6C WaterArea_Destroy               ; actor class 44
+0809EC70 WaterArea_sub_0809EC70          ; auto.
+0809ECA4 WindUpdraft_Init                ; actor class 82
+0809ECD8 WindUpdraft_Update              ; actor class 82
+0809ED10 WindUpdraft_Destroy             ; actor class 82
+0809ED14 WindUpdraft_sub_0809ED14        ; auto.
+0809ED68 WindZone_Init                   ; actor class 81
+0809EDB0 WindZone_Update                 ; actor class 81
+0809EDC8 WindZone_Destroy                ; actor class 81
+0809EDCC WindZone_StateWait              ; [dkc3 global 0.82; DKC3 name WaterCurrent_StateWait]
+0809EE20 WindZone_IsPlayerInBox          ; [dkc3 call 1.00; DKC3 name WaterCurrent_IsPlayerInBox]
+0809EE74 WindZone_StateActive            ; [dkc3 global 0.80; DKC3 name WaterCurrent_StateActive]
+0809EF20 Zinger_sub_0809EF20             ; auto.
+0809F054 Zinger_sub_0809F054             ; auto.
+0809F0D8 Zinger_Init89                   ; actor class 89
+0809F12C Zinger_Init94                   ; actor class 94
+0809F180 Zinger_Init93                   ; actor class 93
+0809F1B0 Zinger_Init92                   ; actor class 92
+0809F1EC Zinger_Init90                   ; actor class 90
+0809F244 Zinger_Init91                   ; actor class 91
+0809F2A8 Zinger_Update                   ; actor class 89, 90, 91, 92, 93, 94
+0809F2F4 Zinger_Destroy                  ; actor class 89, 90, 91, 92, 93, 94
+0809F328 Zinger_sub_0809F328             ; auto.
+0809F394 Zinger_sub_0809F394             ; auto.
+0809F3B0 Rambi_sub_0809F3B0              ; auto.
+0809F414 Zinger_State_0809F414           ; auto.
+0809F450 Zinger_State_0809F450           ; auto.
+0809F590 Zinger_State_0809F590           ; auto.
+080A12B0 CountRoomsInGroup               ; [dkc3 global 0.72]
+080A19E8 FlightsBiplane_sub_080A19E8     ; auto.
+080A1A50 FlightsBiplane_sub_080A1A50     ; auto.
+080A1AB0 FlightsBiplane_sub_080A1AB0     ; auto.
+080A1AC0 FlightsBiplane_sub_080A1AC0     ; auto.
+080A1AC4 FlightsBiplane_sub_080A1AC4     ; auto.
+080A26D4 FlightsFlag_Init                ; actor class 275
+080A2744 FlightsFlag_Update              ; actor class 275
+080A2754 FlightsFlag_Destroy             ; actor class 275
+080A27C0 FlightsBiplane_State_080A27C0   ; auto.
+080A27FC FlightsBiplane_sub_080A27FC     ; auto.
+080A48E8 FlightsBiplane_Init             ; actor class 274
+080A4AD0 FlightsBiplane_Update           ; actor class 274
+080A4C64 FlightsBiplane_Destroy          ; actor class 274
+080A5350 FlightsBiplane_sub_080A5350     ; auto.
+080A57C8 FlightsBiplane_sub_080A57C8     ; auto.
+080A5A5C FlightsBiplane_sub_080A5A5C     ; auto.
+080A5B48 FlightsBiplane_sub_080A5B48     ; auto.
+080A5CAC FlightsBiplane_sub_080A5CAC     ; auto.
+080A61F4 FlightsBiplane_sub_080A61F4     ; auto.
+080A6708 FlightsBiplane_sub_080A6708     ; auto.
+080A75D4 FlightsBarrel_Init              ; actor class 289
+080A7648 FlightsBarrel_Update            ; actor class 289
+080A7694 FlightsBarrel_Destroy           ; actor class 289
+080A7698 FlightsBarrel_State_080A7698    ; auto.
+080A77F8 FlightsBarrel_sub_080A77F8      ; auto.
+080A7820 FlightsKloak_Init               ; actor class 290
+080A78A4 FlightsKloak_Update             ; actor class 290
+080A78F8 FlightsKloak_Destroy            ; actor class 290
+080A7A30 FlightsKloak_State_080A7A30     ; auto.
+080A7B00 FlightsKloak_sub_080A7B00       ; auto.
+080A7B4C FlightsBarrel_sub_080A7B4C      ; auto.
+080A7F24 FlightsNpc291_Init              ; actor class 291
+080A7FB0 FlightsNpc291_Update            ; actor class 291
+080A7FD4 FlightsNpc291_Destroy           ; actor class 291
+080A80F0 FlightsZinger_State_080A80F0    ; auto.
+080A8134 FlightsZinger_State_080A8134    ; auto.
+080A8188 FlightsBiplane_State_080A8188   ; auto.
+080A81DC FlightsBiplane_sub_080A81DC     ; auto.
+080A8204 FlightsZinger_sub_080A8204      ; auto.
+080A8224 FlightsZinger_sub_080A8224      ; auto.
+080A828C FlightsBiplane_sub_080A828C     ; auto.
+080A82B8 FlightsBiplane_sub_080A82B8     ; auto.
+080A82D4 FlightsArrow_Init               ; actor class 288
+080A8340 FlightsArrow_Update             ; actor class 288
+080A8350 FlightsArrow_Destroy            ; actor class 288
+080A83D4 FlightsBiplane_sub_080A83D4     ; auto.
+080A83F0 FlightsCar_Init                 ; actor class 287
+080A84B0 FlightsCar_Update               ; actor class 287
+080A851C FlightsCar_Destroy              ; actor class 287
+080A8598 FlightsBiplane_State_080A8598   ; auto.
+080A85BC FlightsCar_State_080A85BC       ; auto.
+080A85E0 FlightsCar_sub_080A85E0         ; auto.
+080A8778 FlightsBiplane_sub_080A8778     ; auto.
+080A9240 FlightsBiplane_sub_080A9240     ; auto.
+080A9BFC FlightsCarrier_Init             ; actor class 292
+080A9CA8 FlightsCarrier_Update           ; actor class 292
+080A9CCC FlightsCarrier_Destroy          ; actor class 292
+080A9CF0 FlightsBiplane_sub_080A9CF0     ; auto.
+080A9CF8 FlightsBiplane_sub_080A9CF8     ; auto.
+080AA340 FlightsZinger_Init              ; actor class 293
+080AA400 FlightsZinger_Update            ; actor class 293
+080AA458 FlightsZinger_Destroy           ; actor class 293
+080AA9C0 FlightsZinger_sub_080AA9C0      ; auto.
+080AAAA0 FlightsZinger_sub_080AAAA0      ; auto.
+080AAB14 FlightsFlitter_Init             ; actor class 294
+080AABA4 FlightsFlitter_Update           ; actor class 294
+080AABCC FlightsFlitter_Destroy          ; actor class 294
+080AAE40 FlightsFlitter_sub_080AAE40     ; auto.
+080AB0AC FlightsFlitter_State_080AB0AC   ; auto.
+080AB188 FlightsFlitter_State_080AB188   ; auto.
+080ACC74 IntroFlyingKrock_Init           ; actor class 221
+080ACCEC IntroFlyingKrock_Update         ; actor class 221
+080ACD6C IntroFlyingKrock_Destroy        ; actor class 221
+080AD1A8 IntroDonkeyKong_Init            ; actor class 215
+080AD200 IntroDonkeyKong_Update          ; actor class 215
+080AD210 IntroDonkeyKong_Destroy         ; actor class 215
+080AD410 CutsceneEnguarde_Init           ; actor class 229
+080AD46C CutsceneEnguarde_Update         ; actor class 229
+080AD478 CutsceneEnguarde_Destroy        ; actor class 229
+080AD5D0 NpcFunky_Init                   ; actor class 226
+080AD694 NpcFunky_Update                 ; actor class 226
+080AD6B0 NpcFunky_Destroy                ; actor class 226
+080AD768 NpcFunky_sub_080AD768           ; auto.
+080AD854 NpcFunky_sub_080AD854           ; auto.
+080AD8C8 IntroFunky_Init                 ; actor class 216
+080AD958 IntroFunky_Update               ; actor class 216
+080AD978 IntroFunky_Destroy              ; actor class 216
+080ADA4C IntroFunky_State_080ADA4C       ; auto.
+080AF6CC IntroKaboing_Init               ; actor class 219
+080AF714 IntroKaboing_Update             ; actor class 219
+080AF720 IntroKaboing_Destroy            ; actor class 219
+080AF75C IntroKaboing_State_080AF75C     ; auto.
+080AF784 IntroKannon_Init                ; actor class 218
+080AF7CC IntroKannon_Update              ; actor class 218
+080AF7D8 IntroKannon_Destroy             ; actor class 218
+080AF814 IntroKannon_State_080AF814      ; auto.
+080AF83C IntroKlinger_Init               ; actor class 223
+080AF890 IntroKlinger_Update             ; actor class 223
+080AF89C IntroKlinger_Destroy            ; actor class 223
+080AF8A0 IntroKlinger_State_080AF8A0     ; auto.
+080AF918 IntroKrook_Init                 ; actor class 220
+080AF960 IntroKrook_Update               ; actor class 220
+080AF96C IntroKrook_Destroy              ; actor class 220
+080AF9A8 IntroKrook_State_080AF9A8       ; auto.
+080AF9D0 IntroKRool_Init                 ; actor class 217
+080AFA40 IntroKRool_Update               ; actor class 217
+080AFA60 IntroKRool_Destroy              ; actor class 217
+080AFAAC IntroKRool_State_080AFAAC       ; auto.
+080AFAD4 IntroKutlass_Init               ; actor class 228
+080AFB54 IntroKutlass_Update             ; actor class 228
+080AFB6C IntroKutlass_Destroy            ; actor class 228
+080AFBB0 Door_IsHandleHeld               ; [dkc3 global 0.73]
+080AFBE8 Door_sub_080AFBE8               ; auto.
+080AFC04 IntroKutlass_State_080AFC04     ; auto.
+080AFD84 IntroRadio_Init                 ; actor class 230
+080AFDB8 IntroRadio_Update               ; actor class 230
+080AFDC4 IntroRadio_Destroy              ; actor class 230
+080B0A18 EndingFlyingKrock_Init          ; actor class 231
+080B0ADC EndingFlyingKrock_Update        ; actor class 231
+080B0AF4 EndingFlyingKrock_Destroy       ; actor class 231
+080B0D48 EndingFlyingKrock_State_080B0D48; auto.
+080B0D98 EndingFlyingKrock_State_080B0D98; auto.
+080B0E24 EndingShip_sub_080B0E24         ; auto.
+080B15AC EndingDiddy_Init                ; actor class 232
+080B15DC EndingDiddy_Update              ; actor class 232
+080B15E8 EndingDiddy_Destroy             ; actor class 232
+080B15F4 EndingDixie_Init                ; actor class 233
+080B1624 EndingDixie_Update              ; actor class 233
+080B1630 EndingDixie_Destroy             ; actor class 233
+080B163C EndingDonkeyKong_Init           ; actor class 234
+080B1670 EndingDonkeyKong_Update         ; actor class 234
+080B167C EndingDonkeyKong_Destroy        ; actor class 234
+080B1688 EndingBiplane_Init              ; actor class 235
+080B1870 EndingBiplane_Update            ; actor class 235
+080B18E8 EndingBiplane_Destroy           ; actor class 235
+080B192C EndingCannonball_Init           ; actor class 239
+080B1984 EndingCannonball_Update         ; actor class 239
+080B1990 EndingCannonball_Destroy        ; actor class 239
+080B19A4 EndingCranky_Init               ; actor class 236
+080B19D4 EndingCranky_Update             ; actor class 236
+080B19E0 EndingCranky_Destroy            ; actor class 236
+080B19EC EndingDiddy_State_080B19EC      ; auto.
+080B1A00 EndingDixie_State_080B1A00      ; auto.
+080B1A14 EndingDonkeyKong_State_080B1A14 ; auto.
+080B1A28 EndingBiplane_State_080B1A28    ; auto.
+080B1D4C EndingCranky_State_080B1D4C     ; auto.
+080B1E34 EndingCannonball_State_080B1E34 ; auto.
+080B1EEC EndingKRool_Init                ; actor class 237
+080B1F98 EndingKRool_Update              ; actor class 237
+080B1FBC EndingKRool_Destroy             ; actor class 237
+080B1FDC EndingShip_Init                 ; actor class 238
+080B2030 EndingShip_Update               ; actor class 238
+080B203C EndingShip_Destroy              ; actor class 238
+080B2040 EndingKRoolIsland_Init          ; actor class 240
+080B20B0 EndingKRoolIsland_Update        ; actor class 240
+080B20BC EndingKRoolIsland_Destroy       ; actor class 240
+080B20D4 EndingKRool_sub_080B20D4        ; auto.
+080B210C EndingKRool_State_080B210C      ; auto.
+080B235C EndingShip_State_080B235C       ; auto.
+080B23E0 EndingKRoolIsland_State_080B23E0; auto.
+080B716C GlobalState_sub_080B716C        ; auto.
+080BB980 GlobalState_sub_080BB980        ; auto.
+080BBA14 SaveManager_StoreSlot           ; [dkc3 global 0.83]
+080BDF58 MusicPlayer_Update              ; [dkc3 global 0.85]
+080BE24C MusicPlayer_VBlank              ; [dkc3 neigh 1.00]
+080BE3A0 TextEntry_Update                ; [dkc3 global 0.88]
+080BE3E4 TextEntry_VBlank                ; [dkc3 neigh 1.00]
+080BE404 Cheat_IsValid                   ; [dkc3 global 0.82]
+080BE430 TextEntry_sub_080BE430          ; auto.
+080BE464 TextEntry_sub_080BE464          ; auto.
+080BE4AC TextEntry_sub_080BE4AC          ; auto.
+080BE668 Keyboard_Update                 ; [dkc3 call 0.81]
+080BE9C0 Keyboard_LoadText               ; [dkc3 global 0.90]
+080BEA34 Keyboard_LockWhenFull           ; [dkc3 global 0.96]
+080BEA6C Keyboard_TypeKey                ; [dkc3 call 0.80]
+080BEAD8 Keyboard_Backspace              ; [dkc3 global 0.88]
+080BED24 OptionMenu_StepScroll           ; [dkc3 global 0.86]
+080BED94 OptionMenu_MoveCursor           ; [dkc3 global 0.86]
+080BEEDC OptionMenu_AdjustValue          ; [dkc3 global 1.00]
+080BF05C OptionMenu_SetTitleLine         ; [dkc3 call 0.89]
+080BF0BC OptionMenu_SetTitleId           ; [dkc3 exact 1.00]
+080BF0F4 OptionMenu_TitleIdWave          ; [dkc3 exact 1.00]
+080BF110 OptionMenu_TitleRefWave         ; [dkc3 exact 1.00]
+080BF130 OptionMenu_AddText              ; [dkc3 call 0.78]
+080BF28C OptionMenu_AddTextId            ; [dkc3 exact 1.00]
+080BF2D4 OptionMenu_AddTextAlias         ; [dkc3 neigh 1.00]
+080BF4E0 OptionMenu_AddValue             ; [dkc3 global 0.75]
+080BF668 OptionMenu_HasSelectable        ; [dkc3 global 1.00]
+080C00D4 OptionMenu_GetValue             ; [dkc3 global 0.82]
+080C0120 OptionMenu_SetValue             ; [dkc3 global 0.82]
+080C017C OptionMenu_SetItemFlags         ; [dkc3 global 0.94]
+080C0318 OptionsMenu_Update              ; [dkc3 global 0.81]
+080C0738 Options_GetMusicVolumeLevel     ; [dkc3 global 1.00]
+080C075C Options_SetSfxVolumeLevel       ; [dkc3 global 0.91]
+080C0788 Options_GetSfxVolumeLevel       ; [dkc3 global 0.93]
+080C07B0 Options_SetMusicVolumeLevel     ; [dkc3 neigh 0.91]
+080C0844 GlobalState_sub_080C0844        ; auto.
+080C1E6C SaveSlotSelect_Update           ; [dkc3 global 0.77]
+080C2C96 SaveSlotSelect_sub_080C2C96     ; auto.
+080C2EF4 SaveSlotSelect_VBlank           ; [dkc3 neigh 1.00]
+080C2F50 SaveSlotSelect_CanErase         ; [dkc3 call 0.71]
+080C2F78 SaveSlotSummary_Create          ; [dkc3 call 0.71]
+080C315C SaveSlotSelect_sub_080C315C     ; auto.
+080C633C Expresso_sub_080C633C           ; auto.
+080C65DC Expresso_sub_080C65DC           ; auto.
+080C6608 Expresso_sub_080C6608           ; auto.
+080C6654 Expresso_sub_080C6654           ; auto.
+080C6708 Expresso_sub_080C6708           ; auto.
+080C6790 Expresso_sub_080C6790           ; auto.
+080C6824 Expresso_sub_080C6824           ; auto.
+080C6AB4 Expresso_State_080C6AB4         ; auto.
+080C6B64 Expresso_sub_080C6B64           ; auto.
+080C6BE8 Expresso_sub_080C6BE8           ; auto.
+080C6DA0 Expresso_sub_080C6DA0           ; auto.
+080C6DB8 Expresso_Init                   ; actor class 306
+080C6F40 Expresso_sub_080C6F40           ; auto.
+080C6FE4 Expresso_Update                 ; actor class 306
+080C7074 Expresso_sub_080C7074           ; auto.
+080C7138 Expresso_Destroy                ; actor class 306
+080C72AC Expresso_sub_080C72AC           ; auto.
+080C79C4 Expresso_sub_080C79C4           ; auto.
+080C79EC Expresso_sub_080C79EC           ; auto.
+080C7A38 Expresso_sub_080C7A38           ; auto.
+080C7AD0 Expresso_sub_080C7AD0           ; auto.
+080C7B54 Expresso_sub_080C7B54           ; auto.
+080C7BAC Expresso_sub_080C7BAC           ; auto.
+080C7C84 Expresso_sub_080C7C84           ; auto.
+080C7CE4 Expresso_sub_080C7CE4           ; auto.
+080C7E14 Expresso_sub_080C7E14           ; auto.
+080C7F04 Expresso_sub_080C7F04           ; auto.
+080C8004 Expresso_sub_080C8004           ; auto.
+080C80A4 Expresso_sub_080C80A4           ; auto.
+080C8120 Expresso_sub_080C8120           ; auto.
+080C81A8 Expresso_sub_080C81A8           ; auto.
+080C8944 Expresso_sub_080C8944           ; auto.
+080C8968 Expresso_sub_080C8968           ; auto.
+080C89AC RaceFeather_Init                ; actor class 308
+080C8A04 RaceFeather_Update              ; actor class 308
+080C8A14 RaceFeather_Destroy             ; actor class 308
+080C8BD0 Expresso_sub_080C8BD0           ; auto.
+080C8C14 Expresso_sub_080C8C14           ; auto.
+080C9CEC Expresso_sub_080C9CEC           ; auto.
+080C9D70 Expresso_sub_080C9D70           ; auto.
+080CCB8C RoomFxState_Alloc               ; [dkc3 call 0.89]
+080CCE4C Bubbles_UpdateEmitter           ; [dkc3 global 0.93]
+080CCF70 Bubbles_Draw                    ; [dkc3 global 0.86]
+080CFBD4 CameraLines_Reset               ; [dkc3 neigh 1.00]
+080CFC30 CameraLines_Alloc               ; [dkc3 exact 1.00]
+080CFC78 CameraLines_Build               ; [dkc3 exact 1.00]
+080CFD6C CameraLines_BuildGrid           ; [dkc3 exact 1.00]
+080CFE1C CameraLines_Free                ; [dkc3 neigh 1.00]
+080CFE44 Terrain_DirMatchesMask          ; [dkc3 exact 1.00]
+080CFE68 WallList_Reset                  ; [dkc3 neigh 1.00]
+080CFEA4 TerrainList_Count               ; [dkc3 neigh 1.00]
+080CFF10 TerrainList_Alloc               ; [dkc3 exact 1.00]
+080CFF54 TerrainList_Build               ; [dkc3 global 0.99]
+080D00A4 TerrainList_BuildGrid           ; [dkc3 neigh 1.00]
+080D0154 TerrainList_Free                ; [dkc3 neigh 1.00]
+080D01DC ObjectList_Build                ; [dkc3 global 0.98]
+080D02B8 ObjectList_ResetGroups          ; [dkc3 global 0.93]
+080D02DC ObjectList_FreeGroups           ; [dkc3 global 0.94]
+080D0304 ObjGroup4_Reset                 ; [dkc3 exact 1.00]
+080D0328 ObjGroup4_Count                 ; [dkc3 exact 1.00]
+080D0388 ObjGroup4_Alloc                 ; [dkc3 exact 1.00]
+080D03AC ObjGroup4_Build                 ; [dkc3 global 0.99]
+080D04AC ObjGroup4_BuildGrid             ; [dkc3 neigh 1.00]
+080D055C ObjGroup4_Free                  ; [dkc3 neigh 1.00]
+080D0584 ZoneList_Reset                  ; [dkc3 exact 1.00]
+080D05D8 ZoneList_Alloc                  ; [dkc3 exact 1.00]
+080D0620 ZoneList_Build                  ; [dkc3 exact 1.00]
+080D072C ZoneList_Free                   ; [dkc3 exact 1.00]
+080D0748 Zones_IsClimbRopeAt             ; [dkc3 neigh 1.00]
+080D075C Zones_GetClimbRope              ; [dkc3 neigh 1.00]
+080D0768 Zones_IsRopeDropAt              ; [dkc3 exact 1.00]
+080D0780 Zones_GetGridPhase              ; [dkc3 exact 1.00]
+080D0858 Zones_HasTypeAt                 ; [dkc3 exact 1.00]
+080D088C Bios_ArcTan2                    ; [dkc3 call 1.00]
+080D0890 Bios_CpuFastSet                 ; [dkc3 call 1.00]
+080D0894 Bios_CpuSet                     ; [dkc3 call 1.00]
+080D0898 Divide_sub_080D0898             ; auto.
+080D089C Modulo_sub_080D089C             ; auto.
+080D08A4 Bios_HuffUnComp                 ; [dkc3 call 1.00]
+080D08A8 Bios_LZ77UnCompVram             ; [dkc3 call 1.00]
+080D08AC Bios_LZ77UnCompWram             ; [dkc3 call 1.00]
+080D08B0 Bios_RLUnCompVram               ; [dkc3 call 1.00]
+080D08B4 Bios_RLUnCompWram               ; [dkc3 call 1.00]
+080D08B8 UpdateKeys_sub_080D08B8         ; auto.
+080D08D0 Bios_Sqrt                       ; [dkc3 call 1.00]
+080D08D4 EEPROMConfigure                 ; [dkc3 exact 1.00]
+080D091C EEPROM_DMA3Transfer             ; [dkc3 exact 1.00]
+080D099C EEPROMRead                      ; [dkc3 exact 1.00]
+080D0A4C EEPROMWrite1                    ; [dkc3 exact 1.00]
+080D0A60 EEPROMWrite                     ; [dkc3 exact 1.00]
+080D0BC0 EEPROMCompare                   ; [dkc3 exact 1.00]
+080D0C18 EEPROMWrite1_check              ; [dkc3 exact 1.00]
+080D0C58 CallViaR0                       ; [dkc3 call 1.00]
+080D0C60 CallViaR2                       ; [dkc3 call 1.00]
+080D0C74 Player_sub_080D0C74             ; auto.
+080D0E74 memcpy                          ; [dkc3 exact 1.00]
+080D0ED4 Vec_sub_080D0ED4                ; auto.
+080D0F20 gRomDataStart                   ; data. first byte after the code
+080D0F5C gFramesPerTimeUnit              ; data. [dkc3 literals x2]
+080E7704 gEepromType4K                   ; data. [dkc3 literals x2]
+080E7838 gResourceDir                    ; data. offsets of the 9 resource-type directories, relative to gResourceArchive (GetResource)
+080E785C gResourceArchive                ; data. archive base
+08542468 gSineTable                      ; data. [dkc3 literals x5]
+08543E2C gActorClasses                   ; data. 338 x 28-byte actor class records
+08546324 gRoomTableHeader                ; data. u32 338, directly before gRoomTable
+08546328 gRoomTable                      ; data. 231 x 100-byte room records (tools/levels.py)
+0854D6F8 gIrisWipeKinds                  ; data. [dkc3 literals x2]
+087FFC20 gObjectListGroups               ; data. [dkc3 literals x4]
+087FFC84 gObjectTypeSizes                ; data. [dkc3 literals x9]
+08005B30 Actor_Spawn ; (class, x, y): runs the class init from gActorClasses, returns the actor index
