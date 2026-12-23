@@ -14,7 +14,7 @@ _08050002:
 	ldr r0, [r4]
 	bl Motion_ApplyGravity
 	adds r0, r5, #0
-	bl sub_0804FF18
+	bl CatO9Tails_IsPlayerNear
 	cmp r0, #0
 	beq _08050044
 	ldr r0, [r5]
@@ -42,12 +42,12 @@ _08050052:
 _08050058:
 	.word 0x087FA784
 _0805005C:
-	.word sub_08050284+1
+	.word CatO9Tails_StateSpinUpToChase+1
 _08050060:
-	.word sub_08050064+1
+	.word CatO9Tails_StateLook+1
 
-	thumb_func_start sub_08050064
-sub_08050064:
+	thumb_func_start CatO9Tails_StateLook
+CatO9Tails_StateLook:
 	push {r4, r5, r6, lr}
 	adds r6, r0, #0
 	ldr r0, [r6, #0xc]
@@ -61,7 +61,7 @@ sub_08050064:
 	str r0, [r1, #0x1c]
 _0805007A:
 	adds r0, r6, #0
-	bl sub_0804FF18
+	bl CatO9Tails_IsPlayerNear
 	cmp r0, #0
 	beq _08050088
 	ldr r0, _080500B8 @ =0x08050285
@@ -88,11 +88,11 @@ _08050088:
 	ldr r0, _080500C0 @ =0x08050141
 	b _080500C6
 _080500B8:
-	.word sub_08050284+1
+	.word CatO9Tails_StateSpinUpToChase+1
 _080500BC:
 	.word 0x087FA7AC
 _080500C0:
-	.word sub_08050140+1
+	.word CatO9Tails_StateSpinUp+1
 _080500C4:
 	ldr r0, _08050138 @ =0x0804FFED
 _080500C6:
@@ -152,12 +152,12 @@ _08050132:
 	pop {r0}
 	bx r0
 _08050138:
-	.word sub_0804FFEC+1
+	.word CatO9Tails_StateIdle+1
 _0805013C:
 	.word 0x087FA7AC
 
-	thumb_func_start sub_08050140
-sub_08050140:
+	thumb_func_start CatO9Tails_StateSpinUp
+CatO9Tails_StateSpinUp:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	ldr r0, [r5, #0xc]
@@ -194,10 +194,10 @@ _0805017C:
 _08050184:
 	.word 0x087FA7C4
 _08050188:
-	.word sub_0805018C+1
+	.word CatO9Tails_StateSpinInPlace+1
 
-	thumb_func_start sub_0805018C
-sub_0805018C:
+	thumb_func_start CatO9Tails_StateSpinInPlace
+CatO9Tails_StateSpinInPlace:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	ldr r0, [r4, #0xc]
@@ -212,13 +212,13 @@ sub_0805018C:
 	str r0, [r4, #0x78]
 _080501A4:
 	ldr r0, [r4, #0x78]
-	bl sub_0804FFC4
+	bl CatO9Tails_sub_0804FFC4
 	adds r2, r0, #0
 	ldr r0, [r4, #0x18]
 	ldr r1, _080501F4 @ =0x087FA760
 	bl AnimChannel_SetScriptKeepTime
 	adds r0, r4, #0
-	bl sub_08050204
+	bl CatO9Tails_PlaySpinSfx
 	ldr r0, [r4, #0x78]
 	adds r0, #1
 	str r0, [r4, #0x78]
@@ -229,7 +229,7 @@ _080501A4:
 	str r0, [r4, #0x20]
 _080501CA:
 	adds r0, r4, #0
-	bl sub_0804FF18
+	bl CatO9Tails_IsPlayerNear
 	cmp r0, #0
 	beq _080501EE
 	ldr r0, [r4]
@@ -252,12 +252,12 @@ _080501F4:
 _080501F8:
 	.word 0x00000167
 _080501FC:
-	.word sub_080504F8+1
+	.word CatO9Tails_StateDizzyStart+1
 _08050200:
-	.word sub_080502D4+1
+	.word CatO9Tails_StateSpinChase+1
 
-	thumb_func_start sub_08050204
-sub_08050204:
+	thumb_func_start CatO9Tails_PlaySpinSfx
+CatO9Tails_PlaySpinSfx:
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	ldr r6, [r5, #0x7c]
@@ -317,8 +317,8 @@ _0805027E:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_08050284
-sub_08050284:
+	thumb_func_start CatO9Tails_StateSpinUpToChase
+CatO9Tails_StateSpinUpToChase:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	ldr r0, [r5, #0xc]
@@ -357,10 +357,10 @@ _080502C6:
 _080502CC:
 	.word 0x087FA7C4
 _080502D0:
-	.word sub_080502D4+1
+	.word CatO9Tails_StateSpinChase+1
 
-	thumb_func_start sub_080502D4
-sub_080502D4:
+	thumb_func_start CatO9Tails_StateSpinChase
+CatO9Tails_StateSpinChase:
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	ldr r6, [r5, #0x7c]
@@ -378,7 +378,7 @@ sub_080502D4:
 	str r0, [r5, #0x78]
 _080502F2:
 	ldr r0, [r5, #0x78]
-	bl sub_0804FFC4
+	bl CatO9Tails_sub_0804FFC4
 	adds r4, r0, #0
 	ldr r0, [r5, #0x18]
 	ldr r1, _08050338 @ =0x087FA760
@@ -386,9 +386,9 @@ _080502F2:
 	bl AnimChannel_SetScriptKeepTime
 	str r4, [r6]
 	adds r0, r5, #0
-	bl sub_08050204
+	bl CatO9Tails_PlaySpinSfx
 	adds r0, r5, #0
-	bl sub_0804FF6C
+	bl CatO9Tails_ChasePlayer
 	ldr r0, [r5, #0x78]
 	adds r0, #1
 	str r0, [r5, #0x78]
@@ -413,7 +413,7 @@ _08050338:
 _0805033C:
 	.word 0x00000167
 _08050340:
-	.word sub_080504F8+1
+	.word CatO9Tails_StateDizzyStart+1
 
 	thumb_func_start sub_08050344
 sub_08050344:
@@ -426,7 +426,7 @@ sub_08050344:
 	b _0805035A
 	.hword 0x0000 @ alignment padding
 _08050354:
-	.word sub_080502D4+1
+	.word CatO9Tails_StateSpinChase+1
 _08050358:
 	movs r0, #1
 _0805035A:
@@ -434,8 +434,8 @@ _0805035A:
 	bx r1
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start CatO9Tails_State_08050360
-CatO9Tails_State_08050360:
+	thumb_func_start CatO9Tails_StateGrabKong
+CatO9Tails_StateGrabKong:
 	push {r4, r5, r6, r7, lr}
 	adds r5, r0, #0
 	ldr r4, [r5, #0x7c]
@@ -484,7 +484,7 @@ _080503B4:
 	ldr r2, [r4]
 	bl AnimChannel_SetScriptKeepTime
 	adds r0, r5, #0
-	bl sub_08050204
+	bl CatO9Tails_PlaySpinSfx
 	adds r4, r5, #0
 	adds r4, #0x80
 	ldr r0, [r4]
@@ -539,7 +539,7 @@ _080503F2:
 	b _0805044E
 	.hword 0x0000 @ alignment padding
 _08050434:
-	.word sub_080504F8+1
+	.word CatO9Tails_StateDizzyStart+1
 _08050438:
 	.word 0x087FA760
 _0805043C:
@@ -645,8 +645,8 @@ _080504F0:
 _080504F4:
 	.word 0xFFFFF3FF
 
-	thumb_func_start sub_080504F8
-sub_080504F8:
+	thumb_func_start CatO9Tails_StateDizzyStart
+CatO9Tails_StateDizzyStart:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	ldr r0, [r5, #0xc]
@@ -696,10 +696,10 @@ _08050556:
 _0805055C:
 	.word 0x087FA778
 _08050560:
-	.word sub_08050564+1
+	.word CatO9Tails_StateDizzy+1
 
-	thumb_func_start sub_08050564
-sub_08050564:
+	thumb_func_start CatO9Tails_StateDizzy
+CatO9Tails_StateDizzy:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	ldr r0, [r5, #0xc]
@@ -779,10 +779,10 @@ _08050600:
 _08050604:
 	.word 0x087FA784
 _08050608:
-	.word sub_0804FFEC+1
+	.word CatO9Tails_StateIdle+1
 
-	thumb_func_start CatO9Tails_State_0805060C
-CatO9Tails_State_0805060C:
+	thumb_func_start CatO9Tails_StateDefeated
+CatO9Tails_StateDefeated:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -1414,13 +1414,13 @@ _08050AB6:
 _08050ADC:
 	.word gTerrain
 _08050AE0:
-	.word sub_08050B2C+1
+	.word Clapper_StateIdle+1
 
 	thumb_func_start Clapper_Update
 Clapper_Update:
 	push {r4, lr}
 	adds r4, r0, #0
-	bl Clapper_sub_08050B00
+	bl Clapper_HandleContacts
 	ldr r1, [r4, #0x20]
 	adds r0, r4, #0
 	bl CallViaR1
@@ -1434,8 +1434,8 @@ Clapper_Destroy:
 	bx lr
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start Clapper_sub_08050B00
-Clapper_sub_08050B00:
+	thumb_func_start Clapper_HandleContacts
+Clapper_HandleContacts:
 	push {lr}
 	adds r2, r0, #0
 	ldr r0, [r2, #0x28]
@@ -1458,10 +1458,10 @@ _08050B1E:
 	bx r0
 	.hword 0x0000 @ alignment padding
 _08050B28:
-	.word Clapper_State_08050BEC+1
+	.word Clapper_StateHit+1
 
-	thumb_func_start sub_08050B2C
-sub_08050B2C:
+	thumb_func_start Clapper_StateIdle
+Clapper_StateIdle:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, [r4, #0xc]
@@ -1490,7 +1490,7 @@ _08050B42:
 _08050B60:
 	.word 0x087FA7E0
 _08050B64:
-	.word sub_08050B74+1
+	.word Clapper_StateClap+1
 _08050B68:
 	ldr r1, [r4, #0x18]
 	movs r0, #0
@@ -1500,8 +1500,8 @@ _08050B6E:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_08050B74
-sub_08050B74:
+	thumb_func_start Clapper_StateClap
+Clapper_StateClap:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	ldr r0, [r5, #0xc]
@@ -1560,10 +1560,10 @@ _08050BDE:
 _08050BE4:
 	.word 0x087FA808
 _08050BE8:
-	.word sub_08050B2C+1
+	.word Clapper_StateIdle+1
 
-	thumb_func_start Clapper_State_08050BEC
-Clapper_State_08050BEC:
+	thumb_func_start Clapper_StateHit
+Clapper_StateHit:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, [r4, #0xc]
@@ -1616,10 +1616,10 @@ _08050C48:
 _08050C50:
 	.word 0x087FA840
 _08050C54:
-	.word Clapper_State_08050C58+1
+	.word Clapper_StateFreezeWater+1
 
-	thumb_func_start Clapper_State_08050C58
-Clapper_State_08050C58:
+	thumb_func_start Clapper_StateFreezeWater
+Clapper_StateFreezeWater:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, [r4, #0xc]
@@ -1715,10 +1715,10 @@ _08050D04:
 _08050D0C:
 	.word 0x087FA850
 _08050D10:
-	.word Clapper_State_08050D14+1
+	.word Clapper_StateRecover+1
 
-	thumb_func_start Clapper_State_08050D14
-Clapper_State_08050D14:
+	thumb_func_start Clapper_StateRecover
+Clapper_StateRecover:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	ldr r0, [r4, #0xc]
@@ -1774,10 +1774,10 @@ _08050D74:
 	bx r0
 	.hword 0x0000 @ alignment padding
 _08050D7C:
-	.word sub_08050B2C+1
+	.word Clapper_StateIdle+1
 
-	thumb_func_start ClickClack_sub_08050D80
-ClickClack_sub_08050D80:
+	thumb_func_start ClickClack_HandleContacts
+ClickClack_HandleContacts:
 	push {r4, r5, r6, r7, lr}
 	adds r3, r0, #0
 	ldr r0, [r3, #0x24]
@@ -1849,7 +1849,7 @@ _08050DEA:
 _08050DFC:
 	.word gPlayerData
 _08050E00:
-	.word ClickClack_State_0805158C+1
+	.word ClickClack_StateDefeated+1
 _08050E04:
 	.word 0x08050E08
 	.word _08050EC4
@@ -1896,9 +1896,9 @@ _08050E80:
 	str r0, [r3, #0x20]
 	b _08050EC4
 _08050E98:
-	.word ClickClack_State_08051208+1
+	.word ClickClack_StateOnBack+1
 _08050E9C:
-	.word ClickClack_State_0805158C+1
+	.word ClickClack_StateDefeated+1
 _08050EA0:
 	ldr r0, [r3, #0xc]
 	movs r1, #0x80
@@ -1909,7 +1909,7 @@ _08050EA0:
 	str r0, [r3, #0x20]
 	b _08050EC4
 _08050EB0:
-	.word ClickClack_State_08051664+1
+	.word ClickClack_StateFlipOver+1
 _08050EB4:
 	ldr r0, _08050ED0 @ =0x0805158D
 	str r0, [r3, #0x1c]
@@ -1927,10 +1927,10 @@ _08050EC4:
 	bx r0
 	.hword 0x0000 @ alignment padding
 _08050ED0:
-	.word ClickClack_State_0805158C+1
+	.word ClickClack_StateDefeated+1
 
-	thumb_func_start sub_08050ED4
-sub_08050ED4:
+	thumb_func_start ClickClack_SpawnThrown
+ClickClack_SpawnThrown:
 	push {r4, r5, lr}
 	adds r3, r0, #0
 	adds r4, r1, #0
@@ -1980,8 +1980,8 @@ _08050F26:
 	bx r1
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start ClickClack_sub_08050F38
-ClickClack_sub_08050F38:
+	thumb_func_start ClickClack_InitCommon
+ClickClack_InitCommon:
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r0, #8
@@ -2080,7 +2080,7 @@ _08050FF8:
 _08050FFC:
 	.word 0x080D2C68
 _08051000:
-	.word sub_0805144C+1
+	.word ClickClack_StateWalk+1
 
 	thumb_func_start ClickClack_Init104
 ClickClack_Init104:
@@ -2104,7 +2104,7 @@ _0805101A:
 	bl Motion_Init
 _0805102A:
 	adds r0, r4, #0
-	bl ClickClack_sub_08050F38
+	bl ClickClack_InitCommon
 	pop {r4}
 	pop {r0}
 	bx r0
@@ -2120,7 +2120,7 @@ ClickClack_Init105:
 	movs r2, #1
 	bl Motion_InitFromPlacement
 	adds r0, r4, #0
-	bl ClickClack_sub_08050F38
+	bl ClickClack_InitCommon
 	pop {r4}
 	pop {r0}
 	bx r0
@@ -2129,7 +2129,7 @@ ClickClack_Init105:
 ClickClack_Update:
 	push {r4, lr}
 	adds r4, r0, #0
-	bl ClickClack_sub_08050D80
+	bl ClickClack_HandleContacts
 	ldr r0, [r4, #0x10]
 	cmp r0, #0
 	beq _0805106C
@@ -2198,9 +2198,9 @@ _080510D8:
 	movs r0, #1
 	b _080510E6
 _080510DC:
-	.word sub_0805114C+1
+	.word ClickClack_StateHeld+1
 _080510E0:
-	.word sub_080511A0+1
+	.word ClickClack_StateHeldStruggle+1
 _080510E4:
 	movs r0, #0
 _080510E6:
@@ -2208,8 +2208,8 @@ _080510E6:
 	bx r1
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start HeldEnemy_sub_080510EC
-HeldEnemy_sub_080510EC:
+	thumb_func_start ClickClack_SetDropState
+ClickClack_SetDropState:
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r1, #0x80
@@ -2222,19 +2222,19 @@ HeldEnemy_sub_080510EC:
 	pop {r0}
 	bx r0
 _08051104:
-	.word HeldEnemy_State_08051338+1
+	.word ClickClack_StateDropped+1
 
-	thumb_func_start HeldEnemy_sub_08051108
-HeldEnemy_sub_08051108:
+	thumb_func_start ClickClack_SetHeldState
+ClickClack_SetHeldState:
 	ldr r1, _08051110 @ =0x0805114D
 	str r1, [r0, #0x20]
 	bx lr
 	.hword 0x0000 @ alignment padding
 _08051110:
-	.word sub_0805114C+1
+	.word ClickClack_StateHeld+1
 
-	thumb_func_start HeldEnemy_sub_08051114
-HeldEnemy_sub_08051114:
+	thumb_func_start ClickClack_SetPutDownState
+ClickClack_SetPutDownState:
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r1, #0x80
@@ -2247,10 +2247,10 @@ HeldEnemy_sub_08051114:
 	pop {r0}
 	bx r0
 _0805112C:
-	.word sub_08051704+1
+	.word ClickClack_StateRightingStart+1
 
-	thumb_func_start HeldEnemy_sub_08051130
-HeldEnemy_sub_08051130:
+	thumb_func_start ClickClack_SetThrownState
+ClickClack_SetThrownState:
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r1, #0x80
@@ -2263,10 +2263,10 @@ HeldEnemy_sub_08051130:
 	pop {r0}
 	bx r0
 _08051148:
-	.word HeldEnemy_State_0805126C+1
+	.word ClickClack_StateThrown+1
 
-	thumb_func_start sub_0805114C
-sub_0805114C:
+	thumb_func_start ClickClack_StateHeld
+ClickClack_StateHeld:
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	adds r6, r1, #0
@@ -2308,10 +2308,10 @@ _08051190:
 _08051198:
 	.word 0x087FA8B4
 _0805119C:
-	.word sub_080511A0+1
+	.word ClickClack_StateHeldStruggle+1
 
-	thumb_func_start sub_080511A0
-sub_080511A0:
+	thumb_func_start ClickClack_StateHeldStruggle
+ClickClack_StateHeldStruggle:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, [r4, #0xc]
@@ -2363,10 +2363,10 @@ _080511FC:
 _08051200:
 	.word gPlayerData
 _08051204:
-	.word sub_08051744+1
+	.word ClickClack_StateRighting+1
 
-	thumb_func_start ClickClack_State_08051208
-ClickClack_State_08051208:
+	thumb_func_start ClickClack_StateOnBack
+ClickClack_StateOnBack:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	adds r5, r1, #0
@@ -2417,10 +2417,10 @@ _08051260:
 _08051264:
 	.word 0x087FA8B4
 _08051268:
-	.word sub_08051704+1
+	.word ClickClack_StateRightingStart+1
 
-	thumb_func_start HeldEnemy_State_0805126C
-HeldEnemy_State_0805126C:
+	thumb_func_start ClickClack_StateThrown
+ClickClack_StateThrown:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	ldr r1, [r5, #0xc]
@@ -2479,7 +2479,7 @@ _080512BC:
 	ldr r0, _0805132C @ =0x000400FF
 	str r0, [r5, #0x6c]
 	adds r0, r5, #0
-	bl sub_08006070
+	bl Actor_ClearFlagBits
 	ldr r1, [r5, #0x18]
 	movs r0, #0x1f
 	strb r0, [r1, #0x10]
@@ -2515,10 +2515,10 @@ _0805132C:
 _08051330:
 	.word 0x087FA8B4
 _08051334:
-	.word sub_08051704+1
+	.word ClickClack_StateRightingStart+1
 
-	thumb_func_start HeldEnemy_State_08051338
-HeldEnemy_State_08051338:
+	thumb_func_start ClickClack_StateDropped
+ClickClack_StateDropped:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	ldr r1, [r5, #0xc]
@@ -2608,10 +2608,10 @@ _080513EC:
 _080513F0:
 	.word 0x087FA8B4
 _080513F4:
-	.word sub_08051704+1
+	.word ClickClack_StateRightingStart+1
 
-	thumb_func_start sub_080513F8
-sub_080513F8:
+	thumb_func_start ClickClack_PlayFootsteps
+ClickClack_PlayFootsteps:
 	push {r4, lr}
 	adds r2, r0, #0
 	adds r4, r1, #0
@@ -2653,8 +2653,8 @@ _0805143E:
 	bx r0
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_0805144C
-sub_0805144C:
+	thumb_func_start ClickClack_StateWalk
+ClickClack_StateWalk:
 	push {r4, r5, r6, r7, lr}
 	adds r6, r0, #0
 	adds r7, r1, #0
@@ -2696,7 +2696,7 @@ _08051470:
 	bl Motion_Apply
 	adds r0, r6, #0
 	adds r1, r7, #0
-	bl sub_080513F8
+	bl ClickClack_PlayFootsteps
 	ldr r0, [r6, #0xc]
 	movs r7, #1
 	ands r0, r7
@@ -2736,7 +2736,7 @@ _080514DE:
 _080514F0:
 	.word 0x087FA86C
 _080514F4:
-	.word sub_08051508+1
+	.word ClickClack_StateTurn+1
 _080514F8:
 	adds r0, r6, #0
 	adds r1, r4, #0
@@ -2747,8 +2747,8 @@ _08051500:
 	bx r0
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_08051508
-sub_08051508:
+	thumb_func_start ClickClack_StateTurn
+ClickClack_StateTurn:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	adds r4, r1, #0
@@ -2797,7 +2797,7 @@ _0805154C:
 _08051560:
 	adds r0, r5, #0
 	adds r1, r4, #0
-	bl sub_080513F8
+	bl ClickClack_PlayFootsteps
 	adds r4, r5, #0
 	adds r4, #0x80
 	ldr r0, [r4]
@@ -2813,10 +2813,10 @@ _08051560:
 _08051584:
 	.word 0x087FA85C
 _08051588:
-	.word sub_0805144C+1
+	.word ClickClack_StateWalk+1
 
-	thumb_func_start ClickClack_State_0805158C
-ClickClack_State_0805158C:
+	thumb_func_start ClickClack_StateDefeated
+ClickClack_StateDefeated:
 	push {r4, r5, r6, r7, lr}
 	adds r5, r0, #0
 	ldr r1, [r5, #0xc]
@@ -2916,8 +2916,8 @@ _0805165C:
 _08051660:
 	.word 0x087FA87C
 
-	thumb_func_start ClickClack_State_08051664
-ClickClack_State_08051664:
+	thumb_func_start ClickClack_StateFlipOver
+ClickClack_StateFlipOver:
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	ldr r0, [r5, #0xc]
@@ -2992,10 +2992,10 @@ _080516F8:
 _080516FC:
 	.word 0x087FA8A4
 _08051700:
-	.word ClickClack_State_08051208+1
+	.word ClickClack_StateOnBack+1
 
-	thumb_func_start sub_08051704
-sub_08051704:
+	thumb_func_start ClickClack_StateRightingStart
+ClickClack_StateRightingStart:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, [r4, #0xc]
@@ -3027,10 +3027,10 @@ _08051734:
 _0805173C:
 	.word 0x087FA894
 _08051740:
-	.word sub_08051744+1
+	.word ClickClack_StateRighting+1
 
-	thumb_func_start sub_08051744
-sub_08051744:
+	thumb_func_start ClickClack_StateRighting
+ClickClack_StateRighting:
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	ldr r0, [r5, #0xc]
@@ -3121,7 +3121,7 @@ _080517F8:
 _080517FC:
 	.word 0xFFFFF3FF
 _08051800:
-	.word sub_0805144C+1
+	.word ClickClack_StateWalk+1
 
 	thumb_func_start DkCoin_Init
 DkCoin_Init:
@@ -3180,7 +3180,7 @@ _0805186C:
 _08051870:
 	.word gBackground
 _08051874:
-	.word DkCoin_State_08051920+1
+	.word DkCoin_StateWaitChallenge+1
 _08051878:
 	ldr r0, [r4, #0xc]
 	movs r1, #0x80
@@ -3215,7 +3215,7 @@ _080518B6:
 	pop {r0}
 	bx r0
 _080518BC:
-	.word DkCoin_State_080518E0+1
+	.word DkCoin_StateIdle+1
 _080518C0:
 	.word 0xFFFFF3FF
 _080518C4:
@@ -3238,11 +3238,11 @@ DkCoin_Destroy:
 	bx lr
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start DkCoin_State_080518E0
-DkCoin_State_080518E0:
+	thumb_func_start DkCoin_StateIdle
+DkCoin_StateIdle:
 	push {r4, lr}
 	adds r4, r0, #0
-	bl DkCoin_sub_08051A6C
+	bl DkCoin_CheckCollected
 	cmp r0, #0
 	beq _0805190C
 	ldr r0, _0805191C @ =gBackground
@@ -3268,8 +3268,8 @@ _0805190C:
 _0805191C:
 	.word gBackground
 
-	thumb_func_start DkCoin_State_08051920
-DkCoin_State_08051920:
+	thumb_func_start DkCoin_StateWaitChallenge
+DkCoin_StateWaitChallenge:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	ldr r1, [r4, #0xc]
@@ -3327,7 +3327,7 @@ _08051938:
 _08051994:
 	.word gBackground
 _08051998:
-	.word DkCoin_State_08051A1C+1
+	.word DkCoin_StateCollectedInBonus+1
 _0805199C:
 	ldr r0, _080519A8 @ =0x080519AD
 _0805199E:
@@ -3338,10 +3338,10 @@ _080519A0:
 	bx r0
 	.hword 0x0000 @ alignment padding
 _080519A8:
-	.word DkCoin_State_080519AC+1
+	.word DkCoin_StateRevealed+1
 
-	thumb_func_start DkCoin_State_080519AC
-DkCoin_State_080519AC:
+	thumb_func_start DkCoin_StateRevealed
+DkCoin_StateRevealed:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r1, [r4, #0xc]
@@ -3365,7 +3365,7 @@ _080519D0:
 	movs r1, #0x40
 	bl AnimChannel_AdvanceLooped
 	adds r0, r4, #0
-	bl DkCoin_sub_08051A6C
+	bl DkCoin_CheckCollected
 	cmp r0, #0
 	beq _08051A0E
 	bl Kremkoin_StopBonusTimer
@@ -3394,8 +3394,8 @@ _08051A14:
 _08051A18:
 	.word 0xFFFFF1FF
 
-	thumb_func_start DkCoin_State_08051A1C
-DkCoin_State_08051A1C:
+	thumb_func_start DkCoin_StateCollectedInBonus
+DkCoin_StateCollectedInBonus:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r1, [r4, #0xc]
@@ -3421,7 +3421,7 @@ DkCoin_State_08051A1C:
 	str r0, [r4, #0xc]
 _08051A4A:
 	adds r0, r4, #0
-	bl DkCoin_sub_08051A6C
+	bl DkCoin_CheckCollected
 	cmp r0, #0
 	beq _08051A60
 	bl Kremkoin_StopBonusTimer
@@ -3437,8 +3437,8 @@ _08051A60:
 _08051A68:
 	.word 0xFFFFF3FF
 
-	thumb_func_start DkCoin_sub_08051A6C
-DkCoin_sub_08051A6C:
+	thumb_func_start DkCoin_CheckCollected
+DkCoin_CheckCollected:
 	push {lr}
 	ldr r0, [r0, #0x28]
 	cmp r0, #1
@@ -3614,7 +3614,7 @@ _08051B5C:
 _08051BB8:
 	.word gBackground
 _08051BBC:
-	.word Kremkoin_State_08051C58+1
+	.word Kremkoin_StateWaitChallenge+1
 _08051BC0:
 	ldr r0, _08051BCC @ =0x08051BD1
 _08051BC2:
@@ -3625,10 +3625,10 @@ _08051BC4:
 	bx r0
 	.hword 0x0000 @ alignment padding
 _08051BCC:
-	.word sub_08051BD0+1
+	.word Kremkoin_StateIdle+1
 
-	thumb_func_start sub_08051BD0
-sub_08051BD0:
+	thumb_func_start Kremkoin_StateIdle
+Kremkoin_StateIdle:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r1, [r4, #0xc]
@@ -3650,12 +3650,12 @@ sub_08051BD0:
 _08051BF4:
 	adds r0, r4, #0
 	movs r1, #0x40
-	bl sub_08006C3C
-	bl sub_0802F894
+	bl Actor_AdvanceAnimLooped
+	bl Kremkoin_sub_0802F894
 	cmp r0, #0
 	bne _08051C44
 	adds r0, r4, #0
-	bl sub_08051D2C
+	bl Kremkoin_CheckCollected
 	cmp r0, #0
 	beq _08051C44
 	bl Kremkoin_StopBonusTimer
@@ -3691,8 +3691,8 @@ _08051C50:
 _08051C54:
 	.word 0xFFFFF1FF
 
-	thumb_func_start Kremkoin_State_08051C58
-Kremkoin_State_08051C58:
+	thumb_func_start Kremkoin_StateWaitChallenge
+Kremkoin_StateWaitChallenge:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r1, [r4, #0xc]
@@ -3717,11 +3717,11 @@ Kremkoin_State_08051C58:
 	ands r0, r1
 	str r0, [r4, #0xc]
 _08051C86:
-	bl sub_0802F894
+	bl Kremkoin_sub_0802F894
 	cmp r0, #0
 	bne _08051CD4
 	adds r0, r4, #0
-	bl sub_08051D2C
+	bl Kremkoin_CheckCollected
 	cmp r0, #0
 	beq _08051CB8
 	ldr r2, _08051CB0 @ =0x00011D40
@@ -3800,8 +3800,8 @@ _08051D22:
 _08051D28:
 	.word 0xFFFFF3FF
 
-	thumb_func_start sub_08051D2C
-sub_08051D2C:
+	thumb_func_start Kremkoin_CheckCollected
+Kremkoin_CheckCollected:
 	push {lr}
 	ldr r0, [r0, #0x28]
 	cmp r0, #1
@@ -3885,7 +3885,7 @@ BananaCoin_Update:
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r1, #0x40
-	bl sub_08006C3C
+	bl Actor_AdvanceAnimLooped
 	ldr r0, [r4, #0x28]
 	cmp r0, #1
 	bne _08051DEE
@@ -4528,16 +4528,16 @@ PlayerKong_Update:
 	bl Sensor_AddGroups
 	adds r0, r6, #0
 	movs r1, #1
-	bl sub_08006088
+	bl Actor_SetFlagBit
 	adds r0, r6, #0
 	movs r1, #4
-	bl sub_08006088
+	bl Actor_SetFlagBit
 	adds r0, r6, #0
 	movs r1, #2
-	bl sub_08006088
+	bl Actor_SetFlagBit
 	adds r0, r6, #0
 	movs r1, #3
-	bl sub_08006088
+	bl Actor_SetFlagBit
 	movs r0, #0xed
 	lsls r0, r0, #1
 	adds r1, r4, r0
@@ -5087,7 +5087,7 @@ _080526CE:
 	bne _080526E2
 	ldr r1, _08052770 @ =0x000001E1
 	adds r0, r4, r1
-	bl sub_0800A6C8
+	bl Sprite_Free
 _080526E2:
 	bl Player_IsEnteringRoom
 	cmp r0, #0
@@ -5206,7 +5206,7 @@ _080527BC:
 	bge _080527CA
 	adds r0, r6, #0
 	movs r1, #3
-	bl sub_080060C0
+	bl Actor_ClearFlagBit
 _080527CA:
 	movs r1, #0xbc
 	lsls r1, r1, #1
@@ -8051,7 +8051,7 @@ _08053DF0:
 	ldr r0, _08053E14 @ =0x08044955
 	b _08053EEE
 _08053E14:
-	.word sub_08044954+1
+	.word Rattly_StateRunAway+1
 _08053E18:
 	ldr r1, _08053E34 @ =gGameState
 	adds r0, r1, #0
@@ -16050,7 +16050,7 @@ sub_08057E54:
 	adds r0, r4, r1
 	ldr r0, [r0]
 	str r6, [r4, #0x24]
-	bl sub_0804F24C
+	bl SkullCart_ReleaseRider
 	movs r1, #0xee
 	lsls r1, r1, #1
 	adds r0, r4, r1
@@ -18549,7 +18549,7 @@ PlayerKong_AnimTurn:
 	cmp r4, #0
 	bne _080590EC
 	rsbs r1, r1, #0
-	bl sub_08006C24
+	bl Actor_AdvanceAnim
 	cmp r0, #0
 	beq _08059106
 	ldr r0, [r5, #0x18]
@@ -18558,7 +18558,7 @@ PlayerKong_AnimTurn:
 	b _08059108
 _080590EC:
 	adds r0, r5, #0
-	bl sub_08006C24
+	bl Actor_AdvanceAnim
 	cmp r0, #0
 	beq _08059106
 	ldr r0, [r5, #0xc]
@@ -20720,7 +20720,7 @@ _0805A0AC:
 	ldr r0, _0805A0B0 @ =0x08049831
 	b _0805A0E0
 _0805A0B0:
-	.word PlayerKong_State_08049830+1
+	.word Crate_StateDropped+1
 _0805A0B4:
 	ldr r0, _0805A0B8 @ =0x0804C6C9
 	b _0805A0E0
@@ -20735,12 +20735,12 @@ _0805A0C4:
 	ldr r0, _0805A0C8 @ =0x08048F45
 	b _0805A0E0
 _0805A0C8:
-	.word sub_08048F44+1
+	.word Cannonball_StateDropped+1
 _0805A0CC:
 	ldr r0, _0805A0D0 @ =0x080486D9
 	b _0805A0E0
 _0805A0D0:
-	.word PlayerKong_State_080486D8+1
+	.word KrowEggProp_StateDropped+1
 _0805A0D4:
 	adds r0, r2, #0
 	adds r1, r6, #0
@@ -20774,7 +20774,7 @@ _0805A0E2:
 	bx r0
 	.hword 0x0000 @ alignment padding
 _0805A110:
-	.word sub_08047D78+1
+	.word TreasureChest_StateDropped+1
 
 	thumb_func_start PlayerKong_AnimBall
 PlayerKong_AnimBall:
@@ -29687,7 +29687,7 @@ _0805E39E:
 	b _0805E4B8
 	.hword 0x0000 @ alignment padding
 _0805E3B0:
-	.word sub_080453B4+1
+	.word Rambi_SetUnridden+1
 _0805E3B4:
 	ldr r0, _0805E3CC @ =gGameState
 	adds r0, #0x80
@@ -29769,7 +29769,7 @@ _0805E432:
 	ldr r0, _0805E44C @ =0x08044899
 	b _0805E4B8
 _0805E44C:
-	.word sub_08044898+1
+	.word Rattly_SetUnridden+1
 _0805E450:
 	ldr r0, _0805E468 @ =gGameState
 	adds r0, #0x80
@@ -30921,7 +30921,7 @@ _0805ECC8:
 	bne _0805ECEA
 	adds r0, r5, #0
 	adds r1, r6, #0
-	bl sub_080456B4
+	bl Rambi_PlayFootsteps
 _0805ECEA:
 	pop {r4, r5, r6}
 	pop {r0}
@@ -30965,7 +30965,7 @@ _0805ED26:
 	movs r1, #0x40
 	rsbs r1, r1, #0
 	adds r0, r4, #0
-	bl sub_08006C24
+	bl Actor_AdvanceAnim
 	b _0805ED54
 _0805ED3C:
 	.word 0x087FB208
@@ -30978,7 +30978,7 @@ _0805ED40:
 	bgt _0805ED5C
 	adds r0, r4, #0
 	movs r1, #0x40
-	bl sub_08006C24
+	bl Actor_AdvanceAnim
 _0805ED54:
 	ldr r1, [r4, #0x18]
 	movs r0, #0
@@ -31437,7 +31437,7 @@ _0805F086:
 	bne _0805F0A8
 	adds r0, r5, #0
 	adds r1, r6, #0
-	bl sub_080456B4
+	bl Rambi_PlayFootsteps
 _0805F0A8:
 	pop {r4, r5, r6}
 	pop {r0}
@@ -32531,7 +32531,7 @@ _0805F8B4:
 	bne _0805F8D6
 	adds r0, r5, #0
 	adds r1, r6, #0
-	bl sub_080456B4
+	bl Rambi_PlayFootsteps
 _0805F8D6:
 	pop {r4, r5, r6}
 	pop {r0}

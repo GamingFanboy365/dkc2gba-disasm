@@ -261,14 +261,19 @@
 08006004 Sensor_AddGroup                 ; [dkc3 call 1.00]
 0800601C Sensor_HasGroup                 ; [dkc3 neigh 0.82]
 08006034 Sensor_AddGroups                ; [dkc3 neigh 0.84]
+08006070 Actor_ClearFlagBits             ; [read]
+08006088 Actor_SetFlagBit                ; [read]
 080060A0 Mover_AddSolidTypes             ; [dkc3 neigh 1.00]
+080060C0 Actor_ClearFlagBit              ; [read]
 080060D8 HotAirBalloon_sub_080060D8      ; auto.
 080063DC Hitbox_Init                     ; [read]
 08006978 Mover_Move                      ; [dkc3 refs 0.52]
 08006A70 Solids_GetTopAt                 ; [dkc3 call 0.82]
 08006AE4 SkullCart_sub_08006AE4          ; auto.
 08006BAC Motion_SyncFacingFlag           ; [dkc3 global 0.88]
-08006C60 StarBarrel_sub_08006C60         ; auto.
+08006C24 Actor_AdvanceAnim               ; [read]
+08006C3C Actor_AdvanceAnimLooped         ; [read]
+08006C60 Actor_AdvanceAnimRange          ; [read]
 08006C6C Actor_GetAnimFrameCount         ; [dkc3 global 0.92]
 08006CBC Actor_SetScriptKeepTime         ; [read]
 08006CC8 Actor_SetScript                 ; [read]
@@ -356,6 +361,7 @@
 08008AF0 Sprite_CreateCustom             ; [dkc3 refs 0.54]
 08008EA4 AnimBank_GetFrameCount          ; [dkc3 exact 1.00]
 08008EC0 AnimBank_GetAnimCount           ; [dkc3 refs 1.00]
+08008ECC Sprite_Draw                     ; [read]
 08008FAC SpriteList_Remove               ; [dkc3 global 0.94]
 08008FE0 SpriteList_InsertAfter          ; [dkc3 global 0.86]
 08009010 SpriteList_InsertBefore         ; [dkc3 global 0.87]
@@ -364,6 +370,7 @@
 080090C4 AnimBank_GetFrameTile           ; [dkc3 global 0.93]
 0800A160 Sprite_UpdatePalette            ; [dkc3 global 0.90]
 0800A640 Sprites_DestroyAll              ; [dkc3 neigh 0.96]
+0800A6C8 Sprite_Free                     ; [read]
 0800A714 Sprite_Destroy                  ; [dkc3 call 0.71]
 0800A790 Oam_FinishFrame                 ; [dkc3 call 0.75]
 0800A848 ObjTileQueue_Add                ; [dkc3 refs 0.70]
@@ -388,6 +395,7 @@
 0800B264 ObjVram_Alloc                   ; [dkc3 neigh 1.00]
 0800B278 ObjVram_Free                    ; [dkc3 call 1.00]
 0800B424 GetAnimBank                     ; [dkc3 exact 1.00]
+0800B454 Sprite_CopyAttributes           ; [read]
 0800B49C Sprite_SetAnimFrame             ; [dkc3 refs 0.50]
 0800B4E8 Sprite_SetFrame                 ; [dkc3 refs 0.52]
 0800B528 Sprite_SetPalette               ; [dkc3 refs 0.72]
@@ -958,6 +966,7 @@
 0802F480 EnterGameMode3                  ; [dkc3 global 0.79]
 0802F7A8 BonusRoom_FlushFrame            ; [dkc3 call 1.00]
 0802F810 Bonus_IsChallengeComplete       ; [dkc3 global 0.78]
+0802F894 Kremkoin_sub_0802F894           ; auto.
 0802F8C4 LevelPause_sub_0802F8C4         ; auto.
 0802F904 BonusRoom_Win                   ; [dkc3 refs 0.80]
 0802F914 BonusRoom_Fail                  ; [dkc3 call 0.80]
@@ -1027,65 +1036,72 @@
 080331F8 Snd_ResetTrackVolumes           ; [dkc3 call 1.00]
 08033206 Snd_ResetTrackPans              ; [dkc3 call 0.86]
 080435E4 GetFont                         ; [dkc3 call 1.00]
-080435F8 GameLoop_sub_080435F8           ; auto.
+080435F8 GameLoop_LoadTextGroups         ; [read]
 0804371C AnimalBarrel_Init               ; actor class 67
 0804378C AnimalBarrel_Update             ; actor class 67
 0804385C AnimalBarrel_Destroy            ; actor class 67
-08043860 AnimalBarrel_sub_08043860       ; auto.
+08043860 AnimalBarrel_HandleMessage      ; [read]
 080438B0 AnimalBarrel_StateNone          ; [read]
 080438B4 AnimalBarrel_StateEntered       ; [dkc3 global 0.87; DKC3 name EnguardeBarrel_StateEntered]
 08043944 NoAnimalSign_Init               ; actor class 65
 0804399C NoAnimalSign_Update             ; actor class 65
 08043B5C NoAnimalSign_Destroy            ; actor class 65
-08043B60 NoAnimalSign_sub_08043B60       ; auto.
-08043B9C AnimalBuddy_sub_08043B9C        ; auto.
+08043B60 NoAnimalSign_HandleMessage      ; [read]
+08043B9C AnimalBuddy_ReplaceWithPrize    ; [read]
 08043CF4 NoAnimalSignPrize_Init          ; actor class 66
 08043D4C NoAnimalSignPrize_Update        ; actor class 66
 08043DF4 NoAnimalSignPrize_Destroy       ; actor class 66
-08043DF8 NoAnimalSignPrize_sub_08043DF8  ; auto.
+08043DF8 NoAnimalSignPrize_Release       ; [read]
 08043EDC AnimalCrate_Init                ; actor class 61
 08043F64 AnimalCrate_Update              ; actor class 61
 08043FF8 AnimalCrate_Destroy             ; actor class 61
 08043FFC AnimalCrate_GetIconBank         ; [dkc3 global 0.74; DKC3 name EllieCrate_GetIconBank]
-08044050 AnimalCrate_sub_08044050        ; auto.
+08044050 AnimalCrate_Break               ; [read]
 08044194 Glimmer_Init                    ; actor class 83
 08044218 Glimmer_Update                  ; actor class 83
 08044248 Glimmer_CalcScreenLines         ; [dkc3 global 0.95; DKC3 name UnusedFollower_CalcScreenLines]
 08044440 Glimmer_Destroy                 ; actor class 83
 08044444 Glimmer_StateFollow             ; [dkc3 global 0.81; DKC3 name UnusedFollower_StateFollow]
-08044594 Glimmer_sub_08044594            ; auto.
+08044594 Glimmer_AnimSwim                ; [read]
 080445AC Glimmer_MoveToward              ; [dkc3 global 0.88; DKC3 name UnusedFollower_MoveToward]
 08044684 Rattly_Init                     ; actor class 23
 08044750 Rattly_Update                   ; actor class 23
 08044814 Rattly_Destroy                  ; actor class 23
-08044818 Rattly_sub_08044818             ; auto.
-080448DC Player_State_080448DC           ; auto.
+08044818 Rattly_HandleContacts           ; [read]
+08044898 Rattly_SetUnridden              ; [read]
+080448DC Rattly_StateRidden              ; [read]
+08044954 Rattly_StateRunAway             ; [read]
+08044AC8 Rattly_AnimRise                 ; [read]
+08044AEC Rattly_AnimLand                 ; [read]
+08044B14 Rattly_RunAwayAccel             ; [read]
 08044B5C Enguarde_Init                   ; actor class 24
 08044BEC Enguarde_Update                 ; actor class 24
 08044C78 Enguarde_Destroy                ; actor class 24
-08044C7C Enguarde_sub_08044C7C           ; auto.
+08044C7C Enguarde_HandleContacts         ; [read]
 08044E04 Enguarde_StateIdle              ; [dkc3 global 0.83]
 08044EC4 Enguarde_StateRidden            ; [dkc3 refs 0.66]
 08044F3C Enguarde_StateSwimAway          ; [dkc3 global 0.88]
 0804509C Enguarde_UpdateSwimAnim         ; [dkc3 call 0.90]
-080450C8 Enguarde_sub_080450C8           ; auto.
+080450C8 Enguarde_AnimTurnAway           ; [read]
 080450F0 Enguarde_SwimAwayAccel          ; [dkc3 call 0.79]
 08045138 Enguarde_SwimAwayStub           ; [dkc3 call 1.00]
 0804513C Rambi_Init                      ; actor class 22
 080451FC Rambi_Update                    ; actor class 22
 080452C0 Rambi_Destroy                   ; actor class 22
-080452C4 Rambi_sub_080452C4              ; auto.
-08045430 Player_State_08045430           ; auto.
+080452C4 Rambi_HandleContacts            ; [read]
+080453B4 Rambi_SetUnridden               ; [read]
+08045430 Rambi_StateRidden               ; [read]
 080454AC Rambi_StateRunAway              ; [dkc3 global 0.81; DKC3 name Ellie_StateRunAway]
 080455E4 Rambi_UpdateWalkAnim            ; [dkc3 neigh 0.91; DKC3 name Ellie_UpdateWalkAnim]
 08045618 Rambi_PlayTurnAnim              ; [dkc3 refs 0.80; DKC3 name Ellie_PlayTurnAnim]
 0804566C Rambi_RunAwayAccel              ; [dkc3 call 0.79; DKC3 name Ellie_RunAwayAccel]
+080456B4 Rambi_PlayFootsteps             ; [read]
 0804570C Squitter_Init                   ; actor class 27
 08045808 Squitter_Update                 ; actor class 27
 080458C0 Squitter_Destroy                ; actor class 27
 080458C4 Squitter_PreStateStub           ; [dkc3 refs 1.00]
 080458C8 Squitter_StateIdle              ; [dkc3 refs 0.63]
-0804591C Player_State_0804591C           ; auto.
+0804591C Squitter_StateRidden            ; [read]
 0804595C Squitter_StateRunAway           ; [dkc3 global 0.82]
 08045A40 Squitter_UpdateWalkAnim         ; [dkc3 global 0.90]
 08045A6C Squitter_RunAwayAccel           ; [dkc3 call 0.79]
@@ -1094,51 +1110,55 @@
 08045C4C Squawks_Destroy                 ; actor class 25, 26
 08045C50 Squawks_PreStateStub            ; [dkc3 call 1.00]
 08045C54 Squawks_StateIdle               ; [dkc3 refs 0.60]
-08045CC0 Player_State_08045CC0           ; auto.
+08045CC0 Squawks_StateRidden             ; [read]
+08045D00 Squawks_StateLeave              ; [read]
 08045DA0 AnimalBuddy_CheckNoAnimalSign   ; [dkc3 call 0.72]
 08045DEC Actor_IsNearView                ; [dkc3 call 1.00]
 08045E2C Squitter_FaceMoveDirection      ; [dkc3 call 0.78]
 08045E50 BonusRoom_IsEnemyGoalMet        ; [dkc3 exact 1.00]
+08045E6C Room_CountPlacedEnemies         ; [read]
+08045EF8 Room_CountLiveEnemies           ; [read]
 08045F98 Class_IsDefeatableEnemy         ; [dkc3 neigh 1.00]
+0804613C ExtraLifeBalloon_SpawnThrown    ; [read]
 080461B0 ExtraLifeBalloon_Init4          ; actor class 4, 7
 08046278 ExtraLifeBalloon_Init5          ; actor class 5, 8
 08046318 ExtraLifeBalloon_Init6          ; actor class 6, 9
 080463B8 ExtraLifeBalloon_Update         ; actor class 4, 5, 6, 7, 8, 9
 080464A4 ExtraLifeBalloon_Destroy        ; actor class 4, 5, 6, 7, 8, 9
-080464A8 ExtraLifeBalloon_sub_080464A8   ; auto.
+080464A8 ExtraLifeBalloon_HandleMessage  ; [read]
 080464CC ExtraLifeBalloon_StateFloat     ; [dkc3 global 0.81]
 080464F4 ExtraLifeBalloon_StateCollected ; [dkc3 global 0.79]
 08046614 KongCannon_Init                 ; actor class 73
 080466A8 KongCannon_Update               ; actor class 73
 0804681C KongCannon_Destroy              ; actor class 73
 0804682C KongCannon_sub_0804682C         ; auto.
-08046840 KongCannon_sub_08046840         ; auto.
-08046870 KongCannon_State_08046870       ; auto.
-0804687C KongCannon_sub_0804687C         ; auto.
-08046900 KongCannon_sub_08046900         ; auto.
+08046840 KongCannon_CarryRider           ; [read]
+08046870 KongCannon_StateMain            ; [read]
+0804687C KongCannon_HandleMessage        ; [read]
+08046900 KongCannon_SpawnSmoke           ; [read]
 08046948 Barrel80_Init                   ; actor class 80
 080469A0 Barrel80_Update                 ; actor class 80
 08046A14 Barrel80_Destroy                ; actor class 80
-08046A18 Barrel_sub_08046A18             ; auto.
-08046A48 Barrel_sub_08046A48             ; auto.
-08046A78 Barrel_State_08046A78           ; auto.
-08046AF8 Barrel_State_08046AF8           ; auto.
-08046BF0 Barrel_sub_08046BF0             ; auto.
-08046C58 Barrel_sub_08046C58             ; auto.
+08046A18 Barrel80_ReadPlacement          ; [read]
+08046A48 Barrel80_HandleMessage          ; [read]
+08046A78 Barrel80_StateRespawn           ; [read]
+08046AF8 Barrel80_StateMain              ; [read]
+08046BF0 Barrel80_DrawFrame              ; [read]
+08046C58 Barrel80_DrawCountdown          ; [read]
 08046D00 Barrel70_Init                   ; actor class 70
 08046D0C Barrel70_Update                 ; actor class 70
 08046D18 Barrel70_Destroy                ; actor class 70
 08046D1C Barrel71_Init                   ; actor class 71
 08046D28 Barrel71_Update                 ; actor class 71
 08046D34 Barrel71_Destroy                ; actor class 71
-08046D40 Barrel_sub_08046D40             ; auto.
-08046DAC Barrel_sub_08046DAC             ; auto.
-08046E70 Barrel_sub_08046E70             ; auto.
+08046D40 Barrel70_InitCommon             ; [read]
+08046DAC Barrel70_UpdateCommon           ; [read]
+08046E70 Barrel71_DestroyStub            ; [read]
 08046E74 Barrel_sub_08046E74             ; auto.
-08046E98 Barrel_sub_08046E98             ; auto.
-08046EC4 Barrel_State_08046EC4           ; auto.
-08046ED0 Barrel_sub_08046ED0             ; auto.
-08046EF4 Barrel_sub_08046EF4             ; auto.
+08046E98 Barrel70_CarryRider             ; [read]
+08046EC4 Barrel70_StateMain              ; [read]
+08046ED0 Barrel70_HandleMessage          ; [read]
+08046EF4 Barrel70_SpawnSmoke             ; [read]
 08046FF4 InvincibilityBarrel_Init        ; actor class 68
 08047048 InvincibilityBarrel_Update      ; actor class 68
 0804705C InvincibilityBarrel_Destroy     ; actor class 68
@@ -1147,10 +1167,10 @@
 080470F0 RotatableBarrel_Update          ; actor class 39
 080471A0 RotatableBarrel_Destroy         ; actor class 39
 080471A4 RotatableBarrel_ReadPlacement   ; [dkc3 global 0.99]
-08047250 RotatableBarrel_sub_08047250    ; auto.
+08047250 RotatableBarrel_HandleMessage   ; [read]
 08047288 RotatableBarrel_StateIdle       ; [dkc3 global 0.91]
 0804731C RotatableBarrel_StateOccupied   ; [dkc3 global 0.84]
-0804749C RotatableBarrel_sub_0804749C    ; auto.
+0804749C RotatableBarrel_DrawFrame       ; [read]
 08047508 RotatableBarrel_DrawDigitOverlay; [dkc3 call 0.70]
 080475B8 RotatableBarrel_UpdatePath      ; [dkc3 exact 1.00]
 08047674 RotatableBarrel_StepPathX       ; [dkc3 call 1.00]
@@ -1158,35 +1178,64 @@
 080477C4 TreasureChest_Init              ; actor class 45
 08047888 TreasureChest_Update            ; actor class 45
 08047998 TreasureChest_Destroy           ; actor class 45
-0804799C TreasureChest_sub_0804799C      ; auto.
-08047DF0 TreasureChest_State_08047DF0    ; auto.
-08047E70 TreasureChest_sub_08047E70      ; auto.
-080481EC TreasureChest_sub_080481EC      ; auto.
+0804799C TreasureChest_HandleContacts    ; [read]
+08047BD4 TreasureChest_StateIdle         ; [read]
+08047C38 TreasureChest_StateHeld         ; [read]
+08047C68 TreasureChest_StateThrown       ; [read]
+08047D4C TreasureChest_StopOnGround      ; [read]
+08047D78 TreasureChest_StateDropped      ; [read]
+08047DF0 TreasureChest_StateBreak        ; [read]
+08047E70 TreasureChest_ReleaseContents   ; [read]
+080481EC TreasureChest_SpawnBreakEffects ; [read]
 08048354 KrowEggProp_Init                ; actor class 43
 080483F8 KrowEggProp_Update              ; actor class 43
 080484C4 KrowEggProp_Destroy             ; actor class 43
-080484C8 KrowEggProp_sub_080484C8        ; auto.
-080486D8 PlayerKong_State_080486D8       ; auto.
+080484C8 KrowEggProp_HandleContacts      ; [read]
+080485B0 KrowEggProp_StateIdle           ; [read]
+08048600 KrowEggProp_StateHeld           ; [read]
+08048630 KrowEggProp_StateThrown         ; [read]
+080486D8 KrowEggProp_StateDropped        ; [read]
+0804879C KrowEggProp_Break               ; [read]
+080487A8 KrowEggProp_SetThrowVelocity    ; [read]
+080487E0 KrowEggProp_UpdateThrownVelocity; [read]
 08048824 Cannonball_Init                 ; actor class 42
 080488F8 Cannonball_Update               ; actor class 42
 08048A34 Cannonball_Destroy              ; actor class 42
-08048A38 Cannonball_sub_08048A38         ; auto.
-080490CC Cannonball_State_080490CC       ; auto.
-08049264 KerozeneHead_sub_08049264       ; auto.
+08048A38 Cannonball_HandleContacts       ; [read]
+08048D5C Cannonball_StateIdle            ; [read]
+08048DC0 Cannonball_StateHeld            ; [read]
+08048DF8 Cannonball_StateShatter         ; [read]
+08048E24 Cannonball_StateThrown          ; [read]
+08048F18 Cannonball_StopOnGround         ; [read]
+08048F44 Cannonball_StateDropped         ; [read]
+08048FD4 Cannonball_StateBounceOff       ; [read]
+08049054 Cannonball_StateBounceToIdle    ; [read]
+080490CC Cannonball_StateFallAway        ; [read]
+0804912C Cannonball_AnimateRoll          ; [read]
+08049174 Cannonball_SpawnFragments       ; [read]
+08049264 KerozeneHead_HitWithCannonball  ; [read]
+08049294 KerozeneHead_ShatterCannonball  ; [read]
 080492B0 Crate_Init                      ; actor class 20
 08049368 Crate_Update                    ; actor class 20
 08049448 Crate_Destroy                   ; actor class 20
-0804944C Crate_sub_0804944C              ; auto.
-08049830 PlayerKong_State_08049830       ; auto.
+0804944C Crate_HandleContacts            ; [read]
+0804967C Crate_StateIdle                 ; [read]
+080496D0 Crate_StateHeld                 ; [read]
+08049700 Crate_SetThrowVelocity          ; [read]
+08049774 Crate_StateThrown               ; [read]
+08049830 Crate_StateDropped              ; [read]
+08049910 Crate_Break                     ; [read]
 0804991C Barrel_Init                     ; actor class 19
 080499E4 Barrel_Update                   ; actor class 19
 08049AC8 Barrel_Destroy                  ; actor class 19
-08049ADC Barrel_sub_08049ADC             ; auto.
+08049ADC Barrel_HandleContacts           ; [read]
+08049D44 Barrel_StateIdle                ; [read]
 08049D98 Barrel_StateHeld                ; [dkc3 global 0.74; DKC3 name Barrel20_StateHeld]
 08049DD8 Barrel_Drop                     ; [dkc3 neigh 1.00; DKC3 name Barrel20_Drop]
 08049DF8 Barrel_StateThrown              ; [dkc3 global 0.74; DKC3 name Barrel20_StateThrown]
 08049F3C Barrel_UpdateRollSfx            ; [dkc3 global 1.00; DKC3 name Barrel20_UpdateRollSfx]
 08049F94 Barrel_StateRoll                ; [dkc3 neigh 0.83; DKC3 name Barrel20_StateRoll]
+0804A074 Barrel_Break                    ; [read]
 0804A084 Barrel_SpawnBreakEffects        ; [dkc3 global 1.00]
 0804A0DC Barrel_SpawnBreakDebris         ; [dkc3 global 1.00]
 0804A10C Barrel_SpawnDebris              ; [dkc3 call 1.00]
@@ -1194,9 +1243,12 @@
 0804A31C ReturnBarrel_Update             ; actor class 21
 0804A384 ReturnBarrel_Destroy            ; actor class 21
 0804A388 ReturnBarrel_BreakStub          ; [dkc3 refs 1.00]
+0804A38C ReturnBarrel_BreakRight         ; [read]
+0804A398 ReturnBarrel_BreakLeft          ; [read]
+0804A3A8 ReturnBarrel_BreakStub2         ; [read]
 0804A3B0 ReturnBarrel_ReadPlacement      ; [dkc3 global 0.94]
 0804A3F4 ReturnBarrel_UpdateFireTimer    ; [dkc3 global 0.95]
-0804A420 ReturnBarrel_sub_0804A420       ; auto.
+0804A420 ReturnBarrel_HandleMessage      ; [read]
 0804A428 SmokePuff_Init                  ; actor class 40
 0804A470 SmokePuff_Update                ; actor class 40
 0804A4A0 SmokePuff_Destroy               ; actor class 40
@@ -1213,6 +1265,7 @@
 0804AB0C BarrelCannon_HandleMessage      ; [dkc3 call 0.84; DKC3 name Barrel32_HandleMessage]
 0804AB38 Barrel_GetAimDir8               ; [dkc3 global 0.98]
 0804ABD4 Barrel_GetDiagonalDir           ; [dkc3 global 0.97]
+0804AC28 Barrel_SpawnLaunchSmoke         ; [read]
 0804AD20 AutoFireBarrel_Init             ; actor class 35
 0804AD8C AutoFireBarrel_Update           ; actor class 35
 0804AE44 AutoFireBarrel_Destroy          ; actor class 35
@@ -1230,57 +1283,64 @@
 0804B3EC ArrowBarrel_UpdateFireTimer     ; [dkc3 global 0.96]
 0804B424 ArrowBarrel_StateMain           ; [dkc3 neigh 1.00]
 0804B430 ArrowBarrel_HandleMessage       ; [dkc3 call 0.81]
-0804B454 ArrowBarrel_sub_0804B454        ; auto.
+0804B454 ArrowBarrel_SpawnLaunchSmoke    ; [read]
 0804B554 StarBarrel_Init                 ; actor class 14
 0804B5F4 StarBarrel_Update               ; actor class 14
 0804B610 StarBarrel_Destroy              ; actor class 14
 0804B614 StarBarrel_HandleMessage        ; [dkc3 global 0.91]
 0804B678 StarBarrel_StateRestart         ; [dkc3 global 0.77]
-0804B99C StarBarrel_State_0804B99C       ; auto.
+0804B99C StarBarrel_StateIdle            ; [read]
 0804B9A8 StarBarrel_SetCheckpoint        ; [dkc3 global 0.89]
-0804B9EC StarBarrel_State_0804B9EC       ; auto.
+0804B9EC StarBarrel_StateBreak           ; [read]
 0804BA6C Effect_SpawnSplinters           ; [dkc3 refs 0.87]
-0804BC0C StarBarrel_sub_0804BC0C         ; auto.
-0804BCF8 StarBarrel_sub_0804BCF8         ; auto.
-0804BD5C StarBarrel_sub_0804BD5C         ; auto.
+0804BC0C StarBarrel_SpawnStars           ; [read]
+0804BCF8 StarBarrel_CreateStar           ; [read]
+0804BD5C StarBarrel_DrawStars            ; [read]
 0804BDE4 BonusBarrel_Init                ; actor class 16
 0804BE48 BonusBarrel_Update              ; actor class 16
 0804BED4 BonusBarrel_Destroy             ; actor class 16
-0804BEF0 BonusBarrel_sub_0804BEF0        ; auto.
+0804BEF0 BonusBarrel_HandleMessage       ; [read]
 0804BF44 WarpBarrel_Init                 ; actor class 30
 0804BFCC WarpBarrel_Update               ; actor class 30
 0804C094 WarpBarrel_Destroy              ; actor class 30
-0804C0B0 WarpBarrel_sub_0804C0B0         ; auto.
+0804C0B0 WarpBarrel_HandleMessage        ; [read]
 0804C170 TntBarrel_Init                  ; actor class 15
 0804C234 TntBarrel_Update                ; actor class 15
 0804C31C TntBarrel_Destroy               ; actor class 15
-0804C320 TntBarrel_sub_0804C320          ; auto.
+0804C320 TntBarrel_HandleContacts        ; [read]
 0804C584 TntBarrel_StateIdle             ; [read]
+0804C5D8 TntBarrel_StateHeld             ; [read]
 0804C608 TntBarrel_StateThrown           ; [dkc3 global 0.89]
 0804C6C8 TntBarrel_StateDropped          ; [dkc3 global 0.86]
 0804C79C TntBarrel_StateExplode          ; [dkc3 global 0.80]
 0804C8BC DkBarrel17_Init                 ; actor class 17
 0804C9B8 DkBarrel17_Update               ; actor class 17
+0804CAB8 DkBarrel_sub_0804CAB8           ; auto.
+0804CB0C DkBarrel_UpdateBlink            ; [read]
 0804CC74 DkBarrel17_Destroy              ; actor class 17
-0804CC90 DkBarrel_sub_0804CC90           ; auto.
+0804CC90 DkBarrel_HandleContacts         ; [read]
+0804CF04 Barrel_UnusedReturn0            ; [read]
+0804CF08 DkBarrel_StateIdle              ; [read]
+0804CF70 DkBarrel_StateHeld              ; [read]
 0804CFA0 DkBarrel_StateThrown            ; [dkc3 refs 0.58]
 0804D05C DkBarrel_StateDropped           ; [dkc3 refs 0.76]
-0804D144 DkBarrel_sub_0804D144           ; auto.
+0804D144 DkBarrel_BreakAndRelease        ; [read]
 0804D170 DkBarrel18_Init                 ; actor class 18
 0804D228 DkBarrel18_Update               ; actor class 18
 0804D250 DkBarrel18_Destroy              ; actor class 18
-0804D278 DkBarrel_sub_0804D278           ; auto.
+0804D278 DkBarrel_HandleFixedContacts    ; [read]
 0804D2DC AnimalBuddy_GetHudIconAnim      ; [dkc3 global 0.81]
-0804D338 DkBarrel_sub_0804D338           ; auto.
+0804D338 DkBarrel_RestorePartner         ; [read]
 0804D378 DkBarrel_CanRestorePartner      ; [dkc3 global 0.91]
 0804D3A4 Barrel_AnimateRoll              ; [dkc3 refs 0.68]
+0804D3EC Actor_SavePlacementPos          ; [read]
 0804D410 Barrel_InitHeldHitbox           ; [dkc3 global 0.78]
 0804D440 Barrel_UpdateThrownVelX         ; [dkc3 global 0.94]
 0804D494 Barrel_ApplyFriction            ; [dkc3 call 1.00]
 0804D4BC Barrel_SetStateThrown           ; [dkc3 neigh 1.00]
 0804D4E0 Barrel_SetStateRoll             ; [dkc3 neigh 1.00]
 0804D504 Barrel_BreakOrExplode           ; [dkc3 global 0.85]
-0804D538 AmbientCritter_sub_0804D538     ; auto.
+0804D538 AmbientCritter_InitCommon       ; [read]
 0804D59C AmbientCritter_Init268          ; actor class 268
 0804D5E0 AmbientCritter_Init264          ; actor class 264
 0804D5F8 AmbientCritter_Init267          ; actor class 267
@@ -1288,34 +1348,34 @@
 0804D628 AmbientCritter_Init266          ; actor class 266
 0804D640 AmbientCritter_Update           ; actor class 264, 265, 266, 267, 268
 0804D658 AmbientCritter_Destroy          ; actor class 264, 265, 266, 267, 268
-0804D65C AmbientCritter_State_0804D65C   ; auto.
-0804D6D0 AmbientCritter_State_0804D6D0   ; auto.
+0804D65C AmbientCritter_StateWalkC       ; [read]
+0804D6D0 AmbientCritter_StateWalkD       ; [read]
 0804D788 AmbientCritter_StateIdleC       ; [dkc3 global 0.88; DKC3 name UnusedCritter_StateIdleC]
 0804D7D4 AmbientCritter_StateWalkB       ; [dkc3 neigh 0.80; DKC3 name UnusedCritter_StateWalkB]
 0804D848 AmbientCritter_StateWalkE       ; [dkc3 neigh 0.75; DKC3 name UnusedCritter_StateWalkE]
 0804D8D8 AmbientCritter_StateWalkA       ; [dkc3 global 0.76; DKC3 name UnusedCritter_StateWalkA]
-0804D970 AmbientCritter_State_0804D970   ; auto.
+0804D970 AmbientCritter_StatePauseA      ; [read]
 0804D9F8 AmbientCritter_StateTurnB       ; [dkc3 neigh 0.76; DKC3 name UnusedCritter_StateTurnB]
 0804DA74 AmbientCritter_StateTurnE       ; [dkc3 neigh 0.76; DKC3 name UnusedCritter_StateTurnE]
 0804DAF0 AmbientCritter_StateTurnA       ; [dkc3 neigh 0.76; DKC3 name UnusedCritter_StateTurnA]
-0804DB6C AmbientFlyer_sub_0804DB6C       ; auto.
+0804DB6C AmbientFlyer_InitCommon         ; [read]
 0804DBC0 AmbientFlyer_Init269            ; actor class 269
 0804DBD8 AmbientFlyer_Init270            ; actor class 270
 0804DBF0 AmbientFlyer_Update             ; actor class 269, 270
 0804DBFC AmbientFlyer_Destroy            ; actor class 269, 270
-0804DC00 AmbientFlyer_State_0804DC00     ; auto.
-0804DC38 AmbientFlyer_State_0804DC38     ; auto.
+0804DC00 AmbientFlyer_StateFlyA          ; [read]
+0804DC38 AmbientFlyer_StateFlyB          ; [read]
 0804DC70 PathCritter_Init                ; actor class 271
 0804DCEC PathCritter_Update              ; actor class 271
 0804DCFC PathCritter_Destroy             ; actor class 271
 0804DD00 PathCritter_StateFollow         ; [dkc3 global 0.82; DKC3 name UnusedPathCritter_StateFollow]
 0804DD70 PathCritter_StatePause          ; [dkc3 global 0.75; DKC3 name UnusedPathCritter_StatePause]
 0804DDB0 PathCritter_StateDrift          ; [dkc3 global 0.85; DKC3 name UnusedPathCritter_StateDrift]
-0804DDEC AmbientFish_sub_0804DDEC        ; auto.
+0804DDEC AmbientFish_InitCommon          ; [read]
 0804DE54 AmbientFish_Init                ; actor class 261, 262, 263
 0804DE70 AmbientFish_Update              ; actor class 261, 262, 263
 0804DEA8 AmbientFish_Destroy             ; actor class 261, 262, 263
-0804DEAC AmbientFish_State_0804DEAC      ; auto.
+0804DEAC AmbientFish_StateSwim           ; [read]
 0804DF04 DarkCover_Init                  ; actor class 49, 50, 51, 52, 53, 54, 55, 56
 0804DF70 DarkCover_Update                ; actor class 49, 50, 51, 52, 53, 54, 55, 56
 0804DF74 DarkCover_Destroy               ; actor class 49, 50, 51, 52, 53, 54, 55, 56
@@ -1324,13 +1384,17 @@
 0804E048 Lockjaw124_Init                 ; actor class 124
 0804E0E0 Lockjaw124_Update               ; actor class 124
 0804E134 Lockjaw124_Destroy              ; actor class 124
-0804E148 WaterArea_sub_0804E148          ; auto.
-0804E1BC WaterArea_sub_0804E1BC          ; auto.
-0804E290 Lockjaw_sub_0804E290            ; auto.
-0804E500 WaterArea_State_0804E500        ; auto.
+0804E148 WaterArea_SpawnLockjaw          ; [read]
+0804E1BC WaterArea_CheckLockjawGone      ; [read]
+0804E1E0 Lockjaw124_MoveWithPlayer       ; [read]
+0804E230 Lockjaw_sub_0804E230            ; auto.
+0804E290 Lockjaw124_Animate              ; [read]
+0804E3A8 Lockjaw124_StateChaseSlow       ; [read]
+0804E454 Lockjaw124_StateChaseFast       ; [read]
+0804E500 Lockjaw124_StateLeave           ; [read]
 0804E534 BananaBunchPickup_Init          ; actor class 31
 0804E59C BananaBunchPickup_Update        ; actor class 31
-0804E674 BananaBunchPickup_sub_0804E674  ; auto.
+0804E674 BananaBunchPickup_HandleMessage ; [read]
 0804E6AC BananaBunchPickup_Destroy       ; actor class 31
 0804E6B0 BananaBunch_Init                ; actor class 84
 0804E6C0 BananaBunch_Update              ; actor class 84
@@ -1343,6 +1407,7 @@
 0804E88C Banana_Update                   ; actor class 33
 0804E8A4 Banana_CheckCollected           ; [dkc3 global 0.93]
 0804E8F4 Banana_Destroy                  ; actor class 33
+0804E8F8 BananaBunchPickup_SpawnThrown   ; [read]
 0804E970 PhotoCamera_Init                ; actor class 169
 0804EA04 PhotoCamera_Update              ; actor class 169
 0804EA3C PhotoCamera_Destroy             ; actor class 169
@@ -1351,7 +1416,7 @@
 0804EA78 HeldEnemy_SetHeldState          ; [dkc3 neigh 0.82]
 0804EAAC HeldEnemy_SetPutDownState       ; [dkc3 call 0.82]
 0804EAE0 HeldEnemy_SetThrownState        ; [dkc3 neigh 0.82]
-0804EB14 SkullCart_sub_0804EB14          ; auto.
+0804EB14 SkullCart_InitCommon            ; [read]
 0804EBA8 SkullCart_Init174               ; actor class 174
 0804EBC4 SkullCart_Init175               ; actor class 175
 0804EC64 SkullCart_Init176               ; actor class 176
@@ -1361,71 +1426,110 @@
 0804ED20 SkullCart_Init196               ; actor class 196
 0804ED40 SkullCart_Update                ; actor class 174, 175, 176, 193, 194, 195, 196
 0804EE74 SkullCart_Destroy               ; actor class 174, 175, 176, 193, 194, 195, 196
-0804EE9C SkullCart_sub_0804EE9C          ; auto.
-0804EF00 SkullCart_sub_0804EF00          ; auto.
-0804EF50 SkullCart_sub_0804EF50          ; auto.
+0804EE9C SkullCart_HandleContacts        ; [read]
+0804EF00 SkullCart_FindCartHit           ; [read]
+0804EF50 SkullCart_IsLandingOnCart       ; [read]
 0804EF70 SkullCart_sub_0804EF70          ; auto.
+0804EFA0 SkullCart_AttachRiders          ; [read]
 0804F040 SkullCart_TurnToward            ; [dkc3 global 0.77; DKC3 name UnusedToboggan_TurnToward]
+0804F064 SkullCart_SetVelFromAngle       ; [read]
+0804F0A8 SkullCart_SnapToTrack           ; [read]
+0804F100 SkullCart_FollowTrack           ; [read]
 0804F1B0 SkullCart_CheckRiderJump        ; [dkc3 global 0.96; DKC3 name UnusedToboggan_CheckRiderJump]
 0804F1F0 SkullCart_LaunchRider           ; [read]
+0804F24C SkullCart_ReleaseRider          ; [read]
 0804F27C SkullCart_StartRide             ; [dkc3 global 0.95; DKC3 name UnusedToboggan_StartRide]
+0804F2B8 SkullCart_SpawnLandingSparks    ; [read]
+0804F310 SkullCart_SpawnWheelSparks      ; [read]
 0804F368 SkullCart_StateWaitRider        ; [read]
+0804F3BC SkullCart_StateRide             ; [read]
 0804F594 SkullCart_StateFall             ; [dkc3 global 0.73; DKC3 name UnusedToboggan_StateFall]
-0804F6D0 SkullCart_State_0804F6D0        ; auto.
-0804F8D8 SkullCart_State_0804F8D8        ; auto.
+0804F6D0 SkullCart_StateHit              ; [read]
+0804F784 SkullCart_StateJump             ; [read]
+0804F8D8 SkullCart_StateLaunch           ; [read]
 0804F964 HauntedHallGate_Init            ; actor class 177
 0804F9E4 HauntedHallGate_Update          ; actor class 177
 0804F9FC HauntedHallGate_Destroy         ; actor class 177
+0804FA10 HauntedHallGate_StateClosed     ; [read]
+0804FA2C HauntedHallGate_StateOpen       ; [read]
 0804FA9C TargetTerrorGate_Init           ; actor class 178
 0804FB10 TargetTerrorGate_Update         ; actor class 178
 0804FB40 TargetTerrorGate_Destroy        ; actor class 178
-0804FD18 CatO9Tails_sub_0804FD18         ; auto.
-0804FDD8 CatO9Tails_sub_0804FDD8         ; auto.
+0804FBA0 TargetTerrorGate_StateOpening   ; [read]
+0804FBE0 TargetTerrorGate_StateClosing   ; [read]
+0804FC18 TargetTerrorGate_StateOpen      ; [read]
+0804FC58 TargetTerrorGate_StateClosed    ; [read]
+0804FD18 CatO9Tails_HandleContacts       ; [read]
+0804FDD8 CatO9Tails_InitCommon           ; [read]
 0804FEB8 CatO9Tails_Init                 ; actor class 140
 0804FEC4 CatO9Tails_Update               ; actor class 140
 0804FEFC CatO9Tails_Destroy              ; actor class 140
-08050360 CatO9Tails_State_08050360       ; auto.
-0805060C CatO9Tails_State_0805060C       ; auto.
+0804FF18 CatO9Tails_IsPlayerNear         ; [read]
+0804FF6C CatO9Tails_ChasePlayer          ; [read]
+0804FFC4 CatO9Tails_sub_0804FFC4         ; auto.
+0804FFEC CatO9Tails_StateIdle            ; [read]
+08050064 CatO9Tails_StateLook            ; [read]
+08050140 CatO9Tails_StateSpinUp          ; [read]
+0805018C CatO9Tails_StateSpinInPlace     ; [read]
+08050204 CatO9Tails_PlaySpinSfx          ; [read]
+08050284 CatO9Tails_StateSpinUpToChase   ; [read]
+080502D4 CatO9Tails_StateSpinChase       ; [read]
+08050360 CatO9Tails_StateGrabKong        ; [read]
+080504F8 CatO9Tails_StateDizzyStart      ; [read]
+08050564 CatO9Tails_StateDizzy           ; [read]
+0805060C CatO9Tails_StateDefeated        ; [read]
 080509CC BonusStar_Init                  ; actor class 172
 08050A04 BonusStar_Update                ; actor class 172
 08050A5C BonusStar_Destroy               ; actor class 172
 08050A60 Clapper_Init                    ; actor class 167
 08050AE4 Clapper_Update                  ; actor class 167
 08050AFC Clapper_Destroy                 ; actor class 167
-08050B00 Clapper_sub_08050B00            ; auto.
-08050BEC Clapper_State_08050BEC          ; auto.
-08050C58 Clapper_State_08050C58          ; auto.
-08050D14 Clapper_State_08050D14          ; auto.
-08050D80 ClickClack_sub_08050D80         ; auto.
-08050F38 ClickClack_sub_08050F38         ; auto.
+08050B00 Clapper_HandleContacts          ; [read]
+08050B2C Clapper_StateIdle               ; [read]
+08050B74 Clapper_StateClap               ; [read]
+08050BEC Clapper_StateHit                ; [read]
+08050C58 Clapper_StateFreezeWater        ; [read]
+08050D14 Clapper_StateRecover            ; [read]
+08050D80 ClickClack_HandleContacts       ; [read]
+08050ED4 ClickClack_SpawnThrown          ; [read]
+08050F38 ClickClack_InitCommon           ; [read]
 08051004 ClickClack_Init104              ; actor class 104
 08051038 ClickClack_Init105              ; actor class 105
 08051054 ClickClack_Update               ; actor class 104, 105
 080510A8 ClickClack_Destroy              ; actor class 104, 105
-080510EC HeldEnemy_sub_080510EC          ; auto.
-08051108 HeldEnemy_sub_08051108          ; auto.
-08051114 HeldEnemy_sub_08051114          ; auto.
-08051130 HeldEnemy_sub_08051130          ; auto.
-08051208 ClickClack_State_08051208       ; auto.
-0805126C HeldEnemy_State_0805126C        ; auto.
-08051338 HeldEnemy_State_08051338        ; auto.
-0805158C ClickClack_State_0805158C       ; auto.
-08051664 ClickClack_State_08051664       ; auto.
+080510EC ClickClack_SetDropState         ; [read]
+08051108 ClickClack_SetHeldState         ; [read]
+08051114 ClickClack_SetPutDownState      ; [read]
+08051130 ClickClack_SetThrownState       ; [read]
+0805114C ClickClack_StateHeld            ; [read]
+080511A0 ClickClack_StateHeldStruggle    ; [read]
+08051208 ClickClack_StateOnBack          ; [read]
+0805126C ClickClack_StateThrown          ; [read]
+08051338 ClickClack_StateDropped         ; [read]
+080513F8 ClickClack_PlayFootsteps        ; [read]
+0805144C ClickClack_StateWalk            ; [read]
+08051508 ClickClack_StateTurn            ; [read]
+0805158C ClickClack_StateDefeated        ; [read]
+08051664 ClickClack_StateFlipOver        ; [read]
+08051704 ClickClack_StateRightingStart   ; [read]
+08051744 ClickClack_StateRighting        ; [read]
 08051804 DkCoin_Init                     ; actor class 87
 080518C8 DkCoin_Update                   ; actor class 87
 080518DC DkCoin_Destroy                  ; actor class 87
-080518E0 DkCoin_State_080518E0           ; auto.
-08051920 DkCoin_State_08051920           ; auto.
-080519AC DkCoin_State_080519AC           ; auto.
-08051A1C DkCoin_State_08051A1C           ; auto.
-08051A6C DkCoin_sub_08051A6C             ; auto.
+080518E0 DkCoin_StateIdle                ; [read]
+08051920 DkCoin_StateWaitChallenge       ; [read]
+080519AC DkCoin_StateRevealed            ; [read]
+08051A1C DkCoin_StateCollectedInBonus    ; [read]
+08051A6C DkCoin_CheckCollected           ; [read]
 08051A80 Kremkoin_Init                   ; actor class 85
 08051B20 Kremkoin_Update                 ; actor class 85
 08051B40 Kremkoin_Destroy                ; actor class 85
 08051B44 Kremkoin_StateHidden            ; [dkc3 refs 0.74; DKC3 name BonusCoin_StateHidden]
-08051C58 Kremkoin_State_08051C58         ; auto.
+08051BD0 Kremkoin_StateIdle              ; [read]
+08051C58 Kremkoin_StateWaitChallenge     ; [read]
 08051CDC Kremkoin_StopBonusTimer         ; [dkc3 global 1.00; DKC3 name BonusCoin_StopBonusTimer]
 08051D08 Kremkoin_State_08051D08         ; auto.
+08051D2C Kremkoin_CheckCollected         ; [read]
 08051D40 BananaCoin_Init                 ; actor class 86
 08051DBC BananaCoin_Update               ; actor class 86
 08051E24 BananaCoin_Destroy              ; actor class 86
@@ -2223,12 +2327,15 @@
 0808454C Kaboing_Update                  ; actor class 133, 134
 08084584 Kaboing_Destroy                 ; actor class 133, 134
 08084B88 Kaboing_State_08084B88          ; auto.
+08084C58 SkullCart_sub_08084C58          ; auto.
 08084CA0 MinusBarrel_sub_08084CA0        ; auto.
 08084D08 PlusBarrel_sub_08084D08         ; auto.
 08084D70 Kackle_Init                     ; actor class 181
 08084E5C Kackle_Update                   ; actor class 181
 08084EC0 Kackle_Destroy                  ; actor class 181
+08084EC4 SkullCart_sub_08084EC4          ; auto.
 080850E0 Kackle_State_080850E0           ; auto.
+080851A4 SkullCart_State_080851A4        ; auto.
 080851D0 Kannon_sub_080851D0             ; auto.
 0808527C Kannon_sub_0808527C             ; auto.
 080853F8 Kannon_Init                     ; actor class 149

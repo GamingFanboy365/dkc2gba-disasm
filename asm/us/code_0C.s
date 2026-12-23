@@ -373,7 +373,7 @@ sub_080C025C:
 	ldrsh r0, [r4, r3]
 	movs r1, #2
 	movs r2, #0
-	bl sub_0800B454
+	bl Sprite_CopyAttributes
 	movs r0, #0x16
 	ldrsh r5, [r4, r0]
 	bl Options_GetMusicVolumeLevel
@@ -388,7 +388,7 @@ sub_080C025C:
 	ldrsh r0, [r4, r1]
 	movs r1, #2
 	movs r2, #0
-	bl sub_0800B454
+	bl Sprite_CopyAttributes
 	movs r3, #0x14
 	ldrsh r5, [r4, r3]
 	bl Options_GetSfxVolumeLevel
@@ -458,12 +458,12 @@ _080C0348:
 	ldrsh r0, [r5, r1]
 	movs r1, #2
 	movs r2, #0
-	bl sub_0800B454
+	bl Sprite_CopyAttributes
 	movs r1, #0x22
 	ldrsh r0, [r5, r1]
 	movs r1, #2
 	movs r2, #0
-	bl sub_0800B454
+	bl Sprite_CopyAttributes
 _080C037C:
 	ldr r4, _080C0430 @ =gKeysNew
 	ldrh r1, [r4]
@@ -546,7 +546,7 @@ _080C040C:
 	movs r1, #0x50
 	movs r2, #0x36
 	movs r3, #1
-	bl sub_08008ECC
+	bl Sprite_Draw
 	b _080C0446
 _080C042C:
 	.word 0x0000017F
@@ -560,7 +560,7 @@ _080C0438:
 	movs r1, #0
 	movs r2, #0
 	movs r3, #0x40
-	bl sub_08008ECC
+	bl Sprite_Draw
 _080C0446:
 	cmp r6, #9
 	ble _080C044C
@@ -597,12 +597,12 @@ _080C0468:
 	ldrsh r0, [r5, r1]
 	movs r1, #2
 	movs r2, #0
-	bl sub_0800B454
+	bl Sprite_CopyAttributes
 	movs r1, #0x22
 	ldrsh r0, [r5, r1]
 	movs r1, #2
 	movs r2, #0
-	bl sub_0800B454
+	bl Sprite_CopyAttributes
 _080C049C:
 	ldr r4, _080C0550 @ =gKeysNew
 	ldrh r1, [r4]
@@ -685,7 +685,7 @@ _080C052C:
 	movs r1, #0x50
 	movs r2, #0x66
 	movs r3, #1
-	bl sub_08008ECC
+	bl Sprite_Draw
 	b _080C0566
 _080C054C:
 	.word 0x0000017F
@@ -699,7 +699,7 @@ _080C0558:
 	movs r1, #0
 	movs r2, #0
 	movs r3, #0x40
-	bl sub_08008ECC
+	bl Sprite_Draw
 _080C0566:
 	cmp r6, #9
 	bgt _080C058C
@@ -715,7 +715,7 @@ _080C0566:
 	movs r2, #0x66
 _080C057E:
 	movs r3, #0
-	bl sub_08008ECC
+	bl Sprite_Draw
 	b _080C060E
 	.hword 0x0000 @ alignment padding
 _080C0588:
@@ -726,7 +726,7 @@ _080C058C:
 	movs r1, #0
 	movs r2, #0
 	movs r3, #0x40
-	bl sub_08008ECC
+	bl Sprite_Draw
 	b _080C060E
 _080C059C:
 	movs r1, #0xc
@@ -868,13 +868,13 @@ _080C069C:
 	subs r1, r4, r1
 	movs r2, #0x10
 	movs r3, #0
-	bl sub_08008ECC
+	bl Sprite_Draw
 	movs r1, #0x14
 	ldrsh r0, [r5, r1]
 	movs r1, #0x5c
 	movs r2, #0x36
 	movs r3, #0
-	bl sub_08008ECC
+	bl Sprite_Draw
 	movs r2, #0xa
 	ldrsh r0, [r5, r2]
 	movs r2, #0x10
@@ -885,13 +885,13 @@ _080C069C:
 	subs r1, r4, r1
 	movs r2, #0x40
 	movs r3, #0
-	bl sub_08008ECC
+	bl Sprite_Draw
 	movs r1, #0x16
 	ldrsh r0, [r5, r1]
 	movs r1, #0x5c
 	movs r2, #0x66
 	movs r3, #0
-	bl sub_08008ECC
+	bl Sprite_Draw
 	movs r2, #0xc
 	ldrsh r0, [r5, r2]
 	movs r2, #0x12
@@ -903,7 +903,7 @@ _080C069C:
 	adds r1, r4, #0
 	movs r2, #0x70
 	movs r3, #0
-	bl sub_08008ECC
+	bl Sprite_Draw
 	pop {r4, r5}
 	pop {r0}
 	bx r0
@@ -1395,7 +1395,7 @@ _080C0AB6:
 	ldrsh r0, [r1, r2]
 	movs r1, #7
 	movs r2, #0
-	bl sub_0800B454
+	bl Sprite_CopyAttributes
 	bl sub_08021898
 	movs r1, #1
 	rsbs r1, r1, #0
@@ -1874,7 +1874,7 @@ _080C0E46:
 	ldrsh r0, [r6, r1]
 	movs r1, #5
 	movs r2, #0
-	bl sub_0800B454
+	bl Sprite_CopyAttributes
 	ldr r2, _080C1078 @ =0x030001BC
 	movs r3, #0
 	ldrsh r4, [r2, r3]
@@ -1892,7 +1892,7 @@ _080C0E46:
 	ldrsh r0, [r6, r1]
 	movs r1, #5
 	movs r2, #0
-	bl sub_0800B454
+	bl Sprite_CopyAttributes
 	ldr r2, _080C1078 @ =0x030001BC
 	movs r3, #0
 	ldrsh r0, [r2, r3]
@@ -1952,7 +1952,7 @@ _080C0EE6:
 	ldrsh r0, [r2, r1]
 	movs r1, #5
 	movs r2, #0
-	bl sub_0800B454
+	bl Sprite_CopyAttributes
 	movs r0, #0
 	ldrsb r0, [r7, r0]
 	cmp r0, #4
@@ -1969,7 +1969,7 @@ _080C0EE6:
 	ldrsh r0, [r4, r2]
 	movs r1, #5
 	movs r2, #0
-	bl sub_0800B454
+	bl Sprite_CopyAttributes
 	movs r0, #0xb7
 	lsls r0, r0, #3
 	add r0, r8
@@ -2071,24 +2071,24 @@ _080C0FEA:
 	ldrsh r0, [r5, r2]
 	movs r1, #0xfc
 	movs r2, #0
-	bl sub_0800B454
+	bl Sprite_CopyAttributes
 	movs r3, #0
 	ldrsh r0, [r6, r3]
 	movs r1, #0xfc
 	movs r2, #0
-	bl sub_0800B454
+	bl Sprite_CopyAttributes
 	movs r1, #0
 	ldrsh r0, [r5, r1]
 	movs r1, #0
 	movs r2, #0
 	movs r3, #0x40
-	bl sub_08008ECC
+	bl Sprite_Draw
 	movs r2, #0
 	ldrsh r0, [r6, r2]
 	movs r1, #0
 	movs r2, #0
 	movs r3, #0x40
-	bl sub_08008ECC
+	bl Sprite_Draw
 _080C1046:
 	ldr r0, _080C1070 @ =gGameState
 	movs r3, #0x8a
@@ -2418,17 +2418,17 @@ _080C127E:
 	ldrsh r0, [r5, r1]
 	movs r1, #5
 	movs r2, #0
-	bl sub_0800B454
+	bl Sprite_CopyAttributes
 	movs r2, #2
 	ldrsh r0, [r5, r2]
 	movs r1, #5
 	movs r2, #0
-	bl sub_0800B454
+	bl Sprite_CopyAttributes
 	movs r1, #4
 	ldrsh r0, [r5, r1]
 	movs r1, #5
 	movs r2, #0
-	bl sub_0800B454
+	bl Sprite_CopyAttributes
 	adds r0, r5, #0
 	movs r1, #0x40
 	bl sub_080C1D18
@@ -3213,7 +3213,7 @@ _080C1920:
 	movs r1, #0x78
 	movs r2, #0x50
 	movs r3, #0x40
-	bl sub_08008ECC
+	bl Sprite_Draw
 	movs r0, #0xb4
 	lsls r0, r0, #2
 	add r0, sb
@@ -3334,7 +3334,7 @@ _080C19DC:
 	movs r1, #0x16
 	adds r2, r4, #0
 	movs r3, #0
-	bl sub_08008ECC
+	bl Sprite_Draw
 _080C1A20:
 	ldr r0, _080C1A70 @ =0x00000832
 	adds r1, r5, r0
@@ -3345,7 +3345,7 @@ _080C1A20:
 	movs r1, #0xd8
 	adds r2, r4, #0
 	movs r3, #0
-	bl sub_08008ECC
+	bl Sprite_Draw
 _080C1A36:
 	ldr r1, _080C1A74 @ =0x0000082C
 	adds r0, r5, r1
@@ -3432,7 +3432,7 @@ _080C1AAE:
 	subs r1, r4, r1
 	movs r2, #4
 	movs r3, #0
-	bl sub_08008ECC
+	bl Sprite_Draw
 	ldr r1, _080C1B10 @ =0x00000416
 	adds r0, r5, r1
 	movs r2, #0
@@ -3448,7 +3448,7 @@ _080C1AAE:
 	adds r1, r4, #0
 	movs r2, #4
 	movs r3, #0x40
-	bl sub_08008ECC
+	bl Sprite_Draw
 	b _080C1BAC
 	.hword 0x0000 @ alignment padding
 _080C1B08:
@@ -3476,7 +3476,7 @@ _080C1B18:
 	subs r1, r4, r1
 	movs r2, #4
 	movs r3, #0x40
-	bl sub_08008ECC
+	bl Sprite_Draw
 	ldr r1, _080C1B64 @ =0x00000416
 	adds r0, r5, r1
 	movs r2, #0
@@ -3493,7 +3493,7 @@ _080C1B18:
 	movs r2, #4
 _080C1B58:
 	movs r3, #0
-	bl sub_08008ECC
+	bl Sprite_Draw
 	b _080C1BAC
 _080C1B60:
 	.word 0x00000414
@@ -3518,7 +3518,7 @@ _080C1B6C:
 	subs r1, r1, r2
 	movs r2, #4
 	movs r3, #0
-	bl sub_08008ECC
+	bl Sprite_Draw
 	ldr r0, _080C1BE8 @ =0x000005FC
 	adds r4, r5, r0
 	movs r5, #6
@@ -3772,7 +3772,7 @@ _080C1D3A:
 	adds r1, r2, r7
 	mov r2, r8
 	mov r3, sl
-	bl sub_08008ECC
+	bl Sprite_Draw
 _080C1D5E:
 	adds r4, #2
 	adds r6, #1
@@ -3849,12 +3849,12 @@ sub_080C1D9C:
 	ldrsh r0, [r6, r3]
 	movs r1, #1
 	movs r2, #0
-	bl sub_0800B454
+	bl Sprite_CopyAttributes
 	movs r1, #2
 	ldrsh r0, [r6, r1]
 	movs r1, #1
 	movs r2, #0
-	bl sub_0800B454
+	bl Sprite_CopyAttributes
 	adds r0, r6, #0
 	adds r0, #0xc
 	movs r1, #0
@@ -4587,18 +4587,18 @@ _080C2344:
 	ldrsh r0, [r5, r3]
 	movs r1, #0
 	movs r2, #0
-	bl sub_0800B454
+	bl Sprite_CopyAttributes
 	movs r1, #0
 	ldrsh r0, [r6, r1]
 	movs r1, #0
 	movs r2, #0
-	bl sub_0800B454
+	bl Sprite_CopyAttributes
 	mov r2, r8
 	movs r3, #0
 	ldrsh r0, [r2, r3]
 	movs r1, #0
 	movs r2, #0
-	bl sub_0800B454
+	bl Sprite_CopyAttributes
 	movs r0, #0xd5
 	bl Effect_Spawn
 	str r0, [r7, #0x50]
@@ -4724,7 +4724,7 @@ _080C24BA:
 	movs r2, #0x42
 	subs r2, r2, r3
 	movs r3, #0
-	bl sub_08008ECC
+	bl Sprite_Draw
 	movs r1, #0
 	ldrsh r0, [r6, r1]
 	ldr r2, [r7, #0x50]
@@ -4735,7 +4735,7 @@ _080C24BA:
 	asrs r2, r2, #8
 	subs r2, #0xc
 	movs r3, #0
-	bl sub_08008ECC
+	bl Sprite_Draw
 	mov r2, r8
 	movs r3, #0
 	ldrsh r0, [r2, r3]
@@ -4795,18 +4795,18 @@ _080C2512:
 	ldrsh r0, [r5, r2]
 	movs r1, #0
 	movs r2, #0
-	bl sub_0800B454
+	bl Sprite_CopyAttributes
 	mov r3, r8
 	movs r1, #0
 	ldrsh r0, [r3, r1]
 	movs r1, #0
 	movs r2, #0
-	bl sub_0800B454
+	bl Sprite_CopyAttributes
 	movs r2, #0
 	ldrsh r0, [r4, r2]
 	movs r1, #0
 	movs r2, #0
-	bl sub_0800B454
+	bl Sprite_CopyAttributes
 	movs r0, #0xd5
 	bl Effect_Spawn
 	str r0, [r7, #0x50]
@@ -4940,7 +4940,7 @@ _080C2694:
 	subs r1, r1, r2
 	movs r2, #0x30
 	movs r3, #0
-	bl sub_08008ECC
+	bl Sprite_Draw
 	adds r0, r7, #0
 	adds r0, #0x4a
 	movs r4, #0
@@ -4953,7 +4953,7 @@ _080C2694:
 	asrs r2, r2, #8
 	subs r2, #0xc
 	movs r3, #0
-	bl sub_08008ECC
+	bl Sprite_Draw
 	adds r0, r7, #0
 	adds r0, #0x4c
 	movs r1, #0
@@ -5008,7 +5008,7 @@ _080C26EA:
 	ldrsh r0, [r2, r3]
 	movs r1, #0
 	movs r2, #0
-	bl sub_0800B454
+	bl Sprite_CopyAttributes
 _080C274E:
 	ldr r0, _080C278C @ =gKeysNew
 	ldrh r1, [r0]
@@ -5089,7 +5089,7 @@ _080C279E:
 	ldrsh r0, [r2, r4]
 	movs r1, #0
 	movs r2, #0
-	bl sub_0800B454
+	bl Sprite_CopyAttributes
 _080C2802:
 	ldr r0, _080C281C @ =gKeysNew
 	ldrh r1, [r0]
@@ -5615,7 +5615,7 @@ _080C2BD8:
 	movs r2, #0x4c
 _080C2BE8:
 	movs r3, #0
-	bl sub_08008ECC
+	bl Sprite_Draw
 	b SaveSlotSelect_sub_080C2C96
 _080C2BF0:
 	adds r0, r7, #0
@@ -5697,7 +5697,7 @@ _080C2C74:
 	subs r1, r1, r2
 	movs r2, #0x4c
 	movs r3, #0
-	bl sub_08008ECC
+	bl Sprite_Draw
 
 	thumb_func_start SaveSlotSelect_sub_080C2C96
 SaveSlotSelect_sub_080C2C96:
@@ -5730,7 +5730,7 @@ sub_080C2CA4:
 	subs r1, r4, r1
 	movs r2, #4
 	movs r3, #0
-	bl sub_08008ECC
+	bl Sprite_Draw
 	movs r3, #6
 	ldrsh r0, [r5, r3]
 	movs r2, #0x16
@@ -5742,7 +5742,7 @@ sub_080C2CA4:
 	adds r1, r4, #0
 	movs r2, #0x7e
 	movs r3, #0
-	bl sub_08008ECC
+	bl Sprite_Draw
 	movs r3, #8
 	ldrsh r0, [r5, r3]
 	movs r1, #0x18
@@ -5754,7 +5754,7 @@ sub_080C2CA4:
 	subs r1, r1, r2
 	movs r2, #0x7e
 	movs r3, #0
-	bl sub_08008ECC
+	bl Sprite_Draw
 	movs r2, #0xa
 	ldrsh r0, [r5, r2]
 	movs r3, #0x1a
@@ -5766,7 +5766,7 @@ sub_080C2CA4:
 	subs r1, r1, r2
 	movs r2, #0x7e
 	movs r3, #0
-	bl sub_08008ECC
+	bl Sprite_Draw
 	ldr r0, [r5, #0xc]
 	ldrh r1, [r0, #0x16]
 	lsls r1, r1, #0x10
@@ -5832,7 +5832,7 @@ _080C2D74:
 	movs r1, #0
 	movs r2, #0
 	movs r3, #0x40
-	bl sub_08008ECC
+	bl Sprite_Draw
 	b _080C2DB2
 _080C2D9C:
 	.word 0x030005C0
@@ -5844,7 +5844,7 @@ _080C2DA4:
 	movs r1, #0x28
 	movs r2, #0x8e
 	movs r3, #0
-	bl sub_08008ECC
+	bl Sprite_Draw
 _080C2DB2:
 	bl sub_080C2F14
 	cmp r0, #0
@@ -5854,7 +5854,7 @@ _080C2DB2:
 	movs r1, #0
 	movs r2, #0
 	movs r3, #0x40
-	bl sub_08008ECC
+	bl Sprite_Draw
 	b _080C2DD8
 _080C2DCA:
 	movs r1, #0
@@ -5862,7 +5862,7 @@ _080C2DCA:
 	movs r1, #0x78
 	movs r2, #0x8e
 	movs r3, #0
-	bl sub_08008ECC
+	bl Sprite_Draw
 _080C2DD8:
 	adds r4, r5, #0
 	adds r4, #0x20
@@ -5879,19 +5879,19 @@ _080C2DEA:
 	movs r1, #0x4e
 	adds r2, r6, #0
 	movs r3, #0
-	bl sub_08008ECC
+	bl Sprite_Draw
 	movs r2, #6
 	ldrsh r0, [r4, r2]
 	movs r1, #0x8a
 	adds r2, r6, #0
 	movs r3, #0
-	bl sub_08008ECC
+	bl Sprite_Draw
 	movs r3, #8
 	ldrsh r0, [r4, r3]
 	movs r1, #0xb6
 	adds r2, r6, #0
 	movs r3, #0
-	bl sub_08008ECC
+	bl Sprite_Draw
 	movs r0, #2
 	ldrsh r1, [r4, r0]
 	cmp r1, sb
@@ -5901,14 +5901,14 @@ _080C2DEA:
 	movs r1, #0x32
 	adds r2, r7, #0
 	movs r3, #0
-	bl sub_08008ECC
+	bl Sprite_Draw
 	movs r2, #2
 	ldrsh r0, [r4, r2]
 	adds r2, r6, #0
 	adds r2, #0x17
 	movs r1, #0x42
 	movs r3, #1
-	bl sub_08008ECC
+	bl Sprite_Draw
 	b _080C2E4E
 _080C2E3C:
 	movs r3, #0
@@ -5918,7 +5918,7 @@ _080C2E3C:
 	movs r1, #0x3a
 	adds r2, r7, #0
 	movs r3, #0
-	bl sub_08008ECC
+	bl Sprite_Draw
 _080C2E4E:
 	adds r4, #0xc
 	adds r7, #0x1e
@@ -6130,7 +6130,7 @@ _080C2FA0:
 	ldr r4, _080C3044 @ =0x0300013C
 	ldr r2, [r4]
 	movs r1, #3
-	bl sub_0800B454
+	bl Sprite_CopyAttributes
 	ldr r0, _080C3048 @ =gGameState
 	movs r1, #0
 	ldrsh r0, [r0, r1]
@@ -6143,7 +6143,7 @@ _080C2FA0:
 	ldrsh r0, [r6, r1]
 	ldr r2, [r4]
 	movs r1, #3
-	bl sub_0800B454
+	bl Sprite_CopyAttributes
 _080C3000:
 	mov r0, sl
 	ldr r1, [r0, #0xc]
@@ -6275,17 +6275,17 @@ _080C3116:
 	ldr r4, _080C3158 @ =0x0300013C
 	ldr r2, [r4]
 	movs r1, #3
-	bl sub_0800B454
+	bl Sprite_CopyAttributes
 	movs r1, #6
 	ldrsh r0, [r6, r1]
 	ldr r2, [r4]
 	movs r1, #3
-	bl sub_0800B454
+	bl Sprite_CopyAttributes
 	movs r1, #8
 	ldrsh r0, [r6, r1]
 	ldr r2, [r4]
 	movs r1, #3
-	bl sub_0800B454
+	bl Sprite_CopyAttributes
 	add sp, #4
 	pop {r3, r4, r5}
 	mov r8, r3
@@ -6455,12 +6455,12 @@ sub_080C3208:
 	ldrsh r0, [r5, r3]
 	movs r1, #1
 	movs r2, #0
-	bl sub_0800B454
+	bl Sprite_CopyAttributes
 	movs r1, #2
 	ldrsh r0, [r5, r1]
 	movs r1, #1
 	movs r2, #0
-	bl sub_0800B454
+	bl Sprite_CopyAttributes
 	adds r2, r5, #4
 	mov r8, r2
 	movs r4, #2
@@ -6707,7 +6707,7 @@ sub_080C348C:
 	ldr r1, [r4]
 	ldr r2, [r4, #4]
 	movs r3, #0
-	bl sub_08008ECC
+	bl Sprite_Draw
 	adds r0, r5, #4
 	ldr r1, [r4, #8]
 	ldr r2, [r4, #0xc]
@@ -6718,7 +6718,7 @@ sub_080C348C:
 	ldr r1, [r4, #0x10]
 	ldr r2, [r4, #0x14]
 	movs r3, #0
-	bl sub_08008ECC
+	bl Sprite_Draw
 	adds r5, #0x20
 	ldr r1, [r4, #0x18]
 	ldr r2, [r4, #0x1c]
@@ -6791,13 +6791,13 @@ _080C3528:
 	ldrsh r0, [r4, r1]
 	movs r1, #5
 	movs r2, #0
-	bl sub_0800B454
+	bl Sprite_CopyAttributes
 	movs r1, #0
 	ldrsh r0, [r4, r1]
 	movs r1, #0
 	movs r2, #0
 	movs r3, #0x40
-	bl sub_08008ECC
+	bl Sprite_Draw
 	movs r0, #0xab
 	bl Sprite_CreateDefault
 	adds r4, r6, #0
@@ -6814,13 +6814,13 @@ _080C3528:
 	ldrsh r0, [r4, r1]
 	movs r1, #4
 	movs r2, #0
-	bl sub_0800B454
+	bl Sprite_CopyAttributes
 	movs r1, #0
 	ldrsh r0, [r4, r1]
 	movs r1, #0
 	movs r2, #0
 	movs r3, #0x40
-	bl sub_08008ECC
+	bl Sprite_Draw
 	adds r7, #1
 _080C3598:
 	ldr r0, _080C3600 @ =gGameState
@@ -6839,24 +6839,24 @@ _080C3598:
 	ldrsh r0, [r6, r1]
 	movs r1, #5
 	movs r2, #0
-	bl sub_0800B454
+	bl Sprite_CopyAttributes
 	movs r1, #0x2a
 	ldrsh r0, [r6, r1]
 	movs r1, #5
 	movs r2, #0
-	bl sub_0800B454
+	bl Sprite_CopyAttributes
 	movs r1, #0x28
 	ldrsh r0, [r6, r1]
 	movs r1, #0
 	movs r2, #0
 	movs r3, #0x40
-	bl sub_08008ECC
+	bl Sprite_Draw
 	movs r1, #0x2a
 	ldrsh r0, [r6, r1]
 	movs r1, #0
 	movs r2, #0
 	movs r3, #0x40
-	bl sub_08008ECC
+	bl Sprite_Draw
 	str r4, [r6, #8]
 	str r4, [r6, #0xc]
 	str r4, [r6, #0x10]
@@ -7090,7 +7090,7 @@ _080C376E:
 	adds r1, r4, #0
 	mov r2, r8
 	movs r3, #0
-	bl sub_08008ECC
+	bl Sprite_Draw
 	adds r0, r6, #0
 	adds r0, #0x1a
 	adds r0, r0, r5
@@ -7099,7 +7099,7 @@ _080C376E:
 	adds r1, r4, #0
 	mov r2, sb
 	movs r3, #0
-	bl sub_08008ECC
+	bl Sprite_Draw
 	movs r0, #0x19
 	add sb, r0
 	add r8, r0
@@ -7174,13 +7174,13 @@ _080C382A:
 	adds r2, r5, #0
 	movs r3, #1
 _080C3834:
-	bl sub_08008ECC
+	bl Sprite_Draw
 	movs r2, #0x2a
 	ldrsh r0, [r6, r2]
 	adds r1, r7, #0
 	adds r2, r5, #0
 	movs r3, #0
-	bl sub_08008ECC
+	bl Sprite_Draw
 	b _080C3864
 _080C3848:
 	movs r1, #0x28
@@ -7188,13 +7188,13 @@ _080C3848:
 	adds r1, r4, #0
 	adds r2, r5, #0
 	movs r3, #1
-	bl sub_08008ECC
+	bl Sprite_Draw
 	movs r2, #0x2a
 	ldrsh r0, [r6, r2]
 	adds r1, r7, #0
 	adds r2, r5, #0
 	movs r3, #0x40
-	bl sub_08008ECC
+	bl Sprite_Draw
 _080C3864:
 	movs r1, #0x28
 	ldrsh r0, [r6, r1]
@@ -7272,12 +7272,12 @@ sub_080C3890:
 	ldrsh r0, [r4, r1]
 	movs r1, #2
 	movs r2, #0
-	bl sub_0800B454
+	bl Sprite_CopyAttributes
 	movs r2, #0xa
 	ldrsh r0, [r4, r2]
 	movs r1, #2
 	movs r2, #0
-	bl sub_0800B454
+	bl Sprite_CopyAttributes
 	movs r0, #0xb4
 	lsls r0, r0, #8
 	str r0, [r4, #0x1c]
@@ -7417,12 +7417,12 @@ _080C3A10:
 	ldrsh r0, [r5, r1]
 	movs r1, #0
 	movs r2, #0
-	bl sub_0800B454
+	bl Sprite_CopyAttributes
 	movs r2, #0xe
 	ldrsh r0, [r5, r2]
 	movs r1, #0
 	movs r2, #0
-	bl sub_0800B454
+	bl Sprite_CopyAttributes
 	movs r3, #0xe
 	ldrsh r0, [r5, r3]
 	movs r1, #1
@@ -7466,7 +7466,7 @@ _080C3A66:
 	ldrsh r1, [r5, r2]
 	movs r2, #0x8c
 	movs r3, #0
-	bl sub_08008ECC
+	bl Sprite_Draw
 	movs r3, #0xe
 	ldrsh r0, [r5, r3]
 	movs r2, #0x12
@@ -7474,7 +7474,7 @@ _080C3A66:
 	movs r3, #0x16
 	ldrsh r2, [r5, r3]
 	movs r3, #0
-	bl sub_08008ECC
+	bl Sprite_Draw
 	b _080C3B1E
 _080C3AAA:
 	ldr r0, [r5, #4]
@@ -7504,7 +7504,7 @@ _080C3AD4:
 	movs r3, #0x14
 	ldrsh r2, [r5, r3]
 	adds r3, r4, #0
-	bl sub_08008ECC
+	bl Sprite_Draw
 	movs r1, #0xe
 	ldrsh r0, [r5, r1]
 	movs r2, #0x12
@@ -7512,7 +7512,7 @@ _080C3AD4:
 	movs r3, #0x16
 	ldrsh r2, [r5, r3]
 	adds r3, r4, #0
-	bl sub_08008ECC
+	bl Sprite_Draw
 	b _080C3B1E
 _080C3AFA:
 	movs r1, #0xc
@@ -7522,7 +7522,7 @@ _080C3AFA:
 	movs r3, #0x14
 	ldrsh r2, [r5, r3]
 	movs r3, #0
-	bl sub_08008ECC
+	bl Sprite_Draw
 	movs r1, #0xe
 	ldrsh r0, [r5, r1]
 	movs r2, #0x12
@@ -7530,7 +7530,7 @@ _080C3AFA:
 	movs r3, #0x16
 	ldrsh r2, [r5, r3]
 	movs r3, #0
-	bl sub_08008ECC
+	bl Sprite_Draw
 _080C3B1E:
 	ldr r0, _080C3B4C @ =gKeysNew
 	ldrh r1, [r0]
@@ -7575,7 +7575,7 @@ sub_080C3B58:
 	ldr r2, [r4, #0x24]
 	asrs r2, r2, #8
 	movs r3, #0
-	bl sub_08008ECC
+	bl Sprite_Draw
 	movs r1, #0xa
 	ldrsh r0, [r4, r1]
 	ldr r1, [r4, #0x1c]
@@ -7583,7 +7583,7 @@ sub_080C3B58:
 	ldr r2, [r4, #0x24]
 	asrs r2, r2, #8
 	movs r3, #0
-	bl sub_08008ECC
+	bl Sprite_Draw
 	pop {r4}
 	pop {r0}
 	bx r0
@@ -9058,7 +9058,7 @@ sub_080C45E8:
 	ldr r1, _080C46DC @ =0x0300013C
 	ldr r2, [r1]
 	movs r1, #5
-	bl sub_0800B454
+	bl Sprite_CopyAttributes
 	ldr r4, [r5]
 	lsls r4, r4, #1
 	adds r6, r6, r4
@@ -9081,7 +9081,7 @@ sub_080C45E8:
 	movs r4, #0
 	ldrsh r2, [r3, r4]
 	movs r3, #0
-	bl sub_08008ECC
+	bl Sprite_Draw
 	ldr r1, [r5]
 	lsls r1, r1, #1
 	adds r0, r7, #0
@@ -9200,7 +9200,7 @@ _080C4750:
 	ldr r1, _080C47C4 @ =0x0300013C
 	ldr r2, [r1]
 	movs r1, #5
-	bl sub_0800B454
+	bl Sprite_CopyAttributes
 	ldr r0, [r4]
 	lsls r0, r0, #1
 	adds r0, r6, r0
@@ -9209,7 +9209,7 @@ _080C4750:
 	movs r1, #0
 	movs r2, #0
 	movs r3, #0x40
-	bl sub_08008ECC
+	bl Sprite_Draw
 	ldr r1, [r4]
 	lsls r1, r1, #1
 	adds r0, r5, #0
@@ -9270,46 +9270,46 @@ sub_080C47C8:
 	ldr r4, _080C492C @ =0x0300013C
 	ldr r2, [r4]
 	movs r1, #5
-	bl sub_0800B454
+	bl Sprite_CopyAttributes
 	movs r2, #0
 	ldrsh r0, [r5, r2]
 	ldr r2, [r4]
 	movs r1, #5
-	bl sub_0800B454
+	bl Sprite_CopyAttributes
 	movs r3, #0x2e
 	ldrsh r0, [r7, r3]
 	ldr r2, [r4]
 	movs r1, #5
-	bl sub_0800B454
+	bl Sprite_CopyAttributes
 	movs r1, #0x30
 	ldrsh r0, [r7, r1]
 	ldr r2, [r4]
 	movs r1, #5
-	bl sub_0800B454
+	bl Sprite_CopyAttributes
 	movs r2, #0
 	ldrsh r0, [r6, r2]
 	movs r1, #0
 	movs r2, #0
 	movs r3, #0x40
-	bl sub_08008ECC
+	bl Sprite_Draw
 	movs r3, #0
 	ldrsh r0, [r5, r3]
 	movs r1, #0
 	movs r2, #0
 	movs r3, #0x40
-	bl sub_08008ECC
+	bl Sprite_Draw
 	movs r1, #0x2e
 	ldrsh r0, [r7, r1]
 	movs r1, #0
 	movs r2, #0
 	movs r3, #0x40
-	bl sub_08008ECC
+	bl Sprite_Draw
 	movs r2, #0x30
 	ldrsh r0, [r7, r2]
 	movs r1, #0
 	movs r2, #0
 	movs r3, #0x40
-	bl sub_08008ECC
+	bl Sprite_Draw
 	movs r3, #0
 	mov sb, r3
 	ldr r0, [r7, #0x10]
@@ -9517,7 +9517,7 @@ _080C4A0C:
 	ldr r5, _080C4CCC @ =0x0300013C
 	ldr r2, [r5]
 	movs r1, #5
-	bl sub_0800B454
+	bl Sprite_CopyAttributes
 	mov r3, sl
 	movs r1, #0
 	ldrsh r0, [r3, r1]
@@ -9532,7 +9532,7 @@ _080C4A0C:
 	ldrsh r0, [r2, r3]
 	ldr r2, [r5]
 	movs r1, #5
-	bl sub_0800B454
+	bl Sprite_CopyAttributes
 	ldr r1, [sp, #0x7c]
 	movs r2, #0
 	ldrsh r0, [r1, r2]
@@ -9547,7 +9547,7 @@ _080C4A0C:
 	ldrsh r0, [r3, r1]
 	ldr r2, [r5]
 	movs r1, #5
-	bl sub_0800B454
+	bl Sprite_CopyAttributes
 	ldr r2, [sp, #0x80]
 	movs r3, #0
 	ldrsh r0, [r2, r3]
@@ -9562,7 +9562,7 @@ _080C4A0C:
 	ldrsh r0, [r1, r2]
 	ldr r2, [r5]
 	movs r1, #5
-	bl sub_0800B454
+	bl Sprite_CopyAttributes
 	ldr r3, [sp, #0x84]
 	movs r1, #0
 	ldrsh r0, [r3, r1]
@@ -9585,7 +9585,7 @@ _080C4A0C:
 	ldrsh r0, [r2, r3]
 	ldr r2, [r5]
 	movs r1, #5
-	bl sub_0800B454
+	bl Sprite_CopyAttributes
 	movs r0, #0x14
 	movs r1, #8
 	bl AllocA
@@ -9621,7 +9621,7 @@ _080C4A0C:
 	ldrsh r0, [r3, r1]
 	ldr r2, [r5]
 	movs r1, #5
-	bl sub_0800B454
+	bl Sprite_CopyAttributes
 	adds r0, r6, #0
 	movs r1, #2
 	bl TextSprite_Create
@@ -9636,7 +9636,7 @@ _080C4A0C:
 	ldrsh r0, [r1, r2]
 	ldr r2, [r5]
 	movs r1, #5
-	bl sub_0800B454
+	bl Sprite_CopyAttributes
 	adds r0, r6, #0
 	bl Free
 	mov r0, r8
@@ -9699,28 +9699,28 @@ _080C4BE0:
 	movs r1, #0x5f
 	movs r2, #0x58
 	movs r3, #0
-	bl sub_08008ECC
+	bl Sprite_Draw
 	ldr r1, [sp, #0x7c]
 	movs r2, #0
 	ldrsh r0, [r1, r2]
 	movs r1, #0x5f
 	movs r2, #0x7a
 	movs r3, #0
-	bl sub_08008ECC
+	bl Sprite_Draw
 	ldr r3, [sp, #0x80]
 	movs r1, #0
 	ldrsh r0, [r3, r1]
 	movs r1, #0x91
 	movs r2, #0x58
 	movs r3, #0
-	bl sub_08008ECC
+	bl Sprite_Draw
 	ldr r2, [sp, #0x84]
 	movs r3, #0
 	ldrsh r0, [r2, r3]
 	movs r1, #0x91
 	movs r2, #0x75
 	movs r3, #0
-	bl sub_08008ECC
+	bl Sprite_Draw
 	mov r1, sl
 	movs r2, #0
 	ldrsh r0, [r1, r2]
@@ -9748,21 +9748,21 @@ _080C4BE0:
 	movs r1, #0xaa
 	movs r2, #0x7a
 	movs r3, #0
-	bl sub_08008ECC
+	bl Sprite_Draw
 	ldr r2, [sp, #0x8c]
 	movs r3, #0
 	ldrsh r0, [r2, r3]
 	movs r1, #0x14
 	movs r2, #0x7a
 	movs r3, #0
-	bl sub_08008ECC
+	bl Sprite_Draw
 	ldr r1, [sp, #0x90]
 	movs r2, #0
 	ldrsh r0, [r1, r2]
 	movs r1, #0x6e
 	movs r2, #0x7a
 	movs r3, #0
-	bl sub_08008ECC
+	bl Sprite_Draw
 	ldr r0, [sp, #0xac]
 	movs r1, #0x3a
 	movs r2, #0x54
@@ -10045,7 +10045,7 @@ _080C4E84:
 	ldr r1, _080C4FCC @ =0x0300013C
 	ldr r2, [r1]
 	movs r1, #5
-	bl sub_0800B454
+	bl Sprite_CopyAttributes
 	movs r6, #0
 	cmp r6, r8
 	bge _080C4F64
@@ -10142,7 +10142,7 @@ _080C4F7E:
 	subs r1, r1, r2
 	adds r2, r5, #0
 	movs r3, #0
-	bl sub_08008ECC
+	bl Sprite_Draw
 	movs r1, #0xdb
 	lsls r1, r1, #1
 	adds r0, r7, r1
@@ -10152,7 +10152,7 @@ _080C4F7E:
 	movs r1, #0xa0
 	adds r2, r5, #0
 	movs r3, #0
-	bl sub_08008ECC
+	bl Sprite_Draw
 	adds r5, #0x10
 	adds r6, #1
 	cmp r6, r8
@@ -10209,7 +10209,7 @@ _080C4FFA:
 	ldr r1, _080C5110 @ =0x0300013C
 	ldr r2, [r1]
 	movs r1, #5
-	bl sub_0800B454
+	bl Sprite_CopyAttributes
 	movs r0, #0xd7
 	lsls r0, r0, #2
 	movs r1, #0
@@ -10234,7 +10234,7 @@ _080C4FFA:
 	ldrsh r0, [r4, r1]
 	movs r1, #0
 	movs r2, #0
-	bl sub_0800B454
+	bl Sprite_CopyAttributes
 	movs r2, #0
 	ldrsh r0, [r4, r2]
 	movs r1, #0x80
@@ -10362,7 +10362,7 @@ _080C5172:
 	ldrsh r0, [r1, r2]
 	movs r1, #2
 	movs r2, #0
-	bl sub_0800B454
+	bl Sprite_CopyAttributes
 	movs r3, #2
 	add sl, r3
 	add sb, r3
@@ -10399,7 +10399,7 @@ _080C51A2:
 	subs r1, r1, r2
 	movs r2, #0x2c
 	movs r3, #0
-	bl sub_08008ECC
+	bl Sprite_Draw
 	movs r0, #0xc2
 	lsls r0, r0, #1
 	adds r4, r7, r0
@@ -10412,7 +10412,7 @@ _080C51A2:
 	movs r1, #0xdc
 	movs r2, #0x3a
 	movs r3, #0
-	bl sub_08008ECC
+	bl Sprite_Draw
 	ldr r3, [sp, #0x5c]
 	lsls r0, r3, #1
 	adds r0, r0, r3
@@ -10451,7 +10451,7 @@ _080C51F8:
 	subs r1, r1, r2
 	adds r2, r6, #0
 	movs r3, #0
-	bl sub_08008ECC
+	bl Sprite_Draw
 	movs r1, #0xdb
 	lsls r1, r1, #1
 	adds r0, r7, r1
@@ -10471,7 +10471,7 @@ _080C51F8:
 	subs r1, r1, r2
 	adds r2, r6, #0
 	movs r3, #0
-	bl sub_08008ECC
+	bl Sprite_Draw
 	adds r4, #0x3d
 	adds r0, r4, #0
 	bl sub_0802D47C
@@ -10486,7 +10486,7 @@ _080C51F8:
 	adds r2, r6, #3
 	movs r1, #0xdc
 	movs r3, #0
-	bl sub_08008ECC
+	bl Sprite_Draw
 	b _080C529C
 _080C5284:
 	movs r3, #0xd4
@@ -10499,7 +10499,7 @@ _080C5284:
 	adds r2, #8
 	movs r1, #0xdc
 	movs r3, #0
-	bl sub_08008ECC
+	bl Sprite_Draw
 _080C529C:
 	adds r6, #0xc
 	ldr r2, [sp, #0x60]
@@ -10556,7 +10556,7 @@ _080C52D8:
 	ldr r1, _080C5450 @ =0x0300013C
 	ldr r2, [r1]
 	movs r1, #5
-	bl sub_0800B454
+	bl Sprite_CopyAttributes
 	ldr r0, _080C5454 @ =0x0000035E
 	movs r1, #0
 	bl TextSprite_CreateFromId
@@ -10580,7 +10580,7 @@ _080C52D8:
 	ldrsh r0, [r4, r2]
 	movs r1, #0
 	movs r2, #0
-	bl sub_0800B454
+	bl Sprite_CopyAttributes
 	movs r3, #0
 	ldrsh r0, [r4, r3]
 	movs r1, #0x80
@@ -10606,7 +10606,7 @@ _080C52D8:
 	ldrsh r0, [r4, r1]
 	movs r1, #0
 	movs r2, #0
-	bl sub_0800B454
+	bl Sprite_CopyAttributes
 	movs r2, #0
 	ldrsh r0, [r4, r2]
 	movs r1, #0x80
@@ -10727,7 +10727,7 @@ _080C546C:
 	ldrsh r0, [r0, r1]
 	movs r1, #2
 	movs r2, #0
-	bl sub_0800B454
+	bl Sprite_CopyAttributes
 	ldr r0, _080C54C0 @ =0x080D13F0
 	lsls r4, r5, #1
 	adds r0, r4, r0
@@ -10828,7 +10828,7 @@ _080C5554:
 	ldrsh r0, [r3, r1]
 	movs r1, #2
 	movs r2, #0
-	bl sub_0800B454
+	bl Sprite_CopyAttributes
 	ldr r2, [sp, #0xb4]
 	adds r2, #2
 	str r2, [sp, #0xb4]
@@ -10867,7 +10867,7 @@ _080C5586:
 	subs r1, r1, r2
 	movs r2, #0x2c
 	movs r3, #0
-	bl sub_08008ECC
+	bl Sprite_Draw
 	movs r1, #0xc5
 	lsls r1, r1, #1
 	adds r0, r7, r1
@@ -10876,7 +10876,7 @@ _080C5586:
 	movs r1, #0xc8
 	movs r2, #0x3a
 	movs r3, #0
-	bl sub_08008ECC
+	bl Sprite_Draw
 	movs r3, #0xc2
 	lsls r3, r3, #1
 	adds r4, r7, r3
@@ -10889,7 +10889,7 @@ _080C5586:
 	movs r1, #0xdc
 	movs r2, #0x3a
 	movs r3, #0
-	bl sub_08008ECC
+	bl Sprite_Draw
 	ldr r3, [sp, #0x6c]
 	lsls r0, r3, #1
 	adds r0, r0, r3
@@ -10931,7 +10931,7 @@ _080C5606:
 	subs r1, r1, r2
 	adds r2, r6, #0
 	movs r3, #0
-	bl sub_08008ECC
+	bl Sprite_Draw
 	movs r1, #0xdb
 	lsls r1, r1, #1
 	adds r0, r7, r1
@@ -10951,7 +10951,7 @@ _080C5606:
 	subs r1, r1, r2
 	adds r2, r6, #0
 	movs r3, #0
-	bl sub_08008ECC
+	bl Sprite_Draw
 	ldr r0, _080C56AC @ =0x080D13F0
 	mov r1, sb
 	lsls r4, r1, #1
@@ -10986,7 +10986,7 @@ _080C5690:
 	adds r2, #0xa
 	movs r1, #0xc8
 	movs r3, #0
-	bl sub_08008ECC
+	bl Sprite_Draw
 	b _080C56CE
 	.hword 0x0000 @ alignment padding
 _080C56AC:
@@ -11005,7 +11005,7 @@ _080C56B8:
 	movs r1, #0xc8
 	mov r2, r8
 	movs r3, #0
-	bl sub_08008ECC
+	bl Sprite_Draw
 _080C56CE:
 	mov r0, sb
 	adds r0, #0x36
@@ -11021,7 +11021,7 @@ _080C56CE:
 	adds r2, r6, #3
 	movs r1, #0xdc
 	movs r3, #0
-	bl sub_08008ECC
+	bl Sprite_Draw
 	b _080C5708
 _080C56F2:
 	movs r2, #0xd4
@@ -11033,7 +11033,7 @@ _080C56F2:
 	movs r1, #0xdc
 	mov r2, r8
 	movs r3, #0
-	bl sub_08008ECC
+	bl Sprite_Draw
 _080C5708:
 	movs r0, #0xc
 	add r8, r0
@@ -11077,7 +11077,7 @@ _080C5720:
 	ldr r1, _080C57FC @ =0x0300013C
 	ldr r2, [r1]
 	movs r1, #5
-	bl sub_0800B454
+	bl Sprite_CopyAttributes
 	movs r0, #0x40
 	movs r1, #0xc
 	bl AllocA
@@ -11131,7 +11131,7 @@ _080C57B0:
 	subs r1, r1, r2
 	movs r2, #0x50
 	movs r3, #0
-	bl sub_08008ECC
+	bl Sprite_Draw
 	adds r0, r7, #0
 	adds r0, #0xca
 	str r0, [sp, #0xa0]
@@ -11207,7 +11207,7 @@ _080C582E:
 	ldr r1, _080C5898 @ =0x0300013C
 	ldr r2, [r1]
 	movs r1, #5
-	bl sub_0800B454
+	bl Sprite_CopyAttributes
 	add r4, sp, #0x3c
 	add r5, sp, #0x40
 	movs r0, #0xe7
@@ -11422,7 +11422,7 @@ _080C59E6:
 	ldr r1, _080C5B88 @ =0x0300013C
 	ldr r2, [r1]
 	movs r1, #5
-	bl sub_0800B454
+	bl Sprite_CopyAttributes
 	ldr r2, _080C5B8C @ =0x0854D708
 	mov sl, r2
 	movs r3, #0
@@ -11470,24 +11470,24 @@ _080C59E6:
 	ldrsh r0, [r4, r3]
 	movs r1, #0
 	movs r2, #0
-	bl sub_0800B454
+	bl Sprite_CopyAttributes
 	mov r1, r8
 	movs r2, #0
 	ldrsh r0, [r1, r2]
 	movs r1, #0
 	movs r2, #0
-	bl sub_0800B454
+	bl Sprite_CopyAttributes
 	movs r3, #0
 	ldrsh r0, [r5, r3]
 	movs r1, #0
 	movs r2, #0
-	bl sub_0800B454
+	bl Sprite_CopyAttributes
 	mov r1, sb
 	movs r2, #0
 	ldrsh r0, [r1, r2]
 	movs r1, #1
 	movs r2, #0
-	bl sub_0800B454
+	bl Sprite_CopyAttributes
 	movs r3, #0
 	ldrsh r0, [r4, r3]
 	movs r1, #0x80
@@ -11755,7 +11755,7 @@ _080C5CBA:
 	ldrsh r0, [r0, r2]
 	movs r1, #0
 	movs r2, #0
-	bl sub_0800B454
+	bl Sprite_CopyAttributes
 	movs r3, #0xb6
 	lsls r3, r3, #1
 	adds r0, r7, r3
@@ -11764,7 +11764,7 @@ _080C5CBA:
 	ldrsh r0, [r0, r1]
 	movs r1, #0
 	movs r2, #0
-	bl sub_0800B454
+	bl Sprite_CopyAttributes
 	movs r2, #0xa6
 	lsls r2, r2, #1
 	adds r0, r7, r2
@@ -11773,7 +11773,7 @@ _080C5CBA:
 	ldrsh r0, [r0, r3]
 	movs r1, #0
 	movs r2, #0
-	bl sub_0800B454
+	bl Sprite_CopyAttributes
 	movs r0, #2
 	add r8, r0
 	ldr r1, [sp, #0x74]
@@ -11837,26 +11837,26 @@ _080C5D30:
 	movs r1, #0x9b
 	movs r2, #0x40
 	movs r3, #0
-	bl sub_08008ECC
+	bl Sprite_Draw
 	movs r2, #0
 	ldrsh r0, [r6, r2]
 	movs r1, #0xb1
 	movs r2, #0x3e
 	movs r3, #0
-	bl sub_08008ECC
+	bl Sprite_Draw
 	movs r3, #0
 	ldrsh r0, [r5, r3]
 	movs r1, #0xcd
 	movs r2, #0x3c
 	movs r3, #0
-	bl sub_08008ECC
+	bl Sprite_Draw
 	mov r1, r8
 	movs r2, #0
 	ldrsh r0, [r1, r2]
 	movs r1, #0xcd
 	movs r2, #0x44
 	movs r3, #0
-	bl sub_08008ECC
+	bl Sprite_Draw
 	movs r3, #0
 	mov sb, r3
 	ldr r0, [r7, #0x10]
@@ -11907,14 +11907,14 @@ _080C5DFC:
 	mov r2, r8
 _080C5E06:
 	movs r3, #0
-	bl sub_08008ECC
+	bl Sprite_Draw
 	b _080C5E1A
 _080C5E0E:
 	adds r0, r2, #0
 	movs r1, #0x9b
 	adds r2, r5, #0
 	movs r3, #0
-	bl sub_08008ECC
+	bl Sprite_Draw
 _080C5E1A:
 	movs r2, #0xb6
 	lsls r2, r2, #1
@@ -11944,14 +11944,14 @@ _080C5E42:
 	mov r2, r8
 _080C5E4C:
 	movs r3, #0
-	bl sub_08008ECC
+	bl Sprite_Draw
 	b _080C5E60
 _080C5E54:
 	adds r0, r2, #0
 	movs r1, #0xb1
 	adds r2, r5, #0
 	movs r3, #0
-	bl sub_08008ECC
+	bl Sprite_Draw
 _080C5E60:
 	movs r2, #0xa6
 	lsls r2, r2, #1
@@ -11962,7 +11962,7 @@ _080C5E60:
 	movs r1, #0xc1
 	adds r2, r5, #0
 	movs r3, #0
-	bl sub_08008ECC
+	bl Sprite_Draw
 	adds r5, #0xa
 	movs r0, #0xa
 	add r8, r0
@@ -12030,7 +12030,7 @@ _080C5EC2:
 	ldr r1, _080C5F64 @ =0x0300013C
 	ldr r2, [r1]
 	movs r1, #5
-	bl sub_0800B454
+	bl Sprite_CopyAttributes
 	movs r2, #0xa4
 	lsls r2, r2, #1
 	adds r0, r7, r2
@@ -12162,7 +12162,7 @@ _080C5FF8:
 	ldr r1, _080C60B4 @ =0x0300013C
 	ldr r2, [r1]
 	movs r1, #5
-	bl sub_0800B454
+	bl Sprite_CopyAttributes
 
 	thumb_func_start sub_080C6002
 sub_080C6002:
@@ -12191,7 +12191,7 @@ _080C6020:
 	movs r1, #0x78
 	movs r2, #0x50
 	movs r3, #0x40
-	bl sub_08008ECC
+	bl Sprite_Draw
 _080C602E:
 	movs r0, #0
 	mov sb, r0
@@ -12242,7 +12242,7 @@ _080C603A:
 	movs r1, #0
 	movs r2, #0
 	movs r3, #0x40
-	bl sub_08008ECC
+	bl Sprite_Draw
 	movs r1, #0x30
 	ldrsh r0, [r7, r1]
 	mov r2, sl
@@ -12252,7 +12252,7 @@ _080C603A:
 	adds r2, #8
 	adds r1, r4, #0
 	movs r3, #0
-	bl sub_08008ECC
+	bl Sprite_Draw
 	b _080C60F4
 _080C60AC:
 	.word 0x030001BC
@@ -12282,13 +12282,13 @@ _080C60B8:
 	adds r2, #0x10
 	adds r1, r4, #0
 	movs r3, #0
-	bl sub_08008ECC
+	bl Sprite_Draw
 	movs r1, #0x30
 	ldrsh r0, [r7, r1]
 	movs r1, #0
 	movs r2, #0
 	movs r3, #0x40
-	bl sub_08008ECC
+	bl Sprite_Draw
 _080C60F4:
 	adds r0, r7, #0
 	adds r0, #0x4c
@@ -12311,7 +12311,7 @@ _080C60F4:
 	movs r3, #0
 	ldrsh r2, [r2, r3]
 	movs r3, #0
-	bl sub_08008ECC
+	bl Sprite_Draw
 	adds r5, #2
 	movs r0, #1
 	add sb, r0
@@ -12334,7 +12334,7 @@ _080C612E:
 	movs r1, #0x14
 	movs r2, #0xe
 	movs r3, #0
-	bl sub_08008ECC
+	bl Sprite_Draw
 	b _080C6164
 _080C6154:
 	ldr r3, [sp, #0xa0]
@@ -12343,7 +12343,7 @@ _080C6154:
 	movs r1, #0x14
 	movs r2, #0xe
 	movs r3, #0x40
-	bl sub_08008ECC
+	bl Sprite_Draw
 _080C6164:
 	ldr r2, [sp, #0x9c]
 	ldrb r0, [r2]
@@ -12360,7 +12360,7 @@ _080C6164:
 	movs r1, #0xdc
 	movs r2, #0xe
 	movs r3, #0
-	bl sub_08008ECC
+	bl Sprite_Draw
 	b _080C619A
 _080C618A:
 	ldr r1, [sp, #0xa4]
@@ -12369,7 +12369,7 @@ _080C618A:
 	movs r1, #0xdc
 	movs r2, #0xe
 	movs r3, #0x40
-	bl sub_08008ECC
+	bl Sprite_Draw
 _080C619A:
 	movs r3, #0x32
 	ldrsh r1, [r7, r3]
@@ -12383,7 +12383,7 @@ _080C619A:
 	movs r3, #0x36
 	ldrsh r2, [r7, r3]
 	movs r3, #0
-	bl sub_08008ECC
+	bl Sprite_Draw
 _080C61B6:
 	add sp, #0xb8
 	pop {r3, r4, r5}
@@ -14158,7 +14158,7 @@ Expresso_Init:
 	ldr r1, _080C6EA0 @ =0x0300013C
 	ldr r2, [r1]
 	movs r1, #1
-	bl sub_0800B454
+	bl Sprite_CopyAttributes
 	movs r0, #0x80
 	lsls r0, r0, #2
 	movs r1, #0
@@ -14236,13 +14236,13 @@ sub_080C6EA8:
 	adds r1, #2
 	ldr r2, [r7, #0x18]
 	ldrb r2, [r2, #0x11]
-	bl sub_0800B454
+	bl Sprite_CopyAttributes
 	movs r1, #0
 	ldrsh r0, [r4, r1]
 	movs r1, #0
 	movs r2, #0
 	movs r3, #0
-	bl sub_08008ECC
+	bl Sprite_Draw
 _080C6F0C:
 	ldr r1, _080C6F30 @ =0x00000115
 	movs r3, #0x80
@@ -14349,13 +14349,13 @@ _080C6FBC:
 	adds r1, #2
 	ldr r2, [r5, #0x18]
 	ldrb r2, [r2, #0x11]
-	bl sub_0800B454
+	bl Sprite_CopyAttributes
 	movs r3, #0
 	ldrsh r0, [r4, r3]
 	movs r1, #0
 	movs r2, #0
 	movs r3, #0
-	bl sub_08008ECC
+	bl Sprite_Draw
 _080C6FDE:
 	pop {r4, r5, r6}
 	pop {r0}
@@ -14487,7 +14487,7 @@ _080C70A2:
 	ldr r3, _080C712C @ =0xFFFFB400
 	adds r2, r2, r3
 	movs r3, #0x80
-	bl sub_08008ECC
+	bl Sprite_Draw
 	ldr r1, [r5]
 	adds r4, r1, r4
 	movs r2, #0
@@ -14506,7 +14506,7 @@ _080C70A2:
 	ldr r3, _080C7134 @ =0xFFFFC800
 	adds r2, r2, r3
 	movs r3, #0x80
-	bl sub_08008ECC
+	bl Sprite_Draw
 _080C7118:
 	pop {r4, r5, r6, r7}
 	pop {r0}
@@ -16613,7 +16613,7 @@ _080C8046:
 	ldrb r1, [r1]
 	adds r1, #1
 	movs r2, #1
-	bl sub_0800B454
+	bl Sprite_CopyAttributes
 	movs r1, #0
 	ldrsh r0, [r5, r1]
 	adds r1, r4, #0
@@ -16637,7 +16637,7 @@ _080C8086:
 	movs r1, #0x78
 	movs r2, #0x50
 	movs r3, #0x40
-	bl sub_08008ECC
+	bl Sprite_Draw
 _080C8098:
 	add sp, #4
 	pop {r3}
@@ -16682,7 +16682,7 @@ Expresso_sub_080C80A4:
 	ldrb r1, [r1]
 	subs r1, #1
 	movs r2, #1
-	bl sub_0800B454
+	bl Sprite_CopyAttributes
 	movs r0, #0
 	ldrsh r1, [r4, r0]
 	movs r0, #4
@@ -16700,7 +16700,7 @@ _080C8102:
 	movs r1, #0
 	movs r2, #0
 	movs r3, #0x40
-	bl sub_08008ECC
+	bl Sprite_Draw
 _080C8114:
 	add sp, #4
 	pop {r3}
@@ -16818,7 +16818,7 @@ _080C81CA:
 	ldr r2, [r0]
 	adds r0, r5, #0
 	movs r1, #0
-	bl sub_0800B454
+	bl Sprite_CopyAttributes
 	adds r4, #0x2c
 	movs r0, #0
 	ldrsb r0, [r4, r0]
@@ -16907,7 +16907,7 @@ _080C8268:
 	ldr r1, _080C82B8 @ =0x0300013C
 	ldr r2, [r1]
 	movs r1, #0
-	bl sub_0800B454
+	bl Sprite_CopyAttributes
 	adds r6, #1
 	ldr r0, [r5]
 	ldr r0, [r0, #0x74]
@@ -17018,7 +17018,7 @@ _080C8352:
 	ldrsh r0, [r0, r3]
 _080C8360:
 	movs r3, #0
-	bl sub_08008ECC
+	bl Sprite_Draw
 	b _080C83A4
 _080C8368:
 	.word 0x00000242
@@ -17033,7 +17033,7 @@ _080C836C:
 	movs r1, #0
 	movs r2, #0
 	movs r3, #0x40
-	bl sub_08008ECC
+	bl Sprite_Draw
 	b _080C83A4
 	.hword 0x0000 @ alignment padding
 _080C8388:
@@ -17049,7 +17049,7 @@ _080C838C:
 	movs r1, #0
 	movs r2, #0
 	movs r3, #0x40
-	bl sub_08008ECC
+	bl Sprite_Draw
 _080C83A4:
 	adds r7, #2
 	adds r6, #1
@@ -17078,7 +17078,7 @@ _080C83C2:
 	movs r1, #0xcc
 	adds r2, r4, #0
 	movs r3, #0
-	bl sub_08008ECC
+	bl Sprite_Draw
 	adds r4, #0x10
 	adds r6, #1
 	ldr r0, [r5]
@@ -17103,7 +17103,7 @@ _080C83F2:
 	movs r1, #0
 	movs r2, #0
 	movs r3, #0x40
-	bl sub_08008ECC
+	bl Sprite_Draw
 	adds r6, #1
 	ldr r0, [r4]
 	ldr r0, [r0, #0x74]
@@ -17248,7 +17248,7 @@ _080C84DE:
 	ldrsh r0, [r2, r1]
 	movs r1, #4
 	movs r2, #0
-	bl sub_0800B454
+	bl Sprite_CopyAttributes
 	movs r0, #0x54
 	bl Sprite_CreateDefault
 	ldr r1, [r4]
@@ -17262,7 +17262,7 @@ _080C84DE:
 	ldrsh r0, [r2, r1]
 	movs r1, #4
 	movs r2, #0
-	bl sub_0800B454
+	bl Sprite_CopyAttributes
 	ldr r0, [r4]
 	adds r0, r0, r5
 	movs r5, #0
@@ -18013,7 +18013,7 @@ sub_080C8A78:
 	ldrsh r0, [r4, r1]
 	adds r1, r5, #0
 	movs r2, #1
-	bl sub_0800B454
+	bl Sprite_CopyAttributes
 	ldr r0, [r6, #0xc]
 	movs r1, #0x41
 	rsbs r1, r1, #0
@@ -18095,7 +18095,7 @@ _080C8B30:
 	movs r1, #0
 	movs r2, #0
 	movs r3, #0x40
-	bl sub_08008ECC
+	bl Sprite_Draw
 _080C8B3E:
 	ldr r0, [r5, #0x78]
 	adds r0, #1
@@ -21479,7 +21479,7 @@ _080CA42C:
 	beq _080CA464
 	movs r1, #3
 	movs r2, #0
-	bl sub_0800B454
+	bl Sprite_CopyAttributes
 	movs r2, #0
 	ldrsh r0, [r4, r2]
 	movs r2, #0
@@ -21487,7 +21487,7 @@ _080CA42C:
 	adds r1, #0x54
 	mov r2, sb
 	movs r3, #0
-	bl sub_08008ECC
+	bl Sprite_Draw
 _080CA464:
 	adds r0, r7, #4
 	adds r4, r0, r5
@@ -21499,14 +21499,14 @@ _080CA464:
 	beq _080CA48C
 	movs r1, #3
 	movs r2, #0
-	bl sub_0800B454
+	bl Sprite_CopyAttributes
 	movs r2, #0
 	ldrsh r0, [r4, r2]
 	movs r2, #0
 	ldrsh r1, [r6, r2]
 	mov r2, sb
 	movs r3, #0
-	bl sub_08008ECC
+	bl Sprite_Draw
 _080CA48C:
 	movs r0, #0x14
 	add sb, r0
@@ -21928,7 +21928,7 @@ _080CA7BA:
 	muls r3, r6, r3
 	adds r2, r2, r3
 	movs r3, #0
-	bl sub_08008ECC
+	bl Sprite_Draw
 _080CA7E0:
 	adds r0, r5, #0
 	adds r0, #0xe
@@ -21950,7 +21950,7 @@ _080CA7E0:
 	muls r3, r6, r3
 	adds r2, r2, r3
 	movs r3, #0
-	bl sub_08008ECC
+	bl Sprite_Draw
 _080CA80C:
 	adds r4, #2
 	adds r6, #1
@@ -23389,7 +23389,7 @@ _080CB320:
 	ldrsh r0, [r1, r2]
 	movs r1, #2
 	movs r2, #0
-	bl sub_0800B454
+	bl Sprite_CopyAttributes
 	movs r0, #0x43
 	movs r1, #1
 	movs r2, #0
@@ -23402,7 +23402,7 @@ _080CB320:
 	ldrsh r0, [r1, r2]
 	movs r1, #2
 	movs r2, #0
-	bl sub_0800B454
+	bl Sprite_CopyAttributes
 	movs r0, #0x43
 	movs r1, #2
 	movs r2, #0
@@ -23415,7 +23415,7 @@ _080CB320:
 	ldrsh r0, [r1, r2]
 	movs r1, #2
 	movs r2, #0
-	bl sub_0800B454
+	bl Sprite_CopyAttributes
 	movs r0, #0x54
 	bl Sprite_CreateDefault
 	ldr r1, [r5]
@@ -23424,7 +23424,7 @@ _080CB320:
 	ldrsh r0, [r1, r2]
 	movs r1, #2
 	movs r2, #0
-	bl sub_0800B454
+	bl Sprite_CopyAttributes
 	movs r0, #0x54
 	bl Sprite_CreateDefault
 	ldr r1, [r5]
@@ -23433,7 +23433,7 @@ _080CB320:
 	ldrsh r0, [r1, r2]
 	movs r1, #2
 	movs r2, #0
-	bl sub_0800B454
+	bl Sprite_CopyAttributes
 	ldr r0, [r5]
 	str r6, [r0, #0x30]
 	movs r2, #0x80
@@ -23479,7 +23479,7 @@ _080CB418:
 	subs r1, r4, r1
 	movs r2, #0x50
 	movs r3, #0
-	bl sub_08008ECC
+	bl Sprite_Draw
 	ldr r1, [r5]
 	movs r2, #0x1e
 	ldrsh r0, [r1, r2]
@@ -23491,7 +23491,7 @@ _080CB418:
 	subs r1, r4, r1
 	movs r2, #0x5e
 	movs r3, #0
-	bl sub_08008ECC
+	bl Sprite_Draw
 	ldr r1, [r5]
 	movs r2, #0x22
 	ldrsh r0, [r1, r2]
@@ -23504,7 +23504,7 @@ _080CB418:
 	adds r1, r4, #0
 	movs r2, #0x6c
 	movs r3, #0
-	bl sub_08008ECC
+	bl Sprite_Draw
 	ldr r1, _080CB4A4 @ =gSineTable
 	ldr r0, _080CB4A8 @ =0x030000A0
 	ldr r0, [r0]
@@ -23559,14 +23559,14 @@ _080CB4C0:
 	adds r1, r2, #0
 	adds r2, r4, #0
 	movs r3, #0
-	bl sub_08008ECC
+	bl Sprite_Draw
 	ldr r0, [r5]
 	movs r2, #0x2c
 	ldrsh r0, [r0, r2]
 	adds r1, r7, #0
 	adds r2, r4, #0
 	movs r3, #1
-	bl sub_08008ECC
+	bl Sprite_Draw
 	movs r0, #0x40
 	ands r0, r6
 	cmp r0, #0
@@ -23845,21 +23845,21 @@ GameLoop_sub_080CB6AC:
 	ldrsh r0, [r1, r3]
 	movs r1, #3
 	movs r2, #0
-	bl sub_0800B454
+	bl Sprite_CopyAttributes
 	ldr r0, [r4]
 	adds r0, r0, r5
 	movs r1, #0
 	ldrsh r0, [r0, r1]
 	movs r1, #3
 	movs r2, #0
-	bl sub_0800B454
+	bl Sprite_CopyAttributes
 	ldr r0, [r4]
 	add r0, r8
 	movs r2, #0
 	ldrsh r0, [r0, r2]
 	movs r1, #3
 	movs r2, #0
-	bl sub_0800B454
+	bl Sprite_CopyAttributes
 	ldr r0, [r4]
 	adds r0, r0, r5
 	movs r3, #0
@@ -24126,7 +24126,7 @@ _080CB8FC:
 	ldr r2, [r1]
 	movs r1, #0x50
 	movs r3, #0
-	bl sub_08008ECC
+	bl Sprite_Draw
 	ldr r1, [r4]
 	adds r7, #2
 	adds r0, r1, r7
@@ -24136,7 +24136,7 @@ _080CB8FC:
 	ldr r2, [r1]
 	movs r1, #0x59
 	movs r3, #0
-	bl sub_08008ECC
+	bl Sprite_Draw
 	ldr r1, [r4]
 	movs r4, #0xa1
 	lsls r4, r4, #2
@@ -24147,7 +24147,7 @@ _080CB8FC:
 	ldr r2, [r1]
 	movs r1, #0x62
 	movs r3, #0
-	bl sub_08008ECC
+	bl Sprite_Draw
 	b _080CB9D6
 _080CB968:
 	.word 0x03003704
@@ -24179,7 +24179,7 @@ _080CB96C:
 	ldr r2, [r1]
 	movs r1, #0x50
 	movs r3, #0
-	bl sub_08008ECC
+	bl Sprite_Draw
 	ldr r1, [r4]
 	ldr r2, _080CB9E8 @ =0x00000282
 	adds r0, r1, r2
@@ -24189,7 +24189,7 @@ _080CB96C:
 	ldr r2, [r1]
 	movs r1, #0x59
 	movs r3, #0
-	bl sub_08008ECC
+	bl Sprite_Draw
 	ldr r1, [r4]
 	movs r2, #0xa1
 	lsls r2, r2, #2
@@ -24200,7 +24200,7 @@ _080CB96C:
 	ldr r2, [r1]
 	movs r1, #0x62
 	movs r3, #0
-	bl sub_08008ECC
+	bl Sprite_Draw
 _080CB9D6:
 	add sp, #4
 	pop {r3, r4}
@@ -24514,7 +24514,7 @@ GameLoop_sub_080CBBFC:
 	ldrsh r0, [r1, r2]
 	movs r1, #3
 	movs r2, #0
-	bl sub_0800B454
+	bl Sprite_CopyAttributes
 	ldr r0, [r5]
 	adds r0, r0, r4
 	movs r1, #0
@@ -24522,14 +24522,14 @@ GameLoop_sub_080CBBFC:
 	movs r1, #0
 	movs r2, #0
 	movs r3, #0x40
-	bl sub_08008ECC
+	bl Sprite_Draw
 	ldr r0, [r5]
 	adds r0, r0, r6
 	movs r2, #0
 	ldrsh r0, [r0, r2]
 	movs r1, #3
 	movs r2, #0
-	bl sub_0800B454
+	bl Sprite_CopyAttributes
 	ldr r0, [r5]
 	adds r0, r0, r6
 	movs r1, #0
@@ -24537,7 +24537,7 @@ GameLoop_sub_080CBBFC:
 	movs r1, #0
 	movs r2, #0
 	movs r3, #0x40
-	bl sub_08008ECC
+	bl Sprite_Draw
 	ldr r1, [r5]
 	ldr r0, _080CBC98 @ =0x00000206
 	adds r2, r1, r0
@@ -24710,7 +24710,7 @@ _080CBD66:
 	ldrsh r0, [r1, r3]
 	movs r1, #3
 	movs r2, #0
-	bl sub_0800B454
+	bl Sprite_CopyAttributes
 	adds r0, r4, #0
 	bl Free
 	ldr r0, [r6]
@@ -24751,7 +24751,7 @@ _080CBDCA:
 	ldrsh r0, [r1, r2]
 	movs r1, #3
 	movs r2, #0
-	bl sub_0800B454
+	bl Sprite_CopyAttributes
 	adds r0, r4, #0
 	bl Free
 	ldr r0, [r6]
@@ -24774,7 +24774,7 @@ _080CBE26:
 	movs r1, #0
 	movs r2, #0
 	movs r3, #0x40
-	bl sub_08008ECC
+	bl Sprite_Draw
 	ldr r0, [r6]
 	movs r1, #0x83
 	lsls r1, r1, #2
@@ -24784,7 +24784,7 @@ _080CBE26:
 	movs r1, #0
 	movs r2, #0
 	movs r3, #0x40
-	bl sub_08008ECC
+	bl Sprite_Draw
 	b _080CBEA4
 _080CBE5C:
 	.word 0x03003704
@@ -24808,7 +24808,7 @@ _080CBE6C:
 	adds r2, #0xc
 	movs r1, #0xca
 	movs r3, #0
-	bl sub_08008ECC
+	bl Sprite_Draw
 	ldr r1, [r6]
 	movs r3, #0x83
 	lsls r3, r3, #2
@@ -24820,7 +24820,7 @@ _080CBE6C:
 	adds r2, #0x14
 	movs r1, #0xbe
 	movs r3, #0
-	bl sub_08008ECC
+	bl Sprite_Draw
 _080CBEA4:
 	ldrb r0, [r7]
 	cmp r0, #0
@@ -24834,7 +24834,7 @@ _080CBEA4:
 	movs r1, #0
 	movs r2, #0
 	movs r3, #0x40
-	bl sub_08008ECC
+	bl Sprite_Draw
 	ldr r0, [r4]
 	ldr r2, _080CBEE0 @ =0x0000020E
 	adds r0, r0, r2
@@ -24843,7 +24843,7 @@ _080CBEA4:
 	movs r1, #0
 	movs r2, #0
 	movs r3, #0x40
-	bl sub_08008ECC
+	bl Sprite_Draw
 	b _080CBF1A
 	.hword 0x0000 @ alignment padding
 _080CBED8:
@@ -24866,7 +24866,7 @@ _080CBEE4:
 	adds r2, #0x10
 	movs r1, #0x96
 	movs r3, #0
-	bl sub_08008ECC
+	bl Sprite_Draw
 	ldr r1, [r5]
 	ldr r2, _080CBF2C @ =0x0000020E
 	adds r0, r1, r2
@@ -24877,7 +24877,7 @@ _080CBEE4:
 	adds r2, #0x14
 	movs r1, #0x86
 	movs r3, #0
-	bl sub_08008ECC
+	bl Sprite_Draw
 _080CBF1A:
 	pop {r3}
 	mov r8, r3
@@ -25734,7 +25734,7 @@ _080CC54C:
 	ldrsh r0, [r1, r2]
 	movs r1, #3
 	movs r2, #0
-	bl sub_0800B454
+	bl Sprite_CopyAttributes
 	ldr r0, [r4]
 	movs r3, #0xc2
 	lsls r3, r3, #1
@@ -25774,7 +25774,7 @@ _080CC5F4:
 	subs r1, r1, r2
 	movs r2, #0x46
 	movs r3, #0x40
-	bl sub_08008ECC
+	bl Sprite_Draw
 	b _080CC650
 	.hword 0x0000 @ alignment padding
 _080CC620:
@@ -25800,7 +25800,7 @@ _080CC634:
 	subs r1, r1, r2
 	movs r2, #0x46
 	movs r3, #0
-	bl sub_08008ECC
+	bl Sprite_Draw
 _080CC650:
 	ldr r0, _080CC67C @ =0x0300002C
 	ldrb r0, [r0]
@@ -26427,7 +26427,7 @@ sub_080CCA90:
 	orrs r4, r0
 	adds r0, r5, #0
 	adds r3, r4, #0
-	bl sub_08008ECC
+	bl Sprite_Draw
 	add sp, #0xc
 	pop {r4, r5}
 	pop {r0}
@@ -26857,7 +26857,7 @@ _080CCDC4:
 	ldrsh r0, [r6, r1]
 	movs r1, #0xa
 	movs r2, #1
-	bl sub_0800B454
+	bl Sprite_CopyAttributes
 	add sp, #4
 	pop {r4, r5, r6}
 	pop {r0}
@@ -26894,7 +26894,7 @@ _080CCE2E:
 	movs r1, #0
 	movs r2, #0
 	movs r3, #0
-	bl sub_08008ECC
+	bl Sprite_Draw
 	pop {r4, r5}
 	pop {r0}
 	bx r0
@@ -32466,7 +32466,7 @@ _080CF738:
 	ldrsh r0, [r6, r1]
 	movs r1, #0xfc
 	movs r2, #3
-	bl sub_0800B454
+	bl Sprite_CopyAttributes
 	ldr r1, _080CF76C @ =0x04000050
 	movs r2, #0xf1
 	lsls r2, r2, #4
@@ -32545,7 +32545,7 @@ _080CF7C2:
 	movs r3, #0x1c
 	ldrsh r0, [r4, r3]
 	movs r3, #4
-	bl sub_08008ECC
+	bl Sprite_Draw
 	bl sub_080CF654
 	pop {r4, r5}
 	pop {r0}

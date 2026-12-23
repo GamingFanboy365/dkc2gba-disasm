@@ -3,6 +3,7 @@
 
   brief.py <ver> <addr|name|lo-hi> ...      lo-hi selects every function in an address range
   brief.py <ver> --unnamed lo-hi            only functions without a real name
+  --short                                  one cut-down line per function
 """
 import collections
 import glob
@@ -100,10 +101,23 @@ def summary(lines):
     return n, " ".join(s)
 
 
+def shorten(s):
+    """Drop plain field reads and unnamed globals, keep calls, named globals, stores of constants and compares."""
+    out = []
+    for x in s.split():
+        x = re.sub(r"\(_,_,[^)]*\)|\(_\)", "()", x)
+        if x[0] in ".+" or re.match(r"@[0-9A-F]+(x\d+)?$", x) and not re.match(r"@8[45]", x) or re.match(r"\[.*\]=(x\d+)?$", x) or x in out[-3:] or x.startswith("?0"):
+            continue
+        out.append(x)
+    return " ".join(out)
+
+
 def main():
     ver, args = sys.argv[1], sys.argv[2:]
     only = "--unnamed" in args
-    args = [a for a in args if a != "--unnamed"]
+    short = "--short" in args
+    limit = 330 if short else 100000
+    args = [a for a in args if a not in ("--unnamed", "--short")]
     funcs = parse(ver)
     addr = {}
     for l in open("%s/asm/%s/functions.txt" % (REPO_ROOT, ver)):
@@ -135,6 +149,11 @@ def main():
         if only and addr[nm] in named:
             continue
         n, s = summary(funcs[nm])
+        if short:
+            print("%x %s n%d <- %s : %s" % (addr[nm] & 0xFFFFFF, re.sub(r"_?sub_0[0-9A-F]+$|_0[0-9A-F]{7}$", "", nm), n, " ".join(
+                re.sub("^(.*_)?sub_0", "", c) for c in callers[nm][:2]) + ("+%d" % (len(callers[nm]) - 2) if len(callers[nm]) > 2 else ""),
+                shorten(s)[:limit]))
+            continue
         print("%s n=%d <- %s\n   %s" % (nm if "%08X" % addr[nm] in nm else "%08X %s" % (addr[nm], nm), n,
                                         ", ".join(callers[nm][:5]) + (" +%d" % (len(callers[nm]) - 5) if len(callers[nm]) > 5 else ""), s))
 

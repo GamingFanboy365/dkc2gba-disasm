@@ -2364,7 +2364,7 @@ _080012D0:
 	ldrsh r0, [r5, r6]
 	ldrb r1, [r5]
 	ldrb r2, [r5, #1]
-	bl sub_0800B454
+	bl Sprite_CopyAttributes
 	movs r1, #0x1c
 	ldrsh r0, [r5, r1]
 	ldrb r1, [r5, #2]
@@ -2376,7 +2376,7 @@ _080012D0:
 	ldrb r3, [r5, #0x14]
 	adds r1, r7, #0
 	adds r2, r4, #0
-	bl sub_08008ECC
+	bl Sprite_Draw
 	b _0800132C
 _08001318:
 	ldr r0, _0800138C @ =0x0000FFFF
@@ -12482,7 +12482,7 @@ _08005B70:
 	adds r0, r7, #0
 	bl Sensor_ClearGroups
 	adds r0, r7, #0
-	bl sub_08006070
+	bl Actor_ClearFlagBits
 	str r4, [r7, #0x64]
 	str r4, [r7, #0x24]
 	adds r0, r7, #0
@@ -13131,8 +13131,8 @@ sub_08006058:
 	bx lr
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_08006070
-sub_08006070:
+	thumb_func_start Actor_ClearFlagBits
+Actor_ClearFlagBits:
 	push {lr}
 	movs r2, #0
 	movs r1, #0
@@ -13147,8 +13147,8 @@ _08006078:
 	bx r0
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_08006088
-sub_08006088:
+	thumb_func_start Actor_SetFlagBit
+Actor_SetFlagBit:
 	lsrs r2, r1, #3
 	adds r0, #0x68
 	adds r0, r0, r2
@@ -13173,7 +13173,7 @@ Mover_AddSolidTypes:
 _080060AC:
 	ldm r5!, {r1}
 	adds r0, r6, #0
-	bl sub_08006088
+	bl Actor_SetFlagBit
 	subs r4, #1
 	cmp r4, #0
 	bne _080060AC
@@ -13182,8 +13182,8 @@ _080060BA:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_080060C0
-sub_080060C0:
+	thumb_func_start Actor_ClearFlagBit
+Actor_ClearFlagBit:
 	lsrs r2, r1, #3
 	adds r0, #0x68
 	adds r0, r0, r2
@@ -14786,8 +14786,8 @@ _08006C1C:
 	bx r1
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_08006C24
-sub_08006C24:
+	thumb_func_start Actor_AdvanceAnim
+Actor_AdvanceAnim:
 	push {lr}
 	ldr r0, [r0, #0x18]
 	bl AnimChannel_Advance
@@ -14802,8 +14802,8 @@ sub_08006C30:
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_08006C3C
-sub_08006C3C:
+	thumb_func_start Actor_AdvanceAnimLooped
+Actor_AdvanceAnimLooped:
 	push {lr}
 	ldr r0, [r0, #0x18]
 	bl AnimChannel_AdvanceLooped
@@ -14826,8 +14826,8 @@ sub_08006C54:
 	pop {r0}
 	bx r0
 
-	thumb_func_start StarBarrel_sub_08006C60
-StarBarrel_sub_08006C60:
+	thumb_func_start Actor_AdvanceAnimRange
+Actor_AdvanceAnimRange:
 	push {lr}
 	ldr r0, [r0, #0x18]
 	bl AnimChannel_AdvanceRange
@@ -17116,7 +17116,7 @@ _08007C94:
 	ldrsh r0, [r1, r2]
 	ldr r1, [sp, #0x18]
 	ldr r2, [sp, #0x1c]
-	bl sub_0800B454
+	bl Sprite_CopyAttributes
 	adds r4, #1
 	cmp r4, #4
 	ble _08007C94
@@ -17184,7 +17184,7 @@ _08007D16:
 	adds r1, r6, #0
 	mov r2, r8
 	mov r3, sl
-	bl sub_08008ECC
+	bl Sprite_Draw
 	b _08007D46
 _08007D38:
 	movs r2, #0
@@ -17192,7 +17192,7 @@ _08007D38:
 	adds r1, r6, #0
 	mov r2, r8
 	movs r3, #0x40
-	bl sub_08008ECC
+	bl Sprite_Draw
 _08007D46:
 	ldrb r0, [r7, #6]
 	adds r6, r6, r0
@@ -17296,13 +17296,13 @@ _08007DE0:
 	ldrsh r0, [r4, r1]
 	mov r1, sl
 	mov r2, sb
-	bl sub_0800B454
+	bl Sprite_CopyAttributes
 	movs r1, #0
 	ldrsh r0, [r4, r1]
 	movs r1, #0
 	movs r2, #0
 	movs r3, #0x40
-	bl sub_08008ECC
+	bl Sprite_Draw
 	adds r5, #1
 	cmp r5, r6
 	blt _08007DE0
@@ -17448,7 +17448,7 @@ _08007F06:
 	ldr r1, [sp, #0x20]
 	ldr r2, [sp, #0x24]
 	ldr r3, [sp, #0x48]
-	bl sub_08008ECC
+	bl Sprite_Draw
 	mov r1, r8
 	movs r2, #8
 	ldrsh r0, [r1, r2]
@@ -19636,8 +19636,8 @@ AnimBank_GetAnimCount:
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_08008ECC
-sub_08008ECC:
+	thumb_func_start Sprite_Draw
+Sprite_Draw:
 	push {r4, r5, r6, r7, lr}
 	adds r4, r0, #0
 	adds r5, r1, #0
@@ -22861,8 +22861,8 @@ _0800A6C0:
 _0800A6C4:
 	.word 0x03000270
 
-	thumb_func_start sub_0800A6C8
-sub_0800A6C8:
+	thumb_func_start Sprite_Free
+Sprite_Free:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	movs r0, #0
@@ -24780,8 +24780,8 @@ _0800B44E:
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_0800B454
-sub_0800B454:
+	thumb_func_start Sprite_CopyAttributes
+Sprite_CopyAttributes:
 	push {r4, r5, lr}
 	adds r3, r0, #0
 	adds r5, r1, #0
@@ -26117,7 +26117,7 @@ _0800BD60:
 	ldrb r1, [r4, #0x10]
 	ldrb r2, [r4, #0x11]
 	adds r0, r5, #0
-	bl sub_0800B454
+	bl Sprite_CopyAttributes
 	ldrb r1, [r4, #0x14]
 	movs r0, #0x16
 	ldrsh r2, [r4, r0]
@@ -26133,7 +26133,7 @@ _0800BD60:
 	mov r0, r8
 	orrs r3, r0
 	adds r0, r5, #0
-	bl sub_08008ECC
+	bl Sprite_Draw
 	ldr r2, _0800BDB4 @ =0x03000140
 	movs r0, #0x34
 	adds r1, r5, #0
@@ -26161,7 +26161,7 @@ AnimChannel_HideSprite:
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r0, #8
-	bl sub_0800A6C8
+	bl Sprite_Free
 	movs r0, #0
 	str r0, [r4, #0xc]
 	pop {r4}
@@ -27149,7 +27149,7 @@ _0800C4A8:
 	ldrb r1, [r2, #0x1e]
 	subs r1, #1
 	ldrb r2, [r2, #0x1f]
-	bl sub_0800B454
+	bl Sprite_CopyAttributes
 	movs r2, #0
 	ldrsh r0, [r5, r2]
 	ldr r4, [r5, #0x10]
@@ -27162,7 +27162,7 @@ _0800C4A8:
 	ldr r2, [r4, #8]
 	adds r2, r2, r3
 	ldrb r3, [r4, #0x12]
-	bl sub_08008ECC
+	bl Sprite_Draw
 _0800C4D4:
 	adds r5, #0x14
 	subs r6, #1
@@ -28999,7 +28999,7 @@ TextBox_Update:
 	ldrsh r0, [r5, r2]
 	movs r1, #2
 	movs r2, #0
-	bl sub_0800B454
+	bl Sprite_CopyAttributes
 	ldr r0, [r5, #0x2c]
 	bl Sprite_GetFrameTile
 	adds r4, r0, #0
@@ -29018,7 +29018,7 @@ _0800D2A6:
 	ldr r1, [r5, #8]
 	ldr r2, [r5, #0xc]
 	movs r3, #0
-	bl sub_08008ECC
+	bl Sprite_Draw
 	ldrb r0, [r5, #1]
 	cmp r0, #0
 	beq _0800D320
@@ -30248,7 +30248,7 @@ _0800DB88:
 	adds r0, r2, #0
 	movs r1, #2
 	movs r2, #0
-	bl sub_0800B454
+	bl Sprite_CopyAttributes
 	movs r1, #0x10
 	ldrsh r0, [r4, r1]
 	lsls r0, r0, #6
@@ -30467,7 +30467,7 @@ _0800DD34:
 	adds r0, r3, #0
 	movs r1, #2
 	movs r2, #0
-	bl sub_0800B454
+	bl Sprite_CopyAttributes
 	adds r0, r6, #0
 	bl Sprite_GetFrameTile
 	adds r4, r0, #0

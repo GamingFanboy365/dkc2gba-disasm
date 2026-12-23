@@ -4180,7 +4180,7 @@ sub_0809201C:
 	bl PlaySfxDelayed
 	ldr r0, [r4]
 	ldr r1, [r4, #4]
-	bl sub_08049174
+	bl Cannonball_SpawnFragments
 	pop {r4}
 	pop {r0}
 	bx r0
@@ -5064,13 +5064,13 @@ sub_08092698:
 	str r0, [r1, #0x24]
 	movs r1, #0x4b
 	movs r2, #1
-	bl sub_0800B454
+	bl Sprite_CopyAttributes
 	ldr r0, [r4]
 	ldr r0, [r0, #0x24]
 	movs r1, #0
 	movs r2, #0
 	movs r3, #0x40
-	bl sub_08008ECC
+	bl Sprite_Draw
 	movs r0, #0xa1
 	movs r1, #0x7f
 	adds r2, r7, #0
@@ -5233,7 +5233,7 @@ _080927E8:
 	ldr r1, [r6]
 	ldr r2, [r6, #4]
 	movs r3, #0x80
-	bl sub_08008ECC
+	bl Sprite_Draw
 	b _0809283A
 	.hword 0x0000 @ alignment padding
 _08092828:
@@ -5244,7 +5244,7 @@ _0809282C:
 	ldr r1, [r6]
 	ldr r2, [r6, #4]
 	movs r3, #0x81
-	bl sub_08008ECC
+	bl Sprite_Draw
 _0809283A:
 	ldr r0, [r6, #0x78]
 	movs r1, #0xf
@@ -5369,13 +5369,13 @@ _0809290E:
 	str r0, [r1, #0x24]
 	movs r1, #0x4b
 	movs r2, #1
-	bl sub_0800B454
+	bl Sprite_CopyAttributes
 	ldr r0, [r6]
 	ldr r0, [r0, #0x24]
 	movs r1, #0
 	movs r2, #0
 	movs r3, #0x40
-	bl sub_08008ECC
+	bl Sprite_Draw
 	movs r0, #0xa1
 	movs r1, #0x7f
 	adds r2, r7, #0
@@ -5526,7 +5526,7 @@ _08092A34:
 	ldr r1, [r5]
 	ldr r2, [r5, #4]
 	movs r3, #0x84
-	bl sub_08008ECC
+	bl Sprite_Draw
 	b _08092A86
 	.hword 0x0000 @ alignment padding
 _08092A74:
@@ -5537,7 +5537,7 @@ _08092A78:
 	ldr r1, [r5]
 	ldr r2, [r5, #4]
 	movs r3, #0x85
-	bl sub_08008ECC
+	bl Sprite_Draw
 _08092A86:
 	ldr r0, [r5, #0x78]
 	movs r1, #0xf
@@ -5722,7 +5722,7 @@ _08092BCA:
 	str r0, [r1]
 	movs r1, #0x4b
 	movs r2, #1
-	bl sub_0800B454
+	bl Sprite_CopyAttributes
 	adds r6, #1
 	cmp r6, #0xa
 	ble _08092BCA
@@ -5885,7 +5885,7 @@ _08092CF0:
 	ldr r3, _08092D38 @ =0xFFFFEA00
 	adds r2, r2, r3
 	movs r3, #0x81
-	bl sub_08008ECC
+	bl Sprite_Draw
 	b _08092D56
 	.hword 0x0000 @ alignment padding
 _08092D2C:
@@ -5908,7 +5908,7 @@ _08092D3C:
 	ldr r3, _08092DB4 @ =0xFFFFEA00
 	adds r2, r2, r3
 	movs r3, #0x80
-	bl sub_08008ECC
+	bl Sprite_Draw
 _08092D56:
 	movs r0, #0x80
 	lsls r0, r0, #6
@@ -8299,14 +8299,14 @@ _08094068:
 	str r0, [r1, #0x28]
 	movs r1, #0x4b
 	movs r2, #1
-	bl sub_0800B454
+	bl Sprite_CopyAttributes
 	adds r0, r4, #0
 	bl Sprite_CreateDefault
 	ldr r1, [r6]
 	str r0, [r1, #0x2c]
 	movs r1, #0x4b
 	movs r2, #1
-	bl sub_0800B454
+	bl Sprite_CopyAttributes
 	ldr r0, _080940C0 @ =0x0300016C
 	ldr r1, [r0]
 	movs r0, #0x55
@@ -8365,11 +8365,11 @@ _080940EA:
 	adds r1, r1, r3
 	ldr r2, [r7, #4]
 	movs r3, #0x80
-	bl sub_08008ECC
+	bl Sprite_Draw
 	b _08094134
 	.hword 0x0000 @ alignment padding
 _08094114:
-	.word sub_08051BD0+1
+	.word Kremkoin_StateIdle+1
 _08094118:
 	.word gPlayerActor
 _0809411C:
@@ -8383,7 +8383,7 @@ _08094124:
 	ldr r1, [r7]
 	ldr r2, [r7, #4]
 	movs r3, #0xc0
-	bl sub_08008ECC
+	bl Sprite_Draw
 _08094134:
 	ldr r0, [r7, #0x78]
 	cmp r0, #0x14
@@ -8404,7 +8404,7 @@ _08094134:
 	lsls r3, r3, #5
 	adds r2, r2, r3
 	movs r3, #0x80
-	bl sub_08008ECC
+	bl Sprite_Draw
 	b _0809417C
 	.hword 0x0000 @ alignment padding
 _08094164:
@@ -8418,7 +8418,7 @@ _0809416C:
 	ldr r1, [r7]
 	ldr r2, [r7, #4]
 	movs r3, #0xc0
-	bl sub_08008ECC
+	bl Sprite_Draw
 _0809417C:
 	ldr r0, [r7, #0x78]
 	cmp r0, #0x5a
@@ -8794,7 +8794,7 @@ PlayerKong_State_080943F8:
 	str r0, [r1, #0x58]
 	movs r1, #0x1f
 	movs r2, #1
-	bl sub_0800B454
+	bl Sprite_CopyAttributes
 	ldr r0, [r4]
 	ldr r0, [r0, #0x58]
 	movs r1, #0x80
@@ -8822,7 +8822,7 @@ _08094480:
 	movs r2, #0x90
 	lsls r2, r2, #7
 	movs r3, #0x88
-	bl sub_08008ECC
+	bl Sprite_Draw
 _0809449A:
 	ldr r0, [r5]
 	ldr r0, [r0, #0x20]
@@ -12082,7 +12082,7 @@ _08095DB2:
 	movs r2, #0x50
 	subs r2, r2, r3
 	movs r3, #0
-	bl sub_08008ECC
+	bl Sprite_Draw
 _08095DE2:
 	bl Hud_Update
 	bl Bananas_CreateDrawSprite
@@ -25119,7 +25119,7 @@ sub_0809C2AC:
 	ldrsh r0, [r4, r1]
 	movs r1, #1
 	movs r2, #0
-	bl sub_0800B454
+	bl Sprite_CopyAttributes
 _0809C2D2:
 	movs r1, #2
 	ldrsh r0, [r4, r1]
@@ -25132,7 +25132,7 @@ _0809C2D2:
 	ldrsh r0, [r4, r1]
 	movs r1, #0
 	movs r2, #0
-	bl sub_0800B454
+	bl Sprite_CopyAttributes
 	movs r1, #2
 	ldrsh r0, [r4, r1]
 	ldr r2, [r4, #8]
@@ -25160,13 +25160,13 @@ _0809C310:
 	movs r1, #0x78
 	movs r2, #0x3c
 	movs r3, #0x40
-	bl sub_08008ECC
+	bl Sprite_Draw
 	movs r1, #2
 	ldrsh r0, [r4, r1]
 	movs r1, #0x84
 	movs r2, #0x3c
 	movs r3, #0x40
-	bl sub_08008ECC
+	bl Sprite_Draw
 	b _0809C352
 _0809C336:
 	movs r1, #0
@@ -25174,13 +25174,13 @@ _0809C336:
 	movs r1, #0x78
 	movs r2, #0x3c
 	movs r3, #0
-	bl sub_08008ECC
+	bl Sprite_Draw
 	movs r1, #2
 	ldrsh r0, [r4, r1]
 	movs r1, #0x84
 	movs r2, #0x3c
 	movs r3, #0
-	bl sub_08008ECC
+	bl Sprite_Draw
 _0809C352:
 	pop {r4, r5, r6}
 	pop {r0}
@@ -26065,14 +26065,14 @@ Cattail_Update:
 	subs r1, #1
 	ldr r2, _0809CA18 @ =0x0300013C
 	ldr r2, [r2]
-	bl sub_0800B454
+	bl Sprite_CopyAttributes
 _0809CA04:
 	movs r0, #8
 	ldrsb r0, [r4, r0]
 	ldr r1, [r5]
 	ldr r2, [r5, #4]
 	movs r3, #0x80
-	bl sub_08008ECC
+	bl Sprite_Draw
 	b _0809CA24
 _0809CA14:
 	.word 0x0000014F
@@ -26081,7 +26081,7 @@ _0809CA18:
 _0809CA1C:
 	adds r0, r4, #0
 	adds r0, #8
-	bl sub_0800A6C8
+	bl Sprite_Free
 _0809CA24:
 	bl Player_IsClimbingCattail
 	cmp r0, #0
@@ -26352,7 +26352,7 @@ _0809CC1A:
 	subs r1, r1, r2
 	movs r2, #0x90
 	adds r3, r5, #0
-	bl sub_08008ECC
+	bl Sprite_Draw
 	bl Screech_sub_0809CC6C
 	adds r1, r0, #0
 	adds r0, r4, #0
@@ -26504,7 +26504,7 @@ _0809CD2E:
 	subs r1, r1, r2
 	movs r2, #0
 	adds r3, r5, #0
-	bl sub_08008ECC
+	bl Sprite_Draw
 	adds r0, r4, #0
 	adds r0, #0x2c
 	ldr r1, [r4, #0x28]
@@ -26573,7 +26573,7 @@ _0809CDB8:
 	subs r1, r1, r2
 	movs r2, #0xc
 	adds r3, r5, #0
-	bl sub_08008ECC
+	bl Sprite_Draw
 	ldr r0, _0809CDF0 @ =gGameState
 	movs r1, #0xec
 	lsls r1, r1, #2
@@ -26687,12 +26687,12 @@ Screech_sub_0809CE7C:
 	ldrsh r0, [r5, r1]
 	movs r1, #1
 	movs r2, #0
-	bl sub_0800B454
+	bl Sprite_CopyAttributes
 	movs r1, #0xc
 	ldrsh r0, [r5, r1]
 	movs r1, #0
 	movs r2, #0
-	bl sub_0800B454
+	bl Sprite_CopyAttributes
 	movs r1, #0xc
 	ldrsh r0, [r5, r1]
 	lsls r4, r4, #8
@@ -26742,13 +26742,13 @@ Screech_sub_0809CEE0:
 	movs r1, #0x78
 	movs r2, #0x3c
 	movs r3, #0x40
-	bl sub_08008ECC
+	bl Sprite_Draw
 	movs r2, #0xc
 	ldrsh r0, [r4, r2]
 	movs r1, #0x84
 	movs r2, #0x3c
 	movs r3, #0x40
-	bl sub_08008ECC
+	bl Sprite_Draw
 	b _0809CF34
 _0809CF18:
 	movs r1, #0xa
@@ -26756,13 +26756,13 @@ _0809CF18:
 	movs r1, #0x78
 	movs r2, #0x3c
 	movs r3, #0
-	bl sub_08008ECC
+	bl Sprite_Draw
 	movs r2, #0xc
 	ldrsh r0, [r4, r2]
 	movs r1, #0x84
 	movs r2, #0x3c
 	movs r3, #0
-	bl sub_08008ECC
+	bl Sprite_Draw
 _0809CF34:
 	movs r1, #8
 	ldrsh r0, [r4, r1]
@@ -26862,7 +26862,7 @@ Screech_State_0809CFC0:
 	ldrsh r0, [r4, r1]
 	movs r1, #1
 	movs r2, #0
-	bl sub_0800B454
+	bl Sprite_CopyAttributes
 	movs r0, #0xa0
 	lsls r0, r0, #6
 	strh r0, [r4, #2]
@@ -26901,7 +26901,7 @@ _0809D01E:
 	lsls r2, r2, #0x10
 	asrs r2, r2, #0x18
 	movs r3, #0
-	bl sub_08008ECC
+	bl Sprite_Draw
 	adds r0, r4, #0
 	bl Screech_sub_0809CBD0
 	pop {r4, r5}
@@ -27024,7 +27024,7 @@ _0809D114:
 	lsls r2, r2, #0x10
 	asrs r2, r2, #0x18
 	movs r3, #0
-	bl sub_08008ECC
+	bl Sprite_Draw
 	adds r0, r6, #0
 	adds r1, r7, #0
 	bl Screech_sub_0809CDF4
@@ -27066,7 +27066,7 @@ _0809D166:
 	lsls r2, r2, #0x10
 	asrs r2, r2, #0x18
 	movs r3, #0
-	bl sub_08008ECC
+	bl Sprite_Draw
 	adds r0, r5, #0
 	adds r1, r4, #0
 	bl Screech_State_0809D19C
@@ -30241,13 +30241,13 @@ _0809EB60:
 	cmp r0, #0
 	beq _0809EB7C
 _0809EB70:
-	bl WaterArea_sub_0804E148
+	bl WaterArea_SpawnLockjaw
 	b _0809EC5A
 	.hword 0x0000 @ alignment padding
 _0809EB78:
 	.word gPlayerActor
 _0809EB7C:
-	bl WaterArea_sub_0804E1BC
+	bl WaterArea_CheckLockjawGone
 	b _0809EC5A
 _0809EB82:
 	ldr r0, _0809EB9C @ =gPlayerData
@@ -30260,12 +30260,12 @@ _0809EB82:
 	ldrsh r0, [r5, r2]
 	cmp r0, #0
 	beq _0809EBA0
-	bl WaterArea_sub_0804E148
+	bl WaterArea_SpawnLockjaw
 	b _0809EBA4
 _0809EB9C:
 	.word gPlayerData
 _0809EBA0:
-	bl WaterArea_sub_0804E1BC
+	bl WaterArea_CheckLockjawGone
 _0809EBA4:
 	ldr r6, _0809EBD8 @ =gGameState
 	movs r1, #0

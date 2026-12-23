@@ -1711,7 +1711,7 @@ _08080C20:
 	subs r1, r1, r2
 	movs r2, #0x50
 	movs r3, #0
-	bl sub_08008ECC
+	bl Sprite_Draw
 	movs r0, #4
 	bl Camera_SetStyle
 _08080C46:
@@ -1861,7 +1861,7 @@ _08080D60:
 _08080D64:
 	.word 0x087FA0D8
 _08080D68:
-	.word Player_State_08045430+1
+	.word Rambi_StateRidden+1
 _08080D6C:
 	ldr r0, _08080D80 @ =gGameState
 	adds r0, #0x80
@@ -1960,7 +1960,7 @@ _08080E1C:
 _08080E20:
 	.word 0x087FA158
 _08080E24:
-	.word Player_State_080448DC+1
+	.word Rattly_StateRidden+1
 _08080E28:
 	ldr r0, _08080E3C @ =gGameState
 	adds r0, #0x80
@@ -2004,7 +2004,7 @@ _08080E6C:
 _08080E70:
 	.word 0x087FA198
 _08080E74:
-	.word Player_State_0804591C+1
+	.word Squitter_StateRidden+1
 _08080E78:
 	ldr r0, _08080E90 @ =gGameState
 	adds r0, #0x80
@@ -2059,7 +2059,7 @@ _08080ED0:
 _08080ED4:
 	.word 0x087FA1C8
 _08080ED8:
-	.word Player_State_08045CC0+1
+	.word Squawks_StateRidden+1
 
 	thumb_func_start Player_RemountSavedAnimal
 Player_RemountSavedAnimal:
@@ -8095,7 +8095,7 @@ _080839D8:
 	ldr r1, [r4, #4]
 	ldr r2, [r4, #8]
 	movs r3, #0x80
-	bl sub_08008ECC
+	bl Sprite_Draw
 	adds r6, #1
 _080839F4:
 	adds r4, #0x14
@@ -8317,7 +8317,7 @@ _08083B96:
 	ldr r1, _08083BC8 @ =0x0300013C
 	ldr r2, [r1]
 	movs r1, #0x80
-	bl sub_0800B454
+	bl Sprite_CopyAttributes
 	movs r0, #1
 	strh r0, [r4]
 	str r5, [r4, #4]
@@ -10321,8 +10321,8 @@ _08084C50:
 _08084C54:
 	.word 0x087FC834
 
-	thumb_func_start sub_08084C58
-sub_08084C58:
+	thumb_func_start SkullCart_sub_08084C58
+SkullCart_sub_08084C58:
 	push {r4, r5, r6, lr}
 	ldr r0, _08084C90 @ =0x0300016C
 	ldr r1, [r0]
@@ -10361,7 +10361,7 @@ _08084C94:
 _08084C98:
 	.word sub_08085124+1
 _08084C9C:
-	.word sub_080851A4+1
+	.word SkullCart_State_080851A4+1
 
 	thumb_func_start MinusBarrel_sub_08084CA0
 MinusBarrel_sub_08084CA0:
@@ -10653,8 +10653,8 @@ Kackle_Destroy:
 	bx lr
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_08084EC4
-sub_08084EC4:
+	thumb_func_start SkullCart_sub_08084EC4
+SkullCart_sub_08084EC4:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, _08084EE0 @ =0x0300016C
@@ -10822,7 +10822,7 @@ _08084FE8:
 	ldrsh r0, [r4, r1]
 	movs r1, #1
 	movs r2, #0
-	bl sub_0800B454
+	bl Sprite_CopyAttributes
 _08085000:
 	movs r0, #0x22
 	ldrsh r5, [r4, r0]
@@ -10854,7 +10854,7 @@ _08085028:
 	ldrsh r0, [r4, r1]
 	movs r1, #1
 	movs r2, #0
-	bl sub_0800B454
+	bl Sprite_CopyAttributes
 _08085040:
 	ldr r0, [r4, #0x14]
 	cmp r0, #9
@@ -10874,7 +10874,7 @@ _08085040:
 	movs r1, #0x72
 	movs r2, #0x14
 	movs r3, #0x40
-	bl sub_08008ECC
+	bl Sprite_Draw
 _08085068:
 	movs r1, #0x22
 	ldrsh r0, [r4, r1]
@@ -10883,7 +10883,7 @@ _08085068:
 	movs r1, #0x7e
 	movs r2, #0x14
 	movs r3, #0x40
-	bl sub_08008ECC
+	bl Sprite_Draw
 	b _080850A8
 _0808507C:
 	.word gFrameCount
@@ -10897,7 +10897,7 @@ _08085080:
 	movs r1, #0x72
 	movs r2, #0x14
 	movs r3, #0
-	bl sub_08008ECC
+	bl Sprite_Draw
 _08085096:
 	movs r1, #0x22
 	ldrsh r0, [r4, r1]
@@ -10906,7 +10906,7 @@ _08085096:
 	movs r1, #0x7e
 	movs r2, #0x14
 	movs r3, #0
-	bl sub_08008ECC
+	bl Sprite_Draw
 _080850A8:
 	pop {r4, r5}
 	pop {r0}
@@ -11046,8 +11046,8 @@ _08085184:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_080851A4
-sub_080851A4:
+	thumb_func_start SkullCart_State_080851A4
+SkullCart_State_080851A4:
 	push {lr}
 	adds r2, r0, #0
 	adds r3, r1, #0
@@ -13258,7 +13258,7 @@ _080862D0:
 	ldr r1, [r5, #0x18]
 	ldrb r2, [r1, #0x11]
 	movs r1, #0xac
-	bl sub_0800B454
+	bl Sprite_CopyAttributes
 _080862F8:
 	ldrh r2, [r6]
 	movs r3, #0
@@ -13290,7 +13290,7 @@ _08086318:
 	movs r3, #0
 	ldrsh r0, [r0, r3]
 	movs r3, #0x80
-	bl sub_08008ECC
+	bl Sprite_Draw
 _08086336:
 	ldr r0, _08086360 @ =gBackground
 	ldr r1, [r0]
@@ -17659,7 +17659,7 @@ _08088396:
 	cmp r0, #0x2a
 	bne _080883B4
 	adds r0, r4, #0
-	bl KerozeneHead_sub_08049264
+	bl KerozeneHead_HitWithCannonball
 	cmp r0, #0
 	bne _080883B4
 	ldr r6, [r4, #8]
@@ -18440,7 +18440,7 @@ _08088994:
 	cmp r4, r5
 	beq _0808899E
 	adds r0, r4, #0
-	bl sub_08049294
+	bl KerozeneHead_ShatterCannonball
 _0808899E:
 	adds r4, #0x9c
 _080889A0:
@@ -22655,7 +22655,7 @@ _0808A9EC:
 	adds r1, r6, #0
 	adds r1, #8
 	adds r0, r5, #0
-	bl sub_0804F0A8
+	bl SkullCart_SnapToTrack
 	cmp r0, #0
 	beq _0808AA8C
 _0808AA20:
@@ -22696,7 +22696,7 @@ _0808AA64:
 	adds r1, r6, #0
 	adds r1, #8
 	adds r0, r5, #0
-	bl sub_0804F100
+	bl SkullCart_FollowTrack
 	cmp r0, #0
 	bne _0808AA20
 	ldr r1, [r6, #4]
@@ -22868,7 +22868,7 @@ _0808AB86:
 	cmp r0, #0
 	bne _0808ABBA
 	adds r0, r5, #0
-	bl sub_0804F310
+	bl SkullCart_SpawnWheelSparks
 	b _0808ABBA
 _0808ABAA:
 	movs r0, #0x14
@@ -22876,7 +22876,7 @@ _0808ABAA:
 	cmp r0, #0
 	bne _0808ABBA
 	adds r0, r5, #0
-	bl sub_0804F310
+	bl SkullCart_SpawnWheelSparks
 _0808ABBA:
 	adds r0, r5, #0
 	bl sub_0808A9D4
@@ -22956,9 +22956,9 @@ _0808AC2A:
 	adds r2, r6, #0
 	bl PlaySfx
 	adds r0, r5, #0
-	bl sub_0804F310
+	bl SkullCart_SpawnWheelSparks
 	adds r0, r5, #0
-	bl sub_0804F2B8
+	bl SkullCart_SpawnLandingSparks
 	ldr r0, _0808AC6C @ =0x0808AB45
 	str r0, [r5, #0x20]
 	movs r0, #0
@@ -23051,9 +23051,9 @@ _0808ACEA:
 	mov r2, r8
 	bl PlaySfx
 	adds r0, r6, #0
-	bl sub_0804F310
+	bl SkullCart_SpawnWheelSparks
 	adds r0, r6, #0
-	bl sub_0804F2B8
+	bl SkullCart_SpawnLandingSparks
 	movs r0, #0
 	str r0, [r6, #0x6c]
 	ldr r0, _0808AD38 @ =0x0808AB45
@@ -29144,7 +29144,7 @@ _0808DD08:
 	ldr r2, [r5, #0xc]
 	movs r3, #1
 	ands r2, r3
-	bl sub_08050ED4
+	bl ClickClack_SpawnThrown
 	b _0808DD2E
 _0808DD18:
 	movs r2, #0xe0
@@ -29282,7 +29282,7 @@ _0808DE00:
 	rsbs r0, r0, #0
 	str r0, [r6, #8]
 	adds r0, r5, #0
-	bl sub_0804A074
+	bl Barrel_Break
 	adds r0, r5, #0
 	bl Actor_Destroy
 _0808DE44:
@@ -30645,7 +30645,7 @@ _0808E83C:
 	str r2, [sp, #4]
 	str r4, [sp, #8]
 	movs r2, #0
-	bl sub_0804E8F8
+	bl BananaBunchPickup_SpawnThrown
 _0808E85C:
 	add sp, #0xc
 	pop {r4}
@@ -30685,7 +30685,7 @@ sub_0808E86C:
 	movs r2, #0x78
 	str r2, [sp, #4]
 	movs r2, #0
-	bl sub_0804613C
+	bl ExtraLifeBalloon_SpawnThrown
 _0808E8A6:
 	add sp, #8
 	pop {r0}
@@ -32302,7 +32302,7 @@ _0808F68C:
 KongLetter_State_0808F690:
 	push {lr}
 	movs r1, #0x30
-	bl sub_08006C3C
+	bl Actor_AdvanceAnimLooped
 	pop {r0}
 	bx r0
 
@@ -32519,7 +32519,7 @@ _0808F838:
 _0808F83C:
 	adds r0, r5, #0
 	movs r1, #0x20
-	bl sub_08006C24
+	bl Actor_AdvanceAnim
 _0808F844:
 	pop {r3}
 	mov r8, r3

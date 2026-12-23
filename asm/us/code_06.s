@@ -4212,7 +4212,7 @@ _08061EE0:
 	str r7, [r6, #0x78]
 	b _080621C2
 _08061F24:
-	.word sub_08045D00+1
+	.word Squawks_StateLeave+1
 _08061F28:
 	adds r1, r4, #0
 	adds r1, #0x4a
@@ -5038,7 +5038,7 @@ _08062514:
 	str r0, [r1, #0x1c]
 	b _08062578
 _08062524:
-	.word sub_080496D0+1
+	.word Crate_StateHeld+1
 _08062528:
 	.word 0x087FA324
 _0806252C:
@@ -5051,7 +5051,7 @@ _0806252C:
 	str r0, [r1, #0x1c]
 	b _08062578
 _0806253C:
-	.word sub_0804C5D8+1
+	.word TntBarrel_StateHeld+1
 _08062540:
 	.word 0x087FA354
 _08062544:
@@ -5064,7 +5064,7 @@ _08062544:
 	str r0, [r1, #0x1c]
 	b _08062578
 _08062554:
-	.word sub_0804CF70+1
+	.word DkBarrel_StateHeld+1
 _08062558:
 	.word 0x087FA384
 _0806255C:
@@ -5077,7 +5077,7 @@ _0806255C:
 	str r0, [r1, #0x1c]
 	b _08062578
 _0806256C:
-	.word sub_08048DC0+1
+	.word Cannonball_StateHeld+1
 _08062570:
 	.word 0x087FA3B4
 _08062574:
@@ -5088,7 +5088,7 @@ _08062578:
 	bl sub_08080A98
 	b _08062598
 _08062580:
-	.word sub_08048600+1
+	.word KrowEggProp_StateHeld+1
 _08062584:
 	adds r0, r5, #0
 	adds r1, r4, #0
@@ -5104,16 +5104,16 @@ _08062598:
 	str r0, [r4, #0x78]
 	adds r0, r4, #0
 	movs r1, #1
-	bl sub_080060C0
+	bl Actor_ClearFlagBit
 	adds r0, r4, #0
 	movs r1, #4
-	bl sub_080060C0
+	bl Actor_ClearFlagBit
 	adds r0, r4, #0
 	movs r1, #2
-	bl sub_080060C0
+	bl Actor_ClearFlagBit
 	adds r0, r4, #0
 	movs r1, #3
-	bl sub_080060C0
+	bl Actor_ClearFlagBit
 _080625BC:
 	movs r1, #0x14
 	ldrsh r0, [r4, r1]
@@ -5132,7 +5132,7 @@ _080625BC:
 	b _080625F0
 	.hword 0x0000 @ alignment padding
 _080625DC:
-	.word sub_08047C38+1
+	.word TreasureChest_StateHeld+1
 _080625E0:
 	cmp r0, #0x2a
 	bne _080625F0
@@ -6088,16 +6088,16 @@ _08062CCE:
 _08062CDC:
 	adds r0, r4, #0
 	movs r1, #1
-	bl sub_08006088
+	bl Actor_SetFlagBit
 	adds r0, r4, #0
 	movs r1, #4
-	bl sub_08006088
+	bl Actor_SetFlagBit
 	adds r0, r4, #0
 	movs r1, #2
-	bl sub_08006088
+	bl Actor_SetFlagBit
 	adds r0, r4, #0
 	movs r1, #3
-	bl sub_08006088
+	bl Actor_SetFlagBit
 _08062CFC:
 	ldr r0, [r7, #0x24]
 	cmp r0, #0
@@ -6229,7 +6229,7 @@ _08062DDE:
 	b _08062E5E
 	.hword 0x0000 @ alignment padding
 _08062DF0:
-	.word sub_08049D44+1
+	.word Barrel_StateIdle+1
 _08062DF4:
 	str r2, [r6, #0x14]
 	ldr r0, [r4, #0x18]
@@ -6240,7 +6240,7 @@ _08062DF4:
 	ldr r0, _08062E04 @ =0x0804967D
 	b _08062E5E
 _08062E04:
-	.word sub_0804967C+1
+	.word Crate_StateIdle+1
 _08062E08:
 	str r2, [r6, #0x14]
 	ldr r0, [r4, #0x18]
@@ -6264,7 +6264,7 @@ _08062E1C:
 	b _08062E5E
 	.hword 0x0000 @ alignment padding
 _08062E30:
-	.word sub_0804CF08+1
+	.word DkBarrel_StateIdle+1
 _08062E34:
 	str r2, [r6, #0x14]
 	ldr r0, [r4, #0x18]
@@ -6275,7 +6275,7 @@ _08062E34:
 	ldr r0, _08062E44 @ =0x08048D5D
 	b _08062E5E
 _08062E44:
-	.word sub_08048D5C+1
+	.word Cannonball_StateIdle+1
 _08062E48:
 	adds r0, r5, #0
 	adds r1, r4, #0
@@ -6286,7 +6286,7 @@ _08062E52:
 	b _08062E5E
 	.hword 0x0000 @ alignment padding
 _08062E58:
-	.word sub_08047BD4+1
+	.word TreasureChest_StateIdle+1
 _08062E5C:
 	ldr r0, _08062EA4 @ =0x080485B1
 _08062E5E:
@@ -6328,7 +6328,7 @@ _08062E9A:
 	bx r0
 	.hword 0x0000 @ alignment padding
 _08062EA4:
-	.word sub_080485B0+1
+	.word KrowEggProp_StateIdle+1
 _08062EA8:
 	.word 0x00000CFF
 
@@ -7261,7 +7261,7 @@ _08063570:
 	ldr r0, _08063574 @ =0x08049775
 	b _080635A4
 _08063574:
-	.word sub_08049774+1
+	.word Crate_StateThrown+1
 _08063578:
 	ldr r0, _0806357C @ =0x0804C609
 	b _080635A4
@@ -7276,12 +7276,12 @@ _08063588:
 	ldr r0, _0806358C @ =0x08048E25
 	b _080635A4
 _0806358C:
-	.word sub_08048E24+1
+	.word Cannonball_StateThrown+1
 _08063590:
 	ldr r0, _08063594 @ =0x08048631
 	b _080635A4
 _08063594:
-	.word sub_08048630+1
+	.word KrowEggProp_StateThrown+1
 _08063598:
 	adds r0, r6, #0
 	adds r1, r5, #0
@@ -7296,16 +7296,16 @@ _080635A6:
 	str r4, [r5, #0x78]
 	adds r0, r5, #0
 	movs r1, #1
-	bl sub_08006088
+	bl Actor_SetFlagBit
 	adds r0, r5, #0
 	movs r1, #4
-	bl sub_08006088
+	bl Actor_SetFlagBit
 	adds r0, r5, #0
 	movs r1, #2
-	bl sub_08006088
+	bl Actor_SetFlagBit
 	adds r0, r5, #0
 	movs r1, #3
-	bl sub_08006088
+	bl Actor_SetFlagBit
 	adds r0, r7, #0
 	adds r0, #0x90
 	str r4, [r0]
@@ -7330,7 +7330,7 @@ _080635D0:
 	b _08063612
 	.hword 0x0000 @ alignment padding
 _080635F8:
-	.word sub_08047C68+1
+	.word TreasureChest_StateThrown+1
 _080635FC:
 	.word Dixie_StateFall+1
 _08063600:
@@ -8154,7 +8154,7 @@ _08063C20:
 	ldr r1, _08063C74 @ =0x0300013C
 	ldr r2, [r1]
 	movs r1, #0x1f
-	bl sub_0800B454
+	bl Sprite_CopyAttributes
 _08063C52:
 	movs r0, #0
 	ldrsb r0, [r4, r0]
@@ -8167,7 +8167,7 @@ _08063C52:
 	ldr r1, [r5]
 	ldr r2, [r5, #4]
 	movs r3, #0x80
-	bl sub_08008ECC
+	bl Sprite_Draw
 	b _08063C80
 _08063C70:
 	.word 0x000020FF
@@ -8176,7 +8176,7 @@ _08063C74:
 _08063C78:
 	adds r0, r6, #0
 	adds r0, #0xdc
-	bl sub_0800A6C8
+	bl Sprite_Free
 _08063C80:
 	adds r1, r6, #0
 	adds r1, #0xe0
@@ -10057,7 +10057,7 @@ _08064A7A:
 	movs r1, #0x40
 	rsbs r1, r1, #0
 	adds r0, r4, #0
-	bl sub_08006C24
+	bl Actor_AdvanceAnim
 	b _08064AAC
 _08064A90:
 	.word 0x087FAF64
@@ -10072,7 +10072,7 @@ _08064A98:
 	bgt _08064AB2
 	adds r0, r4, #0
 	movs r1, #0x40
-	bl sub_08006C24
+	bl Actor_AdvanceAnim
 _08064AAC:
 	ldr r0, [r4, #0x18]
 	str r6, [r0, #0x1c]
@@ -13593,7 +13593,7 @@ Dixie_State_08066590:
 	adds r0, r4, r1
 	ldr r0, [r0]
 	str r6, [r4, #0x24]
-	bl sub_0804F24C
+	bl SkullCart_ReleaseRider
 	movs r1, #0xee
 	lsls r1, r1, #1
 	adds r0, r4, r1
@@ -28415,7 +28415,7 @@ _0806D418:
 	bne _0806D43A
 	adds r0, r5, #0
 	adds r1, r7, #0
-	bl sub_080456B4
+	bl Rambi_PlayFootsteps
 _0806D43A:
 	pop {r4, r5, r6, r7}
 	pop {r0}
@@ -28884,7 +28884,7 @@ _0806D782:
 	bne _0806D7A4
 	adds r0, r5, #0
 	adds r1, r7, #0
-	bl sub_080456B4
+	bl Rambi_PlayFootsteps
 _0806D7A4:
 	pop {r4, r5, r6, r7}
 	pop {r0}
@@ -30053,7 +30053,7 @@ _0806E03C:
 	bne _0806E05E
 	adds r0, r5, #0
 	adds r1, r7, #0
-	bl sub_080456B4
+	bl Rambi_PlayFootsteps
 _0806E05E:
 	pop {r4, r5, r6, r7}
 	pop {r0}

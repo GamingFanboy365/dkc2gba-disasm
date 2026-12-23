@@ -706,7 +706,7 @@ _080304DE:
 	movs r2, #0
 	ldrsh r0, [r3, r2]
 	mov r2, ip
-	bl sub_0800B454
+	bl Sprite_CopyAttributes
 	mov r1, r8
 	ldr r0, [r1]
 	adds r0, #0x5c
@@ -731,7 +731,7 @@ _0803056A:
 	movs r4, #0
 	ldrsh r0, [r3, r4]
 	movs r3, #0x80
-	bl sub_08008ECC
+	bl Sprite_Draw
 	b _080305A4
 	.hword 0x0000 @ alignment padding
 _08030590:
@@ -2442,7 +2442,7 @@ Bananas_UpdateAnimSprite:
 	ldr r1, _0803139C @ =0x0300013C
 	ldr r2, [r1]
 	movs r1, #0x41
-	bl sub_0800B454
+	bl Sprite_CopyAttributes
 _0803136E:
 	movs r1, #0
 	ldrsh r0, [r4, r1]
@@ -2450,7 +2450,7 @@ _0803136E:
 	rsbs r2, r2, #0
 	adds r1, r2, #0
 	movs r3, #0
-	bl sub_08008ECC
+	bl Sprite_Draw
 	ldr r0, _080313A0 @ =gGamePaused
 	ldrb r0, [r0]
 	cmp r0, #0
@@ -2489,14 +2489,14 @@ Bananas_CreateDrawSprite:
 	ldr r1, _080313E8 @ =0x0300013C
 	ldr r2, [r1]
 	movs r1, #0x51
-	bl sub_0800B454
+	bl Sprite_CopyAttributes
 _080313CA:
 	movs r1, #0
 	ldrsh r0, [r4, r1]
 	movs r1, #0
 	movs r2, #0
 	movs r3, #0
-	bl sub_08008ECC
+	bl Sprite_Draw
 	bl Bananas_UpdateAnimSprite
 	pop {r4}
 	pop {r0}
