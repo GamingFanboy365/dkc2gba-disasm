@@ -10300,9 +10300,9 @@ _08014E7C:
 	umull r1, r0, r3, r0
 	add r1, pc, #1
 	bx r1
-
-	thumb_func_start RandomThumb_Return
-RandomThumb_Return:
+RandomThumb_L432C:
+_08014E8C:
+	.thumb
 	movs r0, r0
 	movs r0, r0
 	pop {r1}
@@ -10357,9 +10357,9 @@ FixedMul16:
 	orr r0, r0, r3, lsl #16
 	add r2, pc, #1
 	bx r2
-
-	thumb_func_start RandomBelowArm_Return
-RandomBelowArm_Return:
+FixedMul16_L43A8:
+_08014F08:
+	.thumb
 	movs r0, r0
 	movs r0, r0
 	movs r0, r0

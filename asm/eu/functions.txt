@@ -27,9 +27,9 @@
 08000E68 thumb CameraZone_FollowPlayer
 08000F74 thumb CameraZone_Apply
 0800110C thumb Effects_Init
-08001174 thumb Effects_ClearSpritePtrs
+08001174 thumb Effects_ClearSpritePtrs unreferenced
 0800119C thumb Effect_Update
-08001530 thumb Effects_Free
+08001530 thumb Effects_Free unreferenced
 08001560 thumb Effect_Spawn
 0800161C thumb Effect_Destroy
 08001688 thumb Effects_DestroyAll
@@ -56,8 +56,8 @@
 08001CF8 thumb RandomRange
 08001D14 thumb Random
 08001D30 thumb SeedRandom
-08001D44 thumb Random_SetState
-08001D58 thumb Random_GetState
+08001D44 thumb Random_SetState unreferenced
+08001D58 thumb Random_GetState unreferenced
 08001D70 thumb RandomBelow_r
 08001D80 thumb RandomRange_r
 08001DA0 thumb Random_r
@@ -75,8 +75,8 @@
 08001FE8 thumb nullsub_08001F7C
 08001FEC thumb AdvanceFrame
 08002010 thumb Abs
-0800201C thumb Max
-0800202C thumb Min
+0800201C thumb Max unreferenced
+0800202C thumb Min unreferenced
 0800203C thumb GetResource
 0800205C thumb LoadResource
 08002124 thumb AllocLoadResource
@@ -85,16 +85,16 @@
 08002384 thumb TextCache_Reset
 080023C0 thumb TextCache_Free
 080023F8 thumb TextCache_LoadGroup
-08002578 thumb TextCache_UnloadGroup
+08002578 thumb TextCache_UnloadGroup unreferenced
 080025C4 thumb GetText
-08002638 thumb Resource_GetMethod
-08002648 thumb Resource_GetUnpackedSize
+08002638 thumb Resource_GetMethod unreferenced
+08002648 thumb Resource_GetUnpackedSize unreferenced
 08002658 thumb Room_LoadObjectList
 080026BC thumb Grid_GatherLineCells
 0800283C thumb Grid_CountLineCells
 08002850 thumb Grid_GatherBoxCells
-080028D0 thumb Grid_CountBoxCells
-080028E4 thumb Grid_InsertBox
+080028D0 thumb Grid_CountBoxCells unreferenced
+080028E4 thumb Grid_InsertBox unreferenced
 08002918 thumb Grid_InsertLine
 0800294C thumb Segment_FlagsFromAngle
 080029B4 thumb Segment_XAtY
@@ -106,8 +106,8 @@
 08002EDC thumb Terrain_GetGroundDistanceEx
 08002EFC thumb Terrain_FindGroundBelow
 08002FE4 thumb Terrain_FindCeilingAbove
-080030BC thumb Terrain_FindSegmentRight
-08003164 thumb Terrain_FindSegmentLeft
+080030BC thumb Terrain_FindSegmentRight unreferenced
+08003164 thumb Terrain_FindSegmentLeft unreferenced
 080031F8 thumb Terrain_GetGroundFlags
 080032DC thumb Zones_CollectAt
 08003340 thumb Zones_SetTypeById
@@ -118,7 +118,7 @@
 08003510 thumb Terrain_FindSolidPolygonAt
 0800355C thumb Segments_FindCrossedByLine
 08003620 thumb Grid_SweepPointPushOut
-0800378C thumb Edge_CrossDepth
+0800378C thumb Edge_CrossDepth unreferenced
 08003814 thumb Segment_YAtX
 08003854 thumb Edge_PushOut
 0800389C thumb InitHeap
@@ -129,57 +129,57 @@
 08003B64 thumb Heap_ClearKeep
 08003BAC thumb Heap_SetKeep
 08003BF0 thumb Free
-08003CA8 thumb Heap_IsValidBlock
-08003CD8 thumb Heap_GetBlockSize
+08003CA8 thumb Heap_IsValidBlock unreferenced
+08003CD8 thumb Heap_GetBlockSize unreferenced
 08003CE0 thumb Heap_ReleaseUnkept
 08003D74 thumb Heap_ReleaseAllUnkept
 08003D98 thumb FreeIfHeapPtr
-08003DD4 thumb FreeIfHeapPtr_Stub
+08003DD4 thumb FreeIfHeapPtr_Stub unreferenced
 08003DD8 thumb Heap_DebugHook
-08003DDC thumb Heap_GetFreeTotalIwram
-08003E0C thumb Heap_GetFreeTotalEwram
+08003DDC thumb Heap_GetFreeTotalIwram unreferenced
+08003E0C thumb Heap_GetFreeTotalEwram unreferenced
 08003E3C thumb Heap_GetLargestFree
-08003E7C thumb AllocLargest
-08003E98 thumb Heap_ShrinkTo
-08003F74 thumb Heap_SetBlockChecksum
+08003E7C thumb AllocLargest unreferenced
+08003E98 thumb Heap_ShrinkTo unreferenced
+08003F74 thumb Heap_SetBlockChecksum unreferenced
 08003F8C thumb Angle8_TurnDir
 08003FB0 thumb Angle8_PickNearer
 08003FF0 thumb FixedSqrt
 08004020 thumb Vec2_Length
-0800402C thumb Vec2_Normalize
-08004060 thumb Vec2_Add
-08004078 thumb Vec3_Copy
-08004088 thumb Vec3_Clear
-08004094 thumb Vec2_Sub
+0800402C thumb Vec2_Normalize unreferenced
+08004060 thumb Vec2_Add unreferenced
+08004078 thumb Vec3_Copy unreferenced
+08004088 thumb Vec3_Clear unreferenced
+08004094 thumb Vec2_Sub unreferenced
 080040AC thumb Vec2_Dot
-080040C4 thumb Vec2_Cross
-080040D8 thumb Vec3_CrossXZ
-08004104 thumb Vec2_DivScalar
-08004138 thumb Vec2_MulInt
-08004148 thumb Vec2_Scale
-0800415C thumb Vec2_CosBetween
+080040C4 thumb Vec2_Cross unreferenced
+080040D8 thumb Vec3_CrossXZ unreferenced
+08004104 thumb Vec2_DivScalar unreferenced
+08004138 thumb Vec2_MulInt unreferenced
+08004148 thumb Vec2_Scale unreferenced
+0800415C thumb Vec2_CosBetween unreferenced
 0800418C thumb Vec3_Length
-080041B8 thumb Vec3_Normalize
+080041B8 thumb Vec3_Normalize unreferenced
 08004200 thumb Vec3_MulInt
-0800421C thumb Vec3_Add
+0800421C thumb Vec3_Add unreferenced
 0800423C thumb Mat3_MulVec3
-080042B4 thumb Vec3_RotateEuler
+080042B4 thumb Vec3_RotateEuler unreferenced
 0800443C thumb Angle8_Delta
 08004460 thumb ApproxDistance
-080044AC thumb Vec2_QuadBezier
+080044AC thumb Vec2_QuadBezier unreferenced
 08004518 thumb MapNodes_ResetPointer
 08004524 thumb MapNodes_Load
-08004614 thumb MapNodes_Free
+08004614 thumb MapNodes_Free unreferenced
 08004634 thumb PathPoints_GetByIndex
 0800464C thumb PathPoints_FindById
 08004680 thumb PathPoint_GetNext
-08004690 thumb PathFollower_Create
+08004690 thumb PathFollower_Create unreferenced
 080046B4 thumb PathFollower_Init
 080046F8 thumb MapNav_Step
-08004768 thumb PathFollower_StepToNext
-080047AC thumb PathFollower_Free
-080047B8 thumb MapNode_CountLinks
-080047F0 thumb MapNode_CountOtherLinks
+08004768 thumb PathFollower_StepToNext unreferenced
+080047AC thumb PathFollower_Free unreferenced
+080047B8 thumb MapNode_CountLinks unreferenced
+080047F0 thumb MapNode_CountOtherLinks unreferenced
 0800483C thumb MapNodes_GetByIndex
 08004860 thumb MapNodes_FindByRoom
 08004894 thumb MapNodes_FindIndexByRoom
@@ -217,7 +217,7 @@
 08005AB8 thumb Actors_DrawAll
 08005AFC thumb Actor_Draw
 08005B9C thumb Actor_Spawn
-08005D28 thumb Actor_DestroyByIndex
+08005D28 thumb Actor_DestroyByIndex unreferenced
 08005D48 thumb Actors_DestroyAll
 08005D88 thumb Actor_Destroy
 08005E40 thumb Actor_IsPlacementDone
@@ -232,7 +232,7 @@
 08006070 thumb Sensor_AddGroup
 08006088 thumb Sensor_HasGroup
 080060A0 thumb Sensor_AddGroups
-080060C4 thumb ActorDef_TestFlagBit
+080060C4 thumb ActorDef_TestFlagBit unreferenced
 080060DC thumb Actor_ClearFlagBits
 080060F4 thumb Actor_SetFlagBit
 0800610C thumb Mover_AddSolidTypes
@@ -254,14 +254,14 @@
 08006ADC thumb Solids_GetTopAt
 08006B24 thumb Actor_HasContactType
 08006B50 thumb Actor_HasContactWithIndex
-08006B98 thumb Actor_IsTouchingActor
+08006B98 thumb Actor_IsTouchingActor unreferenced
 08006BE0 thumb Actor_HasContactWith
 08006C18 thumb Motion_SyncFacingFlag
 08006C48 thumb Actor_FindByClass
 08006C90 thumb Actor_AdvanceAnim
-08006C9C thumb Actor_AdvanceAnimClampRange
+08006C9C thumb Actor_AdvanceAnimClampRange unreferenced
 08006CA8 thumb Actor_AdvanceAnimLooped
-08006CB4 thumb Actor_AdvanceAnimLoopRange
+08006CB4 thumb Actor_AdvanceAnimLoopRange unreferenced
 08006CC0 thumb Actor_AdvanceAnimPingPong
 08006CCC thumb Actor_AdvanceAnimRange
 08006CD8 thumb Actor_GetAnimFrameCount
@@ -279,17 +279,17 @@
 08007048 thumb BgPalette_CrossFadeApply
 0800718C thumb BgPalette_Stub
 08007190 thumb Palette_RotateRange
-08007230 thumb BgPalette_RotateRange
+08007230 thumb BgPalette_RotateRange unreferenced
 08007264 thumb ObjPalette_RotateRange
 080072A4 thumb ObjPalette_FindSlot
 080072D0 thumb ObjPaletteFade_Init
 0800735C thumb ObjPaletteFade_Advance
 0800737C thumb ObjPaletteFade_Apply
-080074A8 thumb BgPalette_SetColor
+080074A8 thumb BgPalette_SetColor unreferenced
 080074D0 thumb ObjPaletteFade_Finish
 08007510 thumb Color_Pack
 0800752C thumb ObjPalettes_MarkFollowFade
-08007568 thumb ObjPalettes_MarkExemptFollow
+08007568 thumb ObjPalettes_MarkExemptFollow unreferenced
 08007598 thumb ObjPalettes_SetTint
 08007608 thumb ObjPalettes_SetBrightness
 0800766C thumb ObjPalette_ApplyTint
@@ -303,10 +303,10 @@
 080078E8 thumb BgPalette_Flush
 08007948 thumb ObjPalette_Flush
 08007990 thumb ObjPalette_Acquire
-08007A1C thumb ObjPalette_ReleaseById
+08007A1C thumb ObjPalette_ReleaseById unreferenced
 08007A48 thumb ObjPalette_Release
 08007A78 thumb PaletteFade_Apply
-08007B54 thumb ObjPalettes_MarkFollowFadeDup
+08007B54 thumb ObjPalettes_MarkFollowFadeDup unreferenced
 08007B90 thumb Palette_LoadExpanded
 08007BE8 thumb Palette_BuildBlendSteps
 08007C84 thumb DigitCounter_SetValue
@@ -316,7 +316,7 @@
 08007E20 thumb DigitCounter_DrawThunk
 08007E2C thumb TimerDisplay_Init
 08007EB4 thumb TimerDisplay_Draw
-08007FE0 thumb SaveGame_Stub
+08007FE0 thumb SaveGame_Stub unreferenced
 08007FE4 thumb SaveSlot_WriteHeader
 08008028 thumb GlobalSave_WriteHeader
 08008078 thumb SaveIo_Begin
@@ -339,13 +339,13 @@
 0800858C thumb LoopSfx_Init
 080085E0 thumb LoopSfx_UpdateAll
 0800869C thumb LoopSfx_Acquire
-080086F8 thumb LoopSfx_ClearVibrato
-08008720 thumb LoopSfx_UpdateVibrato
+080086F8 thumb LoopSfx_ClearVibrato unreferenced
+08008720 thumb LoopSfx_UpdateVibrato unreferenced
 08008764 thumb LoopSfx_ReleaseAndStop
 080087A4 thumb LoopSfx_Release
 080087E4 thumb LoopSfx_RequestVolume
 08008808 thumb LoopSfx_RequestPitch
-08008838 thumb LoopSfx_ClearHandles
+08008838 thumb LoopSfx_ClearHandles unreferenced
 08008858 thumb LoopSfx_Find
 08008888 thumb LoopSfx_FindFree
 080088B8 thumb LoopSfx_PauseAll
@@ -362,7 +362,7 @@
 08008CA0 thumb Sprite_LoadGraphics
 08008E88 thumb Sprite_SetDefaults
 08008F40 thumb AnimBank_GetFrameCount
-08008F5C thumb AnimBank_GetAnimCount
+08008F5C thumb AnimBank_GetAnimCount unreferenced
 08008F68 thumb Sprite_Draw
 08008FEC thumb Sprite_Relink
 08009048 thumb SpriteList_Remove
@@ -417,19 +417,19 @@
 0800B538 thumb Sprite_SetAnimFrame
 0800B584 thumb Sprite_SetFrame
 0800B5C4 thumb Sprite_SetPalette
-0800B620 thumb Sprite_GetField14
-0800B660 thumb Sprite_GetAnim
+0800B620 thumb Sprite_GetField14 unreferenced
+0800B660 thumb Sprite_GetAnim unreferenced
 0800B69C thumb Sprite_GetByte1A
 0800B6DC thumb Sprite_AdvanceFrame
-0800B750 thumb Sprite_AdvanceFrameClampRange
+0800B750 thumb Sprite_AdvanceFrameClampRange unreferenced
 0800B7D4 thumb Sprite_AdvanceFrameLooped
-0800B858 thumb Sprite_AdvanceFrameLoopRange
+0800B858 thumb Sprite_AdvanceFrameLoopRange unreferenced
 0800B8F4 thumb Sprite_AdvanceFramePingPong
-0800B978 thumb Sprite_AdvanceFramePingPongRange
+0800B978 thumb Sprite_AdvanceFramePingPongRange unreferenced
 0800BA10 thumb Oam_AddEntry
 0800BA48 thumb Sprite_GetFrameTile
 0800BAB8 thumb Sprite_FromIndex
-0800BAE8 thumb Sprite_GetScreenPos
+0800BAE8 thumb Sprite_GetScreenPos unreferenced
 0800BB28 thumb Anim_CreateSingleFrame
 0800BB5C thumb ObjSize_FromDims
 0800BBA0 thumb TextSprite_BuildPieces
@@ -445,8 +445,8 @@
 0800BD84 thumb ActorList_RemoveAndFree
 0800BD98 thumb ActorList_Append
 0800BDB8 thumb ActorList_Remove
-0800BDEC thumb AnimChannelList_Reset
-0800BDF4 thumb AnimChannelList_FreeAll
+0800BDEC thumb AnimChannelList_Reset unreferenced
+0800BDF4 thumb AnimChannelList_FreeAll unreferenced
 0800BE10 thumb AnimChannel_Draw
 0800BF04 thumb AnimChannel_HideSprite
 0800BF18 thumb AnimChannel_Advance
@@ -487,9 +487,9 @@
 0800D624 thumb DialogBox_CreateFromId
 0800D67C thumb DialogBox_Create
 0800D6DC thumb DialogBox_Update
-0800D7E0 thumb DialogBox_CreateNoFrame
-0800D84C thumb DialogRect_Create
-0800D8C0 thumb DialogRect_Update
+0800D7E0 thumb DialogBox_CreateNoFrame unreferenced
+0800D84C thumb DialogRect_Create unreferenced
+0800D8C0 thumb DialogRect_Update unreferenced
 0800DA0C thumb Text_CopyToBuffer
 0800DA38 thumb Text_CopyLine
 0800DA90 thumb Text_CountLines
@@ -499,13 +499,13 @@
 0800DC98 thumb TextSprite_DrawGlyph
 0800DD98 thumb TextSprite_Render
 0800DF50 thumb TextSprite_Create
-0800E0A0 thumb TextSprite_CreateFormatted
+0800E0A0 thumb TextSprite_CreateFormatted unreferenced
 0800E0E0 thumb TextSprite_CreateFromLine
 0800E124 thumb TextSprite_CreateFromId
 0800E144 thumb Text_GetAlignOffset
 0800E180 thumb Text_MeasureLine
 0800E1C8 thumb MeasureText
-0800E260 thumb Text_MeasureRecord
+0800E260 thumb Text_MeasureRecord unreferenced
 0800E270 thumb TextSprite_PickSize
 0800E2B4 thumb Text_DrawGlyph
 0800E474 thumb TextSprite_BlitGlyph
@@ -517,7 +517,7 @@
 0800ECDC thumb Background_Free
 0800EDD8 thumb Background_LoadLayer
 0800EF18 thumb Background_LoadLayerMap
-0800EF58 thumb BgLayer_Copy
+0800EF58 thumb BgLayer_Copy unreferenced
 0800F080 thumb BgLayer_DrawStaticMap
 0800F2D0 thumb Background_Update
 0800F3AC thumb BgLayer_StreamRows
@@ -534,9 +534,9 @@
 080126D2 thumb Background_StreamB2Entry
 080126F2 thumb Background_StreamB2
 08012FB4 thumb Background_StreamBEnd
-08012FC4 thumb Room_IsRoom147Or148
+08012FC4 thumb Room_IsRoom147Or148 unreferenced
 08012FE8 thumb HDma_Nullsub
-08012FEC thumb WaitScanlines
+08012FEC thumb WaitScanlines unreferenced
 0801300C thumb HDma_Init
 08013030 thumb HDma_ResetAll
 08013084 thumb HDma_Setup
@@ -565,7 +565,7 @@
 080139E0 thumb Blend_SetEva
 080139FC thumb Blend_SetSecondTarget
 08013AAC thumb Blend_SetEvb
-08013AC8 thumb Blend_SetBrightness
+08013AC8 thumb Blend_SetBrightness unreferenced
 08013AE4 thumb Blend_LerpAlpha
 08013B14 thumb AdaptiveHuffman_Setup
 08013B88 thumb AdaptiveHuffman_DecodeToWram
@@ -593,14 +593,12 @@
 080144F0 arm StaticHuffman_DecodeHalfwords
 08014578 thumb Vec2_Length_impl
 080145C0 thumb RandomThumb
-080145DC thumb RandomThumb_Return
 080145F0 thumb RandomBelow_rThumb
 08014600 arm RandomBelowArm
 08014614 arm Lfsr33Step
 08014640 thumb FixedMul16_Thumb
 08014644 arm FixedMul16
-08014658 thumb RandomBelowArm_Return
-08014670 thumb MulHigh32_Thumb
+08014670 thumb MulHigh32_Thumb unreferenced
 08014674 arm MulHigh32
 080146A0 thumb Dma_Stop
 080146D0 thumb HDma_Start
@@ -609,27 +607,27 @@
 08014844 thumb Link_Alloc
 0801491C thumb Link_Free
 080149AC thumb Link_InstallIrqs
-080149C8 thumb Link_IsAllocated
+080149C8 thumb Link_IsAllocated unreferenced
 080149E4 thumb Link_UpdateHandshake
 08014B24 thumb Link_SetPlayerCount
-08014B54 thumb Link_HasNoError
+08014B54 thumb Link_HasNoError unreferenced
 08014B78 thumb Link_IsPlayerPresent
-08014B9C thumb Link_GetPacketSize
-08014BA0 thumb Link_GetPlayerCount
+08014B9C thumb Link_GetPacketSize unreferenced
+08014BA0 thumb Link_GetPlayerCount unreferenced
 08014BAC thumb Link_Stop
-08014BE0 thumb Link_Stub
+08014BE0 thumb Link_Stub unreferenced
 08014BE4 thumb Link_SerialIrq
 08014F00 thumb Link_QueuePacket
 08014F6C thumb Link_BuildPacket
-08014F9C thumb Link_GetByte68
+08014F9C thumb Link_GetByte68 unreferenced
 08014FAC thumb Link_GetPlayerId
 08014FBC thumb Link_GetError
 08014FCC thumb Link_TakeTimeout
 08014FE0 thumb Link_ClearFrameFlag
 08014FF4 thumb Link_StartExchange
 08015018 thumb SpriteWave_Free
-0801503C thumb Link_IsExchanging
-0801504C thumb Link_TestPacket
+0801503C thumb Link_IsExchanging unreferenced
+0801504C thumb Link_TestPacket unreferenced
 08015090 thumb Link_SyncWithName
 08015128 thumb Link_ExchangeName
 080151E4 thumb Link_StartTimerIrq
@@ -653,10 +651,10 @@
 08015E38 thumb LinkKeys_CheckSelect
 08015E7C thumb LinkKeys_IsLocalPlayer
 08015E98 thumb LinkKeys_GetHeld
-08015EA8 thumb LinkKeys_GetNew
+08015EA8 thumb LinkKeys_GetNew unreferenced
 08015EC0 arm Link_IrqDispatcher
 08015FF8 thumb SumBytes16
-08016004 thumb SumBytes16_Unrolled
+08016004 thumb SumBytes16_Unrolled unreferenced
 08016050 thumb Link_MultiSerialIrq
 08016240 thumb Particles_BuildOam_Thumb
 0801625C thumb Particles_BuildOam
@@ -664,7 +662,7 @@
 0801635C thumb Grid_AllocEntries
 08016374 thumb Grid_Destroy
 08016390 thumb Grid_AddEntry
-080163AC thumb Grid_CellAt
+080163AC thumb Grid_CellAt unreferenced
 080163D8 thumb Grid_CellX
 080163F8 thumb Grid_CellY
 08016418 thumb Grid_GetCell
@@ -738,7 +736,7 @@
 080180B8 thumb SwankyQuiz_GetGameFieldD
 080180C8 thumb SwankyQuiz_GetGameFieldE
 080180D8 thumb SwankyQuiz_GetPrice
-080180E8 thumb SwankyQuiz_GetField6
+080180E8 thumb SwankyQuiz_GetField6 unreferenced
 080180F8 thumb Room_IsSwankyWelcome
 08018108 thumb SwankyWelcome_Init
 0801833C thumb SwankyWelcome_Update
@@ -822,7 +820,7 @@
 0801D884 thumb SpawnShape10_PlacementInRange
 0801D8E8 thumb SpawnShape10_ActorInRange
 0801D948 thumb BoxShape10_PlacementInRange
-0801D970 thumb BoxShape10_ActorInRange
+0801D970 thumb BoxShape10_ActorInRange unreferenced
 0801D998 thumb BoxShape9_PlacementInRange
 0801D9C0 thumb BoxShape9_ActorInRange
 0801D9E8 thumb BoxShape12_PlacementInRange
@@ -843,7 +841,7 @@
 0801DE68 thumb Motion_AccelToSpeed
 0801DEA8 thumb Motion_UpdatePatrol
 0801E080 thumb Motion_GetSpeedRatio
-0801E0AC thumb Motion_ScaleByVelYRatio
+0801E0AC thumb Motion_ScaleByVelYRatio unreferenced
 0801E0C0 thumb Motion_ApplyGravity
 0801E0F0 thumb Motion_Reverse
 0801E14C thumb Motion_SetPatrolAccel
@@ -876,7 +874,7 @@
 0801F9AC thumb RiggingFx_VBlank
 0801F9C4 thumb RoomFx_VBlankScroll
 0801F9EC thumb RoomFx_VBlankScrollHDmaA
-0801FA18 thumb RoomFx_VBlankScrollHDmaB
+0801FA18 thumb RoomFx_VBlankScrollHDmaB unreferenced
 0801FA44 thumb BrambleFx_VBlank
 0801FA5C thumb RoomFx_VBlankScrollLayers
 0801FAA8 thumb RollercoasterFx_UpdateWindSfx
@@ -895,7 +893,7 @@
 0801FD7C thumb KleeversKilnFx_Draw
 0801FDE8 thumb HotHeadHopFx_Draw
 0801FE58 thumb RoomFx_UpdatePaletteFade
-0801FF30 thumb RoomFx_UpdateBubbles
+0801FF30 thumb RoomFx_UpdateBubbles unreferenced
 0801FF48 thumb LockjawsLockerFx_Draw
 0801FF70 thumb GlimmersGalleonFx_Draw
 08020004 thumb LavaLagoonFx_Draw
@@ -1056,9 +1054,9 @@
 08027368 thumb Room_Is46To50
 0802737C thumb Room_IsSkullCartRoom
 080273CC thumb WorldMap_IsRoamExitNode
-0802764C thumb Room_IsRoom224
-0802765C thumb Room_IsRoom225
-0802766C thumb Room_IsRoom226
+0802764C thumb Room_IsRoom224 unreferenced
+0802765C thumb Room_IsRoom225 unreferenced
+0802766C thumb Room_IsRoom226 unreferenced
 0802767C thumb Room_IsWorldMap
 08027690 thumb Room_IsFlights
 080276B8 thumb Room_IsRoom202
@@ -1076,21 +1074,21 @@
 08027DB8 thumb PlayTime_Tick
 08027DDC thumb Room_IsPastFurthestLevel
 08027E2C thumb Room_Is42To50
-08027E40 thumb Room_IsBeforeFurthestLevel
-08027E7C thumb Room_IsPastSavedCheckpoint
+08027E40 thumb Room_IsBeforeFurthestLevel unreferenced
+08027E7C thumb Room_IsPastSavedCheckpoint unreferenced
 08027EB8 thumb Checkpoint_IsSavedStale
 08027EF4 thumb Room_GetLevelSlot
 08027F5C thumb Level_LeaveByPause
 08027F90 thumb Level_StartLeaving
-08027FC8 thumb Level_LeaveByExit
+08027FC8 thumb Level_LeaveByExit unreferenced
 0802800C thumb Level_LeaveByDeath
 08028040 thumb LevelTable_GetStatusIndex
 08028088 thumb LevelTable_GetRoomByStatusIndex
 080280D8 thumb LevelTable_GetDashIndex
-0802810C thumb LevelTable_GetRoom
+0802810C thumb LevelTable_GetRoom unreferenced
 08028120 thumb LevelTable_FindByRoom
 08028148 thumb WorldTable_GetRoom
-08028158 thumb LevelTable_HasOpenLevel
+08028158 thumb LevelTable_HasOpenLevel unreferenced
 0802818C thumb WorldTable_IsAreaUnlocked
 080281EC thumb WorldTable_FindByRoom
 08028214 thumb WorldTable_FindIndexByRoom
@@ -1231,7 +1229,7 @@
 0802D998 thumb Room_IsKremkoinCollected
 0802D9B8 thumb Kremkoins_Count
 0802D9D8 thumb Kremkoins_CountSpent
-0802DA20 thumb HudKremkoin_StayShown
+0802DA20 thumb HudKremkoin_StayShown unreferenced
 0802DA34 thumb HudDkCoin_Init
 0802DA70 thumb HudDkCoin_Collect
 0802DB10 thumb HudDkCoin_Update
@@ -1239,7 +1237,7 @@
 0802DCC8 thumb DkCoin_IsCollected
 0802DCE4 thumb DkCoin_IsCollectedInRoom
 0802DD04 thumb DkCoin_CountCollected
-0802DD24 thumb HudDkCoin_StayShown
+0802DD24 thumb HudDkCoin_StayShown unreferenced
 0802DD34 thumb HudPhoto_Init
 0802DD54 thumb HudPhoto_Collect
 0802DD94 thumb Photo_CollectFromEnemy
@@ -1263,7 +1261,7 @@
 0802E87C thumb HudGoldenFeather_Collect
 0802E8CC thumb HudGoldenFeather_Update
 0802E9B8 thumb HudGoldenFeather_CreateSprites
-0802EA00 thumb HudGoldenFeather_IsShown
+0802EA00 thumb HudGoldenFeather_IsShown unreferenced
 0802EA24 thumb GoldenFeather_SetCollected
 0802EA40 thumb GoldenFeather_IsCollected
 0802EA5C thumb GoldenFeather_IsCollectedInRoom
@@ -1296,7 +1294,7 @@
 0802FB40 thumb Photo_IsTaken
 0802FB60 thumb Photo_AllTaken
 0802FB84 thumb Photo_IsMounted
-0802FBA4 thumb Photo_AllMounted
+0802FBA4 thumb Photo_AllMounted unreferenced
 0802FBD4 thumb Photo_SetTaken
 0802FBF4 thumb Photo_SetMounted
 0802FC14 thumb Photo_CountTaken
@@ -1342,8 +1340,8 @@
 08031964 thumb Bananas_InitStub
 08031968 thumb Bananas_LoadGraphics
 080319E8 thumb Banana_GetAnim
-08031A1C thumb Bananas_ShowInRect
-08031A30 thumb Bananas_HideInRect
+08031A1C thumb Bananas_ShowInRect unreferenced
+08031A30 thumb Bananas_HideInRect unreferenced
 08031A44 thumb Bananas_SetFlagsInRect
 08031B98 thumb Bananas_UpdateAnimSprite
 08031BF4 thumb Bananas_CreateDrawSprite
@@ -1405,10 +1403,10 @@
 08033774 thumb Snd_StopSong
 080337A0 thumb Snd_SetMusicVolume
 080337A6 thumb Snd_SetSfxVolume
-080337AC thumb Snd_GetTempo
-080337B2 thumb Snd_SetTempo
-080337DE thumb Snd_PauseMusic
-080337E6 thumb Snd_ResumeMusic
+080337AC thumb Snd_GetTempo unreferenced
+080337B2 thumb Snd_SetTempo unreferenced
+080337DE thumb Snd_PauseMusic unreferenced
+080337E6 thumb Snd_ResumeMusic unreferenced
 080337EE thumb Sfx_Release
 08033822 thumb PlaySfx
 08033826 thumb PlaySfxTimed
@@ -1508,7 +1506,7 @@
 08046640 thumb Actor_IsNearView
 08046680 thumb Squitter_FaceMoveDirection
 080466A4 thumb BonusRoom_IsEnemyGoalMet
-080466C0 thumb Room_CountPlacedEnemies
+080466C0 thumb Room_CountPlacedEnemies unreferenced
 0804674C thumb Room_CountLiveEnemies
 080467EC thumb Class_IsDefeatableEnemy
 08046990 thumb ExtraLifeBalloon_SpawnThrown
@@ -1575,7 +1573,7 @@
 08048488 thumb TreasureChest_StateHeld
 080484B8 thumb TreasureChest_StateThrown
 0804859C thumb TreasureChest_StopOnGround
-080485C4 thumb Barrel_StateNone
+080485C4 thumb Barrel_StateNone unreferenced
 080485C8 thumb TreasureChest_StateDropped
 08048640 thumb TreasureChest_StateBreak
 080486C0 thumb TreasureChest_ReleaseContents
@@ -1605,7 +1603,7 @@
 08049648 thumb Cannonball_StateShatter
 08049674 thumb Cannonball_StateThrown
 08049768 thumb Cannonball_StopOnGround
-08049790 thumb Cannonball_StateNone
+08049790 thumb Cannonball_StateNone unreferenced
 08049794 thumb Cannonball_StateDropped
 08049824 thumb Cannonball_StateBounceOff
 080498A4 thumb Cannonball_StateBounceToIdle
@@ -1642,10 +1640,10 @@
 0804AB6C thumb ReturnBarrel_Update
 0804ABD4 thumb ReturnBarrel_Destroy
 0804ABD8 thumb ReturnBarrel_BreakStub
-0804ABDC thumb ReturnBarrel_BreakRight
-0804ABE8 thumb ReturnBarrel_BreakLeft
+0804ABDC thumb ReturnBarrel_BreakRight unreferenced
+0804ABE8 thumb ReturnBarrel_BreakLeft unreferenced
 0804ABF8 thumb ReturnBarrel_BreakStub2
-0804ABFC thumb GetZeroStub
+0804ABFC thumb GetZeroStub unreferenced
 0804AC00 thumb ReturnBarrel_ReadPlacement
 0804AC44 thumb ReturnBarrel_UpdateFireTimer
 0804AC70 thumb ReturnBarrel_HandleMessage
@@ -1692,7 +1690,7 @@
 0804C1EC thumb StarBarrel_StateIdle
 0804C1F8 thumb StarBarrel_SetCheckpoint
 0804C23C thumb StarBarrel_StateBreak
-0804C2BC thumb Effect_SpawnSplinters
+0804C2BC thumb Effect_SpawnSplinters unreferenced
 0804C45C thumb StarBarrel_SpawnStars
 0804C548 thumb StarBarrel_CreateStar
 0804C5AC thumb StarBarrel_DrawStars
@@ -1910,7 +1908,7 @@
 080518D0 thumb ClickClack_Init105
 080518EC thumb ClickClack_Update
 08051940 thumb ClickClack_Destroy
-08051960 thumb ClickClack_IsHeld
+08051960 thumb ClickClack_IsHeld unreferenced
 08051984 thumb ClickClack_SetDropState
 080519A0 thumb ClickClack_SetHeldState
 080519AC thumb ClickClack_SetPutDownState
@@ -2038,7 +2036,7 @@
 0805B010 thumb PlayerKong_AnimCrouch
 0805B058 thumb Dixie_StateDie
 0805B1B8 thumb Dixie_StateDieAlt
-0805B520 thumb Dixie_StateNone
+0805B520 thumb Dixie_StateNone unreferenced
 0805B524 thumb Dixie_StateWalkOutLeft
 0805B720 thumb PlayerKong_AnimMoveForMount
 0805B7B8 thumb Dixie_StateWalkOutRight
@@ -2226,8 +2224,8 @@
 08069990 thumb Diddy_AnimCrouch
 080699D8 thumb Diddy_StateDie
 08069B40 thumb Diddy_StateDieAlt
-08069EDC thumb Diddy_StateDieFallBack
-0806A048 thumb Diddy_StateNone
+08069EDC thumb Diddy_StateDieFallBack unreferenced
+0806A048 thumb Diddy_StateNone unreferenced
 0806A04C thumb Diddy_StateWalkOutLeft
 0806A284 thumb Diddy_AnimMove
 0806A31C thumb Diddy_StateWalkOutRight
@@ -2444,10 +2442,10 @@
 08079464 thumb DixiePartner_StateIdle
 080796BC thumb DixiePartner_MatchIdleAnim
 0807971C thumb DixiePartner_StateWalk
-0807981C thumb DixiePartner_JumpStubA
+0807981C thumb DixiePartner_JumpStubA unreferenced
 08079828 thumb DixiePartner_StateFallAlt
 08079834 thumb DixiePartner_JumpStubB
-08079840 thumb DixiePartner_StateHangDrop
+08079840 thumb DixiePartner_StateHangDrop unreferenced
 0807984C thumb DixiePartner_StateJumpCopyA
 08079858 thumb DixiePartner_StateClimbJump
 08079864 thumb DixiePartner_StateJumpCopyB
@@ -2458,7 +2456,7 @@
 080798A0 thumb DixiePartner_StateJump
 08079AB0 thumb DixiePartner_RejoinAnim
 08079C18 thumb DixiePartner_MatchAirAnim
-08079C84 thumb DixiePartner_Stub
+08079C84 thumb DixiePartner_Stub unreferenced
 08079C88 thumb DixiePartner_StateRoll
 08079CCC thumb DixiePartner_StateRun
 08079D98 thumb DixiePartner_StateBallJump
@@ -2557,13 +2555,13 @@
 0807C554 thumb Partner_IsIdle
 0807C580 thumb Partner_IsHidden
 0807C65C thumb Partner_IsWalking
-0807C688 thumb Partner_IsCrouching
+0807C688 thumb Partner_IsCrouching unreferenced
 0807C6B4 thumb Partner_IsRunning
 0807C6E0 thumb Partner_IsBarrelWalking
-0807C70C thumb Partner_IsJumping
+0807C70C thumb Partner_IsJumping unreferenced
 0807C738 thumb Partner_IsRolling
 0807C764 thumb Partner_IsCarriedDup
-0807C790 thumb Partner_IsHitWhileThrown
+0807C790 thumb Partner_IsHitWhileThrown unreferenced
 0807C7BC thumb Partner_IsClimbingCattail
 0807C7E8 thumb Partner_IsClimbingGhostRope
 0807C814 thumb Partner_IsHidden0
@@ -2587,7 +2585,7 @@
 0807CB18 thumb Player_RecordAction
 0807CB38 thumb Player_RecordActionAt
 0807CBF8 thumb PlayerHistory_Advance
-0807CC48 thumb PlayerHistory_StepWriteBack
+0807CC48 thumb PlayerHistory_StepWriteBack unreferenced
 0807CC70 thumb PlayerHistory_CountPending
 0807CCB0 thumb PlayerHistory_ReadNext
 0807CCF0 thumb PlayerHistory_StepBack
@@ -2607,10 +2605,10 @@
 0807D420 thumb DiddyPartner_StateIdle
 0807D678 thumb DiddyPartner_MatchIdleAnim
 0807D6D8 thumb DiddyPartner_StateWalk
-0807D7D0 thumb DiddyPartner_UnusedJumpStubA
+0807D7D0 thumb DiddyPartner_UnusedJumpStubA unreferenced
 0807D7DC thumb DiddyPartner_StateFallAlt
 0807D7E8 thumb DiddyPartner_UnusedJumpStubB
-0807D7F4 thumb DiddyPartner_StateHangDrop
+0807D7F4 thumb DiddyPartner_StateHangDrop unreferenced
 0807D800 thumb DiddyPartner_StateJumpCopyA
 0807D80C thumb DiddyPartner_StateClimbJump
 0807D818 thumb DiddyPartner_StateJumpCopyB
@@ -2621,7 +2619,7 @@
 0807D854 thumb DiddyPartner_StateJump
 0807DA88 thumb DiddyPartner_RejoinAnim
 0807DC18 thumb DiddyPartner_MatchAirAnim
-0807DC84 thumb DiddyPartner_UnusedStub
+0807DC84 thumb DiddyPartner_UnusedStub unreferenced
 0807DC88 thumb DiddyPartner_StateRoll
 0807DCCC thumb DiddyPartner_StateRun
 0807DD98 thumb DiddyPartner_StateBallJump
@@ -2770,7 +2768,7 @@
 08081F84 thumb Player_IsBarrelBlasted
 08081FB0 thumb Player_IsFallingInPit
 08081FF0 thumb Player_IsRidingSkullCart
-0808201C thumb Player_IsBarrelCarryIdle
+0808201C thumb Player_IsBarrelCarryIdle unreferenced
 08082048 thumb Player_IsBarrelCarryWalk
 08082074 thumb Player_IsPickingUpBarrel
 080820A0 thumb Player_IsInUpdraft
@@ -2813,7 +2811,7 @@
 08082DD0 thumb PlayerKongs_SetMoverFlags
 08082E08 thumb Player_UpdateHurtFlicker
 08082E9C thumb Player_UpdateInvincibility
-08082F80 thumb Player_Stub
+08082F80 thumb Player_Stub unreferenced
 08082F84 thumb Player_BlastFromBarrel
 080830E8 thumb Player_SetOffstage
 08083114 thumb Player_StartJump
@@ -3286,7 +3284,7 @@
 08090378 thumb KongLetters_SnapshotSaved
 080903A4 thumb KongLetters_RestoreCheckpoint
 080903F4 thumb KongLetters_RestoreSaved
-08090444 thumb KongLetters_Stub
+08090444 thumb KongLetters_Stub unreferenced
 08090448 thumb KongLetter_CollectedHook
 0809044C thumb KreepyKrow_Init
 0809052C thumb KreepyKrow_Update
@@ -3545,7 +3543,7 @@
 08097F40 thumb KrowEgg_StartToss
 08097F74 thumb KrowEgg_StartRoll
 08097FA8 thumb KrowEgg_SpawnShellFragments
-08098164 thumb KrowEgg_ResetHitTimer
+08098164 thumb KrowEgg_ResetHitTimer unreferenced
 08098180 thumb KrowEgg_SetDropState
 0809818C thumb KrowEgg_SetHeldState
 08098198 thumb KrowEgg_SetPutDownState
@@ -3659,11 +3657,11 @@
 0809B574 thumb DecorHoneyGrub_Init
 0809B58C thumb DecorHoneyDrip_Init
 0809B5A4 thumb DecorPirateFlag_Init
-0809B5BC thumb DecorPlain_Init
+0809B5BC thumb DecorPlain_Init unreferenced
 0809B5E8 thumb DecorTorch_Init
 0809B614 thumb DecorFlame_Init
 0809B640 thumb DecorKroctreeSpray_Init
-0809B768 thumb Decor_StopSfx
+0809B768 thumb Decor_StopSfx unreferenced
 0809B774 thumb Decor_Update
 0809B780 thumb Decor_Destroy
 0809B7B0 thumb DecorPirateFlag_StateAnimate
@@ -3897,7 +3895,7 @@
 080A0BF8 thumb FlightsShot282_Update
 080A0C2C thumb FlightsShot282_Destroy
 080A0C38 thumb FlightsShot_SetOwner
-080A0C40 thumb FlightsShot_GetOwner
+080A0C40 thumb FlightsShot_GetOwner unreferenced
 080A0C4C thumb FlightsShot_SetCallback
 080A0C54 thumb FlightsShot_SpawnSparks
 080A0CC0 thumb FlightsShot_PlayPassSfx
@@ -3914,8 +3912,8 @@
 080A13AC thumb FlightsCargo_StateSplash
 080A1448 thumb FlightsCargo_StateMove
 080A1534 thumb FlightsCargo_IsScored
-080A1550 thumb FlightsCargo_SetType
-080A1560 thumb FlightsCargo_SetField0
+080A1550 thumb FlightsCargo_SetType unreferenced
+080A1560 thumb FlightsCargo_SetField0 unreferenced
 080A1568 thumb FlightsCargo_Drop
 080A15F0 thumb FlightsGoal_SetClosedSprite
 080A15F8 thumb FlightsGoal_IsClosed
@@ -3954,8 +3952,8 @@
 080A2604 thumb Flights_AddRadarOam
 080A2930 thumb Flights_InitGateMission
 080A29B4 thumb Flights_UpdateGateMission
-080A2B2C thumb Flights_UnusedStubA
-080A2B30 thumb Flights_UnusedStubB
+080A2B2C thumb Flights_UnusedStubA unreferenced
+080A2B30 thumb Flights_UnusedStubB unreferenced
 080A2B34 thumb Flights_InitCounterMission
 080A2B98 thumb Flights_UpdateCounterMission
 080A2C38 thumb Flights_InitMissionNone
@@ -3983,7 +3981,7 @@
 080A3214 thumb FlightsFlag_StateFall
 080A3250 thumb FlightsFlag_StartFall
 080A3278 thumb FlightsFlag_Release
-080A328C thumb FlightsFlag_GetField4
+080A328C thumb FlightsFlag_GetField4 unreferenced
 080A3294 thumb Flights_SpawnFlags
 080A32D0 thumb Flights_Main
 080A34C8 thumb Flights_VBlank
@@ -4057,7 +4055,7 @@
 080A6CD4 thumb FlightsHud_GetScore
 080A6CDC thumb FlightsHud_GetFuel
 080A6CE4 thumb FlightsHud_GetTimeLeft
-080A6CEC thumb FlightsBiplane_GetField4
+080A6CEC thumb FlightsBiplane_GetField4 unreferenced
 080A6CF4 thumb Flights_GetLives
 080A6CFC thumb FlightsBiplane_GetResults
 080A6D40 thumb FlightsBiplane_GetInputDirection
@@ -4072,9 +4070,9 @@
 080A7394 thumb Flights_PlacePlaneAtStart
 080A73DC thumb FlightsBiplane_PlayPositionalSfx
 080A7418 thumb FlightsBiplane_LoseLife
-080A7460 thumb FlightsBiplane_UnusedCalcSpeed
-080A747C thumb FlightsBiplane_UnusedSameSign
-080A74A0 thumb FlightsBiplane_UnusedScaleByDistance
+080A7460 thumb FlightsBiplane_UnusedCalcSpeed unreferenced
+080A747C thumb FlightsBiplane_UnusedSameSign unreferenced
+080A74A0 thumb FlightsBiplane_UnusedScaleByDistance unreferenced
 080A74CC thumb FlightsHud_Init
 080A75A8 thumb FlightsHud_Draw
 080A7774 thumb FlightsHud_CreateSprites
@@ -4150,7 +4148,7 @@
 080A9174 thumb Flights_GetItemTypeCount
 080A9180 thumb FlightsCar_SetType
 080A9280 thumb FlightsCar_Collect
-080A92CC thumb FlightsShadow_Spawn
+080A92CC thumb FlightsShadow_Spawn unreferenced
 080A933C thumb FlightsRing_CreateSprites
 080A940C thumb FlightsRing_Draw
 080A9514 thumb FlightsRing_Init
@@ -4180,10 +4178,10 @@
 080A9DE0 thumb FlightsHook_Extend
 080A9E00 thumb FlightsHook_Detach
 080A9E14 thumb FlightsHook_IsAttached
-080A9E20 thumb FlightsScoreFly_Init
-080A9E5C thumb FlightsScoreFly_Free
-080A9E70 thumb FlightsScoreFly_Start
-080A9ED0 thumb FlightsScoreFly_Update
+080A9E20 thumb FlightsScoreFly_Init unreferenced
+080A9E5C thumb FlightsScoreFly_Free unreferenced
+080A9E70 thumb FlightsScoreFly_Start unreferenced
+080A9ED0 thumb FlightsScoreFly_Update unreferenced
 080AA03C thumb FlightsEnemy301_Init
 080AA148 thumb FlightsEnemy301_Update
 080AA1A0 thumb FlightsEnemy301_Destroy
@@ -4404,7 +4402,7 @@
 080B03D4 thumb IntroKannon_Init
 080B041C thumb IntroKannon_Update
 080B0428 thumb IntroKannon_Destroy
-080B042C thumb IntroKannon_Find
+080B042C thumb IntroKannon_Find unreferenced
 080B0464 thumb IntroKannon_StateIdle
 080B048C thumb IntroKlinger_Init
 080B04E0 thumb IntroKlinger_Update
@@ -4413,7 +4411,7 @@
 080B0568 thumb IntroKrook_Init
 080B05B0 thumb IntroKrook_Update
 080B05BC thumb IntroKrook_Destroy
-080B05C0 thumb IntroKrook_Find
+080B05C0 thumb IntroKrook_Find unreferenced
 080B05F8 thumb IntroKrook_StateIdle
 080B0620 thumb IntroKRool_Init
 080B0690 thumb IntroKRool_Update
@@ -4434,10 +4432,10 @@
 080B0A08 thumb IntroRadio_Update
 080B0A14 thumb IntroRadio_Destroy
 080B0A18 thumb EndingFlyingKrock_SetPosition
-080B0A24 thumb Ending_GetStep
+080B0A24 thumb Ending_GetStep unreferenced
 080B0A30 thumb Ending_Main
 080B0AFC thumb Ending_VBlank
-080B0B28 thumb Ending_IsAtStep1
+080B0B28 thumb Ending_IsAtStep1 unreferenced
 080B0B44 thumb Ending_StartFadeOut
 080B0B6C thumb Ending_FadeIn
 080B0B94 thumb Ending_Init
@@ -4467,13 +4465,13 @@
 080B194C thumb EndingFlyingKrock_StateHover
 080B199C thumb EndingFlyingKrock_StateNone
 080B19A0 thumb EndingFlyingKrock_StateSink
-080B1A04 thumb EndingFinale_GetFieldC
-080B1A10 thumb EndingFinale_GetStep
+080B1A04 thumb EndingFinale_GetFieldC unreferenced
+080B1A10 thumb EndingFinale_GetStep unreferenced
 080B1A1C thumb EndingFinale_GetField4
 080B1A28 thumb EndingFinale_IsField2CSet
 080B1A40 thumb EndingFinale_Main
 080B1B0C thumb EndingFinale_VBlank
-080B1B38 thumb EndingFinale_IsAtStep1
+080B1B38 thumb EndingFinale_IsAtStep1 unreferenced
 080B1B54 thumb EndingFinale_Init
 080B1B9C thumb EndingFinale_RunScene
 080B1BF4 thumb EndingFinale_InitScene1
@@ -4508,7 +4506,7 @@
 080B262C thumb EndingBiplane_StateFly
 080B2950 thumb EndingCranky_StateIdle
 080B2964 thumb EndingKongs_StateOnKrock
-080B2990 thumb EndingKongs_StateAnimA
+080B2990 thumb EndingKongs_StateAnimA unreferenced
 080B29A4 thumb EndingKongs_StateAnimB
 080B29B8 thumb EndingKongs_StateAnimC
 080B29F8 thumb EndingKongs_StateAnimD
@@ -4705,7 +4703,7 @@
 080BC688 thumb FlightsMissions_IsNewSaveBestTime
 080BC6B4 thumb FlightsMissions_StoreTime
 080BC6EC thumb FlightsMissions_GetSaveBestTime
-080BC708 thumb FlightsMissions_GetSaveBestTimeByIndex
+080BC708 thumb FlightsMissions_GetSaveBestTimeByIndex unreferenced
 080BC718 thumb FlightsMissions_GetGlobalBestTimeByIndex
 080BC728 thumb GameOver_Init
 080BC7A8 thumb GameOver_Update
@@ -4776,14 +4774,14 @@
 080BFD84 thumb FlightsLinkResults_SetPlayerScore
 080BFD90 thumb OptionMenu_SetTitleLine
 080BFDF0 thumb OptionMenu_SetTitleId
-080BFE08 thumb OptionMenu_SetTitleLineWave
+080BFE08 thumb OptionMenu_SetTitleLineWave unreferenced
 080BFE28 thumb OptionMenu_TitleIdWave
 080BFE44 thumb OptionMenu_TitleRefWave
 080BFE64 thumb OptionMenu_AddText
 080BFFCC thumb OptionMenu_AddTextId
 080C0018 thumb OptionMenu_AddTextAlias
 080C002C thumb Credits_CreateLine
-080C0158 thumb Credits_DrawLine
+080C0158 thumb Credits_DrawLine unreferenced
 080C0248 thumb OptionMenu_AddValue
 080C03D0 thumb OptionMenu_HasSelectable
 080C0408 thumb OptionMenu_DrawVolumeBar
@@ -4896,12 +4894,12 @@
 080C7D08 thumb RaceItem_StateNone
 080C7D0C thumb Race_SpawnItems
 080C7DB4 thumb RaceItem_Collect
-080C7E14 thumb RaceItem_IsAvailable
+080C7E14 thumb RaceItem_IsAvailable unreferenced
 080C7E38 thumb RaceItem_FindNearest
 080C7E50 thumb RaceItem_SaveState
 080C7E70 thumb RaceItem_LoadState
-080C7EA8 thumb RaceItems_SaveState
-080C7EF0 thumb RaceItems_LoadState
+080C7EA8 thumb RaceItems_SaveState unreferenced
+080C7EF0 thumb RaceItems_LoadState unreferenced
 080C7F38 thumb RaceBoost_Init
 080C7F88 thumb RaceBoost_Update
 080C7F8C thumb RaceBoost_Destroy
@@ -4920,7 +4918,7 @@
 080C8848 thumb Expresso_StateGround
 080C8998 thumb Expresso_StateFlap
 080C8A5C thumb Expresso_StateTrip
-080C8B90 thumb Expresso_StateCrash
+080C8B90 thumb Expresso_StateCrash unreferenced
 080C8C0C thumb Expresso_SetPalette
 080C8C34 thumb Expresso_UpdateFlicker
 080C8C80 thumb Expresso_StateRespawn
@@ -4955,15 +4953,15 @@
 080C9ADC thumb RaceFeather_StateIdle
 080C9B70 thumb RaceFeather_Create
 080C9BF4 thumb RaceFeather_Collect
-080C9C1C thumb RaceFeather_IsIdle
+080C9C1C thumb RaceFeather_IsIdle unreferenced
 080C9C38 thumb RaceFeather_FindNearest
 080C9C50 thumb RaceFeather_SaveState
 080C9C70 thumb RaceFeather_LoadState
-080C9CC0 thumb RaceFeathers_SaveState
-080C9D00 thumb RaceFeathers_LoadState
+080C9CC0 thumb RaceFeathers_SaveState unreferenced
+080C9D00 thumb RaceFeathers_LoadState unreferenced
 080C9D40 thumb RaceTrack_InitAmbience
 080C9DB0 thumb RaceTrack_UpdateAmbience
-080C9FFC thumb RaceZone_IsType10To14Or22
+080C9FFC thumb RaceZone_IsType10To14Or22 unreferenced
 080CA014 thumb RaceZone_IsRespawnType
 080CA028 thumb RaceTrack_LoadLayer
 080CA198 thumb RaceTrack_FreeUnpacked
@@ -5022,14 +5020,14 @@
 080CDE2C thumb Bubbles_UpdateEmitter
 080CDF50 thumb Bubbles_Draw
 080CDFA0 thumb CastleFx_Init
-080CDFDC thumb CastleFx_UnusedStub
+080CDFDC thumb CastleFx_UnusedStub unreferenced
 080CDFE0 thumb CastleFx_Draw
 080CE074 thumb ChainLinkFx_Init
 080CE098 thumb IceFx_Init
 080CE0C4 thumb IceFx_SpawnSparkle
-080CE18C thumb WindowFx_BuildLines
-080CE3D8 thumb WindowFx_Init
-080CE434 thumb WindowFx_SetTarget
+080CE18C thumb WindowFx_BuildLines unreferenced
+080CE3D8 thumb WindowFx_Init unreferenced
+080CE434 thumb WindowFx_SetTarget unreferenced
 080CE47C thumb DeepWaterFx_Init
 080CE55C thumb DeepWaterFx_Update
 080CE594 thumb DeepWaterFx_BuildGradient
@@ -5053,12 +5051,12 @@
 080CEF78 thumb GhostlyGroveFx_Init
 080CF010 thumb GhostlyGroveFx_Update
 080CF140 thumb SkyWaveFx_Init
-080CF164 thumb SkyWaveFx_Free
+080CF164 thumb SkyWaveFx_Free unreferenced
 080CF17C thumb RiggingFx_DrawSky
 080CF1D4 thumb WebWoodsFx_DrawSky
 080CF21C thumb BrambleFx_Init
 080CF23C thumb BrambleFx_DrawSky
-080CF284 thumb BrambleFx_Free
+080CF284 thumb BrambleFx_Free unreferenced
 080CF29C thumb WaterFx_BuildDeepGradient
 080CF574 thumb ChainLinkFx_BuildGradient
 080CF820 thumb WaterFx_BuildWave
@@ -5069,21 +5067,21 @@
 080CFBE0 thumb WaterFx_DrawToxic
 080CFC34 thumb WaterFx_DrawGalleon
 080CFC74 thumb WaterFx_DrawIce
-080CFCE8 thumb WaterFx_Free
+080CFCE8 thumb WaterFx_Free unreferenced
 080CFCFC thumb WaterFx_ChangeTemperature
 080CFEF4 thumb WaterFx_SetColdFlag
 080CFF04 thumb SpotlightFx_BuildWindow
 080D0168 thumb SpotlightFx_Init
 080D0198 thumb DustFx_StartShake
 080D01C8 thumb DustFx_Spawn
-080D0250 thumb DustFx_UnusedStub
+080D0250 thumb DustFx_UnusedStub unreferenced
 080D0254 thumb GlimmersGalleonFx_AddLight
 080D0390 thumb GlimmersGalleonFx_BuildLights
 080D044C thumb SeaFx_BuildWave
 080D04C4 thumb SeaFx_BuildScroll
 080D0538 thumb SeaFx_CyclePalette
 080D05AC thumb SeaFx_DrawLogos
-080D05D0 thumb SeaFx_DrawTitle
+080D05D0 thumb SeaFx_DrawTitle unreferenced
 080D05F4 thumb SeaFx_DrawMainMenu
 080D0618 thumb SeaFx_Init
 080D0634 thumb SeaFx_Draw
@@ -5095,7 +5093,7 @@
 080D0890 thumb MapFx_BuildScroll
 080D0998 thumb KRoolsIslandMapFx_Update
 080D0A5C thumb KRoolsIslandMapFx_Init
-080D0AAC thumb KRoolsIslandMapFx_Free
+080D0AAC thumb KRoolsIslandMapFx_Free unreferenced
 080D0AC0 thumb GalleonMapFx_Init
 080D0B04 thumb GalleonMapFx_Free
 080D0B18 thumb GalleonMapFx_Update
@@ -5112,7 +5110,7 @@
 080D0F34 thumb TerrainList_Build
 080D1084 thumb TerrainList_BuildGrid
 080D1134 thumb TerrainList_Free
-080D115C thumb TerrainList_ContainsPoint
+080D115C thumb TerrainList_ContainsPoint unreferenced
 080D11BC thumb ObjectList_Build
 080D1298 thumb ObjectList_ResetGroups
 080D12BC thumb ObjectList_FreeGroups
@@ -5131,7 +5129,7 @@
 080D173C thumb Zones_GetClimbRope
 080D1748 thumb Zones_IsRopeDropAt
 080D1760 thumb Zones_GetGridPhase
-080D17D4 thumb Zones_IsHangRopeRowAt
+080D17D4 thumb Zones_IsHangRopeRowAt unreferenced
 080D17E8 thumb Zones_GetHangRopeRow
 080D1838 thumb Zones_HasTypeAt
 080D186C thumb Bios_ArcTan2

@@ -675,14 +675,14 @@
 080142F4 Vec2_Length_impl_L42F4          ; local. Thumb part, [same bytes as dkc3 Vec2_Length_impl_L5A84]
 08014310 RandomThumb                     ; [read]
 0801431C RandomThumb_L431C               ; local. arm. ARM half of RandomThumb (umull)
-0801432C RandomThumb_Return              ; [read]
+0801432C RandomThumb_L432C               ; local. Thumb return path
 08014340 RandomBelow_rThumb              ; [read]
 08014350 RandomBelowArm                  ; [read]
 0801435C RandomBelow_rThumb_L435C        ; local. Thumb return path
 08014364 Lfsr33Step                      ; arm. [same bytes as dkc3 Lfsr33Step]
 08014390 FixedMul16_Thumb                ; [dkc3 call 1.00]
 08014394 FixedMul16                      ; [dkc3 refs 0.67]
-080143A8 RandomBelowArm_Return           ; [read]
+080143A8 FixedMul16_L43A8                ; local. Thumb return path
 080143C0 MulHigh32_Thumb                 ; [same bytes as dkc3 MulHigh32_Thumb]
 080143C4 MulHigh32                       ; arm. [same bytes as dkc3 MulHigh32]
 080143D4 MulHigh32_L43D4                 ; local. Thumb part, [same bytes as dkc3 MulHigh32_L5B64]

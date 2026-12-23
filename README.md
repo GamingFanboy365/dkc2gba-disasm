@@ -17,9 +17,9 @@ function names were carried over by matching code structure.
 
 | Version | Builds byte-identical | Code area as instructions | Code area identified | Functions named | Provisional labels | **Progress (named)** |
 |---|---|---|---|---|---|---|
-| USA (B2DE) | yes | 92.2% | 100.0% | 5163 / 5163 | 0 | **100.00%** |
-| Europe (B2DP) | yes | 92.2% | 100.0% | 5167 / 5167 | 0 | **100.00%** |
-| Japan (B2DJ) | yes | 92.2% | 100.0% | 5169 / 5169 | 0 | **100.00%** |
+| USA (B2DE) | yes | 92.2% | 100.0% | 5161 / 5161 | 0 | **100.00%** |
+| Europe (B2DP) | yes | 92.2% | 100.0% | 5165 / 5165 | 0 | **100.00%** |
+| Japan (B2DJ) | yes | 92.2% | 100.0% | 5167 / 5167 | 0 | **100.00%** |
 <!-- progress:end -->
 
 * **Builds byte-identical**: `make` reproduces the original ROM from `asm/`.

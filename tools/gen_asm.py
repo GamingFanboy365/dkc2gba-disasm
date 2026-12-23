@@ -664,12 +664,13 @@ def main():
     print("%s: %s  sha1 %s" % (ver, "MATCH" if ok else "MISMATCH", hashlib.sha1(data).hexdigest()))
     import json
     outdir = os.path.join(REPO_ROOT, "asm", ver)
+    unref = find_unreferenced(g)
     with open(os.path.join(outdir, "functions.txt"), "w") as f:
         f.write("# functions found by tools/gen_asm.py (address, mode, label)\n")
         for off in sorted(g.funcs):
             if off in g.boundaries:
                 f.write("%08X %s %s%s\n" % (ROM_BASE + off, "arm" if off in g.arm_syms else "thumb", g.label_name(off),
-                                            " unreferenced" if off in g.unreferenced else ""))
+                                            " unreferenced" if off in unref else ""))
     json.dump({"match": ok, "code_area": g.code_end, "instructions": ninsn, "raw_instructions": nraw_insn,
                "functions": len([o for o in g.funcs if o in g.boundaries]),
                "decoded_bytes": code_bytes}, open(os.path.join(outdir, "stats.json"), "w"), indent=1)
@@ -678,6 +679,25 @@ def main():
               g.code_end, ninsn, nraw_insn, sum(1 for it in g.items if it[1] == "word"),
               len(g.funcs), 100.0 * code_bytes / g.code_end))
     return 0 if ok else 1
+
+
+def find_unreferenced(g):
+    """Thumb functions that no branch and no pointer anywhere in the ROM refers to. (ARM functions are left out: the
+    sound code reaches many of its own through tables of offsets.)"""
+    used = set()
+    for at, r in g.insn.items():
+        m = re.search(r"pc, #(\w+)$", r[3]) if r[1] == "a" and r[2] == "add" else None
+        if m:                                       # ARM: add rX, pc, #1; bx rX enters Thumb code
+            used.add((at + 8 + int(m[1], 0)) & ~1)
+        if r[2].startswith("b"):
+            m = re.search(r"#(0x[0-9a-f]+)$", r[3])
+            if m:
+                used.add(int(m[1], 16) & 0xFFFFFF)
+    for off in range(0, len(g.d) - 3, 4):
+        v = u32(g.d, off)
+        if ROM_BASE <= v < ROM_BASE + CODE_LIMIT:
+            used.add((v & ~1) - ROM_BASE)
+    return {off for off in g.funcs if off not in g.arm_syms and off not in used}
 
 
 if __name__ == "__main__":
