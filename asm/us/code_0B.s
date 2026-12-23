@@ -12,32 +12,32 @@ _080B0008:
 	.word _080B003C
 	.word _080B0042
 _080B0024:
-	bl sub_080B00E8
+	bl GameLoop_sub_080B00E8
 	b _080B0046
 _080B002A:
-	bl sub_080B0220
+	bl GameLoop_sub_080B0220
 	b _080B0046
 _080B0030:
-	bl sub_080B04CC
+	bl GameLoop_sub_080B04CC
 	b _080B0046
 _080B0036:
-	bl sub_080B0644
+	bl GameLoop_sub_080B0644
 	b _080B0046
 _080B003C:
-	bl sub_080B0798
+	bl GameLoop_sub_080B0798
 	b _080B0046
 _080B0042:
-	bl sub_080B093C
+	bl GameLoop_sub_080B093C
 _080B0046:
 	pop {r0}
 	bx r0
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_080B004C
-sub_080B004C:
+	thumb_func_start GameLoop_sub_080B004C
+GameLoop_sub_080B004C:
 	push {r4, lr}
 	adds r4, r3, #0
-	bl sub_08005B30
+	bl Actor_Spawn
 	ldr r1, _080B006C @ =0x0300016C
 	ldr r2, [r1]
 	movs r1, #0x9c
@@ -53,16 +53,16 @@ sub_080B004C:
 _080B006C:
 	.word 0x0300016C
 
-	thumb_func_start sub_080B0070
-sub_080B0070:
+	thumb_func_start GameLoop_sub_080B0070
+GameLoop_sub_080B0070:
 	push {r4, lr}
 	movs r0, #0xe6
 	lsls r0, r0, #8
 	movs r1, #0xbe
 	lsls r1, r1, #8
-	bl sub_08000434
+	bl Camera_SetTarget
 	movs r0, #1
-	bl sub_0800044C
+	bl Camera_SetStyle
 	movs r0, #1
 	bl Camera_Init
 	movs r4, #0x80
@@ -111,8 +111,8 @@ _080B00E0:
 _080B00E4:
 	.word 0x03003694
 
-	thumb_func_start sub_080B00E8
-sub_080B00E8:
+	thumb_func_start GameLoop_sub_080B00E8
+GameLoop_sub_080B00E8:
 	push {r4, r5, lr}
 	ldr r5, _080B0118 @ =0x03003694
 	ldr r0, [r5]
@@ -166,7 +166,7 @@ _080B0144:
 	b _080B015E
 _080B014A:
 	movs r0, #0x10
-	bl sub_080AFEF4
+	bl GameLoop_sub_080AFEF4
 	cmp r0, #0
 	beq _080B015E
 	ldr r0, _080B0164 @ =0x00000105
@@ -180,13 +180,13 @@ _080B015E:
 _080B0164:
 	.word 0x00000105
 
-	thumb_func_start sub_080B0168
-sub_080B0168:
+	thumb_func_start GameLoop_sub_080B0168
+GameLoop_sub_080B0168:
 	push {r4, lr}
 	bl sub_08005CDC
 	bl sub_0801EE90
 	bl Background_Free
-	bl sub_08005134
+	bl GameLoop_sub_08005134
 	bl AnimBanks_UnloadAll
 	movs r0, #0xd8
 	bl LoadBackground
@@ -207,9 +207,9 @@ sub_080B0168:
 	ldr r1, [r1, #0x10]
 	lsls r1, r1, #8
 	asrs r1, r1, #1
-	bl sub_08000434
+	bl Camera_SetTarget
 	movs r0, #1
-	bl sub_0800044C
+	bl Camera_SetStyle
 	movs r0, #1
 	bl Camera_Init
 	movs r0, #0xe2
@@ -228,7 +228,7 @@ sub_080B0168:
 	lsls r1, r1, #1
 	movs r0, #0xeb
 	movs r2, #0x46
-	bl sub_08005B30
+	bl Actor_Spawn
 	ldr r4, _080B021C @ =0x03003694
 	ldr r0, [r4]
 	movs r2, #0x80
@@ -259,8 +259,8 @@ _080B0218:
 _080B021C:
 	.word 0x03003694
 
-	thumb_func_start sub_080B0220
-sub_080B0220:
+	thumb_func_start GameLoop_sub_080B0220
+GameLoop_sub_080B0220:
 	push {r4, r5, lr}
 	ldr r4, _080B0260 @ =0x03003694
 	ldr r1, [r4]
@@ -333,7 +333,7 @@ _080B02A4:
 	.word 0x03003694
 _080B02A8:
 	movs r0, #0x10
-	bl sub_080AFF1C
+	bl GameLoop_sub_080AFF1C
 	cmp r0, #0
 	beq _080B0358
 	movs r0, #0
@@ -399,7 +399,7 @@ _080B031C:
 	b _080B0358
 _080B0334:
 	movs r0, #0x10
-	bl sub_080AFEF4
+	bl GameLoop_sub_080AFEF4
 	cmp r0, #0
 	beq _080B0358
 	ldr r0, [r5]
@@ -471,13 +471,13 @@ _080B03B6:
 _080B03C8:
 	.word 0x03003694
 
-	thumb_func_start sub_080B03CC
-sub_080B03CC:
+	thumb_func_start GameLoop_sub_080B03CC
+GameLoop_sub_080B03CC:
 	push {r4, lr}
 	bl sub_08005CDC
 	bl sub_0801EE90
 	bl Background_Free
-	bl sub_08005134
+	bl GameLoop_sub_08005134
 	bl AnimBanks_UnloadAll
 	movs r0, #0xd9
 	bl LoadBackground
@@ -496,9 +496,9 @@ sub_080B03CC:
 	lsls r0, r0, #8
 	movs r1, #0xbe
 	lsls r1, r1, #8
-	bl sub_08000434
+	bl Camera_SetTarget
 	movs r0, #1
-	bl sub_0800044C
+	bl Camera_SetStyle
 	movs r0, #1
 	bl Camera_Init
 	movs r4, #0x80
@@ -535,27 +535,27 @@ sub_080B03CC:
 	movs r1, #0xe6
 	movs r2, #0xbc
 	movs r3, #0x40
-	bl sub_080B004C
+	bl GameLoop_sub_080B004C
 	movs r0, #0xe9
 	movs r1, #0xdf
 	movs r2, #0xbc
 	movs r3, #0x40
-	bl sub_080B004C
+	bl GameLoop_sub_080B004C
 	movs r0, #0xea
 	movs r1, #0xd6
 	movs r2, #0xbc
 	movs r3, #0x40
-	bl sub_080B004C
+	bl GameLoop_sub_080B004C
 	movs r0, #0xec
 	movs r1, #0xc8
 	movs r2, #0xbc
 	movs r3, #0x40
-	bl sub_080B004C
+	bl GameLoop_sub_080B004C
 	movs r1, #0xc8
 	lsls r1, r1, #1
 	movs r0, #0xeb
 	movs r2, #0xfa
-	bl sub_08005B30
+	bl Actor_Spawn
 	ldr r1, _080B04C4 @ =0x03003694
 	ldr r3, [r1]
 	ldr r2, _080B04C8 @ =0x0300016C
@@ -582,8 +582,8 @@ _080B04C4:
 _080B04C8:
 	.word 0x0300016C
 
-	thumb_func_start sub_080B04CC
-sub_080B04CC:
+	thumb_func_start GameLoop_sub_080B04CC
+GameLoop_sub_080B04CC:
 	push {r4, r5, lr}
 	ldr r4, _080B04F4 @ =0x03003694
 	ldr r1, [r4]
@@ -609,7 +609,7 @@ _080B04F4:
 	.word 0x03003694
 _080B04F8:
 	movs r0, #0x10
-	bl sub_080AFF1C
+	bl GameLoop_sub_080AFF1C
 	cmp r0, #0
 	beq _080B05AA
 	ldr r1, [r4]
@@ -635,7 +635,7 @@ _080B050A:
 	movs r0, #0x80
 	lsls r0, r0, #8
 	str r0, [r1, #0x44]
-	bl sub_080B0B94
+	bl GameLoop_sub_080B0B94
 	ldr r1, [r4]
 	movs r0, #0xb4
 	str r0, [r1, #0x24]
@@ -699,13 +699,13 @@ _080B05AA:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_080B05B0
-sub_080B05B0:
+	thumb_func_start GameLoop_sub_080B05B0
+GameLoop_sub_080B05B0:
 	push {lr}
 	bl sub_08005CDC
 	bl sub_0801EE90
 	bl Background_Free
-	bl sub_08005134
+	bl GameLoop_sub_08005134
 	bl AnimBanks_UnloadAll
 	movs r0, #0x40
 	bl LoadBackground
@@ -724,15 +724,15 @@ sub_080B05B0:
 	rsbs r2, r2, #0
 	movs r0, #0xed
 	movs r1, #0xe6
-	bl sub_08005B30
+	bl Actor_Spawn
 	ldr r2, _080B0630 @ =0x0300016C
 	movs r1, #0x9c
 	muls r1, r0, r1
 	ldr r0, [r2]
 	adds r0, r0, r1
-	bl sub_08000440
+	bl Camera_SetTargetObject
 	movs r0, #1
-	bl sub_0800044C
+	bl Camera_SetStyle
 	movs r0, #2
 	bl Camera_Init
 	ldr r1, _080B0634 @ =0x04000050
@@ -764,8 +764,8 @@ _080B063C:
 _080B0640:
 	.word 0x03003694
 
-	thumb_func_start sub_080B0644
-sub_080B0644:
+	thumb_func_start GameLoop_sub_080B0644
+GameLoop_sub_080B0644:
 	push {r4, lr}
 	ldr r4, _080B0678 @ =0x03003694
 	ldr r0, [r4]
@@ -834,7 +834,7 @@ _080B06BE:
 	b _080B06D4
 _080B06C4:
 	movs r0, #0x10
-	bl sub_080AFEF4
+	bl GameLoop_sub_080AFEF4
 	cmp r0, #0
 	beq _080B06D4
 	ldr r1, [r4]
@@ -846,8 +846,8 @@ _080B06D4:
 	bx r0
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_080B06DC
-sub_080B06DC:
+	thumb_func_start GameLoop_sub_080B06DC
+GameLoop_sub_080B06DC:
 	push {r4, lr}
 	bl sub_08005CDC
 	bl sub_0801EE90
@@ -856,11 +856,11 @@ sub_080B06DC:
 	movs r0, #1
 	bl HDma_Stop
 	movs r0, #0
-	bl sub_08012EB0
+	bl GameLoop_sub_08012EB0
 	movs r0, #1
-	bl sub_08012EB0
+	bl GameLoop_sub_08012EB0
 	bl Background_Free
-	bl sub_08005134
+	bl GameLoop_sub_08005134
 	bl AnimBanks_UnloadAll
 	movs r0, #0x92
 	bl LoadBackground
@@ -886,9 +886,9 @@ sub_080B06DC:
 	bl sub_08006BDC
 	ldr r1, _080B0784 @ =0x08094239
 	str r1, [r0, #0x20]
-	bl sub_08000440
+	bl Camera_SetTargetObject
 	movs r0, #1
-	bl sub_0800044C
+	bl Camera_SetStyle
 	movs r0, #2
 	bl Camera_Init
 	ldr r1, _080B0788 @ =0x04000050
@@ -914,7 +914,7 @@ _080B077C:
 _080B0780:
 	.word 0x0300016C
 _080B0784:
-	.word sub_08094238+1
+	.word GameLoop_State_08094238+1
 _080B0788:
 	.word 0x04000050
 _080B078C:
@@ -924,8 +924,8 @@ _080B0790:
 _080B0794:
 	.word 0x03003694
 
-	thumb_func_start sub_080B0798
-sub_080B0798:
+	thumb_func_start GameLoop_sub_080B0798
+GameLoop_sub_080B0798:
 	push {r4, r5, lr}
 	ldr r5, _080B07BC @ =0x03003694
 	ldr r1, [r5]
@@ -949,7 +949,7 @@ _080B07BC:
 	.word 0x03003694
 _080B07C0:
 	movs r0, #0x10
-	bl sub_080AFF1C
+	bl GameLoop_sub_080AFF1C
 	cmp r0, #0
 	beq _080B0834
 	ldr r0, _080B0800 @ =0x0300016C
@@ -1008,13 +1008,13 @@ _080B0834:
 	bx r0
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_080B083C
-sub_080B083C:
+	thumb_func_start GameLoop_sub_080B083C
+GameLoop_sub_080B083C:
 	push {r4, r5, r6, lr}
 	bl sub_08005CDC
 	bl sub_0801EE90
 	bl Background_Free
-	bl sub_08005134
+	bl GameLoop_sub_08005134
 	bl AnimBanks_UnloadAll
 	movs r0, #0x33
 	bl LoadBackground
@@ -1043,9 +1043,9 @@ sub_080B083C:
 	lsls r0, r0, #7
 	movs r1, #0xa0
 	lsls r1, r1, #7
-	bl sub_08000434
+	bl Camera_SetTarget
 	movs r0, #1
-	bl sub_0800044C
+	bl Camera_SetStyle
 	movs r0, #1
 	bl Camera_Init
 	movs r0, #0xe2
@@ -1059,7 +1059,7 @@ sub_080B083C:
 	movs r0, #0xe8
 	movs r1, #0x69
 	movs r2, #0x8d
-	bl sub_08005B30
+	bl Actor_Spawn
 	adds r1, r0, #0
 	ldr r6, _080B0928 @ =0x0300016C
 	ldr r0, [r6]
@@ -1074,7 +1074,7 @@ sub_080B083C:
 	movs r0, #0xe9
 	movs r1, #0x4b
 	movs r2, #0x8d
-	bl sub_08005B30
+	bl Actor_Spawn
 	adds r1, r0, #0
 	ldr r0, [r6]
 	muls r1, r5, r1
@@ -1114,8 +1114,8 @@ _080B0934:
 _080B0938:
 	.word 0x03003694
 
-	thumb_func_start sub_080B093C
-sub_080B093C:
+	thumb_func_start GameLoop_sub_080B093C
+GameLoop_sub_080B093C:
 	push {r4, r5, lr}
 	ldr r5, _080B096C @ =0x03003694
 	ldr r0, [r5]
@@ -1238,13 +1238,13 @@ EndingFlyingKrock_Init:
 	movs r2, #0xd4
 	lsls r2, r2, #2
 	adds r1, r5, #0
-	bl sub_0801DA64
+	bl SineOffset_Init
 	adds r0, r4, #0
 	adds r0, #8
 	movs r2, #0xa4
 	lsls r2, r2, #3
 	adds r1, r5, #0
-	bl sub_0801DA64
+	bl SineOffset_Init
 	adds r0, r4, #0
 	adds r0, #0x14
 	movs r5, #0xc0
@@ -1253,12 +1253,12 @@ EndingFlyingKrock_Init:
 	lsls r6, r6, #2
 	adds r1, r5, #0
 	adds r2, r6, #0
-	bl sub_0801DA64
+	bl SineOffset_Init
 	adds r0, r4, #0
 	adds r0, #0x1c
 	adds r1, r5, #0
 	adds r2, r6, #0
-	bl sub_0801DA64
+	bl SineOffset_Init
 	movs r5, #0
 	str r5, [r4, #0x24]
 	str r5, [r4, #0x28]
@@ -1426,8 +1426,8 @@ _080B0B8E:
 	bx r1
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_080B0B94
-sub_080B0B94:
+	thumb_func_start GameLoop_sub_080B0B94
+GameLoop_sub_080B0B94:
 	push {lr}
 	ldr r0, _080B0BA8 @ =0x0300016C
 	ldr r1, [r0]
@@ -1440,7 +1440,7 @@ sub_080B0B94:
 _080B0BA8:
 	.word 0x0300016C
 _080B0BAC:
-	.word sub_080B0D9C+1
+	.word GameLoop_State_080B0D9C+1
 
 	thumb_func_start sub_080B0BB0
 sub_080B0BB0:
@@ -1692,8 +1692,8 @@ EndingFlyingKrock_State_080B0D98:
 	bx lr
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_080B0D9C
-sub_080B0D9C:
+	thumb_func_start GameLoop_State_080B0D9C
+GameLoop_State_080B0D9C:
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	adds r6, r1, #0
@@ -1707,13 +1707,13 @@ sub_080B0D9C:
 	adds r4, #0x80
 	ldr r0, [r4]
 	movs r1, #0
-	bl sub_0801DA3C
+	bl Motion_SetVelY
 	ldr r0, [r4]
 	movs r1, #0x80
-	bl sub_0801DA48
+	bl Motion_SetTargetVelY
 	ldr r0, [r4]
 	movs r1, #2
-	bl sub_0801DA30
+	bl Motion_SetDecelY
 _080B0DCA:
 	adds r0, r5, #0
 	adds r1, r6, #0
@@ -1785,14 +1785,14 @@ _080B0E32:
 _080B0E38:
 	.word 0x03003698
 
-	thumb_func_start sub_080B0E3C
-sub_080B0E3C:
+	thumb_func_start GameLoop_sub_080B0E3C
+GameLoop_sub_080B0E3C:
 	push {lr}
 	movs r0, #0xb8
 	bl LoadBackground
 	movs r0, #0
 	movs r1, #0
-	bl sub_08000498
+	bl Camera_SetOffset
 	bl LoopSfx_Init
 	bl ObjPalette_ResetAll
 	movs r0, #0x38
@@ -1813,7 +1813,7 @@ sub_080B0E3C:
 	bl sub_08005154
 	bl Level_AllocState
 	bl sub_0801DD1C
-	bl sub_080B0F50
+	bl GameLoop_sub_080B0F50
 	bl sub_08030338
 	b _080B0EE2
 	.hword 0x0000 @ alignment padding
@@ -1822,13 +1822,13 @@ _080B0E90:
 _080B0E94:
 	.word gBackground
 _080B0E98:
-	bl sub_080038A0
-	bl sub_08001F7C
+	bl nullsub_080038A0
+	bl nullsub_08001F7C
 	bl AdvanceFrame
-	bl sub_080B0F08
+	bl GameLoop_sub_080B0F08
 	bl UpdateKeys
 	bl Actors_UpdateStreaming
-	bl sub_080B0F98
+	bl GameLoop_sub_080B0F98
 	bl sub_0800585C
 	bl Camera_Update
 	bl sub_0801EFB4
@@ -1849,7 +1849,7 @@ _080B0EE2:
 	rsbs r0, r0, #0
 	cmp r1, r0
 	beq _080B0E98
-	bl sub_080B0F08
+	bl GameLoop_sub_080B0F08
 	bl sub_0801EE90
 	bl sub_08005CDC
 	pop {r0}
@@ -1860,8 +1860,8 @@ _080B0F00:
 _080B0F04:
 	.word 0x030000E4
 
-	thumb_func_start sub_080B0F08
-sub_080B0F08:
+	thumb_func_start GameLoop_sub_080B0F08
+GameLoop_sub_080B0F08:
 	push {lr}
 	bl IrisWipe_ApplyWindow
 	bl BgPalette_Flush
@@ -1899,8 +1899,8 @@ _080B0F4A:
 	bx r1
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_080B0F50
-sub_080B0F50:
+	thumb_func_start GameLoop_sub_080B0F50
+GameLoop_sub_080B0F50:
 	push {r4, lr}
 	ldr r4, _080B0F94 @ =0x03003698
 	movs r0, #0x34
@@ -1932,8 +1932,8 @@ _080B0F74:
 _080B0F94:
 	.word 0x03003698
 
-	thumb_func_start sub_080B0F98
-sub_080B0F98:
+	thumb_func_start GameLoop_sub_080B0F98
+GameLoop_sub_080B0F98:
 	push {lr}
 	ldr r0, _080B0FB8 @ =0x03003698
 	ldr r1, [r0]
@@ -1953,10 +1953,10 @@ sub_080B0F98:
 _080B0FB8:
 	.word 0x03003698
 _080B0FBC:
-	bl sub_080B0FF0
+	bl GameLoop_sub_080B0FF0
 	b _080B0FCC
 _080B0FC2:
-	bl sub_080B1148
+	bl GameLoop_sub_080B1148
 	b _080B0FCC
 _080B0FC8:
 	movs r0, #0
@@ -1973,17 +1973,17 @@ _080B0FCC:
 _080B0FDC:
 	.word 0x03003698
 _080B0FE0:
-	bl sub_080B10CC
+	bl GameLoop_sub_080B10CC
 	b _080B0FEA
 _080B0FE6:
-	bl sub_080B1300
+	bl GameLoop_sub_080B1300
 _080B0FEA:
 	pop {r0}
 	bx r0
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_080B0FF0
-sub_080B0FF0:
+	thumb_func_start GameLoop_sub_080B0FF0
+GameLoop_sub_080B0FF0:
 	push {r4, r5, r6, lr}
 	mov r6, r8
 	push {r6}
@@ -1991,9 +1991,9 @@ sub_080B0FF0:
 	lsls r0, r0, #7
 	movs r1, #0x9b
 	lsls r1, r1, #9
-	bl sub_08000434
+	bl Camera_SetTarget
 	movs r0, #1
-	bl sub_0800044C
+	bl Camera_SetStyle
 	movs r0, #1
 	bl Camera_Init
 	movs r0, #0xfe
@@ -2006,7 +2006,7 @@ sub_080B0FF0:
 	lsls r2, r2, #1
 	movs r0, #0xec
 	movs r1, #0x28
-	bl sub_08005B30
+	bl Actor_Spawn
 	ldr r6, _080B10AC @ =0x0300016C
 	movs r5, #0x9c
 	adds r1, r0, #0
@@ -2026,7 +2026,7 @@ sub_080B0FF0:
 	lsls r2, r2, #1
 	movs r0, #0xe8
 	movs r1, #0xc3
-	bl sub_08005B30
+	bl Actor_Spawn
 	adds r1, r0, #0
 	muls r1, r5, r1
 	ldr r0, [r6]
@@ -2041,7 +2041,7 @@ sub_080B0FF0:
 	lsls r2, r2, #1
 	movs r0, #0xe9
 	movs r1, #0xaa
-	bl sub_08005B30
+	bl Actor_Spawn
 	adds r1, r0, #0
 	muls r1, r5, r1
 	ldr r0, [r6]
@@ -2072,11 +2072,11 @@ sub_080B0FF0:
 _080B10AC:
 	.word 0x0300016C
 _080B10B0:
-	.word sub_080B1DB4+1
+	.word GameLoop_State_080B1DB4+1
 _080B10B4:
-	.word sub_080B1DA0+1
+	.word GameLoop_State_080B1DA0+1
 _080B10B8:
-	.word sub_080B1DF4+1
+	.word GameLoop_State_080B1DF4+1
 _080B10BC:
 	.word 0x04000050
 _080B10C0:
@@ -2086,8 +2086,8 @@ _080B10C4:
 _080B10C8:
 	.word 0x03003698
 
-	thumb_func_start sub_080B10CC
-sub_080B10CC:
+	thumb_func_start GameLoop_sub_080B10CC
+GameLoop_sub_080B10CC:
 	push {r4, r5, lr}
 	ldr r5, _080B10FC @ =0x03003698
 	ldr r0, [r5]
@@ -2153,14 +2153,14 @@ _080B1142:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_080B1148
-sub_080B1148:
+	thumb_func_start GameLoop_sub_080B1148
+GameLoop_sub_080B1148:
 	push {r4, lr}
 	sub sp, #4
 	bl sub_08005CDC
 	bl sub_0801EE90
 	bl Background_Free
-	bl sub_08005134
+	bl GameLoop_sub_08005134
 	bl AnimBanks_UnloadAll
 	movs r0, #0xcd
 	bl LoadBackground
@@ -2195,9 +2195,9 @@ sub_080B1148:
 	lsls r0, r0, #7
 	movs r1, #0xa0
 	lsls r1, r1, #7
-	bl sub_08000434
+	bl Camera_SetTarget
 	movs r0, #1
-	bl sub_0800044C
+	bl Camera_SetStyle
 	movs r0, #1
 	bl Camera_Init
 	movs r0, #0xf4
@@ -2211,11 +2211,11 @@ sub_080B1148:
 	movs r0, #0xee
 	movs r1, #0x58
 	movs r2, #0x64
-	bl sub_08005B30
+	bl Actor_Spawn
 	movs r0, #0xf0
 	movs r1, #0x28
 	movs r2, #0x2c
-	bl sub_08005B30
+	bl Actor_Spawn
 	movs r0, #0xf4
 	bl Effect_Spawn
 	movs r1, #0xa5
@@ -2244,7 +2244,7 @@ sub_080B1148:
 	adds r2, r4, #0
 	movs r3, #0
 	bl HDma_Setup
-	bl sub_080B1298
+	bl GameLoop_sub_080B1298
 	movs r4, #0x8e
 	lsls r4, r4, #1
 	adds r0, r4, #0
@@ -2299,8 +2299,8 @@ _080B1290:
 _080B1294:
 	.word 0x03003698
 
-	thumb_func_start sub_080B1298
-sub_080B1298:
+	thumb_func_start GameLoop_sub_080B1298
+GameLoop_sub_080B1298:
 	push {r4, r5, lr}
 	ldr r0, _080B12C8 @ =0x030009B0
 	ldr r1, [r0, #0x2c]
@@ -2360,8 +2360,8 @@ _080B12FA:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_080B1300
-sub_080B1300:
+	thumb_func_start GameLoop_sub_080B1300
+GameLoop_sub_080B1300:
 	push {r4, r5, lr}
 	ldr r4, _080B134C @ =0x03003698
 	ldr r0, [r4]
@@ -2386,7 +2386,7 @@ _080B1320:
 	lsls r2, r2, #8
 	movs r3, #0x84
 	bl sub_08008ECC
-	bl sub_080B1298
+	bl GameLoop_sub_080B1298
 	ldr r0, [r4]
 	ldr r0, [r0, #0x10]
 	cmp r0, #7
@@ -2546,7 +2546,7 @@ _080B146C:
 	lsls r1, r1, #1
 	movs r0, #0xeb
 	movs r2, #0x3c
-	bl sub_08005B30
+	bl Actor_Spawn
 	ldr r1, [r4]
 	movs r0, #6
 	str r0, [r1, #0x10]
@@ -2697,7 +2697,7 @@ _080B1598:
 sub_080B159C:
 	push {lr}
 	ldr r1, [r0, #0x20]
-	bl sub_080D0C5C
+	bl CallViaR1
 	pop {r0}
 	bx r0
 
@@ -2985,12 +2985,12 @@ _080B17BE:
 	ldr r0, [r4]
 	movs r1, #0x50
 	rsbs r1, r1, #0
-	bl sub_0801DA34
+	bl Motion_SetVelX
 	movs r2, #0xc0
 	lsls r2, r2, #3
 	adds r0, r5, #0
 	movs r1, #0x68
-	bl sub_0801DA64
+	bl SineOffset_Init
 	movs r0, #0xc
 	str r0, [r5, #0x18]
 	ldr r1, [r6, #0x18]
@@ -3010,12 +3010,12 @@ _080B17F4:
 	movs r7, #0x80
 	ldr r0, [r4]
 	ldr r1, _080B1810 @ =0xFFFFFF00
-	bl sub_0801DA34
+	bl Motion_SetVelX
 	movs r2, #0xc0
 	lsls r2, r2, #3
 	adds r0, r5, #0
 	movs r1, #0xd0
-	bl sub_0801DA64
+	bl SineOffset_Init
 	mov r0, r8
 	b _080B182E
 	.hword 0x0000 @ alignment padding
@@ -3026,12 +3026,12 @@ _080B1814:
 	ldr r0, [r4]
 	movs r1, #0x80
 	rsbs r1, r1, #0
-	bl sub_0801DA34
+	bl Motion_SetVelX
 	movs r2, #0xc0
 	lsls r2, r2, #3
 	adds r0, r5, #0
 	movs r1, #0x68
-	bl sub_0801DA64
+	bl SineOffset_Init
 	movs r0, #0xa
 _080B182E:
 	str r0, [r5, #0x18]
@@ -3183,20 +3183,20 @@ EndingCannonball_Init:
 	ldr r0, [r4]
 	movs r1, #0x80
 	lsls r1, r1, #3
-	bl sub_0801DA48
+	bl Motion_SetTargetVelY
 	ldr r0, [r4]
 	movs r1, #8
-	bl sub_0801DA30
+	bl Motion_SetDecelY
 	ldr r0, [r4]
 	movs r1, #0x80
 	rsbs r1, r1, #0
-	bl sub_0801DA34
+	bl Motion_SetVelX
 	ldr r0, [r4]
 	movs r1, #0
-	bl sub_0801DA44
+	bl Motion_SetTargetVelX
 	ldr r0, [r4]
 	movs r1, #2
-	bl sub_0801DA2C
+	bl Motion_SetDecelX
 	pop {r4}
 	pop {r0}
 	bx r0
@@ -3354,10 +3354,10 @@ _080B1A9A:
 	movs r5, #0x40
 	rsbs r5, r5, #0
 	adds r1, r5, #0
-	bl sub_0801DA44
+	bl Motion_SetTargetVelX
 	ldr r0, [r4]
 	movs r1, #2
-	bl sub_0801DA2C
+	bl Motion_SetDecelX
 	ldr r0, [r4]
 	adds r1, r5, #0
 	b _080B1CB0
@@ -3372,10 +3372,10 @@ _080B1ABC:
 	adds r4, #0x80
 	ldr r0, [r4]
 	movs r1, #0
-	bl sub_0801DA48
+	bl Motion_SetTargetVelY
 	ldr r0, [r4]
 	movs r1, #2
-	bl sub_0801DA30
+	bl Motion_SetDecelY
 _080B1AD8:
 	ldr r0, [r6, #8]
 	ldr r0, [r0]
@@ -3395,18 +3395,18 @@ _080B1AE8:
 	adds r0, #0x80
 	ldr r0, [r0]
 	movs r1, #0
-	bl sub_0801DA34
+	bl Motion_SetVelX
 	ldr r0, [r6, #8]
 	adds r0, #0x80
 	ldr r0, [r0]
 	movs r1, #0x20
-	bl sub_0801DA30
+	bl Motion_SetDecelY
 	ldr r0, [r6, #8]
 	adds r0, #0x80
 	ldr r0, [r0]
 	movs r1, #0x80
 	lsls r1, r1, #3
-	bl sub_0801DA48
+	bl Motion_SetTargetVelY
 	b _080B1CBC
 _080B1B1C:
 	.word 0x0000D1FF
@@ -3423,7 +3423,7 @@ _080B1B24:
 	b _080B1D42
 _080B1B34:
 	adds r0, r2, #0
-	bl sub_08005D1C
+	bl Actor_Destroy
 	movs r0, #0
 	str r0, [r6, #8]
 	adds r4, r5, #0
@@ -3431,10 +3431,10 @@ _080B1B34:
 	ldr r0, [r4]
 	movs r1, #0x40
 	rsbs r1, r1, #0
-	bl sub_0801DA44
+	bl Motion_SetTargetVelX
 	ldr r0, [r4]
 	movs r1, #2
-	bl sub_0801DA2C
+	bl Motion_SetDecelX
 	b _080B1CBC
 	.hword 0x0000 @ alignment padding
 _080B1B58:
@@ -3453,18 +3453,18 @@ _080B1B6C:
 	adds r0, #0x80
 	ldr r0, [r0]
 	movs r1, #0
-	bl sub_0801DA34
+	bl Motion_SetVelX
 	ldr r0, [r6, #0xc]
 	adds r0, #0x80
 	ldr r0, [r0]
 	movs r1, #0x20
-	bl sub_0801DA30
+	bl Motion_SetDecelY
 	ldr r0, [r6, #0xc]
 	adds r0, #0x80
 	ldr r0, [r0]
 	movs r1, #0x80
 	lsls r1, r1, #3
-	bl sub_0801DA48
+	bl Motion_SetTargetVelY
 	b _080B1CBC
 _080B1B94:
 	.word 0xFFFFFC00
@@ -3479,7 +3479,7 @@ _080B1B98:
 	b _080B1D42
 _080B1BA8:
 	adds r0, r2, #0
-	bl sub_08005D1C
+	bl Actor_Destroy
 	movs r0, #0
 	str r0, [r6, #0xc]
 	adds r4, r5, #0
@@ -3487,10 +3487,10 @@ _080B1BA8:
 	ldr r0, [r4]
 	movs r1, #0x40
 	rsbs r1, r1, #0
-	bl sub_0801DA44
+	bl Motion_SetTargetVelX
 	ldr r0, [r4]
 	movs r1, #2
-	bl sub_0801DA2C
+	bl Motion_SetDecelX
 	b _080B1CBC
 	.hword 0x0000 @ alignment padding
 _080B1BCC:
@@ -3509,18 +3509,18 @@ _080B1BE0:
 	adds r0, #0x80
 	ldr r0, [r0]
 	movs r1, #0
-	bl sub_0801DA34
+	bl Motion_SetVelX
 	ldr r0, [r6, #0x10]
 	adds r0, #0x80
 	ldr r0, [r0]
 	movs r1, #0x20
-	bl sub_0801DA30
+	bl Motion_SetDecelY
 	ldr r0, [r6, #0x10]
 	adds r0, #0x80
 	ldr r0, [r0]
 	movs r1, #0x80
 	lsls r1, r1, #3
-	bl sub_0801DA48
+	bl Motion_SetTargetVelY
 	b _080B1CBC
 _080B1C08:
 	.word 0xFFFFFC00
@@ -3535,7 +3535,7 @@ _080B1C0C:
 	b _080B1D42
 _080B1C1C:
 	adds r0, r2, #0
-	bl sub_08005D1C
+	bl Actor_Destroy
 	movs r0, #0
 	str r0, [r6, #0x10]
 	adds r4, r5, #0
@@ -3543,10 +3543,10 @@ _080B1C1C:
 	ldr r0, [r4]
 	movs r1, #0x40
 	rsbs r1, r1, #0
-	bl sub_0801DA44
+	bl Motion_SetTargetVelX
 	ldr r0, [r4]
 	movs r1, #2
-	bl sub_0801DA2C
+	bl Motion_SetDecelX
 	b _080B1CBC
 	.hword 0x0000 @ alignment padding
 _080B1C40:
@@ -3563,18 +3563,18 @@ _080B1C44:
 	adds r0, #0x80
 	ldr r0, [r0]
 	movs r1, #0
-	bl sub_0801DA34
+	bl Motion_SetVelX
 	ldr r0, [r6, #0x14]
 	adds r0, #0x80
 	ldr r0, [r0]
 	movs r1, #0x20
-	bl sub_0801DA30
+	bl Motion_SetDecelY
 	ldr r0, [r6, #0x14]
 	adds r0, #0x80
 	ldr r0, [r0]
 	movs r1, #0x80
 	lsls r1, r1, #3
-	bl sub_0801DA48
+	bl Motion_SetTargetVelY
 	b _080B1CBC
 	.hword 0x0000 @ alignment padding
 _080B1C7C:
@@ -3588,24 +3588,24 @@ _080B1C80:
 	cmp r1, r0
 	ble _080B1D42
 	adds r0, r2, #0
-	bl sub_08005D1C
+	bl Actor_Destroy
 	movs r0, #0
 	str r0, [r6, #0x14]
 	adds r4, r5, #0
 	adds r4, #0x80
 	ldr r0, [r4]
 	ldr r1, _080B1CC8 @ =0xFFFFFF00
-	bl sub_0801DA44
+	bl Motion_SetTargetVelX
 	ldr r0, [r4]
 	movs r1, #2
-	bl sub_0801DA2C
+	bl Motion_SetDecelX
 	ldr r0, [r4]
 	ldr r1, _080B1CCC @ =0xFFFFF700
 _080B1CB0:
-	bl sub_0801DA48
+	bl Motion_SetTargetVelY
 	ldr r0, [r4]
 	movs r1, #2
-	bl sub_0801DA30
+	bl Motion_SetDecelY
 _080B1CBC:
 	ldr r0, [r6, #0x18]
 	adds r0, #1
@@ -3633,15 +3633,15 @@ _080B1CD0:
 	ldr r2, [r5, #4]
 	asrs r2, r2, #8
 	movs r0, #0xef
-	bl sub_08005B30
+	bl Actor_Spawn
 	adds r4, r5, #0
 	adds r4, #0x80
 	ldr r0, [r4]
 	ldr r1, _080B1D14 @ =0xFFFFF700
-	bl sub_0801DA48
+	bl Motion_SetTargetVelY
 	ldr r0, [r4]
 	movs r1, #2
-	bl sub_0801DA30
+	bl Motion_SetDecelY
 	movs r0, #0xb
 	str r0, [r6, #0x18]
 	b _080B1D42
@@ -3660,7 +3660,7 @@ _080B1D18:
 	bge _080B1D42
 _080B1D26:
 	adds r0, r5, #0
-	bl sub_08005D1C
+	bl Actor_Destroy
 	b _080B1D42
 	.hword 0x0000 @ alignment padding
 _080B1D30:
@@ -3671,7 +3671,7 @@ _080B1D34:
 	cmp r1, r0
 	bgt _080B1D42
 	adds r0, r5, #0
-	bl sub_08005D1C
+	bl Actor_Destroy
 _080B1D42:
 	pop {r4, r5, r6}
 	pop {r0}
@@ -3727,8 +3727,8 @@ sub_080B1D8C:
 _080B1D9C:
 	.word 0x087FE9FC
 
-	thumb_func_start sub_080B1DA0
-sub_080B1DA0:
+	thumb_func_start GameLoop_State_080B1DA0
+GameLoop_State_080B1DA0:
 	push {lr}
 	ldr r0, [r0, #0x18]
 	ldr r1, _080B1DB0 @ =0x087FEA48
@@ -3739,8 +3739,8 @@ sub_080B1DA0:
 _080B1DB0:
 	.word 0x087FEA48
 
-	thumb_func_start sub_080B1DB4
-sub_080B1DB4:
+	thumb_func_start GameLoop_State_080B1DB4
+GameLoop_State_080B1DB4:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, [r4, #0xc]
@@ -3775,8 +3775,8 @@ _080B1DEA:
 _080B1DF0:
 	.word 0x087FEAA0
 
-	thumb_func_start sub_080B1DF4
-sub_080B1DF4:
+	thumb_func_start GameLoop_State_080B1DF4
+GameLoop_State_080B1DF4:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, [r4, #0xc]
@@ -3884,9 +3884,9 @@ _080B1E52:
 	strh r4, [r0, #0xe]
 	strh r4, [r0, #0x10]
 	adds r0, r7, #0
-	bl sub_08005D1C
+	bl Actor_Destroy
 	mov r0, r8
-	bl sub_08005D1C
+	bl Actor_Destroy
 _080B1ED6:
 	pop {r3}
 	mov r8, r3
@@ -4069,7 +4069,7 @@ _080B202C:
 EndingShip_Update:
 	push {lr}
 	ldr r1, [r0, #0x20]
-	bl sub_080D0C5C
+	bl CallViaR1
 	pop {r0}
 	bx r0
 
@@ -4137,7 +4137,7 @@ _080B20AC:
 EndingKRoolIsland_Update:
 	push {lr}
 	ldr r1, [r0, #0x20]
-	bl sub_080D0C5C
+	bl CallViaR1
 	pop {r0}
 	bx r0
 
@@ -4163,14 +4163,14 @@ EndingKRool_sub_080B20D4:
 	adds r4, #0x80
 	ldr r0, [r4]
 	ldr r1, _080B2108 @ =0xFFFFFD80
-	bl sub_0801DA3C
+	bl Motion_SetVelY
 	ldr r0, [r4]
 	movs r1, #0x80
 	lsls r1, r1, #3
-	bl sub_0801DA48
+	bl Motion_SetTargetVelY
 	ldr r0, [r4]
 	adds r1, r6, #0
-	bl sub_0801DA34
+	bl Motion_SetVelX
 	movs r0, #1
 	str r0, [r5, #8]
 	ldr r0, [r5, #4]
@@ -4210,14 +4210,14 @@ EndingKRool_State_080B210C:
 	bl Motion_Reset
 	ldr r0, [r4]
 	movs r1, #0x40
-	bl sub_0801DA30
+	bl Motion_SetDecelY
 	ldr r0, [r4]
 	movs r1, #0x80
 	lsls r1, r1, #3
-	bl sub_0801DA3C
+	bl Motion_SetVelY
 	ldr r0, [r4]
 	movs r1, #1
-	bl sub_0801DA34
+	bl Motion_SetVelX
 	movs r1, #0
 	str r1, [r5, #4]
 	ldr r0, [r6, #0x18]
@@ -4409,9 +4409,9 @@ _080B22C0:
 	ldr r2, [r6, #4]
 	asrs r2, r2, #8
 	movs r0, #0x94
-	bl sub_08005B30
+	bl Actor_Spawn
 	adds r0, r6, #0
-	bl sub_08005D1C
+	bl Actor_Destroy
 _080B22EC:
 	adds r1, r6, #4
 	adds r0, r6, #0
@@ -4483,7 +4483,7 @@ EndingShip_State_080B235C:
 	bl Motion_Reset
 	ldr r0, [r4]
 	movs r1, #0x10
-	bl sub_0801DA34
+	bl Motion_SetVelX
 	ldr r1, [r5, #0x18]
 	movs r0, #0
 	str r0, [r1, #0x1c]
@@ -4517,7 +4517,7 @@ _080B23A2:
 	ldr r0, [r0]
 	movs r1, #4
 	rsbs r1, r1, #0
-	bl sub_0801DA3C
+	bl Motion_SetVelY
 	ldr r0, [r5, #0x18]
 	ldr r1, _080B23D0 @ =0x087FEB08
 	movs r2, #8
@@ -4527,7 +4527,7 @@ _080B23D0:
 	.word 0x087FEB08
 _080B23D4:
 	adds r0, r5, #0
-	bl sub_08005D1C
+	bl Actor_Destroy
 _080B23DA:
 	pop {r4, r5}
 	pop {r0}
@@ -4549,7 +4549,7 @@ EndingKRoolIsland_State_080B23E0:
 	bl Motion_Reset
 	ldr r0, [r4]
 	movs r1, #0x20
-	bl sub_0801DA3C
+	bl Motion_SetVelY
 	ldr r1, [r4]
 	movs r0, #0
 	strh r0, [r1, #0x14]
@@ -4689,7 +4689,7 @@ _080B2508:
 	cmp r1, r0
 	ble _080B2526
 	adds r0, r5, #0
-	bl sub_08005D1C
+	bl Actor_Destroy
 	ldr r0, _080B252C @ =0x00000139
 	movs r2, #0x80
 	lsls r2, r2, #9
@@ -4703,14 +4703,14 @@ _080B2526:
 _080B252C:
 	.word 0x00000139
 
-	thumb_func_start sub_080B2530
-sub_080B2530:
+	thumb_func_start GameLoop_sub_080B2530
+GameLoop_sub_080B2530:
 	push {lr}
 	movs r0, #0xdd
 	bl LoadBackground
 	movs r0, #0
 	movs r1, #0
-	bl sub_08000498
+	bl Camera_SetOffset
 	bl LoopSfx_Init
 	bl ObjPalette_ResetAll
 	movs r0, #0x38
@@ -4731,7 +4731,7 @@ sub_080B2530:
 	bl sub_08005154
 	bl Level_AllocState
 	bl sub_0801DD1C
-	bl sub_080B6948
+	bl GameLoop_sub_080B6948
 	bl sub_08030338
 	b _080B25E2
 	.hword 0x0000 @ alignment padding
@@ -4740,15 +4740,15 @@ _080B2584:
 _080B2588:
 	.word gBackground
 _080B258C:
-	bl sub_080038A0
-	bl sub_08001F7C
+	bl nullsub_080038A0
+	bl nullsub_08001F7C
 	bl AdvanceFrame
-	bl sub_080B2608
+	bl GameLoop_sub_080B2608
 	bl UpdateKeys
 	bl Actors_UpdateStreaming
 	bl Background_Update
 	bl FlushHook_Run
-	bl sub_080B69F4
+	bl GameLoop_sub_080B69F4
 	bl sub_0800585C
 	bl ScreenShake_Update
 	bl Camera_Update
@@ -4756,7 +4756,7 @@ _080B258C:
 	bl sub_08005A4C
 	bl Effect_Update
 	bl sub_0800A1C4
-	bl sub_08012D44
+	bl HDma_Nullsub
 	bl Oam_FinishFrame
 	bl LoopSfx_UpdateAll
 	ldr r0, _080B2600 @ =0x0300369C
@@ -4770,7 +4770,7 @@ _080B25E2:
 	rsbs r0, r0, #0
 	cmp r1, r0
 	beq _080B258C
-	bl sub_080B2608
+	bl GameLoop_sub_080B2608
 	bl sub_0801EE90
 	bl sub_08005CDC
 	pop {r0}
@@ -4781,8 +4781,8 @@ _080B2600:
 _080B2604:
 	.word 0x030000E4
 
-	thumb_func_start sub_080B2608
-sub_080B2608:
+	thumb_func_start GameLoop_sub_080B2608
+GameLoop_sub_080B2608:
 	push {lr}
 	bl IrisWipe_ApplyWindow
 	bl BgPalette_Flush
@@ -4801,8 +4801,8 @@ _080B262A:
 _080B2630:
 	.word gGamePaused
 
-	thumb_func_start sub_080B2634
-sub_080B2634:
+	thumb_func_start GameLoop_sub_080B2634
+GameLoop_sub_080B2634:
 	push {lr}
 	ldr r1, _080B264C @ =0x0300369C
 	ldr r2, [r1]
@@ -4826,8 +4826,8 @@ _080B2656:
 	bx r1
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_080B265C
-sub_080B265C:
+	thumb_func_start GameLoop_sub_080B265C
+GameLoop_sub_080B265C:
 	push {lr}
 	ldr r1, _080B2674 @ =0x0300369C
 	ldr r2, [r1]
@@ -4851,8 +4851,8 @@ _080B2680:
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_080B2684
-sub_080B2684:
+	thumb_func_start GameLoop_sub_080B2684
+GameLoop_sub_080B2684:
 	push {r4, r5, lr}
 	movs r0, #0x64
 	movs r1, #8
@@ -4891,8 +4891,8 @@ _080B26D0:
 _080B26D4:
 	.word 0x0300013C
 
-	thumb_func_start sub_080B26D8
-sub_080B26D8:
+	thumb_func_start GameLoop_sub_080B26D8
+GameLoop_sub_080B26D8:
 	push {lr}
 	adds r2, r0, #0
 	ldr r0, [r2]
@@ -4910,21 +4910,21 @@ _080B26F2:
 	bx r0
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_080B26F8
-sub_080B26F8:
+	thumb_func_start GameLoop_sub_080B26F8
+GameLoop_sub_080B26F8:
 	push {lr}
 	ldr r0, _080B2728 @ =0x03000058
 	ldr r1, _080B272C @ =0x080003AD
 	str r1, [r0]
 	movs r0, #0
-	bl sub_08012F70
+	bl HDma_IsActive
 	cmp r0, #0
 	beq _080B2710
 	movs r0, #0
 	bl HDma_Stop
 _080B2710:
 	movs r0, #1
-	bl sub_08012F70
+	bl HDma_IsActive
 	cmp r0, #0
 	beq _080B2720
 	movs r0, #1
@@ -4938,8 +4938,8 @@ _080B2728:
 _080B272C:
 	.word sub_080003AC+1
 
-	thumb_func_start sub_080B2730
-sub_080B2730:
+	thumb_func_start GameLoop_sub_080B2730
+GameLoop_sub_080B2730:
 	push {r4, r5, lr}
 	adds r4, r1, #0
 	adds r5, r2, #0
@@ -5010,8 +5010,8 @@ _080B27AA:
 _080B27B0:
 	.word 0x0300013C
 
-	thumb_func_start sub_080B27B4
-sub_080B27B4:
+	thumb_func_start GameLoop_sub_080B27B4
+GameLoop_sub_080B27B4:
 	push {r4, r5, r6, lr}
 	adds r6, r0, #0
 	adds r5, r1, #0
@@ -5036,7 +5036,7 @@ _080B27DA:
 	movs r0, #0xa8
 	lsls r0, r0, #1
 	adds r1, r5, #0
-	bl sub_08005B30
+	bl Actor_Spawn
 	ldr r2, _080B2814 @ =0x0300016C
 	movs r1, #0x9c
 	muls r1, r0, r1
@@ -5064,8 +5064,8 @@ _080B2810:
 _080B2814:
 	.word 0x0300016C
 
-	thumb_func_start sub_080B2818
-sub_080B2818:
+	thumb_func_start GameLoop_sub_080B2818
+GameLoop_sub_080B2818:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -5133,19 +5133,19 @@ _080B28E0:
 	rsbs r1, r1, #0
 	b _080B2906
 _080B28E8:
-	.word sub_080B3138+1
+	.word GameLoop_State_080B3138+1
 _080B28EC:
 	ldr r0, _080B28F0 @ =0x080B31C1
 	b _080B2902
 _080B28F0:
-	.word sub_080B31C0+1
+	.word GameLoop_State_080B31C0+1
 _080B28F4:
 	ldr r0, _080B28FC @ =0x080B328D
 	movs r1, #0x14
 	rsbs r1, r1, #0
 	b _080B2906
 _080B28FC:
-	.word sub_080B328C+1
+	.word GameLoop_State_080B328C+1
 _080B2900:
 	ldr r0, _080B2910 @ =0x080B3311
 _080B2902:
@@ -5153,36 +5153,36 @@ _080B2902:
 	lsls r1, r1, #1
 _080B2906:
 	movs r2, #0xaf
-	bl sub_080B27B4
+	bl GameLoop_sub_080B27B4
 	b _080B2EC2
 	.hword 0x0000 @ alignment padding
 _080B2910:
-	.word sub_080B3310+1
+	.word GameLoop_State_080B3310+1
 _080B2914:
 	ldr r4, _080B2948 @ =0x080B34D1
 	movs r1, #0x14
 	rsbs r1, r1, #0
 	adds r0, r4, #0
 	movs r2, #0x82
-	bl sub_080B27B4
+	bl GameLoop_sub_080B27B4
 	movs r1, #0x50
 	rsbs r1, r1, #0
 	adds r0, r4, #0
 	movs r2, #0x87
-	bl sub_080B27B4
+	bl GameLoop_sub_080B27B4
 	movs r1, #0x78
 	rsbs r1, r1, #0
 	adds r0, r4, #0
 	movs r2, #0x69
-	bl sub_080B27B4
+	bl GameLoop_sub_080B27B4
 	movs r1, #0xaa
 	rsbs r1, r1, #0
 	adds r0, r4, #0
 	movs r2, #0x87
-	bl sub_080B27B4
+	bl GameLoop_sub_080B27B4
 	b _080B2EC2
 _080B2948:
-	.word sub_080B34D0+1
+	.word GameLoop_State_080B34D0+1
 _080B294C:
 	movs r2, #0xf8
 	lsls r2, r2, #8
@@ -5200,21 +5200,21 @@ _080B294C:
 	lsls r1, r1, #1
 	adds r0, r4, #0
 	movs r2, #0x6e
-	bl sub_080B27B4
+	bl GameLoop_sub_080B27B4
 	movs r1, #0xaa
 	lsls r1, r1, #1
 	adds r0, r4, #0
 	movs r2, #0x87
-	bl sub_080B27B4
+	bl GameLoop_sub_080B27B4
 	movs r1, #0xbe
 	lsls r1, r1, #1
 	adds r0, r4, #0
 	movs r2, #0x69
-	bl sub_080B27B4
+	bl GameLoop_sub_080B27B4
 	b _080B2EC2
 	.hword 0x0000 @ alignment padding
 _080B2990:
-	.word sub_080B3550+1
+	.word GameLoop_State_080B3550+1
 _080B2994:
 	movs r2, #0xb0
 	lsls r2, r2, #9
@@ -5238,12 +5238,12 @@ _080B2994:
 	rsbs r1, r1, #0
 	adds r0, r4, #0
 	movs r2, #0x78
-	bl sub_080B27B4
+	bl GameLoop_sub_080B27B4
 	movs r1, #0x3c
 	rsbs r1, r1, #0
 	adds r0, r4, #0
 	movs r2, #0x6e
-	bl sub_080B27B4
+	bl GameLoop_sub_080B27B4
 	ldr r0, [r0, #0x18]
 	movs r5, #0x85
 	strh r5, [r0, #2]
@@ -5251,29 +5251,29 @@ _080B2994:
 	rsbs r1, r1, #0
 	adds r0, r4, #0
 	movs r2, #0x78
-	bl sub_080B27B4
+	bl GameLoop_sub_080B27B4
 	movs r1, #0x8c
 	rsbs r1, r1, #0
 	adds r0, r4, #0
 	movs r2, #0x82
-	bl sub_080B27B4
+	bl GameLoop_sub_080B27B4
 	movs r1, #0xb4
 	rsbs r1, r1, #0
 	adds r0, r4, #0
 	movs r2, #0x78
-	bl sub_080B27B4
+	bl GameLoop_sub_080B27B4
 	ldr r0, [r0, #0x18]
 	strh r5, [r0, #2]
 	movs r1, #0xdc
 	rsbs r1, r1, #0
 	adds r0, r4, #0
 	movs r2, #0x6e
-	bl sub_080B27B4
+	bl GameLoop_sub_080B27B4
 	b _080B2EC2
 _080B2A10:
 	.word 0x0300369C
 _080B2A14:
-	.word sub_080B35D0+1
+	.word GameLoop_State_080B35D0+1
 _080B2A18:
 	ldr r0, [r5]
 	adds r0, #0xac
@@ -5294,34 +5294,34 @@ _080B2A18:
 	ldr r0, _080B2A40 @ =0x080B3635
 	b _080B2CE2
 _080B2A40:
-	.word sub_080B3634+1
+	.word GameLoop_State_080B3634+1
 _080B2A44:
 	ldr r4, _080B2A7C @ =0x080B3755
 	movs r1, #0x14
 	rsbs r1, r1, #0
 	adds r0, r4, #0
 	movs r2, #0x55
-	bl sub_080B27B4
+	bl GameLoop_sub_080B27B4
 	movs r1, #0x46
 	rsbs r1, r1, #0
 	adds r0, r4, #0
 	movs r2, #0x53
-	bl sub_080B27B4
+	bl GameLoop_sub_080B27B4
 	movs r1, #0x69
 	rsbs r1, r1, #0
 	adds r0, r4, #0
 	movs r2, #0x54
-	bl sub_080B27B4
+	bl GameLoop_sub_080B27B4
 	movs r1, #0x91
 	rsbs r1, r1, #0
 	adds r0, r4, #0
 	movs r2, #0x52
-	bl sub_080B27B4
+	bl GameLoop_sub_080B27B4
 	movs r1, #0xb4
 	rsbs r1, r1, #0
 	b _080B2B4A
 _080B2A7C:
-	.word sub_080B3754+1
+	.word GameLoop_State_080B3754+1
 _080B2A80:
 	movs r2, #0x80
 	lsls r2, r2, #9
@@ -5345,18 +5345,18 @@ _080B2A80:
 	lsls r1, r1, #1
 	adds r0, r4, #0
 	movs r2, #0x28
-	bl sub_080B27B4
+	bl GameLoop_sub_080B27B4
 	movs r1, #0x9b
 	lsls r1, r1, #1
 	adds r0, r4, #0
 	movs r2, #0x14
-	bl sub_080B27B4
+	bl GameLoop_sub_080B27B4
 	b _080B2EC2
 	.hword 0x0000 @ alignment padding
 _080B2AC4:
 	.word 0x0300369C
 _080B2AC8:
-	.word sub_080B37D8+1
+	.word GameLoop_State_080B37D8+1
 _080B2ACC:
 	ldr r0, [r5]
 	adds r0, #0xac
@@ -5379,55 +5379,55 @@ _080B2ACC:
 	rsbs r1, r1, #0
 	adds r0, r4, #0
 	movs r2, #0x55
-	bl sub_080B27B4
+	bl GameLoop_sub_080B27B4
 	movs r1, #0x82
 	lsls r1, r1, #1
 	adds r0, r4, #0
 	movs r2, #0x55
-	bl sub_080B27B4
+	bl GameLoop_sub_080B27B4
 	movs r1, #0x46
 	rsbs r1, r1, #0
 	adds r0, r4, #0
 	movs r2, #0x55
-	bl sub_080B27B4
+	bl GameLoop_sub_080B27B4
 	movs r1, #0x9b
 	lsls r1, r1, #1
 	adds r0, r4, #0
 	movs r2, #0x55
-	bl sub_080B27B4
+	bl GameLoop_sub_080B27B4
 	movs r1, #0x78
 	rsbs r1, r1, #0
 	adds r0, r4, #0
 	movs r2, #0x55
-	bl sub_080B27B4
+	bl GameLoop_sub_080B27B4
 	movs r1, #0xb4
 	lsls r1, r1, #1
 	b _080B2B4A
 _080B2B34:
-	.word sub_080B3898+1
+	.word GameLoop_State_080B3898+1
 _080B2B38:
 	ldr r4, _080B2B54 @ =0x080B3A79
 	movs r1, #0x14
 	rsbs r1, r1, #0
 	adds r0, r4, #0
 	movs r2, #0x55
-	bl sub_080B27B4
+	bl GameLoop_sub_080B27B4
 	movs r1, #0x82
 	lsls r1, r1, #1
 _080B2B4A:
 	adds r0, r4, #0
 	movs r2, #0x55
-	bl sub_080B27B4
+	bl GameLoop_sub_080B27B4
 	b _080B2EC2
 _080B2B54:
-	.word sub_080B3A78+1
+	.word GameLoop_State_080B3A78+1
 _080B2B58:
 	ldr r0, _080B2B60 @ =0x080B3B7D
 	movs r1, #0x82
 	lsls r1, r1, #1
 	b _080B2DE6
 _080B2B60:
-	.word sub_080B3B7C+1
+	.word GameLoop_State_080B3B7C+1
 _080B2B64:
 	ldr r6, _080B2B98 @ =0x080B3C19
 	movs r4, #0x1e
@@ -5435,55 +5435,55 @@ _080B2B64:
 	adds r0, r6, #0
 	movs r1, #0x50
 	adds r2, r4, #0
-	bl sub_080B27B4
+	bl GameLoop_sub_080B27B4
 	ldr r5, _080B2B9C @ =0x080B3D39
 	adds r0, r5, #0
 	movs r1, #0x50
 	adds r2, r4, #0
-	bl sub_080B27B4
+	bl GameLoop_sub_080B27B4
 	subs r4, #0xa
 	adds r0, r6, #0
 	movs r1, #0xa0
 	adds r2, r4, #0
-	bl sub_080B27B4
+	bl GameLoop_sub_080B27B4
 	adds r0, r5, #0
 	movs r1, #0xa0
 	adds r2, r4, #0
-	bl sub_080B27B4
+	bl GameLoop_sub_080B27B4
 	b _080B2EC2
 _080B2B98:
-	.word sub_080B3C18+1
+	.word GameLoop_State_080B3C18+1
 _080B2B9C:
-	.word sub_080B3D38+1
+	.word GameLoop_State_080B3D38+1
 _080B2BA0:
 	ldr r4, _080B2BD0 @ =0x080B3E41
 	movs r1, #0x14
 	rsbs r1, r1, #0
 	adds r0, r4, #0
 	movs r2, #0x96
-	bl sub_080B27B4
+	bl GameLoop_sub_080B27B4
 	movs r1, #0x91
 	lsls r1, r1, #1
 	adds r0, r4, #0
 	movs r2, #0x96
-	bl sub_080B27B4
+	bl GameLoop_sub_080B27B4
 	movs r1, #0x50
 	rsbs r1, r1, #0
 	adds r0, r4, #0
 	movs r2, #0x96
-	bl sub_080B27B4
+	bl GameLoop_sub_080B27B4
 	movs r1, #0xaf
 	lsls r1, r1, #1
 	adds r0, r4, #0
 	b _080B2DE6
 	.hword 0x0000 @ alignment padding
 _080B2BD0:
-	.word sub_080B3E40+1
+	.word GameLoop_State_080B3E40+1
 _080B2BD4:
 	ldr r0, _080B2BD8 @ =0x080B4025
 	b _080B2DE2
 _080B2BD8:
-	.word sub_080B4024+1
+	.word GameLoop_State_080B4024+1
 _080B2BDC:
 	ldr r4, _080B2C2C @ =0x080B409D
 	movs r5, #0x1e
@@ -5491,11 +5491,11 @@ _080B2BDC:
 	adds r0, r4, #0
 	movs r1, #0x78
 	adds r2, r5, #0
-	bl sub_080B27B4
+	bl GameLoop_sub_080B27B4
 	adds r0, r4, #0
 	movs r1, #0x78
 	adds r2, r5, #0
-	bl sub_080B27B4
+	bl GameLoop_sub_080B27B4
 	adds r2, r0, #0
 	ldr r0, [r2, #0xc]
 	movs r1, #1
@@ -5509,7 +5509,7 @@ _080B2BDC:
 	adds r0, r4, #0
 	movs r1, #0x78
 	adds r2, r5, #0
-	bl sub_080B27B4
+	bl GameLoop_sub_080B27B4
 	adds r2, r0, #0
 	ldr r1, [r2, #0x18]
 	movs r0, #0x9e
@@ -5523,167 +5523,167 @@ _080B2BDC:
 	b _080B2EC2
 	.hword 0x0000 @ alignment padding
 _080B2C2C:
-	.word sub_080B409C+1
+	.word GameLoop_State_080B409C+1
 _080B2C30:
 	ldr r4, _080B2C48 @ =0x080B4265
 	movs r1, #0x14
 	rsbs r1, r1, #0
 	adds r0, r4, #0
 	movs r2, #0x96
-	bl sub_080B27B4
+	bl GameLoop_sub_080B27B4
 	movs r1, #0x82
 	lsls r1, r1, #1
 	adds r0, r4, #0
 	b _080B2DE6
 	.hword 0x0000 @ alignment padding
 _080B2C48:
-	.word sub_080B4264+1
+	.word GameLoop_State_080B4264+1
 _080B2C4C:
 	ldr r4, _080B2C70 @ =0x080B4519
 	movs r1, #0x24
 	rsbs r1, r1, #0
 	adds r0, r4, #0
 	movs r2, #0x96
-	bl sub_080B27B4
+	bl GameLoop_sub_080B27B4
 	movs r1, #0x8a
 	lsls r1, r1, #1
 	adds r0, r4, #0
 	movs r2, #0x96
-	bl sub_080B27B4
+	bl GameLoop_sub_080B27B4
 	ldr r1, [r0, #0x18]
 	movs r0, #0x78
 	strh r0, [r1, #2]
 	b _080B2EC2
 	.hword 0x0000 @ alignment padding
 _080B2C70:
-	.word sub_080B4518+1
+	.word GameLoop_State_080B4518+1
 _080B2C74:
 	ldr r0, _080B2C84 @ =0x080B46A1
 	movs r2, #0x1e
 	rsbs r2, r2, #0
 	movs r1, #0x96
-	bl sub_080B27B4
+	bl GameLoop_sub_080B27B4
 	b _080B2EC2
 	.hword 0x0000 @ alignment padding
 _080B2C84:
-	.word sub_080B46A0+1
+	.word GameLoop_State_080B46A0+1
 _080B2C88:
 	ldr r0, _080B2C98 @ =0x080B476D
 	movs r2, #0x1e
 	rsbs r2, r2, #0
 	movs r1, #0x64
-	bl sub_080B27B4
+	bl GameLoop_sub_080B27B4
 	b _080B2EC2
 	.hword 0x0000 @ alignment padding
 _080B2C98:
-	.word sub_080B476C+1
+	.word GameLoop_State_080B476C+1
 _080B2C9C:
 	ldr r4, _080B2CB4 @ =0x080B4991
 	movs r1, #0x14
 	rsbs r1, r1, #0
 	adds r0, r4, #0
 	movs r2, #0x96
-	bl sub_080B27B4
+	bl GameLoop_sub_080B27B4
 	movs r1, #0x82
 	lsls r1, r1, #1
 	adds r0, r4, #0
 	b _080B2DE6
 	.hword 0x0000 @ alignment padding
 _080B2CB4:
-	.word sub_080B4990+1
+	.word GameLoop_State_080B4990+1
 _080B2CB8:
 	ldr r0, _080B2CBC @ =0x080B4B7D
 	b _080B2DE2
 _080B2CBC:
-	.word sub_080B4B7C+1
+	.word GameLoop_State_080B4B7C+1
 _080B2CC0:
 	ldr r0, _080B2CC8 @ =0x080B4E21
 	movs r1, #0x14
 	rsbs r1, r1, #0
 	b _080B2CFA
 _080B2CC8:
-	.word sub_080B4E20+1
+	.word GameLoop_State_080B4E20+1
 _080B2CCC:
 	ldr r0, _080B2CDC @ =0x080B4FBD
 	movs r2, #0x1e
 	rsbs r2, r2, #0
 	movs r1, #0x78
-	bl sub_080B27B4
+	bl GameLoop_sub_080B27B4
 	b _080B2EC2
 	.hword 0x0000 @ alignment padding
 _080B2CDC:
-	.word sub_080B4FBC+1
+	.word GameLoop_State_080B4FBC+1
 _080B2CE0:
 	ldr r0, _080B2CF0 @ =0x080B5111
 _080B2CE2:
 	movs r1, #0x14
 	rsbs r1, r1, #0
 	movs r2, #0x78
-	bl sub_080B27B4
+	bl GameLoop_sub_080B27B4
 	b _080B2EC2
 	.hword 0x0000 @ alignment padding
 _080B2CF0:
-	.word sub_080B5110+1
+	.word GameLoop_State_080B5110+1
 _080B2CF4:
 	ldr r0, _080B2D04 @ =0x080B52F5
 	movs r1, #0x8c
 	lsls r1, r1, #1
 _080B2CFA:
 	movs r2, #0x64
-	bl sub_080B27B4
+	bl GameLoop_sub_080B27B4
 	b _080B2EC2
 	.hword 0x0000 @ alignment padding
 _080B2D04:
-	.word sub_080B52F4+1
+	.word GameLoop_State_080B52F4+1
 _080B2D08:
 	ldr r0, _080B2D18 @ =0x080B5389
 	movs r1, #0x82
 	lsls r1, r1, #1
 	movs r2, #0x1e
 	rsbs r2, r2, #0
-	bl sub_080B27B4
+	bl GameLoop_sub_080B27B4
 	b _080B2EC2
 _080B2D18:
-	.word sub_080B5388+1
+	.word GameLoop_State_080B5388+1
 _080B2D1C:
 	ldr r0, _080B2D40 @ =0x080B5605
 	movs r1, #0x14
 	rsbs r1, r1, #0
 	movs r2, #0x64
-	bl sub_080B27B4
+	bl GameLoop_sub_080B27B4
 	ldr r4, _080B2D44 @ =0x080B35D1
 	movs r1, #0x3c
 	rsbs r1, r1, #0
 	adds r0, r4, #0
 	movs r2, #0x64
-	bl sub_080B27B4
+	bl GameLoop_sub_080B27B4
 	movs r1, #0x64
 	rsbs r1, r1, #0
 	adds r0, r4, #0
 	b _080B2E5A
 	.hword 0x0000 @ alignment padding
 _080B2D40:
-	.word sub_080B5604+1
+	.word GameLoop_State_080B5604+1
 _080B2D44:
-	.word sub_080B35D0+1
+	.word GameLoop_State_080B35D0+1
 _080B2D48:
 	ldr r0, _080B2DC0 @ =0x080B5741
 	movs r1, #0x82
 	lsls r1, r1, #1
 	movs r2, #0x64
-	bl sub_080B27B4
+	bl GameLoop_sub_080B27B4
 	ldr r4, _080B2DC4 @ =0x080B3551
 	movs r1, #0x9b
 	lsls r1, r1, #1
 	adds r0, r4, #0
 	movs r2, #0x64
-	bl sub_080B27B4
+	bl GameLoop_sub_080B27B4
 	adds r7, r0, #0
 	adds r0, #0x80
 	ldr r0, [r0]
 	movs r1, #0xd0
 	rsbs r1, r1, #0
-	bl sub_0801DA34
+	bl Motion_SetVelX
 	ldr r0, [r7, #0xc]
 	movs r1, #4
 	mov r8, r1
@@ -5697,21 +5697,21 @@ _080B2D48:
 	adds r0, r4, #0
 	adds r1, r5, #0
 	movs r2, #0x50
-	bl sub_080B27B4
+	bl GameLoop_sub_080B27B4
 	adds r7, r0, #0
 	adds r0, #0x80
 	ldr r0, [r0]
 	ldr r1, _080B2DC8 @ =0xFFFFFEC0
-	bl sub_0801DA34
+	bl Motion_SetVelX
 	adds r0, r4, #0
 	adds r1, r5, #0
 	movs r2, #0x64
-	bl sub_080B27B4
+	bl GameLoop_sub_080B27B4
 	adds r7, r0, #0
 	adds r0, #0x80
 	ldr r0, [r0]
 	ldr r1, _080B2DCC @ =0xFFFFFF00
-	bl sub_0801DA34
+	bl Motion_SetVelX
 	ldr r0, [r7, #0xc]
 	mov r1, r8
 	orrs r0, r1
@@ -5721,9 +5721,9 @@ _080B2D48:
 	b _080B2EC2
 	.hword 0x0000 @ alignment padding
 _080B2DC0:
-	.word sub_080B5740+1
+	.word GameLoop_State_080B5740+1
 _080B2DC4:
-	.word sub_080B3550+1
+	.word GameLoop_State_080B3550+1
 _080B2DC8:
 	.word 0xFFFFFEC0
 _080B2DCC:
@@ -5732,10 +5732,10 @@ _080B2DD0:
 	ldr r0, _080B2DDC @ =0x080B58A9
 	movs r1, #0x78
 	movs r2, #0xd8
-	bl sub_080B27B4
+	bl GameLoop_sub_080B27B4
 	b _080B2EC2
 _080B2DDC:
-	.word sub_080B58A8+1
+	.word GameLoop_State_080B58A8+1
 _080B2DE0:
 	ldr r0, _080B2DF0 @ =0x080B5AF5
 _080B2DE2:
@@ -5743,111 +5743,111 @@ _080B2DE2:
 	rsbs r1, r1, #0
 _080B2DE6:
 	movs r2, #0x96
-	bl sub_080B27B4
+	bl GameLoop_sub_080B27B4
 	b _080B2EC2
 	.hword 0x0000 @ alignment padding
 _080B2DF0:
-	.word sub_080B5AF4+1
+	.word GameLoop_State_080B5AF4+1
 _080B2DF4:
 	ldr r0, _080B2DFC @ =0x080B5C59
 	movs r1, #0x82
 	lsls r1, r1, #1
 	b _080B2E06
 _080B2DFC:
-	.word sub_080B5C58+1
+	.word GameLoop_State_080B5C58+1
 _080B2E00:
 	ldr r0, _080B2E10 @ =0x080B5CDD
 	movs r1, #0x14
 	rsbs r1, r1, #0
 _080B2E06:
 	movs r2, #0x8c
-	bl sub_080B27B4
+	bl GameLoop_sub_080B27B4
 	b _080B2EC2
 	.hword 0x0000 @ alignment padding
 _080B2E10:
-	.word sub_080B5CDC+1
+	.word GameLoop_State_080B5CDC+1
 _080B2E14:
 	ldr r0, _080B2E24 @ =0x080B5D71
 	movs r1, #0x82
 	lsls r1, r1, #1
 	movs r2, #0x5e
-	bl sub_080B27B4
+	bl GameLoop_sub_080B27B4
 	b _080B2EC2
 	.hword 0x0000 @ alignment padding
 _080B2E24:
-	.word sub_080B5D70+1
+	.word GameLoop_State_080B5D70+1
 _080B2E28:
 	ldr r0, _080B2E30 @ =0x080B5FC1
 	movs r1, #0x14
 	rsbs r1, r1, #0
 	b _080B2E5A
 _080B2E30:
-	.word sub_080B5FC0+1
+	.word GameLoop_State_080B5FC0+1
 _080B2E34:
 	ldr r0, _080B2E44 @ =0x080B6081
 	movs r1, #0x82
 	lsls r1, r1, #1
 	movs r2, #0x50
-	bl sub_080B27B4
+	bl GameLoop_sub_080B27B4
 	b _080B2EC2
 	.hword 0x0000 @ alignment padding
 _080B2E44:
-	.word sub_080B6080+1
+	.word GameLoop_State_080B6080+1
 _080B2E48:
 	ldr r0, _080B2E50 @ =0x080B613D
 	movs r1, #0x14
 	rsbs r1, r1, #0
 	b _080B2E5A
 _080B2E50:
-	.word sub_080B613C+1
+	.word GameLoop_State_080B613C+1
 _080B2E54:
 	ldr r0, _080B2E64 @ =0x080B6211
 	movs r1, #0x82
 	lsls r1, r1, #1
 _080B2E5A:
 	movs r2, #0x60
-	bl sub_080B27B4
+	bl GameLoop_sub_080B27B4
 	b _080B2EC2
 	.hword 0x0000 @ alignment padding
 _080B2E64:
-	.word sub_080B6210+1
+	.word GameLoop_State_080B6210+1
 _080B2E68:
 	ldr r0, _080B2ECC @ =0x080B62A5
 	movs r1, #0x5f
 	movs r2, #0x8c
-	bl sub_080B27B4
+	bl GameLoop_sub_080B27B4
 	ldr r0, _080B2ED0 @ =0x080B63B1
 	movs r1, #0x7e
 	movs r2, #0x8c
-	bl sub_080B27B4
+	bl GameLoop_sub_080B27B4
 	ldr r0, _080B2ED4 @ =0x080B6431
 	movs r1, #0xaf
 	movs r2, #0x8d
-	bl sub_080B27B4
+	bl GameLoop_sub_080B27B4
 	ldr r0, _080B2ED8 @ =0x080B6489
 	movs r1, #0xe6
 	movs r2, #0x7c
-	bl sub_080B27B4
+	bl GameLoop_sub_080B27B4
 	ldr r0, _080B2EDC @ =0x080B6549
 	movs r1, #0xd2
 	movs r2, #0x96
-	bl sub_080B27B4
+	bl GameLoop_sub_080B27B4
 	ldr r0, _080B2EE0 @ =0x080B661D
 	movs r1, #0x69
 	movs r2, #0x6e
-	bl sub_080B27B4
+	bl GameLoop_sub_080B27B4
 	ldr r0, _080B2EE4 @ =0x080B66D1
 	movs r1, #0x8c
 	movs r2, #0x78
-	bl sub_080B27B4
+	bl GameLoop_sub_080B27B4
 	ldr r0, _080B2EE8 @ =0x080B67ED
 	movs r1, #0x48
 	movs r2, #0x82
-	bl sub_080B27B4
+	bl GameLoop_sub_080B27B4
 	ldr r0, _080B2EEC @ =0x080B6889
 	movs r1, #0x23
 	movs r2, #0x78
-	bl sub_080B27B4
+	bl GameLoop_sub_080B27B4
 _080B2EC2:
 	pop {r3}
 	mov r8, r3
@@ -5855,26 +5855,26 @@ _080B2EC2:
 	pop {r0}
 	bx r0
 _080B2ECC:
-	.word sub_080B62A4+1
+	.word GameLoop_State_080B62A4+1
 _080B2ED0:
-	.word sub_080B63B0+1
+	.word GameLoop_State_080B63B0+1
 _080B2ED4:
-	.word sub_080B6430+1
+	.word GameLoop_State_080B6430+1
 _080B2ED8:
-	.word sub_080B6488+1
+	.word GameLoop_State_080B6488+1
 _080B2EDC:
-	.word sub_080B6548+1
+	.word GameLoop_State_080B6548+1
 _080B2EE0:
-	.word sub_080B661C+1
+	.word GameLoop_State_080B661C+1
 _080B2EE4:
-	.word sub_080B66D0+1
+	.word GameLoop_State_080B66D0+1
 _080B2EE8:
-	.word sub_080B67EC+1
+	.word GameLoop_State_080B67EC+1
 _080B2EEC:
-	.word sub_080B6888+1
+	.word GameLoop_State_080B6888+1
 
-	thumb_func_start sub_080B2EF0
-sub_080B2EF0:
+	thumb_func_start GameLoop_sub_080B2EF0
+GameLoop_sub_080B2EF0:
 	push {lr}
 	movs r3, #0
 	ldr r0, _080B2F1C @ =0x0300369C
@@ -5903,8 +5903,8 @@ _080B2F16:
 _080B2F1C:
 	.word 0x0300369C
 
-	thumb_func_start sub_080B2F20
-sub_080B2F20:
+	thumb_func_start GameLoop_sub_080B2F20
+GameLoop_sub_080B2F20:
 	push {r4, r5, r6, r7, lr}
 	movs r5, #0
 	ldr r0, _080B2F5C @ =0x0300369C
@@ -5940,8 +5940,8 @@ _080B2F50:
 _080B2F5C:
 	.word 0x0300369C
 
-	thumb_func_start sub_080B2F60
-sub_080B2F60:
+	thumb_func_start GameLoop_sub_080B2F60
+GameLoop_sub_080B2F60:
 	push {r4, r5, lr}
 	ldr r5, _080B2F78 @ =0x0300369C
 	ldr r0, [r5]
@@ -5994,7 +5994,7 @@ _080B2FA8:
 	movs r1, #0x14
 _080B2FC6:
 	adds r2, r4, #0
-	bl sub_080B3104
+	bl GameLoop_sub_080B3104
 	b _080B3004
 _080B2FCE:
 	ldr r1, [r0, #0x6c]
@@ -6159,8 +6159,8 @@ _080B30FC:
 _080B3100:
 	.word gGameState
 
-	thumb_func_start sub_080B3104
-sub_080B3104:
+	thumb_func_start GameLoop_sub_080B3104
+GameLoop_sub_080B3104:
 	push {r4, r5, r6, lr}
 	adds r4, r0, #0
 	adds r5, r3, #0
@@ -6189,8 +6189,8 @@ _080B3130:
 	bx r0
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_080B3138
-sub_080B3138:
+	thumb_func_start GameLoop_State_080B3138
+GameLoop_State_080B3138:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	ldr r0, [r5, #0xc]
@@ -6212,7 +6212,7 @@ sub_080B3138:
 	adds r0, #0x80
 	ldr r0, [r0]
 	movs r1, #0xa0
-	bl sub_0801DA34
+	bl Motion_SetVelX
 _080B3166:
 	movs r0, #0x80
 	lsls r0, r0, #4
@@ -6228,7 +6228,7 @@ _080B3166:
 	movs r0, #0x41
 	movs r1, #0x7f
 	adds r2, r4, #0
-	bl sub_080B3104
+	bl GameLoop_sub_080B3104
 	ldr r0, [r5, #0x18]
 	ldr r1, _080B31BC @ =0x087FDEDC
 	movs r2, #0x40
@@ -6245,7 +6245,7 @@ _080B3166:
 	cmp r1, r0
 	ble _080B31B2
 	adds r0, r5, #0
-	bl sub_08005D1C
+	bl Actor_Destroy
 _080B31B2:
 	pop {r4, r5}
 	pop {r0}
@@ -6255,8 +6255,8 @@ _080B31B8:
 _080B31BC:
 	.word 0x087FDEDC
 
-	thumb_func_start sub_080B31C0
-sub_080B31C0:
+	thumb_func_start GameLoop_State_080B31C0
+GameLoop_State_080B31C0:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	ldr r0, [r4, #0xc]
@@ -6282,7 +6282,7 @@ sub_080B31C0:
 	adds r0, #0x80
 	ldr r0, [r0]
 	ldr r1, _080B3224 @ =0xFFFFFF00
-	bl sub_0801DA34
+	bl Motion_SetVelX
 _080B31F6:
 	ldr r0, _080B3228 @ =0x0300369C
 	ldr r0, [r0]
@@ -6343,7 +6343,7 @@ _080B3246:
 	cmp r1, r0
 	bge _080B3278
 	adds r0, r4, #0
-	bl sub_08005D1C
+	bl Actor_Destroy
 _080B3278:
 	pop {r4, r5}
 	pop {r0}
@@ -6356,8 +6356,8 @@ _080B3284:
 _080B3288:
 	.word 0xFFFFEC00
 
-	thumb_func_start sub_080B328C
-sub_080B328C:
+	thumb_func_start GameLoop_State_080B328C
+GameLoop_State_080B328C:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	ldr r0, [r5, #0xc]
@@ -6381,7 +6381,7 @@ sub_080B328C:
 	ldr r0, [r0]
 	movs r1, #0x80
 	lsls r1, r1, #1
-	bl sub_0801DA34
+	bl Motion_SetVelX
 	str r4, [r5, #0x78]
 _080B32C0:
 	ldr r4, _080B3308 @ =0x00024DC0
@@ -6392,7 +6392,7 @@ _080B32C0:
 	movs r0, #0x50
 	movs r1, #0x7f
 	adds r2, r4, #0
-	bl sub_080B3104
+	bl GameLoop_sub_080B3104
 	ldr r0, [r5, #0x18]
 	ldr r1, _080B330C @ =0x087FE0B4
 	movs r2, #0x40
@@ -6409,7 +6409,7 @@ _080B32C0:
 	cmp r1, r0
 	ble _080B32FE
 	adds r0, r5, #0
-	bl sub_08005D1C
+	bl Actor_Destroy
 _080B32FE:
 	pop {r4, r5}
 	pop {r0}
@@ -6421,8 +6421,8 @@ _080B3308:
 _080B330C:
 	.word 0x087FE0B4
 
-	thumb_func_start sub_080B3310
-sub_080B3310:
+	thumb_func_start GameLoop_State_080B3310
+GameLoop_State_080B3310:
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	adds r6, r1, #0
@@ -6451,7 +6451,7 @@ sub_080B3310:
 	adds r0, #0x80
 	ldr r0, [r0]
 	ldr r1, _080B33D0 @ =0xFFFFFE80
-	bl sub_0801DA34
+	bl Motion_SetVelX
 _080B334C:
 	ldr r0, [r6]
 	cmp r0, #0
@@ -6630,7 +6630,7 @@ _080B349C:
 	cmp r1, r0
 	bge _080B34C2
 	adds r0, r5, #0
-	bl sub_08005D1C
+	bl Actor_Destroy
 _080B34C2:
 	pop {r4, r5, r6}
 	pop {r0}
@@ -6640,8 +6640,8 @@ _080B34C8:
 _080B34CC:
 	.word 0xFFFFEC00
 
-	thumb_func_start sub_080B34D0
-sub_080B34D0:
+	thumb_func_start GameLoop_State_080B34D0
+GameLoop_State_080B34D0:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	ldr r0, [r5, #0xc]
@@ -6673,7 +6673,7 @@ sub_080B34D0:
 	bl RandomRange
 	adds r1, r0, #0
 	adds r0, r4, #0
-	bl sub_0801DA34
+	bl Motion_SetVelX
 _080B3516:
 	ldr r0, [r5, #0x18]
 	ldr r1, _080B354C @ =0x087FC4E0
@@ -6691,7 +6691,7 @@ _080B3516:
 	cmp r1, r0
 	ble _080B3544
 	adds r0, r5, #0
-	bl sub_08005D1C
+	bl Actor_Destroy
 	movs r0, #0x1c
 	bl LoopSfx_Release
 _080B3544:
@@ -6702,8 +6702,8 @@ _080B3544:
 _080B354C:
 	.word 0x087FC4E0
 
-	thumb_func_start sub_080B3550
-sub_080B3550:
+	thumb_func_start GameLoop_State_080B3550
+GameLoop_State_080B3550:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	ldr r0, [r5, #0xc]
@@ -6736,7 +6736,7 @@ sub_080B3550:
 	ldr r0, _080B35C4 @ =0xFFFFFE80
 	adds r1, r1, r0
 	adds r0, r4, #0
-	bl sub_0801DA34
+	bl Motion_SetVelX
 _080B3596:
 	ldr r0, [r5, #0x18]
 	ldr r1, _080B35C8 @ =0x087FDE98
@@ -6753,7 +6753,7 @@ _080B3596:
 	cmp r1, r0
 	bge _080B35BC
 	adds r0, r5, #0
-	bl sub_08005D1C
+	bl Actor_Destroy
 _080B35BC:
 	pop {r4, r5}
 	pop {r0}
@@ -6766,8 +6766,8 @@ _080B35C8:
 _080B35CC:
 	.word 0xFFFFEC00
 
-	thumb_func_start sub_080B35D0
-sub_080B35D0:
+	thumb_func_start GameLoop_State_080B35D0
+GameLoop_State_080B35D0:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, [r4, #0xc]
@@ -6791,7 +6791,7 @@ sub_080B35D0:
 	ldr r0, [r0]
 	movs r1, #0x80
 	lsls r1, r1, #1
-	bl sub_0801DA34
+	bl Motion_SetVelX
 _080B3602:
 	ldr r0, [r4, #0x18]
 	ldr r1, _080B3630 @ =0x087FE0E4
@@ -6809,7 +6809,7 @@ _080B3602:
 	cmp r1, r0
 	ble _080B362A
 	adds r0, r4, #0
-	bl sub_08005D1C
+	bl Actor_Destroy
 _080B362A:
 	pop {r4}
 	pop {r0}
@@ -6817,8 +6817,8 @@ _080B362A:
 _080B3630:
 	.word 0x087FE0E4
 
-	thumb_func_start sub_080B3634
-sub_080B3634:
+	thumb_func_start GameLoop_State_080B3634
+GameLoop_State_080B3634:
 	push {r4, r5, r6, lr}
 	adds r4, r0, #0
 	adds r6, r1, #0
@@ -6844,7 +6844,7 @@ sub_080B3634:
 	ldr r0, [r0]
 	movs r1, #0xc0
 	lsls r1, r1, #1
-	bl sub_0801DA34
+	bl Motion_SetVelX
 _080B366A:
 	ldr r0, [r4, #0x18]
 	ldrb r0, [r0, #0x12]
@@ -6930,7 +6930,7 @@ _080B36F0:
 	movs r2, #0x2c
 	ldrsh r1, [r0, r2]
 	rsbs r1, r1, #0
-	bl sub_0801DA34
+	bl Motion_SetVelX
 	movs r0, #3
 	str r0, [r6]
 	b _080B3746
@@ -6952,7 +6952,7 @@ _080B3720:
 	cmp r1, r0
 	bge _080B3746
 	adds r0, r4, #0
-	bl sub_08005D1C
+	bl Actor_Destroy
 _080B3746:
 	pop {r4, r5, r6}
 	pop {r0}
@@ -6962,8 +6962,8 @@ _080B374C:
 _080B3750:
 	.word 0xFFFFE700
 
-	thumb_func_start sub_080B3754
-sub_080B3754:
+	thumb_func_start GameLoop_State_080B3754
+GameLoop_State_080B3754:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	ldr r0, [r5, #0xc]
@@ -7002,7 +7002,7 @@ _080B3788:
 	lsls r0, r0, #1
 	adds r1, r1, r0
 	adds r0, r4, #0
-	bl sub_0801DA34
+	bl Motion_SetVelX
 _080B37A6:
 	ldr r0, [r5, #0x18]
 	ldr r1, _080B37D4 @ =0x087FC524
@@ -7020,7 +7020,7 @@ _080B37A6:
 	cmp r1, r0
 	ble _080B37CE
 	adds r0, r5, #0
-	bl sub_08005D1C
+	bl Actor_Destroy
 _080B37CE:
 	pop {r4, r5}
 	pop {r0}
@@ -7028,8 +7028,8 @@ _080B37CE:
 _080B37D4:
 	.word 0x087FC524
 
-	thumb_func_start sub_080B37D8
-sub_080B37D8:
+	thumb_func_start GameLoop_State_080B37D8
+GameLoop_State_080B37D8:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	ldr r0, [r5, #0xc]
@@ -7053,10 +7053,10 @@ sub_080B37D8:
 	ldr r0, [r4]
 	movs r1, #0xaa
 	rsbs r1, r1, #0
-	bl sub_0801DA34
+	bl Motion_SetVelX
 	ldr r0, [r4]
 	ldr r1, _080B382C @ =0xFFFFFEAC
-	bl sub_0801DA3C
+	bl Motion_SetVelY
 _080B3812:
 	ldr r0, [r5, #0x18]
 	ldr r1, _080B3830 @ =0x087FE098
@@ -7109,7 +7109,7 @@ _080B3868:
 	movs r2, #0x2e
 	ldrsh r1, [r0, r2]
 	rsbs r1, r1, #0
-	bl sub_0801DA3C
+	bl Motion_SetVelY
 _080B3874:
 	adds r1, r5, #4
 	ldr r2, [r4]
@@ -7120,7 +7120,7 @@ _080B3874:
 	cmp r1, r0
 	bge _080B388C
 	adds r0, r5, #0
-	bl sub_08005D1C
+	bl Actor_Destroy
 _080B388C:
 	pop {r4, r5}
 	pop {r0}
@@ -7129,8 +7129,8 @@ _080B388C:
 _080B3894:
 	.word 0xFFFFEC00
 
-	thumb_func_start sub_080B3898
-sub_080B3898:
+	thumb_func_start GameLoop_State_080B3898
+GameLoop_State_080B3898:
 	push {r4, r5, r6, r7, lr}
 	adds r6, r0, #0
 	adds r7, r1, #0
@@ -7159,7 +7159,7 @@ sub_080B3898:
 	adds r0, #0x80
 	ldr r0, [r0]
 	ldr r1, _080B38E0 @ =0xFFFFFF00
-	bl sub_0801DA34
+	bl Motion_SetVelX
 	ldr r0, [r6, #0xc]
 	movs r1, #1
 	orrs r0, r1
@@ -7174,7 +7174,7 @@ _080B38E4:
 	ldr r0, [r0]
 	movs r1, #0x80
 	lsls r1, r1, #1
-	bl sub_0801DA34
+	bl Motion_SetVelX
 _080B38F2:
 	movs r0, #0xa
 	movs r1, #0x19
@@ -7217,10 +7217,10 @@ _080B3926:
 	bl LoopSfx_Acquire
 	ldr r0, [r5]
 	movs r1, #0
-	bl sub_0801DA44
+	bl Motion_SetTargetVelX
 	ldr r0, [r5]
 	movs r1, #0x10
-	bl sub_0801DA2C
+	bl Motion_SetDecelX
 	ldr r0, [r6, #0x18]
 	str r4, [r0, #0x1c]
 	movs r0, #1
@@ -7263,7 +7263,7 @@ _080B3998:
 	ldr r1, [r6]
 	ldr r2, [r6, #4]
 	movs r0, #0x28
-	bl sub_080B2730
+	bl GameLoop_sub_080B2730
 	ldr r1, [r6, #0x18]
 	movs r0, #0
 	str r0, [r1, #0x1c]
@@ -7348,7 +7348,7 @@ _080B3A30:
 	bl sub_0809BB88
 _080B3A66:
 	adds r0, r6, #0
-	bl sub_08005D1C
+	bl Actor_Destroy
 _080B3A6C:
 	pop {r4, r5, r6, r7}
 	pop {r0}
@@ -7357,8 +7357,8 @@ _080B3A6C:
 _080B3A74:
 	.word 0xFFFFFB00
 
-	thumb_func_start sub_080B3A78
-sub_080B3A78:
+	thumb_func_start GameLoop_State_080B3A78
+GameLoop_State_080B3A78:
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	adds r6, r1, #0
@@ -7386,7 +7386,7 @@ sub_080B3A78:
 	adds r0, #0x80
 	ldr r0, [r0]
 	ldr r1, _080B3AC8 @ =0xFFFFFE80
-	bl sub_0801DA34
+	bl Motion_SetVelX
 	ldr r0, [r5, #0xc]
 	orrs r0, r4
 	str r0, [r5, #0xc]
@@ -7406,7 +7406,7 @@ _080B3ACC:
 	ldr r0, [r0]
 	movs r1, #0xc0
 	lsls r1, r1, #1
-	bl sub_0801DA34
+	bl Motion_SetVelX
 	ldr r1, [r5, #0x18]
 	movs r0, #0x7a
 	strh r0, [r1, #2]
@@ -7484,7 +7484,7 @@ _080B3B5A:
 	ble _080B3B6E
 _080B3B68:
 	adds r0, r5, #0
-	bl sub_08005D1C
+	bl Actor_Destroy
 _080B3B6E:
 	pop {r4, r5, r6}
 	pop {r0}
@@ -7494,8 +7494,8 @@ _080B3B74:
 _080B3B78:
 	.word 0xFFFFEC00
 
-	thumb_func_start sub_080B3B7C
-sub_080B3B7C:
+	thumb_func_start GameLoop_State_080B3B7C
+GameLoop_State_080B3B7C:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	ldr r0, [r4, #0xc]
@@ -7521,7 +7521,7 @@ sub_080B3B7C:
 	adds r0, #0x80
 	ldr r0, [r0]
 	subs r1, #0xa1
-	bl sub_0801DA34
+	bl Motion_SetVelX
 _080B3BB2:
 	ldr r0, [r4, #0x18]
 	ldrb r0, [r0, #0x12]
@@ -7561,7 +7561,7 @@ _080B3BE0:
 	cmp r1, r0
 	bge _080B3C06
 	adds r0, r4, #0
-	bl sub_08005D1C
+	bl Actor_Destroy
 _080B3C06:
 	pop {r4, r5}
 	pop {r0}
@@ -7573,8 +7573,8 @@ _080B3C10:
 _080B3C14:
 	.word 0xFFFFEC00
 
-	thumb_func_start sub_080B3C18
-sub_080B3C18:
+	thumb_func_start GameLoop_State_080B3C18
+GameLoop_State_080B3C18:
 	push {r4, r5, r6, r7, lr}
 	adds r6, r0, #0
 	adds r7, r1, #0
@@ -7623,7 +7623,7 @@ sub_080B3C18:
 	ldr r0, [r0]
 	movs r1, #0x80
 	lsls r1, r1, #3
-	bl sub_0801DA3C
+	bl Motion_SetVelY
 _080B3C80:
 	ldr r0, [r6, #4]
 	cmp r0, #0x20
@@ -7671,7 +7671,7 @@ _080B3CBA:
 	ble _080B3D2A
 	ldr r0, [r4]
 	movs r1, #0
-	bl sub_0801DA3C
+	bl Motion_SetVelY
 	movs r0, #0x96
 	lsls r0, r0, #1
 	str r0, [r6, #0x78]
@@ -7695,7 +7695,7 @@ _080B3CFA:
 	adds r4, #0x80
 	ldr r0, [r4]
 	ldr r1, _080B3D30 @ =0xFFFFFC00
-	bl sub_0801DA3C
+	bl Motion_SetVelY
 	adds r1, r6, #4
 	ldr r2, [r4]
 	adds r0, r6, #0
@@ -7710,7 +7710,7 @@ _080B3CFA:
 	ldr r1, [r1, #0x34]
 	bl ActorList_RemoveAndFree
 	adds r0, r6, #0
-	bl sub_08005D1C
+	bl Actor_Destroy
 _080B3D2A:
 	pop {r4, r5, r6, r7}
 	pop {r0}
@@ -7720,8 +7720,8 @@ _080B3D30:
 _080B3D34:
 	.word 0xFFFFE200
 
-	thumb_func_start sub_080B3D38
-sub_080B3D38:
+	thumb_func_start GameLoop_State_080B3D38
+GameLoop_State_080B3D38:
 	push {r4, r5, r6, lr}
 	adds r4, r0, #0
 	adds r6, r1, #0
@@ -7759,7 +7759,7 @@ sub_080B3D38:
 	ldr r0, [r0]
 	movs r1, #0x80
 	lsls r1, r1, #2
-	bl sub_0801DA3C
+	bl Motion_SetVelY
 _080B3D8A:
 	ldr r0, [r6]
 	cmp r0, #0
@@ -7788,10 +7788,10 @@ _080B3D9C:
 	ble _080B3E32
 	ldr r0, [r5]
 	movs r1, #0
-	bl sub_0801DA48
+	bl Motion_SetTargetVelY
 	ldr r0, [r5]
 	movs r1, #0x10
-	bl sub_0801DA30
+	bl Motion_SetDecelY
 	ldr r0, [r5]
 	movs r1, #0x2e
 	ldrsh r5, [r0, r1]
@@ -7799,7 +7799,7 @@ _080B3D9C:
 	bne _080B3E32
 	movs r1, #0xa0
 	rsbs r1, r1, #0
-	bl sub_0801DA48
+	bl Motion_SetTargetVelY
 	ldr r0, [r4, #0x18]
 	str r5, [r0, #0x1c]
 	movs r0, #1
@@ -7839,7 +7839,7 @@ _080B3E16:
 	cmp r1, r0
 	bge _080B3E32
 	adds r0, r4, #0
-	bl sub_08005D1C
+	bl Actor_Destroy
 _080B3E32:
 	pop {r4, r5, r6}
 	pop {r0}
@@ -7849,8 +7849,8 @@ _080B3E38:
 _080B3E3C:
 	.word 0xFFFFE200
 
-	thumb_func_start sub_080B3E40
-sub_080B3E40:
+	thumb_func_start GameLoop_State_080B3E40
+GameLoop_State_080B3E40:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -7891,7 +7891,7 @@ _080B3E78:
 	adds r0, #0x80
 	ldr r0, [r0]
 	ldr r1, _080B3E9C @ =0xFFFFFF00
-	bl sub_0801DA34
+	bl Motion_SetVelX
 	b _080B3EAE
 	.hword 0x0000 @ alignment padding
 _080B3E98:
@@ -7904,7 +7904,7 @@ _080B3EA0:
 	ldr r0, [r0]
 	movs r1, #0x80
 	lsls r1, r1, #1
-	bl sub_0801DA34
+	bl Motion_SetVelX
 _080B3EAE:
 	adds r4, r6, #0
 	adds r4, #0x80
@@ -7916,18 +7916,18 @@ _080B3EAE:
 	bl RandomRange
 	adds r1, r0, #0
 	adds r0, r5, #0
-	bl sub_0801DA3C
+	bl Motion_SetVelY
 	ldr r0, [r4]
 	movs r1, #0x80
 	lsls r1, r1, #3
-	bl sub_0801DA48
+	bl Motion_SetTargetVelY
 	ldr r4, [r4]
 	movs r0, #0x20
 	movs r1, #0x28
 	bl RandomRange
 	adds r1, r0, #0
 	adds r0, r4, #0
-	bl sub_0801DA30
+	bl Motion_SetDecelY
 	movs r0, #0x3c
 	bl RandomBelow
 	str r0, [r6, #0x78]
@@ -8050,11 +8050,11 @@ _080B3FA0:
 	movs r2, #0x2e
 	ldrsh r1, [r0, r2]
 	rsbs r1, r1, #0
-	bl sub_0801DA3C
+	bl Motion_SetVelY
 	ldr r0, [r4]
 	movs r1, #0x80
 	lsls r1, r1, #3
-	bl sub_0801DA48
+	bl Motion_SetTargetVelY
 	movs r0, #1
 _080B3FE8:
 	str r0, [r7]
@@ -8078,7 +8078,7 @@ _080B3FFC:
 	ble _080B4010
 _080B400A:
 	adds r0, r6, #0
-	bl sub_08005D1C
+	bl Actor_Destroy
 _080B4010:
 	pop {r3}
 	mov r8, r3
@@ -8091,8 +8091,8 @@ _080B401C:
 _080B4020:
 	.word 0xFFFFEC00
 
-	thumb_func_start sub_080B4024
-sub_080B4024:
+	thumb_func_start GameLoop_State_080B4024
+GameLoop_State_080B4024:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	ldr r0, [r4, #0xc]
@@ -8115,7 +8115,7 @@ sub_080B4024:
 	adds r0, #0x80
 	ldr r0, [r0]
 	movs r1, #0xa0
-	bl sub_0801DA34
+	bl Motion_SetVelX
 _080B4054:
 	ldr r0, [r4, #0x18]
 	ldrb r0, [r0, #0x12]
@@ -8144,7 +8144,7 @@ _080B406A:
 	cmp r1, r0
 	ble _080B4092
 	adds r0, r4, #0
-	bl sub_08005D1C
+	bl Actor_Destroy
 _080B4092:
 	pop {r4, r5}
 	pop {r0}
@@ -8152,8 +8152,8 @@ _080B4092:
 _080B4098:
 	.word 0x087FCE68
 
-	thumb_func_start sub_080B409C
-sub_080B409C:
+	thumb_func_start GameLoop_State_080B409C
+GameLoop_State_080B409C:
 	push {r4, r5, r6, r7, lr}
 	adds r4, r0, #0
 	adds r5, r1, #0
@@ -8183,7 +8183,7 @@ _080B40C2:
 	ldr r0, [r0]
 	movs r1, #0xc0
 	lsls r1, r1, #2
-	bl sub_0801DA3C
+	bl Motion_SetVelY
 _080B40D8:
 	ldr r0, [r5]
 	cmp r0, #1
@@ -8254,7 +8254,7 @@ _080B413A:
 	ldr r0, _080B417C @ =0xFFFFF800
 	adds r2, r2, r0
 	movs r0, #0x26
-	bl sub_080B2730
+	bl GameLoop_sub_080B2730
 	movs r3, #0xdc
 	lsls r3, r3, #8
 	movs r0, #7
@@ -8262,7 +8262,7 @@ _080B413A:
 	movs r2, #0x7f
 	bl PlaySfxDelayed
 	adds r0, r4, #0
-	bl sub_08005D1C
+	bl Actor_Destroy
 	b _080B4258
 _080B4178:
 	.word 0x087FD6AC
@@ -8277,7 +8277,7 @@ _080B4180:
 	str r7, [r4, #4]
 	ldr r0, [r6]
 	movs r1, #0
-	bl sub_0801DA3C
+	bl Motion_SetVelY
 	movs r0, #2
 	str r0, [r5]
 	b _080B4258
@@ -8303,7 +8303,7 @@ _080B41A8:
 	adds r4, #0x80
 	ldr r0, [r4]
 	ldr r1, _080B41D0 @ =0xFFFFFC00
-	bl sub_0801DA44
+	bl Motion_SetTargetVelX
 	b _080B41E0
 _080B41CC:
 	.word 0x087FD698
@@ -8314,11 +8314,11 @@ _080B41D4:
 	ldr r0, [r4]
 	movs r1, #0x80
 	lsls r1, r1, #3
-	bl sub_0801DA44
+	bl Motion_SetTargetVelX
 _080B41E0:
 	ldr r0, [r4]
 	movs r1, #0x20
-	bl sub_0801DA2C
+	bl Motion_SetDecelX
 	movs r0, #3
 	str r0, [r5]
 	b _080B4258
@@ -8373,7 +8373,7 @@ _080B422A:
 	cmp r0, r1
 	bls _080B4258
 	adds r0, r4, #0
-	bl sub_08005D1C
+	bl Actor_Destroy
 _080B4258:
 	pop {r4, r5, r6, r7}
 	pop {r0}
@@ -8382,8 +8382,8 @@ _080B4258:
 _080B4260:
 	.word 0x087FD684
 
-	thumb_func_start sub_080B4264
-sub_080B4264:
+	thumb_func_start GameLoop_State_080B4264
+GameLoop_State_080B4264:
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	adds r6, r1, #0
@@ -8411,7 +8411,7 @@ sub_080B4264:
 	adds r0, #0x80
 	ldr r0, [r0]
 	ldr r1, _080B42AC @ =0xFFFFFF00
-	bl sub_0801DA34
+	bl Motion_SetVelX
 	ldr r0, [r5, #0xc]
 	movs r1, #1
 	orrs r0, r1
@@ -8427,7 +8427,7 @@ _080B42B0:
 	ldr r0, [r0]
 	movs r1, #0x80
 	lsls r1, r1, #1
-	bl sub_0801DA34
+	bl Motion_SetVelX
 _080B42BE:
 	ldr r4, [r6]
 	cmp r4, #1
@@ -8464,7 +8464,7 @@ _080B42DA:
 	bgt _080B430E
 	ldr r0, [r4]
 	movs r1, #0
-	bl sub_0801DA34
+	bl Motion_SetVelX
 	ldr r0, [r6]
 	adds r0, #1
 	str r0, [r6]
@@ -8665,19 +8665,19 @@ _080B4450:
 	ldr r0, _080B44C8 @ =0xFFFFF500
 	adds r2, r2, r0
 	movs r0, #0x28
-	bl sub_080B2730
+	bl GameLoop_sub_080B2730
 	adds r4, r5, #0
 	adds r4, #0x80
 	ldr r0, [r4]
 	ldr r1, _080B44CC @ =0xFFFFFE00
-	bl sub_0801DA3C
+	bl Motion_SetVelY
 	ldr r0, [r4]
 	movs r1, #0x80
 	lsls r1, r1, #3
-	bl sub_0801DA48
+	bl Motion_SetTargetVelY
 	ldr r0, [r4]
 	movs r1, #0x20
-	bl sub_0801DA30
+	bl Motion_SetDecelY
 _080B44C0:
 	ldr r0, [r6]
 	adds r0, #1
@@ -8714,7 +8714,7 @@ _080B44DC:
 	cmp r1, r0
 	ble _080B450A
 	adds r0, r5, #0
-	bl sub_08005D1C
+	bl Actor_Destroy
 _080B450A:
 	pop {r4, r5, r6}
 	pop {r0}
@@ -8724,8 +8724,8 @@ _080B4510:
 _080B4514:
 	.word gBackground
 
-	thumb_func_start sub_080B4518
-sub_080B4518:
+	thumb_func_start GameLoop_State_080B4518
+GameLoop_State_080B4518:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	adds r5, r1, #0
@@ -8753,7 +8753,7 @@ sub_080B4518:
 	adds r0, #0x80
 	ldr r0, [r0]
 	ldr r1, _080B4568 @ =0xFFFFFF00
-	bl sub_0801DA34
+	bl Motion_SetVelX
 	ldr r0, [r4, #0xc]
 	movs r1, #1
 	orrs r0, r1
@@ -8773,7 +8773,7 @@ _080B456C:
 	ldr r0, [r0]
 	movs r1, #0x80
 	lsls r1, r1, #1
-	bl sub_0801DA34
+	bl Motion_SetVelX
 _080B457A:
 	movs r0, #0x1e
 	bl RandomBelow
@@ -8883,7 +8883,7 @@ _080B4638:
 	movs r2, #0x2c
 	ldrsh r1, [r0, r2]
 	rsbs r1, r1, #0
-	bl sub_0801DA34
+	bl Motion_SetVelX
 	movs r0, #4
 	str r0, [r5]
 	b _080B4696
@@ -8909,7 +8909,7 @@ _080B4668:
 	cmp r0, r1
 	bls _080B4696
 	adds r0, r4, #0
-	bl sub_08005D1C
+	bl Actor_Destroy
 _080B4696:
 	pop {r4, r5}
 	pop {r0}
@@ -8917,8 +8917,8 @@ _080B4696:
 _080B469C:
 	.word 0x087FDCD8
 
-	thumb_func_start sub_080B46A0
-sub_080B46A0:
+	thumb_func_start GameLoop_State_080B46A0
+GameLoop_State_080B46A0:
 	push {r4, r5, r6, r7, lr}
 	adds r5, r0, #0
 	adds r6, r1, #0
@@ -8950,7 +8950,7 @@ sub_080B46A0:
 	adds r0, #0x80
 	ldr r0, [r0]
 	adds r1, #0xff
-	bl sub_0801DA3C
+	bl Motion_SetVelY
 	str r4, [r6]
 _080B46E6:
 	ldr r0, [r5, #0x18]
@@ -8985,16 +8985,16 @@ _080B4710:
 	bl PlaySfxDelayed
 	ldr r0, [r4]
 	movs r1, #0
-	bl sub_0801DA48
+	bl Motion_SetTargetVelY
 	ldr r0, [r4]
 	movs r1, #4
-	bl sub_0801DA30
+	bl Motion_SetDecelY
 	ldr r0, [r4]
 	ldr r1, _080B4750 @ =0xFFFFFE80
-	bl sub_0801DA44
+	bl Motion_SetTargetVelX
 	ldr r0, [r4]
 	movs r1, #8
-	bl sub_0801DA2C
+	bl Motion_SetDecelX
 	ldr r0, [r6]
 	adds r0, #1
 	str r0, [r6]
@@ -9008,7 +9008,7 @@ _080B4754:
 	cmp r1, r0
 	bge _080B4762
 	adds r0, r5, #0
-	bl sub_08005D1C
+	bl Actor_Destroy
 _080B4762:
 	pop {r4, r5, r6, r7}
 	pop {r0}
@@ -9016,8 +9016,8 @@ _080B4762:
 _080B4768:
 	.word 0xFFFFEC00
 
-	thumb_func_start sub_080B476C
-sub_080B476C:
+	thumb_func_start GameLoop_State_080B476C
+GameLoop_State_080B476C:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -9049,7 +9049,7 @@ sub_080B476C:
 	ldr r0, [r0]
 	movs r1, #0x80
 	lsls r1, r1, #3
-	bl sub_0801DA3C
+	bl Motion_SetVelY
 	str r4, [r6]
 _080B47B2:
 	ldr r0, [r6]
@@ -9105,7 +9105,7 @@ _080B47FA:
 	bgt _080B4828
 	adds r0, r2, #0
 	movs r1, #0
-	bl sub_0801DA3C
+	bl Motion_SetVelY
 	b _080B491A
 	.hword 0x0000 @ alignment padding
 _080B4820:
@@ -9116,14 +9116,14 @@ _080B4828:
 	asrs r1, r1, #0x11
 	rsbs r1, r1, #0
 	adds r0, r2, #0
-	bl sub_0801DA3C
+	bl Motion_SetVelY
 	ldr r0, [r4]
 	movs r1, #0x80
 	lsls r1, r1, #3
-	bl sub_0801DA48
+	bl Motion_SetTargetVelY
 	ldr r0, [r4]
 	movs r1, #0x20
-	bl sub_0801DA30
+	bl Motion_SetDecelY
 	b _080B497E
 _080B4846:
 	ldr r0, [r6, #4]
@@ -9159,7 +9159,7 @@ _080B4862:
 	ldr r0, _080B48D0 @ =0xFFFFF000
 	adds r2, r2, r0
 	movs r0, #0x1c
-	bl sub_080B2730
+	bl GameLoop_sub_080B2730
 	adds r0, r5, #0
 	adds r0, #0x18
 	movs r1, #0xe3
@@ -9227,7 +9227,7 @@ _080B48E4:
 	ldr r0, [r0]
 	movs r1, #0xc0
 	lsls r1, r1, #1
-	bl sub_0801DA34
+	bl Motion_SetVelX
 _080B491A:
 	ldr r0, [r6]
 	adds r0, #1
@@ -9276,7 +9276,7 @@ _080B4956:
 	cmp r1, r0
 	ble _080B497E
 	adds r0, r5, #0
-	bl sub_08005D1C
+	bl Actor_Destroy
 _080B497E:
 	pop {r3}
 	mov r8, r3
@@ -9288,8 +9288,8 @@ _080B4988:
 _080B498C:
 	.word 0x087FC974
 
-	thumb_func_start sub_080B4990
-sub_080B4990:
+	thumb_func_start GameLoop_State_080B4990
+GameLoop_State_080B4990:
 	push {r4, r5, r6, r7, lr}
 	adds r5, r0, #0
 	adds r7, r1, #0
@@ -9325,7 +9325,7 @@ _080B49B6:
 	adds r0, #0x80
 	ldr r0, [r0]
 	ldr r1, _080B49E8 @ =0xFFFFFF00
-	bl sub_0801DA34
+	bl Motion_SetVelX
 	ldr r0, [r5, #0xc]
 	movs r1, #1
 	orrs r0, r1
@@ -9340,7 +9340,7 @@ _080B49EC:
 	ldr r0, [r0]
 	movs r1, #0x80
 	lsls r1, r1, #1
-	bl sub_0801DA34
+	bl Motion_SetVelX
 	ldr r1, [r5, #0x18]
 	movs r0, #0x76
 	strh r0, [r1, #2]
@@ -9436,7 +9436,7 @@ _080B4A56:
 	ldr r0, _080B4ADC @ =0xFFFFE800
 	adds r2, r2, r0
 	movs r0, #0x28
-	bl sub_080B2730
+	bl GameLoop_sub_080B2730
 	ldr r1, [r5, #0x18]
 	movs r0, #0x75
 	strh r0, [r1, #2]
@@ -9471,7 +9471,7 @@ _080B4AE0:
 	bne _080B4B14
 	ldr r1, _080B4B10 @ =0xFFFFFE80
 	adds r0, r2, #0
-	bl sub_0801DA34
+	bl Motion_SetVelX
 	b _080B4B1E
 	.hword 0x0000 @ alignment padding
 _080B4B0C:
@@ -9482,7 +9482,7 @@ _080B4B14:
 	movs r1, #0xc0
 	lsls r1, r1, #1
 	adds r0, r2, #0
-	bl sub_0801DA34
+	bl Motion_SetVelX
 _080B4B1E:
 	ldr r0, [r5, #0xc]
 	movs r1, #1
@@ -9523,7 +9523,7 @@ _080B4B58:
 	ble _080B4B6C
 _080B4B66:
 	adds r0, r5, #0
-	bl sub_08005D1C
+	bl Actor_Destroy
 _080B4B6C:
 	pop {r4, r5, r6, r7}
 	pop {r0}
@@ -9534,8 +9534,8 @@ _080B4B74:
 _080B4B78:
 	.word 0xFFFFEC00
 
-	thumb_func_start sub_080B4B7C
-sub_080B4B7C:
+	thumb_func_start GameLoop_State_080B4B7C
+GameLoop_State_080B4B7C:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -9604,7 +9604,7 @@ _080B4BB6:
 	ldr r0, [r0]
 	movs r1, #0x80
 	lsls r1, r1, #1
-	bl sub_0801DA34
+	bl Motion_SetVelX
 	mov r0, r8
 	str r0, [r7]
 _080B4C14:
@@ -9664,7 +9664,7 @@ _080B4C60:
 	ldr r2, [r6, #4]
 	asrs r2, r2, #8
 	subs r2, #0x20
-	bl sub_080B27B4
+	bl GameLoop_sub_080B27B4
 _080B4C86:
 	adds r1, r6, #4
 	adds r4, r6, #0
@@ -9681,17 +9681,17 @@ _080B4C86:
 	ldr r0, [r4]
 	movs r1, #0x80
 	lsls r1, r1, #2
-	bl sub_0801DA44
+	bl Motion_SetTargetVelX
 	ldr r0, [r4]
 	movs r1, #2
-	bl sub_0801DA2C
+	bl Motion_SetDecelX
 _080B4CB4:
 	ldr r0, [r7]
 	adds r0, #1
 	str r0, [r7]
 	b _080B4D20
 _080B4CBC:
-	.word sub_080B4D34+1
+	.word GameLoop_State_080B4D34+1
 _080B4CC0:
 	.word 0x087FCEAC
 _080B4CC4:
@@ -9738,7 +9738,7 @@ _080B4D08:
 	ldr r1, [r1, #0x34]
 	bl ActorList_RemoveAndFree
 	adds r0, r6, #0
-	bl sub_08005D1C
+	bl Actor_Destroy
 _080B4D20:
 	pop {r3}
 	mov r8, r3
@@ -9751,8 +9751,8 @@ _080B4D2C:
 _080B4D30:
 	.word 0xFFFFEC00
 
-	thumb_func_start sub_080B4D34
-sub_080B4D34:
+	thumb_func_start GameLoop_State_080B4D34
+GameLoop_State_080B4D34:
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	ldr r0, [r5, #0xc]
@@ -9793,17 +9793,17 @@ _080B4D68:
 	adds r4, #0x80
 	ldr r0, [r4]
 	ldr r1, _080B4DE4 @ =0xFFFFFE80
-	bl sub_0801DA34
+	bl Motion_SetVelX
 	ldr r0, [r4]
 	ldr r1, _080B4DE8 @ =0xFFFFFD80
-	bl sub_0801DA3C
+	bl Motion_SetVelY
 	ldr r0, [r4]
 	movs r1, #0x80
 	lsls r1, r1, #3
-	bl sub_0801DA48
+	bl Motion_SetTargetVelY
 	ldr r0, [r4]
 	movs r1, #0x30
-	bl sub_0801DA30
+	bl Motion_SetDecelY
 _080B4DA6:
 	adds r1, r5, #4
 	adds r4, r5, #0
@@ -9831,7 +9831,7 @@ _080B4DA6:
 	bgt _080B4DEC
 	adds r0, r2, #0
 	movs r1, #0
-	bl sub_0801DA3C
+	bl Motion_SetVelY
 	b _080B4E00
 _080B4DE4:
 	.word 0xFFFFFE80
@@ -9841,11 +9841,11 @@ _080B4DEC:
 	asrs r1, r1, #0x11
 	rsbs r1, r1, #0
 	adds r0, r2, #0
-	bl sub_0801DA3C
+	bl Motion_SetVelY
 	ldr r0, [r4]
 	movs r1, #0x80
 	lsls r1, r1, #3
-	bl sub_0801DA48
+	bl Motion_SetTargetVelY
 _080B4E00:
 	ldr r0, [r5, #0x18]
 	movs r1, #0x40
@@ -9855,7 +9855,7 @@ _080B4E00:
 	cmp r1, r0
 	bge _080B4E16
 	adds r0, r5, #0
-	bl sub_08005D1C
+	bl Actor_Destroy
 _080B4E16:
 	pop {r4, r5, r6}
 	pop {r0}
@@ -9863,8 +9863,8 @@ _080B4E16:
 _080B4E1C:
 	.word 0xFFFFEC00
 
-	thumb_func_start sub_080B4E20
-sub_080B4E20:
+	thumb_func_start GameLoop_State_080B4E20
+GameLoop_State_080B4E20:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -9953,7 +9953,7 @@ _080B4E4C:
 	ldr r0, [r0]
 	movs r1, #0xc0
 	lsls r1, r1, #1
-	bl sub_0801DA34
+	bl Motion_SetVelX
 	strh r5, [r6, #8]
 	ldr r0, [r7, #4]
 	str r0, [r6, #0x10]
@@ -10057,7 +10057,7 @@ _080B4F8C:
 	adds r0, r4, #0
 	bl ActorList_RemoveAndFree
 	adds r0, r7, #0
-	bl sub_08005D1C
+	bl Actor_Destroy
 _080B4FAC:
 	pop {r3, r4}
 	mov r8, r3
@@ -10068,8 +10068,8 @@ _080B4FAC:
 _080B4FB8:
 	.word 0xFFFFEC00
 
-	thumb_func_start sub_080B4FBC
-sub_080B4FBC:
+	thumb_func_start GameLoop_State_080B4FBC
+GameLoop_State_080B4FBC:
 	push {r4, r5, r6, r7, lr}
 	adds r5, r0, #0
 	adds r6, r1, #0
@@ -10119,7 +10119,7 @@ sub_080B4FBC:
 	ldr r0, [r0]
 	movs r1, #0x80
 	lsls r1, r1, #3
-	bl sub_0801DA3C
+	bl Motion_SetVelY
 	str r4, [r6]
 _080B502C:
 	ldr r0, [r6]
@@ -10177,14 +10177,14 @@ _080B508C:
 	adds r4, #0x80
 	ldr r0, [r4]
 	ldr r1, _080B50BC @ =0xFFFFFE00
-	bl sub_0801DA3C
+	bl Motion_SetVelY
 	ldr r0, [r4]
 	movs r1, #0x80
 	lsls r1, r1, #3
-	bl sub_0801DA48
+	bl Motion_SetTargetVelY
 	ldr r0, [r4]
 	movs r1, #0x20
-	bl sub_0801DA30
+	bl Motion_SetDecelY
 _080B50B0:
 	ldr r0, [r6]
 	adds r0, #1
@@ -10214,7 +10214,7 @@ _080B50C6:
 	cmp r1, r0
 	ble _080B50F6
 	adds r0, r5, #0
-	bl sub_08005D1C
+	bl Actor_Destroy
 	movs r0, #0xf2
 	bl AnimBank_Unload
 	movs r0, #0xf3
@@ -10234,8 +10234,8 @@ _080B50F6:
 _080B510C:
 	.word gBackground
 
-	thumb_func_start sub_080B5110
-sub_080B5110:
+	thumb_func_start GameLoop_State_080B5110
+GameLoop_State_080B5110:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -10301,7 +10301,7 @@ sub_080B5110:
 	ldr r0, [r0]
 	movs r1, #0x80
 	lsls r1, r1, #1
-	bl sub_0801DA34
+	bl Motion_SetVelX
 	mov r0, r8
 	str r0, [r6]
 _080B51A2:
@@ -10454,7 +10454,7 @@ _080B529C:
 	ldr r1, [r1, #0x34]
 	bl ActorList_RemoveAndFree
 	adds r0, r7, #0
-	bl sub_08005D1C
+	bl Actor_Destroy
 	ldr r0, _080B52F0 @ =0x0000016B
 	bl AnimBank_Unload
 	movs r0, #0xb5
@@ -10472,8 +10472,8 @@ _080B52EC:
 _080B52F0:
 	.word 0x0000016B
 
-	thumb_func_start sub_080B52F4
-sub_080B52F4:
+	thumb_func_start GameLoop_State_080B52F4
+GameLoop_State_080B52F4:
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	ldr r0, [r5, #0xc]
@@ -10501,7 +10501,7 @@ sub_080B52F4:
 	adds r0, #0x80
 	ldr r0, [r0]
 	ldr r1, _080B537C @ =0xFFFFFE80
-	bl sub_0801DA34
+	bl Motion_SetVelX
 _080B5330:
 	adds r1, r5, #4
 	adds r0, r5, #0
@@ -10530,7 +10530,7 @@ _080B5360:
 	cmp r1, r0
 	bge _080B5376
 	adds r0, r5, #0
-	bl sub_08005D1C
+	bl Actor_Destroy
 	movs r0, #0xad
 	lsls r0, r0, #1
 	bl AnimBank_Unload
@@ -10545,8 +10545,8 @@ _080B5380:
 _080B5384:
 	.word 0xFFFFEC00
 
-	thumb_func_start sub_080B5388
-sub_080B5388:
+	thumb_func_start GameLoop_State_080B5388
+GameLoop_State_080B5388:
 	push {r4, r5, r6, r7, lr}
 	adds r6, r0, #0
 	adds r7, r1, #0
@@ -10599,17 +10599,17 @@ sub_080B5388:
 	adds r4, #0x80
 	ldr r0, [r4]
 	ldr r1, _080B5430 @ =0xFFFFFE00
-	bl sub_0801DA34
+	bl Motion_SetVelX
 	ldr r0, [r4]
 	movs r1, #0
-	bl sub_0801DA3C
+	bl Motion_SetVelY
 	ldr r0, [r4]
 	movs r1, #0x80
 	lsls r1, r1, #3
-	bl sub_0801DA48
+	bl Motion_SetTargetVelY
 	ldr r0, [r4]
 	movs r1, #0x20
-	bl sub_0801DA30
+	bl Motion_SetDecelY
 	str r5, [r7]
 _080B541A:
 	ldr r0, [r7]
@@ -10782,14 +10782,14 @@ _080B555A:
 	adds r4, #0x80
 	ldr r0, [r4]
 	ldr r1, _080B5598 @ =0xFFFFFB80
-	bl sub_0801DA3C
+	bl Motion_SetVelY
 	ldr r0, [r4]
 	movs r1, #0x80
 	lsls r1, r1, #3
-	bl sub_0801DA48
+	bl Motion_SetTargetVelY
 	ldr r0, [r4]
 	movs r1, #0x10
-	bl sub_0801DA30
+	bl Motion_SetDecelY
 _080B558A:
 	ldr r0, [r7]
 	adds r0, #1
@@ -10831,7 +10831,7 @@ _080B55AE:
 	ldr r1, [r1, #0x34]
 	bl ActorList_RemoveAndFree
 	adds r0, r6, #0
-	bl sub_08005D1C
+	bl Actor_Destroy
 	movs r0, #0xf2
 	bl AnimBank_Load
 	movs r0, #0xf3
@@ -10851,8 +10851,8 @@ _080B55EA:
 _080B5600:
 	.word 0x087FDBFC
 
-	thumb_func_start sub_080B5604
-sub_080B5604:
+	thumb_func_start GameLoop_State_080B5604
+GameLoop_State_080B5604:
 	push {r4, r5, r6, lr}
 	adds r6, r0, #0
 	ldr r0, [r6, #0xc]
@@ -10909,7 +10909,7 @@ sub_080B5604:
 	ldr r0, [r0]
 	movs r1, #0x80
 	lsls r1, r1, #1
-	bl sub_0801DA34
+	bl Motion_SetVelX
 _080B5680:
 	adds r1, r6, #4
 	adds r0, r6, #0
@@ -10973,7 +10973,7 @@ _080B5680:
 	ldr r1, [r1, #0x34]
 	bl ActorList_RemoveAndFree
 	adds r0, r6, #0
-	bl sub_08005D1C
+	bl Actor_Destroy
 	ldr r0, _080B5730 @ =0x00000159
 	bl AnimBank_Unload
 _080B5718:
@@ -10998,8 +10998,8 @@ _080B5738:
 _080B573C:
 	.word 0xFFFFB000
 
-	thumb_func_start sub_080B5740
-sub_080B5740:
+	thumb_func_start GameLoop_State_080B5740
+GameLoop_State_080B5740:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -11111,7 +11111,7 @@ _080B5768:
 	adds r0, #0x80
 	ldr r0, [r0]
 	ldr r1, _080B589C @ =0xFFFFFF00
-	bl sub_0801DA34
+	bl Motion_SetVelX
 _080B5836:
 	ldr r0, [r7, #0x18]
 	ldr r1, _080B58A0 @ =0x087FDAB0
@@ -11144,7 +11144,7 @@ _080B5856:
 	ldr r1, [r1, #0x34]
 	bl ActorList_RemoveAndFree
 	adds r0, r7, #0
-	bl sub_08005D1C
+	bl Actor_Destroy
 	movs r0, #0xb5
 	lsls r0, r0, #1
 	bl AnimBank_Unload
@@ -11166,8 +11166,8 @@ _080B58A0:
 _080B58A4:
 	.word 0xFFFFC400
 
-	thumb_func_start sub_080B58A8
-sub_080B58A8:
+	thumb_func_start GameLoop_State_080B58A8
+GameLoop_State_080B58A8:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -11306,7 +11306,7 @@ _080B58C4:
 	adds r0, #0x80
 	ldr r0, [r0]
 	ldr r1, _080B5A08 @ =0xFFFFFE00
-	bl sub_0801DA3C
+	bl Motion_SetVelY
 	ldr r0, [r7, #4]
 	str r0, [r6, #0x10]
 	mov r0, r8
@@ -11372,10 +11372,10 @@ _080B5A34:
 	bgt _080B5AE2
 	ldr r0, [r4]
 	movs r1, #0
-	bl sub_0801DA48
+	bl Motion_SetTargetVelY
 	ldr r0, [r4]
 	movs r1, #0x20
-	bl sub_0801DA30
+	bl Motion_SetDecelY
 	movs r0, #0x1e
 	str r0, [r7, #0x78]
 	b _080B5A7C
@@ -11396,7 +11396,7 @@ _080B5A60:
 	ldr r0, [r4]
 	movs r1, #0x80
 	lsls r1, r1, #1
-	bl sub_0801DA3C
+	bl Motion_SetVelY
 _080B5A7C:
 	ldr r0, [r6]
 	adds r0, #1
@@ -11441,7 +11441,7 @@ _080B5AAC:
 	adds r0, r4, #0
 	bl ActorList_RemoveAndFree
 	adds r0, r7, #0
-	bl sub_08005D1C
+	bl Actor_Destroy
 	ldr r0, _080B5AF0 @ =0x0000016D
 	bl AnimBank_Unload
 	movs r0, #0xb6
@@ -11458,8 +11458,8 @@ _080B5AE2:
 _080B5AF0:
 	.word 0x0000016D
 
-	thumb_func_start sub_080B5AF4
-sub_080B5AF4:
+	thumb_func_start GameLoop_State_080B5AF4
+GameLoop_State_080B5AF4:
 	push {r4, r5, r6, r7, lr}
 	adds r7, r0, #0
 	ldr r0, [r7, #0xc]
@@ -11538,7 +11538,7 @@ sub_080B5AF4:
 	ldr r0, [r0]
 	movs r1, #0x80
 	lsls r1, r1, #1
-	bl sub_0801DA34
+	bl Motion_SetVelX
 _080B5B9C:
 	adds r1, r7, #4
 	adds r0, r7, #0
@@ -11616,7 +11616,7 @@ _080B5BF8:
 	ldr r1, [r1, #0x34]
 	bl ActorList_RemoveAndFree
 	adds r0, r7, #0
-	bl sub_08005D1C
+	bl Actor_Destroy
 	movs r0, #0xb3
 	lsls r0, r0, #1
 	bl AnimBank_Unload
@@ -11629,8 +11629,8 @@ _080B5C50:
 _080B5C54:
 	.word 0x0300369C
 
-	thumb_func_start sub_080B5C58
-sub_080B5C58:
+	thumb_func_start GameLoop_State_080B5C58
+GameLoop_State_080B5C58:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, [r4, #0xc]
@@ -11663,7 +11663,7 @@ sub_080B5C58:
 	adds r0, #0x80
 	ldr r0, [r0]
 	ldr r1, _080B5CD0 @ =0xFFFFFF00
-	bl sub_0801DA34
+	bl Motion_SetVelX
 _080B5C9E:
 	ldr r0, [r4, #0x18]
 	ldr r1, _080B5CD4 @ =0x087FA128
@@ -11680,7 +11680,7 @@ _080B5C9E:
 	cmp r1, r0
 	bge _080B5CC4
 	adds r0, r4, #0
-	bl sub_08005D1C
+	bl Actor_Destroy
 _080B5CC4:
 	pop {r4}
 	pop {r0}
@@ -11695,8 +11695,8 @@ _080B5CD4:
 _080B5CD8:
 	.word 0xFFFFEC00
 
-	thumb_func_start sub_080B5CDC
-sub_080B5CDC:
+	thumb_func_start GameLoop_State_080B5CDC
+GameLoop_State_080B5CDC:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, [r4, #0xc]
@@ -11722,7 +11722,7 @@ sub_080B5CDC:
 	adds r0, #0x80
 	ldr r0, [r0]
 	movs r1, #0xa0
-	bl sub_0801DA34
+	bl Motion_SetVelX
 _080B5D12:
 	ldr r0, [r4, #0x18]
 	movs r1, #0x60
@@ -11764,15 +11764,15 @@ _080B5D4A:
 	cmp r1, r0
 	ble _080B5D68
 	adds r0, r4, #0
-	bl sub_08005D1C
+	bl Actor_Destroy
 _080B5D68:
 	pop {r4}
 	pop {r0}
 	bx r0
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_080B5D70
-sub_080B5D70:
+	thumb_func_start GameLoop_State_080B5D70
+GameLoop_State_080B5D70:
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	adds r6, r1, #0
@@ -11803,7 +11803,7 @@ sub_080B5D70:
 	adds r0, #0x80
 	ldr r0, [r0]
 	subs r1, #0x81
-	bl sub_0801DA34
+	bl Motion_SetVelX
 	str r4, [r6]
 _080B5DB2:
 	ldr r0, [r6]
@@ -12004,7 +12004,7 @@ _080B5F5C:
 	movs r2, #0x2c
 	ldrsh r1, [r0, r2]
 	rsbs r1, r1, #0
-	bl sub_0801DA34
+	bl Motion_SetVelX
 _080B5F7C:
 	ldr r0, [r6]
 	adds r0, #1
@@ -12033,7 +12033,7 @@ _080B5F8E:
 	cmp r1, r0
 	ble _080B5FB6
 	adds r0, r5, #0
-	bl sub_08005D1C
+	bl Actor_Destroy
 _080B5FB6:
 	pop {r4, r5, r6}
 	pop {r0}
@@ -12041,8 +12041,8 @@ _080B5FB6:
 _080B5FBC:
 	.word 0x087FA7E0
 
-	thumb_func_start sub_080B5FC0
-sub_080B5FC0:
+	thumb_func_start GameLoop_State_080B5FC0
+GameLoop_State_080B5FC0:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	ldr r0, [r5, #0xc]
@@ -12056,7 +12056,7 @@ sub_080B5FC0:
 	ldr r2, [r5, #4]
 	asrs r2, r2, #8
 	movs r0, #0x16
-	bl sub_08005B30
+	bl Actor_Spawn
 	ldr r2, _080B602C @ =0x0300016C
 	movs r1, #0x9c
 	muls r0, r1, r0
@@ -12067,11 +12067,11 @@ sub_080B5FC0:
 	ldr r2, [r5, #4]
 	asrs r2, r2, #8
 	movs r0, #1
-	bl sub_08005B30
+	bl Actor_Spawn
 	ldr r1, _080B6030 @ =0x030003C4
 	str r0, [r1]
 	adds r0, r4, #0
-	bl sub_08080C68
+	bl Player_TransformIntoAnimal
 	ldr r0, _080B6034 @ =gGameState
 	adds r2, r0, #0
 	adds r2, #0x84
@@ -12117,14 +12117,14 @@ _080B6048:
 	cmp r1, r0
 	ble _080B6070
 	adds r0, r2, #0
-	bl sub_08005D1C
+	bl Actor_Destroy
 	ldr r0, _080B607C @ =0x0300016C
 	ldr r1, [r0]
 	movs r0, #0x16
 	bl sub_08006BDC
-	bl sub_08005D1C
+	bl Actor_Destroy
 	adds r0, r5, #0
-	bl sub_08005D1C
+	bl Actor_Destroy
 _080B6070:
 	pop {r4, r5}
 	pop {r0}
@@ -12135,8 +12135,8 @@ _080B6078:
 _080B607C:
 	.word 0x0300016C
 
-	thumb_func_start sub_080B6080
-sub_080B6080:
+	thumb_func_start GameLoop_State_080B6080
+GameLoop_State_080B6080:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	ldr r0, [r5, #0xc]
@@ -12150,7 +12150,7 @@ sub_080B6080:
 	ldr r2, [r5, #4]
 	asrs r2, r2, #8
 	movs r0, #0x19
-	bl sub_08005B30
+	bl Actor_Spawn
 	ldr r2, _080B60EC @ =0x0300016C
 	movs r1, #0x9c
 	muls r0, r1, r0
@@ -12161,11 +12161,11 @@ sub_080B6080:
 	ldr r2, [r5, #4]
 	asrs r2, r2, #8
 	movs r0, #1
-	bl sub_08005B30
+	bl Actor_Spawn
 	ldr r1, _080B60F0 @ =0x030003C4
 	str r0, [r1]
 	adds r0, r4, #0
-	bl sub_08080C68
+	bl Player_TransformIntoAnimal
 	ldr r0, _080B60F4 @ =gGameState
 	adds r2, r0, #0
 	adds r2, #0x84
@@ -12209,14 +12209,14 @@ _080B6108:
 	cmp r0, #0
 	bge _080B612C
 	adds r0, r1, #0
-	bl sub_08005D1C
+	bl Actor_Destroy
 	ldr r0, _080B6138 @ =0x0300016C
 	ldr r1, [r0]
 	movs r0, #0x19
 	bl sub_08006BDC
-	bl sub_08005D1C
+	bl Actor_Destroy
 	adds r0, r5, #0
-	bl sub_08005D1C
+	bl Actor_Destroy
 _080B612C:
 	pop {r4, r5}
 	pop {r0}
@@ -12227,8 +12227,8 @@ _080B6134:
 _080B6138:
 	.word 0x0300016C
 
-	thumb_func_start sub_080B613C
-sub_080B613C:
+	thumb_func_start GameLoop_State_080B613C
+GameLoop_State_080B613C:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	ldr r0, [r5, #0xc]
@@ -12242,7 +12242,7 @@ sub_080B613C:
 	ldr r2, [r5, #4]
 	asrs r2, r2, #8
 	movs r0, #0x17
-	bl sub_08005B30
+	bl Actor_Spawn
 	ldr r2, _080B61A4 @ =0x0300016C
 	movs r1, #0x9c
 	muls r0, r1, r0
@@ -12253,11 +12253,11 @@ sub_080B613C:
 	ldr r2, [r5, #4]
 	asrs r2, r2, #8
 	movs r0, #1
-	bl sub_08005B30
+	bl Actor_Spawn
 	ldr r1, _080B61A8 @ =0x030003C4
 	str r0, [r1]
 	adds r0, r4, #0
-	bl sub_08080C68
+	bl Player_TransformIntoAnimal
 	ldr r0, _080B61AC @ =gGameState
 	adds r2, r0, #0
 	adds r2, #0x84
@@ -12309,14 +12309,14 @@ _080B61CC:
 	cmp r0, #0
 	bge _080B61FA
 	adds r0, r4, #0
-	bl sub_08005D1C
+	bl Actor_Destroy
 	ldr r0, _080B620C @ =0x0300016C
 	ldr r1, [r0]
 	movs r0, #0x17
 	bl sub_08006BDC
-	bl sub_08005D1C
+	bl Actor_Destroy
 	adds r0, r5, #0
-	bl sub_08005D1C
+	bl Actor_Destroy
 _080B61FA:
 	ldr r0, [r5, #0x78]
 	adds r0, #1
@@ -12330,8 +12330,8 @@ _080B6208:
 _080B620C:
 	.word 0x0300016C
 
-	thumb_func_start sub_080B6210
-sub_080B6210:
+	thumb_func_start GameLoop_State_080B6210
+GameLoop_State_080B6210:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	ldr r0, [r5, #0xc]
@@ -12345,7 +12345,7 @@ sub_080B6210:
 	ldr r2, [r5, #4]
 	asrs r2, r2, #8
 	movs r0, #0x1b
-	bl sub_08005B30
+	bl Actor_Spawn
 	ldr r2, _080B6294 @ =0x0300016C
 	movs r1, #0x9c
 	muls r0, r1, r0
@@ -12356,11 +12356,11 @@ sub_080B6210:
 	ldr r2, [r5, #4]
 	asrs r2, r2, #8
 	movs r0, #1
-	bl sub_08005B30
+	bl Actor_Spawn
 	ldr r1, _080B6298 @ =0x030003C4
 	str r0, [r1]
 	adds r0, r4, #0
-	bl sub_08080C68
+	bl Player_TransformIntoAnimal
 	ldr r0, _080B629C @ =gGameState
 	adds r1, r0, #0
 	adds r1, #0x84
@@ -12379,14 +12379,14 @@ _080B625E:
 	cmp r0, #0
 	bge _080B628C
 	adds r0, r4, #0
-	bl sub_08005D1C
+	bl Actor_Destroy
 	ldr r0, _080B6294 @ =0x0300016C
 	ldr r1, [r0]
 	movs r0, #0x1b
 	bl sub_08006BDC
-	bl sub_08005D1C
+	bl Actor_Destroy
 	adds r0, r5, #0
-	bl sub_08005D1C
+	bl Actor_Destroy
 _080B628C:
 	pop {r4, r5}
 	pop {r0}
@@ -12401,8 +12401,8 @@ _080B629C:
 _080B62A0:
 	.word gPlayerActor
 
-	thumb_func_start sub_080B62A4
-sub_080B62A4:
+	thumb_func_start GameLoop_State_080B62A4
+GameLoop_State_080B62A4:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	ldr r0, [r4, #0xc]
@@ -12489,7 +12489,7 @@ _080B6370:
 	cmp r0, #1
 	bne _080B6390
 	movs r0, #0x10
-	bl sub_080B2634
+	bl GameLoop_sub_080B2634
 	cmp r0, #0
 	beq _080B6394
 	ldr r1, [r5]
@@ -12509,7 +12509,7 @@ _080B6394:
 	cmp r0, #0
 	bne _080B63A4
 	adds r0, r4, #0
-	bl sub_08005D1C
+	bl Actor_Destroy
 _080B63A4:
 	pop {r4, r5}
 	pop {r0}
@@ -12518,8 +12518,8 @@ _080B63A4:
 _080B63AC:
 	.word 0x0300369C
 
-	thumb_func_start sub_080B63B0
-sub_080B63B0:
+	thumb_func_start GameLoop_State_080B63B0
+GameLoop_State_080B63B0:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, [r4, #0xc]
@@ -12575,7 +12575,7 @@ _080B6410:
 	cmp r0, #0
 	bne _080B6420
 	adds r0, r4, #0
-	bl sub_08005D1C
+	bl Actor_Destroy
 _080B6420:
 	pop {r4}
 	pop {r0}
@@ -12586,8 +12586,8 @@ _080B6428:
 _080B642C:
 	.word 0x0300369C
 
-	thumb_func_start sub_080B6430
-sub_080B6430:
+	thumb_func_start GameLoop_State_080B6430
+GameLoop_State_080B6430:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, [r4, #0xc]
@@ -12622,7 +12622,7 @@ _080B645E:
 	cmp r0, #0
 	bne _080B6478
 	adds r0, r4, #0
-	bl sub_08005D1C
+	bl Actor_Destroy
 _080B6478:
 	pop {r4}
 	pop {r0}
@@ -12633,8 +12633,8 @@ _080B6480:
 _080B6484:
 	.word 0x0300369C
 
-	thumb_func_start sub_080B6488
-sub_080B6488:
+	thumb_func_start GameLoop_State_080B6488
+GameLoop_State_080B6488:
 	push {r4, r5, r6, lr}
 	adds r4, r0, #0
 	ldr r0, [r4, #0xc]
@@ -12723,7 +12723,7 @@ _080B6528:
 	cmp r0, #0
 	bne _080B6538
 	adds r0, r4, #0
-	bl sub_08005D1C
+	bl Actor_Destroy
 _080B6538:
 	pop {r4, r5, r6}
 	pop {r0}
@@ -12734,8 +12734,8 @@ _080B6540:
 _080B6544:
 	.word 0x0300369C
 
-	thumb_func_start sub_080B6548
-sub_080B6548:
+	thumb_func_start GameLoop_State_080B6548
+GameLoop_State_080B6548:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	ldr r0, [r5, #0xc]
@@ -12833,7 +12833,7 @@ _080B65E2:
 	ldr r1, [r1, #0x34]
 	bl ActorList_RemoveAndFree
 	adds r0, r5, #0
-	bl sub_08005D1C
+	bl Actor_Destroy
 _080B660E:
 	pop {r4, r5}
 	pop {r0}
@@ -12843,8 +12843,8 @@ _080B6614:
 _080B6618:
 	.word 0x0300369C
 
-	thumb_func_start sub_080B661C
-sub_080B661C:
+	thumb_func_start GameLoop_State_080B661C
+GameLoop_State_080B661C:
 	push {r4, r5, r6, lr}
 	adds r4, r0, #0
 	ldr r0, [r4, #0xc]
@@ -12926,7 +12926,7 @@ _080B66B0:
 	cmp r0, #0
 	bne _080B66C0
 	adds r0, r4, #0
-	bl sub_08005D1C
+	bl Actor_Destroy
 _080B66C0:
 	pop {r4, r5, r6}
 	pop {r0}
@@ -12937,8 +12937,8 @@ _080B66C8:
 _080B66CC:
 	.word 0x0300369C
 
-	thumb_func_start sub_080B66D0
-sub_080B66D0:
+	thumb_func_start GameLoop_State_080B66D0
+GameLoop_State_080B66D0:
 	push {r4, r5, r6, lr}
 	adds r6, r0, #0
 	ldr r0, [r6, #0xc]
@@ -13065,7 +13065,7 @@ _080B67BA:
 	ldr r1, [r1, #0x34]
 	bl ActorList_RemoveAndFree
 	adds r0, r6, #0
-	bl sub_08005D1C
+	bl Actor_Destroy
 _080B67D6:
 	pop {r4, r5, r6}
 	pop {r0}
@@ -13079,8 +13079,8 @@ _080B67E4:
 _080B67E8:
 	.word 0x0300369C
 
-	thumb_func_start sub_080B67EC
-sub_080B67EC:
+	thumb_func_start GameLoop_State_080B67EC
+GameLoop_State_080B67EC:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, [r4, #0xc]
@@ -13151,7 +13151,7 @@ _080B6868:
 	cmp r0, #0
 	bne _080B6878
 	adds r0, r4, #0
-	bl sub_08005D1C
+	bl Actor_Destroy
 _080B6878:
 	pop {r4}
 	pop {r0}
@@ -13162,8 +13162,8 @@ _080B6880:
 _080B6884:
 	.word 0x0300369C
 
-	thumb_func_start sub_080B6888
-sub_080B6888:
+	thumb_func_start GameLoop_State_080B6888
+GameLoop_State_080B6888:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	ldr r0, [r4, #0xc]
@@ -13251,7 +13251,7 @@ _080B692A:
 	cmp r0, #0
 	bne _080B693A
 	adds r0, r4, #0
-	bl sub_08005D1C
+	bl Actor_Destroy
 _080B693A:
 	pop {r4, r5}
 	pop {r0}
@@ -13261,8 +13261,8 @@ _080B6940:
 _080B6944:
 	.word 0x0300369C
 
-	thumb_func_start sub_080B6948
-sub_080B6948:
+	thumb_func_start GameLoop_sub_080B6948
+GameLoop_sub_080B6948:
 	push {r4, r5, r6, r7, lr}
 	ldr r4, _080B69E4 @ =0x0300369C
 	movs r0, #0xbc
@@ -13270,7 +13270,7 @@ sub_080B6948:
 	bl AllocA
 	str r0, [r4]
 	movs r0, #1
-	bl sub_0800044C
+	bl Camera_SetStyle
 	movs r0, #1
 	bl Camera_Init
 	movs r0, #0x26
@@ -13342,11 +13342,11 @@ _080B69EC:
 _080B69F0:
 	.word 0x00000808
 
-	thumb_func_start sub_080B69F4
-sub_080B69F4:
+	thumb_func_start GameLoop_sub_080B69F4
+GameLoop_sub_080B69F4:
 	push {r4, r5, lr}
 	sub sp, #4
-	bl sub_080B2F20
+	bl GameLoop_sub_080B2F20
 	ldr r0, _080B6A14 @ =0x0300369C
 	ldr r0, [r0]
 	ldr r0, [r0, #4]
@@ -13397,7 +13397,7 @@ _080B6A48:
 	ldr r0, [r4]
 	ldr r0, [r0, #0x30]
 	movs r1, #5
-	bl sub_0800B528
+	bl Sprite_SetPalette
 	ldr r2, [r4]
 	movs r4, #1
 	str r4, [r2, #0x24]
@@ -13444,7 +13444,7 @@ _080B6ACC:
 _080B6AD0:
 	bl sub_0801EE90
 	bl Background_Free
-	bl sub_080B26F8
+	bl GameLoop_sub_080B26F8
 	ldr r1, _080B6B0C @ =0x080D5908
 	ldr r0, _080B6B10 @ =0x0300369C
 	ldr r0, [r0]
@@ -13483,12 +13483,12 @@ _080B6B22:
 	movs r1, #0xe0
 	lsls r1, r1, #7
 	movs r0, #0
-	bl sub_08000434
+	bl Camera_SetTarget
 	b _080B6BA0
 _080B6B2E:
 	movs r0, #0
 	movs r1, #0
-	bl sub_08000434
+	bl Camera_SetTarget
 	ldr r0, _080B6B40 @ =gLevelState
 	ldr r1, [r0]
 	ldr r0, _080B6B44 @ =0xFFFFE200
@@ -13501,7 +13501,7 @@ _080B6B44:
 _080B6B48:
 	movs r0, #0
 	movs r1, #0
-	bl sub_08000434
+	bl Camera_SetTarget
 	ldr r0, _080B6B64 @ =gLevelState
 	ldr r1, [r0]
 	movs r0, #0xc4
@@ -13539,7 +13539,7 @@ _080B6B68:
 _080B6B98:
 	movs r0, #0
 	movs r1, #0
-	bl sub_08000434
+	bl Camera_SetTarget
 _080B6BA0:
 	bl sub_0801DD1C
 	ldr r0, _080B6BB0 @ =0x0300369C
@@ -13578,7 +13578,7 @@ _080B6BB4:
 	ldr r0, [r5]
 	ldr r0, [r0, #0x40]
 	movs r1, #5
-	bl sub_0800B528
+	bl Sprite_SetPalette
 	ldr r2, [r5]
 	movs r0, #1
 	str r0, [r2, #0x34]
@@ -13599,7 +13599,7 @@ _080B6BB4:
 	lsls r0, r0, #8
 	str r0, [r2, #0x3c]
 	str r3, [r2, #0x20]
-	bl sub_080B6ED8
+	bl GameLoop_sub_080B6ED8
 	ldr r1, [r5]
 	movs r0, #4
 	str r0, [r1, #4]
@@ -13632,7 +13632,7 @@ _080B6C54:
 	b _080B6EA0
 _080B6C5A:
 	movs r0, #0x10
-	bl sub_080B265C
+	bl GameLoop_sub_080B265C
 	cmp r0, #0
 	bne _080B6C66
 	b _080B6EA0
@@ -13690,7 +13690,7 @@ _080B6CC0:
 	bne _080B6CD4
 	b _080B6EA0
 _080B6CD4:
-	bl sub_080B2684
+	bl GameLoop_sub_080B2684
 	ldr r1, [r4]
 	str r0, [r1, #0x60]
 	movs r1, #2
@@ -13713,7 +13713,7 @@ _080B6CD4:
 	adds r2, #0xb4
 	movs r0, #0
 	str r0, [r2]
-	bl sub_080B2818
+	bl GameLoop_sub_080B2818
 	ldr r1, [r4]
 	movs r0, #7
 	str r0, [r1, #4]
@@ -13724,8 +13724,8 @@ _080B6D14:
 _080B6D18:
 	.word 0x030001BC
 _080B6D1C:
-	bl sub_080B2F60
-	bl sub_080B2EF0
+	bl GameLoop_sub_080B2F60
+	bl GameLoop_sub_080B2EF0
 	cmp r0, #0
 	bne _080B6D2A
 	b _080B6EA0
@@ -13858,7 +13858,7 @@ _080B6E6C:
 	.word 0x0300369C
 _080B6E70:
 	movs r0, #0x10
-	bl sub_080B2634
+	bl GameLoop_sub_080B2634
 	cmp r0, #0
 	beq _080B6EA0
 	ldr r0, _080B6E84 @ =0x0300369C
@@ -13871,7 +13871,7 @@ _080B6E84:
 	.word 0x0300369C
 _080B6E88:
 	movs r0, #0x10
-	bl sub_080B2634
+	bl GameLoop_sub_080B2634
 	cmp r0, #0
 	beq _080B6EA0
 	ldr r1, _080B6ECC @ =0x030000E4
@@ -13885,16 +13885,16 @@ _080B6EA0:
 	ldr r4, _080B6ED4 @ =0x0300369C
 	ldr r0, [r4]
 	adds r0, #0x24
-	bl sub_080B26D8
+	bl GameLoop_sub_080B26D8
 	ldr r0, [r4]
 	adds r0, #0x34
-	bl sub_080B26D8
+	bl GameLoop_sub_080B26D8
 	ldr r0, [r4]
 	adds r0, #0x44
-	bl sub_080B26D8
+	bl GameLoop_sub_080B26D8
 	ldr r0, [r4]
 	adds r0, #0x54
-	bl sub_080B26D8
+	bl GameLoop_sub_080B26D8
 	add sp, #4
 	pop {r4, r5}
 	pop {r0}
@@ -13907,8 +13907,8 @@ _080B6ED0:
 _080B6ED4:
 	.word 0x0300369C
 
-	thumb_func_start sub_080B6ED8
-sub_080B6ED8:
+	thumb_func_start GameLoop_sub_080B6ED8
+GameLoop_sub_080B6ED8:
 	push {r4, lr}
 	ldr r4, _080B6F18 @ =0x0300369C
 	ldr r1, [r4]
@@ -14404,7 +14404,7 @@ sub_080B72A4:
 	bl AnimBank_Load
 	bl AdvanceFrame
 	movs r0, #0x11
-	bl sub_0803198C
+	bl PlaySong
 	bl Music_GetVolume
 	bl Snd_SetMusicVolume
 	bl AdvanceFrame
@@ -14823,7 +14823,7 @@ _080B7634:
 _080B7638:
 	adds r0, r6, #0
 	adds r0, #0x84
-	bl sub_080BEB48
+	bl SaveMessage_Update
 	cmp r0, #0
 	beq _080B76BA
 	ldr r0, _080B7658 @ =gGameState
@@ -15067,7 +15067,7 @@ _080B7808:
 _080B780C:
 	adds r0, r7, #0
 	adds r0, #0x84
-	bl sub_080BECEC
+	bl SaveMessage_CenterText
 _080B7814:
 	adds r0, r7, #0
 	adds r0, #0x9c
@@ -15216,11 +15216,11 @@ sub_080B7900:
 	bl Room_LoadObjectList
 	movs r0, #0
 	movs r1, #0
-	bl sub_08000434
+	bl Camera_SetTarget
 	movs r0, #1
-	bl sub_08000480
+	bl Camera_SetMode
 	movs r0, #1
-	bl sub_0800044C
+	bl Camera_SetStyle
 	movs r0, #1
 	str r0, [r5]
 	subs r0, #2
@@ -16008,7 +16008,7 @@ sub_080B7F08:
 	ldr r0, [r0]
 	str r7, [r0, #0x14]
 	movs r0, #0x11
-	bl sub_0803198C
+	bl PlaySong
 	bl Music_GetVolume
 	bl Snd_SetMusicVolume
 	movs r0, #0xaf
@@ -17941,7 +17941,7 @@ _080B8E70:
 	movs r1, #0x92
 	lsls r1, r1, #1
 	adds r0, r5, r1
-	bl sub_080BEB48
+	bl SaveMessage_Update
 	cmp r0, #0
 	beq _080B8E90
 	ldr r0, _080B8E98 @ =gGameState
@@ -18061,7 +18061,7 @@ _080B8F58:
 	movs r1, #0x92
 	lsls r1, r1, #1
 	adds r0, r5, r1
-	bl sub_080BECEC
+	bl SaveMessage_CenterText
 _080B8F68:
 	pop {r4, r5}
 	pop {r0}
@@ -18919,7 +18919,7 @@ _080B95D8:
 	movs r1, #0
 	ldrsh r0, [r3, r1]
 	movs r1, #0xfc
-	bl sub_0800B528
+	bl Sprite_SetPalette
 	b _080B9652
 	.hword 0x0000 @ alignment padding
 _080B9610:
@@ -18938,7 +18938,7 @@ _080B9624:
 	movs r2, #0
 	ldrsh r0, [r0, r2]
 	movs r1, #0xfd
-	bl sub_0800B528
+	bl Sprite_SetPalette
 	b _080B9652
 _080B9634:
 	adds r4, r7, #0
@@ -18948,12 +18948,12 @@ _080B9634:
 	movs r1, #0
 	ldrsh r0, [r0, r1]
 	movs r1, #0
-	bl sub_0800B4E8
+	bl Sprite_SetFrame
 	mov r2, sb
 	movs r3, #0
 	ldrsh r0, [r2, r3]
 	movs r1, #0xfd
-	bl sub_0800B528
+	bl Sprite_SetPalette
 _080B9652:
 	adds r6, r7, #0
 	adds r6, #8
@@ -20131,7 +20131,7 @@ sub_080B9F30:
 	str r5, [r0, #0x14]
 	bl AdvanceFrame
 	movs r0, #0x11
-	bl sub_0803198C
+	bl PlaySong
 	bl Music_GetVolume
 	bl Snd_SetMusicVolume
 	bl AdvanceFrame
@@ -20950,9 +20950,9 @@ _080BA554:
 	str r0, [r4, #4]
 _080BA572:
 	adds r0, r5, #0
-	bl sub_080BECEC
+	bl SaveMessage_CenterText
 	adds r0, r5, #0
-	bl sub_080BEB48
+	bl SaveMessage_Update
 	cmp r0, #0
 	beq _080BA5A4
 	movs r0, #3
@@ -21022,7 +21022,7 @@ sub_080BA5D4:
 	str r5, [r0, #0x14]
 	bl AdvanceFrame
 	movs r0, #0xa
-	bl sub_0803198C
+	bl PlaySong
 	bl Music_GetVolume
 	bl Snd_SetMusicVolume
 	bl AdvanceFrame
@@ -23665,8 +23665,8 @@ sub_080BBA38:
 _080BBA50:
 	.word gGameState
 
-	thumb_func_start sub_080BBA54
-sub_080BBA54:
+	thumb_func_start GameLoop_sub_080BBA54
+GameLoop_sub_080BBA54:
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r0, r1, #0
@@ -23691,8 +23691,8 @@ _080BBA7A:
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_080BBA80
-sub_080BBA80:
+	thumb_func_start GameLoop_sub_080BBA80
+GameLoop_sub_080BBA80:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	adds r5, r1, #0
@@ -24815,7 +24815,7 @@ _080BC2CA:
 	ldrsh r0, [r7, r3]
 	movs r1, #1
 	movs r2, #0
-	bl sub_0800B49C
+	bl Sprite_SetAnimFrame
 	movs r5, #0x1e
 	ldrsh r0, [r7, r5]
 	movs r1, #0x80
@@ -24870,7 +24870,7 @@ _080BC2CA:
 	ldrsh r0, [r5, r3]
 	movs r1, #1
 	movs r2, #0
-	bl sub_0800B49C
+	bl Sprite_SetAnimFrame
 	movs r1, #0
 	ldrsh r0, [r5, r1]
 	movs r1, #0x80
@@ -24926,7 +24926,7 @@ _080BC2CA:
 	ldrsh r0, [r5, r3]
 	movs r1, #1
 	movs r2, #0
-	bl sub_0800B49C
+	bl Sprite_SetAnimFrame
 	movs r1, #0
 	ldrsh r0, [r5, r1]
 	movs r1, #0x80
@@ -24981,7 +24981,7 @@ _080BC2CA:
 	ldrsh r0, [r6, r2]
 	movs r1, #1
 	movs r2, #0
-	bl sub_0800B49C
+	bl Sprite_SetAnimFrame
 	movs r3, #0
 	ldrsh r0, [r6, r3]
 	movs r1, #0x80
@@ -26144,7 +26144,7 @@ _080BCD9C:
 	movs r0, #4
 	str r0, [r5, #0x3c]
 	adds r0, r1, #0
-	bl sub_0800161C
+	bl Effect_Destroy
 	movs r0, #0x9c
 	b _080BCED4
 _080BCDB0:
@@ -26155,7 +26155,7 @@ _080BCDB4:
 	ldr r0, [r5]
 	cmp r0, #0
 	beq _080BCDC6
-	bl sub_0800161C
+	bl Effect_Destroy
 	movs r0, #0
 	str r0, [r5]
 _080BCDC6:
@@ -26292,7 +26292,7 @@ _080BCEB8:
 	movs r0, #7
 	str r0, [r5, #0x3c]
 	adds r0, r1, #0
-	bl sub_0800161C
+	bl Effect_Destroy
 	movs r0, #0x9b
 _080BCED4:
 	bl AnimBank_Unload
@@ -26311,7 +26311,7 @@ _080BCEEC:
 	ldr r0, [r5]
 	cmp r0, #0
 	beq _080BCEFE
-	bl sub_0800161C
+	bl Effect_Destroy
 	movs r0, #0
 	str r0, [r5]
 _080BCEFE:
@@ -26450,7 +26450,7 @@ _080BCFF6:
 	movs r4, #0
 	str r4, [r5, #0x3c]
 	adds r0, r1, #0
-	bl sub_0800161C
+	bl Effect_Destroy
 	movs r0, #0x9d
 	bl AnimBank_Unload
 	ldr r0, _080BD03C @ =0x030005C0
@@ -26608,7 +26608,7 @@ sub_080BD0E8:
 	bl AnimBank_Load
 	bl AdvanceFrame
 	movs r0, #0x11
-	bl sub_0803198C
+	bl PlaySong
 	bl Music_GetVolume
 	bl Snd_SetMusicVolume
 	bl AdvanceFrame
@@ -26950,7 +26950,7 @@ _080BD296:
 	str r6, [sp]
 	str r0, [sp, #4]
 	adds r0, r5, #0
-	bl sub_08080184
+	bl PlayerKongs_Spawn
 	ldr r0, _080BD46C @ =0x04000050
 	mov r1, sl
 	strh r1, [r0]
@@ -27682,7 +27682,7 @@ sub_080BD9A0:
 	ldr r0, _080BDB38 @ =0x030005C0
 	ldr r0, [r0]
 	ldr r5, [r0, #0x14]
-	bl sub_08020860
+	bl Frontend_IsFadingIn
 	cmp r0, #0
 	beq _080BD9C6
 	ldr r2, _080BDB3C @ =0x0300016C
@@ -27909,7 +27909,7 @@ _080BDB62:
 	movs r3, #0x38
 	ldrsh r0, [r5, r3]
 	movs r1, #7
-	bl sub_0800B528
+	bl Sprite_SetPalette
 	b _080BDB8A
 _080BDB7C:
 	.word gFrameCount
@@ -27917,20 +27917,20 @@ _080BDB80:
 	movs r1, #0x38
 	ldrsh r0, [r5, r1]
 	movs r1, #3
-	bl sub_0800B528
+	bl Sprite_SetPalette
 _080BDB8A:
 	movs r2, #0x3a
 	ldrsh r0, [r5, r2]
 	movs r1, #0xd
-	bl sub_0800B528
+	bl Sprite_SetPalette
 	movs r3, #0x3e
 	ldrsh r0, [r5, r3]
 	movs r1, #0xd
-	bl sub_0800B528
+	bl Sprite_SetPalette
 	movs r1, #0x3c
 	ldrsh r0, [r5, r1]
 	movs r1, #0xd
-	bl sub_0800B528
+	bl Sprite_SetPalette
 	movs r2, #0
 	ldrsh r0, [r4, r2]
 	b _080BDC04
@@ -27944,11 +27944,11 @@ _080BDBAE:
 	movs r3, #0x3a
 	ldrsh r0, [r5, r3]
 	movs r1, #7
-	bl sub_0800B528
+	bl Sprite_SetPalette
 	movs r1, #0x3e
 	ldrsh r0, [r5, r1]
 	movs r1, #7
-	bl sub_0800B528
+	bl Sprite_SetPalette
 	b _080BDBEC
 	.hword 0x0000 @ alignment padding
 _080BDBD4:
@@ -27957,25 +27957,25 @@ _080BDBD8:
 	movs r2, #0x3a
 	ldrsh r0, [r5, r2]
 	movs r1, #3
-	bl sub_0800B528
+	bl Sprite_SetPalette
 	movs r3, #0x3e
 	ldrsh r0, [r5, r3]
 	movs r1, #3
-	bl sub_0800B528
+	bl Sprite_SetPalette
 _080BDBEC:
 	movs r1, #0x38
 	ldrsh r0, [r5, r1]
 	movs r1, #0xd
-	bl sub_0800B528
+	bl Sprite_SetPalette
 	movs r2, #0x3c
 	ldrsh r0, [r5, r2]
 	movs r1, #0xd
-	bl sub_0800B528
+	bl Sprite_SetPalette
 	movs r3, #0
 	ldrsh r0, [r4, r3]
 _080BDC04:
 	movs r1, #0xd
-	bl sub_0800B528
+	bl Sprite_SetPalette
 	b _080BDC66
 _080BDC0C:
 	ldr r0, _080BDC30 @ =gFrameCount
@@ -27987,11 +27987,11 @@ _080BDC0C:
 	movs r1, #0x3c
 	ldrsh r0, [r5, r1]
 	movs r1, #7
-	bl sub_0800B528
+	bl Sprite_SetPalette
 	movs r2, #0
 	ldrsh r0, [r7, r2]
 	movs r1, #7
-	bl sub_0800B528
+	bl Sprite_SetPalette
 	b _080BDC48
 _080BDC30:
 	.word gFrameCount
@@ -27999,24 +27999,24 @@ _080BDC34:
 	movs r3, #0x3c
 	ldrsh r0, [r5, r3]
 	movs r1, #3
-	bl sub_0800B528
+	bl Sprite_SetPalette
 	movs r1, #0
 	ldrsh r0, [r7, r1]
 	movs r1, #3
-	bl sub_0800B528
+	bl Sprite_SetPalette
 _080BDC48:
 	movs r2, #0x38
 	ldrsh r0, [r5, r2]
 	movs r1, #0xd
-	bl sub_0800B528
+	bl Sprite_SetPalette
 	movs r3, #0x3a
 	ldrsh r0, [r5, r3]
 	movs r1, #0xd
-	bl sub_0800B528
+	bl Sprite_SetPalette
 	movs r1, #0x3e
 	ldrsh r0, [r5, r1]
 	movs r1, #0xd
-	bl sub_0800B528
+	bl Sprite_SetPalette
 _080BDC66:
 	pop {r4, r5, r6, r7}
 	pop {r0}
@@ -28071,7 +28071,7 @@ sub_080BDC90:
 	bl sub_08005154
 	bl AdvanceFrame
 	movs r0, #0x11
-	bl sub_0803198C
+	bl PlaySong
 	bl Music_GetVolume
 	bl Snd_SetMusicVolume
 	bl AdvanceFrame
@@ -29976,8 +29976,8 @@ _080BEB40:
 _080BEB44:
 	.word 0x04000052
 
-	thumb_func_start sub_080BEB48
-sub_080BEB48:
+	thumb_func_start SaveMessage_Update
+SaveMessage_Update:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	movs r2, #0
@@ -30049,7 +30049,7 @@ _080BEBC2:
 	ldrh r0, [r0]
 	strh r0, [r5, #0xc]
 	adds r0, r5, #0
-	bl sub_080BECEC
+	bl SaveMessage_CenterText
 	movs r0, #2
 	str r0, [r5]
 	b _080BECE2
@@ -30194,8 +30194,8 @@ _080BECE4:
 	bx r1
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_080BECEC
-sub_080BECEC:
+	thumb_func_start SaveMessage_CenterText
+SaveMessage_CenterText:
 	push {lr}
 	adds r3, r0, #0
 	movs r0, #8
@@ -31091,7 +31091,7 @@ _080BF336:
 	ldrsh r0, [r7, r3]
 	movs r2, #0
 	ldrsh r1, [r6, r2]
-	bl sub_0800B528
+	bl Sprite_SetPalette
 _080BF38C:
 	mov r3, r8
 	ldr r1, [r3]
@@ -31122,7 +31122,7 @@ _080BF38C:
 	ldrsh r0, [r7, r2]
 	movs r3, #0
 	ldrsh r1, [r6, r3]
-	bl sub_0800B528
+	bl Sprite_SetPalette
 _080BF3CC:
 	movs r1, #0
 	ldrsh r0, [r7, r1]
@@ -31909,7 +31909,7 @@ _080BF96C:
 	ldrsh r0, [r6, r4]
 	movs r5, #0
 	ldrsh r1, [r1, r5]
-	bl sub_0800B528
+	bl Sprite_SetPalette
 	b _080BFA3C
 	.hword 0x0000 @ alignment padding
 _080BF9CC:
@@ -31961,7 +31961,7 @@ _080BF9D8:
 	ldrsh r0, [r6, r4]
 	movs r2, #0
 	ldrsh r1, [r1, r2]
-	bl sub_0800B528
+	bl Sprite_SetPalette
 _080BFA36:
 	adds r0, r5, #0
 	bl Free
@@ -32445,11 +32445,11 @@ sub_080BFDC4:
 	movs r6, #0x80
 	lsls r6, r6, #1
 	adds r1, r6, #0
-	bl sub_0800B4E8
+	bl Sprite_SetFrame
 	movs r1, #0
 	ldrsh r0, [r4, r1]
 	adds r1, r6, #0
-	bl sub_0800B4E8
+	bl Sprite_SetFrame
 	movs r3, #0
 	ldrsh r0, [r5, r3]
 	movs r1, #5
@@ -32470,7 +32470,7 @@ sub_080BFDC4:
 	movs r0, #1
 	rsbs r0, r0, #0
 	strh r0, [r1]
-	bl sub_08013654
+	bl ResetBlendRegs
 	ldr r0, _080BFE7C @ =gBackground
 	ldr r0, [r0]
 	movs r4, #6

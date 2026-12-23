@@ -195,8 +195,8 @@ _080D0174:
 _080D0178:
 	.word gTerrain
 
-	thumb_func_start sub_080D017C
-sub_080D017C:
+	thumb_func_start TerrainList_ContainsPoint
+TerrainList_ContainsPoint:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -780,8 +780,8 @@ _080D05B0:
 _080D05B4:
 	.word gZoneCountPass
 
-	thumb_func_start sub_080D05B8
-sub_080D05B8:
+	thumb_func_start ZoneList_Count
+ZoneList_Count:
 	ldr r2, _080D05D0 @ =gZoneCountPass
 	ldr r1, [r2]
 	adds r1, #1
@@ -1093,10 +1093,10 @@ _080D07EC:
 _080D07F0:
 	.word gZones
 
-	thumb_func_start sub_080D07F4
-sub_080D07F4:
+	thumb_func_start Zones_IsHangRopeRowAt
+Zones_IsHangRopeRowAt:
 	push {lr}
-	bl sub_080D0808
+	bl Zones_GetHangRopeRow
 	cmp r0, #0
 	blt _080D0802
 	movs r0, #1
@@ -1107,8 +1107,8 @@ _080D0804:
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_080D0808
-sub_080D0808:
+	thumb_func_start Zones_GetHangRopeRow
+Zones_GetHangRopeRow:
 	push {r4, r5, r6, lr}
 	sub sp, #8
 	adds r6, r0, #0
@@ -1196,13 +1196,13 @@ Bios_CpuSet:
 	svc #0xb
 	bx lr
 
-	thumb_func_start Divide_sub_080D0898
-Divide_sub_080D0898:
+	thumb_func_start Bios_DivArm
+Bios_DivArm:
 	svc #7
 	bx lr
 
-	thumb_func_start Modulo_sub_080D089C
-Modulo_sub_080D089C:
+	thumb_func_start Bios_DivArmMod
+Bios_DivArmMod:
 	svc #7
 	adds r0, r1, #0
 	bx lr
@@ -1233,8 +1233,8 @@ Bios_RLUnCompWram:
 	svc #0x14
 	bx lr
 
-	thumb_func_start UpdateKeys_sub_080D08B8
-UpdateKeys_sub_080D08B8:
+	thumb_func_start Bios_SoftResetWithRamReset
+Bios_SoftResetWithRamReset:
 	ldr r3, _080D08C8 @ =0x04000208
 	movs r2, #0
 	strb r2, [r3]
@@ -1754,8 +1754,8 @@ CallViaR0:
 	bx r0
 	.hword 0x46C0 @ alignment padding
 
-	thumb_func_start sub_080D0C5C
-sub_080D0C5C:
+	thumb_func_start CallViaR1
+CallViaR1:
 	bx r1
 	.hword 0x46C0 @ alignment padding
 
@@ -1764,28 +1764,28 @@ CallViaR2:
 	bx r2
 	.hword 0x46C0 @ alignment padding
 
-	thumb_func_start sub_080D0C64
-sub_080D0C64:
+	thumb_func_start CallViaR3
+CallViaR3:
 	bx r3
 	.hword 0x46C0 @ alignment padding
 
-	thumb_func_start sub_080D0C68
-sub_080D0C68:
+	thumb_func_start CallViaR4
+CallViaR4:
 	bx r4
 	.incbin "baserom_us.gba", 0xD0C6A, 0x6
 
-	thumb_func_start sub_080D0C70
-sub_080D0C70:
+	thumb_func_start CallViaR5
+CallViaR5:
 	bx r6
 	.hword 0x46C0 @ alignment padding
 
-	thumb_func_start Player_sub_080D0C74
-Player_sub_080D0C74:
+	thumb_func_start CallViaR6
+CallViaR6:
 	bx r7
 	.incbin "baserom_us.gba", 0xD0C76, 0x1E
 
-	thumb_func_start sub_080D0C94
-sub_080D0C94:
+	thumb_func_start GameLoop_sub_080D0C94
+GameLoop_sub_080D0C94:
 	cmp r1, #0
 	beq _080D0D1C
 	push {r4}
@@ -2000,8 +2000,8 @@ _080D0DF0:
 	pop {pc}
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_080D0DFC
-sub_080D0DFC:
+	thumb_func_start GameLoop_sub_080D0DFC
+GameLoop_sub_080D0DFC:
 	cmp r1, #0
 	beq _080D0E6A
 	movs r3, #1
@@ -2170,8 +2170,8 @@ _080D0F0C:
 	pop {r4, r5, pc}
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_080D0F18
-sub_080D0F18:
+	thumb_func_start Lfsr33Step_FromThumb
+Lfsr33Step_FromThumb:
 	bx pc
 	.hword 0x46C0 @ alignment padding
 

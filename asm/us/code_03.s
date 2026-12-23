@@ -161,15 +161,15 @@ BonusIntro_Run:
 	strh r0, [r1]
 	movs r0, #0
 	movs r1, #0
-	bl sub_08000434
+	bl Camera_SetTarget
 	movs r0, #1
-	bl sub_0800044C
+	bl Camera_SetStyle
 	movs r0, #1
 	bl Camera_Init
 	movs r5, #1
 _08030160:
-	bl sub_080038A0
-	bl sub_08001F7C
+	bl nullsub_080038A0
+	bl nullsub_08001F7C
 	bl AdvanceFrame
 	bl IrisWipe_ApplyWindow
 	bl BgPalette_Flush
@@ -229,8 +229,8 @@ _080301F8:
 _08030200:
 	.word 0x03000104
 
-	thumb_func_start sub_08030204
-sub_08030204:
+	thumb_func_start BonusRoom_FindRecord
+BonusRoom_FindRecord:
 	push {lr}
 	adds r3, r0, #0
 	ldr r1, _08030218 @ =0x0854E298
@@ -338,7 +338,7 @@ _080302B8:
 	thumb_func_start sub_080302C4
 sub_080302C4:
 	push {lr}
-	bl sub_08030204
+	bl BonusRoom_FindRecord
 	cmp r0, #0
 	beq _080302D2
 	ldr r0, [r0, #0x1c]
@@ -354,7 +354,7 @@ _080302D6:
 	thumb_func_start sub_080302DC
 sub_080302DC:
 	push {lr}
-	bl sub_08030204
+	bl BonusRoom_FindRecord
 	cmp r0, #0
 	beq _080302EA
 	ldr r0, [r0, #0x20]
@@ -370,7 +370,7 @@ _080302EE:
 	thumb_func_start sub_080302F4
 sub_080302F4:
 	push {lr}
-	bl sub_08030204
+	bl BonusRoom_FindRecord
 	cmp r0, #0
 	beq _08030302
 	ldr r0, [r0, #0x24]
@@ -386,7 +386,7 @@ _08030306:
 	thumb_func_start sub_0803030C
 sub_0803030C:
 	push {lr}
-	bl sub_08030204
+	bl BonusRoom_FindRecord
 	ldr r0, [r0, #8]
 	pop {r1}
 	bx r1
@@ -394,15 +394,15 @@ sub_0803030C:
 	thumb_func_start EnterGameMode_sub_08030318
 EnterGameMode_sub_08030318:
 	push {lr}
-	bl sub_08030204
+	bl BonusRoom_FindRecord
 	ldrb r0, [r0, #0xc]
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_08030324
-sub_08030324:
+	thumb_func_start Room_IsBonusRoom
+Room_IsBonusRoom:
 	push {lr}
-	bl sub_08030204
+	bl BonusRoom_FindRecord
 	cmp r0, #0
 	beq _08030332
 	movs r0, #1
@@ -2152,7 +2152,7 @@ _08031140:
 	bl ObjVram_Alloc
 	lsls r0, r0, #1
 	strh r0, [r4]
-	bl sub_08031198
+	bl Banana_GetAnim
 	adds r7, r0, #0
 	movs r1, #0
 	ldrsh r0, [r4, r1]
@@ -2190,15 +2190,15 @@ _08031190:
 _08031194:
 	.word 0x84000020
 
-	thumb_func_start sub_08031198
-sub_08031198:
+	thumb_func_start Banana_GetAnim
+Banana_GetAnim:
 	push {r4, r5, lr}
 	movs r5, #0x16
 	ldr r4, _080311C8 @ =gBackground
 	ldr r0, [r4]
 	movs r1, #6
 	ldrsh r0, [r0, r1]
-	bl sub_08030324
+	bl Room_IsBonusRoom
 	cmp r0, #0
 	beq _080311BE
 	ldr r0, [r4]
@@ -2218,32 +2218,32 @@ _080311BE:
 _080311C8:
 	.word gBackground
 
-	thumb_func_start sub_080311CC
-sub_080311CC:
+	thumb_func_start Bananas_ShowInRect
+Bananas_ShowInRect:
 	push {r4, lr}
 	sub sp, #4
 	movs r4, #0
 	str r4, [sp]
-	bl sub_080311F4
+	bl Bananas_SetFlagsInRect
 	add sp, #4
 	pop {r4}
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_080311E0
-sub_080311E0:
+	thumb_func_start Bananas_HideInRect
+Bananas_HideInRect:
 	push {r4, lr}
 	sub sp, #4
 	movs r4, #1
 	str r4, [sp]
-	bl sub_080311F4
+	bl Bananas_SetFlagsInRect
 	add sp, #4
 	pop {r4}
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_080311F4
-sub_080311F4:
+	thumb_func_start Bananas_SetFlagsInRect
+Bananas_SetFlagsInRect:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -2471,8 +2471,8 @@ _0803139C:
 _080313A0:
 	.word gGamePaused
 
-	thumb_func_start sub_080313A4
-sub_080313A4:
+	thumb_func_start Bananas_CreateDrawSprite
+Bananas_CreateDrawSprite:
 	push {r4, lr}
 	ldr r4, _080313E4 @ =0x03000598
 	movs r0, #0
@@ -2859,7 +2859,7 @@ _0803165C:
 	lsrs r2, r2, #0x10
 	adds r0, r3, #0
 	adds r1, r5, #0
-	bl sub_0800B974
+	bl Oam_AddEntry
 	b _08031704
 _08031690:
 	.word 0x000001FF
@@ -2920,7 +2920,7 @@ _080316E8:
 	orrs r1, r2
 	ldr r7, [sp, #0x50]
 	lsrs r2, r7, #0x10
-	bl sub_0800B974
+	bl Oam_AddEntry
 _08031704:
 	movs r0, #4
 	add r8, r0
@@ -3075,7 +3075,7 @@ _080317C6:
 	lsrs r2, r2, #0x10
 	adds r0, r5, #0
 	adds r1, r6, #0
-	bl sub_0800B974
+	bl Oam_AddEntry
 _08031826:
 	ldrh r0, [r4, #2]
 	subs r0, #1
@@ -3085,7 +3085,7 @@ _08031826:
 	cmp r0, #0
 	bne _0803183A
 	strh r0, [r4]
-	bl sub_08031868
+	bl Banana_Collect
 _0803183A:
 	adds r4, #0x18
 	subs r7, #1
@@ -3111,10 +3111,10 @@ _08031860:
 _08031864:
 	.word 0x000001FF
 
-	thumb_func_start sub_08031868
-sub_08031868:
+	thumb_func_start Banana_Collect
+Banana_Collect:
 	push {lr}
-	bl sub_08031198
+	bl Banana_GetAnim
 	movs r1, #0x94
 	lsls r1, r1, #1
 	cmp r0, r1
@@ -3211,7 +3211,7 @@ BananaBunchCollected_Spawn:
 	movs r0, #0x20
 	adds r1, r3, #0
 	adds r2, r4, #0
-	bl sub_08005B30
+	bl Actor_Spawn
 	ldr r2, _08031938 @ =0x0300016C
 	movs r1, #0x9c
 	muls r1, r0, r1
@@ -3240,7 +3240,7 @@ _0803194A:
 	ldrsh r0, [r4, r1]
 	cmp r0, #0
 	beq _08031956
-	bl sub_08031868
+	bl Banana_Collect
 _08031956:
 	adds r4, #0x18
 	subs r5, #1
@@ -3277,8 +3277,8 @@ SoundVCount:
 	bx r0
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_0803198C
-sub_0803198C:
+	thumb_func_start PlaySong
+PlaySong:
 	push {r4, lr}
 	adds r4, r0, #0
 	bl Snd_GetCurrentSong
@@ -3426,7 +3426,7 @@ _08032B5E:
 	orrs r3, r0
 	ldr r0, _08032CA4 @ =0x040000BC
 	stm r0!, {r1, r2, r3}
-	bl sub_08033118
+	bl WaitForVBlankStart
 	ldr r0, _08032CEC @ =0x03003654
 	ldr r1, _08032CF0 @ =0x0854F778
 	str r1, [r0]
@@ -3508,8 +3508,8 @@ _08032BBE:
 	movs r1, #0
 	str r1, [r0]
 	bl Snd_ResetMusicChannels
-	bl Snd_sub_08033128
-	bl Snd_sub_08033138
+	bl Snd_ResetTrackPitchBends
+	bl Snd_ClearTrackVibrato
 _08032C14:
 	bl SndMix_ClearBuffer
 	ldr r0, _08032D30 @ =0x03000D48
@@ -3985,8 +3985,8 @@ Snd_SetSfxVolume:
 	str r0, [r1]
 	bx lr
 
-	thumb_func_start sub_08032F5C
-sub_08032F5C:
+	thumb_func_start Snd_GetTempo
+Snd_GetTempo:
 	ldr r1, _08033030 @ =0x0300364C
 	ldr r0, [r1]
 	bx lr
@@ -4202,8 +4202,8 @@ Snd_SetMaxMixChannels:
 	str r0, [r1]
 	bx lr
 
-	thumb_func_start sub_08033118
-sub_08033118:
+	thumb_func_start WaitForVBlankStart
+WaitForVBlankStart:
 	ldr r0, _08033278 @ =0x04000006
 _0803311A:
 	ldrb r1, [r0]
@@ -4215,8 +4215,8 @@ _08033120:
 	bne _08033120
 	mov pc, lr
 
-	thumb_func_start Snd_sub_08033128
-Snd_sub_08033128:
+	thumb_func_start Snd_ResetTrackPitchBends
+Snd_ResetTrackPitchBends:
 	movs r1, #0x20
 	lsls r1, r1, #8
 	ldr r0, _0803327C @ =0x03000D80
@@ -4227,8 +4227,8 @@ _08033130:
 	bne _08033130
 	bx lr
 
-	thumb_func_start Snd_sub_08033138
-Snd_sub_08033138:
+	thumb_func_start Snd_ClearTrackVibrato
+Snd_ClearTrackVibrato:
 	movs r1, #0
 	ldr r0, _08033280 @ =0x03000C70
 	movs r2, #0x80
