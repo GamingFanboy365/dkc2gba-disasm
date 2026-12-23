@@ -16366,7 +16366,7 @@ _080A7B32:
 	ldr r1, [r4, #4]
 	ldr r2, _080A7B48 @ =0xFFFFF800
 	adds r1, r1, r2
-	bl sub_080809B8
+	bl Effect_SpawnImpact
 _080A7B3E:
 	movs r0, #0
 	str r0, [r4, #0x28]

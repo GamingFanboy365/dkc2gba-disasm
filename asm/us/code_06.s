@@ -5340,7 +5340,7 @@ _08062730:
 	lsls r1, r1, #2
 	adds r0, r0, r1
 	ldr r0, [r0]
-	bl sub_080841E0
+	bl HotAirBalloon_DriftLeft
 	b _080627C0
 _08062778:
 	.word gPlayerData
@@ -5365,7 +5365,7 @@ _0806277C:
 	lsls r2, r2, #2
 	adds r0, r0, r2
 	ldr r0, [r0]
-	bl sub_080841F4
+	bl HotAirBalloon_DriftRight
 	b _080627C0
 _080627AC:
 	.word gPlayerData
@@ -7631,7 +7631,7 @@ _0806381A:
 	beq _0806382C
 	b _08063924
 _0806382C:
-	bl sub_08080AA4
+	bl Player_IsBelowWater
 	cmp r0, #0
 	bne _080638A0
 	movs r1, #0xbc
@@ -7931,7 +7931,7 @@ _08063A7E:
 	adds r1, #0xa0
 	str r0, [r1]
 	adds r0, r4, #0
-	bl sub_0807B594
+	bl Player_SetLevelEndSensors
 _08063A96:
 	ldr r0, [r4, #0x78]
 	movs r1, #0xd4
@@ -9746,7 +9746,7 @@ _080647F0:
 	lsls r1, r1, #2
 	adds r0, r0, r1
 	ldr r0, [r0]
-	bl sub_080841E0
+	bl HotAirBalloon_DriftLeft
 	b _08064884
 	.hword 0x0000 @ alignment padding
 _0806483C:
@@ -9772,7 +9772,7 @@ _08064840:
 	lsls r1, r1, #2
 	adds r0, r0, r1
 	ldr r0, [r0]
-	bl sub_080841F4
+	bl HotAirBalloon_DriftRight
 	b _08064884
 _08064870:
 	.word gPlayerData
@@ -11551,7 +11551,7 @@ _08065578:
 	ldr r1, [r6, #4]
 	ldr r2, _080655C4 @ =0xFFFFF400
 	adds r1, r1, r2
-	bl sub_080809B8
+	bl Effect_SpawnImpact
 	ldrh r2, [r7]
 	ldr r1, _080655C8 @ =0x0000FFFC
 	adds r0, r1, #0
@@ -11776,7 +11776,7 @@ GameLoop_State_08065714:
 	ldr r1, [r4, #4]
 	ldr r2, _08065780 @ =0xFFFFF400
 	adds r1, r1, r2
-	bl sub_080809B8
+	bl Effect_SpawnImpact
 _0806574A:
 	ldr r0, [r4]
 	asrs r0, r0, #8
@@ -11952,7 +11952,7 @@ _0806583E:
 	adds r4, r0, #0
 	cmp r4, #0
 	bne _080658CC
-	bl sub_08080AA4
+	bl Player_IsBelowWater
 	cmp r0, #0
 	beq _080658CC
 	adds r0, r7, #0
@@ -11967,7 +11967,7 @@ _080658CC:
 	ldr r0, [r0]
 	cmp r0, #0
 	bne _080658EC
-	bl sub_08080AA4
+	bl Player_IsBelowWater
 	adds r1, r0, #0
 	cmp r1, #0
 	beq _080658FE
@@ -13045,7 +13045,7 @@ _08066154:
 	ldr r1, [r5, #0x18]
 	movs r0, #0x2b
 	strh r0, [r1, #2]
-	bl PlayerKong_sub_0807B634
+	bl PlayerKong_ReadInput
 _0806616C:
 	movs r1, #0
 	ldrsh r0, [r7, r1]
@@ -14277,7 +14277,7 @@ _08066B00:
 _08066B04:
 	.word gPartnerData
 _08066B08:
-	.word sub_0807C4D8+1
+	.word DiddyPartner_KnockAway+1
 _08066B0C:
 	adds r0, r4, #0
 	adds r0, #0x24
@@ -14386,7 +14386,7 @@ _08066BDC:
 _08066BE0:
 	.word gPartnerData
 _08066BE4:
-	.word sub_0807C4D8+1
+	.word DiddyPartner_KnockAway+1
 _08066BE8:
 	adds r0, r4, #0
 	adds r0, #0x24
@@ -14565,7 +14565,7 @@ _08066D3C:
 _08066D40:
 	.word sub_08057E54+1
 _08066D44:
-	.word sub_0807C4D8+1
+	.word DiddyPartner_KnockAway+1
 _08066D48:
 	movs r4, #0
 	str r4, [r6, #0x24]
@@ -14711,7 +14711,7 @@ _08066E64:
 _08066E68:
 	.word Dixie_StateTagInSwim+1
 _08066E6C:
-	.word sub_0807C4D8+1
+	.word DiddyPartner_KnockAway+1
 _08066E70:
 	bl Snd_GetCurrentSong
 	movs r1, #1
@@ -15040,7 +15040,7 @@ _080670F4:
 _080670F8:
 	.word Dixie_StateSwim+1
 _080670FC:
-	.word sub_0807C9AC+1
+	.word DiddyPartner_StateSwim+1
 _08067100:
 	ldr r0, [r7, #0x78]
 	subs r0, #1
@@ -15111,7 +15111,7 @@ _0806716E:
 	mov r8, r2
 	cmp r0, #0
 	beq _080671D8
-	bl sub_08080AA4
+	bl Player_IsBelowWater
 	cmp r0, #0
 	bne _08067198
 	ldr r2, _08067194 @ =0x08068105
@@ -15681,7 +15681,7 @@ _08067568:
 	lsls r1, r1, #2
 	adds r0, r0, r1
 	ldr r0, [r0]
-	bl sub_080841E0
+	bl HotAirBalloon_DriftLeft
 	b _080675E4
 _080675A4:
 	.word gPlayerData
@@ -15706,7 +15706,7 @@ _080675A8:
 	lsls r2, r2, #2
 	adds r0, r0, r2
 	ldr r0, [r0]
-	bl sub_080841F4
+	bl HotAirBalloon_DriftRight
 	b _080675E4
 _080675D8:
 	.word gPlayerData
@@ -18981,7 +18981,7 @@ _08068D86:
 	lsls r1, r1, #2
 	adds r0, r0, r1
 	ldr r0, [r0]
-	bl sub_080841E0
+	bl HotAirBalloon_DriftLeft
 	b _08068DEA
 _08068DB8:
 	.word gPlayerData
@@ -19006,7 +19006,7 @@ _08068DBC:
 	lsls r2, r2, #2
 	adds r0, r0, r2
 	ldr r0, [r0]
-	bl sub_080841F4
+	bl HotAirBalloon_DriftRight
 _08068DEA:
 	ldrh r0, [r6]
 	movs r3, #0x30
@@ -19670,7 +19670,7 @@ _080692D0:
 	ldr r1, [r6, #4]
 	ldr r2, _080692F4 @ =0xFFFFF400
 	adds r1, r1, r2
-	bl sub_080809B8
+	bl Effect_SpawnImpact
 	ldr r0, [r6, #0xc]
 	movs r1, #1
 	ands r0, r1
@@ -21470,7 +21470,7 @@ _0806A048:
 	str r0, [r1]
 	bl Player_ClearTeamUpFlag
 	adds r0, r4, #0
-	bl sub_0807B594
+	bl Player_SetLevelEndSensors
 _0806A062:
 	adds r0, r5, #0
 	adds r0, #0x90
@@ -23069,7 +23069,7 @@ _0806AC86:
 	beq _0806AC98
 	ldr r0, [r5]
 	ldr r1, [r5, #4]
-	bl sub_08080890
+	bl AnimalBuddy_UpdateHudIcon
 _0806AC98:
 	adds r0, r6, #0
 	bl Actor_Destroy
@@ -27765,7 +27765,7 @@ _0806CF34:
 	lsls r1, r1, #2
 	adds r0, r0, r1
 	ldr r0, [r0]
-	bl sub_080841E0
+	bl HotAirBalloon_DriftLeft
 	b _0806CF92
 	.hword 0x0000 @ alignment padding
 _0806CF60:
@@ -27792,7 +27792,7 @@ _0806CF80:
 	lsls r2, r2, #2
 	adds r0, r0, r2
 	ldr r0, [r0]
-	bl sub_080841F4
+	bl HotAirBalloon_DriftRight
 _0806CF92:
 	adds r0, r6, #0
 	adds r0, #0x70

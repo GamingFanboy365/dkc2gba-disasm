@@ -2341,7 +2341,7 @@ _080511BE:
 	bl Hitbox_Init
 	ldr r0, [r4]
 	ldr r1, [r4, #4]
-	bl sub_080809B8
+	bl Effect_SpawnImpact
 	ldr r0, _08051200 @ =gPlayerData
 	ldr r0, [r0]
 	adds r1, r0, #0
@@ -3016,7 +3016,7 @@ _0805171A:
 	beq _08051734
 	ldr r0, [r4]
 	ldr r1, [r4, #4]
-	bl sub_080809B8
+	bl Effect_SpawnImpact
 	ldr r0, _08051740 @ =0x08051745
 	str r0, [r4, #0x20]
 _08051734:
@@ -5199,7 +5199,7 @@ _08052790:
 	lsls r0, r0, #5
 	movs r1, #0x8c
 	lsls r1, r1, #8
-	bl sub_08080890
+	bl AnimalBuddy_UpdateHudIcon
 _080527BC:
 	ldr r0, [r4, #0x28]
 	cmp r0, #0
@@ -5338,7 +5338,7 @@ _08052866:
 	adds r4, r0, #0
 	cmp r4, #0
 	bne _080528F4
-	bl sub_08080AA4
+	bl Player_IsBelowWater
 	cmp r0, #0
 	beq _080528F4
 	adds r0, r7, #0
@@ -5353,7 +5353,7 @@ _080528F4:
 	ldr r0, [r0]
 	cmp r0, #0
 	bne _08052914
-	bl sub_08080AA4
+	bl Player_IsBelowWater
 	adds r1, r0, #0
 	cmp r1, #0
 	beq _08052926
@@ -6444,7 +6444,7 @@ _08053198:
 	ldr r1, [r5, #0x18]
 	movs r0, #0x27
 	strh r0, [r1, #2]
-	bl PlayerKong_sub_0807B634
+	bl PlayerKong_ReadInput
 _080531B0:
 	movs r1, #0
 	ldrsh r0, [r7, r1]
@@ -7750,7 +7750,7 @@ _08053B24:
 	strb r0, [r1]
 	ldr r0, [r2]
 	ldr r1, [r2, #4]
-	bl sub_080809B8
+	bl Effect_SpawnImpact
 	b _08053BE4
 	.hword 0x0000 @ alignment padding
 _08053BB4:
@@ -7776,7 +7776,7 @@ _08053BD4:
 	mov r4, sl
 	ldr r0, [r4]
 	ldr r1, [r4, #4]
-	bl sub_080809B8
+	bl Effect_SpawnImpact
 _08053BE4:
 	mov r0, sl
 	adds r0, #0x2c
@@ -8574,7 +8574,7 @@ _080541EA:
 _080541F8:
 	.word 0x00002BFF
 _080541FC:
-	.word sub_08074A0C+1
+	.word LevelTarget_LaunchPrize+1
 _08054200:
 	ldr r1, [r5]
 	ldr r0, _08054220 @ =0x08074979
@@ -8594,7 +8594,7 @@ _08054204:
 	b _08054232
 	.hword 0x0000 @ alignment padding
 _08054220:
-	.word sub_08074978+1
+	.word LevelTarget_Hit+1
 _08054224:
 	.word gGameState
 _08054228:
@@ -8699,7 +8699,7 @@ _080542D4:
 	movs r0, #6
 	str r0, [r7, #0x28]
 	mov r0, sl
-	bl sub_080808C8
+	bl Effect_SpawnImpactBetween
 	b _080542FC
 _080542E8:
 	ldr r0, [sp, #0x94]
@@ -8710,7 +8710,7 @@ _080542E8:
 	str r0, [r7, #0x28]
 	mov r0, sl
 	movs r1, #0
-	bl sub_080808C8
+	bl Effect_SpawnImpactBetween
 _080542FC:
 	ldr r0, _0805430C @ =gGameState
 	adds r0, #0x80
@@ -10096,7 +10096,7 @@ sub_08054E2A:
 	strb r0, [r7, #1]
 	ldr r0, [r6]
 	mov r1, r8
-	bl sub_080808C8
+	bl Effect_SpawnImpactBetween
 	ldr r0, [r6]
 	ldr r0, [r0, #0x24]
 	cmp r0, #0x27
@@ -11569,7 +11569,7 @@ _08055AC6:
 	strb r0, [r7, #1]
 	ldr r0, [r4]
 	mov r1, r8
-	bl sub_080808C8
+	bl Effect_SpawnImpactBetween
 	ldr r0, [r6]
 	add r0, sb
 	ldr r0, [r0]
@@ -12252,7 +12252,7 @@ _080560D6:
 	str r0, [r5, #0x28]
 	ldr r0, [r4]
 	mov r1, r8
-	bl sub_080808C8
+	bl Effect_SpawnImpactBetween
 	bl sub_08057328
 _080560E4:
 	.word gPlayerData
@@ -12279,7 +12279,7 @@ _08056108:
 	str r0, [r5, #0x28]
 	ldr r0, [r4]
 	mov r1, r8
-	bl sub_080808C8
+	bl Effect_SpawnImpactBetween
 	bl sub_08057328
 _0805611C:
 	ldr r0, [r6]
@@ -12294,7 +12294,7 @@ _0805611C:
 	strb r0, [r7, #1]
 	ldr r0, [r6]
 	mov r1, r8
-	bl sub_080808C8
+	bl Effect_SpawnImpactBetween
 	ldr r0, [r6]
 	ldr r0, [r0, #0x24]
 	cmp r0, #0x27
@@ -12907,7 +12907,7 @@ _0805662C:
 	strb r0, [r7]
 	ldr r0, [r2]
 	mov r1, r8
-	bl sub_080808C8
+	bl Effect_SpawnImpactBetween
 _08056660:
 	bl sub_0809C4C8
 	bl sub_08057362
@@ -13293,7 +13293,7 @@ _08056964:
 	ldr r0, [r0]
 	mov r1, r8
 	str r2, [sp, #8]
-	bl sub_080808C8
+	bl Effect_SpawnImpactBetween
 	adds r1, r7, #0
 	adds r1, #0x24
 	movs r0, #1
@@ -13372,7 +13372,7 @@ _08056A0A:
 	ldr r0, _08056A24 @ =gPlayerActor
 	ldr r0, [r0]
 	mov r1, r8
-	bl sub_080808C8
+	bl Effect_SpawnImpactBetween
 	adds r1, r7, #0
 	adds r1, #0x54
 	b _08057180
@@ -13454,7 +13454,7 @@ _08056AAE:
 	ldr r0, _08056AE4 @ =gPlayerActor
 	ldr r0, [r0]
 	mov r1, r8
-	bl sub_080808C8
+	bl Effect_SpawnImpactBetween
 	movs r0, #1
 	strb r0, [r7, #0x1d]
 	ldr r2, [r6]
@@ -13506,7 +13506,7 @@ _08056B18:
 	ldr r0, [r0]
 	mov r1, r8
 	str r2, [sp, #8]
-	bl sub_080808C8
+	bl Effect_SpawnImpactBetween
 	adds r1, r7, #0
 	adds r1, #0x2c
 	movs r0, #1
@@ -13564,7 +13564,7 @@ _08056B8E:
 	ldr r0, [r0]
 	mov r1, r8
 	str r2, [sp, #8]
-	bl sub_080808C8
+	bl Effect_SpawnImpactBetween
 	adds r1, r7, #0
 	adds r1, #0x34
 	movs r0, #1
@@ -13650,7 +13650,7 @@ _08056C32:
 	ldr r0, _08056C74 @ =gPlayerActor
 	ldr r0, [r0]
 	mov r1, r8
-	bl sub_080808C8
+	bl Effect_SpawnImpactBetween
 	adds r1, r7, #0
 	adds r1, #0x5c
 	movs r2, #0
@@ -13709,7 +13709,7 @@ _08056CA2:
 	ldr r0, [r0]
 	mov r1, r8
 	str r2, [sp, #8]
-	bl sub_080808C8
+	bl Effect_SpawnImpactBetween
 	adds r1, r7, #0
 	adds r1, #0x3c
 	movs r0, #1
@@ -13765,7 +13765,7 @@ _08056D0E:
 	ldr r0, [r0]
 	mov r1, r8
 	str r2, [sp, #8]
-	bl sub_080808C8
+	bl Effect_SpawnImpactBetween
 	adds r1, r7, #0
 	adds r1, #0x44
 	movs r0, #1
@@ -14104,7 +14104,7 @@ _08056FB8:
 _08056FC6:
 	adds r0, r5, #0
 	mov r1, sl
-	bl sub_080873CC
+	bl KerozeneHead_TakeHit
 	cmp r0, #1
 	beq _08056FE4
 	cmp r0, #1
@@ -14578,7 +14578,7 @@ _08057328:
 	thumb_func_start sub_0805732C
 sub_0805732C:
 	mov r1, r8
-	bl sub_080808C8
+	bl Effect_SpawnImpactBetween
 	b sub_08057362
 _08057334:
 	.word gPlayerData
@@ -14946,7 +14946,7 @@ _080575D8:
 _080575DC:
 	.word gPartnerData
 _080575E0:
-	.word sub_080785C4+1
+	.word DixiePartner_KnockAway+1
 _080575E4:
 	adds r0, r4, #0
 	adds r0, #0x24
@@ -15055,7 +15055,7 @@ _080576B4:
 _080576B8:
 	.word gPartnerData
 _080576BC:
-	.word sub_080785C4+1
+	.word DixiePartner_KnockAway+1
 _080576C0:
 	adds r0, r4, #0
 	adds r0, #0x24
@@ -15222,7 +15222,7 @@ _080577FC:
 _08057800:
 	.word Dixie_State_08066590+1
 _08057804:
-	.word sub_080785C4+1
+	.word DixiePartner_KnockAway+1
 _08057808:
 	movs r4, #0
 	str r4, [r6, #0x24]
@@ -15368,7 +15368,7 @@ _08057924:
 _08057928:
 	.word Diddy_StateTagInSwim+1
 _0805792C:
-	.word sub_080785C4+1
+	.word DixiePartner_KnockAway+1
 _08057930:
 	bl Snd_GetCurrentSong
 	movs r1, #1
@@ -15697,7 +15697,7 @@ _08057BB4:
 _08057BB8:
 	.word Diddy_StateSwim+1
 _08057BBC:
-	.word sub_08078A18+1
+	.word DixiePartner_StateSwim+1
 _08057BC0:
 	ldr r0, [r7, #0x78]
 	subs r0, #1
@@ -16624,7 +16624,7 @@ _080582CE:
 	mov r8, r2
 	cmp r0, #0
 	beq _08058338
-	bl sub_08080AA4
+	bl Player_IsBelowWater
 	cmp r0, #0
 	bne _080582F8
 	ldr r2, _080582F4 @ =0x08059445
@@ -17194,7 +17194,7 @@ _080586C8:
 	lsls r1, r1, #2
 	adds r0, r0, r1
 	ldr r0, [r0]
-	bl sub_080841E0
+	bl HotAirBalloon_DriftLeft
 	b _08058744
 _08058704:
 	.word gPlayerData
@@ -17219,7 +17219,7 @@ _08058708:
 	lsls r2, r2, #2
 	adds r0, r0, r2
 	ldr r0, [r0]
-	bl sub_080841F4
+	bl HotAirBalloon_DriftRight
 	b _08058744
 _08058738:
 	.word gPlayerData
@@ -21251,7 +21251,7 @@ _0805A44E:
 	lsls r1, r1, #2
 	adds r0, r0, r1
 	ldr r0, [r0]
-	bl sub_080841E0
+	bl HotAirBalloon_DriftLeft
 	b _0805A4B2
 _0805A480:
 	.word gPlayerData
@@ -21276,7 +21276,7 @@ _0805A484:
 	lsls r2, r2, #2
 	adds r0, r0, r2
 	ldr r0, [r0]
-	bl sub_080841F4
+	bl HotAirBalloon_DriftRight
 _0805A4B2:
 	ldrh r0, [r6]
 	movs r3, #0x30
@@ -21969,7 +21969,7 @@ _0805A9C8:
 	ldr r1, [r5, #4]
 	ldr r2, _0805A9EC @ =0xFFFFF400
 	adds r1, r1, r2
-	bl sub_080809B8
+	bl Effect_SpawnImpact
 	ldr r0, [r5, #0xc]
 	movs r1, #1
 	ands r0, r1
@@ -23472,7 +23472,7 @@ _0805B4FC:
 	str r0, [r1]
 	bl Player_ClearTeamUpFlag
 	adds r0, r4, #0
-	bl sub_0807B594
+	bl Player_SetLevelEndSensors
 _0805B516:
 	adds r0, r5, #0
 	adds r0, #0x90
@@ -25071,7 +25071,7 @@ _0805C13A:
 	beq _0805C14C
 	ldr r0, [r5]
 	ldr r1, [r5, #4]
-	bl sub_08080890
+	bl AnimalBuddy_UpdateHudIcon
 _0805C14C:
 	adds r0, r6, #0
 	bl Actor_Destroy
@@ -30358,7 +30358,7 @@ _0805E890:
 	lsls r1, r1, #2
 	adds r0, r0, r1
 	ldr r0, [r0]
-	bl sub_080841E0
+	bl HotAirBalloon_DriftLeft
 	b _0805E8EE
 	.hword 0x0000 @ alignment padding
 _0805E8BC:
@@ -30385,7 +30385,7 @@ _0805E8DC:
 	lsls r1, r1, #2
 	adds r0, r0, r1
 	ldr r0, [r0]
-	bl sub_080841F4
+	bl HotAirBalloon_DriftRight
 _0805E8EE:
 	adds r0, r6, #0
 	adds r0, #0x70

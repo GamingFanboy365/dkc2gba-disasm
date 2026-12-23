@@ -2468,7 +2468,7 @@ _08044846:
 	bl sub_080303D8
 	adds r0, r6, #0
 	adds r1, r5, #0
-	bl sub_080808C8
+	bl Effect_SpawnImpactBetween
 _08044882:
 	adds r5, #0x14
 	subs r7, #1
@@ -3157,7 +3157,7 @@ _08044DC4:
 	bl sub_080303D8
 	adds r0, r6, #0
 	adds r1, r5, #0
-	bl sub_080808C8
+	bl Effect_SpawnImpactBetween
 	movs r2, #0x80
 	lsls r2, r2, #9
 	movs r0, #0x3d
@@ -3908,7 +3908,7 @@ _08045364:
 	strh r1, [r0]
 	adds r0, r6, #0
 	adds r1, r5, #0
-	bl sub_080808C8
+	bl Effect_SpawnImpactBetween
 	b _0804539E
 _0804537C:
 	mov r1, sl
@@ -3925,7 +3925,7 @@ _0804537C:
 	bl sub_080303D8
 	adds r0, r6, #0
 	adds r1, r5, #0
-	bl sub_080808C8
+	bl Effect_SpawnImpactBetween
 _0804539E:
 	adds r5, #0x14
 	subs r7, #1
@@ -9112,7 +9112,7 @@ _08047B62:
 	str r0, [r4, #0x28]
 	adds r0, r6, #0
 	adds r1, r5, #0
-	bl sub_080808C8
+	bl Effect_SpawnImpactBetween
 	b _08047B94
 _08047B76:
 	ldr r0, _08047BCC @ =gPlayerData
@@ -9128,7 +9128,7 @@ _08047B76:
 	str r0, [r4, #0x28]
 	adds r0, r6, #0
 	adds r1, r5, #0
-	bl sub_080808C8
+	bl Effect_SpawnImpactBetween
 _08047B94:
 	adds r5, #0x14
 	movs r1, #1
@@ -10122,8 +10122,8 @@ _08048316:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_0804831C
-sub_0804831C:
+	thumb_func_start KloakThrown_sub_0804831C
+KloakThrown_sub_0804831C:
 	push {r4, r5, lr}
 	adds r3, r0, #0
 	adds r4, r1, #0
@@ -10403,7 +10403,7 @@ _08048530:
 	str r0, [r4, #0x28]
 	adds r0, r6, #0
 	adds r1, r5, #0
-	bl sub_080808C8
+	bl Effect_SpawnImpactBetween
 	b _08048558
 _0804853E:
 	ldr r0, _080485A8 @ =gPlayerData
@@ -10417,7 +10417,7 @@ _0804853E:
 	str r0, [r4, #0x28]
 	adds r0, r6, #0
 	adds r1, r5, #0
-	bl sub_080808C8
+	bl Effect_SpawnImpactBetween
 _08048558:
 	adds r5, #0x14
 	movs r0, #1
@@ -11258,7 +11258,7 @@ _08048C08:
 	str r0, [r4, #0x28]
 	adds r0, r5, #0
 	adds r1, r6, #0
-	bl sub_080808C8
+	bl Effect_SpawnImpactBetween
 	b _08048C4A
 	.hword 0x0000 @ alignment padding
 _08048C2C:
@@ -11275,7 +11275,7 @@ _08048C30:
 	str r0, [r4, #0x28]
 	adds r0, r5, #0
 	adds r1, r6, #0
-	bl sub_080808C8
+	bl Effect_SpawnImpactBetween
 _08048C4A:
 	movs r1, #1
 	mov sb, r1
@@ -11301,14 +11301,14 @@ _08048C6C:
 	str r0, [r4, #0x28]
 	adds r0, r5, #0
 	adds r1, r6, #0
-	bl sub_080808C8
+	bl Effect_SpawnImpactBetween
 	b _08048CB2
 _08048C7C:
 	.word gPlayerData
 _08048C80:
 	adds r0, r4, #0
 	adds r1, r5, #0
-	bl sub_080873CC
+	bl KerozeneHead_TakeHit
 	cmp r0, #0
 	blt _08048CB2
 	cmp r0, #1
@@ -11329,7 +11329,7 @@ _08048C9A:
 	str r0, [r4, #0x28]
 	adds r0, r5, #0
 	adds r1, r6, #0
-	bl sub_080808C8
+	bl Effect_SpawnImpactBetween
 _08048CB2:
 	adds r6, #0x14
 	movs r1, #1
@@ -12108,8 +12108,8 @@ Cannonball_SpawnFragments:
 	bx r0
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start KerozeneHead_HitWithCannonball
-KerozeneHead_HitWithCannonball:
+	thumb_func_start Cannonball_IsBouncingOff
+Cannonball_IsBouncingOff:
 	push {lr}
 	ldr r1, [r0, #0x20]
 	ldr r0, _08049280 @ =0x08049055
@@ -12138,8 +12138,8 @@ _0804928E:
 	bx r1
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start KerozeneHead_ShatterCannonball
-KerozeneHead_ShatterCannonball:
+	thumb_func_start Cannonball_SetShatter
+Cannonball_SetShatter:
 	push {lr}
 	adds r1, r0, #0
 	ldr r0, [r1, #0x20]
@@ -12514,7 +12514,7 @@ _080495FC:
 	str r0, [r4, #0x28]
 	adds r0, r6, #0
 	adds r1, r5, #0
-	bl sub_080808C8
+	bl Effect_SpawnImpactBetween
 	b _08049624
 _0804960A:
 	ldr r0, _08049674 @ =gPlayerData
@@ -12528,7 +12528,7 @@ _0804960A:
 	str r0, [r4, #0x28]
 	adds r0, r6, #0
 	adds r1, r5, #0
-	bl sub_080808C8
+	bl Effect_SpawnImpactBetween
 _08049624:
 	adds r5, #0x14
 	movs r0, #1
@@ -13310,7 +13310,7 @@ _08049C82:
 	str r0, [r2, #0x28]
 	adds r0, r4, #0
 	adds r1, r5, #0
-	bl sub_080808C8
+	bl Effect_SpawnImpactBetween
 	b _08049CA8
 _08049C90:
 	ldr r0, _08049CF4 @ =gPlayerData
@@ -13323,7 +13323,7 @@ _08049C90:
 	str r0, [r2, #0x28]
 	adds r0, r4, #0
 	adds r1, r5, #0
-	bl sub_080808C8
+	bl Effect_SpawnImpactBetween
 _08049CA8:
 	adds r5, #0x14
 	movs r0, #1
@@ -18629,7 +18629,7 @@ _0804C4D6:
 	str r0, [r4, #0x28]
 	adds r0, r5, #0
 	adds r1, r6, #0
-	bl sub_080808C8
+	bl Effect_SpawnImpactBetween
 	b _0804C500
 _0804C4E6:
 	ldr r0, _0804C540 @ =gPlayerData
@@ -18643,7 +18643,7 @@ _0804C4E6:
 	str r0, [r4, #0x28]
 	adds r0, r5, #0
 	adds r1, r6, #0
-	bl sub_080808C8
+	bl Effect_SpawnImpactBetween
 _0804C500:
 	adds r6, #0x14
 	movs r0, #1
@@ -19777,7 +19777,7 @@ _0804CE3E:
 	str r0, [r4, #0x28]
 	adds r0, r5, #0
 	adds r1, r6, #0
-	bl sub_080808C8
+	bl Effect_SpawnImpactBetween
 	b _0804CE68
 _0804CE4E:
 	ldr r0, _0804CEB4 @ =gPlayerData
@@ -19791,7 +19791,7 @@ _0804CE4E:
 	str r0, [r4, #0x28]
 	adds r0, r5, #0
 	adds r1, r6, #0
-	bl sub_080808C8
+	bl Effect_SpawnImpactBetween
 _0804CE68:
 	adds r6, #0x14
 	movs r0, #1
@@ -20366,7 +20366,7 @@ _0804D292:
 	beq _0804D2A8
 	ldr r0, [r4]
 	ldr r1, [r4, #4]
-	bl sub_08080890
+	bl AnimalBuddy_UpdateHudIcon
 _0804D2A8:
 	adds r0, r4, #0
 	bl DkBarrel_BreakAndRelease
@@ -23603,7 +23603,7 @@ HeldEnemy_SetDropState:
 	bgt _0804EA72
 	cmp r2, #0x62
 	blt _0804EA72
-	bl HeldEnemy_sub_0808E254
+	bl Klobber_SetDropState
 	b _0804EA72
 _0804EA62:
 	cmp r2, #0xcc
@@ -23613,7 +23613,7 @@ _0804EA68:
 	bl ClickClack_SetDropState
 	b _0804EA72
 _0804EA6E:
-	bl HeldEnemy_sub_0809777C
+	bl KrowEgg_SetDropState
 _0804EA72:
 	pop {r0}
 	bx r0
@@ -23633,7 +23633,7 @@ HeldEnemy_SetHeldState:
 	bgt _0804EAA6
 	cmp r2, #0x62
 	blt _0804EAA6
-	bl HeldEnemy_sub_0808E2E0
+	bl Klobber_SetHeldState
 	b _0804EAA6
 _0804EA96:
 	cmp r2, #0xcc
@@ -23643,7 +23643,7 @@ _0804EA9C:
 	bl ClickClack_SetHeldState
 	b _0804EAA6
 _0804EAA2:
-	bl HeldEnemy_sub_08097788
+	bl KrowEgg_SetHeldState
 _0804EAA6:
 	pop {r0}
 	bx r0
@@ -23663,7 +23663,7 @@ HeldEnemy_SetPutDownState:
 	bgt _0804EADA
 	cmp r2, #0x62
 	blt _0804EADA
-	bl HeldEnemy_sub_0808E2EC
+	bl Klobber_SetPutDownState
 	b _0804EADA
 _0804EACA:
 	cmp r2, #0xcc
@@ -23673,7 +23673,7 @@ _0804EAD0:
 	bl ClickClack_SetPutDownState
 	b _0804EADA
 _0804EAD6:
-	bl HeldEnemy_sub_08097794
+	bl KrowEgg_SetPutDownState
 _0804EADA:
 	pop {r0}
 	bx r0
@@ -23693,7 +23693,7 @@ HeldEnemy_SetThrownState:
 	bgt _0804EB0E
 	cmp r2, #0x62
 	blt _0804EB0E
-	bl HeldEnemy_sub_0808E2F8
+	bl Klobber_SetThrownState
 	b _0804EB0E
 _0804EAFE:
 	cmp r2, #0xcc
@@ -23703,7 +23703,7 @@ _0804EB04:
 	bl ClickClack_SetThrownState
 	b _0804EB0E
 _0804EB0A:
-	bl HeldEnemy_sub_080977A0
+	bl KrowEgg_SetThrownState
 _0804EB0E:
 	pop {r0}
 	bx r0
@@ -24223,7 +24223,7 @@ _0804EEDC:
 	bl SkullCart_FindCartHit
 	adds r0, r5, #0
 	adds r1, r6, #0
-	bl sub_080808C8
+	bl Effect_SpawnImpactBetween
 _0804EEF0:
 	adds r6, #0x14
 	subs r7, #1
@@ -24403,8 +24403,8 @@ _0804F024:
 _0804F028:
 	.word gPartnerActor
 
-	thumb_func_start sub_0804F02C
-sub_0804F02C:
+	thumb_func_start SkullCartB_sub_0804F02C
+SkullCartB_sub_0804F02C:
 	ldr r0, _0804F03C @ =gPlayerData
 	ldr r0, [r0]
 	movs r1, #0x84
@@ -24544,7 +24544,7 @@ SkullCart_FollowTrack:
 	ldr r0, [r4, #0x10]
 	cmp r0, #0
 	bne _0804F130
-	bl SkullCart_sub_08084C58
+	bl Kackle_Stop
 _0804F130:
 	movs r0, #0x80
 	lsls r0, r0, #1
@@ -25446,7 +25446,7 @@ _0804F7EE:
 	ldr r0, [r6, #0x18]
 	cmp r0, #0
 	bne _0804F806
-	bl SkullCart_sub_08084C58
+	bl Kackle_Stop
 _0804F806:
 	movs r1, #0x80
 	lsls r1, r1, #1

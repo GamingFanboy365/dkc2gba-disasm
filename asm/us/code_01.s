@@ -32403,7 +32403,7 @@ sub_0801FF48:
 	adds r0, #0xa4
 	str r4, [r0]
 _0801FF64:
-	bl sub_080923AC
+	bl KRool_StopSfx
 	pop {r4, r5}
 	pop {r0}
 	bx r0
