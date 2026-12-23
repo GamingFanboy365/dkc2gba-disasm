@@ -1784,8 +1784,8 @@ CallViaR6:
 	bx r7
 	.incbin "baserom_us.gba", 0xD0C76, 0x1E
 
-	thumb_func_start GameLoop_sub_080D0C94
-GameLoop_sub_080D0C94:
+	thumb_func_start KlubbaChallenge_sub_080D0C94
+KlubbaChallenge_sub_080D0C94:
 	cmp r1, #0
 	beq _080D0D1C
 	push {r4}
@@ -2000,8 +2000,8 @@ _080D0DF0:
 	pop {pc}
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start GameLoop_sub_080D0DFC
-GameLoop_sub_080D0DFC:
+	thumb_func_start Flights_sub_080D0DFC
+Flights_sub_080D0DFC:
 	cmp r1, #0
 	beq _080D0E6A
 	movs r3, #1

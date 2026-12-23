@@ -9896,8 +9896,8 @@ _080048D4:
 _080048D8:
 	.word 0x7FFFFFFF
 
-	thumb_func_start GameLoop_sub_080048DC
-GameLoop_sub_080048DC:
+	thumb_func_start Flights_sub_080048DC
+Flights_sub_080048DC:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -11036,8 +11036,8 @@ _0800512C:
 _08005130:
 	.word gActorClasses
 
-	thumb_func_start GameLoop_sub_08005134
-GameLoop_sub_08005134:
+	thumb_func_start sub_08005134
+sub_08005134:
 	push {r4, lr}
 	ldr r4, _08005150 @ =0x030004B0
 	ldr r0, [r4, #8]

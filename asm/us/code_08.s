@@ -18842,8 +18842,8 @@ _08088CA8:
 _08088CAC:
 	.word KingZing_StateNone+1
 
-	thumb_func_start KingZing_UpdateBuzzSfx
-KingZing_UpdateBuzzSfx:
+	thumb_func_start KingZing_UpdateWingSfx
+KingZing_UpdateWingSfx:
 	push {r4, lr}
 	adds r3, r0, #0
 	ldr r4, _08088CE0 @ =0x03003670
@@ -18892,7 +18892,7 @@ _08088D04:
 	str r0, [r2, #0x5c]
 	adds r0, r2, #0
 	adds r0, #0x58
-	bl KingZing_StopBuzzSfx
+	bl KingZing_StopWingSfx
 	b _08088D32
 _08088D12:
 	ldr r0, [r2, #0x50]
@@ -18952,7 +18952,7 @@ _08088D6E:
 	adds r0, r4, #0
 	bl KingZing_HandleContacts
 	adds r0, r4, #0
-	bl KingZing_UpdateBuzzSfx
+	bl KingZing_UpdateWingSfx
 	ldr r1, [r5]
 	ldr r0, [r1, #0x50]
 	cmp r0, #0
@@ -19011,10 +19011,10 @@ KingZing_Destroy:
 _08088DE6:
 	ldr r0, [r4]
 	adds r0, #0x58
-	bl KingZing_StopBuzzSfx
+	bl KingZing_StopWingSfx
 	ldr r0, [r4]
 	adds r0, #0x60
-	bl KingZing_StopBuzzSfx
+	bl KingZing_StopWingSfx
 	pop {r4}
 	pop {r0}
 	bx r0
@@ -19594,7 +19594,7 @@ sub_0808921C:
 	beq _08089234
 	adds r0, r1, #0
 	adds r0, #0x58
-	bl KingZing_StopBuzzSfx
+	bl KingZing_StopWingSfx
 _08089234:
 	ldr r1, [r5]
 	ldr r0, [r1, #0x60]
@@ -19602,7 +19602,7 @@ _08089234:
 	beq _08089244
 	adds r0, r1, #0
 	adds r0, #0x60
-	bl KingZing_StopBuzzSfx
+	bl KingZing_StopWingSfx
 _08089244:
 	pop {r4, r5}
 	pop {r0}
@@ -19867,8 +19867,8 @@ _0808943C:
 _08089444:
 	.word 0xFFFFFDE2
 
-	thumb_func_start KingZing_StopBuzzSfx
-KingZing_StopBuzzSfx:
+	thumb_func_start KingZing_StopWingSfx
+KingZing_StopWingSfx:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	ldr r0, [r4]
@@ -20758,7 +20758,7 @@ _08089B04:
 	bl sub_08088F74
 	ldr r0, [r4]
 	adds r0, #0x60
-	bl KingZing_StopBuzzSfx
+	bl KingZing_StopWingSfx
 	b _08089B56
 	.hword 0x0000 @ alignment padding
 _08089B2C:
@@ -29039,7 +29039,7 @@ _0808DC1A:
 	movs r1, #1
 	ands r2, r1
 	adds r1, r3, #0
-	bl KloakThrown_sub_0809F018
+	bl Zinger_SpawnThrown
 	adds r0, r5, #0
 	bl Actor_Destroy
 _0808DC2E:
@@ -29056,7 +29056,7 @@ _0808DC2E:
 	ldr r2, [r5, #0xc]
 	movs r3, #1
 	ands r2, r3
-	bl KloakThrown_sub_0809F018
+	bl Zinger_SpawnThrown
 	adds r0, r5, #0
 	bl Actor_Destroy
 _0808DC52:
@@ -29128,7 +29128,7 @@ _0808DCE8:
 	ldr r2, [r5, #0xc]
 	movs r3, #1
 	ands r2, r3
-	bl KloakThrown_sub_0809F018
+	bl Zinger_SpawnThrown
 	b _0808DD2E
 _0808DCF8:
 	ldr r0, [r5]
@@ -29136,7 +29136,7 @@ _0808DCF8:
 	ldr r2, [r5, #0xc]
 	movs r3, #1
 	ands r2, r3
-	bl KloakThrown_sub_0809DB1C
+	bl Spiny_SpawnThrown
 	b _0808DD2E
 _0808DD08:
 	ldr r0, [r5]

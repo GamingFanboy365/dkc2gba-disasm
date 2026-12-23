@@ -239,7 +239,7 @@
 080044AC GameMode_sub_080044AC           ; auto.
 08004648 PathFollower_Init               ; [dkc3 global 0.97]
 0800468C MapNav_Step                     ; [dkc3 global 0.80]
-080048DC GameLoop_sub_080048DC           ; auto.
+080048DC Flights_sub_080048DC            ; auto.
 08004958 GameLoop_sub_08004958           ; auto.
 08004A40 GameLoop_sub_08004A40           ; auto.
 08004A68 GameLoop_sub_08004A68           ; auto.
@@ -250,7 +250,6 @@
 0800500C PlacementList_ReleaseSaved      ; [dkc3 global 0.80]
 0800504C EnterGameMode_sub_0800504C      ; auto.
 080050EC EnterLevel_sub_080050EC         ; auto.
-08005134 GameLoop_sub_08005134           ; auto.
 080052FC Actors_UpdateStreaming          ; [dkc3 call 1.00]
 080059FC MessageScroll_sub_080059FC      ; auto.
 08005B30 Actor_Spawn                     ; (class, x, y): runs the class init from gActorClasses, returns the actor index
@@ -497,7 +496,7 @@
 08012D68 HDma_Init                       ; [dkc3 exact 1.00]
 08012D8C HDma_ResetAll                   ; [dkc3 global 0.97]
 08012DE0 HDma_Setup                      ; [dkc3 global 0.88]
-08012EB0 GameLoop_sub_08012EB0           ; auto.
+08012EB0 Ending_sub_08012EB0             ; auto.
 08012EE0 HDma_SwapBuffers                ; [dkc3 exact 1.00]
 08012F00 HDma_FrameUpdate                ; [dkc3 exact 1.00]
 08012F4C HDma_Stop                       ; [dkc3 exact 1.00]
@@ -542,14 +541,11 @@
 0801456C GameLoop_sub_0801456C           ; auto.
 08014594 GameLoop_sub_08014594           ; auto.
 0801466C GameLoop_sub_0801466C           ; auto.
-080146FC GameLoop_sub_080146FC           ; auto.
 080148FC GameLoop_sub_080148FC           ; auto.
 08014934 IrqVBlank_sub_08014934          ; auto.
 08014D68 SpriteWave_Free                 ; [dkc3 global 0.77]
-080159E4 GameLoop_sub_080159E4           ; auto.
-08015A5C GameLoop_sub_08015A5C           ; auto.
-08015AA0 GameLoop_sub_08015AA0           ; auto.
-08015ABC GameLoop_sub_08015ABC           ; auto.
+08015A5C Flights_sub_08015A5C            ; auto.
+08015AA0 Flights_sub_08015AA0            ; auto.
 08015E7C Particles_BuildOam              ; [dkc3 global 0.89]
 08015F20 Grid_Create                     ; [dkc3 global 1.00]
 08015F94 Grid_Destroy                    ; [dkc3 exact 1.00]
@@ -571,7 +567,7 @@
 0801648C NpcWrinkly_Init                 ; actor class 243
 080164F0 NpcWrinkly_Update               ; actor class 243
 080164FC NpcWrinkly_Destroy              ; actor class 243
-08016510 GameLoop_sub_08016510           ; auto.
+08016510 Intro_sub_08016510              ; auto.
 08016644 NpcWrinkly_State_08016644       ; auto.
 08016690 GameLoop_sub_08016690           ; auto.
 080166C8 NpcKlubba_Init                  ; actor class 252
@@ -777,16 +773,15 @@
 08023574 GameLoop_sub_08023574           ; auto.
 08023688 GameLoop_sub_08023688           ; auto.
 08023740 GameLoop_sub_08023740           ; auto.
-080237C0 GameLoop_sub_080237C0           ; auto.
-080237CC GameLoop_sub_080237CC           ; auto.
+080237C0 KlubbaChallenge_sub_080237C0    ; auto.
+080237CC KlubbaChallenge_sub_080237CC    ; auto.
 080237D8 WorldMapKong_Init               ; actor class 303
 08023880 WorldMapKong_Update             ; actor class 303
 080238D0 WorldMapKong_Destroy            ; actor class 303
 080238D4 WorldMapKong_sub_080238D4       ; auto.
 080239C0 WorldMapKong_State_080239C0     ; auto.
-08023E2C GameLoop_sub_08023E2C           ; auto.
+08023E2C KlubbaChallenge_sub_08023E2C    ; auto.
 08023E3C GameLoop_sub_08023E3C           ; auto.
-08023E6C GameLoop_sub_08023E6C           ; auto.
 0802429C GameLoop_sub_0802429C           ; auto.
 08024494 GameLoop_sub_08024494           ; auto.
 08024550 GameLoop_sub_08024550           ; auto.
@@ -1457,6 +1452,7 @@
 0804FA9C TargetTerrorGate_Init           ; actor class 178
 0804FB10 TargetTerrorGate_Update         ; actor class 178
 0804FB40 TargetTerrorGate_Destroy        ; actor class 178
+0804FB44 TargetLight_sub_0804FB44        ; auto.
 0804FBA0 TargetTerrorGate_StateOpening   ; [read]
 0804FBE0 TargetTerrorGate_StateClosing   ; [read]
 0804FC18 TargetTerrorGate_StateOpen      ; [read]
@@ -1920,7 +1916,7 @@
 08073DB0 CapturedDonkeyKong_Init         ; actor class 225
 08073E2C CapturedDonkeyKong_Update       ; actor class 225
 08073ED8 CapturedDonkeyKong_Destroy      ; actor class 225
-08073F30 GameLoop_sub_08073F30           ; auto.
+08073F30 Intro_sub_08073F30              ; auto.
 08074518 GoldenFeather_Init              ; actor class 88
 080745BC GoldenFeather_Update            ; actor class 88
 08074608 GoldenFeather_Destroy           ; actor class 88
@@ -2493,7 +2489,7 @@
 08088AD0 StrongholdStatue_StateBurst     ; [read]
 08088B90 StrongholdStatue_HandleContacts ; [read]
 08088BD8 KingZing_Init                   ; actor class 212
-08088CB0 KingZing_UpdateBuzzSfx          ; [read]
+08088CB0 KingZing_UpdateWingSfx          ; [read]
 08088D50 KingZing_Update                 ; actor class 212
 08088DD0 KingZing_Destroy                ; actor class 212
 08088E00 EnterLevel_sub_08088E00         ; auto.
@@ -2501,7 +2497,7 @@
 08088E9C KingZing_HandleContacts         ; [read]
 08089270 KingZing_SteerToPlayer          ; [read]
 08089330 KingZing_FireStingers           ; [read]
-08089448 KingZing_StopBuzzSfx            ; [read]
+08089448 KingZing_StopWingSfx            ; [read]
 08089464 KingZing_SpawnPoof              ; [read]
 080894F4 KingZing_StateNone              ; [read]
 080895AC KingZing_AnimateFlight          ; [read]
@@ -2745,7 +2741,7 @@
 08092BA4 KRool_StateVacuum               ; [read]
 08092E88 KRool_StateShoot                ; [read]
 080931C4 KRool_StateHitByCannonball      ; [read]
-08094238 GameLoop_State_08094238         ; auto.
+08094238 Ending_State_08094238           ; auto.
 08094380 PlayerKong_sub_08094380         ; auto.
 080943F8 PlayerKong_State_080943F8       ; auto.
 08094B1C EnterLevel_sub_08094B1C         ; auto.
@@ -2864,51 +2860,72 @@
 08097F98 Kruncha_Init107                 ; actor class 107
 08097FE0 Kruncha_Update                  ; actor class 106, 107
 08098020 Kruncha_Destroy                 ; actor class 106, 107
-0809802C Kruncha_sub_0809802C            ; auto.
-08098080 Kruncha_State_08098080          ; auto.
-080981C8 Kruncha_State_080981C8          ; auto.
-0809825C Kruncha_State_0809825C          ; auto.
-08098330 Kruncha_State_08098330          ; auto.
+0809802C Kruncha_UpdateAngryFlash        ; [read]
+08098080 Kruncha_StateWait               ; [read]
+080980B0 Kruncha_StateWalk               ; [read]
+0809814C Kruncha_StateTurn               ; [read]
+080981C8 Kruncha_StateGetAngry           ; [read]
+0809825C Kruncha_StateAngry              ; [read]
+08098330 Kruncha_StateDefeated           ; [read]
 080983FC EnterLevel_sub_080983FC         ; auto.
 0809841C Kudgel_Init                     ; actor class 210
 080984CC Kudgel_Update                   ; actor class 210
 080984FC Kudgel_Destroy                  ; actor class 210
-08098510 Kudgel_sub_08098510             ; auto.
+08098510 Kudgel_HandleMessage            ; [read]
 0809859C Kudgel_sub_0809859C             ; auto.
 080985E0 Kudgel_State_080985E0           ; auto.
-080985F0 Kudgel_State_080985F0           ; auto.
-08098FE4 Kutlass_sub_08098FE4            ; auto.
-080990BC Kutlass_sub_080990BC            ; auto.
+080985F0 Kudgel_StateNone                ; [read]
+08098FE4 Kutlass_HandleContacts          ; [read]
+080990BC Kutlass_InitCommon              ; [read]
 080991BC Kutlass_Init141                 ; actor class 141
 080991C8 Kutlass_Init142                 ; actor class 142
 080991DC Kutlass_Update                  ; actor class 141, 142
 08099218 Kutlass_Destroy                 ; actor class 141, 142
-080993D0 Kutlass_State_080993D0          ; auto.
-08099758 Kutlass_State_08099758          ; auto.
-0809982C Lockjaw_sub_0809982C            ; auto.
-080998D0 Lockjaw_sub_080998D0            ; auto.
+08099234 Kutlass_IsPlayerInSwingRange    ; [read]
+08099288 Kutlass_IsPlayerNear            ; [read]
+080992DC Kutlass_ResumeWalk              ; [read]
+08099354 Kutlass_StateWalk               ; [read]
+080993D0 Kutlass_StateFall               ; [read]
+08099420 Kutlass_StateTurn               ; [read]
+0809949C Kutlass_StateCharge             ; [read]
+08099550 Kutlass_StateWindUp             ; [read]
+08099624 Kutlass_StateSwing              ; [read]
+08099704 Kutlass_StateRecover            ; [read]
+08099758 Kutlass_StateDefeated           ; [read]
+0809982C Lockjaw_HandleContacts          ; [read]
+080998D0 Lockjaw_InitCommon              ; [read]
 08099968 Lockjaw_Init                    ; actor class 125
 08099984 Lockjaw_Update                  ; actor class 125
 080999C0 Lockjaw_Destroy                 ; actor class 125
-08099EAC Lockjaw_State_08099EAC          ; auto.
-08099F60 MiniNecky_sub_08099F60          ; auto.
-0809A00C MiniNecky_sub_0809A00C          ; auto.
+080999D8 Lockjaw_IsPlayerInSight         ; [read]
+08099A20 Lockjaw_StartAttack             ; [read]
+08099A70 Lockjaw_StateSwim               ; [read]
+08099B58 Lockjaw_StateTurn               ; [read]
+08099BC4 Lockjaw_StateAttackTurn         ; [read]
+08099C94 Lockjaw_StateBackUp             ; [read]
+08099D64 Lockjaw_StateLunge              ; [read]
+08099EAC Lockjaw_StateDefeated           ; [read]
+08099F60 MiniNecky_HandleContacts        ; [read]
+0809A00C MiniNecky_InitCommon            ; [read]
 0809A0C0 MiniNecky_Init                  ; actor class 139
 0809A0CC MiniNecky_Update                ; actor class 139
 0809A104 MiniNecky_Destroy               ; actor class 139
-0809A13C MiniNecky_State_0809A13C        ; auto.
-0809A194 MiniNecky_State_0809A194        ; auto.
-0809A290 MiniNecky_State_0809A290        ; auto.
-0809A320 MiniNecky_State_0809A320        ; auto.
-0809A3DC MiniNecky_State_0809A3DC        ; auto.
-0809A4CC MiniNecky_State_0809A4CC        ; auto.
-0809A5FC Neek_sub_0809A5FC               ; auto.
-0809A6D4 Neek_sub_0809A6D4               ; auto.
+0809A13C MiniNecky_StateWait             ; [read]
+0809A194 MiniNecky_StateFlyIn            ; [read]
+0809A290 MiniNecky_StateHover            ; [read]
+0809A320 MiniNecky_StateBackUp           ; [read]
+0809A3DC MiniNecky_StateSwoop            ; [read]
+0809A4CC MiniNecky_StateDefeated         ; [read]
+0809A5FC Neek_HandleContacts             ; [read]
+0809A6D4 Neek_InitCommon                 ; [read]
 0809A780 Neek_Init96                     ; actor class 96
 0809A79C Neek_Init97                     ; actor class 97
 0809A7B8 Neek_Update                     ; actor class 96, 97
 0809A828 Neek_Destroy                    ; actor class 96, 97
-0809A9A8 Neek_State_0809A9A8             ; auto.
+0809A840 Neek_StateWalk                  ; [read]
+0809A92C Neek_StateTurn                  ; [read]
+0809A9A8 Neek_StateDefeated              ; [read]
+0809AAC0 Decor_InitCommon                ; [read]
 0809AB38 DecorLavaBubbles_Init           ; actor class 255
 0809AB58 DecorHoneyGrub_Init             ; actor class 256
 0809AB70 DecorHoneyDrip_Init             ; actor class 257
@@ -2916,18 +2933,24 @@
 0809ABCC DecorTorch_Init                 ; actor class 258
 0809ABF8 DecorFlame_Init                 ; actor class 259
 0809AC24 DecorKroctreeSpray_Init         ; actor class 260
-0809AD94 DecorPirateFlag_State_0809AD94  ; auto.
-0809ADA4 DecorHoneyDrip_State_0809ADA4   ; auto.
-0809ADB4 DecorLavaBubbles_State_0809ADB4 ; auto.
-0809AEA4 DecorKroctreeSpray_State_0809AEA4; auto.
+0809AD94 DecorPirateFlag_StateAnimate    ; [read]
+0809ADA4 DecorHoneyDrip_StateAnimate     ; [read]
+0809ADB4 DecorLavaBubbles_StateAnimate   ; [read]
+0809AE70 DecorFlame_StateBurn            ; [read]
+0809AEA4 DecorKroctreeSpray_StateAnimate ; [read]
+0809AEDC DecorHoneyGrub_StateHidden      ; [read]
+0809AF0C DecorHoneyGrub_StateOut         ; [read]
+0809AF28 DecorHoneyGrub_StateRetreat     ; [read]
+0809AF60 DecorHoneyGrub_StateEmerge      ; [read]
+0809AF98 DecorHoneyGrub_StatePeek        ; [read]
 0809AFD0 PlusBarrel_Init                 ; actor class 182
 0809B020 PlusBarrel_Update               ; actor class 182
 0809B060 PlusBarrel_Destroy              ; actor class 182
 0809B064 MinusBarrel_Init                ; actor class 183
 0809B0B4 MinusBarrel_Update              ; actor class 183
 0809B0F4 MinusBarrel_Destroy             ; actor class 183
-0809B0F8 Puftup_sub_0809B0F8             ; auto.
-0809B1A8 Puftup_sub_0809B1A8             ; auto.
+0809B0F8 Puftup_HandleContacts           ; [read]
+0809B1A8 Puftup_InitCommon               ; [read]
 0809B21C Puftup_Init126                  ; actor class 126
 0809B240 Puftup_Init127                  ; actor class 127
 0809B258 Puftup_Init128                  ; actor class 128
@@ -2937,89 +2960,109 @@
 0809B330 Puftup_Update                   ; actor class 126, 127, 128, 129, 130, 131
 0809B370 Puftup_Destroy                  ; actor class 126, 127, 128, 129, 130, 131
 0809B388 Puftup_sub_0809B388             ; auto.
-0809B5F8 Puftup_sub_0809B5F8             ; auto.
-0809B648 Puftup_sub_0809B648             ; auto.
-0809B708 Puftup_State_0809B708           ; auto.
-0809B73C Puftup_State_0809B73C           ; auto.
-0809B764 Puftup_State_0809B764           ; auto.
-0809B89C Puftup_State_0809B89C           ; auto.
-0809B8E8 Puftup_State_0809B8E8           ; auto.
-0809B950 Puftup_State_0809B950           ; auto.
-0809BAA8 Puftup_State_0809BAA8           ; auto.
+0809B40C Puftup_sub_0809B40C             ; auto.
+0809B4DC Puftup_sub_0809B4DC             ; auto.
+0809B50C Puftup_sub_0809B50C             ; auto.
+0809B530 Puftup_sub_0809B530             ; auto.
+0809B5A0 Puftup_sub_0809B5A0             ; auto.
+0809B5E4 Puftup_sub_0809B5E4             ; auto.
+0809B5F8 Puftup_IsPlayerInBurstRange     ; [read]
+0809B648 Puftup_IsPlayerNear             ; [read]
+0809B690 Puftup_StateSwim                ; [read]
+0809B708 Puftup_StateSwimNoBob           ; [read]
+0809B73C Puftup_StateIdle                ; [read]
+0809B764 Puftup_StateDrift               ; [read]
+0809B778 Puftup_StateRise                ; [read]
+0809B834 Puftup_StateFloatAtTop          ; [read]
+0809B89C Puftup_StateWaitForPlayer       ; [read]
+0809B8E8 Puftup_StateInflate             ; [read]
+0809B950 Puftup_StateBurst               ; [read]
+0809BA3C Puftup_StateTurn                ; [read]
+0809BAA8 Puftup_StateDefeated            ; [read]
+0809BB88 PuftupSpine_Spawn               ; [read]
 0809BBD0 PuftupSpine_Init                ; actor class 132
 0809BC20 PuftupSpine_Update              ; actor class 132
 0809BC40 PuftupSpine_Destroy             ; actor class 132
 0809BC44 TargetLight_Init                ; actor class 180
 0809BCA0 TargetLight_Update              ; actor class 180
 0809BCAC TargetLight_Destroy             ; actor class 180
+0809BCB0 TargetLight_StateOn             ; [read]
+0809BCE4 TargetLight_StateOff            ; [read]
+0809BD18 TargetLight_StateDelayOn        ; [read]
+0809BD60 TargetLight_StateDelayOff       ; [read]
 0809BDA8 StartLight_Init                 ; actor class 189
 0809BE70 StartLight_Update               ; actor class 189
 0809BE80 StartLight_Destroy              ; actor class 189
 0809BEB4 SkullCartB_sub_0809BEB4         ; auto.
 0809BF0C SkullCartB_sub_0809BF0C         ; auto.
 0809C018 SkullCartB_sub_0809C018         ; auto.
-0809C124 StartLight_State_0809C124       ; auto.
-0809C15C StartLight_State_0809C15C       ; auto.
-0809C1C4 StartLight_State_0809C1C4       ; auto.
-0809C250 StartLight_State_0809C250       ; auto.
+0809C124 StartLight_StateWait            ; [read]
+0809C15C StartLight_StateDescend         ; [read]
+0809C1C4 StartLight_StateCountdown       ; [read]
+0809C250 StartLight_StateLeave           ; [read]
 0809C2AC SkullCartB_State_0809C2AC       ; auto.
+0809C358 StartLight_StateDone            ; [read]
 0809C510 Level_sub_0809C510              ; auto.
 0809C6D8 GhostRope_Init                  ; actor class 74
 0809C728 GhostRope_Update                ; actor class 74
 0809C748 GhostRope_Destroy               ; actor class 74
-0809C74C GhostRope_sub_0809C74C          ; auto.
-0809C760 GhostRope_sub_0809C760          ; auto.
+0809C74C GhostRope_ReadPlacement         ; [read]
+0809C760 GhostRope_HandleMessage         ; [read]
+0809C768 GhostRope_StateHidden           ; [read]
+0809C7A0 GhostRope_StateFadeIn           ; [read]
+0809C7F8 GhostRope_StateSolid            ; [read]
+0809C83C GhostRope_StateFadeOut          ; [read]
 0809C96C Cattail_Init                    ; actor class 72
 0809C9C8 Cattail_Update                  ; actor class 72
 0809CA6C Cattail_Destroy                 ; actor class 72
-0809CA70 Cattail_sub_0809CA70            ; auto.
-0809CA80 Cattail_sub_0809CA80            ; auto.
+0809CA70 Cattail_ReadPlacement           ; [read]
+0809CA80 Cattail_HandleMessage           ; [read]
 0809CA88 Screech_Init                    ; actor class 147
 0809CB88 Screech_Update                  ; actor class 147
 0809CBB4 Screech_Destroy                 ; actor class 147
-0809CBD0 Screech_sub_0809CBD0            ; auto.
+0809CBD0 Screech_DrawTimer               ; [read]
 0809CC6C Screech_sub_0809CC6C            ; auto.
 0809CC7C Screech_sub_0809CC7C            ; auto.
 0809CC8C Screech_sub_0809CC8C            ; auto.
-0809CDF4 Screech_sub_0809CDF4            ; auto.
-0809CE60 Screech_sub_0809CE60            ; auto.
-0809CE7C Screech_sub_0809CE7C            ; auto.
-0809CEE0 Screech_sub_0809CEE0            ; auto.
+0809CDF4 Screech_AnimateFlight           ; [read]
+0809CE60 Screech_StartTurn               ; [read]
+0809CE7C Screech_ShowResult              ; [read]
+0809CEE0 Screech_DrawResult              ; [read]
 0809CF58 Screech_sub_0809CF58            ; auto.
-0809CF90 Screech_State_0809CF90          ; auto.
-0809CFC0 Screech_State_0809CFC0          ; auto.
-0809D050 Screech_State_0809D050          ; auto.
-0809D148 Screech_State_0809D148          ; auto.
-0809D19C Screech_State_0809D19C          ; auto.
-0809D240 Screech_State_0809D240          ; auto.
-0809D2A8 Screech_State_0809D2A8          ; auto.
-0809D41C Shuri_sub_0809D41C              ; auto.
-0809D44C Shuri_sub_0809D44C              ; auto.
-0809D4FC Shuri_sub_0809D4FC              ; auto.
+0809CF90 Screech_StateWaitCamera         ; [read]
+0809CFC0 Screech_StateShowStartLight     ; [read]
+0809D050 Screech_StateCountdown          ; [read]
+0809D148 Screech_StateStart              ; [read]
+0809D19C Screech_StateRace               ; [read]
+0809D240 Screech_StateFinishGlide        ; [read]
+0809D2A8 Screech_StateFinished           ; [read]
+0809D41C Shuri_InitSpin                  ; [read]
+0809D44C Shuri_HandleContacts            ; [read]
+0809D4FC Shuri_InitCommon                ; [read]
 0809D550 Shuri_Init137                   ; actor class 137
 0809D574 Shuri_Init138                   ; actor class 138
 0809D5B8 Shuri_Init135                   ; actor class 135, 136
 0809D6C8 Shuri_Update                    ; actor class 135, 136, 137, 138
 0809D72C Shuri_Destroy135                ; actor class 135, 136, 137
 0809D754 Shuri_Destroy138                ; actor class 138
-0809D77C Shuri_sub_0809D77C              ; auto.
-0809D7C4 Shuri_State_0809D7C4            ; auto.
-0809D7F0 Shuri_State_0809D7F0            ; auto.
-0809D848 Shuri_State_0809D848            ; auto.
-0809D8B8 Shuri_State_0809D8B8            ; auto.
-0809D920 Shuri_State_0809D920            ; auto.
-0809D954 Shuri_State_0809D954            ; auto.
-0809DA44 Spiny_sub_0809DA44              ; auto.
-0809DB1C KloakThrown_sub_0809DB1C        ; auto.
-0809DB80 Spiny_sub_0809DB80              ; auto.
+0809D77C Shuri_IsPlayerNear              ; [read]
+0809D7C4 Shuri_StateWait                 ; [read]
+0809D7F0 Shuri_StateSpinUp               ; [read]
+0809D848 Shuri_StateLunge                ; [read]
+0809D8B8 Shuri_StateFly                  ; [read]
+0809D920 Shuri_StateFollowPath           ; [read]
+0809D954 Shuri_StateDefeated             ; [read]
+0809DA44 Spiny_HandleContacts            ; [read]
+0809DB1C Spiny_SpawnThrown               ; [read]
+0809DB80 Spiny_InitCommon                ; [read]
 0809DC38 Spiny_Init110                   ; actor class 110
 0809DC88 Spiny_Init111                   ; actor class 111
 0809DCC4 Spiny_Update                    ; actor class 110, 111
 0809DD3C Spiny_Destroy                   ; actor class 110, 111
-0809DD5C Spiny_State_0809DD5C            ; auto.
-0809DD8C Kruncha_StateWalk               ; [dkc3 refs 0.71; DKC3 name Krumple_StateWalk]
-0809DE20 Kruncha_StateTurn               ; [dkc3 refs 0.61; DKC3 name Krumple_StateTurn]
-0809DE9C Spiny_State_0809DE9C            ; auto.
+0809DD5C Spiny_StateWait                 ; [read]
+0809DD8C Spiny_StateWalk                 ; [read]
+0809DE20 Spiny_StateTurn                 ; [read]
+0809DE9C Spiny_StateDefeated             ; [read]
 0809E37C SteamJet_Init                   ; actor class 164
 0809E464 SteamJet_Update                 ; actor class 164
 0809E4B8 SteamJet_Destroy                ; actor class 164
@@ -3027,15 +3070,17 @@
 0809E544 TickBarrel_Update               ; actor class 179
 0809E550 TickBarrel_Destroy              ; actor class 179
 0809E5A4 TargetTerrorGate_sub_0809E5A4   ; auto.
-0809E6E4 RollingTireSpawner_sub_0809E6E4 ; auto.
+0809E5F0 TickBarrel_StateOpen            ; [read]
+0809E668 TickBarrel_StateClosed          ; [read]
+0809E6E4 RollingTireSpawner_SpawnTire    ; [read]
 0809E738 RollingTire_Init                ; actor class 161
 0809E7F8 RollingTire_Update              ; actor class 161
 0809E834 RollingTire_Destroy             ; actor class 161
 0809E838 RollingTireSpawner_Init         ; actor class 162
 0809E848 RollingTireSpawner_Update       ; actor class 162
 0809E8AC RollingTireSpawner_Destroy      ; actor class 162
-0809E8B0 RollingTire_State_0809E8B0      ; auto.
-0809E97C RollingTire_State_0809E97C      ; auto.
+0809E8B0 RollingTire_StateRoll           ; [read]
+0809E97C RollingTire_StateBounce         ; [read]
 0809EA18 WaterArea_Init                  ; actor class 44
 0809EA98 WaterArea_Update                ; actor class 44
 0809EC6C WaterArea_Destroy               ; actor class 44
@@ -3043,16 +3088,16 @@
 0809ECA4 WindUpdraft_Init                ; actor class 82
 0809ECD8 WindUpdraft_Update              ; actor class 82
 0809ED10 WindUpdraft_Destroy             ; actor class 82
-0809ED14 WindUpdraft_sub_0809ED14        ; auto.
+0809ED14 WindUpdraft_IsPlayerInside      ; [read]
 0809ED68 WindZone_Init                   ; actor class 81
 0809EDB0 WindZone_Update                 ; actor class 81
 0809EDC8 WindZone_Destroy                ; actor class 81
 0809EDCC WindZone_StateWait              ; [dkc3 global 0.82; DKC3 name WaterCurrent_StateWait]
 0809EE20 WindZone_IsPlayerInBox          ; [dkc3 call 1.00; DKC3 name WaterCurrent_IsPlayerInBox]
 0809EE74 WindZone_StateActive            ; [dkc3 global 0.80; DKC3 name WaterCurrent_StateActive]
-0809EF20 Zinger_sub_0809EF20             ; auto.
-0809F018 KloakThrown_sub_0809F018        ; auto.
-0809F054 Zinger_sub_0809F054             ; auto.
+0809EF20 Zinger_HandleContacts           ; [read]
+0809F018 Zinger_SpawnThrown              ; [read]
+0809F054 Zinger_InitCommon               ; [read]
 0809F0D8 Zinger_Init89                   ; actor class 89
 0809F12C Zinger_Init94                   ; actor class 94
 0809F180 Zinger_Init93                   ; actor class 93
@@ -3061,135 +3106,153 @@
 0809F244 Zinger_Init91                   ; actor class 91
 0809F2A8 Zinger_Update                   ; actor class 89, 90, 91, 92, 93, 94
 0809F2F4 Zinger_Destroy                  ; actor class 89, 90, 91, 92, 93, 94
-0809F328 Zinger_sub_0809F328             ; auto.
-0809F394 Zinger_sub_0809F394             ; auto.
+0809F328 Zinger_AnimateFlight            ; [read]
+0809F394 Zinger_StartTurn                ; [read]
 0809F3B0 Rambi_sub_0809F3B0              ; auto.
-0809F414 Zinger_State_0809F414           ; auto.
+0809F414 Zinger_StateWait                ; [read]
 0809F450 Zinger_StateFly                 ; [dkc3 refs 0.72; DKC3 name Buzz_StateFly]
-0809F590 Zinger_State_0809F590           ; auto.
-080A0CF0 GameLoop_sub_080A0CF0           ; auto.
-080A0EC4 GameLoop_sub_080A0EC4           ; auto.
-080A1028 GameLoop_sub_080A1028           ; auto.
-080A1154 GameLoop_sub_080A1154           ; auto.
-080A11A8 GameLoop_sub_080A11A8           ; auto.
+0809F590 Zinger_StateDefeated            ; [read]
+080A0CF0 Flights_sub_080A0CF0            ; auto.
+080A0EC4 Flights_sub_080A0EC4            ; auto.
+080A1028 Flights_sub_080A1028            ; auto.
+080A1154 Flights_sub_080A1154            ; auto.
+080A11A8 Flights_sub_080A11A8            ; auto.
 080A12B0 CountRoomsInGroup               ; [dkc3 global 0.72]
-080A1360 GameLoop_sub_080A1360           ; auto.
-080A1380 GameLoop_sub_080A1380           ; auto.
-080A1428 GameLoop_sub_080A1428           ; auto.
-080A14E8 GameLoop_sub_080A14E8           ; auto.
-080A1644 GameLoop_sub_080A1644           ; auto.
-080A17AC GameLoop_sub_080A17AC           ; auto.
-080A1828 GameLoop_sub_080A1828           ; auto.
+080A1360 Flights_sub_080A1360            ; auto.
+080A1380 Flights_sub_080A1380            ; auto.
+080A1428 Flights_sub_080A1428            ; auto.
+080A14E8 Flights_sub_080A14E8            ; auto.
+080A1644 Flights_sub_080A1644            ; auto.
+080A17AC Flights_sub_080A17AC            ; auto.
+080A1828 Flights_sub_080A1828            ; auto.
 080A19E8 FlightsBiplane_sub_080A19E8     ; auto.
 080A1A50 FlightsBiplane_sub_080A1A50     ; auto.
+080A1A64 FlightsBiplane_sub_080A1A64     ; auto.
 080A1AB0 FlightsBiplane_sub_080A1AB0     ; auto.
 080A1AC0 FlightsBiplane_sub_080A1AC0     ; auto.
 080A1AC4 FlightsBiplane_sub_080A1AC4     ; auto.
-080A1EDC GameLoop_sub_080A1EDC           ; auto.
-080A1F60 GameLoop_State_080A1F60         ; auto.
-080A20E0 GameLoop_sub_080A20E0           ; auto.
-080A2144 GameLoop_State_080A2144         ; auto.
-080A21E4 GameLoop_sub_080A21E4           ; auto.
-080A21E8 GameLoop_State_080A21E8         ; auto.
-080A21EC GameLoop_sub_080A21EC           ; auto.
-080A21F0 GameLoop_State_080A21F0         ; auto.
-080A2210 GameLoop_sub_080A2210           ; auto.
-080A222C GameLoop_State_080A222C         ; auto.
-080A2348 GameLoop_sub_080A2348           ; auto.
-080A2368 GameLoop_State_080A2368         ; auto.
-080A2400 GameLoop_sub_080A2400           ; auto.
-080A2438 GameLoop_State_080A2438         ; auto.
+080A1EDC Flights_sub_080A1EDC            ; auto.
+080A1F60 Flights_State_080A1F60          ; auto.
+080A20E0 Flights_sub_080A20E0            ; auto.
+080A2144 Flights_State_080A2144          ; auto.
+080A21E4 Flights_sub_080A21E4            ; auto.
+080A21E8 Flights_State_080A21E8          ; auto.
+080A21EC Flights_sub_080A21EC            ; auto.
+080A21F0 Flights_State_080A21F0          ; auto.
+080A2210 Flights_sub_080A2210            ; auto.
+080A222C Flights_State_080A222C          ; auto.
+080A2348 Flights_sub_080A2348            ; auto.
+080A2368 Flights_State_080A2368          ; auto.
+080A2400 Flights_sub_080A2400            ; auto.
+080A2438 Flights_State_080A2438          ; auto.
 080A26D4 FlightsFlag_Init                ; actor class 275
 080A2744 FlightsFlag_Update              ; actor class 275
 080A2754 FlightsFlag_Destroy             ; actor class 275
+080A2758 FlightsFlag_StateWave           ; [read]
 080A27C0 FlightsBiplane_State_080A27C0   ; auto.
 080A27FC FlightsBiplane_sub_080A27FC     ; auto.
-080A2840 GameLoop_sub_080A2840           ; auto.
-080A287C GameLoop_sub_080A287C           ; auto.
-080A2A6C GameLoop_State_080A2A6C         ; auto.
-080A2B04 GameLoop_sub_080A2B04           ; auto.
-080A2B4C GameLoop_sub_080A2B4C           ; auto.
-080A2B90 GameLoop_sub_080A2B90           ; auto.
-080A2BBC GameLoop_sub_080A2BBC           ; auto.
-080A2C10 GameLoop_sub_080A2C10           ; auto.
-080A2D24 GameLoop_sub_080A2D24           ; auto.
-080A2D78 GameLoop_sub_080A2D78           ; auto.
-080A2EB4 GameLoop_sub_080A2EB4           ; auto.
-080A2F6C GameLoop_sub_080A2F6C           ; auto.
-080A2FA4 GameLoop_sub_080A2FA4           ; auto.
-080A3098 GameLoop_sub_080A3098           ; auto.
-080A30DC GameLoop_sub_080A30DC           ; auto.
-080A318C GameLoop_sub_080A318C           ; auto.
-080A3D6E GameLoop_sub_080A3D6E           ; auto.
-080A4368 GameLoop_sub_080A4368           ; auto.
-080A43CC GameLoop_sub_080A43CC           ; auto.
-080A4408 GameLoop_sub_080A4408           ; auto.
-080A4448 GameLoop_sub_080A4448           ; auto.
-080A4488 GameLoop_sub_080A4488           ; auto.
-080A44C4 GameLoop_sub_080A44C4           ; auto.
-080A44D8 GameLoop_sub_080A44D8           ; auto.
-080A464C GameLoop_sub_080A464C           ; auto.
-080A466C GameLoop_sub_080A466C           ; auto.
-080A46A0 GameLoop_sub_080A46A0           ; auto.
-080A4754 GameLoop_sub_080A4754           ; auto.
-080A4774 GameLoop_sub_080A4774           ; auto.
-080A47DC GameLoop_sub_080A47DC           ; auto.
-080A4824 GameLoop_sub_080A4824           ; auto.
+080A2840 Flights_sub_080A2840            ; auto.
+080A287C Flights_Main                    ; [read]
+080A2A6C Flights_VBlank                  ; [read]
+080A2B04 Flights_sub_080A2B04            ; auto.
+080A2B4C Flights_sub_080A2B4C            ; auto.
+080A2B90 Flights_FrameCopy               ; [read]
+080A2BBC Flights_sub_080A2BBC            ; auto.
+080A2C10 Flights_LoadGraphics            ; [read]
+080A2D24 Flights_LoadRoom                ; [read]
+080A2D78 Flights_Init                    ; [read]
+080A2EB4 Flights_sub_080A2EB4            ; auto.
+080A2F6C Flights_sub_080A2F6C            ; auto.
+080A2FA4 Flights_sub_080A2FA4            ; auto.
+080A3098 Flights_sub_080A3098            ; auto.
+080A30DC Flights_sub_080A30DC            ; auto.
+080A318C Flights_Update                  ; [read]
+080A3D6E Flights_sub_080A3D6E            ; auto.
+080A4368 Flights_UpdatePlay              ; [read]
+080A43CC Flights_sub_080A43CC            ; auto.
+080A4408 Flights_sub_080A4408            ; auto.
+080A4448 Flights_sub_080A4448            ; auto.
+080A4488 Flights_sub_080A4488            ; auto.
+080A44C4 Flights_sub_080A44C4            ; auto.
+080A44D8 Flights_sub_080A44D8            ; auto.
+080A464C Flights_sub_080A464C            ; auto.
+080A466C Flights_sub_080A466C            ; auto.
+080A46A0 Flights_sub_080A46A0            ; auto.
+080A4754 Flights_sub_080A4754            ; auto.
+080A4774 Flights_sub_080A4774            ; auto.
+080A47DC Flights_sub_080A47DC            ; auto.
+080A4824 Flights_sub_080A4824            ; auto.
 080A48E8 FlightsBiplane_Init             ; actor class 274
 080A4AD0 FlightsBiplane_Update           ; actor class 274
 080A4C64 FlightsBiplane_Destroy          ; actor class 274
-080A52C4 GameLoop_sub_080A52C4           ; auto.
-080A5350 FlightsBiplane_sub_080A5350     ; auto.
-080A57C8 FlightsBiplane_sub_080A57C8     ; auto.
+080A4FB4 FlightsBiplane_StateExplode     ; [read]
+080A5084 FlightsBiplane_StateSplash      ; [read]
+080A52C4 Flights_sub_080A52C4            ; auto.
+080A5350 FlightsBiplane_ReadInput        ; [read]
+080A53E4 FlightsBiplane_UpdateEngineSfx  ; [read]
+080A57C8 FlightsBiplane_HandleContacts   ; [read]
 080A5A5C FlightsBiplane_sub_080A5A5C     ; auto.
 080A5B48 FlightsBiplane_sub_080A5B48     ; auto.
+080A5C4C FlightsBiplane_UpdateReload     ; [read]
 080A5CAC FlightsBiplane_sub_080A5CAC     ; auto.
-080A611C GameLoop_sub_080A611C           ; auto.
+080A5D14 FlightsBiplane_Fire             ; [read]
+080A611C Flights_sub_080A611C            ; auto.
+080A616C FlightsBiplane_State_080A616C   ; auto.
 080A61F4 FlightsBiplane_sub_080A61F4     ; auto.
-080A6224 GameLoop_sub_080A6224           ; auto.
-080A6230 GameLoop_sub_080A6230           ; auto.
-080A6238 GameLoop_sub_080A6238           ; auto.
-080A6240 GameLoop_sub_080A6240           ; auto.
-080A6258 GameLoop_sub_080A6258           ; auto.
-080A6474 GameLoop_sub_080A6474           ; auto.
-080A64F8 GameLoop_sub_080A64F8           ; auto.
+080A6224 FlightsHud_sub_080A6224         ; auto.
+080A6230 FlightsHud_sub_080A6230         ; auto.
+080A6238 FlightsHud_sub_080A6238         ; auto.
+080A6240 FlightsHud_sub_080A6240         ; auto.
+080A6258 Flights_sub_080A6258            ; auto.
+080A6474 Flights_SpawnBiplane            ; [read]
+080A64F8 Flights_sub_080A64F8            ; auto.
 080A6708 FlightsBiplane_sub_080A6708     ; auto.
-080A67DC GameLoop_sub_080A67DC           ; auto.
-080A68F0 GameLoop_sub_080A68F0           ; auto.
-080A6A28 GameLoop_sub_080A6A28           ; auto.
-080A6B04 GameLoop_sub_080A6B04           ; auto.
-080A6CD0 GameLoop_sub_080A6CD0           ; auto.
-080A6D10 GameLoop_sub_080A6D10           ; auto.
-080A6D6C GameLoop_sub_080A6D6C           ; auto.
-080A6DB4 GameLoop_sub_080A6DB4           ; auto.
-080A6E58 GameLoop_sub_080A6E58           ; auto.
-080A6F88 GameLoop_sub_080A6F88           ; auto.
-080A6FE8 GameLoop_sub_080A6FE8           ; auto.
-080A708C GameLoop_sub_080A708C           ; auto.
-080A7154 GameLoop_sub_080A7154           ; auto.
-080A732C GameLoop_sub_080A732C           ; auto.
-080A7388 GameLoop_sub_080A7388           ; auto.
-080A7424 GameLoop_sub_080A7424           ; auto.
+080A67DC Flights_sub_080A67DC            ; auto.
+080A68F0 Flights_sub_080A68F0            ; auto.
+080A6974 FlightsBiplane_LoseLife         ; [read]
+080A6A28 FlightsHud_Init                 ; [read]
+080A6B04 FlightsHud_Draw                 ; [read]
+080A6CD0 FlightsHud_sub_080A6CD0         ; auto.
+080A6D10 FlightsHud_sub_080A6D10         ; auto.
+080A6D6C FlightsHud_sub_080A6D6C         ; auto.
+080A6DB4 FlightsHud_sub_080A6DB4         ; auto.
+080A6E58 FlightsHud_sub_080A6E58         ; auto.
+080A6F88 FlightsHud_sub_080A6F88         ; auto.
+080A6FE8 FlightsHud_sub_080A6FE8         ; auto.
+080A708C FlightsHud_sub_080A708C         ; auto.
+080A7154 FlightsHud_sub_080A7154         ; auto.
+080A732C FlightsHud_sub_080A732C         ; auto.
+080A7388 FlightsHud_sub_080A7388         ; auto.
+080A7424 FlightsHud_sub_080A7424         ; auto.
 080A75D4 FlightsBarrel_Init              ; actor class 289
 080A7648 FlightsBarrel_Update            ; actor class 289
 080A7694 FlightsBarrel_Destroy           ; actor class 289
-080A7698 FlightsBarrel_State_080A7698    ; auto.
-080A77F8 FlightsBarrel_sub_080A77F8      ; auto.
+080A7698 FlightsBarrel_StateNone         ; [read]
+080A769C FlightsBarrel_StateFly          ; [read]
+080A778C FlightsBarrel_StateRebound      ; [read]
+080A77DC FlightsKloak_sub_080A77DC       ; auto.
+080A77F8 FlightsBarrel_HandleMessage     ; [read]
 080A7820 FlightsKloak_Init               ; actor class 290
 080A78A4 FlightsKloak_Update             ; actor class 290
 080A78F8 FlightsKloak_Destroy            ; actor class 290
-080A7A30 FlightsKloak_State_080A7A30     ; auto.
-080A7B00 FlightsKloak_sub_080A7B00       ; auto.
-080A7B4C FlightsBarrel_sub_080A7B4C      ; auto.
+080A78FC FlightsKloak_StateIdle          ; [read]
+080A7954 FlightsKloak_StateThrow         ; [read]
+080A7A30 FlightsKloak_StateDefeated      ; [read]
+080A7B00 FlightsKloak_HandleMessage      ; [read]
+080A7B4C FlightsBarrel_HandleContacts    ; [read]
 080A7F24 FlightsNpc291_Init              ; actor class 291
 080A7FB0 FlightsNpc291_Update            ; actor class 291
 080A7FD4 FlightsNpc291_Destroy           ; actor class 291
+080A8038 FlightsBiplane_State_080A8038   ; auto.
+080A80C8 FlightsBiplane_State_080A80C8   ; auto.
 080A80F0 FlightsZinger_State_080A80F0    ; auto.
 080A8134 FlightsZinger_State_080A8134    ; auto.
 080A8188 FlightsBiplane_State_080A8188   ; auto.
 080A81DC FlightsBiplane_sub_080A81DC     ; auto.
 080A8204 FlightsZinger_sub_080A8204      ; auto.
 080A8224 FlightsZinger_sub_080A8224      ; auto.
+080A8238 FlightsBiplane_sub_080A8238     ; auto.
+080A8268 FlightsBiplane_sub_080A8268     ; auto.
 080A828C FlightsBiplane_sub_080A828C     ; auto.
 080A82B8 FlightsBiplane_sub_080A82B8     ; auto.
 080A82D4 FlightsArrow_Init               ; actor class 288
@@ -3200,9 +3263,9 @@
 080A84B0 FlightsCar_Update               ; actor class 287
 080A851C FlightsCar_Destroy              ; actor class 287
 080A8598 FlightsBiplane_State_080A8598   ; auto.
-080A85BC FlightsCar_State_080A85BC       ; auto.
-080A85E0 FlightsCar_sub_080A85E0         ; auto.
-080A866C GameLoop_sub_080A866C           ; auto.
+080A85BC FlightsCar_StateGone            ; [read]
+080A85E0 FlightsCar_HandleMessage        ; [read]
+080A866C Flights_sub_080A866C            ; auto.
 080A8778 FlightsBiplane_sub_080A8778     ; auto.
 080A9240 FlightsBiplane_sub_080A9240     ; auto.
 080A9BFC FlightsCarrier_Init             ; actor class 292
@@ -3213,167 +3276,187 @@
 080AA340 FlightsZinger_Init              ; actor class 293
 080AA400 FlightsZinger_Update            ; actor class 293
 080AA458 FlightsZinger_Destroy           ; actor class 293
-080AA8F4 GameLoop_sub_080AA8F4           ; auto.
-080AA9C0 FlightsZinger_sub_080AA9C0      ; auto.
-080AAAA0 FlightsZinger_sub_080AAAA0      ; auto.
+080AA8F4 Flights_sub_080AA8F4            ; auto.
+080AA9C0 FlightsZinger_HandleContacts    ; [read]
+080AAAA0 FlightsZinger_HandleMessage     ; [read]
 080AAB14 FlightsFlitter_Init             ; actor class 294
 080AABA4 FlightsFlitter_Update           ; actor class 294
 080AABCC FlightsFlitter_Destroy          ; actor class 294
-080AAE40 FlightsFlitter_sub_080AAE40     ; auto.
-080AB0AC FlightsFlitter_State_080AB0AC   ; auto.
-080AB188 FlightsFlitter_State_080AB188   ; auto.
-080AB1C8 GameLoop_sub_080AB1C8           ; auto.
-080AB780 GameLoop_sub_080AB780           ; auto.
-080AB93C GameLoop_sub_080AB93C           ; auto.
-080AB948 GameLoop_sub_080AB948           ; auto.
-080ABC98 GameLoop_State_080ABC98         ; auto.
-080ABEC0 GameLoop_sub_080ABEC0           ; auto.
-080ABFD4 GameLoop_sub_080ABFD4           ; auto.
-080ABFEC GameLoop_sub_080ABFEC           ; auto.
-080AC258 GameLoop_sub_080AC258           ; auto.
-080AC278 GameLoop_sub_080AC278           ; auto.
-080AC45C GameLoop_sub_080AC45C           ; auto.
-080AC4D0 GameLoop_sub_080AC4D0           ; auto.
-080AC9E0 GameLoop_sub_080AC9E0           ; auto.
-080ACA88 GameLoop_sub_080ACA88           ; auto.
-080ACBC0 GameLoop_sub_080ACBC0           ; auto.
+080AAE40 FlightsFlitter_HandleMessage    ; [read]
+080AB0AC FlightsFlitter_StateDefeated    ; [read]
+080AB188 FlightsFlitter_StateFallAway    ; [read]
+080AB1C8 Flights_sub_080AB1C8            ; auto.
+080AB780 KlubbaChallenge_sub_080AB780    ; auto.
+080AB93C KlubbaChallenge_sub_080AB93C    ; auto.
+080AB948 KlubbaChallenge_sub_080AB948    ; auto.
+080ABC98 KlubbaChallenge_State_080ABC98  ; auto.
+080ABEC0 KlubbaChallenge_Main            ; [read]
+080ABFD4 KlubbaChallenge_VBlank          ; [read]
+080ABFEC KlubbaChallenge_Init            ; [read]
+080AC258 KlubbaChallenge_sub_080AC258    ; auto.
+080AC278 KlubbaChallenge_sub_080AC278    ; auto.
+080AC45C KlubbaChallenge_sub_080AC45C    ; auto.
+080AC4D0 KlubbaChallenge_Update          ; [read]
+080AC9E0 KlubbaChallenge_Finish          ; [read]
+080ACA88 KlubbaChallenge_sub_080ACA88    ; auto.
+080ACBC0 KlubbaChallenge_sub_080ACBC0    ; auto.
 080ACC74 IntroFlyingKrock_Init           ; actor class 221
 080ACCEC IntroFlyingKrock_Update         ; actor class 221
 080ACD6C IntroFlyingKrock_Destroy        ; actor class 221
-080ACE3C GameLoop_sub_080ACE3C           ; auto.
-080ACE74 GameLoop_sub_080ACE74           ; auto.
-080ACE88 GameLoop_sub_080ACE88           ; auto.
-080ACE9C GameLoop_sub_080ACE9C           ; auto.
-080ACEBC GameLoop_sub_080ACEBC           ; auto.
-080ACEF0 GameLoop_sub_080ACEF0           ; auto.
-080ACF18 GameLoop_State_080ACF18         ; auto.
-080ACF74 GameLoop_State_080ACF74         ; auto.
-080ACFD4 GameLoop_State_080ACFD4         ; auto.
+080ACE3C IntroFlyingKrock_Find           ; [read]
+080ACE74 Intro_sub_080ACE74              ; auto.
+080ACE88 Intro_sub_080ACE88              ; auto.
+080ACE9C Intro_sub_080ACE9C              ; auto.
+080ACEBC Intro_sub_080ACEBC              ; auto.
+080ACEF0 Intro_sub_080ACEF0              ; auto.
+080ACF18 Intro_State_080ACF18            ; auto.
+080ACF74 Intro_State_080ACF74            ; auto.
+080ACFD4 Intro_State_080ACFD4            ; auto.
 080AD1A8 IntroDonkeyKong_Init            ; actor class 215
 080AD200 IntroDonkeyKong_Update          ; actor class 215
 080AD210 IntroDonkeyKong_Destroy         ; actor class 215
-080AD230 GameLoop_sub_080AD230           ; auto.
-080AD268 GameLoop_sub_080AD268           ; auto.
-080AD278 GameLoop_sub_080AD278           ; auto.
-080AD290 GameLoop_sub_080AD290           ; auto.
-080AD3A8 GameLoop_State_080AD3A8         ; auto.
-080AD3E0 GameLoop_State_080AD3E0         ; auto.
+080AD230 IntroDonkeyKong_Find            ; [read]
+080AD268 Intro_sub_080AD268              ; auto.
+080AD278 Intro_sub_080AD278              ; auto.
+080AD290 Intro_sub_080AD290              ; auto.
+080AD2A4 IntroDonkeyKong_StateIdle       ; [read]
+080AD2F8 IntroDonkeyKong_StateGesture    ; [read]
+080AD360 IntroDonkeyKong_State_080AD360  ; auto.
+080AD3A4 IntroDonkeyKong_State_080AD3A4  ; auto.
+080AD3A8 Intro_State_080AD3A8            ; auto.
+080AD3E0 Intro_State_080AD3E0            ; auto.
 080AD410 CutsceneEnguarde_Init           ; actor class 229
 080AD46C CutsceneEnguarde_Update         ; actor class 229
 080AD478 CutsceneEnguarde_Destroy        ; actor class 229
-080AD528 GameLoop_sub_080AD528           ; auto.
+080AD47C CutsceneEnguarde_StateSwim      ; [read]
+080AD4C8 CutsceneEnguarde_StateTurn      ; [read]
+080AD528 Intro_sub_080AD528              ; auto.
 080AD5D0 NpcFunky_Init                   ; actor class 226
 080AD694 NpcFunky_Update                 ; actor class 226
 080AD6B0 NpcFunky_Destroy                ; actor class 226
+080AD6C4 NpcFunky_Find                   ; [read]
+080AD6FC NpcFunky_StateIdle              ; [read]
 080AD768 NpcFunky_sub_080AD768           ; auto.
-080AD854 NpcFunky_sub_080AD854           ; auto.
+080AD79C NpcFunky_StateGesture           ; [read]
+080AD7F0 NpcFunky_SetSpeechText          ; [read]
+080AD854 NpcFunky_DrawSpeech             ; [read]
+080AD8A0 NpcFunky_Say                    ; [read]
 080AD8C8 IntroFunky_Init                 ; actor class 216
 080AD958 IntroFunky_Update               ; actor class 216
 080AD978 IntroFunky_Destroy              ; actor class 216
-080AD998 GameLoop_sub_080AD998           ; auto.
-080AD9D0 GameLoop_sub_080AD9D0           ; auto.
-080AD9E4 GameLoop_sub_080AD9E4           ; auto.
-080AD9F8 GameLoop_sub_080AD9F8           ; auto.
-080ADA0C GameLoop_sub_080ADA0C           ; auto.
-080ADA2C GameLoop_sub_080ADA2C           ; auto.
+080AD998 IntroFunky_Find                 ; [read]
+080AD9D0 Intro_sub_080AD9D0              ; auto.
+080AD9E4 Intro_sub_080AD9E4              ; auto.
+080AD9F8 Intro_sub_080AD9F8              ; auto.
+080ADA0C Intro_sub_080ADA0C              ; auto.
+080ADA2C Intro_sub_080ADA2C              ; auto.
 080ADA4C IntroFunky_State_080ADA4C       ; auto.
-080ADA50 GameLoop_State_080ADA50         ; auto.
-080ADACC GameLoop_State_080ADACC         ; auto.
-080ADB5C GameLoop_State_080ADB5C         ; auto.
-080ADBC0 GameLoop_State_080ADBC0         ; auto.
-080ADC38 GameLoop_State_080ADC38         ; auto.
-080ADC6C GameLoop_State_080ADC6C         ; auto.
-080ADCCC GameLoop_sub_080ADCCC           ; auto.
-080ADDD0 GameLoop_sub_080ADDD0           ; auto.
+080ADA50 Intro_State_080ADA50            ; auto.
+080ADACC Intro_State_080ADACC            ; auto.
+080ADB5C Intro_State_080ADB5C            ; auto.
+080ADBC0 Intro_State_080ADBC0            ; auto.
+080ADC38 Intro_State_080ADC38            ; auto.
+080ADC6C Intro_State_080ADC6C            ; auto.
+080ADCCC Intro_Main                      ; [read]
+080ADDD0 Intro_VBlank                    ; [read]
 080ADDFC GameMode_sub_080ADDFC           ; auto.
-080ADE18 GameLoop_sub_080ADE18           ; auto.
-080ADE50 GameLoop_sub_080ADE50           ; auto.
-080ADF5C GameLoop_sub_080ADF5C           ; auto.
-080ADFC0 GameLoop_sub_080ADFC0           ; auto.
-080AE408 GameLoop_sub_080AE408           ; auto.
-080AE508 GameLoop_sub_080AE508           ; auto.
-080AE624 GameLoop_sub_080AE624           ; auto.
-080AE714 GameLoop_sub_080AE714           ; auto.
-080AEAC8 GameLoop_sub_080AEAC8           ; auto.
-080AEBE0 GameLoop_sub_080AEBE0           ; auto.
-080AECB4 GameLoop_sub_080AECB4           ; auto.
-080AEDA0 GameLoop_sub_080AEDA0           ; auto.
-080AF068 GameLoop_sub_080AF068           ; auto.
-080AF0F4 GameLoop_sub_080AF0F4           ; auto.
-080AF1A0 GameLoop_sub_080AF1A0           ; auto.
-080AF2AC GameLoop_sub_080AF2AC           ; auto.
-080AF698 GameLoop_sub_080AF698           ; auto.
-080AF6A8 GameLoop_sub_080AF6A8           ; auto.
+080ADE18 Intro_Init                      ; [read]
+080ADE50 Intro_RunScene                  ; [read]
+080ADF5C Intro_sub_080ADF5C              ; auto.
+080ADFC0 Intro_sub_080ADFC0              ; auto.
+080AE408 Intro_sub_080AE408              ; auto.
+080AE508 Intro_sub_080AE508              ; auto.
+080AE624 Intro_sub_080AE624              ; auto.
+080AE714 Intro_sub_080AE714              ; auto.
+080AEAC8 Intro_sub_080AEAC8              ; auto.
+080AEBE0 Intro_sub_080AEBE0              ; auto.
+080AECB4 Intro_sub_080AECB4              ; auto.
+080AEDA0 Intro_sub_080AEDA0              ; auto.
+080AF068 Intro_sub_080AF068              ; auto.
+080AF0F4 Intro_sub_080AF0F4              ; auto.
+080AF1A0 Intro_sub_080AF1A0              ; auto.
+080AF2AC Intro_sub_080AF2AC              ; auto.
+080AF698 Intro_sub_080AF698              ; auto.
+080AF6A8 Intro_sub_080AF6A8              ; auto.
 080AF6CC IntroKaboing_Init               ; actor class 219
 080AF714 IntroKaboing_Update             ; actor class 219
 080AF720 IntroKaboing_Destroy            ; actor class 219
-080AF724 GameLoop_sub_080AF724           ; auto.
-080AF75C IntroKaboing_State_080AF75C     ; auto.
+080AF724 IntroKaboing_Find               ; [read]
+080AF75C IntroKaboing_StateIdle          ; [read]
 080AF784 IntroKannon_Init                ; actor class 218
 080AF7CC IntroKannon_Update              ; actor class 218
 080AF7D8 IntroKannon_Destroy             ; actor class 218
-080AF814 IntroKannon_State_080AF814      ; auto.
+080AF7DC IntroKannon_Find                ; [read]
+080AF814 IntroKannon_StateIdle           ; [read]
 080AF83C IntroKlinger_Init               ; actor class 223
 080AF890 IntroKlinger_Update             ; actor class 223
 080AF89C IntroKlinger_Destroy            ; actor class 223
-080AF8A0 IntroKlinger_State_080AF8A0     ; auto.
+080AF8A0 IntroKlinger_StateSlide         ; [read]
 080AF918 IntroKrook_Init                 ; actor class 220
 080AF960 IntroKrook_Update               ; actor class 220
 080AF96C IntroKrook_Destroy              ; actor class 220
-080AF9A8 IntroKrook_State_080AF9A8       ; auto.
+080AF970 IntroKrook_Find                 ; [read]
+080AF9A8 IntroKrook_StateIdle            ; [read]
 080AF9D0 IntroKRool_Init                 ; actor class 217
 080AFA40 IntroKRool_Update               ; actor class 217
 080AFA60 IntroKRool_Destroy              ; actor class 217
-080AFA74 GameLoop_sub_080AFA74           ; auto.
-080AFAAC IntroKRool_State_080AFAAC       ; auto.
+080AFA74 IntroKRool_Find                 ; [read]
+080AFAAC IntroKRool_StateIdle            ; [read]
 080AFAD4 IntroKutlass_Init               ; actor class 228
 080AFB54 IntroKutlass_Update             ; actor class 228
 080AFB6C IntroKutlass_Destroy            ; actor class 228
-080AFB70 GameLoop_sub_080AFB70           ; auto.
-080AFBA0 GameLoop_sub_080AFBA0           ; auto.
+080AFB70 Intro_sub_080AFB70              ; auto.
+080AFBA0 Intro_sub_080AFBA0              ; auto.
 080AFBB0 Door_IsHandleHeld               ; [dkc3 global 0.73]
 080AFBE8 Door_sub_080AFBE8               ; auto.
-080AFC04 IntroKutlass_State_080AFC04     ; auto.
-080AFC08 GameLoop_State_080AFC08         ; auto.
+080AFC04 IntroKutlass_StateNone          ; [read]
+080AFC08 Intro_State_080AFC08            ; auto.
 080AFD84 IntroRadio_Init                 ; actor class 230
 080AFDB8 IntroRadio_Update               ; actor class 230
 080AFDC4 IntroRadio_Destroy              ; actor class 230
-080AFDE0 GameLoop_sub_080AFDE0           ; auto.
-080AFEAC GameLoop_sub_080AFEAC           ; auto.
-080AFEF4 GameLoop_sub_080AFEF4           ; auto.
-080AFF1C GameLoop_sub_080AFF1C           ; auto.
-080AFF44 GameLoop_sub_080AFF44           ; auto.
-080AFF84 GameLoop_sub_080AFF84           ; auto.
-080B004C GameLoop_sub_080B004C           ; auto.
-080B0070 GameLoop_sub_080B0070           ; auto.
-080B00E8 GameLoop_sub_080B00E8           ; auto.
-080B0168 GameLoop_sub_080B0168           ; auto.
-080B0220 GameLoop_sub_080B0220           ; auto.
-080B03CC GameLoop_sub_080B03CC           ; auto.
-080B04CC GameLoop_sub_080B04CC           ; auto.
-080B05B0 GameLoop_sub_080B05B0           ; auto.
-080B0644 GameLoop_sub_080B0644           ; auto.
-080B06DC GameLoop_sub_080B06DC           ; auto.
-080B0798 GameLoop_sub_080B0798           ; auto.
-080B083C GameLoop_sub_080B083C           ; auto.
-080B093C GameLoop_sub_080B093C           ; auto.
+080AFDE0 Ending_Main                     ; [read]
+080AFEAC Ending_VBlank                   ; [read]
+080AFEF4 Ending_StartFadeOut             ; [read]
+080AFF1C Ending_FadeIn                   ; [read]
+080AFF44 Ending_Init                     ; [read]
+080AFF84 Ending_RunScene                 ; [read]
+080B004C Ending_sub_080B004C             ; auto.
+080B0070 Ending_sub_080B0070             ; auto.
+080B00E8 Ending_sub_080B00E8             ; auto.
+080B0168 Ending_sub_080B0168             ; auto.
+080B0220 Ending_sub_080B0220             ; auto.
+080B03CC Ending_sub_080B03CC             ; auto.
+080B04CC Ending_sub_080B04CC             ; auto.
+080B05B0 Ending_sub_080B05B0             ; auto.
+080B0644 Ending_sub_080B0644             ; auto.
+080B06DC Ending_sub_080B06DC             ; auto.
+080B0798 Ending_sub_080B0798             ; auto.
+080B083C Ending_sub_080B083C             ; auto.
+080B093C Ending_sub_080B093C             ; auto.
 080B0A18 EndingFlyingKrock_Init          ; actor class 231
 080B0ADC EndingFlyingKrock_Update        ; actor class 231
 080B0AF4 EndingFlyingKrock_Destroy       ; actor class 231
-080B0B94 GameLoop_sub_080B0B94           ; auto.
-080B0D48 EndingFlyingKrock_State_080B0D48; auto.
-080B0D98 EndingFlyingKrock_State_080B0D98; auto.
-080B0D9C GameLoop_State_080B0D9C         ; auto.
+080B0B0C EndingFlyingKrock_PlayBlastSfx  ; [read]
+080B0B94 EndingFlyingKrock_StartSinking  ; [read]
+080B0BB0 EndingFlyingKrock_sub_080B0BB0  ; auto.
+080B0C5C EndingFlyingKrock_SpawnExplosions; [read]
+080B0D20 EndingFlyingKrock_UpdateHover   ; [read]
+080B0D48 EndingFlyingKrock_StateHover    ; [read]
+080B0D98 EndingFlyingKrock_StateNone     ; [read]
+080B0D9C EndingFlyingKrock_StateSink     ; [read]
 080B0E24 EndingShip_sub_080B0E24         ; auto.
-080B0E3C GameLoop_sub_080B0E3C           ; auto.
-080B0F08 GameLoop_sub_080B0F08           ; auto.
-080B0F50 GameLoop_sub_080B0F50           ; auto.
-080B0F98 GameLoop_sub_080B0F98           ; auto.
-080B0FF0 GameLoop_sub_080B0FF0           ; auto.
-080B10CC GameLoop_sub_080B10CC           ; auto.
-080B1148 GameLoop_sub_080B1148           ; auto.
-080B1298 GameLoop_sub_080B1298           ; auto.
-080B1300 GameLoop_sub_080B1300           ; auto.
+080B0E3C EndingFinale_Main               ; [read]
+080B0F08 EndingFinale_VBlank             ; [read]
+080B0F50 EndingFinale_Init               ; [read]
+080B0F98 EndingFinale_RunScene           ; [read]
+080B0FF0 EndingFinale_sub_080B0FF0       ; auto.
+080B10CC EndingFinale_sub_080B10CC       ; auto.
+080B1148 EndingFinale_sub_080B1148       ; auto.
+080B1298 EndingFinale_sub_080B1298       ; auto.
+080B1300 EndingFinale_sub_080B1300       ; auto.
+080B1544 EndingActor_InitCommon          ; [read]
+080B159C EndingActor_RunState            ; [read]
+080B15A8 EndingActor_Destroy             ; [read]
 080B15AC EndingDiddy_Init                ; actor class 232
 080B15DC EndingDiddy_Update              ; actor class 232
 080B15E8 EndingDiddy_Destroy             ; actor class 232
@@ -3392,15 +3475,15 @@
 080B19A4 EndingCranky_Init               ; actor class 236
 080B19D4 EndingCranky_Update             ; actor class 236
 080B19E0 EndingCranky_Destroy            ; actor class 236
-080B19EC EndingDiddy_State_080B19EC      ; auto.
-080B1A00 EndingDixie_State_080B1A00      ; auto.
-080B1A14 EndingDonkeyKong_State_080B1A14 ; auto.
-080B1A28 EndingBiplane_State_080B1A28    ; auto.
-080B1D4C EndingCranky_State_080B1D4C     ; auto.
-080B1DA0 GameLoop_State_080B1DA0         ; auto.
-080B1DB4 GameLoop_State_080B1DB4         ; auto.
-080B1DF4 GameLoop_State_080B1DF4         ; auto.
-080B1E34 EndingCannonball_State_080B1E34 ; auto.
+080B19EC EndingDiddy_StateIdle           ; [read]
+080B1A00 EndingDixie_StateIdle           ; [read]
+080B1A14 EndingDonkeyKong_StateIdle      ; [read]
+080B1A28 EndingBiplane_StateFly          ; [read]
+080B1D4C EndingCranky_StateIdle          ; [read]
+080B1DA0 EndingFinale_State_080B1DA0     ; auto.
+080B1DB4 EndingFinale_State_080B1DB4     ; auto.
+080B1DF4 EndingFinale_State_080B1DF4     ; auto.
+080B1E34 EndingCannonball_StateFly       ; [read]
 080B1EEC EndingKRool_Init                ; actor class 237
 080B1F98 EndingKRool_Update              ; actor class 237
 080B1FBC EndingKRool_Destroy             ; actor class 237
@@ -3410,77 +3493,80 @@
 080B2040 EndingKRoolIsland_Init          ; actor class 240
 080B20B0 EndingKRoolIsland_Update        ; actor class 240
 080B20BC EndingKRoolIsland_Destroy       ; actor class 240
-080B20D4 EndingKRool_sub_080B20D4        ; auto.
-080B210C EndingKRool_State_080B210C      ; auto.
-080B235C EndingShip_State_080B235C       ; auto.
-080B23E0 EndingKRoolIsland_State_080B23E0; auto.
-080B2530 GameLoop_sub_080B2530           ; auto.
-080B2608 GameLoop_sub_080B2608           ; auto.
-080B2634 GameLoop_sub_080B2634           ; auto.
-080B265C GameLoop_sub_080B265C           ; auto.
-080B2684 GameLoop_sub_080B2684           ; auto.
-080B26D8 GameLoop_sub_080B26D8           ; auto.
-080B26F8 GameLoop_sub_080B26F8           ; auto.
-080B2730 GameLoop_sub_080B2730           ; auto.
-080B27B4 GameLoop_sub_080B27B4           ; auto.
-080B2818 GameLoop_sub_080B2818           ; auto.
-080B2EF0 GameLoop_sub_080B2EF0           ; auto.
-080B2F20 GameLoop_sub_080B2F20           ; auto.
-080B2F60 GameLoop_sub_080B2F60           ; auto.
-080B3104 GameLoop_sub_080B3104           ; auto.
-080B3138 GameLoop_State_080B3138         ; auto.
-080B31C0 GameLoop_State_080B31C0         ; auto.
-080B328C GameLoop_State_080B328C         ; auto.
-080B3310 GameLoop_State_080B3310         ; auto.
-080B34D0 GameLoop_State_080B34D0         ; auto.
-080B3550 GameLoop_State_080B3550         ; auto.
-080B35D0 GameLoop_State_080B35D0         ; auto.
-080B3634 GameLoop_State_080B3634         ; auto.
-080B3754 GameLoop_State_080B3754         ; auto.
-080B37D8 GameLoop_State_080B37D8         ; auto.
-080B3898 GameLoop_State_080B3898         ; auto.
-080B3A78 GameLoop_State_080B3A78         ; auto.
-080B3B7C GameLoop_State_080B3B7C         ; auto.
-080B3C18 GameLoop_State_080B3C18         ; auto.
-080B3D38 GameLoop_State_080B3D38         ; auto.
-080B3E40 GameLoop_State_080B3E40         ; auto.
-080B4024 GameLoop_State_080B4024         ; auto.
-080B409C GameLoop_State_080B409C         ; auto.
-080B4264 GameLoop_State_080B4264         ; auto.
-080B4518 GameLoop_State_080B4518         ; auto.
-080B46A0 GameLoop_State_080B46A0         ; auto.
-080B476C GameLoop_State_080B476C         ; auto.
-080B4990 GameLoop_State_080B4990         ; auto.
-080B4B7C GameLoop_State_080B4B7C         ; auto.
-080B4D34 GameLoop_State_080B4D34         ; auto.
-080B4E20 GameLoop_State_080B4E20         ; auto.
-080B4FBC GameLoop_State_080B4FBC         ; auto.
-080B5110 GameLoop_State_080B5110         ; auto.
-080B52F4 GameLoop_State_080B52F4         ; auto.
-080B5388 GameLoop_State_080B5388         ; auto.
-080B5604 GameLoop_State_080B5604         ; auto.
-080B5740 GameLoop_State_080B5740         ; auto.
-080B58A8 GameLoop_State_080B58A8         ; auto.
-080B5AF4 GameLoop_State_080B5AF4         ; auto.
-080B5C58 GameLoop_State_080B5C58         ; auto.
-080B5CDC GameLoop_State_080B5CDC         ; auto.
-080B5D70 GameLoop_State_080B5D70         ; auto.
-080B5FC0 GameLoop_State_080B5FC0         ; auto.
-080B6080 GameLoop_State_080B6080         ; auto.
-080B613C GameLoop_State_080B613C         ; auto.
-080B6210 GameLoop_State_080B6210         ; auto.
-080B62A4 GameLoop_State_080B62A4         ; auto.
-080B63B0 GameLoop_State_080B63B0         ; auto.
-080B6430 GameLoop_State_080B6430         ; auto.
-080B6488 GameLoop_State_080B6488         ; auto.
-080B6548 GameLoop_State_080B6548         ; auto.
-080B661C GameLoop_State_080B661C         ; auto.
-080B66D0 GameLoop_State_080B66D0         ; auto.
-080B67EC GameLoop_State_080B67EC         ; auto.
-080B6888 GameLoop_State_080B6888         ; auto.
-080B6948 GameLoop_sub_080B6948           ; auto.
-080B69F4 GameLoop_sub_080B69F4           ; auto.
-080B6ED8 GameLoop_sub_080B6ED8           ; auto.
+080B20D4 EndingKRool_StartHop            ; [read]
+080B210C EndingKRool_StateRun            ; [read]
+080B235C EndingShip_StateSailAway        ; [read]
+080B23E0 EndingKRoolIsland_StateSink     ; [read]
+080B2530 Parade_Main                     ; [read]
+080B2608 Parade_VBlank                   ; [read]
+080B2634 Parade_StartFadeOut             ; [read]
+080B265C Parade_FadeIn                   ; [read]
+080B2684 Parade_CreateNameText           ; [read]
+080B26D8 Parade_DrawNameText             ; [read]
+080B26F8 Parade_sub_080B26F8             ; auto.
+080B2730 ParadeActor_sub_080B2730        ; auto.
+080B27B4 Parade_SpawnActor               ; [read]
+080B2818 Parade_SpawnScene               ; [read]
+080B2EF0 Parade_sub_080B2EF0             ; auto.
+080B2F20 Parade_sub_080B2F20             ; auto.
+080B2F60 Parade_UpdateAmbientSfx         ; [read]
+080B300C ParadeActor_Init                ; [read]
+080B306C ParadeActor_Update              ; [read]
+080B3090 ParadeActor_Destroy             ; [read]
+080B3104 Parade_PlaySfx                  ; [read]
+080B3138 ParadeActor_StateNeek           ; [read]
+080B31C0 ParadeActor_StateClickClack     ; [read]
+080B328C ParadeActor_StateSpiny          ; [read]
+080B3310 ParadeActor_StateCatO9Tails     ; [read]
+080B34D0 ParadeActor_StateFlitter        ; [read]
+080B3550 ParadeActor_StateMiniNecky      ; [read]
+080B35D0 ParadeActor_StateZinger         ; [read]
+080B3634 ParadeActor_StateScreech        ; [read]
+080B3754 ParadeActor_StateFlotsam        ; [read]
+080B37D8 ParadeActor_StateShuri          ; [read]
+080B3898 ParadeActor_StatePuftup         ; [read]
+080B3A78 ParadeActor_StateLockjaw        ; [read]
+080B3B7C ParadeActor_StateKlomp          ; [read]
+080B3C18 Parade_State_080B3C18           ; auto.
+080B3D38 ParadeActor_StateKlinger        ; [read]
+080B3E40 ParadeActor_StateKaboing        ; [read]
+080B4024 ParadeActor_StateKlampon        ; [read]
+080B409C ParadeActor_StateKlobber        ; [read]
+080B4264 ParadeActor_StateKrook          ; [read]
+080B4518 ParadeActor_StateKutlass        ; [read]
+080B46A0 ParadeActor_StateKloak          ; [read]
+080B476C ParadeActor_StateKannon         ; [read]
+080B4990 ParadeActor_StateKruncha        ; [read]
+080B4B7C ParadeActor_StateSkullCartRider ; [read]
+080B4D34 ParadeActor_State_080B4D34      ; auto.
+080B4E20 ParadeActor_StateKackle         ; [read]
+080B4FBC Parade_State_080B4FBC           ; auto.
+080B5110 ParadeActor_StateKrow           ; [read]
+080B52F4 Parade_State_080B52F4           ; auto.
+080B5388 ParadeActor_StateKudgel         ; [read]
+080B5604 ParadeActor_StateKingZing       ; [read]
+080B5740 ParadeActor_StateKreepyKrow     ; [read]
+080B58A8 Parade_State_080B58A8           ; auto.
+080B5AF4 Parade_State_080B5AF4           ; auto.
+080B5C58 ParadeActor_StateEnguarde       ; [read]
+080B5CDC Parade_State_080B5CDC           ; auto.
+080B5D70 ParadeActor_StateClapper        ; [read]
+080B5FC0 ParadeActor_StateEnguardeRider  ; [read]
+080B6080 Parade_State_080B6080           ; auto.
+080B613C Parade_State_080B613C           ; auto.
+080B6210 Parade_State_080B6210           ; auto.
+080B62A4 Parade_State_080B62A4           ; auto.
+080B63B0 Parade_State_080B63B0           ; auto.
+080B6430 ParadeActor_StateCranky         ; [read]
+080B6488 Parade_State_080B6488           ; auto.
+080B6548 Parade_State_080B6548           ; auto.
+080B661C Parade_State_080B661C           ; auto.
+080B66D0 ParadeActor_StateFunky          ; [read]
+080B67EC Parade_State_080B67EC           ; auto.
+080B6888 ParadeActor_StateDonkeyKong     ; [read]
+080B6948 Parade_Init                     ; [read]
+080B69F4 Parade_RunScene                 ; [read]
+080B6ED8 Parade_LoadSceneGraphics        ; [read]
 080B716C GlobalState_sub_080B716C        ; auto.
 080BB980 GlobalState_sub_080BB980        ; auto.
 080BBA14 SaveManager_StoreSlot           ; [dkc3 global 0.83]
@@ -3706,8 +3792,8 @@
 080D0C68 CallViaR4                       ; [dkc3 refs 1.00]
 080D0C70 CallViaR5                       ; [dkc3 refs 1.00]
 080D0C74 CallViaR6                       ; [dkc3 refs 1.00]
-080D0C94 GameLoop_sub_080D0C94           ; auto.
-080D0DFC GameLoop_sub_080D0DFC           ; auto.
+080D0C94 KlubbaChallenge_sub_080D0C94    ; auto.
+080D0DFC Flights_sub_080D0DFC            ; auto.
 080D0E74 memcpy                          ; [dkc3 exact 1.00]
 080D0ED4 Vec_sub_080D0ED4                ; auto.
 080D0F18 Lfsr33Step_FromThumb            ; [dkc3 refs 0.67]

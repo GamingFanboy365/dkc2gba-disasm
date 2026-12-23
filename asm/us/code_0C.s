@@ -23453,7 +23453,7 @@ _080CB3F2:
 	movs r1, #0xa3
 	lsls r1, r1, #2
 	adds r0, r0, r1
-	bl GameLoop_sub_08015ABC
+	bl sub_08015ABC
 	b _080CB418
 _080CB408:
 	.word 0x03003704
@@ -26110,7 +26110,7 @@ _080CC868:
 	movs r1, #1
 _080CC87C:
 	adds r0, r2, #0
-	bl GameLoop_sub_080159E4
+	bl sub_080159E4
 	b _080CC894
 _080CC884:
 	.word 0x03003704

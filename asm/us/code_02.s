@@ -48,20 +48,20 @@ _08020078:
 	bl GameLoop_sub_08016910
 	b _080200D2
 _0802007E:
-	bl GameLoop_sub_080ADCCC
+	bl Intro_Main
 	b _080200D2
 _08020084:
-	bl GameLoop_sub_080ABEC0
+	bl KlubbaChallenge_Main
 	b _080200D2
 _0802008A:
 	movs r0, #1
-	bl GameLoop_sub_080A287C
+	bl Flights_Main
 	b _080200D2
 _08020092:
 	ldr r0, _080200A0 @ =gGameState
 	adds r0, #0xfa
 	ldrb r0, [r0]
-	bl GameLoop_sub_080A287C
+	bl Flights_Main
 	b _080200D2
 	.hword 0x0000 @ alignment padding
 _080200A0:
@@ -82,13 +82,13 @@ _080200BC:
 	bl GameLoop_sub_0802EACC
 	b _080200D2
 _080200C2:
-	bl GameLoop_sub_080AFDE0
+	bl Ending_Main
 	b _080200D2
 _080200C8:
-	bl GameLoop_sub_080B0E3C
+	bl EndingFinale_Main
 	b _080200D2
 _080200CE:
-	bl GameLoop_sub_080B2530
+	bl Parade_Main
 _080200D2:
 	ldr r0, _080200DC @ =0x030000CC
 	ldr r1, _080200E0 @ =0x030001C8
@@ -730,7 +730,7 @@ _080205F6:
 	beq _08020628
 	ldr r1, [r2, #0x10]
 	movs r0, #0
-	bl GameLoop_sub_080146FC
+	bl sub_080146FC
 	b _0802062E
 	.hword 0x0000 @ alignment padding
 _0802061C:
@@ -823,7 +823,7 @@ _080206B8:
 _080206BC:
 	ldr r1, _080206D8 @ =0x0800035D
 	movs r0, #0
-	bl GameLoop_sub_080146FC
+	bl sub_080146FC
 	bl GameLoop_sub_0801456C
 	b _080206F2
 	.hword 0x0000 @ alignment padding
@@ -3978,7 +3978,7 @@ _08021F66:
 	ldr r0, [r0]
 	ldr r0, [r0, #0x74]
 	movs r1, #0x51
-	bl GameLoop_sub_08023E6C
+	bl sub_08023E6C
 	b _0802207C
 	.hword 0x0000 @ alignment padding
 _08021F84:
@@ -3998,7 +3998,7 @@ _08021F98:
 	ldr r0, [r4]
 	ldr r0, [r0, #0x74]
 	movs r1, #0x10
-	bl GameLoop_sub_08023E6C
+	bl sub_08023E6C
 	ldr r0, [r4]
 	movs r1, #0x86
 	lsls r1, r1, #2
@@ -4034,7 +4034,7 @@ _08021F98:
 	adds r0, r0, r1
 	str r0, [r3, #0x78]
 	movs r1, #0xf
-	bl GameLoop_sub_08023E6C
+	bl sub_08023E6C
 	ldr r1, [r4]
 	ldr r0, [r1, #0x78]
 	ldr r1, [r1, #0x74]
@@ -4055,7 +4055,7 @@ _08022014:
 	ldr r0, [r4]
 	ldr r0, [r0, #0x74]
 	movs r1, #0xf
-	bl GameLoop_sub_08023E6C
+	bl sub_08023E6C
 	ldr r0, [r4]
 	movs r1, #0x86
 	lsls r1, r1, #2
@@ -4090,7 +4090,7 @@ _08022014:
 	adds r0, r0, r1
 	str r0, [r3, #0x78]
 	movs r1, #0x10
-	bl GameLoop_sub_08023E6C
+	bl sub_08023E6C
 	ldr r1, [r4]
 	ldr r0, [r1, #0x78]
 	ldr r1, [r1, #0x74]
@@ -7149,8 +7149,8 @@ _080237A8:
 	bx r0
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start GameLoop_sub_080237C0
-GameLoop_sub_080237C0:
+	thumb_func_start KlubbaChallenge_sub_080237C0
+KlubbaChallenge_sub_080237C0:
 	ldr r0, [r0, #0x7c]
 	strh r1, [r0, #0x36]
 	strh r2, [r0, #0x34]
@@ -7158,8 +7158,8 @@ GameLoop_sub_080237C0:
 	str r1, [r0, #0x38]
 	bx lr
 
-	thumb_func_start GameLoop_sub_080237CC
-GameLoop_sub_080237CC:
+	thumb_func_start KlubbaChallenge_sub_080237CC
+KlubbaChallenge_sub_080237CC:
 	ldr r3, [r0, #0xc]
 	orrs r3, r1
 	bics r3, r2
@@ -8033,8 +8033,8 @@ _08023E1E:
 	pop {r0}
 	bx r0
 
-	thumb_func_start GameLoop_sub_08023E2C
-GameLoop_sub_08023E2C:
+	thumb_func_start KlubbaChallenge_sub_08023E2C
+KlubbaChallenge_sub_08023E2C:
 	ldr r2, [r0, #0x18]
 	movs r1, #2
 	strb r1, [r2, #0x11]
@@ -8071,8 +8071,8 @@ GameLoop_sub_08023E3C:
 _08023E68:
 	.word gSineTable
 
-	thumb_func_start GameLoop_sub_08023E6C
-GameLoop_sub_08023E6C:
+	thumb_func_start sub_08023E6C
+sub_08023E6C:
 	push {lr}
 	adds r2, r0, #0
 	ldr r0, [r2, #0x18]

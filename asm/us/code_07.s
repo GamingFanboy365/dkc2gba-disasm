@@ -8513,8 +8513,8 @@ _08073F2A:
 	pop {r1}
 	bx r1
 
-	thumb_func_start GameLoop_sub_08073F30
-GameLoop_sub_08073F30:
+	thumb_func_start Intro_sub_08073F30
+Intro_sub_08073F30:
 	push {r4, lr}
 	ldr r0, _08073F50 @ =0x0300016C
 	ldr r1, [r0]

@@ -6191,8 +6191,8 @@ _08012EA8:
 _08012EAC:
 	.word 0x001FFFFF
 
-	thumb_func_start GameLoop_sub_08012EB0
-GameLoop_sub_08012EB0:
+	thumb_func_start Ending_sub_08012EB0
+Ending_sub_08012EB0:
 	push {r4, lr}
 	lsls r0, r0, #5
 	ldr r1, _08012EDC @ =0x030009B0
@@ -8860,8 +8860,8 @@ _080146F0:
 _080146F8:
 	.word 0x03000A58
 
-	thumb_func_start GameLoop_sub_080146FC
-GameLoop_sub_080146FC:
+	thumb_func_start sub_080146FC
+sub_080146FC:
 	ldr r2, _08014710 @ =0x080D1388
 	adds r0, r0, r2
 	movs r2, #0
@@ -11399,8 +11399,8 @@ _080159DC:
 _080159E0:
 	.word 0x03000284
 
-	thumb_func_start GameLoop_sub_080159E4
-GameLoop_sub_080159E4:
+	thumb_func_start sub_080159E4
+sub_080159E4:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	adds r2, r1, #0
@@ -11468,8 +11468,8 @@ _08015A56:
 	pop {r1}
 	bx r1
 
-	thumb_func_start GameLoop_sub_08015A5C
-GameLoop_sub_08015A5C:
+	thumb_func_start Flights_sub_08015A5C
+Flights_sub_08015A5C:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	ldr r0, _08015A88 @ =0x03000284
@@ -11509,8 +11509,8 @@ _08015A9A:
 	pop {r1}
 	bx r1
 
-	thumb_func_start GameLoop_sub_08015AA0
-GameLoop_sub_08015AA0:
+	thumb_func_start Flights_sub_08015AA0
+Flights_sub_08015AA0:
 	push {r4, lr}
 	adds r4, r0, #0
 	bl sub_08014CFC
@@ -11526,8 +11526,8 @@ _08015AB2:
 	bx r1
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start GameLoop_sub_08015ABC
-GameLoop_sub_08015ABC:
+	thumb_func_start sub_08015ABC
+sub_08015ABC:
 	ldr r1, _08015AC8 @ =0x03000040
 	ldr r0, [r0]
 	lsls r0, r0, #1
@@ -12557,8 +12557,8 @@ NpcWrinkly_Destroy:
 	pop {r0}
 	bx r0
 
-	thumb_func_start GameLoop_sub_08016510
-GameLoop_sub_08016510:
+	thumb_func_start Intro_sub_08016510
+Intro_sub_08016510:
 	push {r4, lr}
 	ldr r0, _08016530 @ =0x0300016C
 	ldr r1, [r0]

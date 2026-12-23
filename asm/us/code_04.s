@@ -25877,8 +25877,8 @@ TargetTerrorGate_Destroy:
 	bx lr
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_0804FB44
-sub_0804FB44:
+	thumb_func_start TargetLight_sub_0804FB44
+TargetLight_sub_0804FB44:
 	push {r4, r5, r6, r7, lr}
 	adds r4, r0, #0
 	ldr r0, _0804FB80 @ =0x0300016C
