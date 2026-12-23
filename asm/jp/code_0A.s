@@ -28,8 +28,8 @@ _080A002E:
 	pop {r0}
 	bx r0
 
-	thumb_func_start Zinger_sub_080A0034
-Zinger_sub_080A0034:
+	thumb_func_start Zinger_HandleContacts
+Zinger_HandleContacts:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, [r4, #0x28]
@@ -108,7 +108,7 @@ _080A00FA:
 	str r0, [r4, #0x20]
 	b _080A0122
 _080A010C:
-	.word Zinger_State_080A06A4+1
+	.word Zinger_StateDefeated+1
 _080A0110:
 	ldr r0, [r4, #0x28]
 	cmp r0, #0x19
@@ -125,8 +125,8 @@ _080A0122:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_080A012C
-sub_080A012C:
+	thumb_func_start Zinger_SpawnThrown
+Zinger_SpawnThrown:
 	push {r4, r5, lr}
 	adds r3, r0, #0
 	adds r4, r1, #0
@@ -136,7 +136,7 @@ sub_080A012C:
 	movs r0, #0x59
 	adds r1, r3, #0
 	adds r2, r4, #0
-	bl sub_08005C20
+	bl Actor_Spawn
 	ldr r2, _080A0164 @ =0x0300016C
 	movs r1, #0x9c
 	muls r0, r1, r0
@@ -147,7 +147,7 @@ sub_080A012C:
 	str r0, [r4, #0xc]
 	adds r0, r4, #0
 	movs r1, #2
-	bl sub_080053E8
+	bl Actor_SetDespawnShape
 	adds r0, r4, #0
 	pop {r4, r5}
 	pop {r1}
@@ -156,8 +156,8 @@ sub_080A012C:
 _080A0164:
 	.word 0x0300016C
 
-	thumb_func_start Zinger_sub_080A0168
-Zinger_sub_080A0168:
+	thumb_func_start Zinger_InitCommon
+Zinger_InitCommon:
 	push {r4, r5, r6, lr}
 	adds r6, r0, #0
 	movs r0, #0x18
@@ -200,7 +200,7 @@ Zinger_sub_080A0168:
 	cmp r0, #0
 	beq _080A01C4
 	adds r0, r6, #0
-	bl sub_0802E5E4
+	bl Photo_InitIconStub
 _080A01C4:
 	ldr r0, [r6, #4]
 	bl Water_IsBelowSurface
@@ -221,7 +221,7 @@ _080A01D8:
 _080A01E4:
 	.word 0x0000FFD8
 _080A01E8:
-	.word Zinger_State_080A0564+1
+	.word Zinger_StateFly+1
 
 	thumb_func_start Zinger_Init89
 Zinger_Init89:
@@ -234,7 +234,7 @@ Zinger_Init89:
 	movs r3, #0
 	bl Motion_Init
 	adds r0, r6, #0
-	bl Zinger_sub_080A0168
+	bl Zinger_InitCommon
 	ldr r4, [r6, #0x7c]
 	movs r5, #0x80
 	lsls r5, r5, #2
@@ -242,13 +242,13 @@ Zinger_Init89:
 	lsls r2, r2, #2
 	adds r0, r4, #0
 	adds r1, r5, #0
-	bl sub_0801E920
+	bl SineOffset_Init
 	adds r4, #8
 	movs r2, #0x80
 	lsls r2, r2, #3
 	adds r0, r4, #0
 	adds r1, r5, #0
-	bl sub_0801E920
+	bl SineOffset_Init
 	ldr r0, [r6, #0x10]
 	cmp r0, #0
 	beq _080A0238
@@ -275,13 +275,13 @@ Zinger_Init94:
 	movs r2, #2
 	bl Motion_InitFromPlacement
 	adds r0, r4, #0
-	bl Zinger_sub_080A0168
+	bl Zinger_InitCommon
 	ldr r0, [r4, #0x7c]
 	adds r0, #8
 	movs r2, #0x80
 	lsls r2, r2, #3
 	adds r1, r2, #0
-	bl sub_0801E920
+	bl SineOffset_Init
 	ldr r0, [r4, #0x10]
 	ldrh r1, [r0]
 	movs r2, #1
@@ -319,7 +319,7 @@ Zinger_Init93:
 	movs r2, #4
 	bl Motion_InitFromPlacement
 	adds r0, r4, #0
-	bl Zinger_sub_080A0168
+	bl Zinger_InitCommon
 	ldr r0, [r4, #0x10]
 	cmp r0, #0
 	beq _080A02BE
@@ -349,7 +349,7 @@ Zinger_Init92:
 	movs r1, #0x10
 	bl Motion_SetPatrolAccel
 	adds r0, r5, #0
-	bl Zinger_sub_080A0168
+	bl Zinger_InitCommon
 	ldr r0, [r5, #0x10]
 	cmp r0, #0
 	beq _080A02F8
@@ -376,13 +376,13 @@ Zinger_Init90:
 	movs r2, #1
 	bl Motion_InitFromPlacement
 	adds r0, r4, #0
-	bl Zinger_sub_080A0168
+	bl Zinger_InitCommon
 	ldr r0, [r4, #0x7c]
 	adds r0, #8
 	movs r2, #0x80
 	lsls r2, r2, #3
 	adds r1, r2, #0
-	bl sub_0801E920
+	bl SineOffset_Init
 	ldr r1, [r4, #0x10]
 	cmp r1, #0
 	beq _080A0350
@@ -426,12 +426,12 @@ Zinger_Init91:
 	movs r1, #0x10
 	bl Motion_SetPatrolAccel
 	adds r0, r5, #0
-	bl Zinger_sub_080A0168
+	bl Zinger_InitCommon
 	ldr r0, [r5, #0x7c]
 	movs r2, #0x80
 	lsls r2, r2, #3
 	adds r1, r2, #0
-	bl sub_0801E920
+	bl SineOffset_Init
 	ldr r0, [r5, #0x10]
 	cmp r0, #0
 	beq _080A03B2
@@ -461,21 +461,21 @@ _080A03B2:
 	pop {r0}
 	bx r0
 _080A03B8:
-	.word Zinger_State_080A0528+1
+	.word Zinger_StateWait+1
 
 	thumb_func_start Zinger_Update
 Zinger_Update:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	ldr r5, [r4, #0x7c]
-	bl Zinger_sub_080A0034
+	bl Zinger_HandleContacts
 	ldr r0, [r4, #0x10]
 	cmp r0, #0
 	beq _080A03D6
 	movs r1, #0x10
 	rsbs r1, r1, #0
 	adds r0, r4, #0
-	bl sub_0802E5E8
+	bl Photo_DrawAboveEnemy
 _080A03D6:
 	adds r0, r4, #0
 	bl WaterLevel_UpdateActorInWater
@@ -517,7 +517,7 @@ _080A041E:
 	cmp r0, #0
 	beq _080A042A
 	adds r0, r4, #0
-	bl sub_0802E6A8
+	bl Photo_ReleaseIcon
 _080A042A:
 	ldr r0, [r4, #0x7c]
 	bl Free
@@ -528,8 +528,8 @@ _080A042A:
 	bx r0
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start Zinger_sub_080A043C
-Zinger_sub_080A043C:
+	thumb_func_start Zinger_AnimateFlight
+Zinger_AnimateFlight:
 	push {r4, r5, r6, lr}
 	adds r4, r0, #0
 	adds r6, r1, #0
@@ -559,7 +559,7 @@ _080A046C:
 	ldr r1, _080A0484 @ =0x087E2920
 	adds r0, r4, #0
 	movs r2, #0x40
-	bl sub_08006DB8
+	bl Actor_SetScript
 	cmp r0, #0
 	beq _080A049C
 	ldr r0, [r4, #0xc]
@@ -574,7 +574,7 @@ _080A0488:
 	movs r2, #0x40
 	rsbs r2, r2, #0
 	adds r0, r4, #0
-	bl sub_08006DB8
+	bl Actor_SetScript
 	cmp r0, #0
 	beq _080A049C
 	movs r0, #0
@@ -587,8 +587,8 @@ _080A049C:
 _080A04A4:
 	.word 0x087E2920
 
-	thumb_func_start Zinger_sub_080A04A8
-Zinger_sub_080A04A8:
+	thumb_func_start Zinger_StartTurn
+Zinger_StartTurn:
 	push {lr}
 	adds r2, r0, #0
 	ldr r0, [r1, #0x14]
@@ -605,8 +605,8 @@ _080A04BE:
 	bx r0
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start Rambi_sub_080A04C4
-Rambi_sub_080A04C4:
+	thumb_func_start Rambi_CheckBreakWall
+Rambi_CheckBreakWall:
 	push {lr}
 	adds r2, r0, #0
 	ldr r0, [r2, #0x10]
@@ -658,8 +658,8 @@ _080A0522:
 	bx r1
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start Zinger_State_080A0528
-Zinger_State_080A0528:
+	thumb_func_start Zinger_StateWait
+Zinger_StateWait:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	adds r4, r1, #0
@@ -672,7 +672,7 @@ Zinger_State_080A0528:
 	bl SineOffset_Apply
 	adds r0, r5, #0
 	adds r1, r4, #0
-	bl Zinger_sub_080A043C
+	bl Zinger_AnimateFlight
 	ldr r0, [r5, #0x78]
 	cmp r0, #0
 	bne _080A0558
@@ -680,7 +680,7 @@ Zinger_State_080A0528:
 	str r0, [r5, #0x20]
 	b _080A055C
 _080A0554:
-	.word Zinger_State_080A0564+1
+	.word Zinger_StateFly+1
 _080A0558:
 	subs r0, #1
 	str r0, [r5, #0x78]
@@ -690,8 +690,8 @@ _080A055C:
 	bx r0
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start Zinger_State_080A0564
-Zinger_State_080A0564:
+	thumb_func_start Zinger_StateFly
+Zinger_StateFly:
 	push {r4, r5, r6, r7, lr}
 	adds r5, r0, #0
 	adds r6, r1, #0
@@ -710,7 +710,7 @@ Zinger_State_080A0564:
 	bl SineOffset_Apply
 	adds r0, r5, #0
 	adds r1, r6, #0
-	bl Zinger_sub_080A043C
+	bl Zinger_AnimateFlight
 	ldrh r0, [r5, #0x14]
 	subs r0, #0x59
 	lsls r0, r0, #0x10
@@ -794,7 +794,7 @@ _080A0614:
 	bls _080A0656
 	adds r0, r5, #0
 	adds r1, r6, #0
-	bl Zinger_sub_080A04A8
+	bl Zinger_StartTurn
 	b _080A0656
 _080A0642:
 	adds r0, r4, #0
@@ -805,7 +805,7 @@ _080A0642:
 	bhi _080A0656
 	adds r0, r5, #0
 	adds r1, r6, #0
-	bl Zinger_sub_080A04A8
+	bl Zinger_StartTurn
 _080A0656:
 	ldr r0, [r7]
 	ldr r0, [r0, #0xc]
@@ -829,7 +829,7 @@ _080A0676:
 _080A067A:
 	adds r0, r5, #0
 	adds r1, r6, #0
-	bl Zinger_sub_080A04A8
+	bl Zinger_StartTurn
 	b _080A069C
 _080A0684:
 	adds r0, r5, #0
@@ -842,15 +842,15 @@ _080A0684:
 	beq _080A069C
 	adds r0, r5, #0
 	adds r1, r6, #0
-	bl Zinger_sub_080A04A8
+	bl Zinger_StartTurn
 _080A069C:
 	pop {r4, r5, r6, r7}
 	pop {r0}
 	bx r0
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start Zinger_State_080A06A4
-Zinger_State_080A06A4:
+	thumb_func_start Zinger_StateDefeated
+Zinger_StateDefeated:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -874,10 +874,10 @@ Zinger_State_080A06A4:
 	adds r4, #0x80
 	ldr r0, [r4]
 	movs r1, #0
-	bl sub_0801E8F0
+	bl Motion_SetVelX
 	ldr r0, [r4]
 	ldr r1, _080A0768 @ =0xFFFFFE00
-	bl sub_0801E8F8
+	bl Motion_SetVelY
 	ldr r1, [r4]
 	movs r0, #0x28
 	strh r0, [r1, #0x24]
@@ -885,7 +885,7 @@ Zinger_State_080A06A4:
 	cmp r0, #0
 	beq _080A06F0
 	adds r0, r5, #0
-	bl sub_0802E444
+	bl Photo_CollectFromEnemy
 _080A06F0:
 	adds r0, r5, #0
 	bl Actor_MarkPlacementDone
@@ -930,9 +930,9 @@ _080A0720:
 	bne _080A075A
 	ldr r0, [r5]
 	ldr r1, [r5, #4]
-	bl sub_0809F08C
+	bl RoomDebris_Spawn
 	adds r0, r5, #0
-	bl sub_08005E0C
+	bl Actor_Destroy
 _080A075A:
 	pop {r3}
 	mov r8, r3
@@ -946,8 +946,8 @@ _080A0768:
 _080A076C:
 	.word 0x087E2904
 
-	thumb_func_start sub_080A0770
-sub_080A0770:
+	thumb_func_start FlightsBullet_Init
+FlightsBullet_Init:
 	push {r4, r5, r6, lr}
 	adds r4, r0, #0
 	movs r0, #0x20
@@ -1004,8 +1004,8 @@ _080A07DC:
 _080A07E0:
 	.word 0x087E2928
 
-	thumb_func_start sub_080A07E4
-sub_080A07E4:
+	thumb_func_start FlightsBullet_Update
+FlightsBullet_Update:
 	push {r4, r5, r6, r7, lr}
 	sub sp, #4
 	adds r5, r0, #0
@@ -1017,7 +1017,7 @@ sub_080A07E4:
 	strh r0, [r6, #0x16]
 	adds r0, r5, #0
 	adds r1, r6, #0
-	bl sub_080A0DE0
+	bl FlightsShot_HandleContacts
 	ldrb r0, [r6, #0x18]
 	cmp r0, #0
 	beq _080A0806
@@ -1038,16 +1038,16 @@ _080A0806:
 	adds r1, r5, #0
 	movs r2, #0
 	movs r3, #0
-	bl sub_080D1D2C
+	bl CallViaR4
 	ldr r0, [r5]
 	ldr r1, [r5, #4]
-	bl sub_080A1338
+	bl FlightsShot_SpawnSparks
 	ldr r0, _080A0858 @ =0x0300002C
 	ldrb r0, [r0]
 	cmp r0, #0
 	bne _080A0842
 	ldr r0, [r5, #4]
-	bl sub_080A6470
+	bl FlightsActor_IsBelowWater
 	cmp r0, #0
 	beq _080A0900
 _080A0842:
@@ -1058,7 +1058,7 @@ _080A0842:
 	str r0, [sp]
 	movs r0, #6
 	movs r1, #0xb4
-	bl sub_080A13A4
+	bl FlightsShot_PlayPassSfx
 	b _080A0900
 	.hword 0x0000 @ alignment padding
 _080A0858:
@@ -1075,7 +1075,7 @@ _080A085C:
 	adds r1, r5, #0
 	movs r2, #0
 	movs r3, #0
-	bl sub_080D1D2C
+	bl CallViaR4
 	b _080A0900
 _080A0878:
 	ldr r0, _080A08CC @ =0x0300002C
@@ -1103,10 +1103,10 @@ _080A0878:
 	adds r1, r5, #0
 	movs r2, #0
 	movs r3, #0
-	bl sub_080D1D2C
+	bl CallViaR4
 	ldr r0, [r5]
 	ldr r1, [r5, #4]
-	bl sub_080A1338
+	bl FlightsShot_SpawnSparks
 	movs r2, #0x80
 	lsls r2, r2, #8
 	ldr r3, [r5]
@@ -1114,7 +1114,7 @@ _080A0878:
 	str r0, [sp]
 	movs r0, #6
 	movs r1, #0xb4
-	bl sub_080A13A4
+	bl FlightsShot_PlayPassSfx
 	b _080A08F8
 _080A08CC:
 	.word 0x0300002C
@@ -1128,7 +1128,7 @@ _080A08D4:
 	lsls r2, r2, #0x10
 	asrs r2, r2, #0x11
 	adds r0, r5, #0
-	bl sub_080A0EDC
+	bl FlightsShot_SetVelocity
 	movs r2, #0x80
 	lsls r2, r2, #8
 	ldr r3, [r5]
@@ -1136,7 +1136,7 @@ _080A08D4:
 	str r0, [sp]
 	movs r0, #6
 	movs r1, #0xb4
-	bl sub_080A13A4
+	bl FlightsShot_PlayPassSfx
 _080A08F8:
 	ldrb r0, [r6, #0x1a]
 	movs r1, #1
@@ -1148,7 +1148,7 @@ _080A0900:
 	beq _080A090E
 _080A0906:
 	adds r0, r5, #0
-	bl sub_08005E0C
+	bl Actor_Destroy
 	b _080A092E
 _080A090E:
 	ldr r0, [r5]
@@ -1165,7 +1165,7 @@ _080A090E:
 	str r0, [r5, #4]
 	strh r2, [r7]
 	adds r0, r5, #0
-	bl sub_08006A68
+	bl Mover_Move
 _080A092E:
 	add sp, #4
 	pop {r4, r5, r6, r7}
@@ -1173,13 +1173,13 @@ _080A092E:
 	bx r0
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_080A0938
-sub_080A0938:
+	thumb_func_start FlightsBullet_Destroy
+FlightsBullet_Destroy:
 	bx lr
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_080A093C
-sub_080A093C:
+	thumb_func_start FlightsBouncer_Init
+FlightsBouncer_Init:
 	push {r4, r5, r6, lr}
 	adds r4, r0, #0
 	movs r0, #0x20
@@ -1236,8 +1236,8 @@ _080A09A8:
 _080A09AC:
 	.word 0x087E2928
 
-	thumb_func_start sub_080A09B0
-sub_080A09B0:
+	thumb_func_start FlightsBouncer_Update
+FlightsBouncer_Update:
 	push {r4, r5, r6, r7, lr}
 	sub sp, #4
 	adds r5, r0, #0
@@ -1249,7 +1249,7 @@ sub_080A09B0:
 	strh r0, [r6, #0x16]
 	adds r0, r5, #0
 	adds r1, r6, #0
-	bl sub_080A0DE0
+	bl FlightsShot_HandleContacts
 	ldrb r0, [r6, #0x18]
 	cmp r0, #0
 	beq _080A09D2
@@ -1268,9 +1268,9 @@ _080A09D2:
 	bhi _080A0A16
 	adds r0, r5, #0
 	adds r1, r6, #0
-	bl sub_080A13F4
+	bl FlightsBouncer_Reflect
 	ldr r0, [r5, #4]
-	bl sub_080A6470
+	bl FlightsActor_IsBelowWater
 	cmp r0, #0
 	beq _080A0A0E
 	movs r0, #0x88
@@ -1281,7 +1281,7 @@ _080A09D2:
 	ldr r1, [r5, #4]
 	str r1, [sp]
 	movs r1, #0xb4
-	bl sub_080A13A4
+	bl FlightsShot_PlayPassSfx
 _080A0A0E:
 	ldrb r0, [r6, #0x19]
 	adds r0, #1
@@ -1295,16 +1295,16 @@ _080A0A16:
 	adds r1, r5, #0
 	movs r2, #0
 	movs r3, #0
-	bl sub_080D1D2C
+	bl CallViaR4
 	ldr r0, [r5]
 	ldr r1, [r5, #4]
-	bl sub_080A1338
+	bl FlightsShot_SpawnSparks
 	ldr r0, _080A0A58 @ =0x0300002C
 	ldrb r0, [r0]
 	cmp r0, #0
 	bne _080A0A42
 	ldr r0, [r5, #4]
-	bl sub_080A6470
+	bl FlightsActor_IsBelowWater
 	cmp r0, #0
 	beq _080A0B00
 _080A0A42:
@@ -1315,7 +1315,7 @@ _080A0A42:
 	str r0, [sp]
 	movs r0, #6
 	movs r1, #0xb4
-	bl sub_080A13A4
+	bl FlightsShot_PlayPassSfx
 	b _080A0B00
 	.hword 0x0000 @ alignment padding
 _080A0A58:
@@ -1332,7 +1332,7 @@ _080A0A5C:
 	adds r1, r5, #0
 	movs r2, #0
 	movs r3, #0
-	bl sub_080D1D2C
+	bl CallViaR4
 	b _080A0B00
 _080A0A78:
 	ldr r0, _080A0ACC @ =0x0300002C
@@ -1360,10 +1360,10 @@ _080A0A78:
 	adds r1, r5, #0
 	movs r2, #0
 	movs r3, #0
-	bl sub_080D1D2C
+	bl CallViaR4
 	ldr r0, [r5]
 	ldr r1, [r5, #4]
-	bl sub_080A1338
+	bl FlightsShot_SpawnSparks
 	movs r2, #0x80
 	lsls r2, r2, #8
 	ldr r3, [r5]
@@ -1371,7 +1371,7 @@ _080A0A78:
 	str r0, [sp]
 	movs r0, #6
 	movs r1, #0xb4
-	bl sub_080A13A4
+	bl FlightsShot_PlayPassSfx
 	b _080A0AF8
 _080A0ACC:
 	.word 0x0300002C
@@ -1385,7 +1385,7 @@ _080A0AD4:
 	lsls r2, r2, #0x10
 	asrs r2, r2, #0x11
 	adds r0, r5, #0
-	bl sub_080A0EDC
+	bl FlightsShot_SetVelocity
 	movs r2, #0x80
 	lsls r2, r2, #8
 	ldr r3, [r5]
@@ -1393,7 +1393,7 @@ _080A0AD4:
 	str r0, [sp]
 	movs r0, #6
 	movs r1, #0xb4
-	bl sub_080A13A4
+	bl FlightsShot_PlayPassSfx
 _080A0AF8:
 	ldrb r0, [r6, #0x1a]
 	movs r1, #1
@@ -1405,7 +1405,7 @@ _080A0B00:
 	beq _080A0B0E
 _080A0B06:
 	adds r0, r5, #0
-	bl sub_08005E0C
+	bl Actor_Destroy
 	b _080A0B2E
 _080A0B0E:
 	ldr r0, [r5]
@@ -1422,7 +1422,7 @@ _080A0B0E:
 	str r0, [r5, #4]
 	strh r2, [r7]
 	adds r0, r5, #0
-	bl sub_08006A68
+	bl Mover_Move
 _080A0B2E:
 	add sp, #4
 	pop {r4, r5, r6, r7}
@@ -1430,13 +1430,13 @@ _080A0B2E:
 	bx r0
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_080A0B38
-sub_080A0B38:
+	thumb_func_start FlightsBouncer_Destroy
+FlightsBouncer_Destroy:
 	bx lr
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_080A0B3C
-sub_080A0B3C:
+	thumb_func_start FlightsHomingShot_Init
+FlightsHomingShot_Init:
 	push {r4, r5, r6, lr}
 	adds r4, r0, #0
 	movs r0, #0x20
@@ -1491,10 +1491,10 @@ _080A0BA4:
 _080A0BA8:
 	.word 0x087E295C
 _080A0BAC:
-	.word sub_080A0D3C+1
+	.word FlightsHomingShot_FindTarget+1
 
-	thumb_func_start sub_080A0BB0
-sub_080A0BB0:
+	thumb_func_start FlightsHomingShot_Update
+FlightsHomingShot_Update:
 	push {r4, r5, r6, lr}
 	adds r6, r0, #0
 	ldr r5, [r6, #0x7c]
@@ -1509,7 +1509,7 @@ sub_080A0BB0:
 	strh r0, [r5, #0x16]
 	adds r0, r6, #0
 	adds r1, r5, #0
-	bl sub_080A0DE0
+	bl FlightsShot_HandleContacts
 	ldrb r0, [r5, #0x18]
 	cmp r0, #0
 	bne _080A0C30
@@ -1533,7 +1533,7 @@ _080A0BF0:
 	adds r1, r6, #0
 	movs r2, #0
 	movs r3, #0
-	bl sub_080D1D2C
+	bl CallViaR4
 	b _080A0C2A
 _080A0C04:
 	.word 0x000001DF
@@ -1552,7 +1552,7 @@ _080A0C08:
 	adds r1, r6, #0
 	movs r2, #0
 	movs r3, #0
-	bl sub_080D1D2C
+	bl CallViaR4
 _080A0C2A:
 	ldrb r0, [r5, #0x18]
 	cmp r0, #0
@@ -1581,7 +1581,7 @@ _080A0C30:
 	strh r0, [r1, #0x24]
 _080A0C5C:
 	adds r0, r6, #0
-	bl sub_08005E0C
+	bl Actor_Destroy
 	b _080A0CDC
 _080A0C64:
 	ldr r3, _080A0CE4 @ =gSineTable
@@ -1646,7 +1646,7 @@ _080A0CBA:
 	lsrs r0, r0, #8
 	strb r0, [r1, #0x13]
 	adds r0, r6, #0
-	bl sub_08006A68
+	bl Mover_Move
 _080A0CDC:
 	pop {r4, r5, r6}
 	pop {r0}
@@ -1657,19 +1657,19 @@ _080A0CE4:
 _080A0CE8:
 	.word 0xFFFFFC90
 
-	thumb_func_start sub_080A0CEC
-sub_080A0CEC:
+	thumb_func_start FlightsHomingShot_Destroy
+FlightsHomingShot_Destroy:
 	bx lr
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_080A0CF0
-sub_080A0CF0:
+	thumb_func_start FlightsHomingShot_GetTargetAngle
+FlightsHomingShot_GetTargetAngle:
 	push {r4, r5, lr}
 	adds r5, r1, #0
 	ldrh r1, [r5, #0x14]
 	lsrs r4, r1, #8
 	ldr r1, [r5]
-	bl sub_080A5A38
+	bl Actor_GetAngleTo
 	cmp r4, r0
 	beq _080A0D34
 	subs r1, r4, r0
@@ -1707,8 +1707,8 @@ _080A0D34:
 	bx r0
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_080A0D3C
-sub_080A0D3C:
+	thumb_func_start FlightsHomingShot_FindTarget
+FlightsHomingShot_FindTarget:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -1794,10 +1794,10 @@ _080A0DD4:
 _080A0DD8:
 	.word 0x00009C40
 _080A0DDC:
-	.word sub_080A0CF0+1
+	.word FlightsHomingShot_GetTargetAngle+1
 
-	thumb_func_start sub_080A0DE0
-sub_080A0DE0:
+	thumb_func_start FlightsShot_HandleContacts
+FlightsShot_HandleContacts:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -1834,7 +1834,7 @@ _080A0E18:
 	beq _080A0E82
 	adds r0, r6, #0
 	adds r1, r7, #0
-	bl sub_080A776C
+	bl FlightsBiplane_TakeHit
 	adds r3, r0, #0
 	ldr r0, [r5, #4]
 	ldr r4, [r5, #0x1c]
@@ -1857,14 +1857,14 @@ _080A0E3E:
 	bne _080A0E66
 	ldr r0, [r7]
 	ldr r1, [r7, #4]
-	bl sub_080A1338
+	bl FlightsShot_SpawnSparks
 	ldr r0, [r5, #4]
 	ldr r4, [r5, #0x1c]
 	adds r1, r7, #0
 	movs r2, #0
 	movs r3, #0
 _080A0E5C:
-	bl sub_080D1D2C
+	bl CallViaR4
 	movs r0, #1
 	strb r0, [r5, #0x18]
 	b _080A0E82
@@ -1879,7 +1879,7 @@ _080A0E66:
 	adds r1, r7, #0
 	movs r2, #0
 	movs r3, #0
-	bl sub_080D1D2C
+	bl CallViaR4
 	movs r1, #1
 	strb r1, [r5, #0x18]
 _080A0E82:
@@ -1903,8 +1903,8 @@ _080A0E94:
 	bx r0
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_080A0EA4
-sub_080A0EA4:
+	thumb_func_start FlightsBomb_HandleContacts
+FlightsBomb_HandleContacts:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	adds r0, #0x2c
@@ -1938,8 +1938,8 @@ _080A0ED0:
 	bx r0
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_080A0EDC
-sub_080A0EDC:
+	thumb_func_start FlightsShot_SetVelocity
+FlightsShot_SetVelocity:
 	push {r4, r5, r6, r7, lr}
 	adds r5, r0, #0
 	ldr r3, [r5, #0x7c]
@@ -1987,8 +1987,8 @@ _080A0F2C:
 _080A0F30:
 	.word 0x00000117
 
-	thumb_func_start sub_080A0F34
-sub_080A0F34:
+	thumb_func_start FlightsBomb_Init
+FlightsBomb_Init:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	movs r0, #0x20
@@ -2037,17 +2037,17 @@ sub_080A0F34:
 _080A0F94:
 	.word 0x0000FFD8
 _080A0F98:
-	.word sub_080A1144+1
+	.word FlightsBomb_StateArm+1
 
-	thumb_func_start sub_080A0F9C
-sub_080A0F9C:
+	thumb_func_start FlightsBomb_Update
+FlightsBomb_Update:
 	push {r4, r5, r6, lr}
 	adds r4, r0, #0
 	ldr r5, [r4, #0x7c]
 	movs r6, #0
 	strb r6, [r5, #0x18]
 	adds r1, r5, #0
-	bl sub_080A0EA4
+	bl FlightsBomb_HandleContacts
 	ldrb r0, [r5, #0x18]
 	cmp r0, #0
 	beq _080A0FBE
@@ -2085,21 +2085,21 @@ _080A0FBE:
 	movs r0, #0
 	strh r0, [r1]
 	adds r0, r4, #0
-	bl sub_08006A68
+	bl Mover_Move
 _080A0FFA:
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
 _080A1000:
-	.word sub_080A1008+1
+	.word FlightsBomb_StateExplode+1
 
-	thumb_func_start sub_080A1004
-sub_080A1004:
+	thumb_func_start FlightsBomb_Destroy
+FlightsBomb_Destroy:
 	bx lr
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_080A1008
-sub_080A1008:
+	thumb_func_start FlightsBomb_StateExplode
+FlightsBomb_StateExplode:
 	push {r4, r5, lr}
 	sub sp, #4
 	adds r5, r0, #0
@@ -2128,7 +2128,7 @@ sub_080A1008:
 	strh r0, [r1, #0x24]
 _080A103E:
 	ldr r0, [r5, #4]
-	bl sub_080A6470
+	bl FlightsActor_IsBelowWater
 	cmp r0, #0
 	beq _080A1062
 	ldr r0, [r5]
@@ -2150,7 +2150,7 @@ _080A1062:
 	movs r2, #0xa
 	str r2, [sp]
 	movs r2, #0xfa
-	bl sub_080D0278
+	bl DustFx_StartShake
 	ldr r0, [r5, #0xc]
 	movs r1, #0x40
 	orrs r0, r1
@@ -2165,7 +2165,7 @@ _080A107C:
 	asrs r2, r2, #8
 	lsls r3, r3, #0xa
 	adds r0, r5, #0
-	bl sub_080A1444
+	bl FlightsBomb_HitPlanes
 	ldr r0, [r5, #0x78]
 	cmp r0, #0x3d
 	ble _080A10AC
@@ -2174,17 +2174,17 @@ _080A107C:
 	adds r1, r5, #0
 	movs r2, #0
 	movs r3, #0
-	bl sub_080D1D2C
+	bl CallViaR4
 	adds r0, r5, #0
-	bl sub_08005E0C
+	bl Actor_Destroy
 _080A10AC:
 	add sp, #4
 	pop {r4, r5}
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_080A10B4
-sub_080A10B4:
+	thumb_func_start FlightsBomb_StateFuseFast
+FlightsBomb_StateFuseFast:
 	push {lr}
 	adds r2, r0, #0
 	ldr r1, [r2, #0x78]
@@ -2226,10 +2226,10 @@ _080A10F2:
 _080A10F8:
 	.word 0xFFFFFC00
 _080A10FC:
-	.word sub_080A1008+1
+	.word FlightsBomb_StateExplode+1
 
-	thumb_func_start sub_080A1100
-sub_080A1100:
+	thumb_func_start FlightsBomb_StateFuse
+FlightsBomb_StateFuse:
 	push {lr}
 	adds r2, r0, #0
 	ldr r3, [r2, #0x18]
@@ -2265,10 +2265,10 @@ _080A1138:
 _080A113C:
 	.word 0x0000013F
 _080A1140:
-	.word sub_080A10B4+1
+	.word FlightsBomb_StateFuseFast+1
 
-	thumb_func_start sub_080A1144
-sub_080A1144:
+	thumb_func_start FlightsBomb_StateArm
+FlightsBomb_StateArm:
 	push {lr}
 	adds r2, r0, #0
 	ldr r0, [r2, #0x78]
@@ -2301,10 +2301,10 @@ _080A1178:
 	pop {r0}
 	bx r0
 _080A117C:
-	.word sub_080A1100+1
+	.word FlightsBomb_StateFuse+1
 
-	thumb_func_start sub_080A1180
-sub_080A1180:
+	thumb_func_start FlightsShot281_Init
+FlightsShot281_Init:
 	push {r4, r5, r6, lr}
 	adds r4, r0, #0
 	movs r0, #0x20
@@ -2359,8 +2359,8 @@ _080A11E8:
 _080A11EC:
 	.word 0x087E295C
 
-	thumb_func_start sub_080A11F0
-sub_080A11F0:
+	thumb_func_start FlightsShot281_Update
+FlightsShot281_Update:
 	push {r4, r5, r6, lr}
 	adds r6, r0, #0
 	ldr r5, [r6, #0x7c]
@@ -2371,7 +2371,7 @@ sub_080A11F0:
 	strh r0, [r5, #0x16]
 	adds r0, r6, #0
 	adds r1, r5, #0
-	bl sub_080A0DE0
+	bl FlightsShot_HandleContacts
 	ldrb r0, [r5, #0x18]
 	cmp r0, #0
 	bne _080A1234
@@ -2389,7 +2389,7 @@ sub_080A11F0:
 	adds r1, r6, #0
 	movs r2, #0
 	movs r3, #0
-	bl sub_080D1D2C
+	bl CallViaR4
 _080A122E:
 	ldrb r0, [r5, #0x18]
 	cmp r0, #0
@@ -2416,7 +2416,7 @@ _080A1234:
 	strh r0, [r1, #0x24]
 _080A125C:
 	ldr r0, [r6, #4]
-	bl sub_080A6470
+	bl FlightsActor_IsBelowWater
 	cmp r0, #0
 	beq _080A128E
 	ldr r0, [r6]
@@ -2438,7 +2438,7 @@ _080A125C:
 	bl PlaySfx
 _080A128E:
 	adds r0, r6, #0
-	bl sub_08005E0C
+	bl Actor_Destroy
 	b _080A12BC
 _080A1296:
 	ldr r0, [r5, #0xc]
@@ -2459,23 +2459,23 @@ _080A12A6:
 	adds r0, r0, r1
 	str r0, [r6, #4]
 	adds r0, r6, #0
-	bl sub_08006A68
+	bl Mover_Move
 _080A12BC:
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_080A12C4
-sub_080A12C4:
+	thumb_func_start FlightsShot281_Destroy
+FlightsShot281_Destroy:
 	bx lr
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_080A12C8
-sub_080A12C8:
+	thumb_func_start FlightsShot282_Init
+FlightsShot282_Init:
 	push {r4, lr}
 	adds r4, r0, #0
-	bl sub_080A0770
+	bl FlightsBullet_Init
 	ldr r1, [r4, #0x18]
 	movs r0, #0xdd
 	strh r0, [r1, #2]
@@ -2483,8 +2483,8 @@ sub_080A12C8:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_080A12DC
-sub_080A12DC:
+	thumb_func_start FlightsShot282_Update
+FlightsShot282_Update:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, [r4, #0x7c]
@@ -2500,7 +2500,7 @@ sub_080A12DC:
 	str r1, [r4, #0x6c]
 _080A12F6:
 	adds r0, r4, #0
-	bl sub_080A07E4
+	bl FlightsBullet_Update
 	ldr r0, [r4, #0x18]
 	movs r1, #0x1c
 	bl AnimChannel_AdvanceLooped
@@ -2511,23 +2511,23 @@ _080A12F6:
 _080A130C:
 	.word 0x000400FF
 
-	thumb_func_start sub_080A1310
-sub_080A1310:
+	thumb_func_start FlightsShot282_Destroy
+FlightsShot282_Destroy:
 	push {lr}
-	bl sub_080A0938
+	bl FlightsBullet_Destroy
 	pop {r0}
 	bx r0
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_080A131C
-sub_080A131C:
+	thumb_func_start FlightsShot_SetOwner
+FlightsShot_SetOwner:
 	ldr r0, [r0, #0x7c]
 	str r1, [r0, #4]
 	bx lr
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_080A1324
-sub_080A1324:
+	thumb_func_start FlightsShot_GetOwner
+FlightsShot_GetOwner:
 	ldr r3, [r0, #0x7c]
 	ldr r0, [r3, #8]
 	str r0, [r1]
@@ -2535,15 +2535,15 @@ sub_080A1324:
 	str r0, [r2]
 	bx lr
 
-	thumb_func_start sub_080A1330
-sub_080A1330:
+	thumb_func_start FlightsShot_SetCallback
+FlightsShot_SetCallback:
 	ldr r0, [r0, #0x7c]
 	str r1, [r0, #0x1c]
 	bx lr
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_080A1338
-sub_080A1338:
+	thumb_func_start FlightsShot_SpawnSparks
+FlightsShot_SpawnSparks:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	adds r5, r1, #0
@@ -2601,8 +2601,8 @@ _080A139E:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_080A13A4
-sub_080A13A4:
+	thumb_func_start FlightsShot_PlayPassSfx
+FlightsShot_PlayPassSfx:
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	adds r4, r1, #0
@@ -2643,8 +2643,8 @@ _080A13EC:
 _080A13F0:
 	.word 0x000001FF
 
-	thumb_func_start sub_080A13F4
-sub_080A13F4:
+	thumb_func_start FlightsBouncer_Reflect
+FlightsBouncer_Reflect:
 	push {r4, r5, lr}
 	adds r4, r1, #0
 	ldr r0, [r0, #0x74]
@@ -2685,8 +2685,8 @@ sub_080A13F4:
 _080A1440:
 	.word gSineTable
 
-	thumb_func_start sub_080A1444
-sub_080A1444:
+	thumb_func_start FlightsBomb_HitPlanes
+FlightsBomb_HitPlanes:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -2743,7 +2743,7 @@ _080A147C:
 	bne _080A14B6
 	adds r0, r4, #0
 	mov r1, sl
-	bl sub_080A776C
+	bl FlightsBiplane_TakeHit
 	b _080A14BA
 _080A14B6:
 	movs r0, #0x1e
@@ -2766,8 +2766,8 @@ _080A14BE:
 _080A14D4:
 	.word 0x03000100
 
-	thumb_func_start sub_080A14D8
-sub_080A14D8:
+	thumb_func_start FlightsCargo_Init
+FlightsCargo_Init:
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	movs r0, #0x48
@@ -2802,7 +2802,7 @@ sub_080A14D8:
 	bl Sensor_AddGroups
 	adds r0, r5, #0
 	movs r1, #1
-	bl sub_08006178
+	bl Actor_SetFlagBit
 	ldr r0, _080A154C @ =0x080A1B2D
 	str r0, [r5, #0x20]
 	str r4, [r5, #0x78]
@@ -2824,7 +2824,7 @@ _080A1544:
 _080A1548:
 	.word 0x087E2988
 _080A154C:
-	.word sub_080A1B2C+1
+	.word FlightsCargo_StateMove+1
 _080A1550:
 	.word 0x080A1554
 	.word _080A1570
@@ -2837,14 +2837,14 @@ _080A1550:
 _080A1570:
 	ldr r0, [r5, #0x18]
 	movs r1, #0x7c
-	bl sub_0800BD68
+	bl AnimChannel_Reset
 	ldr r1, [r5, #0x18]
 	movs r0, #0x43
 	b _080A15B8
 _080A157E:
 	ldr r0, [r5, #0x18]
 	movs r1, #0x78
-	bl sub_0800BD68
+	bl AnimChannel_Reset
 	ldr r1, [r5, #0x18]
 	movs r0, #0x42
 	b _080A15B8
@@ -2855,7 +2855,7 @@ _080A158C:
 _080A1592:
 	ldr r0, [r5, #0x18]
 	movs r1, #0x7b
-	bl sub_0800BD68
+	bl AnimChannel_Reset
 	ldr r1, [r5, #0x18]
 	movs r0, #0x43
 	b _080A15B8
@@ -2871,7 +2871,7 @@ _080A15AC:
 	ldr r0, [r5, #0x18]
 	movs r1, #0x22
 _080A15B0:
-	bl sub_0800BD68
+	bl AnimChannel_Reset
 	ldr r1, [r5, #0x18]
 	movs r0, #0x41
 _080A15B8:
@@ -2899,14 +2899,14 @@ _080A15BA:
 _080A15E4:
 	.word gTerrain
 
-	thumb_func_start sub_080A15E8
-sub_080A15E8:
+	thumb_func_start FlightsCargo_Update
+FlightsCargo_Update:
 	push {r4, r5, r6, lr}
 	sub sp, #8
 	adds r4, r0, #0
 	ldr r5, [r4, #0x7c]
 	adds r1, r5, #0
-	bl sub_080A1844
+	bl FlightsCargo_HandleContacts
 	movs r1, #0x14
 	ldrsh r0, [r4, r1]
 	movs r6, #1
@@ -2923,7 +2923,7 @@ sub_080A15E8:
 	beq _080A16C6
 	adds r0, r4, #0
 	adds r1, r5, #0
-	bl sub_080A16D4
+	bl FlightsCargo_DrawArrow
 	ldr r0, [r4, #0x18]
 	movs r2, #0
 	ldrsh r1, [r0, r2]
@@ -2944,7 +2944,7 @@ _080A1630:
 	beq _080A164C
 	add r2, sp, #4
 	mov r1, sp
-	bl sub_080AA444
+	bl FlightsHook_GetCargo
 	b _080A1654
 _080A164C:
 	ldr r0, [r5, #0x28]
@@ -3008,7 +3008,7 @@ _080A16B8:
 	movs r0, #0
 	strh r0, [r1]
 	adds r0, r4, #0
-	bl sub_08006A68
+	bl Mover_Move
 _080A16C6:
 	add sp, #8
 	pop {r4, r5, r6}
@@ -3016,13 +3016,13 @@ _080A16C6:
 	bx r0
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_080A16D0
-sub_080A16D0:
+	thumb_func_start FlightsCargo_Destroy
+FlightsCargo_Destroy:
 	bx lr
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_080A16D4
-sub_080A16D4:
+	thumb_func_start FlightsCargo_DrawArrow
+FlightsCargo_DrawArrow:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -3043,11 +3043,11 @@ sub_080A16D4:
 	bne _080A1712
 	movs r5, #1
 	adds r0, r4, #0
-	bl sub_080A1C18
+	bl FlightsCargo_IsScored
 	cmp r0, #0
 	beq _080A1712
 	adds r0, r4, #0
-	bl sub_080A1D3C
+	bl FlightsCargo_IsInOwnGoal
 	rsbs r1, r0, #0
 	orrs r1, r0
 	lsrs r5, r1, #0x1f
@@ -3062,7 +3062,7 @@ _080A1712:
 	b _080A1830
 	.hword 0x0000 @ alignment padding
 _080A1724:
-	.word sub_080A1B2C+1
+	.word FlightsCargo_StateMove+1
 _080A1728:
 	str r5, [r6, #0x3c]
 _080A172A:
@@ -3080,7 +3080,7 @@ _080A1730:
 	str r0, [r6, #0x40]
 	movs r1, #1
 	movs r2, #0
-	bl sub_0800B574
+	bl Sprite_CopyAttributes
 	movs r0, #0
 	str r0, [r6, #0x44]
 _080A174E:
@@ -3190,7 +3190,7 @@ _080A17B0:
 	adds r1, r5, #0
 	adds r2, r4, #0
 	movs r3, #0x80
-	bl sub_08008FEC
+	bl Sprite_Draw
 	ldr r0, [r6, #0x44]
 	adds r0, #3
 	str r0, [r6, #0x44]
@@ -3211,8 +3211,8 @@ _080A1836:
 	bx r0
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_080A1844
-sub_080A1844:
+	thumb_func_start FlightsCargo_HandleContacts
+FlightsCargo_HandleContacts:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -3284,28 +3284,28 @@ _080A1896:
 	b _080A197A
 	.hword 0x0000 @ alignment padding
 _080A18C8:
-	.word sub_080A1B2C+1
+	.word FlightsCargo_StateMove+1
 _080A18CC:
 	.word 0xFFFBFF00
 _080A18D0:
-	.word sub_080A1A90+1
+	.word FlightsCargo_StateSplash+1
 _080A18D4:
 	movs r5, #0
 	ldr r1, [r4, #0x20]
 	ldr r0, _080A18F4 @ =0x080A19AD
 	cmp r1, r0
 	bne _080A18F8
-	bl sub_080AACC8
+	bl FlightsGoal_AreAllScored
 	cmp r0, #4
 	bgt _080A1900
 	adds r0, r4, #0
-	bl sub_080A1D9C
+	bl FlightsCargo_IsInAnyGoal
 	rsbs r1, r0, #0
 	orrs r1, r0
 	lsrs r5, r1, #0x1f
 	b _080A1900
 _080A18F4:
-	.word sub_080A19AC+1
+	.word FlightsCargo_StateGoal+1
 _080A18F8:
 	ldr r0, _080A1920 @ =0x080A1B2D
 	cmp r1, r0
@@ -3316,22 +3316,22 @@ _080A1900:
 	beq _080A197A
 	adds r0, r7, #0
 	adds r1, r4, #0
-	bl sub_080AC480
+	bl FlightsCargo_sub_080AC480
 	cmp r0, #0
 	beq _080A197A
 	adds r0, r4, #0
 	adds r1, r7, #0
 	movs r2, #0
 	movs r3, #0x10
-	bl sub_080A1DFC
+	bl FlightsCargo_StartRespawn
 	b _080A197A
 	.hword 0x0000 @ alignment padding
 _080A1920:
-	.word sub_080A1B2C+1
+	.word FlightsCargo_StateMove+1
 _080A1924:
 	movs r5, #0
 	adds r0, r4, #0
-	bl sub_080A1D3C
+	bl FlightsCargo_IsInOwnGoal
 	cmp r0, #0
 	beq _080A193A
 	ldr r1, [r4, #0x20]
@@ -3343,7 +3343,7 @@ _080A193A:
 	cmp r5, #0
 	beq _080A197A
 	ldr r0, [r6, #4]
-	bl sub_080AA4F0
+	bl FlightsHook_Detach
 	mov r1, sb
 	str r1, [r6, #4]
 	str r1, [r6]
@@ -3353,9 +3353,9 @@ _080A193A:
 	b _080A197A
 	.hword 0x0000 @ alignment padding
 _080A1954:
-	.word sub_080A1A90+1
+	.word FlightsCargo_StateSplash+1
 _080A1958:
-	.word sub_080A19D8+1
+	.word FlightsCargo_StateEnterGoal+1
 _080A195C:
 	ldr r1, [r4, #0x20]
 	ldr r5, _080A19A4 @ =0x080A19D9
@@ -3365,7 +3365,7 @@ _080A195C:
 	cmp r1, r0
 	beq _080A197A
 	ldr r0, [r6, #4]
-	bl sub_080AA4F0
+	bl FlightsHook_Detach
 	mov r0, sb
 	str r0, [r6, #4]
 	str r0, [r6]
@@ -3396,12 +3396,12 @@ _080A1996:
 	pop {r0}
 	bx r0
 _080A19A4:
-	.word sub_080A19D8+1
+	.word FlightsCargo_StateEnterGoal+1
 _080A19A8:
-	.word sub_080A19AC+1
+	.word FlightsCargo_StateGoal+1
 
-	thumb_func_start sub_080A19AC
-sub_080A19AC:
+	thumb_func_start FlightsCargo_StateGoal
+FlightsCargo_StateGoal:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, [r4, #0x78]
@@ -3415,9 +3415,9 @@ sub_080A19AC:
 	cmp r0, #0x22
 	bne _080A19CE
 _080A19C4:
-	bl sub_080A2B10
+	bl Flights_ScoreCargo
 	movs r0, #0x8b
-	bl sub_080AEAE4
+	bl NpcFunky_Say
 _080A19CE:
 	movs r0, #1
 	str r0, [r4, #0x78]
@@ -3426,8 +3426,8 @@ _080A19D2:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_080A19D8
-sub_080A19D8:
+	thumb_func_start FlightsCargo_StateEnterGoal
+FlightsCargo_StateEnterGoal:
 	push {r4, r5, r6, lr}
 	sub sp, #8
 	adds r4, r0, #0
@@ -3444,7 +3444,7 @@ sub_080A19D8:
 	ldrsh r0, [r0, r1]
 	add r2, sp, #4
 	mov r1, sp
-	bl sub_080AACFC
+	bl FlightsCargo_MoveIntoGoal
 	ldr r1, [sp]
 	ldr r0, [r4]
 	subs r1, r1, r0
@@ -3483,7 +3483,7 @@ _080A1A26:
 	ldrsh r0, [r0, r1]
 	adds r2, r4, #4
 	adds r1, r4, #0
-	bl sub_080AACFC
+	bl FlightsCargo_MoveIntoGoal
 	movs r2, #0x80
 	lsls r2, r2, #9
 	movs r0, #0x7b
@@ -3502,10 +3502,10 @@ _080A1A62:
 _080A1A6C:
 	.word 0xFFFBFF00
 _080A1A70:
-	.word sub_080A19AC+1
+	.word FlightsCargo_StateGoal+1
 
-	thumb_func_start sub_080A1A74
-sub_080A1A74:
+	thumb_func_start FlightsCargo_StateWaitRespawn
+FlightsCargo_StateWaitRespawn:
 	push {r4, lr}
 	ldr r4, [r1]
 	ldr r2, [r4]
@@ -3521,8 +3521,8 @@ sub_080A1A74:
 	bx r0
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_080A1A90
-sub_080A1A90:
+	thumb_func_start FlightsCargo_StateSplash
+FlightsCargo_StateSplash:
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	adds r6, r1, #0
@@ -3594,15 +3594,15 @@ _080A1B18:
 	ldr r0, [r6, #4]
 	adds r2, r5, #4
 	adds r1, r5, #0
-	bl sub_080AA504
+	bl FlightsHook_IsAttached
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
 _080A1B28:
 	.word gLevelState
 
-	thumb_func_start sub_080A1B2C
-sub_080A1B2C:
+	thumb_func_start FlightsCargo_StateMove
+FlightsCargo_StateMove:
 	push {r4, r5, r6, lr}
 	sub sp, #0xc
 	adds r6, r0, #0
@@ -3727,8 +3727,8 @@ _080A1C00:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_080A1C18
-sub_080A1C18:
+	thumb_func_start FlightsCargo_IsScored
+FlightsCargo_IsScored:
 	push {lr}
 	ldr r0, [r0, #0x18]
 	movs r1, #0
@@ -3746,8 +3746,8 @@ _080A1C2E:
 	bx r1
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_080A1C34
-sub_080A1C34:
+	thumb_func_start FlightsCargo_SetType
+FlightsCargo_SetType:
 	ldr r3, [r0, #0x7c]
 	ldr r2, [r1, #4]
 	str r2, [r3, #0x24]
@@ -3757,15 +3757,15 @@ sub_080A1C34:
 	bx lr
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_080A1C44
-sub_080A1C44:
+	thumb_func_start FlightsCargo_SetField0
+FlightsCargo_SetField0:
 	ldr r0, [r0, #0x7c]
 	str r1, [r0]
 	bx lr
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_080A1C4C
-sub_080A1C4C:
+	thumb_func_start FlightsCargo_Drop
+FlightsCargo_Drop:
 	push {r4, r5, lr}
 	sub sp, #0x10
 	adds r5, r0, #0
@@ -3786,7 +3786,7 @@ sub_080A1C4C:
 	add r2, sp, #4
 	adds r0, r3, #0
 	mov r1, sp
-	bl sub_080AA444
+	bl FlightsHook_GetCargo
 	ldr r0, [sp]
 	str r0, [r4, #0x18]
 	ldr r0, [sp, #4]
@@ -3809,7 +3809,7 @@ _080A1C92:
 	str r1, [r5, #4]
 	add r1, sp, #8
 	add r2, sp, #0xc
-	bl sub_080AC4B0
+	bl FlightsFlitter_DropCargo
 	ldr r0, [sp, #8]
 	str r0, [r4, #0x18]
 	ldr r0, [sp, #0xc]
@@ -3835,10 +3835,10 @@ _080A1CAC:
 _080A1CCC:
 	.word 0x000400FF
 _080A1CD0:
-	.word sub_080A1B2C+1
+	.word FlightsCargo_StateMove+1
 
-	thumb_func_start sub_080A1CD4
-sub_080A1CD4:
+	thumb_func_start FlightsGoal_SetClosedSprite
+FlightsGoal_SetClosedSprite:
 	ldr r1, [r0, #0x18]
 	movs r0, #0xd4
 	strh r0, [r1, #2]
@@ -3858,9 +3858,9 @@ _080A1CEC:
 	movs r0, #1
 	b _080A1CFA
 _080A1CF0:
-	.word sub_080A19AC+1
+	.word FlightsCargo_StateGoal+1
 _080A1CF4:
-	.word sub_080A19D8+1
+	.word FlightsCargo_StateEnterGoal+1
 _080A1CF8:
 	movs r0, #0
 _080A1CFA:
@@ -3868,8 +3868,8 @@ _080A1CFA:
 	bx r1
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_080A1D00
-sub_080A1D00:
+	thumb_func_start FlightsCargo_CanBeStolen
+FlightsCargo_CanBeStolen:
 	push {lr}
 	adds r2, r0, #0
 	ldr r1, [r2, #0x20]
@@ -3883,7 +3883,7 @@ sub_080A1D00:
 	cmp r1, r0
 	bne _080A1D34
 	adds r0, r2, #0
-	bl sub_080A1D9C
+	bl FlightsCargo_IsInAnyGoal
 	cmp r0, #0
 	bne _080A1D34
 _080A1D22:
@@ -3891,11 +3891,11 @@ _080A1D22:
 	b _080A1D36
 	.hword 0x0000 @ alignment padding
 _080A1D28:
-	.word sub_080A1A74+1
+	.word FlightsCargo_StateWaitRespawn+1
 _080A1D2C:
-	.word sub_080A1A90+1
+	.word FlightsCargo_StateSplash+1
 _080A1D30:
-	.word sub_080A19AC+1
+	.word FlightsCargo_StateGoal+1
 _080A1D34:
 	movs r0, #1
 _080A1D36:
@@ -3903,11 +3903,11 @@ _080A1D36:
 	bx r1
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_080A1D3C
-sub_080A1D3C:
+	thumb_func_start FlightsCargo_IsInOwnGoal
+FlightsCargo_IsInOwnGoal:
 	push {r4, lr}
 	adds r4, r0, #0
-	bl sub_080AACC8
+	bl FlightsGoal_AreAllScored
 	adds r2, r0, #0
 	ldr r0, [r4, #0x18]
 	ldrh r0, [r0]
@@ -3955,11 +3955,11 @@ _080A1D96:
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_080A1D9C
-sub_080A1D9C:
+	thumb_func_start FlightsCargo_IsInAnyGoal
+FlightsCargo_IsInAnyGoal:
 	push {r4, lr}
 	adds r4, r0, #0
-	bl sub_080AACC8
+	bl FlightsGoal_AreAllScored
 	adds r2, r0, #0
 	ldr r0, [r4, #0x18]
 	ldrh r0, [r0]
@@ -4007,8 +4007,8 @@ _080A1DF4:
 	bx r1
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_080A1DFC
-sub_080A1DFC:
+	thumb_func_start FlightsCargo_StartRespawn
+FlightsCargo_StartRespawn:
 	push {r4, r5, lr}
 	ldr r5, [r0, #0x7c]
 	ldr r4, [r0]
@@ -4028,10 +4028,10 @@ sub_080A1DFC:
 	pop {r0}
 	bx r0
 _080A1E20:
-	.word sub_080A1A74+1
+	.word FlightsCargo_StateWaitRespawn+1
 
-	thumb_func_start sub_080A1E24
-sub_080A1E24:
+	thumb_func_start Flights_InitMission
+Flights_InitMission:
 	push {r4, r5, lr}
 	movs r0, #0x58
 	movs r1, #8
@@ -4142,7 +4142,7 @@ _080A1ED8:
 	bl AllocA
 	str r0, [r4, #4]
 _080A1F02:
-	bl sub_080A22E0
+	bl Flights_InitSpawnTimers
 	ldr r0, [r5]
 	movs r1, #0xe6
 	lsls r1, r1, #1
@@ -4175,88 +4175,88 @@ _080A1F28:
 	.word _080A1FC8
 	.word _080A1FE0
 _080A1F5C:
-	bl sub_080A3014
+	bl Flights_InitGateMission
 	ldr r0, _080A1F68 @ =0x080A3099
 	str r0, [r4, #0x2c]
 	b _080A1FEE
 	.hword 0x0000 @ alignment padding
 _080A1F68:
-	.word sub_080A3098+1
+	.word Flights_UpdateGateMission+1
 _080A1F6C:
-	bl sub_080A3218
+	bl Flights_InitCounterMission
 	ldr r0, _080A1F78 @ =0x080A327D
 	str r0, [r4, #0x2c]
 	b _080A1FEE
 	.hword 0x0000 @ alignment padding
 _080A1F78:
-	.word sub_080A327C+1
+	.word Flights_UpdateCounterMission+1
 _080A1F7C:
-	bl sub_080A331C
+	bl Flights_InitMissionNone
 	ldr r0, _080A1F88 @ =0x080A3321
 	str r0, [r4, #0x2c]
 	b _080A1FEE
 	.hword 0x0000 @ alignment padding
 _080A1F88:
-	.word sub_080A3320+1
+	.word Flights_UpdateMissionNone+1
 _080A1F8C:
-	bl sub_080A3324
+	bl Flights_InitFlitterMission
 	ldr r0, _080A1F98 @ =0x080A3329
 	str r0, [r4, #0x2c]
 	b _080A1FEE
 	.hword 0x0000 @ alignment padding
 _080A1F98:
-	.word sub_080A3328+1
+	.word Flights_UpdateFlitterMission+1
 _080A1F9C:
 	ldr r0, _080A1FA8 @ =0x00002A30
-	bl sub_080A3348
+	bl Flights_InitTimedMissionA
 	ldr r0, _080A1FAC @ =0x080A3365
 	b _080A1FD0
 	.hword 0x0000 @ alignment padding
 _080A1FA8:
 	.word 0x00002A30
 _080A1FAC:
-	.word sub_080A3364+1
+	.word Flights_UpdateTimedMissionA+1
 _080A1FB0:
 	ldr r0, _080A1FBC @ =0x00004650
-	bl sub_080A3348
+	bl Flights_InitTimedMissionA
 	ldr r0, _080A1FC0 @ =0x080A3365
 	b _080A1FD0
 	.hword 0x0000 @ alignment padding
 _080A1FBC:
 	.word 0x00004650
 _080A1FC0:
-	.word sub_080A3364+1
+	.word Flights_UpdateTimedMissionA+1
 _080A1FC4:
 	movs r0, #3
 	b _080A1FCA
 _080A1FC8:
 	movs r0, #5
 _080A1FCA:
-	bl sub_080A3480
+	bl Flights_InitTimedMissionB
 	ldr r0, _080A1FDC @ =0x080A34A1
 _080A1FD0:
 	str r0, [r4, #0x2c]
 	ldr r0, [r4]
-	bl sub_080A2620
+	bl Flights_CreatePlanes
 	b _080A1FEE
 	.hword 0x0000 @ alignment padding
 _080A1FDC:
-	.word sub_080A34A0+1
+	.word Flights_UpdateTimedMissionB+1
 _080A1FE0:
-	bl sub_080A3538
+	bl Flights_InitFlagMission
 	ldr r0, _080A1FF4 @ =0x080A3571
 	str r0, [r4, #0x2c]
 	ldr r0, [r4]
-	bl sub_080A2620
+	bl Flights_CreatePlanes
 _080A1FEE:
 	pop {r4, r5}
 	pop {r0}
 	bx r0
 _080A1FF4:
-	.word sub_080A3570+1
+	.word Flights_UpdateFlagMission+1
 
-	thumb_func_start sub_080A1FF8
-sub_080A1FF8:
+	thumb_func_start Flights_FinishMission
+Flights_FinishMission:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -4377,7 +4377,7 @@ _080A20AC:
 	str r1, [sp, #8]
 	mov r1, r8
 	adds r3, r5, #0
-	bl sub_080A73E8
+	bl FlightsBiplane_GetResults
 	mov r2, sl
 	lsls r6, r2, #1
 	movs r3, #0xd1
@@ -4444,8 +4444,8 @@ _080A214A:
 	bx r0
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_080A215C
-sub_080A215C:
+	thumb_func_start Flights_UpdateMission
+Flights_UpdateMission:
 	push {r4, r5, r6, lr}
 	ldr r0, _080A21C4 @ =0x0300002C
 	ldrb r0, [r0]
@@ -4480,7 +4480,7 @@ _080A218A:
 	cmp r0, #0
 	beq _080A21A2
 	adds r0, r2, #0
-	bl sub_080A277C
+	bl Flights_UpdateItemSpawn
 _080A21A2:
 	ldr r0, [r5]
 	adds r0, r0, r4
@@ -4493,9 +4493,9 @@ _080A21A2:
 	cmp r0, #0
 	beq _080A21BC
 	adds r0, r2, #0
-	bl sub_080A28E4
+	bl Flights_UpdateRespawns
 _080A21BC:
-	bl sub_080A2960
+	bl Flights_UpdateTimer
 	b _080A2286
 	.hword 0x0000 @ alignment padding
 _080A21C4:
@@ -4510,7 +4510,7 @@ _080A21CC:
 	ldrb r6, [r0]
 	cmp r6, #0
 	bne _080A2286
-	bl sub_080A228C
+	bl Flights_CheckMissionEnd
 	cmp r0, #0
 	beq _080A2248
 	ldr r0, [r4]
@@ -4586,7 +4586,7 @@ _080A225C:
 	cmp r0, #0
 	beq _080A2274
 	adds r0, r2, #0
-	bl sub_080A277C
+	bl Flights_UpdateItemSpawn
 _080A2274:
 	ldr r0, [r4]
 	movs r1, #0xf8
@@ -4595,14 +4595,14 @@ _080A2274:
 	ldrb r0, [r0]
 	cmp r0, #0
 	bne _080A2286
-	bl sub_080A2960
+	bl Flights_UpdateTimer
 _080A2286:
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_080A228C
-sub_080A228C:
+	thumb_func_start Flights_CheckMissionEnd
+Flights_CheckMissionEnd:
 	push {lr}
 	ldr r0, _080A22BC @ =0x03003680
 	ldr r1, [r0]
@@ -4649,8 +4649,8 @@ _080A22DA:
 	bx r1
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_080A22E0
-sub_080A22E0:
+	thumb_func_start Flights_InitSpawnTimers
+Flights_InitSpawnTimers:
 	push {r4, r5, r6, r7, lr}
 	ldr r1, _080A23E0 @ =0x03003680
 	ldr r0, [r1]
@@ -4826,8 +4826,8 @@ _080A2414:
 _080A241C:
 	.word 0x03003680
 
-	thumb_func_start sub_080A2420
-sub_080A2420:
+	thumb_func_start Flights_EndMission
+Flights_EndMission:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -4893,8 +4893,8 @@ _080A248E:
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_080A2498
-sub_080A2498:
+	thumb_func_start Flights_CountAlivePlanes
+Flights_CountAlivePlanes:
 	push {r4, r5, lr}
 	movs r4, #0
 	ldrsh r3, [r0, r4]
@@ -4912,8 +4912,8 @@ sub_080A2498:
 	bx r1
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_080A24B8
-sub_080A24B8:
+	thumb_func_start Flights_CheckLastPlane
+Flights_CheckLastPlane:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -4955,7 +4955,7 @@ _080A24E0:
 	asrs r2, r2, #8
 	adds r0, r4, #0
 	str r3, [sp, #4]
-	bl sub_080A2498
+	bl Flights_CountAlivePlanes
 	movs r1, #0x80
 	lsls r1, r1, #9
 	ldr r3, [sp, #4]
@@ -5007,8 +5007,8 @@ _080A2550:
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_080A2560
-sub_080A2560:
+	thumb_func_start Flights_CanSpawnItemAt
+Flights_CanSpawnItemAt:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -5053,7 +5053,7 @@ _080A25AC:
 	adds r0, r4, #0
 	mov r1, sp
 	add r2, sp, #4
-	bl sub_080A9864
+	bl Flights_GetItemTypeCount
 	ldr r1, [r6, #0x10]
 	lsls r0, r5, #3
 	adds r2, r0, r1
@@ -5072,7 +5072,7 @@ _080A25D0:
 _080A25D2:
 	ldr r0, _080A2600 @ =0x0000011F
 	adds r1, r4, #0
-	bl sub_08006CCC
+	bl Actor_FindByClass
 	adds r4, r0, #0
 	cmp r4, #0
 	bne _080A25AC
@@ -5112,8 +5112,8 @@ _080A260E:
 	bx r1
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_080A2620
-sub_080A2620:
+	thumb_func_start Flights_CreatePlanes
+Flights_CreatePlanes:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -5146,7 +5146,7 @@ _080A2632:
 	str r2, [sp, #4]
 	adds r2, r4, #0
 	adds r3, r5, #0
-	bl sub_080A7604
+	bl Flights_SpawnBiplane
 	mov r8, r0
 	cmp r5, #0
 	bne _080A26C6
@@ -5170,7 +5170,7 @@ _080A267E:
 _080A2686:
 	mov r0, r8
 	movs r1, #0x59
-	bl sub_080A7734
+	bl FlightsBiplane_SetSprite
 	movs r2, #0
 	movs r7, #2
 	movs r6, #1
@@ -5178,7 +5178,7 @@ _080A2686:
 _080A2696:
 	mov r0, r8
 	movs r1, #0x5a
-	bl sub_080A7734
+	bl FlightsBiplane_SetSprite
 	movs r2, #4
 	movs r7, #3
 	movs r6, #2
@@ -5186,7 +5186,7 @@ _080A2696:
 _080A26A6:
 	mov r0, r8
 	movs r1, #0x5b
-	bl sub_080A7734
+	bl FlightsBiplane_SetSprite
 	movs r2, #8
 	movs r7, #4
 	movs r6, #3
@@ -5194,7 +5194,7 @@ _080A26A6:
 _080A26B6:
 	mov r0, r8
 	movs r1, #0x5c
-	bl sub_080A7734
+	bl FlightsBiplane_SetSprite
 	movs r2, #0xc
 	movs r7, #5
 	movs r6, #4
@@ -5226,13 +5226,13 @@ _080A26EA:
 	mov r0, r8
 	movs r1, #0x5a
 	str r2, [sp, #8]
-	bl sub_080A7734
+	bl FlightsBiplane_SetSprite
 	b _080A271A
 _080A26FA:
 	mov r0, r8
 	movs r1, #0x59
 	str r2, [sp, #8]
-	bl sub_080A7734
+	bl FlightsBiplane_SetSprite
 	b _080A271A
 _080A2706:
 	lsls r2, r4, #2
@@ -5243,7 +5243,7 @@ _080A2706:
 	mov r0, r8
 	movs r1, #0x5c
 	str r2, [sp, #8]
-	bl sub_080A7734
+	bl FlightsBiplane_SetSprite
 _080A271A:
 	ldr r2, [sp, #8]
 _080A271C:
@@ -5255,7 +5255,7 @@ _080A271C:
 	str r3, [r0]
 	mov r0, r8
 	adds r1, r7, #0
-	bl sub_080A7688
+	bl Flights_AssignPalettes
 	adds r4, r6, #0
 _080A2732:
 	ldr r5, _080A2778 @ =gGameState
@@ -5276,9 +5276,9 @@ _080A2740:
 	adds r1, #4
 	adds r1, r1, r0
 	ldr r0, [r1]
-	bl sub_08000440
+	bl Camera_SetTargetObject
 	movs r0, #1
-	bl sub_0800044C
+	bl Camera_SetStyle
 	movs r0, #2
 	bl Camera_Init
 	add sp, #0xc
@@ -5294,8 +5294,8 @@ _080A2774:
 _080A2778:
 	.word gGameState
 
-	thumb_func_start sub_080A277C
-sub_080A277C:
+	thumb_func_start Flights_UpdateItemSpawn
+Flights_UpdateItemSpawn:
 	push {r4, r5, r6, lr}
 	sub sp, #8
 	adds r3, r0, #0
@@ -5333,7 +5333,7 @@ _080A27BA:
 	add r2, sp, #4
 	adds r0, r3, #0
 	mov r1, sp
-	bl sub_080A2560
+	bl Flights_CanSpawnItemAt
 	cmp r0, #0
 	bne _080A27CA
 	b _080A28BE
@@ -5341,7 +5341,7 @@ _080A27CA:
 	ldr r0, _080A2810 @ =0x0000011F
 	ldr r1, [sp]
 	ldr r2, [sp, #4]
-	bl sub_08005C20
+	bl Actor_Spawn
 	adds r4, r0, #0
 	movs r0, #1
 	rsbs r0, r0, #0
@@ -5399,7 +5399,7 @@ _080A2834:
 	ldr r0, [r2]
 	adds r0, r0, r1
 	movs r1, #0
-	bl sub_080A9870
+	bl FlightsCar_SetType
 	b _080A28BE
 _080A2848:
 	.word 0x0300016C
@@ -5411,7 +5411,7 @@ _080A284C:
 	ldr r0, [r2]
 	adds r0, r0, r1
 	movs r1, #1
-	bl sub_080A9870
+	bl FlightsCar_SetType
 	b _080A28BE
 _080A2860:
 	.word 0x0300016C
@@ -5423,7 +5423,7 @@ _080A2864:
 	ldr r0, [r2]
 	adds r0, r0, r1
 	movs r1, #2
-	bl sub_080A9870
+	bl FlightsCar_SetType
 	b _080A28BE
 _080A2878:
 	.word 0x0300016C
@@ -5435,7 +5435,7 @@ _080A287C:
 	ldr r0, [r2]
 	adds r0, r0, r1
 	movs r1, #4
-	bl sub_080A9870
+	bl FlightsCar_SetType
 	b _080A28BE
 _080A2890:
 	.word 0x0300016C
@@ -5447,7 +5447,7 @@ _080A2894:
 	ldr r0, [r2]
 	adds r0, r0, r1
 	movs r1, #3
-	bl sub_080A9870
+	bl FlightsCar_SetType
 	b _080A28BE
 _080A28A8:
 	.word 0x0300016C
@@ -5459,7 +5459,7 @@ _080A28AC:
 	ldr r0, [r2]
 	adds r0, r0, r1
 	movs r1, #5
-	bl sub_080A9870
+	bl FlightsCar_SetType
 _080A28BE:
 	movs r0, #0x78
 	movs r1, #0xf0
@@ -5481,8 +5481,8 @@ _080A28DC:
 _080A28E0:
 	.word 0x03003680
 
-	thumb_func_start sub_080A28E4
-sub_080A28E4:
+	thumb_func_start Flights_UpdateRespawns
+Flights_UpdateRespawns:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -5513,7 +5513,7 @@ _080A28FC:
 	mov r1, sb
 	add r2, sp, #4
 	add r3, sp, #8
-	bl sub_080A24B8
+	bl Flights_CheckLastPlane
 	cmp r0, #0
 	beq _080A2946
 	ldr r0, [r6]
@@ -5523,7 +5523,7 @@ _080A28FC:
 	ldr r1, [sp, #4]
 	ldr r2, [sp, #8]
 	ldr r3, [sp, #0xc]
-	bl sub_080A796C
+	bl Flights_ResetPlane
 	ldr r2, [r6]
 	adds r2, r2, r7
 	mov r1, r8
@@ -5546,8 +5546,8 @@ _080A2946:
 _080A295C:
 	.word 0x03003680
 
-	thumb_func_start sub_080A2960
-sub_080A2960:
+	thumb_func_start Flights_UpdateTimer
+Flights_UpdateTimer:
 	push {lr}
 	ldr r0, _080A2998 @ =0x03003680
 	ldr r3, [r0]
@@ -5595,8 +5595,8 @@ _080A29B0:
 _080A29B4:
 	.word 0x00008C9E
 
-	thumb_func_start sub_080A29B8
-sub_080A29B8:
+	thumb_func_start Flights_AddScore
+Flights_AddScore:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -5735,11 +5735,11 @@ _080A2AA2:
 	bx r1
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_080A2AB4
-sub_080A2AB4:
+	thumb_func_start Flights_ScoreEvent
+Flights_ScoreEvent:
 	push {r4, lr}
 	adds r4, r2, #0
-	bl sub_080A29B8
+	bl Flights_AddScore
 	adds r3, r0, #0
 	movs r0, #1
 	rsbs r0, r0, #0
@@ -5766,47 +5766,47 @@ _080A2AE0:
 _080A2AE8:
 	.word 0x03003680
 
-	thumb_func_start sub_080A2AEC
-sub_080A2AEC:
+	thumb_func_start Flights_ScoreRing
+Flights_ScoreRing:
 	push {lr}
 	ldr r0, [r0, #0x10]
 	movs r2, #8
 	ldrsh r1, [r0, r2]
 	movs r0, #1
 	movs r2, #1
-	bl sub_080A2AB4
+	bl Flights_ScoreEvent
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_080A2B00
-sub_080A2B00:
+	thumb_func_start Flights_ScoreGoal
+Flights_ScoreGoal:
 	push {lr}
 	movs r0, #4
 	movs r1, #0
 	movs r2, #1
-	bl sub_080A2AB4
+	bl Flights_ScoreEvent
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_080A2B10
-sub_080A2B10:
+	thumb_func_start Flights_ScoreCargo
+Flights_ScoreCargo:
 	push {lr}
 	movs r0, #5
 	movs r1, #0
 	movs r2, #1
-	bl sub_080A2AB4
+	bl Flights_ScoreEvent
 	pop {r0}
 	bx r0
 
-	thumb_func_start FlightsBiplane_sub_080A2B20
-FlightsBiplane_sub_080A2B20:
+	thumb_func_start Flights_ScorePlaneHit
+Flights_ScorePlaneHit:
 	push {lr}
 	ldr r0, [r0, #0x10]
 	movs r2, #8
 	ldrsh r1, [r0, r2]
 	movs r0, #3
 	movs r2, #1
-	bl sub_080A2AB4
+	bl Flights_ScoreEvent
 	ldr r0, _080A2B48 @ =0x03003680
 	ldr r0, [r0]
 	movs r1, #0xe8
@@ -5822,20 +5822,20 @@ FlightsBiplane_sub_080A2B20:
 _080A2B48:
 	.word 0x03003680
 
-	thumb_func_start sub_080A2B4C
-sub_080A2B4C:
+	thumb_func_start Flights_ScoreZinger
+Flights_ScoreZinger:
 	push {r4, lr}
 	ldr r4, [r0, #0x10]
 	movs r0, #0xa
 	ldrsh r1, [r4, r0]
 	movs r0, #2
 	movs r2, #2
-	bl sub_080A2AB4
+	bl Flights_ScoreEvent
 	movs r0, #8
 	ldrsh r1, [r4, r0]
 	movs r0, #3
 	movs r2, #2
-	bl sub_080A2AB4
+	bl Flights_ScoreEvent
 	ldr r0, _080A2B84 @ =0x03003680
 	ldr r0, [r0]
 	movs r1, #0xe8
@@ -5853,20 +5853,20 @@ sub_080A2B4C:
 _080A2B84:
 	.word 0x03003680
 
-	thumb_func_start FlightsBiplane_sub_080A2B88
-FlightsBiplane_sub_080A2B88:
+	thumb_func_start Flights_ScoreNpcRide
+Flights_ScoreNpcRide:
 	push {lr}
 	ldr r0, [r0, #0x10]
 	movs r2, #0xa
 	ldrsh r1, [r0, r2]
 	movs r0, #2
 	movs r2, #1
-	bl sub_080A2AB4
+	bl Flights_ScoreEvent
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_080A2B9C
-sub_080A2B9C:
+	thumb_func_start Flights_ScoreLifeLost
+Flights_ScoreLifeLost:
 	push {r4, lr}
 	sub sp, #8
 	movs r0, #0
@@ -5897,7 +5897,7 @@ _080A2BCE:
 	movs r0, #2
 	mov r1, sp
 	adds r2, r4, #0
-	bl sub_080A2420
+	bl Flights_EndMission
 	cmp r0, #0
 	bne _080A2BA8
 	add sp, #8
@@ -5907,34 +5907,34 @@ _080A2BCE:
 _080A2BE4:
 	.word 0x03003680
 
-	thumb_func_start FlightsBiplane_sub_080A2BE8
-FlightsBiplane_sub_080A2BE8:
+	thumb_func_start Flights_ScoreItem
+Flights_ScoreItem:
 	push {lr}
 	movs r0, #7
 	movs r1, #0
 	movs r2, #1
-	bl sub_080A2AB4
+	bl Flights_ScoreEvent
 	pop {r0}
 	bx r0
 
-	thumb_func_start FlightsBiplane_sub_080A2BF8
-FlightsBiplane_sub_080A2BF8:
+	thumb_func_start Flights_ScoreStubA
+Flights_ScoreStubA:
 	bx lr
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start FlightsBiplane_sub_080A2BFC
-FlightsBiplane_sub_080A2BFC:
+	thumb_func_start Flights_ScoreStubB
+Flights_ScoreStubB:
 	bx lr
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_080A2C00
-sub_080A2C00:
+	thumb_func_start Flights_UseLife
+Flights_UseLife:
 	push {r4, r5, r6, lr}
 	adds r4, r0, #0
 	adds r0, r1, #0
 	cmp r4, #0
 	bne _080A2C4C
-	bl sub_080A73E0
+	bl Flights_GetLives
 	adds r3, r0, #0
 	movs r2, #0
 	ldr r0, _080A2C44 @ =gGameState
@@ -5970,7 +5970,7 @@ _080A2C48:
 	.word 0x03003680
 _080A2C4C:
 	adds r0, r4, #0
-	bl sub_080A73E0
+	bl Flights_GetLives
 	ldr r1, _080A2C70 @ =0x03003680
 	ldr r1, [r1]
 	movs r2, #0xe8
@@ -5990,8 +5990,8 @@ _080A2C6A:
 _080A2C70:
 	.word 0x03003680
 
-	thumb_func_start sub_080A2C74
-sub_080A2C74:
+	thumb_func_start Flights_IsOnRadar
+Flights_IsOnRadar:
 	push {r4, r5, lr}
 	adds r5, r2, #0
 	adds r4, r3, #0
@@ -6055,8 +6055,8 @@ _080A2CE0:
 _080A2CE4:
 	.word 0x03003680
 
-	thumb_func_start sub_080A2CE8
-sub_080A2CE8:
+	thumb_func_start Flights_AddRadarOam
+Flights_AddRadarOam:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -6088,7 +6088,7 @@ sub_080A2CE8:
 	muls r0, r1, r0
 	adds r0, r0, r6
 	mov r8, r0
-	bl sub_0800A950
+	bl Oam_CountEntries
 	adds r7, r0, #0
 	ldr r0, [r5]
 	movs r5, #0xe6
@@ -6150,7 +6150,7 @@ _080A2DA2:
 	cmp r1, r0
 	blt _080A2DF6
 	adds r0, r6, #0
-	bl sub_080A9F44
+	bl Flights_IsRadarActor
 	cmp r0, #0
 	beq _080A2DF6
 	ldr r0, [r6]
@@ -6161,7 +6161,7 @@ _080A2DA2:
 	mov r1, sp
 	add r2, sp, #0x18
 	add r3, sp, #0x1c
-	bl sub_080A2C74
+	bl Flights_IsOnRadar
 	ldr r0, [sp, #0x1c]
 	movs r4, #0xff
 	ldr r1, [sp, #0x18]
@@ -6177,7 +6177,7 @@ _080A2DA2:
 	ands r1, r3
 	lsls r2, r2, #0x10
 	lsrs r2, r2, #0x10
-	bl sub_0800BA94
+	bl Oam_AddEntry
 	subs r7, #1
 _080A2DF6:
 	adds r6, #0x9c
@@ -6210,7 +6210,7 @@ _080A2E24:
 	cmp r0, sb
 	bne _080A2E70
 	adds r0, r6, #0
-	bl sub_080A9494
+	bl FlightsNpc291_IsActive
 	cmp r0, #0
 	beq _080A2E70
 	ldr r0, [r6]
@@ -6221,7 +6221,7 @@ _080A2E24:
 	mov r1, sp
 	add r2, sp, #0x18
 	add r3, sp, #0x1c
-	bl sub_080A2C74
+	bl Flights_IsOnRadar
 	ldr r0, [sp, #0x1c]
 	movs r2, #0xff
 	mov ip, r2
@@ -6238,7 +6238,7 @@ _080A2E24:
 	ands r1, r3
 	lsls r2, r2, #0x10
 	lsrs r2, r2, #0x10
-	bl sub_0800BA94
+	bl Oam_AddEntry
 	subs r7, #1
 _080A2E70:
 	adds r6, #0x9c
@@ -6275,7 +6275,7 @@ _080A2E96:
 	mov r1, sp
 	add r2, sp, #0x18
 	add r3, sp, #0x1c
-	bl sub_080A2C74
+	bl Flights_IsOnRadar
 	ldr r0, [sp, #0x1c]
 	movs r2, #0xff
 	mov ip, r2
@@ -6292,7 +6292,7 @@ _080A2E96:
 	ands r1, r3
 	lsls r2, r2, #0x10
 	lsrs r2, r2, #0x10
-	bl sub_0800BA94
+	bl Oam_AddEntry
 	subs r7, #1
 _080A2ED8:
 	adds r6, #0x9c
@@ -6335,7 +6335,7 @@ _080A2F0E:
 	cmp r0, #0
 	bne _080A2F66
 	adds r0, r6, #0
-	bl sub_080A1D3C
+	bl FlightsCargo_IsInOwnGoal
 	cmp r0, #0
 	beq _080A2F66
 	ldr r0, [r6]
@@ -6346,7 +6346,7 @@ _080A2F0E:
 	mov r1, sp
 	add r2, sp, #0x18
 	add r3, sp, #0x1c
-	bl sub_080A2C74
+	bl Flights_IsOnRadar
 	ldr r0, [sp, #0x1c]
 	movs r4, #0xff
 	ldr r1, [sp, #0x18]
@@ -6362,7 +6362,7 @@ _080A2F0E:
 	ands r1, r3
 	lsls r2, r2, #0x10
 	lsrs r2, r2, #0x10
-	bl sub_0800BA94
+	bl Oam_AddEntry
 	subs r7, #1
 _080A2F66:
 	adds r6, #0x9c
@@ -6409,7 +6409,7 @@ _080A2F9C:
 	mov r1, sp
 	add r2, sp, #0x18
 	add r3, sp, #0x1c
-	bl sub_080A2C74
+	bl Flights_IsOnRadar
 	ldr r0, [sp, #0x1c]
 	movs r4, #0xff
 	ldr r1, [sp, #0x18]
@@ -6425,7 +6425,7 @@ _080A2F9C:
 	ands r1, r3
 	lsls r2, r2, #0x10
 	lsrs r2, r2, #0x10
-	bl sub_0800BA94
+	bl Oam_AddEntry
 _080A2FE2:
 	adds r5, #1
 	ldr r0, _080A3010 @ =0x030006CA
@@ -6454,8 +6454,8 @@ _080A300C:
 _080A3010:
 	.word 0x030006CA
 
-	thumb_func_start sub_080A3014
-sub_080A3014:
+	thumb_func_start Flights_InitGateMission
+Flights_InitGateMission:
 	push {r4, r5, r6, lr}
 	movs r0, #2
 	bl CountRoomsInGroup
@@ -6509,7 +6509,7 @@ _080A305A:
 	ldrsh r0, [r2, r1]
 	movs r1, #1
 	movs r2, #0
-	bl sub_0800B574
+	bl Sprite_CopyAttributes
 	adds r4, #1
 	cmp r4, r6
 	blt _080A305A
@@ -6521,8 +6521,8 @@ _080A308C:
 _080A3094:
 	.word 0x03003680
 
-	thumb_func_start sub_080A3098
-sub_080A3098:
+	thumb_func_start Flights_UpdateGateMission
+Flights_UpdateGateMission:
 	push {r4, r5, r6, lr}
 	sub sp, #8
 	movs r0, #0
@@ -6560,7 +6560,7 @@ _080A30C0:
 	movs r2, #0x80
 	lsls r2, r2, #1
 	movs r1, #2
-	bl sub_0800B5BC
+	bl Sprite_SetAnimFrame
 	b _080A312A
 	.hword 0x0000 @ alignment padding
 _080A30E4:
@@ -6579,7 +6579,7 @@ _080A30E8:
 	ldrsh r0, [r0, r1]
 	movs r1, #2
 	movs r2, #0
-	bl sub_0800B5BC
+	bl Sprite_SetAnimFrame
 	b _080A312A
 _080A3108:
 	.word 0x03003680
@@ -6597,7 +6597,7 @@ _080A310C:
 	ldrsh r0, [r0, r1]
 	adds r2, #0x30
 	movs r1, #2
-	bl sub_0800B5BC
+	bl Sprite_SetAnimFrame
 _080A312A:
 	ldr r0, _080A3204 @ =0x03003680
 	ldr r0, [r0]
@@ -6614,13 +6614,13 @@ _080A312A:
 	adds r1, #0xe
 	movs r2, #0xe
 	movs r3, #0
-	bl sub_08008FEC
+	bl Sprite_Draw
 	adds r5, #1
 _080A314E:
 	movs r0, #3
 	mov r1, sp
 	adds r2, r6, #0
-	bl sub_080A2420
+	bl Flights_EndMission
 	adds r4, r0, #0
 	cmp r4, #0
 	bne _080A30A6
@@ -6650,7 +6650,7 @@ _080A314E:
 	ldr r0, _080A320C @ =0x00000125
 	movs r1, #0
 	movs r2, #0
-	bl sub_08005C20
+	bl Actor_Spawn
 	ldr r0, [r6]
 	adds r0, r0, r5
 	ldr r0, [r0]
@@ -6673,7 +6673,7 @@ _080A31A0:
 	ldrsh r0, [r0, r2]
 	cmp r0, #0x3b
 	ble _080A31D0
-	bl sub_080ABAEC
+	bl Flights_AnyZingerNearNpc
 	ldr r0, [r4]
 	adds r0, r0, r5
 	ldr r0, [r0]
@@ -6725,8 +6725,8 @@ sub_080A3214:
 	bx lr
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_080A3218
-sub_080A3218:
+	thumb_func_start Flights_InitCounterMission
+Flights_InitCounterMission:
 	push {r4, r5, lr}
 	movs r0, #2
 	bl CountRoomsInGroup
@@ -6764,7 +6764,7 @@ _080A323E:
 	ldrsh r0, [r2, r1]
 	movs r1, #1
 	movs r2, #0
-	bl sub_0800B574
+	bl Sprite_CopyAttributes
 	adds r4, #1
 	cmp r4, r5
 	blt _080A323E
@@ -6776,8 +6776,8 @@ _080A3270:
 _080A3278:
 	.word 0x03003680
 
-	thumb_func_start sub_080A327C
-sub_080A327C:
+	thumb_func_start Flights_UpdateCounterMission
+Flights_UpdateCounterMission:
 	push {r4, r5, r6, lr}
 	sub sp, #8
 	movs r0, #0
@@ -6808,7 +6808,7 @@ _080A3298:
 	movs r2, #0x80
 	lsls r2, r2, #1
 	movs r1, #2
-	bl sub_0800B5BC
+	bl Sprite_SetAnimFrame
 	b _080A32DE
 	.hword 0x0000 @ alignment padding
 _080A32BC:
@@ -6827,7 +6827,7 @@ _080A32C0:
 	ldrsh r0, [r0, r1]
 	movs r1, #2
 	movs r2, #0
-	bl sub_0800B5BC
+	bl Sprite_SetAnimFrame
 _080A32DE:
 	ldr r0, _080A3318 @ =0x03003680
 	ldr r0, [r0]
@@ -6844,13 +6844,13 @@ _080A32DE:
 	adds r1, #0xe
 	movs r2, #0xe
 	movs r3, #0
-	bl sub_08008FEC
+	bl Sprite_Draw
 	adds r5, #1
 _080A3302:
 	movs r0, #2
 	mov r1, sp
 	adds r2, r6, #0
-	bl sub_080A2420
+	bl Flights_EndMission
 	cmp r0, #0
 	bne _080A328A
 	add sp, #8
@@ -6860,23 +6860,23 @@ _080A3302:
 _080A3318:
 	.word 0x03003680
 
-	thumb_func_start sub_080A331C
-sub_080A331C:
+	thumb_func_start Flights_InitMissionNone
+Flights_InitMissionNone:
 	bx lr
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_080A3320
-sub_080A3320:
+	thumb_func_start Flights_UpdateMissionNone
+Flights_UpdateMissionNone:
 	bx lr
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_080A3324
-sub_080A3324:
+	thumb_func_start Flights_InitFlitterMission
+Flights_InitFlitterMission:
 	bx lr
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_080A3328
-sub_080A3328:
+	thumb_func_start Flights_UpdateFlitterMission
+Flights_UpdateFlitterMission:
 	push {lr}
 	ldr r0, _080A3344 @ =0x03003680
 	ldr r1, [r0]
@@ -6887,15 +6887,15 @@ sub_080A3328:
 	cmp r0, #4
 	bgt _080A3340
 	ldr r0, [r1, #4]
-	bl sub_080AC414
+	bl Flights_SpawnFlitter
 _080A3340:
 	pop {r0}
 	bx r0
 _080A3344:
 	.word 0x03003680
 
-	thumb_func_start sub_080A3348
-sub_080A3348:
+	thumb_func_start Flights_InitTimedMissionA
+Flights_InitTimedMissionA:
 	ldr r1, _080A3360 @ =0x03003680
 	ldr r2, [r1]
 	movs r3, #0xce
@@ -6911,8 +6911,8 @@ sub_080A3348:
 _080A3360:
 	.word 0x03003680
 
-	thumb_func_start sub_080A3364
-sub_080A3364:
+	thumb_func_start Flights_UpdateTimedMissionA
+Flights_UpdateTimedMissionA:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -7069,8 +7069,8 @@ _080A3472:
 	bx r0
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_080A3480
-sub_080A3480:
+	thumb_func_start Flights_InitTimedMissionB
+Flights_InitTimedMissionB:
 	ldr r1, _080A349C @ =0x03003680
 	ldr r3, [r1]
 	movs r2, #0xe8
@@ -7088,8 +7088,8 @@ sub_080A3480:
 _080A349C:
 	.word 0x03003680
 
-	thumb_func_start sub_080A34A0
-sub_080A34A0:
+	thumb_func_start Flights_UpdateTimedMissionB
+Flights_UpdateTimedMissionB:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -7174,8 +7174,8 @@ _080A352C:
 	bx r0
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_080A3538
-sub_080A3538:
+	thumb_func_start Flights_InitFlagMission
+Flights_InitFlagMission:
 	push {r4, lr}
 	ldr r0, _080A356C @ =0x03003680
 	ldr r0, [r0]
@@ -7195,7 +7195,7 @@ sub_080A3538:
 	ldrsh r1, [r4, r2]
 	movs r2, #1
 	rsbs r2, r2, #0
-	bl sub_080A3978
+	bl Flights_SpawnFlags
 	pop {r4}
 	pop {r0}
 	bx r0
@@ -7203,13 +7203,13 @@ sub_080A3538:
 _080A356C:
 	.word 0x03003680
 
-	thumb_func_start sub_080A3570
-sub_080A3570:
+	thumb_func_start Flights_UpdateFlagMission
+Flights_UpdateFlagMission:
 	bx lr
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_080A3574
-sub_080A3574:
+	thumb_func_start FlightsEnemy297_Init
+FlightsEnemy297_Init:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	movs r0, #0x40
@@ -7266,7 +7266,7 @@ _080A35DC:
 _080A35E0:
 	.word 0x000400FF
 _080A35E4:
-	.word sub_080A369C+1
+	.word FlightsEnemy297_FindGround+1
 _080A35E8:
 	str r5, [r4, #0x6c]
 	ldr r0, _080A35FC @ =0x080A3699
@@ -7274,20 +7274,20 @@ _080A35EC:
 	str r0, [r4, #0x20]
 	adds r0, r4, #0
 	adds r1, r3, #0
-	bl sub_080A37F0
+	bl FlightsEnemy297_SnapToGround
 	pop {r4, r5}
 	pop {r0}
 	bx r0
 _080A35FC:
-	.word sub_080A3698+1
+	.word FlightsEnemy297_Stub+1
 
-	thumb_func_start sub_080A3600
-sub_080A3600:
+	thumb_func_start FlightsEnemy297_Update
+FlightsEnemy297_Update:
 	push {r4, r5, r6, lr}
 	sub sp, #4
 	adds r4, r0, #0
 	ldr r5, [r4, #0x7c]
-	bl sub_080A37C0
+	bl FlightsEnemy297_HandleContacts
 	movs r1, #0x14
 	ldrsh r0, [r4, r1]
 	movs r6, #1
@@ -7303,7 +7303,7 @@ sub_080A3600:
 	cmp r0, r6
 	beq _080A3678
 	adds r0, r4, #0
-	bl sub_08006A68
+	bl Mover_Move
 	ldr r6, [r4, #0x6c]
 	ldr r0, _080A3664 @ =0x000400FF
 	ands r0, r6
@@ -7338,15 +7338,15 @@ _080A366C:
 _080A3670:
 	adds r0, r4, #0
 	adds r1, r5, #0
-	bl sub_080A37F0
+	bl FlightsEnemy297_SnapToGround
 _080A3678:
 	add sp, #4
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_080A3680
-sub_080A3680:
+	thumb_func_start FlightsEnemy297_Destroy
+FlightsEnemy297_Destroy:
 	ldr r2, [r0, #0x10]
 	ldrh r3, [r2]
 	movs r1, #0x40
@@ -7360,13 +7360,13 @@ sub_080A3680:
 	strh r0, [r2, #6]
 	bx lr
 
-	thumb_func_start sub_080A3698
-sub_080A3698:
+	thumb_func_start FlightsEnemy297_Stub
+FlightsEnemy297_Stub:
 	bx lr
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_080A369C
-sub_080A369C:
+	thumb_func_start FlightsEnemy297_FindGround
+FlightsEnemy297_FindGround:
 	push {lr}
 	adds r3, r0, #0
 	adds r2, r1, #0
@@ -7461,8 +7461,8 @@ _080A373A:
 	bx r0
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_080A3748
-sub_080A3748:
+	thumb_func_start FlightsEnemy297_StateExplode
+FlightsEnemy297_StateExplode:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, [r4, #0x78]
@@ -7489,7 +7489,7 @@ sub_080A3748:
 	ldrb r1, [r1, #0x11]
 	strb r1, [r0, #1]
 	ldr r0, [r4, #4]
-	bl sub_080A6470
+	bl FlightsActor_IsBelowWater
 	cmp r0, #0
 	beq _080A37A0
 	ldr r0, [r4]
@@ -7512,7 +7512,7 @@ _080A37A0:
 	adds r0, r4, #0
 	bl Actor_MarkPlacementDone
 	adds r0, r4, #0
-	bl sub_08005E0C
+	bl Actor_Destroy
 _080A37B6:
 	pop {r4}
 	pop {r0}
@@ -7520,8 +7520,8 @@ _080A37B6:
 _080A37BC:
 	.word 0xFFFFE600
 
-	thumb_func_start sub_080A37C0
-sub_080A37C0:
+	thumb_func_start FlightsEnemy297_HandleContacts
+FlightsEnemy297_HandleContacts:
 	push {lr}
 	adds r2, r0, #0
 	ldr r0, [r2, #0x28]
@@ -7544,12 +7544,12 @@ _080A37DE:
 	bx r0
 	.hword 0x0000 @ alignment padding
 _080A37E8:
-	.word sub_080A3698+1
+	.word FlightsEnemy297_Stub+1
 _080A37EC:
-	.word sub_080A3748+1
+	.word FlightsEnemy297_StateExplode+1
 
-	thumb_func_start sub_080A37F0
-sub_080A37F0:
+	thumb_func_start FlightsEnemy297_SnapToGround
+FlightsEnemy297_SnapToGround:
 	ldr r3, [r0, #0x74]
 	ldr r2, [r0]
 	str r2, [r3]
@@ -7619,7 +7619,7 @@ _080A3870:
 _080A3874:
 	.word 0x000400FF
 _080A3878:
-	.word sub_080A3890+1
+	.word FlightsFlag_StateWave+1
 
 	thumb_func_start FlightsFlag_Update
 FlightsFlag_Update:
@@ -7636,8 +7636,8 @@ FlightsFlag_Destroy:
 	bx lr
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_080A3890
-sub_080A3890:
+	thumb_func_start FlightsFlag_StateWave
+FlightsFlag_StateWave:
 	push {lr}
 	adds r2, r0, #0
 	adds r3, r1, #0
@@ -7684,17 +7684,17 @@ _080A38C2:
 	str r0, [r2, #0x78]
 _080A38E4:
 	adds r0, r2, #0
-	bl sub_08006A68
+	bl Mover_Move
 	pop {r0}
 	bx r0
 	.hword 0x0000 @ alignment padding
 _080A38F0:
 	.word 0x000400FF
 _080A38F4:
-	.word sub_080A3890+1
+	.word FlightsFlag_StateWave+1
 
-	thumb_func_start FlightsBiplane_State_080A38F8
-FlightsBiplane_State_080A38F8:
+	thumb_func_start FlightsFlag_StateFall
+FlightsFlag_StateFall:
 	push {lr}
 	adds r2, r0, #0
 	adds r3, r1, #0
@@ -7718,7 +7718,7 @@ _080A3918:
 	ldr r0, [r0, #4]
 	str r0, [r2, #4]
 	adds r0, r2, #0
-	bl sub_08006A68
+	bl Mover_Move
 	pop {r0}
 	bx r0
 _080A392C:
@@ -7726,8 +7726,8 @@ _080A392C:
 _080A3930:
 	.word 0xFFFBFF00
 
-	thumb_func_start FlightsBiplane_sub_080A3934
-FlightsBiplane_sub_080A3934:
+	thumb_func_start FlightsFlag_StartFall
+FlightsFlag_StartFall:
 	push {lr}
 	adds r2, r0, #0
 	ldr r0, [r2, #0x20]
@@ -7743,7 +7743,7 @@ FlightsBiplane_sub_080A3934:
 	b _080A3956
 	.hword 0x0000 @ alignment padding
 _080A3950:
-	.word FlightsBiplane_State_080A38F8+1
+	.word FlightsFlag_StateFall+1
 _080A3954:
 	movs r0, #0
 _080A3956:
@@ -7751,8 +7751,8 @@ _080A3956:
 	bx r1
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_080A395C
-sub_080A395C:
+	thumb_func_start FlightsFlag_Release
+FlightsFlag_Release:
 	ldr r2, [r0, #0x7c]
 	ldr r1, _080A396C @ =0x080A3891
 	str r1, [r0, #0x20]
@@ -7762,17 +7762,17 @@ sub_080A395C:
 	bx lr
 	.hword 0x0000 @ alignment padding
 _080A396C:
-	.word sub_080A3890+1
+	.word FlightsFlag_StateWave+1
 
-	thumb_func_start sub_080A3970
-sub_080A3970:
+	thumb_func_start FlightsFlag_GetField4
+FlightsFlag_GetField4:
 	ldr r0, [r0, #0x7c]
 	ldr r0, [r0, #4]
 	bx lr
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_080A3978
-sub_080A3978:
+	thumb_func_start Flights_SpawnFlags
+Flights_SpawnFlags:
 	push {r4, r5, lr}
 	adds r3, r0, #0
 	adds r4, r1, #0
@@ -7780,7 +7780,7 @@ sub_080A3978:
 	ldr r0, _080A39A4 @ =0x00000113
 	adds r1, r3, #0
 	adds r2, r4, #0
-	bl sub_08005C20
+	bl Actor_Spawn
 	adds r1, r0, #0
 	movs r0, #1
 	rsbs r0, r0, #0
@@ -7805,8 +7805,8 @@ _080A39AE:
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_080A39B4
-sub_080A39B4:
+	thumb_func_start Flights_Main
+Flights_Main:
 	push {r4, r5, r6, lr}
 	adds r6, r0, #0
 	bl Level_AllocState
@@ -7816,41 +7816,41 @@ sub_080A39B4:
 	bl Snd_RequestSong
 	bl Music_GetVolume
 	bl Snd_SetMusicVolume
-	bl sub_080A3E6C
+	bl Flights_LoadRoom
 	movs r0, #0x38
 	movs r1, #4
 	bl SpriteSystem_Init
-	bl sub_080A3D50
+	bl Flights_LoadGraphics
 	bl LoopSfx_Init
 	bl ObjPalette_ResetAll
 	bl Effects_Init
 	movs r0, #0xa
 	bl ParticlePool_Init
-	bl sub_0802D294
+	bl Room_HasWaterLevel
 	cmp r0, #0
 	beq _080A3A00
-	bl sub_080A57DC
+	bl Flights_InitBlend
 _080A3A00:
 	movs r0, #0x20
-	bl sub_080057D4
+	bl Actors_Init
 	ldr r4, _080A3AF4 @ =gCurrentRoom
 	movs r1, #0
 	ldrsh r0, [r4, r1]
-	bl sub_080A5598
-	bl sub_08005244
+	bl Flights_HasRadar
+	bl Placements_Load
 	movs r2, #0
 	ldrsh r0, [r4, r2]
-	bl sub_0801E9E4
+	bl Placements_LoadAnimBanks
 	adds r0, r6, #0
-	bl sub_080A3EC0
+	bl Flights_Init
 	adds r0, r6, #0
-	bl sub_080A41E0
-	bl sub_0801EBD8
+	bl Flights_StartPlay
+	bl RoomFx_Init
 	ldr r0, _080A3AF8 @ =0x0300002C
 	ldrb r0, [r0]
 	cmp r0, #0
 	beq _080A3A52
-	bl sub_0801587C
+	bl Link_TakeTimeout
 	cmp r0, #0
 	beq _080A3A52
 	ldr r1, _080A3AFC @ =0x030000E4
@@ -7862,7 +7862,7 @@ _080A3A00:
 	adds r1, r0, r2
 	movs r0, #1
 	strb r0, [r1]
-	bl sub_080A4224
+	bl Flights_ChooseNextMode
 _080A3A52:
 	ldr r0, _080A3AFC @ =0x030000E4
 	ldr r1, [r0]
@@ -7876,10 +7876,10 @@ _080A3A60:
 	ldrb r0, [r5]
 	cmp r0, #0
 	beq _080A3A82
-	bl sub_0801586C
+	bl Link_GetError
 	cmp r0, #0
 	beq _080A3A82
-	bl sub_080A57FC
+	bl Flights_SetFrozen
 	ldr r0, _080A3B00 @ =0x03003680
 	ldr r0, [r0]
 	ldr r2, _080A3B04 @ =0x00000143
@@ -7887,8 +7887,8 @@ _080A3A60:
 	movs r0, #1
 	strb r0, [r1]
 _080A3A82:
-	bl sub_080A3CD0
-	bl sub_080A40B4
+	bl Flights_FrameCopy
+	bl Flights_UpdateGamePaused
 	ldr r4, _080A3B08 @ =gGamePaused
 	ldrb r0, [r4]
 	cmp r0, #0
@@ -7899,14 +7899,14 @@ _080A3A96:
 	ldrb r0, [r5]
 	cmp r0, #0
 	beq _080A3AA4
-	bl sub_080A58E4
+	bl Flights_ExchangeLinkKeys
 _080A3AA4:
 	ldrb r0, [r4]
 	cmp r0, #0
 	bne _080A3AAE
 	bl Actors_UpdateStreaming
 _080A3AAE:
-	bl sub_080A42D4
+	bl Flights_Update
 	ldrb r0, [r4]
 	cmp r0, #0
 	bne _080A3B10
@@ -7914,7 +7914,7 @@ _080A3AAE:
 	ldrb r0, [r0]
 	cmp r0, #0
 	bne _080A3B10
-	bl sub_080A5668
+	bl Flights_InitRoomDecor
 	ldr r4, _080A3B00 @ =0x03003680
 	ldr r0, [r4]
 	movs r1, #0x90
@@ -7923,17 +7923,17 @@ _080A3AAE:
 	ldr r0, [r0]
 	cmp r0, #3
 	beq _080A3AD8
-	bl sub_0800594C
+	bl Actors_UpdateAll
 _080A3AD8:
 	bl Camera_Update
-	bl sub_0801FE6C
+	bl RoomFx_Update
 	ldr r0, [r4]
 	ldrh r1, [r0]
 	movs r0, #2
 	ands r0, r1
 	cmp r0, #0
 	beq _080A3B14
-	bl sub_080CFFE4
+	bl SpotlightFx_BuildWindow
 	b _080A3B14
 	.hword 0x0000 @ alignment padding
 _080A3AF4:
@@ -7954,8 +7954,8 @@ _080A3B10:
 	bl LateFrameHook_Run
 _080A3B14:
 	bl Effect_Update
-	bl sub_08005B3C
-	bl sub_0800A2E4
+	bl Actors_DrawAll
+	bl Sprites_BuildOam
 	bl ParticlePool_UpdateAll
 	bl Oam_FinishFrame
 	bl LoopSfx_UpdateAll
@@ -7968,7 +7968,7 @@ _080A3B14:
 	ldrb r0, [r5]
 	cmp r0, #0
 	beq _080A3B44
-	bl sub_08015890
+	bl Link_ClearFrameFlag
 _080A3B44:
 	ldr r0, _080A3B88 @ =0x030000E4
 	ldr r1, [r0]
@@ -7984,15 +7984,15 @@ _080A3B50:
 	movs r0, #0
 	bl ObjPalettes_SetBrightness
 	bl AdvanceFrame
-	bl sub_0801FD48
-	bl sub_080A3CD0
+	bl RoomFx_Reset
+	bl Flights_FrameCopy
 	bl LoopSfx_PauseAll
 	bl Sfx_StopAll
 	cmp r6, #1
 	ble _080A3B90
 	ldr r1, _080A3B8C @ =0x0800035D
 	movs r0, #0
-	bl sub_0801525C
+	bl Link_InstallIrqs
 	b _080A3B96
 _080A3B84:
 	.word 0x03003680
@@ -8005,8 +8005,8 @@ _080A3B90:
 	ldr r0, _080A3BA8 @ =0x0800035D
 	str r0, [r1]
 _080A3B96:
-	bl sub_080A1FF8
-	bl sub_080A5654
+	bl Flights_FinishMission
+	bl Flights_FreeState
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
@@ -8015,8 +8015,8 @@ _080A3BA4:
 _080A3BA8:
 	.word IrqVBlank+1
 
-	thumb_func_start sub_080A3BAC
-sub_080A3BAC:
+	thumb_func_start Flights_VBlank
+Flights_VBlank:
 	push {r4, lr}
 	bl IrqVBlank
 	ldr r0, _080A3C1C @ =0x03003680
@@ -8093,8 +8093,8 @@ _080A3C3C:
 _080A3C40:
 	.word 0x000001FF
 
-	thumb_func_start sub_080A3C44
-sub_080A3C44:
+	thumb_func_start Flights_PauseHDma
+Flights_PauseHDma:
 	push {r4, lr}
 	ldr r4, _080A3C6C @ =0x03003680
 	ldr r0, [r4]
@@ -8107,7 +8107,7 @@ sub_080A3C44:
 	ands r0, r1
 	cmp r0, #0
 	bne _080A3C70
-	bl sub_080D0248
+	bl SpotlightFx_Init
 	ldr r2, [r4]
 	ldrh r1, [r2]
 	movs r0, #4
@@ -8118,7 +8118,7 @@ _080A3C6C:
 	.word 0x03003680
 _080A3C70:
 	movs r0, #0
-	bl sub_08013B08
+	bl HDma_Resume
 _080A3C76:
 	ldr r0, _080A3C88 @ =0x03003680
 	ldr r2, [r0]
@@ -8133,8 +8133,8 @@ _080A3C82:
 _080A3C88:
 	.word 0x03003680
 
-	thumb_func_start sub_080A3C8C
-sub_080A3C8C:
+	thumb_func_start Flights_ResumeHDma
+Flights_ResumeHDma:
 	push {r4, lr}
 	ldr r4, _080A3CC8 @ =0x03003680
 	ldr r0, [r4]
@@ -8154,7 +8154,7 @@ sub_080A3C8C:
 	ands r0, r1
 	strh r0, [r2]
 	movs r0, #0
-	bl sub_08013AE4
+	bl HDma_Pause
 _080A3CB6:
 	ldr r2, [r4]
 	ldrh r1, [r2]
@@ -8171,8 +8171,8 @@ _080A3CC8:
 _080A3CCC:
 	.word 0x0000FDFF
 
-	thumb_func_start sub_080A3CD0
-sub_080A3CD0:
+	thumb_func_start Flights_FrameCopy
+Flights_FrameCopy:
 	push {lr}
 	bl IrisWipe_ApplyWindow
 	bl BgPalette_Flush
@@ -8192,8 +8192,8 @@ _080A3CF8:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_080A3CFC
-sub_080A3CFC:
+	thumb_func_start Flights_GetMissionIndex
+Flights_GetMissionIndex:
 	push {lr}
 	subs r0, #1
 	cmp r0, #0xb
@@ -8228,8 +8228,8 @@ _080A3D4A:
 	bx r1
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_080A3D50
-sub_080A3D50:
+	thumb_func_start Flights_LoadGraphics
+Flights_LoadGraphics:
 	push {lr}
 	movs r0, #0x55
 	bl AnimBank_Load
@@ -8248,9 +8248,9 @@ sub_080A3D50:
 	movs r0, #0x54
 	bl AnimBank_Load
 	movs r0, #0x62
-	bl sub_0800ABD4
+	bl SharedTiles_Load
 	movs r0, #0x75
-	bl sub_0800ABD4
+	bl SharedTiles_Load
 	ldr r0, _080A3DAC @ =0x0300002C
 	ldrb r0, [r0]
 	cmp r0, #0
@@ -8307,7 +8307,7 @@ _080A3E0C:
 	movs r0, #0x72
 	bl AnimBank_Load
 	ldr r0, _080A3E1C @ =0x0000011D
-	bl sub_0800ABD4
+	bl SharedTiles_Load
 	b _080A3E66
 	.hword 0x0000 @ alignment padding
 _080A3E1C:
@@ -8349,15 +8349,15 @@ _080A3E66:
 	bx r0
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_080A3E6C
-sub_080A3E6C:
+	thumb_func_start Flights_LoadRoom
+Flights_LoadRoom:
 	push {r4, lr}
 	ldr r4, _080A3EB0 @ =gCurrentRoom
 	ldr r0, _080A3EB4 @ =gGameState
 	ldr r1, _080A3EB8 @ =0x0000019D
 	adds r0, r0, r1
 	ldrb r0, [r0]
-	bl sub_080A5618
+	bl Flights_GetLinkRoom
 	strh r0, [r4]
 	movs r1, #0
 	ldrsh r0, [r4, r1]
@@ -8369,14 +8369,14 @@ sub_080A3E6C:
 	bl Room_LoadObjectList
 	movs r1, #0
 	ldrsh r0, [r4, r1]
-	bl sub_080A55D8
+	bl Flights_GetRoom
 	adds r1, r0, #0
 	movs r0, #1
 	rsbs r0, r0, #0
 	cmp r1, r0
 	beq _080A3EAA
 	adds r0, r1, #0
-	bl sub_080045A8
+	bl MapNodes_Load
 _080A3EAA:
 	pop {r4}
 	pop {r0}
@@ -8390,8 +8390,8 @@ _080A3EB8:
 _080A3EBC:
 	.word gBackground
 
-	thumb_func_start sub_080A3EC0
-sub_080A3EC0:
+	thumb_func_start Flights_Init
+Flights_Init:
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	ldr r4, _080A3F1C @ =0x03003680
@@ -8460,12 +8460,12 @@ _080A3F32:
 	lsls r2, r2, #1
 	adds r0, r0, r2
 	adds r1, r4, #0
-	bl sub_08001E38
+	bl SeedRandom_r
 	ldr r0, _080A3F70 @ =0x0300002C
 	ldrb r2, [r0]
 	cmp r2, #0
 	beq _080A3F74
-	bl sub_0801585C
+	bl Link_GetPlayerId
 	ldr r2, [r5]
 	movs r3, #0x8a
 	lsls r3, r3, #1
@@ -8496,11 +8496,11 @@ _080A3F84:
 	adds r0, r0, r2
 	ldrb r0, [r0]
 	str r0, [r1]
-	bl sub_080A1E24
-	bl sub_0802D294
+	bl Flights_InitMission
+	bl Room_HasWaterLevel
 	cmp r0, #0
 	beq _080A3F9E
-	bl sub_080A40EC
+	bl Flights_CountStartPoints
 _080A3F9E:
 	ldr r0, _080A3FC4 @ =0x03003680
 	ldr r0, [r0]
@@ -8508,11 +8508,11 @@ _080A3F9E:
 	lsls r3, r3, #1
 	adds r0, r0, r3
 	ldr r0, [r0]
-	bl sub_080A3CFC
+	bl Flights_GetMissionIndex
 	cmp r0, #0
 	beq _080A3FC8
 	movs r0, #2
-	bl sub_080A7BB8
+	bl FlightsHud_Init
 	b _080A3FCE
 	.hword 0x0000 @ alignment padding
 _080A3FBC:
@@ -8523,7 +8523,7 @@ _080A3FC4:
 	.word 0x03003680
 _080A3FC8:
 	movs r0, #1
-	bl sub_080A7BB8
+	bl FlightsHud_Init
 _080A3FCE:
 	ldr r0, _080A3FE0 @ =0x0300002C
 	ldrb r0, [r0]
@@ -8531,12 +8531,12 @@ _080A3FCE:
 	beq _080A3FE8
 	ldr r1, _080A3FE4 @ =0x080A3BAD
 	movs r0, #0
-	bl sub_0801525C
+	bl Link_InstallIrqs
 	b _080A3FEE
 _080A3FE0:
 	.word 0x0300002C
 _080A3FE4:
-	.word sub_080A3BAC+1
+	.word Flights_VBlank+1
 _080A3FE8:
 	ldr r1, _080A3FF4 @ =0x03000170
 	ldr r0, _080A3FF8 @ =0x080A3BAD
@@ -8548,10 +8548,10 @@ _080A3FEE:
 _080A3FF4:
 	.word 0x03000170
 _080A3FF8:
-	.word sub_080A3BAC+1
+	.word Flights_VBlank+1
 
-	thumb_func_start sub_080A3FFC
-sub_080A3FFC:
+	thumb_func_start Flights_SpawnPlayerPlane
+Flights_SpawnPlayerPlane:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -8588,7 +8588,7 @@ _080A401E:
 	str r3, [sp, #4]
 	movs r2, #0
 	subs r3, #2
-	bl sub_080A7604
+	bl Flights_SpawnBiplane
 	adds r4, r0, #0
 	ldr r0, _080A40A4 @ =0x0300016C
 	ldr r0, [r0]
@@ -8597,7 +8597,7 @@ _080A401E:
 	muls r0, r1, r0
 	asrs r0, r0, #2
 	movs r1, #0x9c
-	bl sub_080D1EC0
+	bl __udivsi3
 	mov r1, r8
 	str r0, [r1]
 	ldr r0, _080A40AC @ =0x03003680
@@ -8646,8 +8646,8 @@ _080A40AC:
 _080A40B0:
 	.word gActorClasses
 
-	thumb_func_start sub_080A40B4
-sub_080A40B4:
+	thumb_func_start Flights_UpdateGamePaused
+Flights_UpdateGamePaused:
 	push {lr}
 	ldr r1, _080A40E0 @ =gGamePaused
 	movs r0, #0
@@ -8679,8 +8679,8 @@ _080A40E4:
 _080A40E8:
 	.word 0x03003680
 
-	thumb_func_start sub_080A40EC
-sub_080A40EC:
+	thumb_func_start Flights_CountStartPoints
+Flights_CountStartPoints:
 	push {r4, r5, r6, r7, lr}
 	ldr r0, _080A4138 @ =0x030004B0
 	ldr r2, [r0, #8]
@@ -8800,27 +8800,27 @@ _080A41D6:
 _080A41DC:
 	.word gLevelState
 
-	thumb_func_start sub_080A41E0
-sub_080A41E0:
+	thumb_func_start Flights_StartPlay
+Flights_StartPlay:
 	push {r4, lr}
 	cmp r0, #1
 	bne _080A4218
-	bl sub_080A3FFC
+	bl Flights_SpawnPlayerPlane
 	ldr r4, _080A4220 @ =0x03003680
 	ldr r0, [r4]
 	ldr r0, [r0, #4]
 	movs r1, #1
-	bl sub_080A7688
+	bl Flights_AssignPalettes
 	movs r0, #1
-	bl sub_0800044C
+	bl Camera_SetStyle
 	movs r0, #2
 	bl Camera_Init
 	ldr r0, [r4]
 	ldr r0, [r0, #4]
-	bl sub_08000440
+	bl Camera_SetTargetObject
 	ldr r0, [r4]
 	ldr r0, [r0, #4]
-	bl sub_080A72AC
+	bl Flights_UpdateCameraOffset
 	movs r0, #2
 	bl Camera_Init
 _080A4218:
@@ -8831,8 +8831,8 @@ _080A4218:
 _080A4220:
 	.word 0x03003680
 
-	thumb_func_start sub_080A4224
-sub_080A4224:
+	thumb_func_start Flights_ChooseNextMode
+Flights_ChooseNextMode:
 	push {r4, r5, lr}
 	ldr r1, _080A4248 @ =gGameState
 	movs r2, #0xce
@@ -8928,8 +8928,8 @@ _080A42C8:
 _080A42D0:
 	.word 0x030000E4
 
-	thumb_func_start sub_080A42D4
-sub_080A42D4:
+	thumb_func_start Flights_Update
+Flights_Update:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -8980,7 +8980,7 @@ _080A432C:
 	ldr r0, [r0]
 	cmp r0, #0xd
 	bls _080A433A
-	bl sub_080A54F8
+	bl Flights_UpdatePlay
 _080A433A:
 	lsls r0, r0, #2
 	ldr r1, _080A434C @ =0x080A4350
@@ -9010,10 +9010,10 @@ _080A434C:
 _080A4388:
 	cmp r5, #0
 	beq _080A43A8
-	bl sub_080A3C8C
+	bl Flights_ResumeHDma
 	movs r0, #3
 	movs r1, #1
-	bl sub_08026994
+	bl IrisWipe_Start
 	ldr r0, _080A43CC @ =0x03003680
 	ldr r0, [r0]
 	movs r3, #0xfe
@@ -9023,12 +9023,12 @@ _080A4388:
 	lsls r1, r1, #1
 	strh r1, [r0]
 _080A43A8:
-	bl sub_08026D0C
+	bl IrisWipe_Update
 	cmp r0, #0
 	bne _080A43B4
-	bl sub_080A54F8
+	bl Flights_UpdatePlay
 _080A43B4:
-	bl sub_080A3C44
+	bl Flights_PauseHDma
 	ldr r0, _080A43CC @ =0x03003680
 	ldr r0, [r0]
 	movs r5, #0x90
@@ -9044,17 +9044,17 @@ _080A43CC:
 _080A43D0:
 	cmp r5, #0
 	beq _080A43E0
-	bl sub_080A3C8C
+	bl Flights_ResumeHDma
 	movs r0, #3
 	movs r1, #0
-	bl sub_08026994
+	bl IrisWipe_Start
 _080A43E0:
-	bl sub_08026D0C
+	bl IrisWipe_Update
 	cmp r0, #0
 	bne _080A43EC
-	bl sub_080A54F8
+	bl Flights_UpdatePlay
 _080A43EC:
-	bl sub_080A3C44
+	bl Flights_PauseHDma
 	ldr r0, _080A4414 @ =0x03003680
 	ldr r2, [r0]
 	movs r0, #0xfe
@@ -9071,7 +9071,7 @@ _080A43EC:
 _080A440A:
 	ldr r0, [r0]
 	str r0, [r1]
-	bl sub_080A54F8
+	bl Flights_UpdatePlay
 	movs r0, r0
 _080A4414:
 	.word 0x03003680
@@ -9093,11 +9093,11 @@ _080A4428:
 	movs r6, #1
 	str r6, [r0]
 	ldr r0, _080A4474 @ =0x080D679C
-	bl sub_08015940
+	bl Link_SyncWithName
 	adds r5, r0, #0
 	cmp r5, #0
 	beq _080A4478
-	bl sub_080158A4
+	bl Link_StartExchange
 	ldr r2, [r4]
 	movs r3, #0x90
 	lsls r3, r3, #1
@@ -9133,9 +9133,9 @@ _080A4478:
 	str r0, [r1]
 	cmp r0, #0x2d
 	bgt _080A448E
-	bl sub_080A54F8
+	bl Flights_UpdatePlay
 _080A448E:
-	bl sub_080A57FC
+	bl Flights_SetFrozen
 	ldr r0, [r4]
 	ldr r3, _080A44A8 @ =0x00000143
 	adds r0, r0, r3
@@ -9145,7 +9145,7 @@ _080A448E:
 	lsls r7, r7, #1
 	adds r0, r0, r7
 	str r5, [r0]
-	bl sub_080A54F8
+	bl Flights_UpdatePlay
 _080A44A8:
 	.word 0x00000143
 _080A44AC:
@@ -9167,7 +9167,7 @@ _080A44C4:
 	adds r0, r0, r1
 	ldr r0, [r0]
 	movs r1, #0
-	bl sub_080A7688
+	bl Flights_AssignPalettes
 	adds r4, #1
 	ldrb r2, [r6]
 	cmp r4, r2
@@ -9181,13 +9181,13 @@ _080A44DC:
 	ldr r1, _080A4508 @ =0x7FFFFFFF
 	str r1, [r0]
 	ldr r0, _080A450C @ =0x080D67A8
-	bl sub_08015940
+	bl Link_SyncWithName
 	cmp r0, #0
 	bne _080A44F8
-	bl sub_080A54F8
+	bl Flights_UpdatePlay
 _080A44F8:
-	bl sub_080A57FC
-	bl sub_080A54F8
+	bl Flights_SetFrozen
+	bl Flights_UpdatePlay
 _080A4500:
 	.word gGameState
 _080A4504:
@@ -9204,7 +9204,7 @@ _080A4510:
 	movs r0, #0
 	strb r0, [r1]
 _080A451E:
-	bl sub_080A5904
+	bl Flights_CheckPausePressed
 	cmp r0, #0
 	beq _080A4540
 	ldr r0, _080A453C @ =0x03003680
@@ -9213,7 +9213,7 @@ _080A451E:
 	lsls r5, r5, #1
 	adds r1, r2, r5
 	movs r0, #0xb
-	bl sub_080A4EF6
+	bl Flights_UpdatePauseMenu
 	movs r0, r0
 _080A4538:
 	.word gActorFreeze
@@ -9237,7 +9237,7 @@ _080A4540:
 	adds r1, r2, r3
 	movs r0, #8
 	str r0, [r1]
-	bl sub_080A54F8
+	bl Flights_UpdatePlay
 	movs r0, r0
 _080A4568:
 	.word 0x0300002C
@@ -9252,7 +9252,7 @@ _080A4570:
 	ands r0, r1
 	cmp r0, #0
 	bne _080A4584
-	bl sub_080A54F8
+	bl Flights_UpdatePlay
 _080A4584:
 	movs r7, #0x90
 	lsls r7, r7, #1
@@ -9260,7 +9260,7 @@ _080A4584:
 _080A458A:
 	movs r0, #0xa
 	str r0, [r1]
-	bl sub_080A54F8
+	bl Flights_UpdatePlay
 _080A4592:
 	ldr r0, _080A45B8 @ =0x03003680
 	ldr r1, [r0]
@@ -9278,7 +9278,7 @@ _080A4592:
 	adds r1, r1, r3
 	movs r0, #7
 	str r0, [r1]
-	bl sub_080A54F8
+	bl Flights_UpdatePlay
 	movs r0, r0
 _080A45B8:
 	.word 0x03003680
@@ -9292,20 +9292,20 @@ _080A45BC:
 	adds r1, r1, r5
 	movs r0, #9
 	str r0, [r1]
-	bl sub_080A54F8
+	bl Flights_UpdatePlay
 _080A45D2:
 	ldr r7, _080A45EC @ =0x000001F1
 	adds r0, r1, r7
 	ldrb r0, [r0]
 	cmp r0, #0
 	bne _080A45E0
-	bl sub_080A54F8
+	bl Flights_UpdatePlay
 _080A45E0:
 	movs r2, #0x90
 	lsls r2, r2, #1
 	adds r0, r1, r2
 	str r3, [r0]
-	bl sub_080A54F8
+	bl Flights_UpdatePlay
 _080A45EC:
 	.word 0x000001F1
 _080A45F0:
@@ -9416,7 +9416,7 @@ _080A46B2:
 	adds r0, r0, r1
 	ldr r0, [r0]
 	movs r1, #0
-	bl sub_080A7688
+	bl Flights_AssignPalettes
 	adds r5, #1
 	ldrb r0, [r6]
 	cmp r5, r0
@@ -9540,7 +9540,7 @@ _080A4798:
 	beq _080A47B6
 	movs r1, #2
 	movs r2, #0
-	bl sub_0800B574
+	bl Sprite_CopyAttributes
 _080A47B6:
 	adds r5, #1
 	cmp r5, #4
@@ -9602,7 +9602,7 @@ _080A4806:
 	ldrb r0, [r0]
 	cmp r0, #0
 	beq _080A4850
-	bl sub_0801585C
+	bl Link_GetPlayerId
 	ldr r1, _080A484C @ =gGameState
 	movs r5, #0xe1
 	lsls r5, r5, #1
@@ -9698,7 +9698,7 @@ _080A48BA:
 _080A48E0:
 	.word 0x0300002C
 _080A48E4:
-	bl sub_080A57FC
+	bl Flights_SetFrozen
 _080A48E8:
 	movs r6, #0
 	ldr r0, _080A4970 @ =0x030000A0
@@ -9731,7 +9731,7 @@ _080A48F8:
 	subs r1, r1, r2
 	movs r2, #0x3c
 	adds r3, r6, #0
-	bl sub_08008FEC
+	bl Sprite_Draw
 _080A4928:
 	movs r4, #0x52
 	movs r5, #1
@@ -9761,13 +9761,13 @@ _080A492E:
 	subs r1, r1, r2
 	adds r2, r4, #0
 	adds r3, r6, #0
-	bl sub_08008FEC
+	bl Sprite_Draw
 	adds r4, #0xc
 _080A4964:
 	adds r5, #1
 	cmp r5, #4
 	ble _080A492E
-	bl sub_080A54F8
+	bl Flights_UpdatePlay
 	movs r0, r0
 _080A4970:
 	.word 0x030000A0
@@ -9927,7 +9927,7 @@ _080A4A9C:
 	beq _080A4AD4
 	movs r1, #2
 	movs r2, #0
-	bl sub_0800B574
+	bl Sprite_CopyAttributes
 	ldr r1, [r5]
 	adds r0, r1, r4
 	movs r2, #0
@@ -9944,7 +9944,7 @@ _080A4A9C:
 	subs r1, r1, r2
 	movs r2, #0x23
 	movs r3, #0
-	bl sub_08008FEC
+	bl Sprite_Draw
 _080A4AD4:
 	ldr r0, [r5]
 	adds r1, r0, r7
@@ -9954,7 +9954,7 @@ _080A4AD4:
 	beq _080A4B0C
 	movs r1, #2
 	movs r2, #0
-	bl sub_0800B574
+	bl Sprite_CopyAttributes
 	ldr r1, [r5]
 	adds r0, r1, r7
 	movs r7, #0
@@ -9971,7 +9971,7 @@ _080A4AD4:
 	subs r1, r1, r2
 	movs r2, #0x41
 	movs r3, #0
-	bl sub_08008FEC
+	bl Sprite_Draw
 _080A4B0C:
 	ldr r0, [r5]
 	mov r7, r8
@@ -9982,7 +9982,7 @@ _080A4B0C:
 	beq _080A4B46
 	movs r1, #2
 	movs r2, #0
-	bl sub_0800B574
+	bl Sprite_CopyAttributes
 	ldr r1, [r5]
 	adds r0, r1, r7
 	movs r7, #0
@@ -9999,7 +9999,7 @@ _080A4B0C:
 	subs r1, r1, r2
 	movs r2, #0x55
 	movs r3, #0
-	bl sub_08008FEC
+	bl Sprite_Draw
 _080A4B46:
 	ldr r1, _080A4BF0 @ =gSineTable
 	ldr r0, _080A4BF4 @ =gFrameCount
@@ -10034,7 +10034,7 @@ _080A4B78:
 	beq _080A4B9C
 	movs r1, #2
 	movs r2, #0
-	bl sub_0800B574
+	bl Sprite_CopyAttributes
 	ldr r0, [r5]
 	add r0, sl
 	movs r1, #0
@@ -10042,7 +10042,7 @@ _080A4B78:
 	adds r1, r7, #0
 	adds r2, r4, #0
 	movs r3, #0
-	bl sub_08008FEC
+	bl Sprite_Draw
 _080A4B9C:
 	ldr r0, [r5]
 	movs r2, #0xb7
@@ -10054,7 +10054,7 @@ _080A4B9C:
 	beq _080A4BCA
 	movs r1, #2
 	movs r2, #0
-	bl sub_0800B574
+	bl Sprite_CopyAttributes
 	ldr r0, [r5]
 	movs r1, #0xb7
 	lsls r1, r1, #1
@@ -10064,7 +10064,7 @@ _080A4B9C:
 	mov r1, sb
 	adds r2, r4, #0
 	movs r3, #1
-	bl sub_08008FEC
+	bl Sprite_Draw
 _080A4BCA:
 	ldr r2, [r5]
 	movs r7, #0x96
@@ -10153,7 +10153,7 @@ _080A4C68:
 	lsls r3, r3, #1
 	adds r0, r2, r3
 	strb r4, [r0]
-	bl sub_080A57FC
+	bl Flights_SetFrozen
 _080A4C74:
 	bl Palette_ClearFadeExempt
 _080A4C78:
@@ -10165,7 +10165,7 @@ _080A4C78:
 	ldr r0, [r0]
 	cmp r0, #9
 	bne _080A4C8C
-	bl sub_080A54F8
+	bl Flights_UpdatePlay
 _080A4C8C:
 	movs r7, #0xaf
 	lsls r7, r7, #1
@@ -10176,7 +10176,7 @@ _080A4C8C:
 	rsbs r5, r5, #0
 	cmp r0, r5
 	beq _080A4CAA
-	bl sub_0800A814
+	bl Sprite_DestroyByIndex
 	ldr r0, [r4]
 	adds r1, r0, r7
 	ldr r0, _080A4D2C @ =0x0000FFFF
@@ -10190,7 +10190,7 @@ _080A4CAA:
 	ldrsh r0, [r1, r3]
 	cmp r0, r5
 	beq _080A4CCA
-	bl sub_0800A814
+	bl Sprite_DestroyByIndex
 	ldr r0, [r4]
 	movs r1, #0xb2
 	lsls r1, r1, #1
@@ -10206,7 +10206,7 @@ _080A4CCA:
 	ldrsh r0, [r1, r3]
 	cmp r0, r5
 	beq _080A4CEA
-	bl sub_0800A814
+	bl Sprite_DestroyByIndex
 	ldr r0, [r4]
 	movs r2, #0xb3
 	lsls r2, r2, #1
@@ -10222,7 +10222,7 @@ _080A4CEA:
 	ldrsh r0, [r1, r7]
 	cmp r0, r5
 	beq _080A4D0A
-	bl sub_0800A814
+	bl Sprite_DestroyByIndex
 	ldr r0, [r4]
 	movs r3, #0xb6
 	lsls r3, r3, #1
@@ -10238,9 +10238,9 @@ _080A4D0A:
 	ldrsh r0, [r1, r2]
 	cmp r0, r5
 	bne _080A4D1C
-	b sub_080A54F8
+	b Flights_UpdatePlay
 _080A4D1C:
-	bl sub_0800A814
+	bl Sprite_DestroyByIndex
 	ldr r0, [r4]
 	adds r5, r7, #0
 	adds r1, r0, r5
@@ -10312,7 +10312,7 @@ _080A4DA0:
 _080A4DA4:
 	.word 0x0300004C
 _080A4DA8:
-	bl sub_080A5904
+	bl Flights_CheckPausePressed
 	cmp r0, #0
 	beq _080A4DC8
 	ldr r2, [r4]
@@ -10345,7 +10345,7 @@ _080A4DD8:
 	beq _080A4E22
 	movs r1, #2
 	movs r2, #0
-	bl sub_0800B574
+	bl Sprite_CopyAttributes
 	ldr r3, [r4]
 	adds r0, r3, r5
 	movs r5, #0
@@ -10371,7 +10371,7 @@ _080A4DD8:
 	movs r2, #0x50
 	subs r2, r2, r3
 	adds r3, r7, #0
-	bl sub_08008FEC
+	bl Sprite_Draw
 _080A4E22:
 	ldr r1, [r4]
 	movs r7, #0x8a
@@ -10382,7 +10382,7 @@ _080A4E22:
 	adds r1, #4
 	adds r1, r1, r0
 	ldr r0, [r1]
-	bl sub_080A6454
+	bl Flights_IsLocalPlaneAlive
 	cmp r0, #0
 	bne _080A4E78
 	ldr r1, [r4]
@@ -10393,9 +10393,9 @@ _080A4E22:
 	adds r1, #4
 	adds r1, r1, r0
 	ldr r0, [r1]
-	bl sub_080A72AC
+	bl Flights_UpdateCameraOffset
 	movs r0, #1
-	bl sub_0800044C
+	bl Camera_SetStyle
 	movs r0, #2
 	bl Camera_Init
 	ldr r1, [r4]
@@ -10421,7 +10421,7 @@ _080A4E78:
 	ldr r0, [r0]
 	cmp r0, #0xa
 	bne _080A4E8A
-	b sub_080A54F8
+	b Flights_UpdatePlay
 _080A4E8A:
 	movs r0, #0xaf
 	lsls r0, r0, #1
@@ -10432,10 +10432,10 @@ _080A4E8A:
 	rsbs r0, r0, #0
 	cmp r1, r0
 	bne _080A4E9E
-	b sub_080A54F8
+	b Flights_UpdatePlay
 _080A4E9E:
 	adds r0, r1, #0
-	bl sub_0800A814
+	bl Sprite_DestroyByIndex
 	ldr r0, [r4]
 	adds r7, #0x3e
 	b _080A54E4
@@ -10445,7 +10445,7 @@ _080A4EAC:
 _080A4EB0:
 	.word 0x03003680
 _080A4EB4:
-	bl sub_080A5830
+	bl Flights_RespawnPlane
 	ldr r4, _080A4F04 @ =0x03003680
 	ldr r1, [r4]
 	movs r2, #0x8a
@@ -10456,9 +10456,9 @@ _080A4EB4:
 	adds r1, #4
 	adds r1, r1, r0
 	ldr r0, [r1]
-	bl sub_080A72AC
+	bl Flights_UpdateCameraOffset
 	movs r0, #1
-	bl sub_0800044C
+	bl Camera_SetStyle
 	movs r0, #2
 	bl Camera_Init
 	ldr r1, [r4]
@@ -10475,15 +10475,15 @@ _080A4EB4:
 	adds r1, r2, r5
 	movs r0, #2
 
-	thumb_func_start sub_080A4EF6
-sub_080A4EF6:
+	thumb_func_start Flights_UpdatePauseMenu
+Flights_UpdatePauseMenu:
 	str r0, [r1]
 	movs r7, #0x94
 	lsls r7, r7, #1
 	adds r1, r2, r7
 	movs r0, #5
 	str r0, [r1]
-	b sub_080A54F8
+	b Flights_UpdatePlay
 _080A4F04:
 	.word 0x03003680
 _080A4F08:
@@ -10555,7 +10555,7 @@ _080A4F82:
 	beq _080A4FA8
 	movs r1, #2
 	movs r2, #0
-	bl sub_0800B574
+	bl Sprite_CopyAttributes
 	ldr r0, [r4]
 	adds r0, r0, r7
 	movs r7, #0
@@ -10563,9 +10563,9 @@ _080A4F82:
 	movs r1, #0x78
 	movs r2, #0x50
 	movs r3, #0
-	bl sub_08008FEC
+	bl Sprite_Draw
 _080A4FA8:
-	bl sub_080A596C
+	bl Flights_IsLocalPauser
 	cmp r0, #0
 	beq _080A502E
 	ldr r0, [r4]
@@ -10576,7 +10576,7 @@ _080A4FA8:
 	beq _080A5066
 	movs r1, #2
 	movs r2, #0
-	bl sub_0800B574
+	bl Sprite_CopyAttributes
 	ldr r0, _080A5004 @ =0x030000A0
 	ldr r0, [r0]
 	movs r1, #0x1f
@@ -10599,7 +10599,7 @@ _080A4FA8:
 	subs r1, r1, r2
 	movs r2, #0x68
 	movs r3, #0x40
-	bl sub_08008FEC
+	bl Sprite_Draw
 	b _080A5066
 	.hword 0x0000 @ alignment padding
 _080A4FF8:
@@ -10627,7 +10627,7 @@ _080A5008:
 	subs r1, r1, r2
 	movs r2, #0x68
 	movs r3, #0
-	bl sub_08008FEC
+	bl Sprite_Draw
 	b _080A5066
 _080A502E:
 	ldr r0, [r4]
@@ -10638,7 +10638,7 @@ _080A502E:
 	beq _080A5066
 	movs r1, #2
 	movs r2, #0
-	bl sub_0800B574
+	bl Sprite_CopyAttributes
 	ldr r1, [r4]
 	adds r0, r1, r6
 	movs r3, #0
@@ -10655,9 +10655,9 @@ _080A502E:
 	subs r1, r1, r2
 	movs r2, #0x68
 	movs r3, #0x40
-	bl sub_08008FEC
+	bl Sprite_Draw
 _080A5066:
-	bl sub_080A5904
+	bl Flights_CheckPausePressed
 	cmp r0, #0
 	beq _080A5094
 	ldr r0, _080A5090 @ =0x03003680
@@ -10679,7 +10679,7 @@ _080A5066:
 _080A5090:
 	.word 0x03003680
 _080A5094:
-	bl sub_080A59B4
+	bl Flights_CheckSelectPressed
 	cmp r0, #0
 	beq _080A50AA
 	ldr r0, _080A50FC @ =0x03003680
@@ -10698,7 +10698,7 @@ _080A50AA:
 	ldr r0, [r0]
 	cmp r0, #0xb
 	bne _080A50BC
-	b sub_080A54F8
+	b Flights_UpdatePlay
 _080A50BC:
 	movs r0, #0x9c
 	lsls r0, r0, #1
@@ -10709,7 +10709,7 @@ _080A50BC:
 	rsbs r5, r5, #0
 	cmp r0, r5
 	beq _080A50DC
-	bl sub_0800A814
+	bl Sprite_DestroyByIndex
 	ldr r0, [r4]
 	adds r7, #0x18
 	adds r0, r0, r7
@@ -10724,9 +10724,9 @@ _080A50DC:
 	ldrsh r0, [r1, r3]
 	cmp r0, r5
 	bne _080A50EE
-	b sub_080A54F8
+	b Flights_UpdatePlay
 _080A50EE:
-	bl sub_0800A814
+	bl Sprite_DestroyByIndex
 	ldr r0, [r4]
 	movs r7, #0x9d
 	lsls r7, r7, #1
@@ -10896,7 +10896,7 @@ _080A5234:
 	movs r3, #0x84
 	lsls r3, r3, #2
 	adds r0, r0, r3
-	bl sub_08016694
+	bl LinkKeys_GetHeld
 	b _080A5264
 	.hword 0x0000 @ alignment padding
 _080A524C:
@@ -10928,7 +10928,7 @@ _080A5264:
 	beq _080A52AA
 	movs r1, #2
 	movs r2, #0
-	bl sub_0800B574
+	bl Sprite_CopyAttributes
 	ldr r1, [r4]
 	adds r0, r1, r5
 	movs r5, #0
@@ -10945,7 +10945,7 @@ _080A5264:
 	subs r1, r1, r2
 	movs r2, #0x23
 	movs r3, #0
-	bl sub_08008FEC
+	bl Sprite_Draw
 _080A52AA:
 	ldr r0, [r4]
 	movs r5, #0xb2
@@ -10957,7 +10957,7 @@ _080A52AA:
 	beq _080A52E4
 	movs r1, #2
 	movs r2, #0
-	bl sub_0800B574
+	bl Sprite_CopyAttributes
 	ldr r1, [r4]
 	adds r0, r1, r5
 	movs r3, #0
@@ -10973,7 +10973,7 @@ _080A52AA:
 	subs r1, r1, r2
 	movs r2, #0x41
 	movs r3, #0
-	bl sub_08008FEC
+	bl Sprite_Draw
 _080A52E4:
 	ldr r0, [r4]
 	movs r2, #0xb3
@@ -10985,7 +10985,7 @@ _080A52E4:
 	beq _080A5324
 	movs r1, #2
 	movs r2, #0
-	bl sub_0800B574
+	bl Sprite_CopyAttributes
 	ldr r1, [r4]
 	movs r7, #0xb3
 	lsls r7, r7, #1
@@ -11004,7 +11004,7 @@ _080A52E4:
 	subs r1, r1, r2
 	movs r2, #0x55
 	movs r3, #0
-	bl sub_08008FEC
+	bl Sprite_Draw
 _080A5324:
 	ldr r1, _080A53CC @ =gSineTable
 	ldr r0, _080A53D0 @ =gFrameCount
@@ -11040,7 +11040,7 @@ _080A5354:
 	beq _080A5380
 	movs r1, #2
 	movs r2, #0
-	bl sub_0800B574
+	bl Sprite_CopyAttributes
 	ldr r0, [r4]
 	movs r1, #0xb6
 	lsls r1, r1, #1
@@ -11050,7 +11050,7 @@ _080A5354:
 	adds r1, r6, #0
 	adds r2, r5, #0
 	movs r3, #0
-	bl sub_08008FEC
+	bl Sprite_Draw
 _080A5380:
 	ldr r0, [r4]
 	movs r3, #0xb7
@@ -11062,7 +11062,7 @@ _080A5380:
 	beq _080A53AE
 	movs r1, #2
 	movs r2, #0
-	bl sub_0800B574
+	bl Sprite_CopyAttributes
 	ldr r0, [r4]
 	movs r1, #0xb7
 	lsls r1, r1, #1
@@ -11072,7 +11072,7 @@ _080A5380:
 	mov r1, sl
 	adds r2, r5, #0
 	movs r3, #1
-	bl sub_08008FEC
+	bl Sprite_Draw
 _080A53AE:
 	ldr r2, [r4]
 	movs r3, #0x85
@@ -11127,7 +11127,7 @@ _080A53F8:
 	lsls r5, r5, #1
 	adds r0, r2, r5
 	strb r1, [r0]
-	bl sub_080A57FC
+	bl Flights_SetFrozen
 	b _080A543C
 _080A541C:
 	movs r7, #0xfe
@@ -11153,7 +11153,7 @@ _080A543C:
 	adds r0, r1, r2
 	ldr r0, [r0]
 	cmp r0, #0xc
-	beq sub_080A54F8
+	beq Flights_UpdatePlay
 	movs r3, #0xaf
 	lsls r3, r3, #1
 	adds r1, r1, r3
@@ -11163,7 +11163,7 @@ _080A543C:
 	rsbs r5, r5, #0
 	cmp r0, r5
 	beq _080A546E
-	bl sub_0800A814
+	bl Sprite_DestroyByIndex
 	ldr r0, [r4]
 	movs r2, #0xaf
 	lsls r2, r2, #1
@@ -11179,7 +11179,7 @@ _080A546E:
 	ldrsh r0, [r1, r7]
 	cmp r0, r5
 	beq _080A548E
-	bl sub_0800A814
+	bl Sprite_DestroyByIndex
 	ldr r0, [r4]
 	movs r3, #0xb2
 	lsls r3, r3, #1
@@ -11195,7 +11195,7 @@ _080A548E:
 	ldrsh r0, [r1, r2]
 	cmp r0, r5
 	beq _080A54AA
-	bl sub_0800A814
+	bl Sprite_DestroyByIndex
 	ldr r0, [r4]
 	adds r1, r0, r7
 	ldr r0, _080A54F0 @ =0x0000FFFF
@@ -11209,7 +11209,7 @@ _080A54AA:
 	ldrsh r0, [r1, r3]
 	cmp r0, r5
 	beq _080A54CA
-	bl sub_0800A814
+	bl Sprite_DestroyByIndex
 	ldr r0, [r4]
 	movs r1, #0xb6
 	lsls r1, r1, #1
@@ -11224,8 +11224,8 @@ _080A54CA:
 	movs r3, #0
 	ldrsh r0, [r1, r3]
 	cmp r0, r5
-	beq sub_080A54F8
-	bl sub_0800A814
+	beq Flights_UpdatePlay
+	bl Sprite_DestroyByIndex
 	ldr r0, [r4]
 	movs r7, #0xb7
 	lsls r7, r7, #1
@@ -11234,16 +11234,16 @@ _080A54E4:
 _080A54E6:
 	ldr r0, _080A54F0 @ =0x0000FFFF
 	strh r0, [r1]
-	b sub_080A54F8
+	b Flights_UpdatePlay
 _080A54EC:
 	.word 0x03003680
 _080A54F0:
 	.word 0x0000FFFF
 _080A54F4:
-	bl sub_080A4224
+	bl Flights_ChooseNextMode
 
-	thumb_func_start sub_080A54F8
-sub_080A54F8:
+	thumb_func_start Flights_UpdatePlay
+Flights_UpdatePlay:
 _080A54F8:
 	ldr r0, _080A5554 @ =gGamePaused
 	ldrb r0, [r0]
@@ -11257,10 +11257,10 @@ _080A54F8:
 	ldr r0, [r0]
 	cmp r0, #3
 	beq _080A5518
-	bl sub_080A215C
-	bl sub_080A555C
+	bl Flights_UpdateMission
+	bl Flights_UpdateWaterSfx
 _080A5518:
-	bl sub_080A7C98
+	bl FlightsHud_Draw
 	ldr r1, [r4]
 	movs r2, #0x8a
 	lsls r2, r2, #1
@@ -11270,7 +11270,7 @@ _080A5518:
 	adds r1, #4
 	adds r1, r1, r0
 	ldr r0, [r1]
-	bl sub_080A72AC
+	bl Flights_UpdateCameraOffset
 _080A5532:
 	ldr r0, _080A5558 @ =0x03003680
 	ldr r0, [r0]
@@ -11295,8 +11295,8 @@ _080A5554:
 _080A5558:
 	.word 0x03003680
 
-	thumb_func_start sub_080A555C
-sub_080A555C:
+	thumb_func_start Flights_UpdateWaterSfx
+Flights_UpdateWaterSfx:
 	push {r4, r5, r6, lr}
 	ldr r5, _080A5590 @ =gLevelState
 	ldr r3, [r5]
@@ -11330,8 +11330,8 @@ _080A5590:
 _080A5594:
 	.word 0x03003680
 
-	thumb_func_start sub_080A5598
-sub_080A5598:
+	thumb_func_start Flights_HasRadar
+Flights_HasRadar:
 	push {r4, r5, lr}
 	adds r3, r0, #0
 	movs r2, #0
@@ -11369,8 +11369,8 @@ _080A55D0:
 	bx r1
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_080A55D8
-sub_080A55D8:
+	thumb_func_start Flights_GetRoom
+Flights_GetRoom:
 	push {r4, r5, lr}
 	adds r3, r0, #0
 	movs r2, #0
@@ -11408,8 +11408,8 @@ _080A5610:
 	bx r1
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_080A5618
-sub_080A5618:
+	thumb_func_start Flights_GetLinkRoom
+Flights_GetLinkRoom:
 	push {r4, r5, lr}
 	adds r2, r0, #0
 	ldr r0, _080A5630 @ =0x0300002C
@@ -11446,8 +11446,8 @@ _080A564E:
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_080A5654
-sub_080A5654:
+	thumb_func_start Flights_FreeState
+Flights_FreeState:
 	push {lr}
 	ldr r0, _080A5664 @ =0x03003680
 	ldr r0, [r0]
@@ -11458,8 +11458,8 @@ sub_080A5654:
 _080A5664:
 	.word 0x03003680
 
-	thumb_func_start sub_080A5668
-sub_080A5668:
+	thumb_func_start Flights_InitRoomDecor
+Flights_InitRoomDecor:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -11545,7 +11545,7 @@ _080A5688:
 	movs r5, #0xe2
 	lsls r5, r5, #1
 	adds r0, r6, r5
-	bl sub_08001DF4
+	bl RandomBelow_r
 	mov r3, r8
 	ldr r2, [r3]
 	movs r1, #0xde
@@ -11561,7 +11561,7 @@ _080A5688:
 	adds r2, r2, r5
 	ldr r1, [r3]
 	adds r0, r2, #0
-	bl sub_08001DF4
+	bl RandomBelow_r
 	mov r3, r8
 	ldr r2, [r3]
 	movs r1, #0xe0
@@ -11648,10 +11648,10 @@ _080A57CC:
 	bx r0
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_080A57DC
-sub_080A57DC:
+	thumb_func_start Flights_InitBlend
+Flights_InitBlend:
 	push {lr}
-	bl sub_080141A8
+	bl ResetBlendRegs
 	movs r0, #1
 	bl Blend_SetEffect
 	movs r0, #8
@@ -11663,8 +11663,8 @@ sub_080A57DC:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_080A57FC
-sub_080A57FC:
+	thumb_func_start Flights_SetFrozen
+Flights_SetFrozen:
 	push {lr}
 	ldr r1, _080A5828 @ =gActorFreeze
 	movs r0, #1
@@ -11693,16 +11693,16 @@ _080A5828:
 _080A582C:
 	.word 0x03003680
 
-	thumb_func_start sub_080A5830
-sub_080A5830:
+	thumb_func_start Flights_RespawnPlane
+Flights_RespawnPlane:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
 	push {r6, r7}
-	bl sub_0802D294
+	bl Room_HasWaterLevel
 	cmp r0, #0
 	beq _080A5844
-	bl sub_080A40EC
+	bl Flights_CountStartPoints
 _080A5844:
 	ldr r0, _080A5890 @ =0x030004B0
 	ldr r4, [r0, #8]
@@ -11739,7 +11739,7 @@ _080A5872:
 	ldrsh r1, [r4, r2]
 	movs r7, #6
 	ldrsh r2, [r4, r7]
-	bl sub_080A796C
+	bl Flights_ResetPlane
 	adds r6, #1
 	b _080A58B2
 	.hword 0x0000 @ alignment padding
@@ -11790,8 +11790,8 @@ _080A58DC:
 _080A58E0:
 	.word 0x030004B0
 
-	thumb_func_start sub_080A58E4
-sub_080A58E4:
+	thumb_func_start Flights_ExchangeLinkKeys
+Flights_ExchangeLinkKeys:
 	push {lr}
 	ldr r0, _080A58FC @ =0x030000C0
 	ldrb r0, [r0]
@@ -11800,7 +11800,7 @@ sub_080A58E4:
 	ldr r0, _080A5900 @ =gGameState
 	adds r0, #0xfa
 	ldrb r0, [r0]
-	bl sub_08016540
+	bl Link_ExchangeKeys
 _080A58F8:
 	pop {r0}
 	bx r0
@@ -11809,8 +11809,8 @@ _080A58FC:
 _080A5900:
 	.word gGameState
 
-	thumb_func_start sub_080A5904
-sub_080A5904:
+	thumb_func_start Flights_CheckPausePressed
+Flights_CheckPausePressed:
 	push {r4, lr}
 	ldr r0, _080A592C @ =0x030000C0
 	ldrb r0, [r0]
@@ -11851,7 +11851,7 @@ _080A5938:
 	movs r1, #1
 _080A594C:
 	adds r0, r3, #0
-	bl sub_080165BC
+	bl LinkKeys_CheckStart
 	b _080A5960
 _080A5954:
 	ldr r0, _080A5968 @ =gKeysNew
@@ -11868,8 +11868,8 @@ _080A5960:
 _080A5968:
 	.word gKeysNew
 
-	thumb_func_start sub_080A596C
-sub_080A596C:
+	thumb_func_start Flights_IsLocalPauser
+Flights_IsLocalPauser:
 	push {lr}
 	ldr r0, _080A5994 @ =0x0300002C
 	ldrb r0, [r0]
@@ -11901,7 +11901,7 @@ _080A59A0:
 	movs r2, #0x84
 	lsls r2, r2, #2
 	adds r0, r1, r2
-	bl sub_08016678
+	bl LinkKeys_IsLocalPlayer
 	b _080A59AE
 _080A59AC:
 	movs r0, #1
@@ -11910,8 +11910,8 @@ _080A59AE:
 	bx r1
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_080A59B4
-sub_080A59B4:
+	thumb_func_start Flights_CheckSelectPressed
+Flights_CheckSelectPressed:
 	push {lr}
 	ldr r0, _080A59DC @ =0x0300002C
 	ldrb r0, [r0]
@@ -11943,7 +11943,7 @@ _080A59E8:
 	movs r2, #0x84
 	lsls r2, r2, #2
 	adds r0, r1, r2
-	bl sub_08016634
+	bl LinkKeys_CheckSelect
 	b _080A5A00
 _080A59F4:
 	ldr r0, _080A5A04 @ =gKeysNew
@@ -11958,8 +11958,8 @@ _080A5A00:
 _080A5A04:
 	.word gKeysNew
 
-	thumb_func_start sub_080A5A08
-sub_080A5A08:
+	thumb_func_start Vec2_GetAngleTo
+Vec2_GetAngleTo:
 	push {lr}
 	ldr r3, [r0]
 	subs r1, r1, r3
@@ -11984,18 +11984,18 @@ sub_080A5A08:
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_080A5A38
-sub_080A5A38:
+	thumb_func_start Actor_GetAngleTo
+Actor_GetAngleTo:
 	push {lr}
 	ldr r3, [r1]
 	ldr r2, [r1, #4]
 	adds r1, r3, #0
-	bl sub_080A5A08
+	bl Vec2_GetAngleTo
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_080A5A48
-sub_080A5A48:
+	thumb_func_start Vec2_DistanceSquared
+Vec2_DistanceSquared:
 	ldr r3, [r0]
 	subs r1, r1, r3
 	asrs r1, r1, #8
@@ -12013,13 +12013,13 @@ sub_080A5A48:
 	bx lr
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_080A5A68
-sub_080A5A68:
+	thumb_func_start Actor_DistanceSquaredTo
+Actor_DistanceSquaredTo:
 	push {lr}
 	ldr r3, [r1]
 	ldr r2, [r1, #4]
 	adds r1, r3, #0
-	bl sub_080A5A48
+	bl Vec2_DistanceSquared
 	pop {r1}
 	bx r1
 
@@ -12070,10 +12070,10 @@ FlightsBiplane_Init:
 	bl Sensor_AddGroups
 	adds r0, r7, #0
 	movs r1, #1
-	bl sub_08006178
+	bl Actor_SetFlagBit
 	adds r0, r7, #0
 	mov r1, r8
-	bl sub_080A6498
+	bl FlightsBiplane_SetSpriteForPlayer
 	ldr r0, _080A5B78 @ =0x080A5E19
 	str r0, [r7, #0x20]
 	mov r0, r8
@@ -12124,7 +12124,7 @@ FlightsBiplane_Init:
 	adds r0, r7, #0
 	mov r1, r8
 	movs r2, #0x40
-	bl sub_080A766C
+	bl FlightsBiplane_SetPalette
 	ldr r0, _080A5B7C @ =0x0300002C
 	ldrb r0, [r0]
 	cmp r0, #0
@@ -12136,7 +12136,7 @@ FlightsBiplane_Init:
 	bne _080A5B84
 	adds r0, r7, #0
 	movs r1, #0x59
-	bl sub_080A7734
+	bl FlightsBiplane_SetSprite
 	b _080A5B8C
 	.hword 0x0000 @ alignment padding
 _080A5B6C:
@@ -12146,7 +12146,7 @@ _080A5B70:
 _080A5B74:
 	.word 0x087E3078
 _080A5B78:
-	.word sub_080A5E18+1
+	.word FlightsBiplane_StateFly+1
 _080A5B7C:
 	.word 0x0300002C
 _080A5B80:
@@ -12154,7 +12154,7 @@ _080A5B80:
 _080A5B84:
 	adds r0, r7, #0
 	movs r1, #0x5a
-	bl sub_080A7734
+	bl FlightsBiplane_SetSprite
 _080A5B8C:
 	movs r4, #0xb4
 	lsls r4, r4, #1
@@ -12173,7 +12173,7 @@ _080A5B8C:
 	lsls r0, r0, #1
 	movs r1, #0
 	movs r2, #0
-	bl sub_08005C20
+	bl Actor_Spawn
 	ldr r2, _080A5BDC @ =0x0300016C
 	movs r1, #0x9c
 	muls r1, r0, r1
@@ -12181,7 +12181,7 @@ _080A5B8C:
 	adds r0, r0, r1
 	str r0, [r4]
 	adds r1, r7, #0
-	bl FlightsBiplane_sub_080AA43C
+	bl FlightsHook_SetOwner
 _080A5BC4:
 	ldr r0, _080A5BE0 @ =0x0300002C
 	ldrb r0, [r0]
@@ -12248,7 +12248,7 @@ _080A5BEE:
 	lsls r0, r0, #2
 	add r0, r8
 	ldr r1, _080A5C5C @ =0x3407C7A5
-	bl sub_08001E38
+	bl SeedRandom_r
 	pop {r3}
 	mov r8, r3
 	pop {r4, r5, r6, r7}
@@ -12284,18 +12284,18 @@ FlightsBiplane_Update:
 _080A5C82:
 	adds r0, r4, #0
 	adds r1, r7, #0
-	bl FlightsBiplane_sub_080A64E0
+	bl FlightsBiplane_ReadInput
 	ldr r0, _080A5CD0 @ =0x0300002C
 	ldrb r0, [r0]
 	cmp r0, #0
 	bne _080A5C9A
 	adds r0, r4, #0
 	adds r1, r7, #0
-	bl FlightsBiplane_sub_080A6CD8
+	bl FlightsBiplane_UpdateWater
 _080A5C9A:
 	adds r0, r4, #0
 	adds r1, r7, #0
-	bl FlightsBiplane_sub_080A6958
+	bl FlightsBiplane_HandleContacts
 	ldr r0, _080A5CD4 @ =0x03003680
 	ldr r1, [r0]
 	movs r2, #0xf8
@@ -12324,11 +12324,11 @@ _080A5CD0:
 _080A5CD4:
 	.word 0x03003680
 _080A5CD8:
-	.word sub_080A6344+1
+	.word FlightsBiplane_DropHook+1
 _080A5CDC:
-	.word sub_080A6144+1
+	.word FlightsBiplane_StateExplode+1
 _080A5CE0:
-	.word sub_080A6214+1
+	.word FlightsBiplane_StateSplash+1
 _080A5CE4:
 	ldr r3, _080A5DC8 @ =0x000001F1
 	adds r0, r1, r3
@@ -12348,10 +12348,10 @@ _080A5CFA:
 	bl CallViaR2
 	adds r0, r4, #0
 	adds r1, r7, #0
-	bl FlightsBiplane_sub_080A6BEC
+	bl FlightsBiplane_UpdateInvincibility
 	adds r0, r4, #0
 	adds r1, r7, #0
-	bl FlightsBiplane_sub_080A6E3C
+	bl FlightsBiplane_UpdateWeapon
 	movs r1, #0xae
 	lsls r1, r1, #1
 	adds r0, r7, r1
@@ -12359,7 +12359,7 @@ _080A5CFA:
 	movs r1, #0x80
 	bl AnimChannel_AdvanceLooped
 	adds r0, r4, #0
-	bl sub_080A6408
+	bl FlightsBiplane_DropAll
 	cmp r0, #0
 	bne _080A5D54
 	ldr r2, [r4, #0xc]
@@ -12385,7 +12385,7 @@ _080A5D4E:
 	str r0, [r3]
 _080A5D54:
 	adds r0, r4, #0
-	bl sub_08006A68
+	bl Mover_Move
 	ldr r0, [r4, #0x6c]
 	ldr r1, _080A5DD0 @ =0x000400FF
 	ands r0, r1
@@ -12444,7 +12444,7 @@ _080A5D76:
 _080A5DC8:
 	.word 0x000001F1
 _080A5DCC:
-	.word sub_080A6374+1
+	.word FlightsBiplane_HasCargo+1
 _080A5DD0:
 	.word 0x000400FF
 _080A5DD4:
@@ -12454,7 +12454,7 @@ _080A5DD8:
 _080A5DDC:
 	adds r0, r4, #0
 	adds r1, r7, #0
-	bl sub_080A6498
+	bl FlightsBiplane_SetSpriteForPlayer
 _080A5DE4:
 	add sp, #4
 	pop {r3, r4, r5}
@@ -12484,8 +12484,8 @@ FlightsBiplane_Destroy:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_080A5E18
-sub_080A5E18:
+	thumb_func_start FlightsBiplane_StateFly
+FlightsBiplane_StateFly:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	adds r4, r1, #0
@@ -12513,7 +12513,7 @@ _080A5E40:
 	cmp r0, #0
 	beq _080A5E50
 	adds r0, r4, #0
-	bl sub_080A6DDC
+	bl FlightsBiplane_UpdateReload
 _080A5E50:
 	ldr r0, [r4, #0x24]
 	movs r1, #1
@@ -12522,7 +12522,7 @@ _080A5E50:
 	beq _080A5E62
 	adds r0, r5, #0
 	adds r1, r4, #0
-	bl sub_080A6EA4
+	bl FlightsBiplane_Fire
 _080A5E62:
 	ldr r0, [r4, #0x24]
 	movs r1, #4
@@ -12542,7 +12542,7 @@ _080A5E62:
 	ldr r0, [r0]
 	cmp r0, #0
 	beq _080A5E8A
-	bl sub_080AA4D0
+	bl FlightsHook_Extend
 _080A5E8A:
 	ldr r1, [r4, #0x28]
 	movs r0, #0x80
@@ -12572,10 +12572,10 @@ _080A5EA2:
 _080A5EBA:
 	adds r0, r5, #0
 	adds r1, r4, #0
-	bl sub_080A6620
+	bl FlightsBiplane_UpdateFlight
 	adds r0, r5, #0
 	adds r1, r4, #0
-	bl sub_080A6B80
+	bl FlightsBiplane_UpdateSpeed
 	movs r1, #0xac
 	lsls r1, r1, #1
 	adds r0, r4, r1
@@ -12589,12 +12589,12 @@ _080A5EBA:
 _080A5EE0:
 	.word 0x03003680
 _080A5EE4:
-	.word sub_080A607C+1
+	.word FlightsBiplane_StateLoop+1
 _080A5EE8:
-	.word sub_080A5EEC+1
+	.word FlightsBiplane_StateTurnStart+1
 
-	thumb_func_start sub_080A5EEC
-sub_080A5EEC:
+	thumb_func_start FlightsBiplane_StateTurnStart
+FlightsBiplane_StateTurnStart:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	adds r5, r1, #0
@@ -12640,18 +12640,18 @@ _080A5F20:
 _080A5F42:
 	adds r0, r4, #0
 	adds r1, r5, #0
-	bl sub_080A6620
+	bl FlightsBiplane_UpdateFlight
 	adds r0, r4, #0
 	adds r1, r5, #0
-	bl sub_080A6B80
+	bl FlightsBiplane_UpdateSpeed
 	pop {r4, r5}
 	pop {r0}
 	bx r0
 _080A5F58:
-	.word sub_080A6004+1
+	.word FlightsBiplane_StateTurned+1
 
-	thumb_func_start sub_080A5F5C
-sub_080A5F5C:
+	thumb_func_start FlightsBiplane_StateTurnEnd
+FlightsBiplane_StateTurnEnd:
 	push {r4, r5, r6, lr}
 	adds r6, r0, #0
 	adds r5, r1, #0
@@ -12730,18 +12730,18 @@ _080A5FC4:
 _080A5FEA:
 	adds r0, r6, #0
 	adds r1, r5, #0
-	bl sub_080A6620
+	bl FlightsBiplane_UpdateFlight
 	adds r0, r6, #0
 	adds r1, r5, #0
-	bl sub_080A6B80
+	bl FlightsBiplane_UpdateSpeed
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
 _080A6000:
-	.word sub_080A5E18+1
+	.word FlightsBiplane_StateFly+1
 
-	thumb_func_start sub_080A6004
-sub_080A6004:
+	thumb_func_start FlightsBiplane_StateTurned
+FlightsBiplane_StateTurned:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	adds r4, r1, #0
@@ -12752,7 +12752,7 @@ sub_080A6004:
 	beq _080A601C
 	adds r0, r5, #0
 	adds r1, r4, #0
-	bl sub_080A6EA4
+	bl FlightsBiplane_Fire
 _080A601C:
 	ldr r0, [r4, #0x28]
 	movs r1, #0x80
@@ -12785,25 +12785,25 @@ _080A6034:
 	ldr r0, [r0]
 	cmp r0, #0
 	beq _080A605C
-	bl sub_080AA4D0
+	bl FlightsHook_Extend
 _080A605C:
 	adds r0, r5, #0
 	adds r1, r4, #0
-	bl sub_080A6620
+	bl FlightsBiplane_UpdateFlight
 	adds r0, r5, #0
 	adds r1, r4, #0
-	bl sub_080A6B80
+	bl FlightsBiplane_UpdateSpeed
 	pop {r4, r5}
 	pop {r0}
 	bx r0
 	.hword 0x0000 @ alignment padding
 _080A6074:
-	.word sub_080A5F5C+1
+	.word FlightsBiplane_StateTurnEnd+1
 _080A6078:
 	.word 0x03003680
 
-	thumb_func_start sub_080A607C
-sub_080A607C:
+	thumb_func_start FlightsBiplane_StateLoop
+FlightsBiplane_StateLoop:
 	push {r4, r5, r6, r7, lr}
 	adds r5, r0, #0
 	adds r7, r1, #0
@@ -12898,16 +12898,16 @@ _080A610C:
 _080A6130:
 	adds r0, r5, #0
 	adds r1, r7, #0
-	bl sub_080A6620
+	bl FlightsBiplane_UpdateFlight
 	pop {r4, r5, r6, r7}
 	pop {r0}
 	bx r0
 	.hword 0x0000 @ alignment padding
 _080A6140:
-	.word sub_080A5E18+1
+	.word FlightsBiplane_StateFly+1
 
-	thumb_func_start sub_080A6144
-sub_080A6144:
+	thumb_func_start FlightsBiplane_StateExplode
+FlightsBiplane_StateExplode:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	adds r5, r1, #0
@@ -12946,7 +12946,7 @@ _080A6182:
 	ldr r1, [r5]
 	adds r0, r4, #0
 	movs r2, #0x7f
-	bl sub_080A7AC8
+	bl FlightsBiplane_PlayPositionalSfx
 	adds r1, r0, #0
 	movs r2, #0x80
 	lsls r2, r2, #9
@@ -12958,7 +12958,7 @@ _080A6182:
 	ldr r0, [r0]
 	cmp r0, #0
 	beq _080A61B0
-	bl sub_080AA494
+	bl FlightsHook_Release
 _080A61B0:
 	ldr r0, _080A61F0 @ =0x03003680
 	ldr r0, [r0]
@@ -12970,7 +12970,7 @@ _080A61B0:
 	bne _080A61C8
 	adds r0, r4, #0
 	adds r1, r5, #0
-	bl sub_080A7B04
+	bl FlightsBiplane_LoseLife
 _080A61C8:
 	ldr r0, [r4, #0xc]
 	movs r1, #0x40
@@ -13001,7 +13001,7 @@ _080A61F8:
 _080A61FC:
 	.word 0x0300002C
 _080A6200:
-	.word sub_080A6394+1
+	.word FlightsBiplane_ReleaseCargo+1
 _080A6204:
 	ldr r0, _080A6210 @ =0x080A6329
 	str r0, [r4, #0x20]
@@ -13011,10 +13011,10 @@ _080A620A:
 	pop {r0}
 	bx r0
 _080A6210:
-	.word sub_080A6328+1
+	.word FlightsBiplane_StopReload+1
 
-	thumb_func_start sub_080A6214
-sub_080A6214:
+	thumb_func_start FlightsBiplane_StateSplash
+FlightsBiplane_StateSplash:
 	push {r4, r5, r6, r7, lr}
 	adds r6, r0, #0
 	adds r5, r1, #0
@@ -13085,7 +13085,7 @@ _080A6290:
 	ldr r0, [r0]
 	cmp r0, #0
 	beq _080A62A0
-	bl sub_080AA494
+	bl FlightsHook_Release
 _080A62A0:
 	ldr r0, _080A62FC @ =0x03003680
 	ldr r0, [r0]
@@ -13097,7 +13097,7 @@ _080A62A0:
 	bne _080A62B8
 	adds r0, r6, #0
 	adds r1, r5, #0
-	bl sub_080A7B04
+	bl FlightsBiplane_LoseLife
 _080A62B8:
 	ldr r0, [r6, #0x78]
 	adds r0, #1
@@ -13157,10 +13157,10 @@ _080A631E:
 	pop {r0}
 	bx r0
 _080A6324:
-	.word sub_080A6328+1
+	.word FlightsBiplane_StopReload+1
 
-	thumb_func_start sub_080A6328
-sub_080A6328:
+	thumb_func_start FlightsBiplane_StopReload
+FlightsBiplane_StopReload:
 	ldr r0, _080A633C @ =0x03003680
 	ldr r0, [r0]
 	movs r2, #0xf8
@@ -13176,8 +13176,8 @@ _080A633C:
 _080A6340:
 	.word 0x7FFFFFFF
 
-	thumb_func_start sub_080A6344
-sub_080A6344:
+	thumb_func_start FlightsBiplane_DropHook
+FlightsBiplane_DropHook:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	adds r5, r1, #0
@@ -13190,7 +13190,7 @@ sub_080A6344:
 	ldr r0, [r0]
 	cmp r0, #0
 	beq _080A6360
-	bl sub_080AA494
+	bl FlightsHook_Release
 _080A6360:
 	movs r0, #1
 	str r0, [r4, #0x78]
@@ -13204,8 +13204,8 @@ _080A6364:
 _080A6370:
 	.word 0x7FFFFFFF
 
-	thumb_func_start sub_080A6374
-sub_080A6374:
+	thumb_func_start FlightsBiplane_HasCargo
+FlightsBiplane_HasCargo:
 	ldr r0, _080A6388 @ =0x03003680
 	ldr r0, [r0]
 	ldr r3, _080A638C @ =0x000001F1
@@ -13223,8 +13223,8 @@ _080A638C:
 _080A6390:
 	.word 0x7FFFFFFF
 
-	thumb_func_start sub_080A6394
-sub_080A6394:
+	thumb_func_start FlightsBiplane_ReleaseCargo
+FlightsBiplane_ReleaseCargo:
 	push {r4, r5, r6, r7, lr}
 	adds r4, r0, #0
 	adds r6, r1, #0
@@ -13238,14 +13238,14 @@ sub_080A6394:
 	cmp r0, #0
 	beq _080A63B4
 	adds r1, r4, #0
-	bl sub_080A395C
+	bl FlightsFlag_Release
 	str r7, [r5]
 _080A63B4:
 	ldr r0, [r4, #0xc]
 	movs r1, #0x40
 	orrs r0, r1
 	str r0, [r4, #0xc]
-	bl sub_0801585C
+	bl Link_GetPlayerId
 	ldr r1, [r6]
 	cmp r1, r0
 	bne _080A63D4
@@ -13285,8 +13285,8 @@ _080A6400:
 _080A6404:
 	.word 0x7FFFFFFF
 
-	thumb_func_start sub_080A6408
-sub_080A6408:
+	thumb_func_start FlightsBiplane_DropAll
+FlightsBiplane_DropAll:
 	push {lr}
 	ldr r1, [r0, #0x20]
 	ldr r0, _080A6434 @ =0x080A6145
@@ -13311,17 +13311,17 @@ _080A6430:
 	movs r0, #1
 	b _080A644E
 _080A6434:
-	.word sub_080A6144+1
+	.word FlightsBiplane_StateExplode+1
 _080A6438:
-	.word sub_080A6214+1
+	.word FlightsBiplane_StateSplash+1
 _080A643C:
-	.word sub_080A6344+1
+	.word FlightsBiplane_DropHook+1
 _080A6440:
-	.word sub_080A6328+1
+	.word FlightsBiplane_StopReload+1
 _080A6444:
-	.word sub_080A6374+1
+	.word FlightsBiplane_HasCargo+1
 _080A6448:
-	.word sub_080A6394+1
+	.word FlightsBiplane_ReleaseCargo+1
 _080A644C:
 	movs r0, #0
 _080A644E:
@@ -13329,8 +13329,8 @@ _080A644E:
 	bx r1
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_080A6454
-sub_080A6454:
+	thumb_func_start Flights_IsLocalPlaneAlive
+Flights_IsLocalPlaneAlive:
 	push {lr}
 	ldr r1, [r0, #0x20]
 	ldr r0, _080A6464 @ =0x080A6395
@@ -13340,7 +13340,7 @@ sub_080A6454:
 	b _080A646A
 	.hword 0x0000 @ alignment padding
 _080A6464:
-	.word sub_080A6394+1
+	.word FlightsBiplane_ReleaseCargo+1
 _080A6468:
 	movs r0, #1
 _080A646A:
@@ -13348,8 +13348,8 @@ _080A646A:
 	bx r1
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_080A6470
-sub_080A6470:
+	thumb_func_start FlightsActor_IsBelowWater
+FlightsActor_IsBelowWater:
 	push {r4, r5, lr}
 	ldr r1, _080A6494 @ =0x03003680
 	ldr r1, [r1]
@@ -13370,8 +13370,8 @@ _080A648C:
 _080A6494:
 	.word 0x03003680
 
-	thumb_func_start sub_080A6498
-sub_080A6498:
+	thumb_func_start FlightsBiplane_SetSpriteForPlayer
+FlightsBiplane_SetSpriteForPlayer:
 	push {r4, r5, r6, r7, lr}
 	ldr r3, [r0, #0x74]
 	ldr r2, [r0]
@@ -13410,8 +13410,8 @@ _080A64BE:
 _080A64DC:
 	.word 0x087E3060
 
-	thumb_func_start FlightsBiplane_sub_080A64E0
-FlightsBiplane_sub_080A64E0:
+	thumb_func_start FlightsBiplane_ReadInput
+FlightsBiplane_ReadInput:
 	push {lr}
 	adds r2, r1, #0
 	ldr r0, [r2, #0x2c]
@@ -13485,8 +13485,8 @@ _080A656C:
 _080A6570:
 	.word 0x030000D8
 
-	thumb_func_start sub_080A6574
-sub_080A6574:
+	thumb_func_start FlightsBiplane_UpdateEngineSfx
+FlightsBiplane_UpdateEngineSfx:
 	push {r4, r5, r6, r7, lr}
 	adds r4, r0, #0
 	adds r7, r1, #0
@@ -13573,8 +13573,8 @@ _080A661A:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_080A6620
-sub_080A6620:
+	thumb_func_start FlightsBiplane_UpdateFlight
+FlightsBiplane_UpdateFlight:
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	adds r4, r1, #0
@@ -13595,9 +13595,9 @@ _080A663E:
 	movs r2, #0x80
 	b _080A6676
 _080A6644:
-	.word sub_080A5EEC+1
+	.word FlightsBiplane_StateTurnStart+1
 _080A6648:
-	.word sub_080A6004+1
+	.word FlightsBiplane_StateTurned+1
 _080A664C:
 	movs r2, #0x90
 	lsls r2, r2, #1
@@ -13616,9 +13616,9 @@ _080A6660:
 	b _080A6674
 	.hword 0x0000 @ alignment padding
 _080A6668:
-	.word sub_080A5EEC+1
+	.word FlightsBiplane_StateTurnStart+1
 _080A666C:
-	.word sub_080A6004+1
+	.word FlightsBiplane_StateTurned+1
 _080A6670:
 	movs r2, #0x80
 	lsls r2, r2, #2
@@ -13737,10 +13737,10 @@ _080A672C:
 _080A6738:
 	adds r0, r4, #0
 	adds r1, r6, #0
-	bl sub_080A6574
+	bl FlightsBiplane_UpdateEngineSfx
 	adds r0, r5, #0
 	adds r1, r4, #0
-	bl sub_080A685C
+	bl FlightsBiplane_CheckTerrain
 	ldr r0, [r5]
 	ldr r1, [r4, #0x30]
 	adds r0, r0, r1
@@ -13754,18 +13754,18 @@ _080A6738:
 	bx r0
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_080A6760
-sub_080A6760:
+	thumb_func_start FlightsBiplane_UseLife
+FlightsBiplane_UseLife:
 	push {lr}
 	adds r1, r0, #0
 	movs r0, #0
-	bl sub_080A2C00
+	bl Flights_UseLife
 	pop {r0}
 	bx r0
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_080A6770
-sub_080A6770:
+	thumb_func_start FlightsBiplane_CheckCrash
+FlightsBiplane_CheckCrash:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -13795,7 +13795,7 @@ sub_080A6770:
 	movs r0, #0
 	str r0, [r4, #0x78]
 	adds r0, r6, #0
-	bl sub_080A6408
+	bl FlightsBiplane_DropAll
 	adds r7, r0, #0
 	cmp r7, #0
 	bne _080A67CC
@@ -13805,7 +13805,7 @@ sub_080A6770:
 	beq _080A67C6
 	adds r0, r6, #0
 	adds r1, r4, #0
-	bl sub_080A6760
+	bl FlightsBiplane_UseLife
 _080A67C6:
 	ldr r0, _080A6854 @ =0x080A6145
 	str r0, [r6, #0x20]
@@ -13818,7 +13818,7 @@ _080A67CC:
 	ldr r1, [r4]
 	adds r0, r6, #0
 	movs r2, #0x7f
-	bl sub_080A7AC8
+	bl FlightsBiplane_PlayPositionalSfx
 	adds r1, r0, #0
 	movs r2, #0xd0
 	lsls r2, r2, #9
@@ -13878,12 +13878,12 @@ _080A6844:
 _080A6850:
 	.word 0x0300002C
 _080A6854:
-	.word sub_080A6144+1
+	.word FlightsBiplane_StateExplode+1
 _080A6858:
 	.word gSineTable
 
-	thumb_func_start sub_080A685C
-sub_080A685C:
+	thumb_func_start FlightsBiplane_CheckTerrain
+FlightsBiplane_CheckTerrain:
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	adds r4, r1, #0
@@ -13898,7 +13898,7 @@ sub_080A685C:
 	cmp r0, #0
 	beq _080A6898
 	adds r0, r5, #0
-	bl sub_080A6408
+	bl FlightsBiplane_DropAll
 	adds r1, r0, #0
 	cmp r1, #0
 	bne _080A6888
@@ -13913,7 +13913,7 @@ _080A6888:
 _080A6890:
 	.word gLevelState
 _080A6894:
-	.word sub_080A6144+1
+	.word FlightsBiplane_StateExplode+1
 _080A6898:
 	adds r1, r4, #0
 	adds r1, #0xe0
@@ -13953,7 +13953,7 @@ _080A68DA:
 	movs r0, #0
 	str r0, [r4, #0x78]
 	adds r0, r5, #0
-	bl sub_080A6408
+	bl FlightsBiplane_DropAll
 	adds r1, r0, #0
 	cmp r1, #0
 	bne _080A6950
@@ -13969,7 +13969,7 @@ _080A68F8:
 _080A68FC:
 	.word 0xFFFFFF00
 _080A6900:
-	.word sub_080A6144+1
+	.word FlightsBiplane_StateExplode+1
 _080A6904:
 	movs r0, #0x69
 	ands r0, r1
@@ -13986,7 +13986,7 @@ _080A6910:
 _080A691A:
 	adds r0, r5, #0
 	adds r1, r4, #0
-	bl sub_080A6770
+	bl FlightsBiplane_CheckCrash
 	b _080A6950
 _080A6924:
 	movs r3, #0
@@ -14018,8 +14018,8 @@ _080A6950:
 	bx r0
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start FlightsBiplane_sub_080A6958
-FlightsBiplane_sub_080A6958:
+	thumb_func_start FlightsBiplane_HandleContacts
+FlightsBiplane_HandleContacts:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -14102,18 +14102,18 @@ _080A6998:
 	.word _080A6A80
 _080A6A4C:
 	adds r0, r4, #0
-	bl FlightsBiplane_sub_080A9970
+	bl FlightsCar_Collect
 	adds r1, r0, #0
 	movs r0, #1
 	rsbs r0, r0, #0
 	cmp r1, r0
 	beq _080A6B3A
 	adds r0, r6, #0
-	bl FlightsBiplane_sub_080A7898
+	bl FlightsBiplane_CollectFuel
 	b _080A6B3A
 _080A6A64:
 	adds r0, r6, #0
-	bl sub_080A6408
+	bl FlightsBiplane_DropAll
 	adds r1, r0, #0
 	cmp r1, #0
 	bne _080A6B3A
@@ -14124,28 +14124,28 @@ _080A6A64:
 	b _080A6B3A
 	.hword 0x0000 @ alignment padding
 _080A6A7C:
-	.word sub_080A6144+1
+	.word FlightsBiplane_StateExplode+1
 _080A6A80:
 	adds r0, r6, #0
 	adds r1, r6, #0
-	bl sub_080A776C
+	bl FlightsBiplane_TakeHit
 	b _080A6B3A
 _080A6A8A:
 	movs r0, #0x1f
 	str r0, [r4, #0x28]
 	adds r0, r6, #0
 	adds r1, r4, #0
-	bl sub_080A776C
+	bl FlightsBiplane_TakeHit
 	b _080A6B3A
 _080A6A98:
 	adds r0, r6, #0
 	adds r1, r7, #0
-	bl FlightsBiplane_sub_080A7384
+	bl FlightsBiplane_AddAmmo
 	cmp r0, #0
 	beq _080A6B3A
 	adds r0, r4, #0
 	adds r1, r6, #0
-	bl FlightsBiplane_sub_080A93A4
+	bl FlightsNpc291_StartRide
 	movs r1, #0xb2
 	lsls r1, r1, #1
 	b _080A6B36
@@ -14158,20 +14158,20 @@ _080A6AB2:
 	beq _080A6B3A
 	adds r0, r6, #0
 	adds r1, r7, #0
-	bl FlightsBiplane_sub_080A7384
+	bl FlightsBiplane_AddAmmo
 	cmp r0, #0
 	beq _080A6B3A
 	ldr r0, [r5]
 	adds r1, r4, #0
-	bl FlightsBiplane_sub_080A94B0
+	bl FlightsNpc291_CanRide
 	cmp r0, #0
 	beq _080A6B3A
 	adds r0, r4, #0
-	bl FlightsBiplane_sub_080A2B20
+	bl Flights_ScorePlaneHit
 	ldr r0, [r5]
-	bl FlightsBiplane_sub_080A9484
+	bl FlightsNpc291_StartLand
 	adds r0, r4, #0
-	bl FlightsBiplane_sub_080A95CC
+	bl FlightsArrow_Respawn
 	movs r0, #0x8d
 	lsls r0, r0, #1
 	movs r2, #0x80
@@ -14192,19 +14192,19 @@ _080A6AFC:
 	cmp r0, #0
 	beq _080A6B3A
 	adds r0, r4, #0
-	bl FlightsBiplane_sub_080AAEE8
+	bl FlightsCarrier_GetOwner
 	ldr r1, [r7, #4]
 	cmp r0, r1
 	bne _080A6B20
-	bl FlightsBiplane_sub_080A2BFC
+	bl Flights_ScoreStubB
 	b _080A6B3A
 _080A6B20:
-	bl FlightsBiplane_sub_080A2BF8
+	bl Flights_ScoreStubA
 	b _080A6B3A
 _080A6B26:
 	adds r0, r4, #0
 	adds r1, r6, #0
-	bl FlightsBiplane_sub_080A3934
+	bl FlightsFlag_StartFall
 	cmp r0, #0
 	beq _080A6B3A
 	movs r1, #0xb0
@@ -14234,10 +14234,10 @@ _080A6B48:
 	cmp r0, #0x1d
 	ble _080A6B72
 	ldr r0, [r7, #0x44]
-	bl FlightsBiplane_sub_080AAEF0
+	bl FlightsCarrier_CanCollect
 	cmp r0, #0
 	beq _080A6B72
-	bl FlightsBiplane_sub_080A2BE8
+	bl Flights_ScoreItem
 	b _080A6B72
 _080A6B70:
 	str r0, [r7, #0x40]
@@ -14250,8 +14250,8 @@ _080A6B72:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_080A6B80
-sub_080A6B80:
+	thumb_func_start FlightsBiplane_UpdateSpeed
+FlightsBiplane_UpdateSpeed:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	adds r4, r1, #0
@@ -14309,15 +14309,15 @@ _080A6BC2:
 _080A6BE8:
 	.word 0xFFFFFF00
 
-	thumb_func_start FlightsBiplane_sub_080A6BEC
-FlightsBiplane_sub_080A6BEC:
+	thumb_func_start FlightsBiplane_UpdateInvincibility
+FlightsBiplane_UpdateInvincibility:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
 	push {r6, r7}
 	mov r8, r0
 	adds r5, r1, #0
-	bl sub_080A6408
+	bl FlightsBiplane_DropAll
 	cmp r0, #0
 	beq _080A6C12
 	adds r0, r5, #0
@@ -14381,12 +14381,12 @@ _080A6C50:
 	adds r4, r5, r0
 	adds r0, r4, #0
 	movs r1, #3
-	bl sub_08001DF4
+	bl RandomBelow_r
 	adds r6, r0, #0
 	movs r1, #0x80
 	lsls r1, r1, #5
 	adds r0, r4, #0
-	bl sub_08001DF4
+	bl RandomBelow_r
 	adds r7, r0, #0
 	ldr r0, [r5, #0x48]
 	cmp r0, #0
@@ -14396,7 +14396,7 @@ _080A6C50:
 	ldr r1, [r5]
 	mov r0, r8
 	movs r2, #0x5a
-	bl sub_080A7AC8
+	bl FlightsBiplane_PlayPositionalSfx
 	adds r1, r0, #0
 	movs r0, #0xf8
 	lsls r0, r0, #8
@@ -14407,7 +14407,7 @@ _080A6CA8:
 	ldr r1, [r5]
 	mov r0, r8
 	movs r2, #0x5a
-	bl sub_080A7AC8
+	bl FlightsBiplane_PlayPositionalSfx
 	adds r1, r0, #0
 	movs r0, #0xf8
 	lsls r0, r0, #8
@@ -14430,8 +14430,8 @@ _080A6CCC:
 	pop {r0}
 	bx r0
 
-	thumb_func_start FlightsBiplane_sub_080A6CD8
-FlightsBiplane_sub_080A6CD8:
+	thumb_func_start FlightsBiplane_UpdateWater
+FlightsBiplane_UpdateWater:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	adds r4, r1, #0
@@ -14519,7 +14519,7 @@ _080A6D7C:
 	cmp r0, #0
 	beq _080A6DB8
 	adds r0, r5, #0
-	bl sub_080A6408
+	bl FlightsBiplane_DropAll
 	adds r2, r0, #0
 	cmp r2, #0
 	bne _080A6DCE
@@ -14532,7 +14532,7 @@ _080A6D7C:
 	bgt _080A6DCE
 	str r2, [r1]
 	adds r0, r5, #0
-	bl sub_080A6408
+	bl FlightsBiplane_DropAll
 	adds r1, r0, #0
 	cmp r1, #0
 	bne _080A6DCE
@@ -14542,7 +14542,7 @@ _080A6D7C:
 	b _080A6DCE
 	.hword 0x0000 @ alignment padding
 _080A6DB4:
-	.word sub_080A6214+1
+	.word FlightsBiplane_StateSplash+1
 _080A6DB8:
 	ldr r0, [r4, #0x4c]
 	cmp r0, #0
@@ -14564,8 +14564,8 @@ _080A6DCE:
 _080A6DD8:
 	.word 0x00000257
 
-	thumb_func_start sub_080A6DDC
-sub_080A6DDC:
+	thumb_func_start FlightsBiplane_UpdateReload
+FlightsBiplane_UpdateReload:
 	push {r4, r5, r6, r7, lr}
 	adds r3, r0, #0
 	adds r0, #0x88
@@ -14621,8 +14621,8 @@ _080A6E32:
 	bx r0
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start FlightsBiplane_sub_080A6E3C
-FlightsBiplane_sub_080A6E3C:
+	thumb_func_start FlightsBiplane_UpdateWeapon
+FlightsBiplane_UpdateWeapon:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	adds r2, r1, #0
@@ -14664,7 +14664,7 @@ _080A6E7C:
 	cmp r1, r0
 	bne _080A6E90
 	adds r0, r2, #0
-	bl sub_080A6DDC
+	bl FlightsBiplane_UpdateReload
 _080A6E90:
 	pop {r4, r5}
 	pop {r0}
@@ -14673,12 +14673,12 @@ _080A6E90:
 _080A6E98:
 	.word 0x03003680
 _080A6E9C:
-	.word sub_080A5EEC+1
+	.word FlightsBiplane_StateTurnStart+1
 _080A6EA0:
-	.word sub_080A6004+1
+	.word FlightsBiplane_StateTurned+1
 
-	thumb_func_start sub_080A6EA4
-sub_080A6EA4:
+	thumb_func_start FlightsBiplane_Fire
+FlightsBiplane_Fire:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -14773,7 +14773,7 @@ _080A6F56:
 	ldr r0, _080A6FA8 @ =0x00000115
 	mov r1, sb
 	mov r2, sl
-	bl sub_08005C20
+	bl Actor_Spawn
 	lsls r0, r0, #0x10
 	lsrs r2, r0, #0x10
 	str r2, [sp]
@@ -14796,11 +14796,11 @@ _080A6F72:
 	lsls r2, r2, #2
 	adds r0, r7, #0
 	adds r1, r4, #0
-	bl sub_080A0EDC
+	bl FlightsShot_SetVelocity
 	ldr r1, [r5]
 	mov r0, r8
 	movs r2, #0x96
-	bl sub_080A7AC8
+	bl FlightsBiplane_PlayPositionalSfx
 	adds r1, r0, #0
 	movs r2, #0x90
 	lsls r2, r2, #9
@@ -14818,13 +14818,13 @@ _080A6FB0:
 	lsls r2, r2, #3
 	adds r0, r7, #0
 	adds r1, r4, #0
-	bl sub_080A0EDC
+	bl FlightsShot_SetVelocity
 	movs r4, #0x9a
 	lsls r4, r4, #1
 	ldr r1, [r5]
 	mov r0, r8
 	movs r2, #0x7f
-	bl sub_080A7AC8
+	bl FlightsBiplane_PlayPositionalSfx
 	adds r1, r0, #0
 	ldr r2, _080A6FD8 @ =0x00012700
 	adds r0, r4, #0
@@ -14872,7 +14872,7 @@ _080A701A:
 	lsls r0, r0, #1
 	mov r1, sb
 	mov r2, sl
-	bl sub_08005C20
+	bl Actor_Spawn
 	lsls r0, r0, #0x10
 	lsrs r2, r0, #0x10
 	str r2, [sp]
@@ -14895,11 +14895,11 @@ _080A7038:
 	lsls r2, r2, #2
 	adds r0, r7, #0
 	adds r1, r4, #0
-	bl sub_080A0EDC
+	bl FlightsShot_SetVelocity
 	ldr r1, [r5]
 	mov r0, r8
 	movs r2, #0x96
-	bl sub_080A7AC8
+	bl FlightsBiplane_PlayPositionalSfx
 	adds r1, r0, #0
 	movs r2, #0x90
 	lsls r2, r2, #9
@@ -14914,13 +14914,13 @@ _080A7070:
 	lsls r2, r2, #3
 	adds r0, r7, #0
 	adds r1, r4, #0
-	bl sub_080A0EDC
+	bl FlightsShot_SetVelocity
 	movs r4, #0x9a
 	lsls r4, r4, #1
 	ldr r1, [r5]
 	mov r0, r8
 	movs r2, #0x7f
-	bl sub_080A7AC8
+	bl FlightsBiplane_PlayPositionalSfx
 	adds r1, r0, #0
 	ldr r2, _080A7098 @ =0x00012700
 	adds r0, r4, #0
@@ -14975,7 +14975,7 @@ _080A70D8:
 	ldr r0, _080A712C @ =0x00000117
 	mov r1, sb
 	mov r2, sl
-	bl sub_08005C20
+	bl Actor_Spawn
 	lsls r0, r0, #0x10
 	lsrs r1, r0, #0x10
 	str r1, [sp]
@@ -14998,7 +14998,7 @@ _080A7108:
 	lsls r2, r2, #2
 	adds r0, r7, #0
 	adds r1, r4, #0
-	bl sub_080A0EDC
+	bl FlightsShot_SetVelocity
 	b _080A7140
 	.hword 0x0000 @ alignment padding
 _080A7128:
@@ -15012,12 +15012,12 @@ _080A7134:
 	lsls r2, r2, #2
 	adds r0, r7, #0
 	adds r1, r4, #0
-	bl sub_080A0EDC
+	bl FlightsShot_SetVelocity
 _080A7140:
 	ldr r1, [r5]
 	mov r0, r8
 	movs r2, #0x5a
-	bl sub_080A7AC8
+	bl FlightsBiplane_PlayPositionalSfx
 	adds r1, r0, #0
 	movs r0, #0xc0
 	adds r2, r6, #0
@@ -15059,7 +15059,7 @@ _080A7190:
 	lsls r0, r0, #1
 	mov r1, sb
 	mov r2, sl
-	bl sub_08005C20
+	bl Actor_Spawn
 	lsls r0, r0, #0x10
 	lsrs r1, r0, #0x10
 	str r1, [sp]
@@ -15077,7 +15077,7 @@ _080A7190:
 	ldr r1, [r5]
 	mov r0, r8
 	movs r2, #0x96
-	bl sub_080A7AC8
+	bl FlightsBiplane_PlayPositionalSfx
 	adds r1, r0, #0
 	movs r2, #0x80
 	lsls r2, r2, #9
@@ -15135,7 +15135,7 @@ _080A721C:
 	ldr r0, _080A72A0 @ =0x00000119
 	mov r1, sb
 	mov r2, sl
-	bl sub_08005C20
+	bl Actor_Spawn
 	lsls r0, r0, #0x10
 	lsrs r2, r0, #0x10
 	str r2, [sp]
@@ -15155,7 +15155,7 @@ _080A721C:
 	ldr r1, [r5]
 	mov r0, r8
 	movs r2, #0x5a
-	bl sub_080A7AC8
+	bl FlightsBiplane_PlayPositionalSfx
 	adds r1, r0, #0
 	movs r0, #0xc0
 	adds r2, r6, #0
@@ -15170,10 +15170,10 @@ _080A7268:
 	beq _080A728C
 	adds r0, r7, #0
 	mov r1, r8
-	bl sub_080A131C
+	bl FlightsShot_SetOwner
 	ldr r1, _080A72A8 @ =0x080A72FD
 	adds r0, r7, #0
-	bl sub_080A1330
+	bl FlightsShot_SetCallback
 	ldr r0, [r5, #0x18]
 	adds r0, #1
 	str r0, [r5, #0x18]
@@ -15193,10 +15193,10 @@ _080A72A0:
 _080A72A4:
 	.word 0x0300016C
 _080A72A8:
-	.word sub_080A72FC+1
+	.word FlightsBiplane_StateFallOut+1
 
-	thumb_func_start sub_080A72AC
-sub_080A72AC:
+	thumb_func_start Flights_UpdateCameraOffset
+Flights_UpdateCameraOffset:
 	push {r4, lr}
 	ldr r0, [r0, #0x7c]
 	ldr r2, [r0, #0x30]
@@ -15236,14 +15236,14 @@ _080A72E2:
 	asrs r1, r1, #8
 	muls r1, r3, r1
 	adds r1, #0x18
-	bl sub_08000498
+	bl Camera_SetOffset
 	pop {r4}
 	pop {r0}
 	bx r0
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_080A72FC
-sub_080A72FC:
+	thumb_func_start FlightsBiplane_StateFallOut
+FlightsBiplane_StateFallOut:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	ldr r0, [r4, #0x7c]
@@ -15307,15 +15307,15 @@ _080A7358:
 	beq _080A737C
 	adds r0, r4, #0
 	adds r1, r2, #0
-	bl sub_080A2C00
+	bl Flights_UseLife
 _080A737C:
 	pop {r4, r5}
 	pop {r0}
 	bx r0
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start FlightsBiplane_sub_080A7384
-FlightsBiplane_sub_080A7384:
+	thumb_func_start FlightsBiplane_AddAmmo
+FlightsBiplane_AddAmmo:
 	push {lr}
 	adds r2, r1, #0
 	ldr r1, [r0, #0x20]
@@ -15335,7 +15335,7 @@ FlightsBiplane_sub_080A7384:
 	b _080A73AE
 	.hword 0x0000 @ alignment padding
 _080A73A8:
-	.word sub_080A5E18+1
+	.word FlightsBiplane_StateFly+1
 _080A73AC:
 	movs r0, #0
 _080A73AE:
@@ -15343,8 +15343,8 @@ _080A73AE:
 	bx r1
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_080A73B4
-sub_080A73B4:
+	thumb_func_start FlightsHud_GetLives
+FlightsHud_GetLives:
 	ldr r0, [r0, #0x7c]
 	lsls r1, r1, #2
 	adds r0, #0x8c
@@ -15352,43 +15352,43 @@ sub_080A73B4:
 	ldr r0, [r0]
 	bx lr
 
-	thumb_func_start sub_080A73C0
-sub_080A73C0:
+	thumb_func_start FlightsHud_GetScore
+FlightsHud_GetScore:
 	ldr r0, [r0, #0x7c]
 	adds r0, #0x88
 	ldr r0, [r0]
 	bx lr
 
-	thumb_func_start sub_080A73C8
-sub_080A73C8:
+	thumb_func_start FlightsHud_GetFuel
+FlightsHud_GetFuel:
 	ldr r0, [r0, #0x7c]
 	ldr r0, [r0, #0x78]
 	bx lr
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_080A73D0
-sub_080A73D0:
+	thumb_func_start FlightsHud_GetTimeLeft
+FlightsHud_GetTimeLeft:
 	ldr r0, [r0, #0x7c]
 	adds r0, #0x84
 	ldr r0, [r0]
 	bx lr
 
-	thumb_func_start sub_080A73D8
-sub_080A73D8:
+	thumb_func_start FlightsBiplane_GetField4
+FlightsBiplane_GetField4:
 	ldr r0, [r0, #0x7c]
 	ldr r0, [r0, #4]
 	bx lr
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_080A73E0
-sub_080A73E0:
+	thumb_func_start Flights_GetLives
+Flights_GetLives:
 	ldr r0, [r0, #0x7c]
 	ldr r0, [r0]
 	bx lr
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_080A73E8
-sub_080A73E8:
+	thumb_func_start FlightsBiplane_GetResults
+FlightsBiplane_GetResults:
 	push {r4, r5, r6, r7, lr}
 	ldr r6, [sp, #0x14]
 	ldr r5, [r0, #0x7c]
@@ -15424,8 +15424,8 @@ sub_080A73E8:
 _080A7428:
 	.word 0x03003680
 
-	thumb_func_start sub_080A742C
-sub_080A742C:
+	thumb_func_start FlightsBiplane_GetInputDirection
+FlightsBiplane_GetInputDirection:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -15453,7 +15453,7 @@ sub_080A742C:
 	mov r8, r3
 	b _080A7598
 _080A7460:
-	.word sub_080A5E18+1
+	.word FlightsBiplane_StateFly+1
 _080A7464:
 	ldr r0, _080A749C @ =0x080A607D
 	ldr r4, _080A74A0 @ =0x080A5EED
@@ -15485,11 +15485,11 @@ _080A7478:
 	rsbs r7, r7, #0
 	b _080A74B4
 _080A749C:
-	.word sub_080A607C+1
+	.word FlightsBiplane_StateLoop+1
 _080A74A0:
-	.word sub_080A5EEC+1
+	.word FlightsBiplane_StateTurnStart+1
 _080A74A4:
-	.word sub_080A5F5C+1
+	.word FlightsBiplane_StateTurnEnd+1
 _080A74A8:
 	ldr r0, [r3, #0x78]
 	movs r7, #1
@@ -15670,12 +15670,12 @@ _080A75A6:
 	bx r0
 	.hword 0x0000 @ alignment padding
 _080A75FC:
-	.word sub_080A6004+1
+	.word FlightsBiplane_StateTurned+1
 _080A7600:
 	.word gSineTable
 
-	thumb_func_start sub_080A7604
-sub_080A7604:
+	thumb_func_start Flights_SpawnBiplane
+Flights_SpawnBiplane:
 	push {r4, r5, r6, r7, lr}
 	adds r4, r1, #0
 	adds r7, r2, #0
@@ -15700,7 +15700,7 @@ _080A762A:
 	movs r0, #0x89
 	lsls r0, r0, #1
 	adds r1, r5, #0
-	bl sub_08005C20
+	bl Actor_Spawn
 	ldr r2, _080A7658 @ =0x0300016C
 	movs r1, #0x9c
 	muls r1, r0, r1
@@ -15715,22 +15715,22 @@ _080A762A:
 	movs r1, #1
 	rsbs r1, r1, #0
 	adds r0, r4, #0
-	bl sub_080A7A80
+	bl Flights_PlacePlaneAtStart
 	b _080A7664
 _080A7658:
 	.word 0x0300016C
 _080A765C:
 	adds r0, r4, #0
 	movs r1, #1
-	bl sub_080A7A80
+	bl Flights_PlacePlaneAtStart
 _080A7664:
 	adds r0, r4, #0
 	pop {r4, r5, r6, r7}
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_080A766C
-sub_080A766C:
+	thumb_func_start FlightsBiplane_SetPalette
+FlightsBiplane_SetPalette:
 	ldr r0, [r0, #0x18]
 	strb r2, [r0, #0x10]
 	movs r3, #0xac
@@ -15746,8 +15746,8 @@ sub_080A766C:
 	bx lr
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_080A7688
-sub_080A7688:
+	thumb_func_start Flights_AssignPalettes
+Flights_AssignPalettes:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	ldr r5, [r4, #0x7c]
@@ -15772,59 +15772,59 @@ _080A76A0:
 	.word _080A772E
 	.word _080A772E
 _080A76C8:
-	bl sub_0801585C
+	bl Link_GetPlayerId
 	cmp r0, #0
 	beq _080A7704
 	adds r0, r4, #0
 	adds r1, r5, #0
 	movs r2, #0x42
-	bl sub_080A766C
+	bl FlightsBiplane_SetPalette
 	b _080A772E
 _080A76DC:
-	bl sub_0801585C
+	bl Link_GetPlayerId
 	cmp r0, #1
 	beq _080A7704
 	adds r0, r4, #0
 	adds r1, r5, #0
 	movs r2, #0x44
-	bl sub_080A766C
+	bl FlightsBiplane_SetPalette
 	b _080A772E
 _080A76F0:
-	bl sub_0801585C
+	bl Link_GetPlayerId
 	cmp r0, #2
 	beq _080A7704
 	adds r0, r4, #0
 	adds r1, r5, #0
 	movs r2, #0x46
-	bl sub_080A766C
+	bl FlightsBiplane_SetPalette
 	b _080A772E
 _080A7704:
 	adds r0, r4, #0
 	adds r1, r5, #0
 	movs r2, #0x40
-	bl sub_080A766C
+	bl FlightsBiplane_SetPalette
 	b _080A772E
 _080A7710:
-	bl sub_0801585C
+	bl Link_GetPlayerId
 	cmp r0, #3
 	beq _080A7724
 	adds r0, r4, #0
 	adds r1, r5, #0
 	movs r2, #0x48
-	bl sub_080A766C
+	bl FlightsBiplane_SetPalette
 	b _080A772E
 _080A7724:
 	adds r0, r4, #0
 	adds r1, r5, #0
 	movs r2, #0x40
-	bl sub_080A766C
+	bl FlightsBiplane_SetPalette
 _080A772E:
 	pop {r4, r5}
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_080A7734
-sub_080A7734:
+	thumb_func_start FlightsBiplane_SetSprite
+FlightsBiplane_SetSprite:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	ldr r4, [r5, #0x7c]
@@ -15834,7 +15834,7 @@ sub_080A7734:
 	ldr r0, [r4]
 	lsls r1, r1, #0x10
 	asrs r1, r1, #0x10
-	bl sub_0800BD68
+	bl AnimChannel_Reset
 	ldr r1, [r4]
 	ldr r0, [r5, #0x18]
 	ldrb r0, [r0, #0x11]
@@ -15853,8 +15853,8 @@ sub_080A7734:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_080A776C
-sub_080A776C:
+	thumb_func_start FlightsBiplane_TakeHit
+FlightsBiplane_TakeHit:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -15947,7 +15947,7 @@ _080A77FE:
 	movs r0, #1
 	mov r8, r0
 	adds r0, r5, #0
-	bl sub_080A6408
+	bl FlightsBiplane_DropAll
 	adds r1, r0, #0
 	cmp r1, #0
 	bne _080A7846
@@ -15966,19 +15966,19 @@ _080A77FE:
 	bne _080A7840
 	adds r0, r5, #0
 	adds r1, r4, #0
-	bl sub_080A6760
+	bl FlightsBiplane_UseLife
 	b _080A7846
 _080A783C:
-	.word sub_080A6144+1
+	.word FlightsBiplane_StateExplode+1
 _080A7840:
 	adds r1, r5, #0
-	bl sub_080A2C00
+	bl Flights_UseLife
 _080A7846:
 	ldr r0, _080A7890 @ =0x0300002C
 	ldrb r0, [r0]
 	cmp r0, #0
 	beq _080A7858
-	bl sub_0801585C
+	bl Link_GetPlayerId
 	ldr r1, [r4]
 	cmp r1, r0
 	bne _080A7868
@@ -15997,7 +15997,7 @@ _080A7868:
 	ldr r1, [r4]
 	adds r0, r5, #0
 	movs r2, #0x7f
-	bl sub_080A7AC8
+	bl FlightsBiplane_PlayPositionalSfx
 	adds r1, r0, #0
 	movs r2, #0xd0
 	lsls r2, r2, #9
@@ -16016,8 +16016,8 @@ _080A7890:
 _080A7894:
 	.word 0x03003680
 
-	thumb_func_start FlightsBiplane_sub_080A7898
-FlightsBiplane_sub_080A7898:
+	thumb_func_start FlightsBiplane_CollectFuel
+FlightsBiplane_CollectFuel:
 	push {lr}
 	ldr r2, [r0, #0x7c]
 	cmp r1, #6
@@ -16114,8 +16114,8 @@ _080A7948:
 _080A794C:
 	.word 0x00008C9F
 
-	thumb_func_start sub_080A7950
-sub_080A7950:
+	thumb_func_start FlightsBiplane_AddAmmoFromItem
+FlightsBiplane_AddAmmoFromItem:
 	push {lr}
 	ldr r2, [r0, #0x7c]
 	lsls r0, r1, #4
@@ -16132,8 +16132,8 @@ _080A7966:
 	bx r0
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_080A796C
-sub_080A796C:
+	thumb_func_start Flights_ResetPlane
+Flights_ResetPlane:
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	adds r6, r3, #0
@@ -16197,7 +16197,7 @@ _080A79D6:
 	str r0, [r4, #0x78]
 	adds r0, r5, #0
 	adds r1, r4, #0
-	bl sub_080A6498
+	bl FlightsBiplane_SetSpriteForPlayer
 	ldr r0, [r5, #0x18]
 	movs r1, #0xc5
 	strh r1, [r0, #2]
@@ -16258,18 +16258,18 @@ _080A7A4A:
 _080A7A4C:
 	adds r0, r5, #0
 	adds r1, r4, #0
-	bl sub_080A6498
+	bl FlightsBiplane_SetSpriteForPlayer
 	cmp r6, #0
 	beq _080A7A64
 	movs r1, #1
 	rsbs r1, r1, #0
 	adds r0, r5, #0
-	bl sub_080A7A80
+	bl Flights_PlacePlaneAtStart
 	b _080A7A6C
 _080A7A64:
 	adds r0, r5, #0
 	movs r1, #1
-	bl sub_080A7A80
+	bl Flights_PlacePlaneAtStart
 _080A7A6C:
 	ldr r0, _080A7A7C @ =0x080A5E19
 	str r0, [r5, #0x20]
@@ -16280,10 +16280,10 @@ _080A7A6C:
 	bx r0
 	.hword 0x0000 @ alignment padding
 _080A7A7C:
-	.word sub_080A5E18+1
+	.word FlightsBiplane_StateFly+1
 
-	thumb_func_start sub_080A7A80
-sub_080A7A80:
+	thumb_func_start Flights_PlacePlaneAtStart
+Flights_PlacePlaneAtStart:
 	push {lr}
 	adds r2, r0, #0
 	ldr r3, [r2, #0x7c]
@@ -16323,8 +16323,8 @@ _080A7AC0:
 	bx r0
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_080A7AC8
-sub_080A7AC8:
+	thumb_func_start FlightsBiplane_PlayPositionalSfx
+FlightsBiplane_PlayPositionalSfx:
 	push {r4, lr}
 	adds r3, r0, #0
 	ldr r0, _080A7AE8 @ =0x0300002C
@@ -16358,8 +16358,8 @@ _080A7AFC:
 	bx r1
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_080A7B04
-sub_080A7B04:
+	thumb_func_start FlightsBiplane_LoseLife
+FlightsBiplane_LoseLife:
 	push {r4, r5, lr}
 	adds r5, r1, #0
 	ldr r0, _080A7B10 @ =0x0300016C
@@ -16370,21 +16370,21 @@ _080A7B10:
 	.word 0x0300016C
 _080A7B14:
 	adds r0, r4, #0
-	bl sub_080A9460
+	bl FlightsNpc291_FindRidden
 	cmp r0, #0
 	beq _080A7B24
 	adds r0, r4, #0
-	bl sub_080A9430
+	bl FlightsNpc291_Respawn
 _080A7B24:
 	adds r4, #0x9c
 _080A7B26:
 	ldr r0, _080A7B48 @ =0x00000123
 	adds r1, r4, #0
-	bl sub_08006CCC
+	bl Actor_FindByClass
 	adds r4, r0, #0
 	cmp r4, #0
 	bne _080A7B14
-	bl sub_080A2B9C
+	bl Flights_ScoreLifeLost
 	movs r1, #0xb2
 	lsls r1, r1, #1
 	adds r0, r5, r1
@@ -16456,8 +16456,8 @@ sub_080A7B8C:
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_080A7BB8
-sub_080A7BB8:
+	thumb_func_start FlightsHud_Init
+FlightsHud_Init:
 	push {r4, r5, lr}
 	sub sp, #8
 	adds r5, r0, #0
@@ -16531,33 +16531,33 @@ _080A7C2C:
 	.word _080A7C84
 _080A7C60:
 	movs r0, #0x72
-	bl sub_0800ABD4
+	bl SharedTiles_Load
 	b _080A7C90
 _080A7C68:
 	movs r0, #0x73
-	bl sub_0800ABD4
+	bl SharedTiles_Load
 	movs r0, #0x71
-	bl sub_0800ABD4
+	bl SharedTiles_Load
 	b _080A7C90
 _080A7C76:
 	movs r0, #0x70
-	bl sub_0800ABD4
+	bl SharedTiles_Load
 	movs r0, #0x74
-	bl sub_0800ABD4
+	bl SharedTiles_Load
 	b _080A7C90
 _080A7C84:
 	movs r0, #0x6c
-	bl sub_0800ABD4
+	bl SharedTiles_Load
 	movs r0, #0x6f
-	bl sub_0800ABD4
+	bl SharedTiles_Load
 _080A7C90:
 	add sp, #8
 	pop {r4, r5}
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_080A7C98
-sub_080A7C98:
+	thumb_func_start FlightsHud_Draw
+FlightsHud_Draw:
 	push {r4, r5, r6, r7, lr}
 	sub sp, #4
 	ldr r5, _080A7CB8 @ =0x03003680
@@ -16594,7 +16594,7 @@ _080A7CC2:
 	str r1, [r0]
 	movs r0, #1
 	str r0, [r2]
-	bl sub_080A7E64
+	bl FlightsHud_CreateSprites
 _080A7CE0:
 	ldr r3, [r5]
 	movs r4, #0xbc
@@ -16635,7 +16635,7 @@ _080A7D12:
 	adds r0, r1, r3
 _080A7D24:
 	ldr r0, [r0]
-	bl sub_080A8178
+	bl FlightsHud_DrawTimer
 	b _080A7D38
 _080A7D2C:
 	movs r6, #0xbc
@@ -16643,7 +16643,7 @@ _080A7D2C:
 	adds r0, r1, r6
 _080A7D32:
 	ldr r0, [r0]
-	bl sub_080A8118
+	bl FlightsHud_DrawIcons
 _080A7D38:
 	ldr r0, _080A7D58 @ =0x03003680
 	ldr r0, [r0]
@@ -16651,12 +16651,12 @@ _080A7D38:
 	lsls r7, r7, #1
 	adds r0, r0, r7
 	ldr r0, [r0]
-	bl sub_080A85B8
+	bl FlightsHud_DrawCounter
 	ldr r0, _080A7D5C @ =0x0300002C
 	ldrb r0, [r0]
 	cmp r0, #0
 	bne _080A7DD4
-	bl sub_080A821C
+	bl FlightsHud_DrawFuelBar
 	b _080A7DE8
 	.hword 0x0000 @ alignment padding
 _080A7D58:
@@ -16705,12 +16705,12 @@ _080A7D9C:
 	bne _080A7DB4
 	adds r0, r1, r3
 	ldr r0, [r0]
-	bl sub_080A8178
+	bl FlightsHud_DrawTimer
 	b _080A7DBC
 _080A7DB4:
 	adds r0, r1, r3
 	ldr r0, [r0]
-	bl sub_080A8118
+	bl FlightsHud_DrawIcons
 _080A7DBC:
 	ldr r0, _080A7DDC @ =0x03003680
 	ldr r0, [r0]
@@ -16718,13 +16718,13 @@ _080A7DBC:
 	lsls r1, r1, #1
 	adds r0, r0, r1
 	ldr r0, [r0]
-	bl sub_080A85B8
+	bl FlightsHud_DrawCounter
 	ldr r0, _080A7DE0 @ =0x0300002C
 	ldrb r0, [r0]
 	cmp r0, #0
 	beq _080A7DE4
 _080A7DD4:
-	bl sub_080A82E4
+	bl FlightsHud_DrawFuelBars
 	b _080A7DE8
 	.hword 0x0000 @ alignment padding
 _080A7DDC:
@@ -16732,7 +16732,7 @@ _080A7DDC:
 _080A7DE0:
 	.word 0x0300002C
 _080A7DE4:
-	bl sub_080A821C
+	bl FlightsHud_DrawFuelBar
 _080A7DE8:
 	ldr r1, _080A7E30 @ =0x03003680
 	ldr r2, [r1]
@@ -16797,8 +16797,8 @@ _080A7E5A:
 	bx r0
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_080A7E64
-sub_080A7E64:
+	thumb_func_start FlightsHud_CreateSprites
+FlightsHud_CreateSprites:
 	push {lr}
 	ldr r0, _080A7E7C @ =0x03003680
 	ldr r0, [r0]
@@ -16808,31 +16808,31 @@ sub_080A7E64:
 	ldr r0, [r0]
 	cmp r0, #2
 	bne _080A7E80
-	bl sub_080A7F00
+	bl FlightsHud_CreateScore
 	b _080A7E84
 _080A7E7C:
 	.word 0x03003680
 _080A7E80:
-	bl sub_080A7EA4
+	bl FlightsHud_CreateIcons
 _080A7E84:
-	bl sub_080A84BC
+	bl FlightsHud_InitCounter
 	ldr r0, _080A7E98 @ =0x0300002C
 	ldrb r0, [r0]
 	cmp r0, #0
 	beq _080A7E9C
-	bl sub_080A7FE8
+	bl FlightsHud_CreateFuelBars
 	b _080A7EA0
 	.hword 0x0000 @ alignment padding
 _080A7E98:
 	.word 0x0300002C
 _080A7E9C:
-	bl sub_080A7F44
+	bl FlightsHud_CreateBar
 _080A7EA0:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_080A7EA4
-sub_080A7EA4:
+	thumb_func_start FlightsHud_CreateIcons
+FlightsHud_CreateIcons:
 	push {r4, lr}
 	movs r0, #0x6d
 	bl Sprite_CreateDefault
@@ -16847,22 +16847,22 @@ sub_080A7EA4:
 	ldrsh r0, [r1, r2]
 	movs r1, #0xa
 	movs r2, #0
-	bl sub_0800B574
+	bl Sprite_CopyAttributes
 	ldr r0, [r4]
 	movs r1, #0x26
 	ldrsh r0, [r0, r1]
 	movs r1, #8
 	movs r2, #0
-	bl sub_0800B574
+	bl Sprite_CopyAttributes
 	movs r0, #4
-	bl sub_08008F0C
+	bl Sprite_SetDefaults
 	ldr r1, [r4]
 	strh r0, [r1, #0x18]
 	movs r2, #0x18
 	ldrsh r0, [r1, r2]
 	movs r1, #9
 	movs r2, #0
-	bl sub_0800B574
+	bl Sprite_CopyAttributes
 	movs r0, #0xc7
 	bl ObjPalette_Acquire
 	ldr r1, [r4]
@@ -16873,8 +16873,8 @@ sub_080A7EA4:
 _080A7EFC:
 	.word 0x03003680
 
-	thumb_func_start sub_080A7F00
-sub_080A7F00:
+	thumb_func_start FlightsHud_CreateScore
+FlightsHud_CreateScore:
 	push {r4, r5, lr}
 	sub sp, #0xc
 	movs r0, #0xb9
@@ -16888,7 +16888,7 @@ sub_080A7F00:
 	ldrsh r0, [r1, r2]
 	movs r1, #0xa
 	movs r2, #0
-	bl sub_0800B574
+	bl Sprite_CopyAttributes
 	ldr r0, [r4]
 	adds r0, #0x30
 	movs r1, #2
@@ -16907,8 +16907,8 @@ sub_080A7F00:
 _080A7F40:
 	.word 0x03003680
 
-	thumb_func_start sub_080A7F44
-sub_080A7F44:
+	thumb_func_start FlightsHud_CreateBar
+FlightsHud_CreateBar:
 	push {r4, r5, lr}
 	movs r0, #0x6b
 	bl Sprite_CreateDefault
@@ -16933,21 +16933,21 @@ sub_080A7F44:
 	ldrsh r0, [r1, r2]
 	movs r1, #0xb
 	movs r2, #0
-	bl sub_0800B574
+	bl Sprite_CopyAttributes
 	ldr r0, [r4]
 	adds r0, #0x64
 	movs r1, #0
 	ldrsh r0, [r0, r1]
 	movs r1, #0xc
 	movs r2, #0
-	bl sub_0800B574
+	bl Sprite_CopyAttributes
 	ldr r0, [r4]
 	adds r0, #0x6c
 	movs r2, #0
 	ldrsh r0, [r0, r2]
 	movs r1, #0xa
 	movs r2, #0
-	bl sub_0800B574
+	bl Sprite_CopyAttributes
 	ldr r0, [r4]
 	adds r0, #0x5c
 	movs r1, #0
@@ -16955,14 +16955,14 @@ sub_080A7F44:
 	movs r2, #0x80
 	lsls r2, r2, #1
 	movs r1, #0
-	bl sub_0800B5BC
+	bl Sprite_SetAnimFrame
 	ldr r0, [r4]
 	adds r0, #0x64
 	movs r2, #0
 	ldrsh r0, [r0, r2]
 	movs r1, #0
 	movs r2, #0
-	bl sub_0800B5BC
+	bl Sprite_SetAnimFrame
 	ldr r0, [r4]
 	adds r0, #0x6c
 	movs r1, #0
@@ -16970,7 +16970,7 @@ sub_080A7F44:
 	movs r2, #0x80
 	lsls r2, r2, #2
 	movs r1, #0
-	bl sub_0800B5BC
+	bl Sprite_SetAnimFrame
 	ldr r0, [r4]
 	adds r1, r0, #0
 	adds r1, #0x54
@@ -16983,8 +16983,8 @@ sub_080A7F44:
 _080A7FE4:
 	.word 0x03003680
 
-	thumb_func_start sub_080A7FE8
-sub_080A7FE8:
+	thumb_func_start FlightsHud_CreateFuelBars
+FlightsHud_CreateFuelBars:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -17026,7 +17026,7 @@ _080A8004:
 	ldrsh r0, [r2, r1]
 	movs r1, #0xb
 	movs r2, #0
-	bl sub_0800B574
+	bl Sprite_CopyAttributes
 	ldr r0, [r5]
 	adds r0, #0x64
 	adds r0, r0, r4
@@ -17034,7 +17034,7 @@ _080A8004:
 	ldrsh r0, [r0, r2]
 	movs r1, #0xc
 	movs r2, #0
-	bl sub_0800B574
+	bl Sprite_CopyAttributes
 	ldr r0, [r5]
 	adds r0, #0x6c
 	adds r0, r0, r4
@@ -17042,7 +17042,7 @@ _080A8004:
 	ldrsh r0, [r0, r1]
 	movs r1, #0xa
 	movs r2, #0
-	bl sub_0800B574
+	bl Sprite_CopyAttributes
 	ldr r0, [r5]
 	adds r0, #0x5c
 	adds r0, r0, r4
@@ -17051,7 +17051,7 @@ _080A8004:
 	movs r1, #0
 	movs r2, #0x80
 	lsls r2, r2, #1
-	bl sub_0800B5BC
+	bl Sprite_SetAnimFrame
 	ldr r0, [r5]
 	adds r0, #0x64
 	adds r0, r0, r4
@@ -17059,7 +17059,7 @@ _080A8004:
 	ldrsh r0, [r0, r1]
 	movs r1, #0
 	movs r2, #0
-	bl sub_0800B5BC
+	bl Sprite_SetAnimFrame
 	ldr r0, [r5]
 	adds r0, #0x6c
 	adds r0, r0, r4
@@ -17068,7 +17068,7 @@ _080A8004:
 	adds r2, r6, #2
 	lsls r2, r2, #8
 	movs r1, #0
-	bl sub_0800B5BC
+	bl Sprite_SetAnimFrame
 	ldr r0, [r5]
 	adds r1, r0, #0
 	adds r1, #0x54
@@ -17130,8 +17130,8 @@ _080A8110:
 _080A8114:
 	.word 0x0000080A
 
-	thumb_func_start sub_080A8118
-sub_080A8118:
+	thumb_func_start FlightsHud_DrawIcons
+FlightsHud_DrawIcons:
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	ldr r4, _080A8174 @ =0x03003680
@@ -17141,7 +17141,7 @@ sub_080A8118:
 	movs r1, #0
 	movs r2, #0
 	movs r3, #0x40
-	bl sub_08008FEC
+	bl Sprite_Draw
 	ldr r1, [r4]
 	movs r2, #0x24
 	ldrsh r0, [r1, r2]
@@ -17159,14 +17159,14 @@ sub_080A8118:
 	movs r1, #0xd4
 	adds r2, r5, #0
 	movs r3, #0
-	bl sub_08008FEC
+	bl Sprite_Draw
 	ldr r0, [r4]
 	movs r2, #0x26
 	ldrsh r0, [r0, r2]
 	movs r1, #0xd4
 	adds r2, r5, #0
 	movs r3, #0
-	bl sub_08008FEC
+	bl Sprite_Draw
 	ldr r1, [r4]
 	ldrh r0, [r1, #0x28]
 	adds r0, r0, r6
@@ -17177,8 +17177,8 @@ sub_080A8118:
 _080A8174:
 	.word 0x03003680
 
-	thumb_func_start sub_080A8178
-sub_080A8178:
+	thumb_func_start FlightsHud_DrawTimer
+FlightsHud_DrawTimer:
 	push {r4, r5, r6, r7, lr}
 	adds r6, r0, #0
 	ldr r4, _080A8210 @ =0x03003680
@@ -17194,7 +17194,7 @@ sub_080A8178:
 	adds r2, #0x86
 	movs r1, #0xd4
 	movs r3, #0
-	bl sub_08008FEC
+	bl Sprite_Draw
 	ldr r1, [r4]
 	movs r3, #0x8a
 	lsls r3, r3, #1
@@ -17204,7 +17204,7 @@ sub_080A8178:
 	adds r1, #4
 	adds r1, r1, r0
 	ldr r0, [r1]
-	bl sub_080A73D0
+	bl FlightsHud_GetTimeLeft
 	adds r1, r0, #0
 	movs r7, #0
 	movs r0, #0x3c
@@ -17258,8 +17258,8 @@ _080A8214:
 _080A8218:
 	.word 0x00011840
 
-	thumb_func_start sub_080A821C
-sub_080A821C:
+	thumb_func_start FlightsHud_DrawFuelBar
+FlightsHud_DrawFuelBar:
 	push {r4, lr}
 	ldr r4, _080A8258 @ =0x03003680
 	ldr r1, [r4]
@@ -17271,7 +17271,7 @@ sub_080A821C:
 	adds r1, #4
 	adds r1, r1, r0
 	ldr r0, [r1]
-	bl sub_080A73C8
+	bl FlightsHud_GetFuel
 	adds r2, r0, #0
 	ldr r0, [r4]
 	adds r1, r0, #0
@@ -17335,7 +17335,7 @@ _080A8286:
 	movs r1, #8
 	movs r2, #0x94
 	movs r3, #0
-	bl sub_08008FEC
+	bl Sprite_Draw
 	ldr r0, [r4]
 	adds r0, #0x64
 	movs r1, #0
@@ -17343,7 +17343,7 @@ _080A8286:
 	movs r1, #8
 	movs r2, #0x94
 	movs r3, #0
-	bl sub_08008FEC
+	bl Sprite_Draw
 	ldr r0, [r4]
 	adds r0, #0x6c
 	movs r2, #0
@@ -17351,7 +17351,7 @@ _080A8286:
 	movs r1, #8
 	movs r2, #0x94
 	movs r3, #0
-	bl sub_08008FEC
+	bl Sprite_Draw
 	pop {r4}
 	pop {r0}
 	bx r0
@@ -17359,8 +17359,8 @@ _080A8286:
 _080A82E0:
 	.word 0x03003680
 
-	thumb_func_start sub_080A82E4
-sub_080A82E4:
+	thumb_func_start FlightsHud_DrawFuelBars
+FlightsHud_DrawFuelBars:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -17390,7 +17390,7 @@ _080A8310:
 	adds r0, #4
 	add r0, sl
 	ldr r0, [r0]
-	bl sub_080A73C8
+	bl FlightsHud_GetFuel
 	adds r2, r0, #0
 	movs r4, #0
 	mov r3, sb
@@ -17508,7 +17508,7 @@ _080A83E6:
 	adds r1, r5, #0
 	adds r2, r6, #0
 	adds r3, r4, #0
-	bl sub_08008FEC
+	bl Sprite_Draw
 	mov r1, r8
 	ldr r0, [r1]
 	adds r0, #0x64
@@ -17518,7 +17518,7 @@ _080A83E6:
 	adds r1, r5, #0
 	adds r2, r6, #0
 	movs r3, #0
-	bl sub_08008FEC
+	bl Sprite_Draw
 	mov r3, r8
 	ldr r0, [r3]
 	adds r0, #0x6c
@@ -17528,7 +17528,7 @@ _080A83E6:
 	adds r1, r5, #0
 	adds r2, r6, #0
 	movs r3, #0
-	bl sub_08008FEC
+	bl Sprite_Draw
 	mov r2, r8
 	ldr r1, [r2]
 	movs r3, #0xe8
@@ -17597,8 +17597,8 @@ _080A84B4:
 _080A84B8:
 	.word gGameState
 
-	thumb_func_start sub_080A84BC
-sub_080A84BC:
+	thumb_func_start FlightsHud_InitCounter
+FlightsHud_InitCounter:
 	push {lr}
 	sub sp, #0xc
 	ldr r0, _080A8510 @ =0x03003680
@@ -17647,8 +17647,8 @@ _080A8514:
 _080A8518:
 	.word 0x0000016D
 
-	thumb_func_start sub_080A851C
-sub_080A851C:
+	thumb_func_start FlightsHud_SetCounterIcon
+FlightsHud_SetCounterIcon:
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	ldr r6, _080A8554 @ =0x03003680
@@ -17712,14 +17712,14 @@ _080A858E:
 	adds r0, #0xec
 	movs r2, #0
 	ldrsh r0, [r0, r2]
-	bl sub_0800B608
+	bl Sprite_SetFrame
 	ldr r0, [r4]
 	adds r0, #0xec
 	movs r1, #0
 	ldrsh r0, [r0, r1]
 	movs r1, #0xc
 	movs r2, #0
-	bl sub_0800B574
+	bl Sprite_CopyAttributes
 _080A85AC:
 	pop {r4, r5, r6}
 	pop {r0}
@@ -17728,8 +17728,8 @@ _080A85AC:
 _080A85B4:
 	.word 0x03003680
 
-	thumb_func_start sub_080A85B8
-sub_080A85B8:
+	thumb_func_start FlightsHud_DrawCounter
+FlightsHud_DrawCounter:
 	push {r4, r5, r6, r7, lr}
 	adds r7, r0, #0
 	ldr r4, _080A85F0 @ =0x03003680
@@ -17742,7 +17742,7 @@ sub_080A85B8:
 	adds r1, #4
 	adds r1, r1, r0
 	ldr r0, [r1]
-	bl sub_080A73C0
+	bl FlightsHud_GetScore
 	adds r5, r0, #0
 	ldr r2, [r4]
 	adds r4, r2, #0
@@ -17849,7 +17849,7 @@ _080A8686:
 	rsbs r4, r4, #0
 	cmp r0, r4
 	beq _080A869E
-	bl sub_080A851C
+	bl FlightsHud_SetCounterIcon
 _080A869E:
 	ldr r1, [r6]
 	adds r2, r1, #0
@@ -17867,7 +17867,7 @@ _080A869E:
 	adds r2, r2, r1
 	movs r1, #0xb4
 	movs r3, #0
-	bl sub_08008FEC
+	bl Sprite_Draw
 	ldr r2, [r6]
 	adds r0, r2, #0
 	adds r0, #0xee
@@ -17908,7 +17908,7 @@ _080A8700:
 	adds r0, r0, r1
 	ldr r0, [r0]
 	adds r1, r5, #0
-	bl sub_080A73B4
+	bl FlightsHud_GetLives
 	adds r1, r0, #0
 	ldr r3, [r6]
 	movs r0, #0x88
@@ -18008,14 +18008,14 @@ _080A87D0:
 _080A87D4:
 	.word 0x087E30C4
 _080A87D8:
-	.word FlightsBarrel_State_080A882C+1
+	.word FlightsBarrel_StateNone+1
 
 	thumb_func_start FlightsBarrel_Update
 FlightsBarrel_Update:
 	push {r4, r5, r6, lr}
 	adds r4, r0, #0
 	ldr r6, [r4, #0x7c]
-	bl FlightsBarrel_sub_080A898C
+	bl FlightsBarrel_HandleMessage
 	movs r1, #0x14
 	ldrsh r0, [r4, r1]
 	movs r5, #1
@@ -18024,7 +18024,7 @@ FlightsBarrel_Update:
 	beq _080A8822
 	adds r0, r4, #0
 	adds r1, r6, #0
-	bl FlightsBarrel_sub_080A8CE0
+	bl FlightsBarrel_HandleContacts
 	movs r1, #0x14
 	ldrsh r0, [r4, r1]
 	cmp r0, r5
@@ -18042,7 +18042,7 @@ FlightsBarrel_Update:
 	movs r0, #0
 	strh r0, [r1]
 	adds r0, r4, #0
-	bl sub_08006A68
+	bl Mover_Move
 _080A8822:
 	pop {r4, r5, r6}
 	pop {r0}
@@ -18053,13 +18053,13 @@ FlightsBarrel_Destroy:
 	bx lr
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start FlightsBarrel_State_080A882C
-FlightsBarrel_State_080A882C:
+	thumb_func_start FlightsBarrel_StateNone
+FlightsBarrel_StateNone:
 	bx lr
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_080A8830
-sub_080A8830:
+	thumb_func_start FlightsBarrel_StateFly
+FlightsBarrel_StateFly:
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	adds r4, r1, #0
@@ -18080,7 +18080,7 @@ sub_080A8830:
 	ldr r1, [r5, #4]
 	bl Barrel_SpawnBreakDebris
 	adds r0, r5, #0
-	bl sub_08005E0C
+	bl Actor_Destroy
 	b _080A8910
 _080A8862:
 	movs r1, #0
@@ -18107,7 +18107,7 @@ _080A8862:
 	str r0, [r5, #0x78]
 	b _080A8910
 _080A8894:
-	.word sub_080A8920+1
+	.word FlightsBarrel_StateRebound+1
 _080A8898:
 	ldr r1, _080A8918 @ =gSineTable
 	lsls r0, r2, #0x18
@@ -18164,7 +18164,7 @@ _080A88E8:
 	adds r0, r0, r1
 	asrs r1, r0, #3
 	adds r0, r5, #0
-	bl sub_08006D2C
+	bl Actor_AdvanceAnimLooped
 	ldr r0, [r5]
 	ldr r1, [r4]
 	adds r0, r0, r1
@@ -18183,8 +18183,8 @@ _080A8918:
 _080A891C:
 	.word 0xFFFFFC80
 
-	thumb_func_start sub_080A8920
-sub_080A8920:
+	thumb_func_start FlightsBarrel_StateRebound
+FlightsBarrel_StateRebound:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r1, [r4, #0x78]
@@ -18219,7 +18219,7 @@ _080A8948:
 	ldr r1, [r4, #4]
 	bl Barrel_SpawnBreakDebris
 	adds r0, r4, #0
-	bl sub_08005E0C
+	bl Actor_Destroy
 _080A8964:
 	pop {r4}
 	pop {r0}
@@ -18228,8 +18228,8 @@ _080A8964:
 _080A896C:
 	.word 0xFFFFFC00
 
-	thumb_func_start sub_080A8970
-sub_080A8970:
+	thumb_func_start FlightsKloak_StartWait
+FlightsKloak_StartWait:
 	ldr r3, [r0, #0x7c]
 	str r1, [r3]
 	str r2, [r3, #4]
@@ -18243,10 +18243,10 @@ sub_080A8970:
 	bx lr
 	.hword 0x0000 @ alignment padding
 _080A8988:
-	.word sub_080A8830+1
+	.word FlightsBarrel_StateFly+1
 
-	thumb_func_start FlightsBarrel_sub_080A898C
-FlightsBarrel_sub_080A898C:
+	thumb_func_start FlightsBarrel_HandleMessage
+FlightsBarrel_HandleMessage:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, [r4, #0x28]
@@ -18258,7 +18258,7 @@ FlightsBarrel_sub_080A898C:
 	ldr r1, [r4, #4]
 	bl Barrel_SpawnBreakDebris
 	adds r0, r4, #0
-	bl sub_08005E0C
+	bl Actor_Destroy
 _080A89A8:
 	movs r0, #0
 	str r0, [r4, #0x28]
@@ -18332,7 +18332,7 @@ _080A8A14:
 _080A8A30:
 	.word 0x0000FFD8
 _080A8A34:
-	.word sub_080A8A90+1
+	.word FlightsKloak_StateIdle+1
 
 	thumb_func_start FlightsKloak_Update
 FlightsKloak_Update:
@@ -18340,7 +18340,7 @@ FlightsKloak_Update:
 	adds r4, r0, #0
 	ldr r5, [r4, #0x7c]
 	adds r1, r5, #0
-	bl FlightsKloak_sub_080A8C94
+	bl FlightsKloak_HandleMessage
 	movs r1, #0x14
 	ldrsh r0, [r4, r1]
 	movs r6, #1
@@ -18382,8 +18382,8 @@ FlightsKloak_Destroy:
 	bx lr
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_080A8A90
-sub_080A8A90:
+	thumb_func_start FlightsKloak_StateIdle
+FlightsKloak_StateIdle:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	adds r5, r1, #0
@@ -18427,10 +18427,10 @@ _080A8AD8:
 _080A8AE0:
 	.word 0x087E19C0
 _080A8AE4:
-	.word sub_080A8AE8+1
+	.word FlightsKloak_StateThrow+1
 
-	thumb_func_start sub_080A8AE8
-sub_080A8AE8:
+	thumb_func_start FlightsKloak_StateThrow
+FlightsKloak_StateThrow:
 	push {r4, r5, r6, r7, lr}
 	adds r6, r0, #0
 	adds r7, r1, #0
@@ -18468,7 +18468,7 @@ _080A8B02:
 	asrs r1, r1, #8
 	ldr r2, [r6, #4]
 	asrs r2, r2, #8
-	bl sub_08005C20
+	bl Actor_Spawn
 	ldr r2, _080A8B6C @ =0x0300016C
 	movs r1, #0x9c
 	muls r1, r0, r1
@@ -18523,7 +18523,7 @@ _080A8B70:
 _080A8B98:
 	ldr r0, [r7, #0x14]
 	adds r1, r5, #0
-	bl sub_080A8970
+	bl FlightsKloak_StartWait
 	movs r0, #0
 	str r0, [r7, #0x14]
 _080A8BA4:
@@ -18542,10 +18542,10 @@ _080A8BB6:
 _080A8BBC:
 	.word 0x087E19DC
 _080A8BC0:
-	.word sub_080A8A90+1
+	.word FlightsKloak_StateIdle+1
 
-	thumb_func_start FlightsKloak_State_080A8BC4
-FlightsKloak_State_080A8BC4:
+	thumb_func_start FlightsKloak_StateDefeated
+FlightsKloak_StateDefeated:
 	push {r4, r5, r6, r7, lr}
 	adds r5, r0, #0
 	adds r6, r1, #0
@@ -18560,21 +18560,21 @@ FlightsKloak_State_080A8BC4:
 	adds r4, #0x80
 	ldr r0, [r4]
 	movs r1, #0
-	bl sub_0801E8F0
+	bl Motion_SetVelX
 	ldr r0, [r4]
 	ldr r1, _080A8C88 @ =0xFFFFFD00
-	bl sub_0801E8F8
+	bl Motion_SetVelY
 	ldr r0, [r4]
 	movs r1, #1
 	rsbs r1, r1, #0
-	bl sub_0801E8EC
+	bl Motion_SetDecelY
 	ldr r1, [r4]
 	movs r0, #0x28
 	strh r0, [r1, #0x24]
 	ldr r0, [r6, #0x14]
 	cmp r0, #0
 	beq _080A8C08
-	bl sub_08005E0C
+	bl Actor_Destroy
 	str r7, [r6, #0x14]
 _080A8C08:
 	adds r0, r5, #0
@@ -18628,7 +18628,7 @@ _080A8C34:
 	cmp r1, r0
 	bne _080A8C7E
 	adds r0, r5, #0
-	bl sub_08005E0C
+	bl Actor_Destroy
 _080A8C7E:
 	pop {r4, r5, r6, r7}
 	pop {r0}
@@ -18642,8 +18642,8 @@ _080A8C8C:
 _080A8C90:
 	.word 0xFFFFFEC0
 
-	thumb_func_start FlightsKloak_sub_080A8C94
-FlightsKloak_sub_080A8C94:
+	thumb_func_start FlightsKloak_HandleMessage
+FlightsKloak_HandleMessage:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, [r4, #0x28]
@@ -18665,7 +18665,7 @@ FlightsKloak_sub_080A8C94:
 	str r0, [r4, #0x78]
 	b _080A8CC6
 _080A8CBC:
-	.word FlightsKloak_State_080A8BC4+1
+	.word FlightsKloak_StateDefeated+1
 _080A8CC0:
 	movs r0, #0xff
 	lsls r0, r0, #8
@@ -18675,7 +18675,7 @@ _080A8CC6:
 	ldr r1, [r4, #4]
 	ldr r2, _080A8CDC @ =0xFFFFF800
 	adds r1, r1, r2
-	bl sub_08081A94
+	bl Effect_SpawnImpact
 _080A8CD2:
 	movs r0, #0
 	str r0, [r4, #0x28]
@@ -18685,8 +18685,8 @@ _080A8CD2:
 _080A8CDC:
 	.word 0xFFFFF800
 
-	thumb_func_start FlightsBarrel_sub_080A8CE0
-FlightsBarrel_sub_080A8CE0:
+	thumb_func_start FlightsBarrel_HandleContacts
+FlightsBarrel_HandleContacts:
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r0, #0x2c
@@ -18706,7 +18706,7 @@ _080A8CFA:
 	ldr r1, [r4, #4]
 	bl Barrel_SpawnBreakDebris
 	adds r0, r4, #0
-	bl sub_08005E0C
+	bl Actor_Destroy
 	b _080A8D12
 _080A8D0A:
 	adds r1, #0x14
@@ -18718,8 +18718,8 @@ _080A8D12:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_080A8D18
-sub_080A8D18:
+	thumb_func_start FlightsBubbler_Init
+FlightsBubbler_Init:
 	push {r4, r5, r6, lr}
 	adds r4, r0, #0
 	ldr r0, [r4, #4]
@@ -18727,7 +18727,7 @@ sub_080A8D18:
 	cmp r0, #0
 	bne _080A8D2E
 	adds r0, r4, #0
-	bl sub_08005E0C
+	bl Actor_Destroy
 	b _080A8DDA
 _080A8D2E:
 	ldr r1, [r4, #0x18]
@@ -18827,8 +18827,8 @@ _080A8DE8:
 _080A8DEC:
 	.word gBackground
 
-	thumb_func_start sub_080A8DF0
-sub_080A8DF0:
+	thumb_func_start FlightsBubbler_Update
+FlightsBubbler_Update:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	ldr r5, [r4, #0x7c]
@@ -18837,7 +18837,7 @@ sub_080A8DF0:
 	cmp r0, #0
 	bne _080A8E08
 	adds r0, r4, #0
-	bl sub_08005E0C
+	bl Actor_Destroy
 	b _080A8E3C
 _080A8E08:
 	ldr r1, [r5, #4]
@@ -18860,7 +18860,7 @@ _080A8E24:
 	ldr r2, [r4, #4]
 	asrs r2, r2, #8
 	adds r0, r4, #0
-	bl sub_080A908C
+	bl FlightsBubbler_SpawnFuelBubble
 	movs r0, #0xb4
 	movs r1, #0xf0
 	bl RandomRange
@@ -18872,8 +18872,8 @@ _080A8E3C:
 	bx r0
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_080A8E44
-sub_080A8E44:
+	thumb_func_start FlightsBubbler_Destroy
+FlightsBubbler_Destroy:
 	push {r4, lr}
 	ldr r4, [r0, #0x7c]
 	cmp r4, #0
@@ -18889,8 +18889,8 @@ _080A8E5A:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_080A8E60
-sub_080A8E60:
+	thumb_func_start FlightsFuelBubble_Init
+FlightsFuelBubble_Init:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	ldr r1, [r4, #0x18]
@@ -18958,15 +18958,15 @@ _080A8EE4:
 _080A8EE8:
 	.word 0x0000FFD8
 _080A8EEC:
-	.word sub_080A8F1C+1
+	.word FlightsFuelBubble_StateRise+1
 
-	thumb_func_start sub_080A8EF0
-sub_080A8EF0:
+	thumb_func_start FlightsFuelBubble_Update
+FlightsFuelBubble_Update:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	ldr r5, [r4, #0x7c]
 	adds r1, r5, #0
-	bl sub_080A901C
+	bl FlightsFuelBubble_CheckCollected
 	movs r0, #0x14
 	ldrsh r1, [r4, r0]
 	movs r0, #1
@@ -18982,13 +18982,13 @@ _080A8F12:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_080A8F18
-sub_080A8F18:
+	thumb_func_start FlightsFuelBubble_Destroy
+FlightsFuelBubble_Destroy:
 	bx lr
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_080A8F1C
-sub_080A8F1C:
+	thumb_func_start FlightsFuelBubble_StateRise
+FlightsFuelBubble_StateRise:
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	adds r6, r1, #0
@@ -19047,13 +19047,13 @@ _080A8F70:
 _080A8F8C:
 	.word 0x0000FDC0
 _080A8F90:
-	.word sub_080A8FE0+1
+	.word FlightsFuelBubble_StatePop+1
 _080A8F94:
 	ldr r4, [r6, #4]
 	cmp r4, #0
 	bne _080A8FCC
 	ldr r0, [r5, #4]
-	bl sub_080A6470
+	bl FlightsActor_IsBelowWater
 	cmp r0, #0
 	beq _080A8FBE
 	ldr r0, [r5]
@@ -19074,7 +19074,7 @@ _080A8FBE:
 	b _080A8FD0
 	.hword 0x0000 @ alignment padding
 _080A8FC8:
-	.word sub_080A8FE0+1
+	.word FlightsFuelBubble_StatePop+1
 _080A8FCC:
 	subs r0, r4, #1
 	str r0, [r6, #4]
@@ -19087,8 +19087,8 @@ _080A8FD0:
 	bx r0
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_080A8FE0
-sub_080A8FE0:
+	thumb_func_start FlightsFuelBubble_StatePop
+FlightsFuelBubble_StatePop:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r1, [r4, #0x78]
@@ -19111,7 +19111,7 @@ _080A8FFE:
 	cmp r0, #0
 	beq _080A9010
 	adds r0, r4, #0
-	bl sub_08005E0C
+	bl Actor_Destroy
 _080A9010:
 	pop {r4}
 	pop {r0}
@@ -19120,8 +19120,8 @@ _080A9010:
 _080A9018:
 	.word 0xFFFFFBFF
 
-	thumb_func_start sub_080A901C
-sub_080A901C:
+	thumb_func_start FlightsFuelBubble_CheckCollected
+FlightsFuelBubble_CheckCollected:
 	push {r4, r5, r6, r7, lr}
 	adds r5, r0, #0
 	adds r0, #0x2c
@@ -19151,7 +19151,7 @@ _080A9040:
 	beq _080A9082
 	ldr r1, [r1, #8]
 	adds r0, r6, #0
-	bl sub_080A7950
+	bl FlightsBiplane_AddAmmoFromItem
 	ldr r0, [r5]
 	ldr r1, [r5, #4]
 	movs r3, #0xc8
@@ -19177,15 +19177,15 @@ _080A9082:
 	pop {r0}
 	bx r0
 _080A9088:
-	.word sub_080A8FE0+1
+	.word FlightsFuelBubble_StatePop+1
 
-	thumb_func_start sub_080A908C
-sub_080A908C:
+	thumb_func_start FlightsBubbler_SpawnFuelBubble
+FlightsBubbler_SpawnFuelBubble:
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r0, #0x96
 	lsls r0, r0, #1
-	bl sub_08005C20
+	bl Actor_Spawn
 	ldr r2, _080A90B4 @ =0x0300016C
 	movs r1, #0x9c
 	muls r1, r0, r1
@@ -19269,7 +19269,7 @@ FlightsNpc291_Init:
 _080A9138:
 	.word 0x0000FFD8
 _080A913C:
-	.word sub_080A916C+1
+	.word FlightsNpc291_StateSpawn+1
 _080A9140:
 	.word gTerrain
 
@@ -19287,7 +19287,7 @@ FlightsNpc291_Update:
 	cmp r1, r0
 	beq _080A9162
 	adds r0, r4, #0
-	bl sub_08006A68
+	bl Mover_Move
 _080A9162:
 	pop {r4}
 	pop {r0}
@@ -19298,8 +19298,8 @@ FlightsNpc291_Destroy:
 	bx lr
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_080A916C
-sub_080A916C:
+	thumb_func_start FlightsNpc291_StateSpawn
+FlightsNpc291_StateSpawn:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, [r4, #0x78]
@@ -19319,7 +19319,7 @@ _080A9186:
 	ldrsh r1, [r0, r2]
 	movs r0, #2
 	movs r2, #1
-	bl sub_080A29B8
+	bl Flights_AddScore
 	movs r1, #1
 	rsbs r1, r1, #0
 	cmp r0, r1
@@ -19342,18 +19342,18 @@ _080A91B2:
 _080A91B8:
 	.word 0xFFFFF7FF
 _080A91BC:
-	.word sub_080A91C0+1
+	.word FlightsNpc291_StateHang+1
 
-	thumb_func_start sub_080A91C0
-sub_080A91C0:
+	thumb_func_start FlightsNpc291_StateHang
+FlightsNpc291_StateHang:
 	push {lr}
 	movs r1, #0x18
-	bl sub_08006D44
+	bl Actor_AdvanceAnimPingPong
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_080A91CC
-sub_080A91CC:
+	thumb_func_start FlightsNpc291_StateRide
+FlightsNpc291_StateRide:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	adds r5, r1, #0
@@ -19419,7 +19419,7 @@ _080A921E:
 _080A9248:
 	.word 0xFFFFFD80
 _080A924C:
-	.word sub_080A925C+1
+	.word FlightsNpc291_StateRideEnd+1
 _080A9250:
 	adds r0, #1
 _080A9252:
@@ -19429,8 +19429,8 @@ _080A9252:
 	bx r0
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_080A925C
-sub_080A925C:
+	thumb_func_start FlightsNpc291_StateRideEnd
+FlightsNpc291_StateRideEnd:
 	push {lr}
 	adds r2, r0, #0
 	adds r3, r1, #0
@@ -19453,8 +19453,8 @@ _080A9274:
 	bx r0
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start FlightsZinger_State_080A9284
-FlightsZinger_State_080A9284:
+	thumb_func_start FlightsNpc291_StateFall
+FlightsNpc291_StateFall:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	ldr r5, [r1, #4]
@@ -19464,7 +19464,7 @@ FlightsZinger_State_080A9284:
 	cmp r0, #0
 	bne _080A92AC
 	ldr r0, [r4, #4]
-	bl sub_080A6470
+	bl FlightsActor_IsBelowWater
 	cmp r0, #0
 	beq _080A92AC
 	movs r0, #0x91
@@ -19489,8 +19489,8 @@ _080A92AC:
 	bx r0
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start FlightsZinger_State_080A92C8
-FlightsZinger_State_080A92C8:
+	thumb_func_start FlightsNpc291_StateFlicker
+FlightsNpc291_StateFlicker:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r1, [r4, #0x78]
@@ -19525,7 +19525,7 @@ _080A92E0:
 _080A9304:
 	.word 0x000400FF
 _080A9308:
-	.word sub_080A91C0+1
+	.word FlightsNpc291_StateHang+1
 _080A930C:
 	ldr r0, [r4, #4]
 	movs r1, #0x80
@@ -19539,7 +19539,7 @@ _080A930C:
 	cmp r0, r1
 	ble _080A9340
 	adds r0, r4, #0
-	bl sub_080A2B4C
+	bl Flights_ScoreZinger
 	ldr r0, _080A934C @ =0x0000011B
 	movs r2, #0x80
 	lsls r2, r2, #9
@@ -19548,7 +19548,7 @@ _080A930C:
 	adds r0, r4, #0
 	bl Actor_MarkPlacementDone
 	adds r0, r4, #0
-	bl sub_08005E0C
+	bl Actor_Destroy
 _080A9340:
 	pop {r4}
 	pop {r0}
@@ -19559,8 +19559,8 @@ _080A9348:
 _080A934C:
 	.word 0x0000011B
 
-	thumb_func_start FlightsBiplane_State_080A9350
-FlightsBiplane_State_080A9350:
+	thumb_func_start FlightsNpc291_StateLand
+FlightsNpc291_StateLand:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	ldr r0, [r5, #0x18]
@@ -19592,7 +19592,7 @@ FlightsBiplane_State_080A9350:
 	adds r0, r5, #0
 	bl Actor_MarkPlacementDone
 	adds r0, r5, #0
-	bl sub_08005E0C
+	bl Actor_Destroy
 	pop {r4, r5}
 	pop {r0}
 	bx r0
@@ -19600,8 +19600,8 @@ FlightsBiplane_State_080A9350:
 _080A93A0:
 	.word gTerrain
 
-	thumb_func_start FlightsBiplane_sub_080A93A4
-FlightsBiplane_sub_080A93A4:
+	thumb_func_start FlightsNpc291_StartRide
+FlightsNpc291_StartRide:
 	push {lr}
 	ldr r2, [r0, #0xc]
 	ldr r3, _080A93C4 @ =0xFFFFF7FF
@@ -19613,17 +19613,17 @@ FlightsBiplane_sub_080A93A4:
 	str r2, [r0, #0x78]
 	ldr r2, [r0, #0x7c]
 	str r1, [r2]
-	bl FlightsBiplane_sub_080A2B88
+	bl Flights_ScoreNpcRide
 	pop {r0}
 	bx r0
 	.hword 0x0000 @ alignment padding
 _080A93C4:
 	.word 0xFFFFF7FF
 _080A93C8:
-	.word sub_080A91CC+1
+	.word FlightsNpc291_StateRide+1
 
-	thumb_func_start FlightsZinger_sub_080A93CC
-FlightsZinger_sub_080A93CC:
+	thumb_func_start FlightsNpc291_StartFall
+FlightsNpc291_StartFall:
 	ldr r2, [r0, #0xc]
 	ldr r3, _080A93EC @ =0xFFFFF7FF
 	ands r2, r3
@@ -19643,10 +19643,10 @@ FlightsZinger_sub_080A93CC:
 _080A93EC:
 	.word 0xFFFFF7FF
 _080A93F0:
-	.word FlightsZinger_State_080A9284+1
+	.word FlightsNpc291_StateFall+1
 
-	thumb_func_start FlightsZinger_sub_080A93F4
-FlightsZinger_sub_080A93F4:
+	thumb_func_start FlightsNpc291_StartFlicker
+FlightsNpc291_StartFlicker:
 	ldr r1, [r0, #0x7c]
 	movs r2, #0
 	str r2, [r1, #4]
@@ -19656,7 +19656,7 @@ FlightsZinger_sub_080A93F4:
 	str r2, [r0, #0x78]
 	bx lr
 _080A9404:
-	.word FlightsZinger_State_080A92C8+1
+	.word FlightsNpc291_StateFlicker+1
 
 	thumb_func_start FlightsZinger_sub_080A9408
 FlightsZinger_sub_080A9408:
@@ -19679,10 +19679,10 @@ FlightsZinger_sub_080A9408:
 	str r3, [r0, #0x78]
 	bx lr
 _080A942C:
-	.word sub_080A91C0+1
+	.word FlightsNpc291_StateHang+1
 
-	thumb_func_start sub_080A9430
-sub_080A9430:
+	thumb_func_start FlightsNpc291_Respawn
+FlightsNpc291_Respawn:
 	push {r4, lr}
 	ldr r3, [r0, #0x7c]
 	movs r4, #0
@@ -19706,10 +19706,10 @@ sub_080A9430:
 	bx r0
 	.hword 0x0000 @ alignment padding
 _080A945C:
-	.word sub_080A916C+1
+	.word FlightsNpc291_StateSpawn+1
 
-	thumb_func_start sub_080A9460
-sub_080A9460:
+	thumb_func_start FlightsNpc291_FindRidden
+FlightsNpc291_FindRidden:
 	push {lr}
 	ldr r1, [r0, #0x20]
 	ldr r0, _080A9474 @ =0x080A91CD
@@ -19722,9 +19722,9 @@ _080A9470:
 	movs r0, #1
 	b _080A947E
 _080A9474:
-	.word sub_080A91CC+1
+	.word FlightsNpc291_StateRide+1
 _080A9478:
-	.word sub_080A925C+1
+	.word FlightsNpc291_StateRideEnd+1
 _080A947C:
 	movs r0, #0
 _080A947E:
@@ -19732,8 +19732,8 @@ _080A947E:
 	bx r1
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start FlightsBiplane_sub_080A9484
-FlightsBiplane_sub_080A9484:
+	thumb_func_start FlightsNpc291_StartLand
+FlightsNpc291_StartLand:
 	ldr r1, _080A9490 @ =0x080A9351
 	str r1, [r0, #0x20]
 	movs r1, #0
@@ -19741,10 +19741,10 @@ FlightsBiplane_sub_080A9484:
 	bx lr
 	.hword 0x0000 @ alignment padding
 _080A9490:
-	.word FlightsBiplane_State_080A9350+1
+	.word FlightsNpc291_StateLand+1
 
-	thumb_func_start sub_080A9494
-sub_080A9494:
+	thumb_func_start FlightsNpc291_IsActive
+FlightsNpc291_IsActive:
 	push {lr}
 	ldr r1, [r0, #0x20]
 	ldr r0, _080A94A4 @ =0x080A91C1
@@ -19754,7 +19754,7 @@ sub_080A9494:
 	b _080A94AA
 	.hword 0x0000 @ alignment padding
 _080A94A4:
-	.word sub_080A91C0+1
+	.word FlightsNpc291_StateHang+1
 _080A94A8:
 	movs r0, #1
 _080A94AA:
@@ -19762,8 +19762,8 @@ _080A94AA:
 	bx r1
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start FlightsBiplane_sub_080A94B0
-FlightsBiplane_sub_080A94B0:
+	thumb_func_start FlightsNpc291_CanRide
+FlightsNpc291_CanRide:
 	push {lr}
 	ldr r0, [r0, #0x10]
 	ldr r1, [r1, #0x10]
@@ -19833,7 +19833,7 @@ FlightsArrow_Init:
 _080A9530:
 	.word 0x0000FFD8
 _080A9534:
-	.word sub_080A9578+1
+	.word FlightsArrow_StateSpawn+1
 
 	thumb_func_start FlightsArrow_Update
 FlightsArrow_Update:
@@ -19850,8 +19850,8 @@ FlightsArrow_Destroy:
 	bx lr
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_080A954C
-sub_080A954C:
+	thumb_func_start FlightsArrow_StateIdle
+FlightsArrow_StateIdle:
 	push {r4, lr}
 	ldr r4, _080A9574 @ =gSineTable
 	ldr r3, [r0, #0x78]
@@ -19867,15 +19867,15 @@ sub_080A954C:
 	adds r3, #1
 	str r3, [r0, #0x78]
 	movs r1, #0x20
-	bl sub_08006D2C
+	bl Actor_AdvanceAnimLooped
 	pop {r4}
 	pop {r0}
 	bx r0
 _080A9574:
 	.word gSineTable
 
-	thumb_func_start sub_080A9578
-sub_080A9578:
+	thumb_func_start FlightsArrow_StateSpawn
+FlightsArrow_StateSpawn:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, [r4, #0x78]
@@ -19895,7 +19895,7 @@ _080A9592:
 	ldrsh r1, [r0, r2]
 	movs r0, #3
 	movs r2, #1
-	bl sub_080A29B8
+	bl Flights_AddScore
 	movs r1, #1
 	rsbs r1, r1, #0
 	cmp r0, r1
@@ -19918,10 +19918,10 @@ _080A95BE:
 _080A95C4:
 	.word 0xFFFFF7FF
 _080A95C8:
-	.word sub_080A954C+1
+	.word FlightsArrow_StateIdle+1
 
-	thumb_func_start FlightsBiplane_sub_080A95CC
-FlightsBiplane_sub_080A95CC:
+	thumb_func_start FlightsArrow_Respawn
+FlightsArrow_Respawn:
 	ldr r1, [r0, #0xc]
 	ldr r2, _080A95E0 @ =0xFFFFF7FF
 	ands r1, r2
@@ -19935,7 +19935,7 @@ FlightsBiplane_sub_080A95CC:
 _080A95E0:
 	.word 0xFFFFF7FF
 _080A95E4:
-	.word sub_080A9578+1
+	.word FlightsArrow_StateSpawn+1
 
 	thumb_func_start FlightsCar_Init
 FlightsCar_Init:
@@ -20008,7 +20008,7 @@ _080A9644:
 	movs r2, #8
 	ldrsh r1, [r0, r2]
 	adds r0, r5, #0
-	bl sub_080A9870
+	bl FlightsCar_SetType
 _080A9678:
 	ldr r0, [r5]
 	asrs r0, r0, #8
@@ -20031,7 +20031,7 @@ _080A9678:
 	bx r0
 	.hword 0x0000 @ alignment padding
 _080A96A0:
-	.word sub_080A9748+1
+	.word FlightsCar_BuildWobble+1
 _080A96A4:
 	.word 0x03003680
 
@@ -20073,7 +20073,7 @@ _080A96C8:
 _080A96E6:
 	adds r0, r4, #0
 	adds r1, r5, #0
-	bl FlightsCar_sub_080A97D8
+	bl FlightsCar_HandleMessage
 	ldr r2, [r4, #0x20]
 	adds r0, r4, #0
 	adds r1, r5, #0
@@ -20085,7 +20085,7 @@ _080A96E6:
 	cmp r1, r0
 	beq _080A970A
 	adds r0, r4, #0
-	bl sub_08006A68
+	bl Mover_Move
 _080A970A:
 	pop {r4, r5}
 	pop {r0}
@@ -20122,8 +20122,8 @@ _080A972E:
 _080A9744:
 	.word 0x03003680
 
-	thumb_func_start sub_080A9748
-sub_080A9748:
+	thumb_func_start FlightsCar_BuildWobble
+FlightsCar_BuildWobble:
 	push {r4, r5, lr}
 	adds r3, r0, #0
 	adds r4, r1, #0
@@ -20164,8 +20164,8 @@ _080A9786:
 _080A978C:
 	.word gSineTable
 
-	thumb_func_start FlightsBiplane_State_080A9790
-FlightsBiplane_State_080A9790:
+	thumb_func_start FlightsCar_StateCollected
+FlightsCar_StateCollected:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, [r4, #0x78]
@@ -20178,15 +20178,15 @@ _080A97A0:
 	adds r0, r4, #0
 	bl Actor_MarkPlacementDone
 	adds r0, r4, #0
-	bl sub_08005E0C
+	bl Actor_Destroy
 _080A97AC:
 	pop {r4}
 	pop {r0}
 	bx r0
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start FlightsCar_State_080A97B4
-FlightsCar_State_080A97B4:
+	thumb_func_start FlightsCar_StateGone
+FlightsCar_StateGone:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, [r4, #0x78]
@@ -20199,15 +20199,15 @@ _080A97C4:
 	adds r0, r4, #0
 	bl Actor_MarkPlacementDone
 	adds r0, r4, #0
-	bl sub_08005E0C
+	bl Actor_Destroy
 _080A97D0:
 	pop {r4}
 	pop {r0}
 	bx r0
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start FlightsCar_sub_080A97D8
-FlightsCar_sub_080A97D8:
+	thumb_func_start FlightsCar_HandleMessage
+FlightsCar_HandleMessage:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	adds r5, r1, #0
@@ -20245,7 +20245,7 @@ _080A9818:
 	cmp r1, r0
 	beq _080A9844
 	ldr r0, [r4, #4]
-	bl sub_080A6470
+	bl FlightsActor_IsBelowWater
 	cmp r0, #0
 	beq _080A9844
 	ldr r0, [r4]
@@ -20272,14 +20272,14 @@ _080A984C:
 	bx r0
 	.hword 0x0000 @ alignment padding
 _080A9858:
-	.word sub_080A9748+1
+	.word FlightsCar_BuildWobble+1
 _080A985C:
 	.word 0x00000119
 _080A9860:
-	.word FlightsCar_State_080A97B4+1
+	.word FlightsCar_StateGone+1
 
-	thumb_func_start sub_080A9864
-sub_080A9864:
+	thumb_func_start Flights_GetItemTypeCount
+Flights_GetItemTypeCount:
 	ldr r3, [r0, #0x7c]
 	ldr r0, [r3, #0x10]
 	str r0, [r1]
@@ -20287,8 +20287,8 @@ sub_080A9864:
 	str r0, [r2]
 	bx lr
 
-	thumb_func_start sub_080A9870
-sub_080A9870:
+	thumb_func_start FlightsCar_SetType
+FlightsCar_SetType:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -20419,8 +20419,8 @@ _080A9962:
 _080A996C:
 	.word 0x0300002C
 
-	thumb_func_start FlightsBiplane_sub_080A9970
-FlightsBiplane_sub_080A9970:
+	thumb_func_start FlightsCar_Collect
+FlightsCar_Collect:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	ldr r2, [r5, #0x7c]
@@ -20432,7 +20432,7 @@ FlightsBiplane_sub_080A9970:
 	rsbs r0, r0, #0
 	b _080A99AC
 _080A9984:
-	.word sub_080A9748+1
+	.word FlightsCar_BuildWobble+1
 _080A9988:
 	ldr r4, [r2, #0x18]
 	ldr r0, [r5]
@@ -20458,10 +20458,10 @@ _080A99AC:
 _080A99B4:
 	.word 0x00014500
 _080A99B8:
-	.word FlightsBiplane_State_080A9790+1
+	.word FlightsCar_StateCollected+1
 
-	thumb_func_start sub_080A99BC
-sub_080A99BC:
+	thumb_func_start FlightsShadow_Spawn
+FlightsShadow_Spawn:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -20518,8 +20518,8 @@ _080A9A22:
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_080A9A2C
-sub_080A9A2C:
+	thumb_func_start FlightsRing_CreateSprites
+FlightsRing_CreateSprites:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -20537,7 +20537,7 @@ _080A9A46:
 	ldr r0, _080A9AA4 @ =0x0000011D
 	movs r1, #0xdc
 	str r3, [sp]
-	bl sub_08008D24
+	bl Sprite_LoadGraphics
 	adds r6, r0, #0
 	ldr r2, _080A9AA8 @ =0x03000140
 	movs r0, #0x34
@@ -20548,7 +20548,7 @@ _080A9A46:
 	adds r0, r6, #0
 	movs r1, #0x41
 	movs r2, #1
-	bl sub_0800B574
+	bl Sprite_CopyAttributes
 	mov r2, sb
 	movs r1, #0x14
 	ldrsh r0, [r2, r1]
@@ -20626,8 +20626,8 @@ _080A9AD2:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_080A9AFC
-sub_080A9AFC:
+	thumb_func_start FlightsRing_Draw
+FlightsRing_Draw:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -20729,7 +20729,7 @@ _080A9BA4:
 	mov r1, ip
 	movs r2, #1
 	str r3, [sp]
-	bl sub_0800B574
+	bl Sprite_CopyAttributes
 	movs r2, #0
 	ldrsh r0, [r4, r2]
 	ldr r3, [sp]
@@ -20746,7 +20746,7 @@ _080A9BA4:
 	adds r1, r7, #0
 	adds r2, r5, #0
 	movs r3, #0x80
-	bl sub_08008FEC
+	bl Sprite_Draw
 	movs r4, #1
 	add r8, r4
 	mov r0, r8
@@ -20762,8 +20762,8 @@ _080A9BA4:
 	bx r0
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_080A9C04
-sub_080A9C04:
+	thumb_func_start FlightsRing_Init
+FlightsRing_Init:
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	movs r0, #0x1c
@@ -20810,7 +20810,7 @@ sub_080A9C04:
 _080A9C5C:
 	.word 0x0000FFD8
 _080A9C60:
-	.word sub_080A9D00+1
+	.word FlightsRing_StateSpawn+1
 _080A9C64:
 	strh r0, [r6]
 	ldr r0, _080A9C78 @ =0x080A9D21
@@ -20824,7 +20824,7 @@ _080A9C68:
 	movs r0, #1
 	b _080A9C82
 _080A9C78:
-	.word sub_080A9D20+1
+	.word FlightsRing_StateIdle+1
 _080A9C7C:
 	.word 0x0000011D
 _080A9C80:
@@ -20843,8 +20843,8 @@ _080A9C82:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_080A9C9C
-sub_080A9C9C:
+	thumb_func_start FlightsRing_Update
+FlightsRing_Update:
 	push {r4, r5, r6, lr}
 	adds r4, r0, #0
 	ldr r5, [r4, #0x7c]
@@ -20857,7 +20857,7 @@ sub_080A9C9C:
 	ldrsh r1, [r0, r2]
 	movs r0, #1
 	movs r2, #1
-	bl sub_080A29B8
+	bl Flights_AddScore
 	movs r1, #1
 	rsbs r1, r1, #0
 	cmp r0, r1
@@ -20874,7 +20874,7 @@ sub_080A9C9C:
 _080A9CD2:
 	adds r0, r4, #0
 	adds r1, r5, #0
-	bl sub_080A9E60
+	bl FlightsRing_CheckPassed
 	movs r0, #0x14
 	ldrsh r1, [r4, r0]
 	movs r0, #1
@@ -20883,46 +20883,46 @@ _080A9CD2:
 	beq _080A9CEE
 	ldr r1, [r4, #0x20]
 	adds r0, r4, #0
-	bl sub_080D1D20
+	bl CallViaR1
 _080A9CEE:
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
 _080A9CF4:
-	.word sub_080A9D20+1
+	.word FlightsRing_StateIdle+1
 _080A9CF8:
-	.word sub_080A9D00+1
+	.word FlightsRing_StateSpawn+1
 
-	thumb_func_start sub_080A9CFC
-sub_080A9CFC:
+	thumb_func_start FlightsRing_Destroy
+FlightsRing_Destroy:
 	bx lr
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_080A9D00
-sub_080A9D00:
+	thumb_func_start FlightsRing_StateSpawn
+FlightsRing_StateSpawn:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, [r4, #0x78]
 	cmp r0, #0
 	bne _080A9D14
 	adds r0, r4, #0
-	bl sub_080A9A2C
+	bl FlightsRing_CreateSprites
 	movs r0, #1
 	str r0, [r4, #0x78]
 _080A9D14:
 	adds r0, r4, #0
-	bl sub_080A9AFC
+	bl FlightsRing_Draw
 	pop {r4}
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_080A9D20
-sub_080A9D20:
+	thumb_func_start FlightsRing_StateIdle
+FlightsRing_StateIdle:
 	bx lr
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_080A9D24
-sub_080A9D24:
+	thumb_func_start FlightsRing_StateBurst
+FlightsRing_StateBurst:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -21041,7 +21041,7 @@ _080A9DC4:
 	adds r1, r6, #0
 	adds r2, r7, #0
 	movs r3, #0x40
-	bl sub_08008FEC
+	bl Sprite_Draw
 	b _080A9E28
 	.hword 0x0000 @ alignment padding
 _080A9E14:
@@ -21053,7 +21053,7 @@ _080A9E18:
 	adds r1, r6, #0
 	adds r2, r7, #0
 	movs r3, #0
-	bl sub_08008FEC
+	bl Sprite_Draw
 _080A9E28:
 	movs r2, #2
 	add r8, r2
@@ -21068,7 +21068,7 @@ _080A9E28:
 	adds r0, r5, #0
 	bl Actor_MarkPlacementDone
 	adds r0, r5, #0
-	bl sub_08005E0C
+	bl Actor_Destroy
 _080A9E48:
 	ldr r0, [r5, #0x78]
 	adds r0, #1
@@ -21083,8 +21083,8 @@ _080A9E48:
 	bx r0
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_080A9E60
-sub_080A9E60:
+	thumb_func_start FlightsRing_CheckPassed
+FlightsRing_CheckPassed:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -21126,7 +21126,7 @@ _080A9E92:
 	beq _080A9EC0
 	b _080A9ECC
 _080A9EAC:
-	.word sub_080A9D00+1
+	.word FlightsRing_StateSpawn+1
 _080A9EB0:
 	.word 0x0000011D
 _080A9EB4:
@@ -21160,9 +21160,9 @@ _080A9ED0:
 	lsls r2, r2, #9
 	bl PlaySfx
 	adds r0, r5, #0
-	bl sub_080A2AEC
+	bl Flights_ScoreRing
 	adds r0, r5, #0
-	bl sub_080A9F30
+	bl FlightsRing_StartBurst
 	b _080A9F08
 	.hword 0x0000 @ alignment padding
 _080A9EFC:
@@ -21196,8 +21196,8 @@ _080A9F22:
 	bx r0
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_080A9F30
-sub_080A9F30:
+	thumb_func_start FlightsRing_StartBurst
+FlightsRing_StartBurst:
 	ldr r1, _080A9F40 @ =0x080A9D25
 	str r1, [r0, #0x20]
 	movs r1, #0
@@ -21207,10 +21207,10 @@ sub_080A9F30:
 	bx lr
 	.hword 0x0000 @ alignment padding
 _080A9F40:
-	.word sub_080A9D24+1
+	.word FlightsRing_StateBurst+1
 
-	thumb_func_start sub_080A9F44
-sub_080A9F44:
+	thumb_func_start Flights_IsRadarActor
+Flights_IsRadarActor:
 	push {lr}
 	movs r2, #0
 	ldr r1, [r0, #0x20]
@@ -21223,10 +21223,10 @@ _080A9F52:
 	pop {r1}
 	bx r1
 _080A9F58:
-	.word sub_080A9D00+1
+	.word FlightsRing_StateSpawn+1
 
-	thumb_func_start sub_080A9F5C
-sub_080A9F5C:
+	thumb_func_start FlightsHook_Init
+FlightsHook_Init:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	ldr r0, _080A9FC4 @ =0x080AA0C9
@@ -21263,7 +21263,7 @@ sub_080A9F5C:
 	str r0, [r4, #0x24]
 	adds r0, r4, #0
 	movs r1, #1
-	bl sub_08006178
+	bl Actor_SetFlagBit
 	movs r0, #0x44
 	movs r1, #8
 	bl AllocA
@@ -21272,17 +21272,17 @@ sub_080A9F5C:
 	str r0, [r4, #0x7c]
 	adds r0, r4, #0
 	movs r1, #1
-	bl sub_080053E8
+	bl Actor_SetDespawnShape
 	pop {r4, r5}
 	pop {r0}
 	bx r0
 _080A9FC4:
-	.word sub_080AA0C8+1
+	.word FlightsHook_StateHidden+1
 _080A9FC8:
 	.word 0x0000FFD8
 
-	thumb_func_start sub_080A9FCC
-sub_080A9FCC:
+	thumb_func_start FlightsHook_Update
+FlightsHook_Update:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	ldr r5, [r4, #0x7c]
@@ -21317,13 +21317,13 @@ _080A9FF8:
 	beq _080AA022
 	adds r0, r4, #0
 	adds r1, r5, #0
-	bl sub_080AA0D4
+	bl FlightsHook_UpdateSwing
 	adds r0, r4, #0
 	adds r1, r5, #0
-	bl sub_080AA32C
+	bl FlightsHook_DrawRope
 _080AA01C:
 	adds r0, r4, #0
-	bl sub_08006A68
+	bl Mover_Move
 _080AA022:
 	pop {r4, r5}
 	pop {r0}
@@ -21333,15 +21333,15 @@ _080AA028:
 _080AA02C:
 	.word 0x000400FF
 _080AA030:
-	.word sub_080AA08C+1
+	.word FlightsHook_StateSwing+1
 
-	thumb_func_start sub_080AA034
-sub_080AA034:
+	thumb_func_start FlightsHook_Destroy
+FlightsHook_Destroy:
 	bx lr
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_080AA038
-sub_080AA038:
+	thumb_func_start FlightsHook_StateLock
+FlightsHook_StateLock:
 	push {r4, r5, r6, lr}
 	adds r4, r0, #0
 	adds r5, r1, #0
@@ -21354,11 +21354,11 @@ sub_080AA038:
 	ldr r0, [r5, #0x30]
 	adds r2, r4, #4
 	adds r1, r4, #0
-	bl sub_080A742C
+	bl FlightsBiplane_GetInputDirection
 	ldr r0, [r4, #0x74]
 	ldr r1, [r4]
 	ldr r2, [r4, #4]
-	bl sub_08002EF8
+	bl Mover_ClearTimers
 	str r6, [r5, #4]
 	str r6, [r5, #8]
 	movs r0, #1
@@ -21383,10 +21383,10 @@ _080AA082:
 	pop {r0}
 	bx r0
 _080AA088:
-	.word sub_080AA0C4+1
+	.word FlightsHook_StateNone+1
 
-	thumb_func_start sub_080AA08C
-sub_080AA08C:
+	thumb_func_start FlightsHook_StateSwing
+FlightsHook_StateSwing:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	adds r4, r1, #0
@@ -21394,7 +21394,7 @@ sub_080AA08C:
 	cmp r0, #0
 	beq _080AA0A2
 	movs r1, #0
-	bl sub_080A1C4C
+	bl FlightsCargo_Drop
 	movs r0, #0
 	str r0, [r4, #0x2c]
 _080AA0A2:
@@ -21417,13 +21417,13 @@ _080AA0BC:
 	bx r0
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_080AA0C4
-sub_080AA0C4:
+	thumb_func_start FlightsHook_StateNone
+FlightsHook_StateNone:
 	bx lr
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_080AA0C8
-sub_080AA0C8:
+	thumb_func_start FlightsHook_StateHidden
+FlightsHook_StateHidden:
 	ldr r1, [r0, #0xc]
 	movs r2, #0x40
 	orrs r1, r2
@@ -21431,8 +21431,8 @@ sub_080AA0C8:
 	bx lr
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_080AA0D4
-sub_080AA0D4:
+	thumb_func_start FlightsHook_UpdateSwing
+FlightsHook_UpdateSwing:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -21531,7 +21531,7 @@ _080AA186:
 	cmp r2, #0
 	beq _080AA190
 	adds r0, r6, #0
-	bl sub_080AA478
+	bl FlightsHook_StartSwing
 _080AA190:
 	ldrh r1, [r5]
 	movs r0, #0x69
@@ -21606,7 +21606,7 @@ _080AA202:
 	bl PlaySfx
 	b _080AA240
 _080AA228:
-	.word sub_080AA08C+1
+	.word FlightsHook_StateSwing+1
 _080AA22C:
 	.word 0xFFFF9C00
 _080AA230:
@@ -21621,7 +21621,7 @@ _080AA240:
 	ldr r0, [r4, #0x30]
 	add r1, sp, #0xc
 	add r2, sp, #0x10
-	bl sub_080A742C
+	bl FlightsBiplane_GetInputDirection
 	ldr r1, [r4, #0x20]
 	lsls r1, r1, #8
 	ldr r0, [sp, #0x10]
@@ -21747,8 +21747,8 @@ _080AA30C:
 	bx r0
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_080AA32C
-sub_080AA32C:
+	thumb_func_start FlightsHook_DrawRope
+FlightsHook_DrawRope:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -21760,7 +21760,7 @@ sub_080AA32C:
 	ldr r0, [r1, #0x30]
 	add r2, sp, #4
 	mov r1, sp
-	bl sub_080A742C
+	bl FlightsBiplane_GetInputDirection
 	ldr r0, [sp]
 	ldr r1, [r7]
 	subs r0, r0, r1
@@ -21803,7 +21803,7 @@ _080AA38C:
 	adds r1, r5, #0
 	adds r2, r6, #0
 	movs r3, #0x80
-	bl sub_08008FEC
+	bl Sprite_Draw
 	ldr r3, [sp, #8]
 	adds r5, r5, r3
 	add r6, r8
@@ -21853,8 +21853,8 @@ _080AA3EA:
 _080AA3FC:
 	.word gSineTable
 
-	thumb_func_start sub_080AA400
-sub_080AA400:
+	thumb_func_start FlightsHook_CreateSprites
+FlightsHook_CreateSprites:
 	push {r4, r5, r6, lr}
 	adds r6, r1, #0
 	movs r5, #0
@@ -21870,13 +21870,13 @@ _080AA406:
 	ldrsh r0, [r4, r1]
 	movs r1, #0x42
 	movs r2, #1
-	bl sub_0800B574
+	bl Sprite_CopyAttributes
 	movs r1, #0
 	ldrsh r0, [r4, r1]
 	movs r1, #0
 	movs r2, #0
 	movs r3, #0
-	bl sub_08008FEC
+	bl Sprite_Draw
 	adds r5, #1
 	cmp r5, #6
 	ble _080AA406
@@ -21884,15 +21884,15 @@ _080AA406:
 	pop {r0}
 	bx r0
 
-	thumb_func_start FlightsBiplane_sub_080AA43C
-FlightsBiplane_sub_080AA43C:
+	thumb_func_start FlightsHook_SetOwner
+FlightsHook_SetOwner:
 	ldr r0, [r0, #0x7c]
 	str r1, [r0, #0x30]
 	bx lr
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_080AA444
-sub_080AA444:
+	thumb_func_start FlightsHook_GetCargo
+FlightsHook_GetCargo:
 	ldr r3, [r0, #0x7c]
 	ldr r0, [r3, #4]
 	str r0, [r1]
@@ -21900,8 +21900,8 @@ sub_080AA444:
 	str r0, [r2]
 	bx lr
 
-	thumb_func_start sub_080AA450
-sub_080AA450:
+	thumb_func_start FlightsHook_Lock
+FlightsHook_Lock:
 	push {lr}
 	adds r2, r0, #0
 	ldr r1, [r2, #0x7c]
@@ -21916,15 +21916,15 @@ _080AA464:
 	movs r0, #1
 	strb r0, [r1]
 	adds r0, r2, #0
-	bl sub_080AA400
+	bl FlightsHook_CreateSprites
 	pop {r0}
 	bx r0
 	.hword 0x0000 @ alignment padding
 _080AA474:
-	.word sub_080AA038+1
+	.word FlightsHook_StateLock+1
 
-	thumb_func_start sub_080AA478
-sub_080AA478:
+	thumb_func_start FlightsHook_StartSwing
+FlightsHook_StartSwing:
 	push {lr}
 	adds r1, r0, #0
 	ldr r0, [r1, #0x20]
@@ -21939,10 +21939,10 @@ _080AA48A:
 	bx r0
 	.hword 0x0000 @ alignment padding
 _080AA490:
-	.word sub_080AA08C+1
+	.word FlightsHook_StateSwing+1
 
-	thumb_func_start sub_080AA494
-sub_080AA494:
+	thumb_func_start FlightsHook_Release
+FlightsHook_Release:
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	ldr r4, [r5, #0x7c]
@@ -21954,7 +21954,7 @@ sub_080AA494:
 	cmp r0, #0
 	beq _080AA4B2
 	movs r1, #0
-	bl sub_080A1C4C
+	bl FlightsCargo_Drop
 	movs r0, #0
 	str r0, [r4, #0x2c]
 _080AA4B2:
@@ -21973,10 +21973,10 @@ _080AA4C6:
 	pop {r0}
 	bx r0
 _080AA4CC:
-	.word sub_080AA0C8+1
+	.word FlightsHook_StateHidden+1
 
-	thumb_func_start sub_080AA4D0
-sub_080AA4D0:
+	thumb_func_start FlightsHook_Extend
+FlightsHook_Extend:
 	push {lr}
 	adds r1, r0, #0
 	ldr r0, [r1, #0x7c]
@@ -21984,18 +21984,18 @@ sub_080AA4D0:
 	cmp r0, #0
 	beq _080AA4E4
 	adds r0, r1, #0
-	bl sub_080AA478
+	bl FlightsHook_StartSwing
 	b _080AA4EA
 _080AA4E4:
 	adds r0, r1, #0
-	bl sub_080AA450
+	bl FlightsHook_Lock
 _080AA4EA:
 	pop {r0}
 	bx r0
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_080AA4F0
-sub_080AA4F0:
+	thumb_func_start FlightsHook_Detach
+FlightsHook_Detach:
 	ldr r1, [r0, #0x7c]
 	movs r2, #0
 	str r2, [r1, #0x2c]
@@ -22005,10 +22005,10 @@ sub_080AA4F0:
 	bx lr
 	.hword 0x0000 @ alignment padding
 _080AA500:
-	.word sub_080AA08C+1
+	.word FlightsHook_StateSwing+1
 
-	thumb_func_start sub_080AA504
-sub_080AA504:
+	thumb_func_start FlightsHook_IsAttached
+FlightsHook_IsAttached:
 	ldr r3, [r0, #0x7c]
 	ldr r0, [r3, #0x24]
 	str r0, [r1]
@@ -22016,8 +22016,8 @@ sub_080AA504:
 	str r0, [r2]
 	bx lr
 
-	thumb_func_start sub_080AA510
-sub_080AA510:
+	thumb_func_start FlightsScoreFly_Init
+FlightsScoreFly_Init:
 	push {r4, lr}
 	ldr r4, _080AA548 @ =0x03003684
 	movs r0, #0x58
@@ -22049,8 +22049,8 @@ _080AA528:
 _080AA548:
 	.word 0x03003684
 
-	thumb_func_start sub_080AA54C
-sub_080AA54C:
+	thumb_func_start FlightsScoreFly_Free
+FlightsScoreFly_Free:
 	push {lr}
 	ldr r0, _080AA55C @ =0x03003684
 	ldr r0, [r0]
@@ -22061,8 +22061,8 @@ sub_080AA54C:
 _080AA55C:
 	.word 0x03003684
 
-	thumb_func_start sub_080AA560
-sub_080AA560:
+	thumb_func_start FlightsScoreFly_Start
+FlightsScoreFly_Start:
 	push {r4, r5, r6, r7, lr}
 	adds r5, r0, #0
 	adds r4, r1, #0
@@ -22118,8 +22118,8 @@ _080AA5B8:
 	bx r0
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_080AA5C0
-sub_080AA5C0:
+	thumb_func_start FlightsScoreFly_Update
+FlightsScoreFly_Update:
 	push {r4, r5, r6, r7, lr}
 	sub sp, #8
 	movs r6, #0
@@ -22312,8 +22312,8 @@ _080AA722:
 	bx r0
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_080AA72C
-sub_080AA72C:
+	thumb_func_start FlightsEnemy301_Init
+FlightsEnemy301_Init:
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	movs r0, #0x20
@@ -22391,7 +22391,7 @@ _080AA7BC:
 _080AA7C0:
 	.word 0x0000FFD8
 _080AA7C4:
-	.word sub_080AA894+1
+	.word FlightsEnemy301_StateMain+1
 _080AA7C8:
 	.word 0x0000012D
 _080AA7CC:
@@ -22433,22 +22433,22 @@ _080AA802:
 	bl Motion_SetPatrolAccel
 	ldr r0, [r4]
 	movs r1, #0
-	bl sub_0801E8F0
+	bl Motion_SetVelX
 	ldr r0, [r4]
 	movs r1, #0
-	bl sub_0801E8F8
+	bl Motion_SetVelY
 	movs r0, #3
 	str r0, [r6, #4]
 	adds r0, r5, #0
 	adds r1, r6, #0
-	bl sub_080AAAB8
+	bl FlightsEnemy301_ResetFireDelay
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_080AA838
-sub_080AA838:
+	thumb_func_start FlightsEnemy301_Update
+FlightsEnemy301_Update:
 	push {r4, r5, r6, lr}
 	adds r4, r0, #0
 	adds r1, r4, #4
@@ -22459,7 +22459,7 @@ sub_080AA838:
 	ldr r5, [r4, #0x7c]
 	adds r0, r4, #0
 	adds r1, r5, #0
-	bl sub_080AA930
+	bl FlightsEnemy301_HandleContacts
 	movs r1, #0x14
 	ldrsh r0, [r4, r1]
 	movs r6, #1
@@ -22492,24 +22492,24 @@ _080AA886:
 _080AA88C:
 	.word 0xFFFFFDFF
 
-	thumb_func_start sub_080AA890
-sub_080AA890:
+	thumb_func_start FlightsEnemy301_Destroy
+FlightsEnemy301_Destroy:
 	bx lr
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_080AA894
-sub_080AA894:
+	thumb_func_start FlightsEnemy301_StateMain
+FlightsEnemy301_StateMain:
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	adds r4, r1, #0
-	bl sub_080AA964
+	bl FlightsEnemy301_FindNearestPlane
 	adds r6, r0, #0
 	cmp r6, #0
 	beq _080AA8D0
 	adds r0, r5, #0
 	adds r1, r4, #0
 	adds r2, r6, #0
-	bl sub_080AA9A8
+	bl FlightsEnemy301_FollowTarget
 	ldr r0, [r4, #8]
 	cmp r0, #2
 	bgt _080AA8D0
@@ -22520,19 +22520,19 @@ sub_080AA894:
 	bne _080AA8D0
 	adds r0, r5, #0
 	adds r1, r4, #0
-	bl sub_080AAAB8
+	bl FlightsEnemy301_ResetFireDelay
 	adds r0, r5, #0
 	adds r1, r4, #0
 	adds r2, r6, #0
-	bl sub_080AAACC
+	bl FlightsEnemy301_Fire
 _080AA8D0:
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_080AA8D8
-sub_080AA8D8:
+	thumb_func_start FlightsEnemy301_StateExplode
+FlightsEnemy301_StateExplode:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, [r4, #0x78]
@@ -22570,14 +22570,14 @@ _080AA914:
 	adds r0, r4, #0
 	bl Actor_MarkPlacementDone
 	adds r0, r4, #0
-	bl sub_08005E0C
+	bl Actor_Destroy
 _080AA92A:
 	pop {r4}
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_080AA930
-sub_080AA930:
+	thumb_func_start FlightsEnemy301_HandleContacts
+FlightsEnemy301_HandleContacts:
 	push {lr}
 	adds r2, r0, #0
 	ldr r0, [r2, #0x28]
@@ -22604,10 +22604,10 @@ _080AA956:
 	bx r0
 	.hword 0x0000 @ alignment padding
 _080AA960:
-	.word sub_080AA8D8+1
+	.word FlightsEnemy301_StateExplode+1
 
-	thumb_func_start sub_080AA964
-sub_080AA964:
+	thumb_func_start FlightsEnemy301_FindNearestPlane
+FlightsEnemy301_FindNearestPlane:
 	push {r4, r5, r6, r7, lr}
 	adds r7, r0, #0
 	ldr r0, _080AA974 @ =0x0300016C
@@ -22623,7 +22623,7 @@ _080AA978:
 _080AA97C:
 	adds r0, r7, #0
 	adds r1, r4, #0
-	bl sub_080A5A68
+	bl Actor_DistanceSquaredTo
 	cmp r0, r5
 	bge _080AA98C
 	adds r5, r0, #0
@@ -22634,7 +22634,7 @@ _080AA98E:
 	movs r0, #0x89
 	lsls r0, r0, #1
 	adds r1, r4, #0
-	bl sub_08006CCC
+	bl Actor_FindByClass
 	adds r4, r0, #0
 	cmp r4, #0
 	bne _080AA97C
@@ -22644,8 +22644,8 @@ _080AA98E:
 	bx r1
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_080AA9A8
-sub_080AA9A8:
+	thumb_func_start FlightsEnemy301_FollowTarget
+FlightsEnemy301_FollowTarget:
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	adds r6, r1, #0
@@ -22669,7 +22669,7 @@ sub_080AA9A8:
 	adds r4, #0x80
 	ldr r0, [r4]
 	ldr r1, _080AA9E0 @ =0xFFFFFEE0
-	bl sub_0801E900
+	bl Motion_SetTargetVelX
 	b _080AAA14
 _080AA9DC:
 	.word 0x0000012D
@@ -22688,7 +22688,7 @@ _080AA9E4:
 	ldr r0, [r4]
 	movs r1, #0x90
 	lsls r1, r1, #1
-	bl sub_0801E900
+	bl Motion_SetTargetVelX
 	b _080AAA14
 	.hword 0x0000 @ alignment padding
 _080AAA04:
@@ -22698,7 +22698,7 @@ _080AAA08:
 	adds r4, #0x80
 	ldr r0, [r4]
 	movs r1, #0
-	bl sub_0801E900
+	bl Motion_SetTargetVelX
 _080AAA14:
 	ldr r4, [r4]
 	movs r1, #0x28
@@ -22731,7 +22731,7 @@ _080AAA36:
 	adds r4, #0x80
 	ldr r0, [r4]
 	ldr r1, _080AAA5C @ =0xFFFFFEE0
-	bl sub_0801E904
+	bl Motion_SetTargetVelY
 	b _080AAA90
 	.hword 0x0000 @ alignment padding
 _080AAA5C:
@@ -22749,7 +22749,7 @@ _080AAA60:
 	ldr r0, [r4]
 	movs r1, #0x90
 	lsls r1, r1, #1
-	bl sub_0801E904
+	bl Motion_SetTargetVelY
 	b _080AAA90
 	.hword 0x0000 @ alignment padding
 _080AAA80:
@@ -22759,7 +22759,7 @@ _080AAA84:
 	adds r4, #0x80
 	ldr r0, [r4]
 	movs r1, #0
-	bl sub_0801E904
+	bl Motion_SetTargetVelY
 _080AAA90:
 	ldr r4, [r4]
 	movs r1, #0x2a
@@ -22781,8 +22781,8 @@ _080AAAB0:
 	bx r0
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_080AAAB8
-sub_080AAAB8:
+	thumb_func_start FlightsEnemy301_ResetFireDelay
+FlightsEnemy301_ResetFireDelay:
 	push {r4, lr}
 	adds r4, r1, #0
 	movs r0, #0x3c
@@ -22793,15 +22793,15 @@ sub_080AAAB8:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_080AAACC
-sub_080AAACC:
+	thumb_func_start FlightsEnemy301_Fire
+FlightsEnemy301_Fire:
 	push {r4, r5, r6, r7, lr}
 	adds r5, r0, #0
 	adds r7, r1, #0
 	adds r1, r2, #0
 	cmp r1, #0
 	beq _080AAB2E
-	bl sub_080A5A38
+	bl Actor_GetAngleTo
 	adds r6, r0, #0
 	movs r0, #0x8d
 	lsls r0, r0, #1
@@ -22809,7 +22809,7 @@ sub_080AAACC:
 	asrs r1, r1, #8
 	ldr r2, [r5, #4]
 	asrs r2, r2, #8
-	bl sub_08005C20
+	bl Actor_Spawn
 	adds r2, r0, #0
 	movs r0, #1
 	rsbs r0, r0, #0
@@ -22824,13 +22824,13 @@ sub_080AAACC:
 	lsls r2, r2, #2
 	adds r0, r4, #0
 	adds r1, r6, #0
-	bl sub_080A0EDC
+	bl FlightsShot_SetVelocity
 	adds r0, r4, #0
 	adds r1, r5, #0
-	bl sub_080A131C
+	bl FlightsShot_SetOwner
 	ldr r1, _080AAB38 @ =0x080AAB41
 	adds r0, r4, #0
-	bl sub_080A1330
+	bl FlightsShot_SetCallback
 	ldr r0, [r7, #8]
 	adds r0, #1
 	str r0, [r7, #8]
@@ -22845,12 +22845,12 @@ _080AAB2E:
 _080AAB34:
 	.word 0x0300016C
 _080AAB38:
-	.word sub_080AAB40+1
+	.word FlightsEnemy301_OnShotHit+1
 _080AAB3C:
 	.word 0x00012700
 
-	thumb_func_start sub_080AAB40
-sub_080AAB40:
+	thumb_func_start FlightsEnemy301_OnShotHit
+FlightsEnemy301_OnShotHit:
 	ldr r1, [r0, #0x7c]
 	ldr r0, [r1, #8]
 	subs r0, #1
@@ -22858,8 +22858,8 @@ sub_080AAB40:
 	bx lr
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_080AAB4C
-sub_080AAB4C:
+	thumb_func_start FlightsGoal_Init
+FlightsGoal_Init:
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r0, #0x90
@@ -22908,10 +22908,10 @@ _080AABA4:
 _080AABA8:
 	.word 0x0000FFD8
 _080AABAC:
-	.word sub_080AABC4+1
+	.word FlightsGoal_StateOpen+1
 
-	thumb_func_start sub_080AABB0
-sub_080AABB0:
+	thumb_func_start FlightsGoal_Update
+FlightsGoal_Update:
 	push {lr}
 	ldr r1, [r0, #0x7c]
 	ldr r2, [r0, #0x20]
@@ -22920,19 +22920,19 @@ sub_080AABB0:
 	bx r0
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_080AABC0
-sub_080AABC0:
+	thumb_func_start FlightsGoal_Destroy
+FlightsGoal_Destroy:
 	bx lr
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_080AABC4
-sub_080AABC4:
+	thumb_func_start FlightsGoal_StateOpen
+FlightsGoal_StateOpen:
 	push {r4, lr}
 	adds r4, r0, #0
-	bl sub_080AACC8
+	bl FlightsGoal_AreAllScored
 	cmp r0, #5
 	bne _080AABDC
-	bl sub_080A2B00
+	bl Flights_ScoreGoal
 	ldr r0, _080AABE4 @ =0x080AABE9
 	str r0, [r4, #0x20]
 	movs r0, #0
@@ -22943,10 +22943,10 @@ _080AABDC:
 	bx r0
 	.hword 0x0000 @ alignment padding
 _080AABE4:
-	.word sub_080AABE8+1
+	.word FlightsGoal_StateClosing+1
 
-	thumb_func_start sub_080AABE8
-sub_080AABE8:
+	thumb_func_start FlightsGoal_StateClosing
+FlightsGoal_StateClosing:
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	adds r6, r1, #0
@@ -22989,13 +22989,13 @@ _080AAC34:
 	.word 0x0300016C
 _080AAC38:
 	adds r0, r4, #0
-	bl sub_080A1CD4
+	bl FlightsGoal_SetClosedSprite
 	adds r4, #0x9c
 _080AAC40:
 	movs r0, #0x8e
 	lsls r0, r0, #1
 	adds r1, r4, #0
-	bl sub_08006CCC
+	bl Actor_FindByClass
 	adds r4, r0, #0
 	cmp r4, #0
 	bne _080AAC38
@@ -23007,18 +23007,18 @@ _080AAC56:
 	pop {r0}
 	bx r0
 _080AAC5C:
-	.word sub_080AAC60+1
+	.word FlightsGoal_StateClosed+1
 
-	thumb_func_start sub_080AAC60
-sub_080AAC60:
+	thumb_func_start FlightsGoal_StateClosed
+FlightsGoal_StateClosed:
 	push {lr}
-	bl sub_080AAC6C
+	bl FlightsGoal_SpawnSparkle
 	pop {r0}
 	bx r0
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_080AAC6C
-sub_080AAC6C:
+	thumb_func_start FlightsGoal_SpawnSparkle
+FlightsGoal_SpawnSparkle:
 	push {r4, r5, r6, lr}
 	adds r4, r0, #0
 	movs r0, #0x5a
@@ -23062,8 +23062,8 @@ _080AACC2:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_080AACC8
-sub_080AACC8:
+	thumb_func_start FlightsGoal_AreAllScored
+FlightsGoal_AreAllScored:
 	push {r4, r5, r6, lr}
 	ldr r0, _080AACF8 @ =0x0300016C
 	ldr r4, [r0]
@@ -23073,7 +23073,7 @@ _080AACD2:
 	movs r0, #0x8e
 	lsls r0, r0, #1
 	adds r1, r4, #0
-	bl sub_08006CCC
+	bl Actor_FindByClass
 	adds r4, r0, #0
 	bl sub_080A1CDC
 	cmp r0, #0
@@ -23091,8 +23091,8 @@ _080AACE8:
 _080AACF8:
 	.word 0x0300016C
 
-	thumb_func_start sub_080AACFC
-sub_080AACFC:
+	thumb_func_start FlightsCargo_MoveIntoGoal
+FlightsCargo_MoveIntoGoal:
 	push {r4, r5, r6, lr}
 	adds r4, r0, #0
 	adds r5, r1, #0
@@ -23124,7 +23124,7 @@ _080AAD2C:
 	ldr r1, [r0]
 	movs r0, #0xe2
 _080AAD32:
-	bl sub_08006CCC
+	bl Actor_FindByClass
 	adds r2, r0, #0
 _080AAD38:
 	cmp r4, #0x7a
@@ -23358,15 +23358,15 @@ FlightsCarrier_Destroy:
 	pop {r0}
 	bx r0
 
-	thumb_func_start FlightsBiplane_sub_080AAEE8
-FlightsBiplane_sub_080AAEE8:
+	thumb_func_start FlightsCarrier_GetOwner
+FlightsCarrier_GetOwner:
 	ldr r0, [r0, #0x10]
 	movs r1, #8
 	ldrsh r0, [r0, r1]
 	bx lr
 
-	thumb_func_start FlightsBiplane_sub_080AAEF0
-FlightsBiplane_sub_080AAEF0:
+	thumb_func_start FlightsCarrier_CanCollect
+FlightsCarrier_CanCollect:
 	push {lr}
 	ldr r0, [r0, #0x10]
 	movs r2, #8
@@ -23387,8 +23387,8 @@ _080AAF0A:
 	bx r1
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_080AAF10
-sub_080AAF10:
+	thumb_func_start FlightsTarget295_Init
+FlightsTarget295_Init:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -23454,7 +23454,7 @@ sub_080AAF10:
 	adds r2, #0x16
 	adds r3, r0, #0
 	adds r0, r4, #0
-	bl sub_080AB4E8
+	bl FlightsTarget295_SpawnPart
 	str r0, [r5, #8]
 	str r7, [r5]
 _080AAF9C:
@@ -23469,7 +23469,7 @@ _080AAF9C:
 	adds r2, #0x2c
 	adds r3, r0, #0
 	adds r0, r4, #0
-	bl sub_080AB4E8
+	bl FlightsTarget295_SpawnPart
 	str r0, [r5, #0xc]
 	str r7, [r5]
 _080AAFBA:
@@ -23527,14 +23527,14 @@ _080AB00C:
 _080AB018:
 	.word 0x0000FFD8
 _080AB01C:
-	.word sub_080AB06C+1
+	.word FlightsTarget295_StateIdle+1
 
-	thumb_func_start sub_080AB020
-sub_080AB020:
+	thumb_func_start FlightsTarget295_Update
+FlightsTarget295_Update:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	ldr r5, [r4, #0x7c]
-	bl sub_080AB518
+	bl FlightsTarget295_HandleContacts
 	movs r0, #0x14
 	ldrsh r1, [r4, r0]
 	movs r0, #1
@@ -23551,8 +23551,8 @@ _080AB040:
 	bx r0
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_080AB048
-sub_080AB048:
+	thumb_func_start FlightsTarget295_Destroy
+FlightsTarget295_Destroy:
 	push {r4, lr}
 	ldr r4, [r0, #0x7c]
 	ldr r0, [r4]
@@ -23561,26 +23561,26 @@ sub_080AB048:
 	ldr r0, [r4, #8]
 	cmp r0, #0
 	beq _080AB05C
-	bl sub_08005E0C
+	bl Actor_Destroy
 _080AB05C:
 	ldr r0, [r4, #0xc]
 	cmp r0, #0
 	beq _080AB066
-	bl sub_08005E0C
+	bl Actor_Destroy
 _080AB066:
 	pop {r4}
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_080AB06C
-sub_080AB06C:
+	thumb_func_start FlightsTarget295_StateIdle
+FlightsTarget295_StateIdle:
 	ldr r1, [r0, #0x18]
 	movs r0, #0
 	strh r0, [r1, #0x16]
 	bx lr
 
-	thumb_func_start sub_080AB074
-sub_080AB074:
+	thumb_func_start FlightsTarget295_StateHit
+FlightsTarget295_StateHit:
 	push {lr}
 	adds r2, r0, #0
 	adds r3, r1, #0
@@ -23598,18 +23598,18 @@ sub_080AB074:
 	bne _080AB09C
 	adds r0, r2, #0
 	adds r1, r3, #0
-	bl sub_080AB378
+	bl FlightsTarget295_EndHit
 	b _080AB0A2
 _080AB09C:
 	ldr r1, [r0, #0x7c]
-	bl sub_080AB378
+	bl FlightsTarget295_EndHit
 _080AB0A2:
 	pop {r0}
 	bx r0
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_080AB0A8
-sub_080AB0A8:
+	thumb_func_start FlightsTarget295_MovePart
+FlightsTarget295_MovePart:
 	push {lr}
 	ldr r2, [r1, #4]
 	cmp r2, #0
@@ -23644,8 +23644,8 @@ _080AB0DC:
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_080AB0E0
-sub_080AB0E0:
+	thumb_func_start FlightsTarget295_GetPart
+FlightsTarget295_GetPart:
 	push {lr}
 	ldr r1, [r1, #4]
 	cmp r1, #0
@@ -23674,8 +23674,8 @@ _080AB10A:
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_080AB110
-sub_080AB110:
+	thumb_func_start FlightsTarget295_CountParts
+FlightsTarget295_CountParts:
 	push {lr}
 	ldr r2, [r1, #4]
 	cmp r2, #0
@@ -23708,7 +23708,7 @@ _080AB142:
 	b _080AB14E
 	.hword 0x0000 @ alignment padding
 _080AB148:
-	.word sub_080AB074+1
+	.word FlightsTarget295_StateHit+1
 _080AB14C:
 	movs r0, #0
 _080AB14E:
@@ -23716,8 +23716,8 @@ _080AB14E:
 	bx r1
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_080AB154
-sub_080AB154:
+	thumb_func_start FlightsTarget295_StateFall
+FlightsTarget295_StateFall:
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	adds r6, r1, #0
@@ -23727,7 +23727,7 @@ sub_080AB154:
 	strh r1, [r0, #0x16]
 	adds r0, r5, #0
 	adds r1, r6, #0
-	bl sub_080AB0A8
+	bl FlightsTarget295_MovePart
 	cmp r0, #0
 	beq _080AB1A0
 	ldr r0, [r5, #0x78]
@@ -23740,27 +23740,27 @@ sub_080AB154:
 	bne _080AB1A0
 	ldr r4, [r5, #0x10]
 	adds r0, r5, #0
-	bl sub_080AB214
+	bl FlightsTarget295_Splash
 	movs r1, #0x14
 	ldrsh r0, [r4, r1]
 	cmp r0, #0
 	beq _080AB198
 	adds r0, r5, #0
 	adds r1, r6, #0
-	bl sub_080AB304
+	bl FlightsTarget295_Reset
 	b _080AB1A0
 _080AB198:
 	adds r0, r5, #0
 	adds r1, r6, #0
-	bl sub_080AB3C0
+	bl FlightsTarget295_StartExplode
 _080AB1A0:
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_080AB1A8
-sub_080AB1A8:
+	thumb_func_start FlightsTarget295_StateExplode
+FlightsTarget295_StateExplode:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	adds r5, r1, #0
@@ -23810,15 +23810,15 @@ _080AB1F0:
 	adds r0, r4, #0
 	bl Actor_MarkPlacementDone
 	adds r0, r4, #0
-	bl sub_08005E0C
+	bl Actor_Destroy
 _080AB20C:
 	pop {r4, r5}
 	pop {r0}
 	bx r0
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_080AB214
-sub_080AB214:
+	thumb_func_start FlightsTarget295_Splash
+FlightsTarget295_Splash:
 	push {r4, lr}
 	ldr r4, [r0, #0x10]
 	movs r1, #0x12
@@ -23939,8 +23939,8 @@ _080AB2FC:
 _080AB300:
 	.word 0x03003680
 
-	thumb_func_start sub_080AB304
-sub_080AB304:
+	thumb_func_start FlightsTarget295_Reset
+FlightsTarget295_Reset:
 	push {r4, r5, r6, r7, lr}
 	adds r5, r0, #0
 	adds r4, r1, #0
@@ -23956,7 +23956,7 @@ sub_080AB304:
 	b _080AB36A
 	.hword 0x0000 @ alignment padding
 _080AB320:
-	.word sub_080AB06C+1
+	.word FlightsTarget295_StateIdle+1
 _080AB324:
 	movs r0, #6
 	bl RandomBelow
@@ -24000,10 +24000,10 @@ _080AB36A:
 _080AB370:
 	.word 0x080D692C
 _080AB374:
-	.word sub_080AB06C+1
+	.word FlightsTarget295_StateIdle+1
 
-	thumb_func_start sub_080AB378
-sub_080AB378:
+	thumb_func_start FlightsTarget295_EndHit
+FlightsTarget295_EndHit:
 	push {r4, lr}
 	adds r2, r0, #0
 	ldr r3, [r1]
@@ -24017,7 +24017,7 @@ sub_080AB378:
 	str r3, [r2, #0x78]
 	b _080AB3B4
 _080AB390:
-	.word sub_080AB06C+1
+	.word FlightsTarget295_StateIdle+1
 _080AB394:
 	movs r0, #1
 	str r0, [r1, #0x14]
@@ -24042,10 +24042,10 @@ _080AB3B4:
 	bx r0
 	.hword 0x0000 @ alignment padding
 _080AB3BC:
-	.word sub_080AB06C+1
+	.word FlightsTarget295_StateIdle+1
 
-	thumb_func_start sub_080AB3C0
-sub_080AB3C0:
+	thumb_func_start FlightsTarget295_StartExplode
+FlightsTarget295_StartExplode:
 	push {lr}
 	ldr r3, _080AB3E8 @ =0x080AB1A9
 	str r3, [r0, #0x20]
@@ -24069,10 +24069,10 @@ _080AB3E4:
 	pop {r0}
 	bx r0
 _080AB3E8:
-	.word sub_080AB1A8+1
+	.word FlightsTarget295_StateExplode+1
 
-	thumb_func_start sub_080AB3EC
-sub_080AB3EC:
+	thumb_func_start FlightsTarget295_IsLastPart
+FlightsTarget295_IsLastPart:
 	push {r4, lr}
 	ldr r4, [r0, #0x7c]
 	movs r3, #1
@@ -24094,13 +24094,13 @@ _080AB40A:
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_080AB410
-sub_080AB410:
+	thumb_func_start FlightsTarget295_TakeHit
+FlightsTarget295_TakeHit:
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	ldr r4, [r5, #0x7c]
 	adds r1, r4, #0
-	bl sub_080AB110
+	bl FlightsTarget295_CountParts
 	cmp r0, #0
 	bne _080AB4DE
 	movs r6, #0
@@ -24115,7 +24115,7 @@ sub_080AB410:
 	adds r0, r1, #0
 _080AB434:
 	ldr r1, [r4, #0x10]
-	bl sub_080AB3EC
+	bl FlightsTarget295_IsLastPart
 	cmp r0, #0
 	bne _080AB450
 	movs r2, #1
@@ -24139,12 +24139,12 @@ _080AB450:
 	bne _080AB4DE
 _080AB45E:
 	ldr r0, [r5, #4]
-	bl sub_080A6470
+	bl FlightsActor_IsBelowWater
 	cmp r0, #0
 	beq _080AB4AE
 	adds r0, r5, #0
 	adds r1, r4, #0
-	bl sub_080AB0E0
+	bl FlightsTarget295_GetPart
 	cmp r0, #2
 	beq _080AB48E
 	cmp r0, #2
@@ -24154,9 +24154,9 @@ _080AB45E:
 	b _080AB4AE
 	.hword 0x0000 @ alignment padding
 _080AB480:
-	.word sub_080AB06C+1
+	.word FlightsTarget295_StateIdle+1
 _080AB484:
-	.word sub_080AB074+1
+	.word FlightsTarget295_StateHit+1
 _080AB488:
 	cmp r0, #3
 	beq _080AB4A4
@@ -24186,7 +24186,7 @@ _080AB4AE:
 _080AB4B8:
 	.word 0x0001AAC0
 _080AB4BC:
-	.word sub_080AB154+1
+	.word FlightsTarget295_StateFall+1
 _080AB4C0:
 	cmp r2, #0
 	beq _080AB4DE
@@ -24207,15 +24207,15 @@ _080AB4DE:
 	pop {r0}
 	bx r0
 _080AB4E4:
-	.word sub_080AB074+1
+	.word FlightsTarget295_StateHit+1
 
-	thumb_func_start sub_080AB4E8
-sub_080AB4E8:
+	thumb_func_start FlightsTarget295_SpawnPart
+FlightsTarget295_SpawnPart:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	adds r4, r3, #0
 	ldr r0, _080AB510 @ =0x00000127
-	bl sub_08005C20
+	bl Actor_Spawn
 	ldr r2, _080AB514 @ =0x0300016C
 	movs r1, #0x9c
 	muls r1, r0, r1
@@ -24235,8 +24235,8 @@ _080AB510:
 _080AB514:
 	.word 0x0300016C
 
-	thumb_func_start sub_080AB518
-sub_080AB518:
+	thumb_func_start FlightsTarget295_HandleContacts
+FlightsTarget295_HandleContacts:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, [r4, #0x28]
@@ -24245,7 +24245,7 @@ sub_080AB518:
 	cmp r0, #0x1e
 	bne _080AB52C
 	adds r0, r4, #0
-	bl sub_080AB410
+	bl FlightsTarget295_TakeHit
 _080AB52C:
 	movs r0, #0
 	str r0, [r4, #0x28]
@@ -24310,7 +24310,7 @@ FlightsZinger_Init:
 	ldr r0, [r4, #0x18]
 	strh r1, [r0, #0x1a]
 	movs r0, #0
-	bl sub_080048E4
+	bl MapNodes_FindByRoom
 	movs r2, #2
 	ldrsh r1, [r0, r2]
 	lsls r1, r1, #8
@@ -24345,7 +24345,7 @@ FlightsZinger_Init:
 _080AB5EC:
 	.word 0x0000FFD8
 _080AB5F0:
-	.word sub_080AB7F8+1
+	.word FlightsZinger_StatePatrol+1
 _080AB5F4:
 	.word 0x03003680
 
@@ -24355,7 +24355,7 @@ FlightsZinger_Update:
 	adds r4, r0, #0
 	ldr r5, [r4, #0x7c]
 	adds r1, r5, #0
-	bl FlightsZinger_sub_080ABCA4
+	bl FlightsZinger_HandleMessage
 	movs r1, #0x14
 	ldrsh r0, [r4, r1]
 	movs r6, #1
@@ -24386,7 +24386,7 @@ FlightsZinger_Update:
 _080AB640:
 	ldr r1, [r4, #0x7c]
 	adds r0, r4, #0
-	bl FlightsZinger_sub_080ABBB8
+	bl FlightsZinger_HandleContacts
 _080AB648:
 	pop {r4, r5, r6}
 	pop {r0}
@@ -24408,8 +24408,8 @@ FlightsZinger_Destroy:
 _080AB664:
 	.word 0x03003680
 
-	thumb_func_start sub_080AB668
-sub_080AB668:
+	thumb_func_start FlightsZinger_FollowPath
+FlightsZinger_FollowPath:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -24422,7 +24422,7 @@ sub_080AB668:
 	movs r0, #0
 	mov sl, r0
 	ldr r0, [r5, #0x28]
-	bl sub_08004A54
+	bl MapPath_GetAngle
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x10
 	add r1, sp, #4
@@ -24462,10 +24462,10 @@ sub_080AB668:
 	cmp r0, #0
 	ble _080AB706
 	adds r0, r7, #0
-	bl sub_08004D84
+	bl MapPath_StepNode
 	mov sl, r0
 	ldr r0, [r5, #0x28]
-	bl sub_08004A54
+	bl MapPath_GetAngle
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x10
 	mov r1, sp
@@ -24533,12 +24533,12 @@ _080AB746:
 	str r0, [r6, #4]
 	adds r0, r6, #0
 	adds r1, r5, #0
-	bl sub_080ABC30
+	bl FlightsZinger_Animate
 	cmp r0, #0
 	bne _080AB790
 	adds r0, r6, #0
 	movs r1, #0x40
-	bl sub_08006D2C
+	bl Actor_AdvanceAnimLooped
 	ldr r0, [r5, #8]
 	cmp r0, #0
 	ble _080AB77A
@@ -24572,17 +24572,17 @@ _080AB790:
 	bx r1
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_080AB7A4
-sub_080AB7A4:
+	thumb_func_start FlightsZinger_MoveAtAngle
+FlightsZinger_MoveAtAngle:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	adds r5, r1, #0
-	bl sub_080ABC30
+	bl FlightsZinger_Animate
 	cmp r0, #0
 	bne _080AB7E0
 	adds r0, r4, #0
 	movs r1, #0x40
-	bl sub_08006D2C
+	bl Actor_AdvanceAnimLooped
 	ldr r0, [r5, #8]
 	cmp r0, #0
 	ble _080AB7CA
@@ -24618,8 +24618,8 @@ _080AB7E0:
 	bx r0
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_080AB7F8
-sub_080AB7F8:
+	thumb_func_start FlightsZinger_StatePatrol
+FlightsZinger_StatePatrol:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	adds r4, r1, #0
@@ -24635,7 +24635,7 @@ sub_080AB7F8:
 	b _080AB850
 	.hword 0x0000 @ alignment padding
 _080AB814:
-	.word sub_080ABA04+1
+	.word FlightsZinger_StateEscape+1
 _080AB818:
 	adds r2, r4, #0
 	adds r2, #0x45
@@ -24648,17 +24648,17 @@ _080AB818:
 	str r1, [r5, #0x78]
 	b _080AB850
 _080AB82C:
-	.word sub_080AB858+1
+	.word FlightsZinger_StateReturnToPath+1
 _080AB830:
 	adds r0, r5, #0
 	adds r1, r4, #0
-	bl sub_080ABBFC
+	bl FlightsZinger_ChoosePath
 _080AB838:
 	movs r2, #0xc0
 	lsls r2, r2, #1
 	adds r0, r5, #0
 	adds r1, r4, #0
-	bl sub_080AB668
+	bl FlightsZinger_FollowPath
 	cmp r0, #0
 	beq _080AB850
 	ldr r0, [r4, #0x30]
@@ -24671,8 +24671,8 @@ _080AB850:
 	bx r0
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_080AB858
-sub_080AB858:
+	thumb_func_start FlightsZinger_StateReturnToPath
+FlightsZinger_StateReturnToPath:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -24684,7 +24684,7 @@ sub_080AB858:
 	bne _080AB8AC
 	ldr r4, [r5, #0x1c]
 	ldr r0, [r5, #0x2c]
-	bl sub_08004918
+	bl MapNodes_FindIndexByRoom
 	mov r8, r0
 	ldr r0, [r4]
 	asrs r0, r0, #8
@@ -24692,7 +24692,7 @@ sub_080AB858:
 	asrs r1, r1, #8
 	add r3, sp, #4
 	mov r2, sp
-	bl sub_0800494C
+	bl MapNodes_FindNearest
 	ldr r1, [sp, #4]
 	str r1, [r5, #0x30]
 	ldr r0, [r5, #0x2c]
@@ -24704,12 +24704,12 @@ sub_080AB858:
 	str r7, [r6, #0x78]
 	b _080AB8CA
 _080AB898:
-	.word sub_080AB8DC+1
+	.word FlightsZinger_StateChase+1
 _080AB89C:
 	ldr r1, [sp]
 	mov r0, r8
 	movs r2, #0
-	bl sub_08004AB8
+	bl MapPath_Create
 	str r0, [r5, #0x28]
 	movs r0, #1
 	str r0, [r6, #0x78]
@@ -24718,7 +24718,7 @@ _080AB8AC:
 	lsls r2, r2, #1
 	adds r0, r6, #0
 	adds r1, r5, #0
-	bl sub_080AB668
+	bl FlightsZinger_FollowPath
 	cmp r0, #0
 	beq _080AB8CA
 	ldr r0, [r5, #0x30]
@@ -24737,10 +24737,10 @@ _080AB8CA:
 	bx r0
 	.hword 0x0000 @ alignment padding
 _080AB8D8:
-	.word sub_080AB8DC+1
+	.word FlightsZinger_StateChase+1
 
-	thumb_func_start sub_080AB8DC
-sub_080AB8DC:
+	thumb_func_start FlightsZinger_StateChase
+FlightsZinger_StateChase:
 	push {r4, r5, r6, r7, lr}
 	adds r7, r0, #0
 	adds r6, r1, #0
@@ -24753,14 +24753,14 @@ sub_080AB8DC:
 	str r0, [r6, #0x38]
 	ldr r1, [r6, #0x1c]
 	adds r0, r7, #0
-	bl sub_080A5A68
+	bl Actor_DistanceSquaredTo
 	adds r5, r0, #0
 	lsls r0, r5, #8
 	bl FixedSqrt
 	adds r5, r0, #0
 	ldr r1, [r6, #0x1c]
 	adds r0, r7, #0
-	bl sub_080A5A38
+	bl Actor_GetAngleTo
 	adds r4, r0, #0
 	movs r0, #0xc0
 	lsls r0, r0, #1
@@ -24791,7 +24791,7 @@ sub_080AB8DC:
 _080AB942:
 	adds r0, r7, #0
 	adds r1, r6, #0
-	bl sub_080AB7A4
+	bl FlightsZinger_MoveAtAngle
 	ldr r0, [r7, #0x78]
 	adds r0, #1
 	str r0, [r7, #0x78]
@@ -24809,10 +24809,10 @@ _080AB95E:
 _080AB964:
 	.word gSineTable
 _080AB968:
-	.word sub_080AB96C+1
+	.word FlightsZinger_StateReturnHome+1
 
-	thumb_func_start sub_080AB96C
-sub_080AB96C:
+	thumb_func_start FlightsZinger_StateReturnHome
+FlightsZinger_StateReturnHome:
 	push {r4, r5, r6, r7, lr}
 	adds r7, r0, #0
 	adds r6, r1, #0
@@ -24822,7 +24822,7 @@ sub_080AB96C:
 	ldr r1, [r6, #0x34]
 	ldr r2, [r6, #0x38]
 	adds r0, r7, #0
-	bl sub_080A5A48
+	bl Vec2_DistanceSquared
 	adds r5, r0, #0
 	lsls r0, r5, #8
 	bl FixedSqrt
@@ -24830,7 +24830,7 @@ sub_080AB96C:
 	ldr r1, [r6, #0x34]
 	ldr r2, [r6, #0x38]
 	adds r0, r7, #0
-	bl sub_080A5A08
+	bl Vec2_GetAngleTo
 	adds r4, r0, #0
 	movs r0, #0xc0
 	lsls r0, r0, #1
@@ -24861,7 +24861,7 @@ sub_080AB96C:
 _080AB9CE:
 	adds r0, r7, #0
 	adds r1, r6, #0
-	bl sub_080AB7A4
+	bl FlightsZinger_MoveAtAngle
 	ldr r0, [r7, #0x78]
 	adds r0, #1
 	str r0, [r7, #0x78]
@@ -24885,10 +24885,10 @@ _080AB9F4:
 _080AB9FC:
 	.word gSineTable
 _080ABA00:
-	.word sub_080AB7F8+1
+	.word FlightsZinger_StatePatrol+1
 
-	thumb_func_start sub_080ABA04
-sub_080ABA04:
+	thumb_func_start FlightsZinger_StateEscape
+FlightsZinger_StateEscape:
 	push {r4, r5, r6, lr}
 	adds r6, r0, #0
 	adds r5, r1, #0
@@ -24897,14 +24897,14 @@ sub_080ABA04:
 	bne _080ABA30
 	str r0, [r5, #0x30]
 	ldr r0, [r5, #0x2c]
-	bl sub_08004918
+	bl MapNodes_FindIndexByRoom
 	adds r4, r0, #0
 	ldr r0, [r5, #0x30]
-	bl sub_08004918
+	bl MapNodes_FindIndexByRoom
 	adds r1, r0, #0
 	adds r0, r4, #0
 	movs r2, #0
-	bl sub_08004AB8
+	bl MapPath_Create
 	str r0, [r5, #0x28]
 	movs r0, #1
 	str r0, [r6, #0x78]
@@ -24913,11 +24913,11 @@ _080ABA30:
 	lsls r2, r2, #1
 	adds r0, r6, #0
 	adds r1, r5, #0
-	bl sub_080AB668
+	bl FlightsZinger_FollowPath
 	cmp r0, #0
 	beq _080ABA64
 	ldr r0, [r5, #0x20]
-	bl sub_080A2B4C
+	bl Flights_ScoreZinger
 	ldr r0, _080ABA6C @ =0x0000011B
 	movs r2, #0x80
 	lsls r2, r2, #9
@@ -24926,9 +24926,9 @@ _080ABA30:
 	ldr r0, [r5, #0x20]
 	bl Actor_MarkPlacementDone
 	ldr r0, [r5, #0x20]
-	bl sub_08005E0C
+	bl Actor_Destroy
 	adds r0, r6, #0
-	bl sub_08005E0C
+	bl Actor_Destroy
 _080ABA64:
 	pop {r4, r5, r6}
 	pop {r0}
@@ -24937,8 +24937,8 @@ _080ABA64:
 _080ABA6C:
 	.word 0x0000011B
 
-	thumb_func_start sub_080ABA70
-sub_080ABA70:
+	thumb_func_start FlightsZinger_StateKnockedOut
+FlightsZinger_StateKnockedOut:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	adds r5, r1, #0
@@ -24986,7 +24986,7 @@ _080ABAB2:
 	cmp r0, #0
 	bne _080ABAD4
 	adds r0, r4, #0
-	bl sub_08005E0C
+	bl Actor_Destroy
 	b _080ABAE4
 _080ABAD0:
 	.word 0x000004FF
@@ -25005,8 +25005,8 @@ _080ABAE4:
 	bx r0
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_080ABAEC
-sub_080ABAEC:
+	thumb_func_start Flights_AnyZingerNearNpc
+Flights_AnyZingerNearNpc:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -25037,7 +25037,7 @@ _080ABB10:
 	cmp r0, r6
 	bne _080ABB0C
 	adds r0, r4, #0
-	bl sub_080A9494
+	bl FlightsNpc291_IsActive
 	cmp r0, #0
 	beq _080ABB0C
 	mov r8, r4
@@ -25068,7 +25068,7 @@ _080ABB54:
 	beq _080ABB6C
 	adds r0, r4, #0
 	mov r1, r8
-	bl sub_080A5A68
+	bl Actor_DistanceSquaredTo
 	cmp r0, r7
 	bge _080ABB6C
 	adds r7, r0, #0
@@ -25113,12 +25113,12 @@ _080ABBA2:
 	bx r0
 	.hword 0x0000 @ alignment padding
 _080ABBB0:
-	.word sub_080ABA70+1
+	.word FlightsZinger_StateKnockedOut+1
 _080ABBB4:
 	.word 0x03000030
 
-	thumb_func_start FlightsZinger_sub_080ABBB8
-FlightsZinger_sub_080ABBB8:
+	thumb_func_start FlightsZinger_HandleContacts
+FlightsZinger_HandleContacts:
 	push {r4, r5, r6, r7, lr}
 	adds r6, r0, #0
 	adds r7, r1, #0
@@ -25143,7 +25143,7 @@ _080ABBCA:
 	str r2, [r7, #0x20]
 	adds r0, r2, #0
 	adds r1, r6, #0
-	bl FlightsZinger_sub_080A93CC
+	bl FlightsNpc291_StartFall
 _080ABBEA:
 	adds r4, #0x14
 	subs r5, #1
@@ -25154,10 +25154,10 @@ _080ABBF2:
 	pop {r0}
 	bx r0
 _080ABBF8:
-	.word sub_080ABA70+1
+	.word FlightsZinger_StateKnockedOut+1
 
-	thumb_func_start sub_080ABBFC
-sub_080ABBFC:
+	thumb_func_start FlightsZinger_ChoosePath
+FlightsZinger_ChoosePath:
 	push {r4, r5, lr}
 	adds r5, r1, #0
 _080ABC00:
@@ -25168,22 +25168,22 @@ _080ABC00:
 	cmp r0, r1
 	beq _080ABC00
 	adds r0, r1, #0
-	bl sub_08004918
+	bl MapNodes_FindIndexByRoom
 	adds r4, r0, #0
 	ldr r0, [r5, #0x30]
-	bl sub_08004918
+	bl MapNodes_FindIndexByRoom
 	adds r1, r0, #0
 	adds r0, r4, #0
 	movs r2, #0
-	bl sub_08004AB8
+	bl MapPath_Create
 	str r0, [r5, #0x28]
 	pop {r4, r5}
 	pop {r0}
 	bx r0
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_080ABC30
-sub_080ABC30:
+	thumb_func_start FlightsZinger_Animate
+FlightsZinger_Animate:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	adds r5, r1, #0
@@ -25217,7 +25217,7 @@ _080ABC62:
 _080ABC66:
 	adds r0, r4, #0
 	movs r1, #0x40
-	bl sub_08006D14
+	bl Actor_AdvanceAnim
 	cmp r0, #0
 	beq _080ABC9C
 	movs r0, #3
@@ -25231,7 +25231,7 @@ _080ABC80:
 	movs r1, #0x40
 	rsbs r1, r1, #0
 	adds r0, r4, #0
-	bl sub_08006D14
+	bl Actor_AdvanceAnim
 	cmp r0, #0
 	beq _080ABC9C
 	movs r2, #0
@@ -25248,8 +25248,8 @@ _080ABC9E:
 	pop {r1}
 	bx r1
 
-	thumb_func_start FlightsZinger_sub_080ABCA4
-FlightsZinger_sub_080ABCA4:
+	thumb_func_start FlightsZinger_HandleMessage
+FlightsZinger_HandleMessage:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	adds r5, r1, #0
@@ -25275,12 +25275,12 @@ _080ABCCC:
 	bl FlightsZinger_sub_080A9408
 	b _080ABCE2
 _080ABCD4:
-	.word sub_080AB96C+1
+	.word FlightsZinger_StateReturnHome+1
 _080ABCD8:
-	.word sub_080AB8DC+1
+	.word FlightsZinger_StateChase+1
 _080ABCDC:
 	adds r0, r1, #0
-	bl FlightsZinger_sub_080A93F4
+	bl FlightsNpc291_StartFlicker
 _080ABCE2:
 	movs r0, #0
 	str r0, [r5, #0x20]
@@ -25323,7 +25323,7 @@ _080ABD24:
 	bx r0
 	.hword 0x0000 @ alignment padding
 _080ABD30:
-	.word sub_080ABA70+1
+	.word FlightsZinger_StateKnockedOut+1
 _080ABD34:
 	.word 0xFFFFF3FF
 _080ABD38:
@@ -25397,7 +25397,7 @@ FlightsFlitter_Init:
 _080ABDC0:
 	.word 0x0000FFD8
 _080ABDC4:
-	.word sub_080AC0F4+1
+	.word FlightsFlitter_StateWait+1
 _080ABDC8:
 	.word 0x03003680
 
@@ -25407,7 +25407,7 @@ FlightsFlitter_Update:
 	adds r4, r0, #0
 	ldr r5, [r4, #0x7c]
 	adds r1, r5, #0
-	bl FlightsFlitter_sub_080AC068
+	bl FlightsFlitter_HandleMessage
 	movs r0, #0x14
 	ldrsh r1, [r4, r0]
 	movs r0, #1
@@ -25438,8 +25438,8 @@ FlightsFlitter_Destroy:
 _080ABE08:
 	.word 0x03003680
 
-	thumb_func_start sub_080ABE0C
-sub_080ABE0C:
+	thumb_func_start FlightsFlitter_ChoosePath
+FlightsFlitter_ChoosePath:
 	push {r4, r5, lr}
 	adds r5, r1, #0
 _080ABE10:
@@ -25450,22 +25450,22 @@ _080ABE10:
 	cmp r0, r1
 	beq _080ABE10
 	adds r0, r1, #0
-	bl sub_08004918
+	bl MapNodes_FindIndexByRoom
 	adds r4, r0, #0
 	ldr r0, [r5, #0x30]
-	bl sub_08004918
+	bl MapNodes_FindIndexByRoom
 	adds r1, r0, #0
 	adds r0, r4, #0
 	movs r2, #0
-	bl sub_08004AB8
+	bl MapPath_Create
 	str r0, [r5, #0x28]
 	pop {r4, r5}
 	pop {r0}
 	bx r0
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_080ABE40
-sub_080ABE40:
+	thumb_func_start FlightsFlitter_PathToCargo
+FlightsFlitter_PathToCargo:
 	push {r4, lr}
 	sub sp, #8
 	adds r4, r1, #0
@@ -25475,16 +25475,16 @@ sub_080ABE40:
 	asrs r1, r1, #8
 	add r3, sp, #4
 	mov r2, sp
-	bl sub_0800494C
+	bl MapNodes_FindNearest
 	ldr r0, [sp, #4]
 	str r0, [r4, #0x30]
 	ldr r0, [r4, #0x2c]
-	bl sub_08004918
+	bl MapNodes_FindIndexByRoom
 	ldr r1, [sp]
 	cmp r0, r1
 	beq _080ABE72
 	movs r2, #0
-	bl sub_08004AB8
+	bl MapPath_Create
 	str r0, [r4, #0x28]
 	movs r0, #1
 	b _080ABE76
@@ -25498,8 +25498,8 @@ _080ABE76:
 	bx r1
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_080ABE80
-sub_080ABE80:
+	thumb_func_start FlightsFlitter_Animate
+FlightsFlitter_Animate:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	adds r5, r1, #0
@@ -25527,7 +25527,7 @@ _080ABEA8:
 _080ABEAC:
 	adds r0, r4, #0
 	movs r1, #0x60
-	bl sub_08006D14
+	bl Actor_AdvanceAnim
 	cmp r0, #0
 	beq _080ABECE
 	ldr r0, [r4, #0x18]
@@ -25549,8 +25549,8 @@ _080ABED0:
 	bx r1
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_080ABED8
-sub_080ABED8:
+	thumb_func_start FlightsFlitter_FollowPath
+FlightsFlitter_FollowPath:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -25563,7 +25563,7 @@ sub_080ABED8:
 	movs r0, #0
 	mov sl, r0
 	ldr r0, [r5, #0x28]
-	bl sub_08004A54
+	bl MapPath_GetAngle
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x10
 	add r1, sp, #4
@@ -25603,10 +25603,10 @@ sub_080ABED8:
 	cmp r0, #0
 	ble _080ABF76
 	adds r0, r7, #0
-	bl sub_08004D84
+	bl MapPath_StepNode
 	mov sl, r0
 	ldr r0, [r5, #0x28]
-	bl sub_08004A54
+	bl MapPath_GetAngle
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x10
 	mov r1, sp
@@ -25674,12 +25674,12 @@ _080ABFB6:
 	str r0, [r6, #4]
 	adds r0, r6, #0
 	adds r1, r5, #0
-	bl sub_080ABE80
+	bl FlightsFlitter_Animate
 	cmp r0, #0
 	bne _080AC000
 	adds r0, r6, #0
 	movs r1, #0x80
-	bl sub_08006D2C
+	bl Actor_AdvanceAnimLooped
 	ldr r0, [r5, #8]
 	cmp r0, #0
 	ble _080ABFEA
@@ -25713,17 +25713,17 @@ _080AC000:
 	bx r1
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_080AC014
-sub_080AC014:
+	thumb_func_start FlightsFlitter_MoveAtAngle
+FlightsFlitter_MoveAtAngle:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	adds r5, r1, #0
-	bl sub_080ABE80
+	bl FlightsFlitter_Animate
 	cmp r0, #0
 	bne _080AC050
 	adds r0, r4, #0
 	movs r1, #0x80
-	bl sub_08006D2C
+	bl Actor_AdvanceAnimLooped
 	ldr r0, [r5, #8]
 	cmp r0, #0
 	ble _080AC03A
@@ -25759,8 +25759,8 @@ _080AC050:
 	bx r0
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start FlightsFlitter_sub_080AC068
-FlightsFlitter_sub_080AC068:
+	thumb_func_start FlightsFlitter_HandleMessage
+FlightsFlitter_HandleMessage:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	adds r5, r1, #0
@@ -25784,17 +25784,17 @@ FlightsFlitter_sub_080AC068:
 _080AC090:
 	adds r0, r1, #0
 	movs r1, #1
-	bl sub_080A1C4C
+	bl FlightsCargo_Drop
 	b _080AC0AC
 	.hword 0x0000 @ alignment padding
 _080AC09C:
-	.word sub_080AC1D0+1
+	.word FlightsFlitter_StateChaseCargo+1
 _080AC0A0:
-	.word sub_080AC260+1
+	.word FlightsFlitter_StateReturnHome+1
 _080AC0A4:
 	adds r0, r1, #0
 	movs r1, #0
-	bl sub_080A1C4C
+	bl FlightsCargo_Drop
 _080AC0AC:
 	movs r0, #0
 	str r0, [r5, #0x20]
@@ -25802,7 +25802,7 @@ _080AC0B0:
 	ldr r0, [r5, #0x28]
 	cmp r0, #0
 	beq _080AC0BE
-	bl sub_08004BD0
+	bl MapPath_FreeRoute
 	movs r0, #0
 	str r0, [r5, #0x28]
 _080AC0BE:
@@ -25831,12 +25831,12 @@ _080AC0DE:
 _080AC0E8:
 	.word 0xFFFFF7FF
 _080AC0EC:
-	.word sub_080AC2F8+1
+	.word FlightsFlitter_StateDefeated+1
 _080AC0F0:
 	.word 0x03003680
 
-	thumb_func_start sub_080AC0F4
-sub_080AC0F4:
+	thumb_func_start FlightsFlitter_StateWait
+FlightsFlitter_StateWait:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	adds r4, r1, #0
@@ -25844,13 +25844,13 @@ sub_080AC0F4:
 	cmp r0, #0
 	bne _080AC106
 	adds r0, r5, #0
-	bl sub_080ABE0C
+	bl FlightsFlitter_ChoosePath
 _080AC106:
 	movs r2, #0xc0
 	lsls r2, r2, #1
 	adds r0, r5, #0
 	adds r1, r4, #0
-	bl sub_080ABED8
+	bl FlightsFlitter_FollowPath
 	cmp r0, #0
 	beq _080AC136
 	ldr r0, [r4, #0x30]
@@ -25873,10 +25873,10 @@ _080AC136:
 	pop {r0}
 	bx r0
 _080AC13C:
-	.word sub_080AC140+1
+	.word FlightsFlitter_StateSeekCargo+1
 
-	thumb_func_start sub_080AC140
-sub_080AC140:
+	thumb_func_start FlightsFlitter_StateSeekCargo
+FlightsFlitter_StateSeekCargo:
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	adds r6, r1, #0
@@ -25895,11 +25895,11 @@ _080AC15A:
 	movs r0, #0x8e
 	lsls r0, r0, #1
 	adds r1, r4, #0
-	bl sub_08006CCC
+	bl Actor_FindByClass
 	adds r4, r0, #0
 	cmp r4, #0
 	beq _080AC172
-	bl sub_080A1D00
+	bl FlightsCargo_CanBeStolen
 	cmp r0, #0
 	beq _080AC158
 _080AC172:
@@ -25909,7 +25909,7 @@ _080AC172:
 	adds r0, r5, #0
 	adds r1, r6, #0
 	adds r2, r4, #0
-	bl sub_080ABE40
+	bl FlightsFlitter_PathToCargo
 	adds r1, r0, #0
 	cmp r1, #0
 	beq _080AC18E
@@ -25923,20 +25923,20 @@ _080AC18E:
 	b _080AC1C6
 	.hword 0x0000 @ alignment padding
 _080AC198:
-	.word sub_080AC1D0+1
+	.word FlightsFlitter_StateChaseCargo+1
 _080AC19C:
 	ldr r0, _080AC1A4 @ =0x080AC0F5
 	str r0, [r5, #0x20]
 	str r4, [r5, #0x78]
 	b _080AC1C6
 _080AC1A4:
-	.word sub_080AC0F4+1
+	.word FlightsFlitter_StateWait+1
 _080AC1A8:
 	movs r2, #0xc0
 	lsls r2, r2, #1
 	adds r0, r5, #0
 	adds r1, r6, #0
-	bl sub_080ABED8
+	bl FlightsFlitter_FollowPath
 	cmp r0, #0
 	beq _080AC1C6
 	movs r0, #0
@@ -25951,10 +25951,10 @@ _080AC1C6:
 	pop {r0}
 	bx r0
 _080AC1CC:
-	.word sub_080AC1D0+1
+	.word FlightsFlitter_StateChaseCargo+1
 
-	thumb_func_start sub_080AC1D0
-sub_080AC1D0:
+	thumb_func_start FlightsFlitter_StateChaseCargo
+FlightsFlitter_StateChaseCargo:
 	push {r4, r5, r6, r7, lr}
 	adds r7, r0, #0
 	adds r6, r1, #0
@@ -25967,14 +25967,14 @@ sub_080AC1D0:
 	str r0, [r6, #0x38]
 	ldr r1, [r6, #0x1c]
 	adds r0, r7, #0
-	bl sub_080A5A68
+	bl Actor_DistanceSquaredTo
 	adds r5, r0, #0
 	lsls r0, r5, #8
 	bl FixedSqrt
 	adds r5, r0, #0
 	ldr r1, [r6, #0x1c]
 	adds r0, r7, #0
-	bl sub_080A5A38
+	bl Actor_GetAngleTo
 	adds r4, r0, #0
 	movs r0, #0xc0
 	lsls r0, r0, #1
@@ -26005,7 +26005,7 @@ sub_080AC1D0:
 _080AC236:
 	adds r0, r7, #0
 	adds r1, r6, #0
-	bl sub_080AC014
+	bl FlightsFlitter_MoveAtAngle
 	ldr r0, [r7, #0x78]
 	adds r0, #1
 	str r0, [r7, #0x78]
@@ -26023,10 +26023,10 @@ _080AC252:
 _080AC258:
 	.word gSineTable
 _080AC25C:
-	.word sub_080AC260+1
+	.word FlightsFlitter_StateReturnHome+1
 
-	thumb_func_start sub_080AC260
-sub_080AC260:
+	thumb_func_start FlightsFlitter_StateReturnHome
+FlightsFlitter_StateReturnHome:
 	push {r4, r5, r6, r7, lr}
 	adds r7, r0, #0
 	adds r6, r1, #0
@@ -26036,7 +26036,7 @@ sub_080AC260:
 	ldr r1, [r6, #0x34]
 	ldr r2, [r6, #0x38]
 	adds r0, r7, #0
-	bl sub_080A5A48
+	bl Vec2_DistanceSquared
 	adds r5, r0, #0
 	lsls r0, r5, #8
 	bl FixedSqrt
@@ -26044,7 +26044,7 @@ sub_080AC260:
 	ldr r1, [r6, #0x34]
 	ldr r2, [r6, #0x38]
 	adds r0, r7, #0
-	bl sub_080A5A08
+	bl Vec2_GetAngleTo
 	adds r4, r0, #0
 	movs r0, #0xc0
 	lsls r0, r0, #1
@@ -26075,7 +26075,7 @@ sub_080AC260:
 _080AC2C2:
 	adds r0, r7, #0
 	adds r1, r6, #0
-	bl sub_080AC014
+	bl FlightsFlitter_MoveAtAngle
 	ldr r0, [r7, #0x78]
 	adds r0, #1
 	str r0, [r7, #0x78]
@@ -26099,10 +26099,10 @@ _080AC2E8:
 _080AC2F0:
 	.word gSineTable
 _080AC2F4:
-	.word sub_080AC0F4+1
+	.word FlightsFlitter_StateWait+1
 
-	thumb_func_start sub_080AC2F8
-sub_080AC2F8:
+	thumb_func_start FlightsFlitter_StateDefeated
+FlightsFlitter_StateDefeated:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -26132,11 +26132,11 @@ sub_080AC2F8:
 	adds r1, r0, #0
 	adds r1, r1, r4
 	adds r0, r5, #0
-	bl sub_0801E8F0
+	bl Motion_SetVelX
 	ldr r0, [r7]
 	movs r1, #0
-	bl sub_0801E8F8
-	bl sub_08001D98
+	bl Motion_SetVelY
+	bl Random
 	mov r2, r8
 	ands r0, r2
 	cmp r0, #0
@@ -26145,7 +26145,7 @@ sub_080AC2F8:
 	movs r2, #0x2c
 	ldrsh r1, [r0, r2]
 	rsbs r1, r1, #0
-	bl sub_0801E8F0
+	bl Motion_SetVelX
 _080AC358:
 	ldr r1, [r7]
 	movs r0, #0x28
@@ -26187,7 +26187,7 @@ _080AC398:
 	ldr r1, _080AC3CC @ =0x087E0D1C
 	adds r0, r6, #0
 	movs r2, #0x60
-	bl sub_08006DB8
+	bl Actor_SetScript
 	cmp r0, #0
 	beq _080AC3BE
 	ldr r0, _080AC3D0 @ =0x080AC3D5
@@ -26203,10 +26203,10 @@ _080AC3C8:
 _080AC3CC:
 	.word 0x087E0D1C
 _080AC3D0:
-	.word sub_080AC3D4+1
+	.word FlightsFlitter_StateFallAway+1
 
-	thumb_func_start sub_080AC3D4
-sub_080AC3D4:
+	thumb_func_start FlightsFlitter_StateFallAway
+FlightsFlitter_StateFallAway:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	adds r1, r5, #4
@@ -26219,7 +26219,7 @@ sub_080AC3D4:
 	ldr r1, _080AC410 @ =0x087E0D30
 	adds r0, r5, #0
 	movs r2, #0x60
-	bl sub_08006DAC
+	bl Actor_SetScriptKeepTime
 	ldr r0, [r5, #0x18]
 	movs r1, #8
 	ldrsb r1, [r0, r1]
@@ -26228,7 +26228,7 @@ sub_080AC3D4:
 	cmp r1, r0
 	bne _080AC408
 	adds r0, r5, #0
-	bl sub_08005E0C
+	bl Actor_Destroy
 _080AC408:
 	pop {r4, r5}
 	pop {r0}
@@ -26237,8 +26237,8 @@ _080AC408:
 _080AC410:
 	.word 0x087E0D30
 
-	thumb_func_start sub_080AC414
-sub_080AC414:
+	thumb_func_start Flights_SpawnFlitter
+Flights_SpawnFlitter:
 	push {r4, r5, lr}
 	sub sp, #8
 	adds r1, r0, #0
@@ -26248,12 +26248,12 @@ sub_080AC414:
 	asrs r1, r1, #8
 	add r3, sp, #4
 	mov r2, sp
-	bl sub_080049CC
+	bl MapNodes_FindFarthest
 	movs r0, #0x93
 	lsls r0, r0, #1
 	movs r1, #0
 	movs r2, #0
-	bl sub_08005C20
+	bl Actor_Spawn
 	adds r2, r0, #0
 	movs r0, #1
 	rsbs r0, r0, #0
@@ -26269,7 +26269,7 @@ sub_080AC414:
 	str r0, [r5, #0x2c]
 	adds r0, r4, #0
 	adds r1, r5, #0
-	bl sub_080ABE0C
+	bl FlightsFlitter_ChoosePath
 	ldr r0, [r5, #0x28]
 	ldr r1, [r0, #0x18]
 	movs r2, #2
@@ -26293,8 +26293,8 @@ _080AC476:
 	bx r1
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_080AC480
-sub_080AC480:
+	thumb_func_start FlightsCargo_sub_080AC480
+FlightsCargo_sub_080AC480:
 	push {lr}
 	adds r2, r0, #0
 	ldr r3, [r2, #0x7c]
@@ -26313,9 +26313,9 @@ _080AC49A:
 	b _080AC4AC
 	.hword 0x0000 @ alignment padding
 _080AC4A0:
-	.word sub_080AC3D4+1
+	.word FlightsFlitter_StateFallAway+1
 _080AC4A4:
-	.word sub_080AC2F8+1
+	.word FlightsFlitter_StateDefeated+1
 _080AC4A8:
 	str r1, [r3, #0x20]
 	movs r0, #1
@@ -26323,8 +26323,8 @@ _080AC4AC:
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_080AC4B0
-sub_080AC4B0:
+	thumb_func_start FlightsFlitter_DropCargo
+FlightsFlitter_DropCargo:
 	ldr r3, [r0, #0x7c]
 	ldr r0, [r3, #8]
 	str r0, [r1]
@@ -26332,8 +26332,8 @@ sub_080AC4B0:
 	str r0, [r2]
 	bx lr
 
-	thumb_func_start sub_080AC4BC
-sub_080AC4BC:
+	thumb_func_start ChallengeBug313_Init
+ChallengeBug313_Init:
 	push {r4, r5, lr}
 	ldr r1, [r0, #0x18]
 	movs r4, #0
@@ -26369,28 +26369,28 @@ sub_080AC4BC:
 	orrs r1, r2
 	str r1, [r0, #0xc]
 	movs r1, #1
-	bl sub_080053E8
+	bl Actor_SetDespawnShape
 	pop {r4, r5}
 	pop {r0}
 	bx r0
 _080AC50C:
 	.word 0x0000FFD8
 
-	thumb_func_start sub_080AC510
-sub_080AC510:
+	thumb_func_start ChallengeBug313_Update
+ChallengeBug313_Update:
 	push {lr}
 	movs r1, #0x40
-	bl sub_08006D44
+	bl Actor_AdvanceAnimPingPong
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_080AC51C
-sub_080AC51C:
+	thumb_func_start ChallengeBug313_Destroy
+ChallengeBug313_Destroy:
 	bx lr
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_080AC520
-sub_080AC520:
+	thumb_func_start ChallengeBug_Burst
+ChallengeBug_Burst:
 	push {r4, r5, r6, lr}
 	adds r4, r0, #0
 	ldr r0, _080AC584 @ =0x0300368C
@@ -26433,7 +26433,7 @@ sub_080AC520:
 	movs r1, #0x46
 	strb r1, [r0]
 	adds r0, r4, #0
-	bl sub_08005E0C
+	bl Actor_Destroy
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
@@ -26442,8 +26442,8 @@ _080AC584:
 _080AC588:
 	.word 0xFFFFF600
 
-	thumb_func_start sub_080AC58C
-sub_080AC58C:
+	thumb_func_start ChallengeTarget_Init
+ChallengeTarget_Init:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	ldr r0, [r4, #0x18]
@@ -26472,7 +26472,7 @@ sub_080AC58C:
 	str r0, [r4, #0x24]
 	adds r0, r4, #0
 	movs r1, #1
-	bl sub_080053E8
+	bl Actor_SetDespawnShape
 	movs r0, #0x34
 	movs r1, #8
 	bl AllocA
@@ -26482,7 +26482,7 @@ sub_080AC58C:
 	str r5, [r4, #0x7c]
 	adds r0, r4, #0
 	adds r1, r5, #0
-	bl sub_080AC70C
+	bl ChallengeTarget_ChooseEntry
 	movs r0, #0xa6
 	lsls r0, r0, #1
 	bl Sprite_CreateDefault
@@ -26494,7 +26494,7 @@ sub_080AC58C:
 	adds r1, #1
 	ldrb r2, [r2, #0x11]
 	adds r2, #1
-	bl sub_0800B574
+	bl Sprite_CopyAttributes
 	movs r4, #0
 _080AC5FE:
 	ldr r0, _080AC630 @ =0x0000014B
@@ -26508,7 +26508,7 @@ _080AC5FE:
 	ldrsh r0, [r1, r2]
 	movs r1, #8
 	movs r2, #1
-	bl sub_0800B574
+	bl Sprite_CopyAttributes
 	adds r4, #1
 	cmp r4, #1
 	ble _080AC5FE
@@ -26519,16 +26519,16 @@ _080AC5FE:
 _080AC628:
 	.word 0x0000FFF6
 _080AC62C:
-	.word sub_080AC7D0+1
+	.word ChallengeTarget_StateFly+1
 _080AC630:
 	.word 0x0000014B
 
-	thumb_func_start sub_080AC634
-sub_080AC634:
+	thumb_func_start ChallengeTarget_Update
+ChallengeTarget_Update:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r1, [r4, #0x7c]
-	bl sub_080AC654
+	bl ChallengeTarget_Draw
 	ldr r2, [r4, #0x20]
 	ldr r1, [r4, #0x7c]
 	adds r0, r4, #0
@@ -26538,13 +26538,13 @@ sub_080AC634:
 	bx r0
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_080AC650
-sub_080AC650:
+	thumb_func_start ChallengeTarget_Destroy
+ChallengeTarget_Destroy:
 	bx lr
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_080AC654
-sub_080AC654:
+	thumb_func_start ChallengeTarget_Draw
+ChallengeTarget_Draw:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -26584,7 +26584,7 @@ _080AC66C:
 	movs r5, #0
 	ldrsh r0, [r3, r5]
 	movs r3, #0
-	bl sub_08008FEC
+	bl Sprite_Draw
 	adds r3, r4, #0
 	cmp r3, #0
 	bgt _080AC66C
@@ -26627,7 +26627,7 @@ _080AC6E6:
 	ldr r1, [r6, #4]
 	ldr r2, [r6, #8]
 	movs r3, #0
-	bl sub_08008FEC
+	bl Sprite_Draw
 	pop {r3, r4, r5}
 	mov r8, r3
 	mov sb, r4
@@ -26639,8 +26639,8 @@ _080AC6E6:
 _080AC708:
 	.word 0x03000140
 
-	thumb_func_start sub_080AC70C
-sub_080AC70C:
+	thumb_func_start ChallengeTarget_ChooseEntry
+ChallengeTarget_ChooseEntry:
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	adds r4, r1, #0
@@ -26670,7 +26670,7 @@ sub_080AC70C:
 	lsls r0, r0, #8
 	str r0, [r4, #0x20]
 	str r0, [r4, #0x24]
-	bl sub_08001D98
+	bl Random
 	movs r1, #1
 	ands r1, r0
 	str r1, [r4, #0x10]
@@ -26687,10 +26687,10 @@ sub_080AC70C:
 _080AC768:
 	.word 0xFFFFF7FF
 _080AC76C:
-	.word sub_080AC7D0+1
+	.word ChallengeTarget_StateFly+1
 
-	thumb_func_start sub_080AC770
-sub_080AC770:
+	thumb_func_start ChallengeTarget_DrawScaled
+ChallengeTarget_DrawScaled:
 	push {r4, lr}
 	adds r4, r1, #0
 	ldr r0, [r4, #0x24]
@@ -26724,7 +26724,7 @@ _080AC792:
 	ldr r1, [r4, #0x18]
 	ldr r2, [r4, #0x1c]
 	movs r3, #0x80
-	bl sub_08008FEC
+	bl Sprite_Draw
 	b _080AC7CA
 	.hword 0x0000 @ alignment padding
 _080AC7B8:
@@ -26735,14 +26735,14 @@ _080AC7BC:
 	movs r1, #0
 	movs r2, #0
 	movs r3, #0x40
-	bl sub_08008FEC
+	bl Sprite_Draw
 _080AC7CA:
 	pop {r4}
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_080AC7D0
-sub_080AC7D0:
+	thumb_func_start ChallengeTarget_StateFly
+ChallengeTarget_StateFly:
 	push {r4, r5, r6, lr}
 	adds r6, r0, #0
 	adds r5, r1, #0
@@ -26855,7 +26855,7 @@ _080AC87E:
 _080AC8A6:
 	adds r0, r6, #0
 	adds r1, r5, #0
-	bl sub_080AC70C
+	bl ChallengeTarget_ChooseEntry
 _080AC8AE:
 	ldr r1, _080AC8F8 @ =gSineTable
 	ldr r0, [r6, #0x78]
@@ -26871,7 +26871,7 @@ _080AC8AE:
 	str r0, [r5, #0x24]
 	adds r0, r6, #0
 	adds r1, r5, #0
-	bl sub_080AC770
+	bl ChallengeTarget_DrawScaled
 	ldr r0, [r5, #0x18]
 	str r0, [r6]
 	ldr r0, [r5, #0x1c]
@@ -26896,10 +26896,10 @@ _080AC8F4:
 _080AC8F8:
 	.word gSineTable
 _080AC8FC:
-	.word sub_080AC900+1
+	.word ChallengeTarget_StateHit+1
 
-	thumb_func_start sub_080AC900
-sub_080AC900:
+	thumb_func_start ChallengeTarget_StateHit
+ChallengeTarget_StateHit:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	adds r4, r1, #0
@@ -26944,7 +26944,7 @@ _080AC942:
 _080AC94E:
 	adds r0, r5, #0
 	adds r1, r4, #0
-	bl sub_080AC770
+	bl ChallengeTarget_DrawScaled
 	ldr r0, [r4, #0x18]
 	str r0, [r5]
 	ldr r0, [r4, #0x1c]
@@ -26955,10 +26955,10 @@ _080AC94E:
 	pop {r0}
 	bx r0
 _080AC968:
-	.word sub_080AC96C+1
+	.word ChallengeTarget_StateLeave+1
 
-	thumb_func_start sub_080AC96C
-sub_080AC96C:
+	thumb_func_start ChallengeTarget_StateLeave
+ChallengeTarget_StateLeave:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	adds r4, r1, #0
@@ -26992,7 +26992,7 @@ _080AC98E:
 _080AC9A4:
 	adds r0, r5, #0
 	adds r1, r4, #0
-	bl sub_080AC770
+	bl ChallengeTarget_DrawScaled
 	ldr r0, [r4, #0x18]
 	str r0, [r5]
 	ldr r0, [r4, #0x1c]
@@ -27006,10 +27006,10 @@ _080AC9A4:
 _080AC9C0:
 	.word 0xFFFFF7FF
 _080AC9C4:
-	.word sub_080AC7D0+1
+	.word ChallengeTarget_StateFly+1
 
-	thumb_func_start sub_080AC9C8
-sub_080AC9C8:
+	thumb_func_start ChallengeTarget_WasHit
+ChallengeTarget_WasHit:
 	push {lr}
 	ldr r1, _080AC9E0 @ =0x0300368C
 	ldr r2, [r1]
@@ -27017,15 +27017,15 @@ sub_080AC9C8:
 	adds r1, #1
 	str r1, [r2, #0x6c]
 	ldr r1, [r0, #0x7c]
-	bl sub_080AC70C
+	bl ChallengeTarget_ChooseEntry
 	pop {r0}
 	bx r0
 	.hword 0x0000 @ alignment padding
 _080AC9E0:
 	.word 0x0300368C
 
-	thumb_func_start sub_080AC9E4
-sub_080AC9E4:
+	thumb_func_start KlubbaChallenge_UpdateTimer
+KlubbaChallenge_UpdateTimer:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -27120,7 +27120,7 @@ _080ACA82:
 _080ACA90:
 	ldr r0, [r1]
 	movs r1, #0xfa
-	bl sub_080D1D58
+	bl __divsi3
 	adds r4, r0, #0
 	movs r0, #0x5a
 	subs r4, r0, r4
@@ -27185,12 +27185,12 @@ _080ACAD6:
 	pop {r0}
 	bx r0
 _080ACB18:
-	.word sub_080AC900+1
+	.word ChallengeTarget_StateHit+1
 _080ACB1C:
 	.word 0x080D6958
 
-	thumb_func_start sub_080ACB20
-sub_080ACB20:
+	thumb_func_start ChallengeWalker_UpdateSfx
+ChallengeWalker_UpdateSfx:
 	push {r4, lr}
 	adds r3, r0, #0
 	movs r4, #1
@@ -27259,26 +27259,26 @@ _080ACB98:
 _080ACB9C:
 	.word 0x00015F90
 
-	thumb_func_start sub_080ACBA0
-sub_080ACBA0:
+	thumb_func_start ChallengeWalker_StartStunned
+ChallengeWalker_StartStunned:
 	ldr r1, _080ACBA8 @ =0x080ACEFD
 	str r1, [r0, #0x20]
 	bx lr
 	.hword 0x0000 @ alignment padding
 _080ACBA8:
-	.word sub_080ACEFC+1
+	.word ChallengeWalker_StateStunned+1
 
-	thumb_func_start sub_080ACBAC
-sub_080ACBAC:
+	thumb_func_start ChallengeWalker_StartWander
+ChallengeWalker_StartWander:
 	ldr r1, _080ACBB4 @ =0x080ACF21
 	str r1, [r0, #0x20]
 	bx lr
 	.hword 0x0000 @ alignment padding
 _080ACBB4:
-	.word sub_080ACF20+1
+	.word ChallengeWalker_StateWander+1
 
-	thumb_func_start sub_080ACBB8
-sub_080ACBB8:
+	thumb_func_start ChallengeWalker_Init
+ChallengeWalker_Init:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	ldr r0, [r4, #0x18]
@@ -27305,7 +27305,7 @@ sub_080ACBB8:
 	strb r0, [r1, #0x10]
 	adds r0, r4, #0
 	movs r1, #1
-	bl sub_080053E8
+	bl Actor_SetDespawnShape
 	movs r0, #0x28
 	movs r1, #8
 	bl AllocA
@@ -27314,7 +27314,7 @@ sub_080ACBB8:
 	str r0, [r4, #0x20]
 	str r5, [r4, #0x7c]
 	movs r0, #0
-	bl sub_080048E4
+	bl MapNodes_FindByRoom
 	movs r2, #2
 	ldrsh r1, [r0, r2]
 	lsls r1, r1, #8
@@ -27337,12 +27337,12 @@ sub_080ACBB8:
 _080ACC2C:
 	.word 0x0000FFD8
 _080ACC30:
-	.word sub_080ACF20+1
+	.word ChallengeWalker_StateWander+1
 _080ACC34:
 	.word 0xFFFFF7FF
 
-	thumb_func_start sub_080ACC38
-sub_080ACC38:
+	thumb_func_start ChallengeWalker_Update
+ChallengeWalker_Update:
 	push {lr}
 	ldr r2, [r0, #0x20]
 	ldr r1, [r0, #0x7c]
@@ -27351,13 +27351,13 @@ sub_080ACC38:
 	bx r0
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_080ACC48
-sub_080ACC48:
+	thumb_func_start ChallengeWalker_Destroy
+ChallengeWalker_Destroy:
 	bx lr
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_080ACC4C
-sub_080ACC4C:
+	thumb_func_start ChallengeWalker_SetFacing
+ChallengeWalker_SetFacing:
 	push {lr}
 	adds r2, r0, #0
 	adds r3, r1, #0
@@ -27436,8 +27436,8 @@ _080ACCE0:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_080ACCE4
-sub_080ACCE4:
+	thumb_func_start ChallengeWalker_FollowPath
+ChallengeWalker_FollowPath:
 	push {r4, r5, r6, lr}
 	mov r6, r8
 	push {r6}
@@ -27446,11 +27446,11 @@ sub_080ACCE4:
 	adds r6, r2, #0
 	mov r8, r3
 	ldr r0, [r5]
-	bl sub_08004A54
-	bl sub_08024E74
+	bl MapPath_GetAngle
+	bl Angle8_ToDir8
 	adds r1, r0, #0
 	adds r0, r4, #0
-	bl sub_080ACC4C
+	bl ChallengeWalker_SetFacing
 	ldr r1, [r5]
 	ldr r0, [r1]
 	str r0, [r4]
@@ -27458,18 +27458,18 @@ sub_080ACCE4:
 	str r0, [r4, #4]
 	adds r0, r4, #0
 	adds r1, r6, #0
-	bl sub_08006D2C
+	bl Actor_AdvanceAnimLooped
 	ldr r0, [r5]
 	mov r1, r8
-	bl sub_08004DD4
+	bl MapPath_Move
 	pop {r3}
 	mov r8, r3
 	pop {r4, r5, r6}
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_080ACD28
-sub_080ACD28:
+	thumb_func_start ChallengeWalker_GetNode
+ChallengeWalker_GetNode:
 	push {lr}
 	cmp r1, #0
 	beq _080ACD3C
@@ -27493,31 +27493,31 @@ _080ACD48:
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_080ACD4C
-sub_080ACD4C:
+	thumb_func_start ChallengeWalker_StartPath
+ChallengeWalker_StartPath:
 	push {r4, r5, r6, lr}
 	adds r4, r1, #0
 	ldr r0, [r4, #4]
 	ldr r1, [r4, #8]
-	bl sub_080ACD28
+	bl ChallengeWalker_GetNode
 	adds r6, r0, #0
 	ldr r0, [r4, #4]
-	bl sub_08004918
+	bl MapNodes_FindIndexByRoom
 	adds r5, r0, #0
 	adds r0, r6, #0
-	bl sub_08004918
+	bl MapNodes_FindIndexByRoom
 	adds r1, r0, #0
 	adds r0, r5, #0
 	movs r2, #0
-	bl sub_08004AB8
+	bl MapPath_Create
 	str r0, [r4]
 	str r6, [r4, #4]
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_080ACD7C
-sub_080ACD7C:
+	thumb_func_start ChallengeWalker_IsWithinRange
+ChallengeWalker_IsWithinRange:
 	adds r3, r0, #0
 	ldr r0, _080ACDA4 @ =0x0300368C
 	ldr r0, [r0]
@@ -27541,8 +27541,8 @@ sub_080ACD7C:
 _080ACDA4:
 	.word 0x0300368C
 
-	thumb_func_start sub_080ACDA8
-sub_080ACDA8:
+	thumb_func_start ChallengeWalker_FaceTarget
+ChallengeWalker_FaceTarget:
 	push {lr}
 	adds r3, r0, #0
 	ldr r0, _080ACDE0 @ =0x0300368C
@@ -27573,10 +27573,10 @@ sub_080ACDA8:
 _080ACDE0:
 	.word 0x0300368C
 
-	thumb_func_start sub_080ACDE4
-sub_080ACDE4:
+	thumb_func_start ChallengeWalker_IsTargetNear
+ChallengeWalker_IsTargetNear:
 	push {lr}
-	bl sub_080ACD7C
+	bl ChallengeWalker_IsWithinRange
 	ldr r1, _080ACDF4 @ =0x00003FFF
 	cmp r0, r1
 	ble _080ACDF8
@@ -27591,10 +27591,10 @@ _080ACDFA:
 	bx r1
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_080ACE00
-sub_080ACE00:
+	thumb_func_start ChallengeWalker_IsTargetInReach
+ChallengeWalker_IsTargetInReach:
 	push {lr}
-	bl sub_080ACD7C
+	bl ChallengeWalker_IsWithinRange
 	movs r1, #0x9c
 	lsls r1, r1, #2
 	cmp r0, r1
@@ -27607,8 +27607,8 @@ _080ACE14:
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_080ACE18
-sub_080ACE18:
+	thumb_func_start ChallengeWalker_ChooseNextNode
+ChallengeWalker_ChooseNextNode:
 	push {r4, r5, r6, r7, lr}
 	adds r7, r1, #0
 	ldr r0, _080ACE88 @ =0x0300368C
@@ -27616,17 +27616,17 @@ sub_080ACE18:
 	ldr r6, [r0, #0x30]
 	ldr r0, [r7, #4]
 	movs r1, #1
-	bl sub_080ACD28
+	bl ChallengeWalker_GetNode
 	adds r5, r0, #0
 	ldr r0, [r7, #4]
 	movs r1, #0
-	bl sub_080ACD28
+	bl ChallengeWalker_GetNode
 	adds r4, r0, #0
 	adds r0, r5, #0
-	bl sub_080048E4
+	bl MapNodes_FindByRoom
 	adds r5, r0, #0
 	adds r0, r4, #0
-	bl sub_080048E4
+	bl MapNodes_FindByRoom
 	ldr r3, [r6]
 	asrs r3, r3, #8
 	movs r1, #2
@@ -27672,8 +27672,8 @@ _080ACE8E:
 	bx r0
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_080ACE98
-sub_080ACE98:
+	thumb_func_start ChallengeWalker_UpdateSpeed
+ChallengeWalker_UpdateSpeed:
 	push {r4, lr}
 	adds r4, r1, #0
 	ldr r1, [r0, #0x20]
@@ -27691,7 +27691,7 @@ sub_080ACE98:
 	b _080ACED4
 	.hword 0x0000 @ alignment padding
 _080ACEB8:
-	.word sub_080ACF20+1
+	.word ChallengeWalker_StateWander+1
 _080ACEBC:
 	.word 0x0300368C
 _080ACEC0:
@@ -27727,8 +27727,8 @@ _080ACEDA:
 _080ACEF8:
 	.word 0x0300368C
 
-	thumb_func_start sub_080ACEFC
-sub_080ACEFC:
+	thumb_func_start ChallengeWalker_StateStunned
+ChallengeWalker_StateStunned:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, [r4, #0xc]
@@ -27739,7 +27739,7 @@ sub_080ACEFC:
 	beq _080ACF1A
 	adds r0, r4, #0
 	movs r1, #5
-	bl sub_080ACC4C
+	bl ChallengeWalker_SetFacing
 	ldr r1, [r4, #0x18]
 	movs r0, #0
 	strh r0, [r1, #0x16]
@@ -27748,18 +27748,18 @@ _080ACF1A:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_080ACF20
-sub_080ACF20:
+	thumb_func_start ChallengeWalker_StateWander
+ChallengeWalker_StateWander:
 	push {r4, r5, r6, lr}
 	adds r4, r0, #0
 	adds r5, r1, #0
-	bl sub_080ACE98
+	bl ChallengeWalker_UpdateSpeed
 	ldr r0, [r4, #0x78]
 	cmp r0, #0
 	bne _080ACF42
 	adds r0, r4, #0
 	adds r1, r5, #0
-	bl sub_080ACD4C
+	bl ChallengeWalker_StartPath
 	movs r0, #0x32
 	bl RandomBelow
 	adds r0, #0x78
@@ -27777,7 +27777,7 @@ _080ACF42:
 _080ACF54:
 	adds r0, r4, #0
 	adds r1, r5, #0
-	bl sub_080ACE00
+	bl ChallengeWalker_IsTargetInReach
 	cmp r0, #0
 	beq _080ACF6E
 	ldr r0, [r4, #0x20]
@@ -27792,7 +27792,7 @@ _080ACF6E:
 	ldr r3, [r5, #0xc]
 	adds r0, r4, #0
 	adds r1, r5, #0
-	bl sub_080ACCE4
+	bl ChallengeWalker_FollowPath
 	cmp r0, #0
 	beq _080ACFAC
 	ldr r1, [r4, #0x78]
@@ -27801,7 +27801,7 @@ _080ACF6E:
 	blt _080ACFA4
 	adds r0, r4, #0
 	adds r1, r5, #0
-	bl sub_080ACDE4
+	bl ChallengeWalker_IsTargetNear
 	cmp r0, #0
 	beq _080ACFA4
 	ldr r0, _080ACFA0 @ =0x080ACFB9
@@ -27810,35 +27810,35 @@ _080ACF6E:
 	str r0, [r4, #0x78]
 	b _080ACFAC
 _080ACF9C:
-	.word sub_080AD054+1
+	.word ChallengeWalker_StateAttack+1
 _080ACFA0:
-	.word sub_080ACFB8+1
+	.word ChallengeWalker_StateChase+1
 _080ACFA4:
 	adds r0, r4, #0
 	adds r1, r5, #0
-	bl sub_080ACD4C
+	bl ChallengeWalker_StartPath
 _080ACFAC:
 	adds r0, r4, #0
-	bl sub_080ACB20
+	bl ChallengeWalker_UpdateSfx
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_080ACFB8
-sub_080ACFB8:
+	thumb_func_start ChallengeWalker_StateChase
+ChallengeWalker_StateChase:
 	push {r4, r5, r6, lr}
 	adds r4, r0, #0
 	adds r5, r1, #0
-	bl sub_080ACE98
+	bl ChallengeWalker_UpdateSpeed
 	ldr r0, [r4, #0x78]
 	cmp r0, #0
 	bne _080ACFE2
 	adds r0, r4, #0
 	adds r1, r5, #0
-	bl sub_080ACE18
+	bl ChallengeWalker_ChooseNextNode
 	adds r0, r4, #0
 	adds r1, r5, #0
-	bl sub_080ACD4C
+	bl ChallengeWalker_StartPath
 	movs r0, #0x28
 	bl RandomBelow
 	adds r0, #0x78
@@ -27856,7 +27856,7 @@ _080ACFE2:
 _080ACFF4:
 	adds r0, r4, #0
 	adds r1, r5, #0
-	bl sub_080ACE00
+	bl ChallengeWalker_IsTargetInReach
 	cmp r0, #0
 	beq _080AD00E
 	ldr r0, [r4, #0x20]
@@ -27871,7 +27871,7 @@ _080AD00E:
 	ldr r3, [r5, #0xc]
 	adds r0, r4, #0
 	adds r1, r5, #0
-	bl sub_080ACCE4
+	bl ChallengeWalker_FollowPath
 	cmp r0, #0
 	beq _080AD048
 	ldr r1, [r4, #0x78]
@@ -27884,25 +27884,25 @@ _080AD00E:
 	str r0, [r4, #0x78]
 	b _080AD048
 _080AD030:
-	.word sub_080AD054+1
+	.word ChallengeWalker_StateAttack+1
 _080AD034:
-	.word sub_080ACF20+1
+	.word ChallengeWalker_StateWander+1
 _080AD038:
 	adds r0, r4, #0
 	adds r1, r5, #0
-	bl sub_080ACE18
+	bl ChallengeWalker_ChooseNextNode
 	adds r0, r4, #0
 	adds r1, r5, #0
-	bl sub_080ACD4C
+	bl ChallengeWalker_StartPath
 _080AD048:
 	adds r0, r4, #0
-	bl sub_080ACB20
+	bl ChallengeWalker_UpdateSfx
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_080AD054
-sub_080AD054:
+	thumb_func_start ChallengeWalker_StateAttack
+ChallengeWalker_StateAttack:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	adds r5, r1, #0
@@ -27910,7 +27910,7 @@ sub_080AD054:
 	cmp r0, #0
 	bne _080AD0B2
 	adds r0, r4, #0
-	bl sub_080ACDA8
+	bl ChallengeWalker_FaceTarget
 	adds r2, r0, #0
 	ldr r0, [r4, #0xc]
 	movs r1, #2
@@ -27964,7 +27964,7 @@ _080AD0B2:
 	asrs r0, r0, #0x18
 	cmp r0, #5
 	bne _080AD0EE
-	bl sub_08001D98
+	bl Random
 	movs r1, #1
 	ands r1, r0
 	cmp r1, #0
@@ -27994,7 +27994,7 @@ _080AD0EE:
 _080AD0FA:
 	adds r0, r4, #0
 	movs r1, #0x50
-	bl sub_08006D14
+	bl Actor_AdvanceAnim
 	cmp r0, #0
 	beq _080AD11A
 	ldr r0, [r4, #0xc]
@@ -28014,8 +28014,8 @@ _080AD11A:
 _080AD120:
 	.word 0xFFFFF7FF
 
-	thumb_func_start sub_080AD124
-sub_080AD124:
+	thumb_func_start KlubbaChallenge_Main
+KlubbaChallenge_Main:
 	push {lr}
 	bl Snd_StopSong
 	bl Sfx_StopAll
@@ -28027,7 +28027,7 @@ sub_080AD124:
 	ldrsh r0, [r0, r1]
 	bl Room_LoadObjectList
 	movs r0, #0x27
-	bl sub_080045A8
+	bl MapNodes_Load
 	bl LoopSfx_Init
 	bl ObjPalette_ResetAll
 	movs r0, #0x38
@@ -28035,8 +28035,8 @@ sub_080AD124:
 	bl SpriteSystem_Init
 	bl Effects_Init
 	movs r0, #0x20
-	bl sub_080057D4
-	bl sub_080AD250
+	bl Actors_Init
+	bl KlubbaChallenge_Init
 	bl AdvanceFrame
 	movs r0, #0xf
 	bl Snd_RequestSong
@@ -28048,10 +28048,10 @@ _080AD17C:
 	.word gBackground
 _080AD180:
 	bl AdvanceFrame
-	bl sub_080AD238
+	bl KlubbaChallenge_VBlank
 	bl UpdateKeys
-	bl sub_0800594C
-	bl sub_080AD734
+	bl Actors_UpdateAll
+	bl KlubbaChallenge_Update
 	ldr r0, _080AD204 @ =gGamePaused
 	ldrb r0, [r0]
 	cmp r0, #0
@@ -28059,8 +28059,8 @@ _080AD180:
 	bl Camera_Update
 _080AD1A0:
 	bl Effect_Update
-	bl sub_08005B3C
-	bl sub_0800A2E4
+	bl Actors_DrawAll
+	bl Sprites_BuildOam
 	bl Oam_FinishFrame
 	bl LoopSfx_UpdateAll
 	ldr r0, _080AD208 @ =0x0300368C
@@ -28081,8 +28081,8 @@ _080AD1BE:
 	movs r0, #0
 	bl ObjPalettes_SetBrightness
 	bl AdvanceFrame
-	bl sub_0801FD48
-	bl sub_080AD238
+	bl RoomFx_Reset
+	bl KlubbaChallenge_VBlank
 	ldr r0, _080AD208 @ =0x0300368C
 	ldr r1, [r0]
 	adds r0, r1, #0
@@ -28124,8 +28124,8 @@ _080AD230:
 _080AD234:
 	.word 0x0300368C
 
-	thumb_func_start sub_080AD238
-sub_080AD238:
+	thumb_func_start KlubbaChallenge_VBlank
+KlubbaChallenge_VBlank:
 	push {lr}
 	bl BgPalette_Flush
 	bl ObjPalette_Flush
@@ -28135,8 +28135,8 @@ sub_080AD238:
 	bx r0
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_080AD250
-sub_080AD250:
+	thumb_func_start KlubbaChallenge_Init
+KlubbaChallenge_Init:
 	push {r4, r5, r6, lr}
 	ldr r6, _080AD2CC @ =0x0300368C
 	movs r0, #0x88
@@ -28162,13 +28162,13 @@ sub_080AD250:
 	ldr r0, _080AD2D4 @ =0x0000014D
 	bl AnimBank_Load
 	adds r0, r5, #0
-	bl sub_0800ABD4
+	bl SharedTiles_Load
 	adds r0, r4, #0
-	bl sub_0800ABD4
+	bl SharedTiles_Load
 	ldr r0, _080AD2D8 @ =0x0000012F
 	movs r1, #0xaa
 	movs r2, #0xcd
-	bl sub_08005C20
+	bl Actor_Spawn
 	ldr r3, [r6]
 	ldr r2, _080AD2DC @ =0x0300016C
 	movs r1, #0x9c
@@ -28176,7 +28176,7 @@ sub_080AD250:
 	ldr r0, [r2]
 	adds r0, r0, r1
 	str r0, [r3, #0x30]
-	bl sub_08024D00
+	bl ChallengeKong_Start
 	ldr r0, _080AD2E0 @ =gGameState
 	adds r0, #0x80
 	ldr r0, [r0]
@@ -28185,7 +28185,7 @@ sub_080AD250:
 	ldr r0, [r6]
 	ldr r0, [r0, #0x30]
 	movs r1, #0x10
-	bl sub_08024D40
+	bl WorldMapKong_SetScale
 	b _080AD2EE
 _080AD2CC:
 	.word 0x0300368C
@@ -28203,13 +28203,13 @@ _080AD2E4:
 	ldr r0, [r6]
 	ldr r0, [r0, #0x30]
 	movs r1, #0xf
-	bl sub_08024D40
+	bl WorldMapKong_SetScale
 _080AD2EE:
 	movs r0, #0x9c
 	lsls r0, r0, #1
 	movs r1, #0
 	movs r2, #0
-	bl sub_08005C20
+	bl Actor_Spawn
 	ldr r4, _080AD490 @ =0x0300368C
 	ldr r2, [r4]
 	ldr r5, _080AD494 @ =0x0300016C
@@ -28219,14 +28219,14 @@ _080AD2EE:
 	adds r0, r0, r1
 	str r0, [r2, #0x34]
 	ldr r0, [r2, #0x30]
-	bl sub_08000440
+	bl Camera_SetTargetObject
 	movs r0, #1
-	bl sub_0800044C
+	bl Camera_SetStyle
 	movs r0, #2
 	bl Camera_Init
 	movs r0, #0
 	movs r1, #0
-	bl sub_08000498
+	bl Camera_SetOffset
 	movs r0, #0xa5
 	lsls r0, r0, #1
 	bl Sprite_CreateDefault
@@ -28237,7 +28237,7 @@ _080AD2EE:
 	ldrsh r0, [r1, r2]
 	movs r1, #4
 	movs r2, #0
-	bl sub_0800B574
+	bl Sprite_CopyAttributes
 	ldr r2, _080AD498 @ =0x04000050
 	ldr r1, _080AD49C @ =0x00001B04
 	adds r0, r1, #0
@@ -28283,28 +28283,28 @@ _080AD2EE:
 	ldrsh r0, [r1, r2]
 	movs r1, #0
 	movs r2, #0
-	bl sub_0800B574
+	bl Sprite_CopyAttributes
 	ldr r0, [r4]
 	adds r0, #0x5e
 	movs r1, #0
 	ldrsh r0, [r0, r1]
 	movs r1, #0
 	movs r2, #0
-	bl sub_0800B574
+	bl Sprite_CopyAttributes
 	ldr r0, [r4]
 	adds r0, #0x60
 	movs r2, #0
 	ldrsh r0, [r0, r2]
 	movs r1, #0
 	movs r2, #0
-	bl sub_0800B574
+	bl Sprite_CopyAttributes
 	ldr r0, [r4]
 	adds r0, #0x62
 	movs r1, #0
 	ldrsh r0, [r0, r1]
 	movs r1, #0
 	movs r2, #0
-	bl sub_0800B574
+	bl Sprite_CopyAttributes
 	movs r0, #0x18
 	bl Sprite_CreateDefault
 	ldr r1, [r4]
@@ -28321,14 +28321,14 @@ _080AD2EE:
 	ldrsh r0, [r1, r2]
 	movs r1, #0
 	movs r2, #0
-	bl sub_0800B574
+	bl Sprite_CopyAttributes
 	ldr r0, [r4]
 	adds r0, #0x66
 	movs r1, #0
 	ldrsh r0, [r0, r1]
 	movs r1, #0
 	movs r2, #0
-	bl sub_0800B574
+	bl Sprite_CopyAttributes
 	ldr r0, _080AD4B0 @ =0x00000444
 	movs r1, #8
 	bl AllocA
@@ -28340,7 +28340,7 @@ _080AD41C:
 	ldr r0, _080AD4B4 @ =0x00000137
 	movs r1, #0xa0
 	movs r2, #0x73
-	bl sub_08005C20
+	bl Actor_Spawn
 	ldr r5, _080AD490 @ =0x0300368C
 	ldr r1, [r5]
 	ldr r1, [r1, #0x38]
@@ -28354,7 +28354,7 @@ _080AD41C:
 	adds r4, #1
 	cmp r4, #6
 	ble _080AD41C
-	bl sub_080ADE00
+	bl KlubbaChallenge_InitStars
 	movs r0, #0xc8
 	lsls r0, r0, #1
 	bl RandomBelow
@@ -28413,8 +28413,8 @@ _080AD4B4:
 _080AD4B8:
 	.word 0x00000119
 
-	thumb_func_start sub_080AD4BC
-sub_080AD4BC:
+	thumb_func_start KlubbaChallenge_DrawFrame
+KlubbaChallenge_DrawFrame:
 	push {lr}
 	ldr r0, _080AD4D8 @ =0x0300368C
 	ldr r0, [r0]
@@ -28424,15 +28424,15 @@ sub_080AD4BC:
 	movs r1, #0xd4
 	movs r2, #0x78
 	movs r3, #0
-	bl sub_08008FEC
+	bl Sprite_Draw
 	pop {r0}
 	bx r0
 	.hword 0x0000 @ alignment padding
 _080AD4D8:
 	.word 0x0300368C
 
-	thumb_func_start sub_080AD4DC
-sub_080AD4DC:
+	thumb_func_start KlubbaChallenge_DrawCountdown
+KlubbaChallenge_DrawCountdown:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -28494,26 +28494,26 @@ _080AD53C:
 	movs r1, #0
 	ldrsh r0, [r0, r1]
 	mov r1, r8
-	bl sub_0800B608
+	bl Sprite_SetFrame
 	ldr r0, [r5]
 	adds r0, #0x5e
 	movs r1, #0
 	ldrsh r0, [r0, r1]
 	movs r1, #0xa0
 	lsls r1, r1, #4
-	bl sub_0800B608
+	bl Sprite_SetFrame
 	ldr r0, [r5]
 	adds r0, #0x60
 	movs r1, #0
 	ldrsh r0, [r0, r1]
 	lsls r1, r7, #8
-	bl sub_0800B608
+	bl Sprite_SetFrame
 	ldr r0, [r5]
 	adds r0, #0x62
 	movs r1, #0
 	ldrsh r0, [r0, r1]
 	lsls r1, r4, #8
-	bl sub_0800B608
+	bl Sprite_SetFrame
 	cmp r6, #0
 	bne _080AD62E
 	cmp r7, #0
@@ -28531,7 +28531,7 @@ _080AD53C:
 	movs r1, #0x73
 	movs r2, #0x14
 	movs r3, #0x40
-	bl sub_08008FEC
+	bl Sprite_Draw
 	ldr r0, [r5]
 	adds r0, #0x5e
 	movs r1, #0
@@ -28539,7 +28539,7 @@ _080AD53C:
 	movs r1, #0x7c
 	movs r2, #0x14
 	movs r3, #0x40
-	bl sub_08008FEC
+	bl Sprite_Draw
 	ldr r0, [r5]
 	adds r0, #0x60
 	movs r1, #0
@@ -28547,7 +28547,7 @@ _080AD53C:
 	movs r1, #0x85
 	movs r2, #0x14
 	movs r3, #0x40
-	bl sub_08008FEC
+	bl Sprite_Draw
 	ldr r0, [r5]
 	adds r0, #0x62
 	movs r1, #0
@@ -28555,7 +28555,7 @@ _080AD53C:
 	movs r1, #0x8e
 	movs r2, #0x14
 	movs r3, #0x40
-	bl sub_08008FEC
+	bl Sprite_Draw
 	b _080AD678
 	.hword 0x0000 @ alignment padding
 _080AD5DC:
@@ -28570,7 +28570,7 @@ _080AD5E4:
 	movs r1, #0x73
 	movs r2, #0x14
 	movs r3, #0
-	bl sub_08008FEC
+	bl Sprite_Draw
 	ldr r0, [r5]
 	adds r0, #0x5e
 	movs r1, #0
@@ -28578,7 +28578,7 @@ _080AD5E4:
 	movs r1, #0x7c
 	movs r2, #0x14
 	movs r3, #0
-	bl sub_08008FEC
+	bl Sprite_Draw
 	ldr r0, [r5]
 	adds r0, #0x60
 	movs r1, #0
@@ -28586,7 +28586,7 @@ _080AD5E4:
 	movs r1, #0x85
 	movs r2, #0x14
 	movs r3, #0
-	bl sub_08008FEC
+	bl Sprite_Draw
 	ldr r0, [r5]
 	adds r0, #0x62
 	movs r1, #0
@@ -28594,7 +28594,7 @@ _080AD5E4:
 	movs r1, #0x8e
 	movs r2, #0x14
 	movs r3, #0
-	bl sub_08008FEC
+	bl Sprite_Draw
 	b _080AD678
 _080AD62E:
 	ldr r4, _080AD6B8 @ =0x0300368C
@@ -28605,7 +28605,7 @@ _080AD62E:
 	movs r1, #0x73
 	movs r2, #0x14
 	movs r3, #0
-	bl sub_08008FEC
+	bl Sprite_Draw
 	ldr r0, [r4]
 	adds r0, #0x5e
 	movs r1, #0
@@ -28613,7 +28613,7 @@ _080AD62E:
 	movs r1, #0x7c
 	movs r2, #0x14
 	movs r3, #0
-	bl sub_08008FEC
+	bl Sprite_Draw
 	ldr r0, [r4]
 	adds r0, #0x60
 	movs r1, #0
@@ -28621,7 +28621,7 @@ _080AD62E:
 	movs r1, #0x85
 	movs r2, #0x14
 	movs r3, #0
-	bl sub_08008FEC
+	bl Sprite_Draw
 	ldr r0, [r4]
 	adds r0, #0x62
 	movs r1, #0
@@ -28629,7 +28629,7 @@ _080AD62E:
 	movs r1, #0x8e
 	movs r2, #0x14
 	movs r3, #0
-	bl sub_08008FEC
+	bl Sprite_Draw
 _080AD678:
 	ldr r0, _080AD6B8 @ =0x0300368C
 	ldr r2, [r0]
@@ -28670,8 +28670,8 @@ _080AD6B8:
 _080AD6BC:
 	.word gGamePaused
 
-	thumb_func_start sub_080AD6C0
-sub_080AD6C0:
+	thumb_func_start KlubbaChallenge_DrawTimer
+KlubbaChallenge_DrawTimer:
 	push {r4, r5, lr}
 	ldr r0, _080AD730 @ =0x0300368C
 	ldr r0, [r0]
@@ -28695,13 +28695,13 @@ _080AD6DE:
 	movs r2, #0
 	ldrsh r0, [r0, r2]
 	lsls r1, r1, #8
-	bl sub_0800B608
+	bl Sprite_SetFrame
 	ldr r0, [r4]
 	adds r0, #0x66
 	movs r1, #0
 	ldrsh r0, [r0, r1]
 	lsls r1, r5, #8
-	bl sub_0800B608
+	bl Sprite_SetFrame
 	ldr r1, [r4]
 	ldr r0, [r1, #0x6c]
 	str r0, [r1, #0x70]
@@ -28714,7 +28714,7 @@ _080AD702:
 	movs r1, #0xd0
 	movs r2, #0x96
 	movs r3, #0
-	bl sub_08008FEC
+	bl Sprite_Draw
 	ldr r0, [r4]
 	adds r0, #0x66
 	movs r1, #0
@@ -28722,7 +28722,7 @@ _080AD702:
 	movs r1, #0xd9
 	movs r2, #0x96
 	movs r3, #0
-	bl sub_08008FEC
+	bl Sprite_Draw
 	pop {r4, r5}
 	pop {r0}
 	bx r0
@@ -28730,8 +28730,8 @@ _080AD702:
 _080AD730:
 	.word 0x0300368C
 
-	thumb_func_start sub_080AD734
-sub_080AD734:
+	thumb_func_start KlubbaChallenge_Update
+KlubbaChallenge_Update:
 	push {r4, r5, lr}
 	movs r4, #0
 	ldr r1, _080AD760 @ =0x0300368C
@@ -28773,10 +28773,10 @@ _080AD788:
 	ldr r0, [r0, #0x30]
 	movs r1, #0
 	movs r2, #0
-	bl sub_08024694
+	bl ChallengeKong_SetTarget
 	ldr r0, [r5]
 	ldr r0, [r0, #0x34]
-	bl sub_080ACBA0
+	bl ChallengeWalker_StartStunned
 	ldr r1, [r5]
 	ldrh r0, [r1, #0x20]
 	adds r0, #4
@@ -28839,7 +28839,7 @@ _080AD7F6:
 	movs r2, #0x50
 	subs r2, r2, r3
 	movs r3, #0
-	bl sub_08008FEC
+	bl Sprite_Draw
 	ldr r1, [r4]
 	ldr r0, [r1, #0x18]
 	subs r0, #1
@@ -28901,7 +28901,7 @@ _080AD874:
 	movs r2, #0x50
 	subs r2, r2, r3
 	movs r3, #0
-	bl sub_08008FEC
+	bl Sprite_Draw
 	ldr r1, [r4]
 	ldr r0, [r1, #0x18]
 	subs r0, #1
@@ -28916,7 +28916,7 @@ _080AD8A8:
 	ldr r0, [r0, #0x30]
 	movs r1, #0
 	movs r2, #0
-	bl sub_08024694
+	bl ChallengeKong_SetTarget
 	b _080ADBFC
 	.hword 0x0000 @ alignment padding
 _080AD8B8:
@@ -28971,7 +28971,7 @@ _080AD900:
 	movs r2, #0x50
 	subs r2, r2, r3
 	movs r3, #0
-	bl sub_08008FEC
+	bl Sprite_Draw
 	ldr r1, [r4]
 	ldr r0, [r1, #0x18]
 	subs r0, #1
@@ -28983,7 +28983,7 @@ _080AD900:
 _080AD934:
 	ldr r0, [r4]
 	ldr r0, [r0, #0x34]
-	bl sub_080ACBAC
+	bl ChallengeWalker_StartWander
 	ldr r1, [r4]
 	movs r0, #1
 	str r0, [r1, #0x44]
@@ -29015,14 +29015,14 @@ _080AD96A:
 	bne _080AD9B8
 	movs r0, #0x11
 	bl RandomBelow
-	bl sub_080048E4
+	bl MapNodes_FindByRoom
 	ldr r3, _080AD9B4 @ =0x00000139
 	movs r2, #2
 	ldrsh r1, [r0, r2]
 	movs r4, #4
 	ldrsh r2, [r0, r4]
 	adds r0, r3, #0
-	bl sub_08005C20
+	bl Actor_Spawn
 	movs r2, #0x80
 	lsls r2, r2, #9
 	movs r0, #0x7b
@@ -29077,7 +29077,7 @@ _080AD9C6:
 	ldrsh r0, [r2, r3]
 	movs r1, #0
 	movs r2, #0
-	bl sub_0800B574
+	bl Sprite_CopyAttributes
 	ldr r1, _080ADA78 @ =gGamePaused
 	movs r0, #1
 	strb r0, [r1]
@@ -29107,7 +29107,7 @@ _080ADA2A:
 	movs r1, #0x78
 	movs r2, #0x48
 	movs r3, #0
-	bl sub_08008FEC
+	bl Sprite_Draw
 	ldr r0, _080ADA7C @ =0x030000A0
 	ldr r0, [r0]
 	movs r1, #0x1f
@@ -29129,7 +29129,7 @@ _080ADA2A:
 	subs r1, r1, r2
 	movs r2, #0x64
 	movs r3, #0x40
-	bl sub_08008FEC
+	bl Sprite_Draw
 	b _080ADAA2
 	.hword 0x0000 @ alignment padding
 _080ADA70:
@@ -29156,7 +29156,7 @@ _080ADA80:
 	subs r1, r1, r2
 	movs r2, #0x64
 	movs r3, #0
-	bl sub_08008FEC
+	bl Sprite_Draw
 _080ADAA2:
 	ldr r4, _080ADAF0 @ =gKeysNew
 	ldrh r1, [r4]
@@ -29231,7 +29231,7 @@ _080ADAFC:
 	bl PlaySfx
 	ldr r0, [r4]
 	ldr r0, [r0, #0x34]
-	bl sub_080ACBA0
+	bl ChallengeWalker_StartStunned
 _080ADB38:
 	ldr r4, _080ADB8C @ =0x0300368C
 	ldr r3, [r4]
@@ -29249,7 +29249,7 @@ _080ADB38:
 	movs r2, #0x50
 	subs r2, r2, r3
 	movs r3, #0
-	bl sub_08008FEC
+	bl Sprite_Draw
 	ldr r1, [r4]
 	ldr r0, [r1, #0x18]
 	subs r0, #1
@@ -29263,13 +29263,13 @@ _080ADB6C:
 	ldr r0, [r0, #0x30]
 	movs r1, #0
 	movs r2, #0
-	bl sub_08024694
+	bl ChallengeKong_SetTarget
 	ldr r0, [r4]
 	ldr r0, [r0, #0x30]
 	movs r2, #0xc0
 	lsls r2, r2, #4
 	movs r1, #0
-	bl sub_080246A0
+	bl Actor_ChangeFlags
 	b _080ADBFC
 _080ADB88:
 	.word 0x00000359
@@ -29316,26 +29316,26 @@ _080ADBD0:
 	adds r0, r0, r2
 	strh r1, [r0]
 _080ADBDC:
-	bl sub_080ADC20
+	bl KlubbaChallenge_Finish
 _080ADBE0:
 	ldr r4, _080ADC1C @ =0x0300368C
 	ldr r0, [r4]
 	ldr r0, [r0, #0x30]
 	movs r1, #0
 	movs r2, #0
-	bl sub_08024694
+	bl ChallengeKong_SetTarget
 	ldr r0, [r4]
 	ldr r0, [r0, #0x30]
 	movs r2, #0xc0
 	lsls r2, r2, #4
 	movs r1, #0
-	bl sub_080246A0
+	bl Actor_ChangeFlags
 _080ADBFC:
-	bl sub_080AD4BC
-	bl sub_080AD4DC
-	bl sub_080AD6C0
-	bl sub_080ADCC8
-	bl sub_080AC9E4
+	bl KlubbaChallenge_DrawFrame
+	bl KlubbaChallenge_DrawCountdown
+	bl KlubbaChallenge_DrawTimer
+	bl KlubbaChallenge_DrawStars
+	bl KlubbaChallenge_UpdateTimer
 	pop {r4, r5}
 	pop {r0}
 	bx r0
@@ -29345,8 +29345,8 @@ _080ADC18:
 _080ADC1C:
 	.word 0x0300368C
 
-	thumb_func_start sub_080ADC20
-sub_080ADC20:
+	thumb_func_start KlubbaChallenge_Finish
+KlubbaChallenge_Finish:
 	push {lr}
 	ldr r1, _080ADC50 @ =gGameState
 	movs r2, #0x8e
@@ -29436,8 +29436,8 @@ _080ADCBE:
 _080ADCC4:
 	.word 0x030000E4
 
-	thumb_func_start sub_080ADCC8
-sub_080ADCC8:
+	thumb_func_start KlubbaChallenge_DrawStars
+KlubbaChallenge_DrawStars:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -29567,7 +29567,7 @@ _080ADDA8:
 	ldr r2, [r4, #4]
 	asrs r2, r2, #8
 	movs r3, #0
-	bl sub_08008FEC
+	bl Sprite_Draw
 	movs r0, #0x1c
 	add sb, r0
 	subs r7, #1
@@ -29590,7 +29590,7 @@ _080ADDD0:
 	movs r1, #0
 	movs r2, #0
 	movs r3, #0x40
-	bl sub_08008FEC
+	bl Sprite_Draw
 	adds r4, #0x1c
 	adds r7, #1
 	cmp r7, #0xe
@@ -29606,8 +29606,8 @@ _080ADDEE:
 _080ADDFC:
 	.word 0x0300368C
 
-	thumb_func_start sub_080ADE00
-sub_080ADE00:
+	thumb_func_start KlubbaChallenge_InitStars
+KlubbaChallenge_InitStars:
 	push {r4, r5, r6, r7, lr}
 	movs r0, #0xd2
 	lsls r0, r0, #1
@@ -29677,7 +29677,7 @@ _080ADE1C:
 	ldr r1, _080ADEB4 @ =0x0300013C
 	ldr r2, [r1]
 	movs r1, #0
-	bl sub_0800B574
+	bl Sprite_CopyAttributes
 	adds r4, #0x1c
 	subs r7, #1
 	cmp r7, #0
@@ -29706,7 +29706,7 @@ IntroFlyingKrock_Init:
 	lsls r1, r1, #3
 	movs r2, #0x80
 	lsls r2, r2, #1
-	bl sub_0801E920
+	bl SineOffset_Init
 	str r5, [r4, #0x7c]
 	adds r0, r4, #0
 	adds r0, #0x80
@@ -29748,7 +29748,7 @@ IntroFlyingKrock_Init:
 _080ADF24:
 	.word 0x0000FFD8
 _080ADF28:
-	.word sub_080AE148+1
+	.word IntroFlyingKrock_StateHover+1
 _080ADF2C:
 	.word 0x00000105
 
@@ -29832,22 +29832,22 @@ IntroFlyingKrock_Destroy:
 	ldr r0, [r4]
 	cmp r0, #0
 	beq _080ADFC6
-	bl sub_08005E0C
+	bl Actor_Destroy
 _080ADFC6:
 	ldr r0, [r4, #4]
 	cmp r0, #0
 	beq _080ADFD0
-	bl sub_08005E0C
+	bl Actor_Destroy
 _080ADFD0:
 	ldr r0, [r4, #8]
 	cmp r0, #0
 	beq _080ADFDA
-	bl sub_08005E0C
+	bl Actor_Destroy
 _080ADFDA:
 	ldr r0, [r4, #0xc]
 	cmp r0, #0
 	beq _080ADFE4
-	bl sub_08005E0C
+	bl Actor_Destroy
 _080ADFE4:
 	ldr r0, [r5, #0x7c]
 	bl Free
@@ -29859,8 +29859,8 @@ _080ADFE4:
 _080ADFF4:
 	.word 0x00000105
 
-	thumb_func_start sub_080ADFF8
-sub_080ADFF8:
+	thumb_func_start IntroRope_Init
+IntroRope_Init:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	movs r0, #4
@@ -29903,10 +29903,10 @@ _080AE044:
 _080AE048:
 	.word 0x0000FF9C
 _080AE04C:
-	.word sub_080AE298+1
+	.word IntroRope_StateDrop+1
 
-	thumb_func_start sub_080AE050
-sub_080AE050:
+	thumb_func_start IntroRope_Update
+IntroRope_Update:
 	push {lr}
 	ldr r2, [r0, #0x20]
 	ldr r1, [r0, #0x7c]
@@ -29915,8 +29915,8 @@ sub_080AE050:
 	bx r0
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_080AE060
-sub_080AE060:
+	thumb_func_start IntroRope_Destroy
+IntroRope_Destroy:
 	push {r4, lr}
 	adds r4, r0, #0
 	b _080AE070
@@ -29935,8 +29935,8 @@ _080AE070:
 	bx r0
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_080AE080
-sub_080AE080:
+	thumb_func_start IntroFlyingKrock_Find
+IntroFlyingKrock_Find:
 	push {r4, lr}
 	ldr r0, _080AE0A0 @ =0x0300016C
 	ldr r1, [r0]
@@ -29970,34 +29970,34 @@ _080AE0B2:
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_080AE0B8
-sub_080AE0B8:
+	thumb_func_start IntroFlyingKrock_StartFlyIn
+IntroFlyingKrock_StartFlyIn:
 	push {lr}
-	bl sub_080AE080
+	bl IntroFlyingKrock_Find
 	ldr r1, _080AE0C8 @ =0x080AE15D
 	str r1, [r0, #0x20]
 	pop {r0}
 	bx r0
 	.hword 0x0000 @ alignment padding
 _080AE0C8:
-	.word sub_080AE15C+1
+	.word IntroFlyingKrock_StateFlyIn+1
 
-	thumb_func_start sub_080AE0CC
-sub_080AE0CC:
+	thumb_func_start IntroFlyingKrock_StartDropRope
+IntroFlyingKrock_StartDropRope:
 	push {lr}
-	bl sub_080AE080
+	bl IntroFlyingKrock_Find
 	ldr r1, _080AE0DC @ =0x080AE219
 	str r1, [r0, #0x20]
 	pop {r0}
 	bx r0
 	.hword 0x0000 @ alignment padding
 _080AE0DC:
-	.word sub_080AE218+1
+	.word IntroFlyingKrock_StateDropRope+1
 
-	thumb_func_start sub_080AE0E0
-sub_080AE0E0:
+	thumb_func_start IntroFlyingKrock_IsFlyInDone
+IntroFlyingKrock_IsFlyInDone:
 	push {lr}
-	bl sub_080AE080
+	bl IntroFlyingKrock_Find
 	ldr r1, [r0, #0x20]
 	ldr r0, _080AE0F4 @ =0x080AE149
 	cmp r1, r0
@@ -30006,7 +30006,7 @@ sub_080AE0E0:
 	b _080AE0FA
 	.hword 0x0000 @ alignment padding
 _080AE0F4:
-	.word sub_080AE148+1
+	.word IntroFlyingKrock_StateHover+1
 _080AE0F8:
 	movs r0, #1
 _080AE0FA:
@@ -30014,10 +30014,10 @@ _080AE0FA:
 	bx r1
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_080AE100
-sub_080AE100:
+	thumb_func_start IntroFlyingKrock_IsRopeDone
+IntroFlyingKrock_IsRopeDone:
 	push {lr}
-	bl sub_080AE080
+	bl IntroFlyingKrock_Find
 	ldr r0, [r0, #0x7c]
 	ldr r1, [r0, #4]
 	cmp r1, #0
@@ -30036,7 +30036,7 @@ sub_080AE100:
 	b _080AE12E
 	.hword 0x0000 @ alignment padding
 _080AE128:
-	.word sub_080AE3E8+1
+	.word IntroRope_StateNone+1
 _080AE12C:
 	movs r0, #0
 _080AE12E:
@@ -30044,8 +30044,8 @@ _080AE12E:
 	bx r1
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_080AE134
-sub_080AE134:
+	thumb_func_start IntroFlyingKrock_FadeSfx
+IntroFlyingKrock_FadeSfx:
 	push {lr}
 	adds r1, r0, #0
 	ldr r0, _080AE144 @ =0x00000105
@@ -30056,8 +30056,8 @@ sub_080AE134:
 _080AE144:
 	.word 0x00000105
 
-	thumb_func_start sub_080AE148
-sub_080AE148:
+	thumb_func_start IntroFlyingKrock_StateHover
+IntroFlyingKrock_StateHover:
 	push {lr}
 	adds r2, r0, #0
 	adds r0, r1, #0
@@ -30068,8 +30068,8 @@ sub_080AE148:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_080AE15C
-sub_080AE15C:
+	thumb_func_start IntroFlyingKrock_StateFlyIn
+IntroFlyingKrock_StateFlyIn:
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	adds r6, r1, #0
@@ -30083,10 +30083,10 @@ sub_080AE15C:
 	adds r4, #0x80
 	ldr r0, [r4]
 	movs r1, #0x80
-	bl sub_0801E8F8
+	bl Motion_SetVelY
 	ldr r0, [r4]
 	movs r1, #1
-	bl sub_0801E8EC
+	bl Motion_SetDecelY
 	movs r0, #0x64
 	str r0, [r5, #0x78]
 _080AE186:
@@ -30113,10 +30113,10 @@ _080AE1AE:
 	pop {r0}
 	bx r0
 _080AE1B4:
-	.word sub_080AE1B8+1
+	.word IntroFlyingKrock_StateSlowDown+1
 
-	thumb_func_start sub_080AE1B8
-sub_080AE1B8:
+	thumb_func_start IntroFlyingKrock_StateSlowDown
+IntroFlyingKrock_StateSlowDown:
 	push {r4, r5, r6, r7, lr}
 	adds r6, r0, #0
 	adds r7, r1, #0
@@ -30130,7 +30130,7 @@ sub_080AE1B8:
 	adds r0, #0x80
 	ldr r0, [r0]
 	movs r1, #0
-	bl sub_0801E904
+	bl Motion_SetTargetVelY
 	movs r0, #0x78
 	str r0, [r6, #0x78]
 _080AE1DA:
@@ -30164,10 +30164,10 @@ _080AE20C:
 	bx r0
 	.hword 0x0000 @ alignment padding
 _080AE214:
-	.word sub_080AE148+1
+	.word IntroFlyingKrock_StateHover+1
 
-	thumb_func_start sub_080AE218
-sub_080AE218:
+	thumb_func_start IntroFlyingKrock_StateDropRope
+IntroFlyingKrock_StateDropRope:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	adds r5, r1, #0
@@ -30192,7 +30192,7 @@ _080AE22E:
 	asrs r2, r2, #8
 	adds r2, #0x20
 	movs r0, #0xde
-	bl sub_08005C20
+	bl Actor_Spawn
 	ldr r2, _080AE290 @ =0x0300016C
 	movs r1, #0x9c
 	muls r1, r0, r1
@@ -30210,7 +30210,7 @@ _080AE256:
 	asrs r2, r2, #8
 	adds r2, #0x20
 	movs r0, #0xde
-	bl sub_08005C20
+	bl Actor_Spawn
 	ldr r2, _080AE290 @ =0x0300016C
 	movs r1, #0x9c
 	muls r1, r0, r1
@@ -30231,10 +30231,10 @@ _080AE27E:
 _080AE290:
 	.word 0x0300016C
 _080AE294:
-	.word sub_080AE148+1
+	.word IntroFlyingKrock_StateHover+1
 
-	thumb_func_start sub_080AE298
-sub_080AE298:
+	thumb_func_start IntroRope_StateDrop
+IntroRope_StateDrop:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, [r4, #0xc]
@@ -30268,10 +30268,10 @@ _080AE2D0:
 _080AE2D4:
 	.word 0x087E30D4
 _080AE2D8:
-	.word sub_080AE2DC+1
+	.word IntroRope_StateOpen+1
 
-	thumb_func_start sub_080AE2DC
-sub_080AE2DC:
+	thumb_func_start IntroRope_StateOpen
+IntroRope_StateOpen:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	adds r5, r1, #0
@@ -30321,7 +30321,7 @@ _080AE326:
 	b _080AE358
 	.hword 0x0000 @ alignment padding
 _080AE338:
-	.word sub_080AE364+1
+	.word IntroRope_StateHang+1
 _080AE33C:
 	adds r0, r4, #0
 	adds r0, #0x18
@@ -30344,8 +30344,8 @@ _080AE358:
 _080AE360:
 	.word 0x0000FFF0
 
-	thumb_func_start sub_080AE364
-sub_080AE364:
+	thumb_func_start IntroRope_StateHang
+IntroRope_StateHang:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, [r4, #0xc]
@@ -30368,7 +30368,7 @@ _080AE378:
 	asrs r2, r2, #8
 	adds r2, #8
 	movs r0, #0xdf
-	bl sub_08005C20
+	bl Actor_Spawn
 _080AE392:
 	ldr r0, [r4, #0x78]
 	cmp r0, #0x3c
@@ -30379,7 +30379,7 @@ _080AE392:
 	asrs r2, r2, #8
 	adds r2, #8
 	movs r0, #0xdf
-	bl sub_08005C20
+	bl Actor_Spawn
 _080AE3A8:
 	ldr r0, [r4, #0x78]
 	cmp r0, #0x64
@@ -30390,7 +30390,7 @@ _080AE3A8:
 	asrs r2, r2, #8
 	adds r2, #8
 	movs r0, #0xdf
-	bl sub_08005C20
+	bl Actor_Spawn
 _080AE3BE:
 	ldr r0, [r4, #0x78]
 	cmp r0, #0x8c
@@ -30401,7 +30401,7 @@ _080AE3BE:
 	asrs r2, r2, #8
 	adds r2, #8
 	movs r0, #0xdf
-	bl sub_08005C20
+	bl Actor_Spawn
 _080AE3D4:
 	ldr r0, [r4, #0x78]
 	cmp r0, #0xc8
@@ -30413,10 +30413,10 @@ _080AE3DE:
 	pop {r0}
 	bx r0
 _080AE3E4:
-	.word sub_080AE3E8+1
+	.word IntroRope_StateNone+1
 
-	thumb_func_start sub_080AE3E8
-sub_080AE3E8:
+	thumb_func_start IntroRope_StateNone
+IntroRope_StateNone:
 	bx lr
 	.hword 0x0000 @ alignment padding
 
@@ -30464,7 +30464,7 @@ _080AE438:
 _080AE43C:
 	.word 0x0300013C
 _080AE440:
-	.word sub_080AE4E8+1
+	.word IntroDonkeyKong_StateIdle+1
 
 	thumb_func_start IntroDonkeyKong_Update
 IntroDonkeyKong_Update:
@@ -30495,8 +30495,8 @@ _080AE464:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_080AE474
-sub_080AE474:
+	thumb_func_start IntroDonkeyKong_Find
+IntroDonkeyKong_Find:
 	push {r4, lr}
 	ldr r0, _080AE494 @ =0x0300016C
 	ldr r1, [r0]
@@ -30530,20 +30530,20 @@ _080AE4A6:
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_080AE4AC
-sub_080AE4AC:
+	thumb_func_start IntroDonkeyKong_IsIdle
+IntroDonkeyKong_IsIdle:
 	push {lr}
-	bl sub_080AE474
+	bl IntroDonkeyKong_Find
 	ldr r1, [r0, #0x7c]
 	movs r0, #1
 	str r0, [r1]
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_080AE4BC
-sub_080AE4BC:
+	thumb_func_start IntroDonkeyKong_StartLookUp
+IntroDonkeyKong_StartLookUp:
 	push {lr}
-	bl sub_080AE474
+	bl IntroDonkeyKong_Find
 	ldr r1, _080AE4D0 @ =0x080AE5ED
 	str r1, [r0, #0x20]
 	ldr r1, [r0, #0x7c]
@@ -30552,22 +30552,22 @@ sub_080AE4BC:
 	pop {r0}
 	bx r0
 _080AE4D0:
-	.word sub_080AE5EC+1
+	.word IntroDonkeyKong_StateLookUp+1
 
-	thumb_func_start sub_080AE4D4
-sub_080AE4D4:
+	thumb_func_start IntroDonkeyKong_StartCaptured
+IntroDonkeyKong_StartCaptured:
 	push {lr}
-	bl sub_080AE474
+	bl IntroDonkeyKong_Find
 	ldr r1, _080AE4E4 @ =0x080AE625
 	str r1, [r0, #0x20]
 	pop {r0}
 	bx r0
 	.hword 0x0000 @ alignment padding
 _080AE4E4:
-	.word sub_080AE624+1
+	.word IntroDonkeyKong_StateCaptured+1
 
-	thumb_func_start sub_080AE4E8
-sub_080AE4E8:
+	thumb_func_start IntroDonkeyKong_StateIdle
+IntroDonkeyKong_StateIdle:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	adds r5, r1, #0
@@ -30595,7 +30595,7 @@ _080AE500:
 _080AE518:
 	.word 0x087E30E4
 _080AE51C:
-	.word sub_080AE5A4+1
+	.word IntroDonkeyKong_StateReact+1
 _080AE520:
 	str r1, [r4, #0x1c]
 	movs r0, #4
@@ -30611,10 +30611,10 @@ _080AE530:
 	bx r0
 	.hword 0x0000 @ alignment padding
 _080AE538:
-	.word sub_080AE53C+1
+	.word IntroDonkeyKong_StateGesture+1
 
-	thumb_func_start sub_080AE53C
-sub_080AE53C:
+	thumb_func_start IntroDonkeyKong_StateGesture
+IntroDonkeyKong_StateGesture:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	adds r5, r1, #0
@@ -30656,7 +30656,7 @@ _080AE588:
 _080AE58C:
 	.word 0x087E30FC
 _080AE590:
-	.word sub_080AE5A4+1
+	.word IntroDonkeyKong_StateReact+1
 _080AE594:
 	ldr r0, _080AE5A0 @ =0x080AE4E9
 _080AE596:
@@ -30667,10 +30667,10 @@ _080AE598:
 	bx r0
 	.hword 0x0000 @ alignment padding
 _080AE5A0:
-	.word sub_080AE4E8+1
+	.word IntroDonkeyKong_StateIdle+1
 
-	thumb_func_start sub_080AE5A4
-sub_080AE5A4:
+	thumb_func_start IntroDonkeyKong_StateReact
+IntroDonkeyKong_StateReact:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, [r4, #0xc]
@@ -30704,15 +30704,15 @@ _080AE5D8:
 _080AE5E0:
 	.word 0x087E310C
 _080AE5E4:
-	.word sub_080AE5E8+1
+	.word IntroDonkeyKong_StateNone+1
 
-	thumb_func_start sub_080AE5E8
-sub_080AE5E8:
+	thumb_func_start IntroDonkeyKong_StateNone
+IntroDonkeyKong_StateNone:
 	bx lr
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_080AE5EC
-sub_080AE5EC:
+	thumb_func_start IntroDonkeyKong_StateLookUp
+IntroDonkeyKong_StateLookUp:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, [r4, #0xc]
@@ -30741,10 +30741,10 @@ _080AE614:
 _080AE61C:
 	.word 0x087E311C
 _080AE620:
-	.word sub_080AE4E8+1
+	.word IntroDonkeyKong_StateIdle+1
 
-	thumb_func_start sub_080AE624
-sub_080AE624:
+	thumb_func_start IntroDonkeyKong_StateCaptured
+IntroDonkeyKong_StateCaptured:
 	push {r4, lr}
 	adds r3, r0, #0
 	adds r4, r1, #0
@@ -30819,13 +30819,13 @@ _080AE678:
 _080AE6A8:
 	.word 0x0000FFD8
 _080AE6AC:
-	.word sub_080AE6C0+1
+	.word CutsceneEnguarde_StateSwim+1
 
 	thumb_func_start CutsceneEnguarde_Update
 CutsceneEnguarde_Update:
 	push {lr}
 	ldr r1, [r0, #0x20]
-	bl sub_080D1D20
+	bl CallViaR1
 	pop {r0}
 	bx r0
 
@@ -30834,8 +30834,8 @@ CutsceneEnguarde_Destroy:
 	bx lr
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_080AE6C0
-sub_080AE6C0:
+	thumb_func_start CutsceneEnguarde_StateSwim
+CutsceneEnguarde_StateSwim:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	ldr r0, [r5, #0xc]
@@ -30873,10 +30873,10 @@ _080AE6FE:
 _080AE704:
 	.word 0x087DE958
 _080AE708:
-	.word sub_080AE70C+1
+	.word CutsceneEnguarde_StateTurn+1
 
-	thumb_func_start sub_080AE70C
-sub_080AE70C:
+	thumb_func_start CutsceneEnguarde_StateTurn
+CutsceneEnguarde_StateTurn:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, [r4, #0xc]
@@ -30923,16 +30923,16 @@ _080AE760:
 _080AE764:
 	.word 0x087DE958
 _080AE768:
-	.word sub_080AE6C0+1
+	.word CutsceneEnguarde_StateSwim+1
 
-	thumb_func_start sub_080AE76C
-sub_080AE76C:
+	thumb_func_start IntroFrame227_Spawn
+IntroFrame227_Spawn:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	asrs r1, r1, #8
 	asrs r2, r2, #8
 	movs r0, #0xe3
-	bl sub_08005C20
+	bl Actor_Spawn
 	ldr r2, _080AE794 @ =0x0300016C
 	movs r1, #0x9c
 	muls r0, r1, r0
@@ -30940,7 +30940,7 @@ sub_080AE76C:
 	adds r4, r4, r0
 	adds r0, r4, #0
 	adds r1, r5, #0
-	bl sub_080AE7F0
+	bl IntroFrame227_SetFrame
 	adds r0, r4, #0
 	pop {r4, r5}
 	pop {r1}
@@ -30948,8 +30948,8 @@ sub_080AE76C:
 _080AE794:
 	.word 0x0300016C
 
-	thumb_func_start sub_080AE798
-sub_080AE798:
+	thumb_func_start IntroFrame227_Init
+IntroFrame227_Init:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	ldr r0, [r5, #0x18]
@@ -30977,32 +30977,32 @@ sub_080AE798:
 	movs r2, #8
 	ldrsh r1, [r0, r2]
 	adds r0, r5, #0
-	bl sub_080AE7F0
+	bl IntroFrame227_SetFrame
 	b _080AE7E0
 _080AE7D4:
 	.word 0x0000FFD8
 _080AE7D8:
 	adds r0, r5, #0
 	movs r1, #1
-	bl sub_080053E8
+	bl Actor_SetDespawnShape
 _080AE7E0:
 	pop {r4, r5}
 	pop {r0}
 	bx r0
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_080AE7E8
-sub_080AE7E8:
+	thumb_func_start IntroFrame227_Update
+IntroFrame227_Update:
 	bx lr
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_080AE7EC
-sub_080AE7EC:
+	thumb_func_start IntroFrame227_Destroy
+IntroFrame227_Destroy:
 	bx lr
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_080AE7F0
-sub_080AE7F0:
+	thumb_func_start IntroFrame227_SetFrame
+IntroFrame227_SetFrame:
 	push {lr}
 	cmp r1, #1
 	beq _080AE80C
@@ -31126,18 +31126,18 @@ _080AE8BC:
 	pop {r0}
 	bx r0
 _080AE8D4:
-	.word sub_080AE940+1
+	.word NpcFunky_StateIdle+1
 
 	thumb_func_start NpcFunky_Update
 NpcFunky_Update:
 	push {r4, lr}
 	adds r4, r0, #0
-	bl NpcFunky_sub_080AE9AC
+	bl NpcFunky_UpdateIdleTalk
 	ldr r1, [r4, #0x20]
 	adds r0, r4, #0
-	bl sub_080D1D20
+	bl CallViaR1
 	ldr r0, [r4, #0x7c]
-	bl NpcFunky_sub_080AEA98
+	bl NpcFunky_DrawSpeech
 	pop {r4}
 	pop {r0}
 	bx r0
@@ -31154,8 +31154,8 @@ NpcFunky_Destroy:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_080AE908
-sub_080AE908:
+	thumb_func_start NpcFunky_Find
+NpcFunky_Find:
 	push {r4, lr}
 	ldr r0, _080AE928 @ =0x0300016C
 	ldr r1, [r0]
@@ -31189,8 +31189,8 @@ _080AE93A:
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_080AE940
-sub_080AE940:
+	thumb_func_start NpcFunky_StateIdle
+NpcFunky_StateIdle:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, [r4, #0xc]
@@ -31245,10 +31245,10 @@ _080AE9A0:
 _080AE9A4:
 	.word 0x087E312C
 _080AE9A8:
-	.word sub_080AE9E0+1
+	.word NpcFunky_StateGesture+1
 
-	thumb_func_start NpcFunky_sub_080AE9AC
-NpcFunky_sub_080AE9AC:
+	thumb_func_start NpcFunky_UpdateIdleTalk
+NpcFunky_UpdateIdleTalk:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, [r4, #0x28]
@@ -31256,17 +31256,17 @@ NpcFunky_sub_080AE9AC:
 	beq _080AE9D4
 	cmp r0, #0x1e
 	bne _080AE9D4
-	bl sub_08001D98
+	bl Random
 	movs r1, #1
 	ands r1, r0
 	cmp r1, #0
 	beq _080AE9CE
 	movs r0, #0x8c
-	bl sub_080AEAE4
+	bl NpcFunky_Say
 	b _080AE9D4
 _080AE9CE:
 	movs r0, #0x8d
-	bl sub_080AEAE4
+	bl NpcFunky_Say
 _080AE9D4:
 	movs r0, #0
 	str r0, [r4, #0x28]
@@ -31275,8 +31275,8 @@ _080AE9D4:
 	bx r0
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_080AE9E0
-sub_080AE9E0:
+	thumb_func_start NpcFunky_StateGesture
+NpcFunky_StateGesture:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, [r4, #0xc]
@@ -31319,10 +31319,10 @@ _080AEA28:
 _080AEA2C:
 	.word 0x087E3150
 _080AEA30:
-	.word sub_080AE940+1
+	.word NpcFunky_StateIdle+1
 
-	thumb_func_start sub_080AEA34
-sub_080AEA34:
+	thumb_func_start NpcFunky_SetSpeechText
+NpcFunky_SetSpeechText:
 	push {r4, r5, r6, r7, lr}
 	adds r4, r0, #0
 	adds r5, r1, #0
@@ -31335,7 +31335,7 @@ sub_080AEA34:
 	cmp r1, r0
 	beq _080AEA50
 	adds r0, r1, #0
-	bl sub_0800A814
+	bl Sprite_DestroyByIndex
 _080AEA50:
 	movs r1, #0x80
 	lsls r1, r1, #5
@@ -31358,21 +31358,21 @@ _080AEA50:
 	ldrsh r0, [r4, r1]
 	movs r1, #2
 	movs r2, #0
-	bl sub_0800B574
+	bl Sprite_CopyAttributes
 	movs r1, #0
 	ldrsh r0, [r4, r1]
 	movs r1, #0
 	movs r2, #0
 	movs r3, #0x40
-	bl sub_08008FEC
+	bl Sprite_Draw
 	pop {r4, r5, r6, r7}
 	pop {r0}
 	bx r0
 _080AEA94:
 	.word 0x030001BC
 
-	thumb_func_start NpcFunky_sub_080AEA98
-NpcFunky_sub_080AEA98:
+	thumb_func_start NpcFunky_DrawSpeech
+NpcFunky_DrawSpeech:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, [r4, #0x10]
@@ -31393,7 +31393,7 @@ NpcFunky_sub_080AEA98:
 	ldr r1, [r4, #4]
 	ldr r2, [r4, #8]
 	movs r3, #0x80
-	bl sub_08008FEC
+	bl Sprite_Draw
 _080AEAC6:
 	ldr r0, [r4, #8]
 	ldr r1, _080AEAD0 @ =0xFFFFFF00
@@ -31413,11 +31413,11 @@ _080AEAD8:
 _080AEAE0:
 	.word 0x0000FFFF
 
-	thumb_func_start sub_080AEAE4
-sub_080AEAE4:
+	thumb_func_start NpcFunky_Say
+NpcFunky_Say:
 	push {r4, lr}
 	adds r4, r0, #0
-	bl sub_080AE908
+	bl NpcFunky_Find
 	adds r1, r0, #0
 	cmp r1, #0
 	beq _080AEB02
@@ -31427,7 +31427,7 @@ sub_080AEAE4:
 	ldr r1, _080AEB08 @ =0xFFFFD800
 	adds r3, r3, r1
 	adds r1, r4, #0
-	bl sub_080AEA34
+	bl NpcFunky_SetSpeechText
 _080AEB02:
 	pop {r4}
 	pop {r0}
@@ -31452,7 +31452,7 @@ IntroFunky_Init:
 	lsls r1, r1, #3
 	movs r2, #0x80
 	lsls r2, r2, #4
-	bl sub_0801E920
+	bl SineOffset_Init
 	adds r0, r5, #0
 	adds r0, #0x18
 	movs r1, #0xec
@@ -31504,14 +31504,14 @@ IntroFunky_Init:
 _080AEB94:
 	.word 0x0000FFD8
 _080AEB98:
-	.word IntroFunky_State_080AEC90+1
+	.word IntroFunky_StateNone+1
 
 	thumb_func_start IntroFunky_Update
 IntroFunky_Update:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r1, [r4, #0x20]
-	bl sub_080D1D20
+	bl CallViaR1
 	ldr r0, [r4, #0x18]
 	ldr r1, [r0, #0x34]
 	ldrb r0, [r0, #0x14]
@@ -31541,8 +31541,8 @@ IntroFunky_Destroy:
 	bx r0
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_080AEBDC
-sub_080AEBDC:
+	thumb_func_start IntroFunky_Find
+IntroFunky_Find:
 	push {r4, lr}
 	ldr r0, _080AEBFC @ =0x0300016C
 	ldr r1, [r0]
@@ -31576,46 +31576,46 @@ _080AEC0E:
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_080AEC14
-sub_080AEC14:
+	thumb_func_start IntroFunky_StartFlyIn
+IntroFunky_StartFlyIn:
 	push {lr}
-	bl sub_080AEBDC
+	bl IntroFunky_Find
 	ldr r1, _080AEC24 @ =0x080AEC95
 	str r1, [r0, #0x20]
 	pop {r0}
 	bx r0
 	.hword 0x0000 @ alignment padding
 _080AEC24:
-	.word sub_080AEC94+1
+	.word IntroFunky_StateFlyIn+1
 
-	thumb_func_start sub_080AEC28
-sub_080AEC28:
+	thumb_func_start IntroFunky_StartHover
+IntroFunky_StartHover:
 	push {lr}
-	bl sub_080AEBDC
+	bl IntroFunky_Find
 	ldr r1, _080AEC38 @ =0x080AED11
 	str r1, [r0, #0x20]
 	pop {r0}
 	bx r0
 	.hword 0x0000 @ alignment padding
 _080AEC38:
-	.word sub_080AED10+1
+	.word IntroFunky_StateSlowDown+1
 
-	thumb_func_start sub_080AEC3C
-sub_080AEC3C:
+	thumb_func_start IntroFunky_StartFlyOut
+IntroFunky_StartFlyOut:
 	push {lr}
-	bl sub_080AEBDC
+	bl IntroFunky_Find
 	ldr r1, _080AEC4C @ =0x080AEEB1
 	str r1, [r0, #0x20]
 	pop {r0}
 	bx r0
 	.hword 0x0000 @ alignment padding
 _080AEC4C:
-	.word sub_080AEEB0+1
+	.word IntroFunky_StateFlyOut+1
 
-	thumb_func_start sub_080AEC50
-sub_080AEC50:
+	thumb_func_start IntroFunky_IsHovering
+IntroFunky_IsHovering:
 	push {lr}
-	bl sub_080AEBDC
+	bl IntroFunky_Find
 	ldr r1, [r0, #0x20]
 	ldr r0, _080AEC64 @ =0x080AEE7D
 	cmp r1, r0
@@ -31624,7 +31624,7 @@ sub_080AEC50:
 	b _080AEC6A
 	.hword 0x0000 @ alignment padding
 _080AEC64:
-	.word sub_080AEE7C+1
+	.word IntroFunky_StateWait+1
 _080AEC68:
 	movs r0, #1
 _080AEC6A:
@@ -31632,10 +31632,10 @@ _080AEC6A:
 	bx r1
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_080AEC70
-sub_080AEC70:
+	thumb_func_start IntroFunky_IsWaiting
+IntroFunky_IsWaiting:
 	push {lr}
-	bl sub_080AEBDC
+	bl IntroFunky_Find
 	ldr r1, [r0, #0x20]
 	ldr r0, _080AEC84 @ =0x080AEC95
 	cmp r1, r0
@@ -31644,7 +31644,7 @@ sub_080AEC70:
 	b _080AEC8A
 	.hword 0x0000 @ alignment padding
 _080AEC84:
-	.word sub_080AEC94+1
+	.word IntroFunky_StateFlyIn+1
 _080AEC88:
 	movs r0, #1
 _080AEC8A:
@@ -31652,13 +31652,13 @@ _080AEC8A:
 	bx r1
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start IntroFunky_State_080AEC90
-IntroFunky_State_080AEC90:
+	thumb_func_start IntroFunky_StateNone
+IntroFunky_StateNone:
 	bx lr
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_080AEC94
-sub_080AEC94:
+	thumb_func_start IntroFunky_StateFlyIn
+IntroFunky_StateFlyIn:
 	push {r4, r5, r6, r7, lr}
 	adds r6, r0, #0
 	ldr r0, [r6, #0xc]
@@ -31674,7 +31674,7 @@ sub_080AEC94:
 	adds r0, #0x80
 	ldr r0, [r0]
 	ldr r1, _080AED00 @ =0xFFFFFE00
-	bl sub_0801E8F0
+	bl Motion_SetVelX
 _080AECB6:
 	adds r5, r6, #4
 	adds r0, r6, #0
@@ -31718,8 +31718,8 @@ _080AED08:
 _080AED0C:
 	.word 0x087E3194
 
-	thumb_func_start sub_080AED10
-sub_080AED10:
+	thumb_func_start IntroFunky_StateSlowDown
+IntroFunky_StateSlowDown:
 	push {r4, r5, r6, lr}
 	adds r6, r0, #0
 	ldr r0, [r6, #0xc]
@@ -31732,7 +31732,7 @@ sub_080AED10:
 	adds r4, #0x80
 	ldr r0, [r4]
 	movs r1, #0
-	bl sub_0801E900
+	bl Motion_SetTargetVelX
 	ldr r0, [r4]
 	movs r1, #6
 	bl Motion_SetPatrolAccel
@@ -31786,10 +31786,10 @@ _080AED90:
 _080AED98:
 	.word 0x087E3194
 _080AED9C:
-	.word sub_080AEDA0+1
+	.word IntroFunky_StateTurn+1
 
-	thumb_func_start sub_080AEDA0
-sub_080AEDA0:
+	thumb_func_start IntroFunky_StateTurn
+IntroFunky_StateTurn:
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	ldr r0, [r5, #0xc]
@@ -31838,10 +31838,10 @@ _080AEDF6:
 _080AEDFC:
 	.word 0x087E31A4
 _080AEE00:
-	.word sub_080AEE04+1
+	.word IntroFunky_StateLand+1
 
-	thumb_func_start sub_080AEE04
-sub_080AEE04:
+	thumb_func_start IntroFunky_StateLand
+IntroFunky_StateLand:
 	push {r4, r5, r6, lr}
 	adds r6, r0, #0
 	ldr r0, [r6, #0xc]
@@ -31899,10 +31899,10 @@ _080AEE6E:
 _080AEE74:
 	.word 0x087E31C4
 _080AEE78:
-	.word sub_080AEE7C+1
+	.word IntroFunky_StateWait+1
 
-	thumb_func_start sub_080AEE7C
-sub_080AEE7C:
+	thumb_func_start IntroFunky_StateWait
+IntroFunky_StateWait:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, [r4, #0xc]
@@ -31929,8 +31929,8 @@ _080AEE94:
 _080AEEAC:
 	.word 0x087E31D4
 
-	thumb_func_start sub_080AEEB0
-sub_080AEEB0:
+	thumb_func_start IntroFunky_StateFlyOut
+IntroFunky_StateFlyOut:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	ldr r0, [r5, #0xc]
@@ -31943,10 +31943,10 @@ sub_080AEEB0:
 	adds r4, #0x80
 	ldr r0, [r4]
 	movs r1, #0
-	bl sub_0801E900
+	bl Motion_SetTargetVelX
 	ldr r0, [r4]
 	movs r1, #0x80
-	bl sub_0801E904
+	bl Motion_SetTargetVelY
 	ldr r0, [r4]
 	movs r1, #8
 	bl Motion_SetPatrolAccel
@@ -31975,8 +31975,8 @@ _080AEEE2:
 _080AEF0C:
 	.word 0x087E31E4
 
-	thumb_func_start sub_080AEF10
-sub_080AEF10:
+	thumb_func_start Intro_Main
+Intro_Main:
 	push {r4, lr}
 	movs r0, #0xb8
 	bl LoadBackground
@@ -31987,7 +31987,7 @@ sub_080AEF10:
 	bl SpriteSystem_Init
 	bl Effects_Init
 	movs r0, #0x20
-	bl sub_080057D4
+	bl Actors_Init
 	ldr r2, _080AF000 @ =gRoomTable
 	ldr r4, _080AF004 @ =gBackground
 	ldr r0, [r4]
@@ -31997,19 +31997,19 @@ sub_080AEF10:
 	muls r0, r1, r0
 	adds r0, r0, r2
 	ldrh r0, [r0, #0xc]
-	bl sub_08005244
-	bl sub_0801EBD8
+	bl Placements_Load
+	bl RoomFx_Init
 	ldr r1, [r4]
 	ldr r0, [r1, #0xc]
 	lsls r0, r0, #8
 	ldr r1, [r1, #0x10]
 	lsls r1, r1, #8
-	bl sub_08000434
+	bl Camera_SetTarget
 	movs r0, #1
-	bl sub_0800044C
+	bl Camera_SetStyle
 	movs r0, #1
 	bl Camera_Init
-	bl sub_080AF060
+	bl Intro_Init
 	ldr r0, _080AF008 @ =0x030000E4
 	ldr r1, [r0]
 	movs r0, #1
@@ -32018,14 +32018,14 @@ sub_080AEF10:
 	bne _080AEFE2
 	ldr r4, _080AF00C @ =0x03003690
 _080AEF78:
-	bl sub_08003990
-	bl sub_0800206C
+	bl nullsub_080038A0
+	bl nullsub_08001F7C
 	bl AdvanceFrame
-	bl sub_080AF018
+	bl Intro_VBlank
 	bl UpdateKeys
 	bl Actors_UpdateStreaming
-	bl sub_080AF098
-	bl sub_0800594C
+	bl Intro_RunScene
+	bl Actors_UpdateAll
 	ldr r0, _080AF010 @ =gKeysNew
 	ldrh r1, [r0]
 	movs r0, #8
@@ -32041,9 +32041,9 @@ _080AEF78:
 	str r0, [r1, #8]
 _080AEFB6:
 	bl Camera_Update
-	bl sub_08005B3C
+	bl Actors_DrawAll
 	bl Effect_Update
-	bl sub_0800A2E4
+	bl Sprites_BuildOam
 	bl Oam_FinishFrame
 	bl LoopSfx_UpdateAll
 	ldr r0, [r4]
@@ -32056,9 +32056,9 @@ _080AEFB6:
 	cmp r1, r0
 	beq _080AEF78
 _080AEFE2:
-	bl sub_080AF018
-	bl sub_0801FD48
-	bl sub_08005DCC
+	bl Intro_VBlank
+	bl RoomFx_Reset
+	bl Actors_DestroyAll
 	bl Sfx_StopAll
 	ldr r0, _080AF014 @ =gGameState
 	adds r0, #0x22
@@ -32080,8 +32080,8 @@ _080AF010:
 _080AF014:
 	.word gGameState
 
-	thumb_func_start sub_080AF018
-sub_080AF018:
+	thumb_func_start Intro_VBlank
+Intro_VBlank:
 	push {lr}
 	bl IrisWipe_ApplyWindow
 	bl BgPalette_Flush
@@ -32100,8 +32100,8 @@ _080AF03A:
 _080AF040:
 	.word gGamePaused
 
-	thumb_func_start sub_080AF044
-sub_080AF044:
+	thumb_func_start GameMode_IsIntroOrEnding
+GameMode_IsIntroOrEnding:
 	push {lr}
 	ldr r0, _080AF054 @ =0x03003690
 	ldr r0, [r0]
@@ -32119,8 +32119,8 @@ _080AF05A:
 	bx r1
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_080AF060
-sub_080AF060:
+	thumb_func_start Intro_Init
+Intro_Init:
 	push {r4, lr}
 	ldr r4, _080AF094 @ =0x03003690
 	movs r0, #0x44
@@ -32144,8 +32144,8 @@ sub_080AF060:
 _080AF094:
 	.word 0x03003690
 
-	thumb_func_start sub_080AF098
-sub_080AF098:
+	thumb_func_start Intro_RunScene
+Intro_RunScene:
 	push {r4, lr}
 	ldr r0, _080AF0B8 @ =0x03003690
 	ldr r1, [r0]
@@ -32175,28 +32175,28 @@ _080AF0BC:
 	.word _080AF104
 	.word _080AF10A
 _080AF0E0:
-	bl sub_080AF1A4
+	bl Intro_InitScene1
 	b _080AF10E
 _080AF0E6:
-	bl sub_080AF64C
+	bl Intro_InitScene2
 	b _080AF10E
 _080AF0EC:
-	bl sub_080AF860
+	bl Intro_InitScene3
 	b _080AF10E
 _080AF0F2:
-	bl sub_080AFCF8
+	bl Intro_InitScene4
 	b _080AF10E
 _080AF0F8:
-	bl sub_080AFEE0
+	bl Intro_InitScene5
 	b _080AF10E
 _080AF0FE:
-	bl sub_080B029C
+	bl Intro_InitScene6
 	b _080AF10E
 _080AF104:
-	bl sub_080B03D4
+	bl Intro_InitScene7
 	b _080AF10E
 _080AF10A:
-	bl sub_080B08CC
+	bl Intro_StartFadeOut
 _080AF10E:
 	ldr r2, _080AF148 @ =0x03003690
 	ldr r1, [r2]
@@ -32242,35 +32242,35 @@ _080AF14C:
 	.word _080AF194
 	.word _080AF19A
 _080AF170:
-	bl sub_080AF204
+	bl Intro_UpdateScene1
 	b _080AF19E
 _080AF176:
-	bl sub_080AF744
+	bl Intro_UpdateScene2
 	b _080AF19E
 _080AF17C:
-	bl sub_080AF944
+	bl Intro_UpdateScene3
 	b _080AF19E
 _080AF182:
-	bl sub_080AFE0C
+	bl Intro_UpdateScene4
 	b _080AF19E
 _080AF188:
-	bl sub_080AFFCC
+	bl Intro_UpdateScene5
 	b _080AF19E
 _080AF18E:
-	bl sub_080B0328
+	bl Intro_UpdateScene6
 	b _080AF19E
 _080AF194:
-	bl sub_080B04E0
+	bl Intro_UpdateScene7
 	b _080AF19E
 _080AF19A:
-	bl sub_080B08DC
+	bl Intro_UpdateFadeOut
 _080AF19E:
 	pop {r4}
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_080AF1A4
-sub_080AF1A4:
+	thumb_func_start Intro_InitScene1
+Intro_InitScene1:
 	push {lr}
 	ldr r0, _080AF1F4 @ =0x03003690
 	ldr r1, [r0]
@@ -32312,8 +32312,8 @@ _080AF1FC:
 _080AF200:
 	.word 0x00000808
 
-	thumb_func_start sub_080AF204
-sub_080AF204:
+	thumb_func_start Intro_UpdateScene1
+Intro_UpdateScene1:
 	push {r4, r5, r6, lr}
 	ldr r1, _080AF220 @ =0x03003690
 	ldr r0, [r1]
@@ -32354,13 +32354,13 @@ _080AF260:
 	beq _080AF278
 	movs r0, #0
 	movs r1, #1
-	bl sub_08026994
+	bl IrisWipe_Start
 	ldr r1, [r5]
 	movs r0, #0x80
 	lsls r0, r0, #1
 	strh r0, [r1, #0x18]
 _080AF278:
-	bl sub_08026D0C
+	bl IrisWipe_Update
 	cmp r0, #0
 	bne _080AF282
 	b _080AF646
@@ -32370,31 +32370,31 @@ _080AF282:
 	str r0, [r1, #0x10]
 	b _080AF646
 _080AF28A:
-	bl sub_080AEBDC
+	bl IntroFunky_Find
 	adds r4, r0, #0
 	ldr r0, _080AF2D8 @ =0x03003690
 	ldr r0, [r0]
 	ldrb r0, [r0]
 	cmp r0, #0
 	beq _080AF2B0
-	bl sub_080AEC14
+	bl IntroFunky_StartFlyIn
 	adds r0, r4, #0
-	bl sub_08000440
+	bl Camera_SetTargetObject
 	movs r0, #1
-	bl sub_0800044C
+	bl Camera_SetStyle
 	movs r0, #2
 	bl Camera_Init
 _080AF2B0:
-	bl sub_080AEC70
+	bl IntroFunky_IsWaiting
 	cmp r0, #0
 	beq _080AF2C4
 	ldr r0, [r4]
 	asrs r0, r0, #8
 	cmp r0, #0xf9
 	bgt _080AF2C4
-	bl sub_080AEC28
+	bl IntroFunky_StartHover
 _080AF2C4:
-	bl sub_080AEC50
+	bl IntroFunky_IsHovering
 	cmp r0, #0
 	bne _080AF2CE
 	b _080AF646
@@ -32411,7 +32411,7 @@ _080AF2DC:
 	ldrb r0, [r0]
 	cmp r0, #0
 	beq _080AF308
-	bl sub_080AEBDC
+	bl IntroFunky_Find
 	ldr r3, _080AF320 @ =gCamera
 	ldr r1, [r0]
 	ldr r2, [r3]
@@ -32424,7 +32424,7 @@ _080AF2DC:
 	subs r2, #0x20
 	movs r0, #0xf4
 	movs r3, #1
-	bl sub_0800D844
+	bl DialogBox_CreateFromId
 	ldr r1, [r5]
 	str r0, [r1, #0x28]
 _080AF308:
@@ -32447,17 +32447,17 @@ _080AF324:
 	ldrb r0, [r0]
 	cmp r0, #0
 	beq _080AF34C
-	bl sub_080AE474
-	bl sub_08000440
+	bl IntroDonkeyKong_Find
+	bl Camera_SetTargetObject
 	movs r1, #0x28
 	rsbs r1, r1, #0
 	movs r0, #0
-	bl sub_08000498
+	bl Camera_SetOffset
 	ldr r1, [r5]
 	movs r0, #0x78
 	str r0, [r1, #0x2c]
-	bl sub_080AEC3C
-	bl sub_080AE4AC
+	bl IntroFunky_StartFlyOut
+	bl IntroDonkeyKong_IsIdle
 _080AF34C:
 	ldr r1, [r5]
 	ldr r0, [r1, #0x2c]
@@ -32479,9 +32479,9 @@ _080AF360:
 	movs r1, #0x10
 	bl NpcCranky_SetKeys
 _080AF370:
-	bl sub_080AE474
+	bl IntroDonkeyKong_Find
 	adds r4, r0, #0
-	bl sub_08052E48
+	bl NpcCranky_Find
 	adds r6, r0, #0
 	ldr r0, [r4]
 	ldr r1, _080AF3AC @ =0xFFFFC000
@@ -32515,9 +32515,9 @@ _080AF3B0:
 	ldrb r0, [r0]
 	cmp r0, #0
 	beq _080AF3E4
-	bl sub_080AE4BC
+	bl IntroDonkeyKong_StartLookUp
 	bl NpcCranky_StartAnim
-	bl sub_08052E48
+	bl NpcCranky_Find
 	ldr r3, _080AF3FC @ =gCamera
 	ldr r1, [r0]
 	ldr r2, [r3]
@@ -32530,7 +32530,7 @@ _080AF3B0:
 	subs r2, #0x20
 	movs r0, #0xf5
 	movs r3, #0
-	bl sub_0800D844
+	bl DialogBox_CreateFromId
 	ldr r1, [r5]
 	str r0, [r1, #0x28]
 _080AF3E4:
@@ -32553,7 +32553,7 @@ _080AF400:
 	ldrb r0, [r0]
 	cmp r0, #0
 	beq _080AF42C
-	bl sub_080AE474
+	bl IntroDonkeyKong_Find
 	ldr r3, _080AF444 @ =gCamera
 	ldr r1, [r0]
 	ldr r2, [r3]
@@ -32566,7 +32566,7 @@ _080AF400:
 	subs r2, #0x20
 	movs r0, #0xf6
 	movs r3, #1
-	bl sub_0800D844
+	bl DialogBox_CreateFromId
 	ldr r1, [r5]
 	str r0, [r1, #0x28]
 _080AF42C:
@@ -32589,7 +32589,7 @@ _080AF448:
 	ldrb r0, [r0]
 	cmp r0, #0
 	beq _080AF474
-	bl sub_08052E48
+	bl NpcCranky_Find
 	ldr r3, _080AF48C @ =gCamera
 	ldr r1, [r0]
 	ldr r2, [r3]
@@ -32602,7 +32602,7 @@ _080AF448:
 	subs r2, #0x20
 	movs r0, #0xf7
 	movs r3, #0
-	bl sub_0800D844
+	bl DialogBox_CreateFromId
 	ldr r1, [r5]
 	str r0, [r1, #0x28]
 _080AF474:
@@ -32625,7 +32625,7 @@ _080AF490:
 	ldrb r0, [r0]
 	cmp r0, #0
 	beq _080AF4BC
-	bl sub_080AE474
+	bl IntroDonkeyKong_Find
 	ldr r3, _080AF4D4 @ =gCamera
 	ldr r1, [r0]
 	ldr r2, [r3]
@@ -32638,7 +32638,7 @@ _080AF490:
 	subs r2, #0x20
 	movs r0, #0xf8
 	movs r3, #1
-	bl sub_0800D844
+	bl DialogBox_CreateFromId
 	ldr r1, [r5]
 	str r0, [r1, #0x28]
 _080AF4BC:
@@ -32661,7 +32661,7 @@ _080AF4D8:
 	ldrb r0, [r0]
 	cmp r0, #0
 	beq _080AF504
-	bl sub_08052E48
+	bl NpcCranky_Find
 	ldr r3, _080AF51C @ =gCamera
 	ldr r1, [r0]
 	ldr r2, [r3]
@@ -32674,7 +32674,7 @@ _080AF4D8:
 	subs r2, #0x20
 	movs r0, #0xf9
 	movs r3, #0
-	bl sub_0800D844
+	bl DialogBox_CreateFromId
 	ldr r1, [r5]
 	str r0, [r1, #0x28]
 _080AF504:
@@ -32700,9 +32700,9 @@ _080AF520:
 	movs r0, #0
 	movs r1, #0x20
 	bl NpcCranky_SetKeys
-	bl sub_080AE4AC
+	bl IntroDonkeyKong_IsIdle
 _080AF534:
-	bl sub_08052E48
+	bl NpcCranky_Find
 	ldr r1, [r0]
 	ldr r0, _080AF554 @ =0xFFFFC000
 	cmp r1, r0
@@ -32751,7 +32751,7 @@ _080AF57E:
 	bgt _080AF59A
 	adds r0, #1
 	str r0, [r1, #0x30]
-	bl sub_080AE134
+	bl IntroFlyingKrock_FadeSfx
 _080AF59A:
 	ldr r0, _080AF5B0 @ =0x03003690
 	ldr r1, [r0]
@@ -32774,13 +32774,13 @@ _080AF5B8:
 	ldrb r0, [r0]
 	cmp r0, #0
 	beq _080AF5DE
-	bl sub_080AE080
-	bl sub_08000440
+	bl IntroFlyingKrock_Find
+	bl Camera_SetTargetObject
 	movs r0, #0x28
 	rsbs r0, r0, #0
 	movs r1, #0
-	bl sub_08000498
-	bl sub_080AE0B8
+	bl Camera_SetOffset
+	bl IntroFlyingKrock_StartFlyIn
 	ldr r1, [r4]
 	movs r0, #0
 	str r0, [r1, #0x2c]
@@ -32797,14 +32797,14 @@ _080AF5DE:
 	bgt _080AF5FA
 	adds r0, #1
 	str r0, [r1, #0x30]
-	bl sub_080AE134
+	bl IntroFlyingKrock_FadeSfx
 _080AF5FA:
 	ldr r4, _080AF61C @ =0x03003690
 	ldr r0, [r4]
 	ldr r1, [r0, #0x2c]
 	adds r1, #1
 	str r1, [r0, #0x2c]
-	bl sub_080AE0E0
+	bl IntroFlyingKrock_IsFlyInDone
 	cmp r0, #0
 	beq _080AF646
 	ldr r1, [r4]
@@ -32826,9 +32826,9 @@ _080AF624:
 	beq _080AF634
 	movs r0, #2
 	movs r1, #0
-	bl sub_08026994
+	bl IrisWipe_Start
 _080AF634:
-	bl sub_08026D0C
+	bl IrisWipe_Update
 	cmp r0, #0
 	beq _080AF646
 	ldr r0, [r5]
@@ -32841,13 +32841,13 @@ _080AF646:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_080AF64C
-sub_080AF64C:
+	thumb_func_start Intro_InitScene2
+Intro_InitScene2:
 	push {r4, r5, r6, lr}
-	bl sub_08005DCC
-	bl sub_0801FD48
+	bl Actors_DestroyAll
+	bl RoomFx_Reset
 	bl Background_Free
-	bl sub_08005224
+	bl Placements_Free
 	movs r0, #0xc9
 	bl LoadBackground
 	ldr r2, _080AF72C @ =gRoomTable
@@ -32859,7 +32859,7 @@ sub_080AF64C:
 	muls r0, r1, r0
 	adds r0, r0, r2
 	ldrh r0, [r0, #0xc]
-	bl sub_08005244
+	bl Placements_Load
 	ldr r1, [r4]
 	ldr r0, [r1, #0xc]
 	lsls r0, r0, #8
@@ -32867,15 +32867,15 @@ sub_080AF64C:
 	ldr r1, [r1, #0x10]
 	lsls r1, r1, #8
 	asrs r1, r1, #1
-	bl sub_08000434
+	bl Camera_SetTarget
 	movs r0, #1
-	bl sub_0800044C
+	bl Camera_SetStyle
 	movs r0, #1
 	bl Camera_Init
 	movs r0, #0
 	movs r1, #0
-	bl sub_08000498
-	bl sub_0801EBD8
+	bl Camera_SetOffset
+	bl RoomFx_Init
 	ldr r5, _080AF734 @ =0x03003690
 	ldr r1, [r5]
 	movs r6, #0
@@ -32948,8 +32948,8 @@ _080AF73C:
 _080AF740:
 	.word 0x00000808
 
-	thumb_func_start sub_080AF744
-sub_080AF744:
+	thumb_func_start Intro_UpdateScene2
+Intro_UpdateScene2:
 	push {r4, lr}
 	ldr r4, _080AF770 @ =0x03003690
 	ldr r0, [r4]
@@ -32999,7 +32999,7 @@ _080AF79A:
 	ldrb r0, [r1]
 	cmp r0, #0
 	beq _080AF7C4
-	bl sub_080B0CA8
+	bl IntroKRool_Find
 	ldr r3, _080AF7D8 @ =gCamera
 	ldr r1, [r0]
 	ldr r2, [r3]
@@ -33012,7 +33012,7 @@ _080AF79A:
 	subs r2, #0x30
 	movs r0, #0xfa
 	movs r3, #1
-	bl sub_0800D844
+	bl DialogBox_CreateFromId
 	ldr r1, [r4]
 	str r0, [r1, #0x28]
 _080AF7C4:
@@ -33031,7 +33031,7 @@ _080AF7DC:
 	ldrb r0, [r1]
 	cmp r0, #0
 	beq _080AF806
-	bl sub_080B0958
+	bl IntroKaboing_Find
 	ldr r3, _080AF81C @ =gCamera
 	ldr r1, [r0]
 	ldr r2, [r3]
@@ -33044,7 +33044,7 @@ _080AF7DC:
 	subs r2, #0x20
 	movs r0, #0xfb
 	movs r3, #0
-	bl sub_0800D844
+	bl DialogBox_CreateFromId
 	ldr r1, [r4]
 	str r0, [r1, #0x28]
 _080AF806:
@@ -33095,12 +33095,12 @@ _080AF848:
 _080AF85C:
 	.word gBackground
 
-	thumb_func_start sub_080AF860
-sub_080AF860:
+	thumb_func_start Intro_InitScene3
+Intro_InitScene3:
 	push {r4, r5, r6, lr}
-	bl sub_08005DCC
+	bl Actors_DestroyAll
 	bl Background_Free
-	bl sub_08005224
+	bl Placements_Free
 	movs r0, #0xb8
 	bl LoadBackground
 	ldr r0, _080AF930 @ =gBackground
@@ -33108,21 +33108,21 @@ sub_080AF860:
 	movs r1, #6
 	ldrsh r0, [r0, r1]
 	bl Room_LoadObjectList
-	bl sub_0801EBD8
+	bl RoomFx_Init
 	movs r0, #0xaa
-	bl sub_08005244
+	bl Placements_Load
 	bl Actors_UpdateStreaming
-	bl sub_080AE080
-	bl sub_08000440
+	bl IntroFlyingKrock_Find
+	bl Camera_SetTargetObject
 	movs r0, #1
-	bl sub_0800044C
+	bl Camera_SetStyle
 	movs r0, #2
 	bl Camera_Init
 	movs r0, #0x28
 	rsbs r0, r0, #0
 	movs r1, #0
-	bl sub_08000498
-	bl sub_080AE4AC
+	bl Camera_SetOffset
+	bl IntroDonkeyKong_IsIdle
 	ldr r6, _080AF934 @ =0x03003690
 	ldr r1, [r6]
 	movs r5, #0
@@ -33187,8 +33187,8 @@ _080AF93C:
 _080AF940:
 	.word 0x00000808
 
-	thumb_func_start sub_080AF944
-sub_080AF944:
+	thumb_func_start Intro_UpdateScene3
+Intro_UpdateScene3:
 	push {r4, r5, r6, lr}
 	ldr r1, _080AF960 @ =0x03003690
 	ldr r0, [r1]
@@ -33235,7 +33235,7 @@ _080AF9B8:
 	beq _080AF9D0
 	movs r0, #2
 	movs r1, #1
-	bl sub_08026994
+	bl IrisWipe_Start
 	ldr r1, [r4]
 	movs r0, #0x80
 	lsls r0, r0, #1
@@ -33247,9 +33247,9 @@ _080AF9D0:
 	bgt _080AF9E0
 	adds r0, #1
 	str r0, [r1, #0x30]
-	bl sub_080AE134
+	bl IntroFlyingKrock_FadeSfx
 _080AF9E0:
-	bl sub_08026D0C
+	bl IrisWipe_Update
 	cmp r0, #0
 	bne _080AF9EA
 	b _080AFCF0
@@ -33263,7 +33263,7 @@ _080AF9F2:
 	ldrb r0, [r0]
 	cmp r0, #0
 	beq _080AF9FE
-	bl sub_080AE0CC
+	bl IntroFlyingKrock_StartDropRope
 _080AF9FE:
 	ldr r1, [r4]
 	ldr r0, [r1, #0x30]
@@ -33271,9 +33271,9 @@ _080AF9FE:
 	bgt _080AFA0E
 	adds r0, #1
 	str r0, [r1, #0x30]
-	bl sub_080AE134
+	bl IntroFlyingKrock_FadeSfx
 _080AFA0E:
-	bl sub_080AE100
+	bl IntroFlyingKrock_IsRopeDone
 	cmp r0, #0
 	bne _080AFA18
 	b _080AFCF0
@@ -33283,7 +33283,7 @@ _080AFA18:
 	str r0, [r1, #0x10]
 	b _080AFCF0
 _080AFA20:
-	bl sub_080AE474
+	bl IntroDonkeyKong_Find
 	adds r4, r0, #0
 	ldr r5, _080AFA68 @ =0x03003690
 	ldr r0, [r5]
@@ -33291,12 +33291,12 @@ _080AFA20:
 	cmp r0, #0
 	beq _080AFA44
 	adds r0, r4, #0
-	bl sub_08000440
+	bl Camera_SetTargetObject
 	movs r0, #0
 	movs r1, #0
-	bl sub_08000498
+	bl Camera_SetOffset
 	adds r0, r4, #0
-	bl sub_080B0DA4
+	bl IntroDiddy_StartRun
 _080AFA44:
 	ldr r1, [r5]
 	ldr r0, [r1, #0x30]
@@ -33304,7 +33304,7 @@ _080AFA44:
 	ble _080AFA54
 	subs r0, #1
 	str r0, [r1, #0x30]
-	bl sub_080AE134
+	bl IntroFlyingKrock_FadeSfx
 _080AFA54:
 	adds r0, r4, #0
 	bl Door_IsHandleHeld
@@ -33335,7 +33335,7 @@ _080AFA7A:
 	ands r1, r0
 	cmp r1, #0
 	bne _080AFAEA
-	bl sub_080AE474
+	bl IntroDonkeyKong_Find
 	adds r6, r0, #0
 	movs r0, #0x64
 	bl RandomBelow
@@ -33542,17 +33542,17 @@ _080AFC9C:
 	ldrb r0, [r0]
 	cmp r0, #0
 	beq _080AFCBE
-	bl sub_080AE4D4
-	bl sub_080AE474
+	bl IntroDonkeyKong_StartCaptured
+	bl IntroDonkeyKong_Find
 	ldr r1, [r0]
 	asrs r1, r1, #8
 	ldr r2, [r0, #4]
 	asrs r2, r2, #8
 	movs r0, #0xe1
-	bl sub_08005C20
-	bl sub_08074FEC
+	bl Actor_Spawn
+	bl CapturedDonkeyKong_StartRise
 _080AFCBE:
-	bl sub_08074FB4
+	bl IntroCapturedDonkeyKong_Find
 	cmp r0, #0
 	beq _080AFCF0
 	ldr r1, [r4]
@@ -33566,9 +33566,9 @@ _080AFCCE:
 	beq _080AFCDE
 	movs r0, #2
 	movs r1, #0
-	bl sub_08026994
+	bl IrisWipe_Start
 _080AFCDE:
-	bl sub_08026D0C
+	bl IrisWipe_Update
 	cmp r0, #0
 	beq _080AFCF0
 	ldr r0, [r4]
@@ -33582,13 +33582,13 @@ _080AFCF0:
 	bx r0
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_080AFCF8
-sub_080AFCF8:
+	thumb_func_start Intro_InitScene4
+Intro_InitScene4:
 	push {r4, r5, r6, lr}
-	bl sub_08005DCC
-	bl sub_0801FD48
+	bl Actors_DestroyAll
+	bl RoomFx_Reset
 	bl Background_Free
-	bl sub_08005224
+	bl Placements_Free
 	bl ObjectList_FreeGroups
 	movs r0, #0xc9
 	bl LoadBackground
@@ -33601,7 +33601,7 @@ sub_080AFCF8:
 	muls r0, r1, r0
 	adds r0, r0, r2
 	ldrh r0, [r0, #0xc]
-	bl sub_08005244
+	bl Placements_Load
 	ldr r2, [r4]
 	ldr r1, [r2, #0xc]
 	lsrs r0, r1, #0x1f
@@ -33612,21 +33612,21 @@ sub_080AFCF8:
 	adds r2, r2, r0
 	asrs r2, r2, #1
 	movs r0, #0xe1
-	bl sub_08005C20
+	bl Actor_Spawn
 	ldr r2, _080AFDF8 @ =0x0300016C
 	movs r1, #0x9c
 	muls r1, r0, r1
 	ldr r0, [r2]
 	adds r0, r0, r1
-	bl sub_08000440
+	bl Camera_SetTargetObject
 	movs r0, #1
-	bl sub_0800044C
+	bl Camera_SetStyle
 	movs r0, #2
 	bl Camera_Init
 	movs r0, #0
 	movs r1, #0
-	bl sub_08000498
-	bl sub_0801EBD8
+	bl Camera_SetOffset
+	bl RoomFx_Init
 	ldr r5, _080AFDFC @ =0x03003690
 	ldr r1, [r5]
 	movs r6, #0
@@ -33702,8 +33702,8 @@ _080AFE04:
 _080AFE08:
 	.word 0x00000808
 
-	thumb_func_start sub_080AFE0C
-sub_080AFE0C:
+	thumb_func_start Intro_UpdateScene4
+Intro_UpdateScene4:
 	push {r4, lr}
 	ldr r4, _080AFE34 @ =0x03003690
 	ldr r0, [r4]
@@ -33751,7 +33751,7 @@ _080AFE5E:
 	ldrb r0, [r1]
 	cmp r0, #0
 	beq _080AFE88
-	bl sub_080B0CA8
+	bl IntroKRool_Find
 	ldr r3, _080AFE9C @ =gCamera
 	ldr r1, [r0]
 	ldr r2, [r3]
@@ -33764,7 +33764,7 @@ _080AFE5E:
 	subs r2, #0x30
 	movs r0, #0xfd
 	movs r3, #1
-	bl sub_0800D844
+	bl DialogBox_CreateFromId
 	ldr r1, [r4]
 	str r0, [r1, #0x28]
 _080AFE88:
@@ -33814,25 +33814,25 @@ _080AFECA:
 _080AFEDC:
 	.word gBackground
 
-	thumb_func_start sub_080AFEE0
-sub_080AFEE0:
+	thumb_func_start Intro_InitScene5
+Intro_InitScene5:
 	push {r4, r5, r6, lr}
 	mov r6, r8
 	push {r6}
 	sub sp, #8
-	bl sub_08005DCC
+	bl Actors_DestroyAll
 	bl Background_Free
-	bl sub_08005224
+	bl Placements_Free
 	movs r0, #0xb8
 	bl LoadBackground
 	movs r0, #0xab
-	bl sub_08005244
+	bl Placements_Load
 	ldr r0, _080AFFB4 @ =gBackground
 	ldr r0, [r0]
 	movs r1, #6
 	ldrsh r0, [r0, r1]
 	bl Room_LoadObjectList
-	bl sub_0801EBD8
+	bl RoomFx_Init
 	ldr r1, _080AFFB8 @ =gGameState
 	adds r2, r1, #0
 	adds r2, #0x80
@@ -33844,7 +33844,7 @@ sub_080AFEE0:
 	movs r4, #1
 	strb r4, [r1]
 	movs r0, #0
-	bl sub_0800518C
+	bl Placements_FindEntry
 	movs r3, #4
 	ldrsh r6, [r0, r3]
 	movs r5, #6
@@ -33858,20 +33858,20 @@ sub_080AFEE0:
 	str r4, [sp]
 	str r0, [sp, #4]
 	adds r0, r6, #0
-	bl sub_08081260
+	bl PlayerKongs_Spawn
 	movs r0, #1
 	bl PlayerKongs_SetMoverFlags
 	bl Actors_UpdateStreaming
-	bl sub_080AE474
-	bl sub_08000440
+	bl IntroDonkeyKong_Find
+	bl Camera_SetTargetObject
 	movs r0, #1
-	bl sub_0800044C
+	bl Camera_SetStyle
 	movs r0, #2
 	bl Camera_Init
 	movs r0, #0
 	movs r1, #0
-	bl sub_08000498
-	bl sub_080AE4D4
+	bl Camera_SetOffset
+	bl IntroDonkeyKong_StartCaptured
 	ldr r0, _080AFFBC @ =0x03003690
 	ldr r1, [r0]
 	mov r0, r8
@@ -33913,8 +33913,8 @@ _080AFFC4:
 _080AFFC8:
 	.word 0x00000808
 
-	thumb_func_start sub_080AFFCC
-sub_080AFFCC:
+	thumb_func_start Intro_UpdateScene5
+Intro_UpdateScene5:
 	push {r4, r5, r6, lr}
 	ldr r2, _080AFFFC @ =0x0300016C
 	ldr r0, _080B0000 @ =0x030003C4

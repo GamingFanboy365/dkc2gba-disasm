@@ -2,20 +2,20 @@
 _08020000:
 	.word gLevelState
 
-	thumb_func_start sub_08020004
-sub_08020004:
+	thumb_func_start LavaLagoonFx_Draw
+LavaLagoonFx_Draw:
 	push {r4, lr}
 	ldr r4, _0802008C @ =gLevelState
 	ldr r0, [r4]
 	ldr r0, [r0, #0x3c]
 	asrs r0, r0, #8
-	bl sub_080CFB8C
+	bl WaterFx_DrawDeep
 	ldr r0, [r4]
 	ldr r0, [r0, #0x3c]
 	asrs r0, r0, #8
 	movs r1, #0
-	bl sub_080CDDDC
-	bl sub_080CE55C
+	bl Bubbles_Update
+	bl DeepWaterFx_Update
 	ldr r0, _08020090 @ =gGamePaused
 	ldrb r0, [r0]
 	cmp r0, #0
@@ -57,7 +57,7 @@ _08020068:
 	adds r0, #0xc4
 	ldr r1, [r0]
 	movs r0, #4
-	bl sub_080CFCFC
+	bl WaterFx_ChangeTemperature
 _08020074:
 	ldr r0, _0802008C @ =gLevelState
 	ldr r1, [r0]
@@ -123,7 +123,7 @@ _080200E2:
 	lsls r1, r1, #1
 	subs r1, r1, r0
 	movs r0, #3
-	bl sub_080CFCFC
+	bl WaterFx_ChangeTemperature
 	ldr r0, [r4]
 	adds r0, #0xc8
 	movs r1, #0
@@ -136,20 +136,20 @@ _080200FC:
 _08020104:
 	.word gLevelState
 
-	thumb_func_start sub_08020108
-sub_08020108:
+	thumb_func_start ClappersCavernFx_Draw
+ClappersCavernFx_Draw:
 	push {r4, r5, lr}
 	ldr r5, _08020184 @ =gLevelState
 	ldr r0, [r5]
 	ldr r0, [r0, #0x3c]
 	asrs r0, r0, #8
-	bl sub_080CFC74
+	bl WaterFx_DrawIce
 	ldr r1, [r5]
 	ldr r0, [r1, #0x3c]
 	asrs r0, r0, #8
 	adds r1, #0xcc
 	ldr r1, [r1]
-	bl sub_080CDDDC
+	bl Bubbles_Update
 	ldr r0, _08020188 @ =gGamePaused
 	ldrb r0, [r0]
 	cmp r0, #0
@@ -160,7 +160,7 @@ sub_08020108:
 	bne _080201BC
 	movs r0, #3
 	movs r1, #3
-	bl sub_080D01C8
+	bl DustFx_Spawn
 	ldr r1, [r5]
 	adds r0, r1, #0
 	adds r0, #0xcc
@@ -185,7 +185,7 @@ _08020162:
 	adds r0, #0xc4
 	ldr r1, [r0]
 	movs r0, #1
-	bl sub_080CFCFC
+	bl WaterFx_ChangeTemperature
 _0802016E:
 	ldr r0, _08020184 @ =gLevelState
 	ldr r1, [r0]
@@ -222,7 +222,7 @@ _080201A2:
 	lsls r1, r1, #1
 	subs r1, r1, r0
 	movs r0, #2
-	bl sub_080CFCFC
+	bl WaterFx_ChangeTemperature
 	ldr r0, [r5]
 	adds r0, #0xcc
 	movs r1, #1
@@ -246,20 +246,20 @@ _080201D0:
 _080201D8:
 	.word gLevelState
 
-	thumb_func_start sub_080201DC
-sub_080201DC:
+	thumb_func_start FlightsIceCaveFx_Draw
+FlightsIceCaveFx_Draw:
 	push {r4, r5, lr}
 	ldr r5, _0802025C @ =gLevelState
 	ldr r0, [r5]
 	ldr r0, [r0, #0x3c]
 	asrs r0, r0, #8
-	bl sub_080CFC74
+	bl WaterFx_DrawIce
 	ldr r1, [r5]
 	ldr r0, [r1, #0x3c]
 	asrs r0, r0, #8
 	adds r1, #0xcc
 	ldr r1, [r1]
-	bl sub_080CDDDC
+	bl Bubbles_Update
 	ldr r0, _08020260 @ =gGamePaused
 	ldrb r0, [r0]
 	cmp r0, #0
@@ -270,7 +270,7 @@ sub_080201DC:
 	bne _08020282
 	movs r0, #3
 	movs r1, #3
-	bl sub_080D01C8
+	bl DustFx_Spawn
 	ldr r2, [r5]
 	adds r0, r2, #0
 	adds r0, #0xcc
@@ -297,7 +297,7 @@ _0802023A:
 	adds r0, #0xc4
 	ldr r1, [r0]
 	movs r0, #2
-	bl sub_080CFCFC
+	bl WaterFx_ChangeTemperature
 	ldr r0, [r5]
 	adds r0, #0xc4
 	ldr r0, [r0]
@@ -325,7 +325,7 @@ _08020268:
 	movs r1, #0x80
 	lsls r1, r1, #1
 	movs r0, #1
-	bl sub_080CFCFC
+	bl WaterFx_ChangeTemperature
 	ldr r0, [r5]
 	adds r0, #0xc4
 	str r4, [r0]
@@ -334,26 +334,26 @@ _08020282:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_08020288
-sub_08020288:
+	thumb_func_start ArcticAbyssFx_Draw
+ArcticAbyssFx_Draw:
 	push {r4, lr}
 	ldr r4, _080202B8 @ =gLevelState
 	ldr r0, [r4]
 	ldr r0, [r0, #0x3c]
 	asrs r0, r0, #8
-	bl sub_080CFC74
+	bl WaterFx_DrawIce
 	ldr r0, [r4]
 	ldr r0, [r0, #0x3c]
 	asrs r0, r0, #8
 	movs r1, #0
-	bl sub_080CDDDC
+	bl Bubbles_Update
 	ldr r0, _080202BC @ =gGamePaused
 	ldrb r0, [r0]
 	cmp r0, #0
 	bne _080202B2
 	movs r0, #3
 	movs r1, #3
-	bl sub_080D01C8
+	bl DustFx_Spawn
 _080202B2:
 	pop {r4}
 	pop {r0}
@@ -363,28 +363,28 @@ _080202B8:
 _080202BC:
 	.word gGamePaused
 
-	thumb_func_start sub_080202C0
-sub_080202C0:
+	thumb_func_start ChainLinkFx_Draw
+ChainLinkFx_Draw:
 	push {lr}
 	ldr r0, _080202D4 @ =gBackground
 	ldr r0, [r0]
 	ldr r1, [r0, #0x58]
 	ldr r2, [r0, #0x5c]
 	movs r0, #0
-	bl sub_080CF574
+	bl ChainLinkFx_BuildGradient
 	pop {r0}
 	bx r0
 _080202D4:
 	.word gBackground
 
-	thumb_func_start sub_080202D8
-sub_080202D8:
+	thumb_func_start RoomFx_UpdateIceSparkles
+RoomFx_UpdateIceSparkles:
 	push {lr}
 	ldr r0, _080202EC @ =gGamePaused
 	ldrb r0, [r0]
 	cmp r0, #0
 	bne _080202E6
-	bl sub_080CE0C4
+	bl IceFx_SpawnSparkle
 _080202E6:
 	pop {r0}
 	bx r0
@@ -392,8 +392,8 @@ _080202E6:
 _080202EC:
 	.word gGamePaused
 
-	thumb_func_start sub_080202F0
-sub_080202F0:
+	thumb_func_start GustyGladeFx_Draw
+GustyGladeFx_Draw:
 	push {r4, r5, r6, lr}
 	movs r4, #0x40
 	ldr r3, _08020330 @ =gLevelState
@@ -457,7 +457,7 @@ _08020344:
 	lsls r0, r0, #7
 	asrs r0, r0, #8
 	movs r1, #0
-	bl sub_080CED38
+	bl WindFx_Draw
 	ldr r0, [r6]
 	adds r0, #0xa8
 	ldr r4, [r0]
@@ -529,8 +529,8 @@ _080203F4:
 _080203F8:
 	.word 0x030000A0
 
-	thumb_func_start sub_080203FC
-sub_080203FC:
+	thumb_func_start GustyGladeFx_Stop
+GustyGladeFx_Stop:
 	push {r4, r5, lr}
 	ldr r5, _08020420 @ =gLevelState
 	ldr r0, [r5]
@@ -552,8 +552,8 @@ _08020418:
 _08020420:
 	.word gLevelState
 
-	thumb_func_start sub_08020424
-sub_08020424:
+	thumb_func_start WindyWellFx_Draw
+WindyWellFx_Draw:
 	push {r4, r5, r6, lr}
 	ldr r0, _08020454 @ =gLevelState
 	ldr r1, [r0]
@@ -599,14 +599,14 @@ _0802046A:
 	adds r0, #0xd4
 	ldr r1, [r0]
 	movs r0, #0
-	bl sub_080CED38
+	bl WindFx_Draw
 	ldr r0, _08020514 @ =gGamePaused
 	ldrb r0, [r0]
 	cmp r0, #0
 	bne _08020488
 	movs r0, #1
 	movs r1, #2
-	bl sub_080D01C8
+	bl DustFx_Spawn
 _08020488:
 	ldr r0, [r6]
 	adds r0, #0xa8
@@ -682,8 +682,8 @@ _08020518:
 _0802051C:
 	.word 0x030000A0
 
-	thumb_func_start sub_08020520
-sub_08020520:
+	thumb_func_start WindyWellFx_Stop
+WindyWellFx_Stop:
 	push {r4, r5, lr}
 	ldr r5, _08020544 @ =gLevelState
 	ldr r0, [r5]
@@ -705,8 +705,8 @@ _0802053C:
 _08020544:
 	.word gLevelState
 
-	thumb_func_start sub_08020548
-sub_08020548:
+	thumb_func_start ToxicTowerFx_Draw
+ToxicTowerFx_Draw:
 	push {lr}
 	ldr r0, _08020564 @ =gLevelState
 	ldr r2, [r0]
@@ -716,15 +716,15 @@ sub_08020548:
 	str r0, [r1]
 	ldr r0, [r2, #0x3c]
 	asrs r0, r0, #8
-	bl sub_080CFBE0
+	bl WaterFx_DrawToxic
 	pop {r0}
 	bx r0
 	.hword 0x0000 @ alignment padding
 _08020564:
 	.word gLevelState
 
-	thumb_func_start sub_08020568
-sub_08020568:
+	thumb_func_start FlightsMission7Fx_Draw
+FlightsMission7Fx_Draw:
 	push {lr}
 	ldr r0, _08020584 @ =gLevelState
 	ldr r2, [r0]
@@ -734,23 +734,23 @@ sub_08020568:
 	str r0, [r1]
 	ldr r0, [r2, #0x3c]
 	asrs r0, r0, #8
-	bl sub_080CFC74
+	bl WaterFx_DrawIce
 	pop {r0}
 	bx r0
 	.hword 0x0000 @ alignment padding
 _08020584:
 	.word gLevelState
 
-	thumb_func_start sub_08020588
-sub_08020588:
+	thumb_func_start GhostlyGroveFx_Draw
+GhostlyGroveFx_Draw:
 	push {lr}
-	bl sub_080CF010
+	bl GhostlyGroveFx_Update
 	pop {r0}
 	bx r0
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_08020594
-sub_08020594:
+	thumb_func_start MineshaftFx_Update
+MineshaftFx_Update:
 	push {lr}
 	ldr r0, _080205AC @ =gGamePaused
 	ldrb r0, [r0]
@@ -758,7 +758,7 @@ sub_08020594:
 	bne _080205A6
 	movs r0, #1
 	movs r1, #2
-	bl sub_080D01C8
+	bl DustFx_Spawn
 _080205A6:
 	pop {r0}
 	bx r0
@@ -766,52 +766,52 @@ _080205A6:
 _080205AC:
 	.word gGamePaused
 
-	thumb_func_start sub_080205B0
-sub_080205B0:
+	thumb_func_start KRoolsIslandMapFx_Draw
+KRoolsIslandMapFx_Draw:
 	push {lr}
-	bl sub_080D0998
+	bl KRoolsIslandMapFx_Update
 	pop {r0}
 	bx r0
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_080205BC
-sub_080205BC:
+	thumb_func_start GalleonMapFx_Draw
+GalleonMapFx_Draw:
 	push {lr}
-	bl sub_080D0B18
+	bl GalleonMapFx_Update
 	pop {r0}
 	bx r0
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_080205C8
-sub_080205C8:
+	thumb_func_start SlimeClimbFx_Draw
+SlimeClimbFx_Draw:
 	push {lr}
 	ldr r0, _080205DC @ =gLevelState
 	ldr r0, [r0]
 	ldr r0, [r0, #0x3c]
 	asrs r0, r0, #8
-	bl sub_080CFC74
+	bl WaterFx_DrawIce
 	pop {r0}
 	bx r0
 	.hword 0x0000 @ alignment padding
 _080205DC:
 	.word gLevelState
 
-	thumb_func_start sub_080205E0
-sub_080205E0:
+	thumb_func_start AnimalAnticsWaterFx_Draw
+AnimalAnticsWaterFx_Draw:
 	push {lr}
 	ldr r0, _080205F4 @ =gLevelState
 	ldr r0, [r0]
 	ldr r0, [r0, #0x3c]
 	asrs r0, r0, #8
-	bl sub_080CFB8C
+	bl WaterFx_DrawDeep
 	pop {r0}
 	bx r0
 	.hword 0x0000 @ alignment padding
 _080205F4:
 	.word gLevelState
 
-	thumb_func_start sub_080205F8
-sub_080205F8:
+	thumb_func_start RoomFx_StartSfx241
+RoomFx_StartSfx241:
 	push {r4, lr}
 	ldr r4, _08020624 @ =gLevelState
 	ldr r0, [r4]
@@ -837,8 +837,8 @@ _0802061C:
 _08020624:
 	.word gLevelState
 
-	thumb_func_start sub_08020628
-sub_08020628:
+	thumb_func_start RoomFx_StartSfx262
+RoomFx_StartSfx262:
 	push {r4, lr}
 	ldr r4, _08020654 @ =gLevelState
 	ldr r0, [r4]
@@ -864,53 +864,53 @@ _0802064E:
 _08020654:
 	.word gLevelState
 
-	thumb_func_start sub_08020658
-sub_08020658:
+	thumb_func_start CastleCrushFx_Draw
+CastleCrushFx_Draw:
 	push {lr}
-	bl sub_080CDFE0
+	bl CastleFx_Draw
 	pop {r0}
 	bx r0
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_08020664
-sub_08020664:
+	thumb_func_start RoomFx_DrawNone
+RoomFx_DrawNone:
 	bx lr
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_08020668
-sub_08020668:
+	thumb_func_start RoomFx_DrawHeatHazeA
+RoomFx_DrawHeatHazeA:
 	push {lr}
-	bl sub_080CEA64
+	bl HeatHazeFx_Draw
 	pop {r0}
 	bx r0
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_08020674
-sub_08020674:
+	thumb_func_start KleeversKilnFx_DrawPaused
+KleeversKilnFx_DrawPaused:
 	push {lr}
-	bl sub_080CEC94
+	bl KilnFx_Draw
 	pop {r0}
 	bx r0
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_08020680
-sub_08020680:
+	thumb_func_start RoomFx_DrawHeatHazeB
+RoomFx_DrawHeatHazeB:
 	push {lr}
-	bl sub_080CEA64
+	bl HeatHazeFx_Draw
 	pop {r0}
 	bx r0
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_0802068C
-sub_0802068C:
+	thumb_func_start RoomFx_DrawHeatHazeC
+RoomFx_DrawHeatHazeC:
 	push {lr}
-	bl sub_080CEA64
+	bl HeatHazeFx_Draw
 	pop {r0}
 	bx r0
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_08020698
-sub_08020698:
+	thumb_func_start RoomFx_StopSfx241
+RoomFx_StopSfx241:
 	push {r4, r5, lr}
 	ldr r5, _080206BC @ =gLevelState
 	ldr r0, [r5]
@@ -932,8 +932,8 @@ _080206B4:
 _080206BC:
 	.word gLevelState
 
-	thumb_func_start sub_080206C0
-sub_080206C0:
+	thumb_func_start RoomFx_StopSfx262
+RoomFx_StopSfx262:
 	push {r4, r5, lr}
 	ldr r5, _080206E8 @ =gLevelState
 	ldr r0, [r5]
@@ -948,7 +948,7 @@ sub_080206C0:
 	adds r0, #0xa4
 	str r4, [r0]
 _080206DC:
-	bl sub_08092DA4
+	bl KRool_StopSfx
 	pop {r4, r5}
 	pop {r0}
 	bx r0
@@ -956,16 +956,16 @@ _080206DC:
 _080206E8:
 	.word gLevelState
 
-	thumb_func_start sub_080206EC
-sub_080206EC:
+	thumb_func_start RoomFx_StopKingZingSfx
+RoomFx_StopKingZingSfx:
 	push {lr}
-	bl sub_08089C04
+	bl KingZing_StopSfxInRoom
 	pop {r0}
 	bx r0
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_080206F8
-sub_080206F8:
+	thumb_func_start GameLoop
+GameLoop:
 	push {r4, lr}
 	ldr r0, _08020784 @ =0x030000E4
 	movs r3, #0
@@ -1000,17 +1000,17 @@ sub_080206F8:
 	bl HDma_Init
 _0802073A:
 	bl AdvanceFrame
-	bl sub_0800390C
-	bl sub_08001FE8
+	bl nullsub_080038A0
+	bl nullsub_08001F7C
 	bl Background_Free
 	bl ObjectList_FreeGroups
 	bl Heap_ReleaseAllUnkept
-	bl sub_0802085C
+	bl GameMode_ResetGlobals
 	bl TextCache_Reset
 	ldr r4, _08020784 @ =0x030000E4
 	ldr r0, [r4]
-	bl sub_08043E48
-	bl sub_080138F8
+	bl GameLoop_LoadTextGroups
+	bl ResetBlendRegs
 	bl RoomFxState_Alloc
 	ldr r0, _08020794 @ =0x030001C8
 	ldr r1, [r4]
@@ -1053,62 +1053,62 @@ _08020798:
 	.word _08020840
 	.word _08020846
 _080207D8:
-	bl sub_08020B14
+	bl Frontend_Main
 	b _0802084A
 _080207DE:
-	bl sub_08026914
+	bl EnterLevel
 	b _0802084A
 _080207E4:
 	bl EnterGameMode3
 	b _0802084A
 _080207EA:
-	bl sub_0802205C
+	bl WorldMap_Main
 	b _0802084A
 _080207F0:
-	bl sub_08016CF0
+	bl NpcRoom_Main
 	b _0802084A
 _080207F6:
-	bl sub_080AE924
+	bl Intro_Main
 	b _0802084A
 _080207FC:
-	bl sub_080ACA38
+	bl KlubbaChallenge_Main
 	b _0802084A
 _08020802:
 	movs r0, #1
-	bl sub_080A32D0
+	bl Flights_Main
 	b _0802084A
 _0802080A:
 	ldr r0, _08020818 @ =gGameState
 	adds r0, #0xfa
 	ldrb r0, [r0]
-	bl sub_080A32D0
+	bl Flights_Main
 	b _0802084A
 	.hword 0x0000 @ alignment padding
 _08020818:
 	.word gGameState
 _0802081C:
 	movs r0, #1
-	bl sub_080CB8B0
+	bl Race_Main
 	b _0802084A
 _08020824:
 	ldr r0, _08020830 @ =gGameState
 	adds r0, #0xfa
 	ldrb r0, [r0]
-	bl sub_080CB8B0
+	bl Race_Main
 	b _0802084A
 _08020830:
 	.word gGameState
 _08020834:
-	bl sub_0802F318
+	bl Scrapbook_Main
 	b _0802084A
 _0802083A:
-	bl sub_080B0A30
+	bl Ending_Main
 	b _0802084A
 _08020840:
-	bl sub_080B1A40
+	bl EndingFinale_Main
 	b _0802084A
 _08020846:
-	bl sub_080B3134
+	bl Parade_Main
 _0802084A:
 	ldr r0, _08020854 @ =0x030000CC
 	ldr r1, _08020858 @ =0x030001C8
@@ -1120,8 +1120,8 @@ _08020854:
 _08020858:
 	.word 0x030001C8
 
-	thumb_func_start sub_0802085C
-sub_0802085C:
+	thumb_func_start GameMode_ResetGlobals
+GameMode_ResetGlobals:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -1305,7 +1305,7 @@ _080209AE:
 	strb r4, [r0]
 	mov r0, sb
 	str r4, [r0]
-	bl sub_0800C500
+	bl TextIcons_Reset
 	ldr r0, _08020B08 @ =gIrisWipe
 	str r4, [r0]
 	ldr r3, _08020B0C @ =gKongLetters
@@ -1351,11 +1351,11 @@ _08020A10:
 	bge _08020A02
 	movs r0, #0
 	str r0, [r6]
-	bl sub_08004518
+	bl MapNodes_ResetPointer
 	bl HDma_ResetAll
 	bl LevelPause_Reset
-	bl sub_080CDB84
-	bl sub_08028F68
+	bl RoomFxState_Clear
+	bl LinkPlay_ResetPointer
 	pop {r3, r4}
 	mov r8, r3
 	mov sb, r4
@@ -1470,10 +1470,10 @@ _08020B0C:
 _08020B10:
 	.word 0x0300368C
 
-	thumb_func_start sub_08020B14
-sub_08020B14:
+	thumb_func_start Frontend_Main
+Frontend_Main:
 	push {r4, lr}
-	bl sub_08014844
+	bl Link_Alloc
 	ldr r4, _08020B6C @ =0x030005C0
 	movs r0, #0x1c
 	movs r1, #8
@@ -1494,13 +1494,13 @@ sub_08020B14:
 	movs r1, #0
 	bl SpriteSystem_Init
 	movs r0, #5
-	bl sub_08005750
+	bl Actors_Init
 	bl LoopSfx_Init
 	bl Effects_Init
 	movs r0, #0xa
 	bl ParticlePool_Init
-	bl sub_08020C78
-	bl sub_0801E494
+	bl Frontend_Init
+	bl RoomFx_Init
 	bl TextIcons_Init
 	b _08020C06
 _08020B6C:
@@ -1536,22 +1536,22 @@ _08020BB0:
 	bl SpriteGfx_FlushDma
 _08020BB4:
 	bl UpdateKeys
-	bl sub_08020E98
+	bl Frontend_RunScreens
 	bl Actors_UpdateStreaming
-	bl sub_080058C8
+	bl Actors_UpdateAll
 	movs r0, #0
 	movs r1, #0
-	bl sub_08000434
+	bl Camera_SetTarget
 	movs r0, #1
-	bl sub_08000480
+	bl Camera_SetMode
 	movs r0, #1
-	bl sub_0800044C
+	bl Camera_SetStyle
 	bl Camera_Update
-	bl sub_0801F72C
-	bl sub_08005AB8
+	bl RoomFx_Update
+	bl Actors_DrawAll
 	bl Effect_Update
-	bl sub_0800C548
-	bl sub_0800A260
+	bl Effects_Update
+	bl Sprites_BuildOam
 	bl ParticlePool_UpdateAll
 	bl Oam_FinishFrame
 	bl LoopSfx_UpdateAll
@@ -1566,7 +1566,7 @@ _08020C06:
 	rsbs r0, r0, #0
 	cmp r1, r0
 	beq _08020B70
-	bl sub_08020DDC
+	bl Frontend_FreeLink
 	movs r0, #0
 	movs r1, #0
 	bl BgPalettes_SetBrightness
@@ -1574,7 +1574,7 @@ _08020C06:
 	movs r0, #0
 	bl ObjPalettes_SetBrightness
 	bl AdvanceFrame
-	bl sub_0801F608
+	bl RoomFx_Reset
 	bl BgPalette_Flush
 	bl ObjPalette_Flush
 	bl ParticlePool_Free
@@ -1592,7 +1592,7 @@ _08020C4E:
 	ldr r0, [r0]
 	cmp r0, #0
 	beq _08020C62
-	bl sub_08008354
+	bl SaveSlots_Free
 	ldr r0, _08020C70 @ =gGameState
 	adds r0, #0xf4
 	movs r1, #1
@@ -1610,23 +1610,23 @@ _08020C70:
 _08020C74:
 	.word 0x03000290
 
-	thumb_func_start sub_08020C78
-sub_08020C78:
+	thumb_func_start Frontend_Init
+Frontend_Init:
 	push {lr}
-	bl sub_08020C98
+	bl Frontend_InitLink
 	movs r0, #0
 	movs r1, #0
-	bl sub_08000434
+	bl Camera_SetTarget
 	movs r0, #1
-	bl sub_0800044C
+	bl Camera_SetStyle
 	movs r0, #1
 	bl Camera_Init
 	pop {r0}
 	bx r0
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_08020C98
-sub_08020C98:
+	thumb_func_start Frontend_InitLink
+Frontend_InitLink:
 	push {r4, r5, r6, r7, lr}
 	ldr r7, _08020D34 @ =0x030005C0
 	ldr r3, [r7]
@@ -1655,7 +1655,7 @@ sub_08020C98:
 	ldrb r0, [r0]
 	cmp r0, #0
 	beq _08020CEE
-	bl sub_08014FCC
+	bl Link_TakeTimeout
 	cmp r0, #0
 	beq _08020CEE
 	ldr r1, [r7]
@@ -1687,7 +1687,7 @@ _08020CEE:
 	cmp r0, #0
 	beq _08020D14
 	strb r1, [r2]
-	bl sub_08021520
+	bl SaveGame_LoadGlobal
 _08020D14:
 	ldr r0, _08020D34 @ =0x030005C0
 	ldr r0, [r0]
@@ -1701,7 +1701,7 @@ _08020D14:
 	ldrb r0, [r0]
 	cmp r0, #0
 	bne _08020D44
-	bl sub_08014714
+	bl Link_Start
 	b _08020D48
 	.hword 0x0000 @ alignment padding
 _08020D34:
@@ -1713,7 +1713,7 @@ _08020D3C:
 _08020D40:
 	.word 0x0300002C
 _08020D44:
-	bl sub_0801481C
+	bl Link_ResetState
 _08020D48:
 	ldr r0, _08020D54 @ =0x0300002C
 	movs r1, #1
@@ -1730,7 +1730,7 @@ _08020D5C:
 	ldrb r0, [r5]
 	cmp r0, #0
 	beq _08020D68
-	bl sub_08014BAC
+	bl Link_Stop
 _08020D68:
 	strb r4, [r5]
 	ldr r0, _08020D98 @ =0x030000C4
@@ -1750,7 +1750,7 @@ _08020D6E:
 	beq _08020DA0
 	ldr r1, [r2, #0x10]
 	movs r0, #0
-	bl sub_080149AC
+	bl Link_InstallIrqs
 	b _08020DA6
 	.hword 0x0000 @ alignment padding
 _08020D94:
@@ -1792,8 +1792,8 @@ _08020DD4:
 _08020DD8:
 	.word gGameState
 
-	thumb_func_start sub_08020DDC
-sub_08020DDC:
+	thumb_func_start Frontend_FreeLink
+Frontend_FreeLink:
 	push {r4, lr}
 	movs r3, #0
 	ldr r0, _08020E44 @ =0x030005C0
@@ -1843,8 +1843,8 @@ _08020E30:
 _08020E34:
 	ldr r1, _08020E50 @ =0x0800035D
 	movs r0, #0
-	bl sub_080149AC
-	bl sub_0801481C
+	bl Link_InstallIrqs
+	bl Link_ResetState
 	b _08020E6A
 	.hword 0x0000 @ alignment padding
 _08020E44:
@@ -1860,9 +1860,9 @@ _08020E54:
 	strb r3, [r0]
 	ldr r0, _08020E88 @ =0x030000C4
 	strb r3, [r0]
-	bl sub_08014BAC
+	bl Link_Stop
 _08020E60:
-	bl sub_0801491C
+	bl Link_Free
 	ldr r1, _08020E8C @ =0x03000170
 	ldr r0, _08020E90 @ =0x0800035D
 	str r0, [r1]
@@ -1890,8 +1890,8 @@ _08020E90:
 _08020E94:
 	.word 0x030005C0
 
-	thumb_func_start sub_08020E98
-sub_08020E98:
+	thumb_func_start Frontend_RunScreens
+Frontend_RunScreens:
 	push {r4, r5, r6, r7, lr}
 	ldr r6, _08020EC8 @ =0x030005C0
 	ldr r2, [r6]
@@ -1939,7 +1939,7 @@ _08020EE4:
 	ldr r0, [r1, #8]
 	ldrb r0, [r0, #2]
 	movs r1, #1
-	bl sub_080262A4
+	bl IrisWipe_Start
 _08020EF2:
 	ldr r5, _08020F24 @ =0x030005C0
 	ldr r0, [r5]
@@ -1968,7 +1968,7 @@ _08020EF2:
 _08020F24:
 	.word 0x030005C0
 _08020F28:
-	bl sub_0802661C
+	bl IrisWipe_Update
 	cmp r0, #0
 	beq _08020FCE
 	ldr r1, [r5]
@@ -2009,7 +2009,7 @@ _08020F5E:
 _08020F78:
 	ldrb r0, [r1, #3]
 	movs r1, #0
-	bl sub_080262A4
+	bl IrisWipe_Start
 _08020F80:
 	ldr r5, _08020FB0 @ =0x030005C0
 	ldr r0, [r5]
@@ -2039,7 +2039,7 @@ _08020FB0:
 _08020FB4:
 	.word 0x030000E4
 _08020FB8:
-	bl sub_0802661C
+	bl IrisWipe_Update
 	cmp r0, #0
 	beq _08020FCE
 	ldr r1, _08020FD4 @ =0x030000E4
@@ -2056,8 +2056,8 @@ _08020FCE:
 _08020FD4:
 	.word 0x030000E4
 
-	thumb_func_start sub_08020FD8
-sub_08020FD8:
+	thumb_func_start Frontend_IsFadingIn
+Frontend_IsFadingIn:
 	push {lr}
 	ldr r0, _08020FEC @ =0x030005C0
 	ldr r0, [r0]
@@ -2077,8 +2077,8 @@ _08020FF2:
 	bx r1
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_08020FF8
-sub_08020FF8:
+	thumb_func_start Frontend_IsLeaving
+Frontend_IsLeaving:
 	push {lr}
 	ldr r0, _0802100C @ =0x030005C0
 	ldr r0, [r0]
@@ -2098,8 +2098,8 @@ _08021012:
 	bx r1
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_08021018
-sub_08021018:
+	thumb_func_start SaveGame_ResetSlotState
+SaveGame_ResetSlotState:
 	push {r4, lr}
 	ldr r1, _08021034 @ =gGameState
 	ldrh r2, [r1, #2]
@@ -2166,7 +2166,7 @@ _08021084:
 	cmp r0, #0
 	beq _080210D8
 	movs r0, #3
-	bl sub_08022A3C
+	bl SaveGame_SetAllLevelStatus
 	movs r2, #0
 	adds r4, #0x8b
 	movs r3, #0xff
@@ -2200,17 +2200,17 @@ _080210D8:
 	bx r0
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start SaveSlotSelect_sub_080210E0
-SaveSlotSelect_sub_080210E0:
+	thumb_func_start SaveGame_StartSlot
+SaveGame_StartSlot:
 	push {lr}
 	ldr r1, _0802110C @ =gCurrentRoom
 	movs r0, #1
 	strh r0, [r1]
-	bl sub_08021140
+	bl SaveGame_Reset
 	ldr r0, _08021110 @ =0x03000984
 	movs r1, #0
 	ldrsh r0, [r0, r1]
-	bl sub_080214E8
+	bl SaveGame_LoadSlot
 	ldr r0, _08021114 @ =0x03000024
 	movs r2, #1
 	rsbs r2, r2, #0
@@ -2218,7 +2218,7 @@ SaveSlotSelect_sub_080210E0:
 	strh r1, [r0]
 	ldr r0, _08021118 @ =0x030000F4
 	strh r1, [r0]
-	bl sub_08021018
+	bl SaveGame_ResetSlotState
 	pop {r0}
 	bx r0
 _0802110C:
@@ -2230,10 +2230,10 @@ _08021114:
 _08021118:
 	.word 0x030000F4
 
-	thumb_func_start sub_0802111C
-sub_0802111C:
+	thumb_func_start SaveGame_StartWithoutSlot
+SaveGame_StartWithoutSlot:
 	push {lr}
-	bl sub_08021140
+	bl SaveGame_Reset
 	ldr r0, _08021138 @ =0x03000024
 	movs r2, #1
 	rsbs r2, r2, #0
@@ -2241,7 +2241,7 @@ sub_0802111C:
 	strh r1, [r0]
 	ldr r0, _0802113C @ =0x030000F4
 	strh r1, [r0]
-	bl sub_08021018
+	bl SaveGame_ResetSlotState
 	pop {r0}
 	bx r0
 _08021138:
@@ -2249,8 +2249,8 @@ _08021138:
 _0802113C:
 	.word 0x030000F4
 
-	thumb_func_start sub_08021140
-sub_08021140:
+	thumb_func_start SaveGame_Reset
+SaveGame_Reset:
 	push {r4, r5, r6, lr}
 	ldr r1, _080212A0 @ =gGameState
 	movs r0, #0
@@ -2298,8 +2298,8 @@ _0802114C:
 	adds r1, #0x36
 	movs r0, #2
 	str r0, [r1]
-	bl sub_080902D4
-	bl sub_08090310
+	bl KongLetters_Reset
+	bl KongLetters_ResetInLevel
 	adds r1, r6, #0
 	adds r1, #0xe4
 	movs r0, #1
@@ -2335,7 +2335,7 @@ _0802114C:
 	strb r4, [r0]
 	movs r0, #1
 	str r0, [r6, #0x7c]
-	bl sub_08022A3C
+	bl SaveGame_SetAllLevelStatus
 	adds r0, r6, #0
 	adds r0, #0x8a
 	strb r4, [r0]
@@ -2395,8 +2395,8 @@ _08021246:
 	adds r5, #0xc4
 _08021258:
 	adds r0, r4, #0
-	bl sub_08028148
-	bl sub_08028274
+	bl WorldTable_GetRoom
+	bl WorldTable_GetListFirst
 	stm r5!, {r0}
 	adds r4, #1
 	cmp r4, #7
@@ -2420,8 +2420,8 @@ _08021258:
 	ldr r1, _080212A8 @ =0x00000236
 	adds r0, r3, r1
 	strh r2, [r0]
-	bl sub_080C1748
-	bl sub_080BC54C
+	bl RaceRecords_ResetSave
+	bl FlightsMissions_ResetSaveTimes
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
@@ -2456,10 +2456,10 @@ GlobalState_SetDefaults:
 	strb r3, [r1]
 	ldr r0, _080212F4 @ =gLanguage
 	strb r3, [r0]
-	bl GlobalState_sub_080B7D70
-	bl GlobalState_sub_080C17B0
-	bl GlobalState_sub_080BC5B4
-	bl GlobalState_sub_0802A5DC
+	bl GlobalState_ResetVideoHeroes
+	bl RaceRecords_ResetGlobal
+	bl FlightsMissions_ResetGlobalTimes
+	bl DashRecords_Reset
 	pop {r0}
 	bx r0
 	.hword 0x0000 @ alignment padding
@@ -2470,16 +2470,16 @@ _080212F0:
 _080212F4:
 	.word gLanguage
 
-	thumb_func_start sub_080212F8
-sub_080212F8:
+	thumb_func_start SaveGame_GetPercent
+SaveGame_GetPercent:
 	push {r4, r5, r6, lr}
 	movs r6, #0
 	movs r5, #0
 _080212FE:
 	adds r0, r5, #0
-	bl sub_08028088
+	bl LevelTable_GetRoomByStatusIndex
 	adds r4, r0, #0
-	bl sub_08022978
+	bl Room_GetArea
 	cmp r0, #7
 	beq _0802131E
 	adds r0, r4, #0
@@ -2496,7 +2496,7 @@ _0802131E:
 	movs r5, #0
 _08021326:
 	adds r0, r5, #0
-	bl sub_08028148
+	bl WorldTable_GetRoom
 	adds r4, r0, #0
 	bl Room_GetLevelStatus
 	cmp r0, #3
@@ -2522,7 +2522,7 @@ _08021350:
 	movs r5, #0
 _08021358:
 	adds r0, r5, #0
-	bl sub_0802DCC8
+	bl DkCoin_IsCollected
 	cmp r0, #0
 	beq _08021364
 	adds r6, #1
@@ -2533,9 +2533,9 @@ _08021364:
 	movs r5, #0
 _0802136C:
 	adds r0, r5, #0
-	bl sub_08028088
+	bl LevelTable_GetRoomByStatusIndex
 	adds r4, r0, #0
-	bl sub_08022978
+	bl Room_GetArea
 	cmp r0, #7
 	bne _0802138C
 	adds r0, r4, #0
@@ -2549,13 +2549,13 @@ _0802138C:
 	adds r5, #1
 	cmp r5, #0x26
 	ble _0802136C
-	bl sub_0802EA7C
+	bl GoldenFeather_CountCollected
 	adds r1, r0, #0
 	movs r0, #0xa
 	bl Divide
 	lsls r0, r0, #2
 	adds r6, r6, r0
-	bl sub_0802FB60
+	bl Photo_AllTaken
 	cmp r0, #0
 	beq _080213AC
 	adds r6, #9
@@ -2565,14 +2565,14 @@ _080213AC:
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_080213B4
-sub_080213B4:
+	thumb_func_start SaveGame_CountClearedLevels
+SaveGame_CountClearedLevels:
 	push {r4, r5, lr}
 	movs r5, #0
 	movs r4, #0
 _080213BA:
 	adds r0, r4, #0
-	bl sub_08028088
+	bl LevelTable_GetRoomByStatusIndex
 	bl Room_GetLevelStatus
 	cmp r0, #3
 	bhi _080213CE
@@ -2596,7 +2596,7 @@ LevelStatus_Count:
 	movs r4, #0
 _080213E4:
 	adds r0, r4, #0
-	bl sub_08028088
+	bl LevelTable_GetRoomByStatusIndex
 	bl Room_GetLevelStatus
 	cmp r0, r6
 	bne _080213F4
@@ -2611,19 +2611,19 @@ _080213F4:
 	bx r1
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_08021404
-sub_08021404:
+	thumb_func_start SaveGame_WriteSlot
+SaveGame_WriteSlot:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	adds r5, r1, #0
 	ldr r0, _0802142C @ =0x03000AD0
-	bl sub_08007FE4
-	bl sub_08021CD0
+	bl SaveSlot_WriteHeader
+	bl SaveSlot_Pack
 	adds r0, r4, #0
 	adds r1, r5, #0
-	bl sub_08008230
+	bl WriteCurrentSaveSlot
 	adds r4, r0, #0
-	bl sub_080214C8
+	bl SaveGame_WriteGlobal
 	adds r0, r4, #0
 	pop {r4, r5}
 	pop {r1}
@@ -2632,24 +2632,24 @@ sub_08021404:
 _0802142C:
 	.word 0x03000AD0
 
-	thumb_func_start sub_08021430
-sub_08021430:
+	thumb_func_start SaveGame_Save
+SaveGame_Save:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	adds r5, r1, #0
 	movs r0, #0
-	bl sub_08013234
+	bl HDma_Pause
 	movs r0, #1
-	bl sub_08013234
+	bl HDma_Pause
 	bl AdvanceFrame
 	adds r0, r4, #0
 	adds r1, r5, #0
-	bl sub_08021404
+	bl SaveGame_WriteSlot
 	adds r4, r0, #0
 	movs r0, #0
-	bl sub_08013258
+	bl HDma_Resume
 	movs r0, #1
-	bl sub_08013258
+	bl HDma_Resume
 	bl AdvanceFrame
 	cmp r4, #8
 	bne _08021472
@@ -2673,16 +2673,16 @@ _0802147C:
 SaveGlobalData:
 	push {r4, lr}
 	movs r0, #0
-	bl sub_08013234
+	bl HDma_Pause
 	movs r0, #1
-	bl sub_08013234
+	bl HDma_Pause
 	bl AdvanceFrame
-	bl sub_080214C8
+	bl SaveGame_WriteGlobal
 	adds r4, r0, #0
 	movs r0, #0
-	bl sub_08013258
+	bl HDma_Resume
 	movs r0, #1
-	bl sub_08013258
+	bl HDma_Resume
 	bl AdvanceFrame
 	cmp r4, #8
 	bne _080214BA
@@ -2702,15 +2702,15 @@ _080214BA:
 _080214C4:
 	.word gGameState
 
-	thumb_func_start sub_080214C8
-sub_080214C8:
+	thumb_func_start SaveGame_WriteGlobal
+SaveGame_WriteGlobal:
 	push {r4, lr}
 	ldr r0, _080214E4 @ =0x030000C8
 	ldr r4, [r0]
-	bl sub_08008028
-	bl sub_080215AC
+	bl GlobalSave_WriteHeader
+	bl GlobalSave_Pack
 	adds r0, r4, #0
-	bl sub_080081EC
+	bl WriteGlobalSave
 	pop {r4}
 	pop {r1}
 	bx r1
@@ -2718,8 +2718,8 @@ sub_080214C8:
 _080214E4:
 	.word 0x030000C8
 
-	thumb_func_start sub_080214E8
-sub_080214E8:
+	thumb_func_start SaveGame_LoadSlot
+SaveGame_LoadSlot:
 	push {lr}
 	ldr r1, _08021514 @ =0x03000130
 	lsls r2, r0, #2
@@ -2737,7 +2737,7 @@ sub_080214E8:
 	ldr r1, [r1]
 	movs r2, #0xf8
 	bl memcpy
-	bl sub_08021988
+	bl SaveSlot_Unpack
 _08021510:
 	pop {r0}
 	bx r0
@@ -2748,11 +2748,11 @@ _08021518:
 _0802151C:
 	.word 0x03000290
 
-	thumb_func_start sub_08021520
-sub_08021520:
+	thumb_func_start SaveGame_LoadGlobal
+SaveGame_LoadGlobal:
 	push {r4, r5, lr}
-	bl sub_080082A8
-	bl sub_080080CC
+	bl GlobalSave_Read
+	bl SaveGame_FindValidSaves
 	movs r4, #2
 _0802152C:
 	subs r4, #1
@@ -2774,7 +2774,7 @@ _08021536:
 	blt _08021552
 _0802154C:
 	adds r0, r4, #0
-	bl sub_080083DC
+	bl EraseSaveSlot
 _08021552:
 	adds r5, #4
 	adds r4, #1
@@ -2804,7 +2804,7 @@ _0802157C:
 	bhs _0802158C
 _08021584:
 	bl GlobalState_SetDefaults
-	bl sub_080214C8
+	bl SaveGame_WriteGlobal
 _0802158C:
 	ldr r0, _080215A8 @ =gGameState
 	adds r1, r0, #0
@@ -2814,7 +2814,7 @@ _0802158C:
 	beq _080215A0
 	movs r0, #0
 	strb r0, [r1]
-	bl sub_08021790
+	bl GlobalSave_Unpack
 _080215A0:
 	pop {r4, r5}
 	pop {r0}
@@ -2823,8 +2823,8 @@ _080215A0:
 _080215A8:
 	.word gGameState
 
-	thumb_func_start sub_080215AC
-sub_080215AC:
+	thumb_func_start GlobalSave_Pack
+GlobalSave_Pack:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -3073,8 +3073,8 @@ _08021788:
 _0802178C:
 	.word 0x0000021A
 
-	thumb_func_start sub_08021790
-sub_08021790:
+	thumb_func_start GlobalSave_Unpack
+GlobalSave_Unpack:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -3329,8 +3329,8 @@ _08021980:
 _08021984:
 	.word 0x0000039E
 
-	thumb_func_start sub_08021988
-sub_08021988:
+	thumb_func_start SaveSlot_Unpack
+SaveSlot_Unpack:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -3757,8 +3757,8 @@ _08021CC8:
 _08021CCC:
 	.word gKongLetters
 
-	thumb_func_start sub_08021CD0
-sub_08021CD0:
+	thumb_func_start SaveSlot_Pack
+SaveSlot_Pack:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -4182,8 +4182,8 @@ _08022008:
 _0802200C:
 	.word 0x00000149
 
-	thumb_func_start sub_08022010
-sub_08022010:
+	thumb_func_start SaveGame_LoadFurthestSlot
+SaveGame_LoadFurthestSlot:
 	push {r4, r5, r6, r7, lr}
 	movs r7, #1
 	rsbs r7, r7, #0
@@ -4195,8 +4195,8 @@ _0802201C:
 	cmp r0, #0
 	bne _08022034
 	adds r0, r4, #0
-	bl sub_080214E8
-	bl sub_080213B4
+	bl SaveGame_LoadSlot
+	bl SaveGame_CountClearedLevels
 	cmp r0, r6
 	ble _08022034
 	adds r6, r0, #0
@@ -4213,7 +4213,7 @@ _08022034:
 	cmp r6, #0
 	beq _08022050
 	adds r0, r7, #0
-	bl sub_080214E8
+	bl SaveGame_LoadSlot
 	adds r0, r7, #0
 _08022050:
 	pop {r4, r5, r6, r7}
@@ -4223,11 +4223,11 @@ _08022050:
 _08022058:
 	.word 0x03000130
 
-	thumb_func_start sub_0802205C
-sub_0802205C:
+	thumb_func_start WorldMap_Main
+WorldMap_Main:
 	push {r4, lr}
 	movs r0, #0xa
-	bl sub_08005750
+	bl Actors_Init
 	bl ObjPalette_ResetAll
 	movs r0, #0x38
 	movs r1, #4
@@ -4236,24 +4236,24 @@ sub_0802205C:
 	movs r0, #0xa
 	bl ParticlePool_Init
 	bl LoopSfx_Init
-	bl sub_080221E8
-	bl sub_0801E494
+	bl WorldMap_Init
+	bl RoomFx_Init
 	b _080220DE
 _08022088:
-	bl sub_08001FE8
+	bl nullsub_08001F7C
 	bl AdvanceFrame
 	bl WorldMap_FlushVideo
 	bl UpdateKeys
 	bl Actors_UpdateStreaming
-	bl sub_08024D34
-	bl sub_08023088
-	bl sub_080058C8
+	bl WorldMap_UpdatePathReveal
+	bl WorldMap_Update
+	bl Actors_UpdateAll
 	bl Camera_Update
-	bl sub_0801F72C
-	bl sub_08023E58
-	bl sub_08005AB8
+	bl RoomFx_Update
+	bl WorldMap_DrawMarkers
+	bl Actors_DrawAll
 	bl Effect_Update
-	bl sub_0800A260
+	bl Sprites_BuildOam
 	bl ParticlePool_UpdateAll
 	bl Oam_FinishFrame
 	bl LoopSfx_UpdateAll
@@ -4278,10 +4278,10 @@ _080220DE:
 	movs r0, #0
 	bl ObjPalettes_SetBrightness
 	bl AdvanceFrame
-	bl sub_0801F608
+	bl RoomFx_Reset
 	bl WorldMap_FlushVideo
 	bl Sfx_StopAll
-	bl sub_08005D48
+	bl Actors_DestroyAll
 	bl ParticlePool_Free
 	ldr r0, _0802212C @ =0x03000BC8
 	ldr r1, [r0]
@@ -4331,7 +4331,7 @@ _08022168:
 	ldr r0, _08022180 @ =gCurrentRoom
 	movs r1, #0
 	ldrsh r0, [r0, r1]
-	bl sub_0802767C
+	bl Room_IsWorldMap
 	adds r1, r0, #0
 	cmp r1, #0
 	beq _08022188
@@ -4352,7 +4352,7 @@ _08022190:
 	ldr r0, _080221A8 @ =gCurrentRoom
 	movs r3, #0
 	ldrsh r0, [r0, r3]
-	bl sub_08023A64
+	bl GameMode_SetForRoom
 _0802219A:
 	pop {r4}
 	pop {r0}
@@ -4393,8 +4393,8 @@ _080221E0:
 _080221E4:
 	.word gGamePaused
 
-	thumb_func_start sub_080221E8
-sub_080221E8:
+	thumb_func_start WorldMap_Init
+WorldMap_Init:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -4450,8 +4450,8 @@ sub_080221E8:
 	bl AnimBank_Load
 	movs r0, #0xb7
 	bl AnimBank_Load
-	bl sub_08023328
-	bl sub_080224D8
+	bl WorldMap_InitNamePanel
+	bl WorldMap_CheckNewlyCleared
 	ldr r7, _08022334 @ =gGameState
 	movs r2, #0
 	ldrsh r0, [r7, r2]
@@ -4479,14 +4479,14 @@ sub_080221E8:
 	ldrsh r0, [r1, r3]
 	movs r1, #3
 	movs r2, #0
-	bl sub_0800B4F0
+	bl Sprite_CopyAttributes
 	ldr r0, [r6]
 	adds r0, #0xbe
 	movs r4, #0
 	ldrsh r0, [r0, r4]
 	movs r1, #3
 	movs r2, #0
-	bl sub_0800B4F0
+	bl Sprite_CopyAttributes
 	ldr r0, [r6]
 	adds r0, #0xc0
 	movs r5, #2
@@ -4648,7 +4648,7 @@ _08022414:
 	movs r0, #0x40
 	bl LoadBackground
 _0802241A:
-	bl sub_0802544C
+	bl WorldMapDecor_Init
 	ldr r2, _080224C4 @ =gRoomTable
 	ldr r4, _080224C8 @ =gBackground
 	ldr r0, [r4]
@@ -4658,8 +4658,8 @@ _0802241A:
 	muls r0, r1, r0
 	adds r0, r0, r2
 	ldrh r0, [r0, #0xc]
-	bl sub_080051C0
-	bl sub_080225B0
+	bl Placements_Load
+	bl WorldMap_StartMusic
 	ldr r0, [r4]
 	movs r4, #6
 	ldrsh r0, [r0, r4]
@@ -4676,7 +4676,7 @@ _0802241A:
 	adds r1, #8
 	adds r0, r0, r1
 	ldr r0, [r0]
-	bl sub_08004524
+	bl MapNodes_Load
 	movs r2, #0
 	ldrsh r1, [r4, r2]
 	lsls r0, r1, #1
@@ -4695,16 +4695,16 @@ _0802241A:
 	ldr r4, _080224D4 @ =0x03000BC8
 	ldr r1, [r4]
 	str r0, [r1, #0x64]
-	bl sub_08023D44
-	bl sub_08024A80
-	bl sub_08022694
+	bl WorldMap_InitMarkers
+	bl WorldMap_InitUnlockedPaths
+	bl WorldMap_SpawnKongs
 	ldr r0, [r4]
 	ldr r1, [r0, #0x74]
 	ldr r0, [r1]
 	ldr r1, [r1, #4]
-	bl sub_08000434
+	bl Camera_SetTarget
 	movs r0, #1
-	bl sub_0800044C
+	bl Camera_SetStyle
 	movs r0, #4
 	bl Camera_Init
 	ldr r0, [r4]
@@ -4732,8 +4732,8 @@ _080224D0:
 _080224D4:
 	.word 0x03000BC8
 
-	thumb_func_start sub_080224D8
-sub_080224D8:
+	thumb_func_start WorldMap_CheckNewlyCleared
+WorldMap_CheckNewlyCleared:
 	push {r4, r5, r6, r7, lr}
 	ldr r0, _080224F8 @ =0x03000BC8
 	ldr r1, [r0]
@@ -4771,9 +4771,9 @@ _08022518:
 	adds r7, #0x6a
 	movs r3, #0
 	ldrsh r1, [r7, r3]
-	bl sub_08022948
+	bl WorldMap_GetAreaEntry
 	adds r4, r0, #0
-	bl sub_0802733C
+	bl Room_IsMainLevel
 	cmp r0, #0
 	beq _0802258C
 	adds r0, r4, #0
@@ -4782,7 +4782,7 @@ _08022518:
 	cmp r5, #1
 	bne _08022582
 	adds r0, r4, #0
-	bl sub_0802CA8C
+	bl Room_IsBossRoom
 	cmp r0, #0
 	beq _0802257C
 	ldr r1, _08022574 @ =0x03000BC8
@@ -4837,8 +4837,8 @@ _080225A8:
 _080225AC:
 	.word gGameState
 
-	thumb_func_start sub_080225B0
-sub_080225B0:
+	thumb_func_start WorldMap_StartMusic
+WorldMap_StartMusic:
 	push {lr}
 	bl AdvanceFrame
 	ldr r0, _080225CC @ =0x03000BC8
@@ -4849,7 +4849,7 @@ sub_080225B0:
 	cmp r0, #0
 	beq _080225D4
 	movs r0, #0x29
-	bl sub_080321DC
+	bl PlaySong
 	b _0802260E
 _080225CC:
 	.word 0x03000BC8
@@ -4864,7 +4864,7 @@ _080225D4:
 	cmp r0, #7
 	bne _080225F0
 	movs r0, #0x1d
-	bl sub_080321DC
+	bl PlaySong
 	b _0802260E
 	.hword 0x0000 @ alignment padding
 _080225EC:
@@ -4877,13 +4877,13 @@ _080225F0:
 	cmp r0, #0
 	bne _08022608
 	movs r0, #1
-	bl sub_080321DC
+	bl PlaySong
 	b _0802260E
 _08022604:
 	.word 0x00000256
 _08022608:
 	movs r0, #0xa
-	bl sub_080321DC
+	bl PlaySong
 _0802260E:
 	bl Music_GetVolume
 	bl Snd_SetMusicVolume
@@ -4892,8 +4892,8 @@ _0802260E:
 	bx r0
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_08022620
-sub_08022620:
+	thumb_func_start WorldMap_ResumeMusic
+WorldMap_ResumeMusic:
 	push {lr}
 	ldr r0, _08022658 @ =0x03000BC8
 	ldr r0, [r0]
@@ -4916,7 +4916,7 @@ sub_08022620:
 	cmp r0, #7
 	bne _08022664
 	movs r0, #0x1d
-	bl sub_080321DC
+	bl PlaySong
 	b _08022682
 	.hword 0x0000 @ alignment padding
 _08022658:
@@ -4933,13 +4933,13 @@ _08022664:
 	cmp r0, #0
 	bne _0802267C
 	movs r0, #1
-	bl sub_080321DC
+	bl PlaySong
 	b _08022682
 _08022678:
 	.word 0x00000256
 _0802267C:
 	movs r0, #0xa
-	bl sub_080321DC
+	bl PlaySong
 _08022682:
 	bl Music_GetVolume
 	bl Snd_SetMusicVolume
@@ -4949,21 +4949,21 @@ _0802268E:
 	bx r0
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_08022694
-sub_08022694:
+	thumb_func_start WorldMap_SpawnKongs
+WorldMap_SpawnKongs:
 	push {r4, r5, r6, lr}
 	ldr r4, _080226FC @ =0x03000BC8
 	ldr r0, [r4]
 	adds r0, #0x84
 	ldr r0, [r0]
-	bl sub_08004860
+	bl MapNodes_FindByRoom
 	adds r5, r0, #0
 	ldr r0, _08022700 @ =0x0000012F
 	movs r2, #2
 	ldrsh r1, [r5, r2]
 	movs r3, #4
 	ldrsh r2, [r5, r3]
-	bl sub_08005B9C
+	bl Actor_Spawn
 	adds r1, r0, #0
 	ldr r3, [r4]
 	ldr r2, _08022704 @ =0x0300016C
@@ -4998,7 +4998,7 @@ _080226DE:
 	ldr r0, [r0]
 	ldr r0, [r0, #0x74]
 	movs r1, #0x51
-	bl sub_08024650
+	bl WorldMapKong_SetScale
 	b _080227F4
 	.hword 0x0000 @ alignment padding
 _080226FC:
@@ -5018,7 +5018,7 @@ _08022710:
 	ldr r0, [r4]
 	ldr r0, [r0, #0x74]
 	movs r1, #0x10
-	bl sub_08024650
+	bl WorldMapKong_SetScale
 	ldr r0, [r4]
 	movs r1, #0x86
 	lsls r1, r1, #2
@@ -5044,7 +5044,7 @@ _08022710:
 	ldrsh r1, [r5, r3]
 	movs r3, #4
 	ldrsh r2, [r5, r3]
-	bl sub_08005B9C
+	bl Actor_Spawn
 	adds r1, r0, #0
 	ldr r3, [r4]
 	ldr r2, _08022788 @ =0x0300016C
@@ -5054,11 +5054,11 @@ _08022710:
 	adds r0, r0, r1
 	str r0, [r3, #0x78]
 	movs r1, #0xf
-	bl sub_08024650
+	bl WorldMapKong_SetScale
 	ldr r1, [r4]
 	ldr r0, [r1, #0x78]
 	ldr r1, [r1, #0x74]
-	bl sub_08024620
+	bl WorldMapKong_PlaceBehind
 	b _080227F4
 _0802277C:
 	.word 0x03000BC8
@@ -5075,7 +5075,7 @@ _0802278C:
 	ldr r0, [r4]
 	ldr r0, [r0, #0x74]
 	movs r1, #0xf
-	bl sub_08024650
+	bl WorldMapKong_SetScale
 	ldr r0, [r4]
 	movs r1, #0x86
 	lsls r1, r1, #2
@@ -5100,7 +5100,7 @@ _0802278C:
 	ldrsh r1, [r5, r3]
 	movs r3, #4
 	ldrsh r2, [r5, r3]
-	bl sub_08005B9C
+	bl Actor_Spawn
 	adds r1, r0, #0
 	ldr r3, [r4]
 	ldr r2, _08022814 @ =0x0300016C
@@ -5110,16 +5110,16 @@ _0802278C:
 	adds r0, r0, r1
 	str r0, [r3, #0x78]
 	movs r1, #0x10
-	bl sub_08024650
+	bl WorldMapKong_SetScale
 	ldr r1, [r4]
 	ldr r0, [r1, #0x78]
 	ldr r1, [r1, #0x74]
-	bl sub_08024620
+	bl WorldMapKong_PlaceBehind
 _080227F4:
 	ldr r0, _08022804 @ =0x03000BC8
 	ldr r0, [r0]
 	ldr r0, [r0, #0x74]
-	bl sub_080247C8
+	bl WorldMapKong_SetIdlePose
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
@@ -5134,8 +5134,8 @@ _08022810:
 _08022814:
 	.word 0x0300016C
 
-	thumb_func_start sub_08022818
-sub_08022818:
+	thumb_func_start WorldMap_GetAreaOfRoom
+WorldMap_GetAreaOfRoom:
 	push {lr}
 	cmp r0, #8
 	bhi _08022874
@@ -5246,8 +5246,8 @@ _080228E0:
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_080228E4
-sub_080228E4:
+	thumb_func_start WorldMap_GetAreaRoom
+WorldMap_GetAreaRoom:
 	push {lr}
 	cmp r0, #8
 	bhi _08022940
@@ -5301,12 +5301,12 @@ _08022944:
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_08022948
-sub_08022948:
+	thumb_func_start WorldMap_GetAreaEntry
+WorldMap_GetAreaEntry:
 	push {r4, lr}
 	lsls r4, r1, #0x10
 	lsrs r4, r4, #0x10
-	bl sub_08022818
+	bl WorldMap_GetAreaOfRoom
 	ldr r2, _08022974 @ =0x080D3958
 	lsls r1, r0, #1
 	adds r1, r1, r0
@@ -5327,8 +5327,8 @@ sub_08022948:
 _08022974:
 	.word 0x080D3958
 
-	thumb_func_start sub_08022978
-sub_08022978:
+	thumb_func_start Room_GetArea
+Room_GetArea:
 	push {r4, r5, r6, lr}
 	adds r6, r0, #0
 	cmp r6, #0x32
@@ -5376,7 +5376,7 @@ _080229BC:
 Room_SetLevelStatus:
 	push {r4, r5, lr}
 	adds r4, r1, #0
-	bl Room_sub_08028040
+	bl LevelTable_GetStatusIndex
 	lsls r2, r0, #1
 	movs r1, #7
 	adds r0, r2, #0
@@ -5410,7 +5410,7 @@ _080229FC:
 	thumb_func_start Room_GetLevelStatus
 Room_GetLevelStatus:
 	push {lr}
-	bl Room_sub_08028040
+	bl LevelTable_GetStatusIndex
 	lsls r2, r0, #1
 	movs r1, #7
 	adds r0, r2, #0
@@ -5440,14 +5440,14 @@ _08022A20:
 _08022A38:
 	.word gGameState
 
-	thumb_func_start sub_08022A3C
-sub_08022A3C:
+	thumb_func_start SaveGame_SetAllLevelStatus
+SaveGame_SetAllLevelStatus:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	movs r4, #0
 _08022A42:
 	adds r0, r4, #0
-	bl sub_08028088
+	bl LevelTable_GetRoomByStatusIndex
 	adds r1, r5, #0
 	bl Room_SetLevelStatus
 	adds r4, #1
@@ -5458,8 +5458,8 @@ _08022A42:
 	bx r0
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_08022A5C
-sub_08022A5C:
+	thumb_func_start WorldMap_StartPathToRoom
+WorldMap_StartPathToRoom:
 	push {r4, r5, lr}
 	ldr r2, _08022AF0 @ =0x080D3958
 	ldr r0, _08022AF4 @ =gGameState
@@ -5507,16 +5507,16 @@ _08022AAC:
 	str r3, [r1]
 	adds r0, #0x84
 	ldr r0, [r0]
-	bl sub_08004894
+	bl MapNodes_FindIndexByRoom
 	adds r4, r0, #0
 	ldr r0, [r5]
 	adds r0, #0x88
 	ldr r0, [r0]
-	bl sub_08004894
+	bl MapNodes_FindIndexByRoom
 	adds r1, r0, #0
 	adds r0, r4, #0
 	movs r2, #0
-	bl sub_08004A34
+	bl MapPath_Create
 	ldr r2, [r5]
 	str r0, [r2, #0x7c]
 	adds r1, r2, #0
@@ -5539,8 +5539,8 @@ _08022AF4:
 _08022AF8:
 	.word 0x03000BC8
 
-	thumb_func_start sub_08022AFC
-sub_08022AFC:
+	thumb_func_start WorldMap_BuildExits
+WorldMap_BuildExits:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -5574,7 +5574,7 @@ sub_08022AFC:
 	bne _08022B44
 	lsls r0, r1, #0x10
 	asrs r0, r0, #0x10
-	bl sub_08024F30
+	bl WorldMap_FindExitToward
 	adds r4, r0, #0
 _08022B44:
 	ldr r2, [r5]
@@ -5603,14 +5603,14 @@ _08022B44:
 	ldrsh r0, [r1, r2]
 	movs r1, #1
 	movs r2, #0
-	bl sub_0800B538
+	bl Sprite_SetAnimFrame
 	ldr r0, [r5]
 	adds r0, #0xb4
 	movs r3, #0
 	ldrsh r0, [r0, r3]
 	movs r1, #0
 	movs r2, #0
-	bl sub_0800B4F0
+	bl Sprite_CopyAttributes
 _08022B8E:
 	movs r0, #2
 	ands r0, r4
@@ -5625,14 +5625,14 @@ _08022B8E:
 	ldrsh r0, [r1, r2]
 	movs r1, #1
 	movs r2, #0
-	bl sub_0800B538
+	bl Sprite_SetAnimFrame
 	ldr r0, [r5]
 	adds r0, #0xb6
 	movs r3, #0
 	ldrsh r0, [r0, r3]
 	movs r1, #0
 	movs r2, #0
-	bl sub_0800B4F0
+	bl Sprite_CopyAttributes
 _08022BBE:
 	movs r0, #4
 	ands r0, r4
@@ -5647,7 +5647,7 @@ _08022BBE:
 	ldrsh r0, [r1, r2]
 	movs r1, #0
 	movs r2, #0
-	bl sub_0800B4F0
+	bl Sprite_CopyAttributes
 _08022BDE:
 	movs r0, #8
 	ands r0, r4
@@ -5662,7 +5662,7 @@ _08022BDE:
 	ldrsh r0, [r1, r3]
 	movs r1, #0
 	movs r2, #0
-	bl sub_0800B4F0
+	bl Sprite_CopyAttributes
 _08022BFE:
 	ldr r4, _08022D14 @ =0x03000BC8
 	ldr r1, [r4]
@@ -5685,7 +5685,7 @@ _08022BFE:
 	ldr r3, _08022D1C @ =0xFFFFE200
 	adds r2, r2, r3
 	movs r3, #0x82
-	bl sub_08008F68
+	bl Sprite_Draw
 	ldr r0, [r4]
 	adds r0, #0xb4
 	movs r1, #0
@@ -5707,7 +5707,7 @@ _08022C3A:
 	lsls r3, r3, #4
 	adds r2, r2, r3
 	movs r3, #0x80
-	bl sub_08008F68
+	bl Sprite_Draw
 	ldr r0, [r4]
 	adds r0, #0xb6
 	movs r1, #0
@@ -5730,7 +5730,7 @@ _08022C68:
 	ldr r3, _08022D24 @ =0xFFFFF600
 	adds r2, r2, r3
 	movs r3, #0x81
-	bl sub_08008F68
+	bl Sprite_Draw
 	ldr r0, [r4]
 	adds r0, #0xb8
 	movs r1, #0
@@ -5754,7 +5754,7 @@ _08022C98:
 	ldr r3, _08022D24 @ =0xFFFFF600
 	adds r2, r2, r3
 	movs r3, #0x80
-	bl sub_08008F68
+	bl Sprite_Draw
 	ldr r0, [r4]
 	adds r0, #0xba
 	movs r1, #0
@@ -5814,7 +5814,7 @@ _08022D28:
 _08022D2C:
 	.word 0x00000205
 _08022D30:
-	bl sub_08023D18
+	bl WorldMap_IsWarpCheatHeld
 	adds r3, r0, #0
 	cmp r3, #0
 	beq _08022D64
@@ -5959,7 +5959,7 @@ _08022E2A:
 	ldrsh r0, [r0, r1]
 	cmp r0, #7
 	bne _08022E54
-	bl sub_08023C98
+	bl WorldMap_CreateFullRoute
 	b _08022E78
 _08022E4C:
 	.word gCurrentRoom
@@ -5969,16 +5969,16 @@ _08022E54:
 	adds r0, r2, #0
 	adds r0, #0x84
 	ldr r0, [r0]
-	bl sub_08004894
+	bl MapNodes_FindIndexByRoom
 	adds r4, r0, #0
 	ldr r0, [r7]
 	adds r0, #0x88
 	ldr r0, [r0]
-	bl sub_08004894
+	bl MapNodes_FindIndexByRoom
 	adds r1, r0, #0
 	adds r0, r4, #0
 	movs r2, #0
-	bl sub_08004A34
+	bl MapPath_Create
 	ldr r1, [r7]
 	str r0, [r1, #0x7c]
 _08022E78:
@@ -6010,7 +6010,7 @@ _08022EA0:
 	lsls r1, r1, #2
 _08022EAA:
 	str r1, [r0]
-	bl sub_080233B0
+	bl WorldMap_GetExitDirection
 _08022EB0:
 	pop {r3}
 	mov r8, r3
@@ -6021,8 +6021,8 @@ _08022EB0:
 _08022EBC:
 	.word 0x03000BC8
 
-	thumb_func_start sub_08022EC0
-sub_08022EC0:
+	thumb_func_start WorldMap_GetTunnelAt
+WorldMap_GetTunnelAt:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	adds r5, r1, #0
@@ -6073,8 +6073,8 @@ _08022F28:
 	bx r1
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_08022F30
-sub_08022F30:
+	thumb_func_start WorldMap_UpdatePlayer
+WorldMap_UpdatePlayer:
 	push {r4, r5, r6, r7, lr}
 	ldr r7, _08022FDC @ =0x03000BC8
 	ldr r4, [r7]
@@ -6117,7 +6117,7 @@ _08022F68:
 	cmp r3, #0
 	beq _08022FA2
 	adds r0, r5, #0
-	bl sub_08004DC4
+	bl MapPath_Reverse
 	cmp r0, #0
 	beq _08022FA2
 	ldr r7, [r7]
@@ -6139,7 +6139,7 @@ _08022FA2:
 	ldr r0, [r1, #0x7c]
 	adds r1, #0x80
 	ldr r1, [r1]
-	bl sub_08004D50
+	bl MapPath_Move
 	cmp r0, #0
 	beq _08022FE8
 	ldr r0, [r4]
@@ -6159,7 +6159,7 @@ _08022FA2:
 	rsbs r0, r0, #0
 	str r0, [r1]
 	ldr r0, [r3, #0x74]
-	bl sub_080247C8
+	bl WorldMapKong_SetIdlePose
 	b _0802301A
 _08022FDC:
 	.word 0x03000BC8
@@ -6170,11 +6170,11 @@ _08022FE4:
 _08022FE8:
 	ldr r0, [r4]
 	ldr r0, [r0, #0x7c]
-	bl sub_080049D0
+	bl MapPath_GetAngle
 	adds r1, r0, #0
 	ldr r0, [r4]
 	ldr r0, [r0, #0x74]
-	bl sub_08024764
+	bl WorldMapKong_FaceAngle
 	ldr r0, [r4]
 	ldr r2, [r0, #0x74]
 	ldr r1, [r0, #0x7c]
@@ -6186,10 +6186,10 @@ _08022FE8:
 	ldr r0, [r1, #0xc]
 	cmp r2, r0
 	bne _08023016
-	bl sub_0802338C
+	bl WorldMap_IsMoving
 	b _0802301A
 _08023016:
-	bl sub_080233B0
+	bl WorldMap_GetExitDirection
 _0802301A:
 	ldr r4, _08023084 @ =0x03000BC8
 	ldr r3, [r4]
@@ -6206,7 +6206,7 @@ _0802301A:
 	ldr r2, [r2]
 	adds r3, #0x88
 	ldr r3, [r3]
-	bl sub_08022EC0
+	bl WorldMap_GetTunnelAt
 	cmp r0, #0
 	beq _0802304C
 	ldr r0, [r4]
@@ -6230,7 +6230,7 @@ _0802304C:
 	ldr r2, [r2]
 	adds r3, #0x88
 	ldr r3, [r3]
-	bl sub_08022EC0
+	bl WorldMap_GetTunnelAt
 	cmp r0, #0
 	beq _0802307C
 	ldr r0, [r4]
@@ -6247,8 +6247,8 @@ _0802307C:
 _08023084:
 	.word 0x03000BC8
 
-	thumb_func_start sub_08023088
-sub_08023088:
+	thumb_func_start WorldMap_Update
+WorldMap_Update:
 	push {r4, r5, lr}
 	ldr r5, _080230A0 @ =0x03000BC8
 	ldr r2, [r5]
@@ -6273,7 +6273,7 @@ _080230AA:
 	bne _080230C4
 	movs r0, #3
 	movs r1, #1
-	bl sub_080262A4
+	bl IrisWipe_Start
 	ldr r1, [r5]
 	movs r2, #0xd2
 	lsls r2, r2, #2
@@ -6299,14 +6299,14 @@ _080230C4:
 _080230E2:
 	cmp r4, #2
 	bne _080230F2
-	bl sub_080232A0
+	bl WorldMap_UpdateKongsEnterTunnel
 	ldr r1, [r5]
 _080230EC:
 	ldr r0, [r1, #4]
 	adds r0, #1
 	str r0, [r1, #4]
 _080230F2:
-	bl sub_0802661C
+	bl IrisWipe_Update
 	cmp r0, #0
 	beq _0802318E
 	ldr r0, _08023108 @ =0x03000BC8
@@ -6327,20 +6327,20 @@ _0802310C:
 	ldrb r0, [r0]
 	cmp r0, #0
 	beq _08023128
-	bl sub_08022A5C
+	bl WorldMap_StartPathToRoom
 	b _0802312C
 	.hword 0x0000 @ alignment padding
 _08023124:
 	.word 0x00000207
 _08023128:
-	bl sub_0802338C
+	bl WorldMap_IsMoving
 _0802312C:
 	ldr r0, _08023150 @ =0x03000BC8
 	ldr r1, [r0]
 	movs r0, #1
 	str r0, [r1, #4]
 _08023134:
-	bl sub_08022620
+	bl WorldMap_ResumeMusic
 	ldr r0, _08023150 @ =0x03000BC8
 	ldr r0, [r0]
 	adds r0, #0x88
@@ -6349,29 +6349,29 @@ _08023134:
 	rsbs r0, r0, #0
 	cmp r1, r0
 	bne _08023154
-	bl sub_08022AFC
+	bl WorldMap_BuildExits
 	b _08023158
 	.hword 0x0000 @ alignment padding
 _08023150:
 	.word 0x03000BC8
 _08023154:
-	bl sub_08022F30
+	bl WorldMap_UpdatePlayer
 _08023158:
-	bl sub_080232E4
+	bl WorldMap_UpdateKongsTunnelFade
 	b _0802318E
 _0802315E:
 	ldr r0, [r2, #4]
 	cmp r0, #0
 	bne _08023176
-	bl sub_080233B0
+	bl WorldMap_GetExitDirection
 	movs r0, #3
 	movs r1, #0
-	bl sub_080262A4
+	bl IrisWipe_Start
 	ldr r1, [r5]
 	movs r0, #1
 	str r0, [r1, #4]
 _08023176:
-	bl sub_0802661C
+	bl IrisWipe_Update
 	cmp r0, #0
 	beq _0802318E
 	ldr r0, [r5]
@@ -6388,9 +6388,9 @@ _0802318E:
 	ldr r1, [r0, #0x74]
 	ldr r0, [r1]
 	ldr r1, [r1, #4]
-	bl sub_08000434
-	bl sub_080233D8
-	bl sub_08025910
+	bl Camera_SetTarget
+	bl WorldMap_UpdateNamePanel
+	bl WorldMapDecor_Update
 	ldr r0, _08023200 @ =gGameState
 	movs r1, #0
 	ldrsh r0, [r0, r1]
@@ -6404,7 +6404,7 @@ _0802318E:
 	ldr r1, [r4]
 	ldr r2, [r4, #4]
 	movs r3, #0
-	bl sub_08008F68
+	bl Sprite_Draw
 	ldr r0, [r5]
 	adds r0, #0xc0
 	ldr r1, [r4, #8]
@@ -6418,7 +6418,7 @@ _0802318E:
 	ldr r1, [r4, #0x10]
 	ldr r2, [r4, #0x14]
 	movs r3, #0
-	bl sub_08008F68
+	bl Sprite_Draw
 	ldr r0, [r5]
 	adds r0, #0xdc
 	ldr r1, [r4, #0x18]
@@ -6439,8 +6439,8 @@ _08023200:
 _08023204:
 	.word 0x080D3938
 
-	thumb_func_start sub_08023208
-sub_08023208:
+	thumb_func_start WorldMap_CheckEnterTunnel
+WorldMap_CheckEnterTunnel:
 	push {r4, lr}
 	adds r4, r1, #0
 	ldr r2, [r0]
@@ -6467,8 +6467,8 @@ _08023236:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_0802323C
-sub_0802323C:
+	thumb_func_start WorldMap_UpdateTunnelFade
+WorldMap_UpdateTunnelFade:
 	push {r4, lr}
 	adds r4, r1, #0
 	ldr r2, [r0]
@@ -6523,8 +6523,8 @@ _0802328A:
 	bx r0
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_080232A0
-sub_080232A0:
+	thumb_func_start WorldMap_UpdateKongsEnterTunnel
+WorldMap_UpdateKongsEnterTunnel:
 	push {r4, lr}
 	ldr r0, _080232D8 @ =gGameState
 	ldr r1, _080232DC @ =0x00000256
@@ -6539,7 +6539,7 @@ sub_080232A0:
 	movs r2, #0x83
 	lsls r2, r2, #2
 	adds r1, r1, r2
-	bl sub_08023208
+	bl WorldMap_CheckEnterTunnel
 	ldr r1, [r4]
 	ldr r0, [r1, #0x78]
 	cmp r0, #0
@@ -6547,7 +6547,7 @@ sub_080232A0:
 	movs r2, #0xaa
 	lsls r2, r2, #2
 	adds r1, r1, r2
-	bl sub_08023208
+	bl WorldMap_CheckEnterTunnel
 _080232D2:
 	pop {r4}
 	pop {r0}
@@ -6559,8 +6559,8 @@ _080232DC:
 _080232E0:
 	.word 0x03000BC8
 
-	thumb_func_start sub_080232E4
-sub_080232E4:
+	thumb_func_start WorldMap_UpdateKongsTunnelFade
+WorldMap_UpdateKongsTunnelFade:
 	push {r4, lr}
 	ldr r0, _0802331C @ =gGameState
 	ldr r1, _08023320 @ =0x00000256
@@ -6575,7 +6575,7 @@ sub_080232E4:
 	movs r2, #0x83
 	lsls r2, r2, #2
 	adds r1, r1, r2
-	bl sub_0802323C
+	bl WorldMap_UpdateTunnelFade
 	ldr r1, [r4]
 	ldr r0, [r1, #0x78]
 	cmp r0, #0
@@ -6583,7 +6583,7 @@ sub_080232E4:
 	movs r2, #0xaa
 	lsls r2, r2, #2
 	adds r1, r1, r2
-	bl sub_0802323C
+	bl WorldMap_UpdateTunnelFade
 _08023316:
 	pop {r4}
 	pop {r0}
@@ -6595,8 +6595,8 @@ _08023320:
 _08023324:
 	.word 0x03000BC8
 
-	thumb_func_start sub_08023328
-sub_08023328:
+	thumb_func_start WorldMap_InitNamePanel
+WorldMap_InitNamePanel:
 	push {r4, lr}
 	movs r0, #0x4e
 	bl Effect_Spawn
@@ -6647,8 +6647,8 @@ _08023384:
 _08023388:
 	.word 0x0000FFFF
 
-	thumb_func_start sub_0802338C
-sub_0802338C:
+	thumb_func_start WorldMap_IsMoving
+WorldMap_IsMoving:
 	push {lr}
 	ldr r0, _080233AC @ =0x03000BC8
 	ldr r1, [r0]
@@ -6669,8 +6669,8 @@ _080233A8:
 _080233AC:
 	.word 0x03000BC8
 
-	thumb_func_start sub_080233B0
-sub_080233B0:
+	thumb_func_start WorldMap_GetExitDirection
+WorldMap_GetExitDirection:
 	push {lr}
 	ldr r0, _080233D4 @ =0x03000BC8
 	ldr r1, [r0]
@@ -6693,8 +6693,8 @@ _080233CE:
 _080233D4:
 	.word 0x03000BC8
 
-	thumb_func_start sub_080233D8
-sub_080233D8:
+	thumb_func_start WorldMap_UpdateNamePanel
+WorldMap_UpdateNamePanel:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -6771,7 +6771,7 @@ _0802343A:
 	adds r1, r2, #0
 	adds r1, #0x8c
 	ldr r1, [r1]
-	bl sub_080235E0
+	bl WorldMap_SetNameText
 	b _08023510
 _08023470:
 	.word 0x0000FFFF
@@ -6885,7 +6885,7 @@ _08023510:
 	adds r1, r4, #0
 	adds r2, r5, #0
 	mov r3, r8
-	bl sub_08008F68
+	bl Sprite_Draw
 _08023548:
 	ldr r1, [r7]
 	adds r2, r1, #0
@@ -6901,7 +6901,7 @@ _08023548:
 	adds r1, #8
 	adds r2, r5, #0
 	mov r3, r8
-	bl sub_08008F68
+	bl Sprite_Draw
 _08023568:
 	ldr r0, [r7]
 	adds r1, r0, #0
@@ -6925,7 +6925,7 @@ _08023568:
 	adds r2, r5, #0
 	adds r2, #0xb
 	mov r3, r8
-	bl sub_08008F68
+	bl Sprite_Draw
 _0802359A:
 	ldr r0, [r7]
 	adds r1, r0, #0
@@ -6949,7 +6949,7 @@ _0802359A:
 	adds r2, r5, #0
 	adds r2, #0xb
 	mov r3, r8
-	bl sub_08008F68
+	bl Sprite_Draw
 _080235CC:
 	pop {r3}
 	mov r8, r3
@@ -6962,8 +6962,8 @@ _080235D8:
 _080235DC:
 	.word 0x03000BC8
 
-	thumb_func_start sub_080235E0
-sub_080235E0:
+	thumb_func_start WorldMap_SetNameText
+WorldMap_SetNameText:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -7018,11 +7018,11 @@ sub_080235E0:
 	movs r0, #0xc
 	str r0, [r1]
 	adds r0, r4, #0
-	bl sub_08016A70
+	bl Room_IsKlubbaRoom
 	cmp r0, #0
 	beq _080236BC
 	adds r0, r4, #0
-	bl sub_08016A70
+	bl Room_IsKlubbaRoom
 	subs r0, #1
 	cmp r0, #4
 	bls _08023666
@@ -7068,14 +7068,14 @@ _080236B4:
 	b _080236D2
 _080236BC:
 	adds r0, r4, #0
-	bl sub_080180F8
+	bl Room_IsSwankyWelcome
 	cmp r0, #0
 	beq _080236E0
 	ldr r0, _080236DC @ =gGameState
 	adds r0, #0x68
 	movs r1, #0
 	ldrsh r0, [r0, r1]
-	bl sub_08017FC0
+	bl SwankyQuiz_AllGamesWon
 _080236D2:
 	cmp r0, #0
 	bne _080236D8
@@ -7087,14 +7087,14 @@ _080236DC:
 	.word gGameState
 _080236E0:
 	adds r0, r4, #0
-	bl sub_0801BC98
+	bl Room_IsFunkyRoom
 	cmp r0, #0
 	beq _08023708
 	ldr r0, _08023704 @ =gGameState
 	adds r0, #0x68
 	movs r2, #0
 	ldrsh r0, [r0, r2]
-	bl sub_0801BCA8
+	bl WorldMap_HasFunkyCoin
 	cmp r0, #0
 	bne _080236FC
 	b _080238DC
@@ -7107,14 +7107,14 @@ _08023704:
 	.word gGameState
 _08023708:
 	adds r0, r4, #0
-	bl sub_080198BC
+	bl Room_IsCrankyRoom
 	cmp r0, #0
 	beq _08023730
 	ldr r0, _0802372C @ =gGameState
 	adds r0, #0x68
 	movs r1, #0
 	ldrsh r0, [r0, r1]
-	bl sub_080198CC
+	bl WorldMap_HasCrankyCoin
 	cmp r0, #0
 	bne _08023724
 	b _080238DC
@@ -7127,7 +7127,7 @@ _0802372C:
 	.word gGameState
 _08023730:
 	adds r0, r4, #0
-	bl sub_0802767C
+	bl Room_IsWorldMap
 	cmp r0, #0
 	bne _0802373C
 	b _0802386C
@@ -7157,14 +7157,14 @@ _0802373C:
 _0802376A:
 	ldr r4, [r7, #4]
 	adds r0, r4, #0
-	bl sub_0802733C
+	bl Room_IsMainLevel
 	cmp r0, #0
 	beq _080237C8
 	movs r0, #0
 	str r0, [sp]
 	str r0, [sp, #4]
 	adds r0, r4, #0
-	bl sub_0802CA8C
+	bl Room_IsBossRoom
 	cmp r0, #0
 	beq _08023798
 	cmp r4, #0x92
@@ -7179,7 +7179,7 @@ _08023798:
 	add r2, sp, #4
 	adds r0, r4, #0
 	mov r1, sp
-	bl sub_08030A7C
+	bl BonusRooms_GetAreaStatus
 	ldr r1, [sp]
 	ldr r0, [sp, #4]
 	cmp r1, r0
@@ -7187,47 +7187,47 @@ _08023798:
 	movs r6, #0
 _080237AC:
 	adds r0, r4, #0
-	bl sub_0802DCE4
+	bl DkCoin_IsCollectedInRoom
 	cmp r0, #0
 	bne _080237BA
 	movs r0, #0
 	mov sb, r0
 _080237BA:
 	adds r0, r4, #0
-	bl sub_0802EA5C
+	bl GoldenFeather_IsCollectedInRoom
 	cmp r0, #0
 	bne _080237C8
 	movs r1, #0
 	str r1, [sp, #0x18]
 _080237C8:
 	adds r0, r4, #0
-	bl sub_0801BC98
+	bl Room_IsFunkyRoom
 	cmp r0, #0
 	beq _080237E0
 	adds r0, r5, #0
-	bl sub_0801BCA8
+	bl WorldMap_HasFunkyCoin
 	cmp r0, #0
 	bne _080237E0
 	movs r2, #0
 	mov sb, r2
 _080237E0:
 	adds r0, r4, #0
-	bl sub_080198BC
+	bl Room_IsCrankyRoom
 	cmp r0, #0
 	beq _080237F8
 	adds r0, r5, #0
-	bl sub_080198CC
+	bl WorldMap_HasCrankyCoin
 	cmp r0, #0
 	bne _080237F8
 	movs r0, #0
 	mov sb, r0
 _080237F8:
 	adds r0, r4, #0
-	bl sub_08016A70
+	bl Room_IsKlubbaRoom
 	cmp r0, #0
 	beq _0802384C
 	adds r0, r4, #0
-	bl sub_08016A70
+	bl Room_IsKlubbaRoom
 	subs r0, #1
 	cmp r0, #4
 	bhi _0802384C
@@ -7282,7 +7282,7 @@ _08023868:
 	.word 0x080D3958
 _0802386C:
 	adds r0, r4, #0
-	bl sub_0802733C
+	bl Room_IsMainLevel
 	cmp r0, #0
 	beq _080238DC
 	ldr r2, [sp, #0x18]
@@ -7291,7 +7291,7 @@ _0802386C:
 	add r1, sp, #8
 	add r2, sp, #0xc
 	adds r0, r4, #0
-	bl sub_08030A7C
+	bl BonusRooms_GetAreaStatus
 	adds r0, r4, #0
 	bl Room_GetLevelStatus
 	subs r0, #2
@@ -7306,7 +7306,7 @@ _0802386C:
 	movs r6, #1
 _080238A0:
 	adds r0, r4, #0
-	bl sub_0802CA8C
+	bl Room_IsBossRoom
 	cmp r0, #0
 	beq _080238C0
 	cmp r4, #0x92
@@ -7321,14 +7321,14 @@ _080238A0:
 	b _080238DC
 _080238C0:
 	adds r0, r4, #0
-	bl sub_0802DCE4
+	bl DkCoin_IsCollectedInRoom
 	cmp r0, #0
 	beq _080238CE
 	movs r1, #1
 	mov sb, r1
 _080238CE:
 	adds r0, r4, #0
-	bl sub_0802EA5C
+	bl GoldenFeather_IsCollectedInRoom
 	cmp r0, #0
 	beq _080238DC
 	movs r2, #1
@@ -7385,7 +7385,7 @@ _08023924:
 	ldrsh r0, [r1, r2]
 	movs r1, #3
 	movs r2, #0
-	bl sub_0800B538
+	bl Sprite_SetAnimFrame
 	b _08023968
 	.hword 0x0000 @ alignment padding
 _08023950:
@@ -7399,7 +7399,7 @@ _0802395C:
 	ldrsh r0, [r1, r2]
 	movs r1, #1
 	movs r2, #0
-	bl sub_0800B538
+	bl Sprite_SetAnimFrame
 _08023968:
 	ldr r4, _08023A34 @ =0x03000BC8
 	ldr r0, [r4]
@@ -7416,7 +7416,7 @@ _08023968:
 	ldrsh r0, [r0, r2]
 	movs r1, #0
 	movs r2, #0
-	bl sub_0800B4F0
+	bl Sprite_CopyAttributes
 	ldr r0, [r4]
 	adds r0, #0x98
 	movs r1, #0
@@ -7424,7 +7424,7 @@ _08023968:
 	movs r1, #0
 	movs r2, #0
 	movs r3, #0x40
-	bl sub_08008F68
+	bl Sprite_Draw
 	ldr r1, [r4]
 	adds r1, #0x9c
 	ldr r0, [r1]
@@ -7452,7 +7452,7 @@ _080239A8:
 	ldrsh r0, [r0, r1]
 	movs r1, #0
 	movs r2, #0
-	bl sub_0800B4F0
+	bl Sprite_CopyAttributes
 	ldr r0, [r4]
 	adds r0, #0x96
 	movs r2, #0
@@ -7460,7 +7460,7 @@ _080239A8:
 	movs r1, #0
 	movs r2, #0
 	movs r3, #0x40
-	bl sub_08008F68
+	bl Sprite_Draw
 	ldr r1, [r4]
 	adds r1, #0x9c
 	ldr r0, [r1]
@@ -7483,7 +7483,7 @@ _080239F6:
 	ldrsh r0, [r2, r1]
 	movs r1, #2
 	movs r2, #0
-	bl sub_0800B4F0
+	bl Sprite_CopyAttributes
 	ldr r0, [sp, #0x14]
 	bl Free
 	add sp, #0x20
@@ -7500,8 +7500,8 @@ _08023A34:
 _08023A38:
 	.word 0x030001BC
 
-	thumb_func_start sub_08023A3C
-sub_08023A3C:
+	thumb_func_start WorldMap_RememberArea
+WorldMap_RememberArea:
 	ldr r3, _08023A60 @ =gGameState
 	adds r0, r3, #0
 	adds r0, #0x68
@@ -7523,11 +7523,11 @@ sub_08023A3C:
 _08023A60:
 	.word gGameState
 
-	thumb_func_start sub_08023A64
-sub_08023A64:
+	thumb_func_start GameMode_SetForRoom
+GameMode_SetForRoom:
 	push {r4, lr}
 	adds r4, r0, #0
-	bl sub_0802733C
+	bl Room_IsMainLevel
 	cmp r0, #0
 	beq _08023A7C
 	ldr r1, _08023A78 @ =0x030000E4
@@ -7538,7 +7538,7 @@ _08023A78:
 	.word 0x030000E4
 _08023A7C:
 	adds r0, r4, #0
-	bl sub_0802767C
+	bl Room_IsWorldMap
 	cmp r0, #0
 	beq _08023AA4
 	ldr r1, _08023A9C @ =0x030000E4
@@ -7557,7 +7557,7 @@ _08023AA0:
 	.word gGameState
 _08023AA4:
 	adds r0, r4, #0
-	bl sub_08016E7C
+	bl Room_IsNpcRoom
 	cmp r0, #0
 	beq _08023AEC
 	cmp r4, #0xd2
@@ -7594,7 +7594,7 @@ _08023AE8:
 	.word 0x030000E4
 _08023AEC:
 	adds r0, r4, #0
-	bl sub_080276B8
+	bl Room_IsRoom202
 	cmp r0, #0
 	beq _08023B00
 	ldr r1, _08023AFC @ =0x030000E4
@@ -7613,7 +7613,7 @@ _08023B0C:
 	.word 0x030000E4
 _08023B10:
 	adds r0, r4, #0
-	bl sub_08027690
+	bl Room_IsFlights
 	cmp r0, #0
 	beq _08023B20
 	ldr r1, _08023B2C @ =0x030000E4
@@ -7632,8 +7632,8 @@ _08023B2C:
 _08023B30:
 	.word gCurrentRoom
 
-	thumb_func_start sub_08023B34
-sub_08023B34:
+	thumb_func_start KlubbaRoom_GetFlagForLostWorld
+KlubbaRoom_GetFlagForLostWorld:
 	push {lr}
 	movs r1, #0
 	subs r0, #0x2a
@@ -7670,8 +7670,8 @@ _08023B72:
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_08023B78
-sub_08023B78:
+	thumb_func_start WorldMap_IsNodeVisible
+WorldMap_IsNodeVisible:
 	push {lr}
 	adds r1, r0, #0
 	ldr r0, _08023B98 @ =gGameState
@@ -7722,7 +7722,7 @@ _08023BA2:
 	b _08023BF2
 _08023BE0:
 	adds r0, r1, #0
-	bl sub_08023B34
+	bl KlubbaRoom_GetFlagForLostWorld
 	bl GetGameFlag
 	cmp r0, #0
 	bne _08023BF2
@@ -7735,8 +7735,8 @@ _08023BF4:
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_08023BF8
-sub_08023BF8:
+	thumb_func_start WorldMap_AppendRoute
+WorldMap_AppendRoute:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -7747,17 +7747,17 @@ sub_08023BF8:
 	adds r6, r3, #0
 _08023C08:
 	mov r0, r8
-	bl sub_08004894
+	bl MapNodes_FindIndexByRoom
 	adds r4, r0, #0
 	lsls r4, r4, #0x18
 	lsrs r4, r4, #0x18
 	adds r0, r7, #0
-	bl sub_08004894
+	bl MapNodes_FindIndexByRoom
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
 	adds r0, r4, #0
 	adds r1, r5, #0
-	bl sub_08004B78
+	bl MapNodes_FindRoute
 	adds r3, r0, #0
 	adds r2, r3, #0
 	lsls r4, r7, #1
@@ -7782,7 +7782,7 @@ _08023C2C:
 	mov r1, sb
 	adds r4, r0, r1
 	ldr r0, [r4, #4]
-	bl sub_08023B78
+	bl WorldMap_IsNodeVisible
 	cmp r0, #0
 	beq _08023C68
 	adds r0, r7, #0
@@ -7820,8 +7820,8 @@ _08023C8C:
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_08023C98
-sub_08023C98:
+	thumb_func_start WorldMap_CreateFullRoute
+WorldMap_CreateFullRoute:
 	push {r4, r5, r6, lr}
 	sub sp, #4
 	ldr r2, _08023D0C @ =0x080D3958
@@ -7848,7 +7848,7 @@ sub_08023C98:
 	ldr r2, [r0]
 	adds r0, r5, #0
 	mov r3, sp
-	bl sub_08023BF8
+	bl WorldMap_AppendRoute
 	ldr r2, [r4]
 	adds r1, r2, #0
 	adds r1, #0x88
@@ -7858,16 +7858,16 @@ sub_08023C98:
 	adds r0, r2, #0
 	adds r0, #0x84
 	ldr r0, [r0]
-	bl sub_08004894
+	bl MapNodes_FindIndexByRoom
 	adds r5, r0, #0
 	ldr r0, [r4]
 	adds r0, #0x88
 	ldr r0, [r0]
-	bl sub_08004894
+	bl MapNodes_FindIndexByRoom
 	adds r1, r0, #0
 	adds r0, r5, #0
 	adds r2, r6, #0
-	bl sub_08004AD4
+	bl MapPath_CreateFromNodes
 	ldr r1, [r4]
 	str r0, [r1, #0x7c]
 	add sp, #4
@@ -7882,8 +7882,8 @@ _08023D10:
 _08023D14:
 	.word 0x03000BC8
 
-	thumb_func_start sub_08023D18
-sub_08023D18:
+	thumb_func_start WorldMap_IsWarpCheatHeld
+WorldMap_IsWarpCheatHeld:
 	push {lr}
 	ldr r0, _08023D38 @ =gKeysHeld
 	ldrh r2, [r0]
@@ -7908,8 +7908,8 @@ _08023D3E:
 	bx r1
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_08023D44
-sub_08023D44:
+	thumb_func_start WorldMap_InitMarkers
+WorldMap_InitMarkers:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -7917,12 +7917,12 @@ sub_08023D44:
 	push {r5, r6, r7}
 	sub sp, #8
 	movs r0, #0xb7
-	bl sub_0800AB50
+	bl SharedTiles_Load
 	ldr r0, _08023E00 @ =gGameState
 	adds r0, #0x68
 	movs r1, #0
 	ldrsh r0, [r0, r1]
-	bl sub_08022818
+	bl WorldMap_GetAreaOfRoom
 	ldr r2, _08023E04 @ =0x080D39C8
 	lsls r1, r0, #1
 	adds r1, r1, r0
@@ -7989,15 +7989,15 @@ _08023D9C:
 	movs r1, #1
 	strb r1, [r0]
 	adds r0, r6, #0
-	bl sub_08004894
+	bl MapNodes_FindIndexByRoom
 	adds r4, r0, #0
 	movs r0, #0
 	ldrsb r0, [r5, r0]
-	bl sub_08004894
+	bl MapNodes_FindIndexByRoom
 	adds r1, r0, #0
 	adds r0, r4, #0
 	movs r2, #0
-	bl sub_08004A34
+	bl MapPath_Create
 	adds r4, r0, #0
 	b _08023E16
 _08023E00:
@@ -8014,7 +8014,7 @@ _08023E0C:
 	str r0, [r1, #0x68]
 _08023E16:
 	adds r0, r4, #0
-	bl sub_08004D00
+	bl MapPath_StepNode
 	cmp r0, #0
 	beq _08023E0C
 _08023E20:
@@ -8046,8 +8046,8 @@ _08023E2C:
 _08023E54:
 	.word 0x03000BC8
 
-	thumb_func_start sub_08023E58
-sub_08023E58:
+	thumb_func_start WorldMap_DrawMarkers
+WorldMap_DrawMarkers:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -8100,7 +8100,7 @@ _08023EB4:
 	ldrsh r0, [r4, r1]
 	cmp r0, sb
 	beq _08023EC0
-	bl sub_0800A790
+	bl Sprite_DestroyByIndex
 _08023EC0:
 	ldr r0, _08023ED0 @ =0x0000FFFF
 	strh r0, [r4, #4]
@@ -8124,7 +8124,7 @@ _08023ED4:
 	ldrsh r0, [r4, r1]
 	movs r1, #0xf
 	movs r2, #2
-	bl sub_0800B4F0
+	bl Sprite_CopyAttributes
 	movs r3, #4
 	ldrsh r0, [r4, r3]
 	cmp r0, r5
@@ -8135,7 +8135,7 @@ _08023EF8:
 	adds r1, r7, #0
 	adds r2, r6, #0
 	movs r3, #0
-	bl sub_08008F68
+	bl Sprite_Draw
 _08023F06:
 	adds r4, #8
 	movs r3, #1
@@ -8154,8 +8154,8 @@ _08023F14:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_08023F24
-sub_08023F24:
+	thumb_func_start WorldMap_HideUnrevealed
+WorldMap_HideUnrevealed:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -8191,7 +8191,7 @@ _08023F34:
 	ldr r1, [r5, #4]
 	mov r2, sb
 	mov r3, r8
-	bl sub_08022EC0
+	bl WorldMap_GetTunnelAt
 	cmp r0, #0
 	beq _08023F84
 	ldr r0, [r6]
@@ -8211,7 +8211,7 @@ _08023F84:
 	strb r7, [r0, #6]
 _08023F8C:
 	adds r0, r5, #0
-	bl sub_08004D00
+	bl MapPath_StepNode
 	cmp r0, #0
 	beq _08023F34
 	pop {r3, r4}
@@ -8222,8 +8222,8 @@ _08023F8C:
 	bx r0
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_08023FA4
-sub_08023FA4:
+	thumb_func_start ChallengeKong_SetTarget
+ChallengeKong_SetTarget:
 	ldr r0, [r0, #0x7c]
 	strh r1, [r0, #0x36]
 	strh r2, [r0, #0x34]
@@ -8231,8 +8231,8 @@ sub_08023FA4:
 	str r1, [r0, #0x38]
 	bx lr
 
-	thumb_func_start sub_08023FB0
-sub_08023FB0:
+	thumb_func_start Actor_ChangeFlags
+Actor_ChangeFlags:
 	ldr r3, [r0, #0xc]
 	orrs r3, r1
 	bics r3, r2
@@ -8275,14 +8275,14 @@ WorldMapKong_Init:
 	strh r5, [r0]
 	adds r0, r4, #0
 	movs r1, #1
-	bl sub_080060F4
+	bl Actor_SetFlagBit
 	movs r0, #0x3c
 	movs r1, #8
 	bl AllocA
 	str r0, [r4, #0x7c]
 	adds r0, r4, #0
 	movs r1, #1
-	bl sub_08005364
+	bl Actor_SetDespawnShape
 	adds r0, r4, #0
 	bl Sensor_ClearGroups
 	adds r0, r4, #0
@@ -8315,7 +8315,7 @@ _0802404C:
 _08024054:
 	.word 0x0000FFD8
 _08024058:
-	.word WorldMapKong_State_080241A4+1
+	.word WorldMapKong_StateFollow+1
 _0802405C:
 	.word 0x001400FF
 _08024060:
@@ -8344,13 +8344,13 @@ _0802407C:
 	bl CallViaR2
 	ldr r1, [r4, #4]
 	adds r0, r5, #0
-	bl sub_08006CA8
+	bl Actor_AdvanceAnimLooped
 	ldr r1, [r5, #0x20]
 	ldr r0, _080240B0 @ =0x080241A5
 	cmp r1, r0
 	beq _080240A0
 	adds r0, r5, #0
-	bl WorldMapKong_sub_080240B8
+	bl WorldMapKong_UpdateIdle
 _080240A0:
 	pop {r4, r5}
 	pop {r0}
@@ -8361,15 +8361,15 @@ _080240A8:
 _080240AC:
 	.word gKeysHeld
 _080240B0:
-	.word WorldMapKong_State_080241A4+1
+	.word WorldMapKong_StateFollow+1
 
 	thumb_func_start WorldMapKong_Destroy
 WorldMapKong_Destroy:
 	bx lr
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start WorldMapKong_sub_080240B8
-WorldMapKong_sub_080240B8:
+	thumb_func_start WorldMapKong_UpdateIdle
+WorldMapKong_UpdateIdle:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	ldr r0, _0802410C @ =0x0300368C
@@ -8498,8 +8498,8 @@ _0802419E:
 	pop {r0}
 	bx r0
 
-	thumb_func_start WorldMapKong_State_080241A4
-WorldMapKong_State_080241A4:
+	thumb_func_start WorldMapKong_StateFollow
+WorldMapKong_StateFollow:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -8546,7 +8546,7 @@ _080241C8:
 	ldr r0, [r6, #4]
 	subs r5, r1, r0
 	adds r0, r6, #0
-	bl sub_080247C8
+	bl WorldMapKong_SetIdlePose
 	adds r0, r5, #0
 	bl Abs
 	asrs r0, r0, #8
@@ -8682,7 +8682,7 @@ _080242EE:
 _080242FA:
 	ldr r1, [r4, #0x20]
 	adds r0, r6, #0
-	bl sub_08024764
+	bl WorldMapKong_FaceAngle
 	b _08024322
 _08024304:
 	.word 0xFFFFFE80
@@ -8718,8 +8718,8 @@ _08024332:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_0802433C
-sub_0802433C:
+	thumb_func_start ChallengeKong_StateMain
+ChallengeKong_StateMain:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	adds r4, r1, #0
@@ -8876,18 +8876,18 @@ _08024434:
 	adds r0, r0, r1
 	str r0, [r5, #4]
 	adds r0, r5, #0
-	bl sub_080069E4
+	bl Mover_Move
 	adds r0, r5, #0
-	bl sub_08024520
+	bl ChallengeKong_CheckTargets
 	ldr r1, [r4, #0x10]
 	adds r0, r5, #0
-	bl sub_0802466C
+	bl WorldMapKong_SetFacing
 	pop {r4, r5}
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_0802446C
-sub_0802446C:
+	thumb_func_start ChallengeKong_CheckHit
+ChallengeKong_CheckHit:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	adds r5, r1, #0
@@ -8977,12 +8977,12 @@ _0802450C:
 _08024514:
 	.word gBackground
 _08024518:
-	.word sub_0802433C+1
+	.word ChallengeKong_StateMain+1
 _0802451C:
 	.word 0x0300368C
 
-	thumb_func_start sub_08024520
-sub_08024520:
+	thumb_func_start ChallengeKong_CheckTargets
+ChallengeKong_CheckTargets:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -9018,7 +9018,7 @@ _08024558:
 	b _080245F4
 _0802455E:
 	adds r0, r4, #0
-	bl sub_080AC2DC
+	bl ChallengeTarget_WasHit
 	movs r0, #0x90
 	movs r1, #0x7f
 	movs r2, #0xe0
@@ -9077,7 +9077,7 @@ _08024572:
 _080245D4:
 	.word 0x0300368C
 _080245D8:
-	.word sub_0802446C+1
+	.word ChallengeKong_CheckHit+1
 _080245DC:
 	movs r0, #0x78
 	mov r2, sb
@@ -9088,7 +9088,7 @@ _080245DC:
 	lsls r2, r2, #9
 	bl PlaySfx
 	adds r0, r4, #0
-	bl sub_080ABE34
+	bl ChallengeBug_Burst
 _080245F4:
 	adds r6, #0x14
 	movs r0, #1
@@ -9106,8 +9106,8 @@ _08024602:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_08024610
-sub_08024610:
+	thumb_func_start ChallengeKong_Start
+ChallengeKong_Start:
 	ldr r2, [r0, #0x18]
 	movs r1, #2
 	strb r1, [r2, #0x11]
@@ -9115,10 +9115,10 @@ sub_08024610:
 	str r1, [r0, #0x20]
 	bx lr
 _0802461C:
-	.word sub_0802433C+1
+	.word ChallengeKong_StateMain+1
 
-	thumb_func_start sub_08024620
-sub_08024620:
+	thumb_func_start WorldMapKong_PlaceBehind
+WorldMapKong_PlaceBehind:
 	push {r4, r5, lr}
 	ldr r3, [r0, #0x7c]
 	movs r2, #1
@@ -9144,8 +9144,8 @@ sub_08024620:
 _0802464C:
 	.word gSineTable
 
-	thumb_func_start sub_08024650
-sub_08024650:
+	thumb_func_start WorldMapKong_SetScale
+WorldMapKong_SetScale:
 	push {lr}
 	adds r2, r0, #0
 	ldr r0, [r2, #0x18]
@@ -9162,8 +9162,8 @@ _08024668:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_0802466C
-sub_0802466C:
+	thumb_func_start WorldMapKong_SetFacing
+WorldMapKong_SetFacing:
 	push {r4, lr}
 	adds r2, r0, #0
 	adds r3, r1, #0
@@ -9279,31 +9279,31 @@ _08024752:
 	b _0802475E
 _08024758:
 	adds r0, r2, #0
-	bl sub_080247C8
+	bl WorldMapKong_SetIdlePose
 _0802475E:
 	pop {r4}
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_08024764
-sub_08024764:
+	thumb_func_start WorldMapKong_FaceAngle
+WorldMapKong_FaceAngle:
 	push {r4, r5, r6, lr}
 	adds r6, r0, #0
 	adds r4, r1, #0
 	ldr r5, [r6, #0x7c]
 	adds r0, r4, #0
-	bl sub_08024784
+	bl Angle8_ToDir8
 	adds r1, r0, #0
 	str r4, [r5, #0x14]
 	str r1, [r5, #0x10]
 	adds r0, r6, #0
-	bl sub_0802466C
+	bl WorldMapKong_SetFacing
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_08024784
-sub_08024784:
+	thumb_func_start Angle8_ToDir8
+Angle8_ToDir8:
 	push {lr}
 	adds r1, r0, #0
 	subs r0, #0x10
@@ -9347,8 +9347,8 @@ _080247C4:
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_080247C8
-sub_080247C8:
+	thumb_func_start WorldMapKong_SetIdlePose
+WorldMapKong_SetIdlePose:
 	push {lr}
 	ldr r2, [r0, #0x7c]
 	ldr r1, [r0, #0x18]
@@ -9368,8 +9368,8 @@ _080247E2:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_080247E8
-sub_080247E8:
+	thumb_func_start MapMarker_Init
+MapMarker_Init:
 	push {r4, r5, r6, lr}
 	mov r6, r8
 	push {r6}
@@ -9400,7 +9400,7 @@ sub_080247E8:
 	strb r0, [r1, #0x10]
 	adds r0, r4, #0
 	movs r1, #1
-	bl sub_08005364
+	bl Actor_SetDespawnShape
 	movs r0, #8
 	movs r1, #8
 	bl AllocA
@@ -9430,8 +9430,8 @@ sub_080247E8:
 _08024860:
 	.word 0x0000FFD8
 
-	thumb_func_start sub_08024864
-sub_08024864:
+	thumb_func_start MapMarker_Update
+MapMarker_Update:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r2, [r4, #0x7c]
@@ -9460,8 +9460,8 @@ sub_08024864:
 _08024898:
 	.word gSineTable
 
-	thumb_func_start sub_0802489C
-sub_0802489C:
+	thumb_func_start MapMarker_Destroy
+MapMarker_Destroy:
 	push {lr}
 	adds r2, r0, #0
 	adds r2, #0x18
@@ -9472,8 +9472,8 @@ sub_0802489C:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_080248B0
-sub_080248B0:
+	thumb_func_start MapFlyer_Init
+MapFlyer_Init:
 	push {r4, r5, r6, lr}
 	adds r4, r0, #0
 	ldr r0, [r4, #0x18]
@@ -9500,7 +9500,7 @@ sub_080248B0:
 	strb r0, [r1, #0x10]
 	adds r0, r4, #0
 	movs r1, #1
-	bl sub_08005364
+	bl Actor_SetDespawnShape
 	movs r0, #0x2c
 	movs r1, #8
 	bl AllocA
@@ -9546,8 +9546,8 @@ sub_080248B0:
 _08024944:
 	.word 0x0000FFD8
 
-	thumb_func_start sub_08024948
-sub_08024948:
+	thumb_func_start MapFlyer_Update
+MapFlyer_Update:
 	push {r4, r5, r6, lr}
 	adds r4, r0, #0
 	ldr r6, [r4, #0x7c]
@@ -9666,7 +9666,7 @@ _08024A2A:
 	cmp r0, #0
 	beq _08024A40
 	adds r0, r4, #0
-	bl sub_08005D88
+	bl Actor_Destroy
 _08024A40:
 	ldr r0, [r4]
 	ldr r1, [r4, #4]
@@ -9685,8 +9685,8 @@ _08024A5C:
 _08024A60:
 	.word 0xFFFFFA00
 
-	thumb_func_start sub_08024A64
-sub_08024A64:
+	thumb_func_start MapFlyer_Destroy
+MapFlyer_Destroy:
 	push {lr}
 	adds r2, r0, #0
 	adds r2, #0x18
@@ -9700,8 +9700,8 @@ sub_08024A64:
 	bx r0
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_08024A80
-sub_08024A80:
+	thumb_func_start WorldMap_InitUnlockedPaths
+WorldMap_InitUnlockedPaths:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -9727,11 +9727,11 @@ sub_08024A80:
 	movs r5, #0
 _08024AAE:
 	ldr r0, [r6, #4]
-	bl sub_0802767C
+	bl Room_IsWorldMap
 	cmp r0, #0
 	beq _08024AE4
 	mov r0, r8
-	bl sub_08028148
+	bl WorldTable_GetRoom
 	adds r4, r0, #0
 	bl Room_GetLevelStatus
 	cmp r0, #1
@@ -9776,7 +9776,7 @@ _08024B0C:
 	movs r1, #2
 _08024B10:
 	movs r2, #0
-	bl sub_08024E18
+	bl WorldMap_RevealPath
 	b _08024B2A
 _08024B18:
 	.word gGameState
@@ -9786,7 +9786,7 @@ _08024B20:
 	asrs r0, r5, #0x10
 	movs r1, #1
 	movs r2, #0
-	bl sub_08024E18
+	bl WorldMap_RevealPath
 _08024B2A:
 	adds r6, #0x18
 	movs r0, #0x80
@@ -9838,17 +9838,17 @@ _08024B66:
 	bne _08024C58
 _08024B84:
 	mov r0, r8
-	bl sub_08004860
+	bl MapNodes_FindByRoom
 	adds r7, r0, #0
 	ldr r0, [r6, #8]
 	cmp r0, #0xb5
 	bne _08024C1C
 	ldr r0, [r6, #4]
-	bl sub_0802767C
+	bl Room_IsWorldMap
 	cmp r0, #0
 	beq _08024BB8
 	mov r0, r8
-	bl sub_08028148
+	bl WorldTable_GetRoom
 	bl Room_GetLevelStatus
 	b _08024BBE
 _08024BA8:
@@ -9892,7 +9892,7 @@ _08024BEA:
 	cmp r0, #7
 	bne _08024C10
 	ldr r0, [r6, #4]
-	bl sub_08023B78
+	bl WorldMap_IsNodeVisible
 	adds r4, r0, #0
 	cmp r4, #0
 	bne _08024C10
@@ -9918,7 +9918,7 @@ _08024C1C:
 	ldrsh r2, [r7, r0]
 	movs r0, #0x98
 	lsls r0, r0, #1
-	bl sub_08005B9C
+	bl Actor_Spawn
 	b _08024C3C
 _08024C32:
 	bl Effect_Spawn
@@ -9960,8 +9960,8 @@ _08024C68:
 	bx r0
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_08024C78
-sub_08024C78:
+	thumb_func_start WorldMap_InitPathReveal
+WorldMap_InitPathReveal:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -9975,12 +9975,12 @@ sub_08024C78:
 	adds r0, #0x68
 	movs r1, #0
 	ldrsh r0, [r0, r1]
-	bl sub_08022818
+	bl WorldMap_GetAreaOfRoom
 	adds r0, r6, #0
-	bl sub_08004894
+	bl MapNodes_FindIndexByRoom
 	mov r8, r0
 	adds r0, r7, #0
-	bl sub_08004894
+	bl MapNodes_FindIndexByRoom
 	adds r1, r0, #0
 	cmp r4, #1
 	beq _08024CB8
@@ -9994,17 +9994,17 @@ _08024CB4:
 _08024CB8:
 	mov r0, r8
 	movs r2, #0
-	bl sub_08004A34
+	bl MapPath_Create
 	adds r3, r0, #0
 	adds r1, r6, #0
 	adds r2, r7, #0
-	bl sub_08023F24
+	bl WorldMap_HideUnrevealed
 	movs r0, #0
 	b _08024D22
 _08024CCE:
 	mov r0, r8
 	movs r2, #0
-	bl sub_08004A34
+	bl MapPath_Create
 	adds r3, r0, #0
 	mov r0, sb
 	ldr r1, [r0]
@@ -10042,7 +10042,7 @@ _08024D0E:
 	adds r0, #1
 	str r0, [r1, #0x58]
 	adds r0, r3, #0
-	bl sub_08004AAC
+	bl MapPath_CountSteps
 	movs r1, #0x16
 	muls r0, r1, r0
 _08024D22:
@@ -10056,8 +10056,8 @@ _08024D22:
 _08024D30:
 	.word 0x03000BC8
 
-	thumb_func_start sub_08024D34
-sub_08024D34:
+	thumb_func_start WorldMap_UpdatePathReveal
+WorldMap_UpdatePathReveal:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -10101,7 +10101,7 @@ _08024D7C:
 	mov sb, r0
 	strh r4, [r1, #0x14]
 	adds r0, r5, #0
-	bl sub_08004D00
+	bl MapPath_StepNode
 	cmp r0, #0
 	beq _08024D9E
 	ldr r0, [r7]
@@ -10141,7 +10141,7 @@ _08024D9E:
 	ldrsh r2, [r3, r5]
 	movs r5, #0xe
 	ldrsh r3, [r3, r5]
-	bl sub_08022EC0
+	bl WorldMap_GetTunnelAt
 	cmp r0, #0
 	beq _08024DEC
 	ldr r0, [r7]
@@ -10177,8 +10177,8 @@ _08024E02:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_08024E18
-sub_08024E18:
+	thumb_func_start WorldMap_RevealPath
+WorldMap_RevealPath:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -10194,7 +10194,7 @@ sub_08024E18:
 	adds r0, #0x68
 	movs r1, #0
 	ldrsh r0, [r0, r1]
-	bl sub_08022818
+	bl WorldMap_GetAreaOfRoom
 	ldr r2, _08024F28 @ =0x080D3A54
 	lsls r1, r0, #1
 	adds r1, r1, r0
@@ -10257,7 +10257,7 @@ _08024E9A:
 	bne _08024EB8
 _08024EAE:
 	movs r0, #0x92
-	bl sub_08023B78
+	bl WorldMap_IsNodeVisible
 	cmp r0, #0
 	beq _08024F0A
 _08024EB8:
@@ -10266,18 +10266,18 @@ _08024EB8:
 	asrs r4, r0, #0x18
 	adds r0, r5, #0
 	adds r1, r4, #0
-	bl sub_08025084
+	bl WorldMap_IsLinkRevealed
 	cmp r0, #0
 	bne _08024F08
 	adds r0, r5, #0
 	adds r1, r4, #0
 	mov r2, sl
 	mov r3, sb
-	bl sub_08024C78
+	bl WorldMap_InitPathReveal
 	adds r6, r0, #0
 	adds r0, r5, #0
 	adds r1, r4, #0
-	bl sub_08025100
+	bl WorldMap_SetLinkRevealed
 	lsls r0, r4, #1
 	adds r0, r0, r4
 	lsls r0, r0, #3
@@ -10289,7 +10289,7 @@ _08024EB8:
 	adds r2, r0, r6
 	adds r0, r4, #0
 	mov r1, sl
-	bl sub_08024E18
+	bl WorldMap_RevealPath
 _08024EFA:
 	ldr r0, _08024F2C @ =0x03000BC8
 	ldr r2, [r0]
@@ -10321,8 +10321,8 @@ _08024F28:
 _08024F2C:
 	.word 0x03000BC8
 
-	thumb_func_start sub_08024F30
-sub_08024F30:
+	thumb_func_start WorldMap_FindExitToward
+WorldMap_FindExitToward:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -10343,7 +10343,7 @@ sub_08024F30:
 	adds r0, #0x68
 	movs r1, #0
 	ldrsh r0, [r0, r1]
-	bl sub_08022818
+	bl WorldMap_GetAreaOfRoom
 	ldr r2, _08025080 @ =0x080D3A54
 	lsls r1, r0, #1
 	adds r1, r1, r0
@@ -10384,7 +10384,7 @@ _08024F8A:
 	ldr r3, [sp, #0x20]
 	lsls r4, r3, #0x10
 	asrs r0, r4, #0x10
-	bl sub_08025084
+	bl WorldMap_IsLinkRevealed
 	str r4, [sp, #0x38]
 	cmp r0, #0
 	beq _0802505A
@@ -10414,19 +10414,19 @@ _08024FD2:
 	str r0, [sp, #0x28]
 	ldr r1, [sp, #0x38]
 	asrs r0, r1, #0x10
-	bl sub_08004894
+	bl MapNodes_FindIndexByRoom
 	adds r4, r0, #0
 	adds r0, r5, #0
-	bl sub_08004894
+	bl MapNodes_FindIndexByRoom
 	adds r1, r0, #0
 	adds r0, r4, #0
 	movs r2, #0
-	bl sub_08004A34
+	bl MapPath_Create
 	adds r4, r0, #0
-	bl sub_080049D0
+	bl MapPath_GetAngle
 	adds r5, r0, #0
 	adds r0, r4, #0
-	bl sub_080049C4
+	bl MapPath_Free
 	ldr r1, [r7]
 	mov r3, r8
 	ldr r2, [r3]
@@ -10493,8 +10493,8 @@ _0802507C:
 _08025080:
 	.word 0x080D3A54
 
-	thumb_func_start sub_08025084
-sub_08025084:
+	thumb_func_start WorldMap_IsLinkRevealed
+WorldMap_IsLinkRevealed:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -10504,7 +10504,7 @@ sub_08025084:
 	adds r0, #0x68
 	movs r1, #0
 	ldrsh r0, [r0, r1]
-	bl sub_08022818
+	bl WorldMap_GetAreaOfRoom
 	ldr r2, _080250F8 @ =0x080D3A54
 	lsls r1, r0, #1
 	adds r1, r1, r0
@@ -10559,8 +10559,8 @@ _080250F8:
 _080250FC:
 	.word 0x03000BC8
 
-	thumb_func_start sub_08025100
-sub_08025100:
+	thumb_func_start WorldMap_SetLinkRevealed
+WorldMap_SetLinkRevealed:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -10570,7 +10570,7 @@ sub_08025100:
 	adds r0, #0x68
 	movs r1, #0
 	ldrsh r0, [r0, r1]
-	bl sub_08022818
+	bl WorldMap_GetAreaOfRoom
 	ldr r2, _0802516C @ =0x080D3A54
 	lsls r1, r0, #1
 	adds r1, r1, r0
@@ -10681,7 +10681,7 @@ _08025198:
 _080251E8:
 	.word 0x0000FFD8
 _080251EC:
-	.word sub_08025224+1
+	.word MapZinger_StatePatrol+1
 
 	thumb_func_start MapZinger_Update
 MapZinger_Update:
@@ -10697,7 +10697,7 @@ MapZinger_Update:
 	bl LoopSfx_RequestVolume
 	ldr r1, [r4, #0x20]
 	adds r0, r4, #0
-	bl sub_080D1C3C
+	bl CallViaR1
 	pop {r4}
 	pop {r0}
 	bx r0
@@ -10711,8 +10711,8 @@ MapZinger_Destroy:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_08025224
-sub_08025224:
+	thumb_func_start MapZinger_StatePatrol
+MapZinger_StatePatrol:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	ldr r0, [r5, #0x78]
@@ -10750,10 +10750,10 @@ _08025262:
 _08025268:
 	.word 0x087F9F1C
 _0802526C:
-	.word sub_08025270+1
+	.word MapZinger_StateTurn+1
 
-	thumb_func_start sub_08025270
-sub_08025270:
+	thumb_func_start MapZinger_StateTurn
+MapZinger_StateTurn:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r1, [r4, #0x78]
@@ -10777,7 +10777,7 @@ _08025292:
 	ldr r1, _080252AC @ =0x087F9F28
 	adds r0, r4, #0
 	movs r2, #0x40
-	bl sub_08006D34
+	bl Actor_SetScript
 	cmp r0, #0
 	beq _080252C8
 	ldr r0, [r4, #0xc]
@@ -10793,7 +10793,7 @@ _080252B0:
 	movs r2, #0x40
 	rsbs r2, r2, #0
 	adds r0, r4, #0
-	bl sub_08006D34
+	bl Actor_SetScript
 	cmp r0, #0
 	beq _080252C8
 	ldr r0, _080252D4 @ =0x08025225
@@ -10809,10 +10809,10 @@ _080252C8:
 _080252D0:
 	.word 0x087F9F28
 _080252D4:
-	.word sub_08025224+1
+	.word MapZinger_StatePatrol+1
 
-	thumb_func_start MapBat_sub_080252D8
-MapBat_sub_080252D8:
+	thumb_func_start MapBat_UpdateSfx
+MapBat_UpdateSfx:
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	ldr r4, [r5, #0x7c]
@@ -10916,7 +10916,7 @@ MapBat_Init:
 	ldr r0, _080253FC @ =0x00000111
 	ldr r1, _08025400 @ =0x0300016C
 	ldr r1, [r1]
-	bl sub_08006C48
+	bl Actor_FindByClass
 	cmp r0, r4
 	bne _080253B2
 	movs r0, #1
@@ -10967,7 +10967,7 @@ _08025400:
 _08025404:
 	.word 0x0000FFD8
 _08025408:
-	.word sub_08025224+1
+	.word MapZinger_StatePatrol+1
 
 	thumb_func_start MapBat_Update
 MapBat_Update:
@@ -10994,7 +10994,7 @@ MapBat_Update:
 	str r0, [r5, #0xc]
 _0802543A:
 	adds r0, r5, #0
-	bl MapBat_sub_080252D8
+	bl MapBat_UpdateSfx
 	pop {r4, r5}
 	pop {r0}
 	bx r0
@@ -11005,8 +11005,8 @@ MapBat_Destroy:
 	bx lr
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_0802544C
-sub_0802544C:
+	thumb_func_start WorldMapDecor_Init
+WorldMapDecor_Init:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -11256,7 +11256,7 @@ _08025618:
 	bl ObjPaletteFade_Init
 	ldr r0, _08025670 @ =0x08549464
 	movs r1, #0xcf
-	bl sub_08025F64
+	bl MapSprites_Init
 	b _080258FA
 	.hword 0x0000 @ alignment padding
 _08025668:
@@ -11289,7 +11289,7 @@ _0802569C:
 	movs r0, #0xcd
 	bl AnimBank_Load
 	movs r0, #0x92
-	bl sub_08023B78
+	bl WorldMap_IsNodeVisible
 	cmp r0, #0
 	beq _080256AE
 	b _080258FA
@@ -11458,7 +11458,7 @@ _08025798:
 	bl ObjPaletteFade_Init
 	ldr r0, _08025820 @ =0x085494CC
 	movs r1, #0xd0
-	bl sub_08025F64
+	bl MapSprites_Init
 	movs r4, #0
 	ldr r5, _08025824 @ =0x0000FFFA
 _08025808:
@@ -11597,8 +11597,8 @@ _08025908:
 _0802590C:
 	.word 0x03000BC8
 
-	thumb_func_start sub_08025910
-sub_08025910:
+	thumb_func_start WorldMapDecor_Update
+WorldMapDecor_Update:
 	push {r4, r5, r6, r7, lr}
 	ldr r2, _08025944 @ =0x03000BC8
 	ldr r0, [r2]
@@ -11917,11 +11917,11 @@ _08025B8C:
 	ldr r0, _08025BB8 @ =0x00000131
 	movs r1, #0
 	movs r2, #0
-	bl sub_08005B9C
+	bl Actor_Spawn
 _08025BA2:
-	bl sub_0802604C
+	bl MapSprites_Update
 	ldr r0, _08025BBC @ =0x0854945C
-	bl sub_0802618C
+	bl MapLightning_Update
 	b _08025F5E
 	.hword 0x0000 @ alignment padding
 _08025BB0:
@@ -12273,7 +12273,7 @@ _08025E56:
 	rsbs r6, r6, #0
 	cmp r0, r6
 	beq _08025EA4
-	bl sub_0800B69C
+	bl Sprite_GetByte1A
 	ldr r3, _08025ED8 @ =gSineTable
 	ldr r1, [r5]
 	movs r4, #0xfe
@@ -12299,9 +12299,9 @@ _08025E56:
 	adds r0, r0, r2
 	str r0, [r1]
 _08025EA4:
-	bl sub_0802604C
+	bl MapSprites_Update
 	ldr r0, _08025EDC @ =0x08549454
-	bl sub_0802618C
+	bl MapLightning_Update
 	ldr r2, [r5]
 	ldr r0, [r2, #0x74]
 	ldr r0, [r0, #4]
@@ -12392,8 +12392,8 @@ _08025F5E:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_08025F64
-sub_08025F64:
+	thumb_func_start MapSprites_Init
+MapSprites_Init:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -12432,7 +12432,7 @@ _08025FA6:
 	mov r0, r8
 	bl AnimBank_Load
 	mov r0, r8
-	bl sub_0800AB50
+	bl SharedTiles_Load
 	ldr r7, _08026048 @ =0x03000BC8
 	ldr r0, [r7]
 	movs r4, #0xa8
@@ -12513,8 +12513,8 @@ _0802603A:
 _08026048:
 	.word 0x03000BC8
 
-	thumb_func_start sub_0802604C
-sub_0802604C:
+	thumb_func_start MapSprites_Update
+MapSprites_Update:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -12573,7 +12573,7 @@ _08026078:
 	adds r4, r0, #0
 	movs r1, #0xfc
 	movs r2, #2
-	bl sub_0800B4F0
+	bl Sprite_CopyAttributes
 	mov r1, sb
 	ldr r0, [r1]
 	movs r1, #0xaa
@@ -12583,7 +12583,7 @@ _08026078:
 	adds r0, r7, r0
 	ldr r1, [r0, #0xc]
 	adds r0, r4, #0
-	bl sub_0800B584
+	bl Sprite_SetFrame
 	mov r1, sb
 	ldr r0, [r1]
 	movs r1, #0xaa
@@ -12597,12 +12597,12 @@ _080260EA:
 	lsls r2, r6, #8
 	adds r0, r4, #0
 	movs r3, #0x80
-	bl sub_08008F68
+	bl Sprite_Draw
 	ldr r0, [sp]
 	cmp r0, r8
 	bne _0802612E
 	adds r0, r4, #0
-	bl sub_0800B69C
+	bl Sprite_GetByte1A
 	str r0, [sp]
 	b _0802612E
 	.hword 0x0000 @ alignment padding
@@ -12616,7 +12616,7 @@ _08026110:
 	cmp r4, r5
 	beq _0802612E
 	adds r0, r4, #0
-	bl sub_0800A790
+	bl Sprite_DestroyByIndex
 	mov r1, sb
 	ldr r0, [r1]
 	movs r1, #0xaa
@@ -12674,8 +12674,8 @@ _08026184:
 _08026188:
 	.word gFrameCount
 
-	thumb_func_start sub_0802618C
-sub_0802618C:
+	thumb_func_start MapLightning_Update
+MapLightning_Update:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -12829,8 +12829,8 @@ _0802629E:
 	bx r1
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_080262A4
-sub_080262A4:
+	thumb_func_start IrisWipe_Start
+IrisWipe_Start:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -12932,7 +12932,7 @@ _08026352:
 	ldr r0, [r5]
 	str r7, [r0]
 	adds r0, r4, #0
-	bl sub_0800AB50
+	bl SharedTiles_Load
 	lsls r4, r4, #0x10
 	asrs r4, r4, #0x10
 	adds r0, r4, #0
@@ -12959,14 +12959,14 @@ _08026352:
 	beq _080263CC
 	movs r1, #0
 	movs r2, #0
-	bl sub_0800B4F0
+	bl Sprite_CopyAttributes
 	ldr r0, [r5]
 	movs r1, #4
 	ldrsh r0, [r0, r1]
 	movs r1, #0x78
 	movs r2, #0x50
 	movs r3, #0x40
-	bl sub_08008F68
+	bl Sprite_Draw
 _080263CC:
 	ldr r1, [r5]
 	movs r2, #6
@@ -12975,14 +12975,14 @@ _080263CC:
 	beq _080263EE
 	movs r1, #0
 	movs r2, #0
-	bl sub_0800B4F0
+	bl Sprite_CopyAttributes
 	ldr r0, [r5]
 	movs r1, #6
 	ldrsh r0, [r0, r1]
 	movs r1, #0x78
 	movs r2, #0x50
 	movs r3, #0x40
-	bl sub_08008F68
+	bl Sprite_Draw
 _080263EE:
 	ldr r1, [r5]
 	movs r2, #8
@@ -12991,14 +12991,14 @@ _080263EE:
 	beq _08026410
 	movs r1, #0
 	movs r2, #0
-	bl sub_0800B4F0
+	bl Sprite_CopyAttributes
 	ldr r0, [r5]
 	movs r1, #8
 	ldrsh r0, [r0, r1]
 	movs r1, #0x78
 	movs r2, #0x50
 	movs r3, #0x40
-	bl sub_08008F68
+	bl Sprite_Draw
 _08026410:
 	ldr r1, [r5]
 	movs r2, #0xa
@@ -13007,14 +13007,14 @@ _08026410:
 	beq _08026432
 	movs r1, #0
 	movs r2, #0
-	bl sub_0800B4F0
+	bl Sprite_CopyAttributes
 	ldr r0, [r5]
 	movs r1, #0xa
 	ldrsh r0, [r0, r1]
 	movs r1, #0x78
 	movs r2, #0x50
 	movs r3, #0x40
-	bl sub_08008F68
+	bl Sprite_Draw
 _08026432:
 	cmp r6, #1
 	beq _0802649E
@@ -13042,7 +13042,7 @@ _08026456:
 	cmp r0, r4
 	beq _08026466
 	movs r1, #0
-	bl sub_0800B584
+	bl Sprite_SetFrame
 _08026466:
 	ldr r1, [r5]
 	movs r2, #6
@@ -13051,7 +13051,7 @@ _08026466:
 	beq _08026478
 	movs r1, #0x80
 	lsls r1, r1, #1
-	bl sub_0800B584
+	bl Sprite_SetFrame
 _08026478:
 	ldr r1, [r5]
 	movs r2, #8
@@ -13060,7 +13060,7 @@ _08026478:
 	beq _0802648A
 	movs r1, #0x80
 	lsls r1, r1, #2
-	bl sub_0800B584
+	bl Sprite_SetFrame
 _0802648A:
 	ldr r1, [r5]
 	movs r2, #0xa
@@ -13069,7 +13069,7 @@ _0802648A:
 	beq _08026554
 	movs r1, #0xc0
 	lsls r1, r1, #2
-	bl sub_0800B584
+	bl Sprite_SetFrame
 	b _08026554
 _0802649E:
 	ldr r1, [r5]
@@ -13078,7 +13078,7 @@ _0802649E:
 	cmp r0, r4
 	beq _080264AE
 	movs r1, #0
-	bl sub_0800B584
+	bl Sprite_SetFrame
 _080264AE:
 	ldr r1, [r5]
 	movs r2, #6
@@ -13087,7 +13087,7 @@ _080264AE:
 	beq _080264C0
 	movs r1, #0x80
 	lsls r1, r1, #1
-	bl sub_0800B584
+	bl Sprite_SetFrame
 _080264C0:
 	ldr r1, [r5]
 	movs r2, #8
@@ -13103,7 +13103,7 @@ _080264CE:
 	cmp r0, r4
 	beq _080264DE
 	movs r1, #0
-	bl sub_0800B584
+	bl Sprite_SetFrame
 _080264DE:
 	ldr r1, [r5]
 	movs r2, #6
@@ -13111,7 +13111,7 @@ _080264DE:
 	cmp r0, r4
 	beq _080264EE
 	movs r1, #0
-	bl sub_0800B584
+	bl Sprite_SetFrame
 _080264EE:
 	ldr r1, [r5]
 	movs r2, #8
@@ -13121,7 +13121,7 @@ _080264EE:
 	movs r1, #0x80
 	lsls r1, r1, #1
 _080264FC:
-	bl sub_0800B584
+	bl Sprite_SetFrame
 _08026500:
 	ldr r1, [r5]
 	movs r2, #0xa
@@ -13130,7 +13130,7 @@ _08026500:
 	beq _08026554
 	movs r1, #0x80
 	lsls r1, r1, #1
-	bl sub_0800B584
+	bl Sprite_SetFrame
 	b _08026554
 _08026514:
 	ldr r1, [r5]
@@ -13139,7 +13139,7 @@ _08026514:
 	cmp r0, r4
 	beq _08026524
 	movs r1, #0
-	bl sub_0800B584
+	bl Sprite_SetFrame
 _08026524:
 	ldr r1, [r5]
 	movs r2, #6
@@ -13147,7 +13147,7 @@ _08026524:
 	cmp r0, r4
 	beq _08026534
 	movs r1, #0
-	bl sub_0800B584
+	bl Sprite_SetFrame
 _08026534:
 	ldr r1, [r5]
 	movs r2, #8
@@ -13155,7 +13155,7 @@ _08026534:
 	cmp r0, r4
 	beq _08026544
 	movs r1, #0
-	bl sub_0800B584
+	bl Sprite_SetFrame
 _08026544:
 	ldr r1, [r5]
 	movs r2, #0xa
@@ -13163,7 +13163,7 @@ _08026544:
 	cmp r0, r4
 	beq _08026554
 	movs r1, #0
-	bl sub_0800B584
+	bl Sprite_SetFrame
 _08026554:
 	movs r5, #0x80
 	lsls r5, r5, #0x13
@@ -13265,8 +13265,8 @@ _08026614:
 _08026618:
 	.word 0x0000BFFF
 
-	thumb_func_start sub_0802661C
-sub_0802661C:
+	thumb_func_start IrisWipe_Update
+IrisWipe_Update:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -13457,7 +13457,7 @@ _08026768:
 	movs r1, #0x78
 	movs r2, #0x50
 	movs r3, #0
-	bl sub_08008F68
+	bl Sprite_Draw
 _08026794:
 	ldr r1, [r4]
 	movs r2, #6
@@ -13475,7 +13475,7 @@ _08026794:
 	movs r1, #0x78
 	movs r2, #0x50
 	adds r3, r7, #0
-	bl sub_08008F68
+	bl Sprite_Draw
 _080267BA:
 	ldr r1, [r4]
 	movs r2, #8
@@ -13493,7 +13493,7 @@ _080267BA:
 	movs r1, #0x78
 	movs r2, #0x50
 	mov r3, sb
-	bl sub_08008F68
+	bl Sprite_Draw
 _080267E0:
 	ldr r1, [r5]
 	movs r2, #0xa
@@ -13511,7 +13511,7 @@ _080267E0:
 	movs r1, #0x78
 	movs r2, #0x50
 	mov r3, r8
-	bl sub_08008F68
+	bl Sprite_Draw
 _08026806:
 	movs r0, #0
 _08026808:
@@ -13614,8 +13614,8 @@ _080268AE:
 	bx r1
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_080268B4
-sub_080268B4:
+	thumb_func_start Room_Is46To49
+Room_Is46To49:
 	push {lr}
 	cmp r0, #0x31
 	bgt _080268C2
@@ -13654,7 +13654,7 @@ Level_AllocState:
 	ldrsh r0, [r0, r1]
 	cmp r0, #2
 	bne _080268FC
-	bl sub_08028F74
+	bl LinkPlay_Alloc
 _080268FC:
 	pop {r4}
 	pop {r0}
@@ -13669,8 +13669,8 @@ _0802690C:
 _08026910:
 	.word gGameState
 
-	thumb_func_start sub_08026914
-sub_08026914:
+	thumb_func_start EnterLevel
+EnterLevel:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -13691,10 +13691,10 @@ sub_08026914:
 	ldr r4, _08026A1C @ =gCurrentRoom
 	movs r1, #0
 	ldrsh r0, [r4, r1]
-	bl sub_0802CA8C
+	bl Room_IsBossRoom
 	cmp r0, #0
 	bne _0802696E
-	bl sub_08027DDC
+	bl Room_IsPastFurthestLevel
 	cmp r0, #0
 	beq _0802696E
 	ldr r5, _08026A20 @ =gGameState
@@ -13707,7 +13707,7 @@ sub_08026914:
 	adds r0, #0x48
 	movs r4, #0
 	strh r1, [r0]
-	bl sub_08090310
+	bl KongLetters_ResetInLevel
 	adds r0, r5, #0
 	adds r0, #0x66
 	strb r4, [r0]
@@ -13715,7 +13715,7 @@ _0802696E:
 	ldr r4, _08026A1C @ =gCurrentRoom
 	movs r2, #0
 	ldrsh r0, [r4, r2]
-	bl sub_0802CA8C
+	bl Room_IsBossRoom
 	cmp r0, #0
 	bne _080269CC
 	ldr r5, _08026A20 @ =gGameState
@@ -13738,7 +13738,7 @@ _0802696E:
 	beq _080269CC
 	ldr r0, _08026A24 @ =0x0000FFFF
 	strh r0, [r6]
-	bl sub_080902D4
+	bl KongLetters_Reset
 	adds r1, r5, #0
 	adds r1, #0xe4
 	movs r3, #1
@@ -13778,13 +13778,13 @@ _080269E8:
 	ldr r6, _08026A1C @ =gCurrentRoom
 	movs r4, #0
 	ldrsh r0, [r6, r4]
-	bl sub_0802CA8C
+	bl Room_IsBossRoom
 	cmp r0, #0
 	beq _08026A28
 	movs r0, #1
 	mov r8, r0
-	bl sub_080902D4
-	bl sub_08090310
+	bl KongLetters_Reset
+	bl KongLetters_ResetInLevel
 	adds r1, r5, #0
 	adds r1, #0xe4
 	ldr r0, _08026A24 @ =0x0000FFFF
@@ -13843,7 +13843,7 @@ _08026A70:
 	bls _08026AB0
 	cmp r1, #0xa8
 	beq _08026AB0
-	bl sub_080902D4
+	bl KongLetters_Reset
 	adds r0, r5, #0
 	adds r0, #0x48
 	adds r4, r5, #0
@@ -13854,7 +13854,7 @@ _08026A70:
 	ldrsh r0, [r4, r2]
 	cmp r1, r0
 	bne _08026AA2
-	bl sub_08090310
+	bl KongLetters_ResetInLevel
 _08026AA2:
 	ldr r0, _08026AA8 @ =0x0000FFFF
 	strh r0, [r4]
@@ -13909,7 +13909,7 @@ _08026AE8:
 	ldr r4, _08026B60 @ =gCurrentRoom
 	movs r3, #0
 	ldrsh r0, [r4, r3]
-	bl sub_08027368
+	bl Room_Is46To50
 	cmp r0, #0
 	beq _08026B10
 	movs r1, #0
@@ -13941,14 +13941,14 @@ _08026B18:
 	ldr r0, [r4]
 	movs r1, #6
 	ldrsh r0, [r0, r1]
-	bl sub_08027368
+	bl Room_Is46To50
 	cmp r0, #0
 	beq _08026B68
 _08026B4E:
 	ldr r0, [r4]
 	movs r2, #6
 	ldrsh r0, [r0, r2]
-	bl sub_080276C8
+	bl Level_StartMusic
 	b _08026B74
 	.hword 0x0000 @ alignment padding
 _08026B5C:
@@ -13958,7 +13958,7 @@ _08026B60:
 _08026B64:
 	.word gBackground
 _08026B68:
-	bl sub_08028F3C
+	bl LinkPlay_IsTooLate
 	cmp r0, #0
 	bne _08026B74
 	bl Snd_StopSong
@@ -13972,7 +13972,7 @@ _08026B74:
 	bl Effects_Init
 	bl AdvanceFrame
 	movs r0, #0x20
-	bl sub_08005750
+	bl Actors_Init
 	ldr r0, _08026C58 @ =gLevelState
 	ldr r1, [r0]
 	movs r0, #0
@@ -14102,7 +14102,7 @@ _08026C7C:
 	muls r0, r1, r0
 	adds r0, r0, r2
 	ldrh r0, [r0, #0xc]
-	bl sub_080051C0
+	bl Placements_Load
 _08026C92:
 	ldr r2, _08026CF4 @ =gRoomTable
 	ldr r7, _08026CF8 @ =gBackground
@@ -14119,12 +14119,12 @@ _08026C92:
 	cmp r1, r0
 	beq _08026CB4
 	adds r0, r1, #0
-	bl sub_08004524
+	bl MapNodes_Load
 _08026CB4:
 	mov r2, sb
 	cmp r2, #0
 	beq _08026D4C
-	bl sub_08005158
+	bl Placements_FindStart
 	adds r5, r0, #0
 	movs r3, #4
 	ldrsh r0, [r5, r3]
@@ -14137,7 +14137,7 @@ _08026CB4:
 	movs r4, #0
 	str r4, [sp]
 	str r4, [sp, #4]
-	bl sub_08080B6C
+	bl PlayerKongs_Spawn
 	ldr r0, _08026CFC @ =gPlayerData
 	ldr r0, [r0]
 	adds r0, #0xc8
@@ -14192,7 +14192,7 @@ _08026D2E:
 _08026D38:
 	.word gPlayerActor
 _08026D3C:
-	.word sub_080713F4+1
+	.word Diddy_StateCheckpointStart+1
 _08026D40:
 	.word gGameState
 _08026D44:
@@ -14204,7 +14204,7 @@ _08026D4C:
 	cmp r2, #0
 	beq _08026D7A
 	movs r0, #0
-	bl sub_08005108
+	bl Placements_FindEntry
 	movs r3, #4
 	ldrsh r6, [r0, r3]
 	movs r4, #6
@@ -14219,7 +14219,7 @@ _08026D4C:
 	str r4, [sp]
 	str r0, [sp, #4]
 	adds r0, r6, #0
-	bl sub_08080B6C
+	bl PlayerKongs_Spawn
 	b _08026DD6
 _08026D7A:
 	mov r5, sl
@@ -14228,7 +14228,7 @@ _08026D7A:
 	ldr r0, _08026E14 @ =0x030001D8
 	movs r1, #0
 	ldrsh r0, [r0, r1]
-	bl sub_08005108
+	bl Placements_FindEntry
 	movs r2, #4
 	ldrsh r6, [r0, r2]
 	movs r3, #6
@@ -14243,7 +14243,7 @@ _08026D7A:
 	str r4, [sp]
 	str r0, [sp, #4]
 	adds r0, r6, #0
-	bl sub_08080B6C
+	bl PlayerKongs_Spawn
 	ldr r0, [r7]
 	ldr r3, _08026E18 @ =gGameState
 	adds r1, r3, #0
@@ -14261,7 +14261,7 @@ _08026D7A:
 	cmp r2, r0
 	bne _08026DD6
 _08026DCA:
-	bl sub_08005158
+	bl Placements_FindStart
 	ldrh r2, [r0]
 	movs r1, #8
 	orrs r1, r2
@@ -14271,14 +14271,14 @@ _08026DD6:
 	ldr r0, _08026E1C @ =gCurrentRoom
 	movs r2, #0
 	ldrsh r0, [r0, r2]
-	bl sub_0801E2A0
+	bl Placements_LoadAnimBanks
 	bl AdvanceFrame
 	ldr r0, _08026E20 @ =gBackground
 	ldr r0, [r0]
 	movs r3, #6
 	ldrsh r0, [r0, r3]
 	bl Bananas_InitForRoom
-	bl sub_0802CDB0
+	bl Hud_Init
 	bl Player_RemountSavedAnimal
 	mov r4, sb
 	cmp r4, #0
@@ -14317,25 +14317,25 @@ _08026E38:
 	ldr r0, _08026E90 @ =gCurrentRoom
 	ldrh r0, [r0]
 	strh r0, [r1]
-	bl sub_08030B88
+	bl DashCombo_Init
 	bl Actors_UpdateStreaming
 	ldr r0, _08026E94 @ =gBackground
 	ldr r0, [r0]
 	movs r5, #6
 	ldrsh r0, [r0, r5]
-	bl sub_0802CA8C
+	bl Room_IsBossRoom
 	cmp r0, #0
 	beq _08026E5C
-	bl sub_0802B7B8
+	bl BossLevel_Init
 _08026E5C:
-	bl sub_0801E494
+	bl RoomFx_Init
 	ldr r0, _08026E98 @ =0x0300002C
 	ldrb r0, [r0]
 	cmp r0, #0
 	bne _08026E6A
 	b _08026F74
 _08026E6A:
-	bl sub_08014FCC
+	bl Link_TakeTimeout
 	cmp r0, #0
 	bne _08026E74
 	b _08026F74
@@ -14351,7 +14351,7 @@ _08026E74:
 _08026E84:
 	.word gPlayerActor
 _08026E88:
-	.word sub_080713F4+1
+	.word Diddy_StateCheckpointStart+1
 _08026E8C:
 	.word 0x03000024
 _08026E90:
@@ -14365,15 +14365,15 @@ _08026E9C:
 _08026EA0:
 	.word gGameState
 _08026EA4:
-	bl sub_0800390C
-	bl sub_08001FE8
+	bl nullsub_080038A0
+	bl nullsub_08001F7C
 	bl AdvanceFrame
 	bl Level_FlushFrame
 	bl UpdateKeys
-	bl sub_08027BF4
+	bl ActorFreeze_ApplyRequests
 	bl LevelPause_Update
 	bl Actors_UpdateStreaming
-	bl sub_080058C8
+	bl Actors_UpdateAll
 	ldr r0, _08026EE0 @ =gGameState
 	movs r1, #0
 	ldrsh r0, [r0, r1]
@@ -14383,14 +14383,14 @@ _08026EA4:
 	ldrb r0, [r0]
 	cmp r0, #0
 	beq _08026EE8
-	bl sub_080294EC
+	bl LinkPlay_Exchange
 	b _08026EEC
 _08026EE0:
 	.word gGameState
 _08026EE4:
 	.word gGamePaused
 _08026EE8:
-	bl sub_0802905C
+	bl LinkPlay_Update
 _08026EEC:
 	ldr r0, _08026F18 @ =gGamePaused
 	ldrb r0, [r0]
@@ -14401,13 +14401,13 @@ _08026EEC:
 	ldr r0, [r0]
 	movs r2, #6
 	ldrsh r0, [r0, r2]
-	bl sub_0802CA8C
+	bl Room_IsBossRoom
 	cmp r0, #0
 	beq _08026F0C
-	bl sub_0802B854
+	bl BossLevel_Update
 _08026F0C:
 	bl Camera_Update
-	bl sub_0801F72C
+	bl RoomFx_Update
 	b _08026F24
 	.hword 0x0000 @ alignment padding
 _08026F18:
@@ -14419,12 +14419,12 @@ _08026F20:
 _08026F24:
 	bl Hud_Update
 	bl Level_UpdateTransition
-	bl sub_08005AB8
+	bl Actors_DrawAll
 	bl Effect_Update
-	bl sub_08030D10
-	bl sub_08031BF4
-	bl sub_08012FE8
-	bl sub_0800A260
+	bl DashCombo_Draw
+	bl Bananas_CreateDrawSprite
+	bl HDma_Nullsub
+	bl Sprites_BuildOam
 	bl Oam_FinishFrame
 	bl LoopSfx_UpdateAll
 	bl PlayTime_Tick
@@ -14435,13 +14435,13 @@ _08026F24:
 	ldrb r0, [r0]
 	cmp r0, #0
 	beq _08026F74
-	bl sub_08027CE8
+	bl Level_IsLeaving
 	cmp r0, #0
 	bne _08026F74
 	bl Level_IsOpening
 	cmp r0, #0
 	bne _08026F74
-	bl sub_08014FE0
+	bl Link_ClearFrameFlag
 _08026F74:
 	ldr r0, _08026FF0 @ =0x030000E4
 	ldr r1, [r0]
@@ -14456,7 +14456,7 @@ _08026F74:
 	movs r0, #0
 	bl ObjPalettes_SetBrightness
 	bl AdvanceFrame
-	bl sub_0801F608
+	bl RoomFx_Reset
 	bl Level_FlushFrame
 	ldr r3, _08026FF4 @ =gGameState
 	movs r4, #0x14
@@ -14516,7 +14516,7 @@ _08027000:
 	ldr r0, [r0]
 	cmp r0, #2
 	bne _08027038
-	bl sub_080270D4
+	bl Player_SaveRiddenAnimal
 	ldr r4, _08027030 @ =0x030004B0
 	ldr r0, [r4, #8]
 	bl Heap_SetKeep
@@ -14560,7 +14560,7 @@ _08027050:
 	ldrsh r0, [r5, r3]
 	cmp r0, #2
 	bne _08027070
-	bl sub_08029014
+	bl LinkPlay_Free
 	b _08027074
 _08027068:
 	.word gGameState
@@ -14572,7 +14572,7 @@ _08027070:
 _08027074:
 	strh r4, [r5]
 _08027076:
-	bl sub_08005D48
+	bl Actors_DestroyAll
 	ldr r1, _08027090 @ =gGamePaused
 	movs r0, #0
 	strb r0, [r1]
@@ -14593,7 +14593,7 @@ Level_FlushFrame:
 	bl IrisWipe_ApplyWindow
 	bl BgPalette_Flush
 	bl ObjPalette_Flush
-	bl Level_sub_0801F78C
+	bl KilnFx_FlushPalette
 	bl Background_Update
 	ldr r0, _080270B8 @ =0x030000C4
 	ldrb r0, [r0]
@@ -14617,8 +14617,8 @@ _080270CC:
 _080270D0:
 	.word gGamePaused
 
-	thumb_func_start sub_080270D4
-sub_080270D4:
+	thumb_func_start Player_SaveRiddenAnimal
+Player_SaveRiddenAnimal:
 	push {lr}
 	ldr r0, _08027114 @ =gPlayerData
 	ldr r2, [r0]
@@ -14709,13 +14709,13 @@ _0802717C:
 	beq _08027194
 	movs r0, #3
 	movs r1, #1
-	bl sub_080262A4
+	bl IrisWipe_Start
 	ldr r1, [r4]
 	movs r0, #0x80
 	lsls r0, r0, #1
 	strh r0, [r1, #4]
 _08027194:
-	bl sub_0802661C
+	bl IrisWipe_Update
 	cmp r0, #0
 	beq _08027286
 	ldr r1, [r4]
@@ -14733,8 +14733,8 @@ _08027194:
 _080271B4:
 	.word 0x0300028C
 _080271B8:
-	bl sub_0802961C
-	bl Level_sub_0802962C
+	bl LinkPlay_SetFinished
+	bl LinkPlay_BothFinished
 	rsbs r1, r0, #0
 	orrs r1, r0
 	cmp r1, #0
@@ -14757,7 +14757,7 @@ _080271E2:
 	ldr r0, _080271FC @ =0x030001DC
 	movs r1, #0
 	ldrsh r0, [r0, r1]
-	bl sub_0802958C
+	bl LinkPlay_WaitForPartner
 	cmp r0, #0
 	beq _08027286
 	ldr r0, _08027200 @ =gLevelState
@@ -14777,9 +14777,9 @@ _08027204:
 	beq _08027214
 	movs r0, #3
 	movs r1, #0
-	bl sub_080262A4
+	bl IrisWipe_Start
 _08027214:
-	bl sub_0802661C
+	bl IrisWipe_Update
 	cmp r0, #0
 	beq _08027286
 	ldr r1, [r4]
@@ -14796,16 +14796,16 @@ _08027220:
 	bne _08027240
 	movs r0, #0
 	movs r1, #0
-	bl sub_080262A4
+	bl IrisWipe_Start
 	b _08027248
 _0802723C:
 	.word gGameState
 _08027240:
 	movs r0, #1
 	movs r1, #0
-	bl sub_080262A4
+	bl IrisWipe_Start
 _08027248:
-	bl sub_0802661C
+	bl IrisWipe_Update
 	cmp r0, #0
 	beq _08027286
 	ldr r0, _08027260 @ =gLevelState
@@ -14813,7 +14813,7 @@ _08027248:
 _08027254:
 	movs r0, #0
 	strh r0, [r1, #4]
-	bl Level_sub_0802728C
+	bl Level_UpdateDashExit
 	b _08027286
 	.hword 0x0000 @ alignment padding
 _08027260:
@@ -14825,22 +14825,22 @@ _08027264:
 	beq _08027274
 	movs r0, #2
 	movs r1, #0
-	bl sub_080262A4
+	bl IrisWipe_Start
 _08027274:
-	bl sub_0802661C
+	bl IrisWipe_Update
 	cmp r0, #0
 	beq _08027286
 	ldr r1, [r4]
 	movs r0, #0
 	strh r0, [r1, #4]
-	bl Level_sub_0802728C
+	bl Level_UpdateDashExit
 _08027286:
 	pop {r4}
 	pop {r0}
 	bx r0
 
-	thumb_func_start Level_sub_0802728C
-Level_sub_0802728C:
+	thumb_func_start Level_UpdateDashExit
+Level_UpdateDashExit:
 	push {r4, lr}
 	ldr r0, _080272BC @ =gLevelState
 	ldr r2, [r0]
@@ -14901,8 +14901,8 @@ _080272E6:
 _080272F4:
 	.word 0x030000E4
 
-	thumb_func_start sub_080272F8
-sub_080272F8:
+	thumb_func_start Room_IsIcy
+Room_IsIcy:
 	push {lr}
 	ldr r0, _08027318 @ =gBackground
 	ldr r0, [r0]
@@ -14943,15 +14943,15 @@ _08027338:
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_0802733C
-sub_0802733C:
+	thumb_func_start Room_IsMainLevel
+Room_IsMainLevel:
 	push {r4, lr}
 	adds r4, r0, #0
-	bl sub_0802CA8C
+	bl Room_IsBossRoom
 	cmp r0, #0
 	bne _0802735E
 	adds r0, r4, #0
-	bl sub_08028120
+	bl LevelTable_FindByRoom
 	cmp r0, #0
 	bne _0802735E
 	adds r0, r4, #0
@@ -14968,8 +14968,8 @@ _08027360:
 	bx r1
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_08027368
-sub_08027368:
+	thumb_func_start Room_Is46To50
+Room_Is46To50:
 	push {lr}
 	cmp r0, #0x32
 	bgt _08027376
@@ -14983,8 +14983,8 @@ _08027378:
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_0802737C
-sub_0802737C:
+	thumb_func_start Room_IsSkullCartRoom
+Room_IsSkullCartRoom:
 	push {lr}
 	ldr r0, _0802739C @ =gBackground
 	ldr r0, [r0]
@@ -15212,8 +15212,8 @@ _08027646:
 	bx r1
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_0802764C
-sub_0802764C:
+	thumb_func_start Room_IsRoom224
+Room_IsRoom224:
 	push {lr}
 	cmp r0, #0xe0
 	beq _08027656
@@ -15225,8 +15225,8 @@ _08027658:
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_0802765C
-sub_0802765C:
+	thumb_func_start Room_IsRoom225
+Room_IsRoom225:
 	push {lr}
 	movs r1, #0
 	cmp r0, #0xe1
@@ -15237,8 +15237,8 @@ _08027666:
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_0802766C
-sub_0802766C:
+	thumb_func_start Room_IsRoom226
+Room_IsRoom226:
 	push {lr}
 	movs r1, #0
 	cmp r0, #0xe2
@@ -15249,8 +15249,8 @@ _08027676:
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_0802767C
-sub_0802767C:
+	thumb_func_start Room_IsWorldMap
+Room_IsWorldMap:
 	push {lr}
 	cmp r0, #0x40
 	bgt _0802768A
@@ -15264,8 +15264,8 @@ _0802768C:
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_08027690
-sub_08027690:
+	thumb_func_start Room_IsFlights
+Room_IsFlights:
 	push {lr}
 	cmp r0, #0xd7
 	beq _080276AC
@@ -15291,8 +15291,8 @@ _080276B2:
 	bx r1
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_080276B8
-sub_080276B8:
+	thumb_func_start Room_IsRoom202
+Room_IsRoom202:
 	push {lr}
 	cmp r0, #0xca
 	beq _080276C2
@@ -15304,8 +15304,8 @@ _080276C4:
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_080276C8
-sub_080276C8:
+	thumb_func_start Level_StartMusic
+Level_StartMusic:
 	push {lr}
 	movs r2, #1
 	rsbs r2, r2, #0
@@ -15607,7 +15607,7 @@ _08027ABC:
 	movs r2, #0
 _08027ABE:
 	adds r0, r2, #0
-	bl sub_080321DC
+	bl PlaySong
 	bl Music_GetVolume
 	bl Snd_SetMusicVolume
 	pop {r0}
@@ -15772,13 +15772,13 @@ ScreenShake_StartLayers:
 _08027BF0:
 	.word gLevelState
 
-	thumb_func_start sub_08027BF4
-sub_08027BF4:
+	thumb_func_start ActorFreeze_ApplyRequests
+ActorFreeze_ApplyRequests:
 	push {r4, r5, lr}
 	ldr r5, _08027C34 @ =gRoomLeaving
 	movs r4, #0
 	strb r4, [r5]
-	bl sub_08027C48
+	bl GameMode_IsLeaving
 	cmp r0, #0
 	beq _08027C08
 	movs r0, #1
@@ -15820,8 +15820,8 @@ _08027C40:
 _08027C44:
 	.word 0x03000480
 
-	thumb_func_start sub_08027C48
-sub_08027C48:
+	thumb_func_start GameMode_IsLeaving
+GameMode_IsLeaving:
 	push {lr}
 	ldr r0, _08027C5C @ =0x030001C8
 	ldr r0, [r0]
@@ -15843,19 +15843,19 @@ _08027C60:
 	.word _08027C88
 	.word _08027C8E
 _08027C7C:
-	bl sub_08027CE8
+	bl Level_IsLeaving
 	b _08027C9C
 _08027C82:
-	bl sub_080304C0
+	bl BonusRoom_IsLeaving
 	b _08027C9C
 _08027C88:
-	bl sub_08016EA8
+	bl NpcRoom_IsLeaving
 	b _08027C9C
 _08027C8E:
-	bl sub_080AEA58
+	bl GameMode_IsIntroOrEnding
 	b _08027C9C
 _08027C94:
-	bl sub_08020FF8
+	bl Frontend_IsLeaving
 	b _08027C9C
 _08027C9A:
 	movs r0, #0
@@ -15863,8 +15863,8 @@ _08027C9C:
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_08027CA0
-sub_08027CA0:
+	thumb_func_start Level_IsStarting
+Level_IsStarting:
 	push {lr}
 	ldr r0, _08027CB4 @ =0x030001C8
 	ldr r0, [r0]
@@ -15889,7 +15889,7 @@ _08027CD4:
 	bl Level_IsOpening
 	b _08027CE2
 _08027CDA:
-	bl sub_080304A4
+	bl BonusRoom_IsIntro
 	b _08027CE2
 _08027CE0:
 	movs r0, #0
@@ -15898,8 +15898,8 @@ _08027CE2:
 	bx r1
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_08027CE8
-sub_08027CE8:
+	thumb_func_start Level_IsLeaving
+Level_IsLeaving:
 	push {lr}
 	ldr r0, _08027D04 @ =gLevelState
 	ldr r0, [r0]
@@ -15994,8 +15994,8 @@ _08027D84:
 _08027D88:
 	.word gBackground
 
-	thumb_func_start LevelPause_sub_08027D8C
-LevelPause_sub_08027D8C:
+	thumb_func_start LevelPause_QuitDash
+LevelPause_QuitDash:
 	ldr r0, _08027DB0 @ =gLevelState
 	ldr r0, [r0]
 	movs r1, #1
@@ -16041,8 +16041,8 @@ _08027DD4:
 _08027DD8:
 	.word 0x014996FF
 
-	thumb_func_start sub_08027DDC
-sub_08027DDC:
+	thumb_func_start Room_IsPastFurthestLevel
+Room_IsPastFurthestLevel:
 	push {r4, r5, r6, lr}
 	movs r0, #0x84
 	bl GetGameFlag
@@ -16061,7 +16061,7 @@ sub_08027DDC:
 	adds r5, r0, #0
 	movs r1, #0
 	ldrsh r0, [r4, r1]
-	bl sub_08027E2C
+	bl Room_Is42To50
 	cmp r0, #0
 	beq _08027E12
 	movs r6, #1
@@ -16083,8 +16083,8 @@ _08027E26:
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_08027E2C
-sub_08027E2C:
+	thumb_func_start Room_Is42To50
+Room_Is42To50:
 	push {lr}
 	cmp r0, #0x32
 	bgt _08027E3A
@@ -16098,8 +16098,8 @@ _08027E3C:
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_08027E40
-sub_08027E40:
+	thumb_func_start Room_IsBeforeFurthestLevel
+Room_IsBeforeFurthestLevel:
 	push {r4, lr}
 	movs r0, #0x84
 	bl GetGameFlag
@@ -16130,8 +16130,8 @@ _08027E76:
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_08027E7C
-sub_08027E7C:
+	thumb_func_start Room_IsPastSavedCheckpoint
+Room_IsPastSavedCheckpoint:
 	push {r4, lr}
 	movs r0, #0x84
 	bl GetGameFlag
@@ -16259,8 +16259,8 @@ _08027F56:
 	pop {r1}
 	bx r1
 
-	thumb_func_start LevelPause_sub_08027F5C
-LevelPause_sub_08027F5C:
+	thumb_func_start Level_LeaveByPause
+Level_LeaveByPause:
 	push {lr}
 	ldr r0, _08027F88 @ =gBackground
 	ldr r0, [r0]
@@ -16268,16 +16268,16 @@ LevelPause_sub_08027F5C:
 	ldrsh r0, [r0, r1]
 	cmp r0, #0x13
 	bne _08027F7A
-	bl sub_080CDCF4
+	bl RoomFxOverlay_IsActive
 	cmp r0, #0
 	beq _08027F7A
-	bl sub_080CDBFC
+	bl RoomFxOverlay_Free
 	bl TextLayer_Init
 _08027F7A:
 	ldr r1, _08027F8C @ =gGameState
 	movs r0, #4
 	str r0, [r1, #0x7c]
-	bl sub_08027F90
+	bl Level_StartLeaving
 	pop {r0}
 	bx r0
 _08027F88:
@@ -16285,8 +16285,8 @@ _08027F88:
 _08027F8C:
 	.word gGameState
 
-	thumb_func_start sub_08027F90
-sub_08027F90:
+	thumb_func_start Level_StartLeaving
+Level_StartLeaving:
 	push {lr}
 	ldr r0, _08027FC0 @ =gBackground
 	ldr r0, [r0]
@@ -16294,10 +16294,10 @@ sub_08027F90:
 	ldrsh r0, [r0, r1]
 	cmp r0, #0x13
 	bne _08027FAE
-	bl sub_080CDCF4
+	bl RoomFxOverlay_IsActive
 	cmp r0, #0
 	beq _08027FAE
-	bl sub_080CDBFC
+	bl RoomFxOverlay_Free
 	bl TextLayer_Init
 _08027FAE:
 	ldr r0, _08027FC4 @ =gLevelState
@@ -16314,8 +16314,8 @@ _08027FC0:
 _08027FC4:
 	.word gLevelState
 
-	thumb_func_start sub_08027FC8
-sub_08027FC8:
+	thumb_func_start Level_LeaveByExit
+Level_LeaveByExit:
 	push {lr}
 	ldr r0, _08027FF8 @ =gBackground
 	ldr r0, [r0]
@@ -16323,10 +16323,10 @@ sub_08027FC8:
 	ldrsh r0, [r0, r1]
 	cmp r0, #0x13
 	bne _08027FE6
-	bl sub_080CDCF4
+	bl RoomFxOverlay_IsActive
 	cmp r0, #0
 	beq _08027FE6
-	bl sub_080CDBFC
+	bl RoomFxOverlay_Free
 	bl TextLayer_Init
 _08027FE6:
 	ldr r1, _08027FFC @ =gGameState
@@ -16346,12 +16346,12 @@ _08028000:
 	movs r0, #2
 _08028002:
 	str r0, [r1, #0x7c]
-	bl sub_08027F90
+	bl Level_StartLeaving
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_0802800C
-sub_0802800C:
+	thumb_func_start Level_LeaveByDeath
+Level_LeaveByDeath:
 	push {lr}
 	ldr r0, _08028038 @ =gBackground
 	ldr r0, [r0]
@@ -16359,16 +16359,16 @@ sub_0802800C:
 	ldrsh r0, [r0, r1]
 	cmp r0, #0x13
 	bne _0802802A
-	bl sub_080CDCF4
+	bl RoomFxOverlay_IsActive
 	cmp r0, #0
 	beq _0802802A
-	bl sub_080CDBFC
+	bl RoomFxOverlay_Free
 	bl TextLayer_Init
 _0802802A:
 	ldr r1, _0802803C @ =gGameState
 	movs r0, #1
 	str r0, [r1, #0x7c]
-	bl sub_08027F90
+	bl Level_StartLeaving
 	pop {r0}
 	bx r0
 _08028038:
@@ -16376,8 +16376,8 @@ _08028038:
 _0802803C:
 	.word gGameState
 
-	thumb_func_start Room_sub_08028040
-Room_sub_08028040:
+	thumb_func_start LevelTable_GetStatusIndex
+LevelTable_GetStatusIndex:
 	push {r4, lr}
 	adds r3, r0, #0
 	ldr r1, _0802806C @ =0x08549540
@@ -16420,8 +16420,8 @@ _08028080:
 	bx r1
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_08028088
-sub_08028088:
+	thumb_func_start LevelTable_GetRoomByStatusIndex
+LevelTable_GetRoomByStatusIndex:
 	push {r4, lr}
 	adds r3, r0, #0
 	ldr r1, _080280A0 @ =0x08549540
@@ -16468,8 +16468,8 @@ _080280D0:
 	bx r1
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_080280D8
-sub_080280D8:
+	thumb_func_start LevelTable_GetDashIndex
+LevelTable_GetDashIndex:
 	push {r4, lr}
 	adds r3, r0, #0
 	ldr r2, _080280EC @ =0x08549540
@@ -16501,8 +16501,8 @@ _08028104:
 	bx r1
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_0802810C
-sub_0802810C:
+	thumb_func_start LevelTable_GetRoom
+LevelTable_GetRoom:
 	lsls r1, r0, #2
 	adds r1, r1, r0
 	lsls r1, r1, #2
@@ -16514,8 +16514,8 @@ sub_0802810C:
 _0802811C:
 	.word 0x08549540
 
-	thumb_func_start sub_08028120
-sub_08028120:
+	thumb_func_start LevelTable_FindByRoom
+LevelTable_FindByRoom:
 	push {r4, lr}
 	adds r3, r0, #0
 	ldr r1, _08028134 @ =0x08549540
@@ -16540,8 +16540,8 @@ _08028142:
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_08028148
-sub_08028148:
+	thumb_func_start WorldTable_GetRoom
+WorldTable_GetRoom:
 	lsls r0, r0, #4
 	ldr r1, _08028154 @ =0x085499AC
 	adds r0, r0, r1
@@ -16551,8 +16551,8 @@ sub_08028148:
 _08028154:
 	.word 0x085499AC
 
-	thumb_func_start sub_08028158
-sub_08028158:
+	thumb_func_start LevelTable_HasOpenLevel
+LevelTable_HasOpenLevel:
 	push {r4, r5, r6, lr}
 	adds r6, r0, #0
 	movs r5, #0
@@ -16582,8 +16582,8 @@ _08028186:
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_0802818C
-sub_0802818C:
+	thumb_func_start WorldTable_IsAreaUnlocked
+WorldTable_IsAreaUnlocked:
 	push {lr}
 	cmp r0, #6
 	bgt _0802819C
@@ -16598,7 +16598,7 @@ _0802819C:
 	b _080281E6
 _080281A2:
 	subs r0, #1
-	bl sub_08028240
+	bl WorldTable_GetRoomOfArea
 	bl Room_GetLevelStatus
 	cmp r0, #1
 	beq _080281E6
@@ -16632,8 +16632,8 @@ _080281E8:
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_080281EC
-sub_080281EC:
+	thumb_func_start WorldTable_FindByRoom
+WorldTable_FindByRoom:
 	push {r4, lr}
 	adds r3, r0, #0
 	ldr r1, _08028200 @ =0x085499AC
@@ -16658,8 +16658,8 @@ _0802820E:
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_08028214
-sub_08028214:
+	thumb_func_start WorldTable_FindIndexByRoom
+WorldTable_FindIndexByRoom:
 	push {r4, lr}
 	adds r3, r0, #0
 	ldr r2, _08028228 @ =0x085499AC
@@ -16686,8 +16686,8 @@ _08028238:
 	bx r1
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_08028240
-sub_08028240:
+	thumb_func_start WorldTable_GetRoomOfArea
+WorldTable_GetRoomOfArea:
 	push {r4, r5, r6, lr}
 	adds r6, r0, #0
 	ldr r4, _0802825C @ =0x085499AC
@@ -16695,7 +16695,7 @@ sub_08028240:
 _08028248:
 	movs r1, #2
 	ldrsh r0, [r4, r1]
-	bl sub_08022978
+	bl Room_GetArea
 	cmp r0, r6
 	bne _08028260
 	movs r1, #2
@@ -16717,31 +16717,31 @@ _0802826C:
 	bx r1
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_08028274
-sub_08028274:
+	thumb_func_start WorldTable_GetListFirst
+WorldTable_GetListFirst:
 	push {lr}
-	bl sub_080281EC
+	bl WorldTable_FindByRoom
 	ldr r0, [r0, #4]
 	ldr r0, [r0]
 	pop {r1}
 	bx r1
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_08028284
-sub_08028284:
+	thumb_func_start WorldTable_GetListLast
+WorldTable_GetListLast:
 	push {lr}
-	bl sub_080281EC
+	bl WorldTable_FindByRoom
 	ldr r0, [r0, #4]
 	ldr r0, [r0, #0x14]
 	pop {r1}
 	bx r1
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_08028294
-sub_08028294:
+	thumb_func_start WorldTable_GetListEntry
+WorldTable_GetListEntry:
 	push {r4, lr}
 	adds r4, r1, #0
-	bl sub_080281EC
+	bl WorldTable_FindByRoom
 	ldr r0, [r0, #4]
 	lsls r4, r4, #2
 	adds r0, #4
@@ -16751,10 +16751,10 @@ sub_08028294:
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_080282AC
-sub_080282AC:
+	thumb_func_start WorldTable_GetKremkoinId
+WorldTable_GetKremkoinId:
 	push {lr}
-	bl sub_080281EC
+	bl WorldTable_FindByRoom
 	cmp r0, #0
 	beq _080282BA
 	ldr r0, [r0, #8]
@@ -16767,10 +16767,10 @@ _080282BE:
 	bx r1
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_080282C4
-sub_080282C4:
+	thumb_func_start LevelTable_GetDkCoinId
+LevelTable_GetDkCoinId:
 	push {lr}
-	bl sub_08028120
+	bl LevelTable_FindByRoom
 	cmp r0, #0
 	beq _080282D2
 	ldr r0, [r0, #8]
@@ -16783,10 +16783,10 @@ _080282D6:
 	bx r1
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_080282DC
-sub_080282DC:
+	thumb_func_start LevelTable_GetFeatherId
+LevelTable_GetFeatherId:
 	push {lr}
-	bl sub_08028120
+	bl LevelTable_FindByRoom
 	cmp r0, #0
 	beq _080282EA
 	ldr r0, [r0, #0xc]
@@ -16799,14 +16799,14 @@ _080282EE:
 	bx r1
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_080282F4
-sub_080282F4:
+	thumb_func_start Room_GetKremkoinId
+Room_GetKremkoinId:
 	push {r4, r5, lr}
 	adds r4, r0, #0
-	bl sub_08030B14
+	bl BonusRoom_GetKremkoinId
 	adds r5, r0, #0
 	adds r0, r4, #0
-	bl sub_080282AC
+	bl WorldTable_GetKremkoinId
 	adds r1, r0, #0
 	movs r0, #1
 	rsbs r0, r0, #0
@@ -16822,14 +16822,14 @@ _08028314:
 	bx r1
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_0802831C
-sub_0802831C:
+	thumb_func_start Room_GetDkCoinId
+Room_GetDkCoinId:
 	push {r4, r5, lr}
 	adds r4, r0, #0
-	bl sub_08030B2C
+	bl BonusRoom_GetDkCoinId
 	adds r5, r0, #0
 	adds r0, r4, #0
-	bl sub_080282C4
+	bl LevelTable_GetDkCoinId
 	adds r1, r0, #0
 	movs r0, #1
 	rsbs r0, r0, #0
@@ -16845,14 +16845,14 @@ _0802833C:
 	bx r1
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_08028344
-sub_08028344:
+	thumb_func_start Room_GetFeatherId
+Room_GetFeatherId:
 	push {r4, r5, lr}
 	adds r4, r0, #0
-	bl sub_08030B44
+	bl BonusRoom_GetFeatherId
 	adds r5, r0, #0
 	adds r0, r4, #0
-	bl sub_080282DC
+	bl LevelTable_GetFeatherId
 	adds r1, r0, #0
 	movs r0, #1
 	rsbs r0, r0, #0
@@ -16980,8 +16980,8 @@ _0802848C:
 _08028490:
 	.word 0x0000025A
 
-	thumb_func_start sub_08028494
-sub_08028494:
+	thumb_func_start Room_HasWaterPit
+Room_HasWaterPit:
 	push {lr}
 	ldr r0, _080284B4 @ =gBackground
 	ldr r0, [r0]
@@ -17024,8 +17024,8 @@ _080284D8:
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_080284DC
-sub_080284DC:
+	thumb_func_start Room_HasLavaPit
+Room_HasLavaPit:
 	push {lr}
 	ldr r0, _080284FC @ =gBackground
 	ldr r0, [r0]
@@ -17066,8 +17066,8 @@ _0802851C:
 	pop {r1}
 	bx r1
 
-	thumb_func_start Hud_sub_08028520
-Hud_sub_08028520:
+	thumb_func_start Hud_IsHiddenInRoom
+Hud_IsHiddenInRoom:
 	push {lr}
 	subs r0, #0x47
 	cmp r0, #0x40
@@ -17191,8 +17191,8 @@ _08028680:
 _08028684:
 	.word gRoomLeaving
 
-	thumb_func_start LevelPause_sub_08028688
-LevelPause_sub_08028688:
+	thumb_func_start LevelPause_ResetState
+LevelPause_ResetState:
 	push {lr}
 	ldr r1, _080286A8 @ =0x03000BCC
 	movs r0, #0
@@ -17253,10 +17253,10 @@ _080286D6:
 	ldrb r0, [r0, #0x18]
 	cmp r0, #0
 	beq _08028718
-	bl LevelPause_sub_080295E4
+	bl LinkPlay_IsLocalPauser
 	cmp r0, #0
 	beq _0802871C
-	bl LevelPause_sub_08029558
+	bl LinkPlay_RequestPause
 	b _0802871C
 	.hword 0x0000 @ alignment padding
 _08028704:
@@ -17270,9 +17270,9 @@ _08028710:
 _08028714:
 	.word gKeysNew
 _08028718:
-	bl LevelPause_sub_08029558
+	bl LinkPlay_RequestPause
 _0802871C:
-	bl LevelPause_sub_080295D4
+	bl LinkPlay_IsPaused
 	b _08028776
 _08028722:
 	ldr r0, _08028734 @ =0x03000480
@@ -17293,7 +17293,7 @@ _0802873C:
 	ldr r0, [r4]
 	movs r1, #6
 	ldrsh r0, [r0, r1]
-	bl sub_08030B74
+	bl Room_IsBonusRoom
 	cmp r0, #0
 	beq _08028756
 	ldr r0, _0802878C @ =gBonusRoom
@@ -17305,7 +17305,7 @@ _08028756:
 	ldr r0, [r4]
 	movs r1, #6
 	ldrsh r0, [r0, r1]
-	bl sub_08030B74
+	bl Room_IsBonusRoom
 	cmp r0, #0
 	bne _08028798
 	ldr r0, _08028790 @ =gLevelState
@@ -17352,7 +17352,7 @@ _080287A0:
 	ldrb r0, [r0]
 	cmp r0, #0
 	bne _08028818
-	bl LevelPause_sub_08028688
+	bl LevelPause_ResetState
 	ldr r0, _080287D0 @ =0x03000BCC
 	ldr r0, [r0]
 	cmp r0, #1
@@ -17372,7 +17372,7 @@ _080287D4:
 	bl LevelPause_Open
 	b _08028818
 _080287DA:
-	bl LevelPause_sub_08028AB8
+	bl LevelPause_OpenMenu
 	b _08028818
 _080287E0:
 	bl LevelPause_StepOpen
@@ -17399,7 +17399,7 @@ _08028808:
 	bl LevelPause_Close
 	b _08028818
 _0802880E:
-	bl LevelPause_sub_08028E88
+	bl LevelPause_CloseMenu
 	b _08028818
 _08028814:
 	bl LevelPause_StepClose
@@ -17429,22 +17429,22 @@ _08028840:
 _08028844:
 	.word 0x03000BCC
 _08028848:
-	bl LevelPause_sub_08028980
+	bl CobraPause_Run
 	b _0802886A
 _0802884E:
 	ldr r0, _0802885C @ =0x0300002C
 	ldrb r0, [r0]
 	cmp r0, #0
 	beq _08028860
-	bl LevelPause_sub_08028DA4
+	bl LevelPause_Draw
 	b _0802886A
 _0802885C:
 	.word 0x0300002C
 _08028860:
-	bl LevelPause_sub_08028B1C
+	bl LevelPause_UpdateMenu
 	b _0802886A
 _08028866:
-	bl LevelPause_sub_08028AA0
+	bl LevelPause_StepRun
 _0802886A:
 	ldr r1, _0802889C @ =0x03000480
 	movs r0, #1
@@ -17589,8 +17589,8 @@ _08028978:
 _0802897C:
 	.word gPlayerData
 
-	thumb_func_start LevelPause_sub_08028980
-LevelPause_sub_08028980:
+	thumb_func_start CobraPause_Run
+CobraPause_Run:
 	push {r4, r5, lr}
 	ldr r4, _080289D8 @ =gLevelPauseMenu
 	ldr r0, [r4]
@@ -17613,7 +17613,7 @@ _0802899C:
 	movs r1, #0x78
 	movs r2, #0x48
 	movs r3, #0
-	bl sub_08008F68
+	bl Sprite_Draw
 _080289B0:
 	ldr r2, [r4]
 	movs r0, #1
@@ -17631,7 +17631,7 @@ _080289B0:
 	movs r1, #0
 	movs r2, #0
 	movs r3, #0x40
-	bl sub_08008F68
+	bl Sprite_Draw
 	b _080289FA
 	.hword 0x0000 @ alignment padding
 _080289D8:
@@ -17650,7 +17650,7 @@ _080289E0:
 	subs r1, r1, r2
 	movs r2, #0x64
 	movs r3, #0
-	bl sub_08008F68
+	bl Sprite_Draw
 _080289FA:
 	ldr r0, _08028A20 @ =gKeysNew
 	ldrh r1, [r0]
@@ -17662,11 +17662,11 @@ _080289FA:
 	ldr r0, [r0]
 	movs r1, #6
 	ldrsh r0, [r0, r1]
-	bl sub_08030B74
+	bl Room_IsBonusRoom
 	cmp r0, #0
 	beq _08028A28
 	movs r0, #3
-	bl sub_08030140
+	bl BonusRoom_Quit
 	b _08028A2C
 	.hword 0x0000 @ alignment padding
 _08028A20:
@@ -17674,7 +17674,7 @@ _08028A20:
 _08028A24:
 	.word gBackground
 _08028A28:
-	bl LevelPause_sub_08027F5C
+	bl Level_LeaveByPause
 _08028A2C:
 	ldr r0, _08028A44 @ =gLevelState
 	ldr r1, [r0]
@@ -17701,10 +17701,10 @@ LevelPause_Close:
 	push {r4, lr}
 	ldr r4, _08028A8C @ =gLevelPauseMenu
 	ldr r0, [r4]
-	bl sub_0800A764
+	bl Sprite_Free
 	ldr r0, [r4]
 	adds r0, #1
-	bl sub_0800A764
+	bl Sprite_Free
 	bl LoopSfx_ResumeAll
 	ldr r0, [r4]
 	bl Free
@@ -17735,10 +17735,10 @@ LevelPause_StepOpen:
 	bx r0
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start LevelPause_sub_08028AA0
-LevelPause_sub_08028AA0:
+	thumb_func_start LevelPause_StepRun
+LevelPause_StepRun:
 	push {lr}
-	bl LevelPause_sub_08028980
+	bl CobraPause_Run
 	pop {r0}
 	bx r0
 	.hword 0x0000 @ alignment padding
@@ -17751,8 +17751,8 @@ LevelPause_StepClose:
 	bx r0
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start LevelPause_sub_08028AB8
-LevelPause_sub_08028AB8:
+	thumb_func_start LevelPause_OpenMenu
+LevelPause_OpenMenu:
 	push {r4, r5, r6, lr}
 	ldr r6, _08028B14 @ =gLevelPauseMenu
 	movs r0, #0xc
@@ -17800,8 +17800,8 @@ _08028B14:
 _08028B18:
 	.word 0x03000BD8
 
-	thumb_func_start LevelPause_sub_08028B1C
-LevelPause_sub_08028B1C:
+	thumb_func_start LevelPause_UpdateMenu
+LevelPause_UpdateMenu:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -17866,7 +17866,7 @@ _08028B7C:
 	asrs r0, r0, #0x18
 	movs r1, #2
 	movs r2, #0
-	bl sub_0800B4F0
+	bl Sprite_CopyAttributes
 _08028BA2:
 	ldr r0, [r4]
 	ldrb r0, [r0, #9]
@@ -17884,7 +17884,7 @@ _08028BA2:
 	asrs r0, r0, #0x18
 	movs r1, #2
 	movs r2, #0
-	bl sub_0800B4F0
+	bl Sprite_CopyAttributes
 _08028BC8:
 	ldr r0, _08028D00 @ =gKeysNew
 	ldrh r1, [r0]
@@ -17939,7 +17939,7 @@ _08028C1A:
 	movs r1, #0x78
 	movs r2, #0x48
 	movs r3, #0
-	bl sub_08008F68
+	bl Sprite_Draw
 _08028C36:
 	mov r2, r8
 	ldr r1, [r2]
@@ -17956,7 +17956,7 @@ _08028C36:
 	subs r1, r1, r2
 	movs r2, #0x64
 	movs r3, #0
-	bl sub_08008F68
+	bl Sprite_Draw
 _08028C58:
 	mov r0, r8
 	ldr r1, [r0]
@@ -17973,7 +17973,7 @@ _08028C58:
 	subs r1, r1, r2
 	movs r2, #0x70
 	movs r3, #0
-	bl sub_08008F68
+	bl Sprite_Draw
 _08028C7A:
 	mov r0, r8
 	ldr r4, [r0]
@@ -18000,7 +18000,7 @@ _08028C7A:
 	adds r1, r5, #0
 	adds r2, r6, #0
 	movs r3, #0
-	bl sub_08008F68
+	bl Sprite_Draw
 _08028CB0:
 	adds r2, r5, #0
 	adds r2, #0x14
@@ -18021,7 +18021,7 @@ _08028CB0:
 	adds r1, r5, #0
 	adds r2, r6, #0
 	movs r3, #1
-	bl sub_08008F68
+	bl Sprite_Draw
 _08028CDA:
 	ldr r0, _08028D00 @ =gKeysNew
 	ldrh r1, [r0]
@@ -18056,11 +18056,11 @@ _08028D04:
 	ldr r0, [r0]
 	movs r3, #6
 	ldrsh r0, [r0, r3]
-	bl sub_08030B74
+	bl Room_IsBonusRoom
 	cmp r0, #0
 	beq _08028D38
 	movs r0, #1
-	bl LevelPause_sub_08030114
+	bl BonusRoom_LeaveByPause
 	b _08028D6E
 	.hword 0x0000 @ alignment padding
 _08028D2C:
@@ -18070,24 +18070,24 @@ _08028D30:
 _08028D34:
 	.word gBackground
 _08028D38:
-	bl LevelPause_sub_08027D8C
+	bl LevelPause_QuitDash
 	b _08028D6E
 _08028D3E:
 	ldr r0, _08028D58 @ =gBackground
 	ldr r0, [r0]
 	movs r1, #6
 	ldrsh r0, [r0, r1]
-	bl sub_08030B74
+	bl Room_IsBonusRoom
 	adds r4, r0, #0
 	cmp r4, #0
 	beq _08028D5C
 	movs r0, #0
-	bl sub_08030140
+	bl BonusRoom_Quit
 	b _08028D66
 _08028D58:
 	.word gBackground
 _08028D5C:
-	bl LevelPause_sub_08027F5C
+	bl Level_LeaveByPause
 	ldr r0, _08028D98 @ =gLevelState
 	ldr r0, [r0]
 	str r4, [r0, #0x14]
@@ -18125,8 +18125,8 @@ _08028D9C:
 _08028DA0:
 	.word gPlayerData
 
-	thumb_func_start LevelPause_sub_08028DA4
-LevelPause_sub_08028DA4:
+	thumb_func_start LevelPause_Draw
+LevelPause_Draw:
 	push {r4, r5, r6, lr}
 	ldr r4, _08028E24 @ =gLevelPauseMenu
 	ldr r0, [r4]
@@ -18149,9 +18149,9 @@ _08028DC0:
 	movs r1, #0x78
 	movs r2, #0x48
 	movs r3, #0
-	bl sub_08008F68
+	bl Sprite_Draw
 _08028DD4:
-	bl LevelPause_sub_080295E4
+	bl LinkPlay_IsLocalPauser
 	cmp r0, #0
 	beq _08028E5C
 	ldr r0, [r4]
@@ -18186,7 +18186,7 @@ _08028E02:
 	movs r1, #0
 	movs r2, #0
 	movs r3, #0x40
-	bl sub_08008F68
+	bl Sprite_Draw
 	b _08028E4C
 	.hword 0x0000 @ alignment padding
 _08028E24:
@@ -18208,7 +18208,7 @@ _08028E30:
 	subs r1, r1, r2
 	movs r2, #0x64
 	movs r3, #0
-	bl sub_08008F68
+	bl Sprite_Draw
 _08028E4C:
 	ldr r0, _08028E80 @ =gKeysNew
 	ldrh r1, [r0]
@@ -18216,7 +18216,7 @@ _08028E4C:
 	ands r0, r1
 	cmp r0, #0
 	beq _08028E5C
-	bl sub_0802957C
+	bl LinkPlay_RequestQuit
 _08028E5C:
 	ldr r5, _08028E84 @ =gPlayerData
 	ldr r0, [r5]
@@ -18241,24 +18241,24 @@ _08028E80:
 _08028E84:
 	.word gPlayerData
 
-	thumb_func_start LevelPause_sub_08028E88
-LevelPause_sub_08028E88:
+	thumb_func_start LevelPause_CloseMenu
+LevelPause_CloseMenu:
 	push {r4, lr}
 	ldr r4, _08028ECC @ =gLevelPauseMenu
 	ldr r0, [r4]
-	bl sub_0800A764
+	bl Sprite_Free
 	ldr r0, [r4]
 	adds r0, #1
-	bl sub_0800A764
+	bl Sprite_Free
 	ldr r0, [r4]
 	adds r0, #2
-	bl sub_0800A764
+	bl Sprite_Free
 	ldr r0, [r4]
 	adds r0, #8
-	bl sub_0800A764
+	bl Sprite_Free
 	ldr r0, [r4]
 	adds r0, #9
-	bl sub_0800A764
+	bl Sprite_Free
 	movs r0, #0x54
 	bl AnimBank_Unload
 	bl LoopSfx_ResumeAll
@@ -18315,19 +18315,19 @@ _08028F1E:
 	adds r0, r4, #0
 	movs r1, #1
 	movs r2, #0
-	bl sub_0800B4F0
+	bl Sprite_CopyAttributes
 	adds r0, r4, #0
 	adds r1, r5, #0
 	movs r2, #0
-	bl sub_0800B538
+	bl Sprite_SetAnimFrame
 	adds r0, r4, #0
 	pop {r4, r5}
 	pop {r1}
 	bx r1
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_08028F3C
-sub_08028F3C:
+	thumb_func_start LinkPlay_IsTooLate
+LinkPlay_IsTooLate:
 	push {lr}
 	ldr r0, _08028F58 @ =0x03000BDC
 	ldr r0, [r0]
@@ -18354,8 +18354,8 @@ _08028F62:
 	bx r1
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_08028F68
-sub_08028F68:
+	thumb_func_start LinkPlay_ResetPointer
+LinkPlay_ResetPointer:
 	ldr r1, _08028F70 @ =0x03000BDC
 	movs r0, #0
 	str r0, [r1]
@@ -18363,8 +18363,8 @@ sub_08028F68:
 _08028F70:
 	.word 0x03000BDC
 
-	thumb_func_start sub_08028F74
-sub_08028F74:
+	thumb_func_start LinkPlay_Alloc
+LinkPlay_Alloc:
 	push {r4, lr}
 	ldr r4, _08028F98 @ =0x03000BDC
 	movs r0, #0x86
@@ -18372,7 +18372,7 @@ sub_08028F74:
 	movs r1, #8
 	bl AllocA
 	str r0, [r4]
-	bl sub_08028F3C
+	bl LinkPlay_IsTooLate
 	adds r1, r0, #0
 	cmp r1, #0
 	beq _08028F9C
@@ -18446,8 +18446,8 @@ _0802900C:
 _08029010:
 	.word 0x0000FFFF
 
-	thumb_func_start sub_08029014
-sub_08029014:
+	thumb_func_start LinkPlay_Free
+LinkPlay_Free:
 	push {r4, lr}
 	ldr r0, _08029024 @ =0x0300002C
 	ldrb r0, [r0]
@@ -18462,10 +18462,10 @@ _08029028:
 	bl UpdateKeys
 _08029030:
 	ldr r0, _08029054 @ =0x080D3BB4
-	bl sub_08015090
+	bl Link_SyncWithName
 	cmp r0, #0
 	bne _08029042
-	bl sub_08014FBC
+	bl Link_GetError
 	cmp r0, #0
 	beq _08029028
 _08029042:
@@ -18482,8 +18482,8 @@ _08029054:
 _08029058:
 	.word 0x03000BDC
 
-	thumb_func_start sub_0802905C
-sub_0802905C:
+	thumb_func_start LinkPlay_Update
+LinkPlay_Update:
 	push {r4, r5, r6, lr}
 	sub sp, #0x10
 	movs r4, #0
@@ -18501,7 +18501,7 @@ _08029074:
 	ldrb r0, [r0]
 	cmp r0, #0
 	beq _080290B0
-	bl sub_08014FBC
+	bl Link_GetError
 	cmp r0, #0
 	beq _080290A2
 	ldr r0, _080290D0 @ =gLevelState
@@ -18602,10 +18602,10 @@ _08029144:
 	.word 0x03000BDC
 _08029148:
 	ldr r0, _08029160 @ =0x080D3BC4
-	bl sub_08015090
+	bl Link_SyncWithName
 	cmp r0, #0
 	beq _08029216
-	bl sub_08014FF4
+	bl Link_StartExchange
 	ldr r0, _08029164 @ =0x03000BDC
 	ldr r1, [r0]
 	movs r0, #2
@@ -18616,14 +18616,14 @@ _08029160:
 _08029164:
 	.word 0x03000BDC
 _08029168:
-	bl sub_08014FAC
+	bl Link_GetPlayerId
 	movs r2, #1
 	subs r2, r2, r0
 	ldr r4, _080291AC @ =0x03000BDC
 	ldr r0, [r4]
 	adds r0, #0xa8
 	movs r1, #0x10
-	bl sub_08014F00
+	bl Link_QueuePacket
 	mov r1, sp
 	movs r0, #0xff
 	strb r0, [r1, #8]
@@ -18637,7 +18637,7 @@ _08029168:
 	strb r1, [r0, #0xc]
 	strb r1, [r0, #0xd]
 	strb r1, [r0, #0xf]
-	bl sub_08014F6C
+	bl Link_BuildPacket
 	ldr r4, [r4]
 	ldr r0, [r4, #8]
 	adds r0, #1
@@ -18654,7 +18654,7 @@ _080291B0:
 	ldrb r0, [r0]
 	cmp r0, #0
 	beq _080291BC
-	bl sub_0802AB04
+	bl LinkPlay_SendReceive
 _080291BC:
 	cmp r4, #0
 	beq _080291E6
@@ -18668,7 +18668,7 @@ _080291BC:
 	ldrsh r0, [r1, r2]
 	movs r1, #1
 	movs r2, #0
-	bl sub_0800B4F0
+	bl Sprite_CopyAttributes
 	ldr r1, [r4]
 	movs r0, #0xc8
 	lsls r0, r0, #8
@@ -18699,7 +18699,7 @@ _080291FE:
 	ldr r2, [r2, #0x64]
 	asrs r2, r2, #8
 	movs r3, #0
-	bl sub_08008F68
+	bl Sprite_Draw
 _08029216:
 	ldr r0, _08029234 @ =gPlayerActor
 	ldr r0, [r0]
@@ -18730,7 +18730,7 @@ _08029246:
 	ldrb r0, [r0]
 	cmp r0, #0
 	beq _08029252
-	bl sub_0802AB04
+	bl LinkPlay_SendReceive
 _08029252:
 	ldr r6, _08029298 @ =0x03000BDC
 	ldr r1, [r6]
@@ -18790,12 +18790,12 @@ _080292BC:
 	movs r0, #0xe5
 	movs r1, #0x7f
 	bl PlaySfx
-	bl sub_0802A6C4
+	bl Dash_InitTimer
 	ldr r0, _08029340 @ =gBackground
 	ldr r0, [r0]
 	movs r4, #6
 	ldrsh r0, [r0, r4]
-	bl sub_080276C8
+	bl Level_StartMusic
 	ldr r1, [r6]
 	adds r1, #0x5c
 	ldrh r0, [r1]
@@ -18815,14 +18815,14 @@ _080292E0:
 	cmp r0, #0
 	beq _0802932C
 _080292FA:
-	bl sub_0802A624
+	bl LinkPlay_CheckTimeLimit
 	ldr r0, _0802934C @ =0x0300002C
 	ldrb r0, [r0]
 	cmp r0, #0
 	beq _0802930A
-	bl sub_0802A68C
+	bl Dash_UpdateTimer
 _0802930A:
-	bl sub_0802A710
+	bl LinkPlay_DrawPartner
 	ldr r1, _08029348 @ =0x03000BDC
 	ldr r2, [r1]
 	adds r0, r2, #0
@@ -18863,15 +18863,15 @@ _08029350:
 	ldrb r0, [r4]
 	cmp r0, #0
 	beq _0802935C
-	bl sub_0802AB04
+	bl LinkPlay_SendReceive
 _0802935C:
-	bl sub_0802A624
+	bl LinkPlay_CheckTimeLimit
 	ldrb r0, [r4]
 	cmp r0, #0
 	beq _0802936A
-	bl sub_0802A68C
+	bl Dash_UpdateTimer
 _0802936A:
-	bl sub_0802A710
+	bl LinkPlay_DrawPartner
 	ldr r2, _080293A4 @ =0x03000BDC
 	ldr r3, [r2]
 	ldr r0, [r3, #0x64]
@@ -18895,7 +18895,7 @@ _0802938E:
 	ldr r2, [r2, #0x64]
 	asrs r2, r2, #8
 	movs r3, #0
-	bl sub_08008F68
+	bl Sprite_Draw
 	b _080294DC
 	.hword 0x0000 @ alignment padding
 _080293A0:
@@ -18911,9 +18911,9 @@ _080293B0:
 	ldrb r0, [r0]
 	cmp r0, #0
 	beq _080293BC
-	bl sub_0802AB04
+	bl LinkPlay_SendReceive
 _080293BC:
-	bl sub_0802A6C4
+	bl Dash_InitTimer
 	ldr r0, _08029478 @ =0x03000BDC
 	ldr r1, [r0]
 	movs r0, #7
@@ -18923,7 +18923,7 @@ _080293C8:
 	ldrb r0, [r5]
 	cmp r0, #0
 	beq _080293D4
-	bl sub_0802AB04
+	bl LinkPlay_SendReceive
 _080293D4:
 	ldr r4, _08029478 @ =0x03000BDC
 	ldr r0, [r4]
@@ -18932,7 +18932,7 @@ _080293D4:
 	ldrsh r0, [r0, r1]
 	cmp r0, #0
 	beq _080293E6
-	bl sub_0802AA08
+	bl Dash_DrawTimesUp
 _080293E6:
 	ldr r1, [r4]
 	adds r0, r1, #0
@@ -18953,9 +18953,9 @@ _080293FA:
 	cmp r0, #0
 	beq _0802940C
 _08029408:
-	bl sub_0802A904
+	bl Dash_DrawGetSetGo
 _0802940C:
-	bl sub_0802A710
+	bl LinkPlay_DrawPartner
 	ldr r0, _08029478 @ =0x03000BDC
 	ldr r1, [r0]
 	adds r2, r1, #0
@@ -19016,25 +19016,25 @@ _08029478:
 _0802947C:
 	.word 0x0000FFFF
 _08029480:
-	bl sub_08027CA0
+	bl Level_IsStarting
 	cmp r0, #0
 	bne _08029494
-	bl sub_08027C48
+	bl GameMode_IsLeaving
 	cmp r0, #0
 	bne _08029494
-	bl sub_0802A624
+	bl LinkPlay_CheckTimeLimit
 _08029494:
 	ldr r0, _080294B4 @ =0x0300002C
 	ldrb r0, [r0]
 	cmp r0, #0
 	beq _080294DC
-	bl sub_08027CA0
+	bl Level_IsStarting
 	cmp r0, #0
 	bne _080294DC
-	bl sub_08027C48
+	bl GameMode_IsLeaving
 	cmp r0, #0
 	bne _080294DC
-	bl sub_0802A68C
+	bl Dash_UpdateTimer
 	b _080294DC
 	.hword 0x0000 @ alignment padding
 _080294B4:
@@ -19044,18 +19044,18 @@ _080294B8:
 	ldrb r0, [r0]
 	cmp r0, #0
 	beq _080294D8
-	bl sub_0802AB04
+	bl LinkPlay_SendReceive
 	ldr r0, _080294E8 @ =0x03000BDC
 	ldr r0, [r0]
 	adds r0, #0x94
 	ldrb r0, [r0]
 	cmp r0, #0
 	bne _080294D4
-	bl sub_0802A624
+	bl LinkPlay_CheckTimeLimit
 _080294D4:
-	bl sub_0802A68C
+	bl Dash_UpdateTimer
 _080294D8:
-	bl sub_0802A710
+	bl LinkPlay_DrawPartner
 _080294DC:
 	add sp, #0x10
 	pop {r4, r5, r6}
@@ -19066,14 +19066,14 @@ _080294E4:
 _080294E8:
 	.word 0x03000BDC
 
-	thumb_func_start sub_080294EC
-sub_080294EC:
+	thumb_func_start LinkPlay_Exchange
+LinkPlay_Exchange:
 	push {lr}
 	ldr r0, _08029544 @ =0x0300002C
 	ldrb r0, [r0]
 	cmp r0, #0
 	beq _0802953E
-	bl sub_08014FBC
+	bl Link_GetError
 	cmp r0, #0
 	beq _0802951C
 	ldr r0, _08029548 @ =gLevelState
@@ -19098,7 +19098,7 @@ _0802951C:
 	ldrsh r0, [r0, r1]
 	cmp r0, #0x1c
 	beq _0802953E
-	bl sub_0802AB04
+	bl LinkPlay_SendReceive
 	ldr r0, _08029554 @ =0x03000BDC
 	ldr r1, [r0]
 	ldr r2, [r1]
@@ -19123,8 +19123,8 @@ _08029550:
 _08029554:
 	.word 0x03000BDC
 
-	thumb_func_start LevelPause_sub_08029558
-LevelPause_sub_08029558:
+	thumb_func_start LinkPlay_RequestPause
+LinkPlay_RequestPause:
 	push {lr}
 	ldr r0, _08029578 @ =0x03000BDC
 	ldr r1, [r0]
@@ -19145,8 +19145,8 @@ _08029572:
 _08029578:
 	.word 0x03000BDC
 
-	thumb_func_start sub_0802957C
-sub_0802957C:
+	thumb_func_start LinkPlay_RequestQuit
+LinkPlay_RequestQuit:
 	ldr r0, _08029588 @ =0x03000BDC
 	ldr r0, [r0]
 	adds r0, #0x89
@@ -19156,8 +19156,8 @@ sub_0802957C:
 _08029588:
 	.word 0x03000BDC
 
-	thumb_func_start sub_0802958C
-sub_0802958C:
+	thumb_func_start LinkPlay_WaitForPartner
+LinkPlay_WaitForPartner:
 	push {r4, lr}
 	adds r3, r0, #0
 	ldr r2, _080295BC @ =0x03000BDC
@@ -19198,8 +19198,8 @@ _080295CE:
 	pop {r1}
 	bx r1
 
-	thumb_func_start LevelPause_sub_080295D4
-LevelPause_sub_080295D4:
+	thumb_func_start LinkPlay_IsPaused
+LinkPlay_IsPaused:
 	ldr r0, _080295E0 @ =0x03000BDC
 	ldr r0, [r0]
 	adds r0, #0x8c
@@ -19209,10 +19209,10 @@ LevelPause_sub_080295D4:
 _080295E0:
 	.word 0x03000BDC
 
-	thumb_func_start LevelPause_sub_080295E4
-LevelPause_sub_080295E4:
+	thumb_func_start LinkPlay_IsLocalPauser
+LinkPlay_IsLocalPauser:
 	push {lr}
-	bl sub_08014FAC
+	bl Link_GetPlayerId
 	ldr r1, _08029600 @ =0x03000BDC
 	ldr r1, [r1]
 	adds r1, #0x8f
@@ -19233,8 +19233,8 @@ _08029606:
 	bx r1
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_0802960C
-sub_0802960C:
+	thumb_func_start LinkPlay_SetGoalReached
+LinkPlay_SetGoalReached:
 	ldr r0, _08029618 @ =0x03000BDC
 	ldr r1, [r0]
 	movs r0, #8
@@ -19244,8 +19244,8 @@ sub_0802960C:
 _08029618:
 	.word 0x03000BDC
 
-	thumb_func_start sub_0802961C
-sub_0802961C:
+	thumb_func_start LinkPlay_SetFinished
+LinkPlay_SetFinished:
 	ldr r0, _08029628 @ =0x03000BDC
 	ldr r0, [r0]
 	adds r0, #0x8a
@@ -19255,8 +19255,8 @@ sub_0802961C:
 _08029628:
 	.word 0x03000BDC
 
-	thumb_func_start Level_sub_0802962C
-Level_sub_0802962C:
+	thumb_func_start LinkPlay_BothFinished
+LinkPlay_BothFinished:
 	push {lr}
 	ldr r0, _08029648 @ =0x0300002C
 	ldrb r0, [r0]
@@ -19291,8 +19291,8 @@ _0802965E:
 _08029664:
 	.word 0x03000BDC
 
-	thumb_func_start sub_08029668
-sub_08029668:
+	thumb_func_start LinkPlay_SetPlayerState
+LinkPlay_SetPlayerState:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -19342,8 +19342,8 @@ _080296C0:
 _080296C4:
 	.word 0xFFFFFF00
 
-	thumb_func_start WaterArea_sub_080296C8
-WaterArea_sub_080296C8:
+	thumb_func_start LinkPlay_SetWaterArea
+LinkPlay_SetWaterArea:
 	ldr r1, _080296D4 @ =0x03000BDC
 	ldr r1, [r1]
 	adds r1, #0x80
@@ -19353,8 +19353,8 @@ WaterArea_sub_080296C8:
 _080296D4:
 	.word 0x03000BDC
 
-	thumb_func_start sub_080296D8
-sub_080296D8:
+	thumb_func_start Level_RestartAtCheckpoint
+Level_RestartAtCheckpoint:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -19496,7 +19496,7 @@ _080297CC:
 	ldr r1, [r2, #0x6c]
 	str r1, [r0]
 	movs r0, #9
-	bl sub_0800044C
+	bl Camera_SetStyle
 _080297F2:
 	movs r0, #3
 	bl Camera_Init
@@ -19577,21 +19577,21 @@ _08029850:
 	lsls r1, r1, #4
 	orrs r0, r1
 	str r0, [r3, #0x14]
-	bl sub_08029EE0
-	bl sub_0802A1A8
-	bl sub_08029DCC
-	bl sub_08029E10
-	bl sub_08029C40
-	bl sub_08029AE4
-	bl sub_080299EC
-	bl sub_080298E0
+	bl Level_RestorePlacements
+	bl Level_ResetAnimalBuddies
+	bl Level_ResetActor163
+	bl Level_ResetParrotChute
+	bl Level_ResetCastleFloor
+	bl Level_ResetSkullCarts
+	bl Level_ResetBarrels
+	bl Level_ResetWaterEnemies
 	ldr r0, _080298DC @ =0x0300016C
 	ldr r1, [r0]
 	movs r0, #0x92
-	bl sub_08006C48
+	bl Actor_FindByClass
 	cmp r0, #0
 	beq _080298C2
-	bl sub_08005D88
+	bl Actor_Destroy
 _080298C2:
 	pop {r3}
 	mov r8, r3
@@ -19609,13 +19609,13 @@ _080298D8:
 _080298DC:
 	.word 0x0300016C
 
-	thumb_func_start sub_080298E0
-sub_080298E0:
+	thumb_func_start Level_ResetWaterEnemies
+Level_ResetWaterEnemies:
 	push {r4, r5, lr}
 	ldr r0, _080299E4 @ =0x0300016C
 	ldr r1, [r0]
 	movs r0, #0x7a
-	bl sub_08006C48
+	bl Actor_FindByClass
 	adds r4, r0, #0
 	cmp r4, #0
 	beq _08029914
@@ -19627,11 +19627,11 @@ _080298F6:
 	ands r1, r5
 	strh r1, [r0]
 	adds r0, r4, #0
-	bl sub_08005D88
+	bl Actor_Destroy
 	adds r1, r4, #0
 	adds r1, #0x9c
 	movs r0, #0x7a
-	bl sub_08006C48
+	bl Actor_FindByClass
 	adds r4, r0, #0
 	cmp r4, #0
 	bne _080298F6
@@ -19639,7 +19639,7 @@ _08029914:
 	ldr r0, _080299E4 @ =0x0300016C
 	ldr r1, [r0]
 	movs r0, #0x7b
-	bl sub_08006C48
+	bl Actor_FindByClass
 	adds r4, r0, #0
 	cmp r4, #0
 	beq _08029946
@@ -19651,11 +19651,11 @@ _08029928:
 	ands r1, r5
 	strh r1, [r0]
 	adds r0, r4, #0
-	bl sub_08005D88
+	bl Actor_Destroy
 	adds r1, r4, #0
 	adds r1, #0x9c
 	movs r0, #0x7b
-	bl sub_08006C48
+	bl Actor_FindByClass
 	adds r4, r0, #0
 	cmp r4, #0
 	bne _08029928
@@ -19663,7 +19663,7 @@ _08029946:
 	ldr r0, _080299E4 @ =0x0300016C
 	ldr r1, [r0]
 	movs r0, #0x7d
-	bl sub_08006C48
+	bl Actor_FindByClass
 	adds r4, r0, #0
 	cmp r4, #0
 	beq _08029978
@@ -19675,11 +19675,11 @@ _0802995A:
 	ands r1, r5
 	strh r1, [r0]
 	adds r0, r4, #0
-	bl sub_08005D88
+	bl Actor_Destroy
 	adds r1, r4, #0
 	adds r1, #0x9c
 	movs r0, #0x7d
-	bl sub_08006C48
+	bl Actor_FindByClass
 	adds r4, r0, #0
 	cmp r4, #0
 	bne _0802995A
@@ -19687,7 +19687,7 @@ _08029978:
 	ldr r0, _080299E4 @ =0x0300016C
 	ldr r1, [r0]
 	movs r0, #0x2c
-	bl sub_08006C48
+	bl Actor_FindByClass
 	adds r4, r0, #0
 	cmp r4, #0
 	beq _080299AA
@@ -19699,11 +19699,11 @@ _0802998C:
 	ands r1, r5
 	strh r1, [r0]
 	adds r0, r4, #0
-	bl sub_08005D88
+	bl Actor_Destroy
 	adds r1, r4, #0
 	adds r1, #0x9c
 	movs r0, #0x2c
-	bl sub_08006C48
+	bl Actor_FindByClass
 	adds r4, r0, #0
 	cmp r4, #0
 	bne _0802998C
@@ -19711,7 +19711,7 @@ _080299AA:
 	ldr r0, _080299E4 @ =0x0300016C
 	ldr r1, [r0]
 	movs r0, #0x41
-	bl sub_08006C48
+	bl Actor_FindByClass
 	adds r4, r0, #0
 	cmp r4, #0
 	beq _080299DC
@@ -19723,11 +19723,11 @@ _080299BE:
 	ands r1, r5
 	strh r1, [r0]
 	adds r0, r4, #0
-	bl sub_08005D88
+	bl Actor_Destroy
 	adds r1, r4, #0
 	adds r1, #0x9c
 	movs r0, #0x41
-	bl sub_08006C48
+	bl Actor_FindByClass
 	adds r4, r0, #0
 	cmp r4, #0
 	bne _080299BE
@@ -19741,8 +19741,8 @@ _080299E4:
 _080299E8:
 	.word 0x0000FFEF
 
-	thumb_func_start sub_080299EC
-sub_080299EC:
+	thumb_func_start Level_ResetBarrels
+Level_ResetBarrels:
 	push {r4, r5, r6, r7, lr}
 	ldr r0, _080299F4 @ =0x0300016C
 	ldr r1, [r0]
@@ -19751,12 +19751,12 @@ _080299F4:
 	.word 0x0300016C
 _080299F8:
 	adds r0, r4, #0
-	bl sub_08005D88
+	bl Actor_Destroy
 	adds r1, r4, #0
 	adds r1, #0x9c
 _08029A02:
 	movs r0, #0xb0
-	bl sub_08006C48
+	bl Actor_FindByClass
 	adds r4, r0, #0
 	cmp r4, #0
 	bne _080299F8
@@ -19767,12 +19767,12 @@ _08029A14:
 	.word 0x0300016C
 _08029A18:
 	adds r0, r4, #0
-	bl sub_08005D88
+	bl Actor_Destroy
 	adds r1, r4, #0
 	adds r1, #0x9c
 _08029A22:
 	movs r0, #0xae
-	bl sub_08006C48
+	bl Actor_FindByClass
 	adds r4, r0, #0
 	cmp r4, #0
 	bne _08029A18
@@ -19783,12 +19783,12 @@ _08029A34:
 	.word 0x0300016C
 _08029A38:
 	adds r0, r4, #0
-	bl sub_08005D88
+	bl Actor_Destroy
 	adds r1, r4, #0
 	adds r1, #0x9c
 _08029A42:
 	movs r0, #0xaf
-	bl sub_08006C48
+	bl Actor_FindByClass
 	adds r4, r0, #0
 	cmp r4, #0
 	bne _08029A38
@@ -19876,8 +19876,8 @@ _08029ADC:
 _08029AE0:
 	.word gActorClasses
 
-	thumb_func_start sub_08029AE4
-sub_08029AE4:
+	thumb_func_start Level_ResetSkullCarts
+Level_ResetSkullCarts:
 	push {r4, r5, r6, lr}
 	ldr r0, _08029AF0 @ =0x0300016C
 	ldr r1, [r0]
@@ -19888,12 +19888,12 @@ _08029AF0:
 	.word 0x0300016C
 _08029AF4:
 	adds r0, r4, #0
-	bl sub_08005D88
+	bl Actor_Destroy
 	adds r1, r4, #0
 	adds r1, #0x9c
 	movs r0, #0xb6
 _08029B00:
-	bl sub_08006C48
+	bl Actor_FindByClass
 	adds r4, r0, #0
 	cmp r4, #0
 	bne _08029AF4
@@ -19904,12 +19904,12 @@ _08029B10:
 	.word 0x0300016C
 _08029B14:
 	adds r0, r4, #0
-	bl sub_08005D88
+	bl Actor_Destroy
 	adds r1, r4, #0
 	adds r1, #0x9c
 _08029B1E:
 	movs r0, #0xb6
-	bl sub_08006C48
+	bl Actor_FindByClass
 	adds r4, r0, #0
 	cmp r4, #0
 	bne _08029B14
@@ -19920,12 +19920,12 @@ _08029B30:
 	.word 0x0300016C
 _08029B34:
 	adds r0, r4, #0
-	bl sub_08005D88
+	bl Actor_Destroy
 	adds r1, r4, #0
 	adds r1, #0x9c
 _08029B3E:
 	movs r0, #0xb7
-	bl sub_08006C48
+	bl Actor_FindByClass
 	adds r4, r0, #0
 	cmp r4, #0
 	bne _08029B34
@@ -19936,19 +19936,19 @@ _08029B50:
 	.word 0x0300016C
 _08029B54:
 	adds r0, r4, #0
-	bl sub_08005D88
+	bl Actor_Destroy
 	adds r1, r4, #0
 	adds r1, #0x9c
 _08029B5E:
 	movs r0, #0xb3
-	bl sub_08006C48
+	bl Actor_FindByClass
 	adds r4, r0, #0
 	cmp r4, #0
 	bne _08029B54
 	ldr r0, _08029C2C @ =0x0300016C
 	ldr r1, [r0]
 	movs r0, #0xb5
-	bl sub_08006C48
+	bl Actor_FindByClass
 	adds r4, r0, #0
 	cmp r4, #0
 	beq _08029B9C
@@ -19960,11 +19960,11 @@ _08029B7E:
 	ands r1, r5
 	strh r1, [r0]
 	adds r0, r4, #0
-	bl sub_08005D88
+	bl Actor_Destroy
 	adds r1, r4, #0
 	adds r1, #0x9c
 	movs r0, #0xb5
-	bl sub_08006C48
+	bl Actor_FindByClass
 	adds r4, r0, #0
 	cmp r4, #0
 	bne _08029B7E
@@ -20060,13 +20060,13 @@ _08029C38:
 _08029C3C:
 	.word gActorClasses
 
-	thumb_func_start sub_08029C40
-sub_08029C40:
+	thumb_func_start Level_ResetCastleFloor
+Level_ResetCastleFloor:
 	push {lr}
 	ldr r0, _08029C64 @ =0x0300016C
 	ldr r1, [r0]
 	movs r0, #0xa5
-	bl sub_08006C48
+	bl Actor_FindByClass
 	ldr r1, _08029C68 @ =gPlayerActor
 	ldr r1, [r1]
 	ldr r1, [r1, #4]
@@ -20074,7 +20074,7 @@ sub_08029C40:
 	lsls r2, r2, #5
 	adds r1, r1, r2
 	str r1, [r0, #4]
-	bl sub_0809CF2C
+	bl CastleFloor_SetHeight
 	pop {r0}
 	bx r0
 	.hword 0x0000 @ alignment padding
@@ -20083,8 +20083,8 @@ _08029C64:
 _08029C68:
 	.word gPlayerActor
 
-	thumb_func_start sub_08029C6C
-sub_08029C6C:
+	thumb_func_start Level_ResetNearbyBarrel21
+Level_ResetNearbyBarrel21:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -20216,7 +20216,7 @@ _08029D5C:
 	movs r0, #6
 	ldrsh r2, [r7, r0]
 	movs r0, #0x15
-	bl sub_08005B9C
+	bl Actor_Spawn
 	ldr r4, _08029DB8 @ =0x0300016C
 	ldr r2, [r4]
 	movs r1, #0x9c
@@ -20266,13 +20266,13 @@ _08029DBE:
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_08029DCC
-sub_08029DCC:
+	thumb_func_start Level_ResetActor163
+Level_ResetActor163:
 	push {r4, r5, r6, lr}
 	ldr r0, _08029E08 @ =0x0300016C
 	ldr r1, [r0]
 	movs r0, #0xa3
-	bl sub_08006C48
+	bl Actor_FindByClass
 	adds r5, r0, #0
 	cmp r5, #0
 	beq _08029E00
@@ -20281,14 +20281,14 @@ sub_08029DCC:
 _08029DE2:
 	ldr r4, [r5, #0x10]
 	adds r0, r5, #0
-	bl sub_08005D88
+	bl Actor_Destroy
 	ldrh r0, [r4]
 	ands r0, r6
 	strh r0, [r4]
 	adds r1, r5, #0
 	adds r1, #0x9c
 	movs r0, #0xa3
-	bl sub_08006C48
+	bl Actor_FindByClass
 	adds r5, r0, #0
 	cmp r5, #0
 	bne _08029DE2
@@ -20302,8 +20302,8 @@ _08029E08:
 _08029E0C:
 	.word 0x0000FFEF
 
-	thumb_func_start sub_08029E10
-sub_08029E10:
+	thumb_func_start Level_ResetParrotChute
+Level_ResetParrotChute:
 	push {r4, r5, r6, r7, lr}
 	ldr r0, _08029E18 @ =0x0300016C
 	ldr r1, [r0]
@@ -20312,12 +20312,12 @@ _08029E18:
 	.word 0x0300016C
 _08029E1C:
 	adds r0, r4, #0
-	bl sub_08005D88
+	bl Actor_Destroy
 	adds r1, r4, #0
 	adds r1, #0x9c
 _08029E26:
 	movs r0, #0x1a
-	bl sub_08006C48
+	bl Actor_FindByClass
 	adds r4, r0, #0
 	cmp r4, #0
 	bne _08029E1C
@@ -20328,12 +20328,12 @@ _08029E38:
 	.word 0x0300016C
 _08029E3C:
 	adds r0, r4, #0
-	bl sub_08005D88
+	bl Actor_Destroy
 	adds r1, r4, #0
 	adds r1, #0x9c
 _08029E46:
 	movs r0, #0x4b
-	bl sub_08006C48
+	bl Actor_FindByClass
 	adds r4, r0, #0
 	cmp r4, #0
 	bne _08029E3C
@@ -20417,8 +20417,8 @@ _08029ED8:
 _08029EDC:
 	.word gActorClasses
 
-	thumb_func_start sub_08029EE0
-sub_08029EE0:
+	thumb_func_start Level_RestorePlacements
+Level_RestorePlacements:
 	push {r4, r5, r6, r7, lr}
 	ldr r0, _08029F98 @ =0x03000BDC
 	ldr r0, [r0]
@@ -20443,7 +20443,7 @@ _08029F02:
 	cmp r0, #0
 	beq _08029F2A
 	adds r0, r4, #0
-	bl sub_08029FA8
+	bl Placement_GetActorClassExtra
 	adds r1, r0, #0
 	ldr r0, _08029F98 @ =0x03000BDC
 	ldr r0, [r0]
@@ -20484,7 +20484,7 @@ _08029F50:
 	cmp r0, #0
 	beq _08029F78
 	adds r0, r4, #0
-	bl sub_08029FA8
+	bl Placement_GetActorClassExtra
 	adds r1, r0, #0
 	ldr r0, _08029F98 @ =0x03000BDC
 	ldr r0, [r0]
@@ -20524,8 +20524,8 @@ _08029FA0:
 _08029FA4:
 	.word 0x0000FFB7
 
-	thumb_func_start sub_08029FA8
-sub_08029FA8:
+	thumb_func_start Placement_GetActorClassExtra
+Placement_GetActorClassExtra:
 	push {lr}
 	adds r2, r0, #0
 	movs r3, #1
@@ -20687,8 +20687,8 @@ _0802A1A2:
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_0802A1A8
-sub_0802A1A8:
+	thumb_func_start Level_ResetAnimalBuddies
+Level_ResetAnimalBuddies:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -20709,7 +20709,7 @@ _0802A1C8:
 	ldr r0, _0802A264 @ =0x0300016C
 	ldr r1, [r0]
 	movs r0, #0x19
-	bl sub_08006C48
+	bl Actor_FindByClass
 	adds r7, r0, #0
 	ldr r0, _0802A268 @ =gBackground
 	ldr r0, [r0]
@@ -20718,7 +20718,7 @@ _0802A1C8:
 	cmp r0, #0x12
 	bne _0802A278
 	adds r0, r7, #0
-	bl sub_08005D88
+	bl Actor_Destroy
 	ldr r1, _0802A26C @ =0x030004B0
 	ldr r2, [r1, #8]
 	movs r3, #0
@@ -20819,7 +20819,7 @@ _0802A278:
 	ldr r4, [r1]
 	ldr r5, [r1, #4]
 	adds r0, r7, #0
-	bl sub_08081650
+	bl Player_TransformIntoAnimal
 	mov r0, r8
 	ldr r2, [r0]
 	str r4, [r2]
@@ -20870,8 +20870,8 @@ _0802A2FC:
 _0802A300:
 	.word gPartnerActor
 
-	thumb_func_start sub_0802A304
-sub_0802A304:
+	thumb_func_start DashRecords_FindIndex
+DashRecords_FindIndex:
 	push {r4, lr}
 	adds r3, r0, #0
 	ldr r2, _0802A318 @ =0x08549A84
@@ -20898,8 +20898,8 @@ _0802A328:
 	bx r1
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_0802A330
-sub_0802A330:
+	thumb_func_start DashCombo_AwardTime
+DashCombo_AwardTime:
 	push {lr}
 	adds r1, r0, #0
 	ldr r0, _0802A370 @ =0x03000BDC
@@ -20940,8 +20940,8 @@ _0802A374:
 _0802A378:
 	.word 0x0000FFFF
 
-	thumb_func_start sub_0802A37C
-sub_0802A37C:
+	thumb_func_start LinkPlay_ShowStarMessage
+LinkPlay_ShowStarMessage:
 	ldr r0, _0802A398 @ =0x03000BDC
 	ldr r2, [r0]
 	adds r1, r2, #0
@@ -20961,10 +20961,10 @@ _0802A398:
 _0802A39C:
 	.word 0x0000FFFF
 
-	thumb_func_start sub_0802A3A0
-sub_0802A3A0:
+	thumb_func_start DashRecords_GetBestTime
+DashRecords_GetBestTime:
 	push {lr}
-	bl sub_0802A304
+	bl DashRecords_FindIndex
 	ldr r1, _0802A3B8 @ =gGameState
 	lsls r0, r0, #2
 	movs r2, #0x98
@@ -20977,14 +20977,14 @@ sub_0802A3A0:
 _0802A3B8:
 	.word gGameState
 
-	thumb_func_start sub_0802A3BC
-sub_0802A3BC:
+	thumb_func_start DashRecords_GetFirstTimeToBeat
+DashRecords_GetFirstTimeToBeat:
 	push {r4, r5, lr}
 	adds r4, r0, #0
-	bl sub_0802A8E8
+	bl DashRecords_GetTargets
 	adds r5, r0, #0
 	adds r0, r4, #0
-	bl sub_0802A304
+	bl DashRecords_FindIndex
 	movs r1, #2
 	ldrsh r2, [r5, r1]
 	lsls r1, r2, #4
@@ -21015,10 +21015,10 @@ _0802A3F6:
 _0802A400:
 	.word gGameState
 
-	thumb_func_start sub_0802A404
-sub_0802A404:
+	thumb_func_start DashRecords_GetName
+DashRecords_GetName:
 	push {lr}
-	bl sub_0802A304
+	bl DashRecords_FindIndex
 	lsls r0, r0, #2
 	ldr r1, _0802A414 @ =0x030008CC
 	adds r0, r0, r1
@@ -21027,14 +21027,14 @@ sub_0802A404:
 _0802A414:
 	.word 0x030008CC
 
-	thumb_func_start sub_0802A418
-sub_0802A418:
+	thumb_func_start DashRecords_GetSecondTimeToBeat
+DashRecords_GetSecondTimeToBeat:
 	push {r4, r5, lr}
 	adds r4, r0, #0
-	bl sub_0802A8E8
+	bl DashRecords_GetTargets
 	adds r5, r0, #0
 	adds r0, r4, #0
-	bl sub_0802A304
+	bl DashRecords_FindIndex
 	movs r1, #6
 	ldrsh r2, [r5, r1]
 	lsls r1, r2, #4
@@ -21065,11 +21065,11 @@ _0802A452:
 _0802A45C:
 	.word gGameState
 
-	thumb_func_start sub_0802A460
-sub_0802A460:
+	thumb_func_start DashRecords_BeatsFirstTime
+DashRecords_BeatsFirstTime:
 	push {r4, lr}
 	adds r4, r1, #0
-	bl sub_0802A3BC
+	bl DashRecords_GetFirstTimeToBeat
 	cmp r0, r4
 	bgt _0802A470
 	movs r0, #0
@@ -21081,11 +21081,11 @@ _0802A472:
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_0802A478
-sub_0802A478:
+	thumb_func_start DashRecords_SetBestTime
+DashRecords_SetBestTime:
 	push {r4, lr}
 	adds r4, r1, #0
-	bl sub_0802A304
+	bl DashRecords_FindIndex
 	ldr r1, _0802A494 @ =gGameState
 	lsls r0, r0, #2
 	movs r2, #0x98
@@ -21099,11 +21099,11 @@ sub_0802A478:
 _0802A494:
 	.word gGameState
 
-	thumb_func_start sub_0802A498
-sub_0802A498:
+	thumb_func_start DashRecords_SetName
+DashRecords_SetName:
 	push {r4, lr}
 	adds r4, r1, #0
-	bl sub_0802A304
+	bl DashRecords_FindIndex
 	ldr r1, _0802A4C0 @ =gGameState
 	lsls r0, r0, #2
 	movs r2, #0xbf
@@ -21124,14 +21124,14 @@ _0802A4AC:
 _0802A4C0:
 	.word gGameState
 
-	thumb_func_start sub_0802A4C4
-sub_0802A4C4:
+	thumb_func_start DashRecords_BestBeatsFirstTarget
+DashRecords_BestBeatsFirstTarget:
 	push {r4, r5, lr}
 	adds r4, r0, #0
-	bl sub_0802A8E8
+	bl DashRecords_GetTargets
 	adds r5, r0, #0
 	adds r0, r4, #0
-	bl sub_0802A304
+	bl DashRecords_FindIndex
 	movs r1, #2
 	ldrsh r2, [r5, r1]
 	lsls r1, r2, #4
@@ -21163,11 +21163,11 @@ _0802A506:
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_0802A50C
-sub_0802A50C:
+	thumb_func_start DashRecords_BeatsSecondTime
+DashRecords_BeatsSecondTime:
 	push {r4, lr}
 	adds r4, r1, #0
-	bl sub_0802A418
+	bl DashRecords_GetSecondTimeToBeat
 	cmp r0, r4
 	bgt _0802A51C
 	movs r0, #0
@@ -21179,30 +21179,30 @@ _0802A51E:
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_0802A524
-sub_0802A524:
+	thumb_func_start DashRecords_StoreBestTime
+DashRecords_StoreBestTime:
 	push {lr}
-	bl sub_0802A478
+	bl DashRecords_SetBestTime
 	pop {r0}
 	bx r0
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_0802A530
-sub_0802A530:
+	thumb_func_start DashRecords_StoreName
+DashRecords_StoreName:
 	push {lr}
-	bl sub_0802A498
+	bl DashRecords_SetName
 	pop {r0}
 	bx r0
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_0802A53C
-sub_0802A53C:
+	thumb_func_start DashRecords_BestBeatsSecondTarget
+DashRecords_BestBeatsSecondTarget:
 	push {r4, r5, lr}
 	adds r4, r0, #0
-	bl sub_0802A8E8
+	bl DashRecords_GetTargets
 	adds r5, r0, #0
 	adds r0, r4, #0
-	bl sub_0802A304
+	bl DashRecords_FindIndex
 	movs r1, #6
 	ldrsh r2, [r5, r1]
 	lsls r1, r2, #4
@@ -21234,15 +21234,15 @@ _0802A57E:
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_0802A584
-sub_0802A584:
+	thumb_func_start DashRecords_AllBeatFirstTarget
+DashRecords_AllBeatFirstTarget:
 	push {r4, r5, lr}
 	ldr r5, _0802A59C @ =0x08549A84
 	movs r4, #0
 _0802A58A:
 	movs r1, #0
 	ldrsh r0, [r5, r1]
-	bl sub_0802A4C4
+	bl DashRecords_BestBeatsFirstTarget
 	cmp r0, #0
 	bne _0802A5A0
 	movs r0, #0
@@ -21261,15 +21261,15 @@ _0802A5AA:
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_0802A5B0
-sub_0802A5B0:
+	thumb_func_start DashRecords_AllBeatSecondTarget
+DashRecords_AllBeatSecondTarget:
 	push {r4, r5, lr}
 	ldr r5, _0802A5C8 @ =0x08549A84
 	movs r4, #0
 _0802A5B6:
 	movs r1, #0
 	ldrsh r0, [r5, r1]
-	bl sub_0802A53C
+	bl DashRecords_BestBeatsSecondTarget
 	cmp r0, #0
 	bne _0802A5CC
 	movs r0, #0
@@ -21288,8 +21288,8 @@ _0802A5D6:
 	pop {r1}
 	bx r1
 
-	thumb_func_start GlobalState_sub_0802A5DC
-GlobalState_sub_0802A5DC:
+	thumb_func_start DashRecords_Reset
+DashRecords_Reset:
 	push {r4, r5, r6, r7, lr}
 	ldr r2, _0802A61C @ =0x08549A84
 	ldr r0, _0802A620 @ =gGameState
@@ -21328,8 +21328,8 @@ _0802A61C:
 _0802A620:
 	.word gGameState
 
-	thumb_func_start sub_0802A624
-sub_0802A624:
+	thumb_func_start LinkPlay_CheckTimeLimit
+LinkPlay_CheckTimeLimit:
 	push {r4, r5, r6, lr}
 	ldr r4, _0802A650 @ =gGameState
 	movs r0, #0x92
@@ -21345,8 +21345,8 @@ sub_0802A624:
 	ldr r0, _0802A658 @ =0x00008C9E
 	cmp r2, r0
 	ble _0802A67C
-	bl sub_0802961C
-	bl sub_0802957C
+	bl LinkPlay_SetFinished
+	bl LinkPlay_RequestQuit
 	ldr r0, _0802A65C @ =0x00008C9F
 	str r0, [r5]
 	b _0802A67C
@@ -21383,8 +21383,8 @@ _0802A684:
 _0802A688:
 	.word gLevelState
 
-	thumb_func_start sub_0802A68C
-sub_0802A68C:
+	thumb_func_start Dash_UpdateTimer
+Dash_UpdateTimer:
 	push {lr}
 	ldr r0, _0802A6B8 @ =0x03000BDC
 	ldr r0, [r0]
@@ -21415,8 +21415,8 @@ _0802A6BC:
 _0802A6C0:
 	.word 0x00008C9F
 
-	thumb_func_start sub_0802A6C4
-sub_0802A6C4:
+	thumb_func_start Dash_InitTimer
+Dash_InitTimer:
 	push {r4, r5, r6, r7, lr}
 	sub sp, #8
 	ldr r6, _0802A708 @ =0x03000BDC
@@ -21455,8 +21455,8 @@ _0802A708:
 _0802A70C:
 	.word 0x0300002C
 
-	thumb_func_start sub_0802A710
-sub_0802A710:
+	thumb_func_start LinkPlay_DrawPartner
+LinkPlay_DrawPartner:
 	push {r4, r5, lr}
 	sub sp, #4
 	ldr r0, _0802A74C @ =0x03000BDC
@@ -21513,7 +21513,7 @@ _0802A770:
 	ldrsh r0, [r0, r1]
 	movs r1, #1
 	movs r2, #0
-	bl sub_0800B4F0
+	bl Sprite_CopyAttributes
 _0802A78A:
 	ldr r0, _0802A7B4 @ =0x03000BDC
 	ldr r2, [r0]
@@ -21532,7 +21532,7 @@ _0802A78A:
 	movs r1, #0xa0
 	movs r2, #0xf
 	movs r3, #0
-	bl sub_08008F68
+	bl Sprite_Draw
 	b _0802A7CA
 	.hword 0x0000 @ alignment padding
 _0802A7B4:
@@ -21545,7 +21545,7 @@ _0802A7BC:
 	movs r1, #0xa0
 	movs r2, #0x12
 	movs r3, #0
-	bl sub_08008F68
+	bl Sprite_Draw
 _0802A7CA:
 	ldr r4, _0802A828 @ =0x03000BDC
 	ldr r0, [r4]
@@ -21623,7 +21623,7 @@ _0802A850:
 	ldrsh r0, [r0, r1]
 	movs r1, #1
 	movs r2, #0
-	bl sub_0800B4F0
+	bl Sprite_CopyAttributes
 	ldr r0, [r4]
 	adds r0, #0xe8
 	movs r2, #0
@@ -21646,7 +21646,7 @@ _0802A87E:
 	movs r1, #0xa0
 	movs r2, #0x2a
 	movs r3, #0
-	bl sub_08008F68
+	bl Sprite_Draw
 	b _0802A8BC
 	.hword 0x0000 @ alignment padding
 _0802A8A0:
@@ -21662,7 +21662,7 @@ _0802A8A8:
 	movs r1, #0xa0
 	movs r2, #0x27
 	movs r3, #0
-	bl sub_08008F68
+	bl Sprite_Draw
 _0802A8BC:
 	ldr r0, _0802A8E0 @ =0x03000BDC
 	ldr r0, [r0]
@@ -21687,10 +21687,10 @@ _0802A8E0:
 _0802A8E4:
 	.word gGameState
 
-	thumb_func_start sub_0802A8E8
-sub_0802A8E8:
+	thumb_func_start DashRecords_GetTargets
+DashRecords_GetTargets:
 	push {lr}
-	bl sub_0802A304
+	bl DashRecords_FindIndex
 	adds r1, r0, #0
 	lsls r0, r1, #1
 	adds r0, r0, r1
@@ -21703,8 +21703,8 @@ sub_0802A8E8:
 _0802A900:
 	.word 0x08549A84
 
-	thumb_func_start sub_0802A904
-sub_0802A904:
+	thumb_func_start Dash_DrawGetSetGo
+Dash_DrawGetSetGo:
 	push {r4, r5, lr}
 	sub sp, #8
 	ldr r4, _0802A9D8 @ =0x03000BDC
@@ -21766,7 +21766,7 @@ sub_0802A904:
 	ldrsh r0, [r0, r2]
 	movs r1, #1
 	movs r2, #0
-	bl sub_0800B4F0
+	bl Sprite_CopyAttributes
 _0802A986:
 	ldr r1, [r4]
 	adds r0, r1, #0
@@ -21805,7 +21805,7 @@ _0802A986:
 	movs r3, #0
 	ldrsh r2, [r2, r3]
 	movs r3, #0x40
-	bl sub_08008F68
+	bl Sprite_Draw
 	b _0802AA00
 _0802A9D8:
 	.word 0x03000BDC
@@ -21826,15 +21826,15 @@ _0802A9E4:
 	movs r3, #0
 	ldrsh r2, [r2, r3]
 	movs r3, #0
-	bl sub_08008F68
+	bl Sprite_Draw
 _0802AA00:
 	add sp, #8
 	pop {r4, r5}
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_0802AA08
-sub_0802AA08:
+	thumb_func_start Dash_DrawTimesUp
+Dash_DrawTimesUp:
 	push {r4, r5, lr}
 	ldr r5, _0802AAA4 @ =0x03000BDC
 	ldr r0, [r5]
@@ -21882,7 +21882,7 @@ sub_0802AA08:
 	ldrsh r0, [r3, r1]
 	movs r1, #1
 	movs r2, #0
-	bl sub_0800B4F0
+	bl Sprite_CopyAttributes
 _0802AA6C:
 	ldr r2, [r5]
 	adds r3, r2, #0
@@ -21908,7 +21908,7 @@ _0802AA6C:
 	movs r3, #0
 	ldrsh r2, [r2, r3]
 	movs r3, #0x40
-	bl sub_08008F68
+	bl Sprite_Draw
 	b _0802AAC8
 	.hword 0x0000 @ alignment padding
 _0802AAA4:
@@ -21928,15 +21928,15 @@ _0802AAB0:
 	movs r3, #0
 	ldrsh r2, [r2, r3]
 	movs r3, #0
-	bl sub_08008F68
+	bl Sprite_Draw
 _0802AAC8:
 	pop {r4, r5}
 	pop {r0}
 	bx r0
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_0802AAD0
-sub_0802AAD0:
+	thumb_func_start DashLink_IsPointVisible
+DashLink_IsPointVisible:
 	push {lr}
 	adds r3, r1, #0
 	ldr r1, _0802AAF4 @ =gBackground
@@ -21966,8 +21966,8 @@ _0802AAFE:
 	bx r1
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_0802AB04
-sub_0802AB04:
+	thumb_func_start LinkPlay_SendReceive
+LinkPlay_SendReceive:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -21979,20 +21979,20 @@ sub_0802AB04:
 	adds r0, #0x93
 	movs r6, #0
 	strb r6, [r0]
-	bl sub_08014FAC
+	bl Link_GetPlayerId
 	mov r8, r0
 	ldr r0, [r7]
 	adds r0, #0xb8
 	movs r1, #0x10
 	mov r2, r8
-	bl sub_08014F00
+	bl Link_QueuePacket
 	ldr r0, [r7]
 	adds r0, #0xa8
 	movs r5, #1
 	mov r1, r8
 	subs r2, r5, r1
 	movs r1, #0x10
-	bl sub_08014F00
+	bl Link_QueuePacket
 	ldr r4, _0802AC8C @ =gGameState
 	movs r2, #0x91
 	lsls r2, r2, #2
@@ -22002,14 +22002,14 @@ sub_0802AB04:
 	adds r1, #0xc7
 	ldrb r1, [r1]
 	lsrs r1, r1, #5
-	bl sub_0802B474
+	bl LinkPlay_PackActor
 	str r0, [sp]
 	ldr r0, [r4]
 	ldr r1, [r7]
 	adds r1, #0xb7
 	ldrb r1, [r1]
 	lsrs r1, r1, #5
-	bl sub_0802B474
+	bl LinkPlay_PackActor
 	str r0, [sp, #4]
 	ldr r0, [r7]
 	adds r0, #0x8c
@@ -22154,7 +22154,7 @@ _0802AC56:
 	ldr r0, [r0]
 	movs r6, #6
 	ldrsh r0, [r0, r6]
-	bl sub_08030B74
+	bl Room_IsBonusRoom
 	adds r1, r0, #0
 	cmp r1, #0
 	bne _0802ACBA
@@ -22184,13 +22184,13 @@ _0802AC9C:
 	ldr r0, [r0]
 	movs r7, #6
 	ldrsh r0, [r0, r7]
-	bl sub_08030B74
+	bl Room_IsBonusRoom
 	adds r2, r0, #0
 	cmp r2, #0
 	beq _0802ACCC
 _0802ACBA:
 	movs r0, #0
-	bl sub_08030140
+	bl BonusRoom_Quit
 	b _0802ACD6
 	.hword 0x0000 @ alignment padding
 _0802ACC4:
@@ -22225,7 +22225,7 @@ _0802ACD6:
 	cmp r1, r0
 	beq _0802AD0C
 	adds r0, r1, #0
-	bl sub_0800A790
+	bl Sprite_DestroyByIndex
 	ldr r0, [r4]
 	adds r0, #0xcc
 	ldr r1, _0802AD68 @ =0x0000FFFF
@@ -22244,7 +22244,7 @@ _0802AD0C:
 	ldr r1, _0802AD6C @ =0x0300013C
 	ldr r2, [r1]
 	movs r1, #0x1e
-	bl sub_0800B4F0
+	bl Sprite_CopyAttributes
 _0802AD2C:
 	ldr r4, _0802AD64 @ =0x03000BDC
 	ldr r2, [r4]
@@ -22265,7 +22265,7 @@ _0802AD2C:
 	bne _0802AD50
 	b _0802AEB8
 _0802AD50:
-	bl sub_0800A790
+	bl Sprite_DestroyByIndex
 	ldr r0, [r4]
 	adds r4, r7, #0
 	adds r1, r0, r4
@@ -22355,7 +22355,7 @@ _0802ADCA:
 	ldr r1, _0802AE1C @ =0x0300013C
 	ldr r2, [r1]
 	movs r1, #0x1f
-	bl sub_0800B4F0
+	bl Sprite_CopyAttributes
 _0802AE04:
 	ldr r0, [r7]
 	add r0, sl
@@ -22363,7 +22363,7 @@ _0802AE04:
 	ldrsh r0, [r0, r7]
 	mov r2, sb
 	lsls r1, r2, #8
-	bl sub_0800B584
+	bl Sprite_SetFrame
 	b _0802AE48
 	.hword 0x0000 @ alignment padding
 _0802AE18:
@@ -22383,7 +22383,7 @@ _0802AE20:
 	cmp r1, r0
 	beq _0802AE48
 	adds r0, r1, #0
-	bl sub_0800A790
+	bl Sprite_DestroyByIndex
 	ldr r0, [r7]
 	movs r2, #0x85
 	lsls r2, r2, #1
@@ -22398,7 +22398,7 @@ _0802AE48:
 	ldrsh r0, [r0, r3]
 	lsls r2, r4, #8
 	adds r1, r5, #0
-	bl sub_0800B538
+	bl Sprite_SetAnimFrame
 	ldr r3, [r7]
 	adds r0, r3, #0
 	adds r0, #0xa8
@@ -22432,7 +22432,7 @@ _0802AE48:
 	lsls r2, r4, #8
 	movs r3, #0x80
 	orrs r3, r6
-	bl sub_08008F68
+	bl Sprite_Draw
 _0802AEA2:
 	ldr r0, [r7]
 	adds r0, #0xcc
@@ -22443,7 +22443,7 @@ _0802AEA2:
 	movs r3, #0x80
 	orrs r6, r3
 	adds r3, r6, #0
-	bl sub_08008F68
+	bl Sprite_Draw
 _0802AEB8:
 	ldr r4, _0802AF90 @ =0x03000BDC
 	ldr r2, [r4]
@@ -22481,7 +22481,7 @@ _0802AEE2:
 	cmp r1, r0
 	beq _0802AF0A
 	adds r0, r1, #0
-	bl sub_0800A790
+	bl Sprite_DestroyByIndex
 	ldr r0, [r4]
 	adds r0, #0xce
 	ldr r1, _0802AF94 @ =0x0000FFFF
@@ -22500,7 +22500,7 @@ _0802AF0A:
 	ldr r1, _0802AF98 @ =0x0300013C
 	ldr r2, [r1]
 	movs r1, #0x1e
-	bl sub_0800B4F0
+	bl Sprite_CopyAttributes
 _0802AF2A:
 	ldr r0, _0802AF90 @ =0x03000BDC
 	ldr r2, [r0]
@@ -22552,7 +22552,7 @@ _0802AF60:
 	ldr r1, _0802AF98 @ =0x0300013C
 	ldr r2, [r1]
 	movs r1, #0x1e
-	bl sub_0800B4F0
+	bl Sprite_CopyAttributes
 	b _0802AFBE
 _0802AF90:
 	.word 0x03000BDC
@@ -22566,7 +22566,7 @@ _0802AF9C:
 	ldr r1, _0802AFAC @ =0x0300013C
 	ldr r2, [r1]
 	movs r1, #0x3c
-	bl sub_0800B4F0
+	bl Sprite_CopyAttributes
 	b _0802AFBE
 _0802AFAC:
 	.word 0x0300013C
@@ -22576,7 +22576,7 @@ _0802AFB0:
 	ldr r1, _0802B11C @ =0x0300013C
 	ldr r2, [r1]
 	movs r1, #0x1f
-	bl sub_0800B4F0
+	bl Sprite_CopyAttributes
 _0802AFBE:
 	ldr r7, _0802B120 @ =0x03000BDC
 	ldr r0, [r7]
@@ -22587,7 +22587,7 @@ _0802AFBE:
 	ands r4, r1
 	lsls r2, r4, #8
 	adds r1, r5, #0
-	bl sub_0800B538
+	bl Sprite_SetAnimFrame
 	ldr r1, [r7]
 	adds r0, r1, #0
 	adds r0, #0xae
@@ -22644,7 +22644,7 @@ _0802B006:
 	adds r1, r5, #0
 	adds r2, r4, #0
 	adds r3, r6, #0
-	bl sub_08008F68
+	bl Sprite_Draw
 _0802B046:
 	ldr r1, _0802B120 @ =0x03000BDC
 	ldr r0, [r1]
@@ -22730,12 +22730,12 @@ _0802B092:
 	ldrsh r0, [r2, r4]
 	movs r1, #1
 	movs r2, #0
-	bl sub_0800B4F0
+	bl Sprite_CopyAttributes
 	ldr r0, _0802B128 @ =gPlayerActor
 	ldr r1, [r0]
 	ldr r0, [r1]
 	ldr r1, [r1, #4]
-	bl sub_0804E868
+	bl Barrels_GetNearestAt
 _0802B0FC:
 	ldr r1, _0802B120 @ =0x03000BDC
 	ldr r2, [r1]
@@ -22810,7 +22810,7 @@ _0802B176:
 	ldr r1, [r1]
 	movs r2, #6
 	ldrsh r1, [r1, r2]
-	bl sub_0802B5D8
+	bl LinkPlay_UnpackActor
 	ldr r4, _0802B3C0 @ =0x03000BDC
 	ldr r1, [r4]
 	adds r1, #0xa7
@@ -22894,7 +22894,7 @@ _0802B218:
 	bne _0802B238
 	mov r0, r8
 	adds r1, r7, #0
-	bl sub_0802AAD0
+	bl DashLink_IsPointVisible
 	cmp r0, #0
 	bne _0802B246
 _0802B238:
@@ -23046,7 +23046,7 @@ _0802B338:
 	bne _0802B356
 	mov r0, sl
 	mov r1, sb
-	bl sub_0802AAD0
+	bl DashLink_IsPointVisible
 	cmp r0, #0
 	bne _0802B364
 _0802B356:
@@ -23151,7 +23151,7 @@ _0802B3EC:
 	str r0, [r4]
 	adds r0, r5, #0
 	adds r0, #0x98
-	bl sub_08014F6C
+	bl Link_BuildPacket
 	ldr r2, [r6]
 	adds r4, r2, #0
 	adds r4, #0xe4
@@ -23182,7 +23182,7 @@ _0802B43C:
 	movs r1, #0x78
 	subs r1, r1, r2
 	movs r2, #0x50
-	bl sub_08008F68
+	bl Sprite_Draw
 _0802B458:
 	add sp, #8
 	pop {r3, r4, r5}
@@ -23199,8 +23199,8 @@ _0802B46C:
 _0802B470:
 	.word 0x030000A0
 
-	thumb_func_start sub_0802B474
-sub_0802B474:
+	thumb_func_start LinkPlay_PackActor
+LinkPlay_PackActor:
 	push {lr}
 	adds r3, r0, #0
 	adds r2, r1, #0
@@ -23373,8 +23373,8 @@ _0802B5D4:
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_0802B5D8
-sub_0802B5D8:
+	thumb_func_start LinkPlay_UnpackActor
+LinkPlay_UnpackActor:
 	push {lr}
 	adds r2, r1, #0
 	subs r0, #0xe
@@ -23504,8 +23504,8 @@ _0802B700:
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_0802B704
-sub_0802B704:
+	thumb_func_start Level_SetClearedByLeadKong
+Level_SetClearedByLeadKong:
 	push {lr}
 	ldr r0, _0802B718 @ =gGameState
 	adds r1, r0, #0
@@ -23534,8 +23534,8 @@ _0802B71E:
 _0802B734:
 	.word gBackground
 
-	thumb_func_start sub_0802B738
-sub_0802B738:
+	thumb_func_start BossLevel_SetDefeated
+BossLevel_SetDefeated:
 	push {r4, lr}
 	ldr r1, _0802B74C @ =gGameState
 	adds r0, r1, #0
@@ -23609,8 +23609,8 @@ _0802B7B4:
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_0802B7B8
-sub_0802B7B8:
+	thumb_func_start BossLevel_Init
+BossLevel_Init:
 	push {r4, r5, lr}
 	ldr r1, _0802B7E0 @ =0x03000BE0
 	movs r0, #0
@@ -23671,8 +23671,8 @@ _0802B814:
 _0802B828:
 	.word gLevelState
 
-	thumb_func_start PlayerKong_sub_0802B82C
-PlayerKong_sub_0802B82C:
+	thumb_func_start BossLevel_PlayersFrozen
+BossLevel_PlayersFrozen:
 	push {lr}
 	ldr r0, _0802B848 @ =gLevelState
 	ldr r0, [r0]
@@ -23697,8 +23697,8 @@ _0802B84E:
 	bx r1
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_0802B854
-sub_0802B854:
+	thumb_func_start BossLevel_Update
+BossLevel_Update:
 	push {r4, r5, lr}
 	sub sp, #4
 	movs r4, #0
@@ -23737,7 +23737,7 @@ _0802B884:
 _0802B8A4:
 	cmp r4, #0
 	beq _0802B8AC
-	bl sub_0802CA10
+	bl BossLevel_StartFight
 _0802B8AC:
 	ldr r0, _0802B8CC @ =gBackground
 	ldr r0, [r0]
@@ -23752,7 +23752,7 @@ _0802B8BA:
 	beq _0802B8C4
 	b _0802B9B6
 _0802B8C4:
-	bl sub_080CECE4
+	bl KilnFx_Disable
 	b _0802B9B6
 	.hword 0x0000 @ alignment padding
 _0802B8CC:
@@ -23760,9 +23760,9 @@ _0802B8CC:
 _0802B8D0:
 	cmp r4, #0
 	beq _0802B8D8
-	bl sub_0802CA10
+	bl BossLevel_StartFight
 _0802B8D8:
-	bl sub_0802CA80
+	bl BossLevel_GetPhase
 	cmp r0, #0
 	bne _0802B8FA
 	ldr r0, _0802B914 @ =gActorFreeze
@@ -23800,12 +23800,12 @@ _0802B91C:
 _0802B920:
 	cmp r4, #0
 	beq _0802B928
-	bl sub_0802BE94
+	bl BossLevel_InitVictory
 _0802B928:
 	ldr r1, _0802B934 @ =0x03000480
 	movs r0, #0
 	strb r0, [r1]
-	bl sub_0802BEDC
+	bl BossLevel_UpdateVictory
 	b _0802B9B6
 _0802B934:
 	.word 0x03000480
@@ -23817,7 +23817,7 @@ _0802B940:
 	ldr r1, _0802B94C @ =0x03000480
 	movs r0, #0
 	strb r0, [r1]
-	bl sub_0802C918
+	bl BossLevel_UpdateKRoolEntry
 	b _0802B9B6
 _0802B94C:
 	.word 0x03000480
@@ -23832,7 +23832,7 @@ _0802B95A:
 	ldr r0, [r0]
 	movs r1, #6
 	ldrsh r0, [r0, r1]
-	bl sub_080282AC
+	bl WorldTable_GetKremkoinId
 	adds r4, r0, #0
 	bl Kremkoin_IsCollected
 	cmp r0, #0
@@ -23854,24 +23854,24 @@ _0802B988:
 _0802B98C:
 	cmp r4, #0
 	beq _0802B994
-	bl sub_0802BA20
+	bl BossLevel_InitIntro
 _0802B994:
 	ldr r1, _0802B9A0 @ =0x03000480
 	movs r0, #0
 	strb r0, [r1]
-	bl sub_0802BAB8
+	bl BossLevel_UpdateIntro
 	b _0802B9B6
 _0802B9A0:
 	.word 0x03000480
 _0802B9A4:
 	cmp r4, #0
 	beq _0802B9AC
-	bl sub_0802C488
+	bl BossLevel_InitDialog
 _0802B9AC:
 	ldr r1, _0802B9C0 @ =0x03000480
 	movs r0, #0
 	strb r0, [r1]
-	bl sub_0802C51C
+	bl BossLevel_UpdateDialog
 _0802B9B6:
 	add sp, #4
 	pop {r4, r5}
@@ -23904,8 +23904,8 @@ _0802B9E4:
 _0802B9E8:
 	.word 0x03000BE0
 
-	thumb_func_start sub_0802B9EC
-sub_0802B9EC:
+	thumb_func_start BossLevel_InitTimer
+BossLevel_InitTimer:
 	push {r4, lr}
 	sub sp, #8
 	ldr r4, _0802BA1C @ =gLevelState
@@ -23932,8 +23932,8 @@ sub_0802B9EC:
 _0802BA1C:
 	.word gLevelState
 
-	thumb_func_start sub_0802BA20
-sub_0802BA20:
+	thumb_func_start BossLevel_InitIntro
+BossLevel_InitIntro:
 	push {r4, r5, lr}
 	ldr r4, _0802BA50 @ =0x03000BE0
 	movs r0, #0x58
@@ -23973,7 +23973,7 @@ _0802BA66:
 	ldr r0, _0802BA84 @ =0x00000151
 	ldr r1, _0802BA88 @ =0x0300016C
 	ldr r1, [r1]
-	bl sub_08006C48
+	bl Actor_FindByClass
 	adds r1, r0, #0
 	cmp r1, #0
 	beq _0802BA8C
@@ -23997,7 +23997,7 @@ _0802BA92:
 	str r0, [r1, #8]
 	b _0802BAAE
 _0802BA98:
-	bl sub_080CDBFC
+	bl RoomFxOverlay_Free
 	ldr r4, _0802BAB4 @ =0x030001A8
 	ldr r0, [r4]
 	cmp r0, #0
@@ -24013,8 +24013,8 @@ _0802BAAE:
 _0802BAB4:
 	.word 0x030001A8
 
-	thumb_func_start sub_0802BAB8
-sub_0802BAB8:
+	thumb_func_start BossLevel_UpdateIntro
+BossLevel_UpdateIntro:
 	push {r4, r5, r6, r7, lr}
 	sub sp, #4
 	movs r6, #0
@@ -24042,7 +24042,7 @@ _0802BACE:
 	bne _0802BB00
 	movs r0, #0x78
 	movs r1, #0
-	bl sub_08000498
+	bl Camera_SetOffset
 	b _0802BB06
 _0802BAF4:
 	.word 0x03000BE0
@@ -24052,7 +24052,7 @@ _0802BAFC:
 	.word gBackground
 _0802BB00:
 	movs r0, #4
-	bl sub_0800044C
+	bl Camera_SetStyle
 _0802BB06:
 	ldr r1, _0802BB20 @ =0x03000BE0
 	ldr r0, [r1]
@@ -24117,9 +24117,9 @@ _0802BB80:
 _0802BB84:
 	cmp r6, #0
 	beq _0802BB8C
-	bl sub_080CECF4
+	bl KilnFx_Enable
 _0802BB8C:
-	bl sub_080CED04
+	bl KilnFx_SetIntensity
 	cmp r0, #0
 	bne _0802BB96
 	b _0802BE88
@@ -24135,7 +24135,7 @@ _0802BBA4:
 	ldr r0, _0802BBF4 @ =0x00000151
 	ldr r1, _0802BBF8 @ =0x0300016C
 	ldr r1, [r1]
-	bl sub_08006C48
+	bl Actor_FindByClass
 	ldr r1, _0802BBFC @ =0x03000BE0
 	ldr r2, [r1]
 	ldr r1, [r0, #8]
@@ -24242,12 +24242,12 @@ _0802BC54:
 _0802BC6E:
 	movs r0, #0xe0
 	adds r1, r4, #0
-	bl sub_08005B9C
-	bl sub_0805275C
+	bl Actor_Spawn
+	bl NpcCranky_Find
 	movs r1, #1
-	bl sub_08005364
+	bl Actor_SetDespawnShape
 _0802BC80:
-	bl sub_0805275C
+	bl NpcCranky_Find
 	adds r4, r0, #0
 	movs r3, #0
 	ldr r0, _0802BCC4 @ =gPlayerActor
@@ -24360,7 +24360,7 @@ _0802BD4C:
 _0802BD50:
 	.word gTerrain
 _0802BD54:
-	bl sub_0805275C
+	bl NpcCranky_Find
 	adds r5, r0, #0
 	ldr r0, _0802BD94 @ =gPlayerActor
 	ldr r0, [r0]
@@ -24381,7 +24381,7 @@ _0802BD6A:
 	ldr r0, [r0]
 	movs r3, #6
 	ldrsh r0, [r0, r3]
-	bl sub_08022978
+	bl Room_GetArea
 	cmp r0, #7
 	bhi _0802BDDA
 	lsls r0, r0, #2
@@ -24438,7 +24438,7 @@ _0802BDDA:
 	subs r2, #0x20
 	adds r3, r7, #0
 	adds r0, r4, #0
-	bl sub_0800D624
+	bl DialogBox_CreateFromId
 	ldr r1, _0802BE24 @ =0x03000BE0
 	ldr r1, [r1]
 	str r0, [r1, #4]
@@ -24505,7 +24505,7 @@ _0802BE74:
 _0802BE78:
 	.word gLevelState
 _0802BE7C:
-	bl sub_08027F90
+	bl Level_StartLeaving
 _0802BE80:
 	ldr r0, _0802BE90 @ =0x03000BE0
 	ldr r1, [r0]
@@ -24520,8 +24520,8 @@ _0802BE88:
 _0802BE90:
 	.word 0x03000BE0
 
-	thumb_func_start sub_0802BE94
-sub_0802BE94:
+	thumb_func_start BossLevel_InitVictory
+BossLevel_InitVictory:
 	push {r4, lr}
 	movs r0, #2
 	movs r1, #0
@@ -24558,8 +24558,8 @@ _0802BED4:
 _0802BED8:
 	.word gBackground
 
-	thumb_func_start sub_0802BEDC
-sub_0802BEDC:
+	thumb_func_start BossLevel_UpdateVictory
+BossLevel_UpdateVictory:
 	push {r4, r5, r6, lr}
 	sub sp, #8
 	movs r4, #0
@@ -24761,7 +24761,7 @@ _0802C064:
 	cmp r0, #0xff
 	ble _0802C0A8
 	ldr r0, [r2, #0x50]
-	bl sub_0800D160
+	bl DialogBox_Close
 	ldr r1, [r5]
 	movs r0, #0x80
 	lsls r0, r0, #1
@@ -24807,7 +24807,7 @@ _0802C0BC:
 	ldr r0, [r0]
 	movs r3, #6
 	ldrsh r0, [r0, r3]
-	bl sub_08022978
+	bl Room_GetArea
 	cmp r0, #7
 	bhi _0802C122
 	lsls r0, r0, #2
@@ -24871,7 +24871,7 @@ _0802C122:
 	ldrsh r0, [r1, r2]
 	movs r1, #2
 	movs r2, #0
-	bl sub_0800B4F0
+	bl Sprite_CopyAttributes
 	adds r0, r5, #0
 	movs r1, #0x78
 	movs r2, #0x80
@@ -24900,7 +24900,7 @@ _0802C160:
 	ldr r0, [r0]
 	movs r3, #6
 	ldrsh r0, [r0, r3]
-	bl sub_08028214
+	bl WorldTable_FindIndexByRoom
 	ldr r1, _0802C1D4 @ =gGameState
 	lsls r0, r0, #2
 	adds r1, #0xc4
@@ -24917,7 +24917,7 @@ _0802C160:
 	beq _0802C1D8
 	ldr r0, [r2, #0x28]
 	ldr r1, [r2, #0x20]
-	bl sub_0800D328
+	bl Text_AtEnd
 	cmp r0, #0
 	beq _0802C1D8
 	ldr r0, [r6]
@@ -24970,7 +24970,7 @@ _0802C204:
 	movs r1, #0x18
 	movs r2, #0x88
 	movs r3, #0
-	bl sub_08008F68
+	bl Sprite_Draw
 	b _0802C47E
 	.hword 0x0000 @ alignment padding
 _0802C224:
@@ -25011,13 +25011,13 @@ _0802C22C:
 	ldrsh r0, [r1, r3]
 	movs r1, #2
 	movs r2, #0
-	bl sub_0800B4F0
+	bl Sprite_CopyAttributes
 	ldr r0, [r4]
 	movs r1, #0x12
 	ldrsh r0, [r0, r1]
 	movs r1, #2
 	movs r2, #0
-	bl sub_0800B4F0
+	bl Sprite_CopyAttributes
 _0802C28A:
 	ldr r4, _0802C340 @ =0x03000BE0
 	ldr r0, [r4]
@@ -25041,7 +25041,7 @@ _0802C28A:
 	movs r1, #0x18
 	movs r2, #0x88
 	movs r3, #0
-	bl sub_08008F68
+	bl Sprite_Draw
 	ldr r1, [r4]
 	movs r3, #0x18
 	ldrsh r0, [r1, r3]
@@ -25054,35 +25054,35 @@ _0802C28A:
 	subs r1, r1, r2
 	movs r2, #0x6c
 	movs r3, #0
-	bl sub_08008F68
+	bl Sprite_Draw
 	ldr r0, [r4]
 	movs r1, #0x10
 	ldrsh r0, [r0, r1]
 	movs r1, #0x96
 	movs r2, #0x90
 	movs r3, #0
-	bl sub_08008F68
+	bl Sprite_Draw
 	ldr r0, [r4]
 	movs r2, #0x12
 	ldrsh r0, [r0, r2]
 	movs r1, #0x3c
 	movs r2, #0x90
 	movs r3, #0
-	bl sub_08008F68
+	bl Sprite_Draw
 	ldr r0, [r4]
 	movs r3, #0x14
 	ldrsh r0, [r0, r3]
 	movs r1, #0xaa
 	movs r2, #0x84
 	movs r3, #0
-	bl sub_08008F68
+	bl Sprite_Draw
 	ldr r0, [r4]
 	movs r1, #0x16
 	ldrsh r0, [r0, r1]
 	movs r1, #0x50
 	movs r2, #0x84
 	movs r3, #0
-	bl sub_08008F68
+	bl Sprite_Draw
 	ldr r2, _0802C348 @ =gKeysNew
 	ldrh r1, [r2]
 	movs r0, #1
@@ -25163,7 +25163,7 @@ _0802C382:
 	movs r1, #0x18
 	movs r2, #0x88
 	movs r3, #0
-	bl sub_08008F68
+	bl Sprite_Draw
 	ldr r0, [r4]
 	ldr r0, [r0, #0x4c]
 	ldr r1, _0802C3E4 @ =gKeysNew
@@ -25172,7 +25172,7 @@ _0802C382:
 _0802C3CA:
 	cmp r0, #0
 	beq _0802C47E
-	bl sub_08027F90
+	bl Level_StartLeaving
 	ldr r1, [r4]
 	movs r0, #7
 	str r0, [r1, #0x28]
@@ -25228,7 +25228,7 @@ _0802C40A:
 	movs r1, #0x18
 	movs r2, #0x88
 	movs r3, #0
-	bl sub_08008F68
+	bl Sprite_Draw
 	ldr r0, [r4]
 	ldr r0, [r0, #0x4c]
 	ldr r1, _0802C468 @ =gKeysNew
@@ -25248,9 +25248,9 @@ _0802C464:
 _0802C468:
 	.word gKeysNew
 _0802C46C:
-	bl sub_0802E070
+	bl HudBananaCoin_Hide
 	bl BossVictory_Free
-	bl sub_0802B9EC
+	bl BossLevel_InitTimer
 	b _0802C47E
 _0802C47A:
 	bl BossVictory_Free
@@ -25261,8 +25261,8 @@ _0802C47E:
 	bx r0
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_0802C488
-sub_0802C488:
+	thumb_func_start BossLevel_InitDialog
+BossLevel_InitDialog:
 	push {r4, r5, lr}
 	ldr r4, _0802C4B8 @ =0x03000BE0
 	movs r0, #0x58
@@ -25303,7 +25303,7 @@ _0802C4CE:
 	ldr r0, _0802C4EC @ =0x00000151
 	ldr r1, _0802C4F0 @ =0x0300016C
 	ldr r1, [r1]
-	bl sub_08006C48
+	bl Actor_FindByClass
 	adds r1, r0, #0
 	cmp r1, #0
 	beq _0802C4F4
@@ -25323,7 +25323,7 @@ _0802C4F4:
 	str r5, [r0, #8]
 	b _0802C510
 _0802C4FA:
-	bl sub_080CDBFC
+	bl RoomFxOverlay_Free
 	ldr r4, _0802C518 @ =0x030001A8
 	ldr r0, [r4]
 	cmp r0, #0
@@ -25340,8 +25340,8 @@ _0802C510:
 _0802C518:
 	.word 0x030001A8
 
-	thumb_func_start sub_0802C51C
-sub_0802C51C:
+	thumb_func_start BossLevel_UpdateDialog
+BossLevel_UpdateDialog:
 	push {r4, r5, r6, lr}
 	sub sp, #4
 	movs r4, #0
@@ -25433,9 +25433,9 @@ _0802C5DC:
 _0802C5E0:
 	cmp r4, #0
 	beq _0802C5E8
-	bl sub_080CECF4
+	bl KilnFx_Enable
 _0802C5E8:
-	bl sub_080CED04
+	bl KilnFx_SetIntensity
 	cmp r0, #0
 	bne _0802C5F2
 	b _0802C8E0
@@ -25450,9 +25450,9 @@ _0802C5FC:
 _0802C600:
 	cmp r4, #0
 	beq _0802C608
-	bl sub_080CECF4
+	bl KilnFx_Enable
 _0802C608:
-	bl sub_080CED04
+	bl KilnFx_SetIntensity
 	cmp r0, #0
 	beq _0802C6D0
 	ldr r0, _0802C61C @ =0x03000BE0
@@ -25467,7 +25467,7 @@ _0802C620:
 	ldr r0, _0802C694 @ =0x00000151
 	ldr r1, _0802C698 @ =0x0300016C
 	ldr r1, [r1]
-	bl sub_08006C48
+	bl Actor_FindByClass
 	ldr r1, _0802C69C @ =0x03000BE0
 	ldr r2, [r1]
 	ldr r1, [r0, #8]
@@ -25505,7 +25505,7 @@ _0802C65C:
 	ldr r0, [r0]
 	movs r1, #6
 	ldrsh r0, [r0, r1]
-	bl sub_08028214
+	bl WorldTable_FindIndexByRoom
 	ldr r1, _0802C6A4 @ =gGameState
 	lsls r0, r0, #2
 	adds r1, #0xc4
@@ -25582,7 +25582,7 @@ _0802C6F0:
 	ldrsh r0, [r1, r2]
 	movs r1, #2
 	movs r2, #0
-	bl sub_0800B4F0
+	bl Sprite_CopyAttributes
 	ldr r4, _0802C818 @ =0x08549C92
 	movs r0, #3
 	bl RandomBelow
@@ -25599,7 +25599,7 @@ _0802C6F0:
 	ldr r0, [r0]
 	movs r1, #6
 	ldrsh r0, [r0, r1]
-	bl sub_08028284
+	bl WorldTable_GetListLast
 	ldr r1, [r5]
 	str r0, [r1, #0x20]
 	str r6, [r1, #0x24]
@@ -25617,7 +25617,7 @@ _0802C73C:
 	movs r2, #6
 	ldrsh r0, [r0, r2]
 	subs r1, #1
-	bl sub_08028294
+	bl WorldTable_GetListEntry
 	ldr r1, _0802C820 @ =gPlayerActor
 	ldr r4, [r1]
 	ldr r3, [r4]
@@ -25676,7 +25676,7 @@ _0802C7BE:
 	ldr r0, [r0, #0x4c]
 	cmp r0, #0
 	bne _0802C7DA
-	bl sub_08027F90
+	bl Level_StartLeaving
 	ldr r1, [r4]
 	movs r0, #7
 	str r0, [r1, #0x28]
@@ -25693,7 +25693,7 @@ _0802C7DA:
 	movs r1, #0x18
 	movs r2, #0x88
 	movs r3, #0
-	bl sub_08008F68
+	bl Sprite_Draw
 	ldr r0, _0802C830 @ =gFrameCount
 	ldr r0, [r0]
 	movs r1, #0x1f
@@ -25753,7 +25753,7 @@ _0802C854:
 	ldrsh r0, [r1, r4]
 	movs r1, #2
 	movs r2, #0
-	bl sub_0800B4F0
+	bl Sprite_CopyAttributes
 	ldr r4, _0802C8EC @ =0x08549C8C
 	movs r0, #3
 	bl RandomBelow
@@ -25789,7 +25789,7 @@ _0802C88C:
 	bl TextBox_Update
 	cmp r0, #0
 	beq _0802C8C4
-	bl sub_08027F90
+	bl Level_StartLeaving
 	ldr r1, [r4]
 	movs r0, #7
 	str r0, [r1, #0x28]
@@ -25805,7 +25805,7 @@ _0802C8C4:
 	movs r1, #0x18
 	movs r2, #0x88
 	movs r3, #0
-	bl sub_08008F68
+	bl Sprite_Draw
 _0802C8E0:
 	add sp, #4
 	pop {r4, r5, r6}
@@ -25837,8 +25837,8 @@ Frontend_Alloc:
 _0802C914:
 	.word 0x03000BE0
 
-	thumb_func_start sub_0802C918
-sub_0802C918:
+	thumb_func_start BossLevel_UpdateKRoolEntry
+BossLevel_UpdateKRoolEntry:
 	push {r4, r5, r6, lr}
 	movs r6, #0
 	ldr r5, _0802C948 @ =0x03000BE0
@@ -25920,10 +25920,10 @@ _0802C9AA:
 	eors r5, r0
 	adds r0, r4, #0
 	adds r2, r5, #0
-	bl sub_08092234
+	bl KRool_Spawn
 	adds r4, r0, #0
 	movs r1, #1
-	bl sub_08005364
+	bl Actor_SetDespawnShape
 	ldr r0, [r4, #0x6c]
 	ldr r1, _0802C9F8 @ =0xFFFBFFFF
 	ands r0, r1
@@ -25932,13 +25932,13 @@ _0802C9C6:
 	ldr r0, _0802C9FC @ =0x0300016C
 	ldr r1, [r0]
 	movs r0, #0xd3
-	bl sub_08006C48
+	bl Actor_FindByClass
 	adds r4, r0, #0
-	bl sub_08095520
+	bl KRool_ResetEntry
 	cmp r0, #0
 	beq _0802CA08
 	adds r0, r4, #0
-	bl sub_08005D88
+	bl Actor_Destroy
 	ldr r0, _0802CA00 @ =0x03000BE0
 	ldr r1, [r0]
 	movs r0, #1
@@ -25965,8 +25965,8 @@ _0802CA08:
 	bx r0
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_0802CA10
-sub_0802CA10:
+	thumb_func_start BossLevel_StartFight
+BossLevel_StartFight:
 	push {lr}
 	ldr r0, _0802CA30 @ =gBackground
 	ldr r0, [r0]
@@ -26004,32 +26004,32 @@ _0802CA48:
 	beq _0802CA64
 	b _0802CA7A
 _0802CA52:
-	bl sub_08096BD8
+	bl Krow_StartFight
 	b _0802CA7A
 _0802CA58:
-	bl sub_0808BA80
+	bl Kleever_StartFight
 	b _0802CA7A
 _0802CA5E:
-	bl sub_08098E00
+	bl Kudgel_StartFight
 	b _0802CA7A
 _0802CA64:
-	bl sub_080922F0
+	bl KRool_StartFight
 	b _0802CA7A
 _0802CA6A:
-	bl sub_08086A60
+	bl KerozeneHead_StartFight
 	b _0802CA7A
 _0802CA70:
-	bl sub_080897E8
+	bl KingZing_StartFight
 	b _0802CA7A
 _0802CA76:
-	bl sub_08090594
+	bl KreepyKrow_StartFight
 _0802CA7A:
 	pop {r0}
 	bx r0
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_0802CA80
-sub_0802CA80:
+	thumb_func_start BossLevel_GetPhase
+BossLevel_GetPhase:
 	ldr r0, _0802CA88 @ =gLevelState
 	ldr r0, [r0]
 	ldr r0, [r0, #0x68]
@@ -26037,8 +26037,8 @@ sub_0802CA80:
 _0802CA88:
 	.word gLevelState
 
-	thumb_func_start sub_0802CA8C
-sub_0802CA8C:
+	thumb_func_start Room_IsBossRoom
+Room_IsBossRoom:
 	push {lr}
 	cmp r0, #0x1a
 	beq _0802CAC0
@@ -26078,15 +26078,15 @@ _0802CAC6:
 	bx r1
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_0802CACC
-sub_0802CACC:
+	thumb_func_start Actor_FloatOnWaterSurface
+Actor_FloatOnWaterSurface:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, _0802CB20 @ =gBackground
 	ldr r0, [r0]
 	movs r1, #6
 	ldrsh r0, [r0, r1]
-	bl sub_0802733C
+	bl Room_IsMainLevel
 	cmp r0, #0
 	beq _0802CB18
 	ldr r0, _0802CB24 @ =gLevelState
@@ -26210,7 +26210,7 @@ _0802CBB6:
 WaterLevel_IsSubmerged:
 	push {r4, lr}
 	adds r4, r0, #0
-	bl sub_0802CBE4
+	bl Room_HasWaterLevel
 	cmp r0, #0
 	beq _0802CBDC
 	ldr r0, _0802CBD8 @ =gLevelState
@@ -26230,8 +26230,8 @@ _0802CBDE:
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_0802CBE4
-sub_0802CBE4:
+	thumb_func_start Room_HasWaterLevel
+Room_HasWaterLevel:
 	push {lr}
 	ldr r0, _0802CC0C @ =gBackground
 	ldr r0, [r0]
@@ -26330,7 +26330,7 @@ _0802CC86:
 	adds r0, #0x80
 	ldr r0, [r0]
 	adds r1, r5, #0
-	bl sub_0801E1CC
+	bl Motion_SetSpeedScale
 	ldr r0, [r4, #0x18]
 	cmp r0, #0
 	beq _0802CCA0
@@ -26482,8 +26482,8 @@ _0802CDA8:
 _0802CDAC:
 	.word gLevelState
 
-	thumb_func_start sub_0802CDB0
-sub_0802CDB0:
+	thumb_func_start Hud_Init
+Hud_Init:
 	push {r4, r5, r6, lr}
 	ldr r4, _0802CF0C @ =0x03000594
 	movs r0, #0x96
@@ -26501,14 +26501,14 @@ sub_0802CDB0:
 	movs r1, #8
 	bl AllocA
 	str r0, [r4]
-	bl sub_0802D404
+	bl HudFly_Init
 	ldr r0, [r4]
 	adds r0, #0x14
 	bl HudPanel_Init
 	movs r0, #0
 	bl HudKremkoin_Init
 	movs r0, #1
-	bl sub_0802D7BC
+	bl HudKremkoin_SetCountMode
 	ldr r4, _0802CF18 @ =0x03000BE8
 	movs r0, #0xdc
 	lsls r0, r0, #1
@@ -26520,14 +26520,14 @@ sub_0802CDB0:
 	adds r0, r0, r1
 	bl HudPanel_Init
 	movs r0, #0
-	bl sub_0802DA34
+	bl HudDkCoin_Init
 	adds r6, r4, #0
 	movs r5, #0
 	movs r4, #0xe
 _0802CE14:
 	ldr r0, [r6]
 	adds r0, r0, r5
-	bl sub_0802D404
+	bl HudFly_Init
 	adds r5, #0x14
 	subs r4, #1
 	cmp r4, #0
@@ -26537,14 +26537,14 @@ _0802CE14:
 	movs r1, #8
 	bl AllocA
 	str r0, [r4]
-	bl sub_0802D404
+	bl HudFly_Init
 	ldr r0, [r4]
 	adds r0, #0x14
 	bl HudPanel_Init
 	movs r0, #0
-	bl sub_0802E80C
+	bl HudGoldenFeather_Init
 	movs r0, #1
-	bl sub_0802E870
+	bl HudGoldenFeather_SetMode
 	ldr r4, _0802CF20 @ =gHudBananaCoin
 	movs r0, #0x8c
 	movs r1, #8
@@ -26560,7 +26560,7 @@ _0802CE14:
 _0802CE66:
 	ldr r0, [r6]
 	adds r0, r0, r5
-	bl sub_0802D404
+	bl HudFly_Init
 	adds r5, #0x14
 	subs r4, #1
 	cmp r4, #0
@@ -26589,23 +26589,23 @@ _0802CE66:
 	adds r2, #0x68
 	ldr r1, _0802CF30 @ =0x0000FFFF
 	strh r1, [r2]
-	bl sub_0802D404
+	bl HudFly_Init
 	ldr r0, [r4]
 	adds r0, #0x14
 	bl HudPanel_Init
 	movs r0, #0
-	bl sub_0802DD34
+	bl HudPhoto_Init
 	ldr r4, _0802CF34 @ =0x03000BFC
 	movs r0, #0x64
 	movs r1, #8
 	bl AllocA
 	str r0, [r4]
-	bl sub_0802D404
+	bl HudFly_Init
 	ldr r0, [r4]
 	adds r0, #0x14
 	bl HudPanel_Init
 	movs r0, #0
-	bl sub_0802F11C
+	bl HudBanner_Init
 	ldr r4, _0802CF38 @ =gHudEnemyCount
 	movs r0, #0x54
 	movs r1, #8
@@ -26617,7 +26617,7 @@ _0802CE66:
 	ldr r0, _0802CF3C @ =0x030001DC
 	movs r1, #0
 	ldrsh r0, [r0, r1]
-	bl sub_08030A54
+	bl BonusRoom_FindRecord
 	adds r2, r0, #0
 	cmp r2, #0
 	bne _0802CF40
@@ -26688,7 +26688,7 @@ Hud_Update:
 	ldr r0, [r0]
 	movs r1, #6
 	ldrsh r0, [r0, r1]
-	bl Hud_sub_08028520
+	bl Hud_IsHiddenInRoom
 	cmp r0, #0
 	beq _0802CFA8
 	movs r2, #0x80
@@ -26732,7 +26732,7 @@ _0802CFD0:
 _0802CFD2:
 	strh r0, [r1]
 _0802CFD4:
-	bl Hud_sub_0802E20C
+	bl HudBananas_Update
 	bl HudAnimalIcon_Update
 	ldr r0, _0802D014 @ =gGameState
 	movs r2, #0
@@ -26741,13 +26741,13 @@ _0802CFD4:
 	beq _0802D00E
 	bl HudLives_Update
 	bl HudKongLetters_Update
-	bl Hud_sub_0802D820
-	bl Hud_sub_0802DB10
-	bl Hud_sub_0802E8CC
+	bl HudKremkoin_Update
+	bl HudDkCoin_Update
+	bl HudGoldenFeather_Update
 	bl HudBananaCoin_Update
-	bl Hud_sub_0802DDE4
-	bl Hud_sub_0802F17C
-	bl Hud_sub_0802EF04
+	bl HudPhoto_Update
+	bl HudBanner_Update
+	bl HudPrize_Update
 	bl HudEnemyCount_Update
 _0802D00E:
 	pop {r0}
@@ -26756,12 +26756,12 @@ _0802D00E:
 _0802D014:
 	.word gGameState
 
-	thumb_func_start sub_0802D018
-sub_0802D018:
+	thumb_func_start HudAnimalIcon_Hide
+HudAnimalIcon_Hide:
 	push {r4, lr}
 	ldr r4, _0802D034 @ =0x03000620
 	adds r0, r4, #0
-	bl sub_0800A764
+	bl Sprite_Free
 	subs r0, r4, #4
 	movs r1, #0
 	strb r1, [r0]
@@ -26807,7 +26807,7 @@ _0802D04A:
 	ldrsb r0, [r1, r0]
 	movs r1, #1
 	movs r2, #0
-	bl sub_0800B4F0
+	bl Sprite_CopyAttributes
 	ldr r1, [r4, #0x54]
 	movs r0, #0xa0
 	lsls r0, r0, #5
@@ -26877,7 +26877,7 @@ _0802D0F2:
 	beq _0802D10E
 	adds r0, r4, #0
 	adds r0, #0x50
-	bl sub_0800A764
+	bl Sprite_Free
 	adds r1, r4, #0
 	adds r1, #0x64
 	movs r0, #0
@@ -26917,7 +26917,7 @@ _0802D132:
 	ldr r2, [r4, #0x58]
 	asrs r2, r2, #8
 	movs r3, #0
-	bl sub_08008F68
+	bl Sprite_Draw
 _0802D154:
 	ldrb r1, [r5]
 	adds r0, r4, #0
@@ -26975,7 +26975,7 @@ _0802D1B2:
 	movs r2, #0x80
 	lsls r2, r2, #9
 	bl PlaySfx
-	bl HudLives_sub_0802EBAC
+	bl HudLives_TakeOne
 _0802D1C2:
 	adds r4, #8
 	subs r5, #1
@@ -27053,7 +27053,7 @@ _0802D236:
 	ldrsh r0, [r1, r2]
 	movs r1, #1
 	movs r2, #0
-	bl sub_0800B4F0
+	bl Sprite_CopyAttributes
 	mov r4, r8
 	adds r4, #0x18
 	movs r5, #1
@@ -27065,7 +27065,7 @@ _0802D256:
 	ldrsh r0, [r4, r3]
 	movs r1, #1
 	movs r2, #0
-	bl sub_0800B4F0
+	bl Sprite_CopyAttributes
 	adds r4, #2
 	subs r5, #1
 	cmp r5, #0
@@ -27095,7 +27095,7 @@ _0802D272:
 	bgt _0802D318
 	movs r7, #0x16
 	ldrsh r0, [r3, r7]
-	bl sub_0800A790
+	bl Sprite_DestroyByIndex
 	ldr r0, _0802D2EC @ =0x0000FFFF
 	mov r1, r8
 	strh r0, [r1, #0x16]
@@ -27108,7 +27108,7 @@ _0802D272:
 _0802D2B8:
 	movs r3, #0
 	ldrsh r0, [r4, r3]
-	bl sub_0800A790
+	bl Sprite_DestroyByIndex
 	ldrh r0, [r4]
 	orrs r0, r6
 	strh r0, [r4]
@@ -27168,7 +27168,7 @@ _0802D318:
 	subs r2, #4
 	movs r1, #0xcb
 	movs r3, #0
-	bl sub_08008F68
+	bl Sprite_Draw
 	movs r3, #0x16
 	ldrsh r0, [r7, r3]
 	movs r1, #0x40
@@ -27219,7 +27219,7 @@ _0802D380:
 	adds r2, #2
 	adds r1, r6, #0
 	adds r3, r7, #0
-	bl sub_08008F68
+	bl Sprite_Draw
 	movs r1, #0
 	ldrsh r0, [r4, r1]
 	mov r2, r8
@@ -27230,7 +27230,7 @@ _0802D380:
 	subs r2, #0x30
 	lsls r2, r2, #8
 	movs r1, #0
-	bl sub_0800B538
+	bl Sprite_SetAnimFrame
 	adds r6, #9
 	adds r5, #1
 	mov r3, r8
@@ -27253,7 +27253,7 @@ _0802D3D2:
 	movs r1, #0
 	movs r2, #0
 	movs r3, #0x40
-	bl sub_08008F68
+	bl Sprite_Draw
 	adds r4, #2
 	adds r5, #1
 	cmp r5, #1
@@ -27274,8 +27274,8 @@ _0802D3FC:
 _0802D400:
 	.word gGameState
 
-	thumb_func_start sub_0802D404
-sub_0802D404:
+	thumb_func_start HudFly_Init
+HudFly_Init:
 	movs r1, #0
 	strb r1, [r0]
 	ldr r1, _0802D410 @ =0x0000FFFF
@@ -27285,8 +27285,8 @@ sub_0802D404:
 _0802D410:
 	.word 0x0000FFFF
 
-	thumb_func_start sub_0802D414
-sub_0802D414:
+	thumb_func_start HudFly_Start
+HudFly_Start:
 	push {r4, r5, r6, lr}
 	ldr r5, [sp, #0x10]
 	movs r6, #0
@@ -27362,7 +27362,7 @@ HudPanel_Init:
 	str r1, [r0, #0x24]
 	movs r1, #0
 	str r1, [r0, #0x28]
-	bl HudPanel_sub_0802D544
+	bl HudPanel_ClearText
 	pop {r0}
 	bx r0
 	.hword 0x0000 @ alignment padding
@@ -27427,7 +27427,7 @@ _0802D508:
 	movs r4, #0
 	str r4, [r5, #0x1c]
 	adds r0, r5, #0
-	bl HudPanel_sub_0802D544
+	bl HudPanel_ClearText
 	str r4, [r5, #0x34]
 _0802D51E:
 	ldr r0, [r5, #0xc]
@@ -27452,8 +27452,8 @@ _0802D53E:
 	pop {r0}
 	bx r0
 
-	thumb_func_start HudPanel_sub_0802D544
-HudPanel_sub_0802D544:
+	thumb_func_start HudPanel_ClearText
+HudPanel_ClearText:
 	push {lr}
 	movs r1, #0
 	str r1, [r0, #0x34]
@@ -27478,8 +27478,8 @@ _0802D55A:
 _0802D56C:
 	.word 0x0000FFFF
 
-	thumb_func_start sub_0802D570
-sub_0802D570:
+	thumb_func_start HudFly_FollowPanel
+HudFly_FollowPanel:
 	push {r4, lr}
 	ldrh r4, [r1, #0x12]
 	strh r4, [r0, #0x38]
@@ -27503,8 +27503,8 @@ sub_0802D570:
 _0802D598:
 	.word 0x0000FFFF
 
-	thumb_func_start sub_0802D59C
-sub_0802D59C:
+	thumb_func_start HudPanel_DrawText
+HudPanel_DrawText:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -27559,7 +27559,7 @@ _0802D5DA:
 	ldrsh r0, [r4, r1]
 	movs r1, #1
 	movs r2, #0
-	bl sub_0800B4F0
+	bl Sprite_CopyAttributes
 _0802D606:
 	adds r7, #1
 	cmp r7, sb
@@ -27613,7 +27613,7 @@ _0802D64A:
 	ldrsh r0, [r4, r3]
 	movs r1, #0xb0
 	lsls r1, r1, #4
-	bl sub_0800B584
+	bl Sprite_SetFrame
 	b _0802D690
 _0802D66C:
 	.word 0x0000FFFF
@@ -27624,7 +27624,7 @@ _0802D670:
 	ldrsh r0, [r4, r1]
 	movs r1, #0xa0
 	lsls r1, r1, #4
-	bl sub_0800B584
+	bl Sprite_SetFrame
 	b _0802D690
 _0802D682:
 	movs r2, #0
@@ -27632,14 +27632,14 @@ _0802D682:
 	ldrb r1, [r6]
 	subs r1, #0x30
 	lsls r1, r1, #8
-	bl sub_0800B584
+	bl Sprite_SetFrame
 _0802D690:
 	movs r3, #0
 	ldrsh r0, [r4, r3]
 	adds r1, r5, #0
 	mov r2, sl
 	movs r3, #0
-	bl sub_08008F68
+	bl Sprite_Draw
 _0802D69E:
 	adds r5, #9
 	ldrb r0, [r6]
@@ -27668,7 +27668,7 @@ _0802D6B2:
 	ldr r3, [r4, #0x30]
 	adds r2, r2, r3
 	movs r3, #0
-	bl sub_08008F68
+	bl Sprite_Draw
 _0802D6D4:
 	add sp, #4
 	pop {r3, r4, r5}
@@ -27679,8 +27679,8 @@ _0802D6D4:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_0802D6E4
-sub_0802D6E4:
+	thumb_func_start HudFly_DrawIcon
+HudFly_DrawIcon:
 	push {lr}
 	adds r2, r0, #0
 	ldrb r0, [r2]
@@ -27698,7 +27698,7 @@ sub_0802D6E4:
 	movs r3, #6
 	ldrsh r2, [r2, r3]
 	movs r3, #0
-	bl sub_08008F68
+	bl Sprite_Draw
 _0802D70A:
 	pop {r0}
 	bx r0
@@ -27727,8 +27727,8 @@ _0802D72E:
 	bx r1
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_0802D734
-sub_0802D734:
+	thumb_func_start HudKremkoin_Show
+HudKremkoin_Show:
 	push {lr}
 	ldr r0, _0802D750 @ =gHudKremkoin
 	ldr r2, [r0]
@@ -27739,7 +27739,7 @@ sub_0802D734:
 	ldr r1, _0802D754 @ =0x0000FFFF
 	strh r1, [r0]
 	str r3, [r2, #0x44]
-	bl sub_0802D914
+	bl HudKremkoin_CreateSprites
 	pop {r0}
 	bx r0
 _0802D750:
@@ -27797,8 +27797,8 @@ _0802D7B2:
 _0802D7B8:
 	.word gHudKremkoin
 
-	thumb_func_start sub_0802D7BC
-sub_0802D7BC:
+	thumb_func_start HudKremkoin_SetCountMode
+HudKremkoin_SetCountMode:
 	ldr r1, _0802D7C4 @ =gHudKremkoin
 	ldr r1, [r1]
 	str r0, [r1, #0x68]
@@ -27835,7 +27835,7 @@ HudKremkoin_Collect:
 	str r1, [sp]
 	adds r1, r4, #0
 	adds r2, r5, #0
-	bl sub_0802D414
+	bl HudFly_Start
 	ldr r0, [r6]
 	mov r1, r8
 	str r1, [r0, #0x64]
@@ -27851,8 +27851,8 @@ _0802D818:
 _0802D81C:
 	.word gCamera
 
-	thumb_func_start Hud_sub_0802D820
-Hud_sub_0802D820:
+	thumb_func_start HudKremkoin_Update
+HudKremkoin_Update:
 	push {r4, r5, lr}
 	ldr r4, _0802D880 @ =gHudKremkoin
 	ldr r1, [r4]
@@ -27867,7 +27867,7 @@ Hud_sub_0802D820:
 	ldr r1, [r4]
 	adds r0, r1, #0
 	adds r0, #0x14
-	bl sub_0802D570
+	bl HudFly_FollowPanel
 	ldr r0, [r4]
 	ldr r0, [r0, #0x64]
 	bl Kremkoin_SetCollected
@@ -27880,7 +27880,7 @@ _0802D84A:
 	ldr r0, [r0, #0x48]
 	cmp r0, #3
 	bne _0802D868
-	bl sub_080304C0
+	bl BonusRoom_IsLeaving
 	cmp r0, #0
 	bne _0802D868
 	bl BonusRoom_Exit
@@ -27929,7 +27929,7 @@ _0802D8B2:
 _0802D8BA:
 	bl Kremkoins_Count
 	adds r4, r0, #0
-	bl sub_0802D9D8
+	bl Kremkoins_CountSpent
 	subs r4, r4, r0
 	ldr r0, [r5]
 	adds r0, #0x5c
@@ -27947,11 +27947,11 @@ _0802D8D0:
 	cmp r1, r0
 	beq _0802D8EA
 	adds r0, r2, #0
-	bl sub_0802D914
+	bl HudKremkoin_CreateSprites
 _0802D8EA:
 	ldr r0, [r4]
 	adds r0, #0x14
-	bl sub_0802D59C
+	bl HudPanel_DrawText
 _0802D8F2:
 	ldr r4, _0802D910 @ =gHudKremkoin
 	ldr r1, [r4]
@@ -27960,9 +27960,9 @@ _0802D8F2:
 	beq _0802D90A
 	adds r0, r1, #0
 	adds r0, #0x12
-	bl sub_0802D914
+	bl HudKremkoin_CreateSprites
 	ldr r0, [r4]
-	bl sub_0802D6E4
+	bl HudFly_DrawIcon
 _0802D90A:
 	pop {r4, r5}
 	pop {r0}
@@ -27970,8 +27970,8 @@ _0802D90A:
 _0802D910:
 	.word gHudKremkoin
 
-	thumb_func_start sub_0802D914
-sub_0802D914:
+	thumb_func_start HudKremkoin_CreateSprites
+HudKremkoin_CreateSprites:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	movs r0, #0
@@ -27997,12 +27997,12 @@ _0802D92E:
 	ldrsh r0, [r4, r1]
 	movs r1, #3
 	movs r2, #0
-	bl sub_0800B538
+	bl Sprite_SetAnimFrame
 	movs r1, #0
 	ldrsh r0, [r4, r1]
 	movs r1, #1
 	movs r2, #0
-	bl sub_0800B4F0
+	bl Sprite_CopyAttributes
 _0802D958:
 	pop {r4, r5}
 	pop {r0}
@@ -28046,7 +28046,7 @@ _0802D994:
 	thumb_func_start Room_IsKremkoinCollected
 Room_IsKremkoinCollected:
 	push {lr}
-	bl sub_080282F4
+	bl Room_GetKremkoinId
 	adds r1, r0, #0
 	movs r0, #1
 	rsbs r0, r0, #0
@@ -28082,8 +28082,8 @@ _0802D9CA:
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_0802D9D8
-sub_0802D9D8:
+	thumb_func_start Kremkoins_CountSpent
+Kremkoins_CountSpent:
 	push {r4, lr}
 	movs r4, #0
 	movs r0, #0xa
@@ -28121,8 +28121,8 @@ _0802DA18:
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_0802DA20
-sub_0802DA20:
+	thumb_func_start HudKremkoin_StayShown
+HudKremkoin_StayShown:
 	ldr r0, _0802DA30 @ =0x03000BE8
 	ldr r0, [r0]
 	movs r1, #0xb0
@@ -28134,8 +28134,8 @@ sub_0802DA20:
 _0802DA30:
 	.word 0x03000BE8
 
-	thumb_func_start sub_0802DA34
-sub_0802DA34:
+	thumb_func_start HudDkCoin_Init
+HudDkCoin_Init:
 	push {lr}
 	cmp r0, #4
 	bhi _0802DA68
@@ -28168,8 +28168,8 @@ _0802DA68:
 _0802DA6C:
 	.word 0x03000BE8
 
-	thumb_func_start sub_0802DA70
-sub_0802DA70:
+	thumb_func_start HudDkCoin_Collect
+HudDkCoin_Collect:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -28223,7 +28223,7 @@ _0802DAAC:
 	adds r0, #4
 	str r0, [sp]
 	adds r0, r4, #0
-	bl sub_0802D414
+	bl HudFly_Start
 	ldr r0, [r6]
 	lsls r1, r5, #2
 	movs r2, #0xbe
@@ -28252,8 +28252,8 @@ _0802DB00:
 	bx r0
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start Hud_sub_0802DB10
-Hud_sub_0802DB10:
+	thumb_func_start HudDkCoin_Update
+HudDkCoin_Update:
 	push {r4, r5, r6, r7, lr}
 	ldr r0, _0802DBF4 @ =0x03000BE8
 	ldr r4, [r0]
@@ -28273,7 +28273,7 @@ _0802DB1A:
 	lsls r1, r1, #1
 	adds r0, r0, r1
 	adds r1, r4, #0
-	bl sub_0802D570
+	bl HudFly_FollowPanel
 	ldr r0, [r5]
 	lsls r1, r6, #2
 	movs r2, #0xbe
@@ -28281,7 +28281,7 @@ _0802DB1A:
 	adds r0, r0, r2
 	adds r0, r0, r1
 	ldr r0, [r0]
-	bl sub_0802DCAC
+	bl DkCoin_SetCollected
 _0802DB4C:
 	adds r4, #0x14
 	adds r6, #1
@@ -28300,10 +28300,10 @@ _0802DB4C:
 	ldr r0, [r0]
 	cmp r0, #3
 	bne _0802DBB0
-	bl sub_08030034
+	bl DkCoin_IsAllowedHere
 	cmp r0, #0
 	beq _0802DB84
-	bl sub_080304C0
+	bl BonusRoom_IsLeaving
 	cmp r0, #0
 	bne _0802DB84
 	bl BonusRoom_Exit
@@ -28324,7 +28324,7 @@ _0802DB84:
 	bgt _0802DBB0
 	cmp r0, #0x9f
 	blt _0802DBB0
-	bl sub_080304C0
+	bl BonusRoom_IsLeaving
 	cmp r0, #0
 	bne _0802DBB0
 	bl BonusRoom_Exit
@@ -28337,7 +28337,7 @@ _0802DBB0:
 	ldr r0, [r0]
 	cmp r0, #0
 	beq _0802DC42
-	bl sub_0802DD04
+	bl DkCoin_CountCollected
 	adds r4, r0, #0
 	ldr r0, [r5]
 	movs r2, #0xba
@@ -28398,7 +28398,7 @@ _0802DC36:
 	movs r2, #0x96
 	lsls r2, r2, #1
 	adds r0, r0, r2
-	bl sub_0802D59C
+	bl HudPanel_DrawText
 _0802DC42:
 	ldr r0, _0802DC68 @ =0x03000BE8
 	ldr r4, [r0]
@@ -28434,15 +28434,15 @@ _0802DC6C:
 	ldrsh r0, [r4, r2]
 	movs r1, #1
 	movs r2, #0
-	bl sub_0800B538
+	bl Sprite_SetAnimFrame
 	movs r1, #0x12
 	ldrsh r0, [r4, r1]
 	movs r1, #1
 	movs r2, #0
-	bl sub_0800B4F0
+	bl Sprite_CopyAttributes
 _0802DC96:
 	adds r0, r4, #0
-	bl sub_0802D6E4
+	bl HudFly_DrawIcon
 _0802DC9C:
 	adds r4, #0x14
 	subs r6, #1
@@ -28453,8 +28453,8 @@ _0802DC9C:
 	bx r0
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_0802DCAC
-sub_0802DCAC:
+	thumb_func_start DkCoin_SetCollected
+DkCoin_SetCollected:
 	lsrs r3, r0, #3
 	movs r1, #7
 	ands r1, r0
@@ -28470,8 +28470,8 @@ sub_0802DCAC:
 _0802DCC4:
 	.word gGameState
 
-	thumb_func_start sub_0802DCC8
-sub_0802DCC8:
+	thumb_func_start DkCoin_IsCollected
+DkCoin_IsCollected:
 	lsrs r3, r0, #3
 	movs r1, #7
 	ands r1, r0
@@ -28487,17 +28487,17 @@ sub_0802DCC8:
 _0802DCE0:
 	.word gGameState
 
-	thumb_func_start sub_0802DCE4
-sub_0802DCE4:
+	thumb_func_start DkCoin_IsCollectedInRoom
+DkCoin_IsCollectedInRoom:
 	push {lr}
-	bl sub_080282C4
+	bl LevelTable_GetDkCoinId
 	adds r1, r0, #0
 	movs r0, #1
 	rsbs r0, r0, #0
 	cmp r1, r0
 	beq _0802DCFC
 	adds r0, r1, #0
-	bl sub_0802DCC8
+	bl DkCoin_IsCollected
 	b _0802DCFE
 _0802DCFC:
 	movs r0, #0
@@ -28506,14 +28506,14 @@ _0802DCFE:
 	bx r1
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_0802DD04
-sub_0802DD04:
+	thumb_func_start DkCoin_CountCollected
+DkCoin_CountCollected:
 	push {r4, r5, lr}
 	movs r5, #0
 	movs r4, #0
 _0802DD0A:
 	adds r0, r4, #0
-	bl sub_0802DCC8
+	bl DkCoin_IsCollected
 	cmp r0, #0
 	beq _0802DD16
 	adds r5, #1
@@ -28526,8 +28526,8 @@ _0802DD16:
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_0802DD24
-sub_0802DD24:
+	thumb_func_start HudDkCoin_StayShown
+HudDkCoin_StayShown:
 	ldr r0, _0802DD30 @ =0x03000BF0
 	ldr r1, [r0]
 	movs r0, #4
@@ -28537,8 +28537,8 @@ sub_0802DD24:
 _0802DD30:
 	.word 0x03000BF0
 
-	thumb_func_start sub_0802DD34
-sub_0802DD34:
+	thumb_func_start HudPhoto_Init
+HudPhoto_Init:
 	push {lr}
 	cmp r0, #0
 	bne _0802DD4C
@@ -28557,8 +28557,8 @@ _0802DD4C:
 _0802DD50:
 	.word 0x03000BF0
 
-	thumb_func_start sub_0802DD54
-sub_0802DD54:
+	thumb_func_start HudPhoto_Collect
+HudPhoto_Collect:
 	push {r4, r5, r6, lr}
 	sub sp, #4
 	adds r6, r0, #0
@@ -28579,7 +28579,7 @@ sub_0802DD54:
 	ldr r4, [r0, #0x24]
 	subs r4, #2
 	str r4, [sp]
-	bl sub_0802D414
+	bl HudFly_Start
 	ldr r0, [r5]
 	str r6, [r0, #0x64]
 	add sp, #4
@@ -28591,8 +28591,8 @@ _0802DD8C:
 _0802DD90:
 	.word gCamera
 
-	thumb_func_start sub_0802DD94
-sub_0802DD94:
+	thumb_func_start Photo_CollectFromEnemy
+Photo_CollectFromEnemy:
 	push {r4, r5, lr}
 	adds r5, r0, #0
 	ldr r0, _0802DDE0 @ =gGameState
@@ -28605,23 +28605,23 @@ sub_0802DD94:
 	cmp r0, #0
 	beq _0802DDD8
 	adds r0, r5, #0
-	bl sub_0802DF18
+	bl Photo_GetIdFromEnemy
 	adds r4, r0, #0
 	movs r0, #1
 	rsbs r0, r0, #0
 	cmp r4, r0
 	beq _0802DDD8
 	adds r0, r4, #0
-	bl sub_0802FB40
+	bl Photo_IsTaken
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _0802DDD8
 	ldr r1, [r5]
 	ldr r2, [r5, #4]
 	adds r0, r4, #0
-	bl sub_0802DD54
+	bl HudPhoto_Collect
 	adds r0, r5, #0
-	bl sub_0802DFF8
+	bl Photo_ReleaseIcon
 _0802DDD8:
 	pop {r4, r5}
 	pop {r0}
@@ -28630,8 +28630,8 @@ _0802DDD8:
 _0802DDE0:
 	.word gGameState
 
-	thumb_func_start Hud_sub_0802DDE4
-Hud_sub_0802DDE4:
+	thumb_func_start HudPhoto_Update
+HudPhoto_Update:
 	push {r4, r5, lr}
 	ldr r4, _0802DE54 @ =0x03000BF0
 	ldr r1, [r4]
@@ -28646,10 +28646,10 @@ Hud_sub_0802DDE4:
 	ldr r1, [r4]
 	adds r0, r1, #0
 	adds r0, #0x14
-	bl sub_0802D570
+	bl HudFly_FollowPanel
 	ldr r0, [r4]
 	ldr r0, [r0, #0x64]
-	bl Hud_sub_0802FBD4
+	bl Photo_SetTaken
 	movs r2, #0x80
 	lsls r2, r2, #9
 	movs r0, #0xc1
@@ -28664,7 +28664,7 @@ _0802DE1A:
 	ldr r0, [r0, #0x48]
 	cmp r0, #0
 	beq _0802DE8E
-	bl sub_0802FC14
+	bl Photo_CountTaken
 	adds r4, r0, #0
 	ldr r0, [r5]
 	adds r0, #0x5c
@@ -28709,7 +28709,7 @@ _0802DE6A:
 _0802DE86:
 	ldr r0, [r4]
 	adds r0, #0x14
-	bl sub_0802D59C
+	bl HudPanel_DrawText
 _0802DE8E:
 	ldr r5, _0802DEB0 @ =0x03000BF0
 	ldr r1, [r5]
@@ -28742,17 +28742,17 @@ _0802DEB4:
 	ldrsh r0, [r1, r2]
 	movs r1, #0
 	movs r2, #0
-	bl sub_0800B538
+	bl Sprite_SetAnimFrame
 	ldr r0, [r5]
 	movs r1, #0x12
 	ldrsh r0, [r0, r1]
 	movs r1, #1
 	movs r2, #0
-	bl sub_0800B4F0
+	bl Sprite_CopyAttributes
 _0802DEE0:
 	ldr r0, _0802DEF0 @ =0x03000BF0
 	ldr r0, [r0]
-	bl sub_0802D6E4
+	bl HudFly_DrawIcon
 _0802DEE8:
 	pop {r4, r5}
 	pop {r0}
@@ -28761,8 +28761,8 @@ _0802DEE8:
 _0802DEF0:
 	.word 0x03000BF0
 
-	thumb_func_start sub_0802DEF4
-sub_0802DEF4:
+	thumb_func_start HudPhoto_IsShown
+HudPhoto_IsShown:
 	push {lr}
 	ldr r0, _0802DF0C @ =0x03000BF0
 	ldr r0, [r0]
@@ -28784,8 +28784,8 @@ _0802DF12:
 	bx r1
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_0802DF18
-sub_0802DF18:
+	thumb_func_start Photo_GetIdFromEnemy
+Photo_GetIdFromEnemy:
 	push {lr}
 	ldr r2, [r0, #0x10]
 	adds r0, r2, #0
@@ -28802,13 +28802,13 @@ _0802DF2C:
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_0802DF34
-sub_0802DF34:
+	thumb_func_start Photo_InitIconStub
+Photo_InitIconStub:
 	bx lr
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_0802DF38
-sub_0802DF38:
+	thumb_func_start Photo_DrawAboveEnemy
+Photo_DrawAboveEnemy:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -28824,12 +28824,12 @@ sub_0802DF38:
 	cmp r0, #0
 	beq _0802DFE6
 	adds r0, r6, #0
-	bl sub_0802DF18
+	bl Photo_GetIdFromEnemy
 	movs r7, #1
 	rsbs r7, r7, #0
 	cmp r0, r7
 	beq _0802DFE6
-	bl sub_0802FB40
+	bl Photo_IsTaken
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _0802DFE6
@@ -28862,7 +28862,7 @@ _0802DF9A:
 	ldrb r1, [r2, #0x10]
 	subs r1, #1
 	ldrb r2, [r2, #0x11]
-	bl sub_0800B4F0
+	bl Sprite_CopyAttributes
 	ldr r0, [r5]
 	adds r0, #0x68
 	movs r2, #0
@@ -28887,7 +28887,7 @@ _0802DF9A:
 	ldr r2, [r6, #4]
 	adds r2, r2, r3
 	movs r3, #0x80
-	bl sub_08008F68
+	bl Sprite_Draw
 _0802DFE6:
 	pop {r3}
 	mov r8, r3
@@ -28899,8 +28899,8 @@ _0802DFF0:
 _0802DFF4:
 	.word 0x03000BF0
 
-	thumb_func_start sub_0802DFF8
-sub_0802DFF8:
+	thumb_func_start Photo_ReleaseIcon
+Photo_ReleaseIcon:
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, _0802E03C @ =gGameState
@@ -28913,14 +28913,14 @@ sub_0802DFF8:
 	cmp r0, #0
 	beq _0802E036
 	adds r0, r4, #0
-	bl sub_0802DF18
+	bl Photo_GetIdFromEnemy
 	adds r1, r0, #0
 	movs r0, #1
 	rsbs r0, r0, #0
 	cmp r1, r0
 	beq _0802E036
 	adds r0, r1, #0
-	bl sub_0802FB40
+	bl Photo_IsTaken
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _0802E036
@@ -28953,7 +28953,7 @@ HudBananaCoin_Show:
 	strh r1, [r0]
 	movs r1, #2
 	str r1, [r2, #0x6c]
-	bl HudBananaCoin_sub_0802E1C0
+	bl HudBananaCoin_AnimateIcon
 	pop {r0}
 	bx r0
 	.hword 0x0000 @ alignment padding
@@ -28962,8 +28962,8 @@ _0802E068:
 _0802E06C:
 	.word 0x0000FFFF
 
-	thumb_func_start sub_0802E070
-sub_0802E070:
+	thumb_func_start HudBananaCoin_Hide
+HudBananaCoin_Hide:
 	ldr r0, _0802E080 @ =gHudBananaCoin
 	ldr r1, [r0]
 	movs r0, #3
@@ -29048,7 +29048,7 @@ _0802E0E4:
 	adds r0, #2
 	str r0, [sp]
 	adds r0, r4, #0
-	bl sub_0802D414
+	bl HudFly_Start
 	b _0802E118
 _0802E108:
 	.word gHudBananaCoin
@@ -29084,7 +29084,7 @@ _0802E128:
 	ldr r0, [r0]
 	adds r0, #0x3c
 	adds r1, r4, #0
-	bl sub_0802D570
+	bl HudFly_FollowPanel
 	bl BananaCoins_Add1
 _0802E14A:
 	adds r4, #0x14
@@ -29102,7 +29102,7 @@ _0802E14A:
 	cmp r1, r0
 	beq _0802E16C
 	adds r0, r2, #0
-	bl HudBananaCoin_sub_0802E1C0
+	bl HudBananaCoin_AnimateIcon
 _0802E16C:
 	ldr r0, [r4]
 	adds r0, #0x3c
@@ -29119,7 +29119,7 @@ _0802E16C:
 	bl IntToStr
 	ldr r0, [r4]
 	adds r0, #0x3c
-	bl sub_0802D59C
+	bl HudPanel_DrawText
 _0802E192:
 	ldr r4, [r4]
 	movs r5, #2
@@ -29129,9 +29129,9 @@ _0802E196:
 	beq _0802E1AA
 	adds r0, r4, #0
 	adds r0, #0x12
-	bl HudBananaCoin_sub_0802E1C0
+	bl HudBananaCoin_AnimateIcon
 	adds r0, r4, #0
-	bl sub_0802D6E4
+	bl HudFly_DrawIcon
 _0802E1AA:
 	adds r4, #0x14
 	subs r5, #1
@@ -29145,8 +29145,8 @@ _0802E1B8:
 _0802E1BC:
 	.word gGameState
 
-	thumb_func_start HudBananaCoin_sub_0802E1C0
-HudBananaCoin_sub_0802E1C0:
+	thumb_func_start HudBananaCoin_AnimateIcon
+HudBananaCoin_AnimateIcon:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	movs r0, #0
@@ -29172,20 +29172,20 @@ _0802E1DA:
 	ldrsh r0, [r4, r1]
 	movs r1, #0
 	movs r2, #0
-	bl sub_0800B538
+	bl Sprite_SetAnimFrame
 	movs r1, #0
 	ldrsh r0, [r4, r1]
 	movs r1, #1
 	movs r2, #0
-	bl sub_0800B4F0
+	bl Sprite_CopyAttributes
 _0802E204:
 	pop {r4, r5}
 	pop {r0}
 	bx r0
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start Hud_sub_0802E20C
-Hud_sub_0802E20C:
+	thumb_func_start HudBananas_Update
+HudBananas_Update:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -29224,7 +29224,7 @@ _0802E24C:
 	beq _0802E238
 	movs r6, #1
 _0802E252:
-	bl sub_080319E8
+	bl Banana_GetAnim
 	movs r1, #0x8d
 	lsls r1, r1, #1
 	cmp r0, r1
@@ -29260,7 +29260,7 @@ _0802E28A:
 _0802E290:
 	cmp r0, r1
 	bne _0802E2D2
-	bl sub_080319E8
+	bl Banana_GetAnim
 	lsls r0, r0, #0x10
 	asrs r0, r0, #0x10
 	bl Sprite_CreateDefault
@@ -29270,7 +29270,7 @@ _0802E290:
 	ldrsh r0, [r2, r3]
 	movs r1, #1
 	movs r2, #0
-	bl sub_0800B4F0
+	bl Sprite_CopyAttributes
 	mov r4, r8
 	adds r4, #0x2e
 	movs r5, #3
@@ -29282,7 +29282,7 @@ _0802E2B6:
 	ldrsh r0, [r4, r1]
 	movs r1, #1
 	movs r2, #0
-	bl sub_0800B4F0
+	bl Sprite_CopyAttributes
 	adds r4, #2
 	subs r5, #1
 	cmp r5, #0
@@ -29315,7 +29315,7 @@ _0802E2D2:
 	bgt _0802E35A
 	movs r2, #0x2c
 	ldrsh r0, [r3, r2]
-	bl sub_0800A790
+	bl Sprite_DestroyByIndex
 	ldr r0, _0802E350 @ =0x0000FFFF
 	mov r3, r8
 	strh r0, [r3, #0x2c]
@@ -29328,7 +29328,7 @@ _0802E2D2:
 _0802E31E:
 	movs r1, #0
 	ldrsh r0, [r4, r1]
-	bl sub_0800A790
+	bl Sprite_DestroyByIndex
 	ldrh r0, [r4]
 	orrs r0, r6
 	strh r0, [r4]
@@ -29367,7 +29367,7 @@ _0802E35A:
 	movs r3, #0
 	mov sb, r3
 	movs r4, #0
-	bl sub_080319E8
+	bl Banana_GetAnim
 	movs r1, #0x8d
 	lsls r1, r1, #1
 	cmp r0, r1
@@ -29382,7 +29382,7 @@ _0802E37C:
 	adds r2, r2, r4
 	movs r1, #0x14
 	movs r3, #0
-	bl sub_08008F68
+	bl Sprite_Draw
 	mov r3, r8
 	movs r1, #0x2c
 	ldrsh r0, [r3, r1]
@@ -29427,7 +29427,7 @@ _0802E3D2:
 	adds r2, #2
 	adds r1, r6, #0
 	mov r3, sb
-	bl sub_08008F68
+	bl Sprite_Draw
 	movs r1, #0
 	ldrsh r0, [r4, r1]
 	ldr r1, [r7]
@@ -29437,7 +29437,7 @@ _0802E3D2:
 	subs r2, #0x30
 	lsls r2, r2, #8
 	movs r1, #0
-	bl sub_0800B538
+	bl Sprite_SetAnimFrame
 	adds r6, #9
 	adds r5, #1
 	ldr r0, [r7]
@@ -29459,7 +29459,7 @@ _0802E420:
 	movs r1, #0
 	movs r2, #0
 	movs r3, #0x40
-	bl sub_08008F68
+	bl Sprite_Draw
 	adds r4, #2
 	adds r5, #1
 	cmp r5, #3
@@ -29547,7 +29547,7 @@ _0802E4C6:
 	ldrsh r0, [r1, r2]
 	movs r1, #1
 	movs r2, #0
-	bl sub_0800B4F0
+	bl Sprite_CopyAttributes
 	lsls r0, r4, #2
 	adds r1, r6, #0
 	adds r1, #0x40
@@ -29577,22 +29577,22 @@ _0802E4C6:
 	ldrsh r0, [r5, r7]
 	movs r1, #0
 	adds r2, r4, #0
-	bl sub_0800B538
+	bl Sprite_SetAnimFrame
 	movs r1, #0x36
 	ldrsh r0, [r5, r1]
 	movs r1, #1
 	adds r2, r4, #0
-	bl sub_0800B538
+	bl Sprite_SetAnimFrame
 	movs r2, #0x38
 	ldrsh r0, [r5, r2]
 	movs r1, #2
 	adds r2, r4, #0
-	bl sub_0800B538
+	bl Sprite_SetAnimFrame
 	movs r7, #0x3a
 	ldrsh r0, [r5, r7]
 	movs r1, #3
 	adds r2, r4, #0
-	bl sub_0800B538
+	bl Sprite_SetAnimFrame
 _0802E546:
 	ldr r3, _0802E58C @ =gKongLetters
 	movs r2, #0x80
@@ -29700,7 +29700,7 @@ _0802E5F6:
 _0802E600:
 	movs r1, #0
 	ldrsh r0, [r5, r1]
-	bl sub_0800A790
+	bl Sprite_DestroyByIndex
 	ldrh r0, [r5]
 	orrs r0, r6
 	strh r0, [r5]
@@ -29896,7 +29896,7 @@ _0802E756:
 	adds r4, r4, r2
 	movs r2, #0
 	ldrsh r0, [r4, r2]
-	bl sub_0800A790
+	bl Sprite_DestroyByIndex
 	ldr r0, _0802E7E0 @ =0x0000FFFF
 	strh r0, [r4]
 _0802E776:
@@ -29942,7 +29942,7 @@ _0802E7A6:
 	asrs r1, r1, #8
 	ldr r2, [r6]
 	asrs r2, r2, #8
-	bl sub_08008F68
+	bl Sprite_Draw
 _0802E7C8:
 	adds r6, #4
 	adds r4, #1
@@ -29960,8 +29960,8 @@ _0802E7DC:
 _0802E7E0:
 	.word 0x0000FFFF
 
-	thumb_func_start sub_0802E7E4
-sub_0802E7E4:
+	thumb_func_start HudGoldenFeather_Show
+HudGoldenFeather_Show:
 	push {lr}
 	ldr r0, _0802E804 @ =0x03000BF4
 	ldr r2, [r0]
@@ -29974,7 +29974,7 @@ sub_0802E7E4:
 	movs r1, #2
 	rsbs r1, r1, #0
 	str r1, [r2, #0x44]
-	bl sub_0802E9B8
+	bl HudGoldenFeather_CreateSprites
 	pop {r0}
 	bx r0
 _0802E804:
@@ -29982,8 +29982,8 @@ _0802E804:
 _0802E808:
 	.word 0x0000FFFF
 
-	thumb_func_start sub_0802E80C
-sub_0802E80C:
+	thumb_func_start HudGoldenFeather_Init
+HudGoldenFeather_Init:
 	push {lr}
 	cmp r0, #6
 	bhi _0802E866
@@ -30032,8 +30032,8 @@ _0802E866:
 _0802E86C:
 	.word 0x03000BF4
 
-	thumb_func_start sub_0802E870
-sub_0802E870:
+	thumb_func_start HudGoldenFeather_SetMode
+HudGoldenFeather_SetMode:
 	ldr r1, _0802E878 @ =0x03000BF4
 	ldr r1, [r1]
 	str r0, [r1, #0x68]
@@ -30041,8 +30041,8 @@ sub_0802E870:
 _0802E878:
 	.word 0x03000BF4
 
-	thumb_func_start sub_0802E87C
-sub_0802E87C:
+	thumb_func_start HudGoldenFeather_Collect
+HudGoldenFeather_Collect:
 	push {r4, r5, r6, lr}
 	sub sp, #4
 	adds r6, r0, #0
@@ -30063,7 +30063,7 @@ sub_0802E87C:
 	ldr r4, [r0, #0x24]
 	subs r4, #2
 	str r4, [sp]
-	bl sub_0802D414
+	bl HudFly_Start
 	ldr r0, [r5]
 	str r6, [r0, #0x64]
 	movs r0, #0x82
@@ -30082,8 +30082,8 @@ _0802E8C4:
 _0802E8C8:
 	.word gCamera
 
-	thumb_func_start Hud_sub_0802E8CC
-Hud_sub_0802E8CC:
+	thumb_func_start HudGoldenFeather_Update
+HudGoldenFeather_Update:
 	push {r4, r5, lr}
 	ldr r4, _0802E920 @ =0x03000BF4
 	ldr r1, [r4]
@@ -30103,10 +30103,10 @@ Hud_sub_0802E8CC:
 	ldr r1, [r4]
 	adds r0, r1, #0
 	adds r0, #0x14
-	bl sub_0802D570
+	bl HudFly_FollowPanel
 	ldr r0, [r4]
 	ldr r0, [r0, #0x64]
-	bl Hud_sub_0802EA24
+	bl GoldenFeather_SetCollected
 _0802E902:
 	ldr r5, _0802E920 @ =0x03000BF4
 	ldr r0, [r5]
@@ -30125,7 +30125,7 @@ _0802E902:
 _0802E920:
 	.word 0x03000BF4
 _0802E924:
-	bl sub_0802EA7C
+	bl GoldenFeather_CountCollected
 	adds r4, r0, #0
 	ldr r0, [r5]
 	adds r0, #0x5c
@@ -30152,9 +30152,9 @@ _0802E952:
 	bl IntToStr
 	b _0802E970
 _0802E95A:
-	bl sub_0802EA7C
+	bl GoldenFeather_CountCollected
 	adds r4, r0, #0
-	bl sub_0802EA9C
+	bl GoldenFeathers_CountSpent
 	subs r4, r4, r0
 	ldr r0, [r5]
 	adds r0, #0x5c
@@ -30177,7 +30177,7 @@ _0802E970:
 _0802E98C:
 	ldr r0, [r4]
 	adds r0, #0x14
-	bl sub_0802D59C
+	bl HudPanel_DrawText
 _0802E994:
 	ldr r4, _0802E9B4 @ =0x03000BF4
 	ldr r1, [r4]
@@ -30186,9 +30186,9 @@ _0802E994:
 	beq _0802E9AC
 	adds r0, r1, #0
 	adds r0, #0x12
-	bl sub_0802E9B8
+	bl HudGoldenFeather_CreateSprites
 	ldr r0, [r4]
-	bl sub_0802D6E4
+	bl HudFly_DrawIcon
 _0802E9AC:
 	pop {r4, r5}
 	pop {r0}
@@ -30197,8 +30197,8 @@ _0802E9AC:
 _0802E9B4:
 	.word 0x03000BF4
 
-	thumb_func_start sub_0802E9B8
-sub_0802E9B8:
+	thumb_func_start HudGoldenFeather_CreateSprites
+HudGoldenFeather_CreateSprites:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	movs r0, #0
@@ -30223,19 +30223,19 @@ _0802E9D2:
 	ldrsh r0, [r4, r1]
 	movs r1, #0
 	movs r2, #0
-	bl sub_0800B538
+	bl Sprite_SetAnimFrame
 	movs r1, #0
 	ldrsh r0, [r4, r1]
 	movs r1, #1
 	movs r2, #0
-	bl sub_0800B4F0
+	bl Sprite_CopyAttributes
 _0802E9FA:
 	pop {r4, r5}
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_0802EA00
-sub_0802EA00:
+	thumb_func_start HudGoldenFeather_IsShown
+HudGoldenFeather_IsShown:
 	push {lr}
 	ldr r0, _0802EA18 @ =0x03000BF4
 	ldr r0, [r0]
@@ -30257,8 +30257,8 @@ _0802EA1E:
 	bx r1
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start Hud_sub_0802EA24
-Hud_sub_0802EA24:
+	thumb_func_start GoldenFeather_SetCollected
+GoldenFeather_SetCollected:
 	lsrs r3, r0, #3
 	movs r1, #7
 	ands r1, r0
@@ -30274,8 +30274,8 @@ Hud_sub_0802EA24:
 _0802EA3C:
 	.word gGameState
 
-	thumb_func_start sub_0802EA40
-sub_0802EA40:
+	thumb_func_start GoldenFeather_IsCollected
+GoldenFeather_IsCollected:
 	lsrs r3, r0, #3
 	movs r1, #7
 	ands r1, r0
@@ -30291,17 +30291,17 @@ sub_0802EA40:
 _0802EA58:
 	.word gGameState
 
-	thumb_func_start sub_0802EA5C
-sub_0802EA5C:
+	thumb_func_start GoldenFeather_IsCollectedInRoom
+GoldenFeather_IsCollectedInRoom:
 	push {lr}
-	bl sub_080282DC
+	bl LevelTable_GetFeatherId
 	adds r1, r0, #0
 	movs r0, #1
 	rsbs r0, r0, #0
 	cmp r1, r0
 	beq _0802EA74
 	adds r0, r1, #0
-	bl sub_0802EA40
+	bl GoldenFeather_IsCollected
 	b _0802EA76
 _0802EA74:
 	movs r0, #0
@@ -30310,14 +30310,14 @@ _0802EA76:
 	bx r1
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_0802EA7C
-sub_0802EA7C:
+	thumb_func_start GoldenFeather_CountCollected
+GoldenFeather_CountCollected:
 	push {r4, r5, lr}
 	movs r5, #0
 	movs r4, #0
 _0802EA82:
 	adds r0, r4, #0
-	bl sub_0802EA40
+	bl GoldenFeather_IsCollected
 	cmp r0, #0
 	beq _0802EA8E
 	adds r5, #1
@@ -30330,8 +30330,8 @@ _0802EA8E:
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_0802EA9C
-sub_0802EA9C:
+	thumb_func_start GoldenFeathers_CountSpent
+GoldenFeathers_CountSpent:
 	push {r4, lr}
 	ldr r2, _0802EAC8 @ =gGameState
 	movs r1, #0x88
@@ -30361,8 +30361,8 @@ _0802EACC:
 _0802EAD0:
 	.word 0x00000113
 
-	thumb_func_start sub_0802EAD4
-sub_0802EAD4:
+	thumb_func_start GoldenFeathers_ResetSpent
+GoldenFeathers_ResetSpent:
 	ldr r2, _0802EAF4 @ =gGameState
 	movs r0, #0x88
 	lsls r0, r0, #1
@@ -30491,8 +30491,8 @@ _0802EBA2:
 _0802EBA8:
 	.word gGameState
 
-	thumb_func_start HudLives_sub_0802EBAC
-HudLives_sub_0802EBAC:
+	thumb_func_start HudLives_TakeOne
+HudLives_TakeOne:
 	ldr r1, _0802EBB8 @ =gGameState
 	ldrh r0, [r1, #0x14]
 	subs r0, #1
@@ -30570,8 +30570,8 @@ _0802EC2C:
 	pop {r0}
 	bx r0
 
-	thumb_func_start Hud_sub_0802EC38
-Hud_sub_0802EC38:
+	thumb_func_start HudPrize_Collect
+HudPrize_Collect:
 	push {r4, r5, lr}
 	adds r4, r1, #0
 	adds r5, r2, #0
@@ -30654,7 +30654,7 @@ _0802ED1C:
 _0802ED1E:
 	adds r1, r4, #0
 	adds r2, r5, #0
-	bl sub_08005B9C
+	bl Actor_Spawn
 	ldr r2, _0802ED38 @ =0x0300016C
 	movs r1, #0x9c
 	muls r1, r0, r1
@@ -30672,204 +30672,204 @@ _0802ED40:
 	lsls r1, r4, #8
 	lsls r2, r5, #8
 	movs r0, #0
-	bl sub_0802E87C
+	bl HudGoldenFeather_Collect
 	b _0802EED4
 _0802ED4C:
 	lsls r0, r4, #8
 	lsls r1, r5, #8
-	bl Hud_sub_0802F13C
+	bl HudBanner_Start
 	b _0802EED4
 _0802ED56:
 	lsls r1, r4, #8
 	lsls r2, r5, #8
 	movs r0, #0x1d
-	bl sub_0802DD54
+	bl HudPhoto_Collect
 	b _0802EED4
 _0802ED62:
 	lsls r1, r4, #8
 	lsls r2, r5, #8
 	movs r0, #0x1b
-	bl sub_0802DD54
+	bl HudPhoto_Collect
 	b _0802EED4
 _0802ED6E:
 	lsls r1, r4, #8
 	lsls r2, r5, #8
 	movs r0, #0x1e
-	bl sub_0802DD54
+	bl HudPhoto_Collect
 	b _0802EED4
 _0802ED7A:
 	lsls r1, r4, #8
 	lsls r2, r5, #8
 	movs r0, #0x27
-	bl sub_0802DA70
+	bl HudDkCoin_Collect
 	b _0802EED4
 _0802ED86:
 	lsls r1, r4, #8
 	lsls r2, r5, #8
 	movs r0, #0x28
-	bl sub_0802DA70
+	bl HudDkCoin_Collect
 	b _0802EED4
 _0802ED92:
 	lsls r1, r4, #8
 	lsls r2, r5, #8
 	movs r0, #0x29
-	bl sub_0802DA70
+	bl HudDkCoin_Collect
 	b _0802EED4
 _0802ED9E:
 	lsls r1, r4, #8
 	lsls r2, r5, #8
 	movs r0, #0x2a
-	bl sub_0802DA70
+	bl HudDkCoin_Collect
 	b _0802EED4
 _0802EDAA:
 	lsls r1, r4, #8
 	lsls r2, r5, #8
 	movs r0, #0x2b
-	bl sub_0802DA70
+	bl HudDkCoin_Collect
 	b _0802EED4
 _0802EDB6:
 	lsls r1, r4, #8
 	lsls r2, r5, #8
 	movs r0, #0x2c
-	bl sub_0802DA70
+	bl HudDkCoin_Collect
 	b _0802EED4
 _0802EDC2:
 	lsls r1, r4, #8
 	lsls r2, r5, #8
 	movs r0, #0x2d
-	bl sub_0802DA70
+	bl HudDkCoin_Collect
 	b _0802EED4
 _0802EDCE:
 	lsls r1, r4, #8
 	lsls r2, r5, #8
 	movs r0, #0x2e
-	bl sub_0802DA70
+	bl HudDkCoin_Collect
 	b _0802EED4
 _0802EDDA:
 	lsls r1, r4, #8
 	lsls r2, r5, #8
 	movs r0, #0x2f
-	bl sub_0802DA70
+	bl HudDkCoin_Collect
 	b _0802EED4
 _0802EDE6:
 	lsls r1, r4, #8
 	lsls r2, r5, #8
 	movs r0, #0x30
-	bl sub_0802DA70
+	bl HudDkCoin_Collect
 	b _0802EED4
 _0802EDF2:
 	lsls r1, r4, #8
 	lsls r2, r5, #8
 	movs r0, #0x31
-	bl sub_0802DA70
+	bl HudDkCoin_Collect
 	b _0802EED4
 _0802EDFE:
 	lsls r1, r4, #8
 	lsls r2, r5, #8
 	movs r0, #0x32
-	bl sub_0802DA70
+	bl HudDkCoin_Collect
 	b _0802EED4
 _0802EE0A:
 	lsls r1, r4, #8
 	lsls r2, r5, #8
 	movs r0, #0x33
-	bl sub_0802DA70
+	bl HudDkCoin_Collect
 	b _0802EED4
 _0802EE16:
 	lsls r1, r4, #8
 	lsls r2, r5, #8
 	movs r0, #0x34
-	bl sub_0802DA70
+	bl HudDkCoin_Collect
 	b _0802EED4
 _0802EE22:
 	lsls r1, r4, #8
 	lsls r2, r5, #8
 	movs r0, #0x35
-	bl sub_0802DA70
+	bl HudDkCoin_Collect
 	b _0802EED4
 _0802EE2E:
 	lsls r1, r4, #8
 	lsls r2, r5, #8
 	movs r0, #0x36
-	bl sub_0802DA70
+	bl HudDkCoin_Collect
 	b _0802EED4
 _0802EE3A:
 	lsls r1, r4, #8
 	lsls r2, r5, #8
 	movs r0, #0x37
-	bl sub_0802DA70
+	bl HudDkCoin_Collect
 	b _0802EED4
 _0802EE46:
 	lsls r1, r4, #8
 	lsls r2, r5, #8
 	movs r0, #0x38
-	bl sub_0802DA70
+	bl HudDkCoin_Collect
 	b _0802EED4
 _0802EE52:
 	lsls r1, r4, #8
 	lsls r2, r5, #8
 	movs r0, #0x39
-	bl sub_0802DA70
+	bl HudDkCoin_Collect
 	b _0802EED4
 _0802EE5E:
 	lsls r1, r4, #8
 	lsls r2, r5, #8
 	movs r0, #0x3a
-	bl sub_0802DA70
+	bl HudDkCoin_Collect
 	b _0802EED4
 _0802EE6A:
 	lsls r1, r4, #8
 	lsls r2, r5, #8
 	movs r0, #0x3b
-	bl sub_0802DA70
+	bl HudDkCoin_Collect
 	b _0802EED4
 _0802EE76:
 	lsls r1, r4, #8
 	lsls r2, r5, #8
 	movs r0, #0x3c
-	bl sub_0802DA70
+	bl HudDkCoin_Collect
 	b _0802EED4
 _0802EE82:
 	lsls r1, r4, #8
 	lsls r2, r5, #8
 	movs r0, #0x3d
-	bl sub_0802DA70
+	bl HudDkCoin_Collect
 	b _0802EED4
 _0802EE8E:
 	lsls r1, r4, #8
 	lsls r2, r5, #8
 	movs r0, #0x3e
-	bl sub_0802DA70
+	bl HudDkCoin_Collect
 	b _0802EED4
 _0802EE9A:
 	lsls r1, r4, #8
 	lsls r2, r5, #8
 	movs r0, #0x3f
-	bl sub_0802DA70
+	bl HudDkCoin_Collect
 	b _0802EED4
 _0802EEA6:
 	lsls r1, r4, #8
 	lsls r2, r5, #8
 	movs r0, #0x40
-	bl sub_0802DA70
+	bl HudDkCoin_Collect
 	b _0802EED4
 _0802EEB2:
 	lsls r1, r4, #8
 	lsls r2, r5, #8
 	movs r0, #0x41
-	bl sub_0802DA70
+	bl HudDkCoin_Collect
 	b _0802EED4
 _0802EEBE:
 	lsls r1, r4, #8
 	lsls r2, r5, #8
 	movs r0, #0x42
-	bl sub_0802DA70
+	bl HudDkCoin_Collect
 	b _0802EED4
 _0802EECA:
 	lsls r1, r4, #8
 	lsls r2, r5, #8
 	movs r0, #0x43
-	bl sub_0802DA70
+	bl HudDkCoin_Collect
 _0802EED4:
 	pop {r4, r5}
 	pop {r0}
@@ -30902,8 +30902,8 @@ _0802EEFE:
 	bx r1
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start Hud_sub_0802EF04
-Hud_sub_0802EF04:
+	thumb_func_start HudPrize_Update
+HudPrize_Update:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -30940,7 +30940,7 @@ _0802EF28:
 	ldrsh r1, [r5, r2]
 	movs r3, #0xa
 	ldrsh r2, [r5, r3]
-	bl Hud_sub_0802EC38
+	bl HudPrize_Collect
 	str r7, [r5]
 _0802EF4E:
 	movs r0, #0xc
@@ -31064,7 +31064,7 @@ _0802F064:
 	movs r1, #0x16
 	ldrsh r0, [r6, r1]
 	movs r1, #0x4f
-	bl sub_0800B5C4
+	bl Sprite_SetPalette
 	b _0802F0DA
 _0802F084:
 	movs r0, #0x12
@@ -31079,7 +31079,7 @@ _0802F084:
 	movs r2, #0x16
 	ldrsh r0, [r6, r2]
 	movs r1, #0x4e
-	bl sub_0800B5C4
+	bl Sprite_SetPalette
 	b _0802F0DA
 _0802F0A4:
 	movs r0, #0xda
@@ -31109,7 +31109,7 @@ _0802F0B6:
 	movs r2, #0x80
 	lsls r2, r2, #3
 	movs r1, #1
-	bl sub_0800B538
+	bl Sprite_SetAnimFrame
 _0802F0DA:
 	movs r0, #0x16
 	ldrsh r1, [r6, r0]
@@ -31122,7 +31122,7 @@ _0802F0E6:
 	ldrsh r0, [r6, r1]
 	movs r1, #1
 	movs r2, #0
-	bl sub_0800B4F0
+	bl Sprite_CopyAttributes
 	movs r2, #0x16
 	ldrsh r0, [r6, r2]
 	movs r3, #8
@@ -31130,7 +31130,7 @@ _0802F0E6:
 	movs r3, #0xa
 	ldrsh r2, [r6, r3]
 	movs r3, #0
-	bl sub_08008F68
+	bl Sprite_Draw
 _0802F104:
 	adds r6, #0x1c
 	movs r0, #1
@@ -31146,8 +31146,8 @@ _0802F112:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_0802F11C
-sub_0802F11C:
+	thumb_func_start HudBanner_Init
+HudBanner_Init:
 	push {lr}
 	cmp r0, #0
 	bne _0802F134
@@ -31166,8 +31166,8 @@ _0802F134:
 _0802F138:
 	.word 0x03000BFC
 
-	thumb_func_start Hud_sub_0802F13C
-Hud_sub_0802F13C:
+	thumb_func_start HudBanner_Start
+HudBanner_Start:
 	push {r4, lr}
 	sub sp, #4
 	adds r4, r0, #0
@@ -31190,7 +31190,7 @@ Hud_sub_0802F13C:
 	adds r1, #4
 	str r1, [sp]
 	adds r1, r4, #0
-	bl sub_0802D414
+	bl HudFly_Start
 	add sp, #4
 	pop {r4}
 	pop {r0}
@@ -31200,8 +31200,8 @@ _0802F174:
 _0802F178:
 	.word gCamera
 
-	thumb_func_start Hud_sub_0802F17C
-Hud_sub_0802F17C:
+	thumb_func_start HudBanner_Update
+HudBanner_Update:
 	push {r4, lr}
 	ldr r4, _0802F1EC @ =0x03000BFC
 	ldr r1, [r4]
@@ -31216,7 +31216,7 @@ Hud_sub_0802F17C:
 	ldr r1, [r4]
 	adds r0, r1, #0
 	adds r0, #0x14
-	bl sub_0802D570
+	bl HudFly_FollowPanel
 _0802F19E:
 	ldr r4, _0802F1EC @ =0x03000BFC
 	ldr r0, [r4]
@@ -31236,20 +31236,20 @@ _0802F19E:
 	cmp r1, r0
 	beq _0802F1C8
 	adds r0, r2, #0
-	bl Hud_sub_0802F1F0
+	bl HudBanner_UpdateSprite
 _0802F1C8:
 	ldr r0, [r4]
 	adds r0, #0x14
-	bl sub_0802D59C
+	bl HudPanel_DrawText
 	ldr r1, [r4]
 	ldrb r0, [r1]
 	cmp r0, #0
 	beq _0802F1E6
 	adds r0, r1, #0
 	adds r0, #0x12
-	bl Hud_sub_0802F1F0
+	bl HudBanner_UpdateSprite
 	ldr r0, [r4]
-	bl sub_0802D6E4
+	bl HudFly_DrawIcon
 _0802F1E6:
 	pop {r4}
 	pop {r0}
@@ -31257,8 +31257,8 @@ _0802F1E6:
 _0802F1EC:
 	.word 0x03000BFC
 
-	thumb_func_start Hud_sub_0802F1F0
-Hud_sub_0802F1F0:
+	thumb_func_start HudBanner_UpdateSprite
+HudBanner_UpdateSprite:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	movs r0, #0
@@ -31283,12 +31283,12 @@ _0802F20A:
 	ldrsh r0, [r4, r1]
 	movs r1, #0
 	movs r2, #0
-	bl sub_0800B538
+	bl Sprite_SetAnimFrame
 	movs r1, #0
 	ldrsh r0, [r4, r1]
 	movs r1, #1
 	movs r2, #0
-	bl sub_0800B4F0
+	bl Sprite_CopyAttributes
 _0802F232:
 	pop {r4, r5}
 	pop {r0}
@@ -31314,8 +31314,8 @@ _0802F250:
 _0802F254:
 	.word gHudEnemyCount
 
-	thumb_func_start EnterGameMode_sub_0802F258
-EnterGameMode_sub_0802F258:
+	thumb_func_start HudEnemyCount_InitPosition
+HudEnemyCount_InitPosition:
 	ldr r0, _0802F270 @ =gHudEnemyCount
 	ldr r1, [r0]
 	movs r0, #4
@@ -31357,9 +31357,9 @@ HudEnemyCount_Update:
 	ldrsh r0, [r1, r2]
 	movs r1, #1
 	movs r2, #0
-	bl sub_0800B4F0
+	bl Sprite_CopyAttributes
 _0802F2AC:
-	bl sub_0804674C
+	bl Room_CountLiveEnemies
 	ldr r2, [r4]
 	ldr r1, [r2, #0x50]
 	subs r1, r1, r0
@@ -31371,7 +31371,7 @@ _0802F2BC:
 	adds r0, #0x48
 	bl IntToStr
 	ldr r0, [r4]
-	bl sub_0802D59C
+	bl HudPanel_DrawText
 	b _0802F2D4
 _0802F2CC:
 	.word gHudEnemyCount
@@ -31395,8 +31395,8 @@ HudEnemyCount_GetCount:
 _0802F2E8:
 	.word gHudEnemyCount
 
-	thumb_func_start sub_0802F2EC
-sub_0802F2EC:
+	thumb_func_start Scrapbook_IsPageRoom
+Scrapbook_IsPageRoom:
 	push {r4, lr}
 	movs r2, #0
 	lsls r0, r0, #0x10
@@ -31423,24 +31423,24 @@ _0802F312:
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_0802F318
-sub_0802F318:
+	thumb_func_start Scrapbook_Main
+Scrapbook_Main:
 	push {lr}
 	bl ObjPalette_ResetAll
 	movs r0, #0x38
 	movs r1, #4
 	bl SpriteSystem_Init
-	bl sub_0802F3AC
+	bl Scrapbook_Init
 	b _0802F358
 _0802F32C:
-	bl sub_0800390C
-	bl sub_08001FE8
+	bl nullsub_080038A0
+	bl nullsub_08001F7C
 	bl AdvanceFrame
-	bl sub_0802F390
+	bl Scrapbook_VBlank
 	bl UpdateKeys
-	bl sub_0802F3E8
+	bl Scrapbook_Update
 	bl Camera_Update
-	bl sub_0800A260
+	bl Sprites_BuildOam
 	bl Oam_FinishFrame
 	ldr r0, _0802F388 @ =0x03000C04
 	ldr r0, [r0]
@@ -31459,8 +31459,8 @@ _0802F358:
 	movs r0, #0
 	bl ObjPalettes_SetBrightness
 	bl AdvanceFrame
-	bl sub_0801F608
-	bl sub_0802F390
+	bl RoomFx_Reset
+	bl Scrapbook_VBlank
 	pop {r0}
 	bx r0
 	.hword 0x0000 @ alignment padding
@@ -31469,8 +31469,8 @@ _0802F388:
 _0802F38C:
 	.word 0x030000E4
 
-	thumb_func_start sub_0802F390
-sub_0802F390:
+	thumb_func_start Scrapbook_VBlank
+Scrapbook_VBlank:
 	push {lr}
 	bl IrisWipe_ApplyWindow
 	bl BgPalette_Flush
@@ -31481,8 +31481,8 @@ sub_0802F390:
 	bx r0
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_0802F3AC
-sub_0802F3AC:
+	thumb_func_start Scrapbook_Init
+Scrapbook_Init:
 	push {r4, lr}
 	ldr r4, _0802F3E4 @ =0x03000C04
 	movs r0, #0x40
@@ -31511,8 +31511,8 @@ sub_0802F3AC:
 _0802F3E4:
 	.word 0x03000C04
 
-	thumb_func_start sub_0802F3E8
-sub_0802F3E8:
+	thumb_func_start Scrapbook_Update
+Scrapbook_Update:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -31570,7 +31570,7 @@ _0802F448:
 	strh r1, [r0]
 	movs r0, #3
 	str r0, [r2, #0x3c]
-	bl sub_0802F8E0
+	bl Scrapbook_LoadPage
 _0802F464:
 	ldr r1, [r4]
 	ldrh r0, [r1, #4]
@@ -31615,7 +31615,7 @@ _0802F484:
 	bge _0802F50C
 _0802F4B2:
 	ldr r0, [r4, #4]
-	bl sub_0802FB40
+	bl Photo_IsTaken
 	lsls r0, r0, #0x18
 	movs r3, #0x10
 	adds r3, r3, r4
@@ -31624,12 +31624,12 @@ _0802F4B2:
 	cmp r0, #0
 	beq _0802F4FE
 	ldr r0, [r4, #4]
-	bl sub_0802FB84
+	bl Photo_IsMounted
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _0802F4FE
 	ldr r0, [r4, #4]
-	bl sub_0802FBF4
+	bl Photo_SetMounted
 	movs r0, #0
 	ldrsh r3, [r4, r0]
 	movs r1, #2
@@ -31770,7 +31770,7 @@ _0802F5AA:
 	bge _0802F620
 _0802F5D8:
 	ldr r0, [r4, #4]
-	bl sub_0802FB40
+	bl Photo_IsTaken
 	lsls r0, r0, #0x18
 	movs r1, #0x10
 	adds r1, r1, r4
@@ -31970,7 +31970,7 @@ _0802F756:
 	subs r1, r1, r2
 	movs r2, #0x92
 	movs r3, #0
-	bl sub_08008F68
+	bl Sprite_Draw
 _0802F76C:
 	ldr r4, _0802F7E8 @ =0x03000C04
 	ldr r0, [r4]
@@ -31988,7 +31988,7 @@ _0802F76C:
 	ldrsh r0, [r1, r2]
 	movs r1, #0
 	movs r2, #0
-	bl sub_0800B4F0
+	bl Sprite_CopyAttributes
 _0802F792:
 	ldr r0, [r4]
 	movs r3, #0x1e
@@ -32003,7 +32003,7 @@ _0802F792:
 	ldrsh r0, [r1, r2]
 	movs r1, #0
 	movs r2, #0
-	bl sub_0800B4F0
+	bl Sprite_CopyAttributes
 _0802F7B2:
 	ldr r0, _0802F7F4 @ =gFrameCount
 	ldr r0, [r0]
@@ -32017,14 +32017,14 @@ _0802F7B2:
 	movs r1, #0xe6
 	movs r2, #0x50
 	movs r3, #0x40
-	bl sub_08008F68
+	bl Sprite_Draw
 	ldr r0, [r4]
 	movs r4, #0x1e
 	ldrsh r0, [r0, r4]
 	movs r1, #0xa
 	movs r2, #0x50
 	movs r3, #0x41
-	bl sub_08008F68
+	bl Sprite_Draw
 	b _0802F818
 _0802F7E0:
 	.word 0x030000E4
@@ -32045,14 +32045,14 @@ _0802F7F8:
 	movs r1, #0xe6
 	movs r2, #0x50
 	movs r3, #0
-	bl sub_08008F68
+	bl Sprite_Draw
 	ldr r0, [r4]
 	movs r2, #0x1e
 	ldrsh r0, [r0, r2]
 	movs r1, #0xa
 	movs r2, #0x50
 	movs r3, #1
-	bl sub_08008F68
+	bl Sprite_Draw
 _0802F818:
 	ldr r6, _0802F8DC @ =0x03000C04
 	ldr r3, [r6]
@@ -32070,7 +32070,7 @@ _0802F818:
 	ldrsh r2, [r3, r4]
 	movs r4, #0x2c
 	ldrsh r3, [r3, r4]
-	bl sub_08008F68
+	bl Sprite_Draw
 _0802F83C:
 	ldr r3, [r6]
 	adds r1, r3, #0
@@ -32085,7 +32085,7 @@ _0802F83C:
 	ldrsh r2, [r3, r4]
 	movs r4, #0x2e
 	ldrsh r3, [r3, r4]
-	bl sub_08008F68
+	bl Sprite_Draw
 _0802F85A:
 	ldr r1, [r6]
 	ldr r0, [r1, #0x38]
@@ -32096,7 +32096,7 @@ _0802F85A:
 	cmp r4, r5
 	bne _0802F8B2
 	ldr r0, [r1, #0x18]
-	bl sub_0802FC94
+	bl Scrapbook_IsPageCoinCollected
 	cmp r0, #0
 	beq _0802F8A2
 	movs r0, #0x8c
@@ -32112,13 +32112,13 @@ _0802F85A:
 	ldrsh r0, [r1, r2]
 	movs r1, #0
 	movs r2, #0
-	bl sub_0800B4F0
+	bl Sprite_CopyAttributes
 	ldr r0, [r6]
 	movs r3, #0x20
 	ldrsh r0, [r0, r3]
 	movs r1, #1
 	movs r2, #0
-	bl sub_0800B538
+	bl Sprite_SetAnimFrame
 _0802F8A2:
 	ldr r0, _0802F8DC @ =0x03000C04
 	ldr r0, [r0]
@@ -32141,7 +32141,7 @@ _0802F8B2:
 	movs r1, #0xa
 	movs r2, #0xa0
 	movs r3, #0
-	bl sub_08008F68
+	bl Sprite_Draw
 _0802F8D0:
 	pop {r3, r4}
 	mov r8, r3
@@ -32152,8 +32152,8 @@ _0802F8D0:
 _0802F8DC:
 	.word 0x03000C04
 
-	thumb_func_start sub_0802F8E0
-sub_0802F8E0:
+	thumb_func_start Scrapbook_LoadPage
+Scrapbook_LoadPage:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -32184,17 +32184,17 @@ sub_0802F8E0:
 	bl LoadBackground
 	movs r0, #0
 	movs r1, #0
-	bl sub_08000434
+	bl Camera_SetTarget
 	movs r0, #1
-	bl sub_0800044C
+	bl Camera_SetStyle
 	movs r0, #1
 	bl Camera_Init
 	ldr r0, [r5]
 	adds r0, #0x22
-	bl sub_0800A764
+	bl Sprite_Free
 	ldr r0, [r5]
 	adds r0, #0x23
-	bl sub_0800A764
+	bl Sprite_Free
 	ldr r1, [r5]
 	movs r0, #0
 	strh r0, [r1, #0x12]
@@ -32211,12 +32211,12 @@ _0802F964:
 	mov sb, r5
 _0802F966:
 	ldr r0, [r4, #4]
-	bl sub_0802FB40
+	bl Photo_IsTaken
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _0802FA58
 	ldr r0, [r4, #4]
-	bl sub_0802FB84
+	bl Photo_IsMounted
 	lsls r0, r0, #0x18
 	adds r6, r4, #0
 	adds r6, #0x10
@@ -32232,7 +32232,7 @@ _0802F986:
 	cmp r0, r2
 	bne _0802FA1C
 	ldr r0, [r4, #4]
-	bl sub_0802FBF4
+	bl Photo_SetMounted
 	cmp r7, #0
 	bne _0802F9DC
 	movs r0, #0x53
@@ -32256,7 +32256,7 @@ _0802F986:
 	ldr r1, _0802F9D8 @ =0x0300013C
 	ldr r2, [r1]
 	movs r1, #3
-	bl sub_0800B4F0
+	bl Sprite_CopyAttributes
 	b _0802FA0C
 	.hword 0x0000 @ alignment padding
 _0802F9D0:
@@ -32287,7 +32287,7 @@ _0802F9DC:
 	ldr r1, _0802FA18 @ =0x0300013C
 	ldr r2, [r1]
 	movs r1, #3
-	bl sub_0800B4F0
+	bl Sprite_CopyAttributes
 _0802FA0C:
 	mov r0, sb
 	ldr r1, [r0]
@@ -32358,7 +32358,7 @@ _0802FA58:
 	ldr r1, _0802FA9C @ =0x0300013C
 	ldr r2, [r1]
 	movs r1, #3
-	bl sub_0800B4F0
+	bl Sprite_CopyAttributes
 	adds r6, r4, #0
 	adds r6, #0x10
 	movs r5, #1
@@ -32385,7 +32385,7 @@ _0802FAA0:
 	ldr r1, _0802FAD4 @ =0x0300013C
 	ldr r2, [r1]
 	movs r1, #3
-	bl sub_0800B4F0
+	bl Sprite_CopyAttributes
 _0802FACC:
 	adds r6, r4, #0
 	adds r6, #0x10
@@ -32450,8 +32450,8 @@ _0802FB38:
 _0802FB3C:
 	.word 0x0000FFFF
 
-	thumb_func_start sub_0802FB40
-sub_0802FB40:
+	thumb_func_start Photo_IsTaken
+Photo_IsTaken:
 	adds r2, r0, #0
 	lsrs r1, r2, #3
 	lsls r1, r1, #0x18
@@ -32469,13 +32469,13 @@ sub_0802FB40:
 _0802FB5C:
 	.word gGameState
 
-	thumb_func_start sub_0802FB60
-sub_0802FB60:
+	thumb_func_start Photo_AllTaken
+Photo_AllTaken:
 	push {r4, lr}
 	movs r4, #0
 _0802FB64:
 	adds r0, r4, #0
-	bl sub_0802FB40
+	bl Photo_IsTaken
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _0802FB74
@@ -32492,8 +32492,8 @@ _0802FB7C:
 	bx r1
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_0802FB84
-sub_0802FB84:
+	thumb_func_start Photo_IsMounted
+Photo_IsMounted:
 	adds r2, r0, #0
 	lsrs r1, r2, #3
 	lsls r1, r1, #0x18
@@ -32511,18 +32511,18 @@ sub_0802FB84:
 _0802FBA0:
 	.word gGameState
 
-	thumb_func_start sub_0802FBA4
-sub_0802FBA4:
+	thumb_func_start Photo_AllMounted
+Photo_AllMounted:
 	push {r4, lr}
 	movs r4, #0
 _0802FBA8:
 	adds r0, r4, #0
-	bl sub_0802FB40
+	bl Photo_IsTaken
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _0802FBC4
 	adds r0, r4, #0
-	bl sub_0802FB84
+	bl Photo_IsMounted
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _0802FBC4
@@ -32539,8 +32539,8 @@ _0802FBCC:
 	bx r1
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start Hud_sub_0802FBD4
-Hud_sub_0802FBD4:
+	thumb_func_start Photo_SetTaken
+Photo_SetTaken:
 	lsrs r2, r0, #3
 	lsls r2, r2, #0x18
 	lsrs r2, r2, #0x18
@@ -32558,8 +32558,8 @@ Hud_sub_0802FBD4:
 _0802FBF0:
 	.word gGameState
 
-	thumb_func_start sub_0802FBF4
-sub_0802FBF4:
+	thumb_func_start Photo_SetMounted
+Photo_SetMounted:
 	lsrs r2, r0, #3
 	lsls r2, r2, #0x18
 	lsrs r2, r2, #0x18
@@ -32577,14 +32577,14 @@ sub_0802FBF4:
 _0802FC10:
 	.word gGameState
 
-	thumb_func_start sub_0802FC14
-sub_0802FC14:
+	thumb_func_start Photo_CountTaken
+Photo_CountTaken:
 	push {r4, r5, lr}
 	movs r5, #0
 	movs r4, #0
 _0802FC1A:
 	adds r0, r4, #0
-	bl sub_0802FB40
+	bl Photo_IsTaken
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	beq _0802FC28
@@ -32599,8 +32599,8 @@ _0802FC28:
 	bx r1
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_0802FC38
-sub_0802FC38:
+	thumb_func_start Scrapbook_IsPageComplete
+Scrapbook_IsPageComplete:
 	push {r4, r5, r6, lr}
 	lsls r1, r0, #3
 	adds r1, r1, r0
@@ -32615,7 +32615,7 @@ _0802FC4C:
 	.word 0x08549C98
 _0802FC50:
 	ldr r0, [r4, #4]
-	bl sub_0802FB40
+	bl Photo_IsTaken
 	lsls r0, r0, #0x18
 	cmp r0, #0
 	bne _0802FC60
@@ -32635,14 +32635,14 @@ _0802FC6E:
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_0802FC74
-sub_0802FC74:
+	thumb_func_start Scrapbook_CountCompletePages
+Scrapbook_CountCompletePages:
 	push {r4, r5, lr}
 	movs r5, #0
 	movs r4, #0
 _0802FC7A:
 	adds r0, r4, #0
-	bl sub_0802FC38
+	bl Scrapbook_IsPageComplete
 	cmp r0, #0
 	beq _0802FC86
 	adds r5, #1
@@ -32655,8 +32655,8 @@ _0802FC86:
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_0802FC94
-sub_0802FC94:
+	thumb_func_start Scrapbook_IsPageCoinCollected
+Scrapbook_IsPageCoinCollected:
 	push {lr}
 	ldr r2, _0802FCAC @ =0x08549C98
 	lsls r1, r0, #3
@@ -32665,20 +32665,20 @@ sub_0802FC94:
 	adds r2, #4
 	adds r1, r1, r2
 	ldr r0, [r1]
-	bl sub_0802DCC8
+	bl DkCoin_IsCollected
 	pop {r1}
 	bx r1
 _0802FCAC:
 	.word 0x08549C98
 
-	thumb_func_start sub_0802FCB0
-sub_0802FCB0:
+	thumb_func_start Scrapbook_CountPageCoins
+Scrapbook_CountPageCoins:
 	push {r4, r5, lr}
 	movs r5, #0
 	movs r4, #0
 _0802FCB6:
 	adds r0, r4, #0
-	bl sub_0802FC94
+	bl Scrapbook_IsPageCoinCollected
 	cmp r0, #0
 	beq _0802FCC2
 	adds r5, #1
@@ -32701,7 +32701,7 @@ EnterGameMode3:
 	sub sp, #8
 	bl BonusIntro_Run
 	bl Heap_ReleaseAllUnkept
-	bl sub_0802085C
+	bl GameMode_ResetGlobals
 	bl RoomFxState_Alloc
 	bl Level_AllocState
 	ldr r7, _0802FE58 @ =0x030001DC
@@ -32713,7 +32713,7 @@ EnterGameMode3:
 	bl Room_LoadObjectList
 	movs r3, #0
 	ldrsh r0, [r7, r3]
-	bl EnterGameMode_sub_080301B0
+	bl BonusRoom_StartMusic
 	bl LoopSfx_Init
 	bl ObjPalette_ResetAll
 	movs r0, #0x38
@@ -32721,7 +32721,7 @@ EnterGameMode3:
 	bl SpriteSystem_Init
 	bl Effects_Init
 	movs r0, #0x20
-	bl sub_08005750
+	bl Actors_Init
 	movs r2, #0x80
 	lsls r2, r2, #0x13
 	ldrh r0, [r2]
@@ -32752,12 +32752,12 @@ EnterGameMode3:
 	adds r0, r3, #0
 	add r0, sl
 	ldrh r0, [r0, #0xc]
-	bl sub_080051C0
+	bl Placements_Load
 	movs r4, #0
 	ldrsh r0, [r7, r4]
-	bl sub_0801E2A0
+	bl Placements_LoadAnimBanks
 	movs r0, #0
-	bl sub_08005108
+	bl Placements_FindEntry
 	movs r1, #4
 	ldrsh r6, [r0, r1]
 	movs r2, #6
@@ -32772,13 +32772,13 @@ EnterGameMode3:
 	str r4, [sp]
 	str r0, [sp, #4]
 	adds r0, r6, #0
-	bl sub_08080B6C
+	bl PlayerKongs_Spawn
 	mov r1, r8
 	ldr r0, [r1]
 	movs r2, #6
 	ldrsh r0, [r0, r2]
 	bl Bananas_InitForRoom
-	bl sub_0802CDB0
+	bl Hud_Init
 	ldr r2, _0802FE70 @ =0x0300016C
 	ldr r0, _0802FE74 @ =0x030003C4
 	ldr r1, [r0]
@@ -32786,9 +32786,9 @@ EnterGameMode3:
 	muls r1, r0, r1
 	ldr r0, [r2]
 	adds r0, r0, r1
-	bl sub_08000440
+	bl Camera_SetTargetObject
 	movs r0, #1
-	bl sub_0800044C
+	bl Camera_SetStyle
 	movs r0, #3
 	bl Camera_Init
 	mov r3, r8
@@ -32806,11 +32806,11 @@ EnterGameMode3:
 	rsbs r4, r4, #0
 	cmp r0, r4
 	beq _0802FDE2
-	bl sub_08004524
+	bl MapNodes_Load
 _0802FDE2:
 	movs r3, #0
 	ldrsh r0, [r7, r3]
-	bl EnterGameMode_sub_08030B68
+	bl BonusRoom_GetTimeLimit
 	cmp r0, #0
 	beq _0802FDF2
 	bl Player_RemountSavedAnimal
@@ -32818,25 +32818,25 @@ _0802FDF2:
 	ldr r1, _0802FE78 @ =0x030000F4
 	ldrh r0, [r7]
 	strh r0, [r1]
-	bl sub_08030B88
-	bl EnterGameMode_sub_080301D4
+	bl DashCombo_Init
+	bl BonusRoom_Init
 	bl Actors_UpdateStreaming
-	bl sub_0801E494
+	bl RoomFx_Init
 	ldr r0, _0802FE7C @ =0x030000E4
 	ldr r0, [r0]
 	cmp r0, r4
 	beq _0802FE12
 	b _0802FF18
 _0802FE12:
-	bl sub_0800390C
-	bl sub_08001FE8
+	bl nullsub_080038A0
+	bl nullsub_08001F7C
 	bl AdvanceFrame
 	bl BonusRoom_FlushFrame
 	bl UpdateKeys
 	bl LevelPause_Update
-	bl sub_08027BF4
+	bl ActorFreeze_ApplyRequests
 	bl Actors_UpdateStreaming
-	bl sub_080058C8
+	bl Actors_UpdateAll
 	ldr r0, _0802FE80 @ =gGameState
 	movs r4, #0
 	ldrsh r0, [r0, r4]
@@ -32851,7 +32851,7 @@ _0802FE12:
 	cmp r0, #0
 	beq _0802FE8C
 _0802FE50:
-	bl sub_080294EC
+	bl LinkPlay_Exchange
 	b _0802FE90
 	.hword 0x0000 @ alignment padding
 _0802FE58:
@@ -32881,7 +32881,7 @@ _0802FE84:
 _0802FE88:
 	.word gActorFreeze
 _0802FE8C:
-	bl sub_0802905C
+	bl LinkPlay_Update
 _0802FE90:
 	ldr r0, _0802FEA8 @ =gGamePaused
 	ldrb r0, [r0]
@@ -32889,7 +32889,7 @@ _0802FE90:
 	bne _0802FEAC
 	bl ScreenShake_Update
 	bl Camera_Update
-	bl sub_0801F72C
+	bl RoomFx_Update
 	b _0802FEB0
 	.hword 0x0000 @ alignment padding
 _0802FEA8:
@@ -32898,8 +32898,8 @@ _0802FEAC:
 	bl LateFrameHook_Run
 _0802FEB0:
 	bl Hud_Update
-	bl EnterGameMode_sub_080302AC
-	bl sub_08005AB8
+	bl BonusRoom_RunIntro
+	bl Actors_DrawAll
 	bl Effect_Update
 	ldr r0, _0802FF74 @ =gLevelState
 	ldr r0, [r0]
@@ -32907,10 +32907,10 @@ _0802FEB0:
 	ldrb r0, [r0]
 	cmp r0, #0
 	bne _0802FED0
-	bl sub_08031BF4
+	bl Bananas_CreateDrawSprite
 _0802FED0:
-	bl sub_08012FE8
-	bl sub_0800A260
+	bl HDma_Nullsub
+	bl Sprites_BuildOam
 	bl Oam_FinishFrame
 	bl LoopSfx_UpdateAll
 	bl PlayTime_Tick
@@ -32922,13 +32922,13 @@ _0802FED0:
 	ldrb r0, [r0]
 	cmp r0, #0
 	beq _0802FF0A
-	bl sub_080304C0
+	bl BonusRoom_IsLeaving
 	cmp r0, #0
 	bne _0802FF0A
-	bl sub_080304A4
+	bl BonusRoom_IsIntro
 	cmp r0, #0
 	bne _0802FF0A
-	bl sub_08014FE0
+	bl Link_ClearFrameFlag
 _0802FF0A:
 	ldr r0, _0802FF80 @ =0x030000E4
 	ldr r1, [r0]
@@ -32945,7 +32945,7 @@ _0802FF18:
 	movs r0, #0
 	bl ObjPalettes_SetBrightness
 	bl AdvanceFrame
-	bl sub_0801F608
+	bl RoomFx_Reset
 	bl BonusRoom_FlushFrame
 	ldr r0, _0802FF80 @ =0x030000E4
 	ldr r1, [r0]
@@ -32969,7 +32969,7 @@ _0802FF4C:
 	ldr r0, [r1, #0x10]
 	cmp r0, #0
 	beq _0802FF64
-	bl EnterGameMode_sub_080050B8
+	bl SharedHeaps_Free
 _0802FF64:
 	ldr r0, _0802FF88 @ =gGameState
 	movs r2, #0
@@ -32997,7 +32997,7 @@ _0802FF8C:
 	ldr r0, _0802FFE4 @ =0x030001DC
 	movs r1, #0
 	ldrsh r0, [r0, r1]
-	bl EnterGameMode_sub_08030B68
+	bl BonusRoom_GetTimeLimit
 	cmp r0, #0
 	beq _0802FFAE
 	ldr r0, _0802FFE8 @ =gBackground
@@ -33006,7 +33006,7 @@ _0802FF8C:
 	ldrsh r0, [r0, r2]
 	cmp r0, #0x6c
 	beq _0802FFAE
-	bl sub_080270D4
+	bl Player_SaveRiddenAnimal
 _0802FFAE:
 	ldr r0, _0802FFEC @ =0x030000E4
 	ldr r4, [r0]
@@ -33017,12 +33017,12 @@ _0802FFAE:
 	ldrsh r0, [r5, r3]
 	cmp r0, #2
 	bne _0802FFC4
-	bl sub_08029014
+	bl LinkPlay_Free
 _0802FFC4:
 	strh r4, [r5]
 _0802FFC6:
-	bl sub_0801F608
-	bl sub_08005D48
+	bl RoomFx_Reset
+	bl Actors_DestroyAll
 	ldr r1, _0802FFF4 @ =gGamePaused
 	movs r0, #0
 	strb r0, [r1]

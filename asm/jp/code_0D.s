@@ -318,8 +318,8 @@ _080D0240:
 _080D0244:
 	.word 0x0000F0A0
 
-	thumb_func_start sub_080D0248
-sub_080D0248:
+	thumb_func_start SpotlightFx_Init
+SpotlightFx_Init:
 	push {lr}
 	sub sp, #4
 	movs r0, #0x1c
@@ -343,8 +343,8 @@ _080D0270:
 _080D0274:
 	.word 0x04000040
 
-	thumb_func_start sub_080D0278
-sub_080D0278:
+	thumb_func_start DustFx_StartShake
+DustFx_StartShake:
 	push {r4, r5, lr}
 	ldr r5, [sp, #0xc]
 	ldr r4, _080D02A4 @ =gRoomFxState
@@ -370,8 +370,8 @@ sub_080D0278:
 _080D02A4:
 	.word gRoomFxState
 
-	thumb_func_start sub_080D02A8
-sub_080D02A8:
+	thumb_func_start DustFx_Spawn
+DustFx_Spawn:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -442,8 +442,8 @@ sub_080D0330:
 	bx lr
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_080D0334
-sub_080D0334:
+	thumb_func_start GlimmersGalleonFx_AddLight
+GlimmersGalleonFx_AddLight:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -623,8 +623,8 @@ _080D0460:
 	bx r0
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_080D0470
-sub_080D0470:
+	thumb_func_start GlimmersGalleonFx_BuildLights
+GlimmersGalleonFx_BuildLights:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -675,7 +675,7 @@ _080D04A6:
 	adds r0, r5, #0
 	adds r1, r6, #0
 	mov r3, ip
-	bl sub_080D0334
+	bl GlimmersGalleonFx_AddLight
 	adds r1, r6, r4
 	ldr r0, [sp, #0x24]
 	adds r3, r0, r4
@@ -685,7 +685,7 @@ _080D04A6:
 	str r0, [sp, #4]
 	adds r0, r5, #0
 	adds r2, r7, #0
-	bl sub_080D0334
+	bl GlimmersGalleonFx_AddLight
 	b _080D0520
 _080D04EC:
 	.word 0x030000A0
@@ -701,7 +701,7 @@ _080D04F4:
 	adds r0, r5, #0
 	adds r1, r6, #0
 	mov r3, ip
-	bl sub_080D0334
+	bl GlimmersGalleonFx_AddLight
 	adds r1, r6, r4
 	ldr r0, [sp, #0x24]
 	adds r3, r0, r4
@@ -711,7 +711,7 @@ _080D04F4:
 	str r0, [sp, #4]
 	adds r0, r5, #0
 	adds r2, r7, #0
-	bl sub_080D0334
+	bl GlimmersGalleonFx_AddLight
 _080D0520:
 	add sp, #8
 	pop {r3}
@@ -720,8 +720,8 @@ _080D0520:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_080D052C
-sub_080D052C:
+	thumb_func_start SeaFx_BuildWave
+SeaFx_BuildWave:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -785,8 +785,8 @@ _080D059C:
 _080D05A0:
 	.word gSineTable
 
-	thumb_func_start sub_080D05A4
-sub_080D05A4:
+	thumb_func_start SeaFx_BuildScroll
+SeaFx_BuildScroll:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -847,8 +847,8 @@ _080D0610:
 _080D0614:
 	.word 0x030000A0
 
-	thumb_func_start sub_080D0618
-sub_080D0618:
+	thumb_func_start SeaFx_CyclePalette
+SeaFx_CyclePalette:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -912,65 +912,65 @@ _080D0684:
 _080D0688:
 	.word gFrameCount
 
-	thumb_func_start sub_080D068C
-sub_080D068C:
+	thumb_func_start SeaFx_DrawLogos
+SeaFx_DrawLogos:
 	push {lr}
 	ldr r1, _080D06AC @ =0x080E7DE0
 	movs r0, #0
 	movs r2, #0
 	movs r3, #0
-	bl sub_080D0618
+	bl SeaFx_CyclePalette
 	movs r0, #0
 	movs r1, #0
 	movs r2, #0
 	movs r3, #0x50
-	bl sub_080D052C
+	bl SeaFx_BuildWave
 	pop {r0}
 	bx r0
 	.hword 0x0000 @ alignment padding
 _080D06AC:
 	.word 0x080E7DE0
 
-	thumb_func_start sub_080D06B0
-sub_080D06B0:
+	thumb_func_start SeaFx_DrawTitle
+SeaFx_DrawTitle:
 	push {lr}
 	ldr r1, _080D06D0 @ =0x080E7DB8
 	movs r0, #0
 	movs r2, #0
 	movs r3, #0x3a
-	bl sub_080D0618
+	bl SeaFx_CyclePalette
 	movs r0, #0
 	movs r1, #0
 	movs r2, #0x3a
 	movs r3, #0x16
-	bl sub_080D052C
+	bl SeaFx_BuildWave
 	pop {r0}
 	bx r0
 	.hword 0x0000 @ alignment padding
 _080D06D0:
 	.word 0x080E7DB8
 
-	thumb_func_start sub_080D06D4
-sub_080D06D4:
+	thumb_func_start SeaFx_DrawMainMenu
+SeaFx_DrawMainMenu:
 	push {lr}
 	ldr r1, _080D06F4 @ =0x080E7DB8
 	movs r0, #0
 	movs r2, #0
 	movs r3, #0
-	bl sub_080D0618
+	bl SeaFx_CyclePalette
 	movs r0, #0
 	movs r1, #0
 	movs r2, #0
 	movs r3, #0x50
-	bl sub_080D052C
+	bl SeaFx_BuildWave
 	pop {r0}
 	bx r0
 	.hword 0x0000 @ alignment padding
 _080D06F4:
 	.word 0x080E7DB8
 
-	thumb_func_start sub_080D06F8
-sub_080D06F8:
+	thumb_func_start SeaFx_Init
+SeaFx_Init:
 	push {lr}
 	ldr r0, _080D0710 @ =gLevelState
 	ldr r0, [r0]
@@ -978,22 +978,22 @@ sub_080D06F8:
 	movs r1, #0xa0
 	lsls r1, r1, #2
 	movs r2, #0xc0
-	bl sub_0801E920
+	bl SineOffset_Init
 	pop {r0}
 	bx r0
 	.hword 0x0000 @ alignment padding
 _080D0710:
 	.word gLevelState
 
-	thumb_func_start sub_080D0714
-sub_080D0714:
+	thumb_func_start SeaFx_Draw
+SeaFx_Draw:
 	push {r4, lr}
 	sub sp, #8
 	ldr r1, _080D0760 @ =0x080E7DB8
 	movs r0, #0
 	movs r2, #0
 	movs r3, #0
-	bl sub_080D0618
+	bl SeaFx_CyclePalette
 	ldr r4, _080D0764 @ =gBackground
 	ldr r0, [r4]
 	ldr r1, [r0, #0x58]
@@ -1005,7 +1005,7 @@ sub_080D0714:
 	movs r0, #0
 	movs r2, #0
 	movs r3, #0
-	bl sub_080D05A4
+	bl SeaFx_BuildScroll
 	ldr r0, _080D0768 @ =gLevelState
 	ldr r0, [r0]
 	adds r0, #0xb8
@@ -1029,15 +1029,15 @@ _080D0764:
 _080D0768:
 	.word gLevelState
 
-	thumb_func_start sub_080D076C
-sub_080D076C:
+	thumb_func_start RoomFx_StateGalleySea
+RoomFx_StateGalleySea:
 	push {lr}
 	sub sp, #8
 	ldr r1, _080D079C @ =0x080E7DB8
 	movs r0, #0
 	movs r2, #0
 	movs r3, #0
-	bl sub_080D0618
+	bl SeaFx_CyclePalette
 	ldr r0, _080D07A0 @ =gBackground
 	ldr r0, [r0]
 	ldr r1, [r0, #0x58]
@@ -1049,7 +1049,7 @@ sub_080D076C:
 	movs r0, #0
 	movs r2, #0
 	movs r3, #0
-	bl sub_080D05A4
+	bl SeaFx_BuildScroll
 	add sp, #8
 	pop {r0}
 	bx r0
@@ -1058,8 +1058,8 @@ _080D079C:
 _080D07A0:
 	.word gBackground
 
-	thumb_func_start sub_080D07A4
-sub_080D07A4:
+	thumb_func_start GalleySeaFx_Init
+GalleySeaFx_Init:
 	push {r4, r5, r6, lr}
 	movs r0, #0x20
 	movs r1, #8
@@ -1103,7 +1103,7 @@ _080D07F6:
 	ldrsh r0, [r6, r1]
 	movs r1, #0xfc
 	movs r2, #3
-	bl sub_0800B574
+	bl Sprite_CopyAttributes
 	ldr r1, _080D0830 @ =0x04000050
 	movs r2, #0xf1
 	lsls r2, r2, #4
@@ -1113,7 +1113,7 @@ _080D07F6:
 	adds r2, #0xf7
 	adds r0, r2, #0
 	strh r0, [r1]
-	bl sub_080D06F8
+	bl SeaFx_Init
 	pop {r4, r5, r6}
 	pop {r0}
 	bx r0
@@ -1127,8 +1127,8 @@ _080D082C:
 _080D0830:
 	.word 0x04000050
 
-	thumb_func_start sub_080D0834
-sub_080D0834:
+	thumb_func_start GalleySeaFx_Draw
+GalleySeaFx_Draw:
 	push {r4, r5, lr}
 	ldr r0, _080D08B0 @ =gRoomFxState
 	ldr r0, [r0]
@@ -1185,8 +1185,8 @@ _080D0886:
 	movs r3, #0x1c
 	ldrsh r0, [r4, r3]
 	movs r3, #4
-	bl sub_08008FEC
-	bl sub_080D0714
+	bl Sprite_Draw
+	bl SeaFx_Draw
 	pop {r4, r5}
 	pop {r0}
 	bx r0
@@ -1199,8 +1199,8 @@ _080D08B8:
 _080D08BC:
 	.word gBackground
 
-	thumb_func_start sub_080D08C0
-sub_080D08C0:
+	thumb_func_start MapFx_ResetLines
+MapFx_ResetLines:
 	push {lr}
 	ldr r0, _080D08E0 @ =0x030009B0
 	ldr r0, [r0, #0x2c]
@@ -1223,8 +1223,8 @@ _080D08E0:
 _080D08E4:
 	.word 0x000037C8
 
-	thumb_func_start sub_080D08E8
-sub_080D08E8:
+	thumb_func_start KRoolsIslandMapFx_BuildLines
+KRoolsIslandMapFx_BuildLines:
 	push {r4, r5, lr}
 	ldr r0, _080D0964 @ =gBackground
 	ldr r0, [r0]
@@ -1306,8 +1306,8 @@ _080D096C:
 _080D0970:
 	.word 0x00000C06
 
-	thumb_func_start sub_080D0974
-sub_080D0974:
+	thumb_func_start MapFx_BuildScroll
+MapFx_BuildScroll:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -1449,8 +1449,8 @@ _080D0A74:
 _080D0A78:
 	.word 0x00003788
 
-	thumb_func_start sub_080D0A7C
-sub_080D0A7C:
+	thumb_func_start KRoolsIslandMapFx_Update
+KRoolsIslandMapFx_Update:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -1535,10 +1535,10 @@ _080D0B04:
 	ldr r0, [r1]
 	adds r0, #0x40
 	str r0, [r1]
-	bl sub_080D08E8
+	bl KRoolsIslandMapFx_BuildLines
 	movs r0, #0xa2
 	lsls r0, r0, #2
-	bl sub_080D0974
+	bl MapFx_BuildScroll
 	pop {r3}
 	mov r8, r3
 	pop {r4, r5, r6, r7}
@@ -1552,8 +1552,8 @@ _080D0B38:
 _080D0B3C:
 	.word gBackground
 
-	thumb_func_start sub_080D0B40
-sub_080D0B40:
+	thumb_func_start KRoolsIslandMapFx_Init
+KRoolsIslandMapFx_Init:
 	push {r4, lr}
 	sub sp, #4
 	ldr r2, _080D0B84 @ =0x0400001C
@@ -1578,7 +1578,7 @@ sub_080D0B40:
 	adds r0, #4
 	movs r1, #0x10
 	movs r2, #0x20
-	bl sub_0801E920
+	bl SineOffset_Init
 	add sp, #4
 	pop {r4}
 	pop {r0}
@@ -1591,8 +1591,8 @@ _080D0B88:
 _080D0B8C:
 	.word gRoomFxState
 
-	thumb_func_start sub_080D0B90
-sub_080D0B90:
+	thumb_func_start KRoolsIslandMapFx_Free
+KRoolsIslandMapFx_Free:
 	push {lr}
 	ldr r0, _080D0BA0 @ =gRoomFxState
 	ldr r0, [r0]
@@ -1603,8 +1603,8 @@ sub_080D0B90:
 _080D0BA0:
 	.word gRoomFxState
 
-	thumb_func_start sub_080D0BA4
-sub_080D0BA4:
+	thumb_func_start GalleonMapFx_Init
+GalleonMapFx_Init:
 	push {r4, lr}
 	sub sp, #4
 	ldr r2, _080D0BDC @ =0x0400001C
@@ -1637,8 +1637,8 @@ _080D0BE0:
 _080D0BE4:
 	.word gRoomFxState
 
-	thumb_func_start sub_080D0BE8
-sub_080D0BE8:
+	thumb_func_start GalleonMapFx_Free
+GalleonMapFx_Free:
 	push {lr}
 	ldr r0, _080D0BF8 @ =gRoomFxState
 	ldr r0, [r0]
@@ -1649,8 +1649,8 @@ sub_080D0BE8:
 _080D0BF8:
 	.word gRoomFxState
 
-	thumb_func_start sub_080D0BFC
-sub_080D0BFC:
+	thumb_func_start GalleonMapFx_Update
+GalleonMapFx_Update:
 	push {r4, r5, r6, r7, lr}
 	ldr r0, _080D0C8C @ =gRoomFxState
 	ldr r0, [r0]
@@ -1719,9 +1719,9 @@ _080D0C60:
 	cmp r1, #0x9f
 	ble _080D0C60
 _080D0C7A:
-	bl sub_080D08C0
+	bl MapFx_ResetLines
 	movs r0, #0x48
-	bl sub_080D0974
+	bl MapFx_BuildScroll
 	pop {r4, r5, r6, r7}
 	pop {r0}
 	bx r0
@@ -1766,8 +1766,8 @@ _080D0CCC:
 _080D0CD0:
 	.word gCameraLineCountPass
 
-	thumb_func_start sub_080D0CD4
-sub_080D0CD4:
+	thumb_func_start CameraLines_Count
+CameraLines_Count:
 	ldr r2, _080D0CEC @ =gCameraLineCountPass
 	ldr r1, [r2]
 	adds r1, #1
@@ -2005,7 +2005,7 @@ _080D0E90:
 	ldr r7, _080D0ED4 @ =gCameraBoundGrid
 	ldr r0, [r7]
 	adds r1, r6, #0
-	bl sub_08016B5C
+	bl Grid_AllocEntries
 	ldr r0, _080D0ED8 @ =gCameraLineSegments
 	ldr r4, [r0]
 	movs r5, #0
@@ -2438,7 +2438,7 @@ _080D11C8:
 	ldr r7, _080D120C @ =gTerrain
 	ldr r0, [r7]
 	adds r1, r6, #0
-	bl sub_08016B5C
+	bl Grid_AllocEntries
 	ldr r0, _080D1210 @ =gTerrainSegments
 	ldr r4, [r0]
 	movs r5, #0
@@ -2497,8 +2497,8 @@ _080D1238:
 _080D123C:
 	.word gTerrain
 
-	thumb_func_start sub_080D1240
-sub_080D1240:
+	thumb_func_start TerrainList_ContainsPoint
+TerrainList_ContainsPoint:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -2994,7 +2994,7 @@ _080D15D0:
 	ldr r7, _080D1614 @ =gObjGroup4Grid
 	ldr r0, [r7]
 	adds r1, r6, #0
-	bl sub_08016B5C
+	bl Grid_AllocEntries
 	ldr r0, _080D1618 @ =gObjGroup4Segments
 	ldr r4, [r0]
 	movs r5, #0
@@ -3082,8 +3082,8 @@ _080D1674:
 _080D1678:
 	.word gZoneCountPass
 
-	thumb_func_start sub_080D167C
-sub_080D167C:
+	thumb_func_start ZoneList_Count
+ZoneList_Count:
 	ldr r2, _080D1694 @ =gZoneCountPass
 	ldr r1, [r2]
 	adds r1, #1
@@ -3395,10 +3395,10 @@ _080D18B0:
 _080D18B4:
 	.word gZones
 
-	thumb_func_start sub_080D18B8
-sub_080D18B8:
+	thumb_func_start Zones_IsHangRopeRowAt
+Zones_IsHangRopeRowAt:
 	push {lr}
-	bl sub_080D18CC
+	bl Zones_GetHangRopeRow
 	cmp r0, #0
 	blt _080D18C6
 	movs r0, #1
@@ -3409,8 +3409,8 @@ _080D18C8:
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_080D18CC
-sub_080D18CC:
+	thumb_func_start Zones_GetHangRopeRow
+Zones_GetHangRopeRow:
 	push {r4, r5, r6, lr}
 	sub sp, #8
 	adds r6, r0, #0
@@ -3498,13 +3498,13 @@ Bios_CpuSet:
 	svc #0xb
 	bx lr
 
-	thumb_func_start Divide_sub_080D195C
-Divide_sub_080D195C:
+	thumb_func_start Bios_DivArm
+Bios_DivArm:
 	svc #7
 	bx lr
 
-	thumb_func_start Modulo_sub_080D1960
-Modulo_sub_080D1960:
+	thumb_func_start Bios_DivArmMod
+Bios_DivArmMod:
 	svc #7
 	adds r0, r1, #0
 	bx lr
@@ -3535,8 +3535,8 @@ Bios_RLUnCompWram:
 	svc #0x14
 	bx lr
 
-	thumb_func_start UpdateKeys_sub_080D197C
-UpdateKeys_sub_080D197C:
+	thumb_func_start Bios_SoftResetWithRamReset
+Bios_SoftResetWithRamReset:
 	ldr r3, _080D198C @ =0x04000208
 	movs r2, #0
 	strb r2, [r3]
@@ -4056,8 +4056,8 @@ CallViaR0:
 	bx r0
 	.hword 0x46C0 @ alignment padding
 
-	thumb_func_start sub_080D1D20
-sub_080D1D20:
+	thumb_func_start CallViaR1
+CallViaR1:
 	bx r1
 	.hword 0x46C0 @ alignment padding
 
@@ -4066,28 +4066,28 @@ CallViaR2:
 	bx r2
 	.hword 0x46C0 @ alignment padding
 
-	thumb_func_start sub_080D1D28
-sub_080D1D28:
+	thumb_func_start CallViaR3
+CallViaR3:
 	bx r3
 	.hword 0x46C0 @ alignment padding
 
-	thumb_func_start sub_080D1D2C
-sub_080D1D2C:
+	thumb_func_start CallViaR4
+CallViaR4:
 	bx r4
 	.incbin "baserom_jp.gba", 0xD1D2E, 0x6
 
-	thumb_func_start sub_080D1D34
-sub_080D1D34:
+	thumb_func_start CallViaR5
+CallViaR5:
 	bx r6
 	.hword 0x46C0 @ alignment padding
 
-	thumb_func_start Player_sub_080D1D38
-Player_sub_080D1D38:
+	thumb_func_start CallViaR6
+CallViaR6:
 	bx r7
 	.incbin "baserom_jp.gba", 0xD1D3A, 0x1E
 
-	thumb_func_start sub_080D1D58
-sub_080D1D58:
+	thumb_func_start __divsi3
+__divsi3:
 	cmp r1, #0
 	beq _080D1DE0
 	push {r4}
@@ -4170,18 +4170,18 @@ _080D1DDC:
 	mov pc, lr
 _080D1DE0:
 	push {lr}
-	bl sub_080D1DEC
+	bl __div0
 	movs r0, #0
 	pop {pc}
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_080D1DEC
-sub_080D1DEC:
+	thumb_func_start __div0
+__div0:
 	mov pc, lr
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_080D1DF0
-sub_080D1DF0:
+	thumb_func_start __modsi3
+__modsi3:
 	movs r3, #1
 	cmp r1, #0
 	beq _080D1EB4
@@ -4297,13 +4297,13 @@ _080D1EB0:
 	mov pc, lr
 _080D1EB4:
 	push {lr}
-	bl sub_080D1DEC
+	bl __div0
 	movs r0, #0
 	pop {pc}
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_080D1EC0
-sub_080D1EC0:
+	thumb_func_start __udivsi3
+__udivsi3:
 	cmp r1, #0
 	beq _080D1F2E
 	movs r3, #1
@@ -4370,7 +4370,7 @@ _080D1F28:
 	mov pc, lr
 _080D1F2E:
 	push {lr}
-	bl sub_080D1DEC
+	bl __div0
 	movs r0, #0
 	pop {pc}
 
@@ -4431,8 +4431,8 @@ _080D1F92:
 	pop {r4, r5, pc}
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_080D1F98
-sub_080D1F98:
+	thumb_func_start Lfsr33Step_FromThumb
+Lfsr33Step_FromThumb:
 	bx pc
 	.hword 0x46C0 @ alignment padding
 

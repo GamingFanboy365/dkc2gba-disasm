@@ -23,8 +23,8 @@ _0803002C:
 _08030030:
 	.word gGamePaused
 
-	thumb_func_start sub_08030034
-sub_08030034:
+	thumb_func_start DkCoin_IsAllowedHere
+DkCoin_IsAllowedHere:
 	push {lr}
 	ldr r0, _08030048 @ =gGameState
 	adds r0, #0x68
@@ -42,7 +42,7 @@ _0803004C:
 	ldr r0, [r0]
 	movs r1, #6
 	ldrsh r0, [r0, r1]
-	bl sub_08030B74
+	bl Room_IsBonusRoom
 _08030058:
 	pop {r1}
 	bx r1
@@ -56,10 +56,10 @@ Bonus_IsChallengeComplete:
 	ldr r0, [r4]
 	movs r1, #6
 	ldrsh r0, [r0, r1]
-	bl sub_0802CA8C
+	bl Room_IsBossRoom
 	cmp r0, #0
 	beq _0803007C
-	bl sub_0802CA80
+	bl BossLevel_GetPhase
 	b _080300D8
 _08030078:
 	.word gBackground
@@ -67,7 +67,7 @@ _0803007C:
 	ldr r0, [r4]
 	movs r1, #6
 	ldrsh r0, [r0, r1]
-	bl sub_08030B74
+	bl Room_IsBonusRoom
 	cmp r0, #0
 	beq _080300DC
 	ldr r0, _080300A0 @ =gBonusRoom
@@ -115,14 +115,14 @@ _080300DE:
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_080300E4
-sub_080300E4:
+	thumb_func_start Kremkoin_IsBonusLost
+Kremkoin_IsBonusLost:
 	push {lr}
 	ldr r0, _08030104 @ =gBackground
 	ldr r0, [r0]
 	movs r1, #6
 	ldrsh r0, [r0, r1]
-	bl sub_08030B74
+	bl Room_IsBonusRoom
 	cmp r0, #0
 	beq _0803010C
 	ldr r0, _08030108 @ =gBonusRoom
@@ -143,8 +143,8 @@ _0803010E:
 	bx r1
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start LevelPause_sub_08030114
-LevelPause_sub_08030114:
+	thumb_func_start BonusRoom_LeaveByPause
+BonusRoom_LeaveByPause:
 	ldr r1, _08030138 @ =gBonusRoom
 	ldr r1, [r1]
 	str r0, [r1, #0x14]
@@ -168,8 +168,8 @@ _08030138:
 _0803013C:
 	.word gGameState
 
-	thumb_func_start sub_08030140
-sub_08030140:
+	thumb_func_start BonusRoom_Quit
+BonusRoom_Quit:
 	ldr r1, _08030150 @ =gBonusRoom
 	ldr r1, [r1]
 	str r0, [r1, #0x14]
@@ -181,8 +181,8 @@ sub_08030140:
 _08030150:
 	.word gBonusRoom
 
-	thumb_func_start sub_08030154
-sub_08030154:
+	thumb_func_start BonusRoom_Win
+BonusRoom_Win:
 	ldr r0, _08030160 @ =gBonusRoom
 	ldr r1, [r0]
 	movs r0, #2
@@ -241,14 +241,14 @@ BonusRoom_StopTimer:
 _080301AC:
 	.word gBonusRoom
 
-	thumb_func_start EnterGameMode_sub_080301B0
-EnterGameMode_sub_080301B0:
+	thumb_func_start BonusRoom_StartMusic
+BonusRoom_StartMusic:
 	push {r4, lr}
-	bl sub_08030A54
+	bl BonusRoom_FindRecord
 	adds r4, r0, #0
 	bl AdvanceFrame
 	ldr r0, [r4, #0x10]
-	bl sub_080321DC
+	bl PlaySong
 	bl Music_GetVolume
 	bl Snd_SetMusicVolume
 	bl AdvanceFrame
@@ -256,8 +256,8 @@ EnterGameMode_sub_080301B0:
 	pop {r0}
 	bx r0
 
-	thumb_func_start EnterGameMode_sub_080301D4
-EnterGameMode_sub_080301D4:
+	thumb_func_start BonusRoom_Init
+BonusRoom_Init:
 	push {r4, lr}
 	ldr r4, _08030218 @ =gBonusRoom
 	movs r0, #0x40
@@ -272,14 +272,14 @@ EnterGameMode_sub_080301D4:
 	ldr r0, _08030220 @ =0x030001DC
 	movs r1, #0
 	ldrsh r0, [r0, r1]
-	bl sub_08030A54
+	bl BonusRoom_FindRecord
 	adds r4, r0, #0
 	ldr r0, _08030224 @ =gGameState
 	movs r1, #0
 	ldrsh r0, [r0, r1]
 	cmp r0, #2
 	bne _08030206
-	bl sub_08028F74
+	bl LinkPlay_Alloc
 _08030206:
 	ldr r0, [r4, #8]
 	cmp r0, #5
@@ -334,7 +334,7 @@ _08030268:
 	strh r0, [r1, #0x1a]
 	movs r0, #0x3b
 	strh r0, [r1, #0x1c]
-	bl EnterGameMode_sub_0802F258
+	bl HudEnemyCount_InitPosition
 	b _08030294
 	.hword 0x0000 @ alignment padding
 _08030280:
@@ -362,8 +362,8 @@ _08030294:
 _080302A8:
 	.word gBonusRoom
 
-	thumb_func_start EnterGameMode_sub_080302AC
-EnterGameMode_sub_080302AC:
+	thumb_func_start BonusRoom_RunIntro
+BonusRoom_RunIntro:
 	push {r4, r5, lr}
 	ldr r1, _080302E0 @ =gBonusRoom
 	ldr r2, [r1]
@@ -410,13 +410,13 @@ _08030304:
 	beq _0803031C
 	movs r0, #3
 	movs r1, #1
-	bl sub_080262A4
+	bl IrisWipe_Start
 	ldr r1, [r4]
 	movs r0, #0x80
 	lsls r0, r0, #1
 	strh r0, [r1, #0x30]
 _0803031C:
-	bl sub_0802661C
+	bl IrisWipe_Update
 	cmp r0, #0
 	beq _08030338
 	ldr r2, [r4]
@@ -442,7 +442,7 @@ _08030340:
 	bne _0803034C
 	b _08030496
 _0803034C:
-	bl EnterGameMode_sub_080304E0
+	bl BonusRoom_UpdateTimer
 	bl BonusRoom_DrawTimer
 	b _08030496
 _08030356:
@@ -453,9 +453,9 @@ _08030356:
 	beq _08030368
 	movs r0, #3
 	movs r1, #0
-	bl sub_080262A4
+	bl IrisWipe_Start
 _08030368:
-	bl sub_0802661C
+	bl IrisWipe_Update
 	cmp r0, #0
 	beq _0803037C
 	ldr r1, [r5]
@@ -477,9 +477,9 @@ _08030384:
 	beq _08030396
 	movs r0, #3
 	movs r1, #0
-	bl sub_080262A4
+	bl IrisWipe_Start
 _08030396:
-	bl sub_0802661C
+	bl IrisWipe_Update
 	cmp r0, #0
 	beq _08030436
 	ldr r0, [r4]
@@ -512,7 +512,7 @@ _080303D0:
 	ldr r0, _080303E8 @ =gCurrentRoom
 	movs r3, #0
 	ldrsh r0, [r0, r3]
-	bl sub_0802958C
+	bl LinkPlay_WaitForPartner
 	cmp r0, #0
 	beq _08030496
 	ldr r0, _080303EC @ =gBonusRoom
@@ -537,7 +537,7 @@ _080303F0:
 	bne _08030418
 	movs r0, #0
 	movs r1, #0
-	bl sub_080262A4
+	bl IrisWipe_Start
 	b _08030420
 	.hword 0x0000 @ alignment padding
 _08030410:
@@ -547,9 +547,9 @@ _08030414:
 _08030418:
 	movs r0, #1
 	movs r1, #0
-	bl sub_080262A4
+	bl IrisWipe_Start
 _08030420:
-	bl sub_0802661C
+	bl IrisWipe_Update
 	cmp r0, #0
 	beq _08030436
 	ldr r0, _08030448 @ =gBonusRoom
@@ -582,9 +582,9 @@ _08030450:
 	beq _08030462
 	movs r0, #2
 	movs r1, #0
-	bl sub_080262A4
+	bl IrisWipe_Start
 _08030462:
-	bl sub_0802661C
+	bl IrisWipe_Update
 	cmp r0, #0
 	beq _08030486
 	ldr r1, [r4]
@@ -619,8 +619,8 @@ _0803049C:
 _080304A0:
 	.word 0x030000E4
 
-	thumb_func_start sub_080304A4
-sub_080304A4:
+	thumb_func_start BonusRoom_IsIntro
+BonusRoom_IsIntro:
 	push {lr}
 	ldr r0, _080304B4 @ =gBonusRoom
 	ldr r0, [r0]
@@ -638,8 +638,8 @@ _080304BA:
 	bx r1
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_080304C0
-sub_080304C0:
+	thumb_func_start BonusRoom_IsLeaving
+BonusRoom_IsLeaving:
 	push {lr}
 	ldr r0, _080304D4 @ =gBonusRoom
 	ldr r0, [r0]
@@ -659,8 +659,8 @@ _080304DA:
 	bx r1
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start EnterGameMode_sub_080304E0
-EnterGameMode_sub_080304E0:
+	thumb_func_start BonusRoom_UpdateTimer
+BonusRoom_UpdateTimer:
 	push {lr}
 	ldr r0, _08030558 @ =gGamePaused
 	ldrb r0, [r0]
@@ -786,13 +786,13 @@ _080305C6:
 	ldrsh r0, [r0, r1]
 	lsls r2, r2, #8
 	movs r1, #0
-	bl sub_0800B538
+	bl Sprite_SetAnimFrame
 	ldr r0, [r4]
 	movs r2, #0x1e
 	ldrsh r0, [r0, r2]
 	movs r1, #1
 	movs r2, #0
-	bl sub_0800B4F0
+	bl Sprite_CopyAttributes
 _080305E4:
 	ldr r5, _08030680 @ =gBonusRoom
 	ldr r0, [r5]
@@ -825,13 +825,13 @@ _08030614:
 	ldrsh r0, [r0, r1]
 	lsls r2, r2, #8
 	movs r1, #0
-	bl sub_0800B538
+	bl Sprite_SetAnimFrame
 	ldr r0, [r4]
 	movs r2, #0x20
 	ldrsh r0, [r0, r2]
 	movs r1, #1
 	movs r2, #0
-	bl sub_0800B4F0
+	bl Sprite_CopyAttributes
 _08030632:
 	ldr r0, _08030680 @ =gBonusRoom
 	ldr r2, [r0]
@@ -855,7 +855,7 @@ _08030632:
 	movs r1, #0x72
 	movs r2, #0x14
 	movs r3, #0x40
-	bl sub_08008F68
+	bl Sprite_Draw
 _08030662:
 	ldr r1, [r5]
 	movs r2, #0x20
@@ -865,7 +865,7 @@ _08030662:
 	movs r1, #0x7e
 	movs r2, #0x14
 	movs r3, #0x40
-	bl sub_08008F68
+	bl Sprite_Draw
 	b _080306B4
 _08030678:
 	.word gGamePaused
@@ -886,7 +886,7 @@ _08030688:
 	movs r1, #0x72
 	movs r2, #0x14
 	movs r3, #0
-	bl sub_08008F68
+	bl Sprite_Draw
 _080306A0:
 	ldr r1, [r5]
 	movs r2, #0x20
@@ -896,20 +896,20 @@ _080306A0:
 	movs r1, #0x7e
 	movs r2, #0x14
 	movs r3, #0
-	bl sub_08008F68
+	bl Sprite_Draw
 _080306B4:
 	pop {r4, r5}
 	pop {r0}
 	bx r0
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start BonusIntro_sub_080306BC
-BonusIntro_sub_080306BC:
+	thumb_func_start BonusIntro_Init
+BonusIntro_Init:
 	push {r4, r5, r6, r7, lr}
 	ldr r0, _080306E0 @ =0x030001DC
 	movs r1, #0
 	ldrsh r0, [r0, r1]
-	bl sub_08030B5C
+	bl BonusRoom_GetType
 	adds r7, r0, #0
 	movs r6, #1
 	rsbs r6, r6, #0
@@ -978,8 +978,8 @@ _08030754:
 _08030758:
 	.word 0x00001001
 
-	thumb_func_start BonusIntro_sub_0803075C
-BonusIntro_sub_0803075C:
+	thumb_func_start BonusIntro_Update
+BonusIntro_Update:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -1001,7 +1001,7 @@ BonusIntro_sub_0803075C:
 	subs r1, r1, r2
 	movs r2, #0x78
 	movs r3, #0
-	bl sub_08008F68
+	bl Sprite_Draw
 	ldr r0, [r4]
 	movs r1, #0
 	ldrsh r0, [r0, r1]
@@ -1086,7 +1086,7 @@ _08030824:
 	cmp r1, r0
 	ble _08030840
 	adds r0, r2, #0
-	bl sub_0800161C
+	bl Effect_Destroy
 	ldr r0, [r7]
 	adds r0, #4
 	adds r0, r0, r6
@@ -1179,14 +1179,14 @@ _080308DC:
 	beq _080308F8
 	movs r0, #3
 	movs r1, #1
-	bl sub_080262A4
+	bl IrisWipe_Start
 	ldr r0, [r4]
 	adds r0, #0x40
 	movs r1, #0x80
 	lsls r1, r1, #1
 	strh r1, [r0]
 _080308F8:
-	bl sub_0802661C
+	bl IrisWipe_Update
 	cmp r0, #0
 	beq _08030944
 	ldr r1, [r4]
@@ -1214,9 +1214,9 @@ _08030920:
 	beq _08030932
 	movs r0, #3
 	movs r1, #0
-	bl sub_080262A4
+	bl IrisWipe_Start
 _08030932:
-	bl sub_0802661C
+	bl IrisWipe_Update
 	cmp r0, #0
 	beq _08030944
 	ldr r0, [r4]
@@ -1240,7 +1240,7 @@ BonusIntro_Run:
 	ldr r0, _080309DC @ =0x030001DC
 	movs r1, #0
 	ldrsh r0, [r0, r1]
-	bl sub_08030B5C
+	bl BonusRoom_GetType
 	cmp r0, #1
 	bls _08030A48
 	bl AdvanceFrame
@@ -1254,23 +1254,23 @@ BonusIntro_Run:
 	movs r1, #4
 	bl SpriteSystem_Init
 	bl Effects_Init
-	bl BonusIntro_sub_080306BC
+	bl BonusIntro_Init
 	movs r0, #0x20
-	bl sub_08005750
+	bl Actors_Init
 	ldr r1, _080309E0 @ =0x04000050
 	movs r0, #0
 	strh r0, [r1]
 	movs r0, #0
 	movs r1, #0
-	bl sub_08000434
+	bl Camera_SetTarget
 	movs r0, #1
-	bl sub_0800044C
+	bl Camera_SetStyle
 	movs r0, #1
 	bl Camera_Init
 	movs r5, #1
 _080309B0:
-	bl sub_0800390C
-	bl sub_08001FE8
+	bl nullsub_080038A0
+	bl nullsub_08001F7C
 	bl AdvanceFrame
 	bl IrisWipe_ApplyWindow
 	bl BgPalette_Flush
@@ -1293,16 +1293,16 @@ _080309E8:
 	bl SpriteGfx_FlushDma
 _080309EC:
 	bl UpdateKeys
-	bl BonusIntro_sub_0803075C
+	bl BonusIntro_Update
 	cmp r0, #0
 	beq _080309FA
 	movs r5, #0
 _080309FA:
-	bl sub_080058C8
+	bl Actors_UpdateAll
 	bl Camera_Update
-	bl sub_08005AB8
+	bl Actors_DrawAll
 	bl Effect_Update
-	bl sub_0800A260
+	bl Sprites_BuildOam
 	bl Oam_FinishFrame
 	ldr r4, _08030A50 @ =0x03000104
 	ldr r0, [r4]
@@ -1317,7 +1317,7 @@ _080309FA:
 	movs r0, #0
 	bl ObjPalettes_SetBrightness
 	bl AdvanceFrame
-	bl sub_0801F608
+	bl RoomFx_Reset
 	bl BgPalette_Flush
 	bl ObjPalette_Flush
 	ldr r0, [r4]
@@ -1330,8 +1330,8 @@ _08030A48:
 _08030A50:
 	.word 0x03000104
 
-	thumb_func_start sub_08030A54
-sub_08030A54:
+	thumb_func_start BonusRoom_FindRecord
+BonusRoom_FindRecord:
 	push {lr}
 	adds r3, r0, #0
 	ldr r1, _08030A68 @ =0x0854A0D0
@@ -1356,15 +1356,15 @@ _08030A76:
 	bx r1
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_08030A7C
-sub_08030A7C:
+	thumb_func_start BonusRooms_GetAreaStatus
+BonusRooms_GetAreaStatus:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
 	mov r8, r0
 	adds r6, r1, #0
 	adds r5, r2, #0
-	bl sub_08022978
+	bl Room_GetArea
 	ldr r4, _08030ACC @ =0x0854A0D0
 	cmp r0, #7
 	bne _08030AD0
@@ -1384,8 +1384,8 @@ _08030A94:
 	adds r0, #1
 	str r0, [r6]
 	ldr r0, [r4, #4]
-	bl sub_08030B2C
-	bl sub_0802DCC8
+	bl BonusRoom_GetDkCoinId
+	bl DkCoin_IsCollected
 	cmp r0, #0
 	beq _08030AC2
 	ldr r0, [r5]
@@ -1416,7 +1416,7 @@ _08030AD2:
 	adds r0, #1
 	str r0, [r6]
 	ldr r0, [r4, #4]
-	bl sub_08030B14
+	bl BonusRoom_GetKremkoinId
 	bl Kremkoin_IsCollected
 	cmp r0, #0
 	beq _08030B00
@@ -1436,10 +1436,10 @@ _08030B08:
 	bx r0
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_08030B14
-sub_08030B14:
+	thumb_func_start BonusRoom_GetKremkoinId
+BonusRoom_GetKremkoinId:
 	push {lr}
-	bl sub_08030A54
+	bl BonusRoom_FindRecord
 	cmp r0, #0
 	beq _08030B22
 	ldr r0, [r0, #0x1c]
@@ -1452,10 +1452,10 @@ _08030B26:
 	bx r1
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_08030B2C
-sub_08030B2C:
+	thumb_func_start BonusRoom_GetDkCoinId
+BonusRoom_GetDkCoinId:
 	push {lr}
-	bl sub_08030A54
+	bl BonusRoom_FindRecord
 	cmp r0, #0
 	beq _08030B3A
 	ldr r0, [r0, #0x20]
@@ -1468,10 +1468,10 @@ _08030B3E:
 	bx r1
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_08030B44
-sub_08030B44:
+	thumb_func_start BonusRoom_GetFeatherId
+BonusRoom_GetFeatherId:
 	push {lr}
-	bl sub_08030A54
+	bl BonusRoom_FindRecord
 	cmp r0, #0
 	beq _08030B52
 	ldr r0, [r0, #0x24]
@@ -1484,26 +1484,26 @@ _08030B56:
 	bx r1
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_08030B5C
-sub_08030B5C:
+	thumb_func_start BonusRoom_GetType
+BonusRoom_GetType:
 	push {lr}
-	bl sub_08030A54
+	bl BonusRoom_FindRecord
 	ldr r0, [r0, #8]
 	pop {r1}
 	bx r1
 
-	thumb_func_start EnterGameMode_sub_08030B68
-EnterGameMode_sub_08030B68:
+	thumb_func_start BonusRoom_GetTimeLimit
+BonusRoom_GetTimeLimit:
 	push {lr}
-	bl sub_08030A54
+	bl BonusRoom_FindRecord
 	ldrb r0, [r0, #0xc]
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_08030B74
-sub_08030B74:
+	thumb_func_start Room_IsBonusRoom
+Room_IsBonusRoom:
 	push {lr}
-	bl sub_08030A54
+	bl BonusRoom_FindRecord
 	cmp r0, #0
 	beq _08030B82
 	movs r0, #1
@@ -1514,8 +1514,8 @@ _08030B84:
 	pop {r1}
 	bx r1
 
-	thumb_func_start sub_08030B88
-sub_08030B88:
+	thumb_func_start DashCombo_Init
+DashCombo_Init:
 	push {r4, lr}
 	ldr r0, _08030BC0 @ =gGameState
 	movs r1, #0
@@ -1527,7 +1527,7 @@ sub_08030B88:
 	movs r1, #8
 	bl AllocA
 	str r0, [r4]
-	bl sub_08030BFC
+	bl DashCombo_Clear
 	movs r2, #0
 	movs r3, #0x78
 _08030BA8:
@@ -1549,8 +1549,8 @@ _08030BC0:
 _08030BC4:
 	.word 0x03000C08
 
-	thumb_func_start sub_08030BC8
-sub_08030BC8:
+	thumb_func_start DashCombo_Finish
+DashCombo_Finish:
 	push {r4, r5, lr}
 	adds r4, r0, #0
 	ldr r0, _08030BF4 @ =gGameState
@@ -1564,7 +1564,7 @@ sub_08030BC8:
 	ldrb r0, [r1]
 	cmp r0, #1
 	bls _08030BE6
-	bl sub_0802A330
+	bl DashCombo_AwardTime
 _08030BE6:
 	ldr r0, [r5]
 	adds r0, r0, r4
@@ -1579,8 +1579,8 @@ _08030BF4:
 _08030BF8:
 	.word 0x03000C08
 
-	thumb_func_start sub_08030BFC
-sub_08030BFC:
+	thumb_func_start DashCombo_Clear
+DashCombo_Clear:
 	push {lr}
 	ldr r0, _08030C20 @ =gGameState
 	movs r1, #0
@@ -1606,8 +1606,8 @@ _08030C20:
 _08030C24:
 	.word 0x03000C08
 
-	thumb_func_start sub_08030C28
-sub_08030C28:
+	thumb_func_start DashCombo_AddHit
+DashCombo_AddHit:
 	push {r4, r5, r6, r7, lr}
 	mov r7, r8
 	push {r7}
@@ -1730,8 +1730,8 @@ _08030D06:
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_08030D10
-sub_08030D10:
+	thumb_func_start DashCombo_Draw
+DashCombo_Draw:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sb
 	mov r6, r8
@@ -1807,7 +1807,7 @@ _08030D2E:
 	movs r2, #0
 	ldrsh r0, [r3, r2]
 	mov r2, ip
-	bl sub_0800B4F0
+	bl Sprite_CopyAttributes
 	mov r1, r8
 	ldr r0, [r1]
 	adds r0, #0x5c
@@ -1832,7 +1832,7 @@ _08030DBA:
 	movs r4, #0
 	ldrsh r0, [r3, r4]
 	movs r3, #0x80
-	bl sub_08008F68
+	bl Sprite_Draw
 	b _08030DF4
 	.hword 0x0000 @ alignment padding
 _08030DE0:
@@ -1867,7 +1867,7 @@ Bananas_InitForRoom:
 	subs r0, #1
 	cmp r0, #0xd2
 	bls _08030E18
-	bl Bananas_sub_08031964
+	bl Bananas_InitStub
 _08030E18:
 	lsls r0, r0, #2
 	ldr r1, _08030E24 @ =0x08030E28
@@ -2091,7 +2091,7 @@ _08030E24:
 _08031174:
 	ldr r1, _0803117C @ =0x0300059C
 	ldr r0, _08031180 @ =0x08043E10
-	bl Bananas_sub_08031968
+	bl Bananas_LoadGraphics
 _0803117C:
 	.word 0x0300059C
 _08031180:
@@ -2099,7 +2099,7 @@ _08031180:
 _08031184:
 	ldr r1, _0803118C @ =0x0300059C
 	ldr r0, _08031190 @ =0x08043E30
-	bl Bananas_sub_08031968
+	bl Bananas_LoadGraphics
 _0803118C:
 	.word 0x0300059C
 _08031190:
@@ -2107,7 +2107,7 @@ _08031190:
 _08031194:
 	ldr r1, _0803119C @ =0x0300059C
 	ldr r0, _080311A0 @ =0x08039090
-	bl Bananas_sub_08031968
+	bl Bananas_LoadGraphics
 _0803119C:
 	.word 0x0300059C
 _080311A0:
@@ -2115,7 +2115,7 @@ _080311A0:
 _080311A4:
 	ldr r1, _080311AC @ =0x0300059C
 	ldr r0, _080311B0 @ =0x08039320
-	bl Bananas_sub_08031968
+	bl Bananas_LoadGraphics
 _080311AC:
 	.word 0x0300059C
 _080311B0:
@@ -2123,7 +2123,7 @@ _080311B0:
 _080311B4:
 	ldr r1, _080311BC @ =0x0300059C
 	ldr r0, _080311C0 @ =0x080394F0
-	bl Bananas_sub_08031968
+	bl Bananas_LoadGraphics
 _080311BC:
 	.word 0x0300059C
 _080311C0:
@@ -2131,7 +2131,7 @@ _080311C0:
 _080311C4:
 	ldr r1, _080311CC @ =0x0300059C
 	ldr r0, _080311D0 @ =0x08039750
-	bl Bananas_sub_08031968
+	bl Bananas_LoadGraphics
 _080311CC:
 	.word 0x0300059C
 _080311D0:
@@ -2139,7 +2139,7 @@ _080311D0:
 _080311D4:
 	ldr r1, _080311DC @ =0x0300059C
 	ldr r0, _080311E0 @ =0x08039760
-	bl Bananas_sub_08031968
+	bl Bananas_LoadGraphics
 _080311DC:
 	.word 0x0300059C
 _080311E0:
@@ -2147,7 +2147,7 @@ _080311E0:
 _080311E4:
 	ldr r1, _080311EC @ =0x0300059C
 	ldr r0, _080311F0 @ =0x080397C0
-	bl Bananas_sub_08031968
+	bl Bananas_LoadGraphics
 _080311EC:
 	.word 0x0300059C
 _080311F0:
@@ -2155,7 +2155,7 @@ _080311F0:
 _080311F4:
 	ldr r1, _080311FC @ =0x0300059C
 	ldr r0, _08031200 @ =0x080397F0
-	bl Bananas_sub_08031968
+	bl Bananas_LoadGraphics
 _080311FC:
 	.word 0x0300059C
 _08031200:
@@ -2163,7 +2163,7 @@ _08031200:
 _08031204:
 	ldr r1, _0803120C @ =0x0300059C
 	ldr r0, _08031210 @ =0x08039820
-	bl Bananas_sub_08031968
+	bl Bananas_LoadGraphics
 _0803120C:
 	.word 0x0300059C
 _08031210:
@@ -2171,7 +2171,7 @@ _08031210:
 _08031214:
 	ldr r1, _0803121C @ =0x0300059C
 	ldr r0, _08031220 @ =0x080398A0
-	bl Bananas_sub_08031968
+	bl Bananas_LoadGraphics
 _0803121C:
 	.word 0x0300059C
 _08031220:
@@ -2179,7 +2179,7 @@ _08031220:
 _08031224:
 	ldr r1, _0803122C @ =0x0300059C
 	ldr r0, _08031230 @ =0x08039A00
-	bl Bananas_sub_08031968
+	bl Bananas_LoadGraphics
 _0803122C:
 	.word 0x0300059C
 _08031230:
@@ -2187,7 +2187,7 @@ _08031230:
 _08031234:
 	ldr r1, _0803123C @ =0x0300059C
 	ldr r0, _08031240 @ =0x08039A60
-	bl Bananas_sub_08031968
+	bl Bananas_LoadGraphics
 _0803123C:
 	.word 0x0300059C
 _08031240:
@@ -2195,7 +2195,7 @@ _08031240:
 _08031244:
 	ldr r1, _0803124C @ =0x0300059C
 	ldr r0, _08031250 @ =0x08039A70
-	bl Bananas_sub_08031968
+	bl Bananas_LoadGraphics
 _0803124C:
 	.word 0x0300059C
 _08031250:
@@ -2203,7 +2203,7 @@ _08031250:
 _08031254:
 	ldr r1, _0803125C @ =0x0300059C
 	ldr r0, _08031260 @ =0x08039A90
-	b Bananas_sub_08031968
+	b Bananas_LoadGraphics
 	.hword 0x0000 @ alignment padding
 _0803125C:
 	.word 0x0300059C
@@ -2212,7 +2212,7 @@ _08031260:
 _08031264:
 	ldr r1, _0803126C @ =0x0300059C
 	ldr r0, _08031270 @ =0x0803A120
-	b Bananas_sub_08031968
+	b Bananas_LoadGraphics
 	.hword 0x0000 @ alignment padding
 _0803126C:
 	.word 0x0300059C
@@ -2221,7 +2221,7 @@ _08031270:
 _08031274:
 	ldr r1, _0803127C @ =0x0300059C
 	ldr r0, _08031280 @ =0x0803A550
-	b Bananas_sub_08031968
+	b Bananas_LoadGraphics
 	.hword 0x0000 @ alignment padding
 _0803127C:
 	.word 0x0300059C
@@ -2230,7 +2230,7 @@ _08031280:
 _08031284:
 	ldr r1, _0803128C @ =0x0300059C
 	ldr r0, _08031290 @ =0x0803A9C0
-	b Bananas_sub_08031968
+	b Bananas_LoadGraphics
 	.hword 0x0000 @ alignment padding
 _0803128C:
 	.word 0x0300059C
@@ -2239,7 +2239,7 @@ _08031290:
 _08031294:
 	ldr r1, _0803129C @ =0x0300059C
 	ldr r0, _080312A0 @ =0x0803AAE0
-	b Bananas_sub_08031968
+	b Bananas_LoadGraphics
 	.hword 0x0000 @ alignment padding
 _0803129C:
 	.word 0x0300059C
@@ -2248,7 +2248,7 @@ _080312A0:
 _080312A4:
 	ldr r1, _080312AC @ =0x0300059C
 	ldr r0, _080312B0 @ =0x0803AB90
-	b Bananas_sub_08031968
+	b Bananas_LoadGraphics
 	.hword 0x0000 @ alignment padding
 _080312AC:
 	.word 0x0300059C
@@ -2257,7 +2257,7 @@ _080312B0:
 _080312B4:
 	ldr r1, _080312BC @ =0x0300059C
 	ldr r0, _080312C0 @ =0x0803ABE0
-	b Bananas_sub_08031968
+	b Bananas_LoadGraphics
 	.hword 0x0000 @ alignment padding
 _080312BC:
 	.word 0x0300059C
@@ -2266,7 +2266,7 @@ _080312C0:
 _080312C4:
 	ldr r1, _080312CC @ =0x0300059C
 	ldr r0, _080312D0 @ =0x0803AC40
-	b Bananas_sub_08031968
+	b Bananas_LoadGraphics
 	.hword 0x0000 @ alignment padding
 _080312CC:
 	.word 0x0300059C
@@ -2275,7 +2275,7 @@ _080312D0:
 _080312D4:
 	ldr r1, _080312DC @ =0x0300059C
 	ldr r0, _080312E0 @ =0x0803AEE0
-	b Bananas_sub_08031968
+	b Bananas_LoadGraphics
 	.hword 0x0000 @ alignment padding
 _080312DC:
 	.word 0x0300059C
@@ -2284,7 +2284,7 @@ _080312E0:
 _080312E4:
 	ldr r1, _080312EC @ =0x0300059C
 	ldr r0, _080312F0 @ =0x0803B180
-	b Bananas_sub_08031968
+	b Bananas_LoadGraphics
 	.hword 0x0000 @ alignment padding
 _080312EC:
 	.word 0x0300059C
@@ -2293,7 +2293,7 @@ _080312F0:
 _080312F4:
 	ldr r1, _080312FC @ =0x0300059C
 	ldr r0, _08031300 @ =0x0803B530
-	b Bananas_sub_08031968
+	b Bananas_LoadGraphics
 	.hword 0x0000 @ alignment padding
 _080312FC:
 	.word 0x0300059C
@@ -2302,7 +2302,7 @@ _08031300:
 _08031304:
 	ldr r1, _0803130C @ =0x0300059C
 	ldr r0, _08031310 @ =0x0803B590
-	b Bananas_sub_08031968
+	b Bananas_LoadGraphics
 	.hword 0x0000 @ alignment padding
 _0803130C:
 	.word 0x0300059C
@@ -2311,7 +2311,7 @@ _08031310:
 _08031314:
 	ldr r1, _0803131C @ =0x0300059C
 	ldr r0, _08031320 @ =0x0803B5A0
-	b Bananas_sub_08031968
+	b Bananas_LoadGraphics
 	.hword 0x0000 @ alignment padding
 _0803131C:
 	.word 0x0300059C
@@ -2320,7 +2320,7 @@ _08031320:
 _08031324:
 	ldr r1, _0803132C @ =0x0300059C
 	ldr r0, _08031330 @ =0x0803B700
-	b Bananas_sub_08031968
+	b Bananas_LoadGraphics
 	.hword 0x0000 @ alignment padding
 _0803132C:
 	.word 0x0300059C
@@ -2329,7 +2329,7 @@ _08031330:
 _08031334:
 	ldr r1, _0803133C @ =0x0300059C
 	ldr r0, _08031340 @ =0x0803B7C0
-	b Bananas_sub_08031968
+	b Bananas_LoadGraphics
 	.hword 0x0000 @ alignment padding
 _0803133C:
 	.word 0x0300059C
@@ -2338,7 +2338,7 @@ _08031340:
 _08031344:
 	ldr r1, _0803134C @ =0x0300059C
 	ldr r0, _08031350 @ =0x0803B8F0
-	b Bananas_sub_08031968
+	b Bananas_LoadGraphics
 	.hword 0x0000 @ alignment padding
 _0803134C:
 	.word 0x0300059C
@@ -2347,7 +2347,7 @@ _08031350:
 _08031354:
 	ldr r1, _0803135C @ =0x0300059C
 	ldr r0, _08031360 @ =0x0803B950
-	b Bananas_sub_08031968
+	b Bananas_LoadGraphics
 	.hword 0x0000 @ alignment padding
 _0803135C:
 	.word 0x0300059C
@@ -2356,7 +2356,7 @@ _08031360:
 _08031364:
 	ldr r1, _0803136C @ =0x0300059C
 	ldr r0, _08031370 @ =0x0803B9B0
-	b Bananas_sub_08031968
+	b Bananas_LoadGraphics
 	.hword 0x0000 @ alignment padding
 _0803136C:
 	.word 0x0300059C
@@ -2365,7 +2365,7 @@ _08031370:
 _08031374:
 	ldr r1, _0803137C @ =0x0300059C
 	ldr r0, _08031380 @ =0x0803B9D0
-	b Bananas_sub_08031968
+	b Bananas_LoadGraphics
 	.hword 0x0000 @ alignment padding
 _0803137C:
 	.word 0x0300059C
@@ -2374,7 +2374,7 @@ _08031380:
 _08031384:
 	ldr r1, _0803138C @ =0x0300059C
 	ldr r0, _08031390 @ =0x0803BD00
-	b Bananas_sub_08031968
+	b Bananas_LoadGraphics
 	.hword 0x0000 @ alignment padding
 _0803138C:
 	.word 0x0300059C
@@ -2383,7 +2383,7 @@ _08031390:
 _08031394:
 	ldr r1, _0803139C @ =0x0300059C
 	ldr r0, _080313A0 @ =0x0803BFB0
-	b Bananas_sub_08031968
+	b Bananas_LoadGraphics
 	.hword 0x0000 @ alignment padding
 _0803139C:
 	.word 0x0300059C
@@ -2392,7 +2392,7 @@ _080313A0:
 _080313A4:
 	ldr r1, _080313AC @ =0x0300059C
 	ldr r0, _080313B0 @ =0x0803C340
-	b Bananas_sub_08031968
+	b Bananas_LoadGraphics
 	.hword 0x0000 @ alignment padding
 _080313AC:
 	.word 0x0300059C
@@ -2401,7 +2401,7 @@ _080313B0:
 _080313B4:
 	ldr r1, _080313BC @ =0x0300059C
 	ldr r0, _080313C0 @ =0x0803C3C0
-	b Bananas_sub_08031968
+	b Bananas_LoadGraphics
 	.hword 0x0000 @ alignment padding
 _080313BC:
 	.word 0x0300059C
@@ -2410,7 +2410,7 @@ _080313C0:
 _080313C4:
 	ldr r1, _080313CC @ =0x0300059C
 	ldr r0, _080313D0 @ =0x0803C420
-	b Bananas_sub_08031968
+	b Bananas_LoadGraphics
 	.hword 0x0000 @ alignment padding
 _080313CC:
 	.word 0x0300059C
@@ -2419,7 +2419,7 @@ _080313D0:
 _080313D4:
 	ldr r1, _080313DC @ =0x0300059C
 	ldr r0, _080313E0 @ =0x0803C430
-	b Bananas_sub_08031968
+	b Bananas_LoadGraphics
 	.hword 0x0000 @ alignment padding
 _080313DC:
 	.word 0x0300059C
@@ -2428,7 +2428,7 @@ _080313E0:
 _080313E4:
 	ldr r1, _080313EC @ =0x0300059C
 	ldr r0, _080313F0 @ =0x0803C490
-	b Bananas_sub_08031968
+	b Bananas_LoadGraphics
 	.hword 0x0000 @ alignment padding
 _080313EC:
 	.word 0x0300059C
@@ -2437,7 +2437,7 @@ _080313F0:
 _080313F4:
 	ldr r1, _080313FC @ =0x0300059C
 	ldr r0, _08031400 @ =0x0803C4F0
-	b Bananas_sub_08031968
+	b Bananas_LoadGraphics
 	.hword 0x0000 @ alignment padding
 _080313FC:
 	.word 0x0300059C
@@ -2446,7 +2446,7 @@ _08031400:
 _08031404:
 	ldr r1, _0803140C @ =0x0300059C
 	ldr r0, _08031410 @ =0x0803C520
-	b Bananas_sub_08031968
+	b Bananas_LoadGraphics
 	.hword 0x0000 @ alignment padding
 _0803140C:
 	.word 0x0300059C
@@ -2455,7 +2455,7 @@ _08031410:
 _08031414:
 	ldr r1, _0803141C @ =0x0300059C
 	ldr r0, _08031420 @ =0x0803C5C0
-	b Bananas_sub_08031968
+	b Bananas_LoadGraphics
 	.hword 0x0000 @ alignment padding
 _0803141C:
 	.word 0x0300059C
@@ -2464,7 +2464,7 @@ _08031420:
 _08031424:
 	ldr r1, _0803142C @ =0x0300059C
 	ldr r0, _08031430 @ =0x0803C880
-	b Bananas_sub_08031968
+	b Bananas_LoadGraphics
 	.hword 0x0000 @ alignment padding
 _0803142C:
 	.word 0x0300059C
@@ -2473,7 +2473,7 @@ _08031430:
 _08031434:
 	ldr r1, _0803143C @ =0x0300059C
 	ldr r0, _08031440 @ =0x0803CB20
-	b Bananas_sub_08031968
+	b Bananas_LoadGraphics
 	.hword 0x0000 @ alignment padding
 _0803143C:
 	.word 0x0300059C
@@ -2482,7 +2482,7 @@ _08031440:
 _08031444:
 	ldr r1, _0803144C @ =0x0300059C
 	ldr r0, _08031450 @ =0x0803CEC0
-	b Bananas_sub_08031968
+	b Bananas_LoadGraphics
 	.hword 0x0000 @ alignment padding
 _0803144C:
 	.word 0x0300059C
@@ -2491,7 +2491,7 @@ _08031450:
 _08031454:
 	ldr r1, _0803145C @ =0x0300059C
 	ldr r0, _08031460 @ =0x0803CF20
-	b Bananas_sub_08031968
+	b Bananas_LoadGraphics
 	.hword 0x0000 @ alignment padding
 _0803145C:
 	.word 0x0300059C
@@ -2500,7 +2500,7 @@ _08031460:
 _08031464:
 	ldr r1, _0803146C @ =0x0300059C
 	ldr r0, _08031470 @ =0x0803CF30
-	b Bananas_sub_08031968
+	b Bananas_LoadGraphics
 	.hword 0x0000 @ alignment padding
 _0803146C:
 	.word 0x0300059C
@@ -2509,7 +2509,7 @@ _08031470:
 _08031474:
 	ldr r1, _0803147C @ =0x0300059C
 	ldr r0, _08031480 @ =0x0803CF80
-	b Bananas_sub_08031968
+	b Bananas_LoadGraphics
 	.hword 0x0000 @ alignment padding
 _0803147C:
 	.word 0x0300059C
@@ -2518,7 +2518,7 @@ _08031480:
 _08031484:
 	ldr r1, _0803148C @ =0x0300059C
 	ldr r0, _08031490 @ =0x0803D090
-	b Bananas_sub_08031968
+	b Bananas_LoadGraphics
 	.hword 0x0000 @ alignment padding
 _0803148C:
 	.word 0x0300059C
@@ -2527,7 +2527,7 @@ _08031490:
 _08031494:
 	ldr r1, _0803149C @ =0x0300059C
 	ldr r0, _080314A0 @ =0x0803D0E0
-	b Bananas_sub_08031968
+	b Bananas_LoadGraphics
 	.hword 0x0000 @ alignment padding
 _0803149C:
 	.word 0x0300059C
@@ -2536,7 +2536,7 @@ _080314A0:
 _080314A4:
 	ldr r1, _080314AC @ =0x0300059C
 	ldr r0, _080314B0 @ =0x0803D1C0
-	b Bananas_sub_08031968
+	b Bananas_LoadGraphics
 	.hword 0x0000 @ alignment padding
 _080314AC:
 	.word 0x0300059C
@@ -2545,7 +2545,7 @@ _080314B0:
 _080314B4:
 	ldr r1, _080314BC @ =0x0300059C
 	ldr r0, _080314C0 @ =0x0803D200
-	b Bananas_sub_08031968
+	b Bananas_LoadGraphics
 	.hword 0x0000 @ alignment padding
 _080314BC:
 	.word 0x0300059C
@@ -2554,7 +2554,7 @@ _080314C0:
 _080314C4:
 	ldr r1, _080314CC @ =0x0300059C
 	ldr r0, _080314D0 @ =0x0803D260
-	b Bananas_sub_08031968
+	b Bananas_LoadGraphics
 	.hword 0x0000 @ alignment padding
 _080314CC:
 	.word 0x0300059C
@@ -2563,7 +2563,7 @@ _080314D0:
 _080314D4:
 	ldr r1, _080314DC @ =0x0300059C
 	ldr r0, _080314E0 @ =0x0803D500
-	b Bananas_sub_08031968
+	b Bananas_LoadGraphics
 	.hword 0x0000 @ alignment padding
 _080314DC:
 	.word 0x0300059C
@@ -2572,7 +2572,7 @@ _080314E0:
 _080314E4:
 	ldr r1, _080314EC @ =0x0300059C
 	ldr r0, _080314F0 @ =0x0803D850
-	b Bananas_sub_08031968
+	b Bananas_LoadGraphics
 	.hword 0x0000 @ alignment padding
 _080314EC:
 	.word 0x0300059C
@@ -2581,7 +2581,7 @@ _080314F0:
 _080314F4:
 	ldr r1, _080314FC @ =0x0300059C
 	ldr r0, _08031500 @ =0x0803DB50
-	b Bananas_sub_08031968
+	b Bananas_LoadGraphics
 	.hword 0x0000 @ alignment padding
 _080314FC:
 	.word 0x0300059C
@@ -2590,7 +2590,7 @@ _08031500:
 _08031504:
 	ldr r1, _0803150C @ =0x0300059C
 	ldr r0, _08031510 @ =0x0803DB60
-	b Bananas_sub_08031968
+	b Bananas_LoadGraphics
 	.hword 0x0000 @ alignment padding
 _0803150C:
 	.word 0x0300059C
@@ -2599,7 +2599,7 @@ _08031510:
 _08031514:
 	ldr r1, _0803151C @ =0x0300059C
 	ldr r0, _08031520 @ =0x0803DBB0
-	b Bananas_sub_08031968
+	b Bananas_LoadGraphics
 	.hword 0x0000 @ alignment padding
 _0803151C:
 	.word 0x0300059C
@@ -2608,7 +2608,7 @@ _08031520:
 _08031524:
 	ldr r1, _0803152C @ =0x0300059C
 	ldr r0, _08031530 @ =0x0803DC50
-	b Bananas_sub_08031968
+	b Bananas_LoadGraphics
 	.hword 0x0000 @ alignment padding
 _0803152C:
 	.word 0x0300059C
@@ -2617,7 +2617,7 @@ _08031530:
 _08031534:
 	ldr r1, _0803153C @ =0x0300059C
 	ldr r0, _08031540 @ =0x0803DCA0
-	b Bananas_sub_08031968
+	b Bananas_LoadGraphics
 	.hword 0x0000 @ alignment padding
 _0803153C:
 	.word 0x0300059C
@@ -2626,7 +2626,7 @@ _08031540:
 _08031544:
 	ldr r1, _0803154C @ =0x0300059C
 	ldr r0, _08031550 @ =0x0803E140
-	b Bananas_sub_08031968
+	b Bananas_LoadGraphics
 	.hword 0x0000 @ alignment padding
 _0803154C:
 	.word 0x0300059C
@@ -2635,7 +2635,7 @@ _08031550:
 _08031554:
 	ldr r1, _0803155C @ =0x0300059C
 	ldr r0, _08031560 @ =0x0803E510
-	b Bananas_sub_08031968
+	b Bananas_LoadGraphics
 	.hword 0x0000 @ alignment padding
 _0803155C:
 	.word 0x0300059C
@@ -2644,7 +2644,7 @@ _08031560:
 _08031564:
 	ldr r1, _0803156C @ =0x0300059C
 	ldr r0, _08031570 @ =0x0803EA60
-	b Bananas_sub_08031968
+	b Bananas_LoadGraphics
 	.hword 0x0000 @ alignment padding
 _0803156C:
 	.word 0x0300059C
@@ -2653,7 +2653,7 @@ _08031570:
 _08031574:
 	ldr r1, _0803157C @ =0x0300059C
 	ldr r0, _08031580 @ =0x0803EA80
-	b Bananas_sub_08031968
+	b Bananas_LoadGraphics
 	.hword 0x0000 @ alignment padding
 _0803157C:
 	.word 0x0300059C
@@ -2662,7 +2662,7 @@ _08031580:
 _08031584:
 	ldr r1, _0803158C @ =0x0300059C
 	ldr r0, _08031590 @ =0x0803EB10
-	b Bananas_sub_08031968
+	b Bananas_LoadGraphics
 	.hword 0x0000 @ alignment padding
 _0803158C:
 	.word 0x0300059C
@@ -2671,7 +2671,7 @@ _08031590:
 _08031594:
 	ldr r1, _0803159C @ =0x0300059C
 	ldr r0, _080315A0 @ =0x0803EB30
-	b Bananas_sub_08031968
+	b Bananas_LoadGraphics
 	.hword 0x0000 @ alignment padding
 _0803159C:
 	.word 0x0300059C
@@ -2680,7 +2680,7 @@ _080315A0:
 _080315A4:
 	ldr r1, _080315AC @ =0x0300059C
 	ldr r0, _080315B0 @ =0x0803EB90
-	b Bananas_sub_08031968
+	b Bananas_LoadGraphics
 	.hword 0x0000 @ alignment padding
 _080315AC:
 	.word 0x0300059C
@@ -2689,7 +2689,7 @@ _080315B0:
 _080315B4:
 	ldr r1, _080315BC @ =0x0300059C
 	ldr r0, _080315C0 @ =0x0803EBD0
-	b Bananas_sub_08031968
+	b Bananas_LoadGraphics
 	.hword 0x0000 @ alignment padding
 _080315BC:
 	.word 0x0300059C
@@ -2698,7 +2698,7 @@ _080315C0:
 _080315C4:
 	ldr r1, _080315CC @ =0x0300059C
 	ldr r0, _080315D0 @ =0x0803EC40
-	b Bananas_sub_08031968
+	b Bananas_LoadGraphics
 	.hword 0x0000 @ alignment padding
 _080315CC:
 	.word 0x0300059C
@@ -2707,7 +2707,7 @@ _080315D0:
 _080315D4:
 	ldr r1, _080315DC @ =0x0300059C
 	ldr r0, _080315E0 @ =0x0803ECB0
-	b Bananas_sub_08031968
+	b Bananas_LoadGraphics
 	.hword 0x0000 @ alignment padding
 _080315DC:
 	.word 0x0300059C
@@ -2716,7 +2716,7 @@ _080315E0:
 _080315E4:
 	ldr r1, _080315EC @ =0x0300059C
 	ldr r0, _080315F0 @ =0x0803ECE0
-	b Bananas_sub_08031968
+	b Bananas_LoadGraphics
 	.hword 0x0000 @ alignment padding
 _080315EC:
 	.word 0x0300059C
@@ -2725,7 +2725,7 @@ _080315F0:
 _080315F4:
 	ldr r1, _080315FC @ =0x0300059C
 	ldr r0, _08031600 @ =0x0803ED30
-	b Bananas_sub_08031968
+	b Bananas_LoadGraphics
 	.hword 0x0000 @ alignment padding
 _080315FC:
 	.word 0x0300059C
@@ -2734,7 +2734,7 @@ _08031600:
 _08031604:
 	ldr r1, _0803160C @ =0x0300059C
 	ldr r0, _08031610 @ =0x0803F020
-	b Bananas_sub_08031968
+	b Bananas_LoadGraphics
 	.hword 0x0000 @ alignment padding
 _0803160C:
 	.word 0x0300059C
@@ -2743,7 +2743,7 @@ _08031610:
 _08031614:
 	ldr r1, _0803161C @ =0x0300059C
 	ldr r0, _08031620 @ =0x0803F2A0
-	b Bananas_sub_08031968
+	b Bananas_LoadGraphics
 	.hword 0x0000 @ alignment padding
 _0803161C:
 	.word 0x0300059C
@@ -2752,7 +2752,7 @@ _08031620:
 _08031624:
 	ldr r1, _0803162C @ =0x0300059C
 	ldr r0, _08031630 @ =0x0803F600
-	b Bananas_sub_08031968
+	b Bananas_LoadGraphics
 	.hword 0x0000 @ alignment padding
 _0803162C:
 	.word 0x0300059C
@@ -2761,7 +2761,7 @@ _08031630:
 _08031634:
 	ldr r1, _0803163C @ =0x0300059C
 	ldr r0, _08031640 @ =0x0803F6E0
-	b Bananas_sub_08031968
+	b Bananas_LoadGraphics
 	.hword 0x0000 @ alignment padding
 _0803163C:
 	.word 0x0300059C
@@ -2770,7 +2770,7 @@ _08031640:
 _08031644:
 	ldr r1, _0803164C @ =0x0300059C
 	ldr r0, _08031650 @ =0x0803F7A0
-	b Bananas_sub_08031968
+	b Bananas_LoadGraphics
 	.hword 0x0000 @ alignment padding
 _0803164C:
 	.word 0x0300059C
@@ -2779,7 +2779,7 @@ _08031650:
 _08031654:
 	ldr r1, _0803165C @ =0x0300059C
 	ldr r0, _08031660 @ =0x0803FAF0
-	b Bananas_sub_08031968
+	b Bananas_LoadGraphics
 	.hword 0x0000 @ alignment padding
 _0803165C:
 	.word 0x0300059C
@@ -2788,7 +2788,7 @@ _08031660:
 _08031664:
 	ldr r1, _0803166C @ =0x0300059C
 	ldr r0, _08031670 @ =0x0803FBB0
-	b Bananas_sub_08031968
+	b Bananas_LoadGraphics
 	.hword 0x0000 @ alignment padding
 _0803166C:
 	.word 0x0300059C
@@ -2797,7 +2797,7 @@ _08031670:
 _08031674:
 	ldr r1, _0803167C @ =0x0300059C
 	ldr r0, _08031680 @ =0x0803FBC0
-	b Bananas_sub_08031968
+	b Bananas_LoadGraphics
 	.hword 0x0000 @ alignment padding
 _0803167C:
 	.word 0x0300059C
@@ -2806,7 +2806,7 @@ _08031680:
 _08031684:
 	ldr r1, _0803168C @ =0x0300059C
 	ldr r0, _08031690 @ =0x0803FC10
-	b Bananas_sub_08031968
+	b Bananas_LoadGraphics
 	.hword 0x0000 @ alignment padding
 _0803168C:
 	.word 0x0300059C
@@ -2815,7 +2815,7 @@ _08031690:
 _08031694:
 	ldr r1, _0803169C @ =0x0300059C
 	ldr r0, _080316A0 @ =0x08040000
-	b Bananas_sub_08031968
+	b Bananas_LoadGraphics
 	.hword 0x0000 @ alignment padding
 _0803169C:
 	.word 0x0300059C
@@ -2824,7 +2824,7 @@ _080316A0:
 _080316A4:
 	ldr r1, _080316AC @ =0x0300059C
 	ldr r0, _080316B0 @ =0x080404A0
-	b Bananas_sub_08031968
+	b Bananas_LoadGraphics
 	.hword 0x0000 @ alignment padding
 _080316AC:
 	.word 0x0300059C
@@ -2833,7 +2833,7 @@ _080316B0:
 _080316B4:
 	ldr r1, _080316BC @ =0x0300059C
 	ldr r0, _080316C0 @ =0x08040970
-	b Bananas_sub_08031968
+	b Bananas_LoadGraphics
 	.hword 0x0000 @ alignment padding
 _080316BC:
 	.word 0x0300059C
@@ -2842,7 +2842,7 @@ _080316C0:
 _080316C4:
 	ldr r1, _080316CC @ =0x0300059C
 	ldr r0, _080316D0 @ =0x08040B20
-	b Bananas_sub_08031968
+	b Bananas_LoadGraphics
 	.hword 0x0000 @ alignment padding
 _080316CC:
 	.word 0x0300059C
@@ -2851,7 +2851,7 @@ _080316D0:
 _080316D4:
 	ldr r1, _080316DC @ =0x0300059C
 	ldr r0, _080316E0 @ =0x08040B60
-	b Bananas_sub_08031968
+	b Bananas_LoadGraphics
 	.hword 0x0000 @ alignment padding
 _080316DC:
 	.word 0x0300059C
@@ -2860,7 +2860,7 @@ _080316E0:
 _080316E4:
 	ldr r1, _080316EC @ =0x0300059C
 	ldr r0, _080316F0 @ =0x08040C00
-	b Bananas_sub_08031968
+	b Bananas_LoadGraphics
 	.hword 0x0000 @ alignment padding
 _080316EC:
 	.word 0x0300059C
@@ -2869,7 +2869,7 @@ _080316F0:
 _080316F4:
 	ldr r1, _080316FC @ =0x0300059C
 	ldr r0, _08031700 @ =0x08040C10
-	b Bananas_sub_08031968
+	b Bananas_LoadGraphics
 	.hword 0x0000 @ alignment padding
 _080316FC:
 	.word 0x0300059C
@@ -2878,7 +2878,7 @@ _08031700:
 _08031704:
 	ldr r1, _0803170C @ =0x0300059C
 	ldr r0, _08031710 @ =0x08040D10
-	b Bananas_sub_08031968
+	b Bananas_LoadGraphics
 	.hword 0x0000 @ alignment padding
 _0803170C:
 	.word 0x0300059C
@@ -2887,7 +2887,7 @@ _08031710:
 _08031714:
 	ldr r1, _0803171C @ =0x0300059C
 	ldr r0, _08031720 @ =0x08040D70
-	b Bananas_sub_08031968
+	b Bananas_LoadGraphics
 	.hword 0x0000 @ alignment padding
 _0803171C:
 	.word 0x0300059C
@@ -2896,7 +2896,7 @@ _08031720:
 _08031724:
 	ldr r1, _0803172C @ =0x0300059C
 	ldr r0, _08031730 @ =0x08040E10
-	b Bananas_sub_08031968
+	b Bananas_LoadGraphics
 	.hword 0x0000 @ alignment padding
 _0803172C:
 	.word 0x0300059C
@@ -2905,7 +2905,7 @@ _08031730:
 _08031734:
 	ldr r1, _0803173C @ =0x0300059C
 	ldr r0, _08031740 @ =0x08040F90
-	b Bananas_sub_08031968
+	b Bananas_LoadGraphics
 	.hword 0x0000 @ alignment padding
 _0803173C:
 	.word 0x0300059C
@@ -2914,7 +2914,7 @@ _08031740:
 _08031744:
 	ldr r1, _0803174C @ =0x0300059C
 	ldr r0, _08031750 @ =0x08041020
-	b Bananas_sub_08031968
+	b Bananas_LoadGraphics
 	.hword 0x0000 @ alignment padding
 _0803174C:
 	.word 0x0300059C
@@ -2923,7 +2923,7 @@ _08031750:
 _08031754:
 	ldr r1, _0803175C @ =0x0300059C
 	ldr r0, _08031760 @ =0x08041130
-	b Bananas_sub_08031968
+	b Bananas_LoadGraphics
 	.hword 0x0000 @ alignment padding
 _0803175C:
 	.word 0x0300059C
@@ -2932,7 +2932,7 @@ _08031760:
 _08031764:
 	ldr r1, _0803176C @ =0x0300059C
 	ldr r0, _08031770 @ =0x08041420
-	b Bananas_sub_08031968
+	b Bananas_LoadGraphics
 	.hword 0x0000 @ alignment padding
 _0803176C:
 	.word 0x0300059C
@@ -2941,7 +2941,7 @@ _08031770:
 _08031774:
 	ldr r1, _0803177C @ =0x0300059C
 	ldr r0, _08031780 @ =0x08041760
-	b Bananas_sub_08031968
+	b Bananas_LoadGraphics
 	.hword 0x0000 @ alignment padding
 _0803177C:
 	.word 0x0300059C
@@ -2950,7 +2950,7 @@ _08031780:
 _08031784:
 	ldr r1, _0803178C @ =0x0300059C
 	ldr r0, _08031790 @ =0x080419A0
-	b Bananas_sub_08031968
+	b Bananas_LoadGraphics
 	.hword 0x0000 @ alignment padding
 _0803178C:
 	.word 0x0300059C
@@ -2959,7 +2959,7 @@ _08031790:
 _08031794:
 	ldr r1, _0803179C @ =0x0300059C
 	ldr r0, _080317A0 @ =0x08041AD0
-	b Bananas_sub_08031968
+	b Bananas_LoadGraphics
 	.hword 0x0000 @ alignment padding
 _0803179C:
 	.word 0x0300059C
@@ -2968,7 +2968,7 @@ _080317A0:
 _080317A4:
 	ldr r1, _080317AC @ =0x0300059C
 	ldr r0, _080317B0 @ =0x08041B30
-	b Bananas_sub_08031968
+	b Bananas_LoadGraphics
 	.hword 0x0000 @ alignment padding
 _080317AC:
 	.word 0x0300059C
@@ -2977,7 +2977,7 @@ _080317B0:
 _080317B4:
 	ldr r1, _080317BC @ =0x0300059C
 	ldr r0, _080317C0 @ =0x08041BD0
-	b Bananas_sub_08031968
+	b Bananas_LoadGraphics
 	.hword 0x0000 @ alignment padding
 _080317BC:
 	.word 0x0300059C
@@ -2986,7 +2986,7 @@ _080317C0:
 _080317C4:
 	ldr r1, _080317CC @ =0x0300059C
 	ldr r0, _080317D0 @ =0x08041C30
-	b Bananas_sub_08031968
+	b Bananas_LoadGraphics
 	.hword 0x0000 @ alignment padding
 _080317CC:
 	.word 0x0300059C
@@ -2995,7 +2995,7 @@ _080317D0:
 _080317D4:
 	ldr r1, _080317DC @ =0x0300059C
 	ldr r0, _080317E0 @ =0x08041ED0
-	b Bananas_sub_08031968
+	b Bananas_LoadGraphics
 	.hword 0x0000 @ alignment padding
 _080317DC:
 	.word 0x0300059C
@@ -3004,7 +3004,7 @@ _080317E0:
 _080317E4:
 	ldr r1, _080317EC @ =0x0300059C
 	ldr r0, _080317F0 @ =0x08042170
-	b Bananas_sub_08031968
+	b Bananas_LoadGraphics
 	.hword 0x0000 @ alignment padding
 _080317EC:
 	.word 0x0300059C
@@ -3013,7 +3013,7 @@ _080317F0:
 _080317F4:
 	ldr r1, _080317FC @ =0x0300059C
 	ldr r0, _08031800 @ =0x08042350
-	b Bananas_sub_08031968
+	b Bananas_LoadGraphics
 	.hword 0x0000 @ alignment padding
 _080317FC:
 	.word 0x0300059C
@@ -3022,7 +3022,7 @@ _08031800:
 _08031804:
 	ldr r1, _0803180C @ =0x0300059C
 	ldr r0, _08031810 @ =0x080424A0
-	b Bananas_sub_08031968
+	b Bananas_LoadGraphics
 	.hword 0x0000 @ alignment padding
 _0803180C:
 	.word 0x0300059C
@@ -3031,7 +3031,7 @@ _08031810:
 _08031814:
 	ldr r1, _0803181C @ =0x0300059C
 	ldr r0, _08031820 @ =0x08042500
-	b Bananas_sub_08031968
+	b Bananas_LoadGraphics
 	.hword 0x0000 @ alignment padding
 _0803181C:
 	.word 0x0300059C
@@ -3040,7 +3040,7 @@ _08031820:
 _08031824:
 	ldr r1, _0803182C @ =0x0300059C
 	ldr r0, _08031830 @ =0x08042590
-	b Bananas_sub_08031968
+	b Bananas_LoadGraphics
 	.hword 0x0000 @ alignment padding
 _0803182C:
 	.word 0x0300059C
@@ -3049,7 +3049,7 @@ _08031830:
 _08031834:
 	ldr r1, _0803183C @ =0x0300059C
 	ldr r0, _08031840 @ =0x08042880
-	b Bananas_sub_08031968
+	b Bananas_LoadGraphics
 	.hword 0x0000 @ alignment padding
 _0803183C:
 	.word 0x0300059C
@@ -3058,7 +3058,7 @@ _08031840:
 _08031844:
 	ldr r1, _0803184C @ =0x0300059C
 	ldr r0, _08031850 @ =0x080428D0
-	b Bananas_sub_08031968
+	b Bananas_LoadGraphics
 	.hword 0x0000 @ alignment padding
 _0803184C:
 	.word 0x0300059C
@@ -3067,7 +3067,7 @@ _08031850:
 _08031854:
 	ldr r1, _0803185C @ =0x0300059C
 	ldr r0, _08031860 @ =0x08042920
-	b Bananas_sub_08031968
+	b Bananas_LoadGraphics
 	.hword 0x0000 @ alignment padding
 _0803185C:
 	.word 0x0300059C
@@ -3076,7 +3076,7 @@ _08031860:
 _08031864:
 	ldr r1, _0803186C @ =0x0300059C
 	ldr r0, _08031870 @ =0x08042D80
-	b Bananas_sub_08031968
+	b Bananas_LoadGraphics
 	.hword 0x0000 @ alignment padding
 _0803186C:
 	.word 0x0300059C
@@ -3085,7 +3085,7 @@ _08031870:
 _08031874:
 	ldr r1, _0803187C @ =0x0300059C
 	ldr r0, _08031880 @ =0x08043050
-	b Bananas_sub_08031968
+	b Bananas_LoadGraphics
 	.hword 0x0000 @ alignment padding
 _0803187C:
 	.word 0x0300059C
@@ -3094,7 +3094,7 @@ _08031880:
 _08031884:
 	ldr r1, _0803188C @ =0x0300059C
 	ldr r0, _08031890 @ =0x08043440
-	b Bananas_sub_08031968
+	b Bananas_LoadGraphics
 	.hword 0x0000 @ alignment padding
 _0803188C:
 	.word 0x0300059C
@@ -3103,7 +3103,7 @@ _08031890:
 _08031894:
 	ldr r1, _0803189C @ =0x0300059C
 	ldr r0, _080318A0 @ =0x08043450
-	b Bananas_sub_08031968
+	b Bananas_LoadGraphics
 	.hword 0x0000 @ alignment padding
 _0803189C:
 	.word 0x0300059C
@@ -3112,7 +3112,7 @@ _080318A0:
 _080318A4:
 	ldr r1, _080318AC @ =0x0300059C
 	ldr r0, _080318B0 @ =0x080434B0
-	b Bananas_sub_08031968
+	b Bananas_LoadGraphics
 	.hword 0x0000 @ alignment padding
 _080318AC:
 	.word 0x0300059C
@@ -3121,7 +3121,7 @@ _080318B0:
 _080318B4:
 	ldr r1, _080318BC @ =0x0300059C
 	ldr r0, _080318C0 @ =0x08043510
-	b Bananas_sub_08031968
+	b Bananas_LoadGraphics
 	.hword 0x0000 @ alignment padding
 _080318BC:
 	.word 0x0300059C
@@ -3130,7 +3130,7 @@ _080318C0:
 _080318C4:
 	ldr r1, _080318CC @ =0x0300059C
 	ldr r0, _080318D0 @ =0x080435D0
-	b Bananas_sub_08031968
+	b Bananas_LoadGraphics
 	.hword 0x0000 @ alignment padding
 _080318CC:
 	.word 0x0300059C
@@ -3139,7 +3139,7 @@ _080318D0:
 _080318D4:
 	ldr r1, _080318DC @ =0x0300059C
 	ldr r0, _080318E0 @ =0x080438C0
-	b Bananas_sub_08031968
+	b Bananas_LoadGraphics
 	.hword 0x0000 @ alignment padding
 _080318DC:
 	.word 0x0300059C
@@ -3148,7 +3148,7 @@ _080318E0:
 _080318E4:
 	ldr r1, _080318EC @ =0x0300059C
 	ldr r0, _080318F0 @ =0x08043C00
-	b Bananas_sub_08031968
+	b Bananas_LoadGraphics
 	.hword 0x0000 @ alignment padding
 _080318EC:
 	.word 0x0300059C
@@ -3157,7 +3157,7 @@ _080318F0:
 _080318F4:
 	ldr r1, _080318FC @ =0x0300059C
 	ldr r0, _08031900 @ =0x08043C80
-	b Bananas_sub_08031968
+	b Bananas_LoadGraphics
 	.hword 0x0000 @ alignment padding
 _080318FC:
 	.word 0x0300059C
@@ -3166,7 +3166,7 @@ _08031900:
 _08031904:
 	ldr r1, _0803190C @ =0x0300059C
 	ldr r0, _08031910 @ =0x08043D60
-	b Bananas_sub_08031968
+	b Bananas_LoadGraphics
 	.hword 0x0000 @ alignment padding
 _0803190C:
 	.word 0x0300059C
@@ -3175,7 +3175,7 @@ _08031910:
 _08031914:
 	ldr r1, _0803191C @ =0x0300059C
 	ldr r0, _08031920 @ =0x08043E00
-	b Bananas_sub_08031968
+	b Bananas_LoadGraphics
 	.hword 0x0000 @ alignment padding
 _0803191C:
 	.word 0x0300059C
@@ -3184,7 +3184,7 @@ _08031920:
 _08031924:
 	ldr r1, _0803192C @ =0x0300059C
 	ldr r0, _08031930 @ =0x08043E00
-	b Bananas_sub_08031968
+	b Bananas_LoadGraphics
 	.hword 0x0000 @ alignment padding
 _0803192C:
 	.word 0x0300059C
@@ -3193,7 +3193,7 @@ _08031930:
 _08031934:
 	ldr r1, _0803193C @ =0x0300059C
 	ldr r0, _08031940 @ =0x08043E00
-	b Bananas_sub_08031968
+	b Bananas_LoadGraphics
 	.hword 0x0000 @ alignment padding
 _0803193C:
 	.word 0x0300059C
@@ -3202,7 +3202,7 @@ _08031940:
 _08031944:
 	ldr r1, _0803194C @ =0x0300059C
 	ldr r0, _08031950 @ =0x08043E00
-	b Bananas_sub_08031968
+	b Bananas_LoadGraphics
 	.hword 0x0000 @ alignment padding
 _0803194C:
 	.word 0x0300059C
@@ -3211,21 +3211,21 @@ _08031950:
 _08031954:
 	ldr r1, _0803195C @ =0x0300059C
 	ldr r0, _08031960 @ =0x08043E00
-	b Bananas_sub_08031968
+	b Bananas_LoadGraphics
 	.hword 0x0000 @ alignment padding
 _0803195C:
 	.word 0x0300059C
 _08031960:
 	.word 0x08043E00
 
-	thumb_func_start Bananas_sub_08031964
-Bananas_sub_08031964:
+	thumb_func_start Bananas_InitStub
+Bananas_InitStub:
 _08031964:
 	ldr r1, _08031984 @ =0x0300059C
 	movs r0, #0
 
-	thumb_func_start Bananas_sub_08031968
-Bananas_sub_08031968:
+	thumb_func_start Bananas_LoadGraphics
+Bananas_LoadGraphics:
 _08031968:
 	str r0, [r1]
 	ldr r0, _08031984 @ =0x0300059C
@@ -3253,7 +3253,7 @@ _08031990:
 	bl ObjVram_Alloc
 	lsls r0, r0, #1
 	strh r0, [r4]
-	bl sub_080319E8
+	bl Banana_GetAnim
 	adds r7, r0, #0
 	movs r1, #0
 	ldrsh r0, [r4, r1]
@@ -3291,21 +3291,21 @@ _080319E0:
 _080319E4:
 	.word 0x84000020
 
-	thumb_func_start sub_080319E8
-sub_080319E8:
+	thumb_func_start Banana_GetAnim
+Banana_GetAnim:
 	push {r4, r5, lr}
 	movs r5, #0x16
 	ldr r4, _08031A18 @ =gBackground
 	ldr r0, [r4]
 	movs r1, #6
 	ldrsh r0, [r0, r1]
-	bl sub_08030B74
+	bl Room_IsBonusRoom
 	cmp r0, #0
 	beq _08031A0E
 	ldr r0, [r4]
 	movs r1, #6
 	ldrsh r0, [r0, r1]
-	bl sub_08030B5C
+	bl BonusRoom_GetType
 	cmp r0, #2
 	bne _08031A0E
 	movs r5, #0x8d
@@ -3319,32 +3319,32 @@ _08031A0E:
 _08031A18:
 	.word gBackground
 
-	thumb_func_start sub_08031A1C
-sub_08031A1C:
+	thumb_func_start Bananas_ShowInRect
+Bananas_ShowInRect:
 	push {r4, lr}
 	sub sp, #4
 	movs r4, #0
 	str r4, [sp]
-	bl sub_08031A44
+	bl Bananas_SetFlagsInRect
 	add sp, #4
 	pop {r4}
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_08031A30
-sub_08031A30:
+	thumb_func_start Bananas_HideInRect
+Bananas_HideInRect:
 	push {r4, lr}
 	sub sp, #4
 	movs r4, #1
 	str r4, [sp]
-	bl sub_08031A44
+	bl Bananas_SetFlagsInRect
 	add sp, #4
 	pop {r4}
 	pop {r0}
 	bx r0
 
-	thumb_func_start sub_08031A44
-sub_08031A44:
+	thumb_func_start Bananas_SetFlagsInRect
+Bananas_SetFlagsInRect:
 	push {r4, r5, r6, r7, lr}
 	mov r7, sl
 	mov r6, sb
@@ -3543,7 +3543,7 @@ Bananas_UpdateAnimSprite:
 	ldr r1, _08031BEC @ =0x0300013C
 	ldr r2, [r1]
 	movs r1, #0x41
-	bl sub_0800B4F0
+	bl Sprite_CopyAttributes
 _08031BBE:
 	movs r1, #0
 	ldrsh r0, [r4, r1]
@@ -3551,7 +3551,7 @@ _08031BBE:
 	rsbs r2, r2, #0
 	adds r1, r2, #0
 	movs r3, #0
-	bl sub_08008F68
+	bl Sprite_Draw
 	ldr r0, _08031BF0 @ =gGamePaused
 	ldrb r0, [r0]
 	cmp r0, #0
@@ -3572,8 +3572,8 @@ _08031BEC:
 _08031BF0:
 	.word gGamePaused
 
-	thumb_func_start sub_08031BF4
-sub_08031BF4:
+	thumb_func_start Bananas_CreateDrawSprite
+Bananas_CreateDrawSprite:
 	push {r4, lr}
 	ldr r4, _08031C34 @ =0x03000598
 	movs r0, #0
@@ -3583,21 +3583,21 @@ sub_08031BF4:
 	cmp r1, r0
 	bne _08031C1A
 	movs r0, #1
-	bl sub_08008E88
+	bl Sprite_SetDefaults
 	strh r0, [r4]
 	movs r1, #0
 	ldrsh r0, [r4, r1]
 	ldr r1, _08031C38 @ =0x0300013C
 	ldr r2, [r1]
 	movs r1, #0x51
-	bl sub_0800B4F0
+	bl Sprite_CopyAttributes
 _08031C1A:
 	movs r1, #0
 	ldrsh r0, [r4, r1]
 	movs r1, #0
 	movs r2, #0
 	movs r3, #0
-	bl sub_08008F68
+	bl Sprite_Draw
 	bl Bananas_UpdateAnimSprite
 	pop {r4}
 	pop {r0}
@@ -3960,7 +3960,7 @@ _08031EAC:
 	lsrs r2, r2, #0x10
 	adds r0, r3, #0
 	adds r1, r5, #0
-	bl sub_0800BA10
+	bl Oam_AddEntry
 	b _08031F54
 _08031EE0:
 	.word 0x000001FF
@@ -4021,7 +4021,7 @@ _08031F38:
 	orrs r1, r2
 	ldr r7, [sp, #0x50]
 	lsrs r2, r7, #0x10
-	bl sub_0800BA10
+	bl Oam_AddEntry
 _08031F54:
 	movs r0, #4
 	add r8, r0
@@ -4176,7 +4176,7 @@ _08032016:
 	lsrs r2, r2, #0x10
 	adds r0, r5, #0
 	adds r1, r6, #0
-	bl sub_0800BA10
+	bl Oam_AddEntry
 _08032076:
 	ldrh r0, [r4, #2]
 	subs r0, #1
@@ -4186,7 +4186,7 @@ _08032076:
 	cmp r0, #0
 	bne _0803208A
 	strh r0, [r4]
-	bl sub_080320B8
+	bl Banana_Collect
 _0803208A:
 	adds r4, #0x18
 	subs r7, #1
@@ -4212,10 +4212,10 @@ _080320B0:
 _080320B4:
 	.word 0x000001FF
 
-	thumb_func_start sub_080320B8
-sub_080320B8:
+	thumb_func_start Banana_Collect
+Banana_Collect:
 	push {lr}
-	bl sub_080319E8
+	bl Banana_GetAnim
 	movs r1, #0x8d
 	lsls r1, r1, #1
 	cmp r0, r1
@@ -4312,7 +4312,7 @@ BananaBunchCollected_Spawn:
 	movs r0, #0x20
 	adds r1, r3, #0
 	adds r2, r4, #0
-	bl sub_08005B9C
+	bl Actor_Spawn
 	ldr r2, _08032188 @ =0x0300016C
 	movs r1, #0x9c
 	muls r1, r0, r1
@@ -4341,7 +4341,7 @@ _0803219A:
 	ldrsh r0, [r4, r1]
 	cmp r0, #0
 	beq _080321A6
-	bl sub_080320B8
+	bl Banana_Collect
 _080321A6:
 	adds r4, #0x18
 	subs r5, #1
@@ -4378,8 +4378,8 @@ SoundVCount:
 	bx r0
 	.hword 0x0000 @ alignment padding
 
-	thumb_func_start sub_080321DC
-sub_080321DC:
+	thumb_func_start PlaySong
+PlaySong:
 	push {r4, lr}
 	adds r4, r0, #0
 	bl Snd_GetCurrentSong
@@ -4527,7 +4527,7 @@ _080333AE:
 	orrs r3, r0
 	ldr r0, _080334F4 @ =0x040000BC
 	stm r0!, {r1, r2, r3}
-	bl sub_08033968
+	bl WaitForVBlankStart
 	ldr r0, _0803353C @ =0x03003654
 	ldr r1, _08033540 @ =0x0854B5B0
 	str r1, [r0]
@@ -4609,8 +4609,8 @@ _0803340E:
 	movs r1, #0
 	str r1, [r0]
 	bl Snd_ResetMusicChannels
-	bl Snd_sub_08033978
-	bl Snd_sub_08033988
+	bl Snd_ResetTrackPitchBends
+	bl Snd_ClearTrackVibrato
 _08033464:
 	bl SndMix_ClearBuffer
 	ldr r0, _08033580 @ =0x03000D48
@@ -5086,8 +5086,8 @@ Snd_SetSfxVolume:
 	str r0, [r1]
 	bx lr
 
-	thumb_func_start sub_080337AC
-sub_080337AC:
+	thumb_func_start Snd_GetTempo
+Snd_GetTempo:
 	ldr r1, _08033880 @ =0x0300364C
 	ldr r0, [r1]
 	bx lr
@@ -5214,8 +5214,8 @@ _080338C2:
 	pop {r1}
 	bx r1
 
-	thumb_func_start SaveIo_sub_080338D4
-SaveIo_sub_080338D4:
+	thumb_func_start SaveIo_StopSound
+SaveIo_StopSound:
 	ldr r0, _08033A68 @ =0x040000C6
 	movs r2, #0
 	strh r2, [r0]
@@ -5303,8 +5303,8 @@ Snd_SetMaxMixChannels:
 	str r0, [r1]
 	bx lr
 
-	thumb_func_start sub_08033968
-sub_08033968:
+	thumb_func_start WaitForVBlankStart
+WaitForVBlankStart:
 	ldr r0, _08033AC8 @ =0x04000006
 _0803396A:
 	ldrb r1, [r0]
@@ -5316,8 +5316,8 @@ _08033970:
 	bne _08033970
 	mov pc, lr
 
-	thumb_func_start Snd_sub_08033978
-Snd_sub_08033978:
+	thumb_func_start Snd_ResetTrackPitchBends
+Snd_ResetTrackPitchBends:
 	movs r1, #0x20
 	lsls r1, r1, #8
 	ldr r0, _08033ACC @ =0x03000D80
@@ -5328,8 +5328,8 @@ _08033980:
 	bne _08033980
 	bx lr
 
-	thumb_func_start Snd_sub_08033988
-Snd_sub_08033988:
+	thumb_func_start Snd_ClearTrackVibrato
+Snd_ClearTrackVibrato:
 	movs r1, #0
 	ldr r0, _08033AD0 @ =0x03000C70
 	movs r2, #0x80

@@ -70,8 +70,36 @@ Known actor fields: `+0x10` placement, `+0x18` sprite, `+0x20` state function, `
 
 ## Game state (`gGameState`, `0x030005D0`)
 
-`+0x0C` player name, `+0x14` lives (likely), `+0x80` lead Kong: **1 = Dixie, 2 = Diddy**. Confirmed in an emulator:
+`+0x00` game mode (2 = Diddy's Dash), `+0x0C` player name, `+0x14` lives, `+0x68` current map area, `+0x95` DK coin bits,
+`+0x9F` golden feather bits, `+0xA4` photo bits, `+0xE6` next frontend screen, `+0x12C`/`+0x160` best laps (save/global),
+`+0x1C8`/`+0x1FC` best Flights times (save/global), `+0x248` Dash timer, `+0x260` Dash best times. `+0x80` lead Kong: **1 = Dixie, 2 = Diddy**. Confirmed in an emulator:
 with 2, Diddy's palette is loaded and Dixie's is not. In DKC3 the second value is Kiddy.
+
+## Other tables (US addresses)
+
+| Address | Contents |
+|---|---|
+| `0x0854D708` | levels: 47 x 0x14; +0 level id, +2 map room, +4 room, +8 DK coin id, +0xC feather id |
+| `0x0854DB74` | worlds: 8 x 0x10; +0 id, +2 room, +4 pointer to a list of text ids, +8 Kremkoin id |
+| `0x0854E298` | bonus rooms: 88 x 0x28; +4 room, +8 type, +0x1C Kremkoin id, +0x20 DK coin id, +0x24 feather id |
+| `0x0854DE60` | scrapbook: 15 x 72; +0 room, +2 photo count, +4 DK coin id, +8 photo entries |
+| `0x0854DC4C` | Diddy's Dash: 39 x 12; two target times (min/sec) at +2 and +6 |
+| `0x080D24E4` | frontend screens: 50 x 24; fade flags, init, draw, update, vblank, destroy; indexed by `gGameState+0xE6` |
+| `0x08543800`, `0x0854384C` | 19 range tests each: when a placement spawns, when an actor despawns (`Actor_SetDespawnShape`) |
+| `0x087FE770` | bonus games: 12 x 16 |
+
+Link state is at `*0x03000A58` (`+0x2C` player count, `+0xEB` own player id, `+0xD4` error).
+
+## How sure are the names?
+
+Functions marked `[read]` in the `.sym` files were named by hand from their code, callers and strings, not from Rare's
+source, and most have not been checked in a running game. The Funky's Flights, credits-parade and boss-state names are
+the least certain. Numbers in a name (`Marker75`, `FlightsEnemy297`, `KRoolPart329`) are actor classes whose identity
+is not settled. `GetField14`-style names mean only the offset is known.
+
+Not done yet: a few KB of ARM code in the code area is still `.incbin`'d (`0x080319A4`, 4 KB, near the sound code, and
+smaller pieces such as `0x08013E50`), and about 20 unnamed "functions" are really pieces of larger ones, mostly of
+`PlayerKong_HandleContacts`. The largest `.incbin` there (`0x080332B0`, 66 KB) appears to be data.
 
 ## Names carried over from DKC3
 

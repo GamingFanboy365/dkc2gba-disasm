@@ -13,20 +13,21 @@ function names were carried over by matching code structure.
 ## Progress
 
 <!-- progress:start -->
-`████████████░░░░░░░░░░░░░░░░░░░░░░░░░░░░` **30.6%** of functions named (USA)
+`████████████████████████████████████████` **99.1%** of functions named (USA)
 
 | Version | Builds byte-identical | Code area as instructions | Code area identified | Functions named | Provisional labels | **Progress (named)** |
 |---|---|---|---|---|---|---|
-| USA (B2DE) | yes | 91.4% | 91.4% | 1572 / 5142 | 681 | **30.57%** |
-| Europe (B2DP) | yes | 91.5% | 91.5% | 1567 / 5146 | 684 | **30.45%** |
-| Japan (B2DJ) | yes | 91.5% | 91.5% | 1559 / 5148 | 682 | **30.28%** |
+| USA (B2DE) | yes | 91.4% | 91.4% | 5095 / 5142 | 26 | **99.09%** |
+| Europe (B2DP) | yes | 91.5% | 91.5% | 5074 / 5146 | 42 | **98.60%** |
+| Japan (B2DJ) | yes | 91.5% | 91.5% | 5069 / 5148 | 37 | **98.47%** |
 <!-- progress:end -->
 
 * **Builds byte-identical**: `make` reproduces the original ROM from `asm/`.
 * **Code area as instructions**: share of the code area decoded as instructions, literal pools and jump tables. The
-  rest is data, `.incbin`'d from your own ROM so that no ROM data is stored here.
+  rest is `.incbin`'d from your own ROM so that no ROM data is stored here: mostly data, plus a few KB of ARM code not
+  decoded yet (see `docs/notes.md`).
 * **Progress (named)**: functions with a real name, out of every function found. This is the headline figure. A name
-  ported from DKC3 counts; its match score is in the symbol comment.
+  ported from DKC3 counts; its match score is in the symbol comment. `[read]` means named by hand from the code.
 * **Provisional labels**: functions known to belong to one module but not understood yet (`Klomp_State_0805xxxx`).
   They are *not* counted as named.
 
