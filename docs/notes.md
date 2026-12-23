@@ -143,35 +143,48 @@ plain numbers.
 
 ## Object fields
 
-`symbols/structs.txt` describes 185 kinds of objects (actors, the Kongs, sprites, effects, the camera, rooms, menus,
-bosses, the saved game and so on) and about 2,100 fields. `tools/fields.py` follows which object each register points to
-and `gen_asm.py` prints the field as a comment:
+`symbols/structs.txt` describes 364 kinds of objects (actors, the Kongs, sprites, effects, the camera, rooms, menus,
+bosses, the saved game and so on) and about 3,470 fields. `tools/fields.py` follows which object each register points to
+and `gen_asm.py` prints the result as a comment behind every load and store:
 
-    ldr r1, [r5, #0xc] @ Actor.flags
-    str r0, [r5, #0x24] @ Actor.contactGroup
+| Comment | Meaning |
+|---|---|
+| `Actor.flags` | a field of an object |
+| `gFrameCount`, `gSineTable[i]` | a variable or table |
+| `REG_BLDY` | a hardware register |
+| `*(source+0x4)`, `GetResource()+0x1` | no field name: 4 bytes after what the argument `source` points to, 1 byte after what `GetResource` returned |
+| `arg0`, `arg5` | an argument without a name, counted from 0 |
+| `A or B` | either, depending on how the code got there |
+| `local_3C[i]` | an array on the stack |
 
 To rename a field, edit `structs.txt` and run `make regen`; never edit `asm/`. The comments cannot change the ROM.
 `python3 tools/fields.py us use Actor` lists every field of an object with the functions that use it.
 
-| | USA | Europe | Japan |
+| Loads and stores | USA | Europe | Japan |
 |---|---|---|---|
-| loads and stores (stack left out) | 73,906 | 74,171 | 74,150 |
-| with a field name | 52,157 | 52,239 | 52,262 |
-| object known, field not named (`Link+0x4C`) | 2,531 | 2,589 | 2,571 |
+| in all | 78,387 | 78,705 | 78,726 |
+| a field name | 59,936 | 60,103 | 60,092 |
+| a variable, table or register | 10,258 | 10,331 | 10,281 |
+| only where the pointer came from | 4,108 | 4,131 | 4,171 |
+| values parked on the stack (`[sp, #0x10]`) | 4,062 | 4,119 | 4,161 |
+| nothing | 23 | 21 | 21 |
 
-In the USA version, 11,340 of the others need no field name because they read or write a variable directly. The last 7,878
-are still bare numbers, mainly in the scrolling, memory and decompression code and in helpers that work on any kind of data.
+`python3 tools/fields.py us kinds` prints these numbers. The third row is mostly helpers that work on any kind of data
+(copying, decompression, text, scrolling), where no single field name would be right. Another 451 loads and stores in the ARM code
+(sound mixer, Huffman, interrupts) are not looked at.
 
 How sure they are:
 
-* **Which object** was checked in an emulator (USA version): while playing a few seconds in each of 162 rooms, 13,823 of
-  the labelled instructions ran. For 12,893 of them the object could be identified, and it was always the kind the
-  comment says. The other 930 use objects the check could not recognise, or empty pointers. Instructions that did not run are unchecked.
+* **Which object** was checked in an emulator (USA version): while playing a few seconds in each of 162 rooms, 14,929 of
+  the labelled instructions ran. For 13,496 of them the object could be identified, and it was always the kind the
+  comment says (some kinds share a layout, such as the animal buddies). The other 1,433 use objects the check could not recognise, or empty pointers. Instructions that did not
+  run are unchecked.
 * **What a field is for** comes from reading the code, not from watching it, so some names may be a little off.
-* 269 fields marked `auto` in `structs.txt` are named by a rule, after what the code stores there, with the offset at the
+* 194 fields marked `auto` in `structs.txt` are named by a rule, after what the code stores there, with the offset at the
   end: `text0A` holds a text sprite, `sfx58` a playing sound.
 
-Three kinds of objects are laid out differently between versions, and are listed as `shift` in `structs.txt`:
+Some objects are laid out differently between versions. `structs.txt` lists moved fields under `shift` and fields that only some
+versions have under `extra`:
 
 * The menu inside Cranky's, Wrinkly's and Klubba's rooms is 4 bytes longer in Europe, and the options screen up to 8.
 * Expresso's race data and the cargo in Funky's Flights are 8 bytes longer in Europe and Japan than in the USA.
@@ -181,7 +194,10 @@ Three kinds of objects are laid out differently between versions, and are listed
 
 Functions marked `[read]` in the `.sym` files were named by hand from their code, callers and strings, not from Rare's
 source, and most have not been checked in a running game. The Funky's Flights, credits-parade and boss-state names are
-the least certain. Numbers in a name (`Marker75`, `FlightsEnemy297`, `KRoolPart329`) are actor classes whose identity
+the least certain. When the fields got their names, about 140 function names turned out to be wrong or
+misleading and were replaced (`KRool_GetSuctionSpeed` only shows or hides a cannonball: `KRool_ShowCannonball`). They were found by
+looking for "Get" functions that return nothing, "Set" functions that change nothing and the like, and by reading the short
+functions of the bosses, Funky's Flights, the races and the cutscenes. More may be left in longer functions. Numbers in a name (`Marker75`, `FlightsEnemy297`, `KRoolPart329`) are actor classes whose identity
 is not settled. `GetField14`-style names mean only the offset is known.
 
 ## What is still raw in the code area

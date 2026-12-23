@@ -6,7 +6,7 @@
 @ Fix: the mover's last position becomes the partner's as well.
 @ site: Dixie_StateFlyToPartner+0x142
 @ was: 0093 .... .... 1b48 0168 0868 3860 4868 7860 1948 0068 8224 a400 0019 0068 009b
-	bl Player_ClearFlyTimer
+	bl Player_ResetIceSlide
 	ldr r0, base + 0x1B8	@ gPartnerActor
 	ldr r1, [r0]
 	ldm r1!, {r0, r2}
@@ -24,7 +24,7 @@
 
 @ site: Diddy_StateFlyToPartner+0x142
 @ was: 0093 .... .... 1b48 0168 0868 3860 4868 7860 1948 0068 8224 a400 0019 0068 009b
-	bl Player_ClearFlyTimer
+	bl Player_ResetIceSlide
 	ldr r0, base + 0x1B8	@ gPartnerActor
 	ldr r1, [r0]
 	ldm r1!, {r0, r2}

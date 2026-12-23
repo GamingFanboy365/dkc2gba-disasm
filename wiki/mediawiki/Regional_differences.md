@@ -35,7 +35,7 @@ The USA version shortens first names. The other two spell them out and name the 
 |-
 | rooms || 231 || 232 || 232
 |-
-| functions || 5161 || 5165 || 5167
+| functions || 5162 || 5166 || 5168
 |-
 | texts per language || 865 || 867 || 869
 |-

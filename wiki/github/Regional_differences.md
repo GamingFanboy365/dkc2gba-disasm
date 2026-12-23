@@ -41,7 +41,7 @@ The USA version shortens first names. The other two spell them out and name the 
 |  | USA | Europe | Japan |
 |---|---|---|---|
 | rooms | 231 | 232 | 232 |
-| functions | 5161 | 5165 | 5167 |
+| functions | 5162 | 5166 | 5168 |
 | texts per language | 865 | 867 | 869 |
 | animation banks | 391 | 391 | 394 |
 | palettes | 473 | 473 | 476 |

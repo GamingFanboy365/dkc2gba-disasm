@@ -29,7 +29,7 @@ _08060026:
 	mov r8, r1
 _0806003A:
 	mov r2, sb
-	ldr r1, [r2]
+	ldr r1, [r2] @ AnimalData.script
 	adds r0, r7, #0
 	mov r2, r8
 	bl Actor_SetScript
@@ -42,7 +42,7 @@ _0806003A:
 	strb r0, [r4] @ KongData.chargeTimer
 _08060054:
 	mov r0, sb
-	ldr r1, [r0]
+	ldr r1, [r0] @ AnimalData.script
 	adds r0, r7, #0
 	mov r2, r8
 	bl Actor_SetScriptKeepTime
@@ -101,11 +101,11 @@ _080600C2:
 _080600C4:
 	str r0, [r6, #0x24] @ KongData.velX
 _080600C6:
-	ldr r0, [r7]
+	ldr r0, [r7] @ AnimalData.script
 	ldr r1, _08060108 @ =gAnim_Rambi_Charge
 	cmp r0, r1
 	beq _080600D6
-	str r1, [r7]
+	str r1, [r7] @ AnimalData.script
 	ldr r1, [r5, #0x18] @ Actor.anim
 	movs r0, #0
 	str r0, [r1, #0x1c] @ AnimChannel.time
@@ -196,7 +196,7 @@ _08060164:
 _08060170:
 	.word Dixie_StateRambiIdle+1
 _08060174:
-	ldr r1, [r7]
+	ldr r1, [r7] @ AnimalData.script
 	ldr r0, _080601AC @ =gAnim_Rambi_Charge
 	cmp r1, r0
 	bne _08060184
@@ -246,7 +246,7 @@ _080601D0:
 	asrs r0, r0, #8
 	bl Abs
 	adds r2, r0, #0
-	ldr r1, [r6]
+	ldr r1, [r6] @ AnimalData.script
 	adds r0, r5, #0
 	bl Actor_SetScriptKeepTime
 	ldr r0, [r5, #0xc] @ Actor.flags
@@ -280,7 +280,7 @@ Dixie_StateRambiChargeJump:
 	cmp r6, #0
 	bne _08060256
 	ldr r0, _08060268 @ =gAnim_Rambi_Landing_1
-	str r0, [r3]
+	str r0, [r3] @ AnimalData.script
 	ldr r0, [r7, #0x18] @ Actor.anim
 	str r6, [r0, #0x1c] @ AnimChannel.time
 	ldr r0, [r5, #4] @ Actor.y
@@ -449,7 +449,7 @@ _08060348:
 	b _08060382
 _08060352:
 	mov r3, sb
-	ldr r1, [r3]
+	ldr r1, [r3] @ AnimalData.script
 	ldr r0, _08060370 @ =gAnim_Rambi_Landing_1
 	cmp r1, r0
 	bne _08060374
@@ -619,13 +619,13 @@ _08060488:
 	bne _080604AC
 	ldr r0, _080604E4 @ =gAnim_Enguarde_Wait
 	mov r2, r8
-	str r0, [r2]
+	str r0, [r2] @ AnimalData.script
 	mov r1, sb
 	ldr r0, [r1, #0x18] @ Actor.anim
 	str r7, [r0, #0x1c] @ AnimChannel.time
 _080604AC:
 	mov r2, r8
-	ldr r1, [r2]
+	ldr r1, [r2] @ AnimalData.script
 	ldr r6, _080604E4 @ =gAnim_Enguarde_Wait
 	cmp r1, r6
 	beq _080604D4
@@ -639,7 +639,7 @@ _080604AC:
 	cmp r0, #0
 	beq _08060504
 	mov r0, r8
-	str r6, [r0]
+	str r6, [r0] @ AnimalData.script
 	mov r1, sb
 	ldr r0, [r1, #0x18] @ Actor.anim
 	str r7, [r0, #0x1c] @ AnimChannel.time
@@ -660,7 +660,7 @@ _080604EC:
 	cmp r1, r0
 	bne _08060504
 	mov r2, r8
-	str r6, [r2]
+	str r6, [r2] @ AnimalData.script
 	mov r1, sb
 	ldr r0, [r1, #0x18] @ Actor.anim
 	str r7, [r0, #0x1c] @ AnimChannel.time
@@ -768,7 +768,7 @@ _080605B8:
 	movs r2, #0x30
 _080605BE:
 	mov r0, r8
-	ldr r1, [r0]
+	ldr r1, [r0] @ AnimalData.script
 	adds r0, r7, #0
 	bl Actor_SetScriptKeepTime
 	mov r0, sb
@@ -823,7 +823,7 @@ _08060620:
 	adds r0, r5, #0
 	adds r2, r6, #0
 	bl Actor_SetScript
-	ldr r1, [r7]
+	ldr r1, [r7] @ AnimalData.script
 	adds r0, r4, #0
 	adds r2, r6, #0
 	bl Actor_SetScript
@@ -899,7 +899,7 @@ Dixie_StateEnguardeMove:
 	ldr r2, [r4, #0x78] @ Actor.timer
 	cmp r2, #0
 	bne _080606D6
-	ldr r1, [r0]
+	ldr r1, [r0] @ AnimalData.script
 	ldr r3, _08060710 @ =gAnim_Enguarde_Wait
 	cmp r1, r3
 	beq _080606BC
@@ -907,7 +907,7 @@ Dixie_StateEnguardeMove:
 	cmp r1, r0
 	beq _080606BC
 	mov r1, r8
-	str r3, [r1]
+	str r3, [r1] @ AnimalData.script
 	mov r1, sb
 	ldr r0, [r1, #0x18] @ Actor.anim
 	str r2, [r0, #0x1c] @ AnimChannel.time
@@ -1086,7 +1086,7 @@ _0806080C:
 	.word Dixie_StateEnguardeIdle+1
 _08060810:
 	mov r1, r8
-	ldr r0, [r1]
+	ldr r0, [r1] @ AnimalData.script
 	ldr r3, _0806085C @ =gAnim_Enguarde_Attack_1
 	cmp r0, r3
 	beq _080608E0
@@ -1194,14 +1194,14 @@ _080608D0:
 	beq _080608E0
 _080608D4:
 	mov r0, r8
-	str r3, [r0]
+	str r3, [r0] @ AnimalData.script
 	mov r0, sb
 	ldr r1, [r0, #0x18] @ Actor.anim
 	movs r0, #0
 	str r0, [r1, #0x1c] @ AnimChannel.time
 _080608E0:
 	mov r1, r8
-	ldr r0, [r1]
+	ldr r0, [r1] @ AnimalData.script
 	ldr r6, _080608F4 @ =gAnim_Enguarde_Wait
 	cmp r0, r6
 	bne _080608F8
@@ -1221,7 +1221,7 @@ _080608F8:
 	cmp r0, #0
 	beq _0806091E
 	mov r0, r8
-	str r6, [r0]
+	str r6, [r0] @ AnimalData.script
 	mov r0, sb
 	ldr r1, [r0, #0x18] @ Actor.anim
 	movs r0, #0
@@ -1301,7 +1301,7 @@ Dixie_StateEnguardeAttack:
 	beq _080609A2
 	b _08060AB4
 _080609A2:
-	ldr r1, [r2]
+	ldr r1, [r2] @ AnimalData.script
 	ldr r0, _080609D4 @ =gAnim_Enguarde_Attack_1
 	ldr r7, [r4, #0x18] @ Actor.anim
 	cmp r1, r0
@@ -1441,7 +1441,7 @@ _08060A9A:
 _08060A9C:
 	ldr r0, _08060AE8 @ =gAnim_Enguarde_Attack_2
 	mov r2, r8
-	str r0, [r2]
+	str r0, [r2] @ AnimalData.script
 	movs r0, #0
 	str r0, [r7, #0x1c] @ AnimChannel.time
 	movs r2, #0xc7
@@ -1461,7 +1461,7 @@ _08060AB4:
 	adds r1, r6, #0
 	bl Player_RambiAnimMove
 	mov r2, r8
-	ldr r1, [r2]
+	ldr r1, [r2] @ AnimalData.script
 	movs r2, #0x80
 	lsls r2, r2, #1
 	adds r0, r4, #0
@@ -1604,7 +1604,7 @@ Dixie_StateEnguardeCharge:
 	ldr r0, [r7, #0x78] @ Actor.timer
 	cmp r0, #0
 	bne _08060C40
-	ldr r1, [r2]
+	ldr r1, [r2] @ AnimalData.script
 	ldr r0, _08060C0C @ =gAnim_Enguarde_Attack_1
 	ldr r2, [r6, #0x18] @ Actor.anim
 	cmp r1, r0
@@ -1653,7 +1653,7 @@ _08060C2C:
 _08060C2E:
 	ldr r0, _08060C7C @ =gAnim_Enguarde_Charge
 	mov r1, sb
-	str r0, [r1]
+	str r0, [r1] @ AnimalData.script
 	movs r0, #0
 	str r0, [r2, #0x1c] @ AnimChannel.time
 	movs r2, #0xcd
@@ -1709,7 +1709,7 @@ _08060C94:
 	.word Dixie_StateEnguardeMove+1
 _08060C98:
 	mov r0, sb
-	ldr r1, [r0]
+	ldr r1, [r0] @ AnimalData.script
 	ldr r0, _08060D14 @ =gAnim_Enguarde_Charge
 	cmp r1, r0
 	bne _08060CFA
@@ -1747,7 +1747,7 @@ _08060CCC:
 	bl PlaySfx
 	str r0, [r4] @ KongData.chargeSfx
 	mov r2, sb
-	ldr r1, [r2]
+	ldr r1, [r2] @ AnimalData.script
 	adds r0, r6, #0
 	mov r2, r8
 	bl Actor_SetScriptKeepTime
@@ -1818,7 +1818,7 @@ Dixie_StateEnguardeSuperDash:
 	cmp r1, #0
 	bne _08060DA8
 	ldr r0, _08060DA0 @ =gAnim_Enguarde_Wait
-	str r0, [r3]
+	str r0, [r3] @ AnimalData.script
 	ldr r0, [r2, #0x18] @ Actor.anim
 	str r1, [r0, #0x1c] @ AnimChannel.time
 	movs r1, #0xea
@@ -2223,12 +2223,12 @@ _0806102C:
 	ldr r0, [r5, #0x18] @ Actor.anim
 	str r4, [r0, #0x1c] @ AnimChannel.time
 	ldr r0, _080610BC @ =gAnim_Rattly_RunAway_1
-	str r0, [r7]
+	str r0, [r7] @ AnimalData.script
 	mov r1, sb
 	ldr r0, [r1, #0x18] @ Actor.anim
 	str r4, [r0, #0x1c] @ AnimChannel.time
 _08061068:
-	ldr r1, [r7]
+	ldr r1, [r7] @ AnimalData.script
 	ldr r0, _080610C0 @ =gAnim_Rattly_Hop
 	ldr r2, _080610BC @ =gAnim_Rattly_RunAway_1
 	cmp r1, r0
@@ -2238,12 +2238,12 @@ _08061068:
 	ldr r0, [r5, #0x18] @ Actor.anim
 	movs r1, #0
 	str r1, [r0, #0x1c] @ AnimChannel.time
-	str r2, [r7]
+	str r2, [r7] @ AnimalData.script
 	mov r3, sb
 	ldr r0, [r3, #0x18] @ Actor.anim
 	str r1, [r0, #0x1c] @ AnimChannel.time
 _08061084:
-	ldr r4, [r7]
+	ldr r4, [r7] @ AnimalData.script
 	adds r3, r2, #0
 	cmp r4, r3
 	bne _080610C4
@@ -2251,7 +2251,7 @@ _08061084:
 	adds r0, r5, #0
 	movs r2, #0x20
 	bl Actor_SetScriptKeepTime
-	ldr r0, [r7]
+	ldr r0, [r7] @ AnimalData.script
 	cmp r0, r4
 	beq _0806109E
 	b _0806119A
@@ -2297,7 +2297,7 @@ _080610D8:
 	movs r1, #0
 	str r1, [r0, #0x1c] @ AnimChannel.time
 	ldr r0, _08061104 @ =gAnim_Rattly_RunAway_1
-	str r0, [r7]
+	str r0, [r7] @ AnimalData.script
 	b _08061194
 _080610F4:
 	.word gAnim_Dixie_RattlyLanding_1
@@ -2322,7 +2322,7 @@ _08061114:
 	ldr r0, [r5, #0x18] @ Actor.anim
 	movs r1, #0
 	str r1, [r0, #0x1c] @ AnimChannel.time
-	str r3, [r7]
+	str r3, [r7] @ AnimalData.script
 	mov r3, sb
 	ldr r0, [r3, #0x18] @ Actor.anim
 	b _08061198
@@ -2350,7 +2350,7 @@ _08061134:
 	ldr r0, [r5, #0x18] @ Actor.anim
 	movs r1, #0
 	str r1, [r0, #0x1c] @ AnimChannel.time
-	str r2, [r7]
+	str r2, [r7] @ AnimalData.script
 	b _08061194
 	.hword 0x0000 @ alignment padding
 _0806115C:
@@ -2371,7 +2371,7 @@ _08061164:
 	ldr r0, [r6, #0x28] @ KongData.velY
 	cmp r0, #0
 	blt _0806119A
-	ldr r0, [r7]
+	ldr r0, [r7] @ AnimalData.script
 	cmp r0, r8
 	beq _0806119A
 	ldr r0, _080611E8 @ =gAnim_Dixie_RattlyHop
@@ -2380,7 +2380,7 @@ _08061164:
 	movs r1, #0
 	str r1, [r0, #0x1c] @ AnimChannel.time
 	mov r3, r8
-	str r3, [r7]
+	str r3, [r7] @ AnimalData.script
 _08061194:
 	mov r2, sb
 	ldr r0, [r2, #0x18] @ Actor.anim
@@ -2629,7 +2629,7 @@ _08061344:
 	mov r8, r2
 	cmp r0, #0
 	beq _080613B0
-	ldr r0, [r6]
+	ldr r0, [r6] @ AnimalData.script
 	ldr r1, _08061400 @ =gAnim_Rattly_Turn
 	mov ip, r1
 	cmp r0, ip
@@ -2640,7 +2640,7 @@ _08061344:
 	movs r1, #0
 	str r1, [r0, #0x1c] @ AnimChannel.time
 	ldr r0, _08061408 @ =gAnim_Rattly_RunAway_1
-	str r0, [r6]
+	str r0, [r6] @ AnimalData.script
 	ldr r0, [r7, #0x18] @ Actor.anim
 	str r1, [r0, #0x1c] @ AnimChannel.time
 _08061372:
@@ -2653,7 +2653,7 @@ _08061372:
 	ldr r0, [r5, #0x28] @ KongData.velY
 	cmp r0, #0
 	blt _080613B0
-	ldr r0, [r6]
+	ldr r0, [r6] @ AnimalData.script
 	ldr r2, _0806140C @ =gAnim_Rattly_RunAway_2
 	cmp r0, r2
 	beq _080613B0
@@ -2664,7 +2664,7 @@ _08061372:
 	ldr r0, [r4, #0x18] @ Actor.anim
 	movs r1, #0
 	str r1, [r0, #0x1c] @ AnimChannel.time
-	str r2, [r6]
+	str r2, [r6] @ AnimalData.script
 	ldr r0, [r7, #0x18] @ Actor.anim
 	str r1, [r0, #0x1c] @ AnimChannel.time
 	ldr r0, _08061410 @ =0xFFFFFD00
@@ -2682,7 +2682,7 @@ _080613B0:
 	ldr r0, [r5, #0x28] @ KongData.velY
 	cmp r0, #0
 	blt _080613D6
-	ldr r0, [r6]
+	ldr r0, [r6] @ AnimalData.script
 	ldr r2, _08061400 @ =gAnim_Rattly_Turn
 	cmp r0, r2
 	beq _080613D6
@@ -2691,7 +2691,7 @@ _080613B0:
 	ldr r0, [r4, #0x18] @ Actor.anim
 	movs r1, #0
 	str r1, [r0, #0x1c] @ AnimChannel.time
-	str r2, [r6]
+	str r2, [r6] @ AnimalData.script
 	ldr r0, [r7, #0x18] @ Actor.anim
 	str r1, [r0, #0x1c] @ AnimChannel.time
 _080613D6:
@@ -2710,7 +2710,7 @@ _080613D6:
 	movs r1, #0
 	str r1, [r0, #0x1c] @ AnimChannel.time
 	ldr r0, _08061408 @ =gAnim_Rattly_RunAway_1
-	str r0, [r6]
+	str r0, [r6] @ AnimalData.script
 	ldr r0, [r7, #0x18] @ Actor.anim
 	str r1, [r0, #0x1c] @ AnimChannel.time
 	b _0806143E
@@ -2728,7 +2728,7 @@ _08061410:
 _08061414:
 	.word gAnim_Dixie_RattlyLanding_3
 _08061418:
-	ldr r1, [r6]
+	ldr r1, [r6] @ AnimalData.script
 	ldr r0, _0806142C @ =gAnim_Rattly_RunAway_2
 	cmp r1, r0
 	bne _08061430
@@ -2794,7 +2794,7 @@ Dixie_RattlyAnimAdvance:
 	adds r0, r5, r1
 	ldr r0, [r0] @ KongData.animal
 	ldr r1, [r0, #0x7c] @ Actor.data
-	ldr r1, [r1]
+	ldr r1, [r1] @ AnimalData.script
 	movs r4, #0x80
 	lsls r4, r4, #1
 	adds r2, r4, #0
@@ -2817,7 +2817,7 @@ Dixie_RattlyAnimTurn:
 	adds r0, r2, r1
 	ldr r6, [r0] @ KongData.animal
 	ldr r5, [r6, #0x7c] @ Actor.data
-	ldr r1, [r5]
+	ldr r1, [r5] @ AnimalData.script
 	ldr r0, _080614EC @ =gAnim_Rattly_Turn
 	cmp r1, r0
 	bne _080614F0
@@ -2827,7 +2827,7 @@ Dixie_RattlyAnimTurn:
 	adds r0, r3, #0
 	adds r2, r4, #0
 	bl Actor_SetScript
-	ldr r1, [r5]
+	ldr r1, [r5] @ AnimalData.script
 	adds r0, r6, #0
 	adds r2, r4, #0
 	bl Actor_SetScript
@@ -3022,7 +3022,7 @@ _0806162C:
 	mov sb, r2
 	cmp r0, #0
 	beq _08061698
-	ldr r0, [r6]
+	ldr r0, [r6] @ AnimalData.script
 	ldr r1, _080616E8 @ =gAnim_Rattly_Turn
 	mov r8, r1
 	cmp r0, r8
@@ -3033,7 +3033,7 @@ _0806162C:
 	movs r1, #0
 	str r1, [r0, #0x1c] @ AnimChannel.time
 	ldr r0, _080616F0 @ =gAnim_Rattly_RunAway_1
-	str r0, [r6]
+	str r0, [r6] @ AnimalData.script
 	ldr r0, [r7, #0x18] @ Actor.anim
 	str r1, [r0, #0x1c] @ AnimChannel.time
 _0806165A:
@@ -3046,7 +3046,7 @@ _0806165A:
 	ldr r0, [r5, #0x28] @ KongData.velY
 	cmp r0, #0
 	blt _08061698
-	ldr r0, [r6]
+	ldr r0, [r6] @ AnimalData.script
 	ldr r2, _080616F4 @ =gAnim_Rattly_RunAway_2
 	cmp r0, r2
 	beq _08061698
@@ -3057,7 +3057,7 @@ _0806165A:
 	ldr r0, [r4, #0x18] @ Actor.anim
 	movs r1, #0
 	str r1, [r0, #0x1c] @ AnimChannel.time
-	str r2, [r6]
+	str r2, [r6] @ AnimalData.script
 	ldr r0, [r7, #0x18] @ Actor.anim
 	str r1, [r0, #0x1c] @ AnimChannel.time
 	ldr r0, _080616F8 @ =0xFFFFFD00
@@ -3075,7 +3075,7 @@ _08061698:
 	ldr r0, [r5, #0x28] @ KongData.velY
 	cmp r0, #0
 	blt _080616BE
-	ldr r0, [r6]
+	ldr r0, [r6] @ AnimalData.script
 	ldr r2, _080616E8 @ =gAnim_Rattly_Turn
 	cmp r0, r2
 	beq _080616BE
@@ -3084,7 +3084,7 @@ _08061698:
 	ldr r0, [r4, #0x18] @ Actor.anim
 	movs r1, #0
 	str r1, [r0, #0x1c] @ AnimChannel.time
-	str r2, [r6]
+	str r2, [r6] @ AnimalData.script
 	ldr r0, [r7, #0x18] @ Actor.anim
 	str r1, [r0, #0x1c] @ AnimChannel.time
 _080616BE:
@@ -3103,7 +3103,7 @@ _080616BE:
 	movs r1, #0
 	str r1, [r0, #0x1c] @ AnimChannel.time
 	ldr r0, _080616F0 @ =gAnim_Rattly_RunAway_1
-	str r0, [r6]
+	str r0, [r6] @ AnimalData.script
 	ldr r0, [r7, #0x18] @ Actor.anim
 	str r1, [r0, #0x1c] @ AnimChannel.time
 	b _08061726
@@ -3121,7 +3121,7 @@ _080616F8:
 _080616FC:
 	.word gAnim_Dixie_RattlyLanding_3
 _08061700:
-	ldr r1, [r6]
+	ldr r1, [r6] @ AnimalData.script
 	ldr r0, _08061714 @ =gAnim_Rattly_RunAway_2
 	cmp r1, r0
 	bne _08061718
@@ -3239,7 +3239,7 @@ Dixie_RattlyAnimHop:
 	adds r0, r4, r1
 	ldr r6, [r0] @ KongData.animal
 	ldr r7, [r6, #0x7c] @ Actor.data
-	ldr r0, [r7]
+	ldr r0, [r7] @ AnimalData.script
 	ldr r2, _0806183C @ =gAnim_Rattly_Hop
 	cmp r0, r2
 	bne _080617EA
@@ -3256,7 +3256,7 @@ _080617EA:
 	ldr r0, [r5, #0x18] @ Actor.anim
 	movs r1, #0
 	str r1, [r0, #0x1c] @ AnimChannel.time
-	str r2, [r7]
+	str r2, [r7] @ AnimalData.script
 	ldr r0, [r6, #0x18] @ Actor.anim
 	str r1, [r0, #0x1c] @ AnimChannel.time
 	ldr r0, _08061844 @ =0xFFFFFE00
@@ -3283,7 +3283,7 @@ _08061818:
 	adds r0, r5, #0
 	movs r2, #0x80
 	bl Actor_SetScriptKeepTime
-	ldr r1, [r7]
+	ldr r1, [r7] @ AnimalData.script
 	adds r0, r6, #0
 	movs r2, #0x80
 	bl Actor_SetScriptKeepTime
@@ -3322,14 +3322,14 @@ _08061868:
 	movs r1, #0
 	str r1, [r0, #0x1c] @ AnimChannel.time
 	ldr r0, _080618AC @ =gAnim_Rattly_Landing_2
-	str r0, [r4]
+	str r0, [r4] @ AnimalData.script
 	ldr r0, [r3, #0x18] @ Actor.anim
 	str r1, [r0, #0x1c] @ AnimChannel.time
 _0806187A:
 	ldr r0, [r5, #0x58] @ KongData.script
 	cmp r0, r2
 	bne _080618B0
-	ldr r1, [r4]
+	ldr r1, [r4] @ AnimalData.script
 	movs r4, #0x80
 	lsls r4, r4, #1
 	adds r0, r3, #0
@@ -3454,7 +3454,7 @@ Dixie_StateRattlyJump:
 	movs r0, #2
 	strh r0, [r1] @ KongData.jumpCameraStyle
 	mov r0, r8
-	ldr r1, [r0]
+	ldr r1, [r0] @ AnimalData.script
 	ldr r0, _08061974 @ =gAnim_Rattly_SuperJumpCharge
 	cmp r1, r0
 	bne _0806197C
@@ -3489,7 +3489,7 @@ _08061986:
 	str r1, [r0, #0x1c] @ AnimChannel.time
 	ldr r0, _080619E0 @ =gAnim_Rattly_Landing_1
 	mov r2, r8
-	str r0, [r2]
+	str r0, [r2] @ AnimalData.script
 	mov r2, sb
 	ldr r0, [r2, #0x18] @ Actor.anim
 	str r1, [r0, #0x1c] @ AnimChannel.time
@@ -3607,7 +3607,7 @@ _08061A7C:
 	.word Dixie_StateRattlyIdle+1
 _08061A80:
 	mov r1, r8
-	ldr r0, [r1]
+	ldr r0, [r1] @ AnimalData.script
 	ldr r7, _08061AAC @ =gAnim_Rattly_RunAway_1
 	cmp r0, r7
 	beq _08061B28
@@ -3621,7 +3621,7 @@ _08061A80:
 	ldr r0, [r6, #0x18] @ Actor.anim
 	str r4, [r0, #0x1c] @ AnimChannel.time
 	mov r2, r8
-	str r7, [r2]
+	str r7, [r2] @ AnimalData.script
 	mov r1, sb
 	ldr r0, [r1, #0x18] @ Actor.anim
 	str r4, [r0, #0x1c] @ AnimChannel.time
@@ -3642,7 +3642,7 @@ _08061AB4:
 	adds r2, r4, #0
 	bl Actor_SetScript
 	mov r2, r8
-	ldr r1, [r2]
+	ldr r1, [r2] @ AnimalData.script
 	mov r0, sb
 	adds r2, r4, #0
 	bl Actor_SetScript
@@ -3684,7 +3684,7 @@ _08061B00:
 	str r1, [r0, #0x1c] @ AnimChannel.time
 	ldr r0, _08061B68 @ =gAnim_Rattly_RunAway_1
 	mov r2, r8
-	str r0, [r2]
+	str r0, [r2] @ AnimalData.script
 	mov r2, sb
 	ldr r0, [r2, #0x18] @ Actor.anim
 	str r1, [r0, #0x1c] @ AnimChannel.time
@@ -3743,7 +3743,7 @@ _08061B8C:
 	movs r2, #0
 	bl Actor_SetScript
 _08061B96:
-	ldr r1, [r5]
+	ldr r1, [r5] @ AnimalData.script
 	movs r2, #0x80
 	lsls r2, r2, #1
 	adds r0, r4, #0
@@ -3774,7 +3774,7 @@ Dixie_StateRattlySuperJumpCharge:
 	ldr r0, [r5, #0x18] @ Actor.anim
 	str r1, [r0, #0x1c] @ AnimChannel.time
 	ldr r0, _08061C0C @ =gAnim_Rattly_SuperJumpCharge
-	str r0, [r7]
+	str r0, [r7] @ AnimalData.script
 	mov r2, r8
 	ldr r0, [r2, #0x18] @ Actor.anim
 	str r1, [r0, #0x1c] @ AnimChannel.time
@@ -3821,7 +3821,7 @@ _08061C16:
 _08061C24:
 	.word Dixie_StateRattlyIdle+1
 _08061C28:
-	ldr r1, [r7]
+	ldr r1, [r7] @ AnimalData.script
 	ldr r0, _08061CB4 @ =gAnim_Rattly_SuperJumpCharge
 	cmp r1, r0
 	bne _08061C8A
@@ -3840,7 +3840,7 @@ _08061C44:
 	adds r0, r5, #0
 	mov r2, sb
 	bl Actor_SetScriptKeepTime
-	ldr r1, [r7]
+	ldr r1, [r7] @ AnimalData.script
 	mov r0, r8
 	mov r2, sb
 	bl Actor_SetScript
@@ -3852,7 +3852,7 @@ _08061C44:
 	adds r0, #1
 	strb r0, [r6] @ KongData.chargeTimer
 _08061C66:
-	ldr r1, [r7]
+	ldr r1, [r7] @ AnimalData.script
 	mov r0, r8
 	mov r2, sb
 	bl Actor_SetScriptKeepTime
@@ -4010,7 +4010,7 @@ _08061D96:
 	bl Abs
 	cmp r0, #0x1f
 	bgt _08061DC8
-	ldr r1, [r6]
+	ldr r1, [r6] @ AnimalData.script
 	ldr r0, _08061DBC @ =gAnim_Squitter_Wait
 	mov ip, r0
 	cmp r1, ip
@@ -4022,7 +4022,7 @@ _08061D96:
 	cmp r1, r0
 	beq _08061DEE
 	mov r1, ip
-	str r1, [r6]
+	str r1, [r6] @ AnimalData.script
 	b _08061DE8
 _08061DBC:
 	.word gAnim_Squitter_Wait
@@ -4031,7 +4031,7 @@ _08061DC0:
 _08061DC4:
 	.word gAnim_Squitter_Jump_2
 _08061DC8:
-	ldr r1, [r6]
+	ldr r1, [r6] @ AnimalData.script
 	ldr r0, _08061E0C @ =gAnim_Squitter_Wait
 	mov ip, r0
 	ldr r3, _08061E10 @ =gAnim_Squitter_Jump_1
@@ -4046,13 +4046,13 @@ _08061DC8:
 	ldr r0, _08061E1C @ =gAnim_Squitter_Run
 	cmp r1, r0
 	beq _08061DEE
-	str r2, [r6]
+	str r2, [r6] @ AnimalData.script
 _08061DE8:
 	ldr r1, [r7, #0x18] @ Actor.anim
 	movs r0, #0
 	str r0, [r1, #0x1c] @ AnimChannel.time
 _08061DEE:
-	ldr r2, [r6]
+	ldr r2, [r6] @ AnimalData.script
 	mov r8, ip
 	adds r1, r2, #0
 	cmp r2, r8
@@ -4109,7 +4109,7 @@ _08061E52:
 	cmp r0, #0
 	beq _08061E88
 	mov r1, r8
-	str r1, [r6]
+	str r1, [r6] @ AnimalData.script
 	ldr r1, [r7, #0x18] @ Actor.anim
 	movs r0, #0
 	str r0, [r1, #0x1c] @ AnimChannel.time
@@ -4122,7 +4122,7 @@ _08061E70:
 	cmp r2, r0
 	bne _08061E88
 	mov r0, ip
-	str r0, [r6]
+	str r0, [r6] @ AnimalData.script
 	ldr r1, [r7, #0x18] @ Actor.anim
 	movs r0, #0
 	str r0, [r1, #0x1c] @ AnimChannel.time
@@ -4254,7 +4254,7 @@ _08061F4E:
 	ldr r2, _08061F84 @ =gActors
 	movs r1, #0x9c
 	muls r1, r0, r1
-	ldr r0, [r2]
+	ldr r0, [r2] @ gActors
 	adds r0, r0, r1
 	str r0, [r5] @ KongData.webShot
 	b _08062048
@@ -4264,7 +4264,7 @@ _08061F84:
 _08061F88:
 	ldr r1, [r0, #0x7c] @ Actor.data
 	movs r0, #1
-	strb r0, [r1, #0x10]
+	strb r0, [r1, #0x10] @ *(Actor.data+0x10)
 	movs r0, #0x1e
 	strh r0, [r2] @ KongData.webPlatformDelay
 	movs r4, #0
@@ -4282,7 +4282,7 @@ _08061FA4:
 	beq _08061FB6
 	ldr r1, [r0, #0x7c] @ Actor.data
 	movs r5, #0x12
-	ldrsh r0, [r1, r5]
+	ldrsh r0, [r1, r5] @ SquitterWebPlatformData.timer12
 	cmp r0, #0
 	beq _08061FB6
 	adds r4, #1
@@ -4312,7 +4312,7 @@ _08061FD6:
 	beq _08061FF4
 	ldr r1, [r2, #0x7c] @ Actor.data
 	movs r2, #0x12
-	ldrsh r0, [r1, r2]
+	ldrsh r0, [r1, r2] @ SquitterWebPlatformData.timer12
 	cmp r0, #0
 	beq _08061FF4
 	cmp r0, r5
@@ -4332,7 +4332,7 @@ _08061FF4:
 	ldr r0, [r0] @ KongData.webPlatforms[i]
 	ldr r1, [r0, #0x7c] @ Actor.data
 	movs r0, #1
-	strh r0, [r1, #0x12]
+	strh r0, [r1, #0x12] @ SquitterWebPlatformData.timer12
 _0806200E:
 	movs r3, #0
 	mov r5, r8
@@ -4426,7 +4426,7 @@ Dixie_StateSquitterWalk:
 	ldr r2, [r4, #0x78] @ Actor.timer
 	cmp r2, #0
 	bne _080620CC
-	ldr r1, [r0]
+	ldr r1, [r0] @ AnimalData.script
 	ldr r3, _080620FC @ =gAnim_Squitter_RunAway
 	cmp r1, r3
 	beq _080620CC
@@ -4441,7 +4441,7 @@ Dixie_StateSquitterWalk:
 	str r2, [r0, #0x1c] @ AnimChannel.time
 _080620C8:
 	mov r0, r8
-	str r3, [r0]
+	str r3, [r0] @ AnimalData.script
 _080620CC:
 	ldr r0, [r4, #0x78] @ Actor.timer
 	cmp r0, #0
@@ -4541,7 +4541,7 @@ _08062184:
 	.word Dixie_StateSquitterIdle+1
 _08062188:
 	mov r0, r8
-	ldr r1, [r0]
+	ldr r1, [r0] @ AnimalData.script
 	ldr r6, _0806219C @ =gAnim_Squitter_RunAway
 	cmp r1, r6
 	bne _080621A0
@@ -4565,7 +4565,7 @@ _080621AC:
 	cmp r0, #0
 	beq _080621C2
 	mov r1, r8
-	str r6, [r1]
+	str r6, [r1] @ AnimalData.script
 	mov r1, sb
 	ldr r0, [r1, #0x18] @ Actor.anim
 	str r7, [r0, #0x1c] @ AnimChannel.time
@@ -4653,7 +4653,7 @@ _08062260:
 	asrs r0, r0, #8
 	bl Abs
 	adds r2, r0, #0
-	ldr r1, [r6]
+	ldr r1, [r6] @ AnimalData.script
 	adds r0, r5, #0
 	bl Actor_SetScriptKeepTime
 	pop {r4, r5, r6}
@@ -4678,7 +4678,7 @@ Dixie_StateSquitterRun:
 	ldr r2, [r4, #0x78] @ Actor.timer
 	cmp r2, #0
 	bne _080622AC
-	ldr r1, [r6]
+	ldr r1, [r6] @ AnimalData.script
 	ldr r3, _080622DC @ =gAnim_Squitter_Run
 	cmp r1, r3
 	beq _080622AC
@@ -4689,7 +4689,7 @@ Dixie_StateSquitterRun:
 	ldr r0, [r1, #0x18] @ Actor.anim
 	str r2, [r0, #0x1c] @ AnimChannel.time
 _080622AA:
-	str r3, [r6]
+	str r3, [r6] @ AnimalData.script
 _080622AC:
 	ldr r0, [r4, #0x78] @ Actor.timer
 	cmp r0, #0
@@ -4780,7 +4780,7 @@ _08062350:
 	adds r0, r4, #0
 	adds r1, r5, #0
 	bl Dixie_SquitterRunAccelX
-	ldr r1, [r6]
+	ldr r1, [r6] @ AnimalData.script
 	ldr r7, _0806236C @ =gAnim_Squitter_Run
 	cmp r1, r7
 	bne _08062370
@@ -4804,7 +4804,7 @@ _0806237C:
 	bl Player_SquitterAnimLanding
 	cmp r0, #0
 	beq _08062392
-	str r7, [r6]
+	str r7, [r6] @ AnimalData.script
 	mov r0, r8
 	ldr r1, [r0, #0x18] @ Actor.anim
 	movs r0, #0
@@ -4945,7 +4945,7 @@ _08062484:
 	asrs r0, r0, #8
 	bl Abs
 	adds r2, r0, #0
-	ldr r1, [r6]
+	ldr r1, [r6] @ AnimalData.script
 	adds r0, r5, #0
 	bl Actor_SetScriptKeepTime
 	pop {r4, r5, r6}
@@ -4962,7 +4962,7 @@ Player_SquitterAnimLanding:
 	ldr r5, [r2] @ KongData.animal
 	ldr r4, [r5, #0x7c] @ Actor.data
 	bl Player_RambiAnimMove
-	ldr r1, [r4]
+	ldr r1, [r4] @ AnimalData.script
 	ldr r0, _080624D8 @ =gAnim_Squitter_Jump_1
 	cmp r1, r0
 	bne _080624BE
@@ -4970,9 +4970,9 @@ Player_SquitterAnimLanding:
 	movs r1, #0
 	str r1, [r0, #0x1c] @ AnimChannel.time
 	ldr r0, _080624DC @ =gAnim_Squitter_Jump_2
-	str r0, [r4]
+	str r0, [r4] @ AnimalData.script
 _080624BE:
-	ldr r1, [r4]
+	ldr r1, [r4] @ AnimalData.script
 	ldr r0, _080624DC @ =gAnim_Squitter_Jump_2
 	cmp r1, r0
 	bne _080624E0
@@ -5086,7 +5086,7 @@ Dixie_StateSquitterJump:
 	cmp r1, #0
 	bne _080625E0
 	ldr r0, _080625C4 @ =gAnim_Squitter_Jump_1
-	str r0, [r2]
+	str r0, [r2] @ AnimalData.script
 	ldr r0, [r7, #0x18] @ Actor.anim
 	str r1, [r0, #0x1c] @ AnimChannel.time
 	ldr r0, [r5, #4] @ Actor.y
@@ -5257,7 +5257,7 @@ _080626C4:
 	b _080626FE
 _080626CE:
 	mov r0, r8
-	ldr r1, [r0]
+	ldr r1, [r0] @ AnimalData.script
 	ldr r0, _080626EC @ =gAnim_Squitter_Jump_1
 	cmp r1, r0
 	bne _080626F0
@@ -5357,12 +5357,12 @@ Dixie_StateSquawks:
 	ldr r1, [r5, #0x78] @ Actor.timer
 	cmp r1, #0
 	bne _080627B8
-	ldr r0, [r2]
+	ldr r0, [r2] @ AnimalData.script
 	ldr r2, _080627F4 @ =gAnim_Squawks_Wait
 	cmp r0, r2
 	beq _080627AA
 	mov r3, r8
-	str r2, [r3]
+	str r2, [r3] @ AnimalData.script
 	ldr r0, [r6, #0x18] @ Actor.anim
 	str r1, [r0, #0x1c] @ AnimChannel.time
 _080627AA:
@@ -5582,14 +5582,14 @@ _0806291A:
 	bne _0806294C
 	ldr r0, _0806296C @ =gAnim_Squawks_Stand
 	mov r3, r8
-	str r0, [r3]
+	str r0, [r3] @ AnimalData.script
 	ldr r0, [r6, #0x18] @ Actor.anim
 	str r1, [r0, #0x1c] @ AnimChannel.time
 	movs r0, #0x14
 	strh r0, [r2] @ KongData.squawksDelay
 _0806294C:
 	mov r0, r8
-	ldr r1, [r0]
+	ldr r1, [r0] @ AnimalData.script
 	ldr r7, _08062970 @ =gAnim_Squawks_Wait
 	cmp r1, r7
 	bne _08062990
@@ -5614,7 +5614,7 @@ _08062974:
 	adds r0, r5, #0
 	bl Actor_SetScriptKeepTime
 	mov r2, r8
-	ldr r1, [r2]
+	ldr r1, [r2] @ AnimalData.script
 	movs r2, #0x80
 	lsls r2, r2, #2
 	adds r0, r6, #0
@@ -5628,14 +5628,14 @@ _08062990:
 	adds r1, r4, #0
 	bl Dixie_SquawksKongAnim
 	mov r3, r8
-	ldr r1, [r3]
+	ldr r1, [r3] @ AnimalData.script
 	adds r0, r6, #0
 	movs r2, #0x60
 	bl Actor_SetScript
 	cmp r0, #0
 	beq _080629C0
 	mov r0, r8
-	str r7, [r0]
+	str r7, [r0] @ AnimalData.script
 	ldr r1, [r6, #0x18] @ Actor.anim
 	movs r0, #0
 	str r0, [r1, #0x1c] @ AnimChannel.time
@@ -5756,7 +5756,7 @@ _08062A7E:
 	movs r0, #0
 	str r0, [r4, #0x2c] @ KongData.gravity
 	ldr r0, _08062AB4 @ =gFrameCount
-	ldr r0, [r0]
+	ldr r0, [r0] @ gFrameCount
 	movs r1, #3
 	ands r0, r1
 	cmp r0, #0
@@ -5873,7 +5873,7 @@ _08062B6A:
 	adds r2, r0, #0
 	adds r2, #0xc0
 _08062B70:
-	ldr r1, [r6]
+	ldr r1, [r6] @ AnimalData.script
 	adds r0, r5, #0
 	bl Actor_SetScriptKeepTime
 	pop {r4, r5, r6}
@@ -6043,7 +6043,7 @@ Dixie_StateCheckpointStart:
 	cmp r0, #0
 	bne _08062C9C
 	ldr r0, _08062CC4 @ =gPlayerData
-	ldr r0, [r0]
+	ldr r0, [r0] @ gPlayerData
 	adds r0, #0xcc
 	movs r1, #1
 	strh r1, [r0] @ KongData.startedAtCheckpoint
@@ -6068,7 +6068,7 @@ _08062C9C:
 	lsls r0, r0, #2
 	ldr r1, _08062CC8 @ =_08062CCC
 	adds r0, r0, r1
-	ldr r0, [r0]
+	ldr r0, [r0] @ _08062CCC[i]
 	mov pc, r0
 _08062CC4:
 	.word gPlayerData
@@ -6118,7 +6118,7 @@ _08062D16:
 	b _08062D36
 _08062D2A:
 	ldr r0, _08062D44 @ =gPartnerData
-	ldr r0, [r0]
+	ldr r0, [r0] @ gPartnerData
 	ldr r1, _08062D48 @ =0x00000202
 	adds r0, r0, r1
 	movs r1, #1
@@ -6249,7 +6249,7 @@ _08062E16:
 	ldr r0, _08062E28 @ =Barrel_StateHeld+1
 	str r0, [r4, #0x20] @ Actor.state
 	ldr r0, _08062E2C @ =gAnim_HeldDixie_SetDown_1
-	str r0, [r6, #0x14]
+	str r0, [r6, #0x14] @ CarryData.landed
 	ldr r1, [r4, #0x18] @ Actor.anim
 	movs r0, #0
 	str r0, [r1, #0x1c] @ AnimChannel.time
@@ -6263,7 +6263,7 @@ _08062E30:
 	ldr r0, _08062E40 @ =Crate_StateHeld+1
 	str r0, [r4, #0x20] @ Actor.state
 	ldr r0, _08062E44 @ =gAnim_HeldDixie_SetDown_2
-	str r0, [r6, #0x14]
+	str r0, [r6, #0x14] @ CarryData.landed
 	ldr r1, [r4, #0x18] @ Actor.anim
 	movs r0, #0
 	str r0, [r1, #0x1c] @ AnimChannel.time
@@ -6276,7 +6276,7 @@ _08062E48:
 	ldr r0, _08062E58 @ =TntBarrel_StateHeld+1
 	str r0, [r4, #0x20] @ Actor.state
 	ldr r0, _08062E5C @ =gAnim_HeldDixie_SetDown_3
-	str r0, [r6, #0x14]
+	str r0, [r6, #0x14] @ CarryData.landed
 	ldr r1, [r4, #0x18] @ Actor.anim
 	movs r0, #0
 	str r0, [r1, #0x1c] @ AnimChannel.time
@@ -6289,7 +6289,7 @@ _08062E60:
 	ldr r0, _08062E70 @ =DkBarrel_StateHeld+1
 	str r0, [r4, #0x20] @ Actor.state
 	ldr r0, _08062E74 @ =gAnim_HeldDixie_SetDown_4
-	str r0, [r6, #0x14]
+	str r0, [r6, #0x14] @ CarryData.landed
 	ldr r1, [r4, #0x18] @ Actor.anim
 	movs r0, #0
 	str r0, [r1, #0x1c] @ AnimChannel.time
@@ -6302,7 +6302,7 @@ _08062E78:
 	ldr r0, _08062E88 @ =Cannonball_StateHeld+1
 	str r0, [r4, #0x20] @ Actor.state
 	ldr r0, _08062E8C @ =gAnim_HeldDixie_SetDown_5
-	str r0, [r6, #0x14]
+	str r0, [r6, #0x14] @ CarryData.landed
 	ldr r1, [r4, #0x18] @ Actor.anim
 	movs r0, #0
 	str r0, [r1, #0x1c] @ AnimChannel.time
@@ -6369,7 +6369,7 @@ _08062EFC:
 	bne _08062F0C
 _08062F00:
 	ldr r0, [r4, #0x18] @ Actor.anim
-	ldr r1, [r6, #0x14]
+	ldr r1, [r6, #0x14] @ CarryData.landed
 	movs r2, #0x80
 	lsls r2, r2, #1
 	bl AnimChannel_SetScript
@@ -6440,7 +6440,7 @@ Dixie_StateBarrelCarryIdle:
 	str r1, [r5, #0x58] @ KongData.script
 	ldr r2, [r6, #0x18] @ Actor.anim
 	movs r3, #2
-	ldrsh r0, [r1, r3]
+	ldrsh r0, [r1, r3] @ gAnim_Dixie_BarrelPickUp+0x2
 	subs r0, #1
 	lsls r0, r0, #8
 	str r0, [r2, #0x1c] @ AnimChannel.time
@@ -6566,7 +6566,7 @@ _0806304C:
 	mov r3, sb
 	str r3, [r5, #0x24] @ KongData.velX
 	ldr r0, _08063094 @ =gPlayerData
-	ldr r0, [r0]
+	ldr r0, [r0] @ gPlayerData
 	movs r1, #0x87
 	lsls r1, r1, #2
 	adds r0, r0, r1
@@ -6591,7 +6591,7 @@ _08063098:
 	bne _080630CC
 	str r1, [r5, #0x24] @ KongData.velX
 	ldr r0, _080630C8 @ =gPlayerData
-	ldr r0, [r0]
+	ldr r0, [r0] @ gPlayerData
 	movs r2, #0x87
 	lsls r2, r2, #2
 	adds r0, r0, r2
@@ -6666,7 +6666,7 @@ _0806313C:
 	str r7, [r5, #0x58] @ KongData.script
 	ldr r1, [r6, #0x18] @ Actor.anim
 	movs r3, #2
-	ldrsh r0, [r7, r3]
+	ldrsh r0, [r7, r3] @ gAnim_Dixie_BarrelCarryWalk_1+0x2
 	lsls r0, r0, #8
 	subs r0, #0x80
 	str r0, [r1, #0x1c] @ AnimChannel.time
@@ -6709,10 +6709,10 @@ _08063184:
 _0806318E:
 	ldr r1, _080631A4 @ =gAnim_HeldDixie_CarryWalk_1
 	mov r2, r8
-	str r1, [r2, #0x14]
+	str r1, [r2, #0x14] @ CarryData.landed
 	ldr r2, [r4, #0x18] @ Actor.anim
 	movs r3, #2
-	ldrsh r0, [r1, r3]
+	ldrsh r0, [r1, r3] @ gAnim_HeldDixie_CarryWalk_1+0x2
 	lsls r0, r0, #8
 	subs r0, #0x80
 	str r0, [r2, #0x1c] @ AnimChannel.time
@@ -6723,10 +6723,10 @@ _080631A4:
 _080631A8:
 	ldr r1, _080631BC @ =gAnim_HeldDixie_CarryWalk_3
 	mov r0, r8
-	str r1, [r0, #0x14]
+	str r1, [r0, #0x14] @ CarryData.landed
 	ldr r2, [r4, #0x18] @ Actor.anim
 	movs r3, #2
-	ldrsh r0, [r1, r3]
+	ldrsh r0, [r1, r3] @ gAnim_HeldDixie_CarryWalk_3+0x2
 	lsls r0, r0, #8
 	subs r0, #0x80
 	str r0, [r2, #0x1c] @ AnimChannel.time
@@ -6736,10 +6736,10 @@ _080631BC:
 _080631C0:
 	ldr r1, _080631D4 @ =gAnim_HeldDixie_CarryWalk_5
 	mov r0, r8
-	str r1, [r0, #0x14]
+	str r1, [r0, #0x14] @ CarryData.landed
 	ldr r2, [r4, #0x18] @ Actor.anim
 	movs r3, #2
-	ldrsh r0, [r1, r3]
+	ldrsh r0, [r1, r3] @ gAnim_HeldDixie_CarryWalk_5+0x2
 	lsls r0, r0, #8
 	subs r0, #0x80
 	str r0, [r2, #0x1c] @ AnimChannel.time
@@ -6749,10 +6749,10 @@ _080631D4:
 _080631D8:
 	ldr r1, _080631EC @ =gAnim_HeldDixie_CarryWalk_7
 	mov r0, r8
-	str r1, [r0, #0x14]
+	str r1, [r0, #0x14] @ CarryData.landed
 	ldr r2, [r4, #0x18] @ Actor.anim
 	movs r3, #2
-	ldrsh r0, [r1, r3]
+	ldrsh r0, [r1, r3] @ gAnim_HeldDixie_CarryWalk_7+0x2
 	lsls r0, r0, #8
 	subs r0, #0x80
 	str r0, [r2, #0x1c] @ AnimChannel.time
@@ -6762,10 +6762,10 @@ _080631EC:
 _080631F0:
 	ldr r1, _08063204 @ =gAnim_HeldDixie_CarryWalk_9
 	mov r0, r8
-	str r1, [r0, #0x14]
+	str r1, [r0, #0x14] @ CarryData.landed
 	ldr r2, [r4, #0x18] @ Actor.anim
 	movs r3, #2
-	ldrsh r0, [r1, r3]
+	ldrsh r0, [r1, r3] @ gAnim_HeldDixie_CarryWalk_9+0x2
 	lsls r0, r0, #8
 	subs r0, #0x80
 	str r0, [r2, #0x1c] @ AnimChannel.time
@@ -6813,7 +6813,7 @@ _08063248:
 _08063252:
 	ldr r1, _0806325C @ =gAnim_HeldDixie_CarryIdle_1
 	mov r2, r8
-	str r1, [r2, #0x14]
+	str r1, [r2, #0x14] @ CarryData.landed
 	b _08063286
 	.hword 0x0000 @ alignment padding
 _0806325C:
@@ -6826,14 +6826,14 @@ _08063264:
 _08063268:
 	ldr r1, _08063270 @ =gAnim_HeldDixie_CarryIdle_3
 	mov r0, r8
-	str r1, [r0, #0x14]
+	str r1, [r0, #0x14] @ CarryData.landed
 	b _08063286
 _08063270:
 	.word gAnim_HeldDixie_CarryIdle_3
 _08063274:
 	ldr r1, _0806327C @ =gAnim_HeldDixie_CarryIdle_4
 	mov r2, r8
-	str r1, [r2, #0x14]
+	str r1, [r2, #0x14] @ CarryData.landed
 	b _08063286
 _0806327C:
 	.word gAnim_HeldDixie_CarryIdle_4
@@ -6841,7 +6841,7 @@ _08063280:
 	ldr r1, _08063294 @ =gAnim_HeldDixie_CarryIdle_5
 _08063282:
 	mov r3, r8
-	str r1, [r3, #0x14]
+	str r1, [r3, #0x14] @ CarryData.landed
 _08063286:
 	ldr r0, [r4, #0x18] @ Actor.anim
 	str r7, [r0, #0x1c] @ AnimChannel.time
@@ -6908,7 +6908,7 @@ _080632F8:
 	bne _0806330A
 _080632FC:
 	mov r2, r8
-	ldr r1, [r2, #0x14]
+	ldr r1, [r2, #0x14] @ CarryData.landed
 	movs r2, #0x80
 	rsbs r2, r2, #0
 	adds r0, r4, #0
@@ -6961,7 +6961,7 @@ _08063354:
 _0806335E:
 	ldr r1, _0806336C @ =gAnim_HeldDixie_CarryIdle_1
 	mov r0, r8
-	str r1, [r0, #0x14]
+	str r1, [r0, #0x14] @ CarryData.landed
 	ldr r0, [r4, #0x18] @ Actor.anim
 	str r5, [r0, #0x1c] @ AnimChannel.time
 	b _080634AE
@@ -6971,7 +6971,7 @@ _0806336C:
 _08063370:
 	ldr r1, _0806337C @ =gAnim_HeldDixie_CarryIdle_2
 	mov r2, r8
-	str r1, [r2, #0x14]
+	str r1, [r2, #0x14] @ CarryData.landed
 	ldr r0, [r4, #0x18] @ Actor.anim
 	str r5, [r0, #0x1c] @ AnimChannel.time
 	b _080634AE
@@ -6980,7 +6980,7 @@ _0806337C:
 _08063380:
 	ldr r1, _0806338C @ =gAnim_HeldDixie_CarryIdle_3
 	mov r3, r8
-	str r1, [r3, #0x14]
+	str r1, [r3, #0x14] @ CarryData.landed
 	ldr r0, [r4, #0x18] @ Actor.anim
 	str r5, [r0, #0x1c] @ AnimChannel.time
 	b _080634AE
@@ -6989,7 +6989,7 @@ _0806338C:
 _08063390:
 	ldr r1, _0806339C @ =gAnim_HeldDixie_CarryIdle_4
 	mov r0, r8
-	str r1, [r0, #0x14]
+	str r1, [r0, #0x14] @ CarryData.landed
 	ldr r0, [r4, #0x18] @ Actor.anim
 	str r5, [r0, #0x1c] @ AnimChannel.time
 	b _080634AE
@@ -6998,7 +6998,7 @@ _0806339C:
 _080633A0:
 	ldr r1, _080633AC @ =gAnim_HeldDixie_CarryIdle_5
 	mov r2, r8
-	str r1, [r2, #0x14]
+	str r1, [r2, #0x14] @ CarryData.landed
 	ldr r0, [r4, #0x18] @ Actor.anim
 	str r5, [r0, #0x1c] @ AnimChannel.time
 	b _080634AE
@@ -7040,7 +7040,7 @@ _080633EC:
 	bne _080633FC
 _080633F0:
 	mov r0, r8
-	ldr r1, [r0, #0x14]
+	ldr r1, [r0, #0x14] @ CarryData.landed
 	adds r0, r4, #0
 	movs r2, #0x18
 	bl Actor_SetScriptKeepTime
@@ -7104,7 +7104,7 @@ _08063466:
 	str r5, [r0, #0x1c] @ AnimChannel.time
 	ldr r1, _08063474 @ =gAnim_HeldDixie_CarryIdle_1
 	mov r2, r8
-	str r1, [r2, #0x14]
+	str r1, [r2, #0x14] @ CarryData.landed
 	b _080634AE
 	.hword 0x0000 @ alignment padding
 _08063474:
@@ -7121,7 +7121,7 @@ _08063484:
 	str r5, [r0, #0x1c] @ AnimChannel.time
 	ldr r1, _08063490 @ =gAnim_HeldDixie_CarryIdle_3
 	mov r0, r8
-	str r1, [r0, #0x14]
+	str r1, [r0, #0x14] @ CarryData.landed
 	b _080634AE
 _08063490:
 	.word gAnim_HeldDixie_CarryIdle_3
@@ -7130,7 +7130,7 @@ _08063494:
 	str r5, [r0, #0x1c] @ AnimChannel.time
 	ldr r1, _080634A0 @ =gAnim_HeldDixie_CarryIdle_4
 	mov r2, r8
-	str r1, [r2, #0x14]
+	str r1, [r2, #0x14] @ CarryData.landed
 	b _080634AE
 _080634A0:
 	.word gAnim_HeldDixie_CarryIdle_4
@@ -7140,7 +7140,7 @@ _080634A4:
 	ldr r1, _080634B8 @ =gAnim_HeldDixie_CarryIdle_5
 _080634AA:
 	mov r3, r8
-	str r1, [r3, #0x14]
+	str r1, [r3, #0x14] @ CarryData.landed
 _080634AE:
 	adds r0, r4, #0
 	movs r2, #0
@@ -7242,7 +7242,7 @@ _08063564:
 	str r0, [r7, #0x58] @ KongData.script
 	ldr r1, [r5, #0x18] @ Actor.anim
 	movs r2, #2
-	ldrsh r0, [r0, r2]
+	ldrsh r0, [r0, r2] @ gAnim_Dixie_BarrelSetDown+0x2
 	lsls r0, r0, #8
 	ldr r3, _080635A4 @ =0xFFFFFF00
 	adds r0, r0, r3
@@ -7310,12 +7310,12 @@ _080635E4:
 	ldr r1, _08063628 @ =gAnim_HeldDixie_SetDown_5
 _080635EA:
 	movs r2, #2
-	ldrsh r0, [r1, r2]
+	ldrsh r0, [r1, r2] @ (gAnim_HeldDixie_SetDown_1 or gAnim_HeldDixie_SetDown_2 or ...)[i]+0x2
 	lsls r0, r0, #8
 	adds r0, r0, r3
 	mov r2, ip
 	str r0, [r2, #0x1c] @ AnimChannel.time
-	str r1, [r6, #0x14]
+	str r1, [r6, #0x14] @ CarryData.landed
 _080635F8:
 	adds r0, r4, #0
 	movs r1, #1
@@ -7371,7 +7371,7 @@ _0806365C:
 	cmp r0, #0x2a
 	bne _0806366A
 _08063660:
-	ldr r1, [r6, #0x14]
+	ldr r1, [r6, #0x14] @ CarryData.landed
 	ldr r2, _08063698 @ =0xFFFFFF00
 	adds r0, r4, #0
 	bl Actor_SetScript
@@ -7450,7 +7450,7 @@ _080636EC:
 	beq _08063764
 	b _0806377C
 _080636FA:
-	str r2, [r6, #0x14]
+	str r2, [r6, #0x14] @ CarryData.landed
 	ldr r0, [r4, #0x18] @ Actor.anim
 	str r2, [r0, #0x1c] @ AnimChannel.time
 	strb r2, [r0, #0x14] @ AnimChannel.anim
@@ -7462,7 +7462,7 @@ _080636FA:
 _0806370C:
 	.word Barrel_StateIdle+1
 _08063710:
-	str r2, [r6, #0x14]
+	str r2, [r6, #0x14] @ CarryData.landed
 	ldr r0, [r4, #0x18] @ Actor.anim
 	str r2, [r0, #0x1c] @ AnimChannel.time
 	strb r2, [r0, #0x14] @ AnimChannel.anim
@@ -7473,7 +7473,7 @@ _08063710:
 _08063720:
 	.word Crate_StateIdle+1
 _08063724:
-	str r2, [r6, #0x14]
+	str r2, [r6, #0x14] @ CarryData.landed
 	ldr r0, [r4, #0x18] @ Actor.anim
 	str r2, [r0, #0x1c] @ AnimChannel.time
 	strb r2, [r0, #0x14] @ AnimChannel.anim
@@ -7484,7 +7484,7 @@ _08063724:
 _08063734:
 	.word TntBarrel_StateIdle+1
 _08063738:
-	str r2, [r6, #0x14]
+	str r2, [r6, #0x14] @ CarryData.landed
 	ldr r1, [r4, #0x18] @ Actor.anim
 	str r2, [r1, #0x1c] @ AnimChannel.time
 	movs r0, #3
@@ -7497,7 +7497,7 @@ _08063738:
 _0806374C:
 	.word DkBarrel_StateIdle+1
 _08063750:
-	str r2, [r6, #0x14]
+	str r2, [r6, #0x14] @ CarryData.landed
 	ldr r0, [r4, #0x18] @ Actor.anim
 	str r2, [r0, #0x1c] @ AnimChannel.time
 	strb r2, [r0, #0x14] @ AnimChannel.anim
@@ -7578,7 +7578,7 @@ Dixie_StateBarrelCarryWalk:
 	str r1, [r6, #0x58] @ KongData.script
 	ldr r2, [r4, #0x18] @ Actor.anim
 	movs r3, #2
-	ldrsh r0, [r1, r3]
+	ldrsh r0, [r1, r3] @ gAnim_Dixie_BarrelPickUp+0x2
 	subs r0, #1
 	lsls r0, r0, #8
 	str r0, [r2, #0x1c] @ AnimChannel.time
@@ -7685,7 +7685,7 @@ _080638A4:
 	str r1, [r0, #0x1c] @ AnimChannel.time
 	ldr r0, _080638D0 @ =gAnim_HeldDixie_CarryWalk_9
 _080638A8:
-	str r0, [r3, #0x14]
+	str r0, [r3, #0x14] @ CarryData.landed
 _080638AA:
 	adds r0, r6, #0
 	adds r0, #0x4c
@@ -7930,7 +7930,7 @@ _08063A70:
 	cmp r0, #0x2a
 	bne _08063A7E
 _08063A74:
-	ldr r1, [r5, #0x14]
+	ldr r1, [r5, #0x14] @ CarryData.landed
 	adds r0, r4, #0
 	adds r2, r7, #0
 	bl Actor_SetScript
@@ -7995,7 +7995,7 @@ _08063AE4:
 _08063AE8:
 	ldr r0, _08063AF4 @ =gAnim_HeldDixie_CarryWalk_10
 _08063AEA:
-	str r0, [r5, #0x14]
+	str r0, [r5, #0x14] @ CarryData.landed
 	ldr r0, [r4, #0x18] @ Actor.anim
 	str r1, [r0, #0x1c] @ AnimChannel.time
 	b _08063B2E
@@ -8022,7 +8022,7 @@ _08063B16:
 	cmp r0, #0x2a
 	bne _08063B24
 _08063B1A:
-	ldr r1, [r5, #0x14]
+	ldr r1, [r5, #0x14] @ CarryData.landed
 	adds r0, r4, #0
 	adds r2, r7, #0
 	bl Actor_SetScript
@@ -8168,7 +8168,7 @@ Dixie_StateBarrelCarryJump:
 	str r1, [r6, #0x58] @ KongData.script
 	ldr r2, [r5, #0x18] @ Actor.anim
 	movs r3, #2
-	ldrsh r0, [r1, r3]
+	ldrsh r0, [r1, r3] @ gAnim_Dixie_Fall+0x2
 	subs r0, #1
 	lsls r0, r0, #8
 	str r0, [r2, #0x1c] @ AnimChannel.time
@@ -8688,7 +8688,7 @@ _08063FF2:
 	cmp r0, #0
 	bne _0806400C
 	ldr r0, _0806402C @ =gTerrain
-	ldr r0, [r0]
+	ldr r0, [r0] @ gTerrain
 	ldr r1, [r4] @ Actor.x
 	ldr r2, [r4, #4] @ Actor.y
 	bl Terrain_GetGroundY
@@ -8707,7 +8707,7 @@ _0806400C:
 	lsls r0, r0, #2
 	ldr r1, _08064030 @ =_08064034
 	adds r0, r0, r1
-	ldr r0, [r0]
+	ldr r0, [r0] @ _08064034[i]
 	mov pc, r0
 	.hword 0x0000 @ alignment padding
 _0806402C:
@@ -8722,26 +8722,26 @@ _08064034: @ jump table
 	.word _0806407C
 	.word _08064064
 _0806404C:
-	ldr r0, [r6]
+	ldr r0, [r6] @ AnimalData.script
 	ldr r1, _08064054 @ =gAnim_Rambi_Walk
 	b _08064068
 	.hword 0x0000 @ alignment padding
 _08064054:
 	.word gAnim_Rambi_Walk
 _08064058:
-	ldr r0, [r6]
+	ldr r0, [r6] @ AnimalData.script
 	ldr r1, _08064060 @ =gAnim_Enguarde_Wait
 	b _08064068
 	.hword 0x0000 @ alignment padding
 _08064060:
 	.word gAnim_Enguarde_Wait
 _08064064:
-	ldr r0, [r6]
+	ldr r0, [r6] @ AnimalData.script
 	ldr r1, _08064078 @ =gAnim_Squitter_RunAway
 _08064068:
 	cmp r0, r1
 	beq _080640B8
-	str r1, [r6]
+	str r1, [r6] @ AnimalData.script
 	ldr r1, [r7, #0x18] @ Actor.anim
 	movs r0, #0
 	str r0, [r1, #0x1c] @ AnimChannel.time
@@ -8750,7 +8750,7 @@ _08064068:
 _08064078:
 	.word gAnim_Squitter_RunAway
 _0806407C:
-	ldr r0, [r6]
+	ldr r0, [r6] @ AnimalData.script
 	ldr r2, _08064098 @ =gAnim_Squawks_Wait
 	cmp r0, r2
 	beq _080640B8
@@ -8759,7 +8759,7 @@ _0806407C:
 	ldr r0, [r4, #0x18] @ Actor.anim
 	movs r1, #0
 	str r1, [r0, #0x1c] @ AnimChannel.time
-	str r2, [r6]
+	str r2, [r6] @ AnimalData.script
 	ldr r0, [r7, #0x18] @ Actor.anim
 	str r1, [r0, #0x1c] @ AnimChannel.time
 	b _080640B8
@@ -8882,7 +8882,7 @@ _08064148:
 	lsls r0, r0, #2
 	ldr r1, _08064174 @ =_08064178
 	adds r0, r0, r1
-	ldr r0, [r0]
+	ldr r0, [r0] @ _08064178[i]
 	mov pc, r0
 _08064174:
 	.word _08064178
@@ -8939,7 +8939,7 @@ _080641BC:
 	lsls r0, r0, #2
 	ldr r1, _080641E4 @ =_080641E8
 	adds r0, r0, r1
-	ldr r0, [r0]
+	ldr r0, [r0] @ _080641E8[i]
 	mov pc, r0
 _080641E4:
 	.word _080641E8
@@ -9074,7 +9074,7 @@ _080642CA:
 	lsls r0, r0, #2
 	ldr r1, _080642F8 @ =_080642FC
 	adds r0, r0, r1
-	ldr r0, [r0]
+	ldr r0, [r0] @ _080642FC[i]
 	mov pc, r0
 	.hword 0x0000 @ alignment padding
 _080642F4:
@@ -9137,11 +9137,11 @@ Dixie_StateHitLevelTarget:
 	adds r0, r5, #0
 	adds r0, #0xd0
 	ldr r1, [r0] @ KongData.levelTarget
-	ldr r0, [r1, #4]
+	ldr r0, [r1, #4] @ Actor.y
 	ldr r2, _080643FC @ =0xFFFFFB00
 	adds r0, r0, r2
 	str r0, [r4, #4] @ Actor.y
-	ldr r1, [r1]
+	ldr r1, [r1] @ Actor.x
 	ldr r0, [r4] @ Actor.x
 	subs r1, r1, r0
 	movs r0, #0x26
@@ -9293,7 +9293,7 @@ _080644A0:
 	str r2, [r4, #0xc] @ Actor.flags
 	ldr r1, _080644C4 @ =gLevelEnding
 	movs r0, #1
-	strb r0, [r1]
+	strb r0, [r1] @ gLevelEnding
 	movs r2, #0xf2
 	lsls r2, r2, #1
 	adds r0, r5, r2
@@ -9387,7 +9387,7 @@ _0806453C:
 	movs r0, #0
 	ldrsb r0, [r4, r0] @ KongData.victorySprite
 	ldr r1, _08064590 @ =gSpritePriority
-	ldr r2, [r1]
+	ldr r2, [r1] @ gSpritePriority
 	movs r1, #0x1f
 	bl Sprite_CopyAttributes
 _0806456E:
@@ -9419,10 +9419,10 @@ _0806459C:
 	movs r0, #0xa
 	strh r0, [r1] @ KongData.safeTimer
 	ldr r0, _080645C0 @ =gPauseAllowed
-	strb r2, [r0]
+	strb r2, [r0] @ gPauseAllowed
 	ldr r1, _080645C4 @ =gLevelEnding
 	movs r0, #1
-	strb r0, [r1]
+	strb r0, [r1] @ gLevelEnding
 	adds r0, r5, #0
 	movs r1, #0x62
 	bl Player_RecordAction
@@ -9486,7 +9486,7 @@ _080645E4:
 	cmp r0, #2
 	bne _08064644
 	ldr r2, _08064640 @ =gLevelState
-	ldr r1, [r2]
+	ldr r1, [r2] @ gLevelState
 	movs r0, #5
 	b _0806464A
 _08064634:
@@ -9499,11 +9499,11 @@ _08064640:
 	.word gLevelState
 _08064644:
 	ldr r2, _080646A4 @ =gLevelState
-	ldr r1, [r2]
+	ldr r1, [r2] @ gLevelState
 	movs r0, #3
 _0806464A:
 	str r0, [r1, #0x1c] @ LevelState.exitPhase
-	ldr r1, [r2]
+	ldr r1, [r2] @ gLevelState
 	movs r0, #3
 	str r0, [r1, #0x14] @ LevelState.nextMode
 	bl Level_SetBossExitType
@@ -9517,7 +9517,7 @@ _08064656:
 	str r1, [r4, #0x6c] @ Actor.collisionMask
 _08064664:
 	ldr r0, _080646A8 @ =gBackground
-	ldr r0, [r0]
+	ldr r0, [r0] @ gBackground
 	movs r2, #6
 	ldrsh r0, [r0, r2] @ Background.room
 	cmp r0, #0x25
@@ -9538,7 +9538,7 @@ _08064682:
 	strh r0, [r1] @ KongData.safeTimer
 	ldr r1, _080646B0 @ =gLevelEnding
 	movs r0, #1
-	strb r0, [r1]
+	strb r0, [r1] @ gLevelEnding
 	movs r0, #4
 	bl Camera_SetStyle
 	adds r0, r4, #0
@@ -9873,26 +9873,26 @@ _080648FE:
 	beq _08064920
 	b _0806492E
 _08064908:
-	ldr r0, [r7]
+	ldr r0, [r7] @ AnimalData.script
 	ldr r1, _08064910 @ =gAnim_Rambi_Walk
 	b _08064924
 	.hword 0x0000 @ alignment padding
 _08064910:
 	.word gAnim_Rambi_Walk
 _08064914:
-	ldr r0, [r7]
+	ldr r0, [r7] @ AnimalData.script
 	ldr r1, _0806491C @ =gAnim_Enguarde_Wait
 	b _08064924
 	.hword 0x0000 @ alignment padding
 _0806491C:
 	.word gAnim_Enguarde_Wait
 _08064920:
-	ldr r0, [r7]
+	ldr r0, [r7] @ AnimalData.script
 	ldr r1, _08064954 @ =gAnim_Squitter_RunAway
 _08064924:
 	cmp r0, r1
 	beq _0806492E
-	str r1, [r7]
+	str r1, [r7] @ AnimalData.script
 	ldr r0, [r6, #0x18] @ Actor.anim
 	str r2, [r0, #0x1c] @ AnimChannel.time
 _0806492E:
@@ -10046,7 +10046,7 @@ _08064A3C:
 	ldr r1, [r4] @ Actor.x
 	asrs r1, r1, #8
 	ldr r0, _08064AA0 @ =gBackground
-	ldr r0, [r0]
+	ldr r0, [r0] @ gBackground
 	ldr r0, [r0, #0xc] @ Background.width
 	cmp r1, r0
 	ble _08064A66
@@ -10468,7 +10468,7 @@ _08064D4A:
 	ands r0, r1
 	str r0, [r5, #0xc] @ Actor.flags
 	ldr r0, _08064D74 @ =gPartnerData
-	ldr r0, [r0]
+	ldr r0, [r0] @ gPartnerData
 	ldr r1, _08064D78 @ =0x00000202
 	adds r0, r0, r1
 	movs r1, #1
@@ -10498,7 +10498,7 @@ Dixie_StateTeamUp:
 	bne _08064E1C
 	ldr r1, _08064E74 @ =gActorFreezeRequest
 	movs r0, #1
-	strb r0, [r1]
+	strb r0, [r1] @ gActorFreezeRequest
 	ldr r0, _08064E78 @ =gGameState
 	adds r0, #0x25
 	movs r3, #1
@@ -10509,7 +10509,7 @@ Dixie_StateTeamUp:
 	str r6, [r0] @ KongData.throwTarget
 	ldr r0, _08064E7C @ =gPartnerActor
 	mov sb, r0
-	ldr r2, [r0]
+	ldr r2, [r0] @ gPartnerActor
 	ldr r1, [r2, #0xc] @ Actor.flags
 	movs r0, #2
 	rsbs r0, r0, #0
@@ -10531,7 +10531,7 @@ Dixie_StateTeamUp:
 	movs r0, #0x28
 	bl Divide
 	ldr r5, _08064E80 @ =gPartnerData
-	ldr r1, [r5]
+	ldr r1, [r5] @ gPartnerData
 	movs r3, #0xa6
 	lsls r3, r3, #1
 	adds r1, r1, r3
@@ -10539,7 +10539,7 @@ Dixie_StateTeamUp:
 	movs r0, #0x28
 	adds r1, r4, #0
 	bl Divide
-	ldr r2, [r5]
+	ldr r2, [r5] @ gPartnerData
 	movs r3, #0xa8
 	lsls r3, r3, #1
 	adds r1, r2, r3
@@ -10561,7 +10561,7 @@ Dixie_StateTeamUp:
 	ldr r0, _08064E8C @ =gAnim_Diddy_Carried_3
 	str r0, [r2, #0x58] @ KongData.script
 	mov r2, sb
-	ldr r0, [r2]
+	ldr r0, [r2] @ gPartnerActor
 	ldr r0, [r0, #0x18] @ Actor.anim
 	str r6, [r0, #0x1c] @ AnimChannel.time
 	str r6, [r1, #0x24] @ KongData.velX
@@ -10570,14 +10570,14 @@ _08064E1C:
 	cmp r0, #0x27
 	bgt _08064E90
 	ldr r5, _08064E7C @ =gPartnerActor
-	ldr r0, [r5]
+	ldr r0, [r5] @ gPartnerActor
 	ldr r0, [r0, #0x18] @ Actor.anim
 	ldr r4, _08064E80 @ =gPartnerData
-	ldr r1, [r4]
+	ldr r1, [r4] @ gPartnerData
 	ldr r1, [r1, #0x58] @ KongData.script
 	movs r2, #0x40
 	bl AnimChannel_SetScript
-	ldr r4, [r4]
+	ldr r4, [r4] @ gPartnerData
 	movs r3, #0xaa
 	lsls r3, r3, #1
 	adds r1, r4, r3
@@ -10590,7 +10590,7 @@ _08064E1C:
 	ldr r1, [r1] @ KongData.swapGravity
 	adds r0, r0, r1
 	str r0, [r3] @ KongData.swapVelY
-	ldr r2, [r5]
+	ldr r2, [r5] @ gPartnerActor
 	movs r0, #0xa6
 	lsls r0, r0, #1
 	adds r1, r4, r0
@@ -10628,18 +10628,18 @@ _08064E90:
 	bne _08064EC6
 	ldr r1, _08064ED4 @ =gActorUnfreezeRequest
 	movs r0, #1
-	strb r0, [r1]
+	strb r0, [r1] @ gActorUnfreezeRequest
 	movs r2, #0x80
 	lsls r2, r2, #9
 	movs r0, #0x80
 	movs r1, #0x7f
 	bl PlaySfx
 	ldr r0, _08064ED8 @ =gPartnerData
-	ldr r1, [r0]
+	ldr r1, [r0] @ gPartnerData
 	ldr r0, _08064EDC @ =gAnim_Diddy_ReturnToLead
 	str r0, [r1, #0x58] @ KongData.script
 	ldr r0, _08064EE0 @ =gPartnerActor
-	ldr r0, [r0]
+	ldr r0, [r0] @ gPartnerActor
 	ldr r0, [r0, #0x18] @ Actor.anim
 	movs r1, #0
 	str r1, [r0, #0x1c] @ AnimChannel.time
@@ -10681,10 +10681,10 @@ Dixie_StateTeamSplit:
 	bne _08064F70
 	ldr r1, _08064FC8 @ =gActorFreezeRequest
 	movs r0, #1
-	strb r0, [r1]
+	strb r0, [r1] @ gActorFreezeRequest
 	ldr r0, _08064FCC @ =gPartnerActor
 	mov sb, r0
-	ldr r3, [r0]
+	ldr r3, [r0] @ gPartnerActor
 	ldr r2, [r3, #0xc] @ Actor.flags
 	movs r0, #2
 	rsbs r0, r0, #0
@@ -10705,7 +10705,7 @@ Dixie_StateTeamSplit:
 	movs r1, #0
 	bl Divide
 	ldr r4, _08064FD4 @ =gPartnerData
-	ldr r1, [r4]
+	ldr r1, [r4] @ gPartnerData
 	movs r2, #0xa6
 	lsls r2, r2, #1
 	adds r1, r1, r2
@@ -10713,7 +10713,7 @@ Dixie_StateTeamSplit:
 	movs r0, #0x28
 	adds r1, r5, #0
 	bl Divide
-	ldr r2, [r4]
+	ldr r2, [r4] @ gPartnerData
 	movs r3, #0xa8
 	lsls r3, r3, #1
 	adds r1, r2, r3
@@ -10731,7 +10731,7 @@ Dixie_StateTeamSplit:
 	ldr r0, _08064FDC @ =gAnim_Diddy_Carried_2
 	str r0, [r2, #0x58] @ KongData.script
 	mov r1, sb
-	ldr r0, [r1]
+	ldr r0, [r1] @ gPartnerActor
 	ldr r0, [r0, #0x18] @ Actor.anim
 	str r6, [r0, #0x1c] @ AnimChannel.time
 	mov r2, r8
@@ -10741,14 +10741,14 @@ _08064F70:
 	cmp r0, #0x26
 	bgt _08064FE0
 	ldr r5, _08064FCC @ =gPartnerActor
-	ldr r0, [r5]
+	ldr r0, [r5] @ gPartnerActor
 	ldr r0, [r0, #0x18] @ Actor.anim
 	ldr r4, _08064FD4 @ =gPartnerData
-	ldr r1, [r4]
+	ldr r1, [r4] @ gPartnerData
 	ldr r1, [r1, #0x58] @ KongData.script
 	movs r2, #0x73
 	bl AnimChannel_SetScript
-	ldr r4, [r4]
+	ldr r4, [r4] @ gPartnerData
 	movs r3, #0xaa
 	lsls r3, r3, #1
 	adds r1, r4, r3
@@ -10761,7 +10761,7 @@ _08064F70:
 	ldr r1, [r1] @ KongData.swapGravity
 	adds r0, r0, r1
 	str r0, [r3] @ KongData.swapVelY
-	ldr r2, [r5]
+	ldr r2, [r5] @ gPartnerActor
 	movs r5, #0xa6
 	lsls r5, r5, #1
 	adds r1, r4, r5
@@ -10796,25 +10796,25 @@ _08064FE0:
 	cmp r0, #0x27
 	bne _08065022
 	ldr r2, _08065030 @ =gPartnerActor
-	ldr r0, [r2]
+	ldr r0, [r2] @ gPartnerActor
 	ldr r1, [r0, #0x74] @ Actor.mover
 	ldr r0, [r7, #0x74] @ Actor.mover
 	ldm r0!, {r3, r4, r5} @ Mover.x
 	stm r1!, {r3, r4, r5} @ Mover.x
-	ldm r0!, {r3, r4, r5} @ Mover.zoneType[0]
-	stm r1!, {r3, r4, r5} @ Mover.zoneType[0]
 	ldm r0!, {r3, r4, r5} @ Mover.zoneParam[0]
 	stm r1!, {r3, r4, r5} @ Mover.zoneParam[0]
-	ldm r0!, {r3, r4, r5} @ Mover.zoneParam[3]
-	stm r1!, {r3, r4, r5} @ Mover.zoneParam[3]
+	ldm r0!, {r3, r4, r5} @ Mover.zoneType[0]
+	stm r1!, {r3, r4, r5} @ Mover.zoneType[0]
+	ldm r0!, {r3, r4, r5} @ Mover.zoneType[3]
+	stm r1!, {r3, r4, r5} @ Mover.zoneType[3]
 	ldr r1, _08065034 @ =gActorUnfreezeRequest
 	movs r0, #1
-	strb r0, [r1]
+	strb r0, [r1] @ gActorUnfreezeRequest
 	ldr r0, _08065038 @ =gGameState
 	adds r0, #0x25
 	movs r3, #0
 	strb r3, [r0] @ GameState.teamUp
-	ldr r1, [r2]
+	ldr r1, [r2] @ gPartnerActor
 	ldr r0, [r7] @ Actor.x
 	str r0, [r1] @ Actor.x
 	ldr r0, [r7, #4] @ Actor.y
@@ -10976,7 +10976,7 @@ _0806510C:
 	beq _0806515C
 	str r7, [r5, #0x24] @ KongData.velX
 	ldr r0, _08065158 @ =gPlayerData
-	ldr r0, [r0]
+	ldr r0, [r0] @ gPlayerData
 	movs r1, #0x87
 	lsls r1, r1, #2
 	adds r0, r0, r1
@@ -11002,7 +11002,7 @@ _0806515C:
 	bne _08065190
 	str r1, [r5, #0x24] @ KongData.velX
 	ldr r0, _0806518C @ =gPlayerData
-	ldr r0, [r0]
+	ldr r0, [r0] @ gPlayerData
 	movs r1, #0x87
 	lsls r1, r1, #2
 	adds r0, r0, r1
@@ -11269,7 +11269,7 @@ _0806536E:
 	movs r0, #0x26
 	strb r0, [r1, #0x14] @ AnimChannel.anim
 	ldr r0, _080653B0 @ =gPlayerData
-	ldr r0, [r0]
+	ldr r0, [r0] @ gPlayerData
 	ldr r0, [r0, #0x24] @ KongData.velX
 	bl Abs
 	cmp r0, #0x7f
@@ -11377,14 +11377,14 @@ _0806542E:
 	cmp r0, #0
 	beq _0806544C
 	ldr r0, _08065464 @ =gPartnerData
-	ldr r1, [r0]
+	ldr r1, [r0] @ gPartnerData
 	ldr r0, [r1, #0x58] @ KongData.script
 	ldr r2, _08065468 @ =gAnim_Diddy_ReturnToLead
 	cmp r0, r2
 	beq _0806544C
 	str r2, [r1, #0x58] @ KongData.script
 	ldr r0, _0806546C @ =gPartnerActor
-	ldr r0, [r0]
+	ldr r0, [r0] @ gPartnerActor
 	ldr r0, [r0, #0x18] @ Actor.anim
 	str r6, [r0, #0x1c] @ AnimChannel.time
 _0806544C:
@@ -11746,14 +11746,14 @@ Dixie_StateTeamJump:
 	cmp r0, #0
 	beq _08065702
 	ldr r0, _0806573C @ =gPartnerData
-	ldr r1, [r0]
+	ldr r1, [r0] @ gPartnerData
 	ldr r0, [r1, #0x58] @ KongData.script
 	ldr r2, _08065740 @ =gAnim_Diddy_ReturnToLead
 	cmp r0, r2
 	beq _08065702
 	str r2, [r1, #0x58] @ KongData.script
 	ldr r0, _08065744 @ =gPartnerActor
-	ldr r0, [r0]
+	ldr r0, [r0] @ gPartnerActor
 	ldr r0, [r0, #0x18] @ Actor.anim
 	str r6, [r0, #0x1c] @ AnimChannel.time
 _08065702:
@@ -12045,18 +12045,18 @@ Dixie_StateTeamThrow:
 	ldr r0, [r4, #0x18] @ Actor.anim
 	str r3, [r0, #0x1c] @ AnimChannel.time
 	ldr r2, _080659D8 @ =gPartnerData
-	ldr r1, [r2]
+	ldr r1, [r2] @ gPartnerData
 	ldr r0, _080659DC @ =gAnim_Diddy_Carried_1
 	str r0, [r1, #0x58] @ KongData.script
 	ldr r0, _080659E0 @ =gPartnerActor
-	ldr r0, [r0]
+	ldr r0, [r0] @ gPartnerActor
 	ldr r0, [r0, #0x18] @ Actor.anim
 	str r3, [r0, #0x1c] @ AnimChannel.time
 	movs r0, #0x81
 	lsls r0, r0, #2
 	adds r1, r1, r0
 	strb r3, [r1] @ KongData.throwLanded
-	ldr r0, [r2]
+	ldr r0, [r2] @ gPartnerData
 	movs r1, #0x82
 	lsls r1, r1, #2
 	adds r0, r0, r1
@@ -12096,7 +12096,7 @@ _0806597A:
 	movs r1, #0x7f
 	bl PlaySfx
 	ldr r0, _080659E0 @ =gPartnerActor
-	ldr r1, [r0]
+	ldr r1, [r0] @ gPartnerActor
 	ldr r0, _080659E8 @ =DiddyPartner_StateThrown+1
 	str r0, [r1, #0x20] @ Actor.state
 	movs r0, #0
@@ -12107,7 +12107,7 @@ _0806597A:
 	cmp r0, #0
 	beq _080659AA
 	ldr r0, _080659D8 @ =gPartnerData
-	ldr r0, [r0]
+	ldr r0, [r0] @ gPartnerData
 	movs r1, #0x81
 	lsls r1, r1, #2
 	adds r0, r0, r1
@@ -12121,7 +12121,7 @@ _080659AA:
 	cmp r0, #0
 	beq _08065A6E
 	ldr r0, _080659D8 @ =gPartnerData
-	ldr r0, [r0]
+	ldr r0, [r0] @ gPartnerData
 	movs r2, #0x81
 	lsls r2, r2, #2
 	adds r0, r0, r2
@@ -12262,7 +12262,7 @@ _08065AB6:
 	mov sl, r0
 	mov sb, sl
 	ldr r0, _08065B10 @ =gPartnerData
-	ldr r0, [r0]
+	ldr r0, [r0] @ gPartnerData
 	movs r1, #0x82
 	lsls r1, r1, #2
 	adds r0, r0, r1
@@ -12277,7 +12277,7 @@ _08065AD6:
 	movs r0, #0
 	str r0, [r6, #0x2c] @ KongData.gravity
 	ldr r0, _08065B14 @ =gPartnerActor
-	ldr r2, [r0]
+	ldr r2, [r0] @ gPartnerActor
 	ldr r1, [r2] @ Actor.x
 	ldr r0, [r7] @ Actor.x
 	subs r5, r1, r0
@@ -12372,7 +12372,7 @@ _08065B84:
 	str r5, [r6, #0x28] @ KongData.velY
 _08065B8C:
 	ldr r0, _08065C50 @ =gPartnerActor
-	ldr r0, [r0]
+	ldr r0, [r0] @ gPartnerActor
 	ldr r1, [r0] @ Actor.x
 	mov ip, r1
 	ldr r3, [r0, #4] @ Actor.y
@@ -12415,15 +12415,15 @@ _08065BD2:
 	str r3, [r6, #0x28] @ KongData.velY
 	adds r0, r6, #0
 	str r3, [sp]
-	bl Player_ClearFlyTimer
+	bl Player_ResetIceSlide
 	ldr r0, _08065C50 @ =gPartnerActor
-	ldr r1, [r0]
+	ldr r1, [r0] @ gPartnerActor
 	ldr r0, [r1] @ Actor.x
 	str r0, [r7] @ Actor.x
 	ldr r0, [r1, #4] @ Actor.y
 	str r0, [r7, #4] @ Actor.y
 	ldr r0, _08065C54 @ =gPartnerData
-	ldr r0, [r0]
+	ldr r0, [r0] @ gPartnerData
 	movs r4, #0x82
 	lsls r4, r4, #2
 	adds r0, r0, r4
@@ -12439,7 +12439,7 @@ _08065BD2:
 	ldr r0, [r7, #0x40] @ Actor.contacts
 	mov r8, r0
 	ldr r0, _08065C58 @ =gPlayerData
-	ldr r1, [r0]
+	ldr r1, [r0] @ gPlayerData
 	mov r0, r8
 	movs r2, #0xf4
 	lsls r2, r2, #1
@@ -12543,14 +12543,14 @@ Dixie_StateTeamHardFall:
 	cmp r0, #0
 	beq _08065CEE
 	ldr r0, _08065D28 @ =gPartnerData
-	ldr r1, [r0]
+	ldr r1, [r0] @ gPartnerData
 	ldr r0, [r1, #0x58] @ KongData.script
 	ldr r2, _08065D2C @ =gAnim_Diddy_ReturnToLead
 	cmp r0, r2
 	beq _08065CEE
 	str r2, [r1, #0x58] @ KongData.script
 	ldr r0, _08065D30 @ =gPartnerActor
-	ldr r0, [r0]
+	ldr r0, [r0] @ gPartnerActor
 	ldr r0, [r0, #0x18] @ Actor.anim
 	str r6, [r0, #0x1c] @ AnimChannel.time
 _08065CEE:
@@ -13053,13 +13053,13 @@ PlayerKong_InitDiddyState:
 	cmp r0, #0
 	beq _080660DC
 	ldr r7, _080660D4 @ =gBackground
-	ldr r0, [r7]
+	ldr r0, [r7] @ gBackground
 	movs r1, #6
 	ldrsh r0, [r0, r1] @ Background.room
 	bl Room_IsMainLevel
 	cmp r0, #0
 	bne _08066102
-	ldr r0, [r7]
+	ldr r0, [r7] @ gBackground
 	movs r1, #6
 	ldrsh r0, [r0, r1] @ Background.room
 	bl Room_IsBonusRoom
@@ -13073,13 +13073,13 @@ _080660D8:
 	.word Diddy_StateSwim+1
 _080660DC:
 	ldr r7, _08066120 @ =gBackground
-	ldr r0, [r7]
+	ldr r0, [r7] @ gBackground
 	movs r1, #6
 	ldrsh r0, [r0, r1] @ Background.room
 	bl Room_IsMainLevel
 	cmp r0, #0
 	bne _080660FA
-	ldr r0, [r7]
+	ldr r0, [r7] @ gBackground
 	movs r1, #6
 	ldrsh r0, [r0, r1] @ Background.room
 	bl Room_IsBonusRoom
@@ -13421,14 +13421,14 @@ _0806638A:
 	lsls r1, r1, #1
 	adds r0, r6, r1
 	movs r3, #0
-	str r3, [r0] @ KongData+0x12C
+	str r3, [r0] @ KongData.hoverTimer
 	movs r2, #0x98
 	lsls r2, r2, #1
 	adds r0, r6, r2
-	str r3, [r0] @ KongData+0x130
+	str r3, [r0] @ KongData.hoverUsed
 	adds r1, #0x14
 	adds r0, r6, r1
-	str r3, [r0] @ KongData+0x140
+	str r3, [r0] @ KongData.airTimer
 	adds r0, r6, #0
 	adds r0, #0x8c
 	str r3, [r0] @ KongData.pickUp
@@ -13449,7 +13449,7 @@ _0806638A:
 	str r0, [r6, #0x28] @ KongData.velY
 _080663D6:
 	ldr r0, _08066454 @ =gActorFreeze
-	ldrb r0, [r0]
+	ldrb r0, [r0] @ gActorFreeze
 	cmp r0, #0
 	bne _080663E6
 	adds r0, r5, #0
@@ -14226,7 +14226,7 @@ _08066A14:
 	str r0, [r5, #0x78] @ Actor.timer
 _08066A1C:
 	ldr r0, _08066B04 @ =gActorFreeze
-	ldrb r0, [r0]
+	ldrb r0, [r0] @ gActorFreeze
 	adds r7, r6, #0
 	adds r7, #0xfe
 	cmp r0, #0
@@ -14297,7 +14297,7 @@ _08066A94:
 	bgt _08066AB2
 _08066AA0:
 	ldr r0, _08066B08 @ =gFrameCount
-	ldr r0, [r0]
+	ldr r0, [r0] @ gFrameCount
 	movs r1, #8
 	ands r0, r1
 	cmp r0, #0
@@ -14524,7 +14524,7 @@ Diddy_StateTagInSwim:
 	ldr r4, [r5, #4] @ Actor.y
 	str r4, [r0] @ KongData.swapY
 	ldr r0, _08066D14 @ =gPartnerActor
-	ldr r0, [r0]
+	ldr r0, [r0] @ gPartnerActor
 	ldr r2, [r0] @ Actor.x
 	str r2, [r5] @ Actor.x
 	ldr r0, [r0, #4] @ Actor.y
@@ -14590,7 +14590,7 @@ _08066CB2:
 	beq _08066D24
 	ldr r1, _08066D1C @ =gActorUnfreezeRequest
 	movs r0, #1
-	strb r0, [r1]
+	strb r0, [r1] @ gActorUnfreezeRequest
 	adds r2, r6, #0
 	adds r2, #0xde
 	movs r1, #0
@@ -14659,7 +14659,7 @@ Diddy_StateTakeOver:
 	ldr r0, [r3, #4] @ Mover.y
 	str r0, [r1] @ KongData.swapY
 	ldr r0, _08066DA4 @ =gPartnerData
-	ldr r1, [r0]
+	ldr r1, [r0] @ gPartnerData
 	adds r2, r1, r2
 	ldr r0, [r2] @ KongData.swapX
 	str r0, [r5] @ Actor.x
@@ -14676,7 +14676,7 @@ Diddy_StateTakeOver:
 	cmp r1, r0
 	bge _08066DAC
 	ldr r0, _08066DA8 @ =gBackground
-	ldr r0, [r0]
+	ldr r0, [r0] @ gBackground
 	ldr r0, [r0, #0x58] @ BackgroundLayer.scrollX
 	subs r0, #0x10
 	b _08066DB4
@@ -14686,7 +14686,7 @@ _08066DA8:
 	.word gBackground
 _08066DAC:
 	ldr r0, _08066E7C @ =gBackground
-	ldr r0, [r0]
+	ldr r0, [r0] @ gBackground
 	ldr r0, [r0, #0x58] @ BackgroundLayer.scrollX
 	adds r0, #0xf0
 _08066DB4:
@@ -14761,12 +14761,12 @@ _08066E0C:
 	ldr r0, [r0] @ KongData.swapY
 	str r0, [r5, #4] @ Actor.y
 	ldr r0, _08066E84 @ =gActorFreeze
-	ldrb r0, [r0]
+	ldrb r0, [r0] @ gActorFreeze
 	cmp r0, #0
 	bne _08066E4E
 	ldr r1, _08066E88 @ =gActorFreezeRequest
 	movs r0, #1
-	strb r0, [r1]
+	strb r0, [r1] @ gActorFreezeRequest
 _08066E4E:
 	adds r0, r5, #0
 	adds r1, r6, #0
@@ -14775,7 +14775,7 @@ _08066E4E:
 	beq _08066E94
 	ldr r1, _08066E8C @ =gActorUnfreezeRequest
 	movs r0, #1
-	strb r0, [r1]
+	strb r0, [r1] @ gActorUnfreezeRequest
 	adds r2, r6, #0
 	adds r2, #0xde
 	movs r1, #0
@@ -14864,7 +14864,7 @@ _08066EF8:
 	beq _08066F34
 	ldr r1, _08066F2C @ =gActorUnfreezeRequest
 	movs r0, #1
-	strb r0, [r1]
+	strb r0, [r1] @ gActorUnfreezeRequest
 	adds r1, r4, #0
 	adds r1, #0xde
 	movs r3, #0
@@ -14917,9 +14917,9 @@ Diddy_StateSwapOut:
 	bne _08067034
 	ldr r1, _08067078 @ =gActorFreezeRequest
 	movs r0, #1
-	strb r0, [r1]
+	strb r0, [r1] @ gActorFreezeRequest
 	ldr r1, _0806707C @ =gPartnerActor
-	ldr r3, [r1]
+	ldr r3, [r1] @ gPartnerActor
 	ldr r2, [r3, #0xc] @ Actor.flags
 	movs r0, #2
 	rsbs r0, r0, #0
@@ -14936,7 +14936,7 @@ Diddy_StateSwapOut:
 	mov r2, sl
 	str r2, [r0, #0x1c] @ AnimChannel.time
 	ldr r4, _08067084 @ =gPartnerData
-	ldr r1, [r4]
+	ldr r1, [r4] @ gPartnerData
 	ldr r0, _08067088 @ =gAnim_Dixie_SwapOut_1
 	str r0, [r1, #0x58] @ KongData.script
 	ldr r0, [r3, #0x18] @ Actor.anim
@@ -14971,10 +14971,10 @@ Diddy_StateSwapOut:
 	adds r4, r6, r3
 	str r0, [r4] @ KongData.swapStepY
 	ldr r5, _08067084 @ =gPartnerData
-	ldr r1, [r5]
+	ldr r1, [r5] @ gPartnerData
 	add r8, r1
 	ldr r0, _0806707C @ =gPartnerActor
-	ldr r2, [r0]
+	ldr r2, [r0] @ gPartnerActor
 	ldr r0, [r2] @ Actor.x
 	mov r5, r8
 	str r0, [r5] @ KongData.swapX
@@ -15024,9 +15024,9 @@ _08067034:
 	movs r2, #0x80
 	bl Actor_SetScript
 	ldr r5, _0806707C @ =gPartnerActor
-	ldr r0, [r5]
+	ldr r0, [r5] @ gPartnerActor
 	ldr r4, _08067084 @ =gPartnerData
-	ldr r1, [r4]
+	ldr r1, [r4] @ gPartnerData
 	ldr r1, [r1, #0x58] @ KongData.script
 	movs r2, #0x80
 	bl Actor_SetScript
@@ -15039,10 +15039,10 @@ _0806705A:
 	ldr r0, [r7, #0x18] @ Actor.anim
 	movs r2, #0
 	str r2, [r0, #0x1c] @ AnimChannel.time
-	ldr r1, [r4]
+	ldr r1, [r4] @ gPartnerData
 	ldr r0, _08067094 @ =gAnim_Dixie_SwapOut_2
 	str r0, [r1, #0x58] @ KongData.script
-	ldr r0, [r5]
+	ldr r0, [r5] @ gPartnerActor
 	ldr r0, [r0, #0x18] @ Actor.anim
 	str r2, [r0, #0x1c] @ AnimChannel.time
 	movs r0, #0xfa
@@ -15090,10 +15090,10 @@ _080670A6:
 	ldr r0, [r0] @ KongData.swapY
 	str r0, [r7, #4] @ Actor.y
 	ldr r5, _08067194 @ =gPartnerActor
-	ldr r2, [r5]
+	ldr r2, [r5] @ gPartnerActor
 	ldr r4, _08067198 @ =gPartnerData
 	mov r8, r4
-	ldr r0, [r4]
+	ldr r0, [r4] @ gPartnerData
 	adds r1, r0, r1
 	ldr r1, [r1] @ KongData.swapX
 	str r1, [r2] @ Actor.x
@@ -15104,7 +15104,7 @@ _080670A6:
 	ldr r1, [r7] @ Actor.x
 	ldr r2, [r7, #4] @ Actor.y
 	bl Mover_ClearTimers
-	ldr r2, [r5]
+	ldr r2, [r5] @ gPartnerActor
 	ldr r0, [r2, #0x74] @ Actor.mover
 	ldr r1, [r2] @ Actor.x
 	ldr r2, [r2, #4] @ Actor.y
@@ -15115,7 +15115,7 @@ _080670A6:
 	str r0, [r4] @ GameState.leadKong
 	adds r0, r7, #0
 	bl PlayerKong_ApplyKongSprite
-	ldr r0, [r5]
+	ldr r0, [r5] @ gPartnerActor
 	bl PlayerKong_ApplyKongSprite
 	movs r0, #2
 	str r0, [r4] @ GameState.leadKong
@@ -15125,18 +15125,18 @@ _080670A6:
 	movs r2, #0
 	str r2, [r0, #0x1c] @ AnimChannel.time
 	mov r0, r8
-	ldr r1, [r0]
+	ldr r1, [r0] @ gPartnerData
 	ldr r0, _080671A0 @ =gAnim_Diddy_Roll_1
 	str r0, [r1, #0x58] @ KongData.script
-	ldr r0, [r5]
+	ldr r0, [r5] @ gPartnerActor
 	ldr r0, [r0, #0x18] @ Actor.anim
 	str r2, [r0, #0x1c] @ AnimChannel.time
 	adds r0, r7, #0
 	adds r1, r6, #0
 	bl PlayerKong_AnimIdle
-	ldr r0, [r5]
+	ldr r0, [r5] @ gPartnerActor
 	mov r2, r8
-	ldr r1, [r2]
+	ldr r1, [r2] @ gPartnerData
 	bl Diddy_AnimIdle
 _08067132:
 	ldr r1, [r7, #0x78] @ Actor.timer
@@ -15150,7 +15150,7 @@ _08067132:
 	beq _0806722E
 	ldr r1, _080671A8 @ =gActorUnfreezeRequest
 	movs r0, #1
-	strb r0, [r1]
+	strb r0, [r1] @ gActorUnfreezeRequest
 	ldr r0, _0806719C @ =gGameState
 	adds r0, #0x80
 	movs r1, #1
@@ -15159,14 +15159,14 @@ _08067132:
 	movs r0, #0xff
 	strb r0, [r1, #0x14] @ AnimChannel.anim
 	ldr r4, _08067194 @ =gPartnerActor
-	ldr r0, [r4]
+	ldr r0, [r4] @ gPartnerActor
 	ldr r1, [r0, #0x18] @ Actor.anim
 	movs r0, #1
 	rsbs r0, r0, #0
 	strb r0, [r1, #0x14] @ AnimChannel.anim
 	adds r0, r7, #0
 	bl PlayerKong_ApplyKongSprite
-	ldr r0, [r4]
+	ldr r0, [r4] @ gPartnerActor
 	bl PlayerKong_ApplyKongSprite
 	ldr r2, _080671AC @ =Dixie_StateStand+1
 	str r2, [r7, #0x20] @ Actor.state
@@ -15175,7 +15175,7 @@ _08067132:
 	adds r0, r7, #0
 	adds r1, r6, #0
 	bl CallViaR2
-	ldr r1, [r4]
+	ldr r1, [r4] @ gPartnerActor
 	ldr r0, _080671B0 @ =DiddyPartner_StateIdle+1
 	str r0, [r1, #0x20] @ Actor.state
 	str r5, [r1, #0x78] @ Actor.timer
@@ -15202,7 +15202,7 @@ _080671B0:
 	.word DiddyPartner_StateIdle+1
 _080671B4:
 	ldr r4, _08067264 @ =gPartnerData
-	ldr r1, [r4]
+	ldr r1, [r4] @ gPartnerData
 	movs r3, #0xaa
 	lsls r3, r3, #1
 	mov sl, r3
@@ -15215,8 +15215,8 @@ _080671B4:
 	bl AnimChannel_SetScriptKeepTime
 	ldr r5, _08067268 @ =gPartnerActor
 	mov sb, r5
-	ldr r0, [r5]
-	ldr r1, [r4]
+	ldr r0, [r5] @ gPartnerActor
+	ldr r1, [r4] @ gPartnerData
 	ldr r1, [r1, #0x58] @ KongData.script
 	movs r2, #0x80
 	lsls r2, r2, #1
@@ -15236,7 +15236,7 @@ _080671B4:
 	ldr r1, [r1] @ KongData.swapStepY
 	adds r0, r0, r1
 	str r0, [r7, #4] @ Actor.y
-	ldr r2, [r4]
+	ldr r2, [r4] @ gPartnerData
 	movs r1, #0xac
 	lsls r1, r1, #1
 	adds r4, r2, r1
@@ -15247,7 +15247,7 @@ _080671B4:
 	adds r0, r0, r1
 	str r0, [r4] @ KongData.swapVelY
 	mov r0, sb
-	ldr r3, [r0]
+	ldr r3, [r0] @ gPartnerActor
 	adds r5, r2, r5
 	ldr r0, [r3] @ Actor.x
 	ldr r1, [r5] @ KongData.swapStepX
@@ -15323,7 +15323,7 @@ Diddy_StateHurt:
 	movs r0, #1
 	strb r0, [r1] @ GameState.partnerLost
 	ldr r0, _080672C0 @ =gBackground
-	ldr r0, [r0]
+	ldr r0, [r0] @ gBackground
 	movs r1, #6
 	ldrsh r0, [r0, r1] @ Background.room
 	bl Room_IsBonusRoom
@@ -15404,7 +15404,7 @@ _0806732A:
 	bne _0806734C
 	ldr r1, _08067380 @ =gActorFreezeRequest
 	movs r0, #1
-	strb r0, [r1]
+	strb r0, [r1] @ gActorFreezeRequest
 _0806734C:
 	movs r1, #0xae
 	lsls r1, r1, #1
@@ -15416,7 +15416,7 @@ _0806734C:
 	str r2, [r0] @ KongData.inBarrel
 _0806735C:
 	ldr r4, _08067384 @ =gBackground
-	ldr r0, [r4]
+	ldr r0, [r4] @ gBackground
 	movs r1, #6
 	ldrsh r0, [r0, r1] @ Background.room
 	bl Room_IsBonusRoom
@@ -15446,7 +15446,7 @@ _08067388:
 	cmp r0, #0
 	beq _08067478
 _0806739A:
-	ldr r0, [r4]
+	ldr r0, [r4] @ gBackground
 	movs r3, #6
 	ldrsh r0, [r0, r3] @ Background.room
 	bl Room_IsBonusRoom
@@ -15474,7 +15474,7 @@ _080673B0:
 	adds r0, r5, #0
 	bl PlayerKong_ApplyKongSprite
 	ldr r7, _08067434 @ =gPartnerActor
-	ldr r0, [r7]
+	ldr r0, [r7] @ gPartnerActor
 	bl PlayerKong_ApplyKongSprite
 	movs r1, #0xcc
 	lsls r1, r1, #1
@@ -15484,11 +15484,11 @@ _080673B0:
 	cmp r0, #0
 	bne _08067440
 	ldr r0, _08067438 @ =gPartnerData
-	ldr r3, [r0]
+	ldr r3, [r0] @ gPartnerData
 	movs r0, #0xa2
 	lsls r0, r0, #1
 	adds r1, r3, r0
-	ldr r2, [r7]
+	ldr r2, [r7] @ gPartnerActor
 	ldr r0, [r2] @ Actor.x
 	str r0, [r1] @ KongData.swapX
 	movs r0, #0xa4
@@ -15506,7 +15506,7 @@ _080673B0:
 	ands r0, r3
 	orrs r1, r0
 	str r1, [r2, #0xc] @ Actor.flags
-	ldr r0, _0806743C @ =DiddyPartner_KnockAway+1
+	ldr r0, _0806743C @ =DiddyPartner_StateGetKnockedAway+1
 	str r0, [r2, #0x20] @ Actor.state
 	mov r0, r8
 	str r0, [r2, #0x78] @ Actor.timer
@@ -15525,14 +15525,14 @@ _08067434:
 _08067438:
 	.word gPartnerData
 _0806743C:
-	.word DiddyPartner_KnockAway+1
+	.word DiddyPartner_StateGetKnockedAway+1
 _08067440:
 	adds r0, r4, #0
 	adds r0, #0x24
 	mov r1, r8
 	strb r1, [r0] @ GameState.partnerLost
-	ldr r1, [r7]
-	ldr r0, _08067470 @ =DiddyPartner_Hide+1
+	ldr r1, [r7] @ gPartnerActor
+	ldr r0, _08067470 @ =DiddyPartner_StateHide+1
 	str r0, [r1, #0x20] @ Actor.state
 	adds r2, r6, #0
 	adds r2, #0xde
@@ -15552,7 +15552,7 @@ _0806745E:
 	bl CallViaR2
 	b _0806757A
 _08067470:
-	.word DiddyPartner_Hide+1
+	.word DiddyPartner_StateHide+1
 _08067474:
 	.word Dixie_StateTagIn+1
 _08067478:
@@ -15582,7 +15582,7 @@ _08067478:
 	adds r0, r5, #0
 	bl PlayerKong_ApplyKongSprite
 	ldr r7, _08067510 @ =gPartnerActor
-	ldr r0, [r7]
+	ldr r0, [r7] @ gPartnerActor
 	bl PlayerKong_ApplyKongSprite
 	movs r1, #0xcc
 	lsls r1, r1, #1
@@ -15592,11 +15592,11 @@ _08067478:
 	cmp r0, #0
 	bne _0806751C
 	ldr r0, _08067514 @ =gPartnerData
-	ldr r3, [r0]
+	ldr r3, [r0] @ gPartnerData
 	movs r0, #0xa2
 	lsls r0, r0, #1
 	adds r1, r3, r0
-	ldr r2, [r7]
+	ldr r2, [r7] @ gPartnerActor
 	ldr r0, [r2] @ Actor.x
 	str r0, [r1] @ KongData.swapX
 	movs r0, #0xa4
@@ -15614,7 +15614,7 @@ _08067478:
 	ands r0, r3
 	orrs r1, r0
 	str r1, [r2, #0xc] @ Actor.flags
-	ldr r0, _08067518 @ =DiddyPartner_KnockAway+1
+	ldr r0, _08067518 @ =DiddyPartner_StateGetKnockedAway+1
 	str r0, [r2, #0x20] @ Actor.state
 	mov r0, sb
 	str r0, [r2, #0x78] @ Actor.timer
@@ -15634,14 +15634,14 @@ _08067510:
 _08067514:
 	.word gPartnerData
 _08067518:
-	.word DiddyPartner_KnockAway+1
+	.word DiddyPartner_StateGetKnockedAway+1
 _0806751C:
 	adds r0, r4, #0
 	adds r0, #0x24
 	mov r1, sb
 	strb r1, [r0] @ GameState.partnerLost
-	ldr r1, [r7]
-	ldr r0, _08067588 @ =DiddyPartner_Hide+1
+	ldr r1, [r7] @ gPartnerActor
+	ldr r0, _08067588 @ =DiddyPartner_StateHide+1
 	str r0, [r1, #0x20] @ Actor.state
 	adds r1, r6, #0
 	adds r1, #0xde
@@ -15664,7 +15664,7 @@ _0806753C:
 	str r4, [r5, #4] @ Actor.y
 	ldr r1, _0806758C @ =gActorUnfreezeRequest
 	movs r0, #1
-	strb r0, [r1]
+	strb r0, [r1] @ gActorUnfreezeRequest
 	movs r1, #0
 	movs r0, #0x82
 	strh r0, [r7] @ KongData.hurtTimer
@@ -15692,7 +15692,7 @@ _0806757A:
 	bx r0
 	.hword 0x0000 @ alignment padding
 _08067588:
-	.word DiddyPartner_Hide+1
+	.word DiddyPartner_StateHide+1
 _0806758C:
 	.word gActorUnfreezeRequest
 _08067590:
@@ -15709,7 +15709,7 @@ Diddy_LoseLeadToDixie:
 	push {r5, r6, r7}
 	adds r7, r0, #0
 	adds r6, r1, #0
-	ldr r3, [r7, #0x78]
+	ldr r3, [r7, #0x78] @ Actor.timer
 	cmp r3, #0
 	bne _080675E2
 	ldr r0, _0806765C @ =gGameState
@@ -15720,27 +15720,27 @@ Diddy_LoseLeadToDixie:
 	adds r0, #0x22
 	strb r3, [r0] @ GameState.hasPartner
 	ldr r0, _08067660 @ =gActorFreezeRequest
-	strb r2, [r0]
-	ldr r1, [r7, #0x18]
+	strb r2, [r0] @ gActorFreezeRequest
+	ldr r1, [r7, #0x18] @ Actor.anim
 	movs r0, #0x15
-	strb r0, [r1, #0x14]
-	ldr r0, [r7, #0x18]
+	strb r0, [r1, #0x14] @ AnimChannel.anim
+	ldr r0, [r7, #0x18] @ Actor.anim
 	movs r1, #0
-	strh r3, [r0, #0x16]
+	strh r3, [r0, #0x16] @ AnimChannel.frame
 	ldr r2, _08067664 @ =0x00000105
 	adds r0, r6, r2
-	strb r1, [r0]
+	strb r1, [r0] @ KongData.inCart
 	subs r2, #1
 	adds r0, r6, r2
-	strb r1, [r0]
-	ldr r0, [r7, #0x18]
-	strb r1, [r0, #0x13]
-	ldr r0, [r7, #4]
+	strb r1, [r0] @ KongData.jumpedOutOfCart
+	ldr r0, [r7, #0x18] @ Actor.anim
+	strb r1, [r0, #0x13] @ AnimChannel.angle
+	ldr r0, [r7, #4] @ Actor.y
 	ldr r1, _08067668 @ =0xFFFFEC00
 	adds r0, r0, r1
-	str r0, [r7, #4]
+	str r0, [r7, #4] @ Actor.y
 _080675E2:
-	ldr r0, [r7, #0x78]
+	ldr r0, [r7, #0x78] @ Actor.timer
 	cmp r0, #6
 	bne _080675F4
 	movs r2, #0x80
@@ -15749,7 +15749,7 @@ _080675E2:
 	movs r1, #0xc8
 	bl PlaySfx
 _080675F4:
-	ldr r0, [r7, #0x78]
+	ldr r0, [r7, #0x78] @ Actor.timer
 	cmp r0, #0x1e
 	bne _0806767C
 	ldr r0, _0806765C @ =gGameState
@@ -15760,36 +15760,36 @@ _080675F4:
 	bl PlayerKong_ApplyKongSprite
 	ldr r2, _0806766C @ =gPartnerActor
 	mov r8, r2
-	ldr r0, [r2]
+	ldr r0, [r2] @ gPartnerActor
 	bl PlayerKong_ApplyKongSprite
 	ldr r0, _08067670 @ =gPartnerData
 	mov sb, r0
-	ldr r1, [r0]
+	ldr r1, [r0] @ gPartnerData
 	movs r4, #0xa2
 	lsls r4, r4, #1
 	adds r2, r1, r4
-	ldr r0, [r7]
+	ldr r0, [r7] @ Actor.x
 	str r0, [r2] @ KongData.swapX
 	movs r2, #0xa4
 	lsls r2, r2, #1
 	mov sl, r2
 	add r1, sl
-	ldr r0, [r7, #4]
+	ldr r0, [r7, #4] @ Actor.y
 	str r0, [r1] @ KongData.swapY
 	ldr r2, _08067674 @ =Dixie_StateReviveInSkullCart+1
-	str r2, [r7, #0x20]
+	str r2, [r7, #0x20] @ Actor.state
 	movs r5, #0
-	str r5, [r7, #0x78]
+	str r5, [r7, #0x78] @ Actor.timer
 	adds r0, r7, #0
 	adds r1, r6, #0
 	bl CallViaR2
 	mov r0, r8
-	ldr r2, [r0]
-	ldr r0, _08067678 @ =DiddyPartner_KnockAway+1
+	ldr r2, [r0] @ gPartnerActor
+	ldr r0, _08067678 @ =DiddyPartner_StateGetKnockedAway+1
 	str r0, [r2, #0x20] @ Actor.state
 	str r5, [r2, #0x78] @ Actor.timer
 	mov r1, sb
-	ldr r0, [r1]
+	ldr r0, [r1] @ gPartnerData
 	adds r4, r0, r4
 	ldr r1, [r4] @ KongData.swapX
 	str r1, [r2] @ Actor.x
@@ -15813,20 +15813,20 @@ _08067670:
 _08067674:
 	.word Dixie_StateReviveInSkullCart+1
 _08067678:
-	.word DiddyPartner_KnockAway+1
+	.word DiddyPartner_StateGetKnockedAway+1
 _0806767C:
 	movs r4, #0
-	str r4, [r6, #0x24]
-	str r4, [r6, #0x28]
-	str r4, [r6, #0x2c]
+	str r4, [r6, #0x24] @ KongData.velX
+	str r4, [r6, #0x28] @ KongData.velY
+	str r4, [r6, #0x2c] @ KongData.gravity
 	movs r0, #4
 	bl Camera_SetStyle
-	ldr r0, [r7, #0xc]
+	ldr r0, [r7, #0xc] @ Actor.flags
 	ldr r1, _080676A4 @ =0xFFFFF3FF
 	ands r0, r1
-	str r0, [r7, #0xc]
-	str r4, [r7, #0x24]
-	str r4, [r7, #0x6c]
+	str r0, [r7, #0xc] @ Actor.flags
+	str r4, [r7, #0x24] @ Actor.contactGroup
+	str r4, [r7, #0x6c] @ Actor.collisionMask
 _08067696:
 	pop {r3, r4, r5}
 	mov r8, r3
@@ -15856,7 +15856,7 @@ Diddy_StateWaterLoss:
 	movs r0, #1
 	strb r0, [r1] @ GameState.partnerLost
 	ldr r0, _080676E4 @ =gBackground
-	ldr r0, [r0]
+	ldr r0, [r0] @ gBackground
 	movs r1, #6
 	ldrsh r0, [r0, r1] @ Background.room
 	bl Room_IsBonusRoom
@@ -15879,7 +15879,7 @@ _080676E8:
 _080676F6:
 	ldr r1, _08067788 @ =gActorFreezeRequest
 	movs r0, #1
-	strb r0, [r1]
+	strb r0, [r1] @ gActorFreezeRequest
 	ldr r1, [r7, #0x18] @ Actor.anim
 	movs r2, #0
 	movs r0, #0x15
@@ -15893,7 +15893,7 @@ _080676F6:
 	bl PlaySfx
 _08067714:
 	ldr r0, _0806778C @ =gBackground
-	ldr r0, [r0]
+	ldr r0, [r0] @ gBackground
 	movs r1, #6
 	ldrsh r0, [r0, r1] @ Background.room
 	bl Room_IsBonusRoom
@@ -15911,11 +15911,11 @@ _08067714:
 	bl PlayerKong_ApplyKongSprite
 	ldr r0, _08067794 @ =gPartnerActor
 	mov sl, r0
-	ldr r0, [r0]
+	ldr r0, [r0] @ gPartnerActor
 	bl PlayerKong_ApplyKongSprite
 	ldr r1, _08067798 @ =gPartnerData
 	mov r8, r1
-	ldr r1, [r1]
+	ldr r1, [r1] @ gPartnerData
 	movs r4, #0xa2
 	lsls r4, r4, #1
 	adds r2, r1, r4
@@ -15933,12 +15933,12 @@ _08067714:
 	mov r1, sb
 	bl CallViaR2
 	mov r0, sl
-	ldr r2, [r0]
-	ldr r0, _080677A0 @ =DiddyPartner_KnockAway+1
+	ldr r2, [r0] @ gPartnerActor
+	ldr r0, _080677A0 @ =DiddyPartner_StateGetKnockedAway+1
 	str r0, [r2, #0x20] @ Actor.state
 	str r6, [r2, #0x78] @ Actor.timer
 	mov r1, r8
-	ldr r0, [r1]
+	ldr r0, [r1] @ gPartnerData
 	adds r4, r0, r4
 	ldr r1, [r4] @ KongData.swapX
 	str r1, [r2] @ Actor.x
@@ -15959,7 +15959,7 @@ _08067798:
 _0806779C:
 	.word Dixie_StateTagInSwim+1
 _080677A0:
-	.word DiddyPartner_KnockAway+1
+	.word DiddyPartner_StateGetKnockedAway+1
 _080677A4:
 	bl Snd_GetCurrentSong
 	movs r1, #1
@@ -16007,9 +16007,9 @@ Diddy_StateSwitchSwim:
 	bne _080678C4
 	ldr r1, _080679A4 @ =gActorFreezeRequest
 	movs r0, #1
-	strb r0, [r1]
+	strb r0, [r1] @ gActorFreezeRequest
 	ldr r1, _080679A8 @ =gPartnerActor
-	ldr r3, [r1]
+	ldr r3, [r1] @ gPartnerActor
 	ldr r2, [r3, #0xc] @ Actor.flags
 	movs r0, #2
 	rsbs r0, r0, #0
@@ -16030,14 +16030,14 @@ Diddy_StateSwitchSwim:
 	str r2, [r0, #0x1c] @ AnimChannel.time
 _08067826:
 	ldr r5, _080679B0 @ =gPartnerData
-	ldr r1, [r5]
+	ldr r1, [r5] @ gPartnerData
 	ldr r0, [r1, #0x58] @ KongData.script
 	ldr r2, _080679B4 @ =gAnim_Dixie_TagInSwim
 	cmp r0, r2
 	beq _0806783E
 	str r2, [r1, #0x58] @ KongData.script
 	ldr r1, _080679A8 @ =gPartnerActor
-	ldr r0, [r1]
+	ldr r0, [r1] @ gPartnerActor
 	ldr r0, [r0, #0x18] @ Actor.anim
 	mov r2, sl
 	str r2, [r0, #0x1c] @ AnimChannel.time
@@ -16054,7 +16054,7 @@ _0806783E:
 	ldr r2, [r7, #4] @ Actor.y
 	str r2, [r0] @ KongData.swapY
 	ldr r5, _080679A8 @ =gPartnerActor
-	ldr r0, [r5]
+	ldr r0, [r5] @ gPartnerActor
 	ldr r1, [r0] @ Actor.x
 	subs r1, r1, r3
 	ldr r4, [r0, #4] @ Actor.y
@@ -16074,9 +16074,9 @@ _0806783E:
 	adds r4, r6, r3
 	str r0, [r4] @ KongData.swapStepY
 	ldr r2, _080679B0 @ =gPartnerData
-	ldr r1, [r2]
+	ldr r1, [r2] @ gPartnerData
 	add r8, r1
-	ldr r2, [r5]
+	ldr r2, [r5] @ gPartnerActor
 	ldr r0, [r2] @ Actor.x
 	mov r5, r8
 	str r0, [r5] @ KongData.swapX
@@ -16114,10 +16114,10 @@ _080678C4:
 	bl Actor_SetScriptKeepTime
 	ldr r5, _080679A8 @ =gPartnerActor
 	mov r8, r5
-	ldr r0, [r5]
+	ldr r0, [r5] @ gPartnerActor
 	ldr r1, _080679B0 @ =gPartnerData
 	mov sb, r1
-	ldr r1, [r1]
+	ldr r1, [r1] @ gPartnerData
 	ldr r1, [r1, #0x58] @ KongData.script
 	movs r2, #0x40
 	bl Actor_SetScriptKeepTime
@@ -16135,9 +16135,9 @@ _080678C4:
 	ldr r1, [r1] @ KongData.swapStepY
 	adds r0, r0, r1
 	str r0, [r7, #4] @ Actor.y
-	ldr r4, [r5]
+	ldr r4, [r5] @ gPartnerActor
 	mov r0, sb
-	ldr r5, [r0]
+	ldr r5, [r0] @ gPartnerData
 	adds r3, r5, r3
 	ldr r0, [r4] @ Actor.x
 	ldr r1, [r3] @ KongData.swapStepX
@@ -16176,20 +16176,20 @@ _08067920:
 	adds r0, r7, #0
 	bl PlayerKong_ApplyKongSprite
 	mov r1, r8
-	ldr r0, [r1]
+	ldr r0, [r1] @ gPartnerActor
 	bl PlayerKong_ApplyKongSprite
 	movs r0, #2
 	str r0, [r4] @ GameState.leadKong
 	ldr r0, _080679B4 @ =gAnim_Dixie_TagInSwim
 	str r0, [r6, #0x58] @ KongData.script
 	mov r2, sb
-	ldr r1, [r2]
+	ldr r1, [r2] @ gPartnerData
 	ldr r0, _080679AC @ =gAnim_Diddy_TagInSwim
 	str r0, [r1, #0x58] @ KongData.script
 	ldr r2, [r7, #0x18] @ Actor.anim
 	ldr r3, [r2, #0x1c] @ AnimChannel.time
 	mov r1, r8
-	ldr r0, [r1]
+	ldr r0, [r1] @ gPartnerActor
 	ldr r1, [r0, #0x18] @ Actor.anim
 	ldr r0, [r1, #0x1c] @ AnimChannel.time
 	str r0, [r2, #0x1c] @ AnimChannel.time
@@ -16200,16 +16200,16 @@ _08067920:
 	cmp r0, #0
 	beq _08067A34
 	ldr r0, _080679BC @ =gActorUnfreezeRequest
-	strb r5, [r0]
+	strb r5, [r0] @ gActorUnfreezeRequest
 	ldr r2, _080679C0 @ =gPlayerHistoryRead
-	ldr r4, [r2]
+	ldr r4, [r2] @ gPlayerHistoryRead
 	ldr r1, _080679C4 @ =gPlayerHistoryWrite
-	ldr r0, [r1]
+	ldr r0, [r1] @ gPlayerHistoryWrite
 	cmp r4, r0
 	beq _080679E4
 	adds r5, r1, #0
 _08067994:
-	ldr r1, [r2]
+	ldr r1, [r2] @ gPlayerHistoryRead
 	ldr r2, [r1, #0x28] @ HistoryEntry.script
 	ldr r0, _080679AC @ =gAnim_Diddy_TagInSwim
 	cmp r2, r0
@@ -16247,13 +16247,13 @@ _080679D2:
 	cmp r0, #0
 	bne _080679E4
 	ldr r2, _08067A20 @ =gPlayerHistoryRead
-	ldr r1, [r2]
-	ldr r0, [r5]
+	ldr r1, [r2] @ gPlayerHistoryRead
+	ldr r0, [r5] @ gPlayerHistoryWrite
 	cmp r1, r0
 	bne _08067994
 _080679E4:
 	ldr r0, _08067A20 @ =gPlayerHistoryRead
-	str r4, [r0]
+	str r4, [r0] @ gPlayerHistoryRead
 	ldr r0, _08067A24 @ =gGameState
 	adds r0, #0x80
 	movs r1, #1
@@ -16261,7 +16261,7 @@ _080679E4:
 	adds r0, r7, #0
 	bl PlayerKong_ApplyKongSprite
 	ldr r5, _08067A28 @ =gPartnerActor
-	ldr r0, [r5]
+	ldr r0, [r5] @ gPartnerActor
 	bl PlayerKong_ApplyKongSprite
 	ldr r2, _08067A2C @ =Dixie_StateSwim+1
 	str r2, [r7, #0x20] @ Actor.state
@@ -16270,7 +16270,7 @@ _080679E4:
 	adds r0, r7, #0
 	adds r1, r6, #0
 	bl CallViaR2
-	ldr r1, [r5]
+	ldr r1, [r5] @ gPartnerActor
 	ldr r0, _08067A30 @ =DiddyPartner_StateSwim+1
 	str r0, [r1, #0x20] @ Actor.state
 	str r4, [r1, #0x78] @ Actor.timer
@@ -16544,7 +16544,7 @@ _08067BFC:
 	str r0, [r1, #0x1c] @ AnimChannel.time
 _08067C14:
 	ldr r0, _08067C48 @ =gLevelState
-	ldr r0, [r0]
+	ldr r0, [r0] @ gLevelState
 	ldr r0, [r0, #0x3c] @ LevelState.waterY
 	movs r1, #0xc0
 	lsls r1, r1, #4
@@ -16924,7 +16924,7 @@ _08067E9C:
 	movs r0, #0
 	str r0, [r4, #0x24] @ KongData.velX
 	ldr r0, _08067ED8 @ =gPlayerData
-	ldr r0, [r0]
+	ldr r0, [r0] @ gPlayerData
 	movs r1, #0x87
 	lsls r1, r1, #2
 	adds r0, r0, r1
@@ -16949,7 +16949,7 @@ _08067EDC:
 	bne _08067F10
 	str r1, [r4, #0x24] @ KongData.velX
 	ldr r0, _08067F0C @ =gPlayerData
-	ldr r0, [r0]
+	ldr r0, [r0] @ gPlayerData
 	movs r2, #0x87
 	lsls r2, r2, #2
 	adds r0, r0, r2
@@ -18990,12 +18990,12 @@ _08068DD0:
 	movs r1, #9
 	str r1, [r5, #0x24] @ Actor.contactGroup
 	ldr r4, _08068E08 @ =gPlayerExtraHitbox
-	ldr r0, [r4]
+	ldr r0, [r4] @ gPlayerExtraHitbox
 	str r1, [r0, #0x24] @ Actor.contactGroup
 	adds r1, #0xf7
 	movs r2, #0x17
 	bl Hitbox_Init
-	ldr r2, [r4]
+	ldr r2, [r4] @ gPlayerExtraHitbox
 	ldr r0, [r2, #0xc] @ Actor.flags
 	movs r1, #0xc0
 	lsls r1, r1, #4
@@ -19793,12 +19793,12 @@ _080693B6:
 	movs r1, #0xa
 	str r1, [r6, #0x24] @ Actor.contactGroup
 	ldr r4, _080693EC @ =gPlayerExtraHitbox
-	ldr r0, [r4]
+	ldr r0, [r4] @ gPlayerExtraHitbox
 	str r1, [r0, #0x24] @ Actor.contactGroup
 	adds r1, #0xf6
 	movs r2, #0x16
 	bl Hitbox_Init
-	ldr r2, [r4]
+	ldr r2, [r4] @ gPlayerExtraHitbox
 	ldr r0, [r2, #0xc] @ Actor.flags
 	movs r1, #0xc0
 	lsls r1, r1, #4
@@ -20224,7 +20224,7 @@ _080696BA:
 	movs r0, #0
 	str r0, [r4, #0x24] @ KongData.velX
 	ldr r0, _080696EC @ =gPlayerData
-	ldr r0, [r0]
+	ldr r0, [r0] @ gPlayerData
 	movs r1, #0x87
 	lsls r1, r1, #2
 	adds r0, r0, r1
@@ -20249,7 +20249,7 @@ _080696F0:
 	bne _0806971E
 	str r1, [r4, #0x24] @ KongData.velX
 	ldr r0, _08069794 @ =gPlayerData
-	ldr r0, [r0]
+	ldr r0, [r0] @ gPlayerData
 	movs r2, #0x87
 	lsls r2, r2, #2
 	adds r0, r0, r2
@@ -20542,7 +20542,7 @@ _0806990A:
 	str r0, [r4, #0x58] @ KongData.script
 	ldr r1, [r5, #0x18] @ Actor.anim
 	movs r2, #2
-	ldrsh r0, [r0, r2]
+	ldrsh r0, [r0, r2] @ gAnim_Diddy_Crouch_1+0x2
 	lsls r0, r0, #8
 	str r0, [r1, #0x1c] @ AnimChannel.time
 _08069932:
@@ -20650,7 +20650,7 @@ Diddy_StateDie:
 	bl Animal_SetKnockedOffPose
 	ldr r1, _08069A68 @ =gActorFreezeRequest
 	movs r0, #1
-	strb r0, [r1]
+	strb r0, [r1] @ gActorFreezeRequest
 	adds r0, r6, #0
 	adds r0, #0x94
 	str r5, [r0] @ KongData.rollingOnBarrel
@@ -20659,7 +20659,7 @@ Diddy_StateDie:
 	ldr r0, [r4] @ KongData.animalClass
 	bl Player_PlayAnimalCrySfx
 	ldr r0, _08069A6C @ =gBackground
-	ldr r0, [r0]
+	ldr r0, [r0] @ gBackground
 	movs r1, #6
 	ldrsh r0, [r0, r1] @ Background.room
 	bl Room_IsBonusRoom
@@ -20680,11 +20680,11 @@ Diddy_StateDie:
 	bl Snd_SetMusicVolume
 _08069A3C:
 	ldr r0, _08069A68 @ =gActorFreezeRequest
-	ldrb r0, [r0]
+	ldrb r0, [r0] @ gActorFreezeRequest
 	cmp r0, #0
 	bne _08069A4C
 	ldr r0, _08069A74 @ =gActorFreeze
-	ldrb r0, [r0]
+	ldrb r0, [r0] @ gActorFreeze
 	cmp r0, #0
 	beq _08069AC2
 _08069A4C:
@@ -20692,7 +20692,7 @@ _08069A4C:
 	cmp r0, #0x1e
 	bne _08069AB4
 	ldr r0, _08069A6C @ =gBackground
-	ldr r0, [r0]
+	ldr r0, [r0] @ gBackground
 	movs r1, #6
 	ldrsh r0, [r0, r1] @ Background.room
 	bl Room_IsBonusRoom
@@ -20711,7 +20711,7 @@ _08069A74:
 _08069A78:
 	ldr r1, _08069A90 @ =gActorUnfreezeRequest
 	movs r0, #1
-	strb r0, [r1]
+	strb r0, [r1] @ gActorUnfreezeRequest
 	ldr r0, [r7, #0xc] @ Actor.flags
 	movs r1, #1
 	ands r0, r1
@@ -20749,16 +20749,16 @@ _08069AB4:
 	bl Camera_SetStyle
 _08069AC2:
 	ldr r0, _08069B28 @ =gActorUnfreezeRequest
-	ldrb r0, [r0]
+	ldrb r0, [r0] @ gActorUnfreezeRequest
 	cmp r0, #0
 	bne _08069AD2
 	ldr r0, _08069B2C @ =gActorFreeze
-	ldrb r0, [r0]
+	ldrb r0, [r0] @ gActorFreeze
 	cmp r0, #0
 	bne _08069B06
 _08069AD2:
 	ldr r0, _08069B30 @ =gActorFreezeRequest
-	ldrb r0, [r0]
+	ldrb r0, [r0] @ gActorFreezeRequest
 	cmp r0, #0
 	bne _08069B06
 	ldr r0, [r6, #0x28] @ KongData.velY
@@ -20792,7 +20792,7 @@ _08069B06:
 	str r2, [r7, #0x24] @ Actor.contactGroup
 	ldr r1, _08069B3C @ =gLevelEnding
 	movs r0, #1
-	strb r0, [r1]
+	strb r0, [r1] @ gLevelEnding
 	str r2, [r7, #0x6c] @ Actor.collisionMask
 	movs r0, #4
 	bl Camera_SetStyle
@@ -20844,7 +20844,7 @@ Diddy_StateDieAlt:
 	adds r0, r5, r3
 	strb r1, [r0] @ KongData.jumpedOutOfCart
 	ldr r0, _08069BF4 @ =gBackground
-	ldr r0, [r0]
+	ldr r0, [r0] @ gBackground
 	movs r1, #6
 	ldrsh r0, [r0, r1] @ Background.room
 	bl Room_IsBonusRoom
@@ -20898,7 +20898,7 @@ _08069BDC:
 	bne _08069C04
 	ldr r1, _08069C00 @ =gActorFreezeRequest
 	movs r0, #1
-	strb r0, [r1]
+	strb r0, [r1] @ gActorFreezeRequest
 	b _08069C3A
 _08069BF0:
 	.word 0x00000105
@@ -20976,11 +20976,11 @@ _08069C7C:
 	.word gGameState
 _08069C80:
 	ldr r0, _08069CB0 @ =gActorFreezeRequest
-	ldrb r0, [r0]
+	ldrb r0, [r0] @ gActorFreezeRequest
 	cmp r0, #0
 	bne _08069C90
 	ldr r0, _08069CB4 @ =gActorFreeze
-	ldrb r0, [r0]
+	ldrb r0, [r0] @ gActorFreeze
 	cmp r0, #0
 	beq _08069D0E
 _08069C90:
@@ -20988,7 +20988,7 @@ _08069C90:
 	cmp r0, #0x1e
 	bne _08069CF8
 	ldr r0, _08069CB8 @ =gBackground
-	ldr r0, [r0]
+	ldr r0, [r0] @ gBackground
 	movs r2, #6
 	ldrsh r0, [r0, r2] @ Background.room
 	bl Room_IsBonusRoom
@@ -21014,7 +21014,7 @@ _08069CBC:
 	bl Actor_SetScript
 	ldr r1, _08069CE8 @ =gActorUnfreezeRequest
 	movs r0, #1
-	strb r0, [r1]
+	strb r0, [r1] @ gActorUnfreezeRequest
 	ldr r0, [r6, #0xc] @ Actor.flags
 	movs r1, #1
 	ands r0, r1
@@ -21049,17 +21049,17 @@ _08069CF8:
 	bl Camera_SetStyle
 _08069D0E:
 	ldr r0, _08069D84 @ =gActorUnfreezeRequest
-	ldrb r0, [r0]
+	ldrb r0, [r0] @ gActorUnfreezeRequest
 	cmp r0, #0
 	bne _08069D20
 	ldr r0, _08069D88 @ =gActorFreeze
-	ldrb r0, [r0]
+	ldrb r0, [r0] @ gActorFreeze
 	cmp r0, #0
 	beq _08069D20
 	b _08069E98
 _08069D20:
 	ldr r0, _08069D8C @ =gActorFreezeRequest
-	ldrb r0, [r0]
+	ldrb r0, [r0] @ gActorFreezeRequest
 	cmp r0, #0
 	beq _08069D2A
 	b _08069E98
@@ -21226,7 +21226,7 @@ _08069E5C:
 	movs r2, #0x30
 	bl Actor_SetScriptKeepTime
 	ldr r0, _08069ECC @ =gFrameCount
-	ldr r0, [r0]
+	ldr r0, [r0] @ gFrameCount
 	movs r1, #7
 	ands r0, r1
 	cmp r0, #0
@@ -21267,7 +21267,7 @@ _08069EAE:
 	str r0, [r6, #0x24] @ Actor.contactGroup
 	ldr r1, _08069ED8 @ =gLevelEnding
 	movs r0, #1
-	strb r0, [r1]
+	strb r0, [r1] @ gLevelEnding
 _08069EC0:
 	pop {r4, r5, r6}
 	pop {r0}
@@ -21431,7 +21431,7 @@ _08069FE8:
 	movs r2, #0x30
 	bl Actor_SetScriptKeepTime
 	ldr r0, _0806A040 @ =gFrameCount
-	ldr r0, [r0]
+	ldr r0, [r0] @ gFrameCount
 	movs r1, #7
 	ands r0, r1
 	cmp r0, #0
@@ -21563,7 +21563,7 @@ _0806A0DC:
 	str r6, [r0, #0x1c] @ AnimChannel.time
 	ldr r0, _0806A11C @ =gAnim_Squitter_RunAway
 _0806A0EC:
-	str r0, [r2]
+	str r0, [r2] @ AnimalData.script
 	ldr r0, [r7, #0x18] @ Actor.anim
 	str r6, [r0, #0x1c] @ AnimChannel.time
 _0806A0F2:
@@ -21798,7 +21798,7 @@ Diddy_AnimMove:
 	lsls r0, r0, #2
 	ldr r1, _0806A2AC @ =_0806A2B0
 	adds r0, r0, r1
-	ldr r0, [r0]
+	ldr r0, [r0] @ _0806A2B0[i]
 	mov pc, r0
 _0806A2AC:
 	.word _0806A2B0
@@ -21911,7 +21911,7 @@ _0806A376:
 	ldr r0, [r4, #0x18] @ Actor.anim
 	str r6, [r0, #0x1c] @ AnimChannel.time
 _0806A384:
-	ldr r0, [r2]
+	ldr r0, [r2] @ AnimalData.script
 	ldr r1, _0806A390 @ =gAnim_Rambi_Walk
 	b _0806A3C2
 	.hword 0x0000 @ alignment padding
@@ -21928,7 +21928,7 @@ _0806A394:
 	ldr r0, [r4, #0x18] @ Actor.anim
 	str r6, [r0, #0x1c] @ AnimChannel.time
 _0806A3A2:
-	ldr r0, [r2]
+	ldr r0, [r2] @ AnimalData.script
 	ldr r1, _0806A3AC @ =gAnim_Enguarde_Wait
 	b _0806A3C2
 _0806A3A8:
@@ -21944,12 +21944,12 @@ _0806A3B0:
 	ldr r0, [r4, #0x18] @ Actor.anim
 	str r6, [r0, #0x1c] @ AnimChannel.time
 _0806A3BE:
-	ldr r0, [r2]
+	ldr r0, [r2] @ AnimalData.script
 	ldr r1, _0806A3F8 @ =gAnim_Squitter_RunAway
 _0806A3C2:
 	cmp r0, r1
 	beq _0806A3CC
-	str r1, [r2]
+	str r1, [r2] @ AnimalData.script
 	ldr r0, [r7, #0x18] @ Actor.anim
 	str r6, [r0, #0x1c] @ AnimChannel.time
 _0806A3CC:
@@ -22064,8 +22064,8 @@ _0806A482:
 	ldr r0, [r0] @ KongData.cart
 	ldr r1, [r0, #0x7c] @ Actor.data
 	movs r0, #0
-	str r0, [r1, #0xc]
-	str r0, [r1, #0x10]
+	str r0, [r1, #0xc] @ SkullCartData.cruiseSpeed
+	str r0, [r1, #0x10] @ SkullCartData.speed
 	b _0806A4CE
 	.hword 0x0000 @ alignment padding
 _0806A4AC:
@@ -22125,7 +22125,7 @@ _0806A508:
 	ldr r1, [r4] @ Actor.x
 	asrs r1, r1, #8
 	ldr r0, _0806A56C @ =gBackground
-	ldr r0, [r0]
+	ldr r0, [r0] @ gBackground
 	ldr r0, [r0, #0xc] @ Background.width
 	cmp r1, r0
 	ble _0806A532
@@ -22310,7 +22310,7 @@ _0806A652:
 	lsls r0, r0, #2
 	ldr r1, _0806A678 @ =_0806A67C
 	adds r0, r0, r1
-	ldr r0, [r0]
+	ldr r0, [r0] @ _0806A67C[i]
 	mov pc, r0
 _0806A678:
 	.word _0806A67C
@@ -22362,7 +22362,7 @@ _0806A6CC:
 	str r1, [r0, #0x1c] @ AnimChannel.time
 	ldr r0, _0806A6EC @ =gAnim_Squitter_RunAway
 _0806A6DE:
-	str r0, [r7]
+	str r0, [r7] @ AnimalData.script
 	ldr r0, [r6, #0x18] @ Actor.anim
 	str r1, [r0, #0x1c] @ AnimChannel.time
 	b _0806A710
@@ -22372,11 +22372,11 @@ _0806A6E8:
 _0806A6EC:
 	.word gAnim_Squitter_RunAway
 _0806A6F0:
-	ldr r0, [r7]
+	ldr r0, [r7] @ AnimalData.script
 	ldr r1, _0806A72C @ =gAnim_Squawks_Wait
 	cmp r0, r1
 	beq _0806A700
-	str r1, [r7]
+	str r1, [r7] @ AnimalData.script
 	ldr r1, [r6, #0x18] @ Actor.anim
 	movs r0, #0
 	str r0, [r1, #0x1c] @ AnimChannel.time
@@ -22530,7 +22530,7 @@ _0806A7F8:
 	lsls r0, r0, #2
 	ldr r1, _0806A828 @ =_0806A82C
 	adds r0, r0, r1
-	ldr r0, [r0]
+	ldr r0, [r0] @ _0806A82C[i]
 	mov pc, r0
 _0806A820:
 	.word gAnim_Diddy_TagInSwim
@@ -22614,7 +22614,7 @@ _0806A8A2:
 	lsls r0, r0, #2
 	ldr r1, _0806A8C8 @ =_0806A8CC
 	adds r0, r0, r1
-	ldr r0, [r0]
+	ldr r0, [r0] @ _0806A8CC[i]
 	mov pc, r0
 _0806A8C8:
 	.word _0806A8CC
@@ -22626,26 +22626,26 @@ _0806A8CC: @ jump table
 	.word _0806A914
 	.word _0806A8FC
 _0806A8E4:
-	ldr r0, [r6]
+	ldr r0, [r6] @ AnimalData.script
 	ldr r1, _0806A8EC @ =gAnim_Rambi_Walk
 	b _0806A900
 	.hword 0x0000 @ alignment padding
 _0806A8EC:
 	.word gAnim_Rambi_Walk
 _0806A8F0:
-	ldr r0, [r6]
+	ldr r0, [r6] @ AnimalData.script
 	ldr r1, _0806A8F8 @ =gAnim_Enguarde_Wait
 	b _0806A900
 	.hword 0x0000 @ alignment padding
 _0806A8F8:
 	.word gAnim_Enguarde_Wait
 _0806A8FC:
-	ldr r0, [r6]
+	ldr r0, [r6] @ AnimalData.script
 	ldr r1, _0806A910 @ =gAnim_Squitter_RunAway
 _0806A900:
 	cmp r0, r1
 	beq _0806A92C
-	str r1, [r6]
+	str r1, [r6] @ AnimalData.script
 	ldr r1, [r7, #0x18] @ Actor.anim
 	movs r0, #0
 	str r0, [r1, #0x1c] @ AnimChannel.time
@@ -22654,7 +22654,7 @@ _0806A900:
 _0806A910:
 	.word gAnim_Squitter_RunAway
 _0806A914:
-	ldr r0, [r6]
+	ldr r0, [r6] @ AnimalData.script
 	ldr r2, _0806A948 @ =gAnim_Squawks_Wait
 	cmp r0, r2
 	beq _0806A92C
@@ -22663,7 +22663,7 @@ _0806A914:
 	ldr r0, [r4, #0x18] @ Actor.anim
 	movs r1, #0
 	str r1, [r0, #0x1c] @ AnimChannel.time
-	str r2, [r6]
+	str r2, [r6] @ AnimalData.script
 	ldr r0, [r7, #0x18] @ Actor.anim
 	str r1, [r0, #0x1c] @ AnimChannel.time
 _0806A92C:
@@ -22749,7 +22749,7 @@ _0806A9C0:
 	lsls r0, r0, #1
 	str r0, [r5, #0x24] @ KongData.velX
 	ldr r0, _0806AA0C @ =gBackground
-	ldr r0, [r0]
+	ldr r0, [r0] @ gBackground
 	movs r2, #6
 	ldrsh r0, [r0, r2] @ Background.room
 	cmp r0, #0x57
@@ -22798,7 +22798,7 @@ _0806AA10:
 	bl BonusRoom_Win
 _0806AA2A:
 	ldr r0, _0806AA58 @ =gBackground
-	ldr r0, [r0]
+	ldr r0, [r0] @ gBackground
 	movs r1, #6
 	ldrsh r0, [r0, r1] @ Background.room
 	cmp r0, #0x69
@@ -22858,7 +22858,7 @@ _0806AA7C:
 	lsls r0, r0, #2
 	ldr r1, _0806AAA8 @ =_0806AAAC
 	adds r0, r0, r1
-	ldr r0, [r0]
+	ldr r0, [r0] @ _0806AAAC[i]
 	mov pc, r0
 _0806AAA4:
 	.word 0xFFFFF3FF
@@ -22950,7 +22950,7 @@ _0806AB46:
 	ldr r0, [r2, #4] @ Actor.y
 	str r0, [r7, #4] @ Actor.y
 	movs r0, #0x3e
-	ldrsh r1, [r6, r0]
+	ldrsh r1, [r6, r0] @ AutoFireBarrelData.aimed
 	cmp r1, #0
 	bne _0806AB60
 	b _0806ACB4
@@ -22965,11 +22965,11 @@ _0806AB60:
 	movs r5, #0xc0
 	lsls r5, r5, #2
 _0806AB72:
-	ldr r0, [r6, #0x24]
+	ldr r0, [r6, #0x24] @ AutoFireBarrelData.aimKind
 	cmp r0, #2
 	bne _0806AC22
 	movs r1, #0x30
-	ldrsh r0, [r6, r1]
+	ldrsh r0, [r6, r1] @ AutoFireBarrelData.aimTo
 	cmp r0, #0xe
 	bls _0806AB82
 	b _0806AC98
@@ -22977,7 +22977,7 @@ _0806AB82:
 	lsls r0, r0, #2
 	ldr r1, _0806AB8C @ =_0806AB90
 	adds r0, r0, r1
-	ldr r0, [r0]
+	ldr r0, [r0] @ _0806AB90[i]
 	mov pc, r0
 _0806AB8C:
 	.word _0806AB90
@@ -23149,21 +23149,21 @@ _0806ACB4:
 	str r0, [r7, #0xc] @ Actor.flags
 _0806ACD2:
 	movs r2, #0x36
-	ldrsh r0, [r6, r2]
+	ldrsh r0, [r6, r2] @ AutoFireBarrelData.cameraX
 	cmp r0, #0
 	blt _0806ACFA
 	movs r1, #0x38
-	ldrsh r0, [r6, r1]
+	ldrsh r0, [r6, r1] @ AutoFireBarrelData.cameraY
 	cmp r0, #0
 	blt _0806ACFA
 	adds r1, r4, #0
 	adds r1, #0x80
 	movs r2, #0x36
-	ldrsh r0, [r6, r2]
+	ldrsh r0, [r6, r2] @ AutoFireBarrelData.cameraX
 	str r0, [r1] @ KongData.cameraX
 	adds r1, #4
 	movs r2, #0x38
-	ldrsh r0, [r6, r2]
+	ldrsh r0, [r6, r2] @ AutoFireBarrelData.cameraY
 	str r0, [r1] @ KongData.cameraY
 	movs r0, #9
 	bl Camera_SetStyle
@@ -23184,7 +23184,7 @@ _0806ACFA:
 	str r0, [r2, #0xc] @ Actor.flags
 _0806AD16:
 	ldr r0, _0806AD40 @ =gPartnerData
-	ldr r0, [r0]
+	ldr r0, [r0] @ gPartnerData
 	ldr r1, _0806AD44 @ =0x00000201
 	adds r0, r0, r1
 	movs r1, #0
@@ -23252,7 +23252,7 @@ _0806AD88:
 	ldr r0, [r4, #4] @ Actor.y
 	str r0, [r6, #4] @ Actor.y
 	movs r0, #0xc
-	ldrsh r1, [r7, r0]
+	ldrsh r1, [r7, r0] @ ArrowBarrelData.firing
 	cmp r1, #0
 	beq _0806AE68
 	adds r0, r5, #0
@@ -23273,7 +23273,7 @@ _0806ADB2:
 	lsls r0, r0, #2
 	ldr r1, _0806ADC8 @ =_0806ADCC
 	adds r0, r0, r1
-	ldr r0, [r0]
+	ldr r0, [r0] @ _0806ADCC[i]
 	mov pc, r0
 	.hword 0x0000 @ alignment padding
 _0806ADC8:
@@ -23377,21 +23377,21 @@ _0806AE68:
 	str r0, [r6, #0xc] @ Actor.flags
 _0806AE88:
 	movs r2, #8
-	ldrsh r0, [r7, r2]
+	ldrsh r0, [r7, r2] @ ArrowBarrelData.param4
 	cmp r0, #0
 	blt _0806AEB0
 	movs r1, #0xa
-	ldrsh r0, [r7, r1]
+	ldrsh r0, [r7, r1] @ ArrowBarrelData.param5
 	cmp r0, #0
 	blt _0806AEB0
 	adds r1, r5, #0
 	adds r1, #0x80
 	movs r2, #8
-	ldrsh r0, [r7, r2]
+	ldrsh r0, [r7, r2] @ ArrowBarrelData.param4
 	str r0, [r1] @ KongData.cameraX
 	adds r1, #4
 	movs r2, #0xa
-	ldrsh r0, [r7, r2]
+	ldrsh r0, [r7, r2] @ ArrowBarrelData.param5
 	str r0, [r1] @ KongData.cameraY
 	movs r0, #9
 	bl Camera_SetStyle
@@ -23412,7 +23412,7 @@ _0806AEB0:
 	str r0, [r2, #0xc] @ Actor.flags
 _0806AECC:
 	ldr r0, _0806AEF4 @ =gPartnerData
-	ldr r0, [r0]
+	ldr r0, [r0] @ gPartnerData
 	ldr r1, _0806AEF8 @ =0x00000201
 	adds r0, r0, r1
 	movs r1, #0
@@ -23482,7 +23482,7 @@ _0806AF40:
 	str r0, [r4, #4] @ Actor.y
 	mov r2, r8
 	movs r0, #8
-	ldrsh r1, [r2, r0]
+	ldrsh r1, [r2, r0] @ KongCannonData.firing
 	cmp r1, #0
 	beq _0806AF98
 	adds r0, r5, #0
@@ -23545,7 +23545,7 @@ _0806AFB8:
 	str r0, [r1, #0xc] @ Actor.flags
 _0806AFCC:
 	ldr r0, _0806AFF8 @ =gPartnerData
-	ldr r0, [r0]
+	ldr r0, [r0] @ gPartnerData
 	ldr r2, _0806AFFC @ =0x00000201
 	adds r0, r0, r2
 	movs r1, #0
@@ -23614,7 +23614,7 @@ _0806B040:
 	ldr r0, [r6, #4] @ Actor.y
 	str r0, [r5, #4] @ Actor.y
 	movs r0, #0xc
-	ldrsh r1, [r7, r0]
+	ldrsh r1, [r7, r0] @ KongBarrelData.fire
 	cmp r1, #0
 	beq _0806B110
 	adds r0, r4, #0
@@ -23635,7 +23635,7 @@ _0806B06A:
 	lsls r0, r0, #2
 	ldr r1, _0806B080 @ =_0806B084
 	adds r0, r0, r1
-	ldr r0, [r0]
+	ldr r0, [r0] @ _0806B084[i]
 	mov pc, r0
 	.hword 0x0000 @ alignment padding
 _0806B080:
@@ -23731,21 +23731,21 @@ _0806B110:
 	str r0, [r5, #0xc] @ Actor.flags
 _0806B130:
 	movs r2, #8
-	ldrsh r0, [r7, r2]
+	ldrsh r0, [r7, r2] @ KongBarrelData.cameraX
 	cmp r0, #0
 	blt _0806B158
 	movs r1, #0xa
-	ldrsh r0, [r7, r1]
+	ldrsh r0, [r7, r1] @ KongBarrelData.cameraY
 	cmp r0, #0
 	blt _0806B158
 	adds r1, r4, #0
 	adds r1, #0x80
 	movs r2, #8
-	ldrsh r0, [r7, r2]
+	ldrsh r0, [r7, r2] @ KongBarrelData.cameraX
 	str r0, [r1] @ KongData.cameraX
 	adds r1, #4
 	movs r2, #0xa
-	ldrsh r0, [r7, r2]
+	ldrsh r0, [r7, r2] @ KongBarrelData.cameraY
 	str r0, [r1] @ KongData.cameraY
 	movs r0, #9
 	bl Camera_SetStyle
@@ -23766,7 +23766,7 @@ _0806B158:
 	str r0, [r2, #0xc] @ Actor.flags
 _0806B174:
 	ldr r0, _0806B19C @ =gPartnerData
-	ldr r0, [r0]
+	ldr r0, [r0] @ gPartnerData
 	ldr r1, _0806B1A0 @ =0x00000201
 	adds r0, r0, r1
 	movs r1, #0
@@ -23824,7 +23824,7 @@ _0806B1D4:
 	ldr r0, [r2, #4] @ Actor.y
 	str r0, [r7, #4] @ Actor.y
 	movs r3, #0xe
-	ldrsh r0, [r6, r3]
+	ldrsh r0, [r6, r3] @ ReturnBarrelData.firing
 	cmp r0, #0
 	bne _0806B1EE
 	b _0806B424
@@ -23840,7 +23840,7 @@ _0806B1F6:
 	movs r1, #1
 	strb r1, [r0] @ KongData.blasted
 	movs r3, #0xa
-	ldrsh r0, [r6, r3]
+	ldrsh r0, [r6, r3] @ ReturnBarrelData.param5
 	cmp r0, #0
 	bne _0806B21C
 	adds r0, r5, #0
@@ -23855,11 +23855,11 @@ _0806B1F6:
 	b _0806B220
 _0806B21C:
 	movs r0, #0xa
-	ldrsh r4, [r6, r0]
+	ldrsh r4, [r6, r0] @ ReturnBarrelData.param5
 _0806B220:
-	ldrh r1, [r6, #0xc]
+	ldrh r1, [r6, #0xc] @ ReturnBarrelData.param6
 	movs r3, #0xc
-	ldrsh r0, [r6, r3]
+	ldrsh r0, [r6, r3] @ ReturnBarrelData.param6
 	cmp r0, #0
 	blt _0806B260
 	rsbs r4, r4, #0
@@ -23870,12 +23870,12 @@ _0806B220:
 	lsrs r0, r0, #0x17
 	adds r0, r0, r2
 	movs r6, #0
-	ldrsh r3, [r0, r6]
+	ldrsh r3, [r0, r6] @ gSineTable[i]
 	lsls r1, r1, #0x18
 	lsrs r1, r1, #0x17
 	adds r1, r1, r2
 	movs r2, #0
-	ldrsh r0, [r1, r2]
+	ldrsh r0, [r1, r2] @ gSineTable[i]
 	muls r0, r4, r0
 	rsbs r0, r0, #0
 	asrs r0, r0, #8
@@ -23891,13 +23891,13 @@ _0806B25C:
 	.word gSineTable
 _0806B260:
 	movs r3, #8
-	ldrsh r0, [r6, r3]
+	ldrsh r0, [r6, r3] @ ReturnBarrelData.param4
 	cmp r0, #0
 	bne _0806B26A
 	b _0806B37E
 _0806B26A:
 	movs r1, #2
-	ldrsh r0, [r6, r1]
+	ldrsh r0, [r6, r1] @ ReturnBarrelData.param1
 	cmp r0, #0xf
 	bls _0806B274
 	b _0806B408
@@ -23905,7 +23905,7 @@ _0806B274:
 	lsls r0, r0, #2
 	ldr r1, _0806B280 @ =_0806B284
 	adds r0, r0, r1
-	ldr r0, [r0]
+	ldr r0, [r0] @ _0806B284[i]
 	mov pc, r0
 	.hword 0x0000 @ alignment padding
 _0806B280:
@@ -24041,7 +24041,7 @@ _0806B37E:
 	lsls r0, r0, #2
 	ldr r1, _0806B394 @ =_0806B398
 	adds r0, r0, r1
-	ldr r0, [r0]
+	ldr r0, [r0] @ _0806B398[i]
 	mov pc, r0
 	.hword 0x0000 @ alignment padding
 _0806B394:
@@ -24151,7 +24151,7 @@ _0806B44A:
 	str r0, [r4, #0xc] @ Actor.flags
 _0806B45E:
 	ldr r0, _0806B484 @ =gPartnerData
-	ldr r0, [r0]
+	ldr r0, [r0] @ gPartnerData
 	ldr r6, _0806B488 @ =0x00000201
 	adds r0, r0, r6
 	movs r1, #0
@@ -24193,7 +24193,7 @@ Diddy_StateToAnimal:
 	adds r0, #0x94
 	str r1, [r0] @ KongData.rollingOnBarrel
 	ldr r0, _0806B52C @ =gPlayerData
-	ldr r0, [r0]
+	ldr r0, [r0] @ gPlayerData
 	movs r1, #0xbc
 	lsls r1, r1, #1
 	adds r0, r0, r1
@@ -24227,7 +24227,7 @@ _0806B4E2:
 	str r0, [r5, #4] @ Actor.y
 	mov r0, r8
 	movs r1, #8
-	ldrsh r2, [r0, r1]
+	ldrsh r2, [r0, r1] @ AnimalBarrelData.entered
 	cmp r2, #0
 	beq _0806B5E8
 	ldr r0, [r6] @ Actor.x
@@ -24249,7 +24249,7 @@ _0806B4E2:
 	lsls r0, r0, #2
 	ldr r1, _0806B534 @ =_0806B538
 	adds r0, r0, r1
-	ldr r0, [r0]
+	ldr r0, [r0] @ _0806B538[i]
 	mov pc, r0
 	.hword 0x0000 @ alignment padding
 _0806B52C:
@@ -24302,7 +24302,7 @@ _0806B57E:
 	ldr r2, _0806B5E0 @ =gActors
 	movs r1, #0x9c
 	muls r1, r0, r1
-	ldr r0, [r2]
+	ldr r0, [r2] @ gActors
 	adds r0, r0, r1
 	bl Player_TransformIntoAnimal
 	ldr r0, [r6] @ Actor.x
@@ -24350,7 +24350,7 @@ _0806B5E8:
 	ands r0, r1
 	str r0, [r5, #0xc] @ Actor.flags
 	ldr r0, _0806B618 @ =gPartnerData
-	ldr r0, [r0]
+	ldr r0, [r0] @ gPartnerData
 	ldr r1, _0806B61C @ =0x00000201
 	adds r0, r0, r1
 	strb r2, [r0] @ KongData.followPaused
@@ -24414,7 +24414,7 @@ _0806B65E:
 	ldr r0, [r5, #4] @ Actor.y
 	str r0, [r6, #4] @ Actor.y
 	movs r2, #1
-	ldr r0, [r7, #0x1c]
+	ldr r0, [r7, #0x1c] @ BarrelCannonData.aimKind
 	cmp r0, #2
 	bne _0806B688
 	ldr r0, [r5, #0x18] @ Actor.anim
@@ -24422,7 +24422,7 @@ _0806B65E:
 	lsls r0, r0, #0x10
 	asrs r0, r0, #0x18
 	movs r3, #0x2a
-	ldrsh r1, [r7, r3]
+	ldrsh r1, [r7, r3] @ BarrelCannonData.aimTo
 	cmp r0, r1
 	beq _0806B688
 	movs r2, #0
@@ -24456,11 +24456,11 @@ _0806B6A6:
 	lsls r3, r3, #2
 _0806B6B8:
 	movs r1, #0x34
-	ldrsh r0, [r7, r1]
+	ldrsh r0, [r7, r1] @ BarrelCannonData.param1
 	muls r0, r3, r0
 	asrs r3, r0, #8
 	movs r2, #0x3a
-	ldrsh r1, [r7, r2]
+	ldrsh r1, [r7, r2] @ BarrelCannonData.waitTime
 	movs r0, #1
 	rsbs r0, r0, #0
 	cmp r1, r0
@@ -24608,21 +24608,21 @@ _0806B7AC:
 	str r0, [r1, #0xc] @ Actor.flags
 _0806B7D4:
 	movs r2, #0x30
-	ldrsh r0, [r7, r2]
+	ldrsh r0, [r7, r2] @ BarrelCannonData.cameraY
 	cmp r0, #0
 	blt _0806B7FC
 	movs r3, #0x32
-	ldrsh r0, [r7, r3]
+	ldrsh r0, [r7, r3] @ BarrelCannonData.param0
 	cmp r0, #0
 	blt _0806B7FC
 	adds r1, r4, #0
 	adds r1, #0x80
 	movs r2, #0x30
-	ldrsh r0, [r7, r2]
+	ldrsh r0, [r7, r2] @ BarrelCannonData.cameraY
 	str r0, [r1] @ KongData.cameraX
 	adds r1, #4
 	movs r3, #0x32
-	ldrsh r0, [r7, r3]
+	ldrsh r0, [r7, r3] @ BarrelCannonData.param0
 	str r0, [r1] @ KongData.cameraY
 	movs r0, #9
 	bl Camera_SetStyle
@@ -24643,7 +24643,7 @@ _0806B7FC:
 	str r0, [r3, #0xc] @ Actor.flags
 _0806B818:
 	ldr r0, _0806B840 @ =gPartnerData
-	ldr r0, [r0]
+	ldr r0, [r0] @ gPartnerData
 	ldr r1, _0806B844 @ =0x00000201
 	adds r0, r0, r1
 	movs r1, #0
@@ -24719,11 +24719,11 @@ _0806B886:
 	cmp r0, #0
 	bne _0806B8B2
 	movs r1, #0x34
-	ldrsh r0, [r6, r1]
+	ldrsh r0, [r6, r1] @ RotatableBarrelData.fired
 	cmp r0, #0
 	beq _0806B984
 _0806B8B2:
-	ldr r6, [r6, #0x30]
+	ldr r6, [r6, #0x30] @ RotatableBarrelData.aimAny
 	adds r0, r5, #0
 	str r2, [sp]
 	bl Barrel_GetAimDir8
@@ -24855,21 +24855,21 @@ _0806B984:
 	str r0, [r2, #0xc] @ Actor.flags
 _0806B9A6:
 	movs r1, #0x2c
-	ldrsh r0, [r6, r1]
+	ldrsh r0, [r6, r1] @ RotatableBarrelData.cameraX
 	cmp r0, #0
 	blt _0806B9CE
 	movs r2, #0x2e
-	ldrsh r0, [r6, r2]
+	ldrsh r0, [r6, r2] @ RotatableBarrelData.cameraY
 	cmp r0, #0
 	blt _0806B9CE
 	adds r1, r4, #0
 	adds r1, #0x80
 	movs r2, #0x2c
-	ldrsh r0, [r6, r2]
+	ldrsh r0, [r6, r2] @ RotatableBarrelData.cameraX
 	str r0, [r1] @ KongData.cameraX
 	adds r1, #4
 	movs r2, #0x2e
-	ldrsh r0, [r6, r2]
+	ldrsh r0, [r6, r2] @ RotatableBarrelData.cameraY
 	str r0, [r1] @ KongData.cameraY
 	movs r0, #9
 	bl Camera_SetStyle
@@ -24892,7 +24892,7 @@ _0806B9EA:
 	movs r0, #0xc
 	str r0, [r7, #0x24] @ Actor.contactGroup
 	ldr r0, _0806BA18 @ =gPartnerData
-	ldr r0, [r0]
+	ldr r0, [r0] @ gPartnerData
 	ldr r1, _0806BA1C @ =0x00000201
 	adds r0, r0, r1
 	movs r1, #0
@@ -24969,11 +24969,11 @@ _0806BA62:
 	cmp r0, #0
 	bne _0806BA8A
 	movs r1, #0x14
-	ldrsh r0, [r6, r1]
+	ldrsh r0, [r6, r1] @ SteerableBarrelData.riding
 	cmp r0, #0
 	beq _0806BB5C
 _0806BA8A:
-	ldr r6, [r6, #0x10]
+	ldr r6, [r6, #0x10] @ SteerableBarrelData.param4
 	adds r0, r5, #0
 	str r2, [sp]
 	bl Barrel_GetAimDir8
@@ -25311,7 +25311,7 @@ _0806BCE4:
 	movs r0, #0xc
 	str r0, [r7, #0x24] @ Actor.contactGroup
 	ldr r0, _0806BD10 @ =gPartnerData
-	ldr r0, [r0]
+	ldr r0, [r0] @ gPartnerData
 	ldr r1, _0806BD14 @ =0x00000201
 	adds r0, r0, r1
 	movs r1, #0
@@ -25370,7 +25370,7 @@ _0806BD36:
 	lsls r0, r0, #2
 	ldr r1, _0806BD5C @ =_0806BD60
 	adds r0, r0, r1
-	ldr r0, [r0]
+	ldr r0, [r0] @ _0806BD60[i]
 	mov pc, r0
 _0806BD5C:
 	.word _0806BD60
@@ -25441,7 +25441,7 @@ _0806BDD8:
 	str r1, [r0, #0x1c] @ AnimChannel.time
 	ldr r0, _0806BDFC @ =gAnim_Squawks_Blasted
 _0806BDE4:
-	str r0, [r7]
+	str r0, [r7] @ AnimalData.script
 	ldr r0, [r6, #0x18] @ Actor.anim
 	str r1, [r0, #0x1c] @ AnimChannel.time
 	ldr r0, [r6, #0xc] @ Actor.flags
@@ -25477,7 +25477,7 @@ _0806BE08:
 	strh r0, [r1] @ KongData.jumpCameraStyle
 _0806BE26:
 	ldr r0, _0806BE7C @ =gBackground
-	ldr r0, [r0]
+	ldr r0, [r0] @ gBackground
 	movs r1, #6
 	ldrsh r0, [r0, r1] @ Background.room
 	cmp r0, #9
@@ -25673,7 +25673,7 @@ _0806BF98:
 	str r0, [r4, #0x24] @ KongData.velX
 _0806BF9C:
 	ldr r0, _0806BFCC @ =gPartnerData
-	ldr r1, [r0]
+	ldr r1, [r0] @ gPartnerData
 	ldr r0, [r4, #0x24] @ KongData.velX
 	str r0, [r1, #0x24] @ KongData.velX
 _0806BFA4:
@@ -25693,7 +25693,7 @@ _0806BFA4:
 	lsls r0, r0, #2
 	ldr r1, _0806BFD0 @ =_0806BFD4
 	adds r0, r0, r1
-	ldr r0, [r0]
+	ldr r0, [r0] @ _0806BFD4[i]
 	mov pc, r0
 _0806BFC8:
 	.word 0xFFFFFE70
@@ -25797,7 +25797,7 @@ _0806C080:
 	ldr r0, [r0] @ KongData.animal
 	cmp r0, #0
 	beq _0806C0A2
-	ldr r1, [r7]
+	ldr r1, [r7] @ AnimalData.script
 	adds r0, r6, #0
 	movs r2, #0
 	bl Actor_SetScriptKeepTime
@@ -25940,7 +25940,7 @@ _0806C1A0:
 	bl Camera_SetStyle
 _0806C1A6:
 	ldr r0, _0806C214 @ =gBackground
-	ldr r0, [r0]
+	ldr r0, [r0] @ gBackground
 	movs r2, #6
 	ldrsh r0, [r0, r2] @ Background.room
 	cmp r0, #0xe
@@ -25953,7 +25953,7 @@ _0806C1A6:
 	cmp r2, #0
 	bne _0806C206
 	ldr r0, _0806C218 @ =gPlayerData
-	ldr r0, [r0]
+	ldr r0, [r0] @ gPlayerData
 	movs r1, #0xb5
 	lsls r1, r1, #1
 	adds r0, r0, r1
@@ -26057,7 +26057,7 @@ _0806C26C:
 	movs r0, #0xb
 	bl Camera_SetStyle
 	ldr r0, _0806C2A4 @ =gPartnerData
-	ldr r0, [r0]
+	ldr r0, [r0] @ gPartnerData
 	ldr r1, _0806C2A8 @ =0x00000202
 	adds r0, r0, r1
 	movs r1, #1
@@ -26094,7 +26094,7 @@ Diddy_StateClimbGhostRope:
 	str r0, [r4, #0x58] @ KongData.script
 	ldr r0, [r5, #0x18] @ Actor.anim
 	str r3, [r0, #0x1c] @ AnimChannel.time
-	ldr r0, [r2]
+	ldr r0, [r2] @ Actor.x
 	str r0, [r5] @ Actor.x
 	str r3, [r4, #0x24] @ KongData.velX
 	str r3, [r4, #0x28] @ KongData.velY
@@ -26135,7 +26135,7 @@ _0806C2DC:
 	adds r1, r4, #0
 	bl CallViaR2
 	ldr r0, _0806C344 @ =gPartnerData
-	ldr r0, [r0]
+	ldr r0, [r0] @ gPartnerData
 	ldr r1, _0806C348 @ =0x00000201
 	adds r0, r0, r1
 	ldrb r0, [r0] @ KongData.followPaused
@@ -26160,20 +26160,20 @@ _0806C34C:
 _0806C350:
 	.word gPlayerHistoryWrite
 _0806C354:
-	ldr r1, [r4]
-	ldr r0, [r5]
+	ldr r1, [r4] @ gPlayerHistoryRead
+	ldr r0, [r5] @ gPlayerHistoryWrite
 	cmp r1, r0
 	bne _0806C35E
 	b _0806C5A6
 _0806C35E:
-	ldr r1, [r4]
+	ldr r1, [r4] @ gPlayerHistoryRead
 	ldr r0, [r1, #4] @ HistoryEntry.action
 	cmp r0, #8
 	bne _0806C368
 	b _0806C5A6
 _0806C368:
 	ldr r0, _0806C37C @ =gFrameCount
-	ldr r0, [r0]
+	ldr r0, [r0] @ gFrameCount
 	strh r0, [r1, #0x12] @ HistoryEntry.frame
 	movs r0, #2
 	str r0, [r1] @ HistoryEntry.status
@@ -26185,7 +26185,7 @@ _0806C37C:
 	.word gFrameCount
 _0806C380:
 	mov r2, r8
-	ldr r1, [r2, #0xc]
+	ldr r1, [r2, #0xc] @ Actor.flags
 	movs r0, #0xc0
 	lsls r0, r0, #4
 	ands r1, r0
@@ -26202,7 +26202,7 @@ _0806C380:
 	adds r1, r4, #0
 	bl CallViaR2
 	ldr r0, _0806C3C0 @ =gPartnerData
-	ldr r0, [r0]
+	ldr r0, [r0] @ gPartnerData
 	ldr r1, _0806C3C4 @ =0x00000201
 	adds r0, r0, r1
 	ldrb r0, [r0] @ KongData.followPaused
@@ -26225,20 +26225,20 @@ _0806C3C8:
 _0806C3CC:
 	.word gPlayerHistoryWrite
 _0806C3D0:
-	ldr r1, [r4]
-	ldr r0, [r5]
+	ldr r1, [r4] @ gPlayerHistoryRead
+	ldr r0, [r5] @ gPlayerHistoryWrite
 	cmp r1, r0
 	bne _0806C3DA
 	b _0806C5A6
 _0806C3DA:
-	ldr r1, [r4]
+	ldr r1, [r4] @ gPlayerHistoryRead
 	ldr r0, [r1, #4] @ HistoryEntry.action
 	cmp r0, #0xf
 	bne _0806C3E4
 	b _0806C5A6
 _0806C3E4:
 	ldr r0, _0806C3F8 @ =gFrameCount
-	ldr r0, [r0]
+	ldr r0, [r0] @ gFrameCount
 	strh r0, [r1, #0x12] @ HistoryEntry.frame
 	movs r0, #2
 	str r0, [r1] @ HistoryEntry.status
@@ -26406,7 +26406,7 @@ _0806C50C:
 	ldr r0, _0806C530 @ =0xFFFFFF00
 	adds r2, r2, r0
 	mov r1, r8
-	ldr r0, [r1, #0x5c]
+	ldr r0, [r1, #0x5c] @ Actor.bounds.top
 	cmp r2, r0
 	bge _0806C5D0
 	str r0, [r5, #4] @ Actor.y
@@ -26422,7 +26422,7 @@ _0806C534:
 	cmp r1, #0
 	ble _0806C5D0
 	mov r1, r8
-	ldr r0, [r1, #0x60]
+	ldr r0, [r1, #0x60] @ Actor.bounds.bottom
 	cmp r2, r0
 	ble _0806C5D0
 	movs r2, #0x9c
@@ -26437,7 +26437,7 @@ _0806C534:
 	adds r1, r4, #0
 	bl CallViaR2
 	ldr r0, _0806C574 @ =gPartnerData
-	ldr r0, [r0]
+	ldr r0, [r0] @ gPartnerData
 	ldr r1, _0806C578 @ =0x00000201
 	adds r0, r0, r1
 	ldrb r0, [r0] @ KongData.followPaused
@@ -26460,17 +26460,17 @@ _0806C57C:
 _0806C580:
 	.word gPlayerHistoryWrite
 _0806C584:
-	ldr r1, [r4]
-	ldr r0, [r5]
+	ldr r1, [r4] @ gPlayerHistoryRead
+	ldr r0, [r5] @ gPlayerHistoryWrite
 	cmp r1, r0
 	beq _0806C5A6
 _0806C58C:
-	ldr r1, [r4]
+	ldr r1, [r4] @ gPlayerHistoryRead
 	ldr r0, [r1, #4] @ HistoryEntry.action
 	cmp r0, #0xf
 	beq _0806C5A6
 	ldr r0, _0806C5C0 @ =gFrameCount
-	ldr r0, [r0]
+	ldr r0, [r0] @ gFrameCount
 	strh r0, [r1, #0x12] @ HistoryEntry.frame
 	movs r0, #2
 	str r0, [r1] @ HistoryEntry.status
@@ -26479,14 +26479,14 @@ _0806C58C:
 	beq _0806C584
 _0806C5A6:
 	ldr r0, _0806C5C4 @ =gPartnerActor
-	ldr r0, [r0]
+	ldr r0, [r0] @ gPartnerActor
 	ldr r1, [r0, #0x20] @ Actor.state
 	ldr r0, _0806C5C8 @ =DiddyPartner_StateCatchUp+1
 	cmp r1, r0
 	bne _0806C682
 	bl PlayerHistory_StepBack
 	ldr r0, _0806C5CC @ =gPlayerHistoryRead
-	ldr r1, [r0]
+	ldr r1, [r0] @ gPlayerHistoryRead
 	movs r0, #3
 	str r0, [r1] @ HistoryEntry.status
 	b _0806C682
@@ -28352,7 +28352,7 @@ Diddy_StateClimbCattail:
 	str r0, [r4, #0x58] @ KongData.script
 	ldr r0, [r6, #0x18] @ Actor.anim
 	str r5, [r0, #0x1c] @ AnimChannel.time
-	ldr r0, [r2]
+	ldr r0, [r2] @ Actor.x
 	str r0, [r6] @ Actor.x
 	adds r0, r6, #0
 	movs r1, #0x31
@@ -28555,7 +28555,7 @@ _0806D4E4:
 	ldr r1, _0806D500 @ =0xFFFFFF00
 	adds r0, r0, r1
 	mov r2, r8
-	ldr r1, [r2, #0x5c]
+	ldr r1, [r2, #0x5c] @ Actor.bounds.top
 	cmp r0, r1
 	bge _0806D516
 	b _0806D510
@@ -28567,7 +28567,7 @@ _0806D504:
 	cmp r1, #0
 	ble _0806D516
 	mov r2, r8
-	ldr r1, [r2, #0x60]
+	ldr r1, [r2, #0x60] @ Actor.bounds.bottom
 	cmp r0, r1
 	ble _0806D516
 _0806D510:
@@ -28688,7 +28688,7 @@ Diddy_StateFallInPit:
 	cmp r0, #2
 	beq _0806D636
 	ldr r0, _0806D624 @ =gBackground
-	ldr r0, [r0]
+	ldr r0, [r0] @ gBackground
 	movs r1, #6
 	ldrsh r0, [r0, r1] @ Background.room
 	bl Room_IsBonusRoom
@@ -28784,7 +28784,7 @@ _0806D6AC:
 	str r5, [r4, #0x6c] @ Actor.collisionMask
 	ldr r1, _0806D6D4 @ =gLevelEnding
 	movs r0, #1
-	strb r0, [r1]
+	strb r0, [r1] @ gLevelEnding
 	adds r0, r4, #0
 	movs r1, #0x4b
 	bl Player_RecordAction
@@ -28807,7 +28807,7 @@ Diddy_StateFallInPitSkullCart:
 	cmp r0, #0
 	bne _0806D706
 	ldr r0, _0806D744 @ =gBackground
-	ldr r0, [r0]
+	ldr r0, [r0] @ gBackground
 	movs r1, #6
 	ldrsh r0, [r0, r1] @ Background.room
 	bl Room_IsBonusRoom
@@ -28844,7 +28844,7 @@ _0806D72A:
 	str r0, [r4, #0x6c] @ Actor.collisionMask
 	ldr r1, _0806D74C @ =gLevelEnding
 	movs r0, #1
-	strb r0, [r1]
+	strb r0, [r1] @ gLevelEnding
 	adds r0, r4, #0
 	movs r1, #0x4c
 	bl Player_RecordAction
@@ -28999,7 +28999,7 @@ _0806D840:
 	cmp r0, #0
 	beq _0806D8A0
 _0806D85A:
-	ldr r1, [r7]
+	ldr r1, [r7] @ AnimalData.script
 	ldr r0, _0806D86C @ =gAnim_Rambi_RunAway
 	cmp r1, r0
 	beq _0806D8A0
@@ -29070,7 +29070,7 @@ _0806D8CC:
 	movs r0, #0
 	str r0, [r5, #0x24] @ KongData.velX
 	ldr r0, _0806D8F8 @ =gPlayerData
-	ldr r0, [r0]
+	ldr r0, [r0] @ gPlayerData
 	movs r1, #0x87
 	lsls r1, r1, #2
 	adds r0, r0, r1
@@ -29097,7 +29097,7 @@ _0806D914:
 _0806D918:
 	str r4, [r5, #0x24] @ KongData.velX
 	ldr r0, _0806D9A8 @ =gPlayerData
-	ldr r0, [r0]
+	ldr r0, [r0] @ gPlayerData
 	movs r2, #0x87
 	lsls r2, r2, #2
 	adds r0, r0, r2
@@ -29137,7 +29137,7 @@ _0806D940:
 	movs r0, #0
 	str r0, [r1, #0x1c] @ AnimChannel.time
 _0806D96C:
-	ldr r1, [r7]
+	ldr r1, [r7] @ AnimalData.script
 	ldr r2, _0806D9BC @ =gAnim_Rambi_Idle_1
 	cmp r1, r2
 	beq _0806D98A
@@ -29147,7 +29147,7 @@ _0806D96C:
 	ldr r0, _0806D9C4 @ =gAnim_Rambi_Landing_1
 	cmp r1, r0
 	beq _0806D98A
-	str r2, [r7]
+	str r2, [r7] @ AnimalData.script
 	mov r0, r8
 	ldr r1, [r0, #0x18] @ Actor.anim
 	movs r0, #0
@@ -29161,7 +29161,7 @@ _0806D98A:
 	adds r1, r4, #0
 	movs r2, #0x20
 	bl Actor_SetScriptKeepTime
-	ldr r1, [r7]
+	ldr r1, [r7] @ AnimalData.script
 	mov r0, r8
 	movs r2, #0x20
 	bl Actor_SetScriptKeepTime
@@ -29247,7 +29247,7 @@ _0806DA40:
 	ldr r0, _0806DA90 @ =gAnim_Diddy_Blasted_2
 	cmp r1, r0
 	beq _0806DA54
-	ldr r1, [r7]
+	ldr r1, [r7] @ AnimalData.script
 	ldr r0, _0806DA94 @ =gAnim_Rambi_ChargeUp_1
 	cmp r1, r0
 	beq _0806DA54
@@ -29260,7 +29260,7 @@ _0806DA54:
 	movs r1, #0
 	str r1, [r0, #0x1c] @ AnimChannel.time
 	ldr r0, _0806DA9C @ =gAnim_Rambi_Idle_1
-	str r0, [r7]
+	str r0, [r7] @ AnimalData.script
 	mov r2, r8
 	ldr r0, [r2, #0x18] @ Actor.anim
 	str r1, [r0, #0x1c] @ AnimChannel.time
@@ -29347,7 +29347,7 @@ Diddy_StateRambiWalk:
 	ldr r0, [r5, #0x18] @ Actor.anim
 	str r2, [r0, #0x1c] @ AnimChannel.time
 	ldr r0, _0806DB40 @ =gAnim_Rambi_Walk
-	str r0, [r7]
+	str r0, [r7] @ AnimalData.script
 	mov r3, r8
 	ldr r0, [r3, #0x18] @ Actor.anim
 	str r2, [r0, #0x1c] @ AnimChannel.time
@@ -29461,7 +29461,7 @@ _0806DBBC:
 	cmp r0, #0
 	beq _0806DBE8
 _0806DBD4:
-	ldr r1, [r7]
+	ldr r1, [r7] @ AnimalData.script
 	ldr r0, _0806DBE0 @ =gAnim_Rambi_RunAway
 	cmp r1, r0
 	beq _0806DBE8
@@ -29580,7 +29580,7 @@ _0806DC9E:
 	movs r1, #0
 	str r1, [r0, #0x1c] @ AnimChannel.time
 	ldr r0, _0806DCCC @ =gAnim_Rambi_RunAway
-	str r0, [r7]
+	str r0, [r7] @ AnimalData.script
 	mov r3, r8
 	ldr r0, [r3, #0x18] @ Actor.anim
 	str r1, [r0, #0x1c] @ AnimChannel.time
@@ -29612,7 +29612,7 @@ _0806DCD4:
 	movs r1, #0
 	str r1, [r0, #0x1c] @ AnimChannel.time
 	ldr r0, _0806DCF8 @ =gAnim_Rambi_Walk
-	str r0, [r7]
+	str r0, [r7] @ AnimalData.script
 	mov r2, r8
 	ldr r0, [r2, #0x18] @ Actor.anim
 	b _0806DD32
@@ -29643,7 +29643,7 @@ _0806DD14:
 	movs r1, #0
 	str r1, [r0, #0x1c] @ AnimChannel.time
 	ldr r0, _0806DD70 @ =gAnim_Rambi_Walk
-	str r0, [r7]
+	str r0, [r7] @ AnimalData.script
 	mov r3, r8
 	ldr r0, [r3, #0x18] @ Actor.anim
 _0806DD32:
@@ -29715,7 +29715,7 @@ _0806DDB0:
 	asrs r0, r0, #8
 	bl Abs
 	adds r2, r0, #0
-	ldr r1, [r7]
+	ldr r1, [r7] @ AnimalData.script
 	adds r0, r5, #0
 	bl Actor_SetScriptKeepTime
 	ldr r0, [r5, #0xc] @ Actor.flags
@@ -29762,7 +29762,7 @@ Diddy_StateRambiRun:
 _0806DE0C:
 	str r3, [r4, #0x58] @ KongData.script
 	ldr r0, _0806DE48 @ =gAnim_Rambi_Charge
-	str r0, [r7]
+	str r0, [r7] @ AnimalData.script
 _0806DE12:
 	ldr r0, [r5, #0x78] @ Actor.timer
 	cmp r0, #0
@@ -29837,7 +29837,7 @@ _0806DE86:
 	cmp r0, #0
 	beq _0806DEB8
 _0806DE9E:
-	ldr r1, [r7]
+	ldr r1, [r7] @ AnimalData.script
 	ldr r0, _0806DEB0 @ =gAnim_Rambi_RunAway
 	cmp r1, r0
 	beq _0806DEB8
@@ -30003,7 +30003,7 @@ _0806DFBE:
 	movs r1, #0
 	str r1, [r0, #0x1c] @ AnimChannel.time
 	ldr r0, _0806DFF0 @ =gAnim_Rambi_RunAway
-	str r0, [r7]
+	str r0, [r7] @ AnimalData.script
 	mov r2, r8
 	ldr r0, [r2, #0x18] @ Actor.anim
 	str r1, [r0, #0x1c] @ AnimChannel.time
@@ -30062,7 +30062,7 @@ _0806E03C:
 	movs r1, #0
 	str r1, [r0, #0x1c] @ AnimChannel.time
 	ldr r0, _0806E088 @ =gAnim_Rambi_Charge
-	str r0, [r7]
+	str r0, [r7] @ AnimalData.script
 	mov r2, r8
 	ldr r0, [r2, #0x18] @ Actor.anim
 	str r1, [r0, #0x1c] @ AnimChannel.time
@@ -30184,7 +30184,7 @@ _0806E11A:
 	asrs r0, r0, #8
 	bl Abs
 	adds r2, r0, #0
-	ldr r1, [r7]
+	ldr r1, [r7] @ AnimalData.script
 	adds r0, r5, #0
 	bl Actor_SetScriptKeepTime
 	ldr r0, [r5, #0xc] @ Actor.flags
@@ -30249,7 +30249,7 @@ _0806E18E:
 	ldr r0, [r2, #0x18] @ Actor.anim
 	str r1, [r0, #0x1c] @ AnimChannel.time
 	ldr r0, _0806E1A4 @ =gAnim_Rambi_Landing_2
-	str r0, [r5]
+	str r0, [r5] @ AnimalData.script
 	b _0806E1AE
 	.hword 0x0000 @ alignment padding
 _0806E1A0:
@@ -30268,7 +30268,7 @@ _0806E1AE:
 	cmp r1, r0
 	bne _0806E1E0
 _0806E1BA:
-	ldr r1, [r5]
+	ldr r1, [r5] @ AnimalData.script
 	adds r0, r2, #0
 	movs r2, #0x40
 	bl Actor_SetScript
@@ -30398,7 +30398,7 @@ _0806E296:
 	movs r1, #0
 	str r1, [r0, #0x1c] @ AnimChannel.time
 	ldr r0, _0806E2E0 @ =gAnim_Rambi_Landing_1
-	str r0, [r7]
+	str r0, [r7] @ AnimalData.script
 	ldr r0, [r6, #0x18] @ Actor.anim
 	str r1, [r0, #0x1c] @ AnimChannel.time
 	ldr r0, [r5, #4] @ Actor.y
@@ -30607,7 +30607,7 @@ _0806E422:
 	cmp r1, r0
 	bne _0806E450
 _0806E430:
-	ldr r1, [r7]
+	ldr r1, [r7] @ AnimalData.script
 	adds r0, r6, #0
 	movs r2, #0x80
 	bl Actor_SetScript
@@ -30682,7 +30682,7 @@ Diddy_StateRambiAttack:
 	ldr r0, [r5, #0x18] @ Actor.anim
 	str r1, [r0, #0x1c] @ AnimChannel.time
 	ldr r0, _0806E52C @ =gAnim_Rambi_Attack
-	str r0, [r2]
+	str r0, [r2] @ AnimalData.script
 	ldr r0, [r7, #0x18] @ Actor.anim
 	str r1, [r0, #0x1c] @ AnimChannel.time
 	bl Player_IsAwayFromMoveTarget
@@ -30801,7 +30801,7 @@ _0806E5A0:
 	movs r2, #0x80
 	bl Actor_SetScript
 	mov r0, r8
-	ldr r1, [r0]
+	ldr r1, [r0] @ AnimalData.script
 	adds r0, r7, #0
 	movs r2, #0x80
 	bl Actor_SetScript
@@ -30830,7 +30830,7 @@ _0806E5A0:
 	str r6, [r0, #0x1c] @ AnimChannel.time
 	ldr r0, _0806E604 @ =gAnim_Rambi_Charge
 	mov r1, r8
-	str r0, [r1]
+	str r0, [r1] @ AnimalData.script
 	ldr r0, [r7, #0x18] @ Actor.anim
 	str r6, [r0, #0x1c] @ AnimChannel.time
 	ldr r2, _0806E608 @ =Diddy_StateRambiIdle+1
@@ -30950,7 +30950,7 @@ Diddy_StateRambiChargeUp:
 _0806E6D0:
 	ldr r0, _0806E70C @ =gAnim_Rambi_ChargeUp_1
 	mov r2, sb
-	str r0, [r2]
+	str r0, [r2] @ AnimalData.script
 	ldr r0, [r7, #0x18] @ Actor.anim
 	str r1, [r0, #0x1c] @ AnimChannel.time
 	movs r2, #0xcd
@@ -30996,7 +30996,7 @@ _0806E724:
 	.word Diddy_StateRambiIdle+1
 _0806E728:
 	mov r0, sb
-	ldr r1, [r0]
+	ldr r1, [r0] @ AnimalData.script
 	ldr r0, _0806E75C @ =gAnim_Rambi_ChargeUp_1
 	cmp r1, r0
 	bne _0806E764
@@ -31005,7 +31005,7 @@ _0806E728:
 	movs r2, #0x20
 	bl Actor_SetScriptKeepTime
 	mov r2, sb
-	ldr r1, [r2]
+	ldr r1, [r2] @ AnimalData.script
 	adds r0, r7, #0
 	movs r2, #0x20
 	bl Actor_SetScript
@@ -31015,7 +31015,7 @@ _0806E728:
 _0806E74E:
 	ldr r0, _0806E760 @ =gAnim_Rambi_ChargeUp_2
 	mov r1, sb
-	str r0, [r1]
+	str r0, [r1] @ AnimalData.script
 	ldr r1, [r7, #0x18] @ Actor.anim
 	movs r0, #0
 	str r0, [r1, #0x1c] @ AnimChannel.time
@@ -31125,7 +31125,7 @@ _0806E81E:
 	movs r2, #0x20
 	bl Actor_SetScriptKeepTime
 	mov r2, sb
-	ldr r1, [r2]
+	ldr r1, [r2] @ AnimalData.script
 	adds r0, r7, #0
 	mov r2, r8
 	bl Actor_SetScript
@@ -31138,7 +31138,7 @@ _0806E81E:
 	strb r0, [r4] @ KongData.chargeTimer
 _0806E842:
 	mov r0, sb
-	ldr r1, [r0]
+	ldr r1, [r0] @ AnimalData.script
 	adds r0, r7, #0
 	mov r2, r8
 	bl Actor_SetScriptKeepTime
@@ -31201,7 +31201,7 @@ _0806E8AA:
 	movs r1, #0
 	str r1, [r0, #0x1c] @ AnimChannel.time
 	ldr r0, _0806E8F8 @ =gAnim_Rambi_Charge
-	str r0, [r7]
+	str r0, [r7] @ AnimalData.script
 	ldr r0, [r6, #0x18] @ Actor.anim
 	str r1, [r0, #0x1c] @ AnimChannel.time
 _0806E8C2:
@@ -31353,7 +31353,7 @@ _0806E9D4:
 	asrs r0, r0, #8
 	bl Abs
 	adds r2, r0, #0
-	ldr r1, [r7]
+	ldr r1, [r7] @ AnimalData.script
 	adds r0, r5, #0
 	bl Actor_SetScriptKeepTime
 	ldr r0, [r5, #0xc] @ Actor.flags
@@ -31391,7 +31391,7 @@ Diddy_StateRambiChargeJump:
 	ldr r0, [r6, #0x18] @ Actor.anim
 	str r4, [r0, #0x1c] @ AnimChannel.time
 	ldr r0, _0806EA78 @ =gAnim_Rambi_Landing_1
-	str r0, [r3]
+	str r0, [r3] @ AnimalData.script
 	ldr r0, [r7, #0x18] @ Actor.anim
 	str r4, [r0, #0x1c] @ AnimChannel.time
 	ldr r0, [r6, #4] @ Actor.y
@@ -31570,7 +31570,7 @@ _0806EB62:
 	bne _0806EB90
 _0806EB70:
 	mov r3, sb
-	ldr r1, [r3]
+	ldr r1, [r3] @ AnimalData.script
 	adds r0, r7, #0
 	movs r2, #0x80
 	bl Actor_SetScript
@@ -31743,7 +31743,7 @@ _0806ECA8:
 	ldr r0, _0806ED28 @ =gAnim_Diddy_EnguardeAttack_2
 	cmp r1, r0
 	beq _0806ECD0
-	ldr r1, [r7]
+	ldr r1, [r7] @ AnimalData.script
 	ldr r0, _0806ED2C @ =gAnim_Enguarde_Charge
 	ldr r2, _0806ED30 @ =gAnim_Diddy_EnguardeSuperDash
 	cmp r1, r0
@@ -31759,7 +31759,7 @@ _0806ECD0:
 	str r0, [r1, #0x1c] @ AnimChannel.time
 _0806ECE0:
 	ldr r0, _0806ED34 @ =gAnim_Enguarde_Wait
-	str r0, [r7]
+	str r0, [r7] @ AnimalData.script
 	mov r0, r8
 	ldr r1, [r0, #0x18] @ Actor.anim
 	movs r0, #0
@@ -31783,7 +31783,7 @@ _0806ECEC:
 	movs r1, #0
 	str r1, [r0, #0x1c] @ AnimChannel.time
 	ldr r0, _0806ED34 @ =gAnim_Enguarde_Wait
-	str r0, [r7]
+	str r0, [r7] @ AnimalData.script
 	mov r2, r8
 	ldr r0, [r2, #0x18] @ Actor.anim
 	str r1, [r0, #0x1c] @ AnimChannel.time
@@ -31813,7 +31813,7 @@ _0806ED3C:
 	movs r1, #0
 	str r1, [r0, #0x1c] @ AnimChannel.time
 	ldr r0, _0806ED8C @ =gAnim_Enguarde_Wait
-	str r0, [r7]
+	str r0, [r7] @ AnimalData.script
 	mov r2, r8
 	ldr r0, [r2, #0x18] @ Actor.anim
 	str r1, [r0, #0x1c] @ AnimChannel.time
@@ -31923,7 +31923,7 @@ _0806EE14:
 	movs r2, #0x30
 _0806EE1A:
 	mov r0, r8
-	ldr r1, [r0]
+	ldr r1, [r0] @ AnimalData.script
 	adds r0, r7, #0
 	bl Actor_SetScriptKeepTime
 	ldr r1, [r4, #0x58] @ KongData.script
@@ -32016,7 +32016,7 @@ Diddy_StateEnguardeMove:
 	str r2, [r0, #0x1c] @ AnimChannel.time
 _0806EEB8:
 	mov r0, r8
-	ldr r1, [r0]
+	ldr r1, [r0] @ AnimalData.script
 	ldr r2, _0806EF18 @ =gAnim_Enguarde_Wait
 	cmp r1, r2
 	beq _0806EED4
@@ -32024,7 +32024,7 @@ _0806EEB8:
 	cmp r1, r0
 	beq _0806EED4
 	mov r1, r8
-	str r2, [r1]
+	str r2, [r1] @ AnimalData.script
 	mov r2, sb
 	ldr r1, [r2, #0x18] @ Actor.anim
 	movs r0, #0
@@ -32305,7 +32305,7 @@ _0806F0D4:
 	str r1, [r0, #0x1c] @ AnimChannel.time
 	ldr r0, _0806F0FC @ =gAnim_Enguarde_Attack_1
 	mov r2, r8
-	str r0, [r2]
+	str r0, [r2] @ AnimalData.script
 	mov r2, sb
 	ldr r0, [r2, #0x18] @ Actor.anim
 	str r1, [r0, #0x1c] @ AnimChannel.time
@@ -32338,7 +32338,7 @@ _0806F104:
 	str r1, [r0, #0x1c] @ AnimChannel.time
 	ldr r0, _0806F15C @ =gAnim_Enguarde_Wait
 	mov r2, r8
-	str r0, [r2]
+	str r0, [r2] @ AnimalData.script
 	mov r2, sb
 	ldr r0, [r2, #0x18] @ Actor.anim
 	str r1, [r0, #0x1c] @ AnimChannel.time
@@ -32420,7 +32420,7 @@ Diddy_StateEnguardeAttack:
 	beq _0806F1BC
 	b _0806F2F0
 _0806F1BC:
-	ldr r1, [r2]
+	ldr r1, [r2] @ AnimalData.script
 	ldr r0, _0806F1F0 @ =gAnim_Enguarde_Attack_1
 	ldr r4, [r5, #0x18] @ Actor.anim
 	cmp r1, r0
@@ -32580,7 +32580,7 @@ _0806F2D2:
 	str r1, [r0, #0x1c] @ AnimChannel.time
 	ldr r0, _0806F334 @ =gAnim_Enguarde_Attack_2
 	mov r2, sb
-	str r0, [r2]
+	str r0, [r2] @ AnimalData.script
 	str r1, [r4, #0x1c] @ AnimChannel.time
 	movs r2, #0xc7
 	lsls r2, r2, #1
@@ -32604,7 +32604,7 @@ _0806F2F0:
 	adds r2, r4, #0
 	bl Actor_SetScript
 	mov r2, sb
-	ldr r1, [r2]
+	ldr r1, [r2] @ AnimalData.script
 	adds r0, r5, #0
 	adds r2, r4, #0
 	bl Actor_SetScript
@@ -32750,7 +32750,7 @@ Diddy_StateEnguardeCharge:
 	ldr r0, [r7, #0x78] @ Actor.timer
 	cmp r0, #0
 	bne _0806F49C
-	ldr r1, [r2]
+	ldr r1, [r2] @ AnimalData.script
 	ldr r0, _0806F458 @ =gAnim_Enguarde_Attack_1
 	ldr r2, [r6, #0x18] @ Actor.anim
 	cmp r1, r0
@@ -32808,7 +32808,7 @@ _0806F47A:
 _0806F48A:
 	ldr r0, _0806F4DC @ =gAnim_Enguarde_Charge
 	mov r1, r8
-	str r0, [r1]
+	str r0, [r1] @ AnimalData.script
 	movs r0, #0
 	str r0, [r2, #0x1c] @ AnimChannel.time
 	movs r2, #0xcd
@@ -32866,7 +32866,7 @@ _0806F4F4:
 	.word Diddy_StateEnguardeMove+1
 _0806F4F8:
 	mov r0, r8
-	ldr r1, [r0]
+	ldr r1, [r0] @ AnimalData.script
 	ldr r0, _0806F578 @ =gAnim_Enguarde_Charge
 	cmp r1, r0
 	bne _0806F560
@@ -32886,7 +32886,7 @@ _0806F516:
 	movs r2, #0x25
 	bl Actor_SetScriptKeepTime
 	mov r3, r8
-	ldr r1, [r3]
+	ldr r1, [r3] @ AnimalData.script
 	adds r0, r6, #0
 	mov r2, sb
 	bl Actor_SetScript
@@ -32910,7 +32910,7 @@ _0806F53A:
 	bl PlaySfx
 	str r0, [r4] @ KongData.chargeSfx
 	mov r2, r8
-	ldr r1, [r2]
+	ldr r1, [r2] @ AnimalData.script
 	adds r0, r6, #0
 	mov r2, sb
 	bl Actor_SetScriptKeepTime
@@ -32984,7 +32984,7 @@ Diddy_StateEnguardeSuperDash:
 	str r1, [r0, #0x1c] @ AnimChannel.time
 _0806F5E0:
 	ldr r0, _0806F614 @ =gAnim_Enguarde_Wait
-	str r0, [r6]
+	str r0, [r6] @ AnimalData.script
 	ldr r0, [r3, #0x18] @ Actor.anim
 	str r1, [r0, #0x1c] @ AnimChannel.time
 	movs r1, #0xea
@@ -33373,7 +33373,7 @@ _0806F8A0:
 	bl Abs
 	cmp r0, #0x1f
 	bgt _0806F8D6
-	ldr r1, [r7]
+	ldr r1, [r7] @ AnimalData.script
 	ldr r2, _0806F918 @ =gAnim_Rattly_RunAway_1
 	cmp r1, r2
 	beq _0806F8D6
@@ -33387,12 +33387,12 @@ _0806F8A0:
 	str r0, [r6, #0x58] @ KongData.script
 	ldr r0, [r5, #0x18] @ Actor.anim
 	str r4, [r0, #0x1c] @ AnimChannel.time
-	str r2, [r7]
+	str r2, [r7] @ AnimalData.script
 	mov r1, sb
 	ldr r0, [r1, #0x18] @ Actor.anim
 	str r4, [r0, #0x1c] @ AnimChannel.time
 _0806F8D6:
-	ldr r1, [r7]
+	ldr r1, [r7] @ AnimalData.script
 	ldr r0, _0806F928 @ =gAnim_Rattly_Hop
 	ldr r2, _0806F918 @ =gAnim_Rattly_RunAway_1
 	cmp r1, r0
@@ -33402,12 +33402,12 @@ _0806F8D6:
 	ldr r0, [r5, #0x18] @ Actor.anim
 	movs r1, #0
 	str r1, [r0, #0x1c] @ AnimChannel.time
-	str r2, [r7]
+	str r2, [r7] @ AnimalData.script
 	mov r3, sb
 	ldr r0, [r3, #0x18] @ Actor.anim
 	str r1, [r0, #0x1c] @ AnimChannel.time
 _0806F8F2:
-	ldr r4, [r7]
+	ldr r4, [r7] @ AnimalData.script
 	mov r8, r2
 	cmp r4, r8
 	bne _0806F92C
@@ -33415,7 +33415,7 @@ _0806F8F2:
 	adds r0, r5, #0
 	movs r2, #0x20
 	bl Actor_SetScriptKeepTime
-	ldr r0, [r7]
+	ldr r0, [r7] @ AnimalData.script
 	cmp r0, r4
 	bne _0806F9DA
 	mov r0, sb
@@ -33453,7 +33453,7 @@ _0806F938:
 	movs r1, #0
 	str r1, [r0, #0x1c] @ AnimChannel.time
 	mov r0, r8
-	str r0, [r7]
+	str r0, [r7] @ AnimalData.script
 	b _0806F9D4
 _0806F954:
 	.word gAnim_Rattly_Landing_1
@@ -33484,7 +33484,7 @@ _0806F960:
 	ldr r0, [r5, #0x18] @ Actor.anim
 	movs r1, #0
 	str r1, [r0, #0x1c] @ AnimChannel.time
-	str r2, [r7]
+	str r2, [r7] @ AnimalData.script
 	b _0806F9D4
 	.hword 0x0000 @ alignment padding
 _0806F994:
@@ -33509,7 +33509,7 @@ _0806F9A4:
 	ldr r0, [r6, #0x28] @ KongData.velY
 	cmp r0, #0
 	blt _0806F9DA
-	ldr r0, [r7]
+	ldr r0, [r7] @ AnimalData.script
 	cmp r0, r8
 	beq _0806F9DA
 _0806F9C6:
@@ -33519,7 +33519,7 @@ _0806F9C6:
 	movs r1, #0
 	str r1, [r0, #0x1c] @ AnimChannel.time
 	mov r3, r8
-	str r3, [r7]
+	str r3, [r7] @ AnimalData.script
 _0806F9D4:
 	mov r2, sb
 	ldr r0, [r2, #0x18] @ Actor.anim
@@ -33767,7 +33767,7 @@ _0806FB84:
 	mov r8, r2
 	cmp r0, #0
 	beq _0806FBF0
-	ldr r0, [r6]
+	ldr r0, [r6] @ AnimalData.script
 	ldr r1, _0806FC40 @ =gAnim_Rattly_Turn
 	mov ip, r1
 	cmp r0, ip
@@ -33778,7 +33778,7 @@ _0806FB84:
 	movs r1, #0
 	str r1, [r0, #0x1c] @ AnimChannel.time
 	ldr r0, _0806FC48 @ =gAnim_Rattly_RunAway_1
-	str r0, [r6]
+	str r0, [r6] @ AnimalData.script
 	ldr r0, [r7, #0x18] @ Actor.anim
 	str r1, [r0, #0x1c] @ AnimChannel.time
 _0806FBB2:
@@ -33791,7 +33791,7 @@ _0806FBB2:
 	ldr r0, [r5, #0x28] @ KongData.velY
 	cmp r0, #0
 	blt _0806FBF0
-	ldr r0, [r6]
+	ldr r0, [r6] @ AnimalData.script
 	ldr r2, _0806FC4C @ =gAnim_Rattly_RunAway_2
 	cmp r0, r2
 	beq _0806FBF0
@@ -33802,7 +33802,7 @@ _0806FBB2:
 	ldr r0, [r4, #0x18] @ Actor.anim
 	movs r1, #0
 	str r1, [r0, #0x1c] @ AnimChannel.time
-	str r2, [r6]
+	str r2, [r6] @ AnimalData.script
 	ldr r0, [r7, #0x18] @ Actor.anim
 	str r1, [r0, #0x1c] @ AnimChannel.time
 	ldr r0, _0806FC50 @ =0xFFFFFD00
@@ -33820,7 +33820,7 @@ _0806FBF0:
 	ldr r0, [r5, #0x28] @ KongData.velY
 	cmp r0, #0
 	blt _0806FC16
-	ldr r0, [r6]
+	ldr r0, [r6] @ AnimalData.script
 	ldr r2, _0806FC40 @ =gAnim_Rattly_Turn
 	cmp r0, r2
 	beq _0806FC16
@@ -33829,11 +33829,11 @@ _0806FBF0:
 	ldr r0, [r4, #0x18] @ Actor.anim
 	movs r1, #0
 	str r1, [r0, #0x1c] @ AnimChannel.time
-	str r2, [r6]
+	str r2, [r6] @ AnimalData.script
 	ldr r0, [r7, #0x18] @ Actor.anim
 	str r1, [r0, #0x1c] @ AnimChannel.time
 _0806FC16:
-	ldr r1, [r6]
+	ldr r1, [r6] @ AnimalData.script
 	ldr r0, _0806FC54 @ =gAnim_Rattly_Landing_2
 	cmp r1, r0
 	bne _0806FC58
@@ -33848,7 +33848,7 @@ _0806FC16:
 	movs r1, #0
 	str r1, [r0, #0x1c] @ AnimChannel.time
 	ldr r0, _0806FC48 @ =gAnim_Rattly_RunAway_1
-	str r0, [r6]
+	str r0, [r6] @ AnimalData.script
 	ldr r0, [r7, #0x18] @ Actor.anim
 	str r1, [r0, #0x1c] @ AnimChannel.time
 	b _0806FC7A
@@ -33930,7 +33930,7 @@ Diddy_RattlyAnimAdvance:
 	adds r0, r5, r1
 	ldr r0, [r0] @ KongData.animal
 	ldr r1, [r0, #0x7c] @ Actor.data
-	ldr r1, [r1]
+	ldr r1, [r1] @ AnimalData.script
 	movs r4, #0x80
 	lsls r4, r4, #1
 	adds r2, r4, #0
@@ -33953,7 +33953,7 @@ Diddy_RattlyAnimTurn:
 	adds r0, r2, r1
 	ldr r6, [r0] @ KongData.animal
 	ldr r5, [r6, #0x7c] @ Actor.data
-	ldr r1, [r5]
+	ldr r1, [r5] @ AnimalData.script
 	ldr r0, _0806FD28 @ =gAnim_Rattly_Turn
 	cmp r1, r0
 	bne _0806FD2C
@@ -33963,7 +33963,7 @@ Diddy_RattlyAnimTurn:
 	adds r0, r3, #0
 	adds r2, r4, #0
 	bl Actor_SetScript
-	ldr r1, [r5]
+	ldr r1, [r5] @ AnimalData.script
 	adds r0, r6, #0
 	adds r2, r4, #0
 	bl Actor_SetScript
@@ -34158,7 +34158,7 @@ _0806FE68:
 	mov sb, r2
 	cmp r0, #0
 	beq _0806FED4
-	ldr r0, [r6]
+	ldr r0, [r6] @ AnimalData.script
 	ldr r1, _0806FF24 @ =gAnim_Rattly_Turn
 	mov r8, r1
 	cmp r0, r8
@@ -34169,7 +34169,7 @@ _0806FE68:
 	movs r1, #0
 	str r1, [r0, #0x1c] @ AnimChannel.time
 	ldr r0, _0806FF2C @ =gAnim_Rattly_RunAway_1
-	str r0, [r6]
+	str r0, [r6] @ AnimalData.script
 	ldr r0, [r7, #0x18] @ Actor.anim
 	str r1, [r0, #0x1c] @ AnimChannel.time
 _0806FE96:
@@ -34182,7 +34182,7 @@ _0806FE96:
 	ldr r0, [r5, #0x28] @ KongData.velY
 	cmp r0, #0
 	blt _0806FED4
-	ldr r0, [r6]
+	ldr r0, [r6] @ AnimalData.script
 	ldr r2, _0806FF30 @ =gAnim_Rattly_RunAway_2
 	cmp r0, r2
 	beq _0806FED4
@@ -34193,7 +34193,7 @@ _0806FE96:
 	ldr r0, [r4, #0x18] @ Actor.anim
 	movs r1, #0
 	str r1, [r0, #0x1c] @ AnimChannel.time
-	str r2, [r6]
+	str r2, [r6] @ AnimalData.script
 	ldr r0, [r7, #0x18] @ Actor.anim
 	str r1, [r0, #0x1c] @ AnimChannel.time
 	ldr r0, _0806FF34 @ =0xFFFFFD00
@@ -34211,7 +34211,7 @@ _0806FED4:
 	ldr r0, [r5, #0x28] @ KongData.velY
 	cmp r0, #0
 	blt _0806FEFA
-	ldr r0, [r6]
+	ldr r0, [r6] @ AnimalData.script
 	ldr r2, _0806FF24 @ =gAnim_Rattly_Turn
 	cmp r0, r2
 	beq _0806FEFA
@@ -34220,11 +34220,11 @@ _0806FED4:
 	ldr r0, [r4, #0x18] @ Actor.anim
 	movs r1, #0
 	str r1, [r0, #0x1c] @ AnimChannel.time
-	str r2, [r6]
+	str r2, [r6] @ AnimalData.script
 	ldr r0, [r7, #0x18] @ Actor.anim
 	str r1, [r0, #0x1c] @ AnimChannel.time
 _0806FEFA:
-	ldr r1, [r6]
+	ldr r1, [r6] @ AnimalData.script
 	ldr r0, _0806FF38 @ =gAnim_Rattly_Landing_2
 	cmp r1, r0
 	bne _0806FF3C
@@ -34239,7 +34239,7 @@ _0806FEFA:
 	movs r1, #0
 	str r1, [r0, #0x1c] @ AnimChannel.time
 	ldr r0, _0806FF2C @ =gAnim_Rattly_RunAway_1
-	str r0, [r6]
+	str r0, [r6] @ AnimalData.script
 	ldr r0, [r7, #0x18] @ Actor.anim
 	str r1, [r0, #0x1c] @ AnimChannel.time
 	b _0806FF5E

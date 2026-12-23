@@ -3,8 +3,13 @@
  "code_area": 860064,
  "instructions": 320669,
  "raw_instructions": 0,
- "functions": 5167,
+ "functions": 5168,
  "decoded_bytes": 793256,
- "field_notes": 54833,
- "fields_named": 52262
+ "loads_and_stores": {
+  "variable": 10281,
+  "pointer": 4171,
+  "field": 60092,
+  "stack": 4161,
+  "none": 21
+ }
 }

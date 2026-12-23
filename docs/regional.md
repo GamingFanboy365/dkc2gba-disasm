@@ -38,7 +38,7 @@ Release dates: [Nintendo World Report](https://www.nintendoworldreport.com/news/
 | | USA | Europe | Japan |
 |---|---|---|---|
 | rooms | 231 | 232 | 232 |
-| functions | 5161 | 5165 | 5167 |
+| functions | 5162 | 5166 | 5168 |
 | text strings per language | 865 | 867 | 869 |
 | palettes | 473 | 473 | 476 |
 | sprite banks | 391 | 391 | 394 |
@@ -114,7 +114,7 @@ From the disassembly. Only the first row was tried out in an emulator.
 | `SkullCartB_Update` | one more off-screen test |
 | `BossLevel_Update` | the clock stops during freezes and can't pass 59:59 |
 | Expresso's races | `RaceMenu_MapTrackIndex`: the seventh track opens with the Lost World as it should; race positions are calculated differently |
-| Funky's Flights | dropped cargo comes back at a proper point, bombs are capped, the timer can't fall below 0 |
+| Funky's Flights | dropped cargo is meant to come back where it was (see below), bombs are capped, the timer can't fall below 0 |
 | Video Game Heroes | the table is sorted |
 | Intro | skipping it stops the sounds |
 | Text engine | rewritten around `TextBox_NextPage` |
@@ -127,6 +127,9 @@ Also different:
 * **Only in USA**: `Racer_SaveState` and `Racer_LoadState`, the `RaceSync_*` functions, `Race_SetAllInputModes`, `Expresso_ApplyDrag`.
 * **Object layouts**: Expresso's race data and the cargo in Funky's Flights are 8 bytes longer in Europe and Japan, and
   Europe has longer menus. The offsets are in [`symbols/structs.txt`](../symbols/structs.txt) under `shift`.
+* **A slip that only Europe and Japan have**: when cargo in Funky's Flights is lost, `FlightsCargo_StartRespawn` should remember where it was,
+  but it stores x and then y in the same field (`respawnX`), so `respawnY` is never set. `FlightsCargo_Drop` uses both when a
+  Flitter carrying the cargo is hit, which could put the cargo in the wrong place. Read from the code, not tried out.
 * **Japan**: its own kana drawing and name-entry keyboard.
 
 The bugs repaired by `make fixed` ([`fixes.md`](fixes.md)) are in all three versions, except Klubba's missing introduction, which is a USA bug.

@@ -3,7 +3,7 @@
 	movs r0, #0x80
 	lsls r0, r0, #5
 	bl RandomBelow
-	ldr r1, [r7]
+	ldr r1, [r7] @ gBonusIntro
 	adds r1, #4
 	adds r1, r1, r6
 	ldr r2, [r1] @ BonusIntro.effect04
@@ -37,25 +37,25 @@ _0803003C:
 	bge _0802FF5E
 _0803004A:
 	ldr r4, _08030088 @ =gBonusIntro
-	ldr r0, [r4]
+	ldr r0, [r4] @ gBonusIntro
 	adds r0, #0x2c
 	movs r5, #0
-	strb r5, [r0] @ BonusIntro+0x2C
-	ldr r2, [r4]
-	ldr r1, [r2, #0x34] @ BonusIntro+0x34
-	ldr r0, [r2, #0x30] @ BonusIntro+0x30
+	strb r5, [r0] @ BonusIntro.stateChanged
+	ldr r2, [r4] @ gBonusIntro
+	ldr r1, [r2, #0x34] @ BonusIntro.lastState
+	ldr r0, [r2, #0x30] @ BonusIntro.state
 	cmp r1, r0
 	beq _0803006C
 	adds r1, r2, #0
 	adds r1, #0x2c
 	movs r0, #1
-	strb r0, [r1] @ BonusIntro+0x2C
-	ldr r1, [r4]
-	ldr r0, [r1, #0x30] @ BonusIntro+0x30
-	str r0, [r1, #0x34] @ BonusIntro+0x34
+	strb r0, [r1] @ BonusIntro.stateChanged
+	ldr r1, [r4] @ gBonusIntro
+	ldr r0, [r1, #0x30] @ BonusIntro.state
+	str r0, [r1, #0x34] @ BonusIntro.lastState
 _0803006C:
-	ldr r2, [r4]
-	ldr r0, [r2, #0x30] @ BonusIntro+0x30
+	ldr r2, [r4] @ gBonusIntro
+	ldr r0, [r2, #0x30] @ BonusIntro.state
 	cmp r0, #1
 	beq _080300B8
 	cmp r0, #1
@@ -73,34 +73,34 @@ _08030088:
 _0803008C:
 	adds r0, r2, #0
 	adds r0, #0x2c
-	ldrb r0, [r0] @ BonusIntro+0x2C
+	ldrb r0, [r0] @ BonusIntro.stateChanged
 	cmp r0, #0
 	beq _080300A8
 	movs r0, #3
 	movs r1, #1
 	bl IrisWipe_Start
-	ldr r0, [r4]
+	ldr r0, [r4] @ gBonusIntro
 	adds r0, #0x40
 	movs r1, #0x80
 	lsls r1, r1, #1
-	strh r1, [r0] @ BonusIntro+0x40
+	strh r1, [r0] @ BonusIntro.fade.amount
 _080300A8:
 	bl IrisWipe_Update
 	cmp r0, #0
 	beq _080300F4
-	ldr r1, [r4]
+	ldr r1, [r4] @ gBonusIntro
 	movs r0, #1
-	str r0, [r1, #0x30] @ BonusIntro+0x30
+	str r0, [r1, #0x30] @ BonusIntro.state
 	b _080300F4
 _080300B8:
 	ldr r0, _080300CC @ =gKeysNew
-	ldrh r1, [r0]
+	ldrh r1, [r0] @ gKeysNew
 	movs r0, #0xb
 	ands r0, r1
 	cmp r0, #0
 	beq _080300F4
 	movs r0, #2
-	str r0, [r2, #0x30] @ BonusIntro+0x30
+	str r0, [r2, #0x30] @ BonusIntro.state
 	b _080300F4
 	.hword 0x0000 @ alignment padding
 _080300CC:
@@ -108,7 +108,7 @@ _080300CC:
 _080300D0:
 	adds r0, r2, #0
 	adds r0, #0x2c
-	ldrb r0, [r0] @ BonusIntro+0x2C
+	ldrb r0, [r0] @ BonusIntro.stateChanged
 	cmp r0, #0
 	beq _080300E2
 	movs r0, #3
@@ -118,9 +118,9 @@ _080300E2:
 	bl IrisWipe_Update
 	cmp r0, #0
 	beq _080300F4
-	ldr r0, [r4]
+	ldr r0, [r4] @ gBonusIntro
 	adds r0, #0x40
-	strh r5, [r0] @ BonusIntro+0x40
+	strh r5, [r0] @ BonusIntro.fade.amount
 	movs r0, #1
 	mov sl, r0
 _080300F4:
@@ -138,7 +138,7 @@ BonusIntro_Run:
 	push {r4, r5, lr}
 	ldr r0, _0803018C @ =gWarpRoom
 	movs r1, #0
-	ldrsh r0, [r0, r1]
+	ldrsh r0, [r0, r1] @ gWarpRoom
 	bl BonusRoom_GetType
 	cmp r0, #1
 	bls _080301F8
@@ -158,7 +158,7 @@ BonusIntro_Run:
 	bl Actors_Init
 	ldr r1, _08030190 @ =REG_BLDCNT
 	movs r0, #0
-	strh r0, [r1]
+	strh r0, [r1] @ REG_BLDCNT
 	movs r0, #0
 	movs r1, #0
 	bl Camera_SetTarget
@@ -176,7 +176,7 @@ _08030160:
 	bl ObjPalette_Flush
 	bl Background_Update
 	ldr r0, _08030194 @ =gNoDma
-	ldrb r0, [r0]
+	ldrb r0, [r0] @ gNoDma
 	cmp r0, #0
 	beq _08030198
 	bl SpriteGfx_FlushCpu
@@ -204,7 +204,7 @@ _080301AA:
 	bl Sprites_BuildOam
 	bl Oam_FinishFrame
 	ldr r4, _08030200 @ =gBonusIntro
-	ldr r0, [r4]
+	ldr r0, [r4] @ gBonusIntro
 	adds r0, #0x3c
 	bl PaletteFade_Apply
 	cmp r5, #0
@@ -219,7 +219,7 @@ _080301AA:
 	bl RoomFx_Reset
 	bl BgPalette_Flush
 	bl ObjPalette_Flush
-	ldr r0, [r4]
+	ldr r0, [r4] @ gBonusIntro
 	bl Free
 _080301F8:
 	pop {r4, r5}
@@ -236,7 +236,7 @@ BonusRoom_FindRecord:
 	ldr r1, _08030218 @ =gBonusRooms
 	movs r2, #0
 _0803020C:
-	ldr r0, [r1, #4]
+	ldr r0, [r1, #4] @ gBonusRooms[i]+0x4
 	cmp r0, r3
 	bne _0803021C
 	adds r0, r1, #0
@@ -269,27 +269,27 @@ BonusRooms_GetAreaStatus:
 	bne _08030280
 	movs r7, #0x57
 _08030244:
-	ldr r0, [r4, #8]
+	ldr r0, [r4, #8] @ gBonusRooms[i]+0x8
 	cmp r0, #5
 	beq _08030272
 	cmp r0, #0
 	beq _08030272
 	cmp r0, #1
 	beq _08030272
-	ldr r0, [r4]
+	ldr r0, [r4] @ gBonusRooms[i]
 	cmp r0, r8
 	bne _08030272
-	ldr r0, [r6]
+	ldr r0, [r6] @ *arg1
 	adds r0, #1
-	str r0, [r6]
-	ldr r0, [r4, #4]
+	str r0, [r6] @ *arg1
+	ldr r0, [r4, #4] @ gBonusRooms[i]+0x4
 	bl BonusRoom_GetDkCoinId
 	bl DkCoin_IsCollected
 	cmp r0, #0
 	beq _08030272
-	ldr r0, [r5]
+	ldr r0, [r5] @ *arg2
 	adds r0, #1
-	str r0, [r5]
+	str r0, [r5] @ *arg2
 _08030272:
 	subs r7, #1
 	adds r4, #0x28
@@ -301,27 +301,27 @@ _0803027C:
 _08030280:
 	movs r7, #0x57
 _08030282:
-	ldr r0, [r4, #8]
+	ldr r0, [r4, #8] @ gBonusRooms[i]+0x8
 	cmp r0, #5
 	beq _080302B0
 	cmp r0, #0
 	beq _080302B0
 	cmp r0, #1
 	beq _080302B0
-	ldr r0, [r4]
+	ldr r0, [r4] @ gBonusRooms[i]
 	cmp r0, r8
 	bne _080302B0
-	ldr r0, [r6]
+	ldr r0, [r6] @ *arg1
 	adds r0, #1
-	str r0, [r6]
-	ldr r0, [r4, #4]
+	str r0, [r6] @ *arg1
+	ldr r0, [r4, #4] @ gBonusRooms[i]+0x4
 	bl BonusRoom_GetKremkoinId
 	bl Kremkoin_IsCollected
 	cmp r0, #0
 	beq _080302B0
-	ldr r0, [r5]
+	ldr r0, [r5] @ *arg2
 	adds r0, #1
-	str r0, [r5]
+	str r0, [r5] @ *arg2
 _080302B0:
 	subs r7, #1
 	adds r4, #0x28
@@ -341,7 +341,7 @@ BonusRoom_GetKremkoinId:
 	bl BonusRoom_FindRecord
 	cmp r0, #0
 	beq _080302D2
-	ldr r0, [r0, #0x1c]
+	ldr r0, [r0, #0x1c] @ *(BonusRoom_FindRecord()+0x1C)
 	b _080302D6
 _080302D2:
 	movs r0, #1
@@ -357,7 +357,7 @@ BonusRoom_GetDkCoinId:
 	bl BonusRoom_FindRecord
 	cmp r0, #0
 	beq _080302EA
-	ldr r0, [r0, #0x20]
+	ldr r0, [r0, #0x20] @ *(BonusRoom_FindRecord()+0x20)
 	b _080302EE
 _080302EA:
 	movs r0, #1
@@ -373,7 +373,7 @@ BonusRoom_GetFeatherId:
 	bl BonusRoom_FindRecord
 	cmp r0, #0
 	beq _08030302
-	ldr r0, [r0, #0x24]
+	ldr r0, [r0, #0x24] @ *(BonusRoom_FindRecord()+0x24)
 	b _08030306
 _08030302:
 	movs r0, #1
@@ -387,7 +387,7 @@ _08030306:
 BonusRoom_GetType:
 	push {lr}
 	bl BonusRoom_FindRecord
-	ldr r0, [r0, #8]
+	ldr r0, [r0, #8] @ *(BonusRoom_FindRecord()+0x8)
 	pop {r1}
 	bx r1
 
@@ -395,7 +395,7 @@ BonusRoom_GetType:
 BonusRoom_GetTimeLimit:
 	push {lr}
 	bl BonusRoom_FindRecord
-	ldrb r0, [r0, #0xc]
+	ldrb r0, [r0, #0xc] @ *(BonusRoom_FindRecord()+0xC)
 	pop {r1}
 	bx r1
 
@@ -425,16 +425,16 @@ DashCombo_Init:
 	movs r0, #0xd4
 	movs r1, #8
 	bl AllocA
-	str r0, [r4]
+	str r0, [r4] @ gDashCombo
 	bl DashCombo_Clear
 	movs r2, #0
 	movs r3, #0x78
 _08030358:
-	ldr r0, [r4]
+	ldr r0, [r4] @ gDashCombo
 	lsls r1, r2, #2
 	adds r0, #2
 	adds r0, r0, r1
-	strb r3, [r0] @ DashCombo+0x2
+	strb r3, [r0] @ DashCombo.texts[i]
 	adds r2, #1
 	cmp r2, #0xe
 	ble _08030358
@@ -458,17 +458,17 @@ DashCombo_Finish:
 	cmp r0, #2
 	bne _0803039E
 	ldr r5, _080303A8 @ =gDashCombo
-	ldr r0, [r5]
+	ldr r0, [r5] @ gDashCombo
 	adds r1, r0, r4
-	ldrb r0, [r1] @ DashCombo.counter00
+	ldrb r0, [r1] @ DashCombo.hits
 	cmp r0, #1
 	bls _08030396
 	bl DashCombo_AwardTime
 _08030396:
-	ldr r0, [r5]
+	ldr r0, [r5] @ gDashCombo
 	adds r0, r0, r4
 	movs r1, #0
-	strb r1, [r0] @ DashCombo.counter00
+	strb r1, [r0] @ DashCombo.hits
 _0803039E:
 	pop {r4, r5}
 	pop {r0}
@@ -490,9 +490,9 @@ DashCombo_Clear:
 	ldr r3, _080303D4 @ =gDashCombo
 	movs r2, #0
 _080303BE:
-	ldr r0, [r3]
+	ldr r0, [r3] @ gDashCombo
 	adds r0, r0, r1
-	strb r2, [r0] @ DashCombo.counter00
+	strb r2, [r0] @ DashCombo.hits
 	adds r1, #1
 	cmp r1, #1
 	ble _080303BE
@@ -543,73 +543,73 @@ DashCombo_AddHit:
 _0803041A:
 	movs r2, #0
 	ldr r5, _080304A8 @ =gDashCombo
-	ldr r0, [r5]
+	ldr r0, [r5] @ gDashCombo
 	ldr r3, [r6, #8] @ Actor.serial
 	adds r1, r0, #0
 	adds r1, #0x3e
 _08030426:
 	movs r7, #0
-	ldrsh r0, [r1, r7] @ DashCombo.serial3E
+	ldrsh r0, [r1, r7] @ DashCombo.serials[i]
 	cmp r0, r3
 	beq _080304B6
 	adds r1, #2
 	adds r2, #1
 	cmp r2, #0xe
 	ble _08030426
-	ldr r1, [r5]
+	ldr r1, [r5] @ gDashCombo
 	add r1, r8
-	ldrb r0, [r1] @ DashCombo.counter00
+	ldrb r0, [r1] @ DashCombo.hits
 	adds r0, #1
-	strb r0, [r1] @ DashCombo.counter00
-	ldr r0, [r5]
+	strb r0, [r1] @ DashCombo.hits
+	ldr r0, [r5] @ gDashCombo
 	mov r2, r8
 	adds r1, r0, r2
-	ldrb r0, [r1] @ DashCombo.counter00
+	ldrb r0, [r1] @ DashCombo.hits
 	cmp r0, #0xe
 	bls _08030450
 	movs r0, #0xe
-	strb r0, [r1] @ DashCombo.counter00
+	strb r0, [r1] @ DashCombo.hits
 _08030450:
 	movs r2, #0
 	movs r4, #1
 	rsbs r4, r4, #0
 	mov ip, r4
 _08030458:
-	ldr r3, [r5]
+	ldr r3, [r5] @ gDashCombo
 	lsls r4, r2, #1
 	adds r0, r3, #0
 	adds r0, #0x3e
 	adds r1, r0, r4
 	movs r7, #0
-	ldrsh r0, [r1, r7] @ DashCombo.serial3E
+	ldrsh r0, [r1, r7] @ DashCombo.serials[i]
 	cmp r0, ip
 	bne _080304B0
 	ldr r0, [r6, #8] @ Actor.serial
-	strh r0, [r1] @ DashCombo.serial3E
+	strh r0, [r1] @ DashCombo.serials[i]
 	lsls r5, r2, #2
 	adds r0, r3, #0
 	adds r0, #0x98
 	adds r0, r0, r5
-	str r6, [r0] @ DashCombo.actor98
+	str r6, [r0] @ DashCombo.enemies[i]
 	adds r1, r3, #0
 	adds r1, #0x7a
 	adds r1, r1, r4
 	mov r0, r8
 	adds r2, r3, r0
-	ldrb r0, [r2] @ DashCombo.counter00
-	strh r0, [r1] @ DashCombo+0x7A
-	ldrb r0, [r2] @ DashCombo.counter00
+	ldrb r0, [r2] @ DashCombo.hits
+	strh r0, [r1] @ DashCombo.counts[i]
+	ldrb r0, [r2] @ DashCombo.hits
 	cmp r0, #1
 	bls _080304B6
 	adds r0, r3, #0
 	adds r0, #0x5c
 	adds r0, r0, r4
 	ldr r1, _080304AC @ =0x0000FFFF
-	strh r1, [r0] @ DashCombo.text5C
+	strh r1, [r0] @ DashCombo.textSprites[i]
 	adds r0, r5, #2
 	adds r0, r3, r0
 	adds r0, #1
-	ldrb r1, [r2] @ DashCombo.counter00
+	ldrb r1, [r2] @ DashCombo.hits
 	bl IntToStr
 	b _080304B6
 _080304A4:
@@ -648,13 +648,13 @@ DashCombo_Draw:
 	mov sb, r4
 _080304DE:
 	mov r0, r8
-	ldr r0, [r0]
+	ldr r0, [r0] @ gDashCombo
 	mov ip, r0
 	lsls r5, r7, #1
 	adds r0, #0x3e
 	adds r3, r0, r5
 	movs r1, #0
-	ldrsh r0, [r3, r1] @ DashCombo.serial3E
+	ldrsh r0, [r3, r1] @ DashCombo.serials[i]
 	cmp r0, sb
 	beq _080305A4
 	adds r1, r0, #0
@@ -662,7 +662,7 @@ _080304DE:
 	mov r0, ip
 	adds r0, #0x98
 	adds r2, r0, r6
-	ldr r0, [r2] @ DashCombo.actor98
+	ldr r0, [r2] @ DashCombo.enemies[i]
 	ldr r0, [r0, #8] @ Actor.serial
 	cmp r1, r0
 	bne _0803059C
@@ -670,14 +670,14 @@ _080304DE:
 	adds r0, #0x7a
 	adds r0, r0, r5
 	movs r4, #0
-	ldrsh r0, [r0, r4] @ DashCombo+0x7A
+	ldrsh r0, [r0, r4] @ DashCombo.counts[i]
 	cmp r0, #1
 	ble _080305A4
 	mov r0, ip
 	adds r0, #0x5c
 	adds r0, r0, r5
 	movs r1, #0
-	ldrsh r4, [r0, r1] @ DashCombo.text5C
+	ldrsh r4, [r0, r1] @ DashCombo.textSprites[i]
 	cmp r4, sb
 	bne _0803056A
 	adds r0, r6, #2
@@ -685,11 +685,11 @@ _080304DE:
 	movs r1, #0
 	bl TextSprite_Create
 	mov r1, r8
-	ldr r2, [r1]
+	ldr r2, [r1] @ gDashCombo
 	adds r1, r2, #0
 	adds r1, #0x5c
 	adds r3, r1, r5
-	strh r0, [r3] @ DashCombo.text5C
+	strh r0, [r3] @ DashCombo.textSprites[i]
 	lsls r0, r0, #0x10
 	asrs r0, r0, #0x10
 	cmp r0, r4
@@ -697,31 +697,31 @@ _080304DE:
 	adds r0, r2, #0
 	adds r0, #0x98
 	adds r0, r0, r6
-	ldr r0, [r0] @ DashCombo.actor98
+	ldr r0, [r0] @ DashCombo.enemies[i]
 	ldr r0, [r0, #0x18] @ Actor.anim
 	ldrb r2, [r0, #0x11] @ AnimChannel.priority
 	mov ip, r2
 	ldrb r1, [r0, #0x10] @ AnimChannel.order
 	subs r1, #2
 	movs r2, #0
-	ldrsh r0, [r3, r2] @ DashCombo.text5C
+	ldrsh r0, [r3, r2] @ DashCombo.textSprites[i]
 	mov r2, ip
 	bl Sprite_CopyAttributes
 	mov r1, r8
-	ldr r0, [r1]
+	ldr r0, [r1] @ gDashCombo
 	adds r0, #0x5c
 	adds r0, r0, r5
 	movs r2, #0
-	ldrsh r0, [r0, r2] @ DashCombo.text5C
+	ldrsh r0, [r0, r2] @ DashCombo.textSprites[i]
 	cmp r0, r4
 	beq _080305A4
 _0803056A:
 	mov r4, r8
-	ldr r3, [r4]
+	ldr r3, [r4] @ gDashCombo
 	adds r0, r3, #0
 	adds r0, #0x98
 	adds r0, r0, r6
-	ldr r0, [r0] @ DashCombo.actor98
+	ldr r0, [r0] @ DashCombo.enemies[i]
 	ldr r1, [r0] @ Actor.x
 	ldr r2, [r0, #4] @ Actor.y
 	ldr r0, _08030598 @ =0xFFFFE000
@@ -729,7 +729,7 @@ _0803056A:
 	adds r3, #0x5c
 	adds r3, r3, r5
 	movs r4, #0
-	ldrsh r0, [r3, r4] @ DashCombo.text5C
+	ldrsh r0, [r3, r4] @ DashCombo.textSprites[i]
 	movs r3, #0x80
 	bl Sprite_Draw
 	b _080305A4
@@ -742,9 +742,9 @@ _08030598:
 	.word 0xFFFFE000
 _0803059C:
 	movs r0, #0
-	str r0, [r2] @ DashCombo.actor98
+	str r0, [r2] @ DashCombo.enemies[i]
 	ldr r0, _080305B8 @ =0x0000FFFF
-	strh r0, [r3] @ DashCombo.serial3E
+	strh r0, [r3] @ DashCombo.serials[i]
 _080305A4:
 	adds r7, #1
 	cmp r7, #0xe
@@ -771,7 +771,7 @@ _080305C8:
 	lsls r0, r0, #2
 	ldr r1, _080305D4 @ =_080305D8
 	adds r0, r0, r1
-	ldr r0, [r0]
+	ldr r0, [r0] @ _080305D8[i]
 	mov pc, r0
 	.hword 0x0000 @ alignment padding
 _080305D4:
@@ -2127,18 +2127,18 @@ _08031114:
 	thumb_func_start Bananas_LoadGraphics
 Bananas_LoadGraphics:
 _08031118:
-	str r0, [r1]
+	str r0, [r1] @ *arg1
 	ldr r0, _08031134 @ =gBananaLayout
-	ldr r1, [r0]
+	ldr r1, [r0] @ gBananaLayout
 	cmp r1, #0
 	beq _0803113C
 	movs r2, #2
-	ldrsh r0, [r1, r2]
+	ldrsh r0, [r1, r2] @ BananaLayout.bananaCount
 	ldr r4, _08031138 @ =gBananasTaken
 	adds r0, #1
 	movs r1, #8
 	bl AllocA
-	str r0, [r4]
+	str r0, [r4] @ gBananasTaken
 	b _08031140
 _08031134:
 	.word gBananaLayout
@@ -2146,17 +2146,17 @@ _08031138:
 	.word gBananasTaken
 _0803113C:
 	ldr r0, _08031184 @ =gBananasTaken
-	str r1, [r0]
+	str r1, [r0] @ gBananasTaken
 _08031140:
 	ldr r4, _08031188 @ =gBananaTile
 	movs r0, #0x10
 	bl ObjVram_Alloc
 	lsls r0, r0, #1
-	strh r0, [r4]
+	strh r0, [r4] @ gBananaTile
 	bl Banana_GetAnim
 	adds r7, r0, #0
 	movs r1, #0
-	ldrsh r0, [r4, r1]
+	ldrsh r0, [r4, r1] @ gBananaTile
 	movs r6, #0
 	ldr r5, _0803118C @ =REG_DMA3SAD
 	lsls r0, r0, #5
@@ -2167,11 +2167,11 @@ _08031160:
 	movs r1, #0
 	adds r2, r6, #0
 	bl AnimBank_GetFrameData
-	str r0, [r5]
-	str r4, [r5, #4]
+	str r0, [r5] @ REG_DMA3SAD
+	str r4, [r5, #4] @ REG_DMA3DAD
 	ldr r0, _08031194 @ =0x84000020
-	str r0, [r5, #8]
-	ldr r0, [r5, #8]
+	str r0, [r5, #8] @ REG_DMA3CNT_L
+	ldr r0, [r5, #8] @ REG_DMA3CNT_L
 	adds r4, #0x80
 	adds r6, #1
 	cmp r6, #7
@@ -2196,13 +2196,13 @@ Banana_GetAnim:
 	push {r4, r5, lr}
 	movs r5, #0x16
 	ldr r4, _080311C8 @ =gBackground
-	ldr r0, [r4]
+	ldr r0, [r4] @ gBackground
 	movs r1, #6
 	ldrsh r0, [r0, r1] @ Background.room
 	bl Room_IsBonusRoom
 	cmp r0, #0
 	beq _080311BE
-	ldr r0, [r4]
+	ldr r0, [r4] @ gBackground
 	movs r1, #6
 	ldrsh r0, [r0, r1] @ Background.room
 	bl BonusRoom_GetType
@@ -2260,7 +2260,7 @@ Bananas_SetFlagsInRect:
 	lsrs r0, r0, #0x10
 	str r0, [sp, #0xc]
 	ldr r6, _08031340 @ =gBananaLayout
-	ldr r0, [r6]
+	ldr r0, [r6] @ gBananaLayout
 	cmp r0, #0
 	bne _0803121A
 	b _0803132E
@@ -2288,13 +2288,13 @@ _0803121A:
 	mov sb, r6
 _08031248:
 	mov r1, sb
-	ldr r0, [r1]
+	ldr r0, [r1] @ gBananaLayout
 	lsls r1, r5, #2
 	adds r0, #4
 	adds r0, r0, r1
-	ldr r2, [r0]
+	ldr r2, [r0] @ BananaLayout.groups[i]
 	movs r3, #4
-	ldrsh r1, [r2, r3]
+	ldrsh r1, [r2, r3] @ BananaGroup.top
 	ldr r4, [sp, #0x14]
 	cmp r1, r4
 	bgt _0803132E
@@ -2302,38 +2302,38 @@ _08031248:
 	cmp r1, r7
 	blt _08031320
 	movs r3, #6
-	ldrsh r0, [r2, r3]
+	ldrsh r0, [r2, r3] @ BananaGroup.bottom
 	cmp r0, r4
 	bgt _08031320
 	adds r6, r1, #0
 _0803126E:
 	movs r7, #0
-	ldrsh r4, [r2, r7]
+	ldrsh r4, [r2, r7] @ BananaGroup.left
 	adds r5, #1
 	str r5, [sp, #0x1c]
 	ldr r0, [sp, #0x18]
 	cmp r4, r0
 	blt _080312D2
 	movs r1, #2
-	ldrsh r0, [r2, r1]
+	ldrsh r0, [r2, r1] @ BananaGroup.right
 	cmp r0, r8
 	bgt _080312D2
 	movs r3, #8
-	ldrsh r0, [r2, r3]
+	ldrsh r0, [r2, r3] @ BananaGroup.count
 	adds r3, r2, #0
 	adds r3, #0xa
 	adds r1, r4, #0
 	movs r4, #4
-	ldrsh r5, [r2, r4]
+	ldrsh r5, [r2, r4] @ BananaGroup.top
 	cmp r0, #0
 	ble _080312D2
 	ldr r7, _08031344 @ =gBananasTaken
 	mov ip, r7
 	adds r2, r0, #0
 _0803129C:
-	ldrh r0, [r3, #2]
+	ldrh r0, [r3, #2] @ BananaSpot.idTimesTwo
 	lsrs r4, r0, #1
-	ldrb r0, [r3]
+	ldrb r0, [r3] @ BananaSpot.dx
 	adds r0, r1, r0
 	ldr r7, [sp]
 	cmp r0, r7
@@ -2341,7 +2341,7 @@ _0803129C:
 	ldr r7, [sp, #4]
 	cmp r0, r7
 	bge _080312CA
-	ldrb r0, [r3, #1]
+	ldrb r0, [r3, #1] @ BananaSpot.dy
 	adds r0, r5, r0
 	cmp r0, sl
 	blt _080312CA
@@ -2349,11 +2349,11 @@ _0803129C:
 	cmp r0, r7
 	bge _080312CA
 	mov r7, ip
-	ldr r0, [r7]
+	ldr r0, [r7] @ gBananasTaken
 	adds r0, r0, r4
 	mov r4, sp
-	ldrb r4, [r4, #0xc]
-	strb r4, [r0] @ BananasTaken+0x0
+	ldrb r4, [r4, #0xc] @ local_34
+	strb r4, [r0] @ gBananasTaken[i]
 _080312CA:
 	adds r3, #4
 	subs r2, #1
@@ -2362,27 +2362,27 @@ _080312CA:
 _080312D2:
 	ldr r5, [sp, #0x1c]
 	mov r7, sb
-	ldr r1, [r7]
+	ldr r1, [r7] @ gBananaLayout
 	movs r2, #0
-	ldrsh r0, [r1, r2]
+	ldrsh r0, [r1, r2] @ BananaLayout.groupCount
 	cmp r5, r0
 	bge _0803132E
 	lsls r3, r5, #2
 	adds r0, r1, #4
 	adds r0, r0, r3
-	ldr r2, [r0]
+	ldr r2, [r0] @ BananaLayout.groups[i]
 	movs r4, #4
-	ldrsh r0, [r2, r4]
+	ldrsh r0, [r2, r4] @ BananaGroup.top
 	cmp r6, r0
 	bne _0803131E
 	movs r7, #0
-	ldrsh r0, [r2, r7]
+	ldrsh r0, [r2, r7] @ BananaGroup.left
 	cmp r0, r8
 	ble _08031316
 	ldr r0, _08031340 @ =gBananaLayout
-	ldr r1, [r0]
+	ldr r1, [r0] @ gBananaLayout
 	movs r0, #0
-	ldrsh r4, [r1, r0]
+	ldrsh r4, [r1, r0] @ BananaLayout.groupCount
 	adds r0, r3, #4
 	adds r1, r0, r1
 _08031304:
@@ -2390,14 +2390,14 @@ _08031304:
 	adds r5, #1
 	cmp r5, r4
 	bge _0803132E
-	ldr r2, [r1]
+	ldr r2, [r1] @ BananaLayout.groups[1]
 	movs r3, #4
-	ldrsh r0, [r2, r3]
+	ldrsh r0, [r2, r3] @ BananaGroup.top
 	cmp r6, r0
 	beq _08031304
 _08031316:
 	movs r4, #4
-	ldrsh r0, [r2, r4]
+	ldrsh r0, [r2, r4] @ BananaGroup.top
 	cmp r6, r0
 	beq _0803126E
 _0803131E:
@@ -2405,9 +2405,9 @@ _0803131E:
 _08031320:
 	adds r5, #1
 	mov r7, sb
-	ldr r0, [r7]
+	ldr r0, [r7] @ gBananaLayout
 	movs r1, #0
-	ldrsh r0, [r0, r1]
+	ldrsh r0, [r0, r1] @ BananaLayout.groupCount
 	cmp r5, r0
 	blt _08031248
 _0803132E:
@@ -2430,34 +2430,34 @@ Bananas_UpdateAnimSprite:
 	push {r4, lr}
 	ldr r4, _08031398 @ =gBananaAnimSprite
 	movs r0, #0
-	ldrsh r1, [r4, r0]
+	ldrsh r1, [r4, r0] @ gBananaAnimSprite
 	movs r0, #1
 	rsbs r0, r0, #0
 	cmp r1, r0
 	bne _0803136E
 	movs r0, #0x17
 	bl Sprite_CreateDefault
-	strh r0, [r4]
+	strh r0, [r4] @ gBananaAnimSprite
 	movs r1, #0
-	ldrsh r0, [r4, r1]
+	ldrsh r0, [r4, r1] @ gBananaAnimSprite
 	ldr r1, _0803139C @ =gSpritePriority
-	ldr r2, [r1]
+	ldr r2, [r1] @ gSpritePriority
 	movs r1, #0x41
 	bl Sprite_CopyAttributes
 _0803136E:
 	movs r1, #0
-	ldrsh r0, [r4, r1]
+	ldrsh r0, [r4, r1] @ gBananaAnimSprite
 	movs r2, #8
 	rsbs r2, r2, #0
 	adds r1, r2, #0
 	movs r3, #0
 	bl Sprite_Draw
 	ldr r0, _080313A0 @ =gGamePaused
-	ldrb r0, [r0]
+	ldrb r0, [r0] @ gGamePaused
 	cmp r0, #0
 	bne _08031390
 	movs r1, #0
-	ldrsh r0, [r4, r1]
+	ldrsh r0, [r4, r1] @ gBananaAnimSprite
 	movs r1, #0x20
 	bl Sprite_AdvanceFramePingPong
 _08031390:
@@ -2477,23 +2477,23 @@ Bananas_CreateDrawSprite:
 	push {r4, lr}
 	ldr r4, _080313E4 @ =gBananaDrawSprite
 	movs r0, #0
-	ldrsh r1, [r4, r0]
+	ldrsh r1, [r4, r0] @ gBananaDrawSprite
 	movs r0, #1
 	rsbs r0, r0, #0
 	cmp r1, r0
 	bne _080313CA
 	movs r0, #1
 	bl Sprite_SetDefaults
-	strh r0, [r4]
+	strh r0, [r4] @ gBananaDrawSprite
 	movs r1, #0
-	ldrsh r0, [r4, r1]
+	ldrsh r0, [r4, r1] @ gBananaDrawSprite
 	ldr r1, _080313E8 @ =gSpritePriority
-	ldr r2, [r1]
+	ldr r2, [r1] @ gSpritePriority
 	movs r1, #0x51
 	bl Sprite_CopyAttributes
 _080313CA:
 	movs r1, #0
-	ldrsh r0, [r4, r1]
+	ldrsh r0, [r4, r1] @ gBananaDrawSprite
 	movs r1, #0
 	movs r2, #0
 	movs r3, #0
@@ -2517,25 +2517,25 @@ Bananas_Draw:
 	push {r5, r6, r7}
 	sub sp, #0x58
 	ldr r0, _0803162C @ =gBananaLayout
-	ldr r0, [r0]
+	ldr r0, [r0] @ gBananaLayout
 	cmp r0, #0
 	bne _08031402
 	b _08031774
 _08031402:
 	movs r1, #2
-	ldrsh r0, [r0, r1]
+	ldrsh r0, [r0, r1] @ BananaLayout.bananaCount
 	cmp r0, #0
 	bne _0803140C
 	b _08031770
 _0803140C:
 	ldr r0, _08031630 @ =gBackground
-	ldr r0, [r0]
+	ldr r0, [r0] @ gBackground
 	ldr r2, [r0, #0x58] @ BackgroundLayer.scrollX
 	str r2, [sp, #0x10]
 	ldr r0, [r0, #0x5c] @ BackgroundLayer.scrollY
 	str r0, [sp, #0x14]
 	ldr r0, _08031634 @ =gPlayerActor
-	ldr r0, [r0]
+	ldr r0, [r0] @ gPlayerActor
 	adds r4, r0, #0
 	adds r4, #0x54
 	ldr r3, [r0, #0x54] @ Actor.bounds.left
@@ -2569,7 +2569,7 @@ _0803140C:
 	str r0, [sp, #0x40]
 	str r0, [sp, #0x3c]
 	ldr r0, _08031638 @ =gPartnerActor
-	ldr r2, [r0]
+	ldr r2, [r0] @ gPartnerActor
 	cmp r2, #0
 	beq _080314A0
 	adds r4, r2, #0
@@ -2623,9 +2623,9 @@ _080314A0:
 	str r4, [sp, #0xc]
 	ldr r0, _0803163C @ =gBananaAnimSprite
 	movs r3, #0
-	ldrsh r1, [r0, r3]
+	ldrsh r1, [r0, r3] @ gBananaAnimSprite
 	ldr r0, _08031640 @ =gSprites
-	ldr r2, [r0]
+	ldr r2, [r0] @ gSprites
 	movs r0, #0x34
 	muls r1, r0, r1
 	adds r1, r1, r2
@@ -2635,26 +2635,26 @@ _080314A0:
 	str r0, [sp, #0x18]
 	ldr r0, _08031644 @ =gBananaTile
 	movs r7, #0
-	ldrsh r4, [r0, r7]
+	ldrsh r4, [r0, r7] @ gBananaTile
 	str r4, [sp, #0x1c]
 	movs r2, #0x10
 	ldrsh r0, [r1, r2] @ Sprite.tile
 	lsls r0, r0, #1
 	str r0, [sp, #0x20]
 	ldr r0, _08031648 @ =gFrameCount
-	ldr r0, [r0]
+	ldr r0, [r0] @ gFrameCount
 	asrs r0, r0, #2
 	str r0, [sp, #0x44]
 	movs r5, #0
 _080314FA:
 	ldr r0, _0803162C @ =gBananaLayout
-	ldr r1, [r0]
+	ldr r1, [r0] @ gBananaLayout
 	lsls r2, r5, #2
 	adds r1, #4
 	adds r1, r1, r2
-	ldr r6, [r1]
+	ldr r6, [r1] @ BananaLayout.groups[i]
 	movs r3, #4
-	ldrsh r1, [r6, r3]
+	ldrsh r1, [r6, r3] @ BananaGroup.top
 	adds r4, r0, #0
 	ldr r7, [sp, #4]
 	cmp r1, r7
@@ -2671,7 +2671,7 @@ _08031520:
 	mov sl, r1
 _08031522:
 	movs r1, #0
-	ldrsh r3, [r6, r1]
+	ldrsh r3, [r6, r1] @ BananaGroup.left
 	ldr r2, [sp, #8]
 	cmp r2, r3
 	beq _08031538
@@ -2683,13 +2683,13 @@ _08031522:
 	b _08031716
 _08031538:
 	movs r0, #8
-	ldrsh r4, [r6, r0]
+	ldrsh r4, [r6, r0] @ BananaGroup.count
 	ldr r0, _0803164C @ =gOamNext
 	lsls r2, r4, #3
-	ldr r1, [r0]
+	ldr r1, [r0] @ gOamNext
 	adds r1, r1, r2
 	ldr r0, _08031650 @ =gOamEnd
-	ldr r0, [r0]
+	ldr r0, [r0] @ gOamEnd
 	adds r5, #1
 	str r5, [sp, #0x54]
 	cmp r1, r0
@@ -2704,7 +2704,7 @@ _08031552:
 	subs r0, #8
 	str r0, [sp, #0x48]
 	movs r3, #4
-	ldrsh r0, [r6, r3]
+	ldrsh r0, [r6, r3] @ BananaGroup.top
 	ldr r7, [sp, #0x14]
 	subs r0, r0, r7
 	subs r0, #0xb
@@ -2724,17 +2724,17 @@ _08031572:
 	str r0, [sp, #0x50]
 _08031584:
 	mov r3, r8
-	ldrh r4, [r3, #2]
+	ldrh r4, [r3, #2] @ BananaSpot.idTimesTwo
 	lsrs r7, r4, #1
 	ldr r0, _08031654 @ =gBananasTaken
-	ldr r0, [r0]
+	ldr r0, [r0] @ gBananasTaken
 	adds r0, r0, r7
-	ldrb r0, [r0] @ BananasTaken+0x0
+	ldrb r0, [r0] @ gBananasTaken[i]
 	cmp r0, #0
 	beq _08031598
 	b _08031704
 _08031598:
-	ldrb r0, [r3]
+	ldrb r0, [r3] @ BananaSpot.dx
 	ldr r1, [sp, #0x48]
 	adds r5, r1, r0
 	adds r2, r5, #0
@@ -2746,7 +2746,7 @@ _08031598:
 	bls _080315AE
 	b _08031704
 _080315AE:
-	ldrb r0, [r3, #1]
+	ldrb r0, [r3, #1] @ BananaSpot.dy
 	ldr r2, [sp, #0x4c]
 	adds r3, r2, r0
 	adds r1, r3, #0
@@ -2808,9 +2808,9 @@ _08031618:
 	adds r1, r3, #0
 	bl FlyingBanana_Add
 	ldr r0, _08031654 @ =gBananasTaken
-	ldr r0, [r0]
+	ldr r0, [r0] @ gBananasTaken
 	adds r0, r0, r7
-	strb r4, [r0] @ BananasTaken+0x0
+	strb r4, [r0] @ gBananasTaken[i]
 	b _08031704
 _0803162C:
 	.word gBananaLayout
@@ -2892,18 +2892,18 @@ _080316AC:
 	bge _080316E8
 _080316C4:
 	movs r3, #0
-	ldrsh r0, [r6, r3]
+	ldrsh r0, [r6, r3] @ BananaGroup.left
 	add r0, ip
 	movs r4, #4
-	ldrsh r1, [r6, r4]
+	ldrsh r1, [r6, r4] @ BananaGroup.top
 	adds r1, r1, r2
 	movs r2, #0xa
 	bl BananaBunchCollected_Spawn
 	ldr r0, _080316E4 @ =gBananasTaken
-	ldr r1, [r0]
+	ldr r1, [r0] @ gBananasTaken
 	adds r1, r1, r7
 	movs r0, #1
-	strb r0, [r1] @ BananasTaken+0x0
+	strb r0, [r1] @ gBananasTaken[i]
 	b _08031704
 	.hword 0x0000 @ alignment padding
 _080316E4:
@@ -2935,22 +2935,22 @@ _08031704:
 _08031716:
 	ldr r5, [sp, #0x54]
 	ldr r0, _08031788 @ =gBananaLayout
-	ldr r2, [r0]
+	ldr r2, [r0] @ gBananaLayout
 	movs r4, #0
-	ldrsh r3, [r2, r4]
+	ldrsh r3, [r2, r4] @ BananaLayout.groupCount
 	adds r4, r0, #0
 	cmp r5, r3
 	bge _08031770
 	lsls r1, r5, #2
 	adds r0, r2, #4
 	adds r0, r0, r1
-	ldr r6, [r0]
+	ldr r6, [r0] @ BananaLayout.groups[i]
 	movs r7, #4
-	ldrsh r0, [r6, r7]
+	ldrsh r0, [r6, r7] @ BananaGroup.top
 	cmp sl, r0
 	bne _08031760
 	movs r7, #0
-	ldrsh r0, [r6, r7]
+	ldrsh r0, [r6, r7] @ BananaGroup.left
 	ldr r7, [sp, #0xc]
 	cmp r0, r7
 	ble _08031756
@@ -2961,14 +2961,14 @@ _08031744:
 	adds r5, #1
 	cmp r5, r3
 	bge _08031770
-	ldr r6, [r1]
+	ldr r6, [r1] @ BananaLayout.groups[1]
 	movs r2, #4
-	ldrsh r0, [r6, r2]
+	ldrsh r0, [r6, r2] @ BananaGroup.top
 	cmp sl, r0
 	beq _08031744
 _08031756:
 	movs r3, #4
-	ldrsh r0, [r6, r3]
+	ldrsh r0, [r6, r3] @ BananaGroup.top
 	cmp sl, r0
 	bne _08031760
 	b _08031522
@@ -2976,9 +2976,9 @@ _08031760:
 	subs r5, #1
 _08031762:
 	adds r5, #1
-	ldr r0, [r4]
+	ldr r0, [r4] @ gBananaLayout
 	movs r4, #0
-	ldrsh r0, [r0, r4]
+	ldrsh r0, [r0, r4] @ BananaLayout.groupCount
 	cmp r5, r0
 	bge _08031770
 	b _080314FA
@@ -3007,17 +3007,17 @@ FlyingBananas_DrawAndCollect:
 	push {r5, r6, r7}
 	ldr r0, _08031850 @ =gBananaTile
 	movs r2, #0
-	ldrsh r1, [r0, r2]
+	ldrsh r1, [r0, r2] @ gBananaTile
 	mov sl, r1
 	ldr r0, _08031854 @ =gFrameCount
-	ldr r0, [r0]
+	ldr r0, [r0] @ gFrameCount
 	asrs r0, r0, #2
 	mov sb, r0
 	ldr r0, _08031858 @ =gBananaAnimSprite
 	movs r1, #0
-	ldrsh r2, [r0, r1]
+	ldrsh r2, [r0, r1] @ gBananaAnimSprite
 	ldr r0, _0803185C @ =gSprites
-	ldr r1, [r0]
+	ldr r1, [r0] @ gSprites
 	movs r0, #0x34
 	muls r0, r2, r0
 	adds r0, r0, r1
@@ -3027,21 +3027,21 @@ FlyingBananas_DrawAndCollect:
 	lsls r0, r0, #0xc
 	mov r8, r0
 	ldr r0, _08031860 @ =gFlyingBananas
-	ldr r4, [r0]
+	ldr r4, [r0] @ gFlyingBananas
 	movs r7, #0x18
 _080317C6:
 	movs r2, #0
-	ldrsh r0, [r4, r2] @ FlyingBananas+0x0
+	ldrsh r0, [r4, r2] @ FlyingBanana.active
 	cmp r0, #0
 	beq _0803183A
-	ldr r2, [r4, #4] @ FlyingBananas+0x4
-	ldr r0, [r4, #0xc] @ FlyingBananas+0xC
+	ldr r2, [r4, #4] @ FlyingBanana.x
+	ldr r0, [r4, #0xc] @ FlyingBanana.velX
 	adds r2, r2, r0
-	str r2, [r4, #4] @ FlyingBananas+0x4
-	ldr r1, [r4, #8] @ FlyingBananas+0x8
-	ldr r0, [r4, #0x10] @ FlyingBananas+0x10
+	str r2, [r4, #4] @ FlyingBanana.x
+	ldr r1, [r4, #8] @ FlyingBanana.y
+	ldr r0, [r4, #0x10] @ FlyingBanana.velY
 	adds r1, r1, r0
-	str r1, [r4, #8] @ FlyingBananas+0x8
+	str r1, [r4, #8] @ FlyingBanana.y
 	asrs r6, r2, #8
 	asrs r5, r1, #8
 	adds r1, r6, #0
@@ -3054,7 +3054,7 @@ _080317C6:
 	adds r0, #0xf
 	cmp r0, #0xbe
 	bhi _08031826
-	ldr r2, [r4, #0x14] @ FlyingBananas+0x14
+	ldr r2, [r4, #0x14] @ FlyingBanana.anim
 	add r2, sb
 	movs r0, #7
 	ands r2, r0
@@ -3078,14 +3078,14 @@ _080317C6:
 	adds r1, r6, #0
 	bl Oam_AddEntry
 _08031826:
-	ldrh r0, [r4, #2] @ FlyingBananas+0x2
+	ldrh r0, [r4, #2] @ FlyingBanana.timer
 	subs r0, #1
-	strh r0, [r4, #2] @ FlyingBananas+0x2
+	strh r0, [r4, #2] @ FlyingBanana.timer
 	lsls r0, r0, #0x10
 	asrs r0, r0, #0x10
 	cmp r0, #0
 	bne _0803183A
-	strh r0, [r4] @ FlyingBananas+0x0
+	strh r0, [r4] @ FlyingBanana.active
 	bl Banana_Collect
 _0803183A:
 	adds r4, #0x18
@@ -3159,34 +3159,34 @@ FlyingBanana_Add:
 	adds r3, r0, #0
 	mov r8, r2
 	ldr r0, _080318F8 @ =gFlyingBananas
-	ldr r4, [r0]
+	ldr r4, [r0] @ gFlyingBananas
 	movs r2, #0
 	movs r0, #0x14
 	subs r6, r0, r1
 	subs r5, r0, r3
 _080318C6:
 	movs r7, #0
-	ldrsh r0, [r4, r7] @ FlyingBananas+0x0
+	ldrsh r0, [r4, r7] @ FlyingBanana.active
 	cmp r0, #0
 	bne _080318FC
 	movs r0, #1
-	strh r0, [r4] @ FlyingBananas+0x0
+	strh r0, [r4] @ FlyingBanana.active
 	movs r0, #0x1e
-	strh r0, [r4, #2] @ FlyingBananas+0x2
+	strh r0, [r4, #2] @ FlyingBanana.timer
 	lsls r0, r3, #8
-	str r0, [r4, #4] @ FlyingBananas+0x4
+	str r0, [r4, #4] @ FlyingBanana.x
 	lsls r0, r1, #8
-	str r0, [r4, #8] @ FlyingBananas+0x8
+	str r0, [r4, #8] @ FlyingBanana.y
 	movs r0, #0x1e
 	lsls r1, r5, #8
 	bl Divide
-	str r0, [r4, #0xc] @ FlyingBananas+0xC
+	str r0, [r4, #0xc] @ FlyingBanana.velX
 	movs r0, #0x1e
 	lsls r1, r6, #8
 	bl Divide
-	str r0, [r4, #0x10] @ FlyingBananas+0x10
+	str r0, [r4, #0x10] @ FlyingBanana.velY
 	mov r0, r8
-	str r0, [r4, #0x14] @ FlyingBananas+0x14
+	str r0, [r4, #0x14] @ FlyingBanana.anim
 	b _08031904
 _080318F8:
 	.word gFlyingBananas
@@ -3216,10 +3216,10 @@ BananaBunchCollected_Spawn:
 	ldr r2, _08031938 @ =gActors
 	movs r1, #0x9c
 	muls r1, r0, r1
-	ldr r0, [r2]
+	ldr r0, [r2] @ gActors
 	adds r0, r0, r1
 	ldr r0, [r0, #0x7c] @ Actor.data
-	strh r5, [r0, #2]
+	strh r5, [r0, #2] @ BananaBunchCollectedData.bananas
 	pop {r4, r5}
 	pop {r0}
 	bx r0
@@ -3231,14 +3231,14 @@ _08031938:
 FlyingBanana_FlushAll:
 	push {r4, r5, lr}
 	ldr r0, _08031964 @ =gFlyingBananas
-	ldr r0, [r0]
+	ldr r0, [r0] @ gFlyingBananas
 	cmp r0, #0
 	beq _0803195E
 	adds r4, r0, #0
 	movs r5, #0x18
 _0803194A:
 	movs r1, #0
-	ldrsh r0, [r4, r1] @ FlyingBananas+0x0
+	ldrsh r0, [r4, r1] @ FlyingBanana.active
 	cmp r0, #0
 	beq _08031956
 	bl Banana_Collect
@@ -4607,7 +4607,7 @@ Snd_RequestSong:
 	mov r7, ip
 	push {r3, r4, r5, r6, r7}
 	ldr r1, _08032C88 @ =gSongRequest
-	str r0, [r1]
+	str r0, [r1] @ gSongRequest
 	pop {r3, r4, r5, r6, r7}
 	mov r8, r3
 	mov sb, r4
@@ -4621,25 +4621,25 @@ Snd_RequestSong:
 	thumb_func_start Snd_VBlankSwapBuffers
 Snd_VBlankSwapBuffers:
 	ldr r0, _08032C8C @ =gSndDmaBufferIndex
-	ldr r2, [r0]
+	ldr r2, [r0] @ gSndDmaBufferIndex
 	mvns r2, r2
-	str r2, [r0]
+	str r2, [r0] @ gSndDmaBufferIndex
 	ldr r1, _08032C90 @ =gSndDmaBuffersA
 	cmp r2, #0
 	beq _08032A98
 	ldr r1, _08032C94 @ =gSndDmaBuffersB
 _08032A98:
-	ldr r1, [r1]
+	ldr r1, [r1] @ (gSndDmaBuffersA or gSndDmaBuffersB)[i]
 	ldr r0, _08032C98 @ =REG_DMA1CNT_H
 	movs r2, #0
-	strh r2, [r0]
+	strh r2, [r0] @ REG_DMA1CNT_H
 	ldr r2, _08032C9C @ =REG_FIFO_A
 	ldr r3, _08032CA0 @ =0xF6000000
 	ldr r0, _08032CA4 @ =REG_DMA1SAD
-	stm r0!, {r1, r2, r3}
+	stm r0!, {r1, r2, r3} @ REG_DMA1SAD
 	ldr r0, _08032CA8 @ =REG_SOUNDCNT_X
 	movs r1, #0x80
-	strh r1, [r0]
+	strh r1, [r0] @ REG_SOUNDCNT_X
 	bx lr
 
 	thumb_func_start Snd_Init
@@ -4654,62 +4654,62 @@ Snd_Init:
 	sub sp, #4
 	ldr r0, _08032CA8 @ =REG_SOUNDCNT_X
 	movs r1, #0
-	strh r1, [r0]
+	strh r1, [r0] @ REG_SOUNDCNT_X
 	ldr r0, _08032C98 @ =REG_DMA1CNT_H
 	movs r2, #0
-	strh r2, [r0]
+	strh r2, [r0] @ REG_DMA1CNT_H
 	ldr r0, _08032CAC @ =REG_TM0CNT_H
 	movs r1, #0
-	strh r1, [r0]
+	strh r1, [r0] @ REG_TM0CNT_H
 	movs r0, #0
 	str r0, [sp]
 	mov r1, sp
 	ldr r2, _08032CB0 @ =gSndDmaBuffersB
-	ldr r2, [r2]
+	ldr r2, [r2] @ gSndDmaBuffersB
 	ldr r3, _08032CB4 @ =0x85000038
 	ldr r0, _08032CA4 @ =REG_DMA1SAD
-	stm r0!, {r1, r2, r3}
+	stm r0!, {r1, r2, r3} @ REG_DMA1SAD
 	movs r0, #0
 	str r0, [sp]
 	mov r1, sp
 	ldr r2, _08032CB8 @ =gSndDmaBuffersA
-	ldr r2, [r2]
+	ldr r2, [r2] @ gSndDmaBuffersA
 	ldr r3, _08032CB4 @ =0x85000038
 	ldr r0, _08032CA4 @ =REG_DMA1SAD
-	stm r0!, {r1, r2, r3}
+	stm r0!, {r1, r2, r3} @ REG_DMA1SAD
 	ldr r0, _08032CBC @ =gSndDmaBufferIndex
 	movs r1, #0
-	str r1, [r0]
+	str r1, [r0] @ gSndDmaBufferIndex
 	movs r1, #0
 	mvns r1, r1
 	ldr r0, _08032CC0 @ =gSongRequest
-	str r1, [r0]
+	str r1, [r0] @ gSongRequest
 	ldr r0, _08032CC4 @ =gCurrentSong
-	str r1, [r0]
+	str r1, [r0] @ gCurrentSong
 	ldr r0, _08032CC8 @ =REG_SOUNDCNT_H
 	movs r1, #0
-	strh r1, [r0]
-	ldrh r1, [r0]
+	strh r1, [r0] @ REG_SOUNDCNT_H
+	ldrh r1, [r0] @ REG_SOUNDCNT_H
 	ldr r2, _08032CCC @ =0x00008800
 	orrs r1, r2
-	strh r1, [r0]
+	strh r1, [r0] @ REG_SOUNDCNT_H
 	ldr r0, _08032C9C @ =REG_FIFO_A
 	movs r1, #0x80
-	strb r1, [r0]
+	strb r1, [r0] @ REG_FIFO_A
 	movs r1, #0x80
-	strb r1, [r0, #4]
+	strb r1, [r0, #4] @ REG_FIFO_B
 	ldr r0, _08032CC8 @ =REG_SOUNDCNT_H
-	ldr r1, [r0]
+	ldr r1, [r0] @ REG_SOUNDCNT_H
 	ldr r2, _08032CD0 @ =0x0000030C
 	orrs r1, r2
-	strh r1, [r0]
+	strh r1, [r0] @ REG_SOUNDCNT_H
 	ldr r0, _08032CD4 @ =REG_SOUNDBIAS+0x1
-	ldr r1, [r0]
+	ldr r1, [r0] @ REG_SOUNDBIAS+0x1
 	movs r2, #0xc0
 	bics r1, r2
 	movs r2, #0x40
 	orrs r1, r2
-	strb r1, [r0]
+	strb r1, [r0] @ REG_SOUNDBIAS+0x1
 	bl Snd_ResetMusicChannels
 	bl Snd_ResetSfxChannels
 	movs r0, #0x80
@@ -4721,7 +4721,7 @@ Snd_Init:
 	ldr r1, _08032CD8 @ =SndArm_StartChannel
 	ldr r2, _08032CDC @ =gSndCodeRam
 	ldr r3, _08032CE0 @ =gSndArmCodeSize
-	ldr r3, [r3]
+	ldr r3, [r3] @ gSndArmCodeSize
 	ldr r4, _08032CE4 @ =0x000013EC
 	cmp r3, r4
 	ble _08032B5E
@@ -4730,14 +4730,14 @@ _08032B5E:
 	ldr r0, _08032CE8 @ =0x84000000
 	orrs r3, r0
 	ldr r0, _08032CA4 @ =REG_DMA1SAD
-	stm r0!, {r1, r2, r3}
+	stm r0!, {r1, r2, r3} @ REG_DMA1SAD
 	bl WaitForVBlankStart
 	ldr r0, _08032CEC @ =gSndSongTablePtr
 	ldr r1, _08032CF0 @ =gSongTable
-	str r1, [r0]
+	str r1, [r0] @ gSndSongTablePtr
 	ldr r0, _08032CF4 @ =gSndSfxTablePtr
 	ldr r1, _08032CF8 @ =gSfxTable
-	str r1, [r0]
+	str r1, [r0] @ gSndSfxTablePtr
 	ldr r0, _08032CFC @ =0x00003443
 	bl Snd_SetMixRate
 	movs r0, #8
@@ -4763,66 +4763,66 @@ Snd_ProcessSongRequest:
 	mov r7, ip
 	push {r3, r4, r5, r6, r7}
 	ldr r0, _08032D00 @ =gSongRequest
-	ldr r1, [r0]
+	ldr r1, [r0] @ gSongRequest
 	cmp r1, #0
 	bmi _08032C14
 	movs r2, #0
 	mvns r2, r2
-	str r2, [r0]
+	str r2, [r0] @ gSongRequest
 	ldr r0, _08032D04 @ =gCurrentSong
-	str r1, [r0]
+	str r1, [r0] @ gCurrentSong
 	ldr r0, _08032D08 @ =gSndTrackWait
 	movs r2, #0x80
 	movs r3, #0
 _08032BBE:
 	subs r2, #4
-	str r3, [r0, r2]
+	str r3, [r0, r2] @ gSndTrackWait[i]
 	bne _08032BBE
 	ldr r0, _08032D0C @ =gSndSongTablePtr
-	ldr r0, [r0]
+	ldr r0, [r0] @ gSndSongTablePtr
 	lsls r1, r1, #2
-	ldr r0, [r0, r1]
-	ldr r3, [r0]
+	ldr r0, [r0, r1] @ gSndSongTablePtr[i]
+	ldr r3, [r0] @ **gSndSongTablePtr
 	ldr r2, _08032D10 @ =gSndSongTrackCount
-	str r3, [r2]
-	ldr r1, [r0, #4]
+	str r3, [r2] @ gSndSongTrackCount
+	ldr r1, [r0, #4] @ *(*gSndSongTablePtr+0x4)
 	ldr r2, _08032D14 @ =gSndTicksPerBeat
-	str r1, [r2]
-	ldr r1, [r0, #8]
+	str r1, [r2] @ gSndTicksPerBeat
+	ldr r1, [r0, #8] @ *(*gSndSongTablePtr+0x8)
 	ldr r2, _08032D18 @ =gSndTrackPos
-	ldm r1!, {r3, r4, r5, r6, r7}
-	stm r2!, {r3, r4, r5, r6, r7}
-	ldm r1!, {r3, r4, r5, r6, r7}
-	stm r2!, {r3, r4, r5, r6, r7}
-	ldm r1, {r1, r3, r4, r5, r6, r7}
-	stm r2!, {r1, r3, r4, r5, r6, r7}
-	ldr r1, [r0, #0xc]
+	ldm r1!, {r3, r4, r5, r6, r7} @ **(*gSndSongTablePtr+0x8)
+	stm r2!, {r3, r4, r5, r6, r7} @ gSndTrackPos
+	ldm r1!, {r3, r4, r5, r6, r7} @ *(*(*gSndSongTablePtr+0x8)+0x14)
+	stm r2!, {r3, r4, r5, r6, r7} @ gSndTrackPos+0x14
+	ldm r1, {r1, r3, r4, r5, r6, r7} @ *(*(*gSndSongTablePtr+0x8)+0x28)
+	stm r2!, {r1, r3, r4, r5, r6, r7} @ gSndTrackPos+0x28
+	ldr r1, [r0, #0xc] @ *(*gSndSongTablePtr+0xC)
 	ldr r2, _08032D1C @ =gSndProgramMap
-	str r1, [r2]
-	ldr r1, [r0, #0x10]
+	str r1, [r2] @ gSndProgramMap
+	ldr r1, [r0, #0x10] @ *(*gSndSongTablePtr+0x10)
 	ldr r2, _08032D20 @ =gSndInstrumentTable
-	str r1, [r2]
+	str r1, [r2] @ gSndInstrumentTable
 	ldr r0, _08032D24 @ =gSndTrackWait
 	movs r1, #0
 	adds r2, r1, #0
-	stm r0!, {r1, r2}
+	stm r0!, {r1, r2} @ gSndTrackWait
 	ldr r0, _08032D28 @ =gSndTicksPerFrame
 	movs r1, #1
-	str r1, [r0]
+	str r1, [r0] @ gSndTicksPerFrame
 	ldr r0, _08032D2C @ =gSndTempo
 	movs r1, #0
-	str r1, [r0]
+	str r1, [r0] @ gSndTempo
 	bl Snd_ResetMusicChannels
 	bl Snd_ResetTrackPitchBends
 	bl Snd_ClearTrackVibrato
 _08032C14:
 	bl SndMix_ClearBuffer
 	ldr r0, _08032D30 @ =gSndMusicPaused
-	ldr r1, [r0]
+	ldr r1, [r0] @ gSndMusicPaused
 	cmp r1, #1
 	beq _08032C40
 	ldr r0, _08032D34 @ =gCurrentSong
-	ldr r1, [r0]
+	ldr r1, [r0] @ gCurrentSong
 	cmp r1, #0
 	bmi _08032C40
 	mov r0, pc
@@ -4987,10 +4987,10 @@ Snd_UpdateVibratoPhases:
 	movs r1, #0x80
 	movs r6, #0
 _08032D5C:
-	ldr r2, [r0, r1]
+	ldr r2, [r0, r1] @ gSndTrackLoopPos+0x38[i]
 	cmp r2, #0
 	bne _08032D6A
-	str r6, [r7, r1]
+	str r6, [r7, r1] @ gSndTrackLoopPos+0x3C[i]
 _08032D64:
 	subs r1, #8
 	bne _08032D5C
@@ -5001,14 +5001,14 @@ _08032D6A:
 	ldr r4, _08032FE0 @ =gSndTrackInstrument
 	movs r5, #4
 	muls r5, r3, r5
-	ldr r3, [r4, r5]
-	ldr r3, [r3, #0x3c]
+	ldr r3, [r4, r5] @ gSndTrackInstrument[i]
+	ldr r3, [r3, #0x3c] @ *(gSndTrackInstrument+0x3C)
 	adds r4, r0, r1
-	ldr r5, [r4, #4]
+	ldr r5, [r4, #4] @ gSndTrackLoopPos+0x38+0x4
 	adds r3, r5, r3
 	ldr r5, _08032FE4 @ =0x00FFFFFF
 	ands r3, r5
-	str r3, [r4, #4]
+	str r3, [r4, #4] @ gSndTrackLoopPos+0x38+0x4
 	b _08032D64
 
 	thumb_func_start Snd_UpdateTimedSfx
@@ -5016,10 +5016,10 @@ Snd_UpdateTimedSfx:
 	ldr r5, _08032FE8 @ =gSfxChannels
 	movs r3, #0
 	ldr r6, _08032FEC @ =gSndSfxChannelsSize
-	ldr r6, [r6]
+	ldr r6, [r6] @ gSndSfxChannelsSize
 	ldr r0, _08032FF0 @ =gSfxTimers
 _08032D90:
-	ldrb r4, [r5, r3]
+	ldrb r4, [r5, r3] @ gSfxChannels[i]
 	cmp r4, #0x11
 	beq _08032DA0
 _08032D96:
@@ -5029,13 +5029,13 @@ _08032D96:
 	blt _08032D90
 	bx lr
 _08032DA0:
-	ldr r1, [r0]
+	ldr r1, [r0] @ gSfxTimers[i]
 	subs r1, #1
 	bmi _08032DAE
-	str r1, [r0]
+	str r1, [r0] @ gSfxTimers[i]
 	bne _08032DAE
 	movs r1, #0x12
-	strb r1, [r5, r3]
+	strb r1, [r5, r3] @ gSfxChannels[i]
 _08032DAE:
 	b _08032D96
 
@@ -5045,9 +5045,9 @@ Snd_AllocSfxChannel:
 	ldr r5, _08032FF4 @ =gSfxChannels
 	movs r3, #0
 	ldr r6, _08032FF8 @ =gSndSfxChannelsSize
-	ldr r6, [r6]
+	ldr r6, [r6] @ gSndSfxChannelsSize
 _08032DBA:
-	ldrb r4, [r5, r3]
+	ldrb r4, [r5, r3] @ gSfxChannels[i]
 	cmp r4, #0x10
 	beq _08032DDC
 	adds r3, #0x28
@@ -5055,7 +5055,7 @@ _08032DBA:
 	blt _08032DBA
 	movs r3, #0
 _08032DC8:
-	ldrb r4, [r5, r3]
+	ldrb r4, [r5, r3] @ gSfxChannels[i]
 	cmp r4, #0x12
 	beq _08032DDC
 	adds r3, #0x28
@@ -5076,26 +5076,26 @@ _08032DE4:
 	bne _08032DE4
 	push {r4}
 	ldr r3, _08032FFC @ =gSfxLastHandle
-	ldr r7, [r3]
+	ldr r7, [r3] @ gSfxLastHandle
 	adds r7, #1
 	movs r6, #1
 	cmn r7, r6
 	bne _08032DFA
 	adds r7, #1
 _08032DFA:
-	str r7, [r3]
+	str r7, [r3] @ gSfxLastHandle
 	ldr r3, _08033000 @ =gSfxHandles
 	lsls r4, r4, #2
-	str r7, [r3, r4]
+	str r7, [r3, r4] @ gSfxHandles[i]
 	push {r7}
 	lsls r0, r0, #2
 	ldr r4, _08033004 @ =gSndSfxTablePtr
-	ldr r4, [r4]
-	ldr r3, [r4, r0]
-	ldr r0, [r3, #0xc]
+	ldr r4, [r4] @ gSndSfxTablePtr
+	ldr r3, [r4, r0] @ gSndSfxTablePtr[i]
+	ldr r0, [r3, #0xc] @ *(*gSndSfxTablePtr+0xC)
 	mov sb, r0
 	adds r4, r0, #0
-	ldr r7, [r3, #4]
+	ldr r7, [r3, #4] @ *(*gSndSfxTablePtr+0x4)
 	mov r8, r1
 	adds r1, r2, #0
 	adds r2, r3, #0
@@ -5138,9 +5138,9 @@ Snd_FindSfxChannel:
 	ldr r2, _0803300C @ =gSfxChannels
 	movs r3, #0
 	ldr r5, _08033010 @ =gSndSfxChannelsSize
-	ldr r5, [r5]
+	ldr r5, [r5] @ gSndSfxChannelsSize
 _08032E5C:
-	ldrb r4, [r2, r3]
+	ldrb r4, [r2, r3] @ gSfxChannels[i]
 	cmp r4, #0x10
 	bne _08032E6E
 _08032E62:
@@ -5152,7 +5152,7 @@ _08032E62:
 	mov pc, lr
 _08032E6E:
 	ldr r4, _08033014 @ =gSfxHandles
-	ldr r4, [r4, r6]
+	ldr r4, [r4, r6] @ gSfxHandles[i]
 	cmp r0, r4
 	bne _08032E62
 	movs r0, #1
@@ -5171,7 +5171,7 @@ Sfx_SetPitch:
 	cmp r0, #0
 	beq _08032E94
 	ldr r2, _08033018 @ =gSfxChannels+0x24
-	str r1, [r2, r3]
+	str r1, [r2, r3] @ gSfxChannels+0x24[i]
 _08032E94:
 	pop {r3, r4, r5, r6, r7}
 	mov r8, r3
@@ -5196,7 +5196,7 @@ Sfx_SetVolume:
 	cmp r0, #0
 	beq _08032EC0
 	ldr r2, _0803301C @ =gSfxChannels+0x3
-	strb r1, [r2, r3]
+	strb r1, [r2, r3] @ gSfxChannels+0x3[i]
 _08032EC0:
 	pop {r3, r4, r5, r6, r7}
 	mov r8, r3
@@ -5222,7 +5222,7 @@ Sfx_Stop:
 	beq _08032EEE
 	ldr r2, _08033020 @ =gSfxChannels
 	movs r1, #0x10
-	strb r1, [r2, r3]
+	strb r1, [r2, r3] @ gSfxChannels[i]
 _08032EEE:
 	pop {r3, r4, r5, r6, r7}
 	mov r8, r3
@@ -5267,7 +5267,7 @@ Snd_StopSong:
 	ldr r0, _08033024 @ =gCurrentSong
 	movs r1, #0
 	mvns r1, r1
-	str r1, [r0]
+	str r1, [r0] @ gCurrentSong
 	pop {r3, r4, r5, r6, r7}
 	mov r8, r3
 	mov sb, r4
@@ -5281,19 +5281,19 @@ Snd_StopSong:
 	thumb_func_start Snd_SetMusicVolume
 Snd_SetMusicVolume:
 	ldr r1, _08033028 @ =gMusicVolume
-	str r0, [r1]
+	str r0, [r1] @ gMusicVolume
 	bx lr
 
 	thumb_func_start Snd_SetSfxVolume
 Snd_SetSfxVolume:
 	ldr r1, _0803302C @ =gSfxVolume
-	str r0, [r1]
+	str r0, [r1] @ gSfxVolume
 	bx lr
 
 	thumb_func_start Snd_GetTempo
 Snd_GetTempo:
 	ldr r1, _08033030 @ =gSndTempo
-	ldr r0, [r1]
+	ldr r0, [r1] @ gSndTempo
 	bx lr
 
 	thumb_func_start Snd_SetTempo
@@ -5326,14 +5326,14 @@ _08032F7C:
 Snd_PauseMusic:
 	movs r1, #1
 	ldr r0, _08033038 @ =gSndMusicPaused
-	str r1, [r0]
+	str r1, [r0] @ gSndMusicPaused
 	bx lr
 
 	thumb_func_start Snd_ResumeMusic
 Snd_ResumeMusic:
 	movs r1, #0
 	ldr r0, _0803303C @ =gSndMusicPaused
-	str r1, [r0]
+	str r1, [r0] @ gSndMusicPaused
 	bx lr
 
 	thumb_func_start Sfx_Release
@@ -5349,11 +5349,11 @@ Sfx_Release:
 	cmp r0, #0
 	beq _08032FC0
 	ldr r2, _08033040 @ =gSfxChannels
-	ldrb r1, [r2, r3]
+	ldrb r1, [r2, r3] @ gSfxChannels[i]
 	cmp r1, #0x11
 	bne _08032FC0
 	movs r1, #0x12
-	strb r1, [r2, r3]
+	strb r1, [r2, r3] @ gSfxChannels[i]
 _08032FC0:
 	pop {r3, r4, r5, r6, r7}
 	mov r8, r3
@@ -5450,7 +5450,7 @@ _08033050:
 	bmi _08033072
 	ldr r5, _08033214 @ =gSfxTimers
 	lsls r6, r1, #2
-	str r3, [r5, r6]
+	str r3, [r5, r6] @ gSfxTimers[i]
 _08033072:
 	pop {r3, r4, r5, r6, r7}
 	mov r8, r3
@@ -5466,10 +5466,10 @@ _08033072:
 SaveIo_StopSound:
 	ldr r0, _08033218 @ =REG_DMA1CNT_H
 	movs r2, #0
-	strh r2, [r0]
+	strh r2, [r0] @ REG_DMA1CNT_H
 	ldr r0, _0803321C @ =REG_SOUNDCNT_X
 	movs r1, #0
-	strh r1, [r0]
+	strh r1, [r0] @ REG_SOUNDCNT_X
 	bx lr
 
 	thumb_func_start Snd_SetMixRate
@@ -5489,7 +5489,7 @@ Snd_SetMixRate:
 	b _080330FA
 _080330AC:
 	ldr r1, _08033224 @ =gSndMixRate
-	str r0, [r1]
+	str r0, [r1] @ gSndMixRate
 	ldr r1, _08033228 @ =0x00002910
 	ldr r2, _0803322C @ =0xFFFFF9C4
 	ldr r3, _08033230 @ =0x018F0064
@@ -5516,17 +5516,17 @@ _080330AC:
 	beq _080330E0
 _080330E0:
 	ldr r7, _0803325C @ =gSndTimerReload
-	str r2, [r7]
+	str r2, [r7] @ gSndTimerReload
 	ldr r7, _08033260 @ =gSndRateFactor
-	str r3, [r7]
+	str r3, [r7] @ gSndRateFactor
 	ldr r7, _08033264 @ =gSndMixSamples
-	str r4, [r7]
+	str r4, [r7] @ gSndMixSamples
 	ldr r0, _08033268 @ =REG_TM0CNT_L
 	ldr r1, _0803326C @ =gSndTimerReload
-	ldr r1, [r1]
-	strh r1, [r0]
+	ldr r1, [r1] @ gSndTimerReload
+	strh r1, [r0] @ REG_TM0CNT_L
 	movs r1, #0x80
-	strh r1, [r0, #2]
+	strh r1, [r0, #2] @ REG_TM0CNT_H
 	movs r0, #0
 _080330FA:
 	pop {r3, r4, r5, r6, r7}
@@ -5542,24 +5542,24 @@ _080330FA:
 	thumb_func_start Snd_GetCurrentSong
 Snd_GetCurrentSong:
 	ldr r0, _08033270 @ =gCurrentSong
-	ldr r0, [r0]
+	ldr r0, [r0] @ gCurrentSong
 	bx lr
 
 	thumb_func_start Snd_SetMaxMixChannels
 Snd_SetMaxMixChannels:
 	ldr r1, _08033274 @ =gSndMaxMixChannels
-	str r0, [r1]
+	str r0, [r1] @ gSndMaxMixChannels
 	bx lr
 
 	thumb_func_start WaitForVBlankStart
 WaitForVBlankStart:
 	ldr r0, _08033278 @ =REG_VCOUNT
 _0803311A:
-	ldrb r1, [r0]
+	ldrb r1, [r0] @ REG_VCOUNT
 	cmp r1, #0xa0
 	beq _0803311A
 _08033120:
-	ldrb r1, [r0]
+	ldrb r1, [r0] @ REG_VCOUNT
 	cmp r1, #0xa0
 	bne _08033120
 	mov pc, lr
@@ -5572,7 +5572,7 @@ Snd_ResetTrackPitchBends:
 	movs r2, #0x40
 _08033130:
 	subs r2, #4
-	str r1, [r0, r2]
+	str r1, [r0, r2] @ gSndTrackPitchBend[i]
 	bne _08033130
 	bx lr
 
@@ -5583,7 +5583,7 @@ Snd_ClearTrackVibrato:
 	movs r2, #0x80
 _0803313E:
 	subs r2, #8
-	str r1, [r0, r2]
+	str r1, [r0, r2] @ gSndTrackVibrato[i]
 	bne _0803313E
 	bx lr
 
@@ -5597,7 +5597,7 @@ SndMix_ClearBuffer:
 	movs r6, #0
 	ldr r0, _08033284 @ =gSndMixBuffer
 	ldr r7, _08033288 @ =gSndMixSamples
-	ldr r7, [r7]
+	ldr r7, [r7] @ gSndMixSamples
 	lsrs r7, r7, #1
 	cmp r7, #0x58
 	beq _0803316A
@@ -5609,46 +5609,46 @@ SndMix_ClearBuffer:
 	beq _0803317C
 _0803316A:
 	movs r7, #0
-	stm r0!, {r1, r2, r3, r4, r5, r6, r7}
-	stm r0!, {r1, r2, r3, r4, r5, r6, r7}
-	stm r0!, {r1, r2, r3, r4, r5, r6, r7}
-	stm r0!, {r1, r2, r3, r4, r5, r6, r7}
-	stm r0!, {r1, r2, r3, r4, r5, r6, r7}
-	stm r0!, {r1, r2, r3, r4, r5, r6, r7}
-	stm r0!, {r1, r2}
+	stm r0!, {r1, r2, r3, r4, r5, r6, r7} @ gSndMixBuffer
+	stm r0!, {r1, r2, r3, r4, r5, r6, r7} @ gSndMixBuffer+0x1C
+	stm r0!, {r1, r2, r3, r4, r5, r6, r7} @ gSndMixBuffer+0x38
+	stm r0!, {r1, r2, r3, r4, r5, r6, r7} @ gSndMixBuffer+0x54
+	stm r0!, {r1, r2, r3, r4, r5, r6, r7} @ gSndMixBuffer+0x70
+	stm r0!, {r1, r2, r3, r4, r5, r6, r7} @ gSndMixBuffer+0x8C
+	stm r0!, {r1, r2} @ gSndMixBuffer+0xA8
 	b _080331B6
 _0803317C:
 	movs r7, #0
-	stm r0!, {r1, r2, r3, r4, r5, r6, r7}
-	stm r0!, {r1, r2, r3, r4, r5, r6, r7}
-	stm r0!, {r1, r2, r3, r4, r5, r6, r7}
-	stm r0!, {r1, r2, r3}
+	stm r0!, {r1, r2, r3, r4, r5, r6, r7} @ gSndMixBuffer
+	stm r0!, {r1, r2, r3, r4, r5, r6, r7} @ gSndMixBuffer+0x1C
+	stm r0!, {r1, r2, r3, r4, r5, r6, r7} @ gSndMixBuffer+0x38
+	stm r0!, {r1, r2, r3} @ gSndMixBuffer+0x54
 _08033186:
 	movs r7, #0
-	stm r0!, {r1, r2, r3, r4, r5, r6, r7}
-	stm r0!, {r1, r2, r3, r4, r5, r6, r7}
-	stm r0!, {r1, r2, r3, r4, r5, r6, r7}
-	stm r0!, {r1, r2, r3, r4, r5, r6, r7}
-	stm r0!, {r1, r2, r3, r4, r5, r6, r7}
-	stm r0!, {r1, r2, r3, r4, r5}
+	stm r0!, {r1, r2, r3, r4, r5, r6, r7} @ gSndMixBuffer[i]
+	stm r0!, {r1, r2, r3, r4, r5, r6, r7} @ gSndMixBuffer[i]+0x1C
+	stm r0!, {r1, r2, r3, r4, r5, r6, r7} @ gSndMixBuffer[i]+0x38
+	stm r0!, {r1, r2, r3, r4, r5, r6, r7} @ gSndMixBuffer[i]+0x54
+	stm r0!, {r1, r2, r3, r4, r5, r6, r7} @ gSndMixBuffer[i]+0x70
+	stm r0!, {r1, r2, r3, r4, r5} @ gSndMixBuffer[i]+0x8C
 _08033194:
 	movs r7, #0
-	stm r0!, {r1, r2, r3, r4, r5, r6, r7}
-	stm r0!, {r1, r2, r3, r4, r5, r6, r7}
-	stm r0!, {r1, r2, r3, r4, r5, r6, r7}
-	stm r0!, {r1, r2, r3, r4, r5, r6, r7}
-	stm r0!, {r1, r2, r3, r4, r5, r6, r7}
-	stm r0!, {r1, r2, r3, r4, r5, r6, r7}
-	stm r0!, {r1, r2, r3, r4, r5, r6, r7}
-	stm r0!, {r1, r2, r3, r4, r5, r6, r7}
-	stm r0!, {r1, r2, r3, r4, r5, r6, r7}
-	stm r0!, {r1, r2, r3, r4, r5, r6, r7}
-	stm r0!, {r1, r2, r3, r4, r5, r6, r7}
-	stm r0!, {r1, r2, r3, r4, r5, r6, r7}
-	stm r0!, {r1, r2, r3, r4, r5, r6, r7}
-	stm r0!, {r1, r2, r3, r4, r5, r6, r7}
-	stm r0!, {r1, r2, r3, r4, r5, r6, r7}
-	stm r0!, {r1, r2, r3, r4, r5, r6, r7}
+	stm r0!, {r1, r2, r3, r4, r5, r6, r7} @ gSndMixBuffer[i]
+	stm r0!, {r1, r2, r3, r4, r5, r6, r7} @ gSndMixBuffer[i]+0x1C
+	stm r0!, {r1, r2, r3, r4, r5, r6, r7} @ gSndMixBuffer[i]+0x38
+	stm r0!, {r1, r2, r3, r4, r5, r6, r7} @ gSndMixBuffer[i]+0x54
+	stm r0!, {r1, r2, r3, r4, r5, r6, r7} @ gSndMixBuffer[i]+0x70
+	stm r0!, {r1, r2, r3, r4, r5, r6, r7} @ gSndMixBuffer[i]+0x8C
+	stm r0!, {r1, r2, r3, r4, r5, r6, r7} @ gSndMixBuffer[i]+0xA8
+	stm r0!, {r1, r2, r3, r4, r5, r6, r7} @ gSndMixBuffer[i]+0xC4
+	stm r0!, {r1, r2, r3, r4, r5, r6, r7} @ gSndMixBuffer[i]+0xE0
+	stm r0!, {r1, r2, r3, r4, r5, r6, r7} @ gSndMixBuffer[i]+0xFC
+	stm r0!, {r1, r2, r3, r4, r5, r6, r7} @ gSndMixBuffer[i]+0x118
+	stm r0!, {r1, r2, r3, r4, r5, r6, r7} @ gSndMixBuffer[i]+0x134
+	stm r0!, {r1, r2, r3, r4, r5, r6, r7} @ gSndMixBuffer[i]+0x150
+	stm r0!, {r1, r2, r3, r4, r5, r6, r7} @ gSndMixBuffer[i]+0x16C
+	stm r0!, {r1, r2, r3, r4, r5, r6, r7} @ gSndMixBuffer[i]+0x188
+	stm r0!, {r1, r2, r3, r4, r5, r6, r7} @ gSndMixBuffer[i]+0x1A4
 _080331B6:
 	bx lr
 
@@ -5662,18 +5662,18 @@ Snd_ResetMusicChannels:
 	movs r5, #0x10
 	movs r1, #0x10
 	ldr r2, _08033298 @ =gSndMusicChannelsSize
-	ldr r2, [r2]
+	ldr r2, [r2] @ gSndMusicChannelsSize
 _080331CA:
 	subs r4, #1
 	bne _080331D4
 	subs r5, #1
 	ldr r4, _0803329C @ =gSndChannelsPerTrack
-	ldr r4, [r4]
+	ldr r4, [r4] @ gSndChannelsPerTrack
 _080331D4:
 	subs r2, #0x28
-	strb r1, [r0, r2]
-	strb r5, [r3, r2]
-	str r7, [r6, r2]
+	strb r1, [r0, r2] @ gSndMusicChannels[i]
+	strb r5, [r3, r2] @ gSndMusicChannels+0x6[i]
+	str r7, [r6, r2] @ gSndMusicChannels+0x8[i]
 	bne _080331CA
 	bx lr
 
@@ -5683,11 +5683,11 @@ Snd_ResetSfxChannels:
 	movs r5, #0
 	mvns r5, r5
 	ldr r1, _080332A4 @ =gSndSfxChannelCount
-	ldr r1, [r1]
+	ldr r1, [r1] @ gSndSfxChannelCount
 	movs r2, #0x10
 _080331EC:
-	strb r2, [r0]
-	strb r5, [r0, #6]
+	strb r2, [r0] @ gSfxChannels[i]
+	strb r5, [r0, #6] @ gSfxChannels[i]+0x6
 	adds r0, #0x28
 	subs r1, #1
 	bne _080331EC
@@ -5700,7 +5700,7 @@ Snd_ResetTrackVolumes:
 	movs r2, #0x7f
 _080331FE:
 	subs r1, #1
-	strb r2, [r0, r1]
+	strb r2, [r0, r1] @ gSndTrackVolume[i]
 	bne _080331FE
 	bx lr
 
@@ -5711,7 +5711,7 @@ Snd_ResetTrackPans:
 	movs r2, #0
 _0803320C:
 	subs r1, #1
-	strb r2, [r0, r1]
+	strb r2, [r0, r1] @ gSndTrackMono[i]
 	bne _0803320C
 	bx lr
 _08033214:

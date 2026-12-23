@@ -9,7 +9,9 @@ and gives a note such as "Actor.state" for each access. gen_asm.py prints the no
   fields.py check                 look for mistakes in structs.txt
   fields.py <ver> use <Object>    every field used in an object, with the functions that use it
 """
+import bisect
 import collections
+import fnmatch
 import os
 import re
 import sys
@@ -20,6 +22,12 @@ STRUCTS = os.path.join(REPO_ROOT, "symbols", "structs.txt")
 REGN = {"r%d" % i: i for i in range(16)}
 REGN.update(sb=9, sl=10, fp=11, ip=12, sp=13, lr=14, pc=15)
 SIZES = {"u8": 1, "s8": 1, "u16": 2, "s16": 2, "u32": 4, "s32": 4, "ptr": 4, "fn": 4}
+MEMORY = ((0x02000000, 0x02040000, "EWRAM"), (0x05000000, 0x05000200, "BG_PALETTE"), (0x05000200, 0x05000400, "OBJ_PALETTE"),
+          (0x06000000, 0x06010000, "VRAM"), (0x06010000, 0x06018000, "OBJ_VRAM"), (0x07000000, 0x07000400, "OAM"))
+# Hardware registers that are only reached by counting from another one, so symbols/ has no entry for them
+REGISTERS = {0x04000000: "REG_DISPCNT", 0x04000004: "REG_DISPSTAT", 0x04000012: "REG_BG0VOFS", 0x04000016: "REG_BG1VOFS",
+             0x0400001A: "REG_BG2VOFS", 0x0400001E: "REG_BG3VOFS", 0x04000044: "REG_WIN0V", 0x04000046: "REG_WIN1V",
+             0x040000A4: "REG_FIFO_B", 0x0400010C: "REG_TM3CNT_L"}
 LOADS = {"ldr": 4, "ldrh": 2, "ldrb": 1, "ldrsh": 2, "ldrsb": 1}
 STORES = {"str": 4, "strh": 2, "strb": 1}
 
@@ -41,11 +49,16 @@ class Structs:
         self.structs = {}      # name -> {"size": n, "fields": {off: Field}, "note": s}
         self.vars = {}         # symbol -> type ("Actor*", "GameState", "ActorClass[]")
         self.funcs = {}        # function -> (list of argument types or None, return type or None)
+        self.allocs = {}       # function -> what each of its allocations holds, in code order ("-" = not said)
+        self.inside = []       # (function pattern, (object, field), type): what the field holds in those functions
+        self.locals = {}       # (function, stack offset) -> object kept on its stack
+        self.args = []         # (function pattern, number, name) of arguments, also those on the stack
         self.tags = {}         # actor tag -> data struct
         self.owner = {}        # actor tag alias: function prefix -> tag
         cur = None
         pend = []
         moves = []
+        extra = []                                     # fields only some versions have
         for ln, line in enumerate(open(path), 1):
             line, _, note = line.rstrip("\n").partition(";")
             note = note.strip()
@@ -58,9 +71,18 @@ class Structs:
             elif w[0] == "var":
                 self.vars[w[1]] = w[2]
             elif w[0] == "func":
-                m = re.match(r"func (\w+)\((.*?)\)(?:\s*(\S+))?\s*$", " ".join(w))
-                args = [a.strip() or None for a in m[2].split(",")] if m[2] else []
-                self.funcs[m[1]] = (args, m[3])
+                m = re.match(r"func ([\w*?]+)\((.*?)\)(?:\s*(\S+))?\s*$", " ".join(w))
+                args = [a.strip() for a in m[2].split(",")] if m[2] else []
+                self.funcs[m[1]] = ([a.split(":", 1)[1] if ":" in a and not a.startswith("Actor:") else
+                                     None if a and not a.endswith("*") else a or None for a in args], m[3],
+                                    [None if a.startswith("Actor:") or ":" not in a and a.endswith("*") else
+                                     a.split(":", 1)[0] or None for a in args])
+            elif w[0] == "in":
+                self.inside.append((w[1], tuple(w[2].split(".")), w[3]))
+            elif w[0] == "local":
+                self.locals[(w[1], -int(w[2].lstrip("-"), 16))] = w[3]
+            elif w[0] == "alloc":
+                self.allocs[w[1]] = w[2:]
             elif w[0] == "actor":
                 self.tags[w[1]] = w[2]
                 for p in w[3:]:
@@ -68,6 +90,13 @@ class Structs:
             elif w[0] == "shift":
                 if ver in w[1].split(","):
                     moves.append((w[2], int(w[3], 16), int(w[4], 16)))
+            elif w[0] == "args":
+                for x in w[2:]:
+                    n, _, name = x.partition("=")
+                    self.args.append((w[1], int(n), name))
+            elif w[0] == "extra":
+                if ver in w[1].split(","):
+                    extra.append((self.structs[w[2]], int(w[3], 16), w[4], w[5], note, ln))
             elif re.match(r"^\+[0-9A-Fa-f]+$", w[0]):
                 pend.append((cur, int(w[0], 16), w[1], w[2] if len(w) > 2 else "u32", note, ln))
             else:
@@ -84,6 +113,8 @@ class Structs:
                 f.off += next((n for a, n in reversed(mv) if f.off >= a), 0)
             st["fields"] = {f.off: f for f in st["fields"].values()}
             st["size"] += mv[-1][1]
+        for cur, off, name, typ, note, ln in extra:
+            cur["fields"][off] = Field(off, name, typ, 1, self.size_of(typ), note)
 
     def size_of(self, t):
         if t.startswith("each:"):
@@ -135,6 +166,9 @@ class Analysis:
         self.objs = []                         # (start, end, T, stride) objects at fixed addresses
         self.notes = {}
         self.uses = collections.Counter()
+        self.locals = {}                       # (function, stack offset) -> object kept on the stack there
+        self.org = {}                          # where an unknown value came from, by its key
+        self.base = {}                         # access -> the address value it used
         self.pre = {}
         for o, (size, mode, mn, ops) in g.insn.items():
             if mode == "t":
@@ -171,17 +205,47 @@ class Analysis:
         self.objs.sort()
         self.obj_at_cache = {}
         self.fixed = set()
-        for n, (args, ret) in S.funcs.items():
+        self.argname = {}                      # (function, reg) -> name of the argument
+        decl = {}
+        for n in sorted(S.funcs, key=lambda n: ("*" not in n and "?" not in n, len(n))):    # exact names win
+            if "*" in n or "?" in n:
+                for f in fnmatch.filter(self.byname, n):
+                    decl[f] = S.funcs[n]
+            else:
+                decl[n] = S.funcs[n]
+        for n, (args, ret, names) in decl.items():
             o = self.byname.get(n)
             if o is None:
                 continue
-            for r, t in enumerate(args):
-                if t and t.endswith("*"):
-                    self.param[(o, r)] = ("p", t[:-1], 0)
+            for r, (t, x) in enumerate(zip(args, names)):
+                if x and r < 4:
+                    self.argname[(o, r)] = x
+                if t and t.endswith("*") and t[:-1] not in SIZES and r < 4:
+                    b, _, k = t[:-1].partition("+")        # "X+8*": a pointer to the memory after an 8 byte header
+                    self.param[(o, r)] = ("p", b, int(k or "0", 16))
                     self.fixed.add((o, r))
-            if ret and ret.endswith("*"):
+            if ret and ret.endswith("*") and ret[:-1] not in SIZES:
                 self.ret[o] = ("p", ret[:-1], 0)
                 self.fixed.add(("ret", o))
+        for pat, r, x in S.args:
+            for f in fnmatch.filter(self.byname, pat):
+                self.argname[(self.byname[f], r)] = x
+        self.inside = collections.defaultdict(list)
+        for pat, key, t in S.inside:
+            self.inside[key].append((pat, t))
+        for (n, off), t in S.locals.items():
+            if n in self.byname:
+                self.locals.setdefault(self.byname[n], {})[off] = t
+        callee = {self.byname.get(n) for n in ("AllocA", "HeapAlloc", "AllocB", "AllocLargest")}
+        for n, ts in S.allocs.items():
+            o = self.byname.get(n)
+            if o is None:
+                continue
+            end = min((x for x in self.g.funcs if x > o), default=1 << 30)
+            sites = [a for a in sorted(self.pre) if o <= a < end and self.pre[a][0] == "bl" and self.pre[a][1] in callee]
+            for a, t in zip(sites, ts):
+                if t != "-":
+                    self.alloc[a] = t
         self.actor_tags()
 
     def actor_tags(self):
@@ -368,6 +432,8 @@ class Analysis:
     def add(self, a, b, at, rd):
         if a[0] == "c" and b[0] == "c":
             return ("c", (a[1] + b[1]) & 0xFFFFFFFF)
+        if b == ("c", 0):
+            return a
         for x, y in ((a, b), (b, a)):
             k = None
             if y[0] == "c":
@@ -378,6 +444,12 @@ class Analysis:
                 return M((at, rd))
             if x[0] == "s" and k is not None:
                 return ("s", x[1] + k)
+            if x[0] == "s" and y[0] == "m":
+                o = self.local(self.cur_fn, x[1] + y[3])
+                if o:
+                    return self.index(o[0], o[1], y[2])
+            if x[0] == "p" and y[0] == "m" and y[1] and y[1][0] == "spawn" and x[1] == "Actor" and y[2] == 0x9C:
+                return ("p", y[1][2], x[2] + y[3])         # gActors + index of an actor of a known class
             if x[0] == "p" and y[0] == "m":
                 return self.index(x[1], x[2] + y[3], y[2])
             if x[0] == "c" and y[0] == "m" and 0x02000000 <= x[1] <= 0xF0000000:
@@ -393,6 +465,7 @@ class Analysis:
                 return ("m", x[1], x[2], x[3] + k)
         if a[0] == "m" and b[0] == "m" and a[1] == b[1]:
             return ("m", a[1], a[2] + b[2], a[3] + b[3])
+        self.org[(at, rd)] = ("sum", a, b)
         return M((at, rd))
 
     # ------------------------------------------------------------ one function
@@ -410,6 +483,7 @@ class Analysis:
             phi = M(("phi", blk, r))
             if a == phi:
                 out[r] = a
+                self.org.setdefault(phi[1], ("phi", set()))[1].add(b)
                 continue
             j = self.join(a, b) if a[0] in "pxFc" and b[0] in "pxFc" else "top"
             if j == "top" and a[0] == "p" and b == ("c", 0):
@@ -417,6 +491,8 @@ class Analysis:
             elif j == "top" and b[0] == "p" and a == ("c", 0):
                 j = b
             out[r] = phi if j == "top" else j
+            if j == "top":
+                self.org.setdefault(phi[1], ("phi", set()))[1].update((a, b))
             if out[r] != a:
                 changed = True
         return out, changed
@@ -439,6 +515,10 @@ class Analysis:
         """Pointer type kept in T+off."""
         b = base_of(T)
         f = self.S.field_at(b, off)
+        if f and (b, f.name) in self.inside:
+            for pat, t in self.inside[(b, f.name)]:
+                if fnmatch.fnmatchcase(self.name[fn], pat):
+                    return t[:-1]
         if f and f.type.startswith("each:"):               # what it points at depends on the code that uses it
             t = f.type[5:] + ":" + self.prefix(self.name[fn])
             return self.S.tags.get(t, t.replace(":", "_"))
@@ -454,6 +534,7 @@ class Analysis:
 
     def run_func(self, fn, record=False):
         g, pre = self.g, self.pre
+        self.cur_fn = fn
         st0 = {}
         for r in range(15):
             st0[r] = M(("in", r))
@@ -506,6 +587,22 @@ class Analysis:
                         work.append(at)
                     break
         return states
+
+    def local(self, fn, off):
+        """(object, offset in it) for a place on the stack of `fn`, or None."""
+        for b, t in self.locals.get(fn, {}).items():
+            if t and b <= off < b + (self.S.structs[t]["size"] or 4):
+                return t, off - b
+        return None
+
+    def add_local(self, fn, off, t):
+        d = self.locals.setdefault(fn, {})
+        if off < 0 and t in self.S.structs and off not in d:
+            d[off] = t
+            self.dirty.add(fn)
+        elif d.get(off, t) != t and d[off]:
+            d[off] = None                                  # two kinds of object take turns there
+            self.dirty.add(fn)
 
     def note(self, at, fn, T, off, w, k):
         self.notes[at] = (T, off, w, k)
@@ -593,7 +690,11 @@ class Analysis:
         return (), True
 
     def leave(self, fn, st):
+        v = st.get(0)
         if ("ret", fn) in self.fixed:
+            if v and v[0] == "a" and v[1] not in self.alloc:
+                self.alloc[v[1]] = self.ret[fn][1]
+                self.dirty.add(fn)
             return
         v = self.arg(st.get(0))
         if v == ("c", 0) or (v and v[0] == "c" and v[1] == 0xFFFFFFFF):
@@ -628,6 +729,7 @@ class Analysis:
             elif a[0] == "m" and b[0] == "m" and a[1] == b[1]:
                 r = ("m", a[1], a[2] - b[2], a[3] - b[3])
             else:
+                self.org[(at, rd)] = ("sum", a, M(("neg", at)))
                 r = fresh
         elif op == "lsl":
             a, b = val(v[1]), val(v[2])
@@ -674,8 +776,20 @@ class Analysis:
 
     def load(self, fn, at, b, w, rd, record):
         fresh = M((at, rd))
+        self.org[(at, rd)] = ("ld", w, b)
+        if record:
+            self.base[at] = b
+            self.fn_at[at] = fn
         if b[0] == "s":
-            return fresh if w != 4 else self.cur.get(("s", b[1]), fresh) if False else self.stack_get(b, fresh, w)
+            o = self.local(fn, b[1])
+            if o:
+                _, T, off = self.norm(*o)
+                if record:
+                    self.note(at, fn, T, off, w, "ld")
+                t = self.field_ptr(T, off, fn) if w == 4 else None
+                if t:
+                    return ("p", t, 0)
+            return self.stack_get(b, fresh, w)
         if b[0] == "c":
             a = b[1]
             if w == 4 and a in self.gtype:
@@ -708,15 +822,25 @@ class Analysis:
         return self.alloc.get(site)
 
     def store(self, fn, at, b, w, v, st, record):
+        if record:
+            self.base[at] = b
+            self.fn_at[at] = fn
         if b[0] == "s":
             if w == 4 and v is not None:
                 st[b] = v
+            o = self.local(fn, b[1])
+            if o and record:
+                _, T, off = self.norm(*o)
+                self.note(at, fn, T, off, w, "st")
             return
         key = None
         if b[0] == "c":
             o = self.obj_at(b[1])
             if o:
                 b = self.norm(o[0], o[1])
+            elif b[1] in self.gtype and v and v[0] == "a" and v[1] not in self.alloc:
+                self.alloc[v[1]] = self.gtype[b[1]]
+                self.dirty.add(fn)
             elif b[1] >> 24 == 3 and w == 4 and b[1] not in self.gtype:
                 key = ("g", b[1])
         if b[0] in ("p", "x"):
@@ -820,7 +944,10 @@ class Analysis:
                 if (t, r) in self.fixed:
                     v = args[r]
                     d = self.param[(t, r)]
-                    if v and v[0] == "a" and v[1] not in self.alloc and d[0] == "p" and d[2] == 0 and base_of(d[1]) != "Actor":
+                    if v and v[0] == "s" and d[0] == "p" and d[2] == 0:
+                        self.add_local(fn, v[1], base_of(d[1]))
+                    if v and v[0] == "a" and v[1] not in self.alloc and d[0] == "p" and d[2] == 0 and base_of(d[1]) != "Actor" \
+                            and v[2] in (0, self.S.structs.get(d[1], {"size": 0})["size"]):
                         self.alloc[v[1]] = d[1]
                         self.dirty.add(fn)
                     continue
@@ -833,13 +960,16 @@ class Analysis:
                     pass                                   # not known here: may just not be an argument
                 elif (t, r) in self.param and v and v != ("c", 0):
                     pass
-            if n in ("AllocA", "HeapAlloc", "AllocB"):
+            if n in ("AllocA", "HeapAlloc", "AllocB", "AllocLargest"):
                 if at in self.alloc:
                     ret = ("p", self.alloc[at], 0)
                     if self.alloc[at] in self.auto and args[0] and args[0][0] == "c":
                         self.auto[self.alloc[at]] = max(self.auto[self.alloc[at]], args[0][1])
                 else:
                     ret = ("a", at, args[0][1] if args[0] and args[0][0] == "c" else 0)
+            elif n in ("Actor_Spawn", "Actor_FindByClass") and args[0] and args[0][0] == "c" and args[0][1] in self.classtag:
+                tag = "Actor:" + self.classtag[args[0][1]]
+                ret = ("p", tag, 0) if n == "Actor_FindByClass" else M(("spawn", at, tag))
             else:
                 ret = self.get(t, self.ret, fn)
         if t in self.noframe:                              # code that shares the caller's registers
@@ -849,6 +979,7 @@ class Analysis:
                     self.put((t, r), self.param, v)
         for r in (0, 1, 2, 3, 12):
             st[r] = M((at, r))
+        self.org[(at, 0)] = ("call", t)
         if ret:
             st[0] = ret
 
@@ -856,6 +987,8 @@ class Analysis:
     def run(self):
         g = self.g
         self.where = {}
+        self.fn_at = {}
+        self.roots = {}
         self.guessed = False
         order = sorted(o for o in g.funcs if o in self.pre)
         todo = set(order)
@@ -903,6 +1036,83 @@ class Analysis:
         finally:
             del self.step
 
+    # ------------------------------------------------------------ where a pointer came from
+    def root(self, v):
+        """Trace an address back to what it was made from: (root, offset, indexed), or None.
+
+        Roots: ("arg", n), ("ret", function), ("global", address), ("field", object, offset), ("table", address),
+        ("stack", offset), ("load", root, offset): the pointer found there. "indexed": an unknown index is added too.
+        """
+        if v is None:
+            return None
+        if v[0] == "s":
+            return ("stack", v[1]), 0, False
+        if v[0] in "px":
+            return ("obj", v[1]), v[2], v[0] == "x"
+        if v[0] == "t":
+            return ("table", v[1]), 0, True
+        if v[0] == "j":
+            return ("global", v[1]), 0, False
+        if v[0] == "a":
+            return ("ret", "alloc", v[1]), 0, False
+        if v[0] == "c":
+            return (("table", v[1]), 0, False) if 0x02000000 <= v[1] < 0x0A000000 else None
+        if v[0] != "m" or v[2] != 1 or v[1] is None:
+            return None
+        k = v[1]
+        if k not in self.roots:
+            self.roots[k] = None                           # met again inside itself: a loop adds nothing new
+            self.roots[k] = self.key_root(k)
+        r = self.roots[k]
+        return r and (r[0], r[1] + v[3], r[2])
+
+    LIKELY = {"obj": 0, "table": 0, "stack": 0, "global": 1, "ret": 1, "field": 1, "arg": 2, "load": 3, "either": 4}
+
+    def key_root(self, k):
+        if k[0] == "in":
+            return ("arg", k[1]), 0, False
+        if k[0] == "fld":
+            return ("field", k[1], k[2]), 0, False
+        if k[0] == "spawn":
+            return ("ret", "Actor_Spawn"), 0, False
+        o = self.org.get(k)
+        if o is None:
+            return None
+        if o[0] == "ld":
+            if o[1] != 4:
+                return None
+            if o[2][0] == "c":
+                return ("global", o[2][1]), 0, False
+            b = self.root(o[2])
+            if b and b[0][0] == "table":
+                return ("global", b[0][1]), 0, False
+            return (("load", b[0], b[1]), 0, False) if b else None
+        if o[0] == "call":
+            return ("ret", self.name.get(o[1], "?")), 0, False
+        if o[0] == "sum":                                  # of two unknowns, the pointer is the likelier one
+            c = sorted(((x, y) for x, y in zip(map(self.root, o[1:]), (o[2], o[1])) if x),
+                       key=lambda z: self.LIKELY[z[0][0][0]])
+            if not c:
+                return None
+            (r, off, _), y = c[0]
+            return r, off + (y[1] if y[0] == "c" else y[3] if y[0] == "m" and -0x8000 < y[3] < 0x8000 else 0), y[0] != "c"
+        seen, todo, vals, loop = {k}, [k], [], False       # the values that meet here, through other meeting points
+        while todo:
+            for z in self.org.get(todo.pop(), ("", ()))[1]:
+                if z[0] == "m" and z[1] and z[1][0] == "phi":
+                    loop |= z[3] != 0
+                    if z[1] not in seen:
+                        seen.add(z[1])
+                        todo.append(z[1])
+                else:
+                    vals.append(z)
+        got = [x for x in map(self.root, vals) if x]
+        names = {x[0] for x in got}
+        if len(names) > 1:
+            return ("either",) + tuple(sorted(names, key=str)), 0, True
+        offs = {x[1] for x in got}
+        return (got[0][0], min(offs), loop or len(offs) > 1 or any(x[2] for x in got)) if got else None
+
     # ------------------------------------------------------------ names
     def describe(self, T, off, w):
         """'Object.field' for a declared field (nested objects are followed), or None."""
@@ -930,13 +1140,111 @@ class Analysis:
             d = re.sub(r"\[0\]$", "[i]", d)
         return d
 
+    def variable(self, a):
+        """Name of the variable, table or register at address `a`: "gName", "gName+0x4"; None if there is none near."""
+        n = self.g.data_syms.get(a)
+        if n or a in REGISTERS:
+            return n or REGISTERS[a]
+        if 0x05000000 <= a < 0x08000000 or a >> 24 == 2:   # the hardware's own memory
+            for lo, hi, t in MEMORY:
+                if lo <= a < hi:
+                    return t + ("+0x%X" % (a - lo) if a > lo else "")
+        if ROM_BASE <= a and self.g.words.get(a - ROM_BASE, ("",))[0] == "table":
+            return "_%08X" % a                             # a jump table
+        if not hasattr(self, "gsorted"):
+            self.gsorted = sorted(self.g.data_syms)
+        i = bisect.bisect_right(self.gsorted, a) - 1
+        b = self.gsorted[i] if i >= 0 else 0
+        if a >> 24 == b >> 24 and a - b < (0x400 if a >> 24 >= 8 else 0x800 if a >> 24 == 3 else 4):
+            return "%s+0x%X" % (self.g.data_syms[b], a - b)
+        if ROM_BASE <= a:
+            return "_%08X" % a
+        return None
+
+    def origin(self, r, fn):
+        """(text, is it a pointer) for a root: what the address was made from."""
+        k = r[0]
+        if k == "arg":
+            return self.argname.get((fn, r[1])) or ("arg%d" % r[1] if r[1] < 4 else "r%d" % r[1]), True
+        if k == "ret":
+            return ("AllocA()" if r[1] == "alloc" else r[1] + "()"), True
+        if k == "global":
+            n = self.variable(r[1])
+            return (n, True) if n else None
+        if k == "table":
+            n = self.variable(r[1])
+            return (n, False) if n else None
+        if k == "field":
+            return self.describe(r[1], r[2], 4) or "%s+0x%X" % (base_of(r[1]), r[2]), True
+        if k == "obj":
+            return base_of(r[1]), False
+        if k == "stack":
+            n = 4 + r[1] // 4
+            return "local_%X" % -r[1] if r[1] < 0 else self.argname.get((fn, n)) or "arg%d" % n, False
+        if k == "load":
+            if r[1][0] == "stack":
+                off = r[1][1] + r[2]
+                if off >= 0:
+                    return self.argname.get((fn, 4 + off // 4)) or "arg%d" % (4 + off // 4), True
+            t = self.origin(r[1], fn)
+            return (self.at_offset(t, r[2], False), True) if t else None
+        if k == "either":
+            o = {}
+            for x in r[1:]:
+                t = self.origin(x, fn)
+                if t:
+                    o.setdefault(re.sub(r"(\+0x[0-9A-F]+|\[i\])$", "", t[0]) if x[0] in ("table", "load") else t[0], []).append(t)
+            if not o:
+                return None
+            t = sorted((v[0][0] if len(v) == 1 else k + "[i]" if v[0][0][0] != "*" else v[0][0] for k, v in o.items()), key=len)
+            return " or ".join(t[:2]) + (" or ..." if len(t) > 2 else ""), any(v[0][1] for v in o.values())
+        return None
+
+    @staticmethod
+    def at_offset(t, off, indexed):
+        """C-like text for what is `off` bytes into the memory t names or points at."""
+        text, pointer = t
+        sign = "+" if off >= 0 else "-"
+        if " or " in text and not (text[0] == "(" and text[-1] == ")"):
+            text = "(%s)" % text
+        if indexed:
+            text = text[:-3] if text.endswith("[i]") else text
+            return text + "[i]" + ("%s0x%X" % (sign, abs(off)) if off else "")
+        if not pointer:
+            return text + ("%s0x%X" % (sign, abs(off)) if off else "")
+        return "*(%s%s0x%X)" % (text, sign, abs(off)) if off else "*" + text
+
+    def source(self, at):
+        """(kind, text) for an access whose object is not known: "variable" or "pointer"."""
+        b = self.base[at]
+        if b[0] == "c":
+            n = self.variable(b[1])
+            return ("variable", n) if n else None
+        r = self.root(b)
+        t = r and self.origin(r[0], self.fn_at[at])
+        return ("pointer", self.at_offset(t, r[1], r[2])) if t else None
+
     def comments(self):
-        """Address -> comment for every access whose object is known; "Object+0xNN" where the field has no name."""
+        """Address -> comment for every access that can be told: "Object.field", "Object+0xNN" where the field has no
+        name, "gVariable", or what the pointer was made from ("*(gPointer+0x4)", "arg0[i]"). Fills self.kinds too."""
         out = {}
-        for at, (T, off, w, k) in self.notes.items():
-            c = self.comment(at) or "%s+0x%X" % (base_of(T), off)
-            if off >= 0:
-                out[at] = c
+        self.kinds = collections.Counter()
+        for at, p in sorted(self.pre.items()):
+            if p[0] not in ("ld", "st", "ldm", "stm") or p[0] in ("ld", "st") and p[3] == 15:
+                continue
+            n = self.notes.get(at)
+            if n and n[1] >= 0:
+                c = self.comment(at)
+                out[at] = c or "%s+0x%X" % (base_of(n[0]), n[1])
+                self.kinds["field" if c else "unnamed field"] += 1
+                continue
+            if p[0] in ("ld", "st") and p[3] == 13:
+                self.kinds["stack"] += 1                    # saved registers and spilled values
+                continue
+            x = self.source(at) if at in self.base else None
+            if x:
+                out[at] = x[1]
+            self.kinds[x[0] if x else "none"] += 1
         return out
 
 
@@ -984,6 +1292,10 @@ def main():
             r = by[off]
             print("+%03X w%s ld%-4d st%-3d %-34s %s" % (off, "/".join(map(str, sorted(r[3]))), r[0], r[1],
                   a.describe(want, off, 0) or "-", " ".join(n for n, _ in r[2].most_common(5))))
+        return
+    if len(sys.argv) > 2 and sys.argv[2] == "kinds":
+        a.comments()
+        print(ver, dict(a.kinds), "total", sum(a.kinds.values()))
         return
     tot = sum(1 for o, p in a.pre.items() if p[0] in ("ld", "st") and p[3] not in (13, 15))
     typed = len(a.notes)

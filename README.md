@@ -17,9 +17,9 @@ function names were carried over by matching code structure.
 
 | Version | Builds byte-identical | Code area as instructions | Code area identified | Functions named | Provisional labels | **Progress (named)** |
 |---|---|---|---|---|---|---|
-| USA (B2DE) | yes | 92.2% | 100.0% | 5161 / 5161 | 0 | **100.00%** |
-| Europe (B2DP) | yes | 92.2% | 100.0% | 5165 / 5165 | 0 | **100.00%** |
-| Japan (B2DJ) | yes | 92.2% | 100.0% | 5167 / 5167 | 0 | **100.00%** |
+| USA (B2DE) | yes | 92.2% | 100.0% | 5162 / 5162 | 0 | **100.00%** |
+| Europe (B2DP) | yes | 92.2% | 100.0% | 5166 / 5166 | 0 | **100.00%** |
+| Japan (B2DJ) | yes | 92.2% | 100.0% | 5168 / 5168 | 0 | **100.00%** |
 <!-- progress:end -->
 
 * **Builds byte-identical**: `make` reproduces the original ROM from `asm/`.
@@ -111,7 +111,7 @@ carts: [`docs/hardware.md`](docs/hardware.md).
 * [`learn/`](learn/README.md): learn French, German, Italian, Spanish or Japanese with the game's script: phrases, dictionaries, puns
   and translation slips. `python3 tools/parallel_text.py` puts all six languages side by side from your own ROMs
 * [`docs/notes.md`](docs/notes.md): formats, engine structures, tables, in-game bug list
-* [`symbols/structs.txt`](symbols/structs.txt): the fields of 185 kinds of objects: Kongs, enemies, sprites, menus, rooms
+* [`symbols/structs.txt`](symbols/structs.txt): the fields of 364 kinds of objects: Kongs, enemies, sprites, menus, rooms
 * [`docs/regional.md`](docs/regional.md): what differs between USA, Europe and Japan
 * [`docs/fixes.md`](docs/fixes.md): how the bug fixes work
 * [`docs/hardware.md`](docs/hardware.md): checks for real GBAs and flash carts
