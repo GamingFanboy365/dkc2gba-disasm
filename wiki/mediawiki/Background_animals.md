@@ -4,9 +4,9 @@
 {| class="wikitable"
 ! Animal !! Where !! What it does
 |-
-| Bat || [[Castle Crush]] (7), [[Chain Link Chamber]] (6), [[Toxic Tower]] (1) || Flies a set course.
+| Bat || [[Castle Crush]] (7), [[Chain Link Chamber]] (6), [[Toxic Tower]] (1) || Flies straight across and never turns round.
 |-
-| Parrot || [[Ghostly Grove]] (8), [[Web Woods]] (3), [[Klobber Karnage]] (1) || Flies a set course.
+| Parrot || [[Ghostly Grove]] (8), [[Web Woods]] (3), [[Klobber Karnage]] (1) || Flies straight across and never turns round.
 |-
 | Frog || [[Mudhole Marsh]] (7), [[Barrel Bayou]] (5), [[Krockhead Klamber]] (3), [[Kudgel's Kontest]] (1) || Hops along with a sound at each hop, and sits down at random.
 |-
@@ -30,7 +30,7 @@ There is one more frog in the first bonus room of [[Barrel Bayou]] and one in a 
 | Tiny fish || [[Glimmer's Galleon]] (36), [[Lockjaw's Locker]] (17), the first bonus room of [[Lava Lagoon]] (6)
 |}
 
-The fish swim back and forth and bob up and down. They are only drawn while they are at least 12 pixels below the surface.
+The fish swim straight across, bobbing up and down, and never turn round. They are only drawn while they are at least 12 pixels below the surface.
 
 == Unused ==
 A green lizard and a long, low animal like a snake have finished art and code, but no room places them and nothing was found that creates them. Both appear in the GBA version of ''Donkey Kong Country''.

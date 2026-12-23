@@ -6,8 +6,8 @@
 
 | Animal | Where | What it does |
 |---|---|---|
-| Bat | [Castle Crush](Castle_Crush.md) (7), [Chain Link Chamber](Chain_Link_Chamber.md) (6), [Toxic Tower](Toxic_Tower.md) (1) | Flies a set course. |
-| Parrot | [Ghostly Grove](Ghostly_Grove.md) (8), [Web Woods](Web_Woods.md) (3), [Klobber Karnage](Klobber_Karnage.md) (1) | Flies a set course. |
+| Bat | [Castle Crush](Castle_Crush.md) (7), [Chain Link Chamber](Chain_Link_Chamber.md) (6), [Toxic Tower](Toxic_Tower.md) (1) | Flies straight across and never turns round. |
+| Parrot | [Ghostly Grove](Ghostly_Grove.md) (8), [Web Woods](Web_Woods.md) (3), [Klobber Karnage](Klobber_Karnage.md) (1) | Flies straight across and never turns round. |
 | Frog | [Mudhole Marsh](Mudhole_Marsh.md) (7), [Barrel Bayou](Barrel_Bayou.md) (5), [Krockhead Klamber](Krockhead_Klamber.md) (3), [Kudgel's Kontest](Kudgel%27s_Kontest.md) (1) | Hops along with a sound at each hop, and sits down at random. |
 | Rat | [Pirate Panic](Pirate_Panic.md) (3) | Runs back and forth. Now and then it stops, sits up on its hind legs and squeaks once or twice. |
 | Butterfly | [Web Woods](Web_Woods.md) (1) | Flutters along a path and rests for one to three seconds at certain points. At the end of the path it drifts off to the upper left. |
@@ -23,7 +23,7 @@ There is one more frog in the first bonus room of [Barrel Bayou](Barrel_Bayou.md
 | Blue fish | [Glimmer's Galleon](Glimmer%27s_Galleon.md) (14), [Lockjaw's Locker](Lockjaw%27s_Locker.md) (4) |
 | Tiny fish | [Glimmer's Galleon](Glimmer%27s_Galleon.md) (36), [Lockjaw's Locker](Lockjaw%27s_Locker.md) (17), the first bonus room of [Lava Lagoon](Lava_Lagoon.md) (6) |
 
-The fish swim back and forth and bob up and down. They are only drawn while they are at least 12 pixels below the surface.
+The fish swim straight across, bobbing up and down, and never turn round. They are only drawn while they are at least 12 pixels below the surface.
 
 ## Unused
 
