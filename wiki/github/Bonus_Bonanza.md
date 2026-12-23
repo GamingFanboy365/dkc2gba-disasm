@@ -31,7 +31,7 @@ Each of the first six worlds has three quizzes for 1, 2 and 3 [Banana Coin](Bana
 
 ## Boss rematches
 
-After a boss has been beaten, Swanky offers the fight again for 10 [Banana Coin](Banana_Coin.md)s. The aim is to beat the best time, and the prize is blue balloons. This is new in the GBA version, as are [Candy Kong](Candy_Kong.md) as assistant and some of the questions.
+After a boss has been beaten, Swanky offers the fight again for 10 [Banana Coin](Banana_Coin.md)s. The aim is to beat the best time, and the prize is blue balloons. Winning a rematch leads back to the offer, not to the map of the island. This is new in the GBA version, as are [Candy Kong](Candy_Kong.md) as assistant and some of the questions.
 
 ## Technical details
 

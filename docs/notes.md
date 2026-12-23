@@ -150,35 +150,67 @@ contains its developer error messages; see `unused.md`.
 
 ## In-game bugs found
 
-`make` still builds the original games. `make fixed` builds `build/<ver>_fixed.gba` with every fix in `fixes/`.
-"Emulator" means that the bug was reproduced in the original ROM and gone in the fixed one, by setting up the
-situation in memory (USA version). The patched code is the same in Europe and Japan, which were not run.
+`make` still builds the original games. `make fixed` builds `build/<ver>_fixed.gba` with every fix in `fixes/`, and
+`patches/dkc2_<ver>_fixes.ips` holds the same changes for an original ROM (`make patches`). Each file in `fixes/` explains
+its cause and change in full.
+
+How far each one was checked (USA version, situations set up in memory):
+* **reproduced**: seen in the original ROM, gone in the fixed one;
+* **forced**: the state that causes it was set by hand, which shows the cause and the fix, not that it comes up in play.
+
+Europe and Japan have the same code at these places. Their fixed ROMs were only run from power-on into Pirate Panic,
+where they look the same as the originals.
 
 ### Fixed
 
-* **Kudgel's Kontest never ends** (`fixes/kudgel_midair_defeat.s`, emulator). If the sixth hit lands while Kudgel is in
+* **Boss rematches** (`fixes/boss_rematch.s`, reproduced with Kudgel). A design fault rather than a slip. Once a boss level
+  counts as cleared, `BossLevel_Init` starts Swanky's offer: 10 banana coins for a timed rematch, with balloons as prizes.
+  Winning it leads back to his offer, never to the main map, because `WorldMap_CheckNewlyCleared` only goes there when
+  the level was not cleared before. The FREEDOM cheat marks all levels as cleared from the start, so entering a world
+  before the flights can be used leaves the save file stuck in that world. In the fixed ROM every boss fight is the normal
+  one: no fee, timer, Swanky or balloons; the Kremkoin appears, with its "already collected" look from the bonus rooms if
+  the player has it; picking it up brings Cranky and then the main map. Checked for a first win, a rematch with and without
+  the Kremkoin, and K. Rool's defeat up to the ending (forced). The rematch times in the save file (+0xC4) are not
+  used by anything else. Krocodile Kore, which has no Kremkoin, goes straight to the talk (from the code, not played).
+* **Freeze after swapping Kongs into water** (`fixes/swap_into_water.s`, reproduced in Lockjaw's Locker). Swapping on land
+  while the partner is deep enough in the water stops enemies, items and the water level for good. The swap sets
+  `gActorFreeze` and clears it in its last frame, but the lead sinks below the surface on the way and is forced into the
+  swimming state first.
+* **Kudgel's Kontest never ends** (`fixes/kudgel_midair_defeat.s`, reproduced). If the sixth hit lands while Kudgel is in
   the air, his collision with the floor stays on (+0x6C, set by the hop and drop states). Landing or the knock-back would
   clear it, but the last hit skips both. His final fall in `Kudgel_StateFallWithSfx` then stops on the floor, so
   `BossLevel_SetDefeated` is never called: no Kremkoin, no way out, and the falling sound keeps looping.
-* **Dixie in Diddy's Dash** (`fixes/dash_no_dixie.s`, emulator). With WELLARD or ROCKARD on, `EnterLevel` brings the partner
-  along because there are no DK Barrels, without checking the game mode.
+* **Dixie in Diddy's Dash** (`fixes/dash_no_dixie.s`, reproduced). With WELLARD or ROCKARD on, `EnterLevel` brings the
+  partner along because there are no DK Barrels, without checking the game mode.
+* **Kerozene's flames hurt after his defeat** (`fixes/kerozene_fire_after_defeat.s`, forced). He takes 11 hits. After the
+  last one the victory only starts when he has sunk away, and flames that are still there can hurt or kill until then.
+  Flames during the fight hurt as before.
+* **Cranky walks in through the air after a boss** (`fixes/cranky_in_midair.s`, forced in Krow's Nest). He appears just off
+  screen on the ground found there, and only moves sideways. With no ground at that place, `Terrain_GetGroundY` returns the
+  height the search began at: the player's, who may be in mid-jump. The ground of Krow's Nest ends at x = 336, so it takes a
+  Kong on the left with the camera still far to the right. About 270 tries with ordinary movement never got there
+  (closest: x = 332), so this is the likely cause of what players saw, not a proven one.
+* **Chest carried along as Squitter in Web Woods, Diddy's Dash** (`fixes/web_woods_held_item.s`, forced).
+  `PlayerKong_EnterAnimalBarrel` leaves the held object in the Kong's hands. The other transformations drop it.
 
 ### Known, not fixed
 
+Seen in recordings of the GBA game; the cause is not found yet:
+* Lockjaw's Locker: the wall next to the steel keg alcove can be walked through.
+* Gangplank Galley: the camera stays low when walking back to the left from the end of the level.
+* Mainbrace Mayhem: throwing Diddy into a barrel that is off screen plays its sound.
+* Pirate Panic: the partner runs away from the lead next to Rambi.
+* Team-up throw on the water surface, a dazed Dixie in Topsail Trouble, and swimming over an Animal Barrel in the ice level
+  each go wrong now and then.
+
+A design choice to revisit:
 * **Bonus Barrels in Diddy's Dash** are still there, although bonus rooms are not part of the mode.
   `Player_EnterBonusRoom` handles it on purpose: it puts Diddy back at the exit of the bonus room, so only time is lost.
-  Other entrances (`RoomWarp28_Init`, `KongCannon_Init`) check the mode and remove themselves. A design choice to revisit.
+  Other entrances (`RoomWarp28_Init`, `KongCannon_Init`) check the mode and remove themselves.
 
 ### Not in this version
 
 * **No Animal Sign counting as a beaten enemy** in "Destroy Them All" rooms: `BonusRoom_IsEnemyGoalMet` counts only the
   classes in `Class_IsDefeatableEnemy`, and no animal is one of them. From the code, not played.
 
-### Reported for the Super NES game, not checked here yet
-
-Kutlass running backwards in Gusty Glade; end target failing in Lava Lagoon after a Klobber hit during a team-up throw;
-thrown chest walking along a wall; wrong Kong palette after a switch; Diddy and Rattly mixed up in Topsail Trouble;
-golden instruments in Hot-Head Hop; Klobber falling from the sky after being dropped in a pit; Krockhead bounce in
-Mudhole Marsh; Rambi floating after Dixie's spin; crushed partner surviving the tire in Jungle Jinx; partner thrown over
-the cabin door in Pirate Panic. The barrel glitch in Castle Crush, the flag crash in Rickety Race and the skipped race in
-Screech's Sprint are reported as fixed or absent in the GBA version.
+Glitches that are only known from the Super NES game are not tracked here.

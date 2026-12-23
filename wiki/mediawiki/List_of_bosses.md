@@ -13,7 +13,7 @@ This is a list of the bosses of ''[[Donkey Kong Country 2 (Game Boy Advance)|Don
 |-
 | [[Kreepy Krow]] || [[Kreepy Krow (level)|Kreepy Krow]] || [[Gloomy Gulch]] || 3
 |-
-| [[Kerozene]] || [[Stronghold Showdown]] || [[K. Rool's Keep]] || not confirmed
+| [[Kerozene]] || [[Stronghold Showdown]] || [[K. Rool's Keep]] || 11
 |-
 | [[Kaptain K. Rool]] || [[K. Rool Duel]] || [[The Flying Krock]] || 9
 |-

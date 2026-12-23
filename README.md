@@ -40,6 +40,7 @@ ROMs are **not** included and must never be committed (`*.gba` is git-ignored). 
 ```bash
 make            # build all three ROMs and check their SHA-1
 make fixed      # build/<ver>_fixed.gba, with the bug fixes in fixes/
+make patches    # the same fixes as IPS patches in patches/
 make regen      # regenerate asm/ after editing symbols/, refresh the progress table
 make check      # symbol sanity: duplicates, and names of things that only exist in DKC3
 ```
@@ -68,8 +69,28 @@ The output is ROM-derived: `extracted/` is git-ignored and must not be committed
 
 ## Bug fixes
 
-`fixes/` holds small patches for bugs of the original game, each with an explanation. They are only used by `make fixed`;
-the normal build stays byte-identical. The bug list is in [`docs/notes.md`](docs/notes.md#in-game-bugs-found).
+`fixes/` holds small patches for bugs and design faults of the original game, each with an explanation. The normal build
+stays byte-identical; only `make fixed` uses them.
+
+| Fix | What changes |
+|---|---|
+| Boss rematches | free, without Swanky, timer or prizes; the Kremkoin and Cranky always come, then the main map. No more save files stuck in a world after FREEDOM |
+| Swap into water | swapping Kongs while the partner is in the water no longer freezes the level |
+| Kudgel's Kontest | the fight also ends when the last hit lands in mid-air |
+| Kerozene | his flames no longer hurt once he is beaten |
+| Cranky | no longer walks in through the air after a boss |
+| Diddy's Dash | no Dixie with WELLARD or ROCKARD; Squitter no longer carries a chest in Web Woods |
+
+To play it, bring your own ROM and apply the IPS patch for its version with any IPS patcher or with
+`python3 tools/make_ips.py --apply PATCH ROM OUT`:
+
+| Patch | SHA-1 of the original ROM |
+|---|---|
+| [`dkc2_us_fixes.ips`](patches/dkc2_us_fixes.ips) | `b0a4d59447c8d7c321bea4dc7253b0f581129ede` |
+| [`dkc2_eu_fixes.ips`](patches/dkc2_eu_fixes.ips) | `2243e9b8c299744e351bdd9e28bc2212f0840782` |
+| [`dkc2_jp_fixes.ips`](patches/dkc2_jp_fixes.ips) | `cd2a45c2af945d5861684060f087db44024dfe59` |
+
+Causes, how each fix was checked and what is still open: [`docs/notes.md`](docs/notes.md#in-game-bugs-found).
 
 ## Documentation
 

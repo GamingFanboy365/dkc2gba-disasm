@@ -4,7 +4,7 @@
 |---|---|
 | **Role** | boss |
 | **Location** | [Stronghold Showdown](Stronghold_Showdown.md) |
-| **Hits** | not confirmed |
+| **Hits** | 11 |
 | **Actor class** | 197 |
 | **Sprite bank** | 365 |
 
@@ -12,7 +12,7 @@
 
 ## The fight
 
-Only Kerozene's head and hands reach over the castle roof. He breathes fire high or low, stuns the Kongs, and throws in small living swords like [Kleever](Kleever.md). The Kongs hurt him by throwing a [Kannonball](Kannonball.md) in his face. After each hit he sinks out of sight and comes back up.
+Only Kerozene's head and hands reach over the castle roof. He breathes fire high or low, stuns the Kongs, and throws in small living swords like [Kleever](Kleever.md). The Kongs hurt him by throwing a [Kannonball](Kannonball.md) in his face. After each hit he sinks out of sight and comes back up. The eleventh hit beats him.
 
 ## Technical details
 

@@ -20,6 +20,11 @@ fixed: $(VERSIONS:%=fixed-%)
 fixed-%: build/%.gba
 	python3 tools/apply_fixes.py $*
 
+# The same fixes as IPS patches for an original ROM: patches/dkc2_<ver>_fixes.ips
+patches: fixed
+	@mkdir -p patches
+	python3 tools/make_ips.py $(VERSIONS)
+
 # Regenerate asm/ from the baseroms + symbols/, refresh the provisional labels, update the progress table
 regen: $(VERSIONS:%=regen-%)
 	python3 tools/symbols.py progress --write
@@ -39,5 +44,5 @@ check:
 clean:
 	rm -rf build
 
-.PHONY: all fixed regen progress check clean
+.PHONY: all fixed patches regen progress check clean
 .PRECIOUS: build/%.gba
