@@ -222,17 +222,22 @@ where they look the same as the originals, and through the start-up and save tes
   the water again. 160 runs with random buttons: 14 in the original, none in the fixed ROM.
 * **Partner runs behind an animal for seconds** (`fixes/partner_catches_up.s`, reproduced in Pirate Panic). Leave Rambi on the
   second raised deck, go back and use the hidden barrel at the start of the level: the Kongs come down on him, and he keeps the
-  speed of the launch, which is higher than the partner's. She got on after 146 frames in the original and at most 2 in the fixed ROM.
+  speed of the launch, which is higher than the partner's. She got on after 146 frames in the original and 4 in the fixed ROM.
+* **Bonus Barrels in Diddy's Dash** (`fixes/dash_no_bonus_barrels.s`). Bonus rooms are not part of the mode, but their barrels were
+  still there. `Player_EnterBonusRoom` handles that on purpose and throws the Kong straight back out, so only time is
+  lost. All 37 now remove themselves in this mode, like `RoomWarp28_Init` and `KongCannon_Init`; in the normal game
+  they lead to their bonus rooms as before.
 * **White screen when interrupts are left on at start-up** (`fixes/hardware_start.s`, reproduced), and fast cartridge timing
   set without a test. See [`hardware.md`](hardware.md).
 
 Not a bug: the dazed Dixie in Topsail Trouble. A partner who was thrown and has landed waits there until the lead comes back.
 
-### Design choice to revisit
+### Original and fixed ROM side by side
 
-* **Bonus Barrels in Diddy's Dash** are still there, although bonus rooms are not part of the mode.
-  `Player_EnterBonusRoom` handles it on purpose: it puts Diddy back at the exit of the bonus room, so only time is lost.
-  Other entrances (`RoomWarp28_Init`, `KongCannon_Init`) check the mode and remove themselves.
+Every room with a starting point (162) was entered in both ROMs, and the same random buttons were pressed for some ten seconds. The
+lead's position and state came out the same in all of them, in all three versions, apart from single late frames in Klubba's
+kiosks and Toxic Tower. The kiosks already drop frames in the original; the added checks cost up to 7 more out of about
+400 there. This says that the fixes leave ordinary play alone. It is not a playthrough from start to end.
 
 ### Not in this version
 

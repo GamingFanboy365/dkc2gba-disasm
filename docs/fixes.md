@@ -19,6 +19,7 @@ in the ROM refers to, and the place to be fixed calls it:
 | `Player_IsInUpdraftDup` `0x08081CA4` | "is a swap going on?" |
 | `Grid_CellAt` `0x08015FCC` | the lowest place for the camera |
 | `Room_IsPastSavedCheckpoint` `0x08027698` | "does the lead move as if alone?" |
+| `Room_IsBeforeFurthestLevel` `0x0802765C` | the partner's speed behind an animal |
 
 `tools/make_ips.py` then compares original and fixed ROM and writes only the bytes that differ.
 
@@ -161,8 +162,17 @@ partner gets off the way it does in water and follows. 100 runs with team-ups an
 `..._StateBlasted` slows a Kong down when it lands on the ground, to 400 (1.6 pixels per frame). Coming down on an animal skips this, so
 the animal slides on at up to 1,792 (7 pixels per frame) and loses 8 per frame. The partner comes after it in
 `DixiePartner_StateCatchUp` `0x080788C8` (`DiddyPartner_...`) at 1,280 along the longer axis, so the gap grows until the animal
-is slower than that. The fix raises the partner's speed to 2,048 in all places of the function, with the factor for the shorter axis.
-The animal moves as before.
+is slower than that.
+
+The function is used for every other way of catching up as well, so its own numbers stay. Near the end (+0x110) it calls
+`Player_FaceMoveDirection`; the fix goes through a new function there that first multiplies both speeds by 13/8 (2,080 along the longer
+axis) if `Player_IsRidingAnimal`. The animal moves as before.
+
+## Bonus Barrels in Diddy's Dash
+
+`BonusBarrel_Init` `0x0804BDE4` now ends with the check that `KongCannon_Init` has: in game mode 2 it calls `Actor_Destroy` on itself. The original
+code reads the same pointer again for each field and builds each constant anew. Written without that, it leaves just enough
+room for the check, so nothing had to move.
 
 ## Klubba's introduction (USA only)
 
