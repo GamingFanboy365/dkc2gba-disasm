@@ -1,6 +1,6 @@
 # How the fixes work
 
-The technical side of `make fixed` and `patches/`. Addresses are for the USA version; `make fixed` prints them for each
+The technical side of `make fixed` and `patches/`. Addresses are for the USA version unless a version is named; `make fixed` prints them for each
 version. What was found and how it was checked is in [`notes.md`](notes.md#in-game-bugs-found), the start-up changes are in
 [`hardware.md`](hardware.md), and the code itself is in [`fixes/`](../fixes).
 
@@ -20,6 +20,9 @@ in the ROM refers to, and the place to be fixed calls it:
 | `Grid_CellAt` `0x08015FCC` | the lowest place for the camera |
 | `Room_IsPastSavedCheckpoint` `0x08027698` | "does the lead move as if alone?" |
 | `Room_IsBeforeFurthestLevel` `0x0802765C` | the partner's speed behind an animal |
+| `Credits_DrawLine` `0x080BF3FC` | Funky's new greeting in a later world |
+| `Effect_SpawnSplinters` `0x0804BA6C` | "which page comes next?" for the Gyrocopter texts |
+| `WindowFx_BuildLines` `0x080CD1AC` | the new texts. Europe has five languages and also uses `DialogBox_CreateNoFrame`, `FlightsScoreFly_Init`, `Terrain_FindSegmentRight`, `BgLayer_Copy`, `AllocLargest` and `PathFollower_StepToNext` |
 
 `tools/make_ips.py` then compares original and fixed ROM and writes only the bytes that differ.
 
@@ -52,8 +55,10 @@ elsewhere: when the map opens, `WorldMap_CheckNewlyCleared` `0x08021D60` looks a
 was still 1 *and* it is a boss does it set +0x207 of the map data and the next world in +0x208, which starts the walk
 over the main map.
 
-The FREEDOM cheat gives every level the status "cleared". From then on no boss win can ever pass that test. Before the
-flights can be used in a world, its boss is the only way to the main map, so the save file is stuck there.
+The FREEDOM cheat gives every level the status "cleared". From then on no boss win can ever pass that test, and beating the
+boss no longer leads out of a world. What is left is the Gyrocopter: `SaveGame_ResetSlotState` `0x080208A0` sets flag 0xA9
+together with the cheat, so it is in the START menu from the beginning, but only on the second page (R), and nothing in
+the game tells the player.
 
 ### What was changed
 
@@ -74,6 +79,40 @@ From there on it is the original code: phase 6, Cranky, and the map. Krocodile K
 goes straight to phase 6 there.
 
 The best rematch times in the save file (`gGameState` +0xC4) stay as they are. Only Swanky's screens read them.
+
+## The Gyrocopter after Krow
+
+### How the original works
+
+`PauseMenu_Draw` `0x080C47C8` lists "Gyrocopter" on the second page of the map's START menu if one of two game flags is set:
+
+| Flag | Set by |
+|---|---|
+| 0xA2 | finishing Aerial Loop, Funky's first mission |
+| 0xA9 | Funky's greeting in a later world without Aerial Loop (string 657), or the FREEDOM cheat |
+
+### What was changed
+
+1. **The menu asks for the second world.** `PauseMenu_Draw` +0x536 calls `WorldTable_IsAreaUnlocked(1)` `0x080279A8` instead, which is
+   true once Krow is beaten. FREEDOM marks him as beaten, so the copter is there from the start with it, as before. Nothing
+   new is saved, and old save files work. One that has finished Aerial Loop but not beaten Krow has to beat him first.
+2. **Cranky tells of it after Krow**, in three new pages after his old three. As with the other bosses he says it
+   after every win.
+3. **Funky no longer makes it a reward.** His first greeting (648) ends in an offer of work instead of a loan to proven pilots,
+   and his praise after Aerial Loop (662) leaves out the two pages that hand over the copter. His greeting in a later world
+   (657) is new: it still sends the player to the training mission first.
+
+Everything about the missions is unchanged: the briefings, the Hero Coins, and the rule that Aerial Loop comes before the
+missions of later worlds (681).
+
+### New pages in old texts
+
+The texts are in packed groups, and longer ones would not fit back. The new ones are plain text in the ROM. A text box
+(`TextBox_CreateFromId` `0x0800D118`) keeps a pointer to the rest of its text at +0x28. It is now 4 bytes larger, and remembers the text id
+(+0x34) and the number of pages shown (+0x36). Whenever a page is complete, the new function in `Effect_SpawnSplinters` looks at both and
+moves the pointer: for 68 and 648 to the new text after page 3, for 662 past two pages after page 1. The Japanese
+ids are 69, 650, 664 and 659. The French, German, Italian, Spanish and Japanese lines were written for this patch and not
+checked by native speakers.
 
 ## Swapping into water
 

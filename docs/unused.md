@@ -14,8 +14,7 @@ computed indices can still use a candidate, so do not quote those as unused.
 * **Unreferenced functions**: 180 functions in the USA version that no branch or pointer in the ROM refers to. They are
   marked `unreferenced` in `asm/<ver>/functions.txt`. The largest group is in `0x08003C3C`-`0x08004784` (30 functions).
   They include `Snd_PauseMusic`, `Snd_ResumeMusic` and `Snd_SetTempo`. ARM functions are not checked.
-  `make fixed` puts new code in four of them: `Player_IsInUpdraftDup`, `Room_CountPlacedEnemies`,
-  `Diddy_StateDieFallBack` and `Vec3_RotateEuler`.
+  `make fixed` puts new code and texts in some of them, listed in [`fixes.md`](fixes.md).
 
 * **Actor placement list 172** (174 in Japan): three Klingers at (109,72), (157,93) and (205,45). No room uses it.
 * **Tile map 15**: 20 × 262 blocks, 480 × 6288 pixels. No room uses it. It is almost empty

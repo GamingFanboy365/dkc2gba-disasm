@@ -24,7 +24,7 @@
 
 Cranky reveals the words in [[Diddy's Dash]], but they work without having been revealed. Lives and coins stop at 99.
 
-FREEDOM marks every level as beaten from the start. Boss levels then only offer Swanky's rematch, which does not lead out of a world, so a player who enters a later world before [[Funky's Flights]] can be used there has no way back to the map of the island.
+FREEDOM marks every level as beaten from the start. Boss levels then only offer Swanky's rematch, which does not lead out of a world. The way out is the [[Gyrocopter]], which the cheat also unlocks: press START on the map and then R for the second page.
 
 == Technical details ==
 * Table at <code>0x087FF5B8</code>: nine records of 12 bytes, each with a flag at +0xA. ROCKARD's flags contain WELLARD's. Applied by <code>SaveGame_ResetSlotState</code> <code>0x080208A0</code>.

@@ -76,7 +76,8 @@ stays byte-identical; only `make fixed` uses them.
 
 | Fix | What changes |
 |---|---|
-| Boss rematches | free, without Swanky, timer or prizes; the Kremkoin and Cranky always come, then the main map. No more save files stuck in a world after FREEDOM |
+| Boss rematches | free, without Swanky, timer or prizes; the Kremkoin and Cranky always come, then the main map, also after FREEDOM |
+| Gyrocopter | can be used as soon as Krow is beaten, not only after Aerial Loop. Cranky mentions it after the fight, and Funky no longer makes it a reward; his missions are unchanged |
 | Swap into water | swapping Kongs while the partner is in the water no longer freezes the level |
 | Kudgel's Kontest | the fight also ends when the last hit lands in mid-air |
 | Kerozene | his flames no longer hurt once he is beaten |

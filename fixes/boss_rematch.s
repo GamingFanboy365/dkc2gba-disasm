@@ -1,6 +1,6 @@
 @ Beating a boss again never led back to the main map, and Swanky charged 10 banana coins for it. With the FREEDOM cheat
-@ all levels count as cleared from the start, so even the first win did not count: whoever entered a world before the
-@ flights could be used was stuck in it for good.
+@ all levels count as cleared from the start, so even the first win did not count: the only way out of a world was the
+@ Gyrocopter, on the second page of the START menu.
 @ BossLevel_Init starts Swanky's timed rematch when the level is cleared (status 2 or 3), and WorldMap_CheckNewlyCleared
 @ only moves on to the main map when the status was still 1 (not cleared).
 @ Fix: a boss is always the normal fight, free and without Swanky's offer, timer and balloons, and every win over a boss

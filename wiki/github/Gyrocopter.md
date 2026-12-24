@@ -8,7 +8,7 @@ The **Gyrocopter** is [Funky Kong](Funky_Kong.md)'s flying machine in *[Donkey K
 
 ## On the map
 
-After the mission Aerial Loop the Kongs may use it at any time to fly between the worlds they have reached. It is in the START menu of the map.
+After the mission Aerial Loop the Kongs may use it at any time to fly between the worlds they have reached. Funky also lends it to those who meet him in a later world without having flown that mission, and the FREEDOM [cheat](Cheats.md) unlocks it at once. It is on the second page of the START menu of the map.
 
 ## In missions
 

@@ -5,7 +5,7 @@ on retail cartridges; the risk is in what the fixes change and in what a flash c
 
 **Nothing here was run on a real GBA.** Everything was checked in the code and in two emulators, mGBA 0.10.2 and VisualBoyAdvance
 1.8.0, without a BIOS file. `make patches` runs `tools/check_hardware.py` on the finished ROMs each time. Last gone through on
-2026-12-23, with every fix in `fixes/` at that date.
+2026-12-24, with every fix in `fixes/` at that date.
 
 | Area | State |
 |---|---|
@@ -13,7 +13,7 @@ on retail cartridges; the risk is in what the fixes change and in what a flash c
 | 2. Start-up state | **was a problem, fixed**, see below |
 | 3. Cartridge speed | **was a risk, fixed**, see below |
 | 4. Saves | one marker, `EEPROM_V124`, 4-byte aligned, for the 8 KB EEPROM the game uses. The save code and format are unchanged, and a new save comes out byte for byte the same as from the original. The library only changes the EEPROM bits of WAITCNT, so a slow cart keeps its slow setting after saving |
-| 5. Memory | the fixes have no variables of their own; they write to the game's own objects and state. They use up to 16 bytes more stack: during a few seconds in each of 54 rooms (USA), at least 1,244 bytes between the IWRAM heap and the stack were never touched (original: 1,260). The start-up test borrows about 100 bytes of the stack before the game's memory is set up |
+| 5. Memory | the fixes have no variables of their own; they write to the game's own objects and state, and to two new fields at the end of a text box. They use up to 16 bytes more stack: during a few seconds in each of 54 rooms (USA), at least 1,244 bytes between the IWRAM heap and the stack were never touched (original: 1,260). Cranky's talk after Krow, the longest text the fixes add to, leaves 104 bytes, the same as in the original. A text box takes 4 bytes more of the heap. The start-up test borrows about 100 bytes of the stack before the game's memory is set up |
 | 6. Interrupts | handler at `0x03007FFC`, `IrqDispatcher` acknowledges through IF. The game never uses the BIOS's waiting calls, so it does not need the flags at `0x03007FF8` |
 | 7. Video and DMA | the fixes write no video memory; the registers cleared at start-up are written 16 bits at a time |
 | 8. Code generation | the fixes are aligned Thumb code in ROM, with aligned constants and no calls between ROM and IWRAM, except the start-up test, which does not depend on its address |

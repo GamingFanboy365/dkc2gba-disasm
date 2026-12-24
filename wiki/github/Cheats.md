@@ -16,7 +16,7 @@
 
 Cranky reveals the words in [Diddy's Dash](Diddy%27s_Dash.md), but they work without having been revealed. Lives and coins stop at 99.
 
-FREEDOM marks every level as beaten from the start. Boss levels then only offer Swanky's rematch, which does not lead out of a world, so a player who enters a later world before [Funky's Flights](Funky%27s_Flights.md) can be used there has no way back to the map of the island.
+FREEDOM marks every level as beaten from the start. Boss levels then only offer Swanky's rematch, which does not lead out of a world. The way out is the [Gyrocopter](Gyrocopter.md), which the cheat also unlocks: press START on the map and then R for the second page.
 
 ## Technical details
 

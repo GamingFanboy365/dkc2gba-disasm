@@ -256,8 +256,9 @@ where they look the same as the originals, and through the start-up and save tes
 * **Boss rematches** (`fixes/boss_rematch.s`, reproduced with Kudgel). A design fault rather than a slip. Once a boss level
   counts as cleared, `BossLevel_Init` starts Swanky's offer: 10 banana coins for a timed rematch, with balloons as prizes.
   Winning it leads back to his offer, never to the main map, because `WorldMap_CheckNewlyCleared` only goes there when
-  the level was not cleared before. The FREEDOM cheat marks all levels as cleared from the start, so entering a world
-  before the flights can be used leaves the save file stuck in that world. In the fixed ROM every boss fight is the normal
+  the level was not cleared before. The FREEDOM cheat marks all levels as cleared from the start, so with it no boss leads out of
+  a world. The Gyrocopter does: the cheat unlocks it as well, but it is on the second page of the START menu, and nothing
+  points to it. (Earlier versions of this page said that the save file was stuck.) In the fixed ROM every boss fight is the normal
   one: no fee, timer, Swanky or balloons; the Kremkoin appears, with its "already collected" look from the bonus rooms if
   the player has it; picking it up brings Cranky and then the main map. Checked for a first win, a rematch with and without
   the Kremkoin, and K. Rool's defeat up to the ending (forced). The rematch times in the save file (+0xC4) are not
@@ -324,6 +325,12 @@ where they look the same as the originals, and through the start-up and save tes
   still there. `Player_EnterBonusRoom` handles that on purpose and throws the Kong straight back out, so only time is
   lost. All 37 now remove themselves in this mode, like `RoomWarp28_Init` and `KongCannon_Init`; in the normal game
   they lead to their bonus rooms as before.
+* **Gyrocopter only after Aerial Loop** (`fixes/gyrocopter_after_krow.s`). A design change, not a bug. It can now be used as soon as Krow is
+  beaten, and Cranky says so. Checked in all three versions: the menu for a new save, Krow beaten, Aerial Loop finished
+  with and without Krow, and FREEDOM; the way from Krow's defeat (forced) over Cranky's talk to the map and into the copter; FREEDOM on a new
+  file (the cheat's flag was set directly, not typed in), into another world and out again; all changed texts in every
+  language. Compared with the fixed ROM before this change, 162 rooms, the seven missions and the talks after the other
+  bosses are the same, picture for picture.
 * **White screen when interrupts are left on at start-up** (`fixes/hardware_start.s`, reproduced), and fast cartridge timing
   set without a test. See [`hardware.md`](hardware.md).
 
