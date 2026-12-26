@@ -20,6 +20,7 @@ in the ROM refers to, and the place to be fixed calls it:
 | `Grid_CellAt` `0x08015FCC` | the lowest place for the camera |
 | `Room_IsPastSavedCheckpoint` `0x08027698` | "does the lead move as if alone?" |
 | `Room_IsBeforeFurthestLevel` `0x0802765C` | the partner's speed behind an animal |
+| `Heap_GetFreeTotalIwram` `0x08003D70` | picking up a boss's Kremkoin again |
 | `Credits_DrawLine` `0x080BF3FC` | Funky's new greeting in a later world |
 | `Effect_SpawnSplinters` `0x0804BA6C` | "which page comes next?" for the Gyrocopter texts |
 | `WindowFx_BuildLines` `0x080CD1AC` | the new texts. Europe has five languages and also uses `DialogBox_CreateNoFrame`, `FlightsScoreFly_Init`, `Terrain_FindSegmentRight`, `BgLayer_Copy`, `AllocLargest` and `PathFollower_StepToNext` |
@@ -74,6 +75,12 @@ the game tells the player.
 4. **Phase 5 waits for the pick-up.** `BossLevel_Update` +0xF8 went on to Cranky as soon as the Kremkoin was in the save file,
    which in a rematch is at once. Now only `HudKremkoin_IsFlyingId` counts: the Kremkoin flying to the counter after
    the Kongs touched it.
+5. **A Kremkoin the player already has only makes its sound.** `Kremkoin_StateIdle` `0x08051BD0` hands every Kremkoin to
+   `HudKremkoin_Collect`, which lets it fly to the counter and sets its bit in the save file. For one with the tick the total
+   could not go up, since the bit was already set, but it looked as if it counted again. Bonus rooms leave out the counter for
+   those (`Kremkoin_StateWaitChallenge`), and the new function in `Heap_GetFreeTotalIwram` does the same here. As the flight was
+   also the signal of point 4, it moves on to phase 6 itself, but only from phase 5: K. Rool's Kremkoin is put on the
+   player during his knock-out, when the level is still in phase 0 and the ending follows.
 
 From there on it is the original code: phase 6, Cranky, and the map. Krocodile Kore has no Kremkoin; the original already
 goes straight to phase 6 there.

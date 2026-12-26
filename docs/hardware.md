@@ -5,7 +5,7 @@ on retail cartridges; the risk is in what the fixes change and in what a flash c
 
 **Nothing here was run on a real GBA.** Everything was checked in the code and in two emulators, mGBA 0.10.2 and VisualBoyAdvance
 1.8.0, without a BIOS file. `make patches` runs `tools/check_hardware.py` on the finished ROMs each time. Last gone through on
-2026-12-24, with every fix in `fixes/` at that date.
+2026-12-26, with every fix in `fixes/` at that date.
 
 | Area | State |
 |---|---|

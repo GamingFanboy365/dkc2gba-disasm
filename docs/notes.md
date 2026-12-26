@@ -260,7 +260,9 @@ where they look the same as the originals, and through the start-up and save tes
   a world. The Gyrocopter does: the cheat unlocks it as well, but it is on the second page of the START menu, and nothing
   points to it. (Earlier versions of this page said that the save file was stuck.) In the fixed ROM every boss fight is the normal
   one: no fee, timer, Swanky or balloons; the Kremkoin appears, with its "already collected" look from the bonus rooms if
-  the player has it; picking it up brings Cranky and then the main map. Checked for a first win, a rematch with and without
+  the player has it; picking it up brings Cranky and then the main map. One that is already collected makes its sound but
+  doesn't go to the counter again (checked in all seven rooms with a boss Kremkoin in all three versions; the total in the save file never
+  went up twice). Checked for a first win, a rematch with and without
   the Kremkoin, and K. Rool's defeat up to the ending (forced). The rematch times in the save file (+0xC4) are not
   used by anything else. Krocodile Kore, which has no Kremkoin, goes straight to the talk (from the code, not played).
 * **Freeze after swapping Kongs into water** (`fixes/swap_into_water.s`, reproduced in Lockjaw's Locker). Swapping on land

@@ -84,3 +84,30 @@
 @ site: KRool_StateKnockedOut+0x1C4 (jp)
 @ was: 08d0
 	b base+0x1D8		@ K. Rool: do not remove a collected Kremkoin
+
+@ A Kremkoin the player already has is only picked up: the sound, but no flight to the counter, as in bonus rooms.
+@ The counter was also what the level waited for, so Cranky is called here instead. K. Rool drops his Kremkoin on the
+@ player before the level waits for it (phase 5); there nothing else may happen.
+@ site: Heap_GetFreeTotalIwram+0x00
+@ was: unused
+	ldr r3, [r4, #0x18]	@ r4 = the Kremkoin
+	ldrb r3, [r3, #0x14]
+	cmp r3, #4		@ the "already collected" look
+	beq 1f
+	push {lr}
+	bl HudKremkoin_Collect
+	pop {pc}
+1:	ldr r1, 3f
+	ldr r1, [r1]
+	ldr r0, [r1, #0x70]
+	cmp r0, #5
+	bne 2f
+	movs r0, #6
+	str r0, [r1, #0x70]	@ Cranky's talk
+2:	bx lr
+	.balign 4
+3:	.word 0x0300024C	@ gLevelState
+
+@ site: Kremkoin_StateIdle+0x5C
+@ was: .... ....
+	bl Heap_GetFreeTotalIwram
