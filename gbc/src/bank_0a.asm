@@ -4174,13 +4174,8 @@ DKBarrel_Open::
 	ld hl, wObjects + OBJ_OAM_ATTR
 	add hl, bc
 	ld a, [hl]
-IF DEF(DKC2)
-	ld a, $08 | 3 ; the barrel's colours are in palette slot 3 (FUR)
-	ds 2, $00
-ELSE
 	and $07
 	or $08
-ENDC
 	ldh [hSpriteAttr], a
 	call DrawIcon16
 	call ApplyVelocity

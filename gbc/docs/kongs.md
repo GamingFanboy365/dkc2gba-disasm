@@ -6,7 +6,7 @@ build each calls a routine in bank $57:
 
 | File | Holds |
 |---|---|
-| `dkc2/kongs_consts.inc` | every number, as `kong_scaled NAME, gba value` (x 2/3), and the variables |
+| `dkc2/kongs_consts.inc` | every number, and the variables |
 | `dkc2/kongs_moves.asm` | ground, air, spin, roll, crouch, swimming, climbing, being thrown back |
 | `dkc2/kongs_team.asm` | the partner on the shoulders and thrown |
 | `dkc2/kongs_barrels.asm` | lifting, carrying, putting down, throwing |
@@ -32,50 +32,45 @@ frame. No label of bank $09 may move, because `Barrel_Touch` and
 
 ## Numbers
 
-| | GBA | x 2/3 |
-|---|---|---|
-| Walk: highest speed, speeding up, against the motion | $190, $21, $3C | 267, 22, 40 |
-| Run: the same | $290, $2D, $104 | 437, 30, 173 |
-| No direction; above the highest speed | $32; $14 | 33; 13 |
-| Jump; gravity; going up with A held; highest falling speed | -$550; $46; $34; $580 | -907; 47; 35; 939 |
-| Speed downwards on the ground; a ledge still allows a jump up to (walk, run) | $160; $278, $390 | 235; 421, 608 |
-| Early press of A or B before landing | 11 frames | 11 |
-| Off an enemy | -$560 | -917 |
-| Spin: falling, sideways, speeding up, turning | $99, $230, $1E, $3C | 102, 373, 20, 40 |
-| Dixie's roll: speed, speeding up, frames | $280, $32, 39 | 427, 33, 39 |
-| Diddy's cartwheel | $380, $3C, 24 | 597, 40, 24 |
-| Either without a direction | $80 | 85 |
-| Roll speeds after 1, 2 ... hits, Dixie | $340 $380 $3C0 $440 $480 $4C0 $540 $580 | |
-| the same, Diddy | $440 $480 $4C0 $540 $580 $5C0 $640 $680 | |
-| Crouching | speed - 1/8 per frame | same |
-| Swimming: sideways (B), speeding up, turning, braking | $130 ($160), $0F, $3C, 5 | 203 (235), 10, 40, 3 |
-| gravity; sinking, with UP, with DOWN | $0B; $120, $C0, $180 | 7; 192, 128, 256 |
-| stroke, with UP, with DOWN | $200, $260, $1A0 | 341, 405, 277 |
-| Rope: up (B), speeding up | $1A0 ($250), $0E ($14) | 277 (395), 9 (13) |
-| down (B), speeding up; braking | $210 ($240), $0F ($14); $50 | 352 (384), 10 (13); 53 |
-| Thrown back by an enemy: x, y, gravity | $200, -$300, $32 | 341, -512, 33 |
-| Partner: thrown aside; upwards | $450; -$650 | 736; -1077 |
-| steering him: speed, speeding up, turning | $200, $1E, $3C | 341, 20, 40 |
-| jump with him on the shoulders | -$500 | -853 |
-| leader to him; back to the leader | $200; $500 | 341; 853 |
-| release after (Diddy, Dixie leads); length | 27, 32; 40, 46 frames | same |
-| Barrel: carrying | as running | |
-| lifting (Diddy, Dixie) | 9, 19 frames, at most $100 | same, 171 |
-| throw: release after; length | 15, 32 (up 24); 30, 46 frames | same |
-| throw: speed (Diddy, Dixie) | $880, $600 | 1451, 1024 |
-| slows down by, to; gravity after 10 level frames | $32, $260; $14 | 33, 405; 13 |
-| throw upwards: x, y, gravity, slowing | $300, -$600, $5A, $0A | 512, -1024, 60, 7 |
-| dropped: speed, slowing, to | $180, 5, $80 | 256, 3, 85 |
-| No harm after losing a Kong | 130 frames | 130 |
+The levels have the GBA game's full size, and the first game's Kongs were
+drawn at that size too. So what the first game can do keeps its numbers, and
+only what DKC2 adds comes from the GBA game, 1:1. Both Kongs move alike, with
+Diddy's numbers.
 
-They come from the disassembly's `Diddy_State*`, `Dixie_State*`,
-`PlayerKong_*` and `Barrel_*` routines and from measuring the game frame by
-frame where the code alone did not say.
+| The first game's | |
+|---|---|
+| Walking; running | $133; $200, both $80 per frame up and down |
+| In the air | to $200, $40 per frame, run button or not |
+| Jump; out of a roll | -$6A4; $80 more, as gravity starts a frame later |
+| Gravity; with A still held, also on the way down | $80; $50 |
+| Highest falling speed | $7FF |
+| Off an enemy | -$700 with gravity $50 |
+| Roll and cartwheel | $2C2 for 44 frames, half without a direction; the first 20 frames without gravity; $90 faster per hit; 10 frames until the next |
+| Swimming | sideways $133, $10 per frame; sinking $80, with DOWN $186; stroke -$227, with DOWN -$117; gravity $20 |
+| Rope | $15B, with B $1C2; jump off it $540 sideways, -$433 |
+| Barrel | thrown at $400, first upwards at $300, gravity $80, rolls on as fast |
+| Thrown back by an enemy | $200, -$400, gravity $80 |
 
-- **Roll.** It starts again, 171 faster, when it leaves a ledge, and hangs in
-  the air for 2 frames if it is no older than 29 frames. With B held a hit
-  starts it again at the next speed of the list. At its end the speed drops to
-  running speed at once if B is held.
+| The GBA game's | |
+|---|---|
+| Early press of A or B before landing | 11 frames |
+| A ledge still allows a jump for | 3 frames walking, 4 running |
+| Spin: falling, speeding up, turning (sideways: as fast as a jump) | $99, $1E, $3C |
+| Crouching | speed - 1/8 per frame |
+| Partner: thrown aside; upwards; gravity | $450; -$650; $46 |
+| steering him: speed, speeding up, turning | $200, $1E, $3C |
+| jump with him on the shoulders | -$630: the first game's jump, lower by as much as on the GBA |
+| leader to him; back to the leader | $200; $500 |
+| release after (Diddy, Dixie leads); length | 27, 32; 40, 46 frames |
+| Barrel: lifting (Diddy, Dixie) | 9, 19 frames |
+| throw: release after; length | 15, 32 (up 24); 30, 46 frames |
+| throw upwards: x, y, gravity, slowing | $300, -$600, $5A, $0A |
+| No harm after losing a Kong | 130 frames |
+
+They come from the player states of bank $09 and from the GBA disassembly's
+`Diddy_State*`, `Dixie_State*`, `PlayerKong_*` and `Barrel_*` routines.
+
+- **Roll.** With B held, a hit starts it again, faster each time.
 - **Spin.** Once per jump, only while falling; pressed shortly before the top
   and held, it starts there. It ends when B is let go or at a wall.
 - **Weight.** Both Kongs are light: what Donkey Kong alone could defeat by
@@ -87,23 +82,20 @@ frame where the code alone did not say.
 
 ## Measured
 
-Same input in both games, GBA value x 2/3 against this build.
+Diddy in the first game's Jungle Hijinxs, the same buttons in `dkc.gbc` and in
+this build. Dixie's numbers are the same as Diddy's here.
 
-| | GBA x 2/3 | GBC |
+| | `dkc.gbc` | `dkc2.gbc` |
 |---|---|---|
-| Jump, A held: height, frames in the air | 44.6 px, 49 | 44.1 px, 48 |
-| A for 3 frames | 35.2 px, 40 | 35.0 px, 39 |
-| Running jump: height, frames, length | 44.6 px, 48.1, 82.1 px | 44.1 px, 47.5, 81.0 px |
-| Walking jump, A held: frames, length | 49, 51.0 px | 48, 50.1 px |
-| Walk 40 frames, then let go: way | 39.5 px | 39.6 px |
-| Cartwheel, then running, 40 frames, then let go | 77.4 px | 77.5 px |
-| Dixie's roll, then running, 52 frames | 74.2 px | 74.4 px |
-| Spin: falling speed | 102 | 102 |
+| Walk 60 frames, then let go: way | 71 px | 71 px |
+| Walking jump, A held: height | 61 px | 61 px |
+| Walking jump, A for 3 frames: height | 43 px | 43 px |
+| Roll and run, then jump: height; whole way | 64; 301 px | 64; 299 px |
+| Roll 75 frames, then run: way | 235 px | 233 px |
+| Jump out of a roll: height; whole way | 70; 217 px | 71; 216 px |
 
-The speed curves of walking and rolling agree to the rounding, one frame
-apart. A jump lands about a frame early because the engine counts 4 pixels
-above the ground as ground. Swimming, climbing, throws and the drop were
-compared as speeds per frame, not as ways.
+The largest difference at any moment is 3 pixels. The strokes and speeds of
+swimming agree exactly. A spin falls at $99, a partner thrown up rises 74 px.
 
 ## The partner
 
@@ -143,11 +135,11 @@ Position: `wPlayer+0x13` (x: sub-pixel, low, high), `+0x1C` (y).
 
 - No partner walking behind the leader (see above).
 - Joining takes 32 frames instead of 40, and a swap has the engine's length.
+- Barrels were not measured again after they got the first game's numbers.
 - The thrown partner does not catch ropes or hooks, and lies unharmed among
   enemies.
 - Ice and swinging ropes, cannons and animals keep the first game's numbers,
   apart from steering after a cannon.
 - Water with a surface: the engine only has levels under water throughout.
-- The same rope can be caught again after 16 frames instead of 10.
 - A barrel thrown upwards rolls out and then stands, to be picked up again.
   What the GBA game does with it then was not looked at.

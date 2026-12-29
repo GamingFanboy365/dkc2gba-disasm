@@ -1,16 +1,21 @@
 """What becomes of which DKC2 sprite: colours, frames, animation scripts and hitboxes. Written by hand; the pictures
 themselves are read from the GBA ROM when the game is built (sprites_convert.py).
 
-Colours. Slots 0-3 of the object palettes hold the same four palettes in every level: the yellow one of the bananas,
-Diddy's red, Dixie's pink and the Kongs' fur. Any sprite may use them, whatever palette its object has. An object can
-have one more palette of its own (Group.own), which AllocObjPalette loads when the first such object appears.
+What the first game has a sprite for keeps that sprite (docs/sprites.md); here is only the rest, at the size it has on
+the GBA, which is about the size of the first game's own.
+
+Colours. Slots 0-3 of the object palettes hold the same four palettes in every level: the first game's three (yellow,
+brown, Diddy's red) and Dixie's pink. Any sprite may use them, whatever palette its object has. An object can have one
+more palette of its own (Group.own), which AllocObjPalette loads when the first such object appears.
 
 Scripts are strings of
     3:0-15       frames of GBA animation 3 of the group's bank; 0-15/2 every second one, 5-0 backwards, 1,2,7 a list
     b32/0:3      a frame of another bank
-    art:DK@x,y   a drawing from ART, at (x, y) in GBC pixels, only after a &
-    A&B@x,y      frame A with frame B in front of it, moved by (x, y) GBA pixels; B may be a list as long as A
+    f:Diddy_Walk:1-6    Frame_Diddy_Walk_1 to _6 of the first game; without the last part Frame_Diddy_Walk
+    art:CHECK@x,y   a drawing from ART, at (x, y), only after a &
+    A&B@x,y      frame A with frame B in front of it, moved by (x, y); B may be a list as long as A
     s:3          frames per step, less one (OBJ_ANIM_SPEED): 3 shows each picture for 4 frames
+    at:x,y       from here on, pictures are moved by (x, y), and by Group.dy no more
     h:NAME       hitbox            |        the loop starts here
     !            anim_clear_flag   >Name    go on with that script of the group (>=Label: any label)
     3:0v         the frame upside down
@@ -21,91 +26,47 @@ A script without `|` or `>` keeps its last picture.
 
 # Letters of the colours. A palette is a string of three letters: colours 1-3.
 COLOURS = {
-    "D": (5, 1, 1),                                              # the dark of every palette stands in for this one
-    "g": (20, 12, 0), "y": (31, 30, 2),                          # gold, yellow
-    "r": (30, 1, 1), "T": (31, 20, 14),                          # red, skin
-    "p": (31, 7, 28), "b": (18, 6, 2),                           # pink, brown fur
-    "s": (14, 13, 13), "w": (26, 26, 24), "W": (31, 31, 29),                        # grey, white
-    "n": (9, 19, 2), "N": (24, 31, 12),                          # greens
+    "D": (4, 1, 0),                                              # the dark of every palette stands in for this one
+    "g": (19, 12, 0), "y": (31, 31, 0),                          # gold, yellow
+    "r": (15, 3, 3), "T": (31, 12, 12), "b": (16, 4, 0),         # Diddy's red, skin, brown
+    "p": (31, 7, 28),                                            # pink
+    "R": (31, 0, 0), "m": (13, 0, 0),                            # reds
+    "G": (5, 5, 5), "s": (11, 11, 11), "w": (26, 26, 26), "W": (31, 31, 29),        # greys, white
+    "n": (11, 17, 3), "N": (24, 28, 12),                         # greens
     "l": (8, 11, 31), "L": (25, 22, 31),                         # blue, lilac
     "c": (7, 20, 21), "C": (19, 31, 31),                         # teal, ice
     "v": (10, 8, 20), "V": (23, 22, 30),                         # violets
-    "e": (0, 14, 29), "B": (1, 1, 12), "G": (3, 3, 4),           # sea blue, dark blue, dark grey
-    "o": (31, 15, 1),                                            # orange (only looked for, in no palette)
+    "B": (1, 1, 12), "o": (31, 15, 1),                           # dark blue; orange (only looked for, in no palette)
+    "O": (25, 11, 1), "e": (31, 23, 11),                         # orange, cream
 }
 # name: (colours, first colour as shown, palette number in bank $80)
 PALETTES = {
-    "YELLOW": ("Dgy", (6, 2, 0), 0x00),
-    "RED": ("DrT", (6, 1, 1), 0x01),
-    "PINK": ("DpT", (6, 1, 2), 0x02),
-    "FUR": ("DbT", (5, 1, 0), 0x3B),
-    "GREY": ("Gsw", (3, 3, 4), 0x3C),
+    "YELLOW": ("Dgy", (7, 2, 0), 0x00),                          # the first game's; so are BROWN, RED, GREY, BRIGHT
+    "BROWN": ("DbT", (4, 1, 0), 0x01),
+    "RED": ("rDT", (15, 3, 3), 0x02),
+    "PINK": ("DpT", (6, 1, 2), 0x3B),
+    "GREY": ("Gsw", (5, 5, 5), 0x03),
+    "BRIGHT": ("mRT", (13, 0, 0), 0x04),
+    "ORANGE": ("DOe", (8, 2, 0), 0x3C),
     "GREEN": ("DnN", (2, 5, 0), 0x3D),
     "BLUE": ("BlL", (2, 1, 11), 0x3E),
     "TEAL": ("DcC", (1, 6, 7), 0x18),
     "VIOLET": ("DvV", (3, 1, 8), 0x1C),
-    "SEA": ("BeW", (0, 1, 13), 0x1D),
 }
-FIXED = ["YELLOW", "RED", "PINK", "FUR"]        # object palette slots 0-3 of every level
+OURS = ["PINK", "ORANGE", "GREEN", "BLUE", "TEAL", "VIOLET"]              # written into bank $80; the others are there
+FIXED = ["YELLOW", "BROWN", "RED", "PINK"]      # object palette slots 0-3 of every level
 
 # GBA bank -> what its palette's colours 1-15 become ("." is left out), and weights of colours in the vote.
 LETTERS = {
-    0: ("DbbbTTTTTTrrrDT", {1: 0.6, 14: 2.0}),                    # Diddy (14 is the grey of the eyes)
-    1: ("DbbbTTTDgypppDT", {8: 0.8, 11: 0.8, 14: 2.5}),           # Dixie
-    32: ("DDggyyyyyrrrrry", {}),                                 # the letters DK on a barrel
-    35: ("DDgyyrrygDrrrrr", {}), 36: ("DDgyyrrygDrrrrr", {}),    # the letters B and W
-    261: ("DDDDDDDDDDDDDDD", {}), 262: ("DDDDDDDDDDDDDDD", {}), 263: ("DDDDDDDDDDDDDDD", {}),    # animals on a crate
-    264: ("DDDDDDDDDDDDDDD", {}), 265: ("DDDDDDDDDDDDDDD", {}),
-    267: ("DDbbbbbrrbTTTTT", {}),
+    0: ("DDDrTTTTTTrrrDT", {}),                                  # Diddy, as the first game has him: his fur is the dark
+    1: ("DDDbTTTDgypppDT", {}),                                  # Dixie, in the same way
+    35: ("DDggyyyygDDDDDD", {}), 36: ("DDggyyyygDDDDDD", {}),    # the letters B and W: dark on a yellow star
+    267: ("DDbbbbbRmmDTTTT", {}),
 }
 
 
-# Labels that become unreadable when they shrink are drawn anew
+# Drawn by hand
 ART = {
-    "DK": ["DDDDDDDDDDDDD",
-           "DrrrrDDrrDDrr",
-           "DrrDrrDrrDrrD",
-           "DrrDrrDrrrrDD",
-           "DrrDrrDrrrDD.",
-           "DrrDrrDrrrrDD",
-           "DrrDrrDrrDrrD",
-           "DrrrrDDrrDDrr",
-           "DDDDDDDDDDDDD"],
-    "TNT": ["DDDDDDDDDDDDDD",
-            "DTTTDTDDTDTTTD",
-            "DDTDDTTDTDDTDD",
-            "DDTDDTDTTDDTDD",
-            "DDTDDTDDTDDTDD",
-            "DDTDDTDDTDDTDD",
-            "DDDDDDDDDDDDDD"],
-    "B": ["TTTT.",
-          "TT.TT",
-          "TT.TT",
-          "TTTT.",
-          "TT.TT",
-          "TT.TT",
-          "TTTT."],
-    "W": ["TT...TT",
-          "TT...TT",
-          "TT.T.TT",
-          "TT.T.TT",
-          "TTTTTTT",
-          "TTT.TTT",
-          "TT...TT"],
-    "COIN": ["DDDD.DD.DD",
-             "DD.DDDD.DD",
-             "DD.DDDDDD.",
-             "DD.DDDDD..",
-             "DD.DDDDDD.",
-             "DD.DDDD.DD",
-             "DDDD.DD.DD"],
-    "DKSMALL": ["DDDDDDDDDD",
-                "DTTDDTDTDD",
-                "DTDTDTDTDD",
-                "DTDTDTTDDD",
-                "DTDTDTDTDD",
-                "DTTDDTDTDD",
-                "DDDDDDDDDD"],
     "CHECK": [".........DD",
               "........DD.",
               "DD.....DD..",
@@ -113,33 +74,6 @@ ART = {
               ".DDD.DD....",
               "..DDDD.....",
               "...DD......"],
-    "UP": ["....D....",
-           "...DTD...",
-           "..DTTTD..",
-           ".DTTTTTD.",
-           "DTTTTTTTD",
-           "DDDTTTDDD",
-           "..DTTTD..",
-           "..DTTTD..",
-           "..DDDDD.."],
-    "RIGHT": ["...DD....",
-              "...DTD...",
-              "DDDDTTD..",
-              "DTTTTTTD.",
-              "DTTTTTTTD",
-              "DTTTTTTD.",
-              "DDDDTTD..",
-              "...DTD...",
-              "...DD...."],
-    "UPRIGHT": ["..DDDDDDD",
-                "..DTTTTTD",
-                "..DDTTTTD",
-                "...DTTTTD",
-                "..DTTTTTD",
-                ".DTTTDDTD",
-                "DTTTD.DDD",
-                ".DTD.....",
-                "..D......"],
 }
 
 
@@ -147,10 +81,12 @@ class Group:
     """Animations that share a bank, palettes and a name: scripts become Anim_Dkc2_<name>_<script>."""
 
     def __init__(self, name, bank, palettes, scripts, own=None, letters=None, cost=None, threshold=4, scale=1.0,
-                 cls="", note=""):
+                 cls="", note="", dy=0, line=6, outline=False):
         self.name, self.bank, self.palettes, self.scripts, self.own = name, bank, palettes, scripts, own
         self.letters = {bank: letters} if letters else {}
-        self.cost, self.threshold, self.scale = cost, threshold, scale
+        self.cost, self.threshold, self.scale, self.line = cost, threshold, scale, line
+        self.dy = dy                                             # pictures are drawn this much lower
+        self.outline = outline                                   # a dark line around it, as the first game draws them
         self.cls, self.note = cls, note                          # actor class on the GBA; a remark for the list
 
     def letters_of(self, bank):
@@ -158,133 +94,126 @@ class Group:
 
 
 # ---------------------------------------------------------------------------------------------------------------------
-# Hitboxes: gHitboxDefs number of the GBA game, made 2/3 as big when built; or (half width, half height, x, y) as the
-# engine has them. An actor's own number comes from its class record (tools/actors.py).
+# Hitboxes: gHitboxDefs number of the GBA game, made 5/6 as wide (the first game's boxes are the GBA game's, a little
+# narrower: Diddy 16x20, Zinger 16x12, Klump 20x46); or (half width, half height, x, y) as the engine has them; or
+# "=n", a box of the first game. An actor's own number comes from its class record (tools/actors.py).
 HITBOXES = {
-    "KONG": 21,
-    "KONG_ROLL": (6, 5, 0, -5),
-    "KONG_CROUCH": (6, 5, 0, -5),
-    "KONG_SWIM": (7, 6, 0, -2),
-    "KONG_ROPE": (5, 9, 0, -1),
-    "KONG_TEAM": (5, 12, 0, -12),
-    "KONG_CARRY": 21,
+    # Diddy's boxes of the first game, for both Kongs
+    "KONG": "=29", "KONG_RUN": "=28", "KONG_JUMP": "=27", "KONG_ROLL": "=30", "KONG_BOUNCE": "=20",
+    "KONG_CROUCH": "=26", "KONG_CRAWL": "=25", "KONG_SWIM": "=24", "KONG_ROPE": "=23",
+    "KONG_CARRY": "=21", "KONG_LIFT": "=22", "KONG_THROW": "=19", "KONG_RIDE": "=31",
+    "KONG_TEAM": (8, 18, 0, -18),
     "NEEK": 92, "KLOMP": 93, "KLOBBER": 131, "KLOBBER_HIDDEN": 45, "KABOING": 112, "KRUNCHA": 107, "CLICKCLACK": 99,
     "KLINGER": 104, "ZINGER": 91, "FLITTER": 105, "FLOTSAM": 108, "LOCKJAW": 109, "SHURI": 113,
-    "PUFTUP": (7, 5, 0, 0), "PUFTUP_BIG": (10, 10, 0, 0), "PUFTUP_SPINE": 111,
-    "KANNON": 121, "CANNONBALL": 46, "KROW": 120, "EGG": 48, "MININECKY": 114,
-    "BARREL": 45, "CRATE": 45, "CHEST": 47, "ANIMALCRATE": 83, "CANNON": 52, "ARROW": 54, "STARBARREL": 49,
-    "KONGCANNON": 71,
-    "BANANA": 100, "BUNCH": 101, "LETTER": 44, "BANANACOIN": 97, "KREMKOIN": 96, "DKCOIN": 95, "FEATHER": 98,
-    "BALLOON": 43, "TARGET": 94, "HOOK": 70,
-    "RAMBI": 84, "ENGUARDE": 86, "SQUAWKS": 87, "SQUAWKSEGG": 60, "RATTLY": 85,
+    "PUFTUP": (10, 7, 0, -7), "PUFTUP_BIG": (15, 15, 0, 0), "PUFTUP_SPINE": 111,
+    "KANNON": 121, "CANNONBALL": 46, "KROW": 120, "EGG": 48,
+    "CRATE": 45, "CHEST": 47, "CANNON": 52, "ARROW": 54, "KONGCANNON": 71,
+    "BANANACOIN": 97, "KREMKOIN": 96, "DKCOIN": 95, "FEATHER": 98, "BONUSSTAR": 100, "TARGET": 94, "HOOK": 70,
+    "SQUAWKSEGG": 60, "RATTLY": 85, "SQUITTER": (14, 9, 0, -9),
 }
 
 
-def kong(**own):
-    """The scripts of a Kong: those that are the same for both, and its own."""
-    s = {
-        "Jump": "h:KONG s:1 3:3-9 s:3 | 3:10",
-        "Recoil": "h:KONG s:3 | 3:5",
-        "Bounce": "h:KONG_ROLL s:3 | 7:0-14/2",
-        "Turn": "s:3 6:0,1 flip 6:1,0 ! >Idle",
-        "RopeHang": "h:KONG_ROPE s:5 | 14:0",
-        "RopeTurn": "s:2 14:1-3 flip 14:3-1 ! >RopeHang",
-        "RopeClimbUp": "h:KONG_ROPE s:2 | 13:0-11",
-        "RopeSlideDown": "h:KONG_ROPE s:2 | 13:11-0",
-        "RopesTurn": "h:KONG_ROPE s:2 15:0-5 ! >RopesHang",      # between two ropes, facing the player
-        "RopesHang": "h:KONG_ROPE s:4 | 16:0",
-        "RopesClimb": "h:KONG_ROPE s:3 | 16:0-7",
-        "HookHang": "h:KONG_ROPE s:3 22:0-3 s:4 | 23:0-5,4-1",
-        "Hang": "h:KONG s:4 | 16:0",
-        "InBarrel": "h:KONG s:3 | 7:0-14/2",
-        "HardFall": "h:KONG s:3 7:0,2 s:4 | 3:10-12",
-    }
-    s.update(own)
-    return s
+GROUND = 2          # what stands is drawn this many pixels into the ground, as in the first game
 
-
-DIDDY = kong(**{
-    "Idle": "h:KONG s:99 0:0 s:9 0:1-15/2 s:60 0:0 s:9 1:0-22/2 1:0-22/2 0:1-15/2 s:119 | 0:0",
-    "Walk": "h:KONG s:2 | 2:0-7 ! 2:8-15",
-    "Run": "h:KONG s:2 | 5:0-6 ! 5:7-12",
-    "Roll": "h:KONG_ROLL s:1 4:5-17 ! | 4:6-17",                 # the cartwheel; lengths fit kongs_consts.inc
-    "RollOn": "h:KONG_ROLL s:2 | 4:6-17 !",
-    "ArmsOut": "s:2 | 9:14",
-    "Fall": "h:KONG s:3 3:10 | 3:11,12",
-    "Land": "h:KONG s:1 3:0-2 ! >Idle",
-    "Teeter": "h:KONG s:6 9:0-4/2 | 9:6-16/2 9:14-8/2",
-    "Hurt": "s:4 10:0-6 s:7 10:7-12 sfx:2,0x56 | 10:13-15,14",
-    "PickUp": "h:KONG_CARRY s:1 held 18:0-4 ! | 19:0",
-    "PutDown": "h:KONG_CARRY s:1 held 18:4-0 ! | 18:0",
-    "Throw": "h:KONG_CARRY s:2 held 20:0-4 ! 20:6-18/3 ! >Idle",
-    "CarryWalk": "h:KONG_CARRY s:5 held | 19:3-9/2 ! 19:11-17/2",
-    "Carry": "h:KONG_CARRY s:5 held | 19:0,1,2,1",
-    "CarryJump": "h:KONG_CARRY s:3 held | 19:8",
-    "Crouch": "h:KONG_CROUCH s:2 8:0-4 ! | s:50 8:4 s:9 8:6 s:30 8:8 s:9 8:10 s:30 8:12 s:9 8:10-6/2",
-    "StandUp": "h:KONG_CROUCH s:2 8:3-0 ! >Idle",
-    "Swim": "h:KONG_SWIM s:7 | 11:0-14/2",
-    "SwimStroke": "h:KONG_SWIM s:3 11:0-14/2 ! >Swim",
-    "SwimDash": "h:KONG_SWIM s:3 | 12:0,1",
-    "Crawl": "h:KONG_CROUCH s:3 | 8:4-8 ! 8:7-5",
-    "CrawlStop": "h:KONG_CROUCH s:6 | 8:4",
-    "BarrelRide": "h:KONG s:1 | 2:0-15",
-    "HandSlap": "h:KONG_CROUCH s:3 8:4 8:4 ! 8:4 8:4 ! >Crouch",
-    "Win": "s:9 24:0-8/2 | 24:10-20/2,18-12/2",
-    "Lose": "s:7 10:7-12 | 10:13-15,14",
+DIDDY = {
+    "Idle": "h:KONG s:120 f:Diddy_Idle:2 s:5 f:Diddy_Idle:3-12,11,12,11,12,11,12,10-3 s:120 f:Diddy_Idle:1"
+            " s:5 f:Diddy_Idle:3-10 s:8 f:Diddy_Idle:11,12,11,12,11,12,11,12 s:5 f:Diddy_Idle:10-3 s:120 | f:Diddy_Idle:1",
+    "Walk": "h:KONG s:5 | f:Diddy_Idle:1,2 f:Diddy_Walk:1-3 ! f:Diddy_Walk:4-6",
+    "Run": "h:KONG_RUN s:4 | f:Diddy_Run:1-4 ! f:Diddy_Run:5-7",
+    "Roll": "h:KONG_ROLL s:1 f:Diddy_Roll:1-10 ! | f:Diddy_Roll:2-10",      # the cartwheel; lengths fit kongs_consts.inc
+    "RollOn": "h:KONG_ROLL s:1 | f:Diddy_Roll:1-10 !",
+    "ArmsOut": "s:2 | f:Diddy_ArmsOut",
+    "Jump": "h:KONG_JUMP s:2 f:Diddy_Jump:2 | f:Diddy_Jump:1",
+    "Fall": "h:KONG_JUMP s:10 f:Diddy_Jump:1 | f:Diddy_Jump:2",
+    "Turn": "s:4 f:Diddy_Turn:1,2 flip f:Diddy_Turn:2,1 ! >Idle",
+    "Hurt": "s:2 f:Diddy_ArmsOut s:4 f:Diddy_Hurt:1-3 s:8 f:Diddy_Hurt:4-8 sfx:2,0x56 | f:Diddy_Hurt:9,10",
+    "Recoil": "s:4 | f:Diddy_Jump:1",
+    "Bounce": "h:KONG_BOUNCE s:4 | f:Diddy_Bounce:1-5",
+    "PickUp": "h:KONG_LIFT s:1 pos:9,0 f:Diddy_PickUp:1,2 pos:9,-2 f:Diddy_PickUp:3,4 pos:9,-7 f:Diddy_PickUp:5 !"
+              " | f:Diddy_PickUp:6",
+    "PutDown": "h:KONG_LIFT s:1 pos:9,-7 f:Diddy_PickUp:6,5 pos:9,-2 f:Diddy_PickUp:4,3 pos:9,0 f:Diddy_PickUp:2 !"
+               " | f:Diddy_PickUp:1",
+    "Throw": "h:KONG_THROW s:3 pos:7,-9 f:Diddy_Throw:1 pos:6,-5 f:Diddy_Throw:2 pos:3,-8 f:Diddy_Throw:3"
+             " pos:0,-5 f:Diddy_Throw:4 ! s:6 f:Diddy_Throw:5,6 ! >Idle",
+    "CarryWalk": "h:KONG_CARRY s:4 pos:9,-7 | f:Diddy_CarryWalk:1-4 ! f:Diddy_CarryWalk:5-8",
+    "Carry": "h:KONG_CARRY s:4 pos:6,-7 | f:Diddy_PickUp:6",
+    "CarryJump": "h:KONG_CARRY s:4 | f:Diddy_CarryWalk:1",
+    "RopeHang": "h:KONG_ROPE s:4 | f:Diddy_RopeHang",
+    "RopeTurn": "s:4 f:Diddy_RopeHang f:Diddy_RopeTurn:1,2 flip f:Diddy_RopeTurn:2,1 f:Diddy_RopeHang ! >RopeHang",
+    "RopeClimbUp": "h:KONG_ROPE s:4 | f:Diddy_RopeClimbUp:4-6 f:Diddy_RopeClimbUp:1-3",
+    "RopeSlideDown": "h:KONG_ROPE s:4 | f:Diddy_RopeClimbUp:4-1 f:Diddy_RopeClimbUp:6,5",
+    "Crouch": "h:KONG_CROUCH s:4 f:Diddy_Crouch:1-4 ! | s:50 f:Diddy_Crouch:5 s:8 f:Diddy_Crouch:6-8,7,6",
+    "StandUp": "h:KONG_CROUCH s:4 f:Diddy_Crouch:4-1 ! >Idle",
+    "Swim": "h:KONG_SWIM s:4 | f:Diddy_Swim:1-8",
+    "SwimStroke": "h:KONG_SWIM s:2 f:Diddy_Swim:1-8 ! >Swim",
+    "Crawl": "h:KONG_CRAWL s:6 | f:Diddy_Crawl:1-7 !",
+    "CrawlStop": "h:KONG_CRAWL s:6 | f:Diddy_Crawl:1",
+    "BarrelRide": "h:KONG_RIDE s:3 | f:Diddy_BarrelRide:1-6",
+    "HandSlap": "h:KONG_CROUCH s:3 f:Diddy_Crouch:4,5 ! f:Diddy_Crouch:5,4 ! >Crouch",
+    "Thrown": "h:KONG_BOUNCE s:3 | f:Diddy_Bounce:1-5",
+    # what the first game's Diddy never does
     "Dizzy": "h:KONG s:3 | 34:0-5,4-1",
-    "SkullCart": "h:KONG s:5 34:0-5 | 34:4,3",
-    "HeldUp": "h:KONG s:3 | 36:0-7",
+    "HookHang": "h:KONG_ROPE s:3 at:0,0 22:0-3 s:4 | 23:0-5,4-1",
+    "RopesTurn": "h:KONG_ROPE s:2 at:1,15 15:0-5 ! >RopesHang",  # between two ropes, facing the player
+    "RopesHang": "h:KONG_ROPE s:4 at:1,15 | 16:0",
+    "RopesClimb": "h:KONG_ROPE s:3 at:1,15 | 16:0-7",
     # with Dixie on the shoulders; she is an object of her own, in front of him
     "TeamUp": "h:KONG_TEAM s:5 37:0-2 ! | 38:3",
     "TeamIdle": "h:KONG_TEAM s:9 | 38:3-5,4",
     "TeamWalk": "h:KONG_TEAM s:3 | 38:0-5 ! 38:6-10",
     "TeamJump": "h:KONG_TEAM s:3 38:5 | 38:3",
-    "TeamThrow": "h:KONG_TEAM s:3 20:0-18/2 ! >Idle",
-    # as the partner. That object is TEAM_HEIGHT above the leader, the GBA's is where he is: 20 and 2 pixels down
-    "Thrown": "h:KONG_ROLL s:3 | 7:0-14/2",
-    "OnShoulders": "s:7 | 39:0,4,5,6,5,4,7,8,9,8,7@0,22",
-})
+    "TeamThrow": "h:KONG_TEAM s:5 f:Diddy_Throw:1-4 ! f:Diddy_Throw:5,6 ! >Idle",
+    # as the partner. That object is TEAM_HEIGHT above the leader, the GBA's is where he is
+    "OnShoulders": "s:7 at:0,22 | 39:0,4,5,6,5,4,7,8,9,8,7",
+}
 
-DIXIE = kong(**{
+DIXIE = {
     "Idle": "h:KONG s:12 0:0-3,2,1 0:0-3,2,1 0:0-3,2,1 s:11 1:0-10/2 s:15 1:11 s:11 1:10-0/2 s:12 | 0:0-3,2,1",
-    "Walk": "h:KONG s:2 | 2:0-7 ! 2:8-15",
-    "Run": "h:KONG s:1 | 5:0-7 ! 5:8-15",
-    "Roll": "h:KONG_ROLL s:2 4:5-17 ! | 4:6-17",                 # the ponytail twirl along the ground
+    "Walk": "h:KONG s:4 | 2:0-6/2 ! 2:8-14/2",
+    "Run": "h:KONG_RUN s:3 | 5:0-6/2 ! 5:8-14/2",
+    "Roll": "h:KONG_ROLL s:2 4:5-17 ! | 4:6-17",                 # the ponytail twirl; lengths fit kongs_consts.inc
     "RollOn": "h:KONG_ROLL s:2 | 4:6-17 !",
     "ArmsOut": "s:2 | 9:8",
-    "Fall": "h:KONG s:3 3:9-11 | 3:11,12",
-    "Land": "h:KONG s:1 3:0-2 ! >Idle",
-    "Teeter": "h:KONG s:6 9:0-4/2 | 9:5-13/2 9:11-7/2",
+    "Jump": "h:KONG_JUMP s:1 3:3-9/2 s:3 | 3:10",
+    "Fall": "h:KONG_JUMP s:3 3:9-11 | 3:11,12",
+    "Turn": "s:3 6:0,1 flip 6:1,0 ! >Idle",
     "Hurt": "s:9 10:0-8/2 s:10 10:10-18/2 sfx:2,0x56 s:7 | 10:20-22,21",
-    "HeliSpin": "h:KONG s:1 24:0-2 | 24:3-11",
-    "PickUp": "h:KONG_CARRY s:1 held 18:0-18/2 ! | 18:19",
-    "PutDown": "h:KONG_CARRY s:1 held 18:18-0/2 ! | 18:0",
-    "Throw": "h:KONG_CARRY s:3 held 21:0-14/2,17 ! 21:18-22/2 ! >Idle",
+    "Recoil": "h:KONG_JUMP s:3 | 3:5",
+    "Bounce": "h:KONG_BOUNCE s:3 at:-2,10 | 7:0-14/2",
+    "HeliSpin": "h:KONG_JUMP s:1 24:0-2 | 24:3-11",
+    "PickUp": "h:KONG_LIFT s:1 held 18:0-18/2 ! | 18:19",
+    "PutDown": "h:KONG_LIFT s:1 held 18:18-0/2 ! | 18:0",
+    "Throw": "h:KONG_THROW s:3 held 21:0-14/2,17 ! 21:18-22/2 ! >Idle",
     "CarryWalk": "h:KONG_CARRY s:5 held | 20:0-6/2 ! 20:8-14/2",
     "Carry": "h:KONG_CARRY s:20 held | 19:0,1",
     "CarryJump": "h:KONG_CARRY s:3 held | 20:4",
+    "RopeHang": "h:KONG_ROPE s:5 at:1,15 | 14:0",
+    "RopeTurn": "s:2 at:1,15 14:1-3 flip 14:3-1 ! >RopeHang",
+    "RopeClimbUp": "h:KONG_ROPE s:5 at:1,15 | 13:0-10/2",
+    "RopeSlideDown": "h:KONG_ROPE s:5 at:1,15 | 13:10-0/2",
     "Crouch": "h:KONG_CROUCH s:2 8:0-6 ! | 8:6",
     "StandUp": "h:KONG_CROUCH s:2 8:5-0 ! >Idle",
-    "Swim": "h:KONG_SWIM s:7 | 11:0-14/2",
-    "SwimStroke": "h:KONG_SWIM s:3 11:0-14/2 ! >Swim",
-    "SwimDash": "h:KONG_SWIM s:3 | 12:0,1",
-    "Crawl": "h:KONG_CROUCH s:3 | 8:3-6 ! 8:5,4",
-    "CrawlStop": "h:KONG_CROUCH s:6 | 8:6",
-    "BarrelRide": "h:KONG s:1 | 2:0-15",
+    "Swim": "h:KONG_SWIM s:7 at:3,-3 | 11:0-14/2",
+    "SwimStroke": "h:KONG_SWIM s:3 at:3,-3 11:0-14/2 ! >Swim",
+    "Crawl": "h:KONG_CRAWL s:3 | 8:3-6 ! 8:5,4",
+    "CrawlStop": "h:KONG_CRAWL s:6 | 8:6",
+    "BarrelRide": "h:KONG_RIDE s:3 at:0,-14 | 2:0-14/2",
     "HandSlap": "h:KONG_CROUCH s:3 8:6 8:6 ! 8:6 8:6 ! >Crouch",
     "Win": "s:9 25:0-6/2 | 25:8-26/2",
     "Lose": "s:7 10:14-19 | 10:20-22,21",
     "Dizzy": "h:KONG s:5 | 33:0-2,1",
-    "SkullCart": "h:KONG s:5 | 33:0-2,1",
-    "HeldUp": "h:KONG s:3 | 35:0-7",
+    "HookHang": "h:KONG_ROPE s:3 at:0,0 22:0-3 s:4 | 23:0-5,4-1",
+    "RopesTurn": "h:KONG_ROPE s:2 at:1,15 15:0-5 ! >RopesHang",
+    "RopesHang": "h:KONG_ROPE s:4 at:1,15 | 16:0",
+    "RopesClimb": "h:KONG_ROPE s:3 at:1,15 | 16:0-7",
     "TeamUp": "h:KONG_TEAM s:5 36:0-2 ! | 37:4",
     "TeamIdle": "h:KONG_TEAM s:9 | 37:4-6,5",
     "TeamWalk": "h:KONG_TEAM s:3 | 37:0-5 ! 37:6-10",
     "TeamJump": "h:KONG_TEAM s:3 37:6 | 37:4",
     "TeamThrow": "h:KONG_TEAM s:3 21:0-14/2,17 ! 21:18-22/2 ! >Idle",
-    "Thrown": "h:KONG_ROLL s:3 | 7:0-14/2",
-    "OnShoulders": "s:15 | 38:4-14/2@0,22",
-})
+    "Thrown": "h:KONG_BOUNCE s:3 at:-2,10 | 7:0-14/2",
+    "OnShoulders": "s:15 at:0,22 | 38:4-14/2",
+}
 
 # Letters of the wooden things (barrels, crates, the chest)
 WOOD = ("DDbbbbbbTDDDTTT", {12: 2.0, 13: 1.3, 14: 1.3, 15: 1.3})     # the hoops (12) dark, only white things light
@@ -293,228 +222,146 @@ GOLD = "DDggggggyyyyyyy"
 
 TURN = "s:%d %d:0-%d flip %d:%d-0 ! >%s"                         # half way to the player, then the same back
 
-
-# (bank, animation, frame) -> x from, x to in GBC pixels: here Dixie's hair, above HAIR_Y, is made blond. While it
-# whirls the GBA draws it in the colours of her skin, which would look like a big hand on the GBC.
-HAIR_Y = -10
-HAIR = {(1, 24, 2): (-17, -6), (1, 24, 3): (-20, -3), (1, 24, 4): (-20, -5), (1, 24, 5): (-22, -5), (1, 24, 6): (-22, -8),
-        (1, 24, 7): (6, 20), (1, 24, 8): (0, 20), (1, 24, 9): (3, 22), (1, 24, 10): (4, 24), (1, 24, 11): (7, 24)}
-
-PARTNER_ICON = (31, "3:0&art:DKSMALL@-5,-11", 0.84)             # DK barrel in the corner when both Kongs are along
+# (bank, animation, frame) -> x from, x to: here Dixie's hair, above HAIR_Y, is made blond. While it whirls the GBA draws
+# it in the colours of her skin, which would look like a big hand on the GBC.
+HAIR_Y = -13
+HAIR = {(1, 24, 2): (-26, -9), (1, 24, 3): (-30, -5), (1, 24, 4): (-30, -8), (1, 24, 5): (-33, -8), (1, 24, 6): (-33, -12),
+        (1, 24, 7): (9, 30), (1, 24, 8): (0, 30), (1, 24, 9): (4, 33), (1, 24, 10): (6, 36), (1, 24, 11): (10, 36)}
 
 
 def turn(speed, anim, last, then):
     return TURN % (speed, anim, last, anim, last, then)
 
 
-def balloon(name, letters, own=None):
-    return Group(name, 18, [] if own else ["RED"], {"Float": "h:BALLOON s:5 | 0:0-7,6-1"}, own=own, letters=letters,
-                 cls="ExtraLifeBalloon")
-
-
-RAMBI = ("DDssssWWWWWrrTW", {})
-ENGUARDE = ("BBBeeeWWWeeWWeW", {3: 0.7})
-
-
-def ridden(name, bank, kong, box, sit, up, down, walk, own, letters):
-    """Rambi with a Kong on the back; the game draws both at the same position."""
-    b = "b%d/" % bank
-    g = Group(name, kong, ["RED", "PINK", "FUR"] + (["YELLOW"] if kong else []), {
-        "Idle": "%s s:9 | %s2:0-4,3-1&%s" % (box, b, sit),
-        "Walk": "%s s:5 | %s4:0-6/2&%s ! %s4:8-14/2&%s" % (box, b, walk, b, walk),
-        "Charge": "%s s:3 | %s4:0-6/2&%s ! %s4:8-14/2&%s" % (box, b, walk, b, walk),
-        "Turn": "s:3 %s5:0,1&%s flip %s5:1,0&%s ! >Walk" % (b, sit, b, sit),
-        "Jump": "%s s:3 %s1:0-3&%s" % (box, b, up),
-        "Fall": "%s s:3 %s1:4-6&%s" % (box, b, down),
-        "InAir": "%s s:3 %s1:0-3&%s %s1:4-6&%s" % (box, b, up, b, down),
-        "Land": "%s s:2 %s1:4,5,0&%s ! >Walk" % (box, b, sit),
-        "Attack": "%s s:3 %s3:0,2,4,6,7&%s ! >Walk" % (box, b, sit),
-    }, own=own, cls="Rambi", cost=6)
-    g.letters[bank] = letters
-    return g
-
-
-def swimming(name, kong, rider):
-    g = Group(name, kong, ["RED", "PINK", "FUR"] + (["YELLOW"] if kong else []), {
-        "Swim": "h:ENGUARDE s:5 | b9/2:0-14/2&%s" % rider,
-        "Attack": "h:ENGUARDE s:3 b9/0:0-15/3&%s ! >Swim" % rider,
-        "Turn": "s:2 b9/3:0-3&%s flip ! >Swim" % rider,
-    }, own="SEA", cls="Enguarde", cost=6)
-    g.letters[9] = ENGUARDE
-    return g
-
-
 GROUPS = [
-    Group("Diddy", 0, FIXED, DIDDY, cost=3.0, cls="PlayerKong"),
-    Group("Dixie", 1, FIXED, DIXIE, cost=3.5, cls="PlayerKong"),
+    Group("Diddy", 0, ["RED"], DIDDY, cls="PlayerKong", dy=GROUND),
+    Group("Dixie", 1, ["YELLOW", "PINK"], DIXIE, cost=6, cls="PlayerKong", dy=GROUND),
 
     # ---- enemies. Frames per step are the GBA game's (docs/sprites.md)
-    Group("Neek", 325, ["FUR"], {
+    Group("Neek", 325, ["BROWN"], {
         "Walk": "h:NEEK s:3 | 2:0-7", "Turn": turn(1, 1, 2, "Walk"), "Defeated": "s:7 0:0-5",
-    }, own="GREY", letters=("DDsssWWWbbTTTWW", {1: 0.8}), cls="Neek"),
+    }, own="GREY", letters=("DDsssWWWbbTTTWW", {1: 0.8}), outline=True, cls="Neek", dy=GROUND),
     Group("Klomp", 317, ["YELLOW"], {
         "Walk": "h:KLOMP s:3 | 2:0-8", "Turn": turn(3, 1, 2, "Walk"), "Defeated": "s:3 0:0-5",
-    }, own="GREEN", letters=("DDnnnNNNNggyyNN", {2: 0.6}), cls="Klomp"),
-    Group("Klobber", 315, ["FUR"], {
+    }, own="GREEN", letters=("DDnnnNNNNggyyNN", {2: 0.6}), outline=True, cls="Klomp", dy=GROUND),
+    Group("Klobber", 315, ["BROWN"], {
         "Hidden": "h:KLOBBER_HIDDEN | 0:0", "PopOut": "h:KLOBBER s:3 0:0-11 ! >Run", "Run": "h:KLOBBER s:1 | 1:0-10",
         "Withdraw": "h:KLOBBER s:3 0:11-0 ! >Hidden", "Turn": turn(3, 3, 2, "Run"), "Defeated": "s:3 | 2:0",
-    }, own="GREEN", letters=("TbbbDDbbTDNnnNn", {6: 1.4, 10: 0.7}), cls="Klobber"),
-    Group("Kaboing", 309, ["FUR", "YELLOW"], {
+    }, own="GREEN", letters=("TbbbDDbbTDNnnNn", {6: 1.4, 10: 0.7}), cost=9, outline=True, cls="Klobber", dy=GROUND),
+    Group("Kaboing", 309, [], {
         "Wait": "h:KABOING s:5 | 2:0-2,1", "Launch": "h:KABOING s:1 1:5-12", "Airborne": "h:KABOING s:1 1:12-8",
         "Land": "h:KABOING s:1 1:0-4 ! >Wait", "Turn": turn(4, 3, 1, "Wait"), "Defeated": "s:4 0:0-4",
-    }, letters=("DbbTTTbbgTTbyyT", {1: 0.7}), cls="Kaboing"),
+    }, own="ORANGE", letters=("DOOeeeOOOeeOeee", {}), outline=True, cls="Kaboing", dy=GROUND),
     Group("Kruncha", 320, ["YELLOW"], {
         "Walk": "h:KRUNCHA s:3 | 3:0-10", "Turn": turn(2, 2, 1, "Walk"),
         "GetAngry": "h:KRUNCHA s:2 0:0-9 0:8,7-9 0:8,7-0 ! >Walk", "Defeated": "s:4 0:0 1:0-5",
-    }, own="TEAL", letters=("DccccCCgggyyrCC", {13: 2.0}), cls="Kruncha", cost=6),
+    }, own="TEAL", letters=("DccccCCgggyyrCC", {13: 2.0}), cost=9, line=8, outline=True, cls="Kruncha", dy=GROUND),
     Group("ClickClack", 307, [], {
         "Walk": "h:CLICKCLACK s:3 | 3:0-7", "Turn": turn(3, 2, 1, "Walk"), "FlipOver": "h:CLICKCLACK s:3 1:0-7",
         "Dropped": "h:CLICKCLACK s:3 | 0:0-7", "Held": "h:CLICKCLACK s:3 | 1:7-4,5,6", "Defeated": "s:3 1:0-7",
-    }, own="VIOLET", letters=("DDvvvvvvVVVVVVV", {}), cls="ClickClack"),
-    Group("Klinger", 313, ["YELLOW"], {
+    }, own="VIOLET", letters=("DDvvvvvvVVVVVVV", {}), outline=True, cls="ClickClack", dy=GROUND),
+    Group("Klinger", 313, [], {
         "Climb": "h:KLINGER s:7 | 0:0-14/2", "SlideDown": "h:KLINGER s:3 2:0-2 | 2:3-7", "Defeated": "s:7 1:0-3",
-    }, own="GREEN", letters=("DDgggggyrgyDnnN", {2: 0.8}), cls="Klinger"),
+    }, own="ORANGE", letters=("DDOOOOOeOOeDnne", {}), outline=True, cls="Klinger"),
     Group("Zinger", 330, ["YELLOW"], {
         "Fly": "h:ZINGER s:2 | 1:0-7", "Turn": turn(3, 2, 1, "Fly"), "Defeated": "s:4 0:0-4",
-    }, own="BLUE", letters=("DDDLlDLBLDgyyyL", {10: 0.8}), cls="Zinger"),
+    }, own="BLUE", letters=("DggLlDLBLgyyyyL", {10: 0.8}), outline=True, cls="Zinger"),
+    # the one that a jump on its back does not defeat: only the colours differ
+    Group("ZingerRed", 330, ["RED"], {
+        "Fly": "h:ZINGER s:2 | 1:0-7", "Turn": turn(3, 2, 1, "Fly"), "Defeated": "s:4 0:0-4",
+    }, own="BLUE", letters=("DrrLlDLBLrrTTTL", {10: 0.8}), outline=True, cls="Zinger"),
     Group("Flitter", 306, [], {
         "Fly": "h:FLITTER s:1 | 0:0-7", "Turn": "h:FLITTER s:2 2:0-7 flip ! >Fly", "Defeated": "s:2 1:0-2 s:5 | 1:3-11/2",
-    }, own="BLUE", letters=("BBllLLLBBlllLLL", {}), cls="Flitter"),
+    }, own="BLUE", letters=("BBllLLLBBlllLLL", {}), outline=True, cls="Flitter"),
     Group("Flotsam", 308, [], {
         "Swim": "h:FLOTSAM s:7 | 1:0-10/2", "Turn": "h:FLOTSAM s:3 2:0-7 flip ! >Swim", "Defeated": "s:3 0:0-3",
-    }, own="BLUE", letters=("BBBBBllllLlLlLL", {}), cls="Flotsam"),
-    Group("Lockjaw", 323, ["RED", "YELLOW"], {
+    }, own="BLUE", letters=("BBBBBllllLlLlLL", {}), outline=True, cls="Flotsam"),
+    Group("Lockjaw", 323, ["RED"], {
         "Swim": "h:LOCKJAW s:7 | 2:0-10/2", "Turn": "h:LOCKJAW s:3 3:0-6 flip ! >Swim",
         "BackUp": "h:LOCKJAW s:3 | 1:1,2,1,0", "Lunge": "h:LOCKJAW s:4 1:0-4 | 1:5-7", "Defeated": "s:3 0:0",
-    }, letters=("DDDrrrrrgyyyyTT", {}), cls="Lockjaw"),
-    Group("Shuri", 328, ["RED"], {
+    }, own="ORANGE", letters=("DDDrrrrOOOOeeee", {}), outline=True, cls="Lockjaw"),
+    Group("Shuri", 328, [], {
         "Wait": "h:SHURI s:4 | 0:0-7", "Fly": "h:SHURI s:4 | 2:0-12/2", "Defeated": "s:3 1:0",
-    }, letters=("DDrrDTTrrTrTTTT", {}), cls="Shuri"),
-    Group("Puftup", 326, ["FUR"], {
+    }, own="ORANGE", letters=("DDDDDOOOOeOeeee", {}), outline=True, cls="Shuri"),
+    Group("Puftup", 326, ["BROWN"], {
         "Swim": "h:PUFTUP s:9 | 2:0-12/2", "Turn": "h:PUFTUP s:4 3:0-5 flip ! >Swim",
         "Inflate": "h:PUFTUP_BIG s:5 1:0-10/2 1:11 !", "Deflate": "h:PUFTUP s:5 1:11,10-0/2 ! >Swim",
         "Burst": "h:PUFTUP_BIG s:3 1:10,8,10,11 !", "Defeated": "s:4 0:0-3",
         "Spine": "h:PUFTUP_SPINE s:3 4:0-7",
-    }, own="GREY", letters=("DbbTTDsWsssWWbW", {}), cls="Puftup"),
-    Group("Kannon", 311, ["FUR", "YELLOW"], {
+    }, own="GREY", letters=("DbbTTDsWsssWWbW", {}), cost=9, line=8, outline=True, cls="Puftup"),
+    Group("Kannon", 311, ["BROWN", "YELLOW"], {
         "Idle": "h:KANNON s:10 | 0:0-2,1", "FireBall": "h:KANNON s:3 2:0-10/2 ! 2:8,6 >Idle",
         "IdleBarrel": "h:KANNON s:10 | 3:0", "FireBarrel": "h:KANNON s:3 3:0-8/2 ! 3:6 >IdleBarrel",
         "Recoil": "h:KANNON s:4 4:0,1 ! >Idle", "Defeated": "s:4 1:0-5",
-    }, own="GREY", letters=("DssWbbTTTyyybTW", {1: 0.9}), cls="Kannon", cost=6),
+    }, own="GREY", letters=("DssWbbTTTyyybTW", {1: 0.9}), cost=14, line=8, outline=True, cls="Kannon", dy=GROUND),
     Group("Cannonball", 227, [], {
         "Fly": "h:CANNONBALL s:2 | 0:0-7", "Spikes": "s:3 1:0-6",
-    }, own="GREY", letters=("WWWWWWssssGGGGG", {}), cls="KannonBall"),
+    }, own="GREY", letters=("wwwwwwssssGGGGG", {}), cls="KannonBall"),
     Group("Krow", 362, ["YELLOW"], {
         "Fly": "h:KROW s:2 | 1:0-11", "Hold": "h:KROW s:4 2:0-2", "Dive": "h:KROW s:4 0:0-5", "Lie": "s:5 | 3:0,1",
         "Defeated": "s:4 2:0-2 0:0-5 s:5 | 3:0,1",
-    }, own="GREY", letters=("GGGGsssWDgggyyy", {4: 0.7}), cls="Krow", cost=6),
+    }, own="GREY", letters=("GGGGsssWDgggyyy", {4: 0.7}), cost=11, cls="Krow"),
     Group("KrowEgg", 228, [], {
         "Turn": "h:EGG s:3 | 0:0-15/2", "Still": "h:EGG | 0:0", "Crack": "h:EGG s:5 1:0-4 !", "Shell": "s:3 | 2:0-7",
         "Twigs": "s:3 | 3:0-5",
-    }, own="GREY", letters=("DDsssssWWWWWWWW", {}), cls="KrowEgg"),
-    Group("MiniNecky", 324, ["RED"], {
-        "FlyIn": "h:MININECKY s:3 | 1:0-10/2", "BackUp": "h:MININECKY s:3 | 2:0-3", "Swoop": "h:MININECKY s:7 2:4-11",
-        "Defeated": "s:15 0:0-2 | 0:3,4",
-    }, own="GREY", letters=("rDTTTTTGGsssWWW", {8: 0.8}), cls="MiniNecky"),
+    }, own="GREY", letters=("DDsssssWWWWWWWW", {}), cls="KrowEgg", dy=GROUND),
 
     # ---- barrels and what is made of wood
-    Group("Barrel", 31, ["FUR"], {
-        "Stand": "h:BARREL s:3 | 3:0", "PickUp": "h:BARREL s:3 1:0-3 >Held", "Held": "h:BARREL s:3 | 1:3",
-        "PutDown": "h:BARREL s:3 1:3-0 ! >Stand", "Roll": "h:BARREL s:3 | 2:0-7", "Tumble": "h:BARREL s:3 | 3:0-7",
-    }, letters=WOOD, cls="Barrel"),
-    Group("DkBarrel", 31, ["RED", "FUR", "YELLOW"], {
-        "Stand": "h:BARREL s:3 | 3:0&art:DK@-6,-14", "Blink": "h:BARREL s:7 | 3:0&art:DK@-6,-14 3:0",
-        "PickUp": "h:BARREL s:3 1:0-3 >Held", "Held": "h:BARREL s:3 | 1:3",
-        "PutDown": "h:BARREL s:3 1:3-0 ! >Stand", "Roll": "h:BARREL s:3 | 2:0-7", "Burst": "s:3 b32/0:0-7 !",
-    }, letters=WOOD, cls="DkBarrel17"),
-    Group("TntBarrel", 37, ["FUR"], {
-        "Stand": "h:BARREL s:3 | 0:0&art:TNT@-7,-14", "PickUp": "h:BARREL s:3 1:0-3&art:TNT@-7,-13 >Held",
-        "Held": "h:BARREL s:3 | 1:3&art:TNT@-7,-13", "PutDown": "h:BARREL s:3 1:3-0&art:TNT@-7,-13 ! >Stand",
-    }, letters=("DDbbbbbbbDDDbbb", {12: 2.0}), cls="TntBarrel"),
-    Group("Crate", 33, ["FUR"], {
+    Group("Crate", 33, ["BROWN"], {
         "Stand": "h:CRATE s:3 | 0:0", "PickUp": "h:CRATE s:3 0:0-3 >Held", "Held": "h:CRATE s:3 | 0:3",
         "PutDown": "h:CRATE s:3 0:3-0 ! >Stand",
-    }, letters=CRATE, cls="Crate"),
-    Group("Chest", 34, ["FUR"], {"Stand": "h:CHEST s:3 | 0:0"}, letters=WOOD, cls="TreasureChest"),
-    Group("AnimalCrate", 260, ["FUR"], {
-        "Rambi": "h:ANIMALCRATE | 0:0&b263/0:0", "Enguarde": "h:ANIMALCRATE | 0:0&b261/0:0",
-        "Squawks": "h:ANIMALCRATE | 0:0&b262/0:0", "Rattly": "h:ANIMALCRATE | 0:0&b264/0:0",
-        "Squitter": "h:ANIMALCRATE | 0:0&b265/0:0", "Break": "s:9 1:0 !",
-    }, letters=WOOD, cls="AnimalCrate"),
-    Group("BonusBarrel", 44, ["RED", "FUR", "YELLOW"], {
-        "Stand": "h:CANNON s:3 | 0:0&b35/0:0@0,-14&art:B@-2,-12", "LetterBurst": "s:5 b35/1:0-8/2 !",
-    }, letters=WOOD, cls="BonusBarrel"),
-    Group("WarpBarrel", 44, ["RED", "FUR", "YELLOW"], {"Stand": "h:CANNON s:3 | 0:0&b36/0:0@0,-14&art:W@-3,-12"},
-          letters=WOOD, cls="WarpBarrel"),
-    Group("BarrelCannon", 44, ["FUR"], {"Turn": "h:CANNON s:3 | 0:0-15"}, letters=WOOD, cls="BarrelCannon",
-          note="frame n + 1 points n * 22.5 degrees clockwise from up"),
-    Group("AutoBarrel", 43, ["FUR"], {"Turn": "h:CANNON s:3 | 0:0-15"}, letters=WOOD, cls="AutoFireBarrel",
-          note="fires at once; frames as BarrelCannon"),
-    Group("ArrowBarrel", 259, ["FUR"], {
-        "Up": "h:ARROW | 0:0&art:UP@-5,-2", "UpRight": "h:ARROW | 0:1&art:UPRIGHT@-5,-5",
-        "Right": "h:ARROW | 0:2&art:RIGHT@-4,-5",
-        "DownRight": "h:ARROW | 0:1v&art:UPRIGHT_v@-5,-5", "Down": "h:ARROW | 0:0v&art:UP_v@-5,-8",
+    }, letters=CRATE, cls="Crate", dy=GROUND),
+    Group("Chest", 34, ["BROWN"], {"Stand": "h:CHEST s:3 | 0:0"}, letters=WOOD, cls="TreasureChest", dy=GROUND),
+    Group("BonusBarrel", 44, ["BROWN", "YELLOW"], {
+        "Stand": "h:CANNON s:3 | 0:0&b35/0:0@0,-14", "LetterBurst": "s:5 b35/1:0-8/2 !",
+    }, letters=WOOD, cost=12, cls="BonusBarrel"),
+    Group("WarpBarrel", 44, ["BROWN", "YELLOW"], {"Stand": "h:CANNON s:3 | 0:0&b36/0:0@0,-14"},
+          letters=WOOD, cost=12, cls="WarpBarrel"),
+    Group("ArrowBarrel", 259, ["BROWN"], {
+        "Up": "h:ARROW | 0:0", "UpRight": "h:ARROW | 0:1",
+        "Right": "h:ARROW | 0:2",
+        "DownRight": "h:ARROW | 0:1v", "Down": "h:ARROW | 0:0v",
     }, letters=WOOD, cls="ArrowBarrel", note="flip the object for the directions to the left"),
-    Group("StarBarrel", 30, ["FUR"], {"Turn": "h:STARBARREL s:3 | 0:0-7"}, letters=WOOD, cls="StarBarrel"),
-    Group("InvincibilityBarrel", 269, ["FUR"], {"Stand": "h:CANNON | 0:0"}, letters=WOOD,
+    Group("InvincibilityBarrel", 269, ["BROWN"], {"Stand": "h:CANNON | 0:0"}, letters=WOOD,
           cls="InvincibilityBarrel"),
-    Group("Debris", 29, ["FUR"], {"A": "s:3 | 0:0-7", "B": "s:3 | 1:0-7", "C": "s:3 | 2:0-7"}, letters=WOOD,
-          note="splinters of a barrel or crate"),
-    Group("KongCannon", 297, ["FUR"], {"Stand": "h:KONGCANNON | 0:0"}, own="GREY",
-          letters=("DDDsbbbTssDWWTW", {}), cls="KongCannon"),
-    Group("NoAnimalSign", 266, ["FUR", "RED"], {
+    Group("KongCannon", 297, ["BROWN"], {"Stand": "h:KONGCANNON | 0:0"}, own="GREY",
+          letters=("DDDsbbbTssDWWTW", {}), cost=12, cls="KongCannon", dy=GROUND),
+    Group("NoAnimalSign", 266, ["BROWN"], {
         "Rambi": "| 0:0&b267/0:0", "Enguarde": "| 0:0&b267/1:0", "Squawks": "| 0:0&b267/2:0",
         "Rattly": "| 0:0&b267/3:0", "Squitter": "| 0:0&b267/4:0",
-    }, letters=("DDbbbbbrrbTTTTT", {}), cls="NoAnimalSign"),
+    }, own="BRIGHT", letters=("DDbbbbbbbbTTTTT", {}), cls="NoAnimalSign"),
 
     # ---- things to collect
-    Group("Banana", 22, ["YELLOW"], {"Spin": "h:BANANA s:3 | 0:0-7"}, letters=("DggyyyyyDDDDDyy", {}), cls="Banana"),
-    Group("BananaBunch", 23, ["YELLOW"], {"Spin": "h:BUNCH s:4 | 0:0-5,4-1"}, letters=("DggyyyyyDDDDDyy", {}),
-          cls="BananaBunchPickup"),
-    Group("KongLetter", 20, ["YELLOW"], {
-        "K": "h:LETTER s:3 | 0:0-7", "O": "h:LETTER s:3 | 1:0-7", "N": "h:LETTER s:3 | 2:0-7", "G": "h:LETTER s:3 | 3:0-7",
-    }, letters=("DDggyyyyyDDDDDy", {}), cls="KongLetter"),
     Group("BananaCoin", 294, ["YELLOW"], {"Spin": "h:BANANACOIN s:3 | 0:0-7"}, letters=(GOLD, {}), cls="BananaCoin"),
     Group("Kremkoin", 294, ["YELLOW"], {"Spin": "h:KREMKOIN s:3 | 3:0-7", "Taken": "h:KREMKOIN | 4:0&art:CHECK@-5,-11"},
           letters=(GOLD, {}), cls="Kremkoin"),
-    Group("DkCoin", 294, ["YELLOW"], {"Spin": "h:DKCOIN s:3 | 1:0-2 1:3-5&art:COIN@-5,-12 1:6,7", "Taken": "h:DKCOIN | 1:4&art:CHECK@-5,-12"}, letters=(GOLD, {}),
+    Group("DkCoin", 294, ["YELLOW"], {"Spin": "h:DKCOIN s:3 | 1:0-7", "Taken": "h:DKCOIN | 1:4&art:CHECK@-5,-12"}, letters=(GOLD, {}),
           cls="DkCoin"),
     Group("GoldenFeather", 232, ["YELLOW"], {"Float": "h:FEATHER s:3 | 0:0-7,6-1"}, letters=(GOLD, {}),
           cls="GoldenFeather"),
-    balloon("BalloonRed", ("DDDrrrrrrrTTTTT", {3: 0.7})),
-    balloon("BalloonGreen", ("DDDnnnnnnnNNNNN", {3: 0.7}), "GREEN"),
-    balloon("BalloonBlue", ("DDDlllllllLLLLL", {3: 0.7}), "BLUE"),
-    Group("BonusStar", 296, ["YELLOW"], {"Spin": "h:BANANA s:3 | 0:0-7"}, letters=("DggyyyyyDDDgyyy", {}), cls="BonusStar"),
-    Group("LevelTarget", 245, ["RED", "FUR"], {"Plate": "h:TARGET | 0:0", "Hit": "h:TARGET s:3 | 0:1,0", "Pole": "| 1:0"},
-          own="BLUE", letters=("DDrLTDbbTbbDLll", {}), cls="LevelTarget"),
+    Group("BonusStar", 296, ["YELLOW"], {"Spin": "h:BONUSSTAR s:3 | 0:0-7"}, letters=("DggyyyyyDDDgyyy", {}), cls="BonusStar"),
+    Group("LevelTarget", 245, ["RED", "BROWN"], {"Plate": "h:TARGET | 0:0", "Hit": "h:TARGET s:3 | 0:1,0", "Pole": "| 1:0"},
+          own="BLUE", letters=("DDrLTDbbTbbDLll", {}), cost=12, line=10, cls="LevelTarget", dy=GROUND),
     Group("Hook", 45, [], {"Hang": "h:HOOK | 0:0"}, own="GREY", letters=("WWWWWWWWWWWsDDD", {}), cls="Hook"),
 
     # ---- animal friends
-    Group("Rambi", 7, ["RED"], {
-        "Idle": "h:RAMBI s:7 | 2:0-5,4-1", "Walk": "h:RAMBI s:5 | 4:0-14/2",
-    }, own="GREY", letters=RAMBI, cls="Rambi", cost=6, note="without a rider"),
-    ridden("RambiDiddy", 7, 0, "h:RAMBI", "28:0", "28:0,1,2,3", "28:4,5,5", "30:0", "GREY", RAMBI),
-    ridden("RambiDixie", 7, 1, "h:RAMBI", "b1/29:0", "b1/29:0,1,2,3", "b1/29:4,5,6", "b1/29:0", "GREY", RAMBI),
-    Group("Enguarde", 9, [], {"Swim": "h:ENGUARDE s:5 | 2:0-14/2"}, own="SEA", letters=ENGUARDE, cls="Enguarde", cost=6,
-          note="without a rider"),
-    swimming("EnguardeDiddy", 0, "29:0@0,13"),
-    swimming("EnguardeDixie", 1, "b1/29:0@0,4"),
-    Group("Squawks", 10, ["RED", "YELLOW"], {
-        "Fly": "h:SQUAWKS s:3 | 0:0-12/2", "Stand": "h:SQUAWKS s:5 | 1:0-4,3-1", "Turn": turn(2, 3, 1, "Fly"),
-    }, own="GREEN", letters=("DDnnnNDrgyyyrrT", {}), cls="Squawks"),
     Group("SquawksEgg", 11, ["YELLOW"], {"Fly": "h:SQUAWKSEGG s:1 | 0:0-7"}, letters=("DDgggyDgggyyDgy", {}),
           cls="SquawksEgg"),
     Group("Rattly", 8, ["RED", "YELLOW"], {
         "Idle": "h:RATTLY s:5 | 0:0-4,3-1", "Hop": "h:RATTLY s:1 0:3-6 0:5-0 ! >Idle", "Jump": "h:RATTLY s:1 0:1-9/2",
         "Land": "h:RATTLY s:1 0:8-0 ! >Idle", "Charge": "h:RATTLY s:3 0:0-6",
-    }, own="GREEN", letters=("DDnnNNrrTTggyyN", {}), cls="Rattly"),
+    }, own="GREEN", letters=("DDnnNNrrTTggyyN", {}), outline=True, cls="Rattly", dy=GROUND),
+    Group("Squitter", 12, ["RED"], {
+        "Walk": "h:SQUITTER s:3 | 0:0-15", "Jump": "h:SQUITTER s:2 1:0-6 | 1:6", "Land": "h:SQUITTER s:2 1:6-0 ! >Stand",
+        "Stand": "h:SQUITTER | 1:0", "Shoot": "h:SQUITTER s:2 1:0-12 !", "Hurt": "s:4 | 2:0",
+    }, own="GREY", letters=("DrrrrrrrTrTswww", {}), outline=True, cls="Squitter", dy=GROUND),
+    Group("SquitterWeb", 13, [], {
+        "Fly": "s:2 0:0-2 | 1:0-4", "Open": "s:2 2:0-6", "Platform": "s:4 | 3:0-7", "Vanish": "s:3 4:0-3 !",
+    }, own="GREY", letters=("wwwwwwwwwwwwwww", {}), cls="SquitterWeb"),
 
     # ---- effects
-    Group("Smoke", 28, [], {"Puff": "s:2 0:0-14/2 !"}, own="GREY", letters=("sssssssssWWWWWW", {}), scale=0.75, cost=8),
-    Group("Dust", 28, ["FUR"], {"Puff": "s:3 0:0-14/2 !"}, letters=("DDDbbbbbbTTTTTT", {}), scale=0.75, cost=8,
-          note="smoke for any object: where a barrel breaks"),
-    Group("Explosion", 38, ["RED", "YELLOW"], {"Burst": "s:2 0:0-14/2 !"}, letters=("rDDrrDrDrgggyyy", {}), scale=0.5,
-          cost=8, cls="TntBarrel"),
+    Group("Explosion", 38, ["YELLOW"], {"Burst": "s:2 0:0-14/2 !"}, own="BRIGHT", letters=("RmmRRmRmRRyyyyy", {}), scale=0.6,
+          cost=14, cls="TntBarrel"),
     Group("Hit", 40, ["RED", "YELLOW"], {"Burst": "s:3 0:2-12/2 !"}, letters=("DggyyyyggDrrgyy", {}), note="where a hit lands"),
     Group("Splash", 375, [], {"Up": "s:2 0:0-14/2 !"}, own="GREY", letters=("ssssssssWWWWWWW", {}), threshold=3, cost=7,
           note="water"),

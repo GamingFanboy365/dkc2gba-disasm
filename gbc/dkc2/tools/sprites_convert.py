@@ -2,7 +2,7 @@
 """Makes the sprites of DKC2 for the GBC build (sprites_table.py says which) from baserom_us.gba.
 
 Writes to the output folder (build/gen/sprites/):
-  frames_1-4.inc      frame headers, for bank $20: Frame_Dkc2_<group>_<script>_<n>
+  frames_1-2.inc      frame headers, for bank $20: Frame_Dkc2_<group>_<script>_<n>
   anims.inc           animation scripts, for the DKC2 script bank: Anim_Dkc2_<group>_<script>
   data.asm            the banks of tiles and sprite offset lists, from bank_XX.bin
   hitboxes.inc        rows added to Hitboxes in bank $09
@@ -26,11 +26,12 @@ import sprites_lib as lib
 import sprites_table as table
 
 SCRIPT_BANK = 0x15
-DATA_BANKS = [0x16, 0x17, 0x1C, 0x1D, 0x1E, 0x1F, 0x3B, 0x3C, 0x3D, 0x3E, 0x3F, 0xED, 0xEE, 0xEF, 0xF4]
+DATA_BANKS = [0x16, 0x17, 0x1C, 0x1D, 0x1E, 0x1F, 0x3B, 0x3C, 0x3D, 0x3E, 0x3F, 0xED, 0xEE, 0xEF, 0xF4, 0x7E, 0x7F]
 FIRST_HITBOX = 83                   # the engine has 0-82
-# Room for frame headers in bank $20: in place of the first game's Kongs (three spots) and behind everything else. The
-# number of headers in a spot is that of src/bank_20.asm, since nothing behind it may move.
-HEADER_SPOTS = [68, 56, 56, 7894 // 6]
+# Room for frame headers in bank $20: in place of the first game's Donkey Kong and behind everything else. The number of
+# headers in the first spot is that of src/bank_20.asm, since nothing behind it may move.
+HEADER_SPOTS = [68, 7894 // 6]
+FIRST_HAND = -2                     # the first game's barrels are drawn 4 pixels lower than the GBA's, a Kong 2
 
 gba = None
 
@@ -65,8 +66,8 @@ def layer_pixels(la):
     """The GBA pixels of one layer, moved into place. Upside down means mirrored at the object's position, as the GBA
     does it."""
     b, a, f, dx, dy, v = la
-    if b == "art":                                               # drawn by hand, in GBC pixels: letters
-        rows = table.ART[a[:-2]][::-1] if a.endswith("_v") else table.ART[a]
+    if b == "art":                                               # drawn by hand
+        rows = table.ART[a]
         return {(x + dx, y + dy): c for y, row in enumerate(rows) for x, c in enumerate(row) if c != "."}
     return {(x + dx, (-1 - y if v else y) + dy): c for (x, y), c in gba.pixels(b, a, f).items()}
 
@@ -74,6 +75,7 @@ def layer_pixels(la):
 def parse(group, text):
     """Script text -> [(op, argument)]"""
     ops = []
+    at = (0, group.dy)
     for tok in text.split():
         if tok == "|":
             ops.append(("loop", None))
@@ -85,6 +87,11 @@ def parse(group, text):
             ops.append(("goto", tok[1:]))
         elif tok[:2] in ("s:", "h:"):
             ops.append((tok[0], tok[2:]))
+        elif tok[:3] == "at:":
+            at = tuple(int(v) for v in tok[3:].split(","))
+        elif tok[:2] == "f:":                                    # a frame of the first game: its label
+            _, name, which = (tok + ":").split(":")[:3]
+            ops += [("frame", "Frame_" + name + ("_%d" % n if which else "")) for n in (numbers(which) if which else [0])]
         elif tok[:4] in ("pos:", "sfx:"):
             ops.append((tok[:3], [int(v, 0) for v in tok[4:].split(",")]))
         else:
@@ -96,7 +103,7 @@ def parse(group, text):
                 if len(layers[k]) != n:
                     raise ValueError("%s: %d frames over %d in %r" % (group.name, len(layers[k]), n, tok))
             for i in range(n):
-                ops.append(("frame", tuple(la[i] for la in layers)))
+                ops.append(("frame", tuple((b, a, f, x + at[0], y + at[1], v) for b, a, f, x, y, v in (la[i] for la in layers))))
     return ops
 
 
@@ -104,7 +111,7 @@ def look_of(group):
     names = list(group.palettes) + ([group.own] if group.own else [])
     tags = [0x80 | table.FIXED.index(p) for p in group.palettes] + ([0] if group.own else [])
     return lib.Look(table.COLOURS, [table.PALETTES[p][0] for p in names], tags, group.threshold, group.scale,
-                    group.cost)
+                    group.cost, group.line, group.outline)
 
 
 def make_frame(job):
@@ -121,7 +128,16 @@ def make_frame(job):
         for (x, y), c in pic.items():
             if hair[0] <= x <= hair[1] and y <= table.HAIR_Y and c in "Tb":
                 pic[x, y] = "y" if c == "T" else "g"
-    sprites = lib.cover(pic, look, 40)
+    if look.outline:
+        pic = lib.outline(pic, look)
+    # the hardware shows 10 sprites per line and a Kong needs 4 of them: make sprites dearer until few enough are left
+    price = look.sprite_cost
+    while True:
+        sprites = lib.cover(pic, look, 40, price)
+        rows = [y + r for _, y, _, _ in sprites for r in range(16)]
+        if max(map(rows.count, rows)) <= look.line or price > 200:
+            break
+        price *= 1.4
     tiles, offs, three = lib.encode(sprites, look)
     return {"tiles": tiles.hex(), "offsets": offs.hex(), "three": three, "sprites": len(sprites)}
 
@@ -143,39 +159,17 @@ def hand_positions():
     return out
 
 
-def partner_icon():
-    """The icon of the second Kong, 16x16 in the FUR palette: two 8x16 sprites (DrawIcon16)."""
-    bank, text, scale = table.PARTNER_ICON
-    pic = {}
-    for la in parse(table.Group("", bank, [], {}), text)[0][1]:
-        px = layer_pixels(la)
-        pic.update(px if la[0] == "art" else lib.shrink(px, *table.WOOD, 4, scale))
-    letters = table.PALETTES["FUR"][0]
-    left, top = min(x for x, _ in pic), min(y for _, y in pic)
-    left -= (16 - (max(x for x, _ in pic) - left + 1)) // 2      # in the middle
-    out = bytearray()
-    for tx in (0, 8):
-        for y in range(16):
-            row = [letters.find(pic.get((left + tx + x, top + y), ".")) + 1 for x in range(8)]      # 0: nothing there
-            out += bytes((sum((v & 1) << (7 - x) for x, v in enumerate(row)),
-                          sum((v >> 1) << (7 - x) for x, v in enumerate(row))))
-    return bytes(out)
-
-
-def scaled(v):
-    return int(round(v * 2 / 3))
-
-
 def hitbox_rows():
     """[(name, half width, half height, x, y)]"""
     rows = []
     base = 0x543898                                              # gHitboxDefs: left, right, top, bottom
     for name, v in table.HITBOXES.items():
+        if isinstance(v, str):
+            continue
         if isinstance(v, int):
             le, ri, to, bo = struct.unpack_from("<4h", gba.d, base + 8 * v)
-            w = max(1, scaled((ri - le) / 2))
-            h = max(1, scaled((bo - to) / 2))
-            v = (w, h, scaled((ri + le) / 2), scaled(bo) - h)
+            h = (bo - to + 1) // 2
+            v = (max(1, round((ri - le) * 5 / 12)), h, (ri + le) // 2, bo - h)
         rows.append((name,) + tuple(v))
     return rows
 
@@ -233,7 +227,7 @@ def main():
             ops = parse(g, text)
             scripts.append((g, sname, ops))
             for i, (op, arg) in enumerate(ops):
-                if op != "frame":
+                if op != "frame" or isinstance(arg, str):
                     continue
                 if arg not in used:
                     used[arg] = sum(1 for f in order if f["group"] == g.name and f["script"] == sname) + 1
@@ -304,7 +298,7 @@ def main():
                      0x4000 + t, 0x4000 + o, n | (0x80 if f["three"] else 0x40), b))
     for i, spot in enumerate(HEADER_SPOTS):
         part, heads = heads[:spot], heads[spot:]
-        if i < 3:
+        if i == 0:
             part += ["\tds 6\n"] * (spot - len(part))
         write(os.path.join(out, "frames_%d.inc" % (i + 1)), "; Made by dkc2/tools/sprites_convert.py\n" + "".join(part))
 
@@ -340,10 +334,14 @@ def main():
                 text.append("\tanim_jump " + (arg[1:] if arg[0] == "=" else "Anim_Dkc2_%s_%s" % (g.name, arg)))
                 done = True
             else:
+                if isinstance(arg, str):
+                    final = "\tanim_frame " + arg
+                    text.append(final)
+                    continue
                 spots = hands.get(arg[0][:2], [])
                 if held and arg[0][2] < len(spots):
                     x, y = spots[arg[0][2]]
-                    pos = (scaled(y) & 255) << 8 | scaled(x) & 255
+                    pos = (y + FIRST_HAND & 255) << 8 | x & 255
                     if pos != last:
                         text.append("\tanim_var38 $%04x" % pos)
                         last = pos
@@ -361,18 +359,19 @@ def main():
                                                      for i, (n, w, h, x, y) in enumerate(rows)))
     text = ["; Made by dkc2/tools/sprites_convert.py"]
     text += ["DEF HITBOX_DKC2_%-20s EQU %d" % (r[0], FIRST_HITBOX + i) for i, r in enumerate(rows)]
+    text += ["DEF HITBOX_DKC2_%-20s EQU %s" % (n, v[1:]) for n, v in table.HITBOXES.items() if isinstance(v, str)]
     text.append("DEF FIRST_HITBOX_DKC2 EQU %d" % FIRST_HITBOX)
     text += ["DEF PAL_DKC2_%-23s EQU $%02x" % (n, p[2]) for n, p in table.PALETTES.items()]
     write(os.path.join(out, "sprites.inc"), "\n".join(text) + "\n")
     text = ["; Made by dkc2/tools/sprites_convert.py", "MACRO dkc2_obj_palette"]
-    for i, (n, (letters, first, num)) in enumerate(table.PALETTES.items()):
+    for i, n in enumerate(table.OURS):
+        letters, first, num = table.PALETTES[n]
         cols = [(0, 0, 0), first] + [table.COLOURS[c] for c in letters[1:]]
         text.append("\t%s \\1 == $%02x ; %s\n\t\trgb %s" % ("IF" if i == 0 else "ELIF", num, n,
                     ", ".join("%d, %d, %d" % c for c in cols)))
     text += ["\tELSE\n\t\tFAIL \"not a DKC2 object palette\"\n\tENDC", "ENDM"]
     write(os.path.join(out, "palettes.inc"), "\n".join(text) + "\n")
 
-    write(os.path.join(out, "partner_icon.2bpp"), partner_icon())
     with open(os.path.join(out, "frames.json"), "w") as f:
         json.dump({"frames": order, "scripts": [[g.name, s, [[op, a] for op, a in ops]] for g, s, ops in scripts]}, f)
     used = sum(0x4000 - r for r in room.values())

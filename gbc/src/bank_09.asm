@@ -2547,11 +2547,7 @@ Player_Swim::
 ENDC
 
 Player_SetRambi::
-IF DEF(DKC2)
-	ld a, PAL_DKC2_GREY
-ELSE
 	ld a, $03
-ENDC
 	call SetPlayerPalette
 	call Player_StoreFacing
 	ld hl, ObjInit_PlayerRambi
@@ -3029,11 +3025,7 @@ PlayerExpresso_Flap::
 
 
 Player_SetEnguarde::
-IF DEF(DKC2)
-	ld a, PAL_DKC2_SEA
-ELSE
 	ld a, $12
-ENDC
 	call SetPlayerPalette
 	ld a, $50
 	ld [wCameraPlayerX], a
@@ -4183,19 +4175,11 @@ IF DEF(DKC2)
 ELSE
 	jr z, .set_climb_speed
 ENDC
-IF DEF(DKC2)
-	ld de, $0000 ; no push: the direction held speeds him up in the air
-ELSE
 	ld de, $0540
-ENDC
 	ldh a, [hJoyHeld]
 	bit 4, a
 	jr nz, .set_jump_speed
-IF DEF(DKC2)
-	ld de, $0000
-ELSE
 	ld de, $fac0
-ENDC
 .set_jump_speed:
 	ld hl, wObjects + OBJ_XVEL
 	add hl, bc
@@ -4205,15 +4189,9 @@ ENDC
 	call Player_Jump
 	ld hl, wObjects + OBJ_YVEL
 	add hl, bc
-IF DEF(DKC2)
-	ld [hl], LOW(-KONG_JUMP_SPEED)
-	inc l
-	ld [hl], HIGH(-KONG_JUMP_SPEED)
-ELSE
 	ld [hl], $cd
 	inc l
 	ld [hl], $fb
-ENDC
 	call Player_LetGoOfRope
 	jp .look_and_move
 
@@ -4396,15 +4374,9 @@ HurtKong_RunAway::
 	call Player_SetKongOnLand
 	pop bc
 	ld hl, wPlayer + OBJ_YVEL
-IF DEF(DKC2)
-	ld a, LOW(-KONG_JUMP_SPEED)
-	ld [hli], a
-	ld [hl], HIGH(-KONG_JUMP_SPEED)
-ELSE
 	ld a, $00
 	ld [hli], a
 	ld [hl], $fa
-ENDC
 	xor a
 	ld hl, wPlayer + OBJ_XVEL
 	ld [hli], a

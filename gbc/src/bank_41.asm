@@ -4,13 +4,7 @@ INCLUDE "include/common.inc"
 SECTION "Bank $41", ROMX[$4000], BANK[$41]
 
 BGTiles_WorldMapSprites::
-IF DEF(DKC2) ; the icon of the second Kong (sprite tiles $7c-$7f) is a DKC2 barrel
-	INCBIN "gfx/bgtiles/41/4000.2bpp", 0, $620
-	INCBIN "build/gen/sprites/partner_icon.2bpp"
-	INCBIN "gfx/bgtiles/41/4000.2bpp", $660
-ELSE
 	INCBIN "gfx/bgtiles/41/4000.2bpp"
-ENDC
 	INCBIN "gfx/bgtiles/41/4000_end.2bpp"
 
 WorldMapObjPalettes::
