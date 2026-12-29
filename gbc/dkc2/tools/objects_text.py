@@ -15,7 +15,8 @@ SPLIT, LOWER = 12, 4
 # at most nine letters to a line: the hardware shows ten sprites on one
 TEXTS = [("Token", "FIND THE", "KREMKOIN"), ("Enemies", "DEFEAT", "THEM ALL"), ("Stars", "COLLECT", "THE STARS"),
          # one line at a time
-         ("Token1", "FIND THE", ""), ("Token2", "", "KREMKOIN"), ("Enemies1", "DEFEAT", ""), ("Enemies2", "", "THEM ALL")]
+         ("Token1", "FIND THE", ""), ("Token2", "", "KREMKOIN"), ("Enemies1", "DEFEAT", ""), ("Enemies2", "", "THEM ALL"),
+         ("Stars1", "COLLECT", ""), ("Stars2", "", "THE STARS")]
 STAR_BANK, STAR_LETTERS = 296, "DggyyyyyDDDgyyy"   # GBA colours 1-15 as dark, gold, yellow
 STAR_SCALE = 0.7                                    # 12 pixels wide on the GBA, one sprite here
 COLOURS = {"D": 1, "g": 2, "y": 3}

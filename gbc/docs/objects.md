@@ -1,7 +1,7 @@
 # DKC2 objects and enemies
 
-The things placed in World 1's six levels and their bonus, warp and cabin rooms
-(65-80), made from the player's GBA ROM by `dkc2/tools/objects_convert.py`.
+The things placed in the levels of Worlds 1 and 2 (rooms 1-11) and in their bonus,
+warp and cabin rooms, made from the player's GBA ROM by `dkc2/tools/objects_convert.py`.
 What the first game has keeps its own handler, art and numbers; enemies and
 items only DKC2 has follow the GBA code. The Zinger looks and behaves as in DKC2.
 
@@ -11,6 +11,7 @@ items only DKC2 has follow the GBA code. The Zinger looks and behaves as in DKC2
 | `dkc2/tools/objects_text.py` | what a bonus room asks for, in DKC1's letters, and the stars |
 | `dkc2/tools/objects_fair.py` | what is placed differently from the GBA game, and why |
 | `dkc2/objects_main.asm` (bank $8C) | enemies, crates, chests, throwing |
+| `dkc2/objects_world2.asm` (bank $8C) | what World 2 adds |
 | `dkc2/objects_krow.asm` (bank $8C) | Krow and his eggs |
 | `dkc2/objects_items.asm` (bank $8D) | items, level target, ways to other rooms, hooks |
 | `dkc2/objects_data.asm`, `_bananas`, `_bonus`, `_ropes` (bank $FA) | lists, bananas, bonus rooms, ropes |
@@ -55,6 +56,20 @@ full-size levels.
 | 114, 115 Flitter | `Dkc2_Flyer` | stomped, seen |
 | 122, 123 Flotsam, 125 Lockjaw, 135 Shuri | `Dkc2_Flyer`, `Dkc2_Lockjaw`, `Init_Shuri` | swim and hurt; Enguarde defeats Lockjaw and Shuri when he faces them (DKC1's rule), seen |
 | 133 Kaboing | `Dkc2_Kaboing*` | hops, rolled through, seen |
+| 15 TntBarrel | DKC1's | lifted, carried and thrown, seen |
+| 70, 71 barrel for Dixie or Diddy | `Dkc2_TouchKongBarrel` | takes only the one on it, seen with Diddy; the partner cannot be thrown in |
+| 78 BreakableWall | `Dkc2_TouchWall` | untried |
+| 93 Zinger in a circle | `Dkc2_ZingerCircle` | seen |
+| 99 yellow Klobber | `Dkc2_KlobberSteals` | knocks out ten bananas, seen; they cannot be picked up again |
+| 108, 109 Klampon | `Dkc2_Walker`, `Dkc2_TouchKlampon` | stomped; his jaws hurt a rolling Kong, seen |
+| 113 Flitter that flies on | `Dkc2_Flyer` | seen |
+| 118, 119 Krockhead | `Dkc2_Krockhead*` | rises for a Kong and carries him; the orange one throws him up, seen |
+| 127, 129, 131 Puftup | `Dkc2_Puftup*` | still, up and down, up with the water; puffs himself up, seen |
+| 139 Mini-Necky | `Dkc2_MiniNecky` (DKC1's sprite) | flies in, hovers, swoops, seen |
+| 143, 144 Krook | `Dkc2_Krook*` | throws his hook and catches it, seen |
+| 149 Kannon | `Dkc2_Kannon*` | balls and barrels, to a side and up, seen; he does not hop back when he shoots |
+| 163, 164 HotAirBalloon, steam | `Dkc2_Balloon`, `Dkc2_Steam` | rises over steam, sinks without, is pushed by the Kong, seen |
+| 167 Clapper | `Dkc2_Clapper*` | throws the Kong back and cools the water, seen |
 | 23 Rattly and his crate, 65 no-animal sign, 168 message scroll | - | missing |
 | 203 Krow, 204 KrowEgg | `Dkc2_Krow*`, `Dkc2_Egg*` | won and lost from start to end, seen |
 | what a bonus room asks for, what is left | `Dkc2_BonusRoom` | seen |
@@ -63,8 +78,8 @@ full-size levels.
 
 Bonus rooms: each of World 1's ten (65, 66, 69, 70, 71, 73, 74, 76, 78, 79) was
 won with the buttons alone and also left to run out of time. The clock starts
-when the text has gone. Rooms 70 and 73 show the two lines of the text one after
-the other, because of their many sprites (`BONUS_DEFEAT_LINES`, `BONUS_FIND_LINES`).
+when the text has gone. Rooms 70, 73, 81 and 90 show the two lines of the text one
+after the other, because of their many sprites (`BONUS_x_LINES`).
 Room 78 was won without Rattly, by jumping on the Flitters. Room 70 runs at 30
 frames per second while all five Klingers are on the screen.
 

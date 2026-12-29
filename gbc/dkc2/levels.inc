@@ -45,7 +45,7 @@ DEF wRoomWater     EQU $c3fe ; (2 bytes) the room's table of water heights (WATE
 DEF WATER_BANK       EQU $57 ; its code and tables: a bank that starts with its own number
 ; 1: Lava Lagoon's water starts cool and stays so. For as long as there is no Clapper (class 167): without one the level
 ; cannot be crossed. 0: hot, as on the GBA.
-DEF WATER_WITHOUT_CLAPPER EQU 1
+DEF WATER_WITHOUT_CLAPPER EQU 0
 DEF WATER_RESET_LINE EQU 152 ; here the colours for the top of the next picture are loaded
 DEF wWaterState    EQU $c350 ; 0 = the room was only just loaded
 DEF wWaterOn       EQU $c351 ; the LCD interrupt loads the BG palettes, UploadBGPalettes doesn't
