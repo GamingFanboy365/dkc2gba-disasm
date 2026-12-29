@@ -24,7 +24,8 @@ from lzcomp import compress  # noqa: E402
 
 BANK = 0x4000
 LOOK = "--look"  # option: as if there were 256 more banks, to see what rooms look like and need
-RUNS = [(0xCD, 0xDF), (0x76, 0x7D), (0x90, 0x9F)]     # banks for tiles, blocks, terrain and maps
+# banks for tiles, blocks, terrain and maps
+RUNS = [(0xCD, 0xDF), (0x76, 0x7D), (0x90, 0x9F), (0x81, 0x8A), (0xB0, 0xCB), (0xA4, 0xAE), (0xE0, 0xEB), (0xA1, 0xA2)]
 WINDOW = 24, 21                         # tiles kept in VRAM around the screen (levels.inc)
 PLACES = 255                            # VRAM tiles for them in each VRAM bank
 MAX_TILES = 4095

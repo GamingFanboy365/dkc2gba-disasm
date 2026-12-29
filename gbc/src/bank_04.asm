@@ -6,10 +6,6 @@ SECTION "Bank $04", ROMX[$4000], BANK[$04]
 BankNumber_04::
 	db $04 ; bank number
 
-IF DEF(DKC2)
-INCLUDE "dkc2/levels_left_out.inc"
-ENDC
-
 IF DEF(DKC2) ; the Kongs' scripts are in dkc2/sprites_scripts.asm; these stay, for Diddy at the end of a bonus level
 	ds $4663 - @, $00
 DEF Anim_Player_ExitAfterJingle_5 EQUS "Anim_Dkc2_Diddy_Lose"
@@ -3625,6 +3621,9 @@ Diddy_RemoveCap::
 	ret
 
 
+IF DEF(DKC2) ; the first game's levels are left out (dkc2/levels_left_out.inc)
+	ds $6cb4 - @, $00
+ELSE
 LevelTable::
 	dw 0, 0 ; level $00
 	dw LevelEntrance_RopeyRampage_0, LevelEntrance_RopeyRampage_1 ; level $01 Ropey Rampage
@@ -6576,6 +6575,7 @@ MapHeader_BananaHoard::
 	dw BGTiles_BananaHoard ; tileset
 	db BANK(LevelMap_BananaHoard_2)
 	dw LevelMap_BananaHoard_2, LevelMap_BananaHoard_3, LevelMap_BananaHoard_1 ; block numbers, block attributes, terrain
+ENDC
 
 MapPatch_BuriedItem_14::
 	db $03, $05, 1, 1 ; block x, y, width, height

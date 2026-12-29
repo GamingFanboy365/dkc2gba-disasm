@@ -1,13 +1,156 @@
-; Blocks and terrain of the first game's levels that are left out, because DKC2's rooms need their banks. Their map headers in
-; bank $04 stay, but lead nowhere.
-DEF LevelBlocks_90 EQUS "DKC2_LevelLeftOut"
-DEF LevelBlocks_93 EQUS "DKC2_LevelLeftOut"
-DEF LevelBlocks_96 EQUS "DKC2_LevelLeftOut"
-DEF LevelBlocks_99 EQUS "DKC2_LevelLeftOut"
-DEF LevelBlocks_9c EQUS "DKC2_LevelLeftOut"
-DEF LevelBlocks_9f EQUS "DKC2_LevelLeftOut"
-DEF LevelTerrain_92 EQUS "DKC2_LevelLeftOut"
-DEF LevelTerrain_95 EQUS "DKC2_LevelLeftOut"
-DEF LevelTerrain_98 EQUS "DKC2_LevelLeftOut"
-DEF LevelTerrain_9b EQUS "DKC2_LevelLeftOut"
-DEF LevelTerrain_9e EQUS "DKC2_LevelLeftOut"
+; The first game's levels are left out of this build: their entrances, descriptions and map headers in bank $04, and their
+; tiles, blocks, terrain and maps in the banks that DKC2's rooms use. Code and data of the first game that this build does not
+; get to still name these entrances; they lead to Pirate Panic.
+LevelEntrance_ReptileRumble_2::
+LevelEntrance_ReptileRumble_3::
+LevelEntrance_ReptileRumble_4::
+LevelEntrance_BouncyBonanza_2::
+LevelEntrance_BouncyBonanza_3::
+LevelEntrance_BouncyBonanza_4::
+LevelEntrance_TorchlightTrouble_2::
+LevelEntrance_TorchlightTrouble_3::
+LevelEntrance_ManicMincers_2::
+LevelEntrance_ManicMincers_3::
+LevelEntrance_ManicMincers_4::
+LevelEntrance_ElevatorAntics_2::
+LevelEntrance_ElevatorAntics_3::
+LevelEntrance_ElevatorAntics_4::
+LevelEntrance_NeckyNutmare_2::
+LevelEntrance_JungleHijinxs_Area1_0::
+LevelEntrance_ReptileRumble_Area1_0::
+LevelEntrance_ReptileRumble_Area2_0::
+LevelEntrance_ReptileRumble_Area3_0::
+LevelEntrance_BarrelCannonCanyon_Area2_0::
+LevelEntrance_BouncyBonanza_Area1_0::
+LevelEntrance_BouncyBonanza_Area2_0::
+LevelEntrance_ElevatorAntics_Area1_0::
+LevelEntrance_ManicMincers_Area1_0::
+LevelEntrance_TorchlightTrouble_Area1_0::
+LevelEntrance_ElevatorAntics_Area2_0::
+LevelEntrance_ManicMincers_Area2_0::
+LevelEntrance_NeckyNutmare_Area1_0::
+LevelEntrance_MineCartMadness_Area1_0::
+LevelEntrance_EnguardeBonus_0::
+LevelEntrance_SlipslideRide_2::
+LevelEntrance_SlipslideRide_3::
+LevelEntrance_SlipslideRide_4::
+LevelEntrance_SlipslideRide_5::
+LevelEntrance_SlipslideRide_Area1_0::
+LevelEntrance_CandysChallenge4::
+LevelEntrance_SlipslideRide_Area2_0::
+LevelEntrance_SlipslideRide_Area3_0::
+LevelEntrance_CandysChallenge5::
+LevelEntrance_TreeTopTown_2::
+LevelEntrance_TreeTopTown_3::
+LevelEntrance_RopeBridgeRumble_2::
+LevelEntrance_RopeBridgeRumble_3::
+LevelEntrance_RopeBridgeRumble_Area1_0::
+LevelEntrance_TreeTopTown_Area1_0::
+LevelEntrance_OilDrumAlley_2::
+LevelEntrance_OilDrumAlley_3::
+LevelEntrance_OilDrumAlley_4::
+LevelEntrance_BlackoutBasement_2::
+LevelEntrance_BlackoutBasement_3::
+LevelEntrance_BlackoutBasement_Area1_0::
+LevelEntrance_OilDrumAlley_Area1_0::
+LevelEntrance_OilDrumAlley_Area2_0::
+LevelEntrance_OilDrumAlley_Area3_0::
+LevelEntrance_CandysChallenge6::
+LevelEntrance_VultureCulture_2::
+LevelEntrance_VultureCulture_3::
+LevelEntrance_VultureCulture_4::
+LevelEntrance_ForestFrenzy_2::
+LevelEntrance_ForestFrenzy_3::
+LevelEntrance_VultureCulture_Area1_0::
+LevelEntrance_VultureCulture_Area2_0::
+LevelEntrance_ForestFrenzy_Area1_0::
+LevelEntrance_VultureCulture_Area3_0::
+LevelEntrance_ForestFrenzy_Area2_0::
+LevelEntrance_JungleHijinxs_2::
+LevelEntrance_JungleHijinxs_3::
+LevelEntrance_JungleHijinxs_4::
+LevelEntrance_JungleHijinxs_5::
+LevelEntrance_OrangUtanGang_2::
+LevelEntrance_OrangUtanGang_3::
+LevelEntrance_OrangUtanGang_4::
+LevelEntrance_OrangUtanGang_5::
+LevelEntrance_OrangUtanGang_6::
+LevelEntrance_RopeyRampage_2::
+LevelEntrance_RopeyRampage_3::
+LevelEntrance_BarrelCannonCanyon_2::
+LevelEntrance_BarrelCannonCanyon_3::
+LevelEntrance_OrangUtanGang_Area1_0::
+LevelEntrance_RopeyRampage_Area1_0::
+LevelEntrance_BarrelCannonCanyon_Area1_0::
+LevelEntrance_OrangUtanGang_Area2_0::
+LevelEntrance_StopAndGoStation_2::
+LevelEntrance_StopAndGoStation_3::
+LevelEntrance_MistyMine_2::
+LevelEntrance_MistyMine_4::
+LevelEntrance_LoopyLights_2::
+LevelEntrance_LoopyLights_3::
+LevelEntrance_MistyMine_Area1_0::
+LevelEntrance_MistyMine_Area2_0::
+LevelEntrance_LoopyLights_Area1_0::
+LevelEntrance_StopAndGoStation_Area1_0::
+LevelEntrance_StopAndGoStation_Area2_0::
+LevelEntrance_LoopyLights_Area2_0::
+LevelEntrance_TrickTrackTrek_2::
+LevelEntrance_TrickTrackTrek_3::
+LevelEntrance_TrickTrackTrek_4::
+LevelEntrance_PlatformPerils_2::
+LevelEntrance_PlatformPerils_3::
+LevelEntrance_TankedUpTrouble_2::
+LevelEntrance_TrickTrackTrek_Area1_0::
+LevelEntrance_MineCartMadness_Area2_0::
+LevelEntrance_WinkysWalkway_2::
+LevelEntrance_TrickTrackTrek_Area2_0::
+LevelEntrance_MineCartMadness_Area3_0::
+LevelEntrance_TankedUpTrouble_Area1_0::
+LevelEntrance_PlatformPerils_Area1_0::
+LevelEntrance_PlatformPerils_Area2_0::
+LevelEntrance_WinkysWalkway_Area1_0::
+LevelEntrance_TrickTrackTrek_Area3_0::
+LevelEntrance_MineCartMadness_2::
+LevelEntrance_MineCartMadness_3::
+LevelEntrance_MineCartMadness_4::
+LevelEntrance_SnowBarrelBlast_2::
+LevelEntrance_SnowBarrelBlast_3::
+LevelEntrance_SnowBarrelBlast_4::
+LevelEntrance_IceAgeAlley_2::
+LevelEntrance_IceAgeAlley_3::
+LevelEntrance_SnowBarrelBlast_Area1_0::
+LevelEntrance_SnowBarrelBlast_Area2_0::
+LevelEntrance_IceAgeAlley_Area1_0::
+LevelEntrance_MillstoneMayhem_2::
+LevelEntrance_MillstoneMayhem_3::
+LevelEntrance_MillstoneMayhem_4::
+LevelEntrance_TempleTempest_2::
+LevelEntrance_TempleTempest_3::
+LevelEntrance_MillstoneMayhem_Area1_0::
+LevelEntrance_MillstoneMayhem_Area2_0::
+LevelEntrance_TempleTempest_Area1_0::
+LevelEntrance_TempleTempest_Area2_0::
+LevelEntrance_MillstoneMayhem_Area3_0::
+LevelEntrance_CandysChallenge2::
+LevelEntrance_WinkyBonus_0::
+LevelEntrance_CaveMatchBonus::
+LevelEntrance_BouncyBonanza_Area3_0::
+LevelEntrance_TorchlightTrouble_Area2_0::
+LevelEntrance_JungleHijinxs_Area2_0::
+LevelEntrance_TreeTopTown_Area2_0::
+LevelEntrance_RopeBridgeRumble_Area2_0::
+LevelEntrance_RambiBonus_0::
+LevelEntrance_SnowBarrelBlast_Area3_0::
+LevelEntrance_CandysChallenge3::
+LevelEntrance_IceAgeAlley_Area2_0::
+LevelEntrance_ExpressoBonus_0::
+LevelEntrance_RopeyRampage_Area2_0::
+LevelEntrance_JungleHijinxs_Area4_0::
+LevelEntrance_BlackoutBasement_Area2_0::
+LevelEntrance_OilDrumAlley_Area4_0::
+LevelEntrance_OrangUtanGang_Area3_0::
+LevelEntrance_OrangUtanGang_Area4_0::
+LevelEntrance_OrangUtanGang_Area5_0::
+LevelEntrance_CandysChallenge1::
+LevelEntrance_JungleHijinxs_Area3_0::
