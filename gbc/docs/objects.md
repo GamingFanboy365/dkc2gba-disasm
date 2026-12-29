@@ -269,7 +269,7 @@ Squawks only with what they shoot. Speeds are the GBA's (`Diddy_StateSquitter*`,
 `_StateRattly*`, `_StateSquawks`); Squitter's jump has
 its height with DKC1's gravity.
 
-Rattly's jumps are those of Donkey Kong Land 2 (its `JumpControl`, `RattlySuperCrouch` and the bounce at `05:4fdd`), measured
+Rattly's jumps are those of Donkey Kong Land 2 (its `JumpControl`, `RattlySuperCrouch` and the bounce just before `05:4ff5`), measured
 there frame by frame: he rises at one speed as long as A is held, 13 frames at
 most, and an enemy throws him up 101 pixels, or 120 with A held. In a jump he
 moves faster than he hops. Played by script: the first bonus room of Rattle
