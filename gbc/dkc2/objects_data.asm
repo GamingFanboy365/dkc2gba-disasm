@@ -582,6 +582,18 @@ Init_Kudgel::
 	obj_word OBJ_ANIM, OBJGFX_KUDGEL_FALLS
 	obj_end
 
+; King Zing, from the start of the level on (dkc2/objects_kingzing.asm)
+Init_KingZing::
+	obj_byte OBJ_FLAGS, $11
+	obj_handler W4_KingZing
+	obj_touch W4_TouchKingZing
+	obj_byte OBJ_COLLISION, $04
+	obj_byte OBJ_LAYER, $01
+	obj_byte OBJ_HITBOX, HITBOX_DKC2_KINGZING
+	obj_byte OBJ_PALETTE, OBJGFX_ZINGER_PAL
+	obj_word OBJ_ANIM, OBJGFX_KINGZING_FLY
+	obj_end
+
 ; TARGET_PRIZES (D2_A) = Dkc2_Prizes_*
 Init_LevelTarget::
 	obj_byte OBJ_FLAGS, $11

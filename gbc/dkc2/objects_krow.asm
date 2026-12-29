@@ -907,6 +907,15 @@ Dkc2_SpawnKudgelPrize::
 	ld [hl], a
 	ret
 
+; King Zing's: where the room has it
+Dkc2_SpawnKingZingPrize::
+	call Dkc2_NewBossPrize
+	ret c
+	set_state Dkc2_KrowOver
+	set_word OBJ_X, 235
+	set_word OBJ_Y, 344
+	ret
+
 Dkc2_KudgelPrize::
 	field OBJ_Y
 	ld a, [hl]

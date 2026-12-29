@@ -12,6 +12,7 @@ PALETTES = {
 
 HITBOXES = {
     "CAT": 115, "SKULLCART": 123, "KLANKCART": 124,
+    "KINGZING": 119, "KINGZING_STING": 175, "KINGZING_SHOT": 111,
     "CART_RIDER": (13, 25, 0, -25),                              # the Kong's 16 x 34, from 16 above the rail on, and the cart's
 }
 
@@ -37,4 +38,15 @@ GROUPS = [
     Group("CartDixie", 1, ["BROWN", "PINK", "YELLOW"], {"Ride": cart("33:0", "@2,-21")}, cls="SkullCart"),
     Group("CartKlank", 322, [], {"Ride": cart("3:0", "@0,0"), "Flies": "s:4 | 0:0-3"}, own="GREY", second="GREEN",
           letters=("DGsswWWDnnNnDDW", {}), cost=14, cls="SkullCartB", note="and `GREEN`"),
+    # Donkey Kong Land 2 has three pictures of him flying and one of him hit
+    Group("KingZing", 345, [], {
+        "Fly": "h:KINGZING s:2 | 0:0-7&1:0-7@0,0", "Turn": "h:KINGZING s:3 4:0,1&5:0,1@0,0 flip 4:0&5:0@0,0 ! >Fly",
+        "Hit": "s:5 2:0-3&3:0-3@0,0", "Recover": "s:4 2:2,1,0&3:2,1,0@0,0",
+    }, own="ZINGER", letters=("KjjyjKyKyjyyyyy", {10: 0.8}), cost=12, line=8, cls="KingZing", note="with `baserom_dkl2.gb` Donkey Kong Land 2's four pictures",
+          land2=((0x08, 0x4D60), "yjK", {
+              "Fly": "h:KINGZING s:2 | land:0-2,1", "Turn": "h:KINGZING s:5 land:0 flip land:0 ! >Fly",
+              "Hit": "s:3 land:0 | land:3", "Recover": "s:7 land:3 | land:0",
+          }, -8)),
+    Group("KingZingShot", 326, [], {"Fly": "h:KINGZING_SHOT | 4:0-7"}, own="GREY", letters=("GGsswwGswsswwsw", {}), outline=True,
+          cls="KingZingStinger"),
 ]

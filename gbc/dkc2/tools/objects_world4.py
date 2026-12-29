@@ -1,4 +1,5 @@
 """What stands and moves in World 4, Krazy Kremland (objects_convert.py takes this in and says what a module can have)"""
+import os
 
 LEVELS = (20, 21, 22, 23, 24, 25, 26)
 BONUS = {20: (110, 109, 111), 21: (113, 112), 22: (114,), 23: (115,), 24: (117, 116), 25: (118, 119), 26: ()}
@@ -32,6 +33,20 @@ def place(conv, cls, name, right, flags, x, y, p):
                     (("obj_word", "D2_A", p[3] * 15 >> 6),) if p[3] else ())
     elif cls == 140:
         conv.add(name, x, conv.on_ground(name, x, y), "Init_CatO9Tails", *conv.look(right))
+    elif cls == 212:
+        conv.add(name, x, y, "Init_KingZing")         # W4_KingZing brings his sting, the stings he shoots and the four round him
+    elif cls == 85 and conv.room.n == 26:
+        pass                                          # he leaves the Kremkoin when he is beaten: Dkc2_SpawnKingZingPrize
     else:
         return False
     return True
+
+
+def files(rom, rooms, dest):
+    from objects_convert import Room, px
+    way, circle = Room(rom, 26).paths(rom)[0]
+    assert circle
+    with open(os.path.join(dest, "kingzing_path.inc"), "w") as f:
+        f.write("; made by dkc2/tools/objects_world4.py from the GBA ROM\nKingZing_Path:\n")
+        f.writelines("\tdw %d, %d\n" % (px(x), px(y)) for x, y in way)
+        f.write(".end:\n")

@@ -59,7 +59,7 @@ Cart_GetSlope:
 	ret
 
 ; hl = de * a / 256, de signed; a = 0 stands for 256
-Cart_Scale:
+Cart_Scale::
 	or a
 	jr nz, .scale
 	ld h, d
