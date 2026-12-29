@@ -8,6 +8,7 @@ items only DKC2 has follow the GBA code. The Zinger looks and behaves as in DKC2
 | File | Contents |
 |---|---|
 | `dkc2/tools/objects_convert.py` | placements, bananas and ropes to `build/gen/objects/` |
+| `dkc2/tools/objects_text.py` | what a bonus room asks for, in DKC1's letters, and the stars |
 | `dkc2/tools/objects_fair.py` | what is placed differently from the GBA game, and why |
 | `dkc2/objects_main.asm` (bank $8C) | enemies, crates, chests, throwing |
 | `dkc2/objects_krow.asm` (bank $8C) | Krow and his eggs |
@@ -31,7 +32,7 @@ full-size levels.
 | 20 Crate | `Init_Crate` | lifted, seen; hitting something with it untried |
 | 42 Cannonball | `Init_Cannonball` | carried and thrown, seen |
 | 73 KongCannon | `Dkc2_TouchKongCannon` | the Kong gets in, seen; loading it with a cannonball untried |
-| 45 TreasureChest | `Init_Chest` | thrown, seen; opening it on an enemy untried |
+| 45 TreasureChest | `Init_Chest` | thrown, opened on a red Zinger, seen |
 | 16 BonusBarrel | `Dkc2_TouchBonusBarrel` | leads there; time over and Kremkoin lead back, seen |
 | 30 WarpBarrel, 37 exit | `Dkc2_GoToRoom`, DKC1 ReturnExit | seen in rooms 67, 72 and 77 (way back: 67) |
 | 57, 58 BreakableWall | `Dkc2_TouchWall` | untried |
@@ -55,9 +56,16 @@ full-size levels.
 | 133 Kaboing | `Dkc2_Kaboing*` | hops, rolled through, seen |
 | 23 Rattly and his crate, 65 no-animal sign, 168 message scroll | - | missing |
 | 203 Krow, 204 KrowEgg | `Dkc2_Krow*`, `Dkc2_Egg*` | won and lost from start to end, seen |
-| what a bonus room asks for | - | missing: only the time is shown |
+| what a bonus room asks for, what is left | `Dkc2_BonusRoom` | seen |
+| stars (room 71) | `objects_bananas.asm` | seen |
 
-Room 78 is built around Rattly; whether it can be won without him was not tried.
+
+Bonus rooms: each of World 1's ten (65, 66, 69, 70, 71, 73, 74, 76, 78, 79) was
+won with the buttons alone and also left to run out of time. The clock starts
+when the text has gone. Rooms 70 and 73 show the two lines of the text one after
+the other, because of their many sprites (`BONUS_DEFEAT_LINES`, `BONUS_FIND_LINES`).
+Room 78 was won without Rattly, by jumping on the Flitters. Room 70 runs at 30
+frames per second while all five Klingers are on the screen.
 
 On a hanging rope he turns at once and goes hand over hand
 (`Kong_OnRope`, `dkc2/kongs_moves.asm`); climbing, jumping off and letting go are
@@ -89,7 +97,7 @@ does not shake.
 `DKC2_LevelObjects_RoomNNN` holds DKC1's 8-byte records (index, state, x, y,
 list). State $a0 takes the initialiser list from bank $FA, $b0 from bank $0E as
 in DKC1. State $e0 is not put on the grid: record 255 is the room's ropes, 254
-a bonus room's seconds and the number of enemies or bananas to get.
+a bonus room's seconds, the number of enemies or stars to get, and what it asks for.
 
 - Bananas: groups of up to eight, one object each, with a bit per banana taken.
 - Ropes: one object finds the rope where the player is. Rigging has a rope every
@@ -112,7 +120,7 @@ There are 32 slots. A placed object only appears while more than
 
 Frame rate: measured by standing beside the objects of rooms 1-5. Nearly all
 places run at 60; the lowest found were 50 in Lockjaw's Locker near (136, 963),
-47 in room 70, and 56 at two places in rooms 1 and 3. Eight Neeks on one deck of
+30 in room 70 (above), and 56 at two places in rooms 1 and 3. Eight Neeks on one deck of
 Mainbrace Mayhem made 45: two are left out.
 
 ## Fairness on the small screen
@@ -127,16 +135,21 @@ climb 27 high. `objects_fair.py` lists every change:
 - Hooks stand where they do on the GBA; their jumps can be made.
 - A Klobber wakes at 96 pixels instead of 128, and Klinger only slides down
   while he can be seen.
+- The Zinger in room 73 that the chests break on hangs 30 pixels lower, and room
+  71 has 45 seconds instead of 35: these Kongs climb sideways more slowly.
 
 No longer possible, all beside the way: in Mainbrace Mayhem from the rope at
 (224-284, 180) to the ledge at (0-120, 202) without Dixie's spin, and from the
 ledge at 264 to the rigging at 394 without a roll-jump or spin.
 
+With more than 40 sprites in a frame the layers of sprites lose some in turn;
+`Dkc2_TrimSprites` keeps the Kong from being the one.
+
 ## RAM
 
 Counters use DKC1's animal tokens: `wBananaCoins`, `wKremkoins`, `wDkCoins`,
 `wGoldenFeathers`. `wInvincible`, `wBonusRoom` and `wBonusLeft` are at $c33a-$c33d,
-`wKrowEggs` and `wKrowBeaten` at $c33e-$c33f.
+`wKrowEggs` and `wKrowBeaten` at $c33e-$c33f (`wBonusStars` is another name for `wKrowEggs`).
 Bits in the level's flags (`wBonusesFound`): 4-6 bonus rooms, 8-10 Kremkoins, 12
 the hero coin.
 
