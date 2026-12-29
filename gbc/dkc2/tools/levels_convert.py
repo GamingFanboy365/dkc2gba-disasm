@@ -26,11 +26,11 @@ from lzcomp import compress  # noqa: E402
 BANK = 0x4000
 LOOK = "--look"  # option: as if there were 256 more banks, to see what rooms look like and need
 # banks for tiles, blocks, terrain and maps
-RUNS = [(0xCD, 0xDF), (0x76, 0x7D), (0x90, 0x9F), (0x81, 0x8A), (0xB0, 0xCB), (0xA6, 0xAE), (0xE6, 0xEB)]
+RUNS = [(0xCD, 0xDF), (0x76, 0x7D), (0x90, 0x9F), (0x81, 0x8A), (0xA6, 0xAE), (0xE6, 0xEB)]
 WINDOW = 24, 21                         # tiles kept in VRAM around the screen (levels.inc)
 HIGH = "--8mib"  # option: a ROM of 8 MiB, where rooms that find no place in the lower half are in the upper one
 UPPER_HALF = 0x100, 0x1FF
-LOWER_BANKS = 90                        # of the 96 in RUNS: so much goes there by the estimate, the rest is lost in gaps
+LOWER_BANKS = 62                        # of the 68 in RUNS: so much goes there by the estimate, the rest is lost in gaps
 PLACES = 255                            # VRAM tiles for them in each VRAM bank
 MAX_TILES = 4095
 LIMITS = 0.9, 1.3, 1.9, 2.7, 4          # how much alike two tiles must be to become one; the first that gives few enough

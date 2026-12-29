@@ -28,7 +28,7 @@ import sprites_table as table
 
 SCRIPT_BANK = 0x15
 DATA_BANKS = [0x16, 0x17, 0x1C, 0x1D, 0x1E, 0x1F, 0x3B, 0x3C, 0x3D, 0x3E, 0x3F, 0xED, 0xEE, 0xEF, 0xF4, 0x7E, 0x7F, 0xA4, 0xA5,
-              0xE1, 0xE2, 0xE3]
+              0xE1, 0xE2, 0xE3] + list(range(0xB0, 0xC0))        # $B0-$BF: for worlds 4 to 7
 FIRST_HITBOX = 83                   # the engine has 0-82
 # Room for frame headers in bank $20: in place of the first game's Donkey Kong and behind everything else. The number of
 # headers in the first spot is that of src/bank_20.asm, since nothing behind it may move.
@@ -118,6 +118,15 @@ def parse(group, text):
 
 def names_of(group):
     return list(group.palettes) + [p for p in (group.own, group.second) if p]
+
+
+def key_of(look, layers, letters):
+    """What the look depends on, with the colours that can be in this frame alone: a new colour makes no old frame anew"""
+    used = set("gyTDb") | set("".join(look.palettes)) | {c for s, w in letters.values() for c in s}
+    used |= {c for px, name in layers if name in ("art", "land") for c in px.values()}
+    used |= {c for part in (look.scales or {}).values() for c in "".join(map(str, part))}
+    few = {c: v for c, v in look.colours.items() if c in used}
+    return look.key().replace(repr(sorted(look.colours.items())), repr(sorted(few.items())))
 
 
 def look_of(group):
@@ -259,7 +268,7 @@ def main():
                     layers = [(layer_pixels(la), la[0]) for la in arg]
                     letters = {b: g.letters_of(b) for _, b in layers if b not in ("art", "land")}
                     hair = table.HAIR.get(arg[0][:3])
-                    key = hashlib.sha1(code + repr((g.name, hair, look.key(), sorted((b, s, sorted(w.items())) for b, (s, w)
+                    key = hashlib.sha1(code + repr((g.name, hair, key_of(look, layers, letters), sorted((b, s, sorted(w.items())) for b, (s, w)
                                        in letters.items()), [(sorted(p.items()), b) for p, b in layers])).encode()).hexdigest()
                     rec["key"] = key
                     if not os.path.exists(os.path.join(cache, key)):

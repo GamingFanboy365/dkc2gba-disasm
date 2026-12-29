@@ -1,0 +1,40 @@
+# Worlds 4 to 7 and the Lost World: who has what
+
+Worlds 1 to 3 are done. This is the plan for the others, so that several people can work side by side.
+
+## Level numbers
+
+The first game has numbers up to `$29`. DKC2 has 47 levels and bosses, which is every number from `$01` to `$2F`.
+`$2A` and up are places on the first game's maps (`WorldMapLocations`) and `$0B` is a mine cart level there: both have to
+give way.
+
+| World | Number, level, GBA room (bonus rooms) |
+|---|---|
+| 4 Krazy Kremland (map 59) | `$02` Hornet Hole 20 (109-111), `$0F` Target Terror 21 (112, 113; end 169), `$11` Bramble Scramble 22 (114), `$12` Rickety Race 23 (115; end 170), `$14` Mudhole Marsh 24 (116, 117), `$16` Rambi Rumble 25 (118, 119; change 166), `$26` King Zing Sting 26 |
+| 5 Gloomy Gulch (map 60) | `$17` Ghostly Grove 27 (120, 121), `$18` Haunted Hall 28 (122-124; exit 172), `$19` Gusty Glade 29 (125, 126), `$1A` Parrot Chute Panic 30 (127, 128; short cut 129), `$1B` Web Woods 31 (130, 131; change 173), `$27` Kreepy Krow 32 |
+| 6 K. Rool's Keep (map 61) | `$1C` Arctic Abyss 33 (132, 133), `$1D` Windy Well 34 (134, 135), `$1E` Castle Crush 35 (136, 137), `$1F` Clapper's Cavern 36 (138, 139), `$20` Chain Link Chamber 37 (140, 141), `$22` Toxic Tower 38 (157), `$28` Stronghold Showdown 39 |
+| 7 The Flying Krock (map 62) | `$2A` Screech's Sprint 40 (158), `$29` K. Rool Duel 41 |
+| Lost World (map 63) | `$2B` Jungle Jinx 42 (159), `$2C` Black Ice Battle 43 (160), `$2D` Klobber Karnage 44 (161), `$2E` Fiery Furnace 45 (162), `$2F` Animal Antics 46-50 (163), `$0B` Krocodile Kore 146 |
+
+The order of a level's bonus rooms is that of `gBonusRooms` in the GBA ROM; check it there.
+
+## Banks below `$100`
+
+| Banks | For |
+|---|---|
+| `$B0`-`$BF` | sprites (`DATA_BANKS` in `sprites_convert.py` has them) |
+| `$C0`, `$C1` | code and lists of world 4 |
+| `$C2`, `$C3` | world 5 |
+| `$C4`, `$C5` | world 6 |
+| `$C6`, `$C7`, `$C8` | world 7 and the Lost World |
+| `$C9`, `$CA`, `$EC` | maps, shops, texts |
+| `$CB` | in reserve |
+
+Rooms (tiles, blocks, terrain, maps) go to `$100` and up. All rooms together only fit there with blocks of 16x16 pixels made
+of quarters (`levels.md`, "All worlds").
+
+## Files
+
+What belongs to one world stands in files of its own: `dkc2/objects_world4.asm`, `dkc2/tools/objects_world4.py`,
+`dkc2/tools/sprites_world4.py` and so on. The common files only get the line that takes them in, or what more than one
+world needs.
