@@ -38,3 +38,14 @@ of quarters (`levels.md`, "All worlds").
 What belongs to one world stands in files of its own: `dkc2/objects_world4.asm`, `dkc2/tools/objects_world4.py`,
 `dkc2/tools/sprites_world4.py` and so on. The common files only get the line that takes them in, or what more than one
 world needs.
+
+## Actor classes that have no handler yet
+
+Each is made once, by the world named here; the others use it.
+
+| Made with | Classes |
+|---|---|
+| world 4 | the cart on rails (174-176, 184-187, 190) so that world 5 can use it, 178-180, 189; 9 ExtraLifeBalloon, 59, 60, 77 BreakableWall, 67 AnimalBarrel for all animals, 79 ExitRoomWarp, 94 Zinger, 110 Spiny, 140 Cat O' 9 Tails, 146, 212 King Zing, 256, 257 honey |
+| world 5 | the haunted cart (177, 181-183, 191, 193-196), 26 Squawks, 52, 53 DarkCover, 74 GhostRope, 75, 81 WindZone with the push on the Kong, 101 Kaboom, 141 Kutlass, 213 Kreepy Krow, 265, 269, 271 small animals |
+| world 6 | 47, 48, 76 BreakableWall, 51, 55 DarkCover, 82 WindUpdraft, 84 BananaBunch, 100 Klobber, 106 Kruncha, 130 Puftup, 136, 138 Shuri, 165, 166 CastleFloor, 197 Kerozene, 202, 259, 270 |
+| world 7, Lost World | 80 SteerableBarrel, 147, 173 Screech, 161, 162 RollingTire, 211 K. Rool, 260 |

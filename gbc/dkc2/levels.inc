@@ -95,6 +95,13 @@ DEF wWaterShade    EQU $c36b ; which of the palettes is loaded, $ff = none yet
 DEF wWaterInside   EQU $c36c ; not 0: the player is in the water. For the splash
 DEF wWaterSoundTimer EQU $c36d ; frames until the sound of moving water starts again
 
+; $c0d0-$c0ff is not used by the first game either
+DEF wFloorY        EQU $c0d0 ; (2 bytes) Castle Crush: line of the room where the top of the rising floor is, $7fff = none. The
+                             ; object writes it every frame; the levels part draws the floor and holds the view above it
+DEF wWaterFrozen   EQU $c0d2 ; 1 = the water's surface is solid ground (Clapper's Cavern while wWaterCool lasts)
+DEF wWaterSnapjaw  EQU $c0d3 ; the last trigger of the water that was used calls the Snapjaw (its bit 6): 1 = he is to come
+; $c0d4-$c0df are kept for the levels, too
+
 DEF wTerrainSplit  EQU $c364 ; the terrain types of so many columns of blocks are in the bank after hMapTerrainBank, 0 = of none
 
 ; WRAM bank 5
