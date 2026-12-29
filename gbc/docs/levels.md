@@ -484,10 +484,10 @@ through in one go is not shown by this. Hot-Head Hop (7) was not part of it.
 
 | Room | Result |
 |---|---|
-| 8 Kannon's Klaim | all 38 pieces, but only with two changes to the arrow barrels in `objects_convert.py`: `CANNON_LOCK_TIME` at least 1 (with 0 he cannot steer after the shot: 190,2544; 84,2493; 104,1831) and one frame more of flight upwards (from 349,1209 he misses the platform that ends at 262,1212 by 2 pixels) |
+| 8 Kannon's Klaim | all 45 pieces, each barrel a piece of its own. From the arrow barrel at 349,1209 LEFT has to be held from the shot on: he then lands 2 pixels inside the end of the platform (196-262,1212) |
 | 9 Lava Lagoon | all pieces, with the water set to the height it has there by then. From one Clapper to the next he has to swim 480 to 1850 pixels (measured along the way that was tried). Holding the run button (2.2 pixels a frame) that is always within the time the water is harmless (cool, then 256 frames warming up). Without it (1.1) the time is too short from 1541,1194 to 1639,824 and from 307,715 to 794,402, and 12 frames short from 1550,427 to the goal. Computed, not swum in one go |
 | 10 Red-Hot Ride | all gaps, on the balloons. Over a steam jet he has to wait until the balloon is up again; between two jets it sinks more than it rises. Sizes and speeds of balloon and steam are the GBA's |
-| 11 Squawks's Shaft | from the start up to the crate at 246,2705, but only with barrels that turn (class 34, eighth parameter 3; in `objects_convert.py`). From the crate on Squawks carries the Kong, over gaps up to 240 pixels high: without him y 2316 is the highest place |
+| 11 Squawks's Shaft | up to the crate at 246,2705 piece by piece; from there Squawks carried him to the sign at 250,232 in 1400 frames and he walked to the goal, in one go (blinking). Without Squawks y 2316 is the highest place. The goal counts only when he lands on it from above |
 
 No place is out of reach because of ground, walls or the height of the first
 game's jump.
