@@ -92,8 +92,8 @@ The number in brackets is how many frames a script has that none before it has.
 <!-- names -->
 | GBA class (bank) | Group: scripts (frames) | Palette | Hitbox | Notes |
 |---|---|---|---|---|
-| PlayerKong (0) | **Diddy**: `Idle` (12), `Walk` (6), `Run` (7), `Roll` (10), `RollOn`, `ArmsOut` (1), `Jump` (2), `Fall`, `Turn` (2), `Hurt` (10), `Recoil`, `Bounce` (5), `PickUp` (6), `PutDown`, `Throw` (6), `CarryWalk` (8), `Carry`, `CarryJump`, `RopeHang` (1), `RopeTurn` (2), `RopeClimbUp` (6), `RopeSlideDown`, `Crouch` (8), `StandUp`, `Swim` (8), `SwimStroke`, `Crawl` (7), `CrawlStop`, `BarrelRide` (6), `HandSlap`, `Thrown`, `Dizzy` (6), `HookHang` (10), `RopesTurn` (6), `RopesHang` (1), `RopesClimb` (7), `TeamUp` (4), `TeamIdle` (2), `TeamWalk` (8), `TeamJump`, `TeamThrow`, `OnShoulders` (7) | any | `KONG`, `KONG_RUN`, `KONG_ROLL`, `KONG_JUMP`, `KONG_BOUNCE`, `KONG_LIFT`, `KONG_THROW`, `KONG_CARRY`, `KONG_ROPE`, `KONG_CROUCH`, `KONG_SWIM`, `KONG_CRAWL`, `KONG_RIDE`, `KONG_TEAM` |  |
-| PlayerKong (1) | **Dixie**: `Idle` (11), `Walk` (8), `Run` (8), `Roll` (13), `RollOn`, `ArmsOut` (1), `Jump` (5), `Fall` (2), `Turn` (2), `Hurt` (13), `Recoil`, `Bounce` (8), `HeliSpin` (12), `PickUp` (11), `PutDown`, `Throw` (12), `CarryWalk` (8), `Carry` (2), `CarryJump`, `RopeHang` (1), `RopeTurn` (3), `RopeClimbUp` (6), `RopeSlideDown`, `Crouch` (7), `StandUp`, `Swim` (8), `SwimStroke`, `Crawl`, `CrawlStop`, `BarrelRide` (8), `HandSlap`, `Win` (14), `Lose` (3), `Dizzy` (3), `HookHang` (10), `RopesTurn` (6), `RopesHang` (1), `RopesClimb` (7), `TeamUp` (4), `TeamIdle` (2), `TeamWalk` (8), `TeamJump`, `TeamThrow`, `Thrown`, `OnShoulders` (6) | any | `KONG`, `KONG_RUN`, `KONG_ROLL`, `KONG_JUMP`, `KONG_BOUNCE`, `KONG_LIFT`, `KONG_THROW`, `KONG_CARRY`, `KONG_ROPE`, `KONG_CROUCH`, `KONG_SWIM`, `KONG_CRAWL`, `KONG_RIDE`, `KONG_TEAM` |  |
+| PlayerKong (0) | **Diddy**: `Idle` (12), `Walk` (6), `Run` (7), `Roll` (10), `RollOn`, `ArmsOut` (1), `Jump` (2), `Fall`, `Turn` (2), `Hurt` (10), `Recoil`, `Bounce` (5), `PickUp` (6), `PutDown`, `Throw` (6), `CarryWalk` (8), `Carry`, `CarryJump`, `RopeHang` (1), `RopeTurn` (2), `RopeClimbUp` (6), `RopeSlideDown`, `Crouch` (8), `StandUp`, `Swim` (8), `SwimStroke`, `Crawl` (7), `CrawlStop`, `BarrelRide` (6), `HandSlap`, `Thrown`, `Dizzy` (6), `HookHang` (10), `RopesTurn` (6), `RopesHang` (1), `RopesClimb` (7), `HangRope` (1), `HangRopeMove` (18), `TeamUp` (4), `TeamIdle` (2), `TeamWalk` (8), `TeamJump`, `TeamThrow`, `OnShoulders` (7) | any | `KONG`, `KONG_RUN`, `KONG_ROLL`, `KONG_JUMP`, `KONG_BOUNCE`, `KONG_LIFT`, `KONG_THROW`, `KONG_CARRY`, `KONG_ROPE`, `KONG_CROUCH`, `KONG_SWIM`, `KONG_CRAWL`, `KONG_RIDE`, `KONG_TEAM` |  |
+| PlayerKong (1) | **Dixie**: `Idle` (11), `Walk` (8), `Run` (8), `Roll` (13), `RollOn`, `ArmsOut` (1), `Jump` (5), `Fall` (2), `Turn` (2), `Hurt` (13), `Recoil`, `Bounce` (8), `HeliSpin` (12), `PickUp` (11), `PutDown`, `Throw` (12), `CarryWalk` (8), `Carry` (2), `CarryJump`, `RopeHang` (1), `RopeTurn` (3), `RopeClimbUp` (6), `RopeSlideDown`, `Crouch` (7), `StandUp`, `Swim` (8), `SwimStroke`, `Crawl`, `CrawlStop`, `BarrelRide` (8), `HandSlap`, `Win` (14), `Lose` (3), `Dizzy` (3), `HookHang` (10), `RopesTurn` (6), `RopesHang` (1), `RopesClimb` (7), `HangRope` (5), `HangRopeMove` (16), `TeamUp` (4), `TeamIdle` (2), `TeamWalk` (8), `TeamJump`, `TeamThrow`, `Thrown`, `OnShoulders` (6) | any | `KONG`, `KONG_RUN`, `KONG_ROLL`, `KONG_JUMP`, `KONG_BOUNCE`, `KONG_LIFT`, `KONG_THROW`, `KONG_CARRY`, `KONG_ROPE`, `KONG_CROUCH`, `KONG_SWIM`, `KONG_CRAWL`, `KONG_RIDE`, `KONG_TEAM` |  |
 | Neek (325) | **Neek**: `Walk` (8), `Turn` (3), `Defeated` (6) | `GREY` | `NEEK` |  |
 | Klomp (317) | **Klomp**: `Walk` (9), `Turn` (3), `Defeated` (6) | `GREEN` | `KLOMP` |  |
 | Klobber (315) | **Klobber**: `Hidden` (1), `PopOut` (11), `Run` (11), `Withdraw`, `Turn` (3), `Defeated` (1) | `GREEN` | `KLOBBER_HIDDEN`, `KLOBBER` |  |
@@ -109,7 +109,14 @@ The number in brackets is how many frames a script has that none before it has.
 | Shuri (328) | **Shuri**: `Wait` (8), `Fly` (7), `Defeated` (1) | `ORANGE` | `SHURI` |  |
 | Puftup (326) | **Puftup**: `Swim` (7), `Turn` (6), `Inflate` (7), `Deflate`, `Burst`, `Defeated` (4), `Spine` (8) | `GREY` | `PUFTUP`, `PUFTUP_BIG`, `PUFTUP_SPINE` |  |
 | Kannon (311) | **Kannon**: `Idle` (3), `FireBall` (6), `IdleBarrel` (1), `FireBarrel` (4), `Recoil` (2), `Defeated` (6) | `GREY` | `KANNON` |  |
-| KannonBall (227) | **Cannonball**: `Fly` (8), `Spikes` (7), `Lie` | `GREY` | `CANNONBALL` | `Lie` is written by hand in `sprites_scripts.asm`, as is `PrizeLetterG` |
+| Klampon (312) | **Klampon**: `Walk` (11), `Turn` (2), `Defeated` (5) | `BLUE` | `KLAMPON` |  |
+| Krockhead (318) | **Krockhead**: `Wait` (1), `Blink` (1), `Rise` (8), `Sink`, `Snap` (8) | `GREEN` | `KROCKHEAD` |  |
+| Krook (319) | **Krook**: `Walk` (11), `Turn` (2), `Stand` (2), `Throw` (11), `Empty` (3), `Catch` (3), `Defeated` (5) | `GREY` | `KROOK` |  |
+| KrookHook (319) | **KrookHook**: `Fly` (10) | `GREY` | `KROOKHOOK` |  |
+| Clapper (336) | **Clapper**: `Wait` (1), `Clap` (8), `Hit` (10), `Blow` (7), `Recover` (9) | `GREY` | `CLAPPER` |  |
+| HotAirBalloon (332) | **Balloon**: `Float` (8) | `BLUE` | `BALLOON` |  |
+| SteamJet (333) | **Steam**: `Low` (8), `High` (8) | `GREY` | - | two halves, shown in turn |
+| KannonBall (227) | **Cannonball**: `Fly` (8), `Spikes` (7) | `GREY` | `CANNONBALL` |  |
 | Krow (362) | **Krow**: `Fly` (12), `Hold` (3), `Dive` (6), `Lie` (2), `Defeated` | `GREY` | `KROW` |  |
 | KrowEgg (228) | **KrowEgg**: `Turn` (8), `Still`, `Crack` (5), `Shell` (8), `Twigs` (6) | `GREY` | `EGG` |  |
 | Crate (33) | **Crate**: `Stand` (1), `PickUp` (3), `Held`, `PutDown` | any | `CRATE` |  |
@@ -117,6 +124,8 @@ The number in brackets is how many frames a script has that none before it has.
 | BonusBarrel (44) | **BonusBarrel**: `Stand` (1), `LetterBurst` (5) | any | `CANNON` |  |
 | WarpBarrel (44) | **WarpBarrel**: `Stand` (1) | any | `CANNON` |  |
 | ArrowBarrel (259) | **ArrowBarrel**: `Up` (1), `UpRight` (1), `Right` (1), `DownRight` (1), `Down` (1) | any | `ARROW` | flip the object for the directions to the left |
+| DiddyBarrel (44) | **DiddyBarrel**: `Up` (1), `DownRight` (1) | any | `KONGBARREL` |  |
+| DixieBarrel (44) | **DixieBarrel**: `Up` (1), `DownRight` (1) | any | `KONGBARREL` |  |
 | InvincibilityBarrel (269) | **InvincibilityBarrel**: `Stand` (1) | any | `CANNON` |  |
 | KongCannon (297) | **KongCannon**: `Stand` (1) | `GREY` | `KONGCANNON` |  |
 | NoAnimalSign (266) | **NoAnimalSign**: `Rambi` (1), `Enguarde` (1), `Squawks` (1), `Rattly` (1), `Squitter` (1) | `BRIGHT` | - |  |

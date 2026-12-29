@@ -32,6 +32,21 @@ DEF D2_THROW   EQU $3c ; what a thrown object does, THROW_*
 DEF D2_TOUCH   EQU $3d ; (word) routine Dkc2_Touch calls
 DEF D2_TOUCH_BANK EQU $3f ; its bank
 
+; Dkc2_GetPlayerHit: what the player does to an object he touches
+DEF HIT_NONE   EQU 0 ; only touches it
+DEF HIT_STOMP  EQU 1 ; jumps on it
+DEF HIT_ROLL   EQU 2 ; rolls or cartwheels into it
+DEF HIT_ANIMAL EQU 3 ; rides an animal friend
+
+; of the objects of World 2 (dkc2/objects_world2.asm)
+DEF KLOBBER_STEALS EQU D2_B
+DEF KROOK_RANGE EQU D2_A
+DEF KROOK_WALKS EQU D2_A + 1
+DEF KROOK_AIM   EQU D2_B
+DEF KROOK_PAUSE EQU D2_B + 1
+DEF KANNON_SHOTS EQU D2_A
+DEF KONGBARREL_DIXIE EQU $2e
+
 ; Counters. DKC2 has none of DKC1's animal tokens, whose counters are kept from
 ; level to level and cleared by a new game: these take their place.
 DEF wBananaCoins    EQU wAnimalTokens     ; to spend in the shops
@@ -50,9 +65,10 @@ DEF BONUS_WON     EQU 2 ; the Kremkoin was taken
 DEF BONUS_FIND    EQU 0 ; the Kremkoin
 DEF BONUS_DEFEAT  EQU 1 ; all enemies
 DEF BONUS_STARS   EQU 2 ; stars
-; instead of FIND and DEFEAT: one line of the text after the other
+; instead of those: one line of the text after the other
 DEF BONUS_FIND_LINES   EQU $80
 DEF BONUS_DEFEAT_LINES EQU $82
+DEF BONUS_STARS_LINES  EQU $84
 
 ; Items to collect (D2_A of Dkc2_TouchItem): number of the counter
 DEF ITEM_BANANA_COIN    EQU 0
@@ -65,12 +81,18 @@ DEF CHEST_KREMKOIN    EQU 1
 DEF CHEST_BANANA_COIN EQU 2
 DEF CHEST_BUNCH       EQU 3
 DEF CHEST_RED_BALLOON EQU 4
+DEF CHEST_CANNONBALL  EQU 7
 DEF CHEST_K           EQU 8 ; then O, N, G
+DEF CHEST_DK_COIN     EQU 12
+DEF CHEST_FEATHER     EQU 13
+DEF CHEST_DK_BARREL   EQU 14
 
 ; OBJ_KIND of the things to carry that are not DKC1 barrels
 DEF KIND_THROWABLE EQU $0f
 ; of the ropes with a handler of their own (Dkc2_RopeReady)
 DEF KIND_ROPES EQU $10
+; of the steam that carries balloons (Dkc2_IsOverSteam)
+DEF KIND_STEAM EQU $11
 DEF THROW_CRATE      EQU 0 ; breaks on the ground, on a wall, on an enemy
 DEF THROW_CHEST      EQU 1 ; stops on the ground; breaks after D2_A hits on enemies
 DEF THROW_CANNONBALL EQU 2 ; rolls until it stops
@@ -135,6 +157,22 @@ MACRO obj_touch
 	obj_word OBJ_TOUCH_HANDLER, Dkc2_Touch
 	obj_word D2_TOUCH, \1
 	obj_byte D2_TOUCH_BANK, BANK(\1)
+ENDM
+
+; Dkc2_KnockPlayerBack with these speeds
+MACRO knock_player ; X speed, Y speed
+	ld de, \1
+	ld a, LOW(\2)
+	ldh [hTempY], a
+	ld a, HIGH(\2)
+	ldh [hTempY + 1], a
+	call Dkc2_KnockPlayerBack
+ENDM
+
+; carry = Dixie leads (the engine's Diddy)
+MACRO lead_is_dixie
+	ld a, [wKongs]
+	rrca
 ENDM
 
 ENDC

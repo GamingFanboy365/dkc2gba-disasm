@@ -85,6 +85,12 @@ Init_Klobber::
 	obj_byte D2_TIMER, 50
 	obj_end
 
+Init_KlobberYellow::
+	obj_include Init_Klobber
+	obj_byte OBJ_PALETTE, PAL_DKC2_YELLOW
+	obj_byte KLOBBER_STEALS, 1
+	obj_end
+
 ; D2_A = top, D2_B = bottom of its way
 Init_Klinger::
 	init_enemy KLINGER, Dkc2_KlingerSlide, Dkc2_TouchSoftEnemy
@@ -143,6 +149,105 @@ Init_Lockjaw::
 Init_Shuri::
 	obj_include Init_Flyer
 	init_enemy SHURI, Dkc2_Shuri, Dkc2_TouchSpikyEnemy
+	obj_end
+
+; ---- World 2 (dkc2/objects_world2.asm)
+
+Init_Klampon::
+	obj_include Init_Walker
+	init_enemy KLAMPON, Dkc2_Walker, Dkc2_TouchKlampon
+	obj_end
+
+; KROOK_RANGE (D2_A), KROOK_WALKS (+ 1), KROOK_AIM (D2_B)
+Init_Krook::
+	obj_include Init_Walker
+	init_enemy KROOK, Dkc2_Krook, Dkc2_TouchSoftEnemy
+	obj_end
+
+Init_KrookStanding::
+	obj_include Init_Krook
+	obj_word OBJ_ANIM, OBJGFX_KROOK_STAND
+	obj_end
+
+; D2_B = Dkc2_Kannon_*, KANNON_SHOTS (D2_A), D2_TIMER = first wait
+Init_Kannon::
+	obj_include Init_Walker
+	init_enemy KANNON, Dkc2_Kannon, Dkc2_TouchSoftEnemy
+	obj_end
+
+; D2_A = frames it hovers
+Init_MiniNecky::
+	obj_include Init_Flyer
+	init_enemy MININECKY, Dkc2_MiniNecky, Dkc2_TouchSoftEnemy
+	obj_end
+
+Init_Puftup::
+	obj_include Init_Flyer
+	init_enemy PUFTUP, Dkc2_Puftup, Dkc2_TouchPuftup
+	obj_end
+
+Init_PuftupPatrol::
+	obj_include Init_Puftup
+	obj_handler Dkc2_PuftupPatrol
+	obj_end
+
+Init_PuftupRise::
+	obj_include Init_Puftup
+	obj_handler Dkc2_PuftupRise
+	obj_word OBJ_ANIM, OBJGFX_PUFTUP_INFLATE
+	obj_byte D2_TIMER, 200
+	obj_end
+
+; D2_A = angle, D2_B = speed
+Init_ZingerCircle::
+	obj_include Init_Zinger
+	obj_handler Dkc2_ZingerCircle
+	obj_end
+
+; D2_A = frames the water stays cool, D2_B = side he throws to
+Init_Clapper::
+	obj_include Init_Walker
+	obj_handler Dkc2_Clapper
+	obj_touch Dkc2_TouchClapper
+	obj_byte OBJ_HITBOX, HITBOX_DKC2_CLAPPER
+	obj_byte OBJ_PALETTE, PAL_DKC2_GREY
+	obj_word OBJ_ANIM, OBJGFX_CLAPPER_WAIT
+	obj_end
+
+Init_Platform:
+	obj_byte OBJ_FLAGS, $11
+	obj_byte OBJ_LAYER, $02
+	obj_end
+
+; D2_A = speed it throws with, 0: none; D2_B = 1: sinks now and then
+Init_Krockhead::
+	obj_include Init_Platform
+	obj_handler Dkc2_Krockhead
+	obj_byte OBJ_PALETTE, PAL_DKC2_GREEN
+	obj_word OBJ_ANIM, OBJGFX_KROCKHEAD_WAIT
+	obj_end
+
+Init_KrockheadSnapper::
+	obj_include Init_Krockhead
+	obj_byte OBJ_PALETTE, PAL_DKC2_ORANGE
+	obj_end
+
+Init_Balloon::
+	obj_include Init_Platform
+	obj_handler Dkc2_Balloon
+	obj_byte OBJ_LAYER, $00 ; before the steam, and what stars there are too many of are left out first
+	obj_byte OBJ_PALETTE, PAL_DKC2_BLUE
+	obj_word OBJ_ANIM, OBJGFX_BALLOON_ANIM
+	obj_byte OBJ_XACCEL, 7
+	obj_byte OBJ_YACCEL, 6
+	obj_end
+
+Init_Steam::
+	obj_byte OBJ_FLAGS, $11
+	obj_byte OBJ_LAYER, $02
+	obj_byte OBJ_KIND, KIND_STEAM
+	obj_handler Dkc2_Steam
+	obj_byte OBJ_PALETTE, PAL_DKC2_GREY
 	obj_end
 
 ; ---- items
@@ -329,6 +434,17 @@ Init_BarrelCannon::
 Init_ArrowBarrel::
 	obj_include Init_BarrelCannon
 	obj_byte OBJ_HITBOX, HITBOX_DKC2_ARROW
+	obj_end
+
+; for one Kong: KONGBARREL_DIXIE
+Init_DiddyBarrel::
+	obj_include Init_ArrowBarrel
+	obj_touch Dkc2_TouchKongBarrel
+	obj_end
+
+Init_DixieBarrel::
+	obj_include Init_DiddyBarrel
+	obj_byte KONGBARREL_DIXIE, 1
 	obj_end
 
 ; ---- bananas: the word at $34 = the group (objects_bananas.asm)

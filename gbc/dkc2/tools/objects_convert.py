@@ -41,16 +41,20 @@ FLAG_BONUS, FLAG_KREMKOIN, FLAG_DK_COIN = 4, 8, 12
 SPREAD = 80                     # spread_bananas: so far at most, or it would come and go with the wrong part of the view
 CELL_TALL, CELL_WIDE, MOST = 7, 15, 253              # 254 and 255 are the bonus room and the ropes
 
+# These are placed by their tops, on which one stands: so far above their place on the GBA
+KROCKHEAD_TOP, BALLOON_TOP = 6, 24
+
 # classes that are nothing to touch or that another part makes
 OTHERS = {
     3: "entry point, made by the levels part", 21: "entry point, made by the levels part",
+    49: "darkness in a hidden place", 56: "darkness in a hidden place", 255: "bubbles in the lava",
     50: "darkness in a hidden place", 54: "darkness in a hidden place",
-    44: "water, made by the levels part", 171: "stars of the two-player game",
+    44: "water, made by the levels part", 170: "stars of the two-player game", 171: "stars of the two-player game",
     254: "decoration", 261: "decoration", 262: "decoration", 263: "decoration", 268: "decoration",
 }
 # classes without a handler here yet
 KINDS = {2: "BONUS_STARS", 3: "BONUS_DEFEAT", 4: "BONUS_FIND"}     # of bonus rooms
-CROWDED = (70, 73)              # bonus rooms with so many sprites that the two lines of text show one after the other
+CROWDED = (70, 73, 81, 90)              # bonus rooms with so many sprites that the two lines of text show one after the other
 MISSING = {23: "Rattly", 65: "no-animal sign", 168: "message scroll"}
 
 
@@ -320,6 +324,8 @@ class Converter:
         if 4 <= cls <= 9:
             # red, green, blue: those that wait for the player and fly up, then those that stay
             simple("ObjInit_ExtraLifeBalloon_%d" % (8, 10, 11, 12, 14, 15)[cls - 4])
+        elif cls == 15:
+            simple("ObjInit_Barrel_10")
         elif 10 <= cls <= 13:
             simple("ObjInit_KongLetter_%d" % (cls + 2))
         elif cls == 14:
@@ -331,17 +337,21 @@ class Converter:
                 more = [("obj_byte", "D2_A", hits), ("obj_byte", "D2_B", item)]
                 if item == 1:
                     more.append(("obj_byte", "ENTRANCE_FLAG", kremkoin_flag()))
+                elif item == 12:
+                    more.append(("obj_byte", "ENTRANCE_FLAG", FLAG_DK_COIN))
+                elif item > 14:
+                    raise SystemExit("room %d: a chest with the unknown item %d" % (self.room.n, item))
                 self.add(name, x, y, "Init_Chest", *more)
             else:
                 simple({17: "ObjInit_Barrel_9", 19: "ObjInit_Barrel_11", 20: "Init_Crate", 42: "Init_Cannonball"}[cls])
         elif cls == 18:
             simple("ObjInit_DKBarrel_2")
-        elif cls in (16, 28, 30, 37, 57, 58, 73):
+        elif cls in (16, 28, 30, 37, 57, 58, 73, 78):
             if cls == 37:
                 simple("ObjInit_ReturnExit")
                 return
             base = {16: "Init_BonusBarrel", 28: "Init_OpenWay", 30: "Init_WarpBarrel", 73: "Init_KongCannon"}.get(cls, "Init_Wall")
-            if cls in (28, 57, 58):
+            if cls in (28, 57, 58, 78):
                 y += 20                               # from the GBA's middle to the bottom of the box
             to, entry = p[0], p[1]                    # entry: where the Kongs come back to, in this room
             self.ways.append((to, entry))
@@ -349,7 +359,7 @@ class Converter:
             if to in self.bonuses:
                 more.append(("obj_byte", "ENTRANCE_FLAG", FLAG_BONUS + self.bonuses[to]))
             self.add(name, x, y, base, *more)
-        elif cls in (34, 35, 38):
+        elif cls in (34, 35, 38, 70, 71):
             self.cannon(cls, name, x, y, p)
         elif cls == 41:
             simple("Init_Hook")
@@ -392,9 +402,9 @@ class Converter:
             self.walker(name, {96: "Init_Neek", 102: "Init_Klomp"}[cls], x, y, right, p[2])
         elif cls in (97, 103):
             self.walker(name, {97: "Init_Neek", 103: "Init_Klomp"}[cls], x, y, right, p[4], ("range", p[2], p[3]))
-        elif cls == 98:
+        elif cls in (98, 99):
             y = self.on_ground(name, x, y)
-            self.add(name, x, y, "Init_Klobber", *self.look(right))
+            self.add(name, x, y, "Init_Klobber" if cls == 98 else "Init_KlobberYellow", *self.look(right))
         elif cls in (104, 105):
             v, limits = (p[2], None) if cls == 104 else (p[4], ("range", p[2], p[3]))
             self.walker(name, "Init_ClickClack", x, y, right, v, limits, (("obj_word", "D2_A", speed(v)),))
@@ -409,6 +419,58 @@ class Converter:
             self.add(name, x, y, "Init_Flitter", *self.look(right))
         elif cls == 115:
             self.add(name, x, y, "Init_Flitter", *self.patrol(x, y, right, p[4], ("range", p[2], p[3])), *self.look(right))
+        elif cls == 113:                              # flies on and on
+            self.add(name, x, y, "Init_Flitter", *self.patrol(x, y, right, p[2], ("walls", x - 9999, x + 9999)),
+                     *self.look(right))
+        elif cls == 93:                               # in a circle
+            assert p[2] == 32
+            self.add(name, x, y, "Init_ZingerCircle", ("obj_word", "D2_A", p[3] << 8),
+                     ("obj_word", "D2_B", -p[4] if flags & 4 else p[4]))
+        elif cls in (108, 109):
+            v, limits = (p[2], None) if cls == 108 else (p[4], ("range", p[2], p[3]))
+            self.walker(name, "Init_Klampon", x, y, right, v, limits)
+        elif cls == 118:
+            self.add(name, x, y - KROCKHEAD_TOP, "Init_Krockhead", ("obj_byte", "D2_B", int(p[1] == 1)))
+        elif cls == 119:
+            # the same height with this engine's gravity after a bounce ($50, GBA: $46)
+            self.add(name, x, y - KROCKHEAD_TOP, "Init_KrockheadSnapper", ("obj_word", "D2_A", speed(p[0] * 1.069)))
+        elif cls in (127, 129, 131):
+            f = ()
+            if cls == 129:
+                assert not p[5]                       # large on the way up
+                f = self.patrol(x, y, flags & 2, p[4], ("range", p[2], p[3]))
+                f[0] = ("obj_word", "OBJ_TARGET_YVEL", f[0][2])
+                if not flags & 2:
+                    f.append(("obj_word", "OBJ_ANIM", "OBJGFX_PUFTUP_INFLATE"))
+            self.add(name, x, y, {127: "Init_Puftup", 129: "Init_PuftupPatrol", 131: "Init_PuftupRise"}[cls], *f,
+                     *self.look(right))
+        elif cls == 139:
+            self.add(name, x, y, "Init_MiniNecky", ("obj_byte", "D2_A", max(p[2] * 15 >> 6, 1)), *self.look(right))
+        elif cls in (143, 144):
+            reach, delay = (p[2], p[3]) if cls == 143 else (120 if p[5] < 0 else p[5], p[6])
+            f = [("obj_byte", "KROOK_RANGE", px(reach)), ("obj_byte", "KROOK_AIM", min(delay * 15 >> 6, 254))]
+            if cls == 143:
+                self.add(name, x, self.on_ground(name, x, y), "Init_KrookStanding", *f, *self.look(right))
+            else:
+                self.walker(name, "Init_Krook", x, y, right, p[4], ("range", p[2], p[3]),
+                            f + [("obj_byte", "KROOK_WALKS", 1)])
+        elif cls == 149:
+            aim, pattern, shots = p[6:9]
+            assert shots < 2 and pattern < 2          # balls or barrels of one speed
+            f = [("obj_word", "D2_B", "Dkc2_Kannon_" + ("Three" if pattern else "Single")),
+                 ("obj_byte", "KANNON_SHOTS", (2 if aim == 2 else 0) + (1 - shots)),
+                 ("obj_byte", "D2_TIMER", 45 if pattern else 105)]
+            if aim == 2:
+                f.append(("obj_word", "OBJ_ANIM", "OBJGFX_KANNON_IDLEUP"))
+            self.add(name, x, self.on_ground(name, x, y), "Init_Kannon", *f, *self.look(aim == 1))
+        elif cls == 163:
+            self.add(name, x, y - BALLOON_TOP, "Init_Balloon")
+        elif cls == 164:
+            self.add(name, x, y, "Init_Steam")
+        elif cls == 167:
+            y = self.on_ground(name, x, y)
+            self.add(name, x, y, "Init_Clapper", ("obj_word", "D2_A", p[0] * 15 >> 6), ("obj_byte", "D2_B", p[1]),
+                     *self.look(right))
         elif cls == 122:
             a = self.room.swim(x, y, -1, self.width) + 12, self.room.swim(x, y, 1, self.width) - 12
             self.add(name, x, y, "Init_Flotsam", *self.patrol(x, y, right, p[2], ("walls",) + a), *self.look(right))
@@ -438,7 +500,7 @@ class Converter:
         """AIM: high nibble at rest, low nibble the shot, in 16ths of a turn from upwards"""
         full = speed(0x700)
         move = []
-        if cls == 38:                                 # arrow barrel: wait, direction, coast, lock
+        if cls in (38, 70, 71):                       # arrow barrel, or for one Kong: wait, direction, coast, lock
             rest = aim = p[1] * 2
             turn, options, coast, lock = 7, 0x08, p[2], p[3]
             if aim == 0:                              # rises 78 pixels after that, 112 with the GBA's gravity of $38
@@ -461,10 +523,10 @@ class Converter:
         v = round(full * 0.707) if aim % 4 == 2 and options != 0x40 else full
         camera = {0: 0x8650, 4: 0x731E, 8: 0x0A50, 12: 0x731E + 0x64}.get(aim, 0x731E if aim < 8 else 0x7381)
         base = "Init_BarrelCannon"
-        if cls == 38:                                 # pictures to the right are turned round for the left
+        if cls in (38, 70, 71):                       # pictures to the right are turned round for the left
             options |= 0x10
-            base = "Init_ArrowBarrel"
-            frame = "Frame_Dkc2_ArrowBarrel_%s_1" % ("Up", "UpRight", "Right", "DownRight", "Down")[min(p[1], 8 - p[1])]
+            base = {38: "Init_ArrowBarrel", 70: "Init_DixieBarrel", 71: "Init_DiddyBarrel"}[cls]
+            frame = "Frame_Dkc2_%s_%%s_1" % base[5:] % ("Up", "UpRight", "Right", "DownRight", "Down")[min(p[1], 8 - p[1])]
             move = [("obj_word", "OBJ_FRAME", frame)] + ([("obj_byte", "OBJ_OAM_ATTR", "$20")] if p[1] > 4 else [])
         self.add(name, x, y, base,
                  ("obj_byte", "CANNON_OPTIONS", options), ("obj_byte", "CANNON_AIM", (rest << 4 | aim) & 255),
