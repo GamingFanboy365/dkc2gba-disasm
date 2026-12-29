@@ -23,6 +23,8 @@ Scripts are strings of
     pos:x,y      anim_var38        sfx:c,n  sound effect n on channel c
 A script without `|` or `>` keeps its last picture.
 """
+import importlib
+import os
 
 # Letters of the colours. A palette is a string of three letters: colours 1-3.
 COLOURS = {
@@ -511,3 +513,16 @@ GROUPS = [
     Group("Splash", 375, [], {"Up": "s:2 0:0-14/2 !"}, own="GREY", letters=("ssssssssWWWWWWW", {}), threshold=3, cost=7,
           note="water"),
 ]
+
+
+# What belongs to one world stands in a file of its own
+for world in (4, 5, 6, 7):
+    if os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)), "sprites_world%d.py" % world)):
+        more = importlib.import_module("sprites_world%d" % world)
+        COLOURS.update(getattr(more, "COLOURS", {}))
+        PALETTES.update(getattr(more, "PALETTES", {}))
+        OURS += getattr(more, "PALETTES", {})
+        HITBOXES.update(getattr(more, "HITBOXES", {}))
+        LETTERS.update(getattr(more, "LETTERS", {}))
+        ART.update(getattr(more, "ART", {}))
+        GROUPS += more.GROUPS

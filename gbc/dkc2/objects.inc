@@ -46,13 +46,18 @@ DEF HIT_ROLL   EQU 2 ; rolls or cartwheels into it
 DEF HIT_ANIMAL EQU 3 ; rides an animal friend
 
 ; of the objects of World 2 (dkc2/objects_world2.asm)
-DEF KLOBBER_STEALS EQU D2_B ; 1 bananas, 2 a life
+DEF KLOBBER_STEALS EQU D2_B ; what a Klobber does besides pushing: 1 = knocks bananas out of the Kong, 2 = a life
+DEF KLOBBER_IS_KABOOM EQU 3 ; he explodes
 DEF KROOK_RANGE EQU D2_A
 DEF KROOK_WALKS EQU D2_A + 1
 DEF KROOK_AIM   EQU D2_B
 DEF KROOK_PAUSE EQU D2_B + 1
 DEF KANNON_SHOTS EQU D2_A
 DEF KONGBARREL_DIXIE EQU $2e
+; of World 5's (dkc2/objects_world5.asm)
+DEF GHOST_TIMER     EQU $2f ; frames left of what it does
+DEF GHOST_HIDES     EQU $3a ; for how many frames it is gone
+DEF GHOST_HOLDS_FOR EQU $3b ; and holds before it blinks
 ; barrels that turn (dkc2/objects_world3.asm), in the place of the animation
 DEF CANNON_SECONDS EQU $23 ; left, shown above it
 DEF CANNON_LIMIT   EQU $25 ; that it starts with
@@ -81,6 +86,8 @@ DEF wBonusStars     EQU wKrowEggs ; attributes of a star's sprite in a room full
 DEF wKrockTime      EQU wKrowBeaten ; frames / 2 since then
 DEF wSecondPalette  EQU $c47c ; slot of the palette for the skin of a Kutlass (GREEN), 0 = not loaded yet. $c47c-$c47f are free in the first game
 DEF wObjMoreBank    EQU $c47d ; bank of the lists marked DKC2_OBJ_MORE in this room
+DEF wWindSlot       EQU $c47e ; where the object is that makes wind (dkc2/wind.asm): high | low byte of its slot, 0 = there is none
+DEF WIND_SIDEWAYS   EQU 0 ; kinds of wind (Wind_Inits)
 DEF wVBlanks        EQU $c34c ; counts the pictures shown, also while the game is too slow for one each
 DEF wBonusSeconds   EQU $c34d ; left in the bonus room (BCD)
 ; Or, on the way to a bonus room, the picture that is shown before it (no BCD number); its first digit is $a.
@@ -116,11 +123,14 @@ DEF CHEST_K           EQU 8 ; then O, N, G
 DEF CHEST_DK_COIN     EQU 12
 DEF CHEST_FEATHER     EQU 13
 DEF CHEST_DK_BARREL   EQU 14
+DEF CHEST_TNT_BARREL  EQU 15
 
 ; OBJ_KIND of the things to carry that are not DKC1 barrels
 DEF KIND_THROWABLE EQU $0f
 ; of the ropes with a handler of their own (Dkc2_RopeReady)
 DEF KIND_ROPES EQU $10
+; of the ropes of ghosts (Dkc2_RopeReady, Kong_OnRope)
+DEF KIND_GHOSTROPE EQU $13
 ; of Kleever's hooks (Dkc2_RopeReady)
 DEF KIND_BOSSHOOK EQU $12
 ; of the steam that carries balloons (Dkc2_IsOverSteam)

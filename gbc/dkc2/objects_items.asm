@@ -159,7 +159,7 @@ Dkc2_ReleaseChestItem::
 	cp CHEST_CANNONBALL
 	jr z, .fly
 	cp CHEST_DK_BARREL
-	jr z, .fly
+	jr nc, .fly
 	ld hl, ObjInit_ChestItem
 .fly:
 	call ApplyObjInit
@@ -167,7 +167,7 @@ Dkc2_ReleaseChestItem::
 	cp CHEST_CANNONBALL
 	jr z, .no_room
 	cp CHEST_DK_BARREL
-	jr z, .no_room
+	jr nc, .no_room
 	ldh a, [hScratch2 + 1]
 	field ENTRANCE_FLAG
 	ld [hl], a
@@ -240,6 +240,7 @@ ENDM
 	chest_item Init_DkCoin ; 12
 	chest_item Init_GoldenFeather ; 13
 	chest_item ObjInit_Barrel_9 ; 14
+	chest_item ObjInit_Barrel_10 ; 15
 
 ObjInit_ChestThing:
 	obj_byte OBJ_CONTACT, $00
@@ -499,6 +500,11 @@ Dkc2_NextPrize:
 	field OBJ_ANIM_TIMER
 	ld [hl], $00
 	pop af
+; Gives the object the TNT barrel's palette in place of the one it has.
+Dkc2_SetTNTPalette::
+	ld a, $01
+	jr Dkc2_SetPalette
+
 ; Gives the object the wooden barrel's palette in place of the one it has.
 Dkc2_SetBarrelPalette::
 	ld a, OBJGFX_BARREL_PAL
@@ -1082,7 +1088,13 @@ Dkc2_RopeReady::
 	jr z, .ropes
 	cp KIND_BOSSHOOK
 	jr z, .boss_hook
+	cp KIND_GHOSTROPE
+	jr z, .ghost_rope
 	set_state Rope
+	ret
+
+.ghost_rope:
+	set_state W5_GhostRope
 	ret
 
 .boss_hook:
