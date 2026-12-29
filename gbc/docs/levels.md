@@ -16,7 +16,7 @@ levels for the engine. `dkc2/levels.mk` runs it for the rooms in
 | `dkc2/levels_data.asm` | level table, starts, descriptors, songs, empty object lists |
 | `dkc2/levels_rom0.inc` | map loading and scrolling, instead of the first game's in bank 0 |
 | `dkc2/levels_terrain.inc` | finding the ground, for rooms that are higher than the first game's |
-| `dkc2/levels_left_out.inc` | stands in for the first game's level data in banks $90-$9F |
+| `dkc2/levels_left_out.inc` | stands in for the entrances of the first game's levels, which are left out |
 | `dkc2/levels.inc` | banks and RAM |
 
 Everything has the GBA's size: one GBA pixel is one GBC pixel, and a room's
@@ -272,9 +272,12 @@ screen, frame by frame, away from the limits):
 
 ## ROM
 
-Banks: $CC data; part of $57 the water; $CD-$DF, $76-$7D and $90-$9F tiles, blocks, terrain and maps
-(`RUNS` in `levels_convert.py`). $90-$9F held levels of the first game; their
-files are left out of this build (`IF !DEF(DKC2)`).
+Banks: $CC data; part of $57 the water; tiles, blocks, terrain and maps in
+`RUNS` of `levels_convert.py`: $76-$7D, $81-$8A, $90-$9F, $A1, $A2, $A4-$AE,
+$B0-$CB, $CD-$DF and $E0-$EB, 106 banks. Most of them held the first game's
+levels, which are left out of this build (`IF !DEF(DKC2)`), with the part of
+bank $04 that names them: level table, entrances, level descriptions, map
+headers. $EC is free too, but kept for the maps.
 
 `levels_convert.py <directory> --look <rooms>` converts any rooms without
 looking for space in the ROM; `check_NNN.png` in the directory shows the
@@ -297,20 +300,11 @@ rooms:
 The levels of worlds 3 to 7 will take more with their backgrounds: World 2 grew
 by 38%.
 
-What there is for them, in a ROM of 4 MiB:
+Of the 106 banks World 1 leaves 67, and World 2 will leave 30: a part of World 3,
+if enemies, music and pictures of later worlds need none of it.
 
-| | Banks | Sum |
-|---|---|---|
-| `RUNS` | 43 | 43 |
-| first game's blocks and terrain: $A1, $A2, $A4-$AE, $B0-$CB | 41 | 84 |
-| first game's level maps: $E0-$EC | 13 | 97 |
-| first game's level tiles: $81-$8A | 10 | 107 |
-
-The last three rows are still in the ROM. In the sources only the first game's
-map headers in bank $04 name them, and this build does not load those; leaving
-them out was not tried. Then Worlds 1 and 2 fit (76 of 107) with 31 banks left:
-a part of World 3, if enemies, music and pictures of later worlds need none of
-it. Without them World 2 does not fit: 4 banks are free.
+More could be freed: in banks $0B, $0C, $06 and $80 the first game's object lists,
+camera regions and object palettes of levels are named by nothing any more.
 
 All worlds need a ROM of 8 MiB, or much plainer pictures. The MBC5 can address
 512 banks, but the engine writes only the low 8 bits of a bank number.
