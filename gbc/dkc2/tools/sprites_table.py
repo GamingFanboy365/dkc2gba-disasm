@@ -377,6 +377,10 @@ GROUPS = [
     Group("Zinger", 330, ["YELLOW"], {
         "Fly": "h:ZINGER s:2 | 1:0-7", "Turn": turn(3, 2, 1, "Fly"), "Defeated": "s:4 0:0-4",
     }, own="BLUE", letters=("DDDLlDLBLDgyyyL", {10: 0.8}), cls="Zinger"),
+    # the one that a jump on its back does not defeat: only the colours differ
+    Group("ZingerRed", 330, ["RED"], {
+        "Fly": "h:ZINGER s:2 | 1:0-7", "Turn": turn(3, 2, 1, "Fly"), "Defeated": "s:4 0:0-4",
+    }, own="BLUE", letters=("DDDLlDLBLDrrrTL", {10: 0.8}), cls="Zinger"),
     Group("Flitter", 306, [], {
         "Fly": "h:FLITTER s:1 | 0:0-7", "Turn": "h:FLITTER s:2 2:0-7 flip ! >Fly", "Defeated": "s:2 1:0-2 s:5 | 1:3-11/2",
     }, own="BLUE", letters=("BBllLLLBBlllLLL", {}), cls="Flitter"),

@@ -1,168 +1,111 @@
 ; Donkey Kong Country 2: every animation, frame, palette and hitbox the
-; objects use, in one place. Entries marked "stand-in" show DKC1 sprites until
-; the DKC2 ones are there; point them at Anim_Dkc2_*, Frame_Dkc2_* to change.
+; objects use, in one place. The names Anim_Dkc2_*, PAL_* and HITBOX_* are the
+; sprite converter's (docs/sprites.md).
 ;
 ;   OBJGFX_x_WALK      animation script, loops
 ;   OBJGFX_x_TURN      flips the object with anim_xor_attr $20, ends in
 ;                      anim_clear_flag and a jump to the walk script;
 ;                      0 = the object is flipped at once
-;   OBJGFX_x_DEFEATED  animation script, loops while the enemy falls
+;   OBJGFX_x_DEFEATED  animation script while the enemy falls
 ;   OBJGFX_x_PAL       palette number (OBJ_PALETTE)
-;   OBJGFX_x_BOX       hitbox number (Hitboxes in bank 9)
+;   OBJGFX_x_BOX       hitbox number; the scripts set it as well
 
 IF !DEF(OBJECTS_GFX_INC)
 DEF OBJECTS_GFX_INC EQU 1
 
-; Neek (stand-in: Gnawty)
-DEF OBJGFX_NEEK_WALK     EQUS "Anim_Gnawty_1"
-DEF OBJGFX_NEEK_TURN     EQUS "Anim_Obj_TurnAround_2"
-DEF OBJGFX_NEEK_DEFEATED EQUS "Anim_Enemy_HandleContact_3"
-DEF OBJGFX_NEEK_PAL      EQU $08
-DEF OBJGFX_NEEK_BOX      EQU $42
+INCLUDE "dkc2/sprites.inc"
 
-; Klomp (stand-in: Klump)
-DEF OBJGFX_KLOMP_WALK     EQUS "Anim_Klump_1"
-DEF OBJGFX_KLOMP_TURN     EQUS "Anim_Obj_TurnAround_3"
-DEF OBJGFX_KLOMP_DEFEATED EQUS "Anim_Klump_Touch_1"
-DEF OBJGFX_KLOMP_PAL      EQU $08
-DEF OBJGFX_KLOMP_BOX      EQU $40
+; gfx name, script
+MACRO gfx
+	DEF OBJGFX_\1 EQUS "Anim_Dkc2_\2"
+ENDM
+; gfx_enemy name, group, walk script, turn script, palette
+MACRO gfx_enemy
+	gfx \1_WALK, \2_\3
+	gfx \1_TURN, \2_\4
+	gfx \1_DEFEATED, \2_Defeated
+	DEF OBJGFX_\1_PAL EQU PAL_DKC2_\5
+	IF DEF(HITBOX_DKC2_\1)
+		DEF OBJGFX_\1_BOX EQU HITBOX_DKC2_\1
+	ENDC
+ENDM
 
-; Kruncha (stand-in: Krusha)
-DEF OBJGFX_KRUNCHA_WALK     EQUS "Anim_Krusha2_1"
-DEF OBJGFX_KRUNCHA_TURN     EQUS "Anim_Obj_TurnAround_6"
-DEF OBJGFX_KRUNCHA_DEFEATED EQUS "Anim_Enemy_HandleContact_11"
-DEF OBJGFX_KRUNCHA_PAL      EQU $09
-DEF OBJGFX_KRUNCHA_BOX      EQU $47
-DEF OBJGFX_KRUNCHA_GETANGRY EQUS "Anim_Krusha2_1" ; 83 frames, on the spot
-DEF OBJGFX_KRUNCHA_ANGRY    EQUS "Anim_Krusha2_1" ; walk
+DEF OBJGFX_ZINGERRED_BOX EQU HITBOX_DKC2_ZINGER
+	gfx_enemy NEEK, Neek, Walk, Turn, GREY
+	gfx_enemy KLOMP, Klomp, Walk, Turn, GREEN
+	gfx_enemy KRUNCHA, Kruncha, Walk, Turn, TEAL
+	gfx KRUNCHA_GETANGRY, Kruncha_GetAngry ; 69 frames
+	gfx KRUNCHA_ANGRY, Kruncha_Walk
+	gfx_enemy KABOING, Kaboing, Wait, Turn, YELLOW
+	gfx KABOING_JUMP, Kaboing_Launch
+	gfx KABOING_LAND, Kaboing_Land
+	gfx_enemy CLICKCLACK, ClickClack, Walk, Turn, VIOLET
+	gfx CLICKCLACK_BACK, ClickClack_FlipOver ; stays on its back
+	gfx CLICKCLACK_HELD, ClickClack_Held
+	gfx_enemy KLOBBER, Klobber, Run, Turn, GREEN
+	gfx KLOBBER_POPOUT, Klobber_PopOut     ; 48 frames
+	gfx KLOBBER_WITHDRAW, Klobber_Withdraw ; 48 frames
+	gfx KLOBBER_BARREL, Klobber_Hidden
+	gfx KLINGER_WALK, Klinger_Climb
+	DEF OBJGFX_KLINGER_TURN EQUS "0"
+	gfx KLINGER_DEFEATED, Klinger_Defeated
+	DEF OBJGFX_KLINGER_PAL EQU PAL_DKC2_GREEN
+	DEF OBJGFX_KLINGER_BOX EQU HITBOX_DKC2_KLINGER
+	gfx KLINGER_SLIDE, Klinger_SlideDown
+	gfx KLINGER_GRAB, Klinger_Climb
+	gfx_enemy ZINGER, Zinger, Fly, Turn, BLUE
+	gfx_enemy ZINGERRED, ZingerRed, Fly, Turn, BLUE
+	gfx_enemy FLITTER, Flitter, Fly, Turn, BLUE
+	gfx_enemy FLOTSAM, Flotsam, Swim, Turn, BLUE
+	gfx_enemy LOCKJAW, Lockjaw, Swim, Turn, YELLOW
+	gfx LOCKJAW_BACKUP, Lockjaw_BackUp
+	gfx LOCKJAW_LUNGE, Lockjaw_Lunge
+	gfx SHURI_WALK, Shuri_Fly
+	DEF OBJGFX_SHURI_TURN EQUS "0"
+	gfx SHURI_DEFEATED, Shuri_Defeated
+	DEF OBJGFX_SHURI_PAL EQU PAL_DKC2_YELLOW
+	DEF OBJGFX_SHURI_BOX EQU HITBOX_DKC2_SHURI
 
-; Kaboing (stand-in: Klump). WALK = waiting
-DEF OBJGFX_KABOING_WALK     EQUS "Anim_Klump_1"
-DEF OBJGFX_KABOING_TURN     EQUS "0"
-DEF OBJGFX_KABOING_DEFEATED EQUS "Anim_Klump_Touch_1"
-DEF OBJGFX_KABOING_PAL      EQU $09
-DEF OBJGFX_KABOING_BOX      EQU $43
-DEF OBJGFX_KABOING_JUMP EQUS "Anim_Klump_1" ; in the air
-DEF OBJGFX_KABOING_LAND EQUS "Anim_Klump_1" ; 10 frames
+; gfx_item name, script, palette, hitbox
+MACRO gfx_item
+	gfx \1_ANIM, \2
+	DEF OBJGFX_\1_PAL EQU PAL_DKC2_\3
+	DEF OBJGFX_\1_BOX EQU HITBOX_DKC2_\4
+ENDM
 
-; Click-Clack (stand-in: Army). DEFEATED also shows it on its back
-DEF OBJGFX_CLICKCLACK_WALK     EQUS "Anim_Army_1"
-DEF OBJGFX_CLICKCLACK_TURN     EQUS "Anim_Obj_TurnAround_4"
-DEF OBJGFX_CLICKCLACK_DEFEATED EQUS "Anim_Army_Touch_1"
-DEF OBJGFX_CLICKCLACK_PAL      EQU $07
-DEF OBJGFX_CLICKCLACK_BOX      EQU $46
-DEF OBJGFX_CLICKCLACK_BACK  EQUS "Anim_Army_Touch_1" ; on its back, also carried and sliding
+	gfx_item BANANACOIN, BananaCoin_Spin, YELLOW, BANANACOIN
+	gfx_item KREMKOIN, Kremkoin_Spin, YELLOW, KREMKOIN
+	gfx_item DKCOIN, DkCoin_Spin, YELLOW, DKCOIN
+	gfx_item FEATHER, GoldenFeather_Float, YELLOW, FEATHER
+	gfx_item BUNCH, BananaBunch_Spin, YELLOW, BUNCH
+	gfx_item BALLOONRED, BalloonRed_Float, YELLOW, BALLOON
+	gfx_item BALLOONGREEN, BalloonGreen_Float, GREEN, BALLOON
+	gfx_item BALLOONBLUE, BalloonBlue_Float, BLUE, BALLOON
+	gfx_item LETTERK, KongLetter_K, YELLOW, LETTER
+	gfx_item LETTERO, KongLetter_O, YELLOW, LETTER
+	gfx_item LETTERN, KongLetter_N, YELLOW, LETTER
+	gfx_item LETTERG, KongLetter_G, YELLOW, LETTER
+	gfx_item TARGET, LevelTarget_Plate, BLUE, TARGET
+	gfx TARGET_HIT, LevelTarget_Hit
+	gfx TARGET_POLE, LevelTarget_Pole
+	gfx_item CRATE, Crate_Stand, YELLOW, CRATE
+	gfx CRATE_HELD, Crate_Held
+	gfx_item CHEST, Chest_Stand, YELLOW, CHEST
+	gfx_item CANNONBALL, Cannonball_Lie, GREY, CANNONBALL
+	gfx_item BONUSBARREL, BonusBarrel_Stand, YELLOW, CANNON
+	gfx_item WARPBARREL, WarpBarrel_Stand, YELLOW, CANNON
+	gfx_item INVINCIBLE, InvincibilityBarrel_Stand, YELLOW, CANNON
+	gfx_item KONGCANNON, KongCannon_Stand, GREY, KONGCANNON
+	gfx_item HOOK, Hook_Hang, GREY, HOOK
+	gfx_item CRATE_RAMBI, AnimalCrate_Rambi, YELLOW, ANIMALCRATE
+	gfx_item CRATE_ENGUARDE, AnimalCrate_Enguarde, YELLOW, ANIMALCRATE
+DEF OBJGFX_CANNON_PAL EQU PAL_DKC2_YELLOW
 
-; Klobber (stand-in: Klaptrap)
-DEF OBJGFX_KLOBBER_WALK     EQUS "Anim_StompBonus_Klaptrap_Walk_1"
-DEF OBJGFX_KLOBBER_TURN     EQUS "0"
-DEF OBJGFX_KLOBBER_DEFEATED EQUS "Anim_Klaptrap_Touch_1"
-DEF OBJGFX_KLOBBER_PAL      EQU $09
-DEF OBJGFX_KLOBBER_BOX      EQU $39
-DEF OBJGFX_KLOBBER_POPOUT   EQUS "Anim_StompBonus_Klaptrap_Walk_1" ; 48 frames
-DEF OBJGFX_KLOBBER_WITHDRAW EQUS "Anim_StompBonus_Klaptrap_Walk_1" ; 48 frames
-DEF OBJGFX_KLOBBER_BARREL   EQUS "Anim_Barrel_Stand"
-DEF OBJGFX_KLOBBER_BARREL_PAL EQU $01
-
-; Klinger (stand-in: Kritter's jump). WALK = climbing
-DEF OBJGFX_KLINGER_WALK     EQUS "Anim_Kritter_JumpStart_1"
-DEF OBJGFX_KLINGER_TURN     EQUS "0"
-DEF OBJGFX_KLINGER_DEFEATED EQUS "Anim_Enemy_HandleContact_1"
-DEF OBJGFX_KLINGER_PAL      EQU $08
-DEF OBJGFX_KLINGER_BOX      EQU $28
-DEF OBJGFX_KLINGER_SLIDE EQUS "Anim_Kritter_JumpStart_1"
-DEF OBJGFX_KLINGER_GRAB  EQUS "Anim_Kritter_JumpStart_1" ; 24 frames
-
-; Zinger (DKC1's)
-DEF OBJGFX_ZINGER_WALK     EQUS "Anim_Zinger_1"
-DEF OBJGFX_ZINGER_TURN     EQUS "0"
-DEF OBJGFX_ZINGER_DEFEATED EQUS "Anim_Zinger_Touch_1"
-DEF OBJGFX_ZINGER_PAL      EQU $0a
-DEF OBJGFX_ZINGER_BOX      EQU $35
-DEF OBJGFX_ZINGER_RED_PAL EQU $0b
-
-; Flitter (stand-in: Mini-Necky)
-DEF OBJGFX_FLITTER_WALK     EQUS "Anim_MiniNecky_1"
-DEF OBJGFX_FLITTER_TURN     EQUS "0"
-DEF OBJGFX_FLITTER_DEFEATED EQUS "Anim_Enemy_HandleContact_9"
-DEF OBJGFX_FLITTER_PAL      EQU $07
-DEF OBJGFX_FLITTER_BOX      EQU $34
-
-; Flotsam (stand-in: Bitesize), Lockjaw (Chomps Jr), Shuri (Squidge)
-DEF OBJGFX_FLOTSAM_WALK     EQUS "Anim_Bitesize_1"
-DEF OBJGFX_FLOTSAM_TURN     EQUS "0"
-DEF OBJGFX_FLOTSAM_DEFEATED EQUS "Anim_Bitesize_1"
-DEF OBJGFX_FLOTSAM_PAL      EQU $13
-DEF OBJGFX_FLOTSAM_BOX      EQU $36
-DEF OBJGFX_LOCKJAW_WALK     EQUS "Anim_ChompsJr_1"
-DEF OBJGFX_LOCKJAW_TURN     EQUS "0"
-DEF OBJGFX_LOCKJAW_DEFEATED EQUS "Anim_ChompsJr_1"
-DEF OBJGFX_LOCKJAW_PAL      EQU $14
-DEF OBJGFX_LOCKJAW_BOX      EQU $44
-DEF OBJGFX_LOCKJAW_BACKUP   EQUS "Anim_ChompsJr_1"
-DEF OBJGFX_LOCKJAW_LUNGE    EQUS "Anim_ChompsJr_1"
-DEF OBJGFX_SHURI_WALK     EQUS "Anim_Squidge_1"
-DEF OBJGFX_SHURI_TURN     EQUS "0"
-DEF OBJGFX_SHURI_DEFEATED EQUS "Anim_Squidge_1"
-DEF OBJGFX_SHURI_PAL      EQU $17
-DEF OBJGFX_SHURI_BOX      EQU $3a
-
-; Items (stand-ins: DKC1's bonus coin and animal tokens)
-DEF OBJGFX_BANANACOIN_SPIN EQUS "Anim_AnimalToken_5"
-DEF OBJGFX_BANANACOIN_PAL  EQU $00
-DEF OBJGFX_BANANACOIN_BOX  EQU $01
-DEF OBJGFX_KREMKOIN_SPIN   EQUS "Anim_HUD_Items_Hidden_3"
-DEF OBJGFX_KREMKOIN_PAL    EQU $00
-DEF OBJGFX_KREMKOIN_BOX    EQU $01
-DEF OBJGFX_DKCOIN_SPIN     EQUS "Anim_AnimalToken_7"
-DEF OBJGFX_DKCOIN_PAL      EQU $00
-DEF OBJGFX_DKCOIN_BOX      EQU $01
-DEF OBJGFX_FEATHER_SPIN    EQUS "Anim_AnimalToken_3"
-DEF OBJGFX_FEATHER_PAL     EQU $00
-DEF OBJGFX_FEATHER_BOX     EQU $01
-; the prizes over the level target also use these
-DEF OBJGFX_BUNCH_SPIN      EQUS "Anim_StompBonus_Bananas_1"
-DEF OBJGFX_BUNCH_PAL       EQU $00
-DEF OBJGFX_BALLOON_FLOAT   EQUS "Anim_ExtraLifeBalloon_1"
-DEF OBJGFX_BALLOON_RED_PAL EQU $04
-DEF OBJGFX_LETTER_G_FRAME  EQUS "Frame_Letter_G"
-DEF OBJGFX_LETTER_PAL      EQU $00
-
-; Level target (stand-in: tire)
-DEF OBJGFX_TARGET_PLATE EQUS "Anim_Tire_1"
-DEF OBJGFX_TARGET_FRAME EQU 0
-DEF OBJGFX_TARGET_PAL   EQU $03
-DEF OBJGFX_TARGET_BOX   EQU $32
-
-; Things to carry: lying there, and in the hands or thrown (stand-ins: TNT and steel barrel)
-DEF OBJGFX_CRATE_STAND      EQUS "Anim_TNTBarrel_Stand"
-DEF OBJGFX_CRATE_HELD       EQUS "Anim_TNTBarrel_Held"
-DEF OBJGFX_CRATE_PAL        EQU $01
-DEF OBJGFX_CHEST_STAND      EQUS "Anim_SteelKeg_Stand"
-DEF OBJGFX_CHEST_HELD       EQUS "Anim_SteelKeg_Held"
-DEF OBJGFX_CHEST_PAL        EQU $01
-DEF OBJGFX_CANNONBALL_STAND EQUS "Anim_SteelKeg_Stand"
-DEF OBJGFX_CANNONBALL_HELD  EQUS "Anim_SteelKeg_Held"
-DEF OBJGFX_CANNONBALL_PAL   EQU $03
-
-; Barrels in the air (stand-ins: DK and star barrel) and Kong's cannon
-DEF OBJGFX_BONUSBARREL_STAND EQUS "Anim_DKBarrel_Stand"
-DEF OBJGFX_BONUSBARREL_PAL   EQU $01
-DEF OBJGFX_WARPBARREL_STAND  EQUS "Anim_DKBarrel_Stand"
-DEF OBJGFX_WARPBARREL_PAL    EQU $03
-DEF OBJGFX_INVINCIBLE_STAND  EQUS "Anim_Player_EnterInBarrel_1"
-DEF OBJGFX_INVINCIBLE_PAL    EQU $01
-DEF OBJGFX_KONGCANNON_STAND  EQUS "Anim_DKBarrel_Stand"
-DEF OBJGFX_KONGCANNON_PAL    EQU $03
-
-; DKC1's barrel cannon and animal crate
-DEF OBJGFX_BARRELCANNON_PAL EQU $01
-DEF OBJGFX_ANIMALCRATE_PAL  EQU $00
-DEF OBJGFX_ANIMALCRATE_BOX  EQU $0a
-
-; Hook (stand-in: banana letter G)
-DEF OBJGFX_HOOK_FRAME EQUS "Frame_Letter_G"
-DEF OBJGFX_HOOK_PAL   EQU $00
+; one picture is enough for these
+DEF OBJGFX_CRATE_RAMBI_FRAME    EQUS "Frame_Dkc2_AnimalCrate_Rambi_1"
+DEF OBJGFX_CRATE_ENGUARDE_FRAME EQUS "Frame_Dkc2_AnimalCrate_Enguarde_1"
+DEF OBJGFX_CRATE_BREAK          EQUS "Anim_Dkc2_AnimalCrate_Break"
+DEF OBJGFX_HOOK_FRAME           EQUS "Frame_Dkc2_Hook_Hang_1"
 
 ; Sounds for wSFXQueue + 1. BUNCH and TARGET are DKC1's.
 DEF OBJGFX_SFX_COIN     EQU SFX_DKC2_COIN + 1

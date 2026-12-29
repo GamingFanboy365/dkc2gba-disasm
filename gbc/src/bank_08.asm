@@ -3392,6 +3392,11 @@ BarrelCannon_SnapAngle::
 	ret
 
 
+IF DEF(DKC2)
+BarrelCannon_SetFrame::
+	rst_farcall Dkc2_SetCannonFrame
+	ret
+ELSE
 BarrelCannon_SetFrame::
 	ld hl, wObjects + OBJ_ANIM_WORD
 	add hl, bc
@@ -3427,6 +3432,7 @@ FrameTable_BarrelCannon_SetFrame::
 	dw Frame_BarrelCannon_SetFrame_5, Frame_BarrelCannon_SetFrame_6, Frame_BarrelCannon_SetFrame_7, Frame_BarrelCannon_SetFrame_8
 	dw Frame_BarrelCannon_SetFrame_9, Frame_BarrelCannon_SetFrame_10, Frame_BarrelCannon_SetFrame_11, Frame_BarrelCannon_SetFrame_12
 	dw Frame_BarrelCannon_SetFrame_13, Frame_BarrelCannon_SetFrame_14, Frame_BarrelCannon_SetFrame_15, Frame_BarrelCannon_SetFrame_16
+ENDC
 
 BarrelCannon_Move::
 	call TurnAtRangeLimit

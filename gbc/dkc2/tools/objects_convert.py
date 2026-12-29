@@ -279,9 +279,9 @@ class Converter:
             return FLAG_KREMKOIN + ({r: k for k, r in enumerate(BONUS.get(self.level, ()))}.get(self.room.n, 0))
 
         if 4 <= cls <= 9:
-            simple("ObjInit_ExtraLifeBalloon_%d" % {4: 8, 5: 10, 6: 11, 7: 12, 8: 14, 9: 15}[cls])
+            simple("Init_Balloon" + ("RED", "GREEN", "BLUE")[(cls - 4) % 3] + ("_Flying" if cls < 7 else ""))
         elif 10 <= cls <= 13:
-            simple("ObjInit_KongLetter_%d" % (cls + 2))
+            simple("Init_Letter" + "KONG"[cls - 10])
         elif cls == 14:
             simple("ObjInit_StarBarrel")
         elif cls in (17, 19, 20, 42, 45):
@@ -314,7 +314,7 @@ class Converter:
             if p[0] == 1:
                 self.missing["Rattly's crate"] += 1
                 return
-            self.add(name, x, y, "Init_AnimalCrate", ("obj_byte", "CRATE_ANIMAL", p[0]))
+            self.add(name, x, y, "Init_EnguardeCrate" if p[0] == 2 else "Init_RambiCrate")
         elif cls == 68:
             simple("Init_InvincibilityBarrel")
         elif cls == 85:
@@ -410,7 +410,13 @@ class Converter:
         # the engine gives both axes the whole speed when it shoots at 45 degrees
         v = round(full * 0.707) if aim % 4 == 2 and options != 0x40 else full
         camera = {0: 0x8650, 4: 0x731E, 8: 0x0A50, 12: 0x731E + 0x64}.get(aim, 0x731E if aim < 8 else 0x7381)
-        self.add(name, x, y, "Init_BarrelCannon",
+        base = "Init_BarrelCannon"
+        if cls == 38:                                 # pictures to the right are turned round for the left
+            options |= 0x10
+            base = "Init_ArrowBarrel"
+            frame = "Frame_Dkc2_ArrowBarrel_%s_1" % ("Up", "UpRight", "Right", "DownRight", "Down")[min(p[1], 8 - p[1])]
+            move = [("obj_word", "OBJ_FRAME", frame)] + ([("obj_byte", "OBJ_OAM_ATTR", "$20")] if p[1] > 4 else [])
+        self.add(name, x, y, base,
                  ("obj_byte", "CANNON_OPTIONS", options), ("obj_byte", "CANNON_AIM", (rest << 4 | aim) & 255),
                  ("obj_byte", "CANNON_TURN_SPEED", turn), ("obj_word", "CANNON_LAUNCH_SPEED", v),
                  ("obj_byte", "CANNON_COAST_TIME", coast), ("obj_byte", "CANNON_LOCK_TIME", lock),

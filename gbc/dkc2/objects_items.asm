@@ -158,18 +158,18 @@ MACRO chest_item ; list, 0 to fill up
 	db BANK(\1), 0
 ENDM
 .lists:
-	chest_item ObjInit_BananaBunch_6 ; 0: not used
+	chest_item Init_BananaBunch ; 0: not used
 	chest_item Init_Kremkoin ; 1
 	chest_item Init_BananaCoin ; 2
-	chest_item ObjInit_BananaBunch_6 ; 3
-	chest_item ObjInit_ExtraLifeBalloon_12 ; 4 red
-	chest_item ObjInit_ExtraLifeBalloon_14 ; 5 green
-	chest_item ObjInit_ExtraLifeBalloon_15 ; 6 blue
+	chest_item Init_BananaBunch ; 3
+	chest_item Init_BalloonRED ; 4 red
+	chest_item Init_BalloonGREEN ; 5 green
+	chest_item Init_BalloonBLUE ; 6 blue
 	chest_item Init_Kremkoin ; 7
-	chest_item ObjInit_KongLetter_12 ; 8 K
-	chest_item ObjInit_KongLetter_13 ; O
-	chest_item ObjInit_KongLetter_14 ; N
-	chest_item ObjInit_KongLetter_15 ; G
+	chest_item Init_LetterK ; 8 K
+	chest_item Init_LetterO ; O
+	chest_item Init_LetterN ; N
+	chest_item Init_LetterG ; G
 
 ObjInit_ChestItem:
 	obj_byte OBJ_CONTACT, $00
@@ -190,11 +190,30 @@ Dkc2_FlyingItem::
 	jr z, .draw
 	set_state Dkc2_LandedItem
 .draw:
-	field OBJ_ANIM + 1
-	ld a, [hl]
-	or a
-	call nz, AnimateObject ; letters have only a frame
+	call AnimateObject
 	call DespawnIfOutOfRange
+	jp NextObject
+
+; KONG letter: only there if it was not found before. DKC1's (KongLetter in
+; bank $0A) has one picture, this one turns.
+Dkc2_Letter::
+	ld a, $04
+	ldh [rSVBK], a
+	ld a, [wLevel]
+	add a, a
+	add a, a
+	ld e, a
+	ld d, HIGH(wBonusesFound)
+	ld a, [de]
+	field LETTER_BIT
+	and [hl]
+	jr nz, .found
+	set_byte OBJ_COLLISION, $02
+	set_state Dkc2_LandedItem
+	jr Dkc2_FlyingItem.draw
+
+.found:
+	call DeleteObject
 	jp NextObject
 
 Dkc2_LandedItem::
@@ -219,16 +238,12 @@ DEF TARGET_BALLOON     EQU 1
 DEF TARGET_BANANA_COIN EQU 2
 DEF TARGET_LETTER_G    EQU 3
 
-; What each prize looks like: script or 0, frame or 0, palette
+; What each prize looks like: script, palette
 Dkc2_PrizeLooks:
-	dw OBJGFX_BUNCH_SPIN, 0
-	db OBJGFX_BUNCH_PAL, 0, 0, 0
-	dw OBJGFX_BALLOON_FLOAT, 0
-	db OBJGFX_BALLOON_RED_PAL, 0, 0, 0
-	dw OBJGFX_BANANACOIN_SPIN, 0
-	db OBJGFX_BANANACOIN_PAL, 0, 0, 0
-	dw 0, OBJGFX_LETTER_G_FRAME
-	db OBJGFX_LETTER_PAL, 0, 0, 0
+	dw OBJGFX_BUNCH_ANIM, OBJGFX_BUNCH_PAL
+	dw OBJGFX_BALLOONRED_ANIM, OBJGFX_BALLOONRED_PAL
+	dw OBJGFX_BANANACOIN_ANIM, OBJGFX_BANANACOIN_PAL
+	dw OBJGFX_LETTERG_ANIM, OBJGFX_LETTERG_PAL
 
 ; Prizes of the rooms, in the order they appear.
 Dkc2_Prizes_Bananas:: ; rooms 1-4
@@ -300,10 +315,7 @@ Dkc2_TargetPrize::
 	ld [hl], 64
 	call Dkc2_NextPrize
 .draw:
-	field OBJ_ANIM + 1
-	ld a, [hl]
-	or a
-	call nz, AnimateObject
+	call AnimateObject
 	jp NextObject
 
 .delete:
@@ -340,38 +352,23 @@ Dkc2_NextPrize:
 	call Dkc2_GetPrize
 	add a, a
 	add a, a
-	add a, a
 	add a, LOW(Dkc2_PrizeLooks)
 	ld l, a
 	adc a, HIGH(Dkc2_PrizeLooks)
 	sub l
 	ld h, a
-	push hl
 	ld a, [hli]
-	ld d, [hl]
 	ld e, a
+	ld a, [hli]
+	ld d, a
+	ld a, [hl]
+	push af
 	field OBJ_ANIM
 	ld a, e
 	ld [hli], a
 	ld [hl], d
 	field OBJ_ANIM_TIMER
 	ld [hl], $00
-	pop hl
-	inc hl
-	inc hl
-	ld a, [hli]
-	ld e, a
-	ld a, [hli]
-	ld d, a
-	or e
-	ld a, [hl]
-	push af
-	jr z, .no_frame
-	field OBJ_FRAME
-	ld a, e
-	ld [hli], a
-	ld [hl], d
-.no_frame:
 	pop af
 ; Gives the object palette a in place of the one it has.
 Dkc2_SetPalette:
@@ -1100,3 +1097,44 @@ Dkc2_RopeReady::
 .hang_rope:
 	set_state Dkc2_HangRope
 	ret
+
+
+; ---------------------------------------------------------------------------
+; Barrel cannons: the picture for the angle in OBJ_ANIM_WORD (bits 4-7).
+; CANNON_OPTIONS: bit 3 = shoots by itself, bit 4 = arrow barrel, whose
+; picture stays. For DKC1's BarrelCannon (bank $08).
+Dkc2_SetCannonFrame::
+	field OBJ_ANIM_WORD
+	ld a, [hl]
+	and $f0
+	rrca
+	rrca
+	rrca
+	field CANNON_OPTIONS
+	bit 4, [hl]
+	ret nz
+	bit 3, [hl]
+	jr z, .got_index
+	add a, 2 * 16
+.got_index:
+	add a, LOW(.frames)
+	ld l, a
+	adc a, HIGH(.frames)
+	sub l
+	ld h, a
+	ld a, [hli]
+	ld e, a
+	ld d, [hl]
+	field OBJ_FRAME
+	ld a, e
+	ld [hli], a
+	ld [hl], d
+	ret
+
+.frames:
+FOR N, 1, 17
+	dw Frame_Dkc2_BarrelCannon_Turn_{d:N}
+ENDR
+FOR N, 1, 17
+	dw Frame_Dkc2_AutoBarrel_Turn_{d:N}
+ENDR

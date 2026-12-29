@@ -2,10 +2,14 @@
 #   make dkc2 OBJECTS_TEST=1   every level gets the test arrangement in
 #                              dkc2/objects_test.inc instead of its own objects
 OBJECTS_GEN := build/gen/objects
-DKC2_STAMPS += $(OBJECTS_GEN)/config.inc $(OBJECTS_GEN)/levels.inc
+DKC2_STAMPS += $(OBJECTS_GEN)/config.inc $(OBJECTS_GEN)/levels.inc $(OBJECTS_GEN)/banana.2bpp
 
 $(OBJECTS_GEN)/levels.inc: dkc2/tools/objects_convert.py ../symbols/us.sym | $(GBA_ROM)
 	$(PYTHON) dkc2/tools/objects_convert.py $(GBA_ROM) $(@D)
+
+$(OBJECTS_GEN)/banana.2bpp: dkc2/tools/objects_tiles.py build/gen/sprites/.stamp
+	@mkdir -p $(@D)
+	$(PYTHON) dkc2/tools/objects_tiles.py build/gen/sprites/frames.json $@
 
 # config.inc changes only when the setting does
 .PHONY: objects-config

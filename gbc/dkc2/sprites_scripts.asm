@@ -59,3 +59,13 @@ ENDM
 	ridden_script Enguarde_1, Enguarde, Swim
 	ridden_script Enguarde_3, Enguarde, Turn
 	ridden_script Enguarde_Stab, Enguarde, Attack
+
+
+; The cannonball that is carried and thrown does not turn (objects_main.asm).
+AnimData_Dkc2_Cannonball_Lie:
+	DEF Anim_Dkc2_Cannonball_Lie EQU AnimData_Dkc2_Cannonball_Lie + $8000
+	EXPORT Anim_Dkc2_Cannonball_Lie
+	anim_hitbox HITBOX_DKC2_CANNONBALL
+.loop:
+	anim_frame Frame_Dkc2_Cannonball_Fly_1
+	anim_jump .loop + $8000
