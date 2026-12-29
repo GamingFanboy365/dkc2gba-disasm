@@ -105,6 +105,34 @@ Init_Kaboom::
 	obj_byte KLOBBER_STEALS, KLOBBER_IS_KABOOM
 	obj_end
 
+; small animals of World 5 that nothing happens to
+Init_Bird::
+	obj_include Init_Flyer
+	obj_handler Dkc2_Flyer
+	obj_byte OBJ_COLLISION, $00
+	obj_byte OBJ_LAYER, $02
+	obj_byte OBJ_PALETTE, PAL_DKC2_BIRD
+	obj_word OBJ_ANIM, OBJGFX_BIRD_ANIM
+	obj_end
+
+Init_Spider::
+	obj_include Init_Walker
+	obj_handler Dkc2_Walker
+	obj_byte OBJ_COLLISION, $00
+	obj_byte OBJ_LAYER, $02
+	obj_byte OBJ_PALETTE, PAL_DKC2_BROWN
+	obj_word OBJ_ANIM, OBJGFX_SPIDER_ANIM
+	obj_end
+
+Init_Butterfly::
+	obj_byte OBJ_FLAGS, $11
+	obj_handler W5_Butterfly
+	obj_byte OBJ_COLLISION, $00
+	obj_byte OBJ_LAYER, $02
+	obj_byte OBJ_PALETTE, PAL_DKC2_VIOLET
+	obj_word OBJ_ANIM, OBJGFX_BUTTERFLY_ANIM
+	obj_end
+
 ; GHOST_TIMER = frames until it comes the first time, GHOST_HIDES, GHOST_HOLDS_FOR
 Init_GhostRope::
 	obj_byte OBJ_FLAGS, $01

@@ -21,6 +21,13 @@ def place(conv, cls, name, right, flags, x, y, p):
                  ("obj_byte", "GHOST_HOLDS_FOR", p[3]))
     elif cls == 67 and p[0] == 5:
         conv.add(name, x, y, "Init_RattlyBarrel", ("obj_byte", "D2_B", "ANIMAL_SQUITTER"), *conv.look(right))
+    elif cls == 269:
+        # 32 lower than on the GBA, whose screen shows more above the Kongs
+        conv.add(name, x, y + 32, "Init_Bird", *conv.patrol(x, y, right, p[1], ("walls", x - 9999, x + 9999)), *conv.look(right))
+    elif cls == 265:
+        conv.walker(name, "Init_Spider", x, y, right, p[3], ("range", p[1], p[2]))
+    elif cls == 271:
+        conv.add(name, x, y, "Init_Butterfly", ("obj_byte", "D2_TIMER", 1))
     elif cls == 101:
         conv.add(name, x, conv.on_ground(name, x, y), "Init_Kaboom", *conv.look(right))
     else:

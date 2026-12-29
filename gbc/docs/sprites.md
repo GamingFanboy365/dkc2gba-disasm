@@ -175,6 +175,9 @@ The number in brackets is how many frames a script has that none before it has.
 | GhostRope (331) | **GhostRope**: `Appear` (8), `Solid` (2) | `STEEL` | - |  |
 | WindZone (148) | **Leaf**: `Turn` (3) | any | - | drawn by hand |
 | Kaboom (316) | **Kaboom**: `Hidden` (1), `PopOut` (11), `Run` (11), `Withdraw`, `Turn` (3), `Defeated` (1) | `KABOOM` | `KLOBBER_HIDDEN`, `KLOBBER` |  |
+| AmbientFlyer (148) | **Bird**: `Fly` (6) | `BIRD` | - |  |
+| AmbientCritter (152) | **Spider**: `Walk` (12) | any | - |  |
+| PathCritter (146) | **Butterfly**: `Fly` (6) | `VIOLET` | - |  |
 <!-- end of names -->
 
 ## How a picture is made
