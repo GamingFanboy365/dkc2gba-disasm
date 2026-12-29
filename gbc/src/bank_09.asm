@@ -3552,6 +3552,9 @@ Player_Hurt::
 
 
 Player_HoldBarrel::
+IF DEF(DKC2)
+	kong_state_stub Kong_HoldBarrel, 254
+ELSE
 	ldh a, [hJoyUsed]
 	bit 1, a
 	jp z, .released_b
@@ -3687,9 +3690,13 @@ Player_HoldBarrel::
 	ld [hl], a
 	call Player_BeginThrow
 	jp .jp_common_update
+ENDC
 
 
 Player_HoldBarrel_InAir::
+IF DEF(DKC2)
+	kong_state_stub Kong_HoldBarrel, 72
+ELSE
 	ldh a, [hJoyUsed]
 	bit 1, a
 	jr z, .throw
@@ -3724,6 +3731,7 @@ Player_HoldBarrel_InAir::
 .throw:
 	call Player_BeginThrow
 	jr .move
+ENDC
 
 
 ObjInit_Player_HoldBarrel::
@@ -3734,6 +3742,9 @@ ObjInit_Player_HoldBarrel::
 	obj_end
 
 Player_LiftBarrel::
+IF DEF(DKC2)
+	kong_state_stub Kong_LiftBarrel, 53
+ELSE
 	ld a, [wPlayer + OBJ_ANIM_FLAGS]
 	rlca
 	jr c, .move
@@ -3761,9 +3772,13 @@ Player_LiftBarrel::
 	ld a, $5e
 	call CheckPlayerContact
 	jp HurtKong_RunAway.common_update
+ENDC
 
 
 Player_ThrowBarrel::
+IF DEF(DKC2)
+	kong_state_stub Kong_ThrowBarrel, 32
+ELSE
 	ld a, [wPlayer + OBJ_ANIM_FLAGS]
 	rlca
 	jr c, .move
@@ -3778,9 +3793,15 @@ Player_ThrowBarrel::
 	ld a, $5e
 	call CheckPlayerContact
 	jp HurtKong_RunAway.common_update
+ENDC
 
 
 Player_ThrowCarried::
+IF DEF(DKC2)
+	rst_farcall Kong_DropCarried
+	ret
+	ds 53 - 5, $00
+ELSE
 	ld hl, wPlayer + PLAYER_HELD_OBJECT
 	push bc
 	ld a, [hli]
@@ -3812,6 +3833,7 @@ Player_ThrowCarried::
 .done:
 	pop bc
 	ret
+ENDC
 
 
 ObjInit_Barrel_Thrown::
@@ -3824,6 +3846,9 @@ ObjInit_Barrel_Thrown::
 	obj_end
 
 Player_PutDownBarrel::
+IF DEF(DKC2)
+	kong_state_stub Kong_PutDownBarrel, 35
+ELSE
 	ld a, [wPlayer + OBJ_ANIM_FLAGS]
 	rlca
 	jr c, .move
@@ -3842,6 +3867,7 @@ Player_PutDownBarrel::
 	ld a, $5e
 	call CheckPlayerContact
 	jp HurtKong_RunAway.common_update
+ENDC
 
 
 Player_PickUp::
@@ -3858,6 +3884,10 @@ Player_PickUp::
 	call SetPlayerAnimation
 	ld a, $01
 	ld [wPlayer + PLAYER_HOLD_KIND], a
+IF DEF(DKC2)
+	rst_farcall Kong_LimitSpeed ; he may be walking
+	ds 11 - 4, $00
+ELSE
 	xor a
 	ld hl, wPlayer + OBJ_XVEL
 	ld [hli], a
@@ -3865,6 +3895,7 @@ Player_PickUp::
 	ld hl, wPlayer + OBJ_TARGET_XVEL
 	ld [hli], a
 	ld [hl], a
+ENDC
 	pop bc
 	ret
 
@@ -6818,8 +6849,12 @@ Barrel_Touch::
 	ldh a, [hJoyHeld]
 	bit 1, a
 	jr z, .jp_next_object
+IF DEF(DKC2)
+	ds 4, $00 ; also while walking into it
+ELSE
 	and $30
 	jr nz, .jp_next_object
+ENDC
 	ld a, [wPlayer + PLAYER_HOLD_KIND]
 	or a
 	jr nz, .jp_next_object
@@ -6939,15 +6974,25 @@ Barrel_PutDown::
 ObjInit_Barrel_Dropped::
 	obj_byte OBJ_BANK, BANK(Barrel_Dropped)
 	obj_word OBJ_HANDLER, Barrel_Dropped
+IF DEF(DKC2)
+	obj_word OBJ_YACCEL, BARREL_FULL_GRAVITY
+	obj_word OBJ_TARGET_YVEL, BARREL_MAX_FALL
+ELSE
 	obj_word OBJ_YACCEL, $0080
 	obj_word OBJ_TARGET_YVEL, $07ff
+ENDC
 	obj_word OBJ_YVEL, $0000
 	obj_end
 
 Barrel_Thrown::
+IF DEF(DKC2)
+	rst_farcall Barrel_Fly
+	ds 10 - 4, $00
+ELSE
 	call UpdateVelocity
 	call ApplyVelocity
 	rst_farcall CollideWithTerrain
+ENDC
 	ld a, $24
 	call CheckPlayerContact
 	ldh a, [hCameraY]
@@ -7038,9 +7083,14 @@ Barrel_Rolling::
 	bit 1, [hl]
 	jr nz, .hit_wall
 .move:
+IF DEF(DKC2)
+	rst_farcall Barrel_Roll
+	ds 10 - 4, $00
+ELSE
 	call UpdateVelocity
 	call ApplyVelocity
 	rst_farcall CollideWithTerrain
+ENDC
 	call AnimateObject
 	call DespawnIfOutOfRange
 	jp NextObject

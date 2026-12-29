@@ -21,7 +21,7 @@ ENDM
 
 KongSpeeds_Walk::
 	kong_speeds KONG_WALK_SPEED, KONG_WALK_ACCEL, KONG_WALK_TURN, KONG_OVER_BRAKE, KONG_BRAKE
-KongSpeeds_Run:
+KongSpeeds_Run::
 	kong_speeds KONG_RUN_SPEED, KONG_RUN_ACCEL, KONG_RUN_TURN, KONG_OVER_BRAKE, KONG_BRAKE
 KongSpeeds_Spin:
 	kong_speeds KONG_SPIN_SPEED, KONG_SPIN_ACCEL, KONG_SPIN_TURN, KONG_OVER_BRAKE, KONG_BRAKE
@@ -452,6 +452,9 @@ Kong_OnGround::
 	ldh a, [hJoyHeld]
 	bit 6, a
 	jr nz, .team_up
+	ld a, [wKongTeam]
+	or a
+	jr nz, .team_up ; the thrown partner still lies about: call him first
 	rst_farcall Player_SwapKongs
 	kong_anim $00
 	jr .move
@@ -621,6 +624,8 @@ Kong_Bounce::
 	ret
 
 .team:
+	ld hl, wKongFlags
+	set KONGF_JUMPED, [hl]
 	ld a, KONG_HOLD_PARTNER ; BouncePlayer has cleared it
 	ld [wPlayer + PLAYER_HOLD_KIND], a
 	kong_state Player_Team

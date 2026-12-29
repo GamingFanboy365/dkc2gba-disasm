@@ -204,7 +204,7 @@ Kong_Team::
 	jp nz, .throw
 	ld a, [wPlayer + OBJ_CONTACT]
 	rrca
-	jr nc, .in_air
+	jr nc, .no_ground
 	ld a, [wPlayer + OBJ_YVEL + 1]
 	rlca
 	jr c, .in_air
@@ -244,10 +244,11 @@ Kong_Team::
 	rst_farcall Player_ApplySlope_Entry
 	ret
 
+.no_ground:
+	call Kong_LedgeJump
+	jr z, .in_air
 .jump:
-	xor a
-	ld [wKongJumpBuffer], a
-	ld [wKongFlags], a
+	call Kong_StartCarryJump
 	kong_set_word OBJ_YVEL, -KONG_CARRIED_JUMP_SPEED
 .in_air:
 	call Kong_FaceInput
@@ -293,14 +294,14 @@ Kong_Team::
 	ld [wKongTeam], a
 	call Kong_Freeze
 	pop bc
-	jr .move
+	jp .move
 
 
 ; Start animation e unless it runs already
-Kong_SetAnimOnce:
+Kong_SetAnimOnce::
 	ld a, [wPlayer + OBJ_ANIM_FLAGS]
+	xor e
 	and $7f
-	cp e
 	ret z
 	rst_farcall Kong_SetAnimation_E
 	ret

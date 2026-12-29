@@ -101,6 +101,43 @@ DEF TEAM_NO_FALL EQU 10        ; Dixie thrown to the side flies level this long
 	kong_scaled TEAM_FLY_SPEED, $200    ; the leader to the partner
 	kong_scaled TEAM_RETURN_SPEED, $500 ; the partner back to the leader
 
+; Barrels and crates. He carries them with the speeds of running.
+	kong_scaled BARREL_LIFT_SPEED, $100 ; no faster than this while he lifts or puts down
+DEF BARREL_LIFT_DIDDY EQU 9
+DEF BARREL_LIFT_DIXIE EQU 19
+DEF BARREL_DOWN_DIDDY EQU 9        ; until it is on the ground, and for Diddy the end
+DEF BARREL_DOWN_DIXIE EQU 11
+DEF BARREL_DOWN_END_DIXIE EQU 19
+	kong_scaled BARREL_DOWN_DX_DIDDY, $0C ; pixels ahead of him
+	kong_scaled BARREL_DOWN_DX_DIXIE, $10
+	kong_scaled BARREL_DOWN_HEIGHT, $04 ; it falls the last bit
+DEF BARREL_RELEASE_DIDDY EQU 15    ; frames from letting go of the button to the release
+DEF BARREL_RELEASE_DIXIE EQU 32
+DEF BARREL_RELEASE_UP_DIXIE EQU 24
+DEF BARREL_THROW_DIDDY EQU 30      ; length of the whole throw
+DEF BARREL_THROW_DIXIE EQU 46
+; the release, in pixels here: ahead of the Kong, below his feet (GBA -17,-7; 17,-29; -19,-19)
+DEF BARREL_RELEASE_DX_DIDDY EQU -11
+DEF BARREL_RELEASE_DY_DIDDY EQU -5
+DEF BARREL_RELEASE_DX_DIXIE EQU 11
+DEF BARREL_RELEASE_DY_DIXIE EQU -19
+DEF BARREL_RELEASE_UP_DX_DIXIE EQU -13
+DEF BARREL_RELEASE_UP_DY_DIXIE EQU -13
+	kong_scaled BARREL_SPEED_DIDDY, $880
+	kong_scaled BARREL_SPEED_DIXIE, $600
+	kong_scaled BARREL_ROLL_SPEED, $260 ; slowed down to this
+	kong_scaled BARREL_BRAKE, $32
+	kong_scaled BARREL_GRAVITY, $14
+DEF BARREL_NO_FALL EQU 10          ; frames of level flight
+	kong_scaled BARREL_SPEED_UP_X, $300
+	kong_scaled BARREL_SPEED_UP_Y, $600
+	kong_scaled BARREL_UP_BRAKE, $0A
+	kong_scaled BARREL_FULL_GRAVITY, $5A
+	kong_scaled BARREL_MAX_FALL, $400
+	kong_scaled BARREL_DROP_SPEED, $180 ; dropped by a Kong who was hit
+	kong_scaled BARREL_DROP_ROLL, $80
+	kong_scaled BARREL_DROP_BRAKE, $05
+
 DEF PARTNER_TIMER EQU OBJ_VAR_2E ; field of the partner object: frames of level flight left
 DEF KONG_HOLD_PARTNER EQU 7    ; PLAYER_HOLD_KIND: the partner is on the shoulders
 
@@ -139,6 +176,7 @@ DEF wKongTeam        RB 1 ; TEAM_ state
 DEF wKongTeamTimer   RB 1
 DEF wKongPartner     RW 1 ; slot of the partner object while there is one
 DEF wKongThrowUp     RB 1 ; the partner is thrown upwards
+DEF wKongBarrelTimer RB 1 ; frames since lifting, throwing or putting down began
 DEF wKongVarsEnd     RB 0
 DEF KONG_VARS_SIZE EQU wKongVarsEnd - wKongFlags
 
@@ -147,6 +185,7 @@ DEF KONGF_SPIN       EQU 1 ; spinning
 DEF KONGF_SPIN_USED  EQU 2 ; one spin per jump
 DEF KONGF_SPIN_WAIT  EQU 3 ; the button is held for a spin that starts at the top
 DEF KONGF_ROLL_LEDGE EQU 4 ; this roll has left a ledge
+DEF KONGF_JUMPED     EQU 5 ; with a barrel or the partner: in the air by a jump or a bounce
 
 ; kong_anim index: start an animation of the player
 MACRO kong_anim
