@@ -5185,6 +5185,10 @@ Rope_Released::
 	add hl, bc
 	dec [hl]
 	jr nz, .jp_NextObject
+IF DEF(DKC2) ; ropes of dkc2/ go back to their own handlers
+	rst_farcall Dkc2_RopeReady
+	ds 8, $00
+ELSE
 	ld hl, wObjects + OBJ_BANK
 	add hl, bc
 	ld [hl], $0a
@@ -5192,6 +5196,7 @@ Rope_Released::
 	ld [hl], LOW(Rope)
 	inc l
 	ld [hl], HIGH(Rope)
+ENDC
 .jp_NextObject:
 	jp NextObject
 

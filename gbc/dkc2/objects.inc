@@ -17,8 +17,42 @@ DEF DKC2_OBJ_STATE EQU $a0
 ; Fields of the objects in dkc2/. $2e-$31 are RANGE_PLUS and RANGE_MINUS.
 DEF D2_TIMER   EQU $32 ; frames, meaning set by the state
 DEF D2_CLASS   EQU $33 ; row of Dkc2_EnemyAnims
-DEF D2_TOUCH   EQU $38 ; (word) routine Dkc2_Touch calls
-DEF D2_TOUCH_BANK EQU $3a ; its bank
+DEF D2_A       EQU $34 ; (word) belong to the object type
+DEF D2_B       EQU $36 ; (word)
+DEF D2_THROW   EQU $3c ; what a thrown object does, THROW_*
+DEF D2_TOUCH   EQU $3d ; (word) routine Dkc2_Touch calls
+DEF D2_TOUCH_BANK EQU $3f ; its bank
+
+; Counters. DKC2 has none of DKC1's animal tokens, whose counters are kept from
+; level to level and cleared by a new game: these take their place.
+DEF wBananaCoins    EQU wAnimalTokens     ; to spend in the shops
+DEF wKremkoins      EQU wAnimalTokens + 1
+DEF wDkCoins        EQU wAnimalTokens + 2
+DEF wGoldenFeathers EQU wAnimalTokens + 3
+DEF wInvincible     EQU $c33a ; (word) frames of invincibility left
+
+; Items to collect (D2_A of Dkc2_TouchItem): number of the counter
+DEF ITEM_BANANA_COIN    EQU 0
+DEF ITEM_KREMKOIN       EQU 1
+DEF ITEM_DK_COIN        EQU 2
+DEF ITEM_GOLDEN_FEATHER EQU 3
+
+; What is in a treasure chest (D2_B)
+DEF CHEST_KREMKOIN    EQU 1
+DEF CHEST_BANANA_COIN EQU 2
+DEF CHEST_BUNCH       EQU 3
+DEF CHEST_RED_BALLOON EQU 4
+DEF CHEST_K           EQU 8 ; then O, N, G
+
+; OBJ_KIND of the things to carry that are not DKC1 barrels
+DEF KIND_THROWABLE EQU $0f
+; of the ropes with a handler of their own (Dkc2_RopeReady)
+DEF KIND_CLIMB_FIELD EQU $10
+DEF KIND_HANG_ROPE   EQU $11
+DEF THROW_CRATE      EQU 0 ; breaks on the ground, on a wall, on an enemy
+DEF THROW_CHEST      EQU 1 ; stops on the ground; breaks after D2_A hits on enemies
+DEF THROW_CANNONBALL EQU 2 ; rolls until it stops
+DEF THROW_CLICKCLACK EQU 3 ; slides until it stops, then lies on its back
 
 ; far_call: call a routine in another bank and keep its answer in carry and
 ; zero. bc is kept, a, de and hl are not. (rst_farcall loses the flags.)
@@ -56,6 +90,16 @@ MACRO set_state
 	ld [hl], LOW(\1)
 	inc l
 	ld [hl], HIGH(\1)
+ENDM
+
+; new_anim script: the object plays this script from its start
+MACRO new_anim
+	field OBJ_ANIM
+	ld [hl], LOW(\1)
+	inc l
+	ld [hl], HIGH(\1)
+	field OBJ_ANIM_TIMER
+	ld [hl], $00
 ENDM
 
 ; obj_handler / obj_touch: entries of an initialiser list

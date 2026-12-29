@@ -3670,8 +3670,13 @@ Player_ThrowCarried::
 	ld a, [hli]
 	ld b, [hl]
 	ld c, a
+IF DEF(DKC2)
+	call Dkc2_ThrowObject
+	ds 3, $00
+ELSE
 	ld hl, ObjInit_Barrel_Thrown
 	call ApplyObjInit
+ENDC
 	ld a, [wPlayer + OBJ_OAM_ATTR]
 	bit 5, a
 	ld de, $0400
@@ -6704,8 +6709,13 @@ Barrel_Carried::
 
 
 Barrel_PutDown::
+IF DEF(DKC2)
+	call Dkc2_DropObject
+	ds 3, $00
+ELSE
 	ld hl, ObjInit_Barrel_Dropped
 	call ApplyObjInit
+ENDC
 	ld hl, wObjects + BARREL_TYPE
 	add hl, bc
 	ld a, [hl]

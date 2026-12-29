@@ -23,6 +23,13 @@ DEF CLASS_COUNT = CLASS_COUNT + 1
 ENDM
 	enemy_anims NEEK
 	enemy_anims KLOMP
+	enemy_anims KRUNCHA
+	enemy_anims KABOING
+	enemy_anims CLICKCLACK
+	enemy_anims KLOBBER
+	enemy_anims KLINGER
+	enemy_anims ZINGER
+	enemy_anims FLITTER
 
 ; OBJ_ANIM = script a / 2 of the object's class (0 walk, 2 turn, 4 defeated).
 ; Zero flag set if there is none; then nothing changes.
@@ -119,24 +126,57 @@ Dkc2_FaceMovement::
 ; Neek, Klomp, Kaboing, Klinger, Flitter (GBA contact group $53): a jump on it,
 ; a roll, or anything thrown defeats it; else the player is hurt.
 Dkc2_TouchSoftEnemy::
-	ld hl, hContactObject
-	ld a, [hli]
-	or [hl]
+	call Dkc2_IsHitForSure
 	jr nz, Dkc2_HitByObject
 	far_call CheckPlayerAttack
 	ret nc
 	rst_farcall BouncePlayer
 	jr Dkc2_Defeat
 
-; A thrown object hits the enemy: a barrel breaks.
-Dkc2_HitByObject::
+; zero flag clear = an object touches the enemy, or an invincible player
+Dkc2_IsHitForSure:
 	ld hl, hContactObject
-	push bc
 	ld a, [hli]
-	ld c, a
+	or [hl]
+	ret nz
+	ld hl, wInvincible
+	ld a, [hli]
+	or [hl]
+	ret z
+	ld a, [wPlayer + PLAYER_BLINK_TIMER]
+	dec a
+	cp $02 ; kept at 2 by Dkc2_CountInvincible; not in a new room
+	sbc a, a
+	ret
+
+; An object hits the enemy (hContactObject): a barrel breaks, a crate too, a
+; chest counts it.
+Dkc2_HitByObject::
+	call Dkc2_UseUpObject
+	jr Dkc2_Defeat
+
+Dkc2_UseUpObject::
+	ld hl, hContactObject
+	ld a, [hli]
+	ld e, a
+	or [hl]
+	ret z ; the player
+	push bc
 	ld b, [hl]
+	ld c, e
+	field OBJ_KIND
+	ld a, [hl]
+	cp KIND_THROWABLE
+	jr nz, .barrel
+	call Dkc2_ThrowableHit
+	pop bc
+	ret
+
+.barrel:
 	rst_farcall BreakBarrel
 	pop bc
+	ret
+
 ; The enemy is beaten: it hops and falls off the screen.
 ; GBA: velY -$300, gravity $28, velX 0 in every *_StateDefeated.
 Dkc2_Defeat::
@@ -157,3 +197,1015 @@ ObjInit_Dkc2_Defeated:
 	obj_byte OBJ_COLLISION, $00
 	obj_byte OBJ_FLAGS, $13
 	obj_end
+
+
+; ---------------------------------------------------------------------------
+; What the player does to an object it touches
+
+DEF HIT_NONE   EQU 0 ; only touches it
+DEF HIT_STOMP  EQU 1 ; jumps on it
+DEF HIT_ROLL   EQU 2 ; rolls or cartwheels into it
+DEF HIT_ANIMAL EQU 3 ; rides an animal friend
+
+; a = HIT_*. The tests are those of DKC1's CheckPlayerAttack, which hurts the
+; player when it says no; this one only answers.
+Dkc2_GetPlayerHit::
+	ld a, [wPlayer + PLAYER_ANIMAL]
+	or a
+	ld a, HIT_ANIMAL
+	ret nz
+	ld a, [wPlayer + OBJ_ANIM_FLAGS]
+	and $7f
+	ld e, a
+	cp $03
+	jr z, .roll
+	cp $04
+	jr z, .roll
+	cp $1a
+	jr z, .roll
+	ld a, [wPlayer + OBJ_CONTACT]
+	rrca
+	jr c, .none ; on the ground
+	ld a, [wPlayer + PLAYER_HOLD_KIND]
+	cp $02
+	jr z, .none ; on a rope
+	cp $03
+	jr z, .none
+	ld a, e
+	cp $0a
+	jr z, .stomp ; bouncing already
+	; above the object's position by more than 4 pixels?
+	ld a, [wPlayer + OBJ_Y]
+	add a, $04
+	ld e, a
+	ld a, [wPlayer + OBJ_Y + 1]
+	adc a, $00
+	ld d, a
+	field OBJ_Y
+	ld a, [hli]
+	sub e
+	ld a, [hl]
+	sbc a, d
+	rlca
+	jr c, .none
+.stomp:
+	ld a, HIT_STOMP
+	ret
+
+.roll:
+	ld a, HIT_ROLL
+	ret
+
+.none:
+	xor a ; HIT_NONE
+	ret
+
+
+; Throws the player back, away from the object. de = X speed (positive),
+; hTempY = Y speed. Nothing happens while the player is already thrown back.
+; GBA: PlayerKong_ReadContacts, message 3.
+Dkc2_KnockPlayerBack::
+	ld a, [wPlayer + OBJ_ANIM_FLAGS]
+	and $7f
+	cp $19
+	ret z
+	ld a, [wPlayer + PLAYER_ANIMAL]
+	or a
+	ret nz
+	push de
+	rst_farcall Player_Recoil
+	pop de
+	field OBJ_X
+	ld a, [wPlayer + OBJ_X]
+	sub [hl]
+	inc l
+	ld a, [wPlayer + OBJ_X + 1]
+	sbc a, [hl]
+	rlca
+	jr nc, .to_the_right
+	xor a
+	sub e
+	ld e, a
+	ld a, $00
+	sbc a, d
+	ld d, a
+.to_the_right:
+	ld hl, wPlayer + OBJ_XVEL
+	ld a, e
+	ld [hli], a
+	ld [hl], d
+	ld hl, wPlayer + OBJ_YVEL
+	ldh a, [hTempY]
+	ld [hli], a
+	ldh a, [hTempY + 1]
+	ld [hl], a
+	ret
+
+MACRO knock_player ; X speed, Y speed
+	ld de, \1
+	ld a, LOW(\2)
+	ldh [hTempY], a
+	ld a, HIGH(\2)
+	ldh [hTempY + 1], a
+	call Dkc2_KnockPlayerBack
+ENDM
+
+; carry = Dixie leads (the engine's Diddy)
+MACRO lead_is_dixie
+	ld a, [wKongs]
+	rrca
+ENDM
+
+
+; Flips the object to face the player. Carry = it was turned.
+Dkc2_FacePlayer::
+	field OBJ_X
+	ld a, [wPlayer + OBJ_X]
+	sub [hl]
+	inc l
+	ld a, [wPlayer + OBJ_X + 1]
+	sbc a, [hl]
+	; bit 7 = the player is to the left, as attribute bit 5
+	rra
+	rra
+	ld e, a
+	field OBJ_OAM_ATTR
+	ld a, [hl]
+	xor e
+	and $20
+	ret z
+	xor [hl]
+	ld [hl], a
+	scf
+	ret
+
+; de = speed, made negative if the object faces left
+Dkc2_SpeedForward::
+	field OBJ_OAM_ATTR
+	bit 5, [hl]
+	ret z
+	xor a
+	sub e
+	ld e, a
+	ld a, $00
+	sbc a, d
+	ld d, a
+	ret
+
+; Counts D2_TIMER down. Zero flag set when it has run out.
+Dkc2_Timer::
+	field D2_TIMER
+	ld a, [hl]
+	or a
+	ret z
+	dec [hl]
+	ret
+
+
+; ---------------------------------------------------------------------------
+; Kruncha. Walks calmly; a Kong that touches it is thrown back and Kruncha gets
+; angry: 300 frames at double speed, when it hurts. Only a thrown object, two
+; Kongs at once or an animal friend can defeat it.
+; GBA: Kruncha_StateWalk, Kruncha_StateGetAngry, contact groups $58 and $52.
+
+Dkc2_Kruncha::
+	field D2_TIMER
+	ld a, [hl]
+	or a
+	jp z, Dkc2_Walker
+	ld a, [wFrameCounter]
+	rrca
+	jp c, Dkc2_Walker
+	dec [hl] ; every second frame
+	jp nz, Dkc2_Walker
+	ld hl, wObjects + OBJ_TARGET_XVEL + 1
+	call .halve
+	ld hl, wObjects + OBJ_XVEL + 1
+	call .halve
+	xor a
+	call Dkc2_SetClassAnim
+	jp Dkc2_Walker
+
+.halve:
+	add hl, bc
+	sra [hl]
+	dec l
+	rr [hl]
+	ret
+
+Dkc2_KrunchaGetAngry::
+	call Dkc2_Timer
+	jr nz, .wait
+	set_byte D2_TIMER, 300 / 2
+	ld hl, wObjects + OBJ_TARGET_XVEL
+	call .double
+	ld hl, wObjects + OBJ_XVEL
+	call .double
+	ld de, OBJGFX_KRUNCHA_ANGRY
+	call Dkc2_SetAnim
+	set_state Dkc2_Kruncha
+.wait:
+	call AnimateObject
+	jp NextObject
+
+.double:
+	add hl, bc
+	sla [hl]
+	inc l
+	rl [hl]
+	ret
+
+Dkc2_TouchKruncha::
+	call Dkc2_IsHitForSure
+	jp nz, Dkc2_HitByObject
+	call Dkc2_GetPlayerHit
+	cp HIT_ANIMAL
+	jp z, Dkc2_TouchSoftEnemy
+	field D2_TIMER
+	ld a, [hl]
+	or a
+	jr z, .calm
+	rst_farcall HurtPlayer
+	ret
+
+.calm:
+	knock_player $0155, -$0200
+	set_byte D2_TIMER, 83 ; 31 animation frames at $60/256 per frame
+	ld de, OBJGFX_KRUNCHA_GETANGRY
+	call Dkc2_SetAnim
+	set_state Dkc2_KrunchaGetAngry
+	ret
+
+
+; ---------------------------------------------------------------------------
+; Kaboing: waits, jumps, lands, and so on. D2_A = X speed of the jumps (0: on
+; the spot), D2_B = script of jumps (Dkc2_KaboingScripts).
+; GBA: Kaboing_StateWait, _StateLaunch, _StateAirborne, _StateLand;
+; gKaboingScriptsA-J.
+
+Dkc2_KaboingWait::
+	call Dkc2_Timer
+	jr nz, .draw
+	; next jump of the script
+	field D2_B
+	ld a, [hli]
+	ld h, [hl]
+	ld l, a
+	ld a, [hli]
+	or a
+	jr nz, .got_jump
+	ld a, [hli] ; $00: back to the start of the script
+	ld h, [hl]
+	ld l, a
+	ld a, [hli]
+.got_jump:
+	ld d, a ; YVEL, high byte first: never $00
+	ld a, [hli]
+	ld e, a
+	push de
+	ld a, [hli]
+	ldh [hTempX], a ; gravity
+	ld d, h
+	ld a, l
+	field D2_B
+	ld [hli], a
+	ld [hl], d
+	pop de
+	field OBJ_YVEL
+	ld a, e
+	ld [hli], a
+	ld [hl], d
+	field OBJ_YACCEL
+	ldh a, [hTempX]
+	ld [hli], a
+	ld [hl], $00
+	field D2_A
+	ld a, [hli]
+	ld e, a
+	ld d, [hl]
+	call Dkc2_SetXVel
+	ld de, OBJGFX_KABOING_JUMP
+	call Dkc2_SetAnim
+	field OBJ_CONTACT
+	ld [hl], $00
+	set_state Dkc2_KaboingAirborne
+.draw:
+	call AnimateObject
+	call DespawnIfOutOfRange
+	jp NextObject
+
+Dkc2_KaboingAirborne::
+	call Dkc2_Patrol
+	field OBJ_CONTACT
+	bit 0, [hl]
+	jr z, .draw
+	field OBJ_YVEL + 1
+	bit 7, [hl]
+	jr nz, .draw ; just leaving the ground
+	; keep the direction for the next jump
+	field OBJ_TARGET_XVEL
+	ld a, [hli]
+	ld e, a
+	ld d, [hl]
+	field D2_A
+	ld a, e
+	ld [hli], a
+	ld [hl], d
+	ld de, $0000
+	call Dkc2_SetXVel
+	ld de, OBJGFX_KABOING_LAND
+	call Dkc2_SetAnim
+	set_byte D2_TIMER, 10 + 1 ; 5 animation frames at $80/256, 1 frame wait
+	set_state Dkc2_KaboingWait
+.draw:
+	call AnimateObject
+	call DespawnIfOutOfRange
+	jp NextObject
+
+; X speed and target = de, at once
+Dkc2_SetXVel::
+	field OBJ_XVEL
+	ld a, e
+	ld [hli], a
+	ld [hl], d
+	field OBJ_TARGET_XVEL
+	ld a, e
+	ld [hli], a
+	ld [hl], d
+	ret
+
+; The GBA tables (velY, gravity) times 2/3. db velY high, low, gravity; $00
+; and a pointer: go on there.
+MACRO kaboing_jump
+	db HIGH(-(\1) * 2 / 3), LOW(-(\1) * 2 / 3), (\2) * 2 / 3
+ENDM
+MACRO kaboing_loop
+	db $00
+	dw \1
+ENDM
+Dkc2_KaboingScriptA::
+	kaboing_jump 640, 48
+	kaboing_loop Dkc2_KaboingScriptA
+Dkc2_KaboingScriptB:: ; also F
+	kaboing_jump 1152, 56
+	kaboing_loop Dkc2_KaboingScriptB
+Dkc2_KaboingScriptC:: ; also G
+	kaboing_jump 1344, 56
+	kaboing_loop Dkc2_KaboingScriptC
+Dkc2_KaboingScriptD:: ; also H
+	kaboing_jump 1536, 56
+	kaboing_loop Dkc2_KaboingScriptD
+Dkc2_KaboingScriptE::
+	kaboing_jump 896, 48
+	kaboing_loop Dkc2_KaboingScriptE
+Dkc2_KaboingScriptI::
+	kaboing_jump 640, 48
+	kaboing_jump 1344, 56
+	kaboing_loop Dkc2_KaboingScriptI
+Dkc2_KaboingScriptJ::
+	kaboing_jump 896, 48
+	kaboing_jump 1344, 56
+	kaboing_loop Dkc2_KaboingScriptJ
+
+
+; ---------------------------------------------------------------------------
+; Click-Clack: walks; a jump on it turns it on its back for 240 frames. There
+; it can be carried and thrown, and another jump on it defeats it.
+; GBA: ClickClack_StateFlipOver, _StateOnBack, _StateRighting; groups $5a, $57.
+
+Dkc2_TouchClickClack::
+	call Dkc2_IsHitForSure
+	jp nz, Dkc2_HitByObject
+	call Dkc2_GetPlayerHit
+	cp HIT_STOMP
+	jp nz, Dkc2_TouchSoftEnemy
+	rst_farcall BouncePlayer
+	; the hop onto its back
+	ld de, $0000
+	call Dkc2_SetXVel
+	set_word OBJ_YVEL, -$0200
+; Lies on its back from here on (also after it was thrown).
+Dkc2_ClickClackLieDown:
+	set_word OBJ_YACCEL, $001b
+	set_byte D2_TIMER, 240
+	ld de, OBJGFX_CLICKCLACK_BACK
+	call Dkc2_SetAnim
+	ld hl, ObjInit_ClickClack_Back
+	call ApplyObjInit
+	ret
+
+ObjInit_ClickClack_Back:
+	obj_handler Dkc2_ClickClackBack
+	obj_touch Dkc2_TouchClickClackBack
+	obj_byte OBJ_COLLISION, $04
+	obj_byte D2_THROW, THROW_CLICKCLACK
+	obj_byte OBJ_KIND, $00
+	obj_end
+
+Dkc2_ClickClackBack::
+	call Dkc2_MoveOnTerrain
+	call Dkc2_Timer
+	jr nz, .draw
+	; it hops back on its feet
+	set_word OBJ_YVEL, -$0200
+	field OBJ_CONTACT
+	ld [hl], $00
+	xor a
+	call Dkc2_SetClassAnim
+	set_state Dkc2_ClickClackRighting
+.draw:
+	call AnimateObject
+	call DespawnIfOutOfRange
+	jp NextObject
+
+Dkc2_ClickClackRighting::
+	call Dkc2_MoveOnTerrain
+	field OBJ_CONTACT
+	bit 0, [hl]
+	jr z, .draw
+	field D2_A ; walking speed
+	ld a, [hli]
+	ld e, a
+	ld d, [hl]
+	call Dkc2_SpeedForward
+	field OBJ_TARGET_XVEL
+	ld a, e
+	ld [hli], a
+	ld [hl], d
+	ld hl, ObjInit_ClickClack_Walk
+	call ApplyObjInit
+.draw:
+	call AnimateObject
+	call DespawnIfOutOfRange
+	jp NextObject
+
+ObjInit_ClickClack_Walk:
+	obj_handler Dkc2_Walker
+	obj_touch Dkc2_TouchClickClack
+	obj_word OBJ_YACCEL, $0080
+	obj_end
+
+Dkc2_TouchClickClackBack::
+	call Dkc2_IsHitForSure
+	jp nz, Dkc2_HitByObject
+	call Dkc2_GetPlayerHit
+	or a ; HIT_NONE
+	jp nz, .hit
+	jp Dkc2_TouchPickUp
+
+.hit:
+	; the hop it was turned over with still lifts it: not twice in one jump
+	field D2_TIMER
+	ld a, [hl]
+	cp 240 - 30
+	ret nc
+	jp Dkc2_TouchSoftEnemy
+
+
+; ---------------------------------------------------------------------------
+; Things to carry and throw that are not DKC1 barrels: crates, treasure
+; chests, cannonballs, Click-Clack. OBJ_KIND = KIND_THROWABLE while carried or
+; thrown; D2_THROW says what happens then. The player's side (lifting,
+; carrying, throwing, putting down) is DKC1's barrel code in bank 9.
+
+; Touch routine of one lying around: picked up as DKC1's barrels are.
+Dkc2_TouchPickUp::
+	ld hl, hContactObject
+	ld a, [hli]
+	or [hl]
+	ret nz
+	ldh a, [hJoyHeld]
+	bit 1, a
+	ret z
+	and $30
+	ret nz
+	ld a, [wPlayer + PLAYER_HOLD_KIND]
+	or a
+	ret nz
+	ld a, [wPlayer + PLAYER_ANIMAL]
+	or a
+	ret nz
+	ld a, [wPlayer + OBJ_CONTACT]
+	rrca
+	ret nc
+	rst_farcall Player_PickUp
+	ld hl, wPlayer + PLAYER_HELD_OBJECT
+	ld a, c
+	ld [hli], a
+	ld [hl], b
+	ld hl, ObjInit_Throwable_Carried
+	call ApplyObjInit
+	ld a, $02
+	call Dkc2_SetThrowAnim
+	jp MarkObjectSpawnDone
+
+; Animation scripts by D2_THROW: lying there, in the hands or thrown
+Dkc2_ThrowAnims:
+	dw OBJGFX_CRATE_STAND, OBJGFX_CRATE_HELD
+	dw OBJGFX_CHEST_STAND, OBJGFX_CHEST_HELD
+	dw OBJGFX_CANNONBALL_STAND, OBJGFX_CANNONBALL_HELD
+	dw OBJGFX_CLICKCLACK_BACK, OBJGFX_CLICKCLACK_BACK
+
+; OBJ_ANIM = script a / 2 of Dkc2_ThrowAnims
+Dkc2_SetThrowAnim:
+	ld e, a
+	field D2_THROW
+	ld a, [hl]
+	add a, a
+	add a, a
+	add a, e
+	add a, LOW(Dkc2_ThrowAnims)
+	ld l, a
+	adc a, HIGH(Dkc2_ThrowAnims)
+	sub l
+	ld h, a
+	ld a, [hli]
+	ld d, [hl]
+	ld e, a
+	jp Dkc2_SetAnim
+
+ObjInit_Throwable_Carried: ; the player's code moves it with his hands
+	obj_handler Barrel_Carried
+	obj_byte OBJ_KIND, KIND_THROWABLE
+	obj_byte OBJ_COLLISION, $00
+	obj_end
+
+; For the player's code, after it has thrown or dropped object bc as if it
+; were a barrel: a crate, a chest... goes on with its own routine.
+Dkc2_AfterThrow::
+	field OBJ_KIND
+	ld a, [hl]
+	cp KIND_THROWABLE
+	ret nz
+	set_word OBJ_YACCEL, $001b
+	set_word OBJ_TARGET_YVEL, $07ff
+	set_byte D2_TIMER, 0
+	set_state Dkc2_Thrown
+	ret
+
+; Thrown. The speed is set by Player_ThrowCarried.
+Dkc2_Thrown::
+	call Dkc2_MoveOnTerrain
+	call Dkc2_CheckThrownContact
+	field OBJ_FLAGS
+	ld a, [hl]
+	or a
+	jp z, NextObject ; it broke on an enemy
+	field OBJ_CONTACT
+	ld e, [hl]
+	field D2_THROW
+	ld a, [hl]
+	or a
+	jr nz, .no_crate
+	ld a, e
+	and $03
+	jr z, .draw
+	call Dkc2_BreakThrowable
+	jp NextObject
+
+.no_crate:
+	bit 1, e
+	jr z, .no_wall
+	; back from a wall at half the speed
+	ld hl, wObjects + OBJ_XVEL
+	push de
+	call NegateObjectWord
+	field OBJ_XVEL + 1
+	sra [hl]
+	dec l
+	rr [hl]
+	ld hl, wObjects + OBJ_TARGET_XVEL
+	call NegateObjectWord
+	pop de
+.no_wall:
+	bit 0, e
+	jr z, .draw
+	set_word OBJ_TARGET_XVEL, 0
+	set_word OBJ_XACCEL, $000d
+	field OBJ_XVEL
+	ld a, [hli]
+	or [hl]
+	jr nz, .draw
+	; at rest
+	field D2_THROW
+	ld a, [hl]
+	cp THROW_CLICKCLACK
+	jr nz, .rest
+	call Dkc2_ClickClackLieDown
+	jr .draw
+
+.rest:
+	call Dkc2_ThrowableRest
+.draw:
+	call AnimateObject
+	call DespawnIfOutOfRange
+	jp NextObject
+
+; Lies on the ground again, to be picked up.
+Dkc2_ThrowableRest::
+	ld hl, ObjInit_Throwable_Rest
+	call ApplyObjInit
+	xor a
+	jp Dkc2_SetThrowAnim
+
+ObjInit_Throwable_Rest:
+	obj_handler Dkc2_ThrowableIdle
+	obj_touch Dkc2_TouchPickUp
+	obj_byte OBJ_COLLISION, $08
+	obj_end
+
+Dkc2_ThrowableIdle::
+	call Dkc2_MoveOnTerrain
+	call AnimateObject
+	call DespawnIfOutOfRange
+	jp NextObject
+
+; Thrown object bc has hit an enemy.
+Dkc2_ThrowableHit:
+	field D2_THROW
+	ld a, [hl]
+	or a
+	jr z, Dkc2_BreakThrowable
+	cp THROW_CHEST
+	ret nz
+	field D2_A
+	dec [hl]
+	ret nz
+; Breaks bc: debris, noise, and out of the player's hands.
+Dkc2_BreakThrowable::
+	call Dkc2_LeaveHands
+	rst_farcall SpawnBarrelDebris
+	ld a, $12
+	ld [wSFXQueue + 3], a
+	field D2_THROW
+	ld a, [hl]
+	cp THROW_CHEST
+	jr nz, .delete
+	rst_farcall Dkc2_ReleaseChestItem
+.delete:
+	jp DeleteObjectForGood
+
+; Object bc disappears, also out of the player's hands.
+Dkc2_TakeAway::
+	call Dkc2_LeaveHands
+	jp DeleteObjectForGood
+
+Dkc2_LeaveHands:
+	ld a, [wPlayer + PLAYER_HOLD_KIND]
+	cp $01
+	ret nz
+	ld hl, wPlayer + PLAYER_HELD_OBJECT
+	ld a, [hli]
+	cp c
+	ret nz
+	ld a, [hl]
+	cp b
+	ret nz
+	xor a
+	ld [wPlayer + PLAYER_HOLD_KIND], a
+	push bc
+	ld bc, $0000
+	rst_farcall Player_SetKongOnLand
+	pop bc
+	ret
+
+
+; ---------------------------------------------------------------------------
+; Klobber: a barrel until the player comes near, then it runs at the player and
+; pushes. A jump on it sends it back into its barrel, which can be carried.
+; GBA: Klobber_StateInBarrel, _StatePopOut, _StateRun, _StateStomped,
+; _StateWithdraw; contact group $59.
+
+Dkc2_KlobberBarrel::
+	call Dkc2_MoveOnTerrain
+	call Dkc2_Timer
+	jr nz, .draw
+	call Dkc2_IsPlayerNear
+	jr nc, .draw
+	call Dkc2_FacePlayer
+	ld hl, ObjInit_Klobber_PopOut
+	call ApplyObjInit
+	jr Dkc2_KlobberPopOut
+
+.draw:
+	call AnimateObject
+	call DespawnIfOutOfRange
+	jp NextObject
+
+Dkc2_KlobberPopOut::
+	call Dkc2_MoveOnTerrain
+	call Dkc2_Timer
+	jr nz, .draw
+	set_state Dkc2_KlobberRun
+	xor a
+	call Dkc2_SetClassAnim
+.draw:
+	call AnimateObject
+	jp NextObject
+
+ObjInit_Klobber_PopOut:
+	obj_handler Dkc2_KlobberPopOut
+	obj_touch Dkc2_TouchKlobber
+	obj_word OBJ_ANIM, OBJGFX_KLOBBER_POPOUT
+	obj_byte OBJ_ANIM_TIMER, 0
+	obj_byte D2_TIMER, 48 ; 12 animation frames at $40/256
+	obj_byte D2_CLASS, D2CLASS_KLOBBER
+	obj_byte OBJ_COLLISION, $04
+	obj_byte OBJ_KIND, $00
+	obj_byte OBJ_HITBOX, OBJGFX_KLOBBER_BOX
+	obj_word OBJ_XACCEL, $0015
+	obj_word OBJ_XVEL, $0000
+	obj_end
+
+Dkc2_KlobberRun::
+	call Dkc2_FacePlayer
+	ld de, $02ab
+	call Dkc2_SpeedForward
+	field OBJ_TARGET_XVEL
+	ld a, e
+	ld [hli], a
+	ld [hl], d
+	call Dkc2_MoveOnTerrain
+	call AnimateObject
+	call DespawnIfOutOfRange
+	jp NextObject
+
+Dkc2_TouchKlobber::
+	call Dkc2_IsHitForSure
+	jp nz, Dkc2_HitByObject
+	call Dkc2_GetPlayerHit
+	cp HIT_ANIMAL
+	jp z, Dkc2_TouchSoftEnemy
+	cp HIT_STOMP
+	jr nz, .push
+	rst_farcall BouncePlayer
+	ld de, $0000
+	call Dkc2_SetXVel
+	ld de, OBJGFX_KLOBBER_WITHDRAW
+	call Dkc2_SetAnim
+	set_byte D2_TIMER, 48
+	field OBJ_COLLISION
+	ld [hl], $00
+	set_state Dkc2_KlobberWithdraw
+	ret
+
+.push:
+	ld hl, wObjects + OBJ_XVEL
+	call NegateObjectWord
+	lead_is_dixie
+	jr nc, .diddy
+	knock_player $0155, -$0200
+	ret
+
+.diddy:
+	knock_player $0055, -$02e0
+	ret
+
+Dkc2_KlobberWithdraw::
+	call Dkc2_MoveOnTerrain
+	call Dkc2_Timer
+	jr nz, .draw
+	ld hl, ObjInit_Klobber_InBarrel
+	call ApplyObjInit
+	field BARREL_TYPE
+	ld [hl], $01
+	inc l
+	ld [hl], $01 ; BARREL_FRAGILE
+.draw:
+	call AnimateObject
+	jp NextObject
+
+ObjInit_Klobber_InBarrel:
+	obj_handler Dkc2_KlobberBarrel
+	obj_word OBJ_TOUCH_HANDLER, Barrel_Touch
+	obj_byte OBJ_COLLISION, $08
+	obj_byte OBJ_KIND, $0c
+	obj_byte OBJ_HITBOX, $07
+	obj_word OBJ_ANIM, OBJGFX_KLOBBER_BARREL
+	obj_byte OBJ_ANIM_TIMER, 0
+	obj_byte D2_TIMER, 50
+	obj_end
+
+; carry = the player is within 85 pixels ($80 on the GBA), distances measured
+; as there: the longer axis plus half the shorter one
+Dkc2_IsPlayerNear::
+	ld de, wPlayer + OBJ_X
+	field OBJ_X
+	call .distance
+	ret nc
+	ldh [hTempX], a
+	ld de, wPlayer + OBJ_Y
+	field OBJ_Y
+	call .distance
+	ret nc
+	ld e, a
+	ldh a, [hTempX]
+	cp e
+	jr nc, .x_longer
+	ld d, a
+	ld a, e
+	ld e, d
+.x_longer:
+	srl e
+	add a, e
+	ret c ; cannot happen: both are below 128
+	cp 85
+	ret
+
+; a = distance of two coordinates, carry set if it is below 128
+.distance:
+	ld a, [de]
+	sub [hl]
+	inc e
+	inc l
+	push af
+	ld a, [de]
+	ld d, a
+	pop af
+	push af
+	ld a, d
+	sbc a, [hl]
+	ld d, a
+	pop af
+	inc d
+	jr z, .negative
+	dec d
+	dec d
+	bit 7, d
+	jr z, .far ; high byte was 1 or more
+	inc d
+	jr nz, .far
+	cp 128
+	ret
+
+.negative:
+	or a
+	jr z, .far ; exactly 256
+	cpl
+	inc a
+	cp 128
+	ret
+
+.far:
+	or a
+	ret
+
+
+; ---------------------------------------------------------------------------
+; Klinger: climbs its rope in pulls, lets go at the top and slides down.
+; D2_A = top, D2_B = bottom of its way (Y in the level).
+; GBA: Klinger_StateClimb, _StatePause, _StateLetGo, _StateSlideDown, _StateGrab.
+
+Dkc2_KlingerSlide::
+	call UpdateVelocity
+	call ApplyVelocity
+	field D2_B
+	call Dkc2_CompareY
+	jr c, .draw
+	; caught hold again
+	ld de, OBJGFX_KLINGER_GRAB
+	call Dkc2_SetAnim
+	set_byte D2_TIMER, 24
+	set_word OBJ_YVEL, 0
+	set_word OBJ_TARGET_YVEL, 0
+	set_word OBJ_YACCEL, 4
+	set_state Dkc2_KlingerGrab
+.draw:
+	call AnimateObject
+	call DespawnIfOutOfRange
+	jp NextObject
+
+Dkc2_KlingerGrab::
+	call Dkc2_Timer
+	jr nz, .draw
+	xor a
+	call Dkc2_SetClassAnim
+	set_state Dkc2_KlingerClimb
+.draw:
+	call AnimateObject
+	jp NextObject
+
+Dkc2_KlingerClimb::
+	field D2_TIMER
+	ld a, [hl]
+	or a
+	jr nz, .no_pull
+	; a pull every half of the 16-frame animation at $40/256
+	ld [hl], 32
+	set_word OBJ_YVEL, -$00ab
+.no_pull:
+	field D2_TIMER
+	dec [hl]
+	call UpdateVelocity
+	call ApplyVelocity
+	field D2_A
+	call Dkc2_CompareY
+	jr nc, .draw
+	set_byte D2_TIMER, 32
+	set_state Dkc2_KlingerPause
+.draw:
+	call AnimateObject
+	call DespawnIfOutOfRange
+	jp NextObject
+
+Dkc2_KlingerPause::
+	call Dkc2_Timer
+	jr nz, .draw
+	set_word OBJ_YVEL, 0
+	set_word OBJ_TARGET_YVEL, $0155
+	set_word OBJ_YACCEL, $0010
+	ld de, OBJGFX_KLINGER_SLIDE
+	call Dkc2_SetAnim
+	set_state Dkc2_KlingerSlide
+.draw:
+	call AnimateObject
+	jp NextObject
+
+; carry = OBJ_Y is less than the word at hl
+Dkc2_CompareY::
+	ld a, [hli]
+	ld e, a
+	ld d, [hl]
+	field OBJ_Y
+	ld a, [hli]
+	sub e
+	ld a, [hl]
+	sbc a, d
+	ret
+
+
+; ---------------------------------------------------------------------------
+; Zinger and Flitter: hover, or fly to and fro between RANGE_MINUS and
+; RANGE_PLUS, on the axis of their target speed, and bob a pixel.
+; GBA: Zinger_StateFly, Flitter_StateFly, Motion_UpdatePatrol, SineOffset_Apply.
+
+; faces the way it flies
+Dkc2_Flyer::
+	call Dkc2_Fly
+	call Dkc2_FaceMovement
+	jr Dkc2_FlyerFacingPlayer.draw
+
+; faces the player (Zingers that hover or fly up and down)
+Dkc2_FlyerFacingPlayer::
+	call Dkc2_Fly
+	call Dkc2_FacePlayer
+.draw:
+	call AnimateObject
+	call DespawnIfOutOfRange
+	jp NextObject
+
+Dkc2_Fly:
+	field OBJ_TARGET_XVEL
+	ld a, [hli]
+	or [hl]
+	ld hl, wObjects + OBJ_TARGET_YVEL
+	add hl, bc
+	or [hl]
+	inc l
+	or [hl]
+	jr z, .bob ; hovers
+	call TurnAtRangeLimit
+	call UpdateVelocity
+	call ApplyVelocity
+.bob:
+	; the sprite only: up for 32 frames, down for 32
+	ld a, [wFrameCounter]
+	and $1f
+	ret nz
+	ld a, [wFrameCounter]
+	bit 5, a
+	field OBJ_Y
+	jr z, .down
+	inc [hl]
+	ret nz
+	inc l
+	inc [hl]
+	ret
+
+.down:
+	ld a, [hl]
+	sub 1
+	ld [hli], a
+	ret nc
+	dec [hl]
+	ret
+
+; Zinger, Flotsam, Lockjaw, Shuri (GBA groups $51, $54): any touch hurts a
+; Kong on foot; thrown objects and animal friends defeat them.
+Dkc2_TouchSpikyEnemy::
+	call Dkc2_IsHitForSure
+	jp nz, Dkc2_HitByObject
+	ld a, [wPlayer + PLAYER_ANIMAL]
+	or a
+	jp nz, Dkc2_TouchSoftEnemy
+	rst_farcall HurtPlayer
+	ret
+
+; Red Zinger: nothing here defeats it, but barrels still break on it.
+Dkc2_TouchRedZinger::
+	ld hl, hContactObject
+	ld a, [hli]
+	or [hl]
+	jp nz, Dkc2_UseUpObject
+	rst_farcall HurtPlayer
+	ret

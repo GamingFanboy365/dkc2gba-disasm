@@ -10752,6 +10752,60 @@ Dkc2_TouchObject::
 	ret
 
 
+; InitObject with a list hl in bank a.
+Dkc2_InitFromBank::
+	ld d, a
+	ld a, [$4000]
+	push af
+	ld a, d
+	ld [rROMB0], a
+	call InitObject
+	pop af
+	ld [rROMB0], a
+	ret
+
+
+; A carried or thrown object looks for enemies to hit (as Barrel_Thrown does).
+Dkc2_CheckThrownContact::
+	ld a, [$4000]
+	push af
+	ld a, $09
+	ld [rROMB0], a
+	ld a, $24
+	call CheckPlayerContact
+	pop af
+	ld [rROMB0], a
+	ret
+
+
+; In place of the start of Player_ThrowCarried and Barrel_PutDown (bank 9):
+; things of dkc2/ get their own handlers.
+Dkc2_ThrowObject::
+	ld hl, ObjInit_Barrel_Thrown
+	call ApplyObjInit
+	field OBJ_KIND
+	ld a, [hl]
+	cp KIND_THROWABLE
+	ret nz
+	set_state Dkc2_Thrown
+	ret
+
+Dkc2_DropObject::
+	ld hl, ObjInit_Barrel_Dropped
+	call ApplyObjInit
+	field OBJ_KIND
+	ld a, [hl]
+	cp KIND_THROWABLE
+	ret nz
+	pop hl ; skips the rest of Barrel_PutDown
+	field OBJ_XVEL
+	xor a
+	ld [hli], a
+	ld [hl], a
+	set_state Dkc2_Thrown
+	ret
+
+
 ; Copies the four bytes of the player's hitbox to hScratch.
 Dkc2_GetPlayerHitbox::
 	ld a, [$4000]
