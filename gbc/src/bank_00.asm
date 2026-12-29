@@ -4590,9 +4590,15 @@ State_WorldMapInit::
 	ld a, $14
 .play_song:
 	call PlaySong
+IF DEF(DKC2)
+	ld a, BANK(ShellMapObjPalettes)
+	ld [rROMB0], a
+	ld de, ShellMapObjPalettes
+ELSE
 	ld a, $41
 	ld [rROMB0], a
 	ld de, $5380
+ENDC
 	ld hl, wOBJPalettes
 	ld bc, $0040
 	call CopyBytes
@@ -4640,7 +4646,11 @@ State_WorldMapInit::
 	ld a, [hli]
 	ld d, a
 	push hl
+IF DEF(DKC2)
+	ld a, BANK(ShellMap0Columns)
+ELSE
 	ld a, $0f
+ENDC
 	ld [rROMB0], a
 	call CopyWorldTileMap
 	pop hl
@@ -4664,7 +4674,11 @@ State_WorldMapInit::
 	ld a, [hli]
 	ld d, a
 	push hl
+IF DEF(DKC2)
+	ld a, BANK(ShellMap0Columns)
+ELSE
 	ld a, $0f
+ENDC
 	ld [rROMB0], a
 	ld hl, wBGPalettes
 	ld bc, $0080
@@ -5098,12 +5112,19 @@ WorldMap_ReadNode::
 .unreached_1db5:
 	db $c9 ; ret, never reached
 .crosshair_cranky:
+IF DEF(DKC2)
+	ld a, $27                                  ; no
+	ld [wSFXQueue + 1], a                      ; a world that is not open yet
+	ret
+	ds 6
+ELSE
 	ld a, e
 	or a
 	ret z
 	ld [wLevel], a
 	ld de, Flow_CrosshairCranky
 	jp SetFlowPointer
+ENDC
 
 .check_node:
 	ld e, a
@@ -5274,10 +5295,17 @@ InitWorldMapGraphics::
 	pop af
 	dec a
 	jr nz, .next_tile_set
+IF DEF(DKC2)
+	ld b, BANK(ShellMapObjTiles)
+	ld de, ShellMapObjTiles + $c00
+	ld hl, $0400
+	ld c, $0f
+ELSE
 	ld b, $41
 	ld de, $5220
 	ld hl, $0400
 	ld c, $1c
+ENDC
 	call FarHDMACopy
 	ret
 
@@ -5321,14 +5349,23 @@ AnimateWorldMapTiles::
 	ld l, a
 	ld h, $00
 	add hl, hl
+IF DEF(DKC2)
+	ld b, BANK(ShellMapObjTiles)
+ELSE
 	ld b, $41
+ENDC
 	ld c, $03
 	call FarHDMACopy
 	ret
 
 
 WordTable_AnimateWorldMapTiles::
+IF DEF(DKC2)
+	dw ShellMapObjTiles, ShellMapObjTiles + $200, ShellMapObjTiles + $400, ShellMapObjTiles + $600
+	dw ShellMapObjTiles + $800, ShellMapObjTiles + $900, ShellMapObjTiles + $a00, ShellMapObjTiles + $b00
+ELSE
 	dw $4620, $4820, $4a20, $4c20, $4e20, $5020, $4f20, $5120
+ENDC
 
 DrawWorldMapScreen::
 	call GetWorldMapScrollTarget
@@ -5560,7 +5597,11 @@ WorldMap_UpdateNodeSong::
 	ld e, a
 	ld a, [hli]
 	ld d, a
+IF DEF(DKC2)
+	ld bc, $1000                               ; in the band above the map
+ELSE
 	ld bc, $1400
+ENDC
 	ld hl, wShadowOAM
 .next_char:
 	ld a, [de]

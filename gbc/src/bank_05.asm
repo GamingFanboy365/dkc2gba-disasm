@@ -38,6 +38,9 @@ WorldMap_DrawMetasprite::
 	jr .next_sprite
 
 
+IF DEF(DKC2)
+INCLUDE "dkc2/shell_map_sprites.inc"
+ELSE
 WorldMapMetasprites::
 	dw 0
 	dw WorldMapMetasprite_DKHead
@@ -182,6 +185,7 @@ WorldMapMetasprite_Galleon1::
 WorldMapMetasprite_Arrow::
 	db -4, -4, $40, $23 ; dy, dx, tile, attributes
 	db $80 ; end
+ENDC
 
 WorldMap_DrawKong::
 	ld a, [wMapFlags]
@@ -274,7 +278,12 @@ WorldMap_DrawLevelMarkers::
 
 
 WorldMap_DrawGalleon::
+IF DEF(DKC2)
+	ret
+	ds 2
+ELSE
 	ld a, [wWorld]
+ENDC
 	cp $07
 	jr z, .has_galleon
 	or a
@@ -375,7 +384,12 @@ WorldMapSpriteOffsets::
 	db $f4, $f4, $42, $23
 
 WorldMap_LoadGalleonTiles::
+IF DEF(DKC2)
+	ret
+	ds 2
+ELSE
 	ld a, [wWorld]
+ENDC
 	cp $07
 	jr z, .has_galleon
 	or a
@@ -592,6 +606,21 @@ WorldMap_SetUpMarkers::
 	ld [de], a
 	jp .advance
 
+IF DEF(DKC2)
+.cranky_node:                                       ; a world that is not open yet: shown, but nothing leads into it
+	ld a, $03
+	ld d, HIGH(wMapNodeState)
+	ld [de], a
+	ld a, [bc]
+	ld l, a
+	ld h, $00
+	add hl, hl
+	add hl, hl
+	inc hl
+	call WorldMap_GetPathBits
+	jp .last_node
+	ds $4432 - @
+ELSE
 .cranky_node:
 	ld a, [hl]
 	or a
@@ -676,6 +705,7 @@ WorldMap_SetUpMarkers::
 	add hl, hl
 	call WorldMap_GetPathBits
 	jp .advance
+ENDC
 
 .flight_node:
 	ld a, [wMapFlags]
@@ -756,6 +786,9 @@ WorldMap_GetPathBits::
 	ret
 
 
+IF DEF(DKC2)
+INCLUDE "build/gen/shell/maps.inc"
+ELSE
 WorldMap_0::
 	db $80, $80, $b2, $45 ; scroll limit, ?, level markers (pointer)
 	dw WorldTileMap_0 ; tile map
@@ -1803,4 +1836,4 @@ WorldMapPath_MapMoves081::
 WorldMapPath_MapMoves084::
 	db $10, $ff
 	ds 11987, $00 ; $512d
-
+ENDC
