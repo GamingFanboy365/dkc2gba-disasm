@@ -13,6 +13,7 @@ SECTION "DKC2 bananas", ROMX, BANK[$fa]
 ; A banana's position is the top left corner of its sprite. The bananas taken
 ; are bits of the object's sSpawnGroupCount byte (only DKC1's groups use
 ; those), so they stay taken when the object leaves the screen.
+; In a bonus room that asks for stars these are the stars (dkc2/objects_bonus.asm).
 DEF D2_LIST EQU $34
 
 Dkc2_Bananas::
@@ -152,9 +153,12 @@ Dkc2_Bananas::
 	ld [hli], a
 	ld [hl], b
 	inc l
-	ld [hl], $78
-	inc l
-	xor a
+	ld a, [wBonusStars]   ; 0 or $08: tile $78, or $74 of the other bank
+	srl a
+	cpl
+	add a, $79
+	ld [hli], a
+	ld a, [wBonusStars]
 	ld [hli], a
 	ld a, l
 	ldh [hSpriteLayerFill], a
@@ -211,6 +215,11 @@ Dkc2_Bananas::
 	jr z, .counted
 	dec [hl]
 .counted:
+	ld a, $08
+	ld [wSFXQueue + 1], a
+	ld a, [wBonusStars]
+	or a
+	jr nz, .skip          ; a star is only counted here
 	push bc
 	push de
 	; world position of the middle of the sprite
@@ -240,8 +249,6 @@ Dkc2_Bananas::
 	ld a, h
 	adc a, $00
 	ldh [hTempY + 1], a
-	ld a, $08
-	ld [wSFXQueue + 1], a
 	rst_farcall SpawnCollectedBanana
 	pop de
 	pop bc

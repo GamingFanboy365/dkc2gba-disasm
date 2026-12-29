@@ -11,11 +11,18 @@ CHANGES = [
     (3, 35, 3634, 356, {"x": 3684}, "shoots to the right, and the first game's flight ends where the head touches the deck"),
     (3, 103, 3302, 307, {"range": (125, 80)}, "walked to where the Kongs land, 104 pixels below a deck"),
     (5, 90, 163, 1148, {"speed": 384}, "came over the screen's edge less than half a second before it hit"),
+    # Gangplank Galley's first bonus room: the chests break on this Zinger
+    (73, 89, 212, 50, {"y": 80}, "over the screen's edge, and hit on the GBA by throwing upwards, which these Kongs cannot"),
 ]
 
 # (room, class number, flags, x, y, parameters, why)
 ADDED = [
 ]
+
+# bonus room: (seconds, why)
+SECONDS = {
+    71: (45, "35 on the GBA. The first game's Kongs climb sideways at 0.7 pixels a frame (GBA: 1): a sweep without a wrong move took 36"),
+}
 
 
 def changed(room, actors):

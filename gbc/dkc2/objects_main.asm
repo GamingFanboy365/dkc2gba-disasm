@@ -1654,3 +1654,39 @@ Dkc2_Shuri::
 	call AnimateObject
 	call DespawnIfOutOfRange
 	jp NextObject
+
+
+; ---------------------------------------------------------------------------
+; More than 40 sprites in a frame: the layer copied last loses some. That can
+; be the start of layer 1, and there the Kong is. So layer 1 is cut at its end
+; instead, but not into the Kong's own (at most 8) sprites. Every other frame
+; the layers are copied the other way round and other objects lose, so nothing
+; stays invisible.
+Dkc2_TrimSprites::
+	ldh a, [hSpriteBufferPhase]
+	rrca
+	ld a, 0
+	jr c, .forward ; layer 0 is copied last
+	ldh a, [hSpriteLayerFill]
+.forward:
+	ld e, a
+	ldh a, [hSpriteLayerFill + 2]
+	add a, e
+	ret c
+	ld e, a
+	ld a, 40 * 4
+	sub e
+	jr nc, .got_room
+	xor a
+.got_room:
+	cp 8 * 4
+	jr nc, .limit
+	ld a, 8 * 4
+.limit:
+	ld e, a
+	ldh a, [hSpriteLayerFill + 1]
+	cp e
+	ret c
+	ld a, e
+	ldh [hSpriteLayerFill + 1], a
+	ret
