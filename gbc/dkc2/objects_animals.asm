@@ -995,6 +995,8 @@ Dkc2_AnimalOpens::
 	jr z, .squitter
 	cp $28
 	jr z, .enguarde
+	cp $08
+	jr z, .rambi
 	call Dkc2_SetRattlyOrSquawks
 	jr .mounted
 
@@ -1008,6 +1010,14 @@ Dkc2_AnimalOpens::
 	or $28
 	ld [wKongs], a
 	rst_farcall Player_SetEnguarde
+	jr .mounted
+
+.rambi:
+	ld a, [wKongs]
+	and $03
+	or $08
+	ld [wKongs], a
+	rst_farcall Player_SetRambi
 .mounted:
 	pop bc
 	; an animal of a bonus room does not come along to the level (a guess:

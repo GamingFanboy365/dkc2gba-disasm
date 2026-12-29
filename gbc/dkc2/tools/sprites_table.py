@@ -19,6 +19,8 @@ Scripts are strings of
     h:NAME       hitbox            |        the loop starts here
     !            anim_clear_flag   >Name    go on with that script of the group (>=Label: any label)
     3:0v         the frame upside down
+    3:0r24@x,y   moved by (x, y), then turned clockwise by 24 / 256 about the object's position
+    A&cut:B      frame A without what B covers
     flip         turn round        held     from here on, the held object follows the Kong's hands
     pos:x,y      anim_var38        sfx:c,n  sound effect n on channel c
 A script without `|` or `>` keeps its last picture.
@@ -81,6 +83,7 @@ LETTERS = {
     267: ("DDbbbbbRmmDTTTT", {}),
     351: ("DDDOOOOOOeeeeee", {}),                                # where Kleever's fire bursts
     243: ("DDbbbTTDbbTDbTT", {}),                                # Kudgel's club
+    271: ("GGssswwwwwwRRww", {}), 273: ("DqqqqqqqqqqWWWW", {}), 274: ("BBllLLLLLlLLLlL", {}), 270: ("DnnnNNbTTTTTbTN", {}),
     300: ("DDnnNNNNNNNDDDN", {}), 272: ("DnnnNNDDDNDnNNN", {}),  # Krockhead and Rattly on barrels
     275: ("GGGGGGGGGGswwWW", {}),
     298: ("DrrrTTTTTTrTTDT", {}), 299: ("DbbTTTTgyypppDy", {}),  # the Kongs' heads on their barrels
@@ -418,6 +421,10 @@ GROUPS = [
           own="GREEN", letters=WOOD, cost=6, cls="KrockheadBarrel", dy=GROUND),
     Group("BarrelSign", 268, ["YELLOW"], {"Digit": "0:0-4"}, letters=("DDDDggggggyyyyy", {}), outline=True, cls="RotatableBarrel"),
     Group("RattlyBarrel", 44, ["BROWN"], {"Stand": "h:CANNON | 0:0&b272/0:0@0,-12"}, own="GREEN", letters=WOOD, cost=6, cls="AnimalBarrel"),
+    Group("RambiBarrel", 44, ["BROWN"], {"Stand": "h:CANNON | 0:0&b271/0:0@0,-12"}, own="GREY", letters=WOOD, cost=6, cls="AnimalBarrel"),
+    Group("EnguardeBarrel", 44, ["BROWN"], {"Stand": "h:CANNON | 0:0&b274/0:0@0,-12"}, own="BLUE", letters=WOOD, cost=6, cls="AnimalBarrel"),
+    Group("SquawksBarrel", 44, ["BROWN"], {"Stand": "h:CANNON | 0:0&b270/0:0@0,-12"}, own="GREEN", letters=WOOD, cost=6, cls="AnimalBarrel"),
+    Group("SquitterBarrel", 44, ["BROWN"], {"Stand": "h:CANNON | 0:0&b273/0:0@0,-12"}, own="SQUITTER", letters=WOOD, cost=6, cls="AnimalBarrel"),
     Group("Frog", 149, [], {"Hop": "s:7 | 0:0,3-13/2", "Turn": "s:3 1:0,1 flip ! >Hop"}, own="GREEN", letters=("DnnnNNWWWWWWWWW", {}),
           cls="AmbientCritter", note="decoration", dy=GROUND),
     Group("Kudgel", 242, ["BROWN"], {

@@ -2864,6 +2864,19 @@ Animal_FinishState:
 	call CheckPlayerContact
 	jp HurtKong_RunAway.common_update
 
+; in a skull cart: dkc2/objects_cart.asm
+Player_Cart::
+	rst_farcall Cart_Ride
+	ld a, $4e
+	call CheckPlayerContact
+	call Player_UpdateBlink
+	jp NextObject
+
+; held by an enemy, who sees to all else: W4_CatHoldsKong
+Player_Held::
+	call Player_UpdateBlink
+	jp NextObject
+
 ; a routine called from another bank cannot be given a
 Dkc2_SetPlayerPalette:: ; e = palette number
 	ld a, e

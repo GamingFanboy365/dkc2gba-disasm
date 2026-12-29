@@ -44,6 +44,7 @@ ENDM
 	enemy_anims SPINY
 	enemy_anims KLOAK
 	enemy_anims FROG
+	enemy_anims CAT
 
 ; OBJ_ANIM = script a / 2 of the object's class (0 walk, 2 turn, 4 defeated).
 ; Zero flag set if there is none; then nothing changes.

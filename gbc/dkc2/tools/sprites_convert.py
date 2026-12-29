@@ -16,6 +16,7 @@ Usage: sprites_convert.py OUTDIR
 """
 import hashlib
 import json
+import math
 import multiprocessing
 import os
 import re
@@ -56,31 +57,51 @@ def numbers(text):
 
 
 def layer(text, bank):
-    """"b1/38:4,5@0,2" -> [(bank, anim, frame, x, y, upside down), ...]"""
+    """"b1/38:4,5@0,2" -> [(bank, anim, frame, x, y, turn), ...]; turn: bit 0 upside down, from bit 1 on the angle"""
     m = re.fullmatch(r"art:(\w+)@(-?\d+),(-?\d+)", text)
     if m:
         return [("art", m[1], 0, int(m[2]), int(m[3]), 0)]
     m = re.fullmatch(r"land:([\d,-]+)", text)                     # pictures of group.land2
     if m:
         return [("land", bank, f, 0, 0, 0) for f in numbers(m[1])]
-    m = re.fullmatch(r"(?:b(\d+)/)?(\d+):([\d,/-]+?)(v?)(?:@(-?\d+),(-?\d+))?", text)
+    if text[:4] == "cut:":
+        return [("cut", la[:2]) + la[2:] for la in layer(text[4:], bank)]
+    m = re.fullmatch(r"(?:b(\d+)/)?(\d+):([\d,/-]+?)(v?)(?:r(-?\d+))?(?:@(-?\d+),(-?\d+))?", text)
     if not m:
         raise ValueError("frame %r" % text)
     b = int(m[1]) if m[1] else bank
-    return [(b, int(m[2]), f, int(m[5] or 0), int(m[6] or 0), int(m[4] == "v")) for f in numbers(m[3])]
+    turn = int(m[4] == "v") | (int(m[5] or 0) & 255) << 1
+    return [(b, int(m[2]), f, int(m[6] or 0), int(m[7] or 0), turn) for f in numbers(m[3])]
+
+
+def turned(px, angle):
+    """px turned clockwise about the object's position, angle in 256ths of a turn"""
+    s, c = math.sin(angle * math.pi / 128), math.cos(angle * math.pi / 128)
+    r = int(max(math.hypot(x, y) for x, y in px)) + 2
+    out = {}
+    for y in range(-r, r):
+        for x in range(-r, r):
+            u, v = x + 0.5, y + 0.5
+            k = px.get((math.floor(u * c + v * s), math.floor(v * c - u * s)))
+            if k is not None:
+                out[x, y] = k
+    return out
 
 
 def layer_pixels(la):
     """The GBA pixels of one layer, moved into place. Upside down means mirrored at the object's position, as the GBA
     does it."""
     b, a, f, dx, dy, v = la
+    if b == "cut":
+        return layer_pixels(a + la[2:])
     if b == "art":                                               # drawn by hand
         rows = table.ART[a]
         return {(x + dx, y + dy): c for y, row in enumerate(rows) for x, c in enumerate(row) if c != "."}
     if b == "land":
         address, shades = a
         return {(x + dx, y + dy): shades[c - 1] for (x, y), c in dkl2.sprites(*address)[f].items()}
-    return {(x + dx, (-1 - y if v else y) + dy): c for (x, y), c in gba.pixels(b, a, f).items()}
+    px = {(x + dx, (-1 - y if v & 1 else y) + dy): c for (x, y), c in gba.pixels(b, a, f).items()}
+    return turned(px, v >> 1) if v > 1 else px
 
 
 def parse(group, text):
@@ -147,6 +168,9 @@ def make_frame(job):
     for px, name in layers:
         if name in ("art", "land"):
             pic.update(px)
+            continue
+        if name == "cut":
+            pic = {k: c for k, c in pic.items() if k not in px}
             continue
         s, w = letters[name]
         pic.update(lib.scaly(px, s, look) if look.scales else lib.shrink(px, s, w, look.threshold, look.scale))
@@ -268,7 +292,7 @@ def main():
                     frames[g.name, arg] = rec
                     order.append(rec)
                     layers = [(layer_pixels(la), la[0]) for la in arg]
-                    letters = {b: g.letters_of(b) for _, b in layers if b not in ("art", "land")}
+                    letters = {b: g.letters_of(b) for _, b in layers if b not in ("art", "land", "cut")}
                     hair = table.HAIR.get(arg[0][:3])
                     key = hashlib.sha1(code + repr((g.name, hair, key_of(look, layers, letters), sorted((b, s, sorted(w.items())) for b, (s, w)
                                        in letters.items()), [(sorted(p.items()), b) for p, b in layers])).encode()).hexdigest()

@@ -19,8 +19,6 @@ def place(conv, cls, name, right, flags, x, y, p):
     elif cls == 74:
         conv.add(name, x, y - GHOST_TOP, "Init_GhostRope", ("obj_byte", "GHOST_TIMER", max(p[1], 1)), ("obj_byte", "GHOST_HIDES", p[2]),
                  ("obj_byte", "GHOST_HOLDS_FOR", p[3]))
-    elif cls == 67 and p[0] == 5:
-        conv.add(name, x, y, "Init_RattlyBarrel", ("obj_byte", "D2_B", "ANIMAL_SQUITTER"), *conv.look(right))
     elif cls == 101:
         conv.add(name, x, conv.on_ground(name, x, y), "Init_Kaboom", *conv.look(right))
     else:
