@@ -2,6 +2,7 @@
 INCLUDE "include/common.inc"
 
 SECTION "Bank $02", ROMX[$4000], BANK[$02]
+IF !DEF(DKC2) ; the first game's songs
 
 Song0E_Ch1::
 	mus_duty_envelope 2, $92
@@ -7029,6 +7030,7 @@ Mus_Song01_Ch4_Sub_4::
 	mus_note 71, 5
 	mus_ret 
 
+ENDC
 SFXTable::
 	dw SFX_00, SFX_02, SFX_04, SFX_06 ; effects $00-
 	dw SFX_08, SFX_0A, SFX_0C, SFX_0E ; effects $08-

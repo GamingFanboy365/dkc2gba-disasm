@@ -4,3 +4,6 @@ INCLUDE "include/macros.inc"
 INCLUDE "include/music.inc"
 INCLUDE "include/objects.inc"
 INCLUDE "include/ram.inc"
+IF DEF(DKC2)
+INCLUDE "dkc2/sound_songs.inc"
+ENDC

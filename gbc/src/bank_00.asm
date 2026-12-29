@@ -8109,7 +8109,11 @@ StartSFX::
 	and $fe
 	ld l, a
 	ld h, $00
+IF DEF(DKC2)
+	ld de, SFXTable
+ELSE
 	ld de, $70e4
+ENDC
 	add hl, de
 	ld a, [hli]
 	ld d, [hl]
@@ -8400,6 +8404,101 @@ SfxCmd_Sweep::
 	jr SfxCmd_Regs.store_regs
 
 
+IF DEF(DKC2)
+; DKC2's songs are in banks of their own (dkc2/sound_data.asm). A request for one
+; of the first game's songs gets the DKC2 song that takes its place.
+PlaySong::
+	cp SONG_DKC2_FIRST
+	jr c, .first_game_song
+	cp $80
+	jr c, .got_song
+	and $7f ; bit 7: start it even if it is playing
+	cp SONG_DKC2_FIRST
+	jr nc, .start
+	call .replace
+	jr .start
+
+.first_game_song:
+	call .replace
+.got_song:
+	ld hl, wSong
+	cp [hl]
+	ret z
+.start:
+	ld [wSong], a
+	push af
+	ld a, $04
+	ldh [rSVBK], a
+	xor a
+	ld hl, wWRAMX
+	ld bc, $0400
+	call FillMemory
+	pop af
+	ld l, a
+	ld a, [$4000]
+	push af
+	ld a, BANK(DKC2SongTable)
+	ld [rROMB0], a
+	xor a
+	ld [wMusicSweep], a
+	ld [wMusicTempoCounter], a
+	ld h, a
+	ld d, a
+	add hl, hl
+	ld e, l
+	add hl, hl
+	add hl, hl
+	add hl, de
+	ld de, DKC2SongTable
+	add hl, de
+	ld a, [hli]
+	ld [wMusicBank], a
+	ld a, [hli]
+	ld [wMusicTempo], a
+	ld d, h
+	ld e, l
+	ld h, HIGH(wSoundChannel1)
+	ld bc, $0101 ; channel active, one tick to the first note
+.init_channel:
+	ld l, $1f
+	ld a, c
+	ld [hli], a
+	ld a, b
+	ld [hli], a
+	ld a, [de]
+	inc de
+	ld [hli], a
+	ld a, [de]
+	inc de
+	ld [hli], a
+	inc h
+	ld a, h
+	cp HIGH(wSoundChannel4) + 1
+	jr c, .init_channel
+	pop af
+	ld [rROMB0], a
+	ret
+
+.replace:
+	cp $0a ; the last Kong is lost: each Kong has a song
+	jr nz, .look_up
+	ld a, [wKongs]
+	rrca
+	ld a, SONG_DKC2_DixieDefeated
+	ret c
+	ld a, $0a
+.look_up:
+	ld hl, DKC2SongReplacements
+	add a, l
+	ld l, a
+	adc a, h
+	sub l
+	ld h, a
+	ld a, [hl]
+	ret
+
+	ds $3167 - @, $00
+ELSE
 SongBanks::
 	db $00, $02, $02, $02, $02, $02, $02, $02 ; songs $00-
 	db $02, $02, $02, $02, $02, $02, $02, $01 ; songs $08-
@@ -8484,6 +8583,7 @@ PlaySong::
 	ld [rROMB0], a
 	ret
 
+ENDC
 
 UpdateSound::
 	ld a, $04
@@ -9623,6 +9723,11 @@ NoiseNotes::
 	dw $0060, $0060, $0061, $0070, $0062, $0079, $007a, $006e
 	dw $007d
 
+IF DEF(DKC2)
+; more noise notes in place of a routine nothing calls: entries 80-87
+	dw $0022, $0031, $002a, $003b, $004b, $005c, $0041, $0052
+	ds $36b8 - @, $00
+ELSE
 ResetSoundHardware::
 	xor a
 	ldh [rNR52], a
@@ -9633,6 +9738,8 @@ ResetSoundHardware::
 	ld a, $77
 	ldh [rNR50], a
 	ld a, $10
+
+ENDC
 
 LoadWavePattern::
 	ld l, a
@@ -9708,6 +9815,11 @@ WavePatterns::
 Song00_Ch1::
 	mus_end 
 
+IF DEF(DKC2)
+INCLUDE "dkc2/sound_replace.inc"
+; free: DKC2's song table is in bank $f9
+	ds $38c4 - @, $00
+ELSE
 SongTempos::
 	db $60, $ba, $80, $ba, $a0, $d0, $80, $ba
 	db $7a, $d0, $e0, $ea, $80, $58, $a0, $80
@@ -9751,6 +9863,8 @@ SongChannels::
 	dw Song20_Ch1, Song20_Ch2, Song20_Ch3, Song20_Ch4 ; song $20
 	dw Song21_Ch1, Song00_Ch1, Song00_Ch1, Song00_Ch1 ; song $21
 	dw Song22_Ch1, Song22_Ch2, Song00_Ch1, Song22_Ch4 ; song $22
+
+ENDC
 
 Song22_Ch1::
 	mus_end 
