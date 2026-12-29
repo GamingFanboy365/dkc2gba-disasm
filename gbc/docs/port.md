@@ -23,9 +23,15 @@ The moves and the behaviour of enemies come from reading the disassembly in `../
 
 ## Rules that hold everywhere
 
-* **Scale 2/3.** 240 GBA pixels are 160 GBC pixels, so a GBA metatile of 24x24 becomes 16x16 and a GBC block of 32x32 is
-  2x2 GBA metatiles. The view is as wide as on the GBA. Positions, hitboxes, speeds and accelerations are multiplied by
-  2/3: a GBA speed of `0x190` (1/256 pixel per frame) is `267` here. Both games run at 60 frames per second.
+* **Full size, seen from close up.** One GBA pixel is one GBC pixel: levels, positions, hitboxes and sprites. The screen
+  is a window of 160x144 on what the GBA shows as 240x160, as in the first game, whose Kongs were drawn at this size too.
+  Both games run at 60 frames per second.
+* **The first game's feel.** Running, jumping, rolling, swimming and the camera are the first game's (`kongs.md`). The GBA's
+  numbers are for what only DKC2 has. Where the closer view or the shorter jump makes a place unfair, the enemies and the
+  layout give way, not the camera.
+* **The first game's things stay.** Diddy, Rambi, Enguarde, bananas, barrels, barrel cannons and everything else that was
+  in the first game keep its sprites. From the GBA come Dixie, the moves Diddy did not have, Zinger, and what is new in
+  DKC2.
 * A GBA room's top left corner is the top left corner of its GBC map; a map starts `ceil` to whole 32-pixel blocks at the
   right and the bottom.
 * **Player forms.** The engine's Donkey Kong slot (form 1) plays **Diddy**, its Diddy slot (form 2) plays **Dixie**.
