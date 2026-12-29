@@ -110,6 +110,7 @@ SIDE = True                                                 # a side way is not 
 # places, in the order in which they open: node, type, what (a level's number, a world's number, a shop)[, SIDE].
 MAPS = {
     0: dict(picture=island_picture, nodes=island_nodes, paths=island_paths, extra={},
+            moved={6: (ISLAND_X + 233, 110)},               # out from under the name
             crop=(212, 6, 812, 966), columns=20, rows=32, gamma=1.25, saturation=0.95, detail=5,
             places=[(0, WORLD, 1), (1, WORLD, 2), (2, WORLD, 3), (3, WORLD, 4), (4, WORLD, 5), (5, WORLD, 6),
                     (6, WORLD, 7)]),
@@ -170,6 +171,23 @@ MAPS = {
                     (9, SHOP, SWANKY),
                     (10, LEVEL, 0x0D),                      # Bramble Blast
                     (11, LEVEL, 0x25)]),                    # Kudgel's Kontest
+    4: dict(picture=lambda rom: shell_gba.room_picture(rom, 59), nodes=gba_nodes(10), paths=gba_paths(10),
+            extra={FLY_FROM: (70, 250, 0)},
+            moved={4: (322, 84), 5: (538, 116), 9: (457, 330)},          # out from under the name; Klubba: ten sprites a line
+            crop=(0, 0, 600, 408), columns=27, gamma=1.0, saturation=1.1,
+            places=[(FLY_FROM, FLIGHT, 0, SIDE),
+                    (0, LEVEL, 0x02),                       # Hornet Hole
+                    (1, SHOP, WRINKLY),
+                    (2, LEVEL, 0x0F),                       # Target Terror
+                    (3, LEVEL, 0x11),                       # Bramble Scramble
+                    (4, SHOP, FUNKY),
+                    (5, LEVEL, 0x12),                       # Rickety Race
+                    (6, SHOP, CRANKY),
+                    (7, SHOP, SWANKY),
+                    (8, LEVEL, 0x14),                       # Mudhole Marsh
+                    (9, SHOP, KLUBBA, SIDE),
+                    (10, LEVEL, 0x16),                      # Rambi Rumble
+                    (11, LEVEL, 0x26)]),                    # King Zing Sting
 }
 
 
@@ -207,6 +225,12 @@ DKL2_MAPS = {
     1: dkl2(1, {0: (19, 79), 1: (63, 42), 2: (64, 76), 3: (64, 109), 4: (24, 128), 5: (110, 130), 6: (144, 120),
                 7: (110, 93), 8: (136, 60), 9: (109, 46)},
             [(0, 1), (1, 2), (2, 3), (3, 4), (3, 5), (5, 6), (5, 7), (7, 8), (8, 9)], extra={FLY_FROM: (20, 102, 0)}),
+    # up at the hives, along the roller coaster, down over the ponds and back to the hives; three rows less than there are,
+    # or the names would stand over the sign's letters
+    4: dkl2(3, {0: (138, 166), 1: (142, 128), 2: (122, 92), 3: (72, 54), 4: (28, 36), 5: (20, 84), 6: (24, 128),
+                7: (48, 142), 8: (40, 164), 9: (16, 184), 10: (70, 184), 11: (92, 154)},
+            [(0, 1), (1, 2), (2, 3), (3, 4), (4, 5), (5, 6), (6, 7), (7, 8), (8, 9), (8, 10), (10, 11)],
+            extra={FLY_FROM: (112, 184, 0)}, rows=24),
 }
 BUTTONS = ((4, (3, 4, 5)), (0, (7, 0, 1)), (6, (5, 6, 7)), (2, (1, 2, 3)))   # down, up, left, right: arrow directions
 
@@ -266,6 +290,31 @@ def resample(line):
         t = (want - at) / lengths[seg] if lengths[seg] else 0
         out.append(tuple(p + (q - p) * min(t, 1) for p, q in zip(line[seg], line[seg + 1])))
     return out
+
+
+HEADS = {CRANKY: ((-8, 2),), FUNKY: ((-8, 2), (0, 2)), WRINKLY: ((-8, 3),), SWANKY: ((-8, 2),), KLUBBA: ((-8, 2),)}
+ARROW_LINES = -16, -12, -4, -4, 0, -4, -4, -12
+
+
+def check_sprites(number, size, source, listed, index, arrows):
+    """What the Game Boy shows: ten sprites on a line and forty in all, wherever the Kong stands (the names are apart from
+    them). As WorldMap_DrawSprites draws them: (first line from the middle of the place, sprites side by side)."""
+    for here, *_ in source:
+        x, y, *_ = listed[index[here]]
+        left = min(max(x - 80, 0), size[0] - 160)
+        top = min(max(y - 76, 0), size[1] - 144)
+        lines, count = [0] * 400, 0
+        put = [(y - 8, 3)] + [(y + ARROW_LINES[d], 1) for d in range(8) if arrows[here] >> d & 1]
+        for node, kind, what, *_ in source:
+            u, v, *_ = listed[index[node]]
+            if left - 8 < u < left + 168 and top - 8 < v < top + 152 and kind != FLIGHT and node != here:
+                put += [(v + line, n) for line, n in (HEADS[what] if kind == SHOP else ((-8, 3),))]
+        for first, n in put:
+            count += n
+            for line in range(round(first) + 20, round(first) + 36):
+                lines[line] += n
+        if max(lines) > 10 or count > 40:
+            print("map %d, node %s: %d sprites, %d on line %d" % (number, here, count, max(lines), lines.index(max(lines)) - 20))
 
 
 def direction(a, b):
@@ -340,6 +389,9 @@ def build(rom, base, out, open_levels):
             arrows[location] = every, back if kind != SHOP else every, bits(lambda label, on: True), 0
             onward = [label for *_, label, on, s in ways[node] if on and not s]
             forward[location] = onward[0] if onward and kind in (LEVEL, WORLD) else 0
+
+        check_sprites(number, whole.size, MAPS[number]["places"], listed, index,
+                      {p[0]: arrows[p[1]][0] for p in m["places"]})
 
     asm += ["WorldMapList_0::                                  ; below the names the map's own sprites",
             "\tdb %d, 0, HIGH(wObjectFreeList), $ff" % NAME_LINES,

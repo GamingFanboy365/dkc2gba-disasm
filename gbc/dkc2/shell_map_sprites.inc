@@ -35,9 +35,12 @@ WorldMap_DrawSprites::
 	call WorldMap_DrawArrows
 	call WorldMap_DrawKong
 
-; The icons of the places
+; The icons of the places, but for the one that he stands on
 	ld c, 0
 .next_node:
+	ld a, [wMapNode]
+	cp c
+	jr z, .advance
 	ld b, HIGH(wMapNodeState)
 	ld a, [bc]
 	cp $ff

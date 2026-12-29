@@ -1,7 +1,7 @@
 ; World maps: pictures and sprites (dkc2/tools/shell_maps.py). Their records are in bank 5 (build/gen/shell/maps.inc).
 INCLUDE "include/common.inc"
 
-SECTION "Shell map tiles 0", ROMX, BANK[$a3], ALIGN[4]
+SECTION "Shell map tiles 0", ROMX, BANK[$ca], ALIGN[4]
 ShellMap0Tiles::
 	INCBIN "build/gen/shell/map0.tiles"
 
@@ -16,6 +16,10 @@ ShellMap2Tiles::
 SECTION "Shell map tiles 3", ROMX, BANK[$ec], ALIGN[4]
 ShellMap3Tiles::
 	INCBIN "build/gen/shell/map3.tiles"
+
+SECTION "Shell map tiles 4", ROMX, BANK[$ca], ALIGN[4]
+ShellMap4Tiles::
+	INCBIN "build/gen/shell/map4.tiles"
 
 SECTION "Shell map sprites", ROMX, BANK[$8e], ALIGN[4]
 ShellMapObjTiles::
@@ -197,6 +201,8 @@ ShellMap2Columns::
 	INCBIN "build/gen/shell/map2.map"
 ShellMap3Columns::
 	INCBIN "build/gen/shell/map3.map"
+ShellMap4Columns::
+	INCBIN "build/gen/shell/map4.map"
 ShellMap0Palettes::
 	INCBIN "build/gen/shell/map0.pal"
 	ds $40
@@ -208,4 +214,7 @@ ShellMap2Palettes::
 	ds $40
 ShellMap3Palettes::
 	INCBIN "build/gen/shell/map3.pal"
+	ds $40
+ShellMap4Palettes::
+	INCBIN "build/gen/shell/map4.pal"
 	ds $40
