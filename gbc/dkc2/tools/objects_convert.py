@@ -514,7 +514,8 @@ class Converter:
             v, limits = (p[2], None) if cls == 108 else (p[4], ("range", p[2], p[3]))
             self.walker(name, "Init_Klampon", x, y, right, v, limits)
         elif cls == 118:
-            self.add(name, x, y - KROCKHEAD_TOP, "Init_Krockhead", ("obj_byte", "D2_B", int(p[1] == 1)))
+            self.add(name, x, y - KROCKHEAD_TOP, "Init_Krockhead", ("obj_byte", "D2_B", int(p[1] == 1)),
+                     *self.first_wait(p))
         elif cls == 119:
             # the same height with this engine's gravity after a bounce ($50, GBA: $46)
             self.add(name, x, y - KROCKHEAD_TOP, "Init_KrockheadSnapper", ("obj_word", "D2_A", speed(p[0] * 1.069)))
@@ -658,6 +659,16 @@ class Converter:
                  ("obj_byte", "CANNON_AIM", p[10] * 2 << 4 & 0xF0 | 7), ("obj_byte", "CANNON_TURN_SPEED", 7),
                  ("obj_byte", "$23", (a & 15) << 4 | b & 15), ("obj_byte", "$24", round(rate / 16) & 255), ("obj_byte", "$25", rest),
                  *self.shot(p[13], p[14]), ("obj_word", "CANNON_CAMERA", self.camera(x, y, p[15], p[16])))
+
+    @staticmethod
+    def first_wait(p):
+        """GBA, Krockhead_Init118: with p2 = 1 he comes up and then waits 240 frames the first time, not 60. A Kong who starts at Krockhead
+        Klamber's star barrel falls onto such a one"""
+        if p[1] == 0 or p[2] != 1:
+            if p[1] == 1 and p[2] in (3, 4):
+                raise SystemExit("a Krockhead that starts in the unknown way %d" % p[2])
+            return ()
+        return (("obj_byte", "D2_TIMER", 255),)
 
     @staticmethod
     def longer(coast, aim=0):

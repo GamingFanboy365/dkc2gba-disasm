@@ -46,7 +46,7 @@ Dkc2_StartAnimal:
 	ld a, [wPlayer + PLAYER_ANIMAL]
 	ld e, a
 	ld a, [wKongs]
-	and $03
+	and $03 | 1 << KONGS_FORM_BIT
 	or e
 	ld [wKongs], a
 	rst_farcall Player_StoreFacing
@@ -113,8 +113,60 @@ ObjInit_PlayerSquawks:
 	obj_byte PLAYER_ANIMAL, ANIMAL_SQUAWKS
 	obj_end
 
+; A Kong whom an animal barrel turned into an animal stays one until its sign,
+; also in the bonus rooms: he loses his partner instead of the animal, and
+; without one, his life. GBA: GameState.animalForm, Diddy_StateHurt.
+
+; From HurtPlayer: without a partner, he is himself again, to fall
+Dkc2_HurtAnimal::
+	ld a, [wKongs]
+	bit KONGS_FORM_BIT, a
+	ret z
+	bit 1, a
+	ret nz
+	jr Dkc2_LeaveAnimal
+
+; From HurtPlayer, while PLAYER_ANIMAL is not 0
+Dkc2_LoseAnimal::
+	ld a, [wKongs]
+	bit KONGS_FORM_BIT, a
+	jr z, Dkc2_LeaveAnimal
+	rst_farcall Kong_LoseLeader
+	ret
+
+Dkc2_LeaveAnimal:
+	push bc
+	ld bc, 0
+	rst_farcall Player_LeaveAnimal
+	pop bc
+	ret
+
+; At the start of a level: there are star barrels at which one is an animal
+Dkc2_StartAtStarBarrel::
+	ld a, [wBonusRoom]
+	or a
+	ret nz
+	ld a, [wLevel]
+	cp $09 ; Rattle Battle
+	ret nz
+	ld hl, wPlayer + OBJ_X
+	ld a, [hli]
+	cp LOW(RATTLE_BATTLE_STAR_X)
+	ret nz
+	ld a, [hl]
+	cp HIGH(RATTLE_BATTLE_STAR_X)
+	ret nz
+	ld hl, wKongs
+	ld a, [hl]
+	or ANIMAL_RATTLY | 1 << KONGS_FORM_BIT
+	ld [hl], a
+	ret
+
 ; Carry: DOWN + SELECT, and the Kong is on foot again.
 Dkc2_AnimalGetsOff:
+	ld a, [wKongs]
+	bit KONGS_FORM_BIT, a
+	ret nz ; no carry
 	ldh a, [hJoyPressed]
 	and $04
 	ret z
@@ -963,6 +1015,13 @@ Dkc2_AnimalOpens::
 	and $03
 	ld [hl], a
 .comes_along:
+	; a barrel, not an animal: he stays one
+	ldh a, [hScratch2 + 1]
+	cp 2
+	jr nz, .rides
+	ld hl, wKongs
+	set KONGS_FORM_BIT, [hl]
+.rides:
 	ldh a, [hObjectRunMask]
 	and $fc
 	or $01
