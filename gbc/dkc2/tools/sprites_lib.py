@@ -83,13 +83,15 @@ class Look:
     """How a group of frames is drawn. colours: {letter: (r, g, b)}; palettes: three letters each, colours 1-3;
     tags: the byte added per sprite for each palette (see encode), or None for plain (dx, dy) lists."""
 
-    def __init__(self, colours, palettes, tags=None, threshold=4, scale=1.0, sprite_cost=None, line=6):
+    def __init__(self, colours, palettes, tags=None, threshold=4, scale=1.0, sprite_cost=None, line=6,
+                 outline=False):
         self.colours = colours
         self.palettes = palettes
         self.tags = tags
         self.threshold = threshold
         self.scale = scale
         self.sprite_cost = sprite_cost or SPRITE_COST
+        self.outline = outline
         self.line = line                                         # how many sprites may share a line, if possible
         # per palette and letter: the colour number to use, and how wrong it is
         self.index = np.zeros((len(palettes), 128), np.uint8)
@@ -103,7 +105,7 @@ class Look:
 
     def key(self):
         return repr((sorted(self.colours.items()), self.palettes, self.tags, self.threshold, self.scale,
-                     self.sprite_cost, self.line))
+                     self.sprite_cost, self.line, self.outline))
 
 
 def shrink(px, letters, weight, threshold=4, scale=1.0):
@@ -139,6 +141,20 @@ def shrink(px, letters, weight, threshold=4, scale=1.0):
         if sum(on) >= 2 and sum(on[i] and not on[i - 1] and not on[i - 2] for i in range(8)) >= 2:
             out[p] = max(sorted(v), key=v.get)
     return drop_specks(out)
+
+
+def outline(pic, look):
+    """The picture with a line of one pixel around it, in the dark colour that goes with what it touches."""
+    dark = {}
+    for pal in look.palettes:
+        for ch in pal:
+            dark.setdefault(ch, min(pal, key=lambda c: sum(look.colours[c])))
+    out = dict(pic)
+    for (x, y), ch in sorted(pic.items()):
+        for q in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)):
+            if q not in pic:
+                out[q] = dark.get(ch, pal[0])
+    return out
 
 
 def drop_specks(out):

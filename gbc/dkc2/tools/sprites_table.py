@@ -32,7 +32,7 @@ COLOURS = {
     "p": (31, 7, 28),                                            # pink
     "R": (31, 0, 0), "m": (13, 0, 0),                            # reds
     "G": (5, 5, 5), "s": (11, 11, 11), "w": (26, 26, 26), "W": (31, 31, 29),        # greys, white
-    "n": (9, 19, 2), "N": (24, 31, 12),                          # greens
+    "n": (11, 17, 3), "N": (24, 28, 12),                         # greens
     "l": (8, 11, 31), "L": (25, 22, 31),                         # blue, lilac
     "c": (7, 20, 21), "C": (19, 31, 31),                         # teal, ice
     "v": (10, 8, 20), "V": (23, 22, 30),                         # violets
@@ -81,11 +81,12 @@ class Group:
     """Animations that share a bank, palettes and a name: scripts become Anim_Dkc2_<name>_<script>."""
 
     def __init__(self, name, bank, palettes, scripts, own=None, letters=None, cost=None, threshold=4, scale=1.0,
-                 cls="", note="", dy=0, line=6):
+                 cls="", note="", dy=0, line=6, outline=False):
         self.name, self.bank, self.palettes, self.scripts, self.own = name, bank, palettes, scripts, own
         self.letters = {bank: letters} if letters else {}
         self.cost, self.threshold, self.scale, self.line = cost, threshold, scale, line
         self.dy = dy                                             # pictures are drawn this much lower
+        self.outline = outline                                   # a dark line around it, as the first game draws them
         self.cls, self.note = cls, note                          # actor class on the GBA; a remark for the list
 
     def letters_of(self, bank):
@@ -239,60 +240,60 @@ GROUPS = [
     # ---- enemies. Frames per step are the GBA game's (docs/sprites.md)
     Group("Neek", 325, ["BROWN"], {
         "Walk": "h:NEEK s:3 | 2:0-7", "Turn": turn(1, 1, 2, "Walk"), "Defeated": "s:7 0:0-5",
-    }, own="GREY", letters=("DDsssWWWbbTTTWW", {1: 0.8}), cls="Neek", dy=GROUND),
+    }, own="GREY", letters=("DDsssWWWbbTTTWW", {1: 0.8}), outline=True, cls="Neek", dy=GROUND),
     Group("Klomp", 317, ["YELLOW"], {
         "Walk": "h:KLOMP s:3 | 2:0-8", "Turn": turn(3, 1, 2, "Walk"), "Defeated": "s:3 0:0-5",
-    }, own="GREEN", letters=("DDnnnNNNNggyyNN", {2: 0.6}), cls="Klomp", dy=GROUND),
+    }, own="GREEN", letters=("DDnnnNNNNggyyNN", {2: 0.6}), outline=True, cls="Klomp", dy=GROUND),
     Group("Klobber", 315, ["BROWN"], {
         "Hidden": "h:KLOBBER_HIDDEN | 0:0", "PopOut": "h:KLOBBER s:3 0:0-11 ! >Run", "Run": "h:KLOBBER s:1 | 1:0-10",
         "Withdraw": "h:KLOBBER s:3 0:11-0 ! >Hidden", "Turn": turn(3, 3, 2, "Run"), "Defeated": "s:3 | 2:0",
-    }, own="GREEN", letters=("TbbbDDbbTDNnnNn", {6: 1.4, 10: 0.7}), cost=9, cls="Klobber", dy=GROUND),
+    }, own="GREEN", letters=("TbbbDDbbTDNnnNn", {6: 1.4, 10: 0.7}), cost=9, outline=True, cls="Klobber", dy=GROUND),
     Group("Kaboing", 309, [], {
         "Wait": "h:KABOING s:5 | 2:0-2,1", "Launch": "h:KABOING s:1 1:5-12", "Airborne": "h:KABOING s:1 1:12-8",
         "Land": "h:KABOING s:1 1:0-4 ! >Wait", "Turn": turn(4, 3, 1, "Wait"), "Defeated": "s:4 0:0-4",
-    }, own="ORANGE", letters=("DOOeeeOOOeeOeee", {}), cls="Kaboing", dy=GROUND),
+    }, own="ORANGE", letters=("DOOeeeOOOeeOeee", {}), outline=True, cls="Kaboing", dy=GROUND),
     Group("Kruncha", 320, ["YELLOW"], {
         "Walk": "h:KRUNCHA s:3 | 3:0-10", "Turn": turn(2, 2, 1, "Walk"),
         "GetAngry": "h:KRUNCHA s:2 0:0-9 0:8,7-9 0:8,7-0 ! >Walk", "Defeated": "s:4 0:0 1:0-5",
-    }, own="TEAL", letters=("DccccCCgggyyrCC", {13: 2.0}), cost=9, line=8, cls="Kruncha", dy=GROUND),
+    }, own="TEAL", letters=("DccccCCgggyyrCC", {13: 2.0}), cost=9, line=8, outline=True, cls="Kruncha", dy=GROUND),
     Group("ClickClack", 307, [], {
         "Walk": "h:CLICKCLACK s:3 | 3:0-7", "Turn": turn(3, 2, 1, "Walk"), "FlipOver": "h:CLICKCLACK s:3 1:0-7",
         "Dropped": "h:CLICKCLACK s:3 | 0:0-7", "Held": "h:CLICKCLACK s:3 | 1:7-4,5,6", "Defeated": "s:3 1:0-7",
-    }, own="VIOLET", letters=("DDvvvvvvVVVVVVV", {}), cls="ClickClack", dy=GROUND),
+    }, own="VIOLET", letters=("DDvvvvvvVVVVVVV", {}), outline=True, cls="ClickClack", dy=GROUND),
     Group("Klinger", 313, [], {
         "Climb": "h:KLINGER s:7 | 0:0-14/2", "SlideDown": "h:KLINGER s:3 2:0-2 | 2:3-7", "Defeated": "s:7 1:0-3",
-    }, own="ORANGE", letters=("DDOOOOOeOOeDnne", {}), cls="Klinger"),
+    }, own="ORANGE", letters=("DDOOOOOeOOeDnne", {}), outline=True, cls="Klinger"),
     Group("Zinger", 330, ["YELLOW"], {
         "Fly": "h:ZINGER s:2 | 1:0-7", "Turn": turn(3, 2, 1, "Fly"), "Defeated": "s:4 0:0-4",
-    }, own="BLUE", letters=("DDDLlDLBLDgyyyL", {10: 0.8}), cls="Zinger"),
+    }, own="BLUE", letters=("DggLlDLBLgyyyyL", {10: 0.8}), outline=True, cls="Zinger"),
     # the one that a jump on its back does not defeat: only the colours differ
     Group("ZingerRed", 330, ["RED"], {
         "Fly": "h:ZINGER s:2 | 1:0-7", "Turn": turn(3, 2, 1, "Fly"), "Defeated": "s:4 0:0-4",
-    }, own="BLUE", letters=("DDDLlDLBLDrrrTL", {10: 0.8}), cls="Zinger"),
+    }, own="BLUE", letters=("DrrLlDLBLrrTTTL", {10: 0.8}), outline=True, cls="Zinger"),
     Group("Flitter", 306, [], {
         "Fly": "h:FLITTER s:1 | 0:0-7", "Turn": "h:FLITTER s:2 2:0-7 flip ! >Fly", "Defeated": "s:2 1:0-2 s:5 | 1:3-11/2",
-    }, own="BLUE", letters=("BBllLLLBBlllLLL", {}), cls="Flitter"),
+    }, own="BLUE", letters=("BBllLLLBBlllLLL", {}), outline=True, cls="Flitter"),
     Group("Flotsam", 308, [], {
         "Swim": "h:FLOTSAM s:7 | 1:0-10/2", "Turn": "h:FLOTSAM s:3 2:0-7 flip ! >Swim", "Defeated": "s:3 0:0-3",
-    }, own="BLUE", letters=("BBBBBllllLlLlLL", {}), cls="Flotsam"),
+    }, own="BLUE", letters=("BBBBBllllLlLlLL", {}), outline=True, cls="Flotsam"),
     Group("Lockjaw", 323, ["RED"], {
         "Swim": "h:LOCKJAW s:7 | 2:0-10/2", "Turn": "h:LOCKJAW s:3 3:0-6 flip ! >Swim",
         "BackUp": "h:LOCKJAW s:3 | 1:1,2,1,0", "Lunge": "h:LOCKJAW s:4 1:0-4 | 1:5-7", "Defeated": "s:3 0:0",
-    }, own="ORANGE", letters=("DDDrrrrOOOOeeee", {}), cls="Lockjaw"),
+    }, own="ORANGE", letters=("DDDrrrrOOOOeeee", {}), outline=True, cls="Lockjaw"),
     Group("Shuri", 328, [], {
         "Wait": "h:SHURI s:4 | 0:0-7", "Fly": "h:SHURI s:4 | 2:0-12/2", "Defeated": "s:3 1:0",
-    }, own="ORANGE", letters=("DDDDDOOOOeOeeee", {}), cls="Shuri"),
+    }, own="ORANGE", letters=("DDDDDOOOOeOeeee", {}), outline=True, cls="Shuri"),
     Group("Puftup", 326, ["BROWN"], {
         "Swim": "h:PUFTUP s:9 | 2:0-12/2", "Turn": "h:PUFTUP s:4 3:0-5 flip ! >Swim",
         "Inflate": "h:PUFTUP_BIG s:5 1:0-10/2 1:11 !", "Deflate": "h:PUFTUP s:5 1:11,10-0/2 ! >Swim",
         "Burst": "h:PUFTUP_BIG s:3 1:10,8,10,11 !", "Defeated": "s:4 0:0-3",
         "Spine": "h:PUFTUP_SPINE s:3 4:0-7",
-    }, own="GREY", letters=("DbbTTDsWsssWWbW", {}), cost=9, line=8, cls="Puftup"),
+    }, own="GREY", letters=("DbbTTDsWsssWWbW", {}), cost=9, line=8, outline=True, cls="Puftup"),
     Group("Kannon", 311, ["BROWN", "YELLOW"], {
         "Idle": "h:KANNON s:10 | 0:0-2,1", "FireBall": "h:KANNON s:3 2:0-10/2 ! 2:8,6 >Idle",
         "IdleBarrel": "h:KANNON s:10 | 3:0", "FireBarrel": "h:KANNON s:3 3:0-8/2 ! 3:6 >IdleBarrel",
         "Recoil": "h:KANNON s:4 4:0,1 ! >Idle", "Defeated": "s:4 1:0-5",
-    }, own="GREY", letters=("DssWbbTTTyyybTW", {1: 0.9}), cost=14, line=8, cls="Kannon", dy=GROUND),
+    }, own="GREY", letters=("DssWbbTTTyyybTW", {1: 0.9}), cost=14, line=8, outline=True, cls="Kannon", dy=GROUND),
     Group("Cannonball", 227, [], {
         "Fly": "h:CANNONBALL s:2 | 0:0-7", "Spikes": "s:3 1:0-6",
     }, own="GREY", letters=("wwwwwwssssGGGGG", {}), cls="KannonBall"),
@@ -349,11 +350,11 @@ GROUPS = [
     Group("Rattly", 8, ["RED", "YELLOW"], {
         "Idle": "h:RATTLY s:5 | 0:0-4,3-1", "Hop": "h:RATTLY s:1 0:3-6 0:5-0 ! >Idle", "Jump": "h:RATTLY s:1 0:1-9/2",
         "Land": "h:RATTLY s:1 0:8-0 ! >Idle", "Charge": "h:RATTLY s:3 0:0-6",
-    }, own="GREEN", letters=("DDnnNNrrTTggyyN", {}), cls="Rattly", dy=GROUND),
+    }, own="GREEN", letters=("DDnnNNrrTTggyyN", {}), outline=True, cls="Rattly", dy=GROUND),
     Group("Squitter", 12, ["RED"], {
         "Walk": "h:SQUITTER s:3 | 0:0-15", "Jump": "h:SQUITTER s:2 1:0-6 | 1:6", "Land": "h:SQUITTER s:2 1:6-0 ! >Stand",
         "Stand": "h:SQUITTER | 1:0", "Shoot": "h:SQUITTER s:2 1:0-12 !", "Hurt": "s:4 | 2:0",
-    }, own="GREY", letters=("DrrrrrrrTrTswww", {}), cls="Squitter", dy=GROUND),
+    }, own="GREY", letters=("DrrrrrrrTrTswww", {}), outline=True, cls="Squitter", dy=GROUND),
     Group("SquitterWeb", 13, [], {
         "Fly": "s:2 0:0-2 | 1:0-4", "Open": "s:2 2:0-6", "Platform": "s:4 | 3:0-7", "Vanish": "s:3 4:0-3 !",
     }, own="GREY", letters=("wwwwwwwwwwwwwww", {}), cls="SquitterWeb"),

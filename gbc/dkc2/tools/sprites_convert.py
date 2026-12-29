@@ -111,7 +111,7 @@ def look_of(group):
     names = list(group.palettes) + ([group.own] if group.own else [])
     tags = [0x80 | table.FIXED.index(p) for p in group.palettes] + ([0] if group.own else [])
     return lib.Look(table.COLOURS, [table.PALETTES[p][0] for p in names], tags, group.threshold, group.scale,
-                    group.cost, group.line)
+                    group.cost, group.line, group.outline)
 
 
 def make_frame(job):
@@ -128,6 +128,8 @@ def make_frame(job):
         for (x, y), c in pic.items():
             if hair[0] <= x <= hair[1] and y <= table.HAIR_Y and c in "Tb":
                 pic[x, y] = "y" if c == "T" else "g"
+    if look.outline:
+        pic = lib.outline(pic, look)
     # the hardware shows 10 sprites per line and a Kong needs 4 of them: make sprites dearer until few enough are left
     price = look.sprite_cost
     while True:
