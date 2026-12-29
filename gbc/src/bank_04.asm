@@ -6,6 +6,10 @@ SECTION "Bank $04", ROMX[$4000], BANK[$04]
 BankNumber_04::
 	db $04 ; bank number
 
+IF DEF(DKC2)
+INCLUDE "dkc2/levels_left_out.inc"
+ENDC
+
 IF DEF(DKC2) ; these scripts are in dkc2/sprites_scripts.asm
 	ds $46d3 - @, $00
 ELSE

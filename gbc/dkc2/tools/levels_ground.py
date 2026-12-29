@@ -4,9 +4,11 @@ import math
 
 import numpy as np
 
+from levels_gba import SCALE
+
 AIR, INSIDE = 0x20, 0x21        # column without ground in this cell: look further down, or up
 CEILING, ONE_WAY = 0x40, 0x80
-CLOSE = 6                       # solids with a smaller gap between them count as one
+CLOSE = 9                       # solids with a smaller gap between them count as one
 
 
 def slope_byte(s):
@@ -76,10 +78,10 @@ def fit_cells(grounds, rows, lost):
     return cells
 
 
-def terrain(polygons, width, height, scale=2 / 3):
+def terrain(polygons, width, height):
     """Returns (cells, types, columns, lost): cells is a rows x columns array of indices into types (64 bytes each)."""
-    solids = [[(x * scale, y * scale) for x, y in p["points"]] for p in polygons if p["mask"] & 6]
-    decks = [[(x * scale, y * scale) for x, y in p["points"]] for p in polygons if not p["mask"] & 6]
+    solids = [[(x * SCALE, y * SCALE) for x, y in p["points"]] for p in polygons if p["mask"] & 6]
+    decks = [[(x * SCALE, y * SCALE) for x, y in p["points"]] for p in polygons if not p["mask"] & 6]
     rows, cols = height // 32, width // 32
     a = np.full((rows, width), AIR, np.uint8)
     b = np.zeros((rows, width), np.uint8)
@@ -151,47 +153,56 @@ def heights(cells, types):
     return out
 
 
-def camera_limits(polygons, width, height, view=(240, 160), scale=2 / 3):
-    """Camera lines are solid shapes that push the corners of the view out. Returns for each GBC column of the room the
-    highest and lowest picture line (GBC) that may be shown when an edge of the view is there."""
+def camera_limits(polygons, width, height):
+    """The GBA game's camera lines are solid shapes that push the corners of the view out. Returns for each column of the
+    room the highest and lowest line that may be shown when an edge of the view is there."""
     out = np.zeros((width, 2))
     for x in range(width):
         parts = []
         for p in polygons:
-            c = [y for y, _, _ in crossings(p, (x + 0.5) / scale)]
+            c = [y * SCALE for y, _, _ in crossings(p, (x + 0.5) / SCALE)]
             parts += list(zip(c[::2], c[1::2]))
-        top, best = 0.0, (0.0, height / scale)
-        gaps = []
+        top, gaps = 0.0, []
         for a, b in sorted(parts):
             gaps.append((top, a))
             top = max(top, b)
-        gaps.append((top, height / scale))
+        gaps.append((top, height))
         best = max(gaps, key=lambda g: g[1] - g[0])
-        out[x] = max(best[0], 0) * scale, min(best[1] * scale, height)
+        out[x] = max(best[0], 0), min(best[1], height)
     return out
 
 
-def camera_regions(limits, width, height, step=32, near=10):
-    """Regions side by side: [left, right, top, bottom] in GBC pixels. The view is 160x144; while the player is in one,
-    its top and bottom limit the view. A region ends where the limits move by more than `near`."""
-    rows = []
-    for x in range(0, width, step):
-        cam = min(max(x + step // 2 - 0x50, 0), width - 160)
-        t = max(limits[cam][0], limits[cam + 159][0])
-        b = min(limits[cam][1], limits[cam + 159][1])
-        rows.append([x, min(x + step, width), t, b])
-    out = []
-    for r in rows:
-        if out and abs(r[2] - out[-1][4]) <= near and abs(r[3] - out[-1][5]) <= near:
-            out[-1][1] = r[1]
-            out[-1][2], out[-1][3] = min(out[-1][2], r[2]), max(out[-1][3], r[3])
-        else:
-            out.append(r + r[2:])
+# As the first game's levels have them: most of its regions are wider than 128 pixels, and none is lower than the screen
+REGION_WIDTH, REGION_HEIGHT, REGION_STEP = 160, 152, 24
+
+
+def camera_regions(limits, width, height, step=32):
+    """Camera regions side by side: [left, right, top, bottom]. While the Kong is in one, its top and bottom limit the
+    view, which follows him as in the first game. The GBA's lines slope; here each region shows all that they allow
+    somewhere in it. Neighbours that differ little, or are narrow, become one."""
     regions = []
-    for left, right, t, b, _, _ in out:
-        t, b = math.floor(t), math.ceil(b)
-        if b - t < 144:
-            t = max(0, b - 144)
-            b = max(b, t + 144)
-        regions.append([left, right, t, min(b, height)])
+    for x in range(0, width, step):
+        left = min(max(x + step // 2 - 0x50, 0), width - 160)
+        part = limits[left:left + 160]
+        regions.append([x, min(x + step, width), part[:, 0].min(), part[:, 1].max()])
+
+    def more(a, b):     # what more is shown if two become one
+        t, u = min(a[2], b[2]), max(a[3], b[3])
+        return (a[2] - t + u - a[3]) * (a[1] - a[0]) + (b[2] - t + u - b[3]) * (b[1] - b[0])
+
+    while len(regions) > 1:
+        choice = []
+        for k, (a, b) in enumerate(zip(regions, regions[1:])):
+            if min(a[1] - a[0], b[1] - b[0]) < REGION_WIDTH or max(abs(a[2] - b[2]), abs(a[3] - b[3])) < REGION_STEP:
+                choice.append((more(a, b), k))
+        if not choice:
+            break
+        k = min(choice)[1]
+        a, b = regions[k], regions.pop(k + 1)
+        regions[k] = [a[0], b[1], min(a[2], b[2]), max(a[3], b[3])]
+    for r in regions:
+        r[2], r[3] = math.floor(r[2]), math.ceil(r[3])
+        if r[3] - r[2] < REGION_HEIGHT:
+            r[2] = max(0, r[3] - REGION_HEIGHT)
+            r[3] = min(height, max(r[3], r[2] + REGION_HEIGHT))
     return regions

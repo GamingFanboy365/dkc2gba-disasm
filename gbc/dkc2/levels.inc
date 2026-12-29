@@ -7,7 +7,6 @@ DEF DKC2_LEVELS_INC EQU 1
 DEF LEVEL_DATA_BANK    EQU $cc
 DEF LEVEL_PALETTE_BANK EQU LEVEL_DATA_BANK
 DEF CAMERA_REGION_BANK EQU LEVEL_DATA_BANK
-DEF LEVEL_MAP_BANK     EQU $7f              ; the packed block maps
 DEF LEVEL_TABLE        EQUS "DKC2_LevelTable"
 
 ; The part of the map that is loaded: a window of 24x21 tiles around the screen. Every tile in it has its own place in
@@ -17,6 +16,7 @@ DEF WINDOW_H EQU 21
 
 ; What the engine kept in wMapColumnBuffer and wMapRowBuffer ($c380-$c3ff) is replaced by:
 DEF wEdgeColumn    EQU $c380 ; (42 bytes) tile and attribute of each cell of the column to write in VBlank
+DEF wMapWidth      EQU $c3aa ; (2 bytes) blocks across the map
 DEF wEdgeRow       EQU $c3ac ; (48 bytes) the same for the row
 DEF wEdgeColumnX   EQU $c3dc ; BG map column to write, $ff = none
 DEF wEdgeColumnY   EQU $c3dd ; BG map row it starts at
@@ -37,7 +37,7 @@ DEF wFreeHead      EQU $c3f0 ; (2 bytes) per VRAM bank: next entry to take from 
 DEF wFreeTail      EQU $c3f2 ; (2 bytes) next entry to fill
 DEF wUploadHead    EQU $c3f4 ; (2 bytes) the same for wUploads
 DEF wUploadTail    EQU $c3f6 ; (2 bytes)
-DEF wWalkCell      EQU $c3f8 ; (3 bytes) SetMapCell: tile position of the block, x (word) and y
+DEF wWalkCell      EQU $c3f8 ; (4 bytes) SetMapCell: tile position of the block, x and y
 DEF wPatchBlock    EQU $c3fc ; (2 bytes) SetMapCell: new block
 DEF wRoomWater     EQU $c3fe ; (2 bytes) the room's table of water heights (LEVEL_DATA_BANK), 0 = no water with a surface
 
@@ -51,6 +51,14 @@ DEF wTileOwnerHigh EQU $d400 ; bits 0-3: high bits of that; bit 7: is in wFreeTi
 DEF wFreeTiles     EQU $d600 ; ring of VRAM tiles that nothing shows, longest unused first
 DEF wUploads       EQU $d800 ; ring of tiles to copy: ROM bank, source high, source low | target low >> 4, target high
 
+; WRAM bank 7
+DEF wMapRows       EQU $d000 ; (2 x 512 bytes) low, then high byte of the address where each row of blocks starts in the
+                             ; map layers (WRAM banks 1-3); high byte 0 = below the map
+
+; A map layer holds the rows one after another, as wide as the room is. Behind the last one bank 3 has this:
+DEF BELOW_MAP        EQU $ff
+
 DEF WRAM_TILE_PLACES EQU 5
 DEF WRAM_TILE_LISTS  EQU 6
+DEF WRAM_MAP_ROWS    EQU 7
 ENDC

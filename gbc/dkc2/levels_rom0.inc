@@ -307,16 +307,26 @@ MoveWindow::
 	ld b, $01
 	xor a
 	call GetWindowTarget
-	ld hl, wWindowY                 ; rooms are less than 256 tiles high
+	ld hl, wWindowY
 	ld a, e
 	sub [hl]
+	ld c, a
+	inc l
+	ld a, d
+	sbc a, [hl]
+	ld b, a
+	or c
 	ret z
-	rlca
-	jr c, .move_up
+	bit 7, b
+	jr nz, .move_up
 	xor a
 	call WalkWindowRow.release
 	ld hl, wWindowY
 	inc [hl]
+	jr nz, .down_moved
+	inc l
+	inc [hl]
+.down_moved:
 	ld a, WINDOW_H - 1
 	jr WalkWindowRow
 
@@ -324,7 +334,12 @@ MoveWindow::
 	ld a, WINDOW_H - 1
 	call WalkWindowRow.release
 	ld hl, wWindowY
+	ld a, [hl]
+	sub $01
+	ld [hli], a
+	jr nc, .up_moved
 	dec [hl]
+.up_moved:
 	xor a
 
 ; a = row of the window: takes its tiles into VRAM and hands it to WriteScrollEdges
@@ -339,6 +354,10 @@ WalkWindowRow::
 	add a, [hl]
 	ld [wWalkY], a
 	ld b, a
+	inc l
+	ld a, $00
+	adc a, [hl]
+	ld [wWalkY + 1], a
 	ld hl, wWindowX
 	ld de, wWalkX
 	ld a, [hli]
@@ -387,6 +406,8 @@ WalkWindowColumn::
 	ld [wWalkX + 1], a
 	ld a, [wWindowY]
 	ld [wWalkY], a
+	ld a, [wWindowY + 1]
+	ld [wWalkY + 1], a
 	ld a, c
 	or a
 	jr nz, .no_buffer
@@ -565,41 +586,64 @@ GetBlock::
 	ret
 
 
-; hl = address of the block at wWalkX, wWalkY in the map layers
+; hl = address of the block at wWalkX, wWalkY in the map layers. Outside of the map it is the nearest one: the window is a
+; little larger than the screen.
 GetMapCell::
-	ld a, [wWalkX + 1]
+	ld a, WRAM_MAP_ROWS
+	ldh [rSVBK], a
+	ld hl, wWalkY
+	call .get_block_position
+	ld a, h
+	or HIGH(wMapRows)
 	ld h, a
-	ld a, [wWalkX]
-	srl h
-	rra
-	srl h
-	rra
-	ld l, a
-	ldh a, [hMapFlags]
-	rrca
-	jr c, .vertical
-	ld a, [wWalkY]
-	rrca
-	rrca
-	and $0f
-	or HIGH(wWRAMX)
-	ld h, a
+.next_row_up:
+	set 1, h
+	ld d, [hl]
+	res 1, h
+	ld a, d
+	or a
+	jr nz, .got_row
+	dec hl
+	jr .next_row_up
+
+.got_row:
+	ld e, [hl]
+	ld hl, wWalkX
+	call .get_block_position
+	call LimitMapColumn
+	add hl, de
 	ret
 
-.vertical:
-	ld a, l
-	and $3f
-	ld l, a
-	ld a, [wWalkY]
-	and $0c
-	swap a
-	or l
-	ld l, a
-	ld a, [wWalkY]
-	swap a
-	and $0f
-	or HIGH(wWRAMX)
+.get_block_position:
+	ld a, [hli]
+	ld h, [hl]
+	bit 7, h
+	jr z, .not_negative
+	xor a
 	ld h, a
+.not_negative:
+	srl h
+	rra
+	srl h
+	rra
+	ld l, a
+	ret
+
+
+; hl = column of blocks: not farther right than the last one. Returns the map's width in bc.
+LimitMapColumn::
+	ld a, [wMapWidth]
+	ld c, a
+	ld a, [wMapWidth + 1]
+	ld b, a
+	ld a, l
+	sub c
+	ld a, h
+	sbc a, b
+	ret c
+	ld h, b
+	ld l, c
+	dec hl
 	ret
 
 
@@ -765,15 +809,21 @@ GetWindowTarget::
 	ret
 
 
-; hl = map header (in LEVEL_DATA_BANK): block bank, terrain bank, flags, camera regions, first tile (bank, number), bank of
-; the map layers, the three layers, water table
+; hl = map header (in LEVEL_DATA_BANK): block bank, terrain bank, flags, blocks across, end of a layer in WRAM, camera
+; regions, first tile (bank, number), bank of the map layers, the three layers, water table
 LoadMap::
 	push hl
 	ld a, $03
 	ldh [rSVBK], a
-	xor a
+	ld a, BELOW_MAP
 	ld hl, wWRAMX
 	ld bc, $1000
+	call FillMemory
+	ld a, WRAM_MAP_ROWS
+	ldh [rSVBK], a
+	xor a
+	ld hl, wMapRows
+	ld bc, $0400
 	call FillMemory
 	pop hl
 	ld a, LEVEL_DATA_BANK
@@ -784,6 +834,38 @@ LoadMap::
 	ldh [hMapTerrainBank], a
 	ld a, [hli]
 	ldh [hMapFlags], a
+	ld a, [hli]
+	ld c, a
+	ld [wMapWidth], a
+	ld a, [hli]
+	ld b, a
+	ld [wMapWidth + 1], a
+	ld a, [hli]
+	ld [wWalkX], a                  ; end of a map layer
+	ld a, [hli]
+	ld [wWalkX + 1], a
+	push hl
+	ld hl, wMapRows
+	ld de, wWRAMX
+.next_row:
+	ld [hl], e
+	set 1, h
+	ld [hl], d
+	res 1, h
+	inc hl
+	ld a, e
+	add a, c
+	ld e, a
+	ld a, d
+	adc a, b
+	ld d, a
+	ld a, [wWalkX]
+	cp e
+	jr nz, .next_row
+	ld a, [wWalkX + 1]
+	cp d
+	jr nz, .next_row
+	pop hl
 	ld a, [hli]
 	ld [wCameraRegion], a
 	ld a, [hli]
@@ -959,7 +1041,7 @@ ApplyMapPatch::
 	ret
 
 
-; b = row, c = column of a block, hl = its new number (word) and terrain, in the bank that is mapped. Returns hl after them,
+; b = row, c = column of a block (up to 255), hl = its new number (word) and terrain, in the bank that is mapped. Returns hl after them,
 ; and leaves WRAM bank 4 mapped as RunObjects needs it
 SetMapCell::
 	ld a, [$4000]
@@ -986,6 +1068,11 @@ SetMapCell::
 	ld a, b
 	add a, a
 	add a, a
+	ld [hli], a
+	ld a, b
+	rlca
+	rlca
+	and $03
 	ld [hl], a
 	ld a, $01
 	call .walk_block
@@ -1035,6 +1122,12 @@ SetMapCell::
 	ld [hl], a
 	ld hl, wWindowY
 	sub [hl]
+	ld c, a
+	inc l
+	ld a, [wWalkY + 1]
+	sbc a, [hl]
+	jr nz, .not_shown
+	ld a, c
 	cp WINDOW_H
 	jr nc, .not_shown
 	ld hl, wWindowX
@@ -1074,7 +1167,7 @@ SetMapCell::
 .set_walk:
 	ld hl, wWalkCell
 	ld de, wWalkX
-	ld c, $03
+	ld c, $04
 .copy:
 	ld a, [hli]
 	ld [de], a

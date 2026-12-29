@@ -5969,6 +5969,10 @@ SetCameraRegion::
 	ret
 
 
+IF DEF(DKC2)
+INCLUDE "dkc2/levels_terrain.inc"
+	ds $23ea - @, $00
+ELSE
 GetTerrainUnderObject::
 	ld a, [$4000]
 	push af
@@ -6297,6 +6301,9 @@ GetTerrainUnderObject::
 	pop af
 	ld [rROMB0], a
 	ret
+
+
+ENDC
 
 
 IF DEF(DKC2)

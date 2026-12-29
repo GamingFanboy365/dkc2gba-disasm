@@ -2,9 +2,8 @@
 """Turns rooms of Donkey Kong Country 2 (GBA) into levels for the GBC engine: levels_convert.py outdir room...
 
 Writes to outdir (docs/levels.md describes the formats):
-  bank_BB.bin                                   contents of the ROM banks with tiles, blocks and terrain
-  map_NNN_K.lz                                  map layers: block low byte, block high byte, terrain
-  levels_rooms.inc, levels_maps.inc             everything else: palettes, map headers, camera regions, starts; packed maps
+  bank_BB.bin, levels_banks.inc                 contents of the ROM banks with tiles, blocks, terrain and packed maps
+  levels_rooms.inc                              everything else: palettes, map headers, camera regions, starts
   room_NNN.json                                 the room for other converters: sizes, starts, zones, ground
   check_NNN.png                                 the level as it will look, with its ground drawn in, to look at
 """
@@ -20,58 +19,50 @@ sys.path[:0] = [HERE, os.path.join(HERE, "..", "..", "tools")]
 import leveldata  # noqa: E402
 import levels_ground as ground  # noqa: E402
 import levels_picture as picture  # noqa: E402
-from levels_gba import Rom, Room  # noqa: E402
+from levels_gba import BG_BLOCKS, REC_SIZE, SCALE, Rom, Room, gbc  # noqa: E402
 from lzcomp import compress  # noqa: E402
 
 BANK = 0x4000
-RUNS = [(0xCD, 0xDF), (0x76, 0x7E)]     # banks for tiles, blocks and terrain
-SCALE = 2 / 3
+RUNS = [(0xCD, 0xDF), (0x76, 0x7F), (0x90, 0x9F)]     # banks for tiles, blocks, terrain and maps
 WINDOW = 24, 21                         # tiles kept in VRAM around the screen (levels.inc)
 PLACES = 255                            # VRAM tiles for them in each VRAM bank
 MAX_TILES = 4095
+LIMITS = 0.9, 1.3, 1.9, 2.7, 4          # how much alike two tiles must be to become one; the first that gives few enough
+MAX_BLOCKS = 4096                       # a map layer and one row more (BELOW_MAP) fill one bank of WRAM
+MAX_ROWS = 511                          # wMapRows (levels.inc)
 ENTRY, STAR_BARREL, WATER = 3, 14, 44   # actor classes
 WATER_AT_START = 4
 ZONES = {3: "pit", 5: "climb", 6: "climb_drop", 7: "hang", 9: "camera_free", 22: "camera"}
 
 
-def gbc(v):
-    return round(v * SCALE)
-
-
-def number_tiles(tiles):
-    """tiles: (rows, cols) of indices. Gives each its number for the engine: odd ones go to VRAM bank 1, so that no
-    window of the map needs more than PLACES of either kind. Returns the numbers and the largest count."""
-    rows, cols = tiles.shape
-    order, seen = [], set()
-    for x in range(cols):
-        for t in tiles[:, x]:
-            if t not in seen:
-                seen.add(t)
-                order.append(t)
-    number = np.zeros(len(seen), int)
-    for k, t in enumerate(order):
-        number[t] = k + 1
-    if len(order) > MAX_TILES:
-        raise SystemExit("%d different tiles, the most is %d" % (len(order), MAX_TILES))
-    n = number[tiles]
+def most_tiles(numbers):
+    """The most different tiles of either kind (odd, even numbers) that a window of the map (rows, cols) shows"""
+    rows, cols = numbers.shape
     worst = 0
     w, h = WINDOW
     for y in range(0, max(rows - h, 0) + 1):
-        use = [np.zeros(len(order) + 1, int), 0, 0]
+        use = [np.zeros(numbers.max() + 1, int), 0, 0]
         for x in range(cols):
-            for t in n[y:y + h, x]:
+            for t in numbers[y:y + h, x]:
                 use[0][t] += 1
                 if use[0][t] == 1:
                     use[1 + (t & 1)] += 1
             if x >= w:
-                for t in n[y:y + h, x - w]:
+                for t in numbers[y:y + h, x - w]:
                     use[0][t] -= 1
                     if use[0][t] == 0:
                         use[1 + (t & 1)] -= 1
             worst = max(worst, use[1], use[2])
-    if worst > PLACES:
-        raise SystemExit("a window needs %d tiles in one VRAM bank, the most is %d" % (worst, PLACES))
-    return number, order, worst
+    return worst
+
+
+def number_tiles(maps):
+    """maps: per room (rows, cols) of indices. Gives each tile its number for the engine, column by column: odd ones go to
+    VRAM bank 1, so that no window of a room needs more than PLACES of either kind. Returns the numbers and the order."""
+    order = list(dict.fromkeys(int(t) for m in maps for t in m.T.ravel()))
+    number = np.zeros(max(order) + 1, int)
+    number[order] = np.arange(len(order)) + 1
+    return number, order
 
 
 def to_2bpp(tiles):
@@ -90,42 +81,11 @@ class Level:
         self.height, self.width = self.flat.shape[:2]
         h, w = self.height // 8, self.width // 8
         self.front = front.reshape(h, 8, w, 8).mean((1, 3)) > 0.4
-        if self.height <= 512 and self.width <= 8192:
-            self.flags, self.map = 0, (16, 256)
-        elif self.height <= 2048 and self.width <= 2048:
-            self.flags, self.map = 1, (64, 64)
-        else:
-            raise SystemExit("room %d: %dx%d fits no map" % (n, self.width, self.height))
-        self.make_tiles()
-        self.make_blocks()
+        if (self.height // 32 + 1) * (self.width // 32) > MAX_BLOCKS or self.height // 32 > MAX_ROWS:
+            raise SystemExit("room %d: %dx%d blocks, more than %d" % (n, self.width // 32, self.height // 32, MAX_BLOCKS))
+        # the engine sorts the objects of a tall room into squares of 128 pixels, of others into columns of 64
+        self.flags = int(self.height > 512)
         self.make_ground()
-
-    def make_tiles(self):
-        t = picture.cut(self.flat)
-        h, w = t.shape[:2]
-        q = np.round(t.reshape(-1, 64, 3)).astype(np.uint8)
-        q = np.concatenate([q.reshape(len(q), -1), self.front.reshape(-1, 1)], 1)
-        u, inv, count = np.unique(q, axis=0, return_inverse=True, return_counts=True)
-        inv = inv.ravel()
-        pals, idx, pal_of = picture.reduce(u[:, :-1].reshape(-1, 64, 3), count, u[:, -1] > 0)
-        full = np.concatenate([pal_of[:, None], idx], 1).astype(np.uint8)
-        kinds, first = np.unique(full, axis=0, return_inverse=True)
-        self.pals = pals
-        cells = first.ravel()[inv].reshape(h, w)
-        number, order, self.worst = number_tiles(cells)
-        self.tiles = to_2bpp(np.concatenate([np.zeros((1, 64), np.uint8), kinds[order][:, 1:]]))
-        self.count = len(order)
-        self.cell = number[cells]
-        self.attr = kinds[cells][..., 0] | (self.cell >> 8 << 3) | (self.front << 7)
-        self.shown = pals[kinds[cells][..., 0][..., None], kinds[cells][..., 1:]]
-
-    def make_blocks(self):
-        c = np.stack([self.cell & 255, self.attr], 2).astype(np.uint8)
-        h, w = c.shape[:2]
-        b = c.reshape(h // 4, 4, w // 4, 4, 2).transpose(0, 2, 1, 3, 4).reshape(h // 4 * (w // 4), 32)
-        u, inv = np.unique(b, axis=0, return_inverse=True)
-        self.blocks = u.tobytes()
-        self.block_map = inv.reshape(h // 4, w // 4)
 
     def make_ground(self):
         self.terrain, self.types, self.columns, lost = ground.terrain(self.room.polygons, self.width, self.height)
@@ -137,7 +97,7 @@ class Level:
             n = len(self.types)
             self.terrain, self.types, worst = ground.fewer_types(self.terrain, self.types, 255)
             print("room %d: %d terrain types made 255, heights off by up to %d" % (self.n, n, worst))
-        size = min(self.height, max(-(-self.room.height * 2 // 3), picture.SCREEN))
+        size = self.room.height
         if self.flags:
             t = b = 0
             if self.room.camera:
@@ -146,15 +106,12 @@ class Level:
             self.regions = [[0, self.width, t, b or size]]
         else:
             self.regions = ground.camera_regions(ground.camera_limits(self.room.camera, self.width, size), self.width, size)
-        self.regions[-1][1] = min(self.width, self.room.width * 2 // 3)
+        self.regions[-1][1] = self.room.width
 
     def layers(self, block_base, type_numbers):
         """The three map layers, packed: numbers low, high, terrain"""
-        rows, cols = self.block_map.shape
         n = self.block_map + block_base
-        # what lies outside of the room repeats its edge
-        grid = np.ix_(np.minimum(np.arange(self.map[0]), rows - 1), np.minimum(np.arange(self.map[1]), cols - 1))
-        return [compress(v[grid].astype(np.uint8).tobytes())
+        return [compress(v.astype(np.uint8).tobytes())
                 for v in (n & 255, n >> 8, np.array(type_numbers)[self.terrain])]
 
     def entrances(self):
@@ -204,9 +161,10 @@ class Level:
                           "box": [min(p[0] for p in pts), min(p[1] for p in pts),
                                   max(p[0] for p in pts), max(p[1] for p in pts)], "points": pts})
         return {
-            "room": self.n, "name": self.room.name, "scale": [2, 3],
+            "room": self.n, "name": self.room.name, "scale": [SCALE, 1],
             "size": [self.width, self.height], "used": [gbc(self.room.width), gbc(self.room.height)],
-            "blocks": [self.width // 32, self.height // 32], "vertical_map": bool(self.flags), "block_map": (self.block_map + self.block_base).tolist(),
+            "blocks": [self.width // 32, self.height // 32], "vertical_map": bool(self.flags), "block_map": 
+                (self.block_map + self.block_base).tolist(),
             "entries": {str(k): {"x": v[0], "y": v[1], "facing": v[2]} for k, v in ents.items()},
             "camera_regions": [dict(zip(("left", "right", "top", "bottom"), r)) for r in self.regions],
             "zones": zones,
@@ -229,12 +187,87 @@ class Level:
 
     def check_picture(self, path):
         from PIL import Image
-        h, w = self.cell.shape
+        h, w = self.shown.shape[:2]
         p = self.shown.reshape(h, w, 8, 8, 3).transpose(0, 2, 1, 3, 4).reshape(h * 8, w * 8, 3)
         p = (p * 8 + p // 4).astype(np.uint8)
         for y, x, flags in ground.heights(self.terrain, self.types):
             p[y, x] = {0: (255, 0, 0), 0x40: (0, 0, 255), 0x80: (255, 0, 255)}.get(flags, (0, 255, 0))
         Image.fromarray(p).save(path)
+
+
+class TooMany(Exception):
+    pass
+
+
+class Theme:
+    """Rooms that the GBA game draws with the same tiles and palettes. Here they share palettes, tiles and blocks."""
+
+    def __init__(self, levels):
+        self.levels, rooms = levels, [lv.n for lv in levels]
+        cut, self.sizes = [], []
+        for lv in self.levels:
+            t = picture.cut(lv.flat)
+            self.sizes.append(t.shape[:2])
+            cut.append(np.concatenate([t.reshape(-1, 192), lv.front.reshape(-1, 1)], 1))
+        u, inv, count = np.unique(np.concatenate(cut), axis=0, return_inverse=True, return_counts=True)
+        pals, idx, pal_of, limit = picture.reduce(u[:, :-1].reshape(-1, 64, 3), count, u[:, -1] > 0,
+                                                     LIMITS[:3] if len(rooms) > 1 else LIMITS, MAX_TILES)
+        looks, look_of = np.unique(idx, axis=0, return_inverse=True)
+        if len(looks) > MAX_TILES:
+            raise TooMany("rooms %s: %d different tiles, the most is %d" % (rooms, len(looks), MAX_TILES))
+        if limit > LIMITS[0]:
+            print("rooms %s: tiles that differ by up to %.1f are one" % (rooms, limit))
+        number, order = number_tiles(self.rooms(look_of.ravel()[inv.ravel()]))
+        self.tiles = to_2bpp(np.concatenate([np.zeros((1, 64), np.uint8), looks[order]]))
+        blocks = []
+        for lv, kind in zip(self.levels, self.rooms(inv.ravel())):
+            lv.pals, lv.theme = pals, self
+            cell = number[look_of.ravel()[kind]]
+            lv.count, lv.worst = len(np.unique(cell)), most_tiles(cell)
+            if lv.worst > PLACES:
+                raise SystemExit("room %d: a window needs %d tiles in one VRAM bank, the most is %d" % (
+                    lv.n, lv.worst, PLACES))
+            lv.shown = pals[pal_of[kind][..., None], idx[kind]]
+            c = np.stack([cell & 255, pal_of[kind] | (cell >> 8 << 3) | (lv.front << 7)], 2).astype(np.uint8)
+            h, w = cell.shape
+            blocks.append(c.reshape(h // 4, 4, w // 4, 4, 2).transpose(0, 2, 1, 3, 4).reshape(-1, 32))
+        u, inv = np.unique(np.concatenate(blocks), axis=0, return_inverse=True)
+        self.blocks = u.tobytes()
+        at = 0
+        for lv, b in zip(self.levels, blocks):
+            lv.block_map = inv.ravel()[at:at + len(b)].reshape(lv.height // 32, lv.width // 32)
+            at += len(b)
+
+    def rooms(self, cells):
+        """One list of the cells of all rooms -> (rows, cols) of each room"""
+        out, at = [], 0
+        for h, w in self.sizes:
+            out.append(cells[at:at + h * w].reshape(h, w))
+            at += h * w
+        return out
+
+
+def make_themes(rooms):
+    """One Theme for the rooms, or more if they have too many tiles for one: then the largest gets its own"""
+    todo, out = [sorted((Level(n) for n in rooms), key=lambda lv: lv.width * lv.height)], []
+    while todo:
+        levels = todo.pop()
+        try:
+            out.append(Theme(levels))
+        except TooMany as e:
+            if len(levels) == 1:
+                raise SystemExit(str(e))
+            todo += [levels[:-1], levels[-1:]]
+    return out
+
+
+def themes(rooms):
+    """The rooms in groups with the same palette and tiles on the GBA, as lists"""
+    rom, groups = Rom(), {}
+    for n in rooms:
+        a = rom.table + n * REC_SIZE
+        groups.setdefault(rom.d[a + 8:a + 10] + rom.d[a + BG_BLOCKS + 2:a + BG_BLOCKS + 4], []).append(n)
+    return list(groups.values())
 
 
 class Space:
@@ -244,9 +277,11 @@ class Space:
         self.runs = [[a, bytearray(), b + 1 - a] for a, b in RUNS]
         self.names = {}
 
-    def put(self, data, align, what):
+    def put(self, data, align, what, one_bank=False):
         for first, buf, banks in self.runs:
             at = -(-len(buf) // align) * align
+            if one_bank and at % BANK + len(data) > BANK:
+                at = -(-at // BANK) * BANK
             if at + len(data) <= banks * BANK:
                 buf += bytes(at - len(buf)) + data
                 return first + at // BANK, at % BANK
@@ -272,7 +307,8 @@ def main():
     space = Space()
     text = []
     with ProcessPoolExecutor(3) as pool:
-        levels = list(pool.map(Level, rooms))
+        groups = [g for some in pool.map(make_themes, themes(rooms)) for g in some]
+    levels = sorted((lv for g in groups for lv in g.levels), key=lambda lv: lv.n)
     # terrain types: as many rooms as fit share a bank
     banks = []
     for lv in levels:
@@ -292,25 +328,30 @@ def main():
     for k, b in enumerate(banks):
         data = leveldata.to_rom("terrain", b"".join(b).ljust(0x4000, b"\0"))
         where[id(b)] = space.put(data, BANK, "terrain")[0]
-    maps = []
+    for g in sorted(groups, key=lambda g: -len(g.tiles)):
+        g.tile_at = space.put(g.tiles, 16, "tiles of room %d" % g.levels[0].n)
+        g.block_at = space.put(g.blocks, 32, "blocks of room %d" % g.levels[0].n)
+        print("rooms %s: %d tiles, %d blocks" % (", ".join(str(lv.n) for lv in g.levels), len(g.tiles) // 16 - 1,
+                                                 len(g.blocks) // 32))
     for lv in levels:
-        tile_bank, tile_at = space.put(lv.tiles, 16, "tiles of room %d" % lv.n)
-        block_bank, block_at = space.put(lv.blocks, 32, "blocks of room %d" % lv.n)
+        (tile_bank, tile_at), (block_bank, block_at) = lv.theme.tile_at, lv.theme.block_at
         lv.block_base = block_at // 32
         name = "Room%03d" % lv.n
-        for k, m in enumerate(lv.layers(block_at // 32, [lv.bank[t] for t in lv.types])):
-            open(os.path.join(out, "map_%03d_%d.lz" % (lv.n, k)), "wb").write(m)
-        maps.append("DKC2_Map%s_0::\n\tINCBIN \"%s/map_%03d_0.lz\"\n.high:\n\tINCBIN \"%s/map_%03d_1.lz\"\n.terrain:\n"
-                    "\tINCBIN \"%s/map_%03d_2.lz\"\n" % (name, REL, lv.n, REL, lv.n, REL, lv.n))
+        layers = lv.layers(block_at // 32, [lv.bank[t] for t in lv.types])
+        map_bank, map_at = space.put(b"".join(layers), 1, "map of room %d" % lv.n, True)
+        lv.map_size = sum(map(len, layers))
         text.append("DKC2_Palettes%s::" % name)
         for p in lv.pals:
             text.append("\trgb " + ", ".join("%d, %d, %d" % tuple(c) for c in p))
         text.append("\tds $40, $00\n")
         text.append("DKC2_MapHeader%s::\n\tdb $%02x, $%02x, $%02x ; bank of the blocks, of the terrain, flags" % (
             name, block_bank, where[id(lv.bank)], lv.flags))
+        text.append("\tdw %d, wWRAMX + %d * %d ; blocks across, end of a map layer" % (
+            lv.width // 32, lv.width // 32, lv.height // 32))
         text.append("\tdw DKC2_CameraRegions%s\n\tdb $%02x ; tiles: bank, number of the first in it\n\tdw %d" % (
             name, tile_bank, tile_at // 16))
-        text.append("\tdb BANK(DKC2_Map%s_0)\n\tdw DKC2_Map%s_0, DKC2_Map%s_0.high, DKC2_Map%s_0.terrain" % ((name,) * 4))
+        text.append("\tdb $%02x ; the map's layers: bank, block numbers low, high, terrain\n\tdw $%04x, $%04x, $%04x" % (
+            (map_bank,) + tuple(0x4000 + map_at + sum(map(len, layers[:k])) for k in range(3))))
         water = lv.water()
         text.append("\tdw %s ; water\n" % ("DKC2_Water" + name if water else "0"))
         text.append("\tds align[4]\nDKC2_CameraRegions%s::" % name)
@@ -339,12 +380,10 @@ def main():
         json.dump(lv.info(), open(os.path.join(out, "room_%03d.json" % lv.n), "w"))
         lv.check_picture(os.path.join(out, "check_%03d.png" % lv.n))
         print("room %d %s: %dx%d, %d tiles (%d at once in a VRAM bank), %d blocks, %d terrain types, %d camera regions, "
-              "maps %d bytes" % (lv.n, lv.room.name, lv.width, lv.height, lv.count, lv.worst, len(lv.blocks) // 32,
-                                 len(lv.types), len(lv.regions), sum(os.path.getsize(os.path.join(
-                                     out, "map_%03d_%d.lz" % (lv.n, k))) for k in range(3))))
+              "maps %d bytes" % (lv.n, lv.room.name, lv.width, lv.height, lv.count, lv.worst, len(np.unique(lv.block_map)),
+                                 len(lv.types), len(lv.regions), lv.map_size))
     open(os.path.join(out, "levels_banks.inc"), "w").write("\n".join(space.write(out)))
     open(os.path.join(out, "levels_rooms.inc"), "w").write("\n".join(text))
-    open(os.path.join(out, "levels_maps.inc"), "w").write("\n".join(maps))
     for first, buf, banks in space.runs:
         print("banks $%02x-: %.1f of %d used" % (first, len(buf) / BANK, banks))
 
