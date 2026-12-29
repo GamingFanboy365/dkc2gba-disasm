@@ -587,7 +587,9 @@ class Converter:
         if cls in (38, 70, 71):                       # arrow barrel, or for one Kong: wait, direction, coast, lock
             rest = aim = p[1] * 2
             turn, options, coast, lock = 7, 0x08, p[2], p[3]
-            if aim == 0:                              # rises 78 pixels after that, 112 with the GBA's gravity of $38
+            if self.room.n not in WORLDS_1_2:
+                coast = self.longer(coast, aim)
+            elif aim == 0:                            # rises 78 pixels after that, 112 with the GBA's gravity of $38
                 coast += 6
         elif cls == 35:                               # turns to its aim and shoots
             rest, aim, coast, lock = p[10] * 2, (p[11] if p[11] >= 0 else p[10]) * 2, p[12], p[13]
@@ -599,7 +601,9 @@ class Converter:
                         ("obj_word", "RANGE_PLUS", px(p[4] - p[6]))]
             elif p[1]:
                 raise SystemExit("room %d: a barrel that moves in the unknown way %d" % (self.room.n, p[1]))
-            if aim in (4, 12) and coast < 60:         # as above: falls 122 pixels in 28 frames, on the GBA in 33
+            if self.room.n not in WORLDS_1_2:
+                coast = self.longer(coast, aim)
+            elif aim in (4, 12) and coast < 60:       # as above: falls 122 pixels in 28 frames, on the GBA in 33
                 coast += 5
         else:                                         # waits for the jump button
             rest, aim, coast, lock = p[11] * 2, p[12] * 2, p[13], p[14]
@@ -656,9 +660,14 @@ class Converter:
                  *self.shot(p[13], p[14]), ("obj_word", "CANNON_CAMERA", self.camera(x, y, p[15], p[16])))
 
     @staticmethod
-    def shot(coast, lock):
+    def longer(coast, aim=0):
+        """The first game's Kong falls faster (80 instead of 56 a frame): flights that do not go down begin with 5 frames more straight on,
+        which makes them about as long and high as the GBA's"""
+        return coast + 5 if coast < 60 and not 4 < aim < 12 else coast
+
+    def shot(self, coast, lock):
         # Player_Launched counts it down before it looks: with 0 he could not be steered in the whole flight
-        return ("obj_byte", "CANNON_COAST_TIME", coast), ("obj_byte", "CANNON_LOCK_TIME", max(lock, 1))
+        return ("obj_byte", "CANNON_COAST_TIME", self.longer(coast)), ("obj_byte", "CANNON_LOCK_TIME", max(lock, 1))
 
     def turning_barrel(self, name, x, y, p):
         """Class 39, W3_TurnBarrel: the player turns it. p8 its time, p9 where it starts, p14 its speed"""

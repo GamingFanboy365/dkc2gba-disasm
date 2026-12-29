@@ -525,6 +525,7 @@ Kudgel_SpawnTnt:
 	call Dkc2_InitFromBank
 	set_word OBJ_X, KUDGEL_MIDDLE
 	set_word OBJ_Y, -4
+	set_word OBJ_YVEL, 0 ; the first game's hops first
 	ld d, b
 	ld e, c
 	pop bc

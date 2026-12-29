@@ -24,6 +24,7 @@ SECTION "DKC2 bonus rooms", ROMX, BANK[$fa]
 Dkc2_SpawnRoomThings::
 	call Dkc2_SpawnBonusRoom
 	rst_farcall Dkc2_SpawnRopes
+	rst_farcall W3_SpawnSnapjaw
 	ret
 
 Dkc2_SpawnBonusRoom:

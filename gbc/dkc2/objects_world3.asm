@@ -5,6 +5,7 @@
 INCLUDE "include/common.inc"
 INCLUDE "dkc2/objects.inc"
 INCLUDE "dkc2/objects_gfx.inc"
+INCLUDE "dkc2/levels.inc"
 
 SECTION "DKC2 World 3 objects bank number", ROMX[$4000], BANK[$e0]
 	db $e0 ; rst_farcall restores the bank from here
@@ -109,6 +110,20 @@ W3_GetOffset::
 	scf
 	ret z
 	ccf
+	ret
+
+; de = word de points to less the object's at hl
+W3_GetWay::
+	ld a, [de]
+	sub [hl]
+	ldh [hTempX2], a
+	inc de
+	inc l
+	ld a, [de]
+	sbc a, [hl]
+	ld d, a
+	ldh a, [hTempX2]
+	ld e, a
 	ret
 
 ; A new object from the initialiser list hl in bank a, d pixels lower and e
@@ -708,6 +723,8 @@ W3_Glimmer::
 	jp NextObject
 
 W3_GlimmerFollows::
+	ld a, 3
+	ld [wRoomLight], a ; he lights the picture (dkc2/levels_water.asm)
 	; turns when the Kong turns
 	ld a, [wPlayer + OBJ_OAM_ATTR]
 	field OBJ_OAM_ATTR
@@ -1803,3 +1820,160 @@ W3_SpinBarrel::
 	and $e0
 	ld [hl], a
 	jp W3_FireBarrel
+
+; ---------------------------------------------------------------------------
+; Snapjaw, who follows the Kongs under the slime all the way up Slime Climb. He
+; swims to and fro below them, faster while they are in it, and stays 40 pixels
+; under its surface. Nothing defeats him.
+; GBA: WaterArea_SpawnLockjaw, class 124.
+DEF SNAPJAW_BELOW EQU 144 + 20 ; as far below the top of the picture, at most
+DEF SNAPJAW_DEPTH EQU 40
+
+; At the start of a level.
+W3_SpawnSnapjaw::
+	ld a, [wLevel]
+	cp $0a
+	ret nz
+	ld a, [wBonusRoom]
+	or a
+	ret nz
+	push bc
+	call AllocObject
+	jr c, .none
+	ld hl, .init
+	call InitObject
+	ld a, [wPlayer + OBJ_X]
+	field OBJ_X
+	ld [hli], a
+	ld a, [wPlayer + OBJ_X + 1]
+	ld [hl], a
+	set_word OBJ_Y, 32000 ; the first frame moves him up
+.none:
+	pop bc
+	ret
+
+.init:
+	obj_byte OBJ_FLAGS, $11
+	obj_byte OBJ_COLLISION, $04
+	obj_byte OBJ_LAYER, $01
+	obj_word OBJ_XACCEL, $0010
+	obj_word OBJ_XVEL, $0200
+	obj_word OBJ_TARGET_XVEL, $0200
+	obj_handler W3_Snapjaw
+	obj_touch Dkc2_TouchRedZinger
+	obj_byte OBJ_HITBOX, OBJGFX_LOCKJAW_BOX
+	obj_byte OBJ_PALETTE, OBJGFX_LOCKJAW_PAL
+	obj_byte D2_CLASS, D2CLASS_LOCKJAW
+	obj_word OBJ_ANIM, OBJGFX_LOCKJAW_WALK
+	obj_end
+
+W3_Snapjaw::
+	; in the slime: faster. Carry = the player is above it.
+	ld hl, wWaterY
+	ld a, [wPlayer + OBJ_Y]
+	sub [hl]
+	inc l
+	ld a, [wPlayer + OBJ_Y + 1]
+	sbc a, [hl]
+	rlca
+	ld de, $0300
+	ld a, $20
+	jr nc, .got_speed
+	ld de, $0200
+	ld a, $10
+.got_speed:
+	field OBJ_XACCEL
+	ld [hl], a
+	; turns 16 pixels behind the player
+	push de
+	ld de, wPlayer + OBJ_X
+	field OBJ_X
+	call W3_GetWay
+	field OBJ_TARGET_XVEL + 1
+	bit 7, [hl]
+	jr nz, .goes_left
+	ld hl, 16
+	add hl, de
+	bit 7, h
+	pop de
+	jr z, .got_way
+	jr .to_the_left
+
+.goes_left:
+	ld hl, -17
+	add hl, de
+	bit 7, h
+	pop de
+	jr z, .got_way
+.to_the_left:
+	call W3_Negate
+.got_way:
+	call W3_SetTargetXVel
+	; up or down to the player, 2 pixels a frame
+	ld de, wPlayer + OBJ_Y
+	field OBJ_Y
+	call W3_GetWay
+	bit 7, d
+	ld a, d
+	jr nz, .up
+	or a
+	jr nz, .go_down
+	ld a, e
+	cp 4
+	jr c, .check_limits
+.go_down:
+	ld a, 2
+	jr .move_y
+
+.up:
+	inc a
+	jr nz, .go_up
+	ld a, e
+	cp $fd
+	jr nc, .check_limits
+.go_up:
+	ld a, -2
+.move_y:
+	field OBJ_Y
+	call W3_AddSigned
+.check_limits:
+	ld hl, hCameraY
+	ld de, SNAPJAW_BELOW
+	call .get_limit
+	jr nc, .not_too_low
+	call .set_y
+.not_too_low:
+	ld hl, wWaterY
+	ld de, SNAPJAW_DEPTH
+	call .get_limit
+	call nc, .set_y
+	call UpdateVelocity
+	call ApplyVelocity
+	rst_farcall Dkc2_FaceMovement
+	call AnimateObject
+	jp NextObject
+
+; de = de + word [hl]; carry = that is above the object
+.get_limit:
+	ld a, [hli]
+	ld h, [hl]
+	ld l, a
+	add hl, de
+	ld d, h
+	ld e, l
+	field OBJ_Y
+	ld a, e
+	sub [hl]
+	inc l
+	ld a, d
+	sbc a, [hl]
+	; the sign of the difference
+	rlca
+	ret
+
+.set_y:
+	field OBJ_Y
+	ld a, e
+	ld [hli], a
+	ld [hl], d
+	ret
