@@ -9,6 +9,29 @@ DEF LEVEL_PALETTE_BANK EQU LEVEL_DATA_BANK
 DEF CAMERA_REGION_BANK EQU LEVEL_DATA_BANK
 DEF LEVEL_TABLE        EQUS "DKC2_LevelTable"
 
+; LEVELS_8MIB: a room's tiles, blocks, terrain and packed map may lie in banks $100-$1ff (docs/levels.md, ROM). Bit 8 of the
+; bank is set only by the routines in bank 0 that read these, and is 0 again when they end. No other code has to know of it,
+; and no interrupt of a level maps a bank.
+INCLUDE "build/gen/levels_config.inc"
+
+; Maps the room's half of the ROM; changes a
+MACRO level_half
+IF DEF(LEVELS_8MIB)
+	ld a, [wLevelHalf]
+	ld [rROMB1], a
+ENDC
+ENDM
+
+; Back to banks $00-$ff; a = 0
+MACRO low_half
+IF DEF(LEVELS_8MIB)
+	xor a
+	ld [rROMB1], a
+ENDC
+ENDM
+
+DEF wLevelHalf     EQU $c36e ; 1 = the room is in banks $100-$1ff
+
 ; The part of the map that is loaded: a window of 24x21 tiles around the screen. Every tile in it has its own place in
 ; VRAM, so a room may use up to 4095 tiles.
 DEF WINDOW_W EQU 24

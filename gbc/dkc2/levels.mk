@@ -5,6 +5,19 @@ LEVELS_ROOMS := 1 2 3 4 5 6 65 66 67 68 69 70 71 72 73 74 75 76 77 78 79 80 \
 LEVELS_STAMP := build/gen/levels/.stamp
 DKC2_STAMPS += $(LEVELS_STAMP)
 
-$(LEVELS_STAMP): $(wildcard dkc2/tools/levels_*.py) dkc2/levels.mk tools/lzcomp.py tools/leveldata.py | $(GBA_ROM)
-	$(PYTHON) dkc2/tools/levels_convert.py $(@D) $(LEVELS_ROOMS)
+# make dkc2 LEVELS_8MIB=1: a ROM of 8 MiB, with the rooms of world 2 in the upper half (docs/levels.md, ROM)
+LEVELS_CONFIG := build/gen/levels_config.inc
+DKC2_STAMPS += $(LEVELS_CONFIG)
+
+# changes only when the setting does
+.PHONY: levels-config
+levels-config:
+$(LEVELS_CONFIG): levels-config
+	@mkdir -p $(@D)
+	@echo '; made by dkc2/levels.mk' > $@.new
+	@$(if $(LEVELS_8MIB),echo 'DEF LEVELS_8MIB EQU 1' >> $@.new,true)
+	@cmp -s $@.new $@ && rm $@.new || mv $@.new $@
+
+$(LEVELS_STAMP): $(wildcard dkc2/tools/levels_*.py) dkc2/levels.mk tools/lzcomp.py tools/leveldata.py $(LEVELS_CONFIG) | $(GBA_ROM)
+	$(PYTHON) dkc2/tools/levels_convert.py $(@D) $(LEVELS_ROOMS) $(if $(LEVELS_8MIB),--8mib)
 	@touch $@
