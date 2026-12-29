@@ -80,6 +80,8 @@ DEF ROLL_HIT_HANG    EQU 4   ; and this long after a hit
 	kong_scaled KONG_SLIDE_ACCEL, $0F
 	kong_scaled KONG_SLIDE_FAST, $240
 	kong_scaled KONG_CLIMB_BRAKE, $50
+DEF KONG_ROPE_DELAY EQU 16 ; frames until the same rope can be caught again: 10 on the GBA,
+                           ; but only after 16 a walking Kong is 8 pixels away from it
 
 ; Thrown back by something he can't hurt; no steering until he lands
 	kong_scaled KONG_RECOIL_X, $200

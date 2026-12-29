@@ -3932,13 +3932,18 @@ Player_OnRope::
 	bit 0, a
 	jp nz, .jump_off
 	ldh a, [hJoyHeld]
+IF DEF(DKC2)
+	ds 5, $00 ; the jump button doesn't climb
+ELSE
 	bit 0, a
 	jp nz, .climb_up
+ENDC
 	bit 6, a
 	jp nz, .climb_up
 	bit 7, a
 	jp nz, .slide_down
 IF DEF(DKC2)
+.hang:
 	rst_farcall Kong_StopClimbing
 	ds 2, $00
 	ld a, [wPlayer + OBJ_ANIM_FLAGS]
@@ -4101,10 +4106,10 @@ IF DEF(DKC2)
 	rst_farcall Kong_SlideDown
 	jr .slide_speed_set
 
-.climb_up_far: ; .climb_up is out of reach for .jump_off
-	jr .climb_up
+.hang_far: ; the jump button without a direction does nothing
+	jp .hang
 
-	ds 8, $00
+	ds 7, $00
 .slide_speed_set:
 ELSE
 	ld de, $015b
@@ -4155,7 +4160,7 @@ ENDC
 	ld de, $fea5
 	and $30
 IF DEF(DKC2)
-	jr z, .climb_up_far
+	jr z, .hang_far
 ELSE
 	jr z, .set_climb_speed
 ENDC
@@ -4215,7 +4220,11 @@ Player_LetGoOfRope::
 	ld [hl], HIGH(Rope_Released)
 	ld hl, wObjects + OBJ_ANIM_WORD
 	add hl, de
+IF DEF(DKC2)
+	ld [hl], KONG_ROPE_DELAY
+ELSE
 	ld [hl], $0a
+ENDC
 	ret
 
 

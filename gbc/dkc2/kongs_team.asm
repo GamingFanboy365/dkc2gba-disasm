@@ -538,6 +538,9 @@ Partner_OnShoulders::
 	ld hl, Player_TeamThrow
 	call Partner_CheckLeader
 	jr z, .follow
+	ld hl, Player_Hurt ; thrown back
+	call Partner_CheckLeader
+	jr z, .follow
 	call Kong_EndTeam
 	jp NextObject
 

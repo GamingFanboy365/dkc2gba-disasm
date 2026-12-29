@@ -380,10 +380,20 @@ Kong_OnGround::
 	jp nz, Kong_StartCrouch
 .walk:
 	call Kong_SlopeBlocks
-	jr c, .stand
+	jp c, .stand
 	ldh a, [hJoyHeld]
 	and $30
-	jr z, .stand
+	jp z, .stand
+	; running, he is never faster than that on the ground: a roll's speed is
+	; gone at its end. Walking, it fades.
+	ldh a, [hJoyHeld]
+	bit KONG_RUN_BIT, a
+	jr z, .steer
+	ld a, [wPlayer + OBJ_CONTACT]
+	rrca
+	ld de, KONG_RUN_SPEED
+	call c, Kong_LimitXVel
+.steer:
 	call Kong_GetSpeeds
 	call Kong_SteerX
 	; the turning animation ($88) plays to its end; it also flips the Kong

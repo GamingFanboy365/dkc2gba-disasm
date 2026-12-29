@@ -1,8 +1,9 @@
 ; Animation scripts of the Kongs' new moves, one label per move and Kong.
 ; They stand for scripts of the first game until DKC2's own are there: only
 ; the right side changes then (Anim_Dkc2_Diddy_Cartwheel and so on).
-; TeamThrow has to end with anim_clear_flag: the throw waits for it. The other
-; moves have lengths of their own, so their scripts loop.
+; Every move has a length of its own (kongs_consts.inc) and does not wait for
+; its script: a script loops or stays on its last frame. The scripts for
+; carrying say with anim_var38 where the barrel is, as in the first game.
 
 DEF KongAnim_Dkc2_Roll_Dixie      EQUS "Anim_Diddy_RollOn"
 DEF KongAnim_Dkc2_Cartwheel_Diddy EQUS "Anim_DK_RollOn"
