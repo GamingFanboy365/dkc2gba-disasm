@@ -97,6 +97,24 @@ Init_KlobberBlack::
 	obj_byte KLOBBER_STEALS, 2
 	obj_end
 
+Init_Kaboom::
+	obj_include Init_Klobber
+	obj_byte OBJ_PALETTE, OBJGFX_KABOOM_PAL
+	obj_word OBJ_ANIM, OBJGFX_KABOOM_BARREL
+	obj_byte BARREL_TYPE, $03
+	obj_byte KLOBBER_STEALS, KLOBBER_IS_KABOOM
+	obj_end
+
+; GHOST_TIMER = frames until it comes the first time, GHOST_HIDES, GHOST_HOLDS_FOR
+Init_GhostRope::
+	obj_byte OBJ_FLAGS, $01
+	obj_handler W5_GhostRope
+	obj_byte OBJ_COLLISION, $00
+	obj_byte OBJ_KIND, KIND_GHOSTROPE
+	obj_byte OBJ_LAYER, $02
+	obj_byte OBJ_PALETTE, PAL_DKC2_STEEL
+	obj_end
+
 ; D2_A = top, D2_B = bottom of its way
 Init_Klinger::
 	init_enemy KLINGER, Dkc2_KlingerSlide, Dkc2_TouchSoftEnemy

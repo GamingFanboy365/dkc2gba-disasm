@@ -1,10 +1,20 @@
 #!/usr/bin/env python3
-"""Object lists of the rooms of worlds 1 to 3 for the GBC engine, from the placements (archive type 6), the banana layouts and the
+"""Object lists of the rooms for the GBC engine, from the placements (archive type 6), the banana layouts and the
 rope zones (archive type 5) of the GBA ROM. docs/objects.md describes both formats.
+
+The worlds from 4 on have a file each, objects_world4.py and so on. What such a module can have, everything but LEVELS and BONUS left
+out where it is not needed (rooms by their GBA numbers; a room the levels part has not converted is passed over):
+  LEVELS, BONUS, OTHER_ROOMS     its levels, {level: bonus rooms in the order of their numbers}, other rooms
+  OTHERS                         {class: why nothing is made for it}
+  place(conv, cls, name, right, flags, x, y, p)     a class of that world's own, for whatever room; False = not mine
+  finish(conv)                   after all of a room is placed
+  files(rom, rooms, dest)        writes files of its own; rooms: {room: its Converter}
+The lists of objects of its rooms go to lists_4.inc and so on, which that world's objects_world4.asm takes in.
 
 Usage: objects_convert.py <baserom_us.gba> <out dir>       writes levels.inc, lists.inc, ways*.inc, scale.inc, report.txt
 """
 import glob
+import importlib
 import json
 import os
 import re
@@ -42,7 +52,7 @@ FLAG_BONUS, FLAG_KREMKOIN, FLAG_DK_COIN, FLAG_FEATHER = 4, 8, 12, 13
 
 # at most this many objects in one cell of the engine's grid, and in a level
 SPREAD = 80                     # spread_bananas: so far at most, or it would come and go with the wrong part of the view
-CELL_TALL, CELL_WIDE, MOST = 7, 15, 253              # 254 and 255 are the bonus room and the ropes
+CELL_TALL, CELL_WIDE, MOST = 7, 15, 252              # 252 to 255 are the wind, the bank of the lists, the bonus room and the ropes
 
 # These are placed by their tops, on which one stands: so far above their place on the GBA
 KROCKHEAD_TOP, BALLOON_TOP = 6, 24
@@ -60,10 +70,12 @@ OTHERS = {
 # classes without a handler here yet
 KINDS = {2: "BONUS_STARS", 3: "BONUS_DEFEAT", 4: "BONUS_FIND"}     # of bonus rooms
 MISSING = {168: "message scroll"}
-# parameter 0 of animal crates and signs (4 = the purple parrot, in no room of these worlds)
+# parameter 0 of animal crates and signs (4 = the purple parrot, who has no crate and shares Squawks' sign)
 CRATES = {0: "ObjInit_AnimalCrate_2", 1: "Init_CrateRattly", 2: "ObjInit_AnimalCrate_4", 3: "Init_CrateSquawks", 5: "Init_CrateSquitter"}
-SIGNS = {0: "Rambi", 1: "Rattly", 2: "Enguarde", 3: "Squawks", 5: "Squitter"}
-PRIZES = {0: "CHEST_RED_BALLOON", 1: "CHEST_GREEN_BALLOON", 2: "CHEST_BUNCH", 3: "CHEST_BANANA_COIN", 4: "CHEST_DK_COIN"}
+SIGNS = {0: "Rambi", 1: "Rattly", 2: "Enguarde", 3: "Squawks", 4: "Squawks", 5: "Squitter"}
+PRIZES = {0: "CHEST_RED_BALLOON", 1: "CHEST_GREEN_BALLOON", 2: "CHEST_BUNCH", 3: "CHEST_BANANA_COIN", 4: "CHEST_DK_COIN",
+          5: "CHEST_K", 6: "CHEST_K + 1", 7: "CHEST_K + 2", 8: "CHEST_K + 3", 9: "CHEST_FEATHER",
+          10: "CHEST_TNT_BARREL"}
 #   parameter 1 of signs; the other numbers are in no room of these worlds, and stop the converter
 
 
@@ -77,6 +89,19 @@ def px(v):
 
 
 speed = px                                            # 1/256 pixels per frame
+
+
+# ---- the modules of the worlds from 4 on
+WORLDS = {w: importlib.import_module("objects_world%d" % w) for w in range(4, 9)
+          if os.path.exists(os.path.join(HERE, "objects_world%d.py" % w))}
+WORLD_OF = {}                                         # room: its world, for those
+for _w, _m in WORLDS.items():
+    BONUS.update(_m.BONUS)
+    LEVELS += tuple(_m.LEVELS)
+    OTHERS.update(getattr(_m, "OTHERS", {}))
+    WORLD_OF.update({n: _w for n in tuple(_m.LEVELS) + tuple(n for k in _m.BONUS.values() for n in k) + tuple(getattr(_m, "OTHER_ROOMS", ()))})
+ROOMS += tuple(WORLD_OF)
+UNFINISHED += tuple(WORLD_OF)
 
 
 class Rom:
@@ -250,9 +275,10 @@ def crossings(points, x):
 class Converter:
     def __init__(self, room, level):
         self.room, self.level = room, level
-        self.width = max(x for p in room.solids + room.decks for x, _ in p)
+        self.width = max((x for p in room.solids + room.decks for x, _ in p), default=0)
         self.records = []                             # (x, y, state, initialiser list)
         self.report, self.missing, self.kinds = [], Counter(), Counter()
+        self.extra = []                               # lines of records of another kind, for finish()
         self.ways, self.bonus = [], room.bonus
         self.bonuses = {r: k for k, r in enumerate(BONUS.get(level, ()))}
 
@@ -267,6 +293,8 @@ class Converter:
             self.place(*a)
         self.place_bananas()
         self.place_ropes()
+        for m in WORLDS.values():
+            getattr(m, "finish", lambda conv: None)(self)
 
     # ---- enemies
 
@@ -336,6 +364,8 @@ class Converter:
             return
         if cls in MISSING:
             self.missing[MISSING[cls]] += 1
+            return
+        if any(m.place(self, cls, name, right, flags, x, y, p) for m in WORLDS.values()):
             return
 
         def simple(base):
@@ -488,7 +518,7 @@ class Converter:
         elif cls == 111:
             self.walker(name, "Init_Spiny", x, y, right, p[4], ("range", p[2], p[3]))
         elif cls == 152:
-            assert 0 <= p[2] < 10                     # the lists in dkc2/objects_world3.asm
+            assert 0 <= p[2] < 14                     # the lists in dkc2/objects_world3.asm
             self.add(name, x, y, "Init_Kloak", ("obj_word", "D2_A", "W3_KloakPath%d" % p[2]), *self.look(right))
         elif cls == 128:
             self.add(name, x, y, "Init_PuftupBurst", ("obj_byte", "D2_A", p[2]), *self.look(right))
@@ -534,7 +564,8 @@ class Converter:
         elif cls == 139:
             self.add(name, x, y, "Init_MiniNecky", ("obj_byte", "D2_A", max(p[2] * 15 >> 6, 1)), *self.look(right))
         elif cls in (143, 144):
-            reach, delay = (p[2], p[3]) if cls == 143 else (120 if p[5] < 0 else p[5], p[6])
+            reach, delay = p[2:4] if cls == 143 else p[5:7]
+            reach = 120 if reach < 0 else reach
             f = [("obj_byte", "KROOK_RANGE", px(reach)), ("obj_byte", "KROOK_AIM", min(delay * 15 >> 6, 254))]
             if cls == 143:
                 self.add(name, x, self.on_ground(name, x, y), "Init_KrookStanding", *f, *self.look(right))
@@ -543,9 +574,9 @@ class Converter:
                             f + [("obj_byte", "KROOK_WALKS", 1)])
         elif cls == 149:
             aim, pattern, shots = p[6:9]
-            assert shots < 2 and pattern < 3          # balls or barrels of one speed
+            assert shots < 3 and pattern < 3          # barrels, balls, or balls of two speeds in turn
             f = [("obj_word", "D2_B", "Dkc2_Kannon_" + ("Single", "Three", "Quick")[pattern]),
-                 ("obj_byte", "KANNON_SHOTS", (2 if aim == 2 else 0) + (1 - shots)),
+                 ("obj_byte", "KANNON_SHOTS", (2 if aim == 2 else 0) + (1, 0, 4)[shots]),
                  ("obj_byte", "D2_TIMER", 45 if pattern else 105)]
             if aim == 2:
                 f.append(("obj_word", "OBJ_ANIM", "OBJGFX_KANNON_IDLEUP"))
@@ -852,6 +883,7 @@ def write(conv, data, out, lists):
         out.append("\tdw %d, %d, %s" % (x, y, name))
     if conv.rigging or conv.hanging:
         out.append("\tdb $ff, DKC2_ROPES_STATE\n\tdw 0, 0, DKC2_LevelRopes_Room%03d" % conv.room.n)
+    out += conv.extra
     if conv.bonus:
         out.append("\tdb $fe, DKC2_ROPES_STATE\n\tdw 0, 0, DKC2_LevelBonus_Room%03d" % conv.room.n)
     out.append("\tdb 0")
@@ -920,14 +952,19 @@ def main():
     SCALE = num / den
     out, lists, report = ["; made by dkc2/tools/objects_convert.py from the GBA ROM"], {}, []
     records, records3, more = out[:], out[:], out[:]
+    world_records = {w: out[:] for w in WORLDS}
+    done = {}
     ways, splashes = [], []
     for n in ROOMS:
+        if n in WORLD_OF and n not in levels:
+            continue
         level = n if n in LEVELS else next((k for k, r in BONUS.items() if n in r), 0)
         c = Converter(Room(rom, n), level)
         c.room.tall = levels[n]["vertical_map"]
         c.run()
         fullest, most = c.check()
-        write(c, out, records if n in WORLDS_1_2 else records3, lists)
+        write(c, out, records if n in WORLDS_1_2 else world_records[WORLD_OF[n]] if n in WORLD_OF else records3, lists)
+        done[n] = c
         ways += [(to, entry, n) for to, entry in c.ways]
         if c.bonus:
             splashes.append((n, c.bonus[2]))
@@ -944,6 +981,10 @@ def main():
         f.write("\n".join(records) + "\n")
     with open(os.path.join(dest, "lists_3.inc"), "w") as f:
         f.write("\n".join(records3) + "\n")
+    for w, lines in world_records.items():
+        with open(os.path.join(dest, "lists_%d.inc" % w), "w") as f:
+            f.write("\n".join(lines) + "\n")
+        getattr(WORLDS[w], "files", lambda *a: None)(rom, done, dest)
     with open(os.path.join(dest, "more.inc"), "w") as f:
         f.write("\n".join(more) + "\n")
     with open(os.path.join(dest, "scale.inc"), "w") as f:
