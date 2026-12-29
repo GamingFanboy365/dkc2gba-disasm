@@ -1686,7 +1686,22 @@ ObjInit_Player_OnGround::
 
 IF DEF(DKC2)
 Player_OnGround::
-	kong_state_stub Kong_OnGround, $4cff - $4aff
+	rst_farcall Kong_OnGround
+	jp Kong_FinishState
+
+Player_Team:: ; the partner on the shoulders, on the ground and in the air
+	rst_farcall Kong_Team
+	jp Kong_FinishState
+
+Player_TeamThrow:: ; throwing the partner
+	rst_farcall Kong_TeamThrow
+	jp Kong_FinishState
+
+Player_TeamFly:: ; flying to the partner: nothing touches the leader
+	rst_farcall Kong_TeamFly
+	jp HurtKong_RunAway.common_update
+
+	ds ($4cff - $4aff) - (@ - Player_OnGround), $00
 
 ELSE
 Player_OnGround::
@@ -2072,6 +2087,12 @@ Kong_FinishState:
 	ld a, $5e
 	call CheckPlayerContact
 	jp HurtKong_RunAway.common_update
+
+
+; the thrown partner in bc against enemies, as if he were a barrel
+Partner_HitEnemies::
+	ld a, $24
+	jp CheckPlayerContact
 
 
 ; SetPlayerAnimation for rst_farcall, which does not pass a: index in e
@@ -4311,9 +4332,15 @@ HurtKong_RunAway::
 	call Player_SetKongOnLand
 	pop bc
 	ld hl, wPlayer + OBJ_YVEL
+IF DEF(DKC2)
+	ld a, LOW(-KONG_JUMP_SPEED)
+	ld [hli], a
+	ld [hl], HIGH(-KONG_JUMP_SPEED)
+ELSE
 	ld a, $00
 	ld [hli], a
 	ld [hl], $fa
+ENDC
 	xor a
 	ld hl, wPlayer + OBJ_XVEL
 	ld [hli], a
@@ -4551,10 +4578,15 @@ HurtPlayer::
 	ret
 
 .partner_takes_over:
+IF DEF(DKC2)
+	rst_farcall Kong_LoseLeader
+	ds 6, $00
+ELSE
 	ld a, [wKongs]
 	and $fd
 	xor $01
 	ld [wKongs], a
+ENDC
 	xor a
 	ld [wPlayer + OBJ_FLAGS], a
 	ld [wPlayer + OBJ_COLLISION], a
@@ -4562,7 +4594,11 @@ HurtPlayer::
 	call FreeObjPalette
 	xor a
 	ld [wPlayer + OBJ_PALETTE], a
+IF DEF(DKC2)
+	ld a, KONG_SAFE_TIME
+ELSE
 	ld a, $3c
+ENDC
 	ld [wPlayer + PLAYER_BLINK_TIMER], a
 	push bc
 	call AllocObject

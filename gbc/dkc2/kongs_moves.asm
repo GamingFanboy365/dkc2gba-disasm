@@ -12,28 +12,6 @@ SECTION "DKC2 Kong moves", ROMX[$4000], BANK[$57]
 BankNumber_57::
 	db $57 ; bank number, for rst_farcall
 
-; kong_anim index: start an animation of the player
-MACRO kong_anim
-	ld e, \1
-	rst_farcall Kong_SetAnimation_E
-ENDM
-
-; kong_state label: the player's state (all of them stay in bank $09)
-MACRO kong_state
-	ld hl, wPlayer + OBJ_HANDLER
-	ld [hl], LOW(\1)
-	inc l
-	ld [hl], HIGH(\1)
-ENDM
-
-; kong_set_word field, value
-MACRO kong_set_word
-	ld hl, wPlayer + \1
-	ld [hl], LOW(\2)
-	inc l
-	ld [hl], HIGH(\2)
-ENDM
-
 ; How a speed is reached: highest speed, then per frame: speeding up,
 ; against the motion, down to the highest speed, no direction held
 MACRO kong_speeds
@@ -41,7 +19,7 @@ MACRO kong_speeds
 	db \2, \3, \4, \5
 ENDM
 
-KongSpeeds_Walk:
+KongSpeeds_Walk::
 	kong_speeds KONG_WALK_SPEED, KONG_WALK_ACCEL, KONG_WALK_TURN, KONG_OVER_BRAKE, KONG_BRAKE
 KongSpeeds_Run:
 	kong_speeds KONG_RUN_SPEED, KONG_RUN_ACCEL, KONG_RUN_TURN, KONG_OVER_BRAKE, KONG_BRAKE
@@ -80,7 +58,7 @@ Kong_GetSpeeds:
 
 ; Set the target speed and the acceleration for this frame from the
 ; direction held and the current speed. hl = kong_speeds record
-Kong_SteerX:
+Kong_SteerX::
 	ld a, [hli]
 	ld e, a
 	ld a, [hli]
@@ -90,7 +68,7 @@ Kong_SteerX:
 	jr nz, .right
 	bit 5, a
 	jr nz, .left
-.stop:
+.stop:: ; hl = the record + 2: no direction
 	ld de, 3
 	add hl, de
 	ld de, $0000
@@ -168,7 +146,7 @@ Kong_SteerX:
 
 
 ; Turn the Kong to the direction held, at once (in the air, in water)
-Kong_FaceInput:
+Kong_FaceInput::
 	ldh a, [hJoyHeld]
 	bit 4, a
 	jr nz, Kong_FaceRight
@@ -177,14 +155,14 @@ Kong_FaceInput:
 Kong_FaceLeft:
 	ld hl, wPlayer + OBJ_OAM_ATTR
 	set 5, [hl]
-Kong_LookLeft: ; only the camera's look-ahead
+Kong_LookLeft:: ; only the camera's look-ahead
 	ld e, $0f
 	jr Kong_SetLook
 
 Kong_FaceRight:
 	ld hl, wPlayer + OBJ_OAM_ATTR
 	res 5, [hl]
-Kong_LookRight:
+Kong_LookRight::
 	ld e, $00
 Kong_SetLook:
 	ld a, [wPlayer + PLAYER_LOOK_AHEAD]
@@ -196,7 +174,7 @@ Kong_SetLook:
 
 ; An early press of the jump or the roll button counts for KONG_BUFFER_TIME
 ; frames, as long as it is held. Called once per frame in the air.
-Kong_UpdateBuffers:
+Kong_UpdateBuffers::
 	ld hl, wKongJumpBuffer
 	ld e, 1 << KONG_JUMP_BIT
 	call .one
@@ -229,13 +207,13 @@ Kong_UpdateBuffers:
 
 
 ; nz: the jump button was pressed now or just before landing
-Kong_JumpPressed:
+Kong_JumpPressed::
 	ld hl, wKongJumpBuffer
 	ld e, 1 << KONG_JUMP_BIT
 	jr Kong_RollPressed.check
 
 ; nz: the same for the roll button
-Kong_RollPressed:
+Kong_RollPressed::
 	ld hl, wKongRollBuffer
 	ld e, 1 << KONG_RUN_BIT
 .check:
@@ -256,7 +234,7 @@ Kong_RollPressed:
 
 ; The Kong stands: no gravity, but a small speed downwards, with which a fall
 ; from the next ledge starts. On ground that falls away he is put back on it.
-Kong_StandOnGround:
+Kong_StandOnGround::
 	xor a
 	ld [wKongFlags], a
 	ld hl, wPlayer + OBJ_YACCEL
@@ -279,7 +257,7 @@ Kong_StandOnGround:
 
 
 ; Full gravity
-Kong_Fall:
+Kong_Fall::
 	kong_set_word OBJ_YACCEL, KONG_GRAVITY
 Kong_SetMaxFall:
 	kong_set_word OBJ_TARGET_YVEL, KONG_MAX_FALL
@@ -288,7 +266,7 @@ Kong_SetMaxFall:
 
 ; Gravity of a jump: less while the Kong goes up and the button is still held
 ; since the jump
-Kong_JumpGravity:
+Kong_JumpGravity::
 	ld hl, wKongFlags
 	bit KONGF_JUMP_CUT, [hl]
 	jr nz, Kong_Fall
@@ -314,7 +292,7 @@ Kong_JumpGravity:
 
 ; carry: too steep to walk up in the direction held
 ; (the engine's slope types 6 and 7; bit 3 is the direction)
-Kong_SlopeBlocks:
+Kong_SlopeBlocks::
 	ld a, [wPlayer + OBJ_CONTACT]
 	rrca
 	ret nc
@@ -352,6 +330,9 @@ Kong_OnGround::
 	ld a, [wPlayer + OBJ_CONTACT]
 	rrca
 	jr nc, .no_ground
+	ld a, [wPlayer + OBJ_YVEL + 1]
+	rlca
+	jp c, .fall ; something threw him up
 	call Kong_StandOnGround
 	jr .check_buttons
 
@@ -369,7 +350,7 @@ Kong_OnGround::
 .check_fall:
 	ld a, [wPlayer + OBJ_YVEL + 1]
 	rlca
-	jp c, .fall ; something threw him up
+	jp c, .fall
 	ld a, [wPlayer + OBJ_YVEL]
 	sub e
 	ld a, [wPlayer + OBJ_YVEL + 1]
@@ -476,6 +457,7 @@ Kong_OnGround::
 	jr .move
 
 .team_up:
+	call Kong_TeamUp
 	jr .move
 
 .crawl:
@@ -632,7 +614,17 @@ Kong_Bounce::
 	ld [wPlayer + PLAYER_LOCK_TIMER], a
 	ld [wPlayer + PLAYER_COAST_TIMER], a
 	kong_set_word OBJ_YVEL, -KONG_BOUNCE_SPEED
+	ld a, [wKongTeam]
+	cp TEAM_ON
+	jr z, .team
 	kong_state Player_InAir
+	ret
+
+.team:
+	ld a, KONG_HOLD_PARTNER ; BouncePlayer has cleared it
+	ld [wPlayer + PLAYER_HOLD_KIND], a
+	kong_state Player_Team
+	kong_anim KANIM_TEAM_JUMP
 	ret
 
 ; ---------------------------------------------------------------------------

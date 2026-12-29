@@ -81,6 +81,40 @@ DEF ROLL_HIT_HANG    EQU 4   ; and this long after a hit
 	kong_scaled KONG_SLIDE_FAST, $240
 	kong_scaled KONG_CLIMB_BRAKE, $50
 
+DEF KONG_SAFE_TIME EQU 130 ; frames without harm after a Kong was lost
+
+; Team-up: the partner on the leader's shoulders
+	kong_scaled TEAM_HEIGHT, $14 ; pixels above the leader
+DEF TEAM_JOIN_TIME  EQU 32     ; the partner's way to the shoulders or away (40 on the GBA)
+DEF TEAM_JOIN_GRAVITY EQU $33 * 2 / 3
+DEF TEAM_RELEASE_DIDDY EQU 27  ; frames from the button to the release, by leader
+DEF TEAM_RELEASE_DIXIE EQU 32
+DEF TEAM_THROW_DIDDY EQU 40    ; length of a throw to the side
+DEF TEAM_THROW_DIXIE EQU 46
+	kong_scaled TEAM_THROW_SPEED, $450
+	kong_scaled TEAM_THROW_UP, $650
+	kong_scaled TEAM_STEER_SPEED, $200 ; steering the partner on the way up and down
+	kong_scaled TEAM_STEER_ACCEL, $1E
+	kong_scaled TEAM_STEER_TURN, $3C
+DEF TEAM_NO_FALL EQU 10        ; Dixie thrown to the side flies level this long
+	kong_scaled TEAM_THROW_DY, $19 ; the release: this high above the leader's feet
+	kong_scaled TEAM_FLY_SPEED, $200    ; the leader to the partner
+	kong_scaled TEAM_RETURN_SPEED, $500 ; the partner back to the leader
+
+DEF PARTNER_TIMER EQU OBJ_VAR_2E ; field of the partner object: frames of level flight left
+DEF KONG_HOLD_PARTNER EQU 7    ; PLAYER_HOLD_KIND: the partner is on the shoulders
+
+; wKongTeam
+	RSRESET
+DEF TEAM_NONE     RB 1
+DEF TEAM_JOINING  RB 1 ; the partner comes; the game stands still
+DEF TEAM_ON       RB 1 ; on the shoulders
+DEF TEAM_LEAVING  RB 1 ; set down; the game stands still
+DEF TEAM_THROWN   RB 1 ; the partner flies
+DEF TEAM_LANDED   RB 1 ; thrown to the side, the partner lies there until the leader touches him
+DEF TEAM_FETCH    RB 1 ; the leader flies to the partner
+DEF TEAM_RETURN   RB 1 ; the partner flies back to the leader
+
 ; Animation indexes above those of the first game (table in kongs_anims.inc)
 	RSSET $1e
 DEF KANIM_ROLL       RB 1 ; Dixie's roll, Diddy's cartwheel
@@ -113,5 +147,27 @@ DEF KONGF_SPIN       EQU 1 ; spinning
 DEF KONGF_SPIN_USED  EQU 2 ; one spin per jump
 DEF KONGF_SPIN_WAIT  EQU 3 ; the button is held for a spin that starts at the top
 DEF KONGF_ROLL_LEDGE EQU 4 ; this roll has left a ledge
+
+; kong_anim index: start an animation of the player
+MACRO kong_anim
+	ld e, \1
+	rst_farcall Kong_SetAnimation_E
+ENDM
+
+; kong_state label: the player's state (all of them stay in bank $09)
+MACRO kong_state
+	ld hl, wPlayer + OBJ_HANDLER
+	ld [hl], LOW(\1)
+	inc l
+	ld [hl], HIGH(\1)
+ENDM
+
+; kong_set_word field, value
+MACRO kong_set_word
+	ld hl, wPlayer + \1
+	ld [hl], LOW(\2)
+	inc l
+	ld [hl], HIGH(\2)
+ENDM
 
 ENDC
