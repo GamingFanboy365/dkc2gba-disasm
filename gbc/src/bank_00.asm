@@ -4962,7 +4962,11 @@ State_WorldMapWalk::
 	call UpdateWorldMapSprites
 	call WorldMapFrameTasks
 	call UpdateWorldMapScroll
+IF DEF(DKC2)
+	call WorldMap_NextStep
+ELSE
 	call GetWorldMapColumnToDraw
+ENDC
 	ld a, [wMapPath]
 	ld e, a
 	ld a, [wMapPath + 1]
@@ -5305,10 +5309,8 @@ ENDC
 	db $c9 ; ret, never reached
 .crosshair_cranky:
 IF DEF(DKC2)
-	ld a, $27                                  ; no
-	ld [wSFXQueue + 1], a                      ; a world that is not open yet
-	ret
-	ds 6
+	jp WorldMap_ShutPlace                      ; not open yet, or the way out of the Lost World
+	ds 9
 ELSE
 	ld a, e
 	or a
