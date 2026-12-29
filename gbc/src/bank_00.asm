@@ -4788,7 +4788,11 @@ ENDC
 	ld h, $00
 	add hl, hl
 	add hl, hl
+IF DEF(DKC2)
+	ld bc, WorldMapLocations
+ELSE
 	ld bc, $491e
+ENDC
 	add hl, bc
 	ld a, [hli]
 	ld [wWorld], a
@@ -4797,7 +4801,11 @@ ENDC
 	ld a, [hli]
 	ld [wMapNode], a
 	ld b, $00
+IF DEF(DKC2)
+	ld hl, WorldMapTable
+ELSE
 	ld hl, $4aa9
+ENDC
 	add hl, bc
 	ld a, [hli]
 	ld h, [hl]
@@ -5233,7 +5241,11 @@ WorldMap_ReadNode::
 	or a
 	ret z
 	ld [wMapLocation], a
+IF DEF(DKC2)
+	ld hl, WorldMapLocations + 2
+ELSE
 	ld hl, $4920
+ENDC
 	ld c, a
 	add hl, bc
 	add hl, bc
@@ -5319,7 +5331,11 @@ ENDC
 	add hl, hl
 	add hl, hl
 	add hl, hl
+IF DEF(DKC2)
+	ld bc, WorldMapMoves
+ELSE
 	ld bc, $4ab9
+ENDC
 	add hl, bc
 	ld bc, $0002
 	ld a, e
@@ -5363,7 +5379,11 @@ ENDC
 	ld l, [hl]
 	ld h, $00
 	add hl, hl
+IF DEF(DKC2)
+	ld bc, WorldMapWaysOn
+ELSE
 	ld bc, $4d31
+ENDC
 	add hl, bc
 	ld a, [hli]
 	ld h, [hl]
@@ -5748,7 +5768,11 @@ WorldMap_UpdateNodeSong::
 	ld a, $08
 .got_attr:
 	ldh [hSpriteAttr], a
+IF DEF(DKC2)
+	ld hl, WorldMapLocationNames
+ELSE
 	ld hl, $4a5a
+ENDC
 	add hl, bc
 	ld a, [hl]
 	add a, a
@@ -7183,7 +7207,11 @@ SpawnMineCart::
 	inc l
 	ld [hl], HIGH(MineCart_Touch)
 	ld a, [wLevel]
+IF DEF(DKC2)
+	cp LEVELS                                  ; none: $0b is no mine cart level here
+ELSE
 	cp $0b
+ENDC
 	ret nz
 	ld hl, wObjects + CART_SPEED
 	add hl, bc
@@ -11104,7 +11132,11 @@ State_FrontEnd::
 .reset_lives:
 	ld a, $05
 	ld [wLives], a
+IF DEF(DKC2)
+	ld a, MAP_WORLDS
+ELSE
 	ld a, $29
+ENDC
 	ld [wMapLocation], a
 	ld de, $5fba
 .set_flow:

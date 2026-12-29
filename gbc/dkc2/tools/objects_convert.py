@@ -509,7 +509,9 @@ class Converter:
                      ("obj_word", "RANGE_MINUS", 2), ("obj_word", "RANGE_PLUS", px(p[2]) - 2), *self.look(right))
         elif cls == 267:
             assert p[3] == 128
-            self.walker(name, "Init_Frog", x, y, right, p[3], ("range", p[1], p[2]))
+            shared = self.room.bonus and self.room.bonus[2] == "BONUS_DEFEAT"            # as green as the icon there: one palette less
+            self.walker(name, "Init_Frog", x, y, right, p[3], ("range", p[1], p[2]),
+                        [("obj_byte", "OBJ_PALETTE", "PAL_DKC2_KREMLING")] if shared else ())
         elif cls in (108, 109):
             v, limits = (p[2], None) if cls == 108 else (p[4], ("range", p[2], p[3]))
             self.walker(name, "Init_Klampon", x, y, right, v, limits)

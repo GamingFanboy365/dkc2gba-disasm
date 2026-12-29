@@ -55,8 +55,8 @@ DEF OBJGFX_ZINGERRED_BOX EQU HITBOX_DKC2_ZINGER
 	DEF OBJGFX_KLINGER_BOX EQU HITBOX_DKC2_KLINGER
 	gfx KLINGER_SLIDE, Klinger_SlideDown
 	gfx KLINGER_GRAB, Klinger_Climb
-	gfx_enemy ZINGER, Zinger, Fly, Turn, BLUE
-	gfx_enemy ZINGERRED, ZingerRed, Fly, Turn, BLUE
+	gfx_enemy ZINGER, Zinger, Fly, Turn, ZINGER
+	gfx_enemy ZINGERRED, ZingerRed, Fly, Turn, ZINGERRED
 	gfx_enemy FLITTER, Flitter, Fly, Turn, BLUE
 	gfx_enemy FLOTSAM, Flotsam, Swim, Turn, BLUE
 	gfx_enemy LOCKJAW, Lockjaw, Swim, Turn, ORANGE
