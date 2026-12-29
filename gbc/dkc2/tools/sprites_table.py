@@ -23,6 +23,8 @@ Scripts are strings of
     pos:x,y      anim_var38        sfx:c,n  sound effect n on channel c
 A script without `|` or `>` keeps its last picture.
 """
+import importlib
+import os
 
 # Letters of the colours. A palette is a string of three letters: colours 1-3.
 COLOURS = {
@@ -203,6 +205,8 @@ DIDDY = {
     # on a hanging rope, and along it hand over hand
     "HangRope": "h:KONG_ROPE s:6 at:0,3 | 25:0",
     "HangRopeMove": "h:KONG_ROPE s:3 at:0,3 | 26:0-17",
+    # in an updraught
+    "Float": "h:KONG_JUMP s:2 35:0-3 s:3 | 36:0-7", "FloatEnd": "h:KONG_JUMP s:2 35:3-0 ! | 35:0",
     # with Dixie on the shoulders; she is an object of her own, in front of him
     "TeamUp": "h:KONG_TEAM s:5 37:0-2 ! | 38:3",
     "TeamIdle": "h:KONG_TEAM s:9 | 38:3-5,4",
@@ -254,6 +258,7 @@ DIXIE = {
     "RopesClimb": "h:KONG_ROPE s:3 at:1,15 | 16:0-7",
     "HangRope": "h:KONG_ROPE s:6 at:0,3 | 26:0-4,3-1",
     "HangRopeMove": "h:KONG_ROPE s:3 at:0,3 | 27:0-15",
+    "Float": "h:KONG_JUMP s:2 34:0-3 s:3 | 35:0-7", "FloatEnd": "h:KONG_JUMP s:2 34:3-0 ! | 34:0",
     "TeamUp": "h:KONG_TEAM s:5 36:0-2 ! | 37:4",
     "TeamIdle": "h:KONG_TEAM s:9 | 37:4-6,5",
     "TeamWalk": "h:KONG_TEAM s:3 | 37:0-5 ! 37:6-10",
@@ -513,12 +518,15 @@ GROUPS = [
           note="water"),
 ]
 
-# Worlds with a file of their own. It is loaded here, at the end, because it uses the names above.
-import sprites_world7  # noqa: E402
-for world in (sprites_world7,):
-    COLOURS.update(world.COLOURS)
-    PALETTES.update(world.PALETTES)
-    OURS += world.PALETTES
-    LETTERS.update(world.LETTERS)
-    HITBOXES.update(world.HITBOXES)
-    GROUPS += world.GROUPS
+
+# What belongs to one world stands in a file of its own
+for world in (4, 5, 6, 7):
+    if os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)), "sprites_world%d.py" % world)):
+        more = importlib.import_module("sprites_world%d" % world)
+        COLOURS.update(getattr(more, "COLOURS", {}))
+        PALETTES.update(getattr(more, "PALETTES", {}))
+        OURS += getattr(more, "PALETTES", {})
+        HITBOXES.update(getattr(more, "HITBOXES", {}))
+        LETTERS.update(getattr(more, "LETTERS", {}))
+        ART.update(getattr(more, "ART", {}))
+        GROUPS += more.GROUPS

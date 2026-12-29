@@ -251,6 +251,13 @@ Kong_Team::
 	kong_set_word OBJ_YVEL, -KONG_CARRIED_JUMP_SPEED
 	dkc2_sfx JUMP
 .in_air:
+	call Kong_IsCaughtByUpdraft
+	jr nc, .no_updraft
+	call Kong_EndTeam
+	kong_state Player_InAir
+	jp Kong_InAir
+
+.no_updraft:
 	call Kong_FaceInput
 	ld hl, KongSpeeds_Walk
 	call Kong_SteerX

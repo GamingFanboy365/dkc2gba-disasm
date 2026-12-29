@@ -2799,8 +2799,13 @@ DrawSpriteFrame::
 	ld l, a
 	ldh a, [hSpriteFrame + 1]
 	ld h, a
+IF DEF(DKC2)
+	call Dkc2_MapHeaderBank
+	ds 2
+ELSE
 	ld a, $20
 	ld [rROMB0], a
+ENDC
 	ld a, [hli]
 	ldh [rHDMA2], a
 	ld a, [hli]
@@ -4912,6 +4917,10 @@ State_WorldMapLook::
 	ldh a, [hJoyHeld]
 	bit 2, a
 	jr z, .stop_looking
+IF DEF(DKC2)
+	jp WorldMap_LookAround                      ; and up and down
+	ds 37
+ELSE
 	bit 5, a
 	jr z, .check_right
 	ld a, [wMapScrollX]
@@ -4936,6 +4945,7 @@ State_WorldMapLook::
 .draw_column:
 	call GetWorldMapColumnToDraw
 	ret
+ENDC
 
 .stop_looking:
 	call WorldMapFrameTasks
@@ -5124,10 +5134,16 @@ WorldMapVBlankHandler::
 	call DoOAMDMA
 	ld hl, rLCDC
 	res 2, [hl]
+IF DEF(DKC2)
+	jp WorldMap_VBlank
+	ds 7
+.go_on:
+ELSE
 	ldh a, [hMapSCX]
 	ldh [rSCX], a
 	ld hl, wOBJPalettesOut
 	call LoadOBJPalettesHL
+ENDC
 	ld hl, wBGPalettesOut
 	call LoadBGPalettesHL
 	ld hl, wRasterTable
@@ -5400,6 +5416,10 @@ ENDC
 
 
 DrawWorldMapColumn::
+IF DEF(DKC2)
+	ret                                         ; the whole map is in VRAM (dkc2/shell_map.asm)
+	ds $1e83 - @
+ELSE
 	ld a, [wMapColumnToDraw]
 	ld b, a
 	ld c, $00
@@ -5449,9 +5469,14 @@ DrawWorldMapColumn::
 	dec c
 	jr nz, .copy_attrs
 	ret
+ENDC
 
 
 GetWorldMapColumnToDraw::
+IF DEF(DKC2)
+	ret
+	ds $1ea4 - @
+ELSE
 	ld hl, hMapSCX
 	ld a, [wMapScrollX]
 	cp [hl]
@@ -5474,6 +5499,7 @@ GetWorldMapColumnToDraw::
 	sub $01
 	ld [wMapColumnToDraw], a
 	ret
+ENDC
 
 
 InitWorldMapGraphics::
@@ -5557,6 +5583,20 @@ ELSE
 ENDC
 
 DrawWorldMapScreen::
+IF DEF(DKC2)
+	jp WorldMap_ShowMap
+
+WorldMap_VBlank::                                   ; from WorldMapVBlankHandler
+	ldh a, [hMapSCX]
+	ldh [rSCX], a
+	ld a, [wMapSCY]
+	ldh [rSCY], a
+	ld hl, wOBJPalettesOut
+	call LoadOBJPalettesHL
+	jp WorldMapVBlankHandler.go_on
+
+	ds $1f8a - @
+ELSE
 	call GetWorldMapScrollTarget
 	ld a, e
 	ld [wMapScrollX], a
@@ -5643,9 +5683,14 @@ DrawWorldMapScreen::
 	cp c
 	jr nz, .next_row
 	ret
+ENDC
 
 
 CopyWorldTileMap::
+IF DEF(DKC2)
+	jp ShellMap_Unpack                          ; its bank is the maps'
+	ds $1fa7 - @
+ELSE
 	ld a, $01
 	ldh [rSVBK], a
 	ld a, [de]
@@ -5668,9 +5713,13 @@ CopyWorldTileMap::
 	dec c
 	jr nz, .next_column
 	ret
+ENDC
 
 
 GetWorldMapScrollTarget::
+IF DEF(DKC2)
+	ds $1fc9 - @
+ELSE
 	ld a, [wMapKongX + 1]
 	sub $50
 	ld e, a
@@ -5696,9 +5745,14 @@ GetWorldMapScrollTarget::
 	ret c
 	ld e, [hl]
 	ret
+ENDC
 
 
 UpdateWorldMapScroll::
+IF DEF(DKC2)
+	jp WorldMap_Scroll
+	ds $1ffe - @
+ELSE
 	call GetWorldMapScrollTarget
 	ld hl, wMapScrollX
 	ld a, e
@@ -5733,6 +5787,7 @@ UpdateWorldMapScroll::
 	add a, e
 	ld [wMapScrollX], a
 	ret
+ENDC
 
 
 WorldMap_UpdateNodeSong::
@@ -5887,10 +5942,15 @@ UpdateWorldMapSprites::
 	ld a, $05
 	ld [rROMB0], a
 	ld hl, wObjectFreeList
+IF DEF(DKC2)
+	call WorldMap_DrawSprites
+	ds 9
+ELSE
 	call WorldMap_DrawKong
 	call WorldMap_DrawLevelMarkers
 	call WorldMap_DrawCursor
 	call WorldMap_DrawGalleon
+ENDC
 	ld a, l
 .hide_rest:
 	cp $a0
@@ -11221,5 +11281,19 @@ RestoreBankAndReturn::
 	ld [rROMB0], a
 	ret
 
+IF DEF(DKC2)
+; DrawSpriteFrame: maps the bank of the frame header hl. Bit 15 of a frame's address stands for the second one (docs/sprites.md)
+Dkc2_MapHeaderBank:
+	ld a, $20
+	bit 7, h
+	jr z, .got_bank
+	res 7, h
+	ld a, HEADER_BANK_2
+.got_bank:
+	ld [rROMB0], a
+	ret
+	ds 30 - (@ - Dkc2_MapHeaderBank), $00
+ELSE
 	ds 30, $00 ; $3fe2
+ENDC
 

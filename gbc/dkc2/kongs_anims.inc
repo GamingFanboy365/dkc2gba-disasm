@@ -11,6 +11,10 @@ DEF KongAnim_Dkc2_Hang_Diddy      EQUS "Anim_Dkc2_Diddy_HangRope"
 DEF KongAnim_Dkc2_Hang_Dixie      EQUS "Anim_Dkc2_Dixie_HangRope"
 DEF KongAnim_Dkc2_HangMove_Diddy  EQUS "Anim_Dkc2_Diddy_HangRopeMove"
 DEF KongAnim_Dkc2_HangMove_Dixie  EQUS "Anim_Dkc2_Dixie_HangRopeMove"
+DEF KongAnim_Dkc2_Float_Diddy     EQUS "Anim_Dkc2_Diddy_Float"
+DEF KongAnim_Dkc2_Float_Dixie     EQUS "Anim_Dkc2_Dixie_Float"
+DEF KongAnim_Dkc2_FloatEnd_Diddy  EQUS "Anim_Dkc2_Diddy_FloatEnd"
+DEF KongAnim_Dkc2_FloatEnd_Dixie  EQUS "Anim_Dkc2_Dixie_FloatEnd"
 DEF KongAnim_Dkc2_TeamIdle_Diddy  EQUS "Anim_Dkc2_Diddy_TeamIdle"
 DEF KongAnim_Dkc2_TeamIdle_Dixie  EQUS "Anim_Dkc2_Dixie_TeamIdle"
 DEF KongAnim_Dkc2_TeamWalk_Diddy  EQUS "Anim_Dkc2_Diddy_TeamWalk"
@@ -42,4 +46,6 @@ MACRO kong_animation_table
 	dw KongAnim_Dkc2_TeamFly_Diddy, KongAnim_Dkc2_TeamFly_Dixie     ; KANIM_TEAM_FLY
 	dw KongAnim_Dkc2_Hang_Diddy, KongAnim_Dkc2_Hang_Dixie           ; KANIM_HANG
 	dw KongAnim_Dkc2_HangMove_Diddy, KongAnim_Dkc2_HangMove_Dixie   ; KANIM_HANG_MOVE
+	dw KongAnim_Dkc2_Float_Diddy, KongAnim_Dkc2_Float_Dixie         ; KANIM_FLOAT
+	dw KongAnim_Dkc2_FloatEnd_Diddy, KongAnim_Dkc2_FloatEnd_Dixie   ; KANIM_FLOAT_END
 ENDM

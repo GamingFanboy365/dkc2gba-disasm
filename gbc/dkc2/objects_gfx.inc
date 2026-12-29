@@ -46,6 +46,10 @@ DEF OBJGFX_ZINGERRED_BOX EQU HITBOX_DKC2_ZINGER
 	gfx KLOBBER_POPOUT, Klobber_PopOut     ; 48 frames
 	gfx KLOBBER_WITHDRAW, Klobber_Withdraw ; 48 frames
 	gfx KLOBBER_BARREL, Klobber_Hidden
+	gfx_enemy KABOOM, Kaboom, Run, Turn, KABOOM
+	gfx KABOOM_POPOUT, Kaboom_PopOut
+	gfx KABOOM_WITHDRAW, Kaboom_Withdraw
+	gfx KABOOM_BARREL, Kaboom_Hidden
 	DEF OBJGFX_BARREL_CARRIED EQUS "Anim_Barrel_PickUp" ; DKC1's
 	DEF OBJGFX_BARREL_PAL EQU $02
 	gfx KLINGER_WALK, Klinger_Climb

@@ -115,6 +115,10 @@ ShellShop_Init::
 	ld a, b
 	jr c, .got_more
 	ld a, c
+	cp LOST_WORLD - 2                          ; group 13: World 7 has no Cranky
+	jr nz, .got_group
+	dec a
+.got_group:
 	add a, 8
 	add a, a
 .got_more:

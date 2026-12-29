@@ -27,6 +27,7 @@ ENDM
 	enemy_anims KABOING
 	enemy_anims CLICKCLACK
 	enemy_anims KLOBBER
+	enemy_anims KABOOM
 	enemy_anims KLINGER
 	enemy_anims ZINGER
 	enemy_anims ZINGERRED
@@ -723,8 +724,15 @@ Dkc2_TouchClickClackBack::
 Dkc2_TouchKlobberBarrel::
 	call Dkc2_PickUp
 	ret nc
+	call Dkc2_IsKaboom
+	jr z, .kaboom
 	rst_farcall Dkc2_SetBarrelPalette
 	ld hl, ObjInit_Klobber_Carried
+	jp ApplyObjInit
+
+.kaboom: ; a TNT barrel
+	rst_farcall Dkc2_SetTNTPalette
+	ld hl, ObjInit_Kaboom_Carried
 	jp ApplyObjInit
 
 ObjInit_Klobber_Carried:
@@ -736,6 +744,12 @@ ObjInit_Klobber_Carried:
 	obj_byte OBJ_ANIM_TIMER, 0
 	obj_byte BARREL_TYPE, $01
 	obj_byte BARREL_FRAGILE, $01
+	obj_end
+
+ObjInit_Kaboom_Carried:
+	obj_include ObjInit_Klobber_Carried
+	obj_word OBJ_ANIM, Anim_TNTBarrel_PickUp
+	obj_byte BARREL_TYPE, $03
 	obj_end
 
 ; Touch routine of one lying around: picked up as DKC1's barrels are.
@@ -987,6 +1001,9 @@ Dkc2_KlobberBarrel::
 	call Dkc2_FacePlayer
 	ld hl, ObjInit_Klobber_PopOut
 	call ApplyObjInit
+	call Dkc2_IsKaboom
+	ld hl, ObjInit_Kaboom_PopOut
+	call z, ApplyObjInit
 	jr Dkc2_KlobberPopOut
 
 .draw:
@@ -1004,6 +1021,11 @@ Dkc2_KlobberPopOut::
 .draw:
 	call AnimateObject
 	jp NextObject
+
+ObjInit_Kaboom_PopOut:
+	obj_word OBJ_ANIM, OBJGFX_KABOOM_POPOUT
+	obj_byte D2_CLASS, D2CLASS_KABOOM
+	obj_end
 
 ObjInit_Klobber_PopOut:
 	obj_handler Dkc2_KlobberPopOut
@@ -1034,16 +1056,40 @@ Dkc2_KlobberRun::
 
 Dkc2_TouchKlobber::
 	call Dkc2_IsHitForSure
+	jr z, .not_hit
+	call Dkc2_IsKaboom
 	jp nz, Dkc2_HitByObject
+	call Dkc2_UseUpObject
+	jr Dkc2_KaboomExplodes
+
+.not_hit:
 	call Dkc2_GetPlayerHit
+	cp HIT_STOMP
+	jr z, .stomp
+	ld e, a
+	call Dkc2_IsKaboom
+	jr z, .kaboom
+	ld a, e
 	cp HIT_ANIMAL
 	jp z, Dkc2_TouchSoftEnemy
-	cp HIT_STOMP
-	jr nz, .push
+	jr .push
+
+.kaboom: ; a roll makes it explode as well, but without harm
+	ld a, e
+	or a ; HIT_NONE
+	jr nz, Dkc2_KaboomExplodes
+	rst_farcall HurtPlayer
+	jr Dkc2_KaboomExplodes
+
+.stomp:
 	rst_farcall BouncePlayer
 	ld de, $0000
 	call Dkc2_SetXVel
+	call Dkc2_IsKaboom
 	ld de, OBJGFX_KLOBBER_WITHDRAW
+	jr nz, .got_anim
+	ld de, OBJGFX_KABOOM_WITHDRAW
+.got_anim:
 	call Dkc2_SetAnim
 	set_byte D2_TIMER, 48
 	field OBJ_COLLISION
@@ -1062,6 +1108,27 @@ Dkc2_TouchKlobber::
 
 .diddy:
 	knock_player $0080 SCALED, -$0450 SCALED
+	ret
+
+; Kaboom is a Klobber in a TNT barrel. GBA: Kaboom_*, contact group $53
+Dkc2_KaboomExplodes:
+	ld hl, wBonusLeft
+	ld a, [hl]
+	or a
+	jr z, .counted
+	dec [hl]
+.counted:
+	set_byte OBJ_COLLISION, $00
+	set_byte OBJ_KIND, $0c
+	set_byte BARREL_TYPE, $03
+	rst_farcall BreakBarrel
+	ret
+
+; Zero flag set if it is one. e is kept
+Dkc2_IsKaboom:
+	field KLOBBER_STEALS
+	ld a, [hl]
+	cp KLOBBER_IS_KABOOM
 	ret
 
 ; The yellow one knocks 10 bananas out of the Kong, which are lost, the black
@@ -1130,6 +1197,11 @@ Dkc2_KlobberWithdraw::
 	ld [hl], $01
 	inc l
 	ld [hl], $01 ; BARREL_FRAGILE
+	call Dkc2_IsKaboom
+	jr nz, .draw
+	ld de, OBJGFX_KABOOM_BARREL
+	call Dkc2_SetAnim
+	set_byte BARREL_TYPE, $03
 .draw:
 	call AnimateObject
 	jp NextObject
@@ -1303,7 +1375,7 @@ Dkc2_FlyerFacingPlayer::
 	call DespawnIfOutOfRange
 	jp NextObject
 
-Dkc2_Fly:
+Dkc2_Fly::
 	field OBJ_TARGET_XVEL
 	ld a, [hli]
 	or [hl]

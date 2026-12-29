@@ -97,6 +97,11 @@ DEF wMapKongY              EQU $c610 ; (3 bytes) Kong's Y: fraction, then pixels
 DEF wMapPath               EQU $c613 ; (2 bytes) next byte of the path being walked ($ff ends it)
 DEF wMapStepFrames         EQU $c615 ; frames left in the current step
 DEF wMapNodeSong           EQU $c616 ; song of the node last entered; $ff after loading the map
+IF DEF(DKC2)
+DEF wMapScrollMaxY         EQU $c603 ; lowest scroll of this world map
+DEF wMapSCY                EQU $c606 ; rSCY that goes with the sprites of this frame (hMapSCX: rSCX)
+DEF wMapScrollY            EQU $c617 ; world map scroll downwards; wMapScrollX is that to the right
+ENDC
 DEF wTitlePalettes         EQU $ce00 ; (64 bytes) title BG palettes with the swaps for the current scroll applied
 DEF wTitlePaletteSwaps     EQU $cf00 ; (96 bytes) palette swap list (scroll line, source*8, $80 | slot*8), $ff-terminated
 DEF wTitleScrollY          EQU $cf60 ; title picture scroll, copied to rSCY

@@ -219,7 +219,11 @@ ObjPalette_34::
 	rgb  0,  0,  0,  24, 24, 24,  16,  4,  0,  31, 12, 12
 
 ObjPalette_35::
+IF DEF(DKC2)
+	dkc2_obj_palette $35
+ELSE
 	rgb  0,  0,  0,   0,  0,  0,  16,  4,  0,  31, 12, 12
+ENDC
 
 ObjPalette_36::
 	rgb  0,  0,  0,  11, 11, 11,  24, 24, 24,  11, 11, 11
