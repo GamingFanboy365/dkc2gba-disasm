@@ -4,7 +4,7 @@ as 240 x 160, and because the Kongs jump as in the first Game Boy Color game: 71
 All numbers are GBA pixels. docs/objects.md has the rules behind it."""
 
 # (room, class number, x, y on the GBA, what changes, why)
-# what changes: None: left out; x, y; "range": (length, start in it) of a patrol; "speed": 1/256 pixels a frame;
+# what changes: None: left out; x, y; "range": (length, start in it) of a patrol; "speed": 1/256 pixels a frame; "radius" of a circle;
 # "lock": frames after a shot from an arrow barrel in which the player cannot steer
 CHANGES = [
     (2, 96, 93, 1035, None, "one of eight Neeks on a deck: with all of them the game runs at 45 frames per second there"),
@@ -19,10 +19,13 @@ CHANGES = [
     (13, 38, 6697, 79, {"y": 134}, "shot backwards, and the first game's Kongs cannot turn round in the air to reach the next one as on the "
                                    "GBA: the flight from 6556 now goes over it"),
     (13, 38, 6748, 79, {"y": 100, "lock": 30}, "where that flight ends; the lock takes it over the barrel at 6895 to the ground"),
+    (15, 117, 1710, 182, {"radius": 12}, "the only way over 128 pixels between two plants for these Kongs is to bounce on it; its circle was 32"),
     # Krockhead Klamber's last row of heads: 107 to 124 pixels from one to the next, and the first two steps are upwards
     (15, 120, 7242, 229, {"x": 7232, "y": 238}, "out of a running jump's reach"),
     (15, 120, 7344, 228, {"x": 7332, "y": 236}, "the same"),
     (15, 120, 7468, 259, {"x": 7436}, "the same"),
+    (15, 92, 3216, 196, None, "circled over the Flitter at 3217. A GBA Kong jumps the 144 pixels between the plants over both, these must "
+                              "bounce on the Flitter and were hit"),
 ]
 
 # (room, class number, flags, x, y, parameters, why)
@@ -30,6 +33,7 @@ ADDED = [
     # Krockhead Klamber: 100 and 104 pixels of water with only a Kaboing in it to bounce on, and he may be gone. A Krockhead as at 3555
     (15, 118, 0x1000, 1392, 258, (-1, 1, 1), "wider than these Kongs jump"),
     (15, 118, 0x1000, 2690, 258, (-1, 1, 1), "the same"),
+    (17, 41, 0x1000, 275, 2300, (0, -1, -1), "Slime Climb's nets there are 74 pixels apart, which took a jump from the very last pixel"),
 ]
 
 # bonus room: (seconds, why)
@@ -55,6 +59,9 @@ def changed(room, actors):
             p[2:4] = what["range"]
         if "speed" in what:
             p[4] = what["speed"]
+        if "radius" in what:
+            assert cls in (92, 117)
+            p[2] = what["radius"]
         if "lock" in what:
             assert cls == 38
             p[3] = what["lock"]
