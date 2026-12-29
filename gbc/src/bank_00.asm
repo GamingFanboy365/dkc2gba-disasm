@@ -4161,7 +4161,11 @@ SpawnLevelObjects::
 	sbc a, b
 	jr nc, GetLevelObjStringSlot.pop_and_spawn
 .spawn:
+IF DEF(DKC2)
+	call Dkc2_AllocLevelObject
+ELSE
 	call AllocObject
+ENDC
 	jr c, GetLevelObjStringSlot.pop_and_spawn
 	ld d, HIGH(sLevelObjX)
 	ld hl, wObjects + OBJ_SPAWN_INDEX
@@ -6548,7 +6552,11 @@ ENDC
 	xor a
 	ld [wLevelTimer], a
 	ld [wLevelTimer + 1], a
+IF DEF(DKC2)
+	call Dkc2_SpawnHUD
+ELSE
 	call SpawnHUD
+ENDC
 	call UpdateCameraRegion
 	call UpdateSpawnWindow
 	xor a

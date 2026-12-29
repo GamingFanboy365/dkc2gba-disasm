@@ -29,8 +29,8 @@ ELIF DKC2_OBJECTS_TEST == 6
 	level_object $04, $00f0, $0110, Test_Target
 ELIF DKC2_OBJECTS_TEST == 7
 	level_object $01, $00c0, $00d0, Init_Hook
-	level_object $02, $0110, $00d8, Test_HangRope
-	level_object $03, $0180, $00a0, Test_ClimbField
+	db $ff, DKC2_ROPES_STATE
+	dw 0, 0, Test_Ropes
 ELIF DKC2_OBJECTS_TEST == 8
 	level_object_base $01, $00a0, $00f8, ObjInit_DKBarrel_2
 	level_object_base $02, $00c0, $00e8, ObjInit_StarBarrel
@@ -112,16 +112,10 @@ Test_Target:
 	obj_word D2_A, Dkc2_Prizes_Bananas
 	obj_end
 
-Test_HangRope:
-	obj_include Init_HangRope
-	obj_word RANGE_MINUS, $00f0
-	obj_word RANGE_PLUS, $0150
-	obj_end
-
-Test_ClimbField:
-	obj_include Init_ClimbField
-	obj_word RANGE_MINUS, $0170
-	obj_word RANGE_PLUS, $01a0
-	obj_word ROPE_TOP, 8
-	obj_word ROPE_BOTTOM, 100
-	obj_end
+Test_Ropes:
+	dw .hanging
+	db 1
+	dw $0170, $019f, $00a8, $0104
+.hanging:
+	db 1
+	dw $00f0, $0168, $00e7, $00ed

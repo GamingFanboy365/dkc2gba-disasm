@@ -11,6 +11,19 @@ Dkc2_InitLevelObject::
 	ld [rROMB0], a
 	jp InitObject
 
+; In SpawnLevelObjects: a slot for a level object, carry = none to give away.
+Dkc2_AllocLevelObject::
+	ld a, [wObjectFreeCount]
+	cp DKC2_SPARE_SLOTS + 1
+	ret c
+	jp AllocObject
+
+; At the start of a level.
+Dkc2_SpawnHUD::
+	call SpawnHUD
+	rst_farcall Dkc2_SpawnRopes
+	ret
+
 ; call Dkc2_FarCall / dw routine / db bank: as rst $00, but the flags the
 ; routine returns are kept (macro far_call). bc is not touched.
 Dkc2_FarCall::

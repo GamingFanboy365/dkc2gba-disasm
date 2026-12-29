@@ -13,6 +13,11 @@ DEF DKC2_OBJ_DATA_BANK  EQU $fa ; object lists and initialiser lists
 ; State byte of a level object whose initialiser list is in bank $FA.
 ; DKC1's lists use $80 (bananas), $90 (group) and $b0 (list in bank $0E).
 DEF DKC2_OBJ_STATE EQU $a0
+; State byte of the ropes of a room, level object 255 (objects_ropes.asm)
+DEF DKC2_ROPES_STATE EQU $e0
+; Slots that level objects leave free, for what appears while playing: the fade,
+; coins out of chests, collected bananas, splinters
+DEF DKC2_SPARE_SLOTS EQU 4
 
 ; Fields of the objects in dkc2/. $2e-$31 are RANGE_PLUS and RANGE_MINUS.
 DEF D2_TIMER   EQU $32 ; frames, meaning set by the state
@@ -47,8 +52,7 @@ DEF CHEST_K           EQU 8 ; then O, N, G
 ; OBJ_KIND of the things to carry that are not DKC1 barrels
 DEF KIND_THROWABLE EQU $0f
 ; of the ropes with a handler of their own (Dkc2_RopeReady)
-DEF KIND_CLIMB_FIELD EQU $10
-DEF KIND_HANG_ROPE   EQU $11
+DEF KIND_ROPES EQU $10
 DEF THROW_CRATE      EQU 0 ; breaks on the ground, on a wall, on an enemy
 DEF THROW_CHEST      EQU 1 ; stops on the ground; breaks after D2_A hits on enemies
 DEF THROW_CANNONBALL EQU 2 ; rolls until it stops

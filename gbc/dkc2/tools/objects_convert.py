@@ -29,7 +29,7 @@ VERTICAL = (2, 4, 5, 69)                              # higher than 512 pixels: 
 FLAG_BONUS, FLAG_KREMKOIN, FLAG_DK_COIN = 4, 8, 12
 
 # at most this many objects in one cell of the engine's grid, and in a level
-CELL_TALL, CELL_WIDE, MOST = 7, 15, 255
+CELL_TALL, CELL_WIDE, MOST = 7, 15, 254              # 255 is for the ropes
 
 # classes that are nothing to touch or that another part makes
 OTHERS = {
@@ -451,16 +451,15 @@ class Converter:
 
     def place_ropes(self):
         """Rigging has a rope every 24 pixels (Zones_GetGridPhase), each with an end of its own; neighbours with the same
-        ends are one object. Hanging ropes go from left to right."""
+        ends are one entry. Hanging ropes go from left to right. Entries: left, right, top, bottom of where the player can
+        be to hold on (objects_ropes.asm)."""
         ropes = defaultdict(list)
+        self.hanging, self.rigging = [], []
         for kind, param, points in self.room.ropes:
             xs, ys = [p[0] for p in points], [p[1] for p in points]
             if kind == 7:
                 y = param + 13 + 24 * round((min(ys) + max(ys) - 2 * param - 26) / 48)
-                a, b = px(min(xs)), px(max(xs))
-                self.records.append(((a + b) // 2, px(y) - 18, "DKC2_OBJ_STATE", "Init_HangRope",
-                                     (("obj_word", "RANGE_MINUS", a), ("obj_word", "RANGE_PLUS", b))))
-                self.kinds["hanging rope"] += 1
+                self.hanging.append((px(min(xs)), px(max(xs)), px(y) - 3, px(y) + 3))
                 continue
             for x in range(param + 13 + 24 * ((min(xs) - param - 13) // 24), max(xs) + 24, 24):
                 # a zone may cover only a part of the 5 pixels of the rope
@@ -489,14 +488,11 @@ class Converter:
             else:
                 fields.append([x, x, a, b])
         for x0, x1, a, b in fields:
-            # Dkc2_ClimbField puts the Kong 8 pixels right of RANGE_MINUS + a multiple of 16
-            left, top, bottom = round(x0 * 2 / 3) - 8, px(a), px(b)
-            right = left + 16 * ((x1 - x0) // 24) + 15
-            cy = (top + bottom) // 2
-            self.records.append(((left + right) // 2, cy, "DKC2_OBJ_STATE", "Init_ClimbField",
-                                 (("obj_word", "RANGE_MINUS", left), ("obj_word", "RANGE_PLUS", right),
-                                  ("obj_word", "ROPE_TOP", top - cy), ("obj_word", "ROPE_BOTTOM", bottom - cy))))
-            self.kinds["rigging"] += 1
+            # the game puts the Kong 8 pixels right of the left end + a multiple of 16
+            left, top, bottom = round(x0 * 2 / 3) - 8, max(px(a), 0), px(b)
+            self.rigging.append((left, left + 16 * ((x1 - x0) // 24) + 15, top, bottom))
+        self.kinds["rigging"] = len(self.rigging)
+        self.kinds["hanging rope"] = len(self.hanging)
 
     # ---- limits of the engine
 
@@ -504,30 +500,7 @@ class Converter:
         tall = self.room.n in VERTICAL
         most = CELL_TALL if tall else CELL_WIDE
 
-        def cell(r):
-            return (r[0] >> 7, r[1] >> 7) if tall else (r[0] >> 7,)
-
-        cells = Counter(cell(r) for r in self.records)
-        for i, r in enumerate(self.records):
-            if not tall and cells[cell(r)] > most and r[3] == "Init_ClimbField":
-                # it goes to where the player is, so that its own X only says when it appears
-                for to in ((r[0] & ~127) - 1, (r[0] | 127) + 1):
-                    if abs(to - r[0]) <= 48 and to >= 0 and cells[(to >> 7,)] < most:
-                        cells[cell(r)] -= 1
-                        self.records[i] = (to,) + r[1:]
-                        cells[(to >> 7,)] += 1
-                        break
-            elif tall and cells[cell(r)] > most and r[3] == "Init_ClimbField":
-                # its place is free as long as the rope is not longer than the distance at which objects appear
-                x, y, state, base, f = r
-                top, bottom = y + f[2][2], y + f[3][2]
-                for to in ((y & ~127) - 1, (y | 127) + 1):
-                    if bottom - to <= 100 and to - top <= 100 and cells[(x >> 7, to >> 7)] < most:
-                        cells[cell(r)] -= 1
-                        self.records[i] = r = (x, to, state, base, f[:2] + (
-                            f[2][:2] + (top - to,), f[3][:2] + (bottom - to,)))
-                        cells[cell(r)] += 1
-                        break
+        cells = Counter((x >> 7, y >> 7) if tall else (x >> 7,) for x, y, *_ in self.records)
         for c, n in sorted(cells.items()):
             if n > most:
                 raise SystemExit("room %d: %d objects in cell %s, there is room for %d" % (self.room.n, n, c, most))
@@ -545,7 +518,15 @@ def write(conv, out, lists):
             name = lists.setdefault((base, fields), "Init_Room_%d" % (len(lists) + 1))
         out.append("\tdb %d, %s" % (i, state))
         out.append("\tdw %d, %d, %s" % (x, y, name))
+    if conv.rigging or conv.hanging:
+        out.append("\tdb $ff, DKC2_ROPES_STATE\n\tdw 0, 0, .ropes")
     out.append("\tdb 0")
+    if conv.rigging or conv.hanging:
+        out.append(".ropes:\n\tdw .hanging")
+        for label, ropes in (("", conv.rigging), (".hanging:", conv.hanging)):
+            out += [label] if label else []
+            out.append("\tdb %d" % len(ropes))
+            out += ["\tdw %d, %d, %d, %d" % r for r in ropes]
 
 
 def write_lists(lists, out):

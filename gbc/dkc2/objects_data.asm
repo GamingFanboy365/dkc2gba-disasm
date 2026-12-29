@@ -293,21 +293,6 @@ Init_Wall::
 
 ; ---- ropes
 
-; RANGE_MINUS, RANGE_PLUS = left and right end in the level (words)
-Init_ClimbField::
-	obj_byte OBJ_FLAGS, $01
-	obj_handler Dkc2_ClimbField
-	obj_byte OBJ_KIND, KIND_CLIMB_FIELD
-	obj_end
-
-Init_HangRope::
-	obj_byte OBJ_FLAGS, $01
-	obj_handler Dkc2_HangRope
-	obj_byte OBJ_KIND, KIND_HANG_ROPE
-	obj_word ROPE_TOP, 15
-	obj_word ROPE_BOTTOM, 21
-	obj_end
-
 ; Hangs in the air to hold on to. DKC1's Rope, too short to climb.
 Init_Hook::
 	obj_byte OBJ_FLAGS, $11
