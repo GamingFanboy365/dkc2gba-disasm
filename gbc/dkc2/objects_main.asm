@@ -1203,6 +1203,7 @@ Dkc2_CompareY::
 ; faces the way it flies
 Dkc2_Flyer::
 	call Dkc2_Fly
+	rst_farcall Water_ReturnFish ; levels_water.asm
 	call Dkc2_FaceMovement
 	jr Dkc2_FlyerFacingPlayer.draw
 
@@ -1285,6 +1286,7 @@ Dkc2_Lockjaw::
 	call ApplyVelocity
 	call Dkc2_FaceMovement
 	call Dkc2_ReturnToSpawnY
+	rst_farcall Water_KeepFishBelow ; levels_water.asm
 	ld de, wPlayer + OBJ_X
 	field OBJ_X
 	call Dkc2_IsPlayerNear.distance
@@ -1341,6 +1343,7 @@ Dkc2_Lockjaw::
 Dkc2_LockjawGlide::
 	call UpdateVelocity
 	call ApplyVelocity
+	rst_farcall Water_KeepFishBelow ; levels_water.asm
 	call Dkc2_Timer
 	jr nz, .draw
 	call Dkc2_AimAtTarget
@@ -1354,6 +1357,7 @@ Dkc2_LockjawGlide::
 
 Dkc2_LockjawLunge::
 	call Dkc2_MoveOnTerrain
+	rst_farcall Water_KeepFishBelow ; levels_water.asm
 	call Dkc2_Timer
 	jr nz, .draw
 	; slows down
@@ -1603,6 +1607,7 @@ Dkc2_Shuri::
 	ld [hli], a
 	ld [hl], d
 	call ApplyVelocity
+	rst_farcall Water_KeepFishBelow ; levels_water.asm
 	rst_farcall CollideWithTerrain
 	; the axis on which something stopped it
 	field OBJ_XVEL

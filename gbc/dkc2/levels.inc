@@ -39,7 +39,25 @@ DEF wUploadHead    EQU $c3f4 ; (2 bytes) the same for wUploads
 DEF wUploadTail    EQU $c3f6 ; (2 bytes)
 DEF wWalkCell      EQU $c3f8 ; (4 bytes) SetMapCell: tile position of the block, x and y
 DEF wPatchBlock    EQU $c3fc ; (2 bytes) SetMapCell: new block
-DEF wRoomWater     EQU $c3fe ; (2 bytes) the room's table of water heights (LEVEL_DATA_BANK), 0 = no water with a surface
+DEF wRoomWater     EQU $c3fe ; (2 bytes) the room's table of water heights (WATER_BANK), 0 = no water with a surface
+
+; Water with a surface (levels_water.asm). $c34c-$c37f is not used by the first game.
+DEF WATER_BANK       EQU $57 ; its code and tables: a bank that starts with its own number
+DEF WATER_RESET_LINE EQU 152 ; here the colours for the top of the next picture are loaded
+DEF wWaterState    EQU $c350 ; 0 = the room was only just loaded
+DEF wWaterOn       EQU $c351 ; the LCD interrupt loads the BG palettes, UploadBGPalettes doesn't
+DEF wWaterLine     EQU $c352 ; line of the screen where the water starts; 0 = above the screen, $ff = below it
+DEF wWaterNextLine EQU $c353 ; the same for the next picture
+DEF wWaterYSub     EQU $c354 ; height of the surface: fraction
+DEF wWaterY        EQU $c355 ; (2 bytes) in pixels, may be negative
+DEF wWaterTarget   EQU $c357 ; (2 bytes) where it moves
+DEF wWaterSpeed    EQU $c359 ; (2 bytes) how fast, 1/256 pixel per frame
+DEF wWaterTriggers EQU $c35b ; (2 bytes) the room's triggers
+DEF wWaterTrigger  EQU $c35d ; the one to look at next
+DEF wWaterAwake    EQU $c35e ; (2 bytes) a bit for each that the camera has been near
+DEF wWaterGone     EQU $c360 ; (2 bytes) a bit for each that has done its work
+DEF wWaterFromStar EQU $c362 ; not 0: the room was started at the star barrel
+DEF wBubbleLine    EQU $c363 ; OAM Y above which the bubbles are not drawn
 
 ; WRAM bank 5
 DEF wTilePlace     EQU $d000 ; (4096 bytes) per tile of the room: its number in VRAM, 0 = not there. Odd tiles are in VRAM

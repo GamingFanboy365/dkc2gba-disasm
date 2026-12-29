@@ -154,7 +154,7 @@ Kong_GetPartner:
 
 
 ; The team ends without a move: the partner is only a bit again
-Kong_EndTeam:
+Kong_EndTeam:: ; also called when the leader starts to swim (levels_water.asm)
 	push bc
 	call Kong_GetPartner
 	call DeleteObject

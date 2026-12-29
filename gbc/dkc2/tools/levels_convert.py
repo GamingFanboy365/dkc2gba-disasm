@@ -301,11 +301,17 @@ class Space:
 REL = "build/gen/levels"
 
 
+def under_water(colour):
+    """The GBA lays waves and a surface over the picture; here the colours turn darker and bluer."""
+    r, g, b = colour
+    return r * 9 // 16, g * 13 // 16, min(31, b * 15 // 16 + 3)
+
+
 def main():
     out, rooms = sys.argv[1], [int(a) for a in sys.argv[2:]]
     os.makedirs(out, exist_ok=True)
     space = Space()
-    text = []
+    text, waters = [], []
     with ProcessPoolExecutor(3) as pool:
         groups = [g for some in pool.map(make_themes, themes(rooms)) for g in some]
     levels = sorted((lv for g in groups for lv in g.levels), key=lambda lv: lv.n)
@@ -343,7 +349,10 @@ def main():
         text.append("DKC2_Palettes%s::" % name)
         for p in lv.pals:
             text.append("\trgb " + ", ".join("%d, %d, %d" % tuple(c) for c in p))
-        text.append("\tds $40, $00\n")
+        text.append("\t; the same under water")
+        for p in lv.pals:
+            text.append("\trgb " + ", ".join("%d, %d, %d" % under_water(c) for c in p))
+        text.append("")
         text.append("DKC2_MapHeader%s::\n\tdb $%02x, $%02x, $%02x ; bank of the blocks, of the terrain, flags" % (
             name, block_bank, where[id(lv.bank)], lv.flags))
         text.append("\tdw %d, wWRAMX + %d * %d ; blocks across, end of a map layer" % (
@@ -362,15 +371,15 @@ def main():
         text.append("")
         ents = lv.entrances()
         if water:
-            text.append("DKC2_Water%s:: ; by x of the place where he starts: height of the surface" % name)
+            waters.append("DKC2_Water%s::\n\t; x of an entry point, height of the surface when the level starts there, 1 = star barrel" % name)
             for k, y in water[0].items():
-                text.append("\tdw %d, %d" % (ents[k][0], y))
-            text.append("\tdw $ffff\n\t; triggers: type and flags, x, y, new height, speed")
+                waters.append("\tdw %d, %d\n\tdb %d" % (ents[k][0], y, k == "star"))
+            waters.append("\tdw $ffff\n\t; triggers: type and flags, x, y, new height, speed")
             for t in water[1]:
-                text.append("\tdb $%02x\n\tdw %d, %d, %d, %d" % (
+                waters.append("\tdb $%02x\n\tdw %d, %d, %d, %d" % (
                     t["type"] | t["gone_after_star_barrel"] << 7 | t["lockjaw"] << 6, t["x"], t["y"], t["surface"],
                     t["speed"]))
-            text.append("\tdb $ff\n")
+            waters.append("\tdb $ff\n")
         for k, (x, y, facing) in sorted(ents.items(), key=str):
             text.append("DEF Room%03d_ENTRY_%s_X EQU %d\nDEF Room%03d_ENTRY_%s_Y EQU %d\n"
                         "DEF Room%03d_ENTRY_%s_LEFT EQU $%02x" % (
@@ -384,6 +393,7 @@ def main():
                                  len(lv.types), len(lv.regions), lv.map_size))
     open(os.path.join(out, "levels_banks.inc"), "w").write("\n".join(space.write(out)))
     open(os.path.join(out, "levels_rooms.inc"), "w").write("\n".join(text))
+    open(os.path.join(out, "levels_water.inc"), "w").write("\n".join(waters))
     for first, buf, banks in space.runs:
         print("banks $%02x-: %.1f of %d used" % (first, len(buf) / BANK, banks))
 
