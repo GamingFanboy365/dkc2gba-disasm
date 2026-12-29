@@ -6892,11 +6892,7 @@ SpawnHUD::
 	ld [hl], LOW(HUD_PartnerIcon)
 	inc l
 	ld [hl], HIGH(HUD_PartnerIcon)
-IF DEF(DKC2)
-	ld a, PAL_DKC2_FUR
-ELSE
 	ld a, $02
-ENDC
 	ld hl, wObjects + OBJ_PALETTE
 	add hl, bc
 	ld [hl], a

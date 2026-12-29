@@ -3,10 +3,10 @@
 IF !DEF(BANK_DKC2_ANIMS)
 DEF BANK_DKC2_ANIMS EQU $15
 
-; Object palette slots 0-3 of every level; sprites of any object use them (list entries $80-$83)
+; Object palette slots 0-3 of every level: the first game's 0-2 and Dixie's; sprites of any object use them (list entries $80-$83)
 ; dkc2_pal_preload id, ...: a list for PreloadObjPalettes with these four and then the given ones
 MACRO dkc2_pal_preload
-	db 4 + _NARG, PAL_DKC2_YELLOW, PAL_DKC2_RED, PAL_DKC2_PINK, PAL_DKC2_FUR
+	db 4 + _NARG, PAL_DKC2_YELLOW, PAL_DKC2_BROWN, PAL_DKC2_RED, PAL_DKC2_PINK
 	IF _NARG > 0
 		db \#
 	ENDC

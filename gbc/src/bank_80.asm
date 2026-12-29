@@ -8,25 +8,13 @@ ENDC
 SECTION "Bank $80", ROMX[$4000], BANK[$80]
 
 ObjPalette_00::
-IF DEF(DKC2)
-	dkc2_obj_palette $00
-ELSE
 	rgb  0,  0,  0,   7,  2,  0,  19, 12,  0,  31, 31,  0
-ENDC
 
 ObjPalette_01::
-IF DEF(DKC2)
-	dkc2_obj_palette $01
-ELSE
 	rgb  0,  0,  0,   4,  1,  0,  16,  4,  0,  31, 12, 12
-ENDC
 
 ObjPalette_02::
-IF DEF(DKC2)
-	dkc2_obj_palette $02
-ELSE
 	rgb  0,  0,  0,  15,  3,  3,   4,  1,  0,  31, 12, 12
-ENDC
 
 ObjPalette_03::
 	rgb  0,  0,  0,   5,  5,  5,  11, 11, 11,  26, 26, 26
@@ -115,11 +103,7 @@ ELSE
 ENDC
 
 ObjPalette_1D::
-IF DEF(DKC2)
-	dkc2_obj_palette $1d
-ELSE
 	rgb  0,  0,  0,   0,  0,  0,  19,  0,  0,  22, 22,  0
-ENDC
 
 ObjPalette_1E::
 	rgb  0,  0,  0,   6,  4,  0,  16, 13,  3,  26, 21,  6

@@ -2547,11 +2547,7 @@ Player_Swim::
 ENDC
 
 Player_SetRambi::
-IF DEF(DKC2)
-	ld a, PAL_DKC2_GREY
-ELSE
 	ld a, $03
-ENDC
 	call SetPlayerPalette
 	call Player_StoreFacing
 	ld hl, ObjInit_PlayerRambi
@@ -3029,11 +3025,7 @@ PlayerExpresso_Flap::
 
 
 Player_SetEnguarde::
-IF DEF(DKC2)
-	ld a, PAL_DKC2_SEA
-ELSE
 	ld a, $12
-ENDC
 	call SetPlayerPalette
 	ld a, $50
 	ld [wCameraPlayerX], a

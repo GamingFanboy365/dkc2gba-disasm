@@ -50,8 +50,8 @@ The moves and the behaviour of enemies come from reading the disassembly in `../
 
 | Banks | Used by |
 |---|---|
-| `$CC`-`$DF`, `$76`-`$7F` | levels: tiles, blocks, terrain, maps, palettes |
-| `$15`-`$17`, `$1C`-`$1F`, `$3B`-`$3F`, `$ED`-`$EF`, `$F4` | sprites |
+| `$CC`-`$DF`, `$76`-`$7D` | levels: tiles, blocks, terrain, maps, palettes |
+| `$15`-`$17`, `$1C`-`$1F`, `$3B`-`$3F`, `$ED`-`$EF`, `$F4`, `$7E`, `$7F` | sprites |
 | `$57`, `$8B` | the Kongs' moves |
 | `$8C`, `$8D`, `$FA` | objects and enemies |
 | `$8E`, `$8F`, `$A0`, `$A3`, `$AF` | title, map, menus, text |
