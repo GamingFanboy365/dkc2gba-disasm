@@ -159,6 +159,7 @@ DEF ANIMAL_SQUITTER EQU $18
 DEF ANIMAL_RATTLY   EQU $38
 DEF ANIMAL_SQUAWKS  EQU $48
 DEF ANIMAL_OPEN EQU D2_A     ; bit 0: it is in a crate; bit 1: in a barrel; 0: stays in this room; $80: does not
+DEF ANIMAL_PURPLE EQU 4      ; ... and it is the violet Squawks
 DEF SIGN_LEFT   EQU D2_A + 1 ; no-animal sign: not 0 = the way leads to the left
 DEF SIGN_TOP    EQU D2_B + 1 ; from this Y on (one byte)
 DEF SIGN_REACH  EQU $2e      ; (word) and so far to the right of it
@@ -185,6 +186,8 @@ DEF wWebDelay         EQU $c37a ; frames until the next web or egg
 DEF wWebPlatformDelay EQU $c37d
 DEF wRattlyCharge     EQU $c37e ; frames SELECT has been held
 DEF wRattlyJump       EQU $c37f ; frames of the jump, up to RATTLY_HOLD_ENDS; 0 = hops, walks or falls
+DEF wSquawksPurple    EQU wRattlyJump ; Squawks: 0 = the green one, 1 = the violet one, more = frames he has left, + 1
+DEF SQUAWKS_TIRED     EQU 80
 
 ; far_call: call a routine in another bank and keep its answer in carry and
 ; zero. bc is kept, a, de and hl are not. (rst_farcall loses the flags.)

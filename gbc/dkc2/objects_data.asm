@@ -508,6 +508,14 @@ Init_Rattly::
 	init_animal ANIMAL_RATTLY, OBJGFX_RATTLY_IDLE, OBJGFX_RATTLY_PAL, HITBOX_DKC2_RATTLY, 0
 Init_Squawks::
 	init_animal ANIMAL_SQUAWKS, OBJGFX_SQUAWKS_ANIM, OBJGFX_SQUAWKS_PAL, HITBOX_DKC2_SQUAWKS, 0
+; the violet one, who only sinks (class 26)
+Init_SquawksPurple::
+	init_animal ANIMAL_SQUAWKS, OBJGFX_SQUAWKS_ANIM, OBJGFX_SQUAWKSPURPLE_PAL, HITBOX_DKC2_SQUAWKS, ANIMAL_PURPLE
+; where he is tired (class 75)
+Init_SquawksTires::
+	obj_byte OBJ_FLAGS, $01
+	obj_handler W5_SquawksTires
+	obj_end
 ; barrels in which a Kong becomes the animal
 Init_RattlyBarrel::
 	init_animal ANIMAL_RATTLY, OBJGFX_RATTLYBARREL_ANIM, OBJGFX_RATTLYBARREL_PAL, HITBOX_DKC2_CANNON, 2

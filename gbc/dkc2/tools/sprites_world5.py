@@ -3,6 +3,7 @@ from sprites_table import GROUND, Group, turn
 
 COLOURS = {
     "P": (1, 1, 17), "Q": (8, 11, 30), "U": (27, 25, 31),        # the blues of the ghosts
+    "z": (9, 0, 13), "Z": (19, 8, 26),                           # the violet Squawks
 }
 
 # name: (colours, first colour as shown, palette number in bank $80)
@@ -10,6 +11,7 @@ PALETTES = {
     "KABOOM": ("mRW", (13, 0, 0), 0x35),                         # Kaboom, and the white letters on his barrel
     "BIRD": ("Bkl", (1, 1, 12), 0x36),                           # the small birds of the woods
     "GHOST": ("PQU", (1, 1, 17), 0x38),                          # Kreepy Krow, his Mini-Neckies and eggs
+    "PURPLE": ("zZY", (9, 0, 13), 0x3A),                         # Squawks of Parrot Chute Panic, in the pictures of the green one
 }
 
 HITBOXES = {}

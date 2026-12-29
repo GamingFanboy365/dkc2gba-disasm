@@ -26,6 +26,10 @@ def place(conv, cls, name, right, flags, x, y, p):
         conv.walker(name, "Init_Spider", x, y, right, p[3], ("range", p[1], p[2]))
     elif cls == 271:
         conv.add(name, x, y, "Init_Butterfly", ("obj_byte", "D2_TIMER", 1))
+    elif cls == 26:
+        conv.add(name, x, y, "Init_SquawksPurple", *conv.look(right))
+    elif cls == 75:
+        conv.add(name, x, y, "Init_SquawksTires")
     elif cls == 141:                                          # as class 142, teal
         conv.walker(name, "Init_Kutlass", x, y, right, p[4], ("range", p[2], p[3]),
                     (("obj_word", "D2_A", p[4]), ("obj_byte", "KUTLASS_SKIN", 1)))
