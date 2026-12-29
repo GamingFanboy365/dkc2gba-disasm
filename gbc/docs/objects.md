@@ -15,6 +15,7 @@ items only DKC2 has follow the GBA code. The Zinger looks and behaves as in DKC2
 | `dkc2/objects_krow.asm` (bank $8C) | Krow and his eggs, the end of a boss level |
 | `dkc2/objects_kleever.asm` (bank $8C) | Kleever, his fire, the hooks over the lava |
 | `dkc2/objects_world3.asm`, `dkc2/objects_kudgel.asm` | what World 3 adds, and Kudgel |
+| `dkc2/objects_world5.asm`, `dkc2/wind.asm` (banks $C2, $C3) | what World 5 adds; wind |
 | `dkc2/objects_world6.asm` (bank $C4) | what World 6 adds |
 | `dkc2/objects_items.asm` (bank $8D) | items, level target, ways to other rooms, hooks |
 | `dkc2/objects_data.asm`, `_bananas`, `_bonus`, `_ropes` (bank $FA) | lists, bananas, bonus rooms, ropes |
@@ -66,7 +67,10 @@ full-size levels.
 | 93 Zinger in a circle | `Dkc2_ZingerCircle` | seen |
 | 99 yellow Klobber | `Dkc2_KlobberSteals` | knocks out ten bananas, seen; they cannot be picked up again |
 | 100 black Klobber | `W6_KlobberTakesLife` | knocks out a life, a balloon that can be caught for two seconds; not the last life; seen |
-| 49-51, 54-56 DarkCover | - | left out: a dark picture over a hidden place |
+| 74 GhostRope | `W5_GhostRope` | comes, can be climbed, blinks, goes; a whole jump to the side off it; seen |
+| 81 WindZone | `dkc2/wind.asm` | pushes a Kong who is in the air to a side, seen; leaves show it |
+| 101 Kaboom | `Dkc2_Klobber*`, `Dkc2_KaboomExplodes` | explodes at a touch (which hurts) or a roll (which does not), stomped he can be carried and thrown as a TNT barrel, seen |
+| 49-56 DarkCover | - | left out: a dark picture over a hidden place |
 | 108, 109 Klampon | `Dkc2_Walker`, `Dkc2_TouchKlampon` | stomped; his jaws hurt a rolling Kong, seen |
 | 113 Flitter that flies on | `Dkc2_Flyer` | seen |
 | 118, 119 Krockhead | `Dkc2_Krockhead*` | rises for a Kong and carries him; the red one throws him up, seen |
@@ -177,6 +181,11 @@ a bonus room's seconds, the number of enemies or stars to get, and what it asks 
   which is $E5 in worlds 1 to 3. A room whose lists are elsewhere says so in record 253:
   state $e0, and the bank in place of the list's address. The groups of bananas of such
   a room are in that bank too, with a copy of their code (`objects_bananas.inc`).
+- From World 4 on each world has a module, `dkc2/tools/objects_world4.py` and so on, which says
+  what its rooms are and places the classes the others do not have (head of `objects_convert.py`);
+  its own files are `lists_4.inc` and so on.
+- Records 252 to 255 of a room (state $e0) are no objects: its wind (`wind.inc`), the bank of
+  its lists, what to win in a bonus room, its ropes. So a room has 252 objects at most.
 - Distances and speeds in the code are GBA numbers with `SCALED` after them;
   `scale.inc` has the size of the levels, now 1/1.
 
