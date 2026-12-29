@@ -4,12 +4,13 @@ import math
 
 import numpy as np
 
-from levels_gba import SCALE
+from levels_gba import RAIL, SCALE
 
 AIR, INSIDE = 0x20, 0x21        # column without ground in this cell: look further down, or up
 CEILING, ONE_WAY = 0x40, 0x80
 CLOSE = 9                       # solids with a smaller gap between them count as one
 WALL = 1.85                     # from this slope on it is a wall: the engine's types 6 and 7, see slope_byte
+RAIL_STEEPEST = 1.8              # rails (up to 2.4) are no wall to a cart
 STEP = 13                       # what is so much higher than the Kong's feet stops him, less lifts him (CollideWithTerrain)
 
 
@@ -29,6 +30,10 @@ def crossings(points, x):
             s = (by - ay) / (bx - ax)
             out.append((ay + (x - ax) * s, s, 1 if bx > ax else -1))
     return sorted(out)
+
+
+class Rail(list):
+    """The points of a rail among the decks"""
 
 
 class Column:
@@ -53,6 +58,8 @@ class Column:
         for p in decks:
             for y, s, way in crossings(p, x):
                 if way > 0 and not any(a - 2 <= y < b for a, b in self.solid):
+                    if isinstance(p, Rail):
+                        s = max(-RAIL_STEEPEST, min(RAIL_STEEPEST, s))
                     self.grounds.append((round(y), s, True))
         self.grounds.sort(key=lambda g: g[0])
 
@@ -121,7 +128,7 @@ def clear_feet(columns):
 def terrain(polygons, width, height):
     """Returns (cells, types, columns, lost): cells is a rows x columns array of indices into types (64 bytes each)."""
     solids = [[(x * SCALE, y * SCALE) for x, y in p["points"]] for p in polygons if p["mask"] & 6]
-    decks = [[(x * SCALE, y * SCALE) for x, y in p["points"]] for p in polygons if not p["mask"] & 6]
+    decks = [(Rail if p["kind"] == RAIL else list)((x * SCALE, y * SCALE) for x, y in p["points"]) for p in polygons if not p["mask"] & 6]
     rows, cols = height // 32, width // 32
     a = np.full((rows, width), AIR, np.uint8)
     b = np.zeros((rows, width), np.uint8)
