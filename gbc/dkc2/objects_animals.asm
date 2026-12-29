@@ -592,14 +592,14 @@ Dkc2_WebPlatform::
 Dkc2_RattlyJump::
 	ld a, $10
 	ld [wSFXQueue + 1], a
-	ld hl, -$0800
+	ld hl, -$0600
 	call Dkc2_AnimalLeap
 Dkc2_RattlyBounced::
 	xor a
 	ld [wPlayer + OBJ_ANIM_TIMER], a
 	ld hl, wPlayer + OBJ_YVEL
 	ld [hli], a
-	ld [hl], HIGH(-$0800)
+	ld [hl], HIGH(-$0600)
 	ld a, $5c
 	ld [wSFXQueue + 1], a
 	ld a, $06
@@ -634,7 +634,7 @@ Dkc2_Rattly::
 	call Dkc2_AnimalAnim
 	xor a
 	ld [wPlayer + OBJ_ANIM_TIMER], a
-	ld hl, -$0400
+	ld hl, -$0300
 	call Dkc2_AnimalLeap
 	jr .in_air
 
@@ -668,7 +668,7 @@ Dkc2_Rattly::
 
 .high_jump:
 	call Dkc2_RattlyJump
-	ld hl, -$0ad0
+	ld hl, -$0a20
 	call Dkc2_AnimalLeap
 	ld a, 1
 	ld [wRattlyHigh], a
@@ -679,24 +679,29 @@ Dkc2_Rattly::
 	ld [wRattlyCharge], a
 	call Dkc2_RattlyJump
 .in_air:
-	; the high jump does not end when a button is let go
+	; the GBA's gravity: with DKC1's he would come down 20 pixels too early for
+	; the gaps that are made for him (bonus room 101)
+	ld de, $0046
+	ld hl, wRattlyHigh
 	ld a, [wPlayer + OBJ_YVEL + 1]
 	rlca
-	ld hl, wRattlyHigh
 	jr c, .rising
-	ld [hl], 0
+	ld [hl], 0 ; at the top
+	jr .gravity
+
 .rising:
 	ld a, [hl]
 	or a
-	jr z, .gravity
-	ld hl, wPlayer + OBJ_YACCEL
-	ld a, $50
-	ld [hli], a
-	ld [hl], $00
-	jr .move
-
+	jr nz, .gravity ; the high jump does not end when a button is let go
+	ldh a, [hJoyUsed]
+	rrca
+	jr nc, .gravity
+	ld e, $2d
 .gravity:
-	rst_farcall Player_SetGravity
+	ld hl, wPlayer + OBJ_YACCEL
+	ld a, e
+	ld [hli], a
+	ld [hl], d
 .move:
 	rst_farcall Player_Move
 	ret
