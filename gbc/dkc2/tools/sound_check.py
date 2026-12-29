@@ -90,12 +90,11 @@ class Played:
             if self.ended is None and not m.music_playing():
                 self.ended = f
             a = []
-            for q in range(8):          # 512 Hz sequencer steps in a frame: 8.57
-                if q % 8 < 8:
-                    apu.clock()
+            first, last = int(f * 512 / conv.FPS), int((f + 1) * 512 / conv.FPS)
+            for q in range(first, last):        # the 512 Hz sequencer
+                apu.clock()
                 if wav:
-                    n = int((f * 8 + q + 1) * RATE / conv.FPS / 8) - int((f * 8 + q) * RATE / conv.FPS / 8)
-                    a.append(apu.render(n))
+                    a.append(apu.render((q + 1) * RATE // 512 - q * RATE // 512))
             if wav:
                 blocks += a
             for k in range(4):
@@ -115,6 +114,7 @@ class Played:
             L = np.concatenate([x[0] for x in blocks])
             R = np.concatenate([x[1] for x in blocks])
             write_wav(wav, L, R)
+            self.rms = float(np.std(se.highpass(L, RATE)))
 
 
 def write_wav(path, L, R):
@@ -201,10 +201,10 @@ def check(gbrom, rom, i, info, wav, bars):
     nb = max(1, int(np.ceil(end / bar)))
     A, B = np.zeros((nb, 12)), np.zeros((nb, 12))
     for s, e, k, loud, _ in notes:
-        spread(A, s, min(e, s + 2.0), k % 12, loud, bar, nb)
+        spread(A, s, min(e, s + 2.0, end), k % 12, loud, bar, nb)
     for ch in range(3):
         for s, e, k, v in p.notes[ch]:
-            spread(B, s / fps, min(e / fps, s / fps + 2.0), int(round(k)) % 12, v / 15, bar, nb)
+            spread(B, s / fps, min(e / fps, s / fps + 2.0, end), int(round(k)) % 12, v / 15, bar, nb)
     cos = []
     for b in range(nb):
         na, nb_ = np.linalg.norm(A[b]), np.linalg.norm(B[b])

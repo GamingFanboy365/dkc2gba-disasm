@@ -66,7 +66,7 @@ WAVE_DEFAULT = 0
 
 # kit piece: (entry of NoiseNotes, volume 1-15, envelope step, importance)
 DRUMS = {
-    "kick": (74, 11, 1, 9), "bigdrum": (75, 11, 3, 8), "lowtom": (73, 9, 1, 7), "tom": (73, 8, 2, 6),
+    "kick": (74, 11, 1, 9), "bigdrum": (75, 10, 2, 8), "lowtom": (73, 9, 1, 7), "tom": (73, 8, 2, 6),
     "snare": (69, 9, 1, 8), "clap": (81, 7, 1, 6), "roll": (69, 6, 4, 5), "hat": (64, 4, 1, 2),
     "tick": (64, 3, 1, 1), "openhat": (65, 4, 3, 3), "tamb": (66, 4, 1, 3), "shaker": (67, 4, 1, 2),
     "clave": (82, 6, 1, 4), "bongo": (83, 7, 1, 5), "conga": (84, 7, 1, 5),

@@ -408,7 +408,7 @@ def to_events(song, lines, drums, grid, tempo):
     sec = 60 / song.tempo[0][1] / grid
     peak = [n.loud for t in song.tracks for n in t if n.prog != 127 and role_of(n.prog, 0)[0] not in ("fx", "drum")]
     peak = sorted(peak)[int(len(peak) * 0.95)] if peak else 1
-    v1, v2 = song.opt.get("vol", (10, 7))
+    v1, v2 = song.opt.get("vol", (9, 6))
     out = {}
     for c in "12":
         evs = []
@@ -431,7 +431,7 @@ def to_events(song, lines, drums, grid, tempo):
         # plucked sounds are cut short: the wave channel has no envelope
         if arr.PROGRAMS.get(n.prog, ("",))[0] == "pluck":
             end = min(end, t + max(1, round(0.25 / sec)))
-        vol = 2 if n.loud > peak * 0.12 or p.role == "bass" else 4
+        vol = 4 if n.loud > peak * 0.12 or p.role == "bass" else 6
         evs.append(Ev(t, end - t, fold(n.key, WAVE_LOW), vol, out_wave))
     out["3"] = tidy(evs)
     hits = {}
@@ -439,7 +439,7 @@ def to_events(song, lines, drums, grid, tempo):
     for n, kind in drums:
         idx, vol, env, rank = arr.DRUMS[kind]
         t = q(n.start)
-        v = max(1, round(vol * min(1, n.loud / dpeak) ** 0.4))
+        v = max(1, round(0.8 * vol * min(1, n.loud / dpeak) ** 0.4))
         if t not in hits or rank * v > hits[t][0]:
             hits[t] = (rank * v, idx, v, env)
     evs = [Ev(t, 0, h[1], h[2], h[3]) for t, h in sorted(hits.items())]
