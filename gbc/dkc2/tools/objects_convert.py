@@ -555,6 +555,7 @@ def write_lists(lists, out):
             _, corner, spots = fields[0]
             out.append("\tobj_word $34, .list\n\tobj_end\n.list:")
             out.append("\tdb %d, %d" % corner)
+            out.append("\tdb %d, %d" % (max(s[0] for s in spots) + 8, max(s[1] for s in spots) + 16))
             out.append("\tdb " + ", ".join("%d, %d" % s for s in spots))
             out.append("\tdb $ff, $%02x" % ((1 << len(spots)) - 1))
             continue

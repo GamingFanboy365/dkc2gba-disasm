@@ -47,6 +47,7 @@ Test_Bananas:
 	obj_end
 .list:
 	db 40, 20
+	db 56, 32
 	db 0, 0, 12, 0, 24, 8, 36, 16, 48, 16
 	db $ff, $1f
 

@@ -7,6 +7,7 @@ SECTION "DKC2 bananas", ROMX, BANK[$fa]
 
 ; Up to eight bananas, one 8x16 sprite each. D2_LIST = the group:
 ;   db left, top                  taken from the object's position
+;   db width, height              of the group with its sprites
 ;   db x, y ...                   one pair per banana, added to that
 ;   db $ff
 ; A banana's position is the top left corner of its sprite. The bananas taken
@@ -15,6 +16,60 @@ SECTION "DKC2 bananas", ROMX, BANK[$fa]
 DEF D2_LIST EQU $34
 
 Dkc2_Bananas::
+	call GetObjectScreenPos_Camera
+	field D2_LIST
+	ld a, [hli]
+	ld h, [hl]
+	ld l, a
+	ld d, $00
+	ld a, [hli]
+	ld e, a
+	ldh a, [hSpriteX]
+	sub e
+	ldh [hSpriteX], a
+	ldh a, [hSpriteX + 1]
+	sbc a, d
+	ldh [hSpriteX + 1], a
+	ld a, [hli]
+	ld e, a
+	ldh a, [hSpriteY]
+	sub e
+	ldh [hSpriteY], a
+	ldh a, [hSpriteY + 1]
+	sbc a, d
+	ldh [hSpriteY + 1], a
+	; nothing to do for a group that is not on the screen
+	ldh a, [hSpriteX + 1]
+	or a
+	ldh a, [hSpriteX]
+	jr z, .right_of_edge
+	add a, [hl]
+	jr nc, .off
+	jr .check_y
+
+.right_of_edge:
+	cp $a8
+	jr nc, .off
+.check_y:
+	inc hl
+	ldh a, [hSpriteY + 1]
+	or a
+	ldh a, [hSpriteY]
+	jr z, .below_edge
+	add a, [hl]
+	jr nc, .off
+	jr .on_screen
+
+.below_edge:
+	cp $a0
+	jr c, .on_screen
+.off:
+	call DespawnIfOutOfRange
+	jp NextObject
+
+.on_screen:
+	inc hl
+	push hl
 	push bc
 	call Dkc2_GetPlayerHitbox ; hScratch: half width, half height, x, y
 	pop bc
@@ -47,28 +102,7 @@ Dkc2_Bananas::
 	ld a, e
 	add a, e
 	ldh [hScratch2 + 1], a ; height
-	call GetObjectScreenPos_Camera
-	field D2_LIST
-	ld a, [hli]
-	ld h, [hl]
-	ld l, a
-	ld d, $00
-	ld a, [hli]
-	ld e, a
-	ldh a, [hSpriteX]
-	sub e
-	ldh [hSpriteX], a
-	ldh a, [hSpriteX + 1]
-	sbc a, d
-	ldh [hSpriteX + 1], a
-	ld a, [hli]
-	ld e, a
-	ldh a, [hSpriteY]
-	sub e
-	ldh [hSpriteY], a
-	ldh a, [hSpriteY + 1]
-	sbc a, d
-	ldh [hSpriteY + 1], a
+	pop hl
 	push bc
 	ld d, h
 	ld e, l

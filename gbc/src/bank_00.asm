@@ -3367,7 +3367,11 @@ DrawObject::
 .draw:
 	ld a, [$4000]
 	push af
+IF DEF(DKC2)
+	call Dkc2_GetScreenPos
+ELSE
 	call GetObjectScreenPos
+ENDC
 	ld hl, wObjects + OBJ_OAM_ATTR
 	add hl, bc
 	ld a, [hl]
