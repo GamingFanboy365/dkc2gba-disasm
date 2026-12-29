@@ -6,6 +6,7 @@
 
 INCLUDE "include/common.inc"
 INCLUDE "dkc2/kongs_consts.inc"
+INCLUDE "dkc2/objects.inc"
 
 SECTION "DKC2 Kong moves", ROMX[$4000], BANK[$57]
 
@@ -1366,11 +1367,18 @@ Kong_OnRope::
 	ld d, 1
 	ret
 
-; The plants of Krockhead Klamber are left with a whole jump, too, to one side (GBA: Diddy_StateClimbCattail)
+; The plants of Krockhead Klamber are left with a whole jump, too, to one side (GBA: Diddy_StateClimbCattail), and so are
+; the ropes of ghosts
 .climbs:
 	ld a, [wLevel]
 	cp $08
+	jr z, .whole_jump
+	ld hl, wObjects + OBJ_KIND
+	add hl, de
+	ld a, [hl]
+	cp KIND_GHOSTROPE
 	jr nz, .go_on
+.whole_jump:
 	ldh a, [hJoyPressed]
 	rrca
 	jr nc, .go_on
@@ -1409,6 +1417,7 @@ Kong_OnRope::
 	set KONGF_JUMP_CUT, [hl]
 .let_go:
 	rst_farcall Player_LetGoOfRope
+	rst_farcall W5_GhostRopeLeft
 	jr .done
 
 Kong_ClimbUp::

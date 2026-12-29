@@ -3594,9 +3594,16 @@ ENDC
 	ld [hl], a
 	call UpdateVelocity
 .move:
+IF DEF(DKC2) ; with the wind's push
+	rst_farcall Wind_Move
+	jr .moved
+	ds 4
+.moved:
+ELSE
 	call ApplyVelocity
 	call Player_ClampToLevel
 	rst_farcall CollideWithTerrain
+ENDC
 	ld a, $1e
 	call CheckPlayerContact
 	jp HurtKong_RunAway.common_update
@@ -6469,9 +6476,15 @@ Player_ApplySlope_Entry::
 
 Player_Move::
 	call UpdateVelocity
+IF DEF(DKC2) ; the same three calls, with the wind's push (dkc2/wind.asm)
+	rst_farcall Wind_Move
+	ret
+	ds 5
+ELSE
 	call ApplyVelocity
 	call Player_ClampToLevel
 	rst_farcall CollideWithTerrain
+ENDC
 	ret
 
 

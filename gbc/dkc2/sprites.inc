@@ -2,6 +2,7 @@
 ; (for OBJ_PALETTE). Frames and scripts are exported labels: Frame_Dkc2_*, Anim_Dkc2_* (docs/sprites.md).
 IF !DEF(BANK_DKC2_ANIMS)
 DEF BANK_DKC2_ANIMS EQU $15
+DEF HEADER_BANK_2 EQU $bf ; frame headers that bank $20 has no room for
 
 ; Object palette slots 0-3 of every level: the first game's 0-2 and Dixie's; sprites of any object use them (list entries $80-$83)
 ; dkc2_pal_preload id, ...: a list for PreloadObjPalettes with these four and then the given ones

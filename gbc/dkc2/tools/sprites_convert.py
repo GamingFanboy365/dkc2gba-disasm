@@ -2,7 +2,7 @@
 """Makes the sprites of DKC2 for the GBC build (sprites_table.py says which) from baserom_us.gba.
 
 Writes to the output folder (build/gen/sprites/):
-  frames_1-2.inc      frame headers, for bank $20: Frame_Dkc2_<group>_<script>_<n>
+  frames_1-2.inc      frame headers, for bank $20: Frame_Dkc2_<group>_<script>_<n>; _3: for bank $BF
   anims.inc           animation scripts, for the DKC2 script bank: Anim_Dkc2_<group>_<script>
   data.asm            the banks of tiles and sprite offset lists, from bank_XX.bin
   hitboxes.inc        rows added to Hitboxes in bank $09
@@ -28,11 +28,13 @@ import sprites_table as table
 
 SCRIPT_BANK = 0x15
 DATA_BANKS = [0x16, 0x17, 0x1C, 0x1D, 0x1E, 0x1F, 0x3B, 0x3C, 0x3D, 0x3E, 0x3F, 0xED, 0xEE, 0xEF, 0xF4, 0x7E, 0x7F, 0xA4, 0xA5,
-              0xE1, 0xE2, 0xE3] + list(range(0xB0, 0xC0))        # $B0-$BF: for worlds 4 to 7
+              0xE1, 0xE2, 0xE3] + list(range(0xB0, 0xBF))        # $B0-$BE: for worlds 4 to 7
 FIRST_HITBOX = 83                   # the engine has 0-82
 # Room for frame headers in bank $20: in place of the first game's Donkey Kong and behind everything else. The number of
 # headers in the first spot is that of src/bank_20.asm, since nothing behind it may move.
 HEADER_SPOTS = [68, 7894 // 6]
+# When they are full: bank $BF, HEADER_BANK_2 in dkc2/sprites.inc. Bit 15 of a frame's address stands for it.
+MORE_HEADERS = 0x4000 // 6
 FIRST_HAND = -2                     # the first game's barrels are drawn 4 pixels lower than the GBA's, a Kong 2
 
 gba = None
@@ -316,21 +318,27 @@ def main():
     same = {}                                                    # frames that came out alike share a header
     for f in order:
         same.setdefault((f["tiles"], f["offsets"], f["three"]), []).append(f)
-    if len(same) > sum(HEADER_SPOTS):
-        sys.exit("sprites: %d frames, but bank $20 has room for %d headers" % (len(same), sum(HEADER_SPOTS)))
+    if len(same) > sum(HEADER_SPOTS) + MORE_HEADERS:
+        sys.exit("sprites: %d frames, but there is room for %d headers" % (len(same), sum(HEADER_SPOTS) + MORE_HEADERS))
     heads = []
     for alike in same.values():
         f = alike[0]
         b, t, o = data[f["tiles"], f["offsets"]]
         n = len(f["tiles"]) // 32
         assert n, f["label"]
-        heads.append("".join("%s::\n" % g["label"] for g in alike) + "\tdw $%04x, $%04x\n\tdb $%02x, $%02x\n" % (
+        if len(heads) < sum(HEADER_SPOTS):
+            names = "".join("%s::\n" % g["label"] for g in alike)
+        else:
+            names = ".h%d:\n" % len(heads) + "".join("\tDEF %s EQU .h%d + $8000\n\tEXPORT %s\n" % (g["label"], len(heads), g["label"])
+                                                    for g in alike)
+        heads.append(names + "\tdw $%04x, $%04x\n\tdb $%02x, $%02x\n" % (
                      0x4000 + t, 0x4000 + o, n | (0x80 if f["three"] else 0x40), b))
     for i, spot in enumerate(HEADER_SPOTS):
         part, heads = heads[:spot], heads[spot:]
         if i == 0:
             part += ["\tds 6\n"] * (spot - len(part))
         write(os.path.join(out, "frames_%d.inc" % (i + 1)), "; Made by dkc2/tools/sprites_convert.py\n" + "".join(part))
+    write(os.path.join(out, "frames_3.inc"), "; Made by dkc2/tools/sprites_convert.py\nDkc2_MoreFrames:\n" + "".join(heads))
 
     # 4. scripts
     text = ["; Made by dkc2/tools/sprites_convert.py"]
