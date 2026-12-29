@@ -1,0 +1,117 @@
+; The Kongs' moves: numbers of the GBA game, scaled to 2/3 here.
+; Speeds are 1/256 pixel per frame, accelerations 1/256 pixel per frame per
+; frame, times are frames. docs/kongs.md lists where each one comes from.
+
+IF !DEF(KONGS_CONSTS_INC)
+DEF KONGS_CONSTS_INC EQU 1
+
+; kong_scaled NAME, gba value (positive): NAME = value * 2/3, rounded
+MACRO kong_scaled
+	DEF \1 EQU ((\2) * 2 + 1) / 3
+ENDM
+
+; Buttons (hJoyHeld bits)
+DEF KONG_JUMP_BIT EQU 0 ; A
+DEF KONG_RUN_BIT  EQU 1 ; B: run, roll, pick up, throw
+DEF KONG_SPIN_BIT EQU 1 ; B: Dixie's helicopter spin, as on the GBA (0 would put it on the jump button)
+DEF KONG_SWAP_BIT EQU 2 ; SELECT; with UP held it picks the partner up or sets him down
+
+; On the ground and in the air
+	kong_scaled KONG_WALK_SPEED, $190
+	kong_scaled KONG_WALK_ACCEL, $21
+	kong_scaled KONG_WALK_TURN, $3C
+	kong_scaled KONG_RUN_SPEED, $290
+	kong_scaled KONG_RUN_ACCEL, $2D
+	kong_scaled KONG_RUN_TURN, $104
+	kong_scaled KONG_OVER_BRAKE, $14 ; faster than the maximum
+	kong_scaled KONG_BRAKE, $32      ; no direction held
+DEF KONG_ICE_ACCEL EQU $10               ; of the first game, on ice
+
+	kong_scaled KONG_GROUND_YVEL, $160 ; held while standing; a fall from a ledge starts with it
+	kong_scaled KONG_JUMP_SPEED, $550
+	kong_scaled KONG_GRAVITY, $46
+	kong_scaled KONG_GRAVITY_HELD, $34 ; going up with the jump button held
+	kong_scaled KONG_MAX_FALL, $580
+	kong_scaled KONG_WALK_COYOTE, $278 ; a walk becomes a fall, and can't jump, above this speed
+	kong_scaled KONG_RUN_COYOTE, $390
+DEF KONG_BUFFER_TIME EQU 11                ; a button pressed this long before landing still counts
+	kong_scaled KONG_BOUNCE_SPEED, $560
+	kong_scaled KONG_CARRIED_JUMP_SPEED, $500 ; with the partner on the shoulders
+
+; Dixie's helicopter spin
+	kong_scaled KONG_SPIN_SPEED, $230
+	kong_scaled KONG_SPIN_ACCEL, $1E
+	kong_scaled KONG_SPIN_TURN, $3C
+	kong_scaled KONG_SPIN_FALL, $99
+	kong_scaled KONG_SPIN_BUFFER_YVEL, $240 ; pressed while rising slower than this: starts at the top
+
+; Roll (Dixie) and cartwheel (Diddy)
+	kong_scaled KONG_ROLL_SLOW, $80     ; no direction held
+	kong_scaled DIXIE_ROLL_SPEED, $280
+	kong_scaled DIXIE_ROLL_ACCEL, $32
+DEF DIXIE_ROLL_TIME EQU 39
+	kong_scaled DIDDY_ROLL_SPEED, $380
+	kong_scaled DIDDY_ROLL_ACCEL, $3C
+DEF DIDDY_ROLL_TIME EQU 24
+DEF ROLL_LEDGE_EARLY EQU $1D ; a roll no older than this hangs in the air for
+DEF ROLL_LEDGE_HANG  EQU 2   ; this long after a ledge
+DEF ROLL_HIT_HANG    EQU 4   ; and this long after a hit
+
+; Swimming
+	kong_scaled KONG_SWIM_SPEED, $130
+	kong_scaled KONG_SWIM_FAST, $160
+	kong_scaled KONG_SWIM_ACCEL, $0F
+	kong_scaled KONG_SWIM_TURN, $3C
+	kong_scaled KONG_SWIM_BRAKE, $05
+	kong_scaled KONG_SWIM_GRAVITY, $0B
+	kong_scaled KONG_SINK_SPEED, $120
+	kong_scaled KONG_SINK_UP, $C0
+	kong_scaled KONG_SINK_DOWN, $180
+	kong_scaled KONG_STROKE, $200
+	kong_scaled KONG_STROKE_UP, $260
+	kong_scaled KONG_STROKE_DOWN, $1A0
+
+; Ropes
+	kong_scaled KONG_CLIMB_SPEED, $1A0
+	kong_scaled KONG_CLIMB_ACCEL, $0E
+	kong_scaled KONG_CLIMB_FAST, $250
+	kong_scaled KONG_CLIMB_FAST_ACCEL, $14
+	kong_scaled KONG_SLIDE_SPEED, $210
+	kong_scaled KONG_SLIDE_ACCEL, $0F
+	kong_scaled KONG_SLIDE_FAST, $240
+	kong_scaled KONG_CLIMB_BRAKE, $50
+
+; Animation indexes above those of the first game (table in kongs_anims.inc)
+	RSSET $1e
+DEF KANIM_ROLL       RB 1 ; Dixie's roll, Diddy's cartwheel
+DEF KANIM_HELISPIN   RB 1
+DEF KANIM_TEAM_IDLE  RB 1
+DEF KANIM_TEAM_WALK  RB 1
+DEF KANIM_TEAM_JUMP  RB 1
+DEF KANIM_TEAM_THROW RB 1
+DEF KANIM_TEAM_FLY   RB 1 ; the leader flies to the partner, rolled up
+DEF KANIM_END        RB 0
+
+; Variables, in a stretch of WRAM bank 0 that the first game leaves unused
+	RSSET $c0c0
+DEF wKongFlags       RB 1 ; KONGF_ bits
+DEF wKongJumpBuffer  RB 1 ; frames for which an early press of the jump button still counts
+DEF wKongRollBuffer  RB 1 ; the same for the roll button
+DEF wKongRollTime    RB 1 ; frames since the roll started
+DEF wKongRollCap     RW 1 ; its highest speed
+DEF wKongRollChain   RB 1 ; enemies hit by this roll
+DEF wKongRollHang    RB 1 ; frames without gravity left
+DEF wKongTeam        RB 1 ; TEAM_ state
+DEF wKongTeamTimer   RB 1
+DEF wKongPartner     RW 1 ; slot of the partner object while there is one
+DEF wKongThrowUp     RB 1 ; the partner is thrown upwards
+DEF wKongVarsEnd     RB 0
+DEF KONG_VARS_SIZE EQU wKongVarsEnd - wKongFlags
+
+DEF KONGF_JUMP_CUT   EQU 0 ; the jump button was released, or the Kong falls: full gravity
+DEF KONGF_SPIN       EQU 1 ; spinning
+DEF KONGF_SPIN_USED  EQU 2 ; one spin per jump
+DEF KONGF_SPIN_WAIT  EQU 3 ; the button is held for a spin that starts at the top
+DEF KONGF_ROLL_LEDGE EQU 4 ; this roll has left a ledge
+
+ENDC
