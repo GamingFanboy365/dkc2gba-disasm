@@ -8,7 +8,7 @@ INCLUDE "dkc2/shell_rows.inc"
 
 DEF SPLASH_FADE_FRAMES EQU 2                       ; frames per step
 DEF SPLASH_FADE_STEP   EQU 4                       ; of 32 brightness levels
-DEF SPLASH_ITEMS       EQU 5                       ; that fall at once
+DEF SPLASH_ITEMS       EQU 3                       ; that fall at once
 
 ; Objects' memory again, after the handlers
 DEF wSplashItems  EQU wObjects + $380              ; SPLASH_ITEMS times: falls or not, x, y (word, 8.8), speed (word)
@@ -273,10 +273,17 @@ Splash_MoveItems:
 	cp 4                                       ; about once a second for each
 	jr nc, .skip
 	call Random
-	cp 144
-	jr nc, .skip
 	push de
-	add a, 8 + 8
+	add a, a                                   ; at the left or the right side, clear of Kongs and letters
+	jr nc, .left
+	and $1f
+	add a, 160 - 16 - $1f
+	jr .got_side
+
+.left:
+	and $1f
+.got_side:
+	add a, 8
 	ld [de], a                                 ; x, also: it falls
 	inc e
 	xor a

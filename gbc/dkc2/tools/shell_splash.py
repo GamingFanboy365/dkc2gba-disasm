@@ -1,20 +1,21 @@
 """The pictures before a bonus room: a treasure map with the Kongs and what is to be got (GBA backgrounds 143-145).
 
-The GBA's layers are put together anew for 160 x 144: the map narrower, the Kongs at full size, the coins, Kremlings or
-stars of the corners smaller. Writes splashN.map, .pal (the rows' palettes at full brightness) and .tiles, and
+The GBA's layers are put together anew for 160 x 144, with less in them: the map narrower and without its drawings, the
+Kongs a little smaller, and none of the coins, Kremlings or stars in the corners. Writes splashN.map, .pal (the rows' palettes at full brightness) and .tiles, and
 splash_obj.tiles, splash_obj.pal and splash_obj.inc: the letters, and the coin and the star that fall.
 """
 import numpy as np
-from PIL import Image, ImageFilter
+from PIL import Image, ImageDraw, ImageFilter
 
 import shell_gba
 import shell_screen as sc
 import shell_title
 
 ROOMS = 143, 144, 145
-KONGS_Y = 1, 14, 1
+KONGS = 0.85                                            # their size
+PLAIN = 0.75                                            # of the paper: how much of its stains is taken away
 LINES = ("FIND THE", "KREMKOIN!"), ("DESTROY", "THEM ALL!"), ("COLLECT", "THE STARS!")
-LINE_Y = 105, 124                                       # top of the letters, which move two pixels up and down
+LINE_Y = 102, 121                                       # top of the letters, which move two pixels up and down
 COIN, STAR = (294, 3), (296, 0)                         # animation banks and scripts
 MAX_TILES = 380
 
@@ -39,17 +40,28 @@ def paste(img, cover, im, at):
     cover.paste(255, (0, 0), mask)
 
 
+def paper(layer):
+    """The map without its drawings, which would only be noise at this size: its torn edge, and plain paper inside."""
+    img = layer.crop((0, 0, 240, 160)).convert("RGB").resize((160, 144), Image.LANCZOS)
+    a = np.asarray(img, float)
+    dark = Image.new("L", (162, 146), 255)
+    dark.paste(Image.fromarray(np.where(a.mean(2) > 60, 0, 255).astype("uint8")), (1, 1))
+    ImageDraw.floodfill(dark, (0, 0), 128)                  # what is dark and reaches the edge is not paper
+    inside = np.asarray(dark.crop((1, 1, 161, 145))) != 128
+    colour = np.median(a[inside], 0)
+    inside = Image.fromarray((inside * 255).astype("uint8")).filter(ImageFilter.MinFilter(5))
+    inside = np.asarray(inside.filter(ImageFilter.GaussianBlur(1.5)), float)[..., None] / 255
+    soft = np.asarray(img.filter(ImageFilter.MedianFilter(5)).filter(ImageFilter.GaussianBlur(2)), float)
+    a = a * (1 - inside) + (colour * PLAIN + soft * (1 - PLAIN)) * inside
+    return Image.fromarray(a.clip(0, 255).astype("uint8"))
+
+
 def picture(rom, n):
     layers = {k: im.convert("RGBA") for _, k, im in shell_gba.room_layers(rom, ROOMS[n])[0]}
-    img = layers[0].crop((0, 0, 240, 160)).convert("RGB").resize((160, 144), Image.LANCZOS)
+    img = paper(layers[0])
     cover = Image.new("L", img.size)
-    big, small, kongs = (layers[k].crop(layers[k].getbbox()) for k in (1, 2, 3))
-    big, small = shrink(big, 0.72), shrink(small, 0.75)
-    for x in 1, 159 - small.width:
-        paste(img, cover, small, (x, 2))
-    for x in 0, 160 - big.width:
-        paste(img, cover, big, (x, 143 - big.height))
-    paste(img, cover, kongs, ((160 - kongs.width) // 2, KONGS_Y[n]))
+    kongs = shrink(layers[3].crop(layers[3].getbbox()), KONGS)
+    paste(img, cover, kongs, ((160 - kongs.width) // 2, 52 - kongs.height // 2))
     cover = np.asarray(cover, float).reshape(18, 8, 20, 8).mean((1, 3)) / 255
     return sc.prepare(img, img.size, gamma=1.25, saturation=1.2), np.where(cover > 0.2, 4, 1)
 
@@ -76,7 +88,7 @@ def build(rom, out):
     made = {}
     for n in range(3):
         img, weight = picture(rom, n)
-        s = sc.fit_rows(img, dither=0.3, max_tiles=MAX_TILES, weight=weight)
+        s = sc.fit_rows(img, dither=0, max_tiles=MAX_TILES, weight=weight)
         out("splash%d.map" % n, shell_title.screen_map(s))
         out("splash%d.tiles" % n, s.tile_bytes())
         out("splash%d.pal" % n, s.palette_bytes())

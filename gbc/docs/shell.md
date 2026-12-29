@@ -57,7 +57,8 @@ bank `$F1`. Donkey Kong, the barrel, the coins and the words come from the playe
 **Bonus rooms.** Before a bonus room comes a treasure map with the Kongs that says what to do, as on the GBA
 (`BonusIntro_Init`): FIND THE KREMKOIN!, DESTROY THEM ALL! or COLLECT THE STARS!, with waving letters, coins or stars that
 fall, and Swanky's music. A, B or START goes on. `shell_splash.py` puts the GBA's layers (backgrounds 143 to 145) together
-anew for the smaller screen: the map narrower, the Kongs at full size, the corners' coins, Kremlings or stars smaller.
+anew for the smaller screen, with less in them: plain paper instead of the map's drawings, the Kongs at 85%, nothing in
+the corners, at most three things falling, at the sides.
 Palettes work as on the title. `Dkc2_GoToRoom` puts `SPLASH_*` into `wBonusSeconds`, which is no use before the room has
 begun; `Dkc2_NextRoom` in bank 0 then takes the title's game states instead of the room's. Warp rooms have no picture.
 
