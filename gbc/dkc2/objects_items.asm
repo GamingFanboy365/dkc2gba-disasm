@@ -972,6 +972,12 @@ Dkc2_TouchOpenWay::
 	ld a, [wPlayer + PLAYER_ANIMAL]
 	or a
 	jp nz, Dkc2_GoToRoom
+	; Glimmer's Galleon: the GBA's code asks for ground here too, but both ways
+	; are 45 pixels above it. A guess: the swimming Kong gets in at the crates
+	ld a, [wLevelKind]
+	and $0f
+	cp $07
+	jp z, Dkc2_GoToRoom
 	ld a, [wPlayer + OBJ_CONTACT]
 	rrca
 	ret nc

@@ -952,12 +952,7 @@ W3_KrockheadHidden::
 
 W3_KrockheadRises::
 	call W3_Timer
-	jr z, .is_up
-	cp KROCKHEAD_TIME / 2
-	jp nc, W3_Draw
-	jr W3_KrockheadFloat
-
-.is_up:
+	jr nz, W3_KrockheadFloat ; as on the GBA, it carries from the first frame
 	set_state W3_KrockheadUp
 	jr W3_KrockheadFloat
 
