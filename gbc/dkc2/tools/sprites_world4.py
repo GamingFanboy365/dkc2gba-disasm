@@ -36,5 +36,5 @@ GROUPS = [
     Group("CartDiddy", 0, ["RED"], {"Ride": cart("34:0", "@2,-21")}, cls="SkullCart"),
     Group("CartDixie", 1, ["BROWN", "PINK", "YELLOW"], {"Ride": cart("33:0", "@2,-21")}, cls="SkullCart"),
     Group("CartKlank", 322, [], {"Ride": cart("3:0", "@0,0"), "Flies": "s:4 | 0:0-3"}, own="GREY", second="GREEN",
-          letters=("DGsswWWDnnNnDDW", {}), cls="SkullCartB", note="and `GREEN`"),
+          letters=("DGsswWWDnnNnDDW", {}), cost=14, cls="SkullCartB", note="and `GREEN`"),
 ]

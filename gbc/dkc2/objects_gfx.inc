@@ -50,6 +50,9 @@ DEF OBJGFX_ZINGERRED_BOX EQU HITBOX_DKC2_ZINGER
 	gfx KABOOM_POPOUT, Kaboom_PopOut
 	gfx KABOOM_WITHDRAW, Kaboom_Withdraw
 	gfx KABOOM_BARREL, Kaboom_Hidden
+	gfx BIRD_ANIM, Bird_Fly
+	gfx SPIDER_ANIM, Spider_Walk
+	gfx BUTTERFLY_ANIM, Butterfly_Fly
 	DEF OBJGFX_BARREL_CARRIED EQUS "Anim_Barrel_PickUp" ; DKC1's
 	DEF OBJGFX_BARREL_PAL EQU $02
 	gfx KLINGER_WALK, Klinger_Climb
@@ -72,13 +75,13 @@ DEF OBJGFX_ZINGERRED_BOX EQU HITBOX_DKC2_ZINGER
 	DEF OBJGFX_SHURI_PAL EQU PAL_DKC2_ORANGE
 	DEF OBJGFX_SHURI_BOX EQU HITBOX_DKC2_SHURI
 	gfx_enemy KLAMPON, Klampon, Walk, Turn, BLUE
-	gfx_enemy KROOK, Krook, Walk, Turn, GREY
+	gfx_enemy KROOK, Krook, Walk, Turn, KROOK
 	gfx KROOK_STAND, Krook_Stand
 	gfx KROOK_THROW, Krook_Throw ; 40 frames
 	gfx KROOK_EMPTY, Krook_Empty
 	gfx KROOK_CATCH, Krook_Catch ; 15 frames
 	gfx KROOKHOOK_FLY, KrookHook_Fly
-	DEF OBJGFX_KROOKHOOK_PAL EQU PAL_DKC2_GREY
+	DEF OBJGFX_KROOKHOOK_PAL EQU PAL_DKC2_KROOK
 	gfx KROCKHEAD_WAIT, Krockhead_Wait
 	gfx KROCKHEAD_BLINK, Krockhead_Blink
 	gfx KROCKHEAD_RISE, Krockhead_Rise

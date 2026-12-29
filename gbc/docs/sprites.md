@@ -46,6 +46,8 @@ Whatever the first game has a sprite for keeps it, with its script and palette. 
 
 The Zinger is the one exception: with `baserom_dkl2.gb` he has the pictures of Donkey Kong Land 2, without it those of the GBA, in both cases
 in the colours of the first game (`Zinger`). The one that cannot be hurt (`ZingerRed`) is the same in reds; the first game has none.
+Krook has the pictures of Donkey Kong Land 2 in the colours of the GBA (orange coat, yellow hood, green skin): both games draw him in
+the same poses, so `coloured` in `sprites_convert.py` looks up in the GBA's picture what each pixel belongs to.
 The first game draws no rider on Rambi and Enguarde, so neither Kong is seen on them.
 
 ## Size
@@ -102,8 +104,8 @@ The number in brackets is how many frames a script has that none before it has.
 <!-- names -->
 | GBA class (bank) | Group: scripts (frames) | Palette | Hitbox | Notes |
 |---|---|---|---|---|
-| PlayerKong (0) | **Diddy**: `Idle` (12), `Walk` (6), `Run` (7), `Roll` (10), `RollOn`, `ArmsOut` (1), `Jump` (2), `Fall`, `Turn` (2), `Hurt` (10), `Recoil`, `Bounce` (5), `PickUp` (6), `PutDown`, `Throw` (6), `CarryWalk` (8), `Carry`, `CarryJump`, `RopeHang` (1), `RopeTurn` (2), `RopeClimbUp` (6), `RopeSlideDown`, `Crouch` (8), `StandUp`, `Swim` (8), `SwimStroke`, `Crawl` (7), `CrawlStop`, `BarrelRide` (6), `HandSlap`, `Thrown`, `Dizzy` (6), `HookHang` (10), `RopesTurn` (6), `RopesHang` (1), `RopesClimb` (7), `HangRope` (1), `HangRopeMove` (18), `TeamUp` (4), `TeamIdle` (2), `TeamWalk` (8), `TeamJump`, `TeamThrow`, `OnShoulders` (7) | any | `KONG`, `KONG_RUN`, `KONG_ROLL`, `KONG_JUMP`, `KONG_BOUNCE`, `KONG_LIFT`, `KONG_THROW`, `KONG_CARRY`, `KONG_ROPE`, `KONG_CROUCH`, `KONG_SWIM`, `KONG_CRAWL`, `KONG_RIDE`, `KONG_TEAM` |  |
-| PlayerKong (1) | **Dixie**: `Idle` (11), `Walk` (8), `Run` (8), `Roll` (13), `RollOn`, `ArmsOut` (1), `Jump` (5), `Fall` (2), `Turn` (2), `Hurt` (13), `Recoil`, `Bounce` (8), `HeliSpin` (12), `PickUp` (11), `PutDown`, `Throw` (12), `CarryWalk` (8), `Carry` (2), `CarryJump`, `RopeHang` (1), `RopeTurn` (3), `RopeClimbUp` (6), `RopeSlideDown`, `Crouch` (7), `StandUp`, `Swim` (8), `SwimStroke`, `Crawl`, `CrawlStop`, `BarrelRide` (8), `HandSlap`, `Win` (14), `Lose` (3), `Dizzy` (3), `HookHang` (10), `RopesTurn` (6), `RopesHang` (1), `RopesClimb` (7), `HangRope` (5), `HangRopeMove` (16), `TeamUp` (4), `TeamIdle` (2), `TeamWalk` (8), `TeamJump`, `TeamThrow`, `Thrown`, `OnShoulders` (6) | any | `KONG`, `KONG_RUN`, `KONG_ROLL`, `KONG_JUMP`, `KONG_BOUNCE`, `KONG_LIFT`, `KONG_THROW`, `KONG_CARRY`, `KONG_ROPE`, `KONG_CROUCH`, `KONG_SWIM`, `KONG_CRAWL`, `KONG_RIDE`, `KONG_TEAM` |  |
+| PlayerKong (0) | **Diddy**: `Idle` (12), `Walk` (6), `Run` (7), `Roll` (10), `RollOn`, `ArmsOut` (1), `Jump` (2), `Fall`, `Turn` (2), `Hurt` (10), `Recoil`, `Bounce` (5), `PickUp` (6), `PutDown`, `Throw` (6), `CarryWalk` (8), `Carry`, `CarryJump`, `RopeHang` (1), `RopeTurn` (2), `RopeClimbUp` (6), `RopeSlideDown`, `Crouch` (8), `StandUp`, `Swim` (8), `SwimStroke`, `Crawl` (7), `CrawlStop`, `BarrelRide` (6), `HandSlap`, `Thrown`, `Dizzy` (6), `HookHang` (10), `RopesTurn` (6), `RopesHang` (1), `RopesClimb` (7), `HangRope` (1), `HangRopeMove` (18), `Float` (12), `FloatEnd`, `TeamUp` (4), `TeamIdle` (2), `TeamWalk` (8), `TeamJump`, `TeamThrow`, `OnShoulders` (7) | any | `KONG`, `KONG_RUN`, `KONG_ROLL`, `KONG_JUMP`, `KONG_BOUNCE`, `KONG_LIFT`, `KONG_THROW`, `KONG_CARRY`, `KONG_ROPE`, `KONG_CROUCH`, `KONG_SWIM`, `KONG_CRAWL`, `KONG_RIDE`, `KONG_TEAM` |  |
+| PlayerKong (1) | **Dixie**: `Idle` (11), `Walk` (8), `Run` (8), `Roll` (13), `RollOn`, `ArmsOut` (1), `Jump` (5), `Fall` (2), `Turn` (2), `Hurt` (13), `Recoil`, `Bounce` (8), `HeliSpin` (12), `PickUp` (11), `PutDown`, `Throw` (12), `CarryWalk` (8), `Carry` (2), `CarryJump`, `RopeHang` (1), `RopeTurn` (3), `RopeClimbUp` (6), `RopeSlideDown`, `Crouch` (7), `StandUp`, `Swim` (8), `SwimStroke`, `Crawl`, `CrawlStop`, `BarrelRide` (8), `HandSlap`, `Win` (14), `Lose` (3), `Dizzy` (3), `HookHang` (10), `RopesTurn` (6), `RopesHang` (1), `RopesClimb` (7), `HangRope` (5), `HangRopeMove` (16), `Float` (12), `FloatEnd`, `TeamUp` (4), `TeamIdle` (2), `TeamWalk` (8), `TeamJump`, `TeamThrow`, `Thrown`, `OnShoulders` (6) | any | `KONG`, `KONG_RUN`, `KONG_ROLL`, `KONG_JUMP`, `KONG_BOUNCE`, `KONG_LIFT`, `KONG_THROW`, `KONG_CARRY`, `KONG_ROPE`, `KONG_CROUCH`, `KONG_SWIM`, `KONG_CRAWL`, `KONG_RIDE`, `KONG_TEAM` |  |
 | Neek (325) | **Neek**: `Walk` (8), `Turn` (3), `Defeated` (6) | `GREY` | `NEEK` |  |
 | Klomp (317) | **Klomp**: `Walk` (9), `Turn` (3), `Defeated` (6) | `GREEN` | `KLOMP` |  |
 | Klobber (315) | **Klobber**: `Hidden` (1), `PopOut` (11), `Run` (11), `Withdraw`, `Turn` (3), `Defeated` (1) | `GREEN` | `KLOBBER_HIDDEN`, `KLOBBER` |  |
@@ -121,8 +123,8 @@ The number in brackets is how many frames a script has that none before it has.
 | Kannon (311) | **Kannon**: `Idle` (3), `FireBall` (6), `IdleBarrel` (1), `FireBarrel` (4), `Recoil` (2), `Defeated` (6) | `GREY` | `KANNON` |  |
 | Klampon (312) | **Klampon**: `Walk` (11), `Turn` (2), `Defeated` (5) | `BLUE` | `KLAMPON` |  |
 | Krockhead (318) | **Krockhead**: `Wait` (1), `Blink` (1), `Rise` (8), `Sink`, `Snap` (8) | `GREEN` | `KROCKHEAD` | the red one: `KROCKHEAD`; with `baserom_dkl2.gb` Donkey Kong Land 2's eight pictures |
-| Krook (319) | **Krook**: `Walk` (11), `Turn` (2), `Stand` (2), `Throw` (11), `Empty` (3), `Catch` (3), `Defeated` (5) | `GREY` | `KROOK` |  |
-| KrookHook (319) | **KrookHook**: `Fly` (10) | `GREY` | `KROOKHOOK` |  |
+| Krook (319) | **Krook**: `Walk` (11), `Turn` (2), `Stand` (2), `Throw` (11), `Empty` (3), `Catch` (3), `Defeated` (5) | `KROOK` | `KROOK` | and `GREEN`; with `baserom_dkl2.gb` Donkey Kong Land 2's pictures in the GBA's colours |
+| KrookHook (319) | **KrookHook**: `Fly` (10) | `KROOK` | `KROOKHOOK` |  |
 | Clapper (336) | **Clapper**: `Wait` (1), `Clap` (8), `Hit` (10), `Blow` (7), `Recover` (9) | `GREY` | `CLAPPER` |  |
 | HotAirBalloon (332) | **Balloon**: `Float` (8) | `BLUE` | `BALLOON` |  |
 | SteamJet (333) | **Steam**: `Low` (8), `High` (8) | `STEAM` | - | two halves, shown in turn |
@@ -170,6 +172,12 @@ The number in brackets is how many frames a script has that none before it has.
 | TntBarrel (38) | **Explosion**: `Burst` (8) | `BRIGHT` | - |  |
 | - (40) | **Hit**: `Burst` (6) | any | - | where a hit lands |
 | - (375) | **Splash**: `Up` (8) | `GREY` | - | water |
+| GhostRope (331) | **GhostRope**: `Appear` (8), `Solid` (2) | `STEEL` | - |  |
+| WindZone (148) | **Leaf**: `Turn` (3) | any | - | drawn by hand |
+| Kaboom (316) | **Kaboom**: `Hidden` (1), `PopOut` (11), `Run` (11), `Withdraw`, `Turn` (3), `Defeated` (1) | `KABOOM` | `KLOBBER_HIDDEN`, `KLOBBER` |  |
+| AmbientFlyer (148) | **Bird**: `Fly` (6) | `BIRD` | - |  |
+| AmbientCritter (152) | **Spider**: `Walk` (12) | any | - |  |
+| PathCritter (146) | **Butterfly**: `Fly` (6) | `VIOLET` | - |  |
 <!-- end of names -->
 
 ## How a picture is made
@@ -205,6 +213,9 @@ sprites share a line than the group allows (`line`, mostly 6), the search is rep
 * Sprites per frame: Dixie 4-10, small enemies 4-11, Klomp and Klobber 8-14, Kruncha 7-15, Krow 9-16, Kannon 15-18; the first
   game's Klump has 10-14 and its Krusha 9-12.
 * Space: 203 of 272 KB, 819 of 1383 frame headers.
+* When the 1383 are used up, headers go to bank `$BF` (`HEADER_BANK_2`, `frames_3.inc`): bit 15 of such a frame's address is
+  set, and `Dkc2_MapHeaderBank` in bank 0 picks the bank. Neither the scripts nor the handlers see a difference.
+* Sprites of the worlds from 4 on stand in `dkc2/tools/sprites_world4.py` and so on, which `sprites_table.py` takes in.
 * Guessed hitboxes: Puftup, Squitter and `KONG_TEAM`.
 * Not seen in the game: the palettes of the boss levels, and the star barrel and an opening DK barrel since they
   have the first game's pictures again.

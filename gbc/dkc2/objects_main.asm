@@ -1117,7 +1117,7 @@ Dkc2_KaboomExplodes:
 	set_byte OBJ_KIND, $0c
 	set_byte BARREL_TYPE, $03
 	rst_farcall BreakBarrel
-	ret
+	jp AnimateObject ; not his picture in the explosion's colours for a frame
 
 ; Zero flag set if it is one. e is kept
 Dkc2_IsKaboom:
