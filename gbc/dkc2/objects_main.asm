@@ -1269,9 +1269,15 @@ Dkc2_CompareY::
 ; faces the way it flies
 Dkc2_Flyer::
 	call Dkc2_Fly
-	rst_farcall Water_ReturnFish ; levels_water.asm
+.face:
 	call Dkc2_FaceMovement
 	jr Dkc2_FlyerFacingPlayer.draw
+
+; Flotsam: also stays below the surface
+Dkc2_FlyerInWater::
+	call Dkc2_Fly
+	rst_farcall Water_ReturnFish ; levels_water.asm
+	jr Dkc2_Flyer.face
 
 ; faces the player (Zingers that hover or fly up and down)
 Dkc2_FlyerFacingPlayer::

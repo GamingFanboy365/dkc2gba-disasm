@@ -137,7 +137,7 @@ Init_Flitter::
 
 Init_Flotsam::
 	obj_include Init_Flyer
-	init_enemy FLOTSAM, Dkc2_Flyer, Dkc2_TouchSpikyEnemy
+	init_enemy FLOTSAM, Dkc2_FlyerInWater, Dkc2_TouchSpikyEnemy
 	obj_end
 
 ; D2_THROW = swimming speed
