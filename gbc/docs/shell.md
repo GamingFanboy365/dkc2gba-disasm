@@ -76,8 +76,14 @@ its tiles inverted (`BGP` `$1b`; `SetBgPalette` turns that round again on a Supe
 colours are ours: sky and sea are filled in from the edges, the rest is wood, rope, rock, green or lava by areas drawn over
 the picture, in hues after the GBA's maps. `fit` then looks for the eight best sets of four of these colours, without mixing
 any. Icons are set so that no more than ten sprites share a line. Krem Cauldron is that game's own mix of two worlds, so
-Crocodile Cauldron keeps the GBA picture. Its other maps (Krazy Kremland, Gloomy Gulch, K. Rool's Keep, the Lost World, the
+Crocodile Cauldron and Krem Quay keep the GBA pictures. Its other maps (Krazy Kremland, Gloomy Gulch, K. Rool's Keep, the Lost World, the
 Flying Krock) can follow with their worlds; three of them are higher than the screen.
+
+**The GBA's maps in few colours.** Scaled to a third, the GBA pictures are full of grain, and they looked busy beside the
+others. A row with `areas` is painted anew (`shell_paint.py`): `snap` takes the grain out, sharpens the edges and gives each
+point the nearest colour of a few materials (wall, rock, lava, wood, marsh, trees, roof; four colours each). `areas` says
+where only some materials are allowed, so that the rock wall of Crocodile Cauldron takes no lava colours. The scale is the
+same both ways and the icons are as large as on the other maps; both maps are 224 points wide and scroll.
 
 **Marks.** After a level's name `Dkc2_MarkLevelName` (`coins.asm`) puts "!" when each of its bonus rooms' Kremkoins was taken
 and the level cleared after that; the name is then red. A gold coin follows when its DK coin was found.
@@ -99,8 +105,8 @@ copy at `sCoinsCopy` (`$b600`). They are written when a coin is taken, read by `
 ## Done
 
 * Title, file menu (start, copy, erase with a question, time and percentage), options (sound effects, music test, bonus).
-* Overview, World 1 and World 2 (Crocodile Cauldron) with Diddy's and Dixie's heads and walks, the shopkeepers, the copter; the way to the next place
-  after a first clear; World 3 is shown as not open.
+* Overview, World 1, World 2 (Crocodile Cauldron) and World 3 (Krem Quay) with Diddy's and Dixie's heads and walks, the shopkeepers, the copter; the way to the next place
+  after a first clear; World 4 is shown as not open.
 * Cranky (greeting, then one of the world's six hints with its level's name, by the GBA's own list), Wrinkly, Swanky,
   Funky (flight), Klubba (shop type 10; he only talks), game over.
 * Of the first game's front end (banks `$F0`-`$FE`) the wheel of coins, Funky's Fishing and the high scores are used.

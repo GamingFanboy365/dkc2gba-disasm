@@ -58,6 +58,18 @@ World 2, Crocodile Cauldron, has numbers of the first game's World 2 and its bos
 | `$15` | Squawks's Shaft | 11 | 92, 93, 94 | 95 |
 | `$24` | Kleever's Kiln (boss) | 12 | | |
 
+World 3, Krem Quay:
+
+| Number | DKC2 level | GBA room | Bonus rooms |
+|---|---|---|---|
+| `$06` | Barrel Bayou | 13 | 96, 97 |
+| `$07` | Glimmer's Galleon | 14 | 98, 99 |
+| `$08` | Krockhead Klamber | 15 | 100 |
+| `$09` | Rattle Battle | 16 | 101, 103, 104 |
+| `$0A` | Slime Climb | 17 | 105, 106 |
+| `$0D` | Bramble Blast | 18 | 107, 108 |
+| `$25` | Kudgel's Kontest (boss) | 19 | |
+
   Do not use `$0B`: `SpawnMineCart` treats that number in its own way. Numbers go up to `$29`. World 1 has `$21`, `$01`,
   `$04`, `$13`, `$03` and `$23`, in the order of the table above. `LevelBonusMasks` in `src/bank_0f.asm` says which bonus
   flags a level number has.
@@ -68,7 +80,7 @@ World 2, Crocodile Cauldron, has numbers of the first game's World 2 and its bos
 |---|---|
 | `$CC`-`$DF`, `$76`-`$7D`, `$81`-`$8A`, `$90`-`$9F`, `$A4`-`$AE`, `$B0`-`$CB`, `$E0`-`$EB` | levels: tiles, blocks, terrain, maps, palettes. All from `$81` on but `$CC`-`$DF` were the first game's levels |
 | `$A2` | the rooms' lists of objects |
-| `$EC` | kept for the maps |
+| `$EC` | tiles of the maps of World 2 and 3; the rest is kept for more maps |
 | `$A1`, `$8B`, the end of `$02` | the pictures before the bonus rooms |
 | `$15`-`$17`, `$1C`-`$1F`, `$3B`-`$3F`, `$ED`-`$EF`, `$F4`, `$7E`, `$7F` | sprites |
 | `$57` | the Kongs' moves; also the water with its palettes |
