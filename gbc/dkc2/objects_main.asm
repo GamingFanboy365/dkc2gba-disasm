@@ -909,11 +909,17 @@ Dkc2_LeaveHands:
 ; GBA: Klobber_StateInBarrel, _StatePopOut, _StateRun, _StateStomped,
 ; _StateWithdraw; contact group $59.
 
+; $80 on the GBA. Here the screen ends about 100 pixels in front of a running
+; Kong, and it wakes only when it can be seen.
+DEF KLOBBER_NEAR EQU 96
+
 Dkc2_KlobberBarrel::
 	call Dkc2_MoveOnTerrain
 	call Dkc2_Timer
 	jr nz, .draw
 	call Dkc2_IsPlayerNear
+	jr nc, .draw
+	cp KLOBBER_NEAR SCALED
 	jr nc, .draw
 	call Dkc2_FacePlayer
 	ld hl, ObjInit_Klobber_PopOut
@@ -1141,9 +1147,12 @@ Dkc2_KlingerClimb::
 	call DespawnIfOutOfRange
 	jp NextObject
 
+; It lets go only when it can be seen: the GBA shows more above a Kong on the rope.
 Dkc2_KlingerPause::
 	call Dkc2_Timer
 	jr nz, .draw
+	call Dkc2_IsOnScreen
+	jr nc, .draw
 	set_word OBJ_YVEL, 0
 	set_word OBJ_TARGET_YVEL, $0200 SCALED
 	set_word OBJ_YACCEL, $0018 SCALED
@@ -1153,6 +1162,23 @@ Dkc2_KlingerPause::
 .draw:
 	call AnimateObject
 	jp NextObject
+
+; carry = the object's position is on the screen. Keeps hl.
+Dkc2_IsOnScreen:
+	push hl
+	call GetObjectScreenPos
+	pop hl
+	ldh a, [hSpriteX + 1]
+	ld d, a
+	ldh a, [hSpriteY + 1]
+	or d
+	ret nz ; no carry
+	ldh a, [hSpriteX]
+	cp 160 + 8
+	ret nc
+	ldh a, [hSpriteY]
+	cp 144 + 16
+	ret
 
 ; carry = OBJ_Y is less than the word at hl
 Dkc2_CompareY::

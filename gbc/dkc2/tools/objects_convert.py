@@ -20,6 +20,7 @@ from actors import class_table                        # noqa: E402
 from common import ROM_BASE, load, u16                # noqa: E402
 from decompress import Archive                        # noqa: E402
 from levels import REC_SIZE, find_table               # noqa: E402
+from objects_fair import changed                      # noqa: E402
 
 SCALE = 1                                             # size of the levels: main() reads it from the levels part's files
 ROPE_STEP = 24                                        # ropes of the rigging, GBA pixels
@@ -28,7 +29,6 @@ LEVELS = (1, 2, 3, 4, 5, 6)
 # bonus rooms of each level in the order of their numbers; the other rooms (warp rooms, the cabin) have no flag
 BONUS = {1: (65, 66), 2: (69, 70, 71), 3: (73, 74), 4: (76,), 5: (78, 79), 6: ()}
 ROOMS = LEVELS + tuple(range(65, 81))
-VERTICAL = (2, 4, 5, 69)                              # higher than 512 pixels: maps with 128 x 128 cells of objects
 
 # bits of the level's flags (wBonusesFound), LevelBonusMasks in src/bank_0f.asm counts the Kremkoins
 FLAG_BONUS, FLAG_KREMKOIN, FLAG_DK_COIN = 4, 8, 12
@@ -105,6 +105,7 @@ class Room:
         self.read_zones(rom, u16(rom.d, rec + 10))
         self.read_actors(rom, u16(rom.d, rec + 12))
         self.read_bananas(rom)
+        self.tall = False                             # higher than 512 pixels: 128 x 128 cells of objects
 
     def read_zones(self, rom, i):
         """Polygons of the ground and the rope zones"""
@@ -227,7 +228,7 @@ class Converter:
         self.kinds[name] += 1
 
     def run(self):
-        for a in self.room.actors:
+        for a in changed(self.room.n, self.room.actors):
             self.place(*a)
         self.place_bananas()
         self.place_ropes()
@@ -518,10 +519,10 @@ class Converter:
     # ---- limits of the engine
 
     def check(self):
-        tall = self.room.n in VERTICAL
+        tall = self.room.tall
         most = CELL_TALL if tall else CELL_WIDE
 
-        cells = Counter((x >> 7, y >> 7) if tall else (x >> 7,) for x, y, *_ in self.records)
+        cells = Counter((x >> 7 & 15, y >> 7 & 15) if tall else (x >> 7,) for x, y, *_ in self.records)
         for c, n in sorted(cells.items()):
             if n > most:
                 raise SystemExit("room %d: %d objects in cell %s, there is room for %d" % (self.room.n, n, c, most))
@@ -574,14 +575,19 @@ def write_lists(lists, out):
 def main():
     global SCALE
     rom, dest = Rom(sys.argv[1]), sys.argv[2]
-    with open(glob.glob(os.path.join(dest, "..", "levels", "room_*.json"))[0]) as f:
-        num, den = json.load(f)["scale"]
+    levels = {}
+    for name in glob.glob(os.path.join(dest, "..", "levels", "room_*.json")):
+        with open(name) as f:
+            r = json.load(f)
+        levels[r["room"]] = r
+    num, den = r["scale"]
     SCALE = num / den
     out, lists, report = ["; made by dkc2/tools/objects_convert.py from the GBA ROM"], {}, []
     ways = []
     for n in ROOMS:
         level = n if n in LEVELS else next((k for k, r in BONUS.items() if n in r), 0)
         c = Converter(Room(rom, n), level)
+        c.room.tall = levels[n]["vertical_map"]
         c.run()
         fullest, most = c.check()
         write(c, out, lists)
