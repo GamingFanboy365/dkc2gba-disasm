@@ -223,7 +223,9 @@ Splash_DrawLetters:
 	ld c, a
 .next_letter:
 	push hl
-	ld a, c
+	ld a, [de]
+	inc de
+	add a, c
 	and $0f
 	add a, LOW(.wave)
 	ld l, a
@@ -242,14 +244,11 @@ REPT 2
 ENDR
 	xor a
 	ld [hli], a
-	ld a, c                                    ; the GBA's wave: 16 frames long, 3/16 further with each letter
-	add a, 3
-	ld c, a
 	dec b
 	jr nz, .next_letter
 	ret
 
-.wave:
+.wave:                                             ; the GBA's: 16 frames long
 	db 0, 1, 1, 2, 2, 2, 1, 1, 0, -1, -1, -2, -2, -2, -1, -1
 
 ; hl = the next sprites; returns hl after what it needed
@@ -474,8 +473,8 @@ ENDM
 
 SECTION "Shell splash 0", ROMX, BANK[$a1], ALIGN[4]
 	splash_data 0
-SECTION "Shell splash 1", ROMX, BANK[$a1], ALIGN[4]
+SECTION "Shell splash 1", ROMX, BANK[$8b], ALIGN[4]
 	splash_data 1
-; the third in the rest of the bank of the first game's sound effects
+; the third is in the rest of the bank of the first game's sound effects
 SECTION "Shell splash 2", ROMX, BANK[$02], ALIGN[4]
 	splash_data 2

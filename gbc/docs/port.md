@@ -68,9 +68,9 @@ World 2, Crocodile Cauldron, has numbers of the first game's World 2 and its bos
 | `$CC`-`$DF`, `$76`-`$7D`, `$81`-`$8A`, `$90`-`$9F`, `$A4`-`$AE`, `$B0`-`$CB`, `$E0`-`$EB` | levels: tiles, blocks, terrain, maps, palettes. All from `$81` on but `$CC`-`$DF` were the first game's levels |
 | `$A2` | the rooms' lists of objects |
 | `$EC` | kept for the maps |
-| `$A1`, the end of `$02` | the pictures before the bonus rooms |
+| `$A1`, `$8B`, the end of `$02` | the pictures before the bonus rooms |
 | `$15`-`$17`, `$1C`-`$1F`, `$3B`-`$3F`, `$ED`-`$EF`, `$F4`, `$7E`, `$7F` | sprites |
-| `$57`, `$8B` | the Kongs' moves; `$57` also the water with its palettes |
+| `$57` | the Kongs' moves; also the water with its palettes |
 | `$8C`, `$8D`, `$FA` | objects and enemies |
 | `$8E`, `$8F`, `$A0`, `$A3`, `$AF` | title, map, menus, text |
 | `$F9`, `$FB`-`$FD` | music and sound effects |

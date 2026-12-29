@@ -31,7 +31,7 @@ def main():
     rom = shell_gba.Rom(a.rom)
     base = shell_mode.Base(a.base)
     pictures = {"title": shell_title.build(rom, base, out)}
-    pictures.update(shell_splash.build(rom, out))
+    pictures.update(shell_splash.build(rom, base, out))
     pictures.update(shell_mode.build(rom, base, out))
     shell_text.build(rom, out)
     pictures.update(shell_shops.build(rom, out))
