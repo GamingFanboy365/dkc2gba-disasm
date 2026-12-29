@@ -34,18 +34,6 @@ Dkc2_IsStoodOn:
 	cp $06
 	ret
 
-; YVEL and its target = de
-Dkc2_SetYVel:
-	field OBJ_YVEL
-	ld a, e
-	ld [hli], a
-	ld [hl], d
-	field OBJ_TARGET_YVEL
-	ld a, e
-	ld [hli], a
-	ld [hl], d
-	ret
-
 ; Up and down by 3 pixels in 128 frames. GBA: SineOffset_Apply.
 Dkc2_Sway:
 	ld a, [wFrameCounter]
@@ -356,20 +344,6 @@ Dkc2_Balloon::
 	call AnimateObject
 	call DespawnIfOutOfRange
 	jp NextObject
-
-Dkc2_GetX:
-	field OBJ_X
-	ld a, [hli]
-	ld d, [hl]
-	ld e, a
-	ret
-
-Dkc2_SetTargetXVel:
-	field OBJ_TARGET_XVEL
-	ld a, e
-	ld [hli], a
-	ld [hl], d
-	ret
 
 ; carry = the balloon touches the steam of a jet that is there
 Dkc2_IsOverSteam:
