@@ -188,6 +188,21 @@ MAPS = {
                     (9, SHOP, KLUBBA, SIDE),
                     (10, LEVEL, 0x16),                      # Rambi Rumble
                     (11, LEVEL, 0x26)]),                    # King Zing Sting
+    5: dict(picture=lambda rom: shell_gba.room_picture(rom, 60, skip=(3,)), nodes=gba_nodes(11), paths=gba_paths(11),
+            extra={FLY_FROM: (640, 280, 0)}, moved={10: (17, 110), 8: (310, 100)},      # out from under the name
+            crop=(0, 0, 696, 408), columns=28, gamma=1.0, saturation=1.1, name_lines=28,     # Parrot Chute Panic: three
+            places=[(FLY_FROM, FLIGHT, 0, SIDE),
+                    (0, LEVEL, 0x17),                       # Ghostly Grove
+                    (1, SHOP, CRANKY),
+                    (2, LEVEL, 0x18),                       # Haunted Hall
+                    (3, LEVEL, 0x19),                       # Gusty Glade
+                    (4, SHOP, WRINKLY, SIDE),
+                    (5, SHOP, SWANKY),
+                    (6, LEVEL, 0x1A),                       # Parrot Chute Panic
+                    (7, SHOP, KLUBBA),
+                    (8, SHOP, FUNKY),
+                    (9, LEVEL, 0x1B),                       # Web Woods
+                    (10, LEVEL, 0x27)]),                    # Kreepy Krow
 }
 
 
@@ -231,6 +246,11 @@ DKL2_MAPS = {
                 7: (48, 142), 8: (40, 164), 9: (16, 184), 10: (70, 184), 11: (92, 154)},
             [(0, 1), (1, 2), (2, 3), (3, 4), (4, 5), (5, 6), (6, 7), (7, 8), (8, 9), (8, 10), (10, 11)],
             extra={FLY_FROM: (112, 184, 0)}, rows=24),
+    # along the lower way to the right, up to the hives and back through the trees to the crow's nest
+    5: dkl2(4, {0: (14, 98), 1: (40, 130), 2: (62, 110), 3: (90, 130), 4: (106, 100), 5: (130, 124), 6: (134, 68),
+                7: (106, 48), 8: (84, 78), 9: (58, 60), 10: (24, 40)},
+            [(0, 1), (1, 2), (2, 3), (3, 4), (3, 5), (5, 6), (6, 7), (7, 8), (8, 9), (9, 10)],
+            extra={FLY_FROM: (14, 130, 0)}),
 }
 BUTTONS = ((4, (3, 4, 5)), (0, (7, 0, 1)), (6, (5, 6, 7)), (2, (1, 2, 3)))   # down, up, left, right: arrow directions
 
@@ -356,8 +376,8 @@ def build(rom, base, out, open_levels):
         made["map%d" % number] = whole, s.image()
 
         asm += ["WorldMap_%d::" % number, "\tdb %d, %d" % (w * 8 - 160, rows * 8 - 144),
-                "\tdw WorldMapMarkers_%d, ShellMap%dColumns, WorldMapList_0, ShellMap%dPalettes, ShellMap%dTiles"
-                % ((number,) * 4),
+                "\tdw WorldMapMarkers_%d, ShellMap%dColumns, WorldMapList_%d, ShellMap%dPalettes, ShellMap%dTiles"
+                % (number, number, m.get("name_lines", NAME_LINES), number, number),
                 "\tdb BANK(ShellMap%dTiles)" % number,
                 "WorldMapMarkers_%d::                              ; x + 8, y, location" % number]
         for x, y, location in listed:
@@ -393,9 +413,10 @@ def build(rom, base, out, open_levels):
         check_sprites(number, whole.size, MAPS[number]["places"], listed, index,
                       {p[0]: arrows[p[1]][0] for p in m["places"]})
 
-    asm += ["WorldMapList_0::                                  ; below the names the map's own sprites",
-            "\tdb %d, 0, HIGH(wObjectFreeList), $ff" % NAME_LINES,
-            "WorldMapLocations::                               ; map, node, type, argument"]
+    asm += ["; below the names the map's own sprites"]
+    asm += ["WorldMapList_%d::\n\tdb %d, 0, HIGH(wObjectFreeList), $ff" % (n, n)
+            for n in sorted({m.get("name_lines", NAME_LINES) for m in MAPS.values()})]
+    asm += ["WorldMapLocations::                               ; map, node, type, argument"]
     asm += ["\tdb %d, %d, %d, $%02x ; location $%02x" % (*row, i) for i, row in enumerate(locations)]
     asm += ["WorldMapLocationNames::"] + ["\tdb $%02x ; location $%02x" % (v, i) for i, v in enumerate(names)]
     asm += ["WorldMapTable::", "\tdw " + ", ".join("WorldMap_%d" % n for n in MAPS),
