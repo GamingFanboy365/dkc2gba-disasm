@@ -130,6 +130,22 @@ Init_Flitter::
 	init_enemy FLITTER, Dkc2_Flyer, Dkc2_TouchSoftEnemy
 	obj_end
 
+Init_Flotsam::
+	obj_include Init_Flyer
+	init_enemy FLOTSAM, Dkc2_Flyer, Dkc2_TouchSpikyEnemy
+	obj_end
+
+; D2_THROW = swimming speed
+Init_Lockjaw::
+	obj_include Init_Flyer
+	init_enemy LOCKJAW, Dkc2_Lockjaw, Dkc2_TouchSpikyEnemy
+	obj_end
+
+Init_Shuri::
+	obj_include Init_Flyer
+	init_enemy SHURI, Dkc2_Shuri, Dkc2_TouchSpikyEnemy
+	obj_end
+
 ; ---- items
 
 Init_Item:

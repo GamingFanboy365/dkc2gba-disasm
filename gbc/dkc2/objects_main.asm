@@ -30,6 +30,9 @@ ENDM
 	enemy_anims KLINGER
 	enemy_anims ZINGER
 	enemy_anims FLITTER
+	enemy_anims FLOTSAM
+	enemy_anims LOCKJAW
+	enemy_anims SHURI
 
 ; OBJ_ANIM = script a / 2 of the object's class (0 walk, 2 turn, 4 defeated).
 ; Zero flag set if there is none; then nothing changes.
@@ -1209,3 +1212,350 @@ Dkc2_TouchRedZinger::
 	jp nz, Dkc2_UseUpObject
 	rst_farcall HurtPlayer
 	ret
+
+
+; ---------------------------------------------------------------------------
+; Lockjaw: swims to and fro. When the player comes within 40 pixels (27 up or
+; down) it turns to him, glides on for 48 frames and then shoots at the place
+; where he was. D2_THROW = its swimming speed.
+; GBA: Lockjaw_StateSwim, _StateAttackTurn, _StateBackUp, _StateLunge.
+DEF LOCKJAW_SPEED EQU D2_THROW
+
+Dkc2_Lockjaw::
+	call TurnAtRangeLimitX
+	call UpdateVelocity
+	call ApplyVelocity
+	call Dkc2_FaceMovement
+	call Dkc2_ReturnToSpawnY
+	ld de, wPlayer + OBJ_X
+	field OBJ_X
+	call Dkc2_IsPlayerNear.distance
+	jr nc, .draw
+	cp 41
+	jr nc, .draw
+	ld de, wPlayer + OBJ_Y
+	field OBJ_Y
+	call Dkc2_IsPlayerNear.distance
+	jr nc, .draw
+	cp 28
+	jr nc, .draw
+	; seen: remember where he is
+	ld de, wPlayer + OBJ_X
+	field D2_A
+	call .copy_word
+	ld de, wPlayer + OBJ_Y
+	field D2_B
+	call .copy_word
+	field OBJ_ANIM_FLAGS
+	res 7, [hl]
+	call Dkc2_FacePlayer
+	jr c, .turned
+	ld de, $0100
+	ld a, 48
+	jr .glide
+
+.turned:
+	ld de, $0155
+	ld a, 28 + 48
+.glide:
+	field D2_TIMER
+	ld [hl], a
+	call Dkc2_SpeedForward
+	call Dkc2_SetXVel
+	set_word OBJ_TARGET_XVEL, 0
+	set_word OBJ_XACCEL, 5
+	ld de, OBJGFX_LOCKJAW_BACKUP
+	call Dkc2_SetAnim
+	set_state Dkc2_LockjawGlide
+.draw:
+	call AnimateObject
+	call DespawnIfOutOfRange
+	jp NextObject
+
+.copy_word:
+	ld a, [de]
+	ld [hli], a
+	inc de
+	ld a, [de]
+	ld [hl], a
+	ret
+
+Dkc2_LockjawGlide::
+	call UpdateVelocity
+	call ApplyVelocity
+	call Dkc2_Timer
+	jr nz, .draw
+	call Dkc2_AimAtTarget
+	set_byte D2_TIMER, 60
+	ld de, OBJGFX_LOCKJAW_LUNGE
+	call Dkc2_SetAnim
+	set_state Dkc2_LockjawLunge
+.draw:
+	call AnimateObject
+	jp NextObject
+
+Dkc2_LockjawLunge::
+	call Dkc2_MoveOnTerrain
+	call Dkc2_Timer
+	jr nz, .draw
+	; slows down
+	xor a
+	field OBJ_TARGET_XVEL
+	ld [hli], a
+	ld [hl], a
+	field OBJ_TARGET_YVEL
+	ld [hli], a
+	ld [hl], a
+	field OBJ_XVEL
+	ld a, [hli]
+	or [hl]
+	ld e, a
+	field OBJ_YVEL
+	ld a, [hli]
+	or [hl]
+	or e
+	jr nz, .draw
+	; swims on, to the side it faces
+	set_word OBJ_XACCEL, $000b
+	field LOCKJAW_SPEED
+	ld e, [hl]
+	ld d, $00
+	call Dkc2_SpeedForward
+	field OBJ_TARGET_XVEL
+	ld a, e
+	ld [hli], a
+	ld [hl], d
+	xor a
+	call Dkc2_SetClassAnim
+	set_state Dkc2_Lockjaw
+.draw:
+	call AnimateObject
+	call DespawnIfOutOfRange
+	jp NextObject
+
+; Moves OBJ_Y back to where the object was placed, a pixel every 8 frames
+; (GBA: $40/256 a frame, which would be every 6).
+Dkc2_ReturnToSpawnY:
+	ld a, [wFrameCounter]
+	and $07
+	ret nz
+	call GetOffsetFromSpawnY ; de = OBJ_Y less that
+	ld a, d
+	or e
+	ret z
+	field OBJ_Y
+	bit 7, d
+	jr z, .up
+	inc [hl]
+	ret nz
+	inc l
+	inc [hl]
+	ret
+
+.up:
+	ld a, [hl]
+	sub 1
+	ld [hli], a
+	ret nc
+	dec [hl]
+	ret
+
+; Target speeds and accelerations towards the point in D2_A, D2_B: $155 on the
+; straight line, reached in 16 frames.
+Dkc2_AimAtTarget:
+	field D2_A
+	ld d, h
+	ld e, l
+	field OBJ_X
+	call .difference
+	ldh [hTempX], a       ; length
+	ld a, d
+	ldh [hTempX + 1], a   ; sign
+	field D2_B
+	ld d, h
+	ld e, l
+	field OBJ_Y
+	call .difference
+	ldh [hTempY], a
+	ld a, d
+	ldh [hTempY + 1], a
+	; longer axis: speed from the table; shorter one: in proportion
+	ldh a, [hTempX]
+	ld d, a
+	ldh a, [hTempY]
+	cp d
+	jr nc, .y_longer
+	ld e, a
+	call .speeds
+	ldh a, [hTempX + 1]
+	push hl
+	field OBJ_TARGET_XVEL
+	call .set_axis
+	pop de
+	ldh a, [hTempY + 1]
+	field OBJ_TARGET_YVEL
+	jr .set_axis
+
+.y_longer:
+	ld e, d
+	ld d, a
+	call .speeds
+	ldh a, [hTempY + 1]
+	push hl
+	field OBJ_TARGET_YVEL
+	call .set_axis
+	pop de
+	ldh a, [hTempX + 1]
+	field OBJ_TARGET_XVEL
+; hl = target speed field, de = speed, a = sign: speed and 1/16 of it as the
+; acceleration (the word after the target speed)
+.set_axis:
+	push de
+	rlca
+	jr nc, .positive
+	xor a
+	sub e
+	ld e, a
+	ld a, $00
+	sbc a, d
+	ld d, a
+.positive:
+	ld a, e
+	ld [hli], a
+	ld a, d
+	ld [hli], a
+	pop de
+	ld a, d
+	swap a
+	ld d, a
+	ld a, e
+	swap a
+	and $0f
+	or d
+	inc a ; never 0
+	ld [hli], a
+	ld [hl], $00
+	ret
+
+; [de] - [hl]: a = its length (at most 255), d = high byte with the sign
+.difference:
+	ld a, [de]
+	sub [hl]
+	ld c, a
+	inc de
+	inc hl
+	ld a, [de]
+	sbc a, [hl]
+	ld d, a
+	ld a, c
+	jr nc, .length
+	cpl
+	inc a
+.length:
+	push af
+	; bc is the object: its low byte was used
+	ld a, l
+	sub LOW(wObjects)
+	and $c0
+	ld c, a
+	pop af
+	ret
+
+; d = longer, e = shorter distance: de = speed along the longer, hl = along the
+; shorter one
+.speeds:
+	push bc
+	; c = 256 * e / d
+	ld a, d
+	cp e
+	ld c, $ff
+	jr z, .got_ratio
+	ld a, e
+	ld b, 8
+.next_bit:
+	add a, a
+	jr c, .fits
+	cp d
+	jr c, .no_fit
+.fits:
+	sub d
+	scf
+	jr .shift_in
+.no_fit:
+	or a
+.shift_in:
+	rl c
+	dec b
+	jr nz, .next_bit
+.got_ratio:
+	ld a, c
+	swap a
+	and $0e
+	ld hl, .table
+	add a, l
+	ld l, a
+	adc a, h
+	sub l
+	ld h, a
+	ld a, [hli]
+	ld d, [hl]
+	ld e, a
+	; hl = de * c / 256
+	push de
+	ld hl, $0000
+	ld b, 8
+.next_product_bit:
+	srl d
+	rr e
+	sla c
+	jr nc, .skip_add
+	add hl, de
+.skip_add:
+	dec b
+	jr nz, .next_product_bit
+	pop de
+	pop bc
+	ret
+
+; $155 / sqrt(1 + ratio ^ 2)
+.table:
+	dw 340, 335, 325, 312, 297, 281, 265, 249
+
+
+; ---------------------------------------------------------------------------
+; Shuri: spins through the water and bounces off everything solid.
+; OBJ_TARGET_XVEL, OBJ_TARGET_YVEL = its speed. GBA: Shuri_StateFly.
+Dkc2_Shuri::
+	field OBJ_TARGET_XVEL
+	ld a, [hli]
+	ld d, [hl]
+	ld e, a
+	call Dkc2_SetXVel
+	field OBJ_TARGET_YVEL
+	ld a, [hli]
+	ld d, [hl]
+	ld e, a
+	field OBJ_YVEL
+	ld a, e
+	ld [hli], a
+	ld [hl], d
+	call ApplyVelocity
+	rst_farcall CollideWithTerrain
+	; the axis on which something stopped it
+	field OBJ_XVEL
+	ld a, [hli]
+	or [hl]
+	jr nz, .check_y
+	ld hl, wObjects + OBJ_TARGET_XVEL
+	call NegateObjectWord
+.check_y:
+	field OBJ_YVEL
+	ld a, [hli]
+	or [hl]
+	jr nz, .draw
+	ld hl, wObjects + OBJ_TARGET_YVEL
+	call NegateObjectWord
+.draw:
+	call AnimateObject
+	call DespawnIfOutOfRange
+	jp NextObject
