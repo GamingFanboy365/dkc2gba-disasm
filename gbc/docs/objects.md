@@ -15,6 +15,7 @@ items only DKC2 has follow the GBA code. The Zinger looks and behaves as in DKC2
 | `dkc2/objects_krow.asm` (bank $8C) | Krow and his eggs, the end of a boss level |
 | `dkc2/objects_kleever.asm` (bank $8C) | Kleever, his fire, the hooks over the lava |
 | `dkc2/objects_world3.asm`, `dkc2/objects_kudgel.asm` | what World 3 adds, and Kudgel |
+| `dkc2/objects_world6.asm` (bank $C4) | what World 6 adds |
 | `dkc2/objects_items.asm` (bank $8D) | items, level target, ways to other rooms, hooks |
 | `dkc2/objects_data.asm`, `_bananas`, `_bonus`, `_ropes` (bank $FA) | lists, bananas, bonus rooms, ropes |
 | `dkc2/objects_gfx.inc` | every script, frame, palette and hitbox used |
@@ -64,6 +65,8 @@ full-size levels.
 | 78 BreakableWall | `Dkc2_TouchWall` | untried |
 | 93 Zinger in a circle | `Dkc2_ZingerCircle` | seen |
 | 99 yellow Klobber | `Dkc2_KlobberSteals` | knocks out ten bananas, seen; they cannot be picked up again |
+| 100 black Klobber | `W6_KlobberTakesLife` | knocks out a life, a balloon that can be caught for two seconds; not the last life; seen |
+| 49-51, 54-56 DarkCover | - | left out: a dark picture over a hidden place |
 | 108, 109 Klampon | `Dkc2_Walker`, `Dkc2_TouchKlampon` | stomped; his jaws hurt a rolling Kong, seen |
 | 113 Flitter that flies on | `Dkc2_Flyer` | seen |
 | 118, 119 Krockhead | `Dkc2_Krockhead*` | rises for a Kong and carries him; the red one throws him up, seen |
@@ -169,6 +172,11 @@ a bonus room's seconds, the number of enemies or stars to get, and what it asks 
   24 pixels; neighbours with the same ends are one entry.
 - Ways: `ways.inc` has the entrance of each bonus and warp room and the place
   the Kongs come back to.
+- Lists with `DKC2_OBJ_MORE`: the first word names a list in bank $FA that is applied
+  before, then the object's own fields. They are in the bank `wObjMoreBank` ($c47d),
+  which is $E5 in worlds 1 to 3. A room whose lists are elsewhere says so in record 253:
+  state $e0, and the bank in place of the list's address. The groups of bananas of such
+  a room are in that bank too, with a copy of their code (`objects_bananas.inc`).
 - Distances and speeds in the code are GBA numbers with `SCALED` after them;
   `scale.inc` has the size of the levels, now 1/1.
 

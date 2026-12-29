@@ -20,10 +20,12 @@ DEF DKC2_OBJ_STATE EQU $a0
 ; Added to the list's address in such a record: the list is in bank $E5 and
 ; starts with the address of another one in bank $FA that is applied before it.
 DEF DKC2_OBJ_MORE EQU $8000
-DEF DKC2_OBJ_MORE_BANK EQU $e5
+DEF DKC2_OBJ_MORE_BANK EQU $e5 ; of worlds 1 to 3; the others' is in record 253, below
 ; State byte of the ropes of a room, level object 255 (objects_ropes.asm), and
 ; of the record of a bonus room, 254 (objects_bonus.asm)
 DEF DKC2_ROPES_STATE EQU $e0
+; Record 253, with the same state byte, has a bank in the place of the list:
+; the one with the room's lists that are marked DKC2_OBJ_MORE.
 ; Slots that level objects leave free, for what appears while playing: the fade,
 ; coins out of chests, collected bananas, splinters
 DEF DKC2_SPARE_SLOTS EQU 4
@@ -44,7 +46,7 @@ DEF HIT_ROLL   EQU 2 ; rolls or cartwheels into it
 DEF HIT_ANIMAL EQU 3 ; rides an animal friend
 
 ; of the objects of World 2 (dkc2/objects_world2.asm)
-DEF KLOBBER_STEALS EQU D2_B
+DEF KLOBBER_STEALS EQU D2_B ; 1 bananas, 2 a life
 DEF KROOK_RANGE EQU D2_A
 DEF KROOK_WALKS EQU D2_A + 1
 DEF KROOK_AIM   EQU D2_B
@@ -78,6 +80,7 @@ DEF wKrowBeaten     EQU $c33f ; not 0: the fight is over
 DEF wBonusStars     EQU wKrowEggs ; attributes of a star's sprite in a room full of them, else 0
 DEF wKrockTime      EQU wKrowBeaten ; frames / 2 since then
 DEF wSecondPalette  EQU $c47c ; slot of the palette for the skin of a Kutlass (GREEN), 0 = not loaded yet. $c47c-$c47f are free in the first game
+DEF wObjMoreBank    EQU $c47d ; bank of the lists marked DKC2_OBJ_MORE in this room
 DEF wVBlanks        EQU $c34c ; counts the pictures shown, also while the game is too slow for one each
 DEF wBonusSeconds   EQU $c34d ; left in the bonus room (BCD)
 ; Or, on the way to a bonus room, the picture that is shown before it (no BCD number); its first digit is $a.

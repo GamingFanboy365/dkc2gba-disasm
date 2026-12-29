@@ -1058,8 +1058,8 @@ Dkc2_TouchKlobber::
 	knock_player $0080 SCALED, -$0450 SCALED
 	ret
 
-; The yellow one knocks 10 bananas out of the Kong, which are lost.
-; GBA: Klobber_KnockOutBananas.
+; The yellow one knocks 10 bananas out of the Kong, which are lost, the black
+; one a life. GBA: Klobber_KnockOutBananas, Klobber_KnockOutLife.
 Dkc2_KlobberSteals:
 	field KLOBBER_STEALS
 	ld a, [hl]
@@ -1069,6 +1069,15 @@ Dkc2_KlobberSteals:
 	and $7f
 	cp $19
 	ret z ; still thrown back
+	field KLOBBER_STEALS
+	dec [hl]
+	jr z, .bananas
+	inc [hl]
+	rst_farcall W6_KlobberTakesLife
+	ret
+
+.bananas:
+	inc [hl]
 	ld hl, wBananas
 	ld a, [hl]
 	or a

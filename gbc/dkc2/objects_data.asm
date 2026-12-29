@@ -91,6 +91,12 @@ Init_KlobberYellow::
 	obj_byte KLOBBER_STEALS, 1
 	obj_end
 
+Init_KlobberBlack::
+	obj_include Init_Klobber
+	obj_byte OBJ_PALETTE, PAL_DKC2_GREY
+	obj_byte KLOBBER_STEALS, 2
+	obj_end
+
 ; D2_A = top, D2_B = bottom of its way
 Init_Klinger::
 	init_enemy KLINGER, Dkc2_KlingerSlide, Dkc2_TouchSoftEnemy
