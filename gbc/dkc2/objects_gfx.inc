@@ -36,7 +36,7 @@ DEF OBJGFX_ZINGERRED_BOX EQU HITBOX_DKC2_ZINGER
 	gfx_enemy KRUNCHA, Kruncha, Walk, Turn, TEAL
 	gfx KRUNCHA_GETANGRY, Kruncha_GetAngry ; 69 frames
 	gfx KRUNCHA_ANGRY, Kruncha_Walk
-	gfx_enemy KABOING, Kaboing, Wait, Turn, YELLOW
+	gfx_enemy KABOING, Kaboing, Wait, Turn, ORANGE
 	gfx KABOING_JUMP, Kaboing_Launch
 	gfx KABOING_LAND, Kaboing_Land
 	gfx_enemy CLICKCLACK, ClickClack, Walk, Turn, VIOLET
@@ -49,7 +49,7 @@ DEF OBJGFX_ZINGERRED_BOX EQU HITBOX_DKC2_ZINGER
 	gfx KLINGER_WALK, Klinger_Climb
 	DEF OBJGFX_KLINGER_TURN EQUS "0"
 	gfx KLINGER_DEFEATED, Klinger_Defeated
-	DEF OBJGFX_KLINGER_PAL EQU PAL_DKC2_GREEN
+	DEF OBJGFX_KLINGER_PAL EQU PAL_DKC2_ORANGE
 	DEF OBJGFX_KLINGER_BOX EQU HITBOX_DKC2_KLINGER
 	gfx KLINGER_SLIDE, Klinger_SlideDown
 	gfx KLINGER_GRAB, Klinger_Climb
@@ -57,13 +57,13 @@ DEF OBJGFX_ZINGERRED_BOX EQU HITBOX_DKC2_ZINGER
 	gfx_enemy ZINGERRED, ZingerRed, Fly, Turn, BLUE
 	gfx_enemy FLITTER, Flitter, Fly, Turn, BLUE
 	gfx_enemy FLOTSAM, Flotsam, Swim, Turn, BLUE
-	gfx_enemy LOCKJAW, Lockjaw, Swim, Turn, YELLOW
+	gfx_enemy LOCKJAW, Lockjaw, Swim, Turn, ORANGE
 	gfx LOCKJAW_BACKUP, Lockjaw_BackUp
 	gfx LOCKJAW_LUNGE, Lockjaw_Lunge
 	gfx SHURI_WALK, Shuri_Fly
 	DEF OBJGFX_SHURI_TURN EQUS "0"
 	gfx SHURI_DEFEATED, Shuri_Defeated
-	DEF OBJGFX_SHURI_PAL EQU PAL_DKC2_YELLOW
+	DEF OBJGFX_SHURI_PAL EQU PAL_DKC2_ORANGE
 	DEF OBJGFX_SHURI_BOX EQU HITBOX_DKC2_SHURI
 
 ; gfx_item name, script, palette, hitbox
