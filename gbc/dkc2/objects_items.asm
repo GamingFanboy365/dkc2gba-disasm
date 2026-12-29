@@ -759,6 +759,11 @@ Dkc2_RoomEntrances:
 	INCLUDE "build/gen/objects/ways.inc"
 	db $00
 
+; db bonus room, SPLASH_*
+Dkc2_RoomSplashes:
+	INCLUDE "build/gen/objects/splashes.inc"
+	db $00
+
 Dkc2_TouchBonusBarrel:: ; also the warp barrel
 	ld hl, hContactObject
 	ld a, [hli]
@@ -796,6 +801,17 @@ Dkc2_GoToRoom::
 	ld [wReturnEntrance], a
 	ld a, [hl]
 	ld [wReturnEntrance + 1], a
+	; the picture before a bonus room
+	ld hl, Dkc2_RoomSplashes
+.next_splash:
+	ld a, [hli]
+	or a
+	jr z, .no_splash
+	cp d
+	ld a, [hli]
+	jr nz, .next_splash
+	ld [wBonusSeconds], a
+.no_splash:
 	ld a, $5e
 	ld [wSFXQueue + 3], a
 	field OBJ_COLLISION

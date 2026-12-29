@@ -61,6 +61,11 @@ DEF wKrowBeaten     EQU $c33f ; not 0: the fight is over
 DEF wBonusStars     EQU wKrowEggs ; attributes of a star's sprite in a room full of them, else 0
 DEF wVBlanks        EQU $c34c ; counts the pictures shown, also while the game is too slow for one each
 DEF wBonusSeconds   EQU $c34d ; left in the bonus room (BCD)
+; Or, on the way to a bonus room, the picture that is shown before it (no BCD number); its first digit is $a.
+DEF SPLASH_FIRST  EQU $a0
+DEF SPLASH_FIND   EQU $a0
+DEF SPLASH_DEFEAT EQU $a1
+DEF SPLASH_STARS  EQU $a2
 DEF wBonusGoal      EQU $c34e ; icon beside the number that is left: 0 = none, 1 = Kremling, 2 = star
 DEF wBonusGoalAttr  EQU $c34f ; attributes of the Kremling's sprites
 DEF wOAMReserve     EQU $c37c ; bytes at the start of the OAM kept for the counters of a bonus room
@@ -70,10 +75,6 @@ DEF BONUS_WON     EQU 2 ; the Kremkoin was taken
 DEF BONUS_FIND    EQU 0 ; the Kremkoin
 DEF BONUS_DEFEAT  EQU 1 ; all enemies
 DEF BONUS_STARS   EQU 2 ; stars
-; instead of those: one line of the text after the other
-DEF BONUS_FIND_LINES   EQU $80
-DEF BONUS_DEFEAT_LINES EQU $82
-DEF BONUS_STARS_LINES  EQU $84
 
 ; Items to collect (D2_A of Dkc2_TouchItem): number of the counter
 DEF ITEM_BANANA_COIN    EQU 0

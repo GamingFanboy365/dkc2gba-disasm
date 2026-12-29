@@ -8,7 +8,7 @@ items only DKC2 has follow the GBA code. The Zinger looks and behaves as in DKC2
 | File | Contents |
 |---|---|
 | `dkc2/tools/objects_convert.py` | placements, bananas and ropes to `build/gen/objects/` |
-| `dkc2/tools/objects_text.py` | what a bonus room asks for, in DKC1's letters, and the stars |
+| `dkc2/tools/objects_text.py` | the stars and the Kremling's head of the bonus rooms |
 | `dkc2/tools/objects_fair.py` | what is placed differently from the GBA game, and why |
 | `dkc2/objects_main.asm` (bank $8C) | enemies, crates, chests, throwing |
 | `dkc2/objects_world2.asm` (bank $8C) | what World 2 adds |
@@ -77,14 +77,14 @@ full-size levels.
 | 203 Krow, 204 KrowEgg | `Dkc2_Krow*`, `Dkc2_Egg*` | won and lost from start to end, seen |
 | 205 Kleever, 206 KleeverFireball, 207 BossHook, 209 KleeverShard | `Dkc2_Kleever*` | won and lost from start to end, seen |
 | 208 KleeverPart, the glow of the shot, embers | - | missing |
-| what a bonus room asks for, what is left | `Dkc2_BonusRoom` | seen |
+| what is left to get in a bonus room | `Dkc2_BonusRoom` | seen |
 | stars (room 71) | `objects_bananas.asm` | seen |
 
 
 Bonus rooms: each of World 1's ten (65, 66, 69, 70, 71, 73, 74, 76, 78, 79) was
-won with the buttons alone and also left to run out of time. The clock starts
-when the text has gone. The rooms with many sprites (`CROWDED` in `objects_convert.py`)
-show the two lines of the text one after the other (`BONUS_x_LINES`).
+won with the buttons alone and also left to run out of time. What to do is said by a
+picture before the room, as on the GBA (docs/shell.md, "Bonus rooms"); the clock starts
+when the room is on the screen.
 
 The clock counts pictures shown (`wVBlanks`, counted in the VBlank interrupt), not
 passes of the main loop, so a second is 60 pictures even where the game slows down;

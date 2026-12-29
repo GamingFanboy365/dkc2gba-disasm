@@ -265,7 +265,7 @@ GROUPS = [
     # ---- enemies. Frames per step are the GBA game's (docs/sprites.md)
     Group("Neek", 325, ["BROWN"], {
         "Walk": "h:NEEK s:3 | 2:0-7", "Turn": turn(1, 1, 2, "Walk"), "Defeated": "s:7 0:0-5",
-    }, own="GREY", letters=("DDsssWWWbbTTTWW", {1: 0.8}), outline=True, cls="Neek", dy=GROUND),
+    }, own="GREY", letters=("11111111bbTTTTT", {}), scales={"1": ("Gsw", 0.46, 1.0)}, cls="Neek", dy=GROUND),
     Group("Klomp", 317, ["YELLOW"], {
         "Walk": "h:KLOMP s:3 | 2:0-8", "Turn": turn(3, 1, 2, "Walk"), "Defeated": "s:3 0:0-5",
     }, own="GREEN", letters=("111111111ggyy11", {}), scales={"1": ("DnN", 0.44, 0.66)}, cls="Klomp", dy=GROUND),

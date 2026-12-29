@@ -23,7 +23,8 @@ LEFT Krow's Nest.
 
 | Part | Code | Converter |
 |---|---|---|
-| title | `shell_title.asm` | `shell_title.py` |
+| title | `shell_title.asm`, `shell_rows.inc` | `shell_title.py` |
+| pictures before the bonus rooms | `shell_splash.asm`, `shell_rows.inc` | `shell_splash.py` |
 | files, copy, erase, options | the first game's front end (`src/bank_f1.asm`), `shell_mode*.asm`/`.inc` | `shell_mode.py` |
 | world maps | bank 5 with tables from `maps.inc`, `shell_map.asm`, `shell_map_sprites.inc` | `shell_maps.py` |
 | shops, game over | `shell_shop.asm`, `Shop_Update` | `shell_shops.py` |
@@ -53,15 +54,21 @@ returns with a file to play; everything else stays inside the front end. Its RAM
 `$F0` and `$F1` may move, so replaced code there is padded to its old length and new code stands in the free end of
 bank `$F1`. Donkey Kong, the barrel, the coins and the words come from the player's DKC GBC ROM.
 
+**Bonus rooms.** Before a bonus room comes a treasure map with the Kongs that says what to do, as on the GBA
+(`BonusIntro_Init`): FIND THE KREMKOIN!, DESTROY THEM ALL! or COLLECT THE STARS!, with waving letters, coins or stars that
+fall, and Swanky's music. A, B or START goes on. `shell_splash.py` puts the GBA's layers (backgrounds 143 to 145) together
+anew for the smaller screen: the map narrower, the Kongs at full size, the corners' coins, Kremlings or stars smaller.
+Palettes work as on the title. `Dkc2_GoToRoom` puts `SPLASH_*` into `wBonusSeconds`, which is no use before the room has
+begun; `Dkc2_NextRoom` in bank 0 then takes the title's game states instead of the room's. Warp rooms have no picture.
+
 **Maps.** A map is one row of `MAPS` in `shell_maps.py`: picture, node positions and paths are three separate inputs, so
 that another source (such as the SNES version's maps) can be put in later without touching the engine code. The row also
 gives the crop, the width and the places in the order in which they open. The top two tile rows are kept free for the
 name. A place is a `WorldMapLocations` entry; type 6, the first game's Crosshair Cranky, is a world that is not open yet.
 
 **Icons.** Diddy's head and walk, Cranky, Funky and the Kremling on the maps are the first game's, from the player's DKC
-GBC ROM. Dixie and Wrinkly are
-Diddy's face, blinking and talking as Diddy does, under a second layer of sprites with beret, hair or glasses; Swanky and
-Klubba are drawn whole. The drawings are in `shell_icons.py`, as letters for pixels.
+GBC ROM. Dixie and Wrinkly are Diddy's face, blinking and talking as Diddy does, under a second layer of sprites with
+beret, hair (Dixie's lock at the cheek too) or glasses; Swanky and Klubba are drawn whole. The drawings are in `shell_icons.py`, as letters for pixels.
 
 **Text.** Strings are named by their number in the GBA ROM's text bank 0; the text itself is never in the repository.
 DKC2 (USA) has English only: the language stays 0, so every player gets English and banks `$11`-`$14` are not reached.

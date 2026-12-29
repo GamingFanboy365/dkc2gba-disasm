@@ -168,7 +168,7 @@ sprites share a line than the group allows (`line`, mostly 6), the search is rep
   the object's palette. Bit 6: two bytes, in the object's palette. Both: two bytes, always in Diddy's slot; the first
   game's Diddy frames have this, because he is in Donkey Kong's place now.
 * Tiles and sprite lists fill the banks `$16`, `$17`, `$1C`-`$1F`, `$3B`-`$3F`, `$ED`-`$EF`, `$F4`, `$7E`, `$7F`, `$A4`, `$A5`.
-* Klomp, Kaboing and Flitter are shaded the way the first game shades its Kritters (`scales=` in the table, `scaly()` in
+* Neek, Klomp, Kaboing and Flitter are shaded the way the first game shades its Kritters (`scales=` in the table, `scaly()` in
   `sprites_lib.py`): no dark line around them, the edge is the middle colour, the folds are dark, and the light breaks
   up into small specks like scales. So are Rattly, Squitter and Squawks, each with a single palette of three colours as
   the first game's animals have; Rattly and Squawks share one.

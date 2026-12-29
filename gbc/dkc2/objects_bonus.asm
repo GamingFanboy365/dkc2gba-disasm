@@ -11,14 +11,12 @@ INCLUDE "dkc2/objects_gfx.inc"
 ;   there from the start), kind (BONUS_FIND ...)
 ; GBA: gBonusRooms, BonusRoom_UpdateTimer, Bonus_IsChallengeComplete,
 ; Kremkoin_StateHidden.
-; At the start two lines of text say what to do (dkc2/tools/objects_text.py);
-; the clock waits for them.
+; What to do is said before the room, by the picture of shell_splash.asm.
 DEF BONUS_FRAMES  EQU $32 ; left of this second
 DEF BONUS_CLOCK   EQU $33 ; wVBlanks when it was last looked at
-DEF BONUS_TEXT    EQU $34 ; frames the text still shows
-DEF BONUS_KIND    EQU $35
+DEF BONUS_WAIT    EQU $34 ; frames until the clock starts
 
-DEF BONUS_TEXT_TIME EQU 120
+DEF BONUS_WAIT_TIME EQU 30 ; the room is faded in
 
 SECTION "DKC2 bonus rooms", ROMX, BANK[$fa]
 
@@ -46,59 +44,32 @@ Dkc2_SpawnBonusRoom:
 	ld a, [hli]
 	ld [wBonusLeft], a
 	ld a, [hl]
-	ld d, a
-	bit 7, a ; BONUS_x_LINES
-	jr z, .got_goal
-	and $06
-	rrca
-.got_goal:
 	ld [wBonusGoal], a
 	cp BONUS_STARS
 	jr nz, .no_stars
 	ld a, $08
 	ld [wBonusStars], a
+	jr .no_enemies
 .no_stars:
 	cp BONUS_DEFEAT
 	jr nz, .no_enemies
 	ld a, PAL_DKC2_KREMLING
-	push de
 	call AllocObjPalette
-	pop de
 	or $08
 	ld [wBonusGoalAttr], a
 .no_enemies:
 	ld a, BONUS_RUNNING
 	ld [wBonusRoom], a
-	; the first of the free slots: what is drawn first has all the tiles it needs
-	ld a, [wObjectFreeCount]
-	dec a
-	add a, a
-	ld l, a
-	ld h, HIGH(wObjectFreeList)
-	ld bc, wObjectFreeList
-REPT 2
-	ld a, [bc]
-	push af
-	ld a, [hl]
-	ld [bc], a
-	pop af
-	ld [hli], a
-	inc c
-ENDR
 	call AllocObject
-	push de
 	ld hl, .init
 	call ApplyObjInit
-	pop de
-	field BONUS_KIND
-	ld [hl], d
 	ret
 
 .init:
 	obj_byte OBJ_FLAGS, $01
 	obj_handler Dkc2_BonusRoom
 	obj_byte BONUS_FRAMES, 60
-	obj_byte BONUS_TEXT, BONUS_TEXT_TIME
+	obj_byte BONUS_WAIT, BONUS_WAIT_TIME
 	obj_end
 
 Dkc2_BonusRoom::
@@ -121,10 +92,10 @@ Dkc2_BonusRoom::
 	ld a, [wBonusRoom]
 	cp BONUS_WON
 	jr z, .won
-	field BONUS_TEXT
+	field BONUS_WAIT
 	ld a, [hl]
 	or a
-	jr nz, .show_text
+	jr nz, .wait
 	field BONUS_FRAMES
 	ld a, [hl]
 	sub d
@@ -146,14 +117,11 @@ Dkc2_BonusRoom::
 	dkc2_sfx TICK
 	jp NextObject
 
-.show_text:
-	cp BONUS_TEXT_TIME
+.wait:
+	cp BONUS_WAIT_TIME
 	call z, .load_icon
-	field BONUS_TEXT
+	field BONUS_WAIT
 	dec [hl]
-	push bc
-	call .draw_text
-	pop bc
 	jp NextObject
 
 .lost:
@@ -220,112 +188,6 @@ ENDR
 	rlca
 	jr nc, .wait_hdma
 	ret
-
-; What to do, in DKC1's font. Every letter is uploaded once.
-Dkc2_BonusRoom.draw_text:
-	field BONUS_TEXT
-	ld a, [hli]
-	cp BONUS_TEXT_TIME / 2
-	ld a, [hl] ; BONUS_KIND
-	jr nc, .first_half
-	or $01
-	bit 7, a
-	jr nz, .got_line
-	ld a, [hl]
-.first_half:
-	bit 7, a
-	jr z, .got_text
-.got_line:
-	; BONUS_x_LINES: $80, $82 or $84, 1 more for the second line
-	and $07
-	add a, 3
-.got_text:
-	add a, a
-	add a, a
-	add a, LOW(.texts)
-	ld l, a
-	adc a, HIGH(.texts)
-	sub l
-	ld h, a
-	ld a, [hli]
-	ldh [rHDMA2], a
-	ld a, [hli]
-	ldh [rHDMA1], a
-	ld a, [hli]
-	ld h, [hl]
-	ld l, a
-	ld a, [hli]
-	ld d, a ; tiles
-	ldh a, [hSpriteTileSpace]
-	sub d
-	ret c
-	ldh [hSpriteTileSpace], a
-	ld c, a ; first tile
-	ldh a, [hSpriteBufferPhase]
-	and $01
-	ldh [rVBK], a
-	add a, a
-	add a, a
-	add a, a
-	ldh [hSpriteAttr], a
-	ld a, c
-	swap a
-	and $f0
-	ldh [rHDMA4], a
-	ld a, c
-	swap a
-	and $0f
-	ldh [rHDMA3], a
-	ld a, d
-	dec a
-	or $80
-	ldh [rHDMA5], a
-	ld a, [hli]
-	ld b, a ; letters
-	ldh a, [hSpriteLayerFill]
-	ld e, a
-	ld d, HIGH(wSpriteLayer0)
-.next_letter:
-	bit 7, e
-	jr nz, .full
-	inc e
-	ld a, [hli]
-	add a, 80 + 8
-	ld [de], a
-	dec e
-	ld a, [hli]
-	add a, 26 + 16
-	ld [de], a
-	inc e
-	inc e
-	ld a, [hli]
-	add a, c
-	ld [de], a
-	inc e
-	ldh a, [hSpriteAttr]
-	ld [de], a
-	inc e
-	dec b
-	jr nz, .next_letter
-.full:
-	ld a, e
-	ldh [hSpriteLayerFill], a
-.wait_text:
-	ldh a, [rHDMA5]
-	rlca
-	jr nc, .wait_text
-	ret
-
-.texts:
-	dw BonusText_Token, BonusText_Token.letters
-	dw BonusText_Enemies, BonusText_Enemies.letters
-	dw BonusText_Stars, BonusText_Stars.letters
-	dw BonusText_Token1, BonusText_Token1.letters
-	dw BonusText_Token2, BonusText_Token2.letters
-	dw BonusText_Enemies1, BonusText_Enemies1.letters
-	dw BonusText_Enemies2, BonusText_Enemies2.letters
-	dw BonusText_Stars1, BonusText_Stars1.letters
-	dw BonusText_Stars2, BonusText_Stars2.letters
 
 ; The Kremling's head goes to tiles that nothing uses, $60-$65 of the second
 ; bank.
@@ -463,5 +325,5 @@ Dkc2_HiddenKremkoin::
 	call DespawnIfOutOfRange
 	jp NextObject
 
-SECTION "DKC2 bonus room text", ROMX, BANK[$fa], ALIGN[4]
+SECTION "DKC2 bonus room pictures", ROMX, BANK[$fa], ALIGN[4]
 INCLUDE "build/gen/objects/text.inc"

@@ -6342,19 +6342,24 @@ ENDC
 
 
 IF DEF(DKC2)
-; dkc2/shell_title.asm
+; Bank 0 is full of fixed addresses: this has the length of the first game's code.
+; After a room: the picture before a bonus room (SPLASH_*, dkc2/shell_splash.asm), or the next room.
+Dkc2_NextRoom:
+	ld a, [wBonusSeconds]
+	cp SPLASH_FIRST
+	jp c, State_LoadLevel
+; dkc2/shell_title.asm, also for that picture
 State_TitleInit::
+	ld hl, ShellTitle_Init
+.jump:
 	ld a, BANK(ShellTitle_Init)
 	ld [rROMB0], a
-	jp ShellTitle_Init
+	jp hl
 
 
 State_Title::
-	ld a, BANK(ShellTitle_Update)
-	ld [rROMB0], a
-	jp ShellTitle_Update
-
-	ds 6 ; bank 0 is full of fixed addresses: keep the length
+	ld hl, ShellTitle_Update
+	jr State_TitleInit.jump
 ELSE
 State_TitleInit::
 	ld a, $07
@@ -6867,7 +6872,11 @@ ENDC
 	bit 2, a
 	jr nz, .game_over
 	bit 3, a
+IF DEF(DKC2)
+	jp nz, Dkc2_NextRoom
+ELSE
 	jp nz, State_LoadLevel
+ENDC
 	bit 6, a
 	jp nz, State_EnterLevel.enter
 	ld hl, wMapFlags
