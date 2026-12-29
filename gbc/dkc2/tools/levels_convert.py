@@ -2,7 +2,7 @@
 """Turns rooms of Donkey Kong Country 2 (GBA) into levels for the GBC engine: levels_convert.py outdir room...
 
 Writes to outdir (docs/levels.md describes the formats):
-  bank_BB.bin, levels_banks.inc                 contents of the ROM banks with tiles, blocks, terrain and packed maps
+  bank_BBB.bin, levels_banks.inc                contents of the ROM banks with tiles, blocks, terrain and packed maps
   levels_rooms.inc                              everything else: palettes, map headers, camera regions, starts
   room_NNN.json                                 the room for other converters: sizes, starts, zones, ground
   check_NNN.png                                 the level as it will look, with its ground drawn in, to look at
