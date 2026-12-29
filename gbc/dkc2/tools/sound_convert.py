@@ -43,10 +43,10 @@ BANKS = (0xF9, 0xFB, 0xFC, 0xFD)
 BANK_ROOM = 0x3FF0
 TABLE_ROOM = 0x400            # bank $f9 also holds the song table (sound_data.asm)
 FIRST_SONG = 0x23             # number of GBA song 0 (the first game has $00-$22)
-MAX_CALL_DEPTH = 4            # the driver has room for five
+MAX_CALL_DEPTH = 5            # the driver keeps five return addresses a channel
 NOTE_NAMES = ["C_", "Cs", "D_", "Ds", "E_", "F_", "Fs", "G_", "Gs", "A_", "As", "B_"]
 PULSE_LOW, WAVE_LOW = 36, 24  # MIDI key of NotePeriods entry 1 on pulse and wave channels
-ENTRIES = 61
+ENTRIES = 60                  # the last entry with a pitch, B_6
 
 
 def u32(d, a):
@@ -293,7 +293,9 @@ def make_phrases(song):
         if t in echo_of:
             weight *= 0.15
             chans = o.get("ch", "2")
-        for v, voice in enumerate(mono_voices(notes, o.get("voices", 1 if role in ("bass", "lead") else 3))):
+        for v, voice in enumerate(mono_voices(notes, o.get("voices", 1 if role == "bass" else 3))):
+            if v and role == "lead" and "ch" not in o:
+                chans = "23"                    # pulse 1 is for melodies
             run = []
             for n in voice + [None]:
                 if run and (n is None or n.start - run[-1].end >= PPQ):
@@ -320,6 +322,7 @@ class Line:
 def allocate(song, phrases):
     lines = {c: Line() for c in "123"}
     used = {}                       # track -> channels it has had
+    join = max(PPQ // 2, int(0.6 * song.tempo[0][1] / 60 * PPQ))
     for p in sorted(phrases, key=lambda p: -p.rate):
         order = list(p.chans)
         last = used.get((p.notes[0].track, p.voice))
@@ -354,7 +357,7 @@ def allocate(song, phrases):
         # short rests inside a phrase belong to it, so nothing is squeezed in
         spans = []
         for s, e in run:
-            if spans and s - spans[-1][1] <= PPQ // 2:
+            if spans and s - spans[-1][1] <= join:
                 spans[-1][1] = max(e, spans[-1][1])
             else:
                 spans.append([s, e])
@@ -371,7 +374,8 @@ def allocate(song, phrases):
 class Ev:
     """One note on a channel in driver ticks. idx is the NotePeriods entry,
     sound what the channel is set to: (duty, envelope step), a wave pattern or
-    the envelope step of a drum; vib a mus_vibrato_ex argument tuple."""
+    the envelope step of a drum; vib a mus_vibrato_ex argument tuple, None for a
+    long note that must not have one, False where it doesn't matter."""
     __slots__ = ("t", "len", "idx", "vol", "sound", "vib")
 
     def __init__(self, t, ln, idx, vol, sound, vib=None):
@@ -417,7 +421,7 @@ def to_events(song, lines, drums, grid, tempo):
             if p.echo:
                 vol = max(2, min(vol, top - 3))
             env = short if dur < 0.5 else long_
-            evs.append(Ev(t, end - t, fold(n.key, PULSE_LOW), vol, (duty, env), vib and dur > 0.35))
+            evs.append(Ev(t, end - t, fold(n.key, PULSE_LOW), vol, (duty, env), (vib or None) if dur > 0.35 else False))
         out[c] = tidy(evs, long_env=True)
     evs = []
     for s, e, n, p in lines["3"].notes:
@@ -450,7 +454,7 @@ def to_events(song, lines, drums, grid, tempo):
         if vibs:
             v = vibrato(tempo, vibs)
             for e in out[c]:
-                e.vib = v if e.vib else None
+                e.vib = v if e.vib else None if e.vib is None else False
         else:
             for e in out[c]:
                 e.vib = None
@@ -544,6 +548,9 @@ class Stream:
             if e.vib and e.vib != self.vib:
                 self.add("mus_vibrato_ex %d, %d, %d, %d" % e.vib, 5)
                 self.vib = e.vib
+            elif self.vib and e.vib is None:
+                self.add("mus_vibrato_off", 1)
+                self.vib = None
         self.sound, self.vol = e.sound, e.vol
         while n > 0:
             k = min(n, 255)
@@ -625,10 +632,11 @@ def fixed_lengths(tokens):
 
 
 # ------------------------------------------------- repeats as subroutines
-def longest_repeat(seq, size, maxdepth):
+def longest_repeat(seq, size, down, level):
     """The stretch of seq whose replacement by calls saves the most bytes.
     seq holds ints (token numbers); unique negative numbers separate parts.
-    Returns (saving, positions, length) or None."""
+    down[token] is how deep a call token goes, level[i] how many calls deep
+    the part around position i is. Returns (saving, positions, length)."""
     n = len(seq)
     order = sorted(range(n), key=lambda i: seq[i:i + 400])
     lcp = [0] * n
@@ -649,11 +657,11 @@ def longest_repeat(seq, size, maxdepth):
             m, start = stack.pop()
             occ = order[start:k]
             b = pre[occ[0] + m] - pre[occ[0]]
-            if (len(occ)) * b - (b + 1 + 3 * len(occ)) > best[0]:
-                occ = sorted(occ)
+            if len(occ) * b - (b + 1 + 3 * len(occ)) > best[0]:
+                deep = 1 + max(down[x] for x in seq[occ[0]:occ[0] + m])
                 pos, last = [], -1
-                for p in occ:
-                    if p >= last:
+                for p in sorted(occ):
+                    if p >= last and level[p] + deep <= MAX_CALL_DEPTH:
                         pos.append(p)
                         last = p + m
                 # calls that follow each other become one call with a count
@@ -666,43 +674,46 @@ def longest_repeat(seq, size, maxdepth):
                     best = (gain, pos, m)
         if cur and (not stack or stack[-1][0] < cur):
             stack.append((cur, start))
-    return best if best[1] else None
+    return best
 
 
 def compress(parts):
-    """parts: {name: tokens}. Returns ({name: [text or ("call", sub, times)]},
-    [(sub number, body)], bytes)."""
-    ids, size, text, depth = {}, [], [], []
+    """parts: {name: tokens}. Returns ({name: [text or ["call", sub, times]]},
+    bytes); the subroutines are parts named ("sub", number)."""
+    ids, size, text = {}, [], []
 
-    def number(tok, sz, d=0):
+    def number(tok, sz):
         if tok not in ids:
             ids[tok] = len(size)
             size.append(sz)
             text.append(tok)
-            depth.append(d)
         return ids[tok]
 
-    seq, names, sep = [], [], -1
-    for name, toks in parts.items():
-        names.append(name)
-        seq += [number(t, s) for t, s in toks] + [sep]
-        sep -= 1
+    seqs = {name: [number(t, s) for t, s in toks] for name, toks in parts.items()}
     nsub = 0
     while True:
-        r = longest_repeat(seq, size, MAX_CALL_DEPTH)
-        if r is None or r[0] < 2:
+        # how deep each subroutine goes, and how deep each part is called
+        called = {name: [text[x][1] for x in body if isinstance(text[x], tuple)] for name, body in seqs.items()}
+        below, above = {}, {name: 0 for name in seqs}
+        def depth(k):
+            if k not in below:
+                below[k] = 1 + max([depth(c) for c in called[("sub", k)]] or [0])
+            return below[k]
+        for k in range(nsub):
+            depth(k)
+        for k in sorted(range(nsub), key=lambda k: -below[k]):
+            above[("sub", k)] = 1 + max(above[name] for name, c in called.items() if k in c)
+        down = [below[t[1]] if isinstance(t, tuple) else 0 for t in text]
+        seq, level, sep = [], [], -1
+        for name, body in seqs.items():
+            seq += body + [sep]
+            level += [above[name]] * (len(body) + 1)
+            sep -= 1
+        gain, pos, m = longest_repeat(seq, size, down, level)
+        if gain < 2:
             break
-        _, pos, m = r
         body = seq[pos[0]:pos[0] + m]
-        d = 1 + max(depth[x] for x in body)
-        if d > MAX_CALL_DEPTH:
-            # too deep: undo by treating the deepest call as not repeatable
-            x = max(body, key=lambda x: depth[x])
-            for i in range(len(seq)):
-                if seq[i] == x and depth[x] >= MAX_CALL_DEPTH:
-                    pass
-            break
-        call = number(("call", nsub), 3, d)
+        call = number(("call", nsub), 3)
         out, i, k = [], 0, 0
         while i < len(seq):
             if k < len(pos) and i == pos[k]:
@@ -712,27 +723,29 @@ def compress(parts):
             else:
                 out.append(seq[i])
                 i += 1
-        seq = out + body + [sep]
-        names.append(("sub", nsub))
-        sep -= 1
-        nsub += 1
-    res, cur, k = {}, [], 0
-    total = 0
-    for x in seq:
-        if x < 0:
-            res[names[k]] = cur
-            k += 1
-            cur = []
-        elif isinstance(text[x], tuple):
-            if cur and isinstance(cur[-1], list) and cur[-1][1] == text[x][1] and cur[-1][2] < 255:
-                cur[-1][2] += 1
+        names, cur = iter(list(seqs)), []
+        for x in out:
+            if x < 0:
+                seqs[next(names)] = cur
+                cur = []
             else:
-                cur.append(["call", text[x][1], 1])
-        else:
-            cur.append(text[x])
-            total += size[x]
-    for name, body in res.items():
-        total += sum((3 if b[2] == 1 else 4) for b in body if isinstance(b, list)) + isinstance(name, tuple)
+                cur.append(x)
+        seqs[("sub", nsub)] = body
+        nsub += 1
+    res, total = {}, 0
+    for name, body in seqs.items():
+        cur = []
+        for x in body:
+            if isinstance(text[x], tuple):
+                if cur and isinstance(cur[-1], list) and cur[-1][1] == text[x][1] and cur[-1][2] < 255:
+                    cur[-1][2] += 1
+                else:
+                    cur.append(["call", text[x][1], 1])
+            else:
+                cur.append(text[x])
+                total += size[x]
+        total += sum((3 if b[2] == 1 else 4) for b in cur if isinstance(b, list)) + (name[0] == "sub")
+        res[name] = cur
     return res, total
 
 

@@ -11,8 +11,8 @@ Runs PlaySong and UpdateSound of dkc2.gbc in a small SM83 interpreter
           the same pitch class starting within 60 ms (echo notes that
           sound_convert.py added itself are not counted)
   octave  the same, in the same octave
-  melody  of the notes of the GBA track that has most of pulse 1, how many are
-          heard on any channel
+  melody  of the notes of the GBA track that has most of pulse 1 (the highest
+          of each chord), how many are heard on any channel
   chroma  mean over the bars of the cosine between the twelve pitch class
           weights (loudness times duration) of the GBA song and of the
           arrangement
@@ -194,6 +194,7 @@ def check(gbrom, rom, i, info, wav, bars):
     use = info["tracks"]["1"]
     lead = int(max(use, key=use.get)) if use else None
     ln = [n for n in notes if n[4] == lead]
+    ln = [n for n in ln if not any(abs(m[0] - n[0]) < 0.04 and m[2] > n[2] for m in ln)]
     mel = sum(near(heard.get(n[2] % 12, np.array([])), n[0]) for n in ln) / max(1, len(ln))
     # chroma per bar
     bar = 4 * 60 / song.tempo[0][1]
@@ -203,7 +204,7 @@ def check(gbrom, rom, i, info, wav, bars):
         spread(A, s, min(e, s + 2.0), k % 12, loud, bar, nb)
     for ch in range(3):
         for s, e, k, v in p.notes[ch]:
-            spread(B, s / fps, min(e / fps, s / fps + 1.0), int(round(k)) % 12, v / 15, bar, nb)
+            spread(B, s / fps, min(e / fps, s / fps + 2.0), int(round(k)) % 12, v / 15, bar, nb)
     cos = []
     for b in range(nb):
         na, nb_ = np.linalg.norm(A[b]), np.linalg.norm(B[b])
