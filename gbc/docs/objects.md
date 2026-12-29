@@ -66,7 +66,7 @@ full-size levels.
 | 99 yellow Klobber | `Dkc2_KlobberSteals` | knocks out ten bananas, seen; they cannot be picked up again |
 | 108, 109 Klampon | `Dkc2_Walker`, `Dkc2_TouchKlampon` | stomped; his jaws hurt a rolling Kong, seen |
 | 113 Flitter that flies on | `Dkc2_Flyer` | seen |
-| 118, 119 Krockhead | `Dkc2_Krockhead*` | rises for a Kong and carries him; the orange one throws him up, seen |
+| 118, 119 Krockhead | `Dkc2_Krockhead*` | rises for a Kong and carries him; the red one throws him up, seen |
 | 127, 129, 131 Puftup | `Dkc2_Puftup*` | still, up and down, up with the water; puffs himself up, seen |
 | 139 Mini-Necky | `Dkc2_MiniNecky` (DKC1's sprite) | flies in, hovers, swoops, seen |
 | 143, 144 Krook | `Dkc2_Krook*` | throws his hook and catches it, seen |

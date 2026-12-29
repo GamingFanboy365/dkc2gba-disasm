@@ -59,9 +59,10 @@ PALETTES = {
     "SQUITTER": ("DqW", (4, 1, 0), 0x22),
     "RATTLY": ("MkY", (13, 0, 2), 0x28),                         # and Squawks
     "STEAM": ("swW", (17, 17, 19), 0x31),                        # white: only its edges are dark
+    "KROCKHEAD": ("DqY", (8, 0, 0), 0x32),                       # the red one, a springboard
     "KREMLING": ("KxW", (0, 0, 0), 0x23),                        # icon in the bonus rooms (objects_text.py)
 }
-OURS = ["PINK", "ORANGE", "GREEN", "BLUE", "TEAL", "VIOLET", "BURST", "SQUITTER", "RATTLY", "KREMLING", "STEAM"]    # written into bank $80; the others are there
+OURS = ["PINK", "ORANGE", "GREEN", "BLUE", "TEAL", "VIOLET", "BURST", "SQUITTER", "RATTLY", "KREMLING", "STEAM", "KROCKHEAD"]    # written into bank $80; the others are there
 FIXED = ["YELLOW", "BROWN", "RED", "PINK"]      # object palette slots 0-3 of every level
 
 # GBA bank -> what its palette's colours 1-15 become ("." is left out), and weights of colours in the vote.
@@ -95,7 +96,8 @@ class Group:
     """Animations that share a bank, palettes and a name: scripts become Anim_Dkc2_<name>_<script>."""
 
     def __init__(self, name, bank, palettes, scripts, own=None, letters=None, cost=None, threshold=4, scale=1.0,
-                 cls="", note="", dy=0, line=6, outline=False, last=None, scales=None, strong=""):
+                 cls="", note="", dy=0, line=6, outline=False, last=None, scales=None, strong="",
+                 land2=None):
         self.name, self.bank, self.palettes, self.scripts, self.own = name, bank, palettes, scripts, own
         self.letters = {bank: letters} if letters else {}
         self.cost, self.threshold, self.scale, self.line = cost, threshold, scale, line
@@ -105,6 +107,14 @@ class Group:
         self.last = last                                         # palette of the part that may go when a line is full
         self.strong = strong                                     # letters whose colour matters most when sprites are few
         self.cls, self.note = cls, note                          # actor class on the GBA; a remark for the list
+
+        # from Donkey Kong Land 2, if there is that ROM: (bank, address of the set), its three shades, scripts, dy
+        self.land2 = land2
+
+    def use_land2(self):
+        if self.land2:
+            self.scripts, self.dy = self.land2[2:]
+            self.palettes, self.outline, self.scales = [], False, None
 
     def letters_of(self, bank):
         return self.letters.get(bank) or LETTERS[bank]
@@ -333,7 +343,11 @@ GROUPS = [
         "Wait": "h:KROCKHEAD | 0:0", "Blink": "h:KROCKHEAD s:4 0:0,1 ! >Wait", "Rise": "h:KROCKHEAD s:4 2:0-7 ! >Wait",
         "Sink": "h:KROCKHEAD s:4 2:7-0 !",
         "Snap": "h:KROCKHEAD s:0 1:0-4 s:1 1:5 s:2 1:6 s:3 1:7 s:2 1:6-1 s:0 1:0 ! >Wait",
-    }, own="GREEN", letters=("DDnnnTTnNNNTnnN", {}), outline=True, cls="Krockhead", dy=6),
+    }, own="GREEN", letters=("DDnnnTTnNNNTnnN", {}), outline=True, cls="Krockhead", dy=6, land2=((0x06, 0x5DC0), "NnD", {
+        "Wait": "h:KROCKHEAD | land:3", "Blink": "h:KROCKHEAD s:4 land:3 ! >Wait",
+        "Rise": "h:KROCKHEAD s:13 land:0-2 ! >Wait", "Sink": "h:KROCKHEAD s:10 land:3-0 !",
+        "Snap": "h:KROCKHEAD s:3 land:4-6 s:12 land:7 s:3 land:6-4 ! >Wait",
+    }, 0)),                                                      # the red ones have the palette KROCKHEAD
     Group("Krook", 319, ["BROWN", "YELLOW"], {
         "Walk": "h:KROOK s:3 | 5:0-10", "Turn": turn(4, 4, 1, "Walk"), "Stand": "h:KROOK s:6 | 6:0,1",
         "Throw": "h:KROOK s:9 3:0 s:2 3:3-12 !", "Empty": "h:KROOK s:4 | 2:0-2,1", "Catch": "h:KROOK s:4 3:14-16 ! >Stand",

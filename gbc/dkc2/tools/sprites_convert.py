@@ -23,6 +23,7 @@ import struct
 import sys
 
 import sprites_lib as lib
+import shell_dkl2
 import sprites_table as table
 
 SCRIPT_BANK = 0x15
@@ -35,6 +36,7 @@ HEADER_SPOTS = [68, 7894 // 6]
 FIRST_HAND = -2                     # the first game's barrels are drawn 4 pixels lower than the GBA's, a Kong 2
 
 gba = None
+dkl2 = None                                                       # Donkey Kong Land 2, if the player has it
 
 
 def numbers(text):
@@ -56,6 +58,9 @@ def layer(text, bank):
     m = re.fullmatch(r"art:(\w+)@(-?\d+),(-?\d+)", text)
     if m:
         return [("art", m[1], 0, int(m[2]), int(m[3]), 0)]
+    m = re.fullmatch(r"land:([\d,-]+)", text)                     # pictures of group.land2
+    if m:
+        return [("land", bank, f, 0, 0, 0) for f in numbers(m[1])]
     m = re.fullmatch(r"(?:b(\d+)/)?(\d+):([\d,/-]+?)(v?)(?:@(-?\d+),(-?\d+))?", text)
     if not m:
         raise ValueError("frame %r" % text)
@@ -70,6 +75,9 @@ def layer_pixels(la):
     if b == "art":                                               # drawn by hand
         rows = table.ART[a]
         return {(x + dx, y + dy): c for y, row in enumerate(rows) for x, c in enumerate(row) if c != "."}
+    if b == "land":
+        address, shades = a
+        return {(x + dx, y + dy): shades[c - 1] for (x, y), c in dkl2.sprites(*address)[f].items()}
     return {(x + dx, (-1 - y if v else y) + dy): c for (x, y), c in gba.pixels(b, a, f).items()}
 
 
@@ -96,7 +104,7 @@ def parse(group, text):
         elif tok[:4] in ("pos:", "sfx:"):
             ops.append((tok[:3], [int(v, 0) for v in tok[4:].split(",")]))
         else:
-            layers = [layer(t, group.bank) for t in tok.split("&")]
+            layers = [layer(t, group.land2[:2] if t[:5] == "land:" else group.bank) for t in tok.split("&")]
             n = len(layers[0])
             for k in range(1, len(layers)):
                 if len(layers[k]) == 1:
@@ -122,7 +130,7 @@ def make_frame(job):
     layers, look, letters, hair = job
     pic = {}
     for px, name in layers:
-        if name == "art":
+        if name in ("art", "land"):
             pic.update(px)
             continue
         s, w = letters[name]
@@ -210,13 +218,17 @@ def list_names(path):
 
 
 def main():
-    global gba
+    global gba, dkl2
     if sys.argv[1] == "--list":
         return list_names(sys.argv[2])
     out = sys.argv[1]
     cache = os.path.join(out, "cache")
     os.makedirs(cache, exist_ok=True)
     gba = lib.Gba()
+    if sys.argv[2:]:
+        dkl2 = shell_dkl2.Rom(sys.argv[2])
+        for g in table.GROUPS:
+            g.use_land2()
     hands = hand_positions()
 
     # 1. read the scripts, and name each different frame after the script that shows it first
@@ -241,7 +253,7 @@ def main():
                     frames[g.name, arg] = rec
                     order.append(rec)
                     layers = [(layer_pixels(la), la[0]) for la in arg]
-                    letters = {b: g.letters_of(b) for _, b in layers if b != "art"}
+                    letters = {b: g.letters_of(b) for _, b in layers if b not in ("art", "land")}
                     hair = table.HAIR.get(arg[0][:3])
                     key = hashlib.sha1(code + repr((g.name, hair, look.key(), sorted((b, s, sorted(w.items())) for b, (s, w)
                                        in letters.items()), [(sorted(p.items()), b) for p, b in layers])).encode()).hexdigest()

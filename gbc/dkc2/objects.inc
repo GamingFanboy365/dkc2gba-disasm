@@ -72,7 +72,6 @@ DEF wBonusLeft      EQU $c33d ; enemies or stars to get before the Kremkoin show
 DEF wKrowEggs       EQU $c33e ; Krow's eggs that fall or roll
 DEF wKrowBeaten     EQU $c33f ; not 0: the fight is over
 DEF wBonusStars     EQU wKrowEggs ; attributes of a star's sprite in a room full of them, else 0
-DEF wKrockGroup     EQU wKrowEggs ; Krockhead Klamber: the group of heads that was called last, 0: none
 DEF wKrockTime      EQU wKrowBeaten ; frames / 2 since then
 DEF wVBlanks        EQU $c34c ; counts the pictures shown, also while the game is too slow for one each
 DEF wBonusSeconds   EQU $c34d ; left in the bonus room (BCD)
@@ -83,6 +82,7 @@ DEF SPLASH_DEFEAT EQU $a1
 DEF SPLASH_STARS  EQU $a2
 DEF wBonusGoal      EQU $c34e ; icon beside the number that is left: 0 = none, 1 = Kremling, 2 = star
 DEF wBonusGoalAttr  EQU $c34f ; attributes of the Kremling's sprites
+DEF wKrockGroup     EQU wBonusGoalAttr ; Krockhead Klamber, no bonus room: the group of heads that was called last, 0: none
 DEF wOAMReserve     EQU $c37c ; bytes at the start of the OAM kept for the counters of a bonus room
 DEF BONUS_RUNNING EQU 1
 DEF BONUS_WON     EQU 2 ; the Kremkoin was taken

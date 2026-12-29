@@ -328,7 +328,7 @@ Init_Krockhead::
 
 Init_KrockheadSnapper::
 	obj_include Init_Krockhead
-	obj_byte OBJ_PALETTE, PAL_DKC2_ORANGE
+	obj_byte OBJ_PALETTE, PAL_DKC2_KROCKHEAD
 	obj_end
 
 ; D2_A = its group, D2_B = frames it stays / 2

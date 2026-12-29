@@ -1,11 +1,12 @@
 # Sprites: frames, animation scripts, hitboxes and object palettes (docs/sprites.md)
 SPRITES_GEN   := build/gen/sprites
-SPRITES_TOOLS := $(addprefix dkc2/tools/,sprites_convert.py sprites_lib.py sprites_table.py)
+SPRITES_TOOLS := $(addprefix dkc2/tools/,sprites_convert.py sprites_lib.py sprites_table.py shell_dkl2.py)
+SPRITES_DKL2  := $(wildcard baserom_dkl2.gb)
 DKC2_STAMPS   += $(SPRITES_GEN)/.stamp
 
-$(SPRITES_GEN)/.stamp: $(SPRITES_TOOLS) | $(GBA_ROM)
+$(SPRITES_GEN)/.stamp: $(SPRITES_TOOLS) $(SPRITES_DKL2) | $(GBA_ROM)
 	@mkdir -p $(@D)
-	$(PYTHON) dkc2/tools/sprites_convert.py $(SPRITES_GEN)
+	$(PYTHON) dkc2/tools/sprites_convert.py $(SPRITES_GEN) $(SPRITES_DKL2)
 	@touch $@
 
 # every script as an enlarged strip beside the GBA original: build/preview/sprites/*.png

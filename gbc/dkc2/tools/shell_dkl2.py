@@ -41,6 +41,28 @@ class Rom:
             at += 1
         return bytes(out[:size])
 
+    def sprites(self, bank, addr, mirrored=False):
+        """The pictures of a set of sprites: [{(x, y) from the object's position: 1 light, 2 middle, 3 black}]"""
+        d, p = self.data, bank * 0x4000 + addr - 0x4000     # number of pictures; for each: sprites, tiles (packed far
+        step = lambda v: v - 256 if v > 127 else v          # pointer); then steps y, x
+        count = d[p]
+        layout, out = p + 1 + 3 * count, []
+        for n in range(count):
+            sprites, pointer = d[p + 1 + 3 * n], d[p + 2 + 3 * n] << 8 | d[p + 3 + 3 * n]
+            tiles = (pointer >> 11) * 0x4000 + (pointer & 0x1FF) * 0x20
+            px = {}
+            x = y = 0
+            for i in range(sprites):
+                y, x = y + step(d[layout]), x + step(d[layout + 1])
+                layout += 2
+                raw = np.frombuffer(d[tiles + 32 * i:tiles + 32 * i + 32], np.uint8).reshape(16, 2)
+                bits = np.unpackbits(raw, axis=1).reshape(16, 2, 8)
+                for (v, u), c in np.ndenumerate(bits[:, 0] + 2 * bits[:, 1]):
+                    if c:                                   # their palette is $6c: 1 is black, 3 white
+                        px.setdefault((-1 - x - u if mirrored else x + u, y + v), 4 - int(c))
+            out.append(px)
+        return out
+
     def cells(self, at):
         """Width, height and tile numbers: the last number again, one less, one more, or a new one."""
         width, height = self.data[at:at + 2]

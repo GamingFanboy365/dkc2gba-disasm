@@ -88,26 +88,7 @@ MAX_SPRITES = 28                        # of 40: the Kong needs up to 12
 def pictures(rom, name):
     """Each picture of a keeper: {(x, y) from the point stood on: letter}."""
     (bank, addr), mirrored, _, _, _, colour, _ = KEEPERS[name]
-    at = lambda b, a: b * 0x4000 + a - 0x4000
-    d, p = rom.data, at(bank, addr)     # number of pictures; for each: sprites, tiles (packed far pointer); steps y, x
-    step = lambda v: v - 256 if v > 127 else v
-    count = d[p]
-    layout, out = p + 1 + 3 * count, []
-    for n in range(count):
-        sprites, pointer = d[p + 1 + 3 * n], d[p + 2 + 3 * n] << 8 | d[p + 3 + 3 * n]
-        tiles = at(pointer >> 11, 0x4000) + (pointer & 0x7FF) * 0x20 - (0x4000 if pointer & 0x7FF >= 0x200 else 0)
-        px = {}
-        x = y = 0
-        for i in range(sprites):
-            y, x = y + step(d[layout]), x + step(d[layout + 1])
-            layout += 2
-            raw = np.frombuffer(d[tiles + 32 * i:tiles + 32 * i + 32], np.uint8).reshape(16, 2)
-            bits = np.unpackbits(raw, axis=1).reshape(16, 2, 8)
-            for (v, u), c in np.ndenumerate(bits[:, 0] + 2 * bits[:, 1]):
-                if c:                   # their palette is $6c: 1 is black, 3 white
-                    px.setdefault((-1 - x - u if mirrored else x + u, y + v), 4 - int(c))
-        out.append(colour(n, px))
-    return out
+    return [colour(n, px) for n, px in enumerate(rom.sprites(bank, addr, mirrored))]
 
 
 def in_room(rom, name, room, weight):
