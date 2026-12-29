@@ -40,12 +40,25 @@ def hold(layers, h, w):
 
 
 def galleon(layers, h, w):
-    """Glimmer's Galleon: the same planks with lanterns, one every 72 pixels, through green water. The picture on the
-    GBA is this one, half of it covered by the colour of the water."""
+    """Glimmer's Galleon: the same planks with lanterns, one every 72 pixels, without the colour of the water (levels_convert.py,
+    galleon)."""
     layer = layers[219]
     p = layer.rgb[:240, :288].copy()
     p[~layer.mask[:240, :288]] = PORTHOLE
     return repeat(p, h, w)
+
+
+def few_tones(pic, mask, n):
+    """Paints pic with n colours of its own, those that lie best among all in mask"""
+    px = pic[mask].astype(np.float32) @ SEE
+    some = np.random.default_rng(1).choice(len(px), 4000)
+    c = np.percentile(px, np.arange(n) * 100 // max(n - 1, 1), 0).astype(np.float32)
+    for _ in range(20):
+        i = nearest(px[some], c)[0]
+        c = np.stack([px[some][i == k].mean(0) if (i == k).any() else c[k] for k in range(n)])
+    out = pic.copy()
+    out[mask] = np.clip((c @ UNSEE)[nearest(px, c)[0]], 0, 255)
+    return out
 
 
 def forest(layers, h, w):
@@ -58,7 +71,8 @@ def forest(layers, h, w):
     y = np.arange(h) - h
     # their last lines are at the bottom when the view is, and upwards they go on mirrored
     at = np.where(y + 216 < 0, -1 - (y + 216), y + 216)
-    out = far.rgb[at][:, x]
+    # the mist has many soft tones: with only 4 colours in a tile that would show as squares
+    out = few_tones(far.rgb, far.mask, 4)[at][:, x]
     at = np.where(y + 244 < 0, -1 - (y + 244), y + 244)
     mask = near.mask[at]
     out[mask] = near.rgb[at][mask]
@@ -111,10 +125,9 @@ BACKDROPS = {222: sky_and_sea, 229: clouds, 219: hold, 225: crystals, 214: volca
 # from back to front. 72: the plants of Krockhead Klamber that one climbs
 SCENERY = {72: (335, 334)}
 SPRITES = Gba()
-# rooms with this palette are full of green water, which the GBA lays over the picture: (part of the picture, colour added)
+# the rooms of Glimmer's Galleon have this palette
 GALLEON_PALETTE = 0x165
 PORTHOLE = 100, 215, 160
-WATER_COLOUR = 0.53, (2, 30, 8)
 
 
 def flat_picture(room):
@@ -144,8 +157,6 @@ def flat_picture(room):
                 x, y = actor["x"] + x, actor["y"] + y
                 if 0 <= x < ww and 0 <= y < hh:
                     out[y, x], own[y, x] = [c * 255 // 31 for c in colours[v]], True
-    if room.palette_id == GALLEON_PALETTE:
-        out = out * WATER_COLOUR[0] + WATER_COLOUR[1]
     return np.round(out / 255 * 31).astype(np.uint8), front, own
 
 

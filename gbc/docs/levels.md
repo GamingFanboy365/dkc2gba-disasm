@@ -2,7 +2,7 @@
 
 `dkc2/tools/levels_convert.py outdir room...` turns rooms of the GBA game into
 levels for the engine. `dkc2/levels.mk` runs it for the rooms in
-`LEVELS_ROOMS`: the levels of worlds 1 and 2 (1-12) and their bonus and warp
+`LEVELS_ROOMS`: the levels of worlds 1 to 3 (1-19) and their bonus and warp
 rooms. Everything it makes goes to `build/gen/levels/`.
 
 | File | Holds |
@@ -39,7 +39,9 @@ That starts level $21; the Kong can be moved after about 200 frames. World 1:
 $21 Pirate Panic, $01 Mainbrace Mayhem, $04 Gangplank Galley, $13 Lockjaw's
 Locker, $03 Topsail Trouble, $23 Krow's Nest. World 2: $0C Hot-Head Hop, $10
 Kannon's Klaim, $05 Lava Lagoon, $0E Red-Hot Ride, $15 Squawks's Shaft, $24
-Kleever's Kiln.
+Kleever's Kiln. World 3: $06 Barrel Bayou, $07 Glimmer's Galleon, $08 Krockhead
+Klamber, $09 Rattle Battle, $0A Slime Climb, $0D Bramble Blast, $25 Kudgel's
+Kontest.
 
 For a star barrel or a bonus room name the start itself. Take the address of
 `DKC2_Entrance_RoomNNN_Start` or `_Star` from `dkc2.sym` and poke it, low byte
@@ -70,7 +72,26 @@ early where he leaves the room by an exit, its goal or because time is up. If `m
 
 A sky or far background is drawn by the function that `BACKDROPS` in
 `levels_picture.py` names for its map number. Without one it is black; those of
-worlds 1 and 2 are there.
+worlds 1 to 3 are there.
+
+An entry point below a deck, through which the GBA lets the Kong jump in (rooms
+105, 167, 168), is moved up onto the deck.
+
+### World 3
+
+From the GBA's table of bonus rooms (`gBonusRooms`), in its order:
+
+| Room | Bonus rooms | Others |
+|---|---|---|
+| 13 Barrel Bayou | 97, 96 | |
+| 14 Glimmer's Galleon | 98, 99 | 168, the deck with the goal: room 14 has none of its own |
+| 15 Krockhead Klamber | 100 | |
+| 16 Rattle Battle | 101, 103, 104 | 102, where the Kongs become Rattly |
+| 17 Slime Climb | 106, 105 | |
+| 18 Bramble Blast | 107, 108 | |
+| 19 Kudgel's Kontest | | |
+
+103 has the colours of Slime Climb but belongs to Rattle Battle.
 
 ## Objects
 
@@ -114,8 +135,8 @@ In World 1 these are 2, 4, 5, 69, 71, 76 and 79.
 
 ## Water with a surface
 
-Lockjaw's Locker (4) and its two side rooms (76, 77) have a water surface that
-moves. It does not come from zones but from actors of class 44, WaterArea: the
+Lockjaw's Locker (4) and its two side rooms (76, 77), Lava Lagoon (9) and Slime
+Climb (17) have a water surface that moves. It does not come from zones but from actors of class 44, WaterArea: the
 first one sets the surface at the start, the others move it when the leading
 Kong gets to one side of them. Room 4 starts dry (surface at 1166, the Kong
 falls from y 1 to the ground at 1126) and is flooded in steps.
@@ -144,7 +165,8 @@ nothing in the first game's own code for walking and swimming:
 
 The picture below the surface is darker and bluer. The converter writes a
 second set of 8 palettes behind the first (`under_water`; the colours are a
-guess, the GBA draws waves and a lighter surface instead). Both lie in
+guess, the GBA draws waves and a lighter surface instead). Slime Climb's are
+green (`SLIME_WATER`), measured in pictures of the GBA game. Both lie in
 `wBGPalettesOut`, so fades work on both. An LCD interrupt at the line above the
 surface loads the second set, which takes the three or four lines from there
 on, and one at line 152 the set for the top of the next picture
@@ -174,8 +196,17 @@ One trigger is looked at per frame. In the JSON the same is in `water`:
 `start` by entry number, `triggers` as a list.
 
 Which start belongs to which WaterArea was guessed from the distance between
-them. Not made: Klomps slowed down under water, the Lockjaws that a trigger can
-call (bit 6; no trigger of Worlds 1 and 2 has it).
+them. Not made: Klomps slowed down under water, the Snapjaw that a trigger calls
+(bit 6). Of worlds 1 to 3 only Slime Climb has him, and there all WaterAreas
+do, those at the start too: he is always there. The GBA makes him an actor of
+class 124 at the leading Kong's x and 180 pixels below the top of the view, and
+moves him up to that line when he is lower (`WaterArea_SpawnLockjaw`).
+
+A table with 16 triggers is the most (`wWaterAwake`); Slime Climb has 15.
+
+The swamp of the bayou rooms (13, 15, 19, 96, 97, 100) is no such water. Who
+falls in is lost, on the GBA with a splash (`Room_HasWaterPit`), here below the
+picture like in any pit.
 
 When the leading Kong gets into the water (12 pixels deep) or out of it, a
 splash stands on the surface and `SFX_DKC2_SPLASH` is heard. Only his: barrels
@@ -199,6 +230,28 @@ Clapper, a seal, cools it. As on the GBA (`LavaLagoonFx_Draw`):
 stay so, to try the level without him. The warp room 88 looks hot but does not
 hurt, on the GBA too.
 
+### Glimmer's Galleon: dark and light
+
+Rooms 14, 98 and 99 are under water up to the top, so they have no surface but
+the kind of level $07. On the GBA green water covers the picture and it is dark,
+but for a cone of light before Glimmer once he is along
+(`GlimmersGalleonFx_Draw`). Here the palettes of the whole view change, in 9 steps
+4 frames apart: `galleon` in the converter mixes the colours of the dark and of
+the lit part, measured in pictures of the GBA game (0.53 and 0.90 of the picture
+and some green).
+
+**`wRoomLight`** (byte) is the hook: the number of frames for which there is light.
+Glimmer is to set it to 2 or more in every frame in which he is there and lit;
+when nobody does, it gets dark again. The rooms start dark. Only in these three
+rooms may it be written: it is the same byte as `wWaterCool`. Tried by poking it.
+
+The table of such a room has `WATER_IS_LIGHT` ($FEFF) where others have the first
+entry point; its first word leads to the 9 sets of palettes. `wWaterY` is far
+above the room there, so fish are never held back by a surface.
+
+A cone would need other palettes within a line of the screen, for which there is
+no time, or 4 palettes for the dark and 4 for the light in place of 8.
+
 ## How the picture is made
 
 Playfield layers and backdrop are painted into one flat picture, with the
@@ -207,6 +260,24 @@ of 4 colours; an average colour that is off counts three times, because it
 shows as a square. Tiles that look alike are merged. Tiles in front of the
 Kongs do without colour 0, which is transparent there. A room lower than the
 screen is continued by its reflection.
+
+A room with more than 4095 tiles gets fewer in the least visible place
+(`fewer_edges`): a tile at the edge of the playfield is there once for every
+part of the background behind it, and of those some take the background of
+another one that looks alike. What the playfield shows does not change. Only
+then are tiles merged as elsewhere. Two rooms need it:
+
+| Room | Tiles | Now | |
+|---|---|---|---|
+| 16 Rattle Battle | 4990 after merging | 4024 | rigging and ship's edge before the sky |
+| 18 Bramble Blast | 9702 | 3802 | thorns before brambles and clouds |
+
+The bayou's mist is painted with 4 colours (`few_tones`): its many soft tones
+turned into squares.
+
+Krockhead Klamber's 21 plants (class 72) are part of its picture (`SCENERY`):
+stalk and foot, 137 pixels upwards from the placement. As objects they would
+take 12 sprites each.
 
 Rooms with the same palette and tiles in the GBA game (Pirate Panic, Gangplank
 Galley and their bonus rooms, for instance) share palettes, tiles and blocks
@@ -223,7 +294,7 @@ come near. `UpdateMapScroll` keeps a window of 24x21 tiles around the screen:
   which are free, and a ring of tiles still to copy.
 - Odd tile numbers go to VRAM bank 1, even ones to bank 0. The converter
   numbers them so that no window needs more than 255 in either, and stops if
-  that fails. World 1 needs at most 238.
+  that fails. Worlds 1 to 3 need at most 251 (room 108).
 - Tiles are copied in VBlank by general DMA, and by HBlank DMA if there are
   too many or time is left. The map cells follow in the next VBlank. Two tiles
   of each VRAM bank may wait for that VBlank too, but only once: one with a new
@@ -314,7 +385,7 @@ screen, frame by frame, away from the limits):
 
 Banks: $CC data; part of $57 the water; tiles, blocks, terrain and maps in
 `RUNS` of `levels_convert.py`: $76-$7D, $81-$8A, $90-$9F, $A6-$AE, $B0-$CB,
-$CD-$DF and $E0-$EB, 102 banks. Most of them held the first game's
+$CD-$DF and $E6-$EB, 96 banks ($E0-$E5 are the objects' and sprites'). Most of them held the first game's
 levels, which are left out of this build (`IF !DEF(DKC2)`), with the part of
 bank $04 that names them: level table, entrances, level descriptions, map
 headers. $EC is kept for the maps, $A2 has the rooms' lists of objects.
@@ -332,18 +403,17 @@ rooms; not the shops, maps, race courses and dogfights), in banks of 16 KB:
 |---|---|---|---|---|---|
 | 1 | 17.3 | 15.2 | 1.3 | 3.7 | 37.5 |
 | 2 | 14.9 | 14.2 | 1.4 | 4.2 | 34.7 |
-| 3 | 16.2 | 20.7 | 2.0 | 4.1 | 43.0 |
+| 3 | 27.0 | 27.0 | 2.2 | 5.1 | 61.3 |
 | 4 | 9.7 | 21.3 | 2.4 | 3.5 | 36.9 |
 | 5 | 12.2 | 21.0 | 2.3 | 5.0 | 40.5 |
 | 6 | 7.1 | 14.2 | 2.1 | 6.7 | 30.1 |
 | 7 and Lost World | 17.8 | 19.3 | 2.1 | 6.4 | 45.6 |
-| all | 95 | 126 | 14 | 34 | 268 |
+| all | 106 | 132 | 14 | 35 | 287 |
 
-Worlds 3 to 7 are without their far backgrounds here. World 2 grew by 38% with
-them; if the others do too (a guess), 74 banks more, about 340. Gaps where
-something does not fit into the rest of a run come on top: worlds 1 and 2 take 74
-banks instead of 72. The levels have 102 banks of the ROM of 4 MiB, and 28 of
-them are free.
+Worlds 4 to 7 are without their far backgrounds here. World 2 grew by 38% with
+them and world 3 by 42%; if the others do too (a guess), 61 banks more, about 350.
+Gaps where something does not fit into the rest of a run come on top: worlds 1 to
+3 take 136 banks instead of 134.
 
 What could be saved:
 
@@ -365,14 +435,18 @@ The maps are packed already; unpacking takes 0.05 s in the largest rooms of
 worlds 1 and 2 and 0.11 s in Rickety Race (counted from the code's cycles at
 double speed, like the other times).
 
-All of this together leaves about 165 banks without the backgrounds (of 102): too
-much for 4 MiB. So the way is **a ROM of 8 MiB**; the quarters are the next thing to
-do if that gets tight too (102 + 256 banks for about 340 and the gaps).
+All of this together leaves far more than the 96 banks of a ROM of 4 MiB. So the way
+is **a ROM of 8 MiB**. It has 96 + 256 = 352 banks for about 350 and the gaps: the
+quarters have to be made on the way, at the latest for world 6 or 7.
 
 ### 8 MiB
 
-`make dkc2` makes a ROM of 8 MiB with world 2's rooms in banks $100 and up.
-`make dkc2 LEVELS_8MIB=` still makes one of 4 MiB, as long as the rooms fit.
+`make dkc2` makes a ROM of 8 MiB. The rooms go to the banks below $100 in the order
+of `LEVELS_ROOMS` until these are full (`choose_half`, `LOWER_BANKS`), themes that
+find no place there to $100 and up. So new worlds go to the upper half by
+themselves. Now 89 of the 96 lower banks are in use and 47 of the 256 upper ones,
+209 of which are free. `make dkc2 LEVELS_8MIB=` makes a ROM of 4 MiB; it stops with
+"no room" since world 3 is there, unless rooms are taken out.
 
 - The bank's ninth bit is a register of its own (`rROMB1`). Bit 7 of the flags in
   a map header says that the room's tiles, blocks, terrain and maps are all in
@@ -393,20 +467,13 @@ do if that gets tight too (102 + 256 banks for about 340 and the gaps).
   it names in room 7 changes with a single frame's delay, in both). Speed in six
   levels: at most 1 frame of 1180 lost.
 
-For all worlds change `LOW_ROOMS` in `levels_convert.py`: these rooms stay in the
-lower half. Worlds 1 and 2 fit there and leave 28 banks. It will be tight: with
-backgrounds worlds 3 to 7 want about 270 banks by the guess above, before gaps,
-and 256 + 28 are there. So world 3 may have to be shared out between the halves,
-or the quarters be made.
-
 More could be freed below $100: in banks $0B, $0C, $06 and $80 the first game's
 object lists, camera regions and object palettes of levels are named by nothing
 any more.
 
 Rooms the converter stops at: more than 4096 blocks in Hornet Hole (20),
 Target Terror (21), Bramble Scramble (22), Rickety Race (23), Haunted Hall
-(28), Screech's Sprint (40) and Klobber Karnage (44); more than 4095 tiles in
-Rattle Battle (16).
+(28), Screech's Sprint (40) and Klobber Karnage (44).
 
 ## Jumps
 
@@ -426,7 +493,13 @@ side, 24 up) is a guess.
 | 74 Gangplank Galley, second bonus room | from the hook at 23,169 to the one at 104,125: needs 2 pixels more than the limits; the GBA's jump is enough |
 | 78 Topsail Trouble, first bonus room | from the ground at 284,224 up to 324,150: 74 high. The GBA's jump is too low for it too; Rattly stands at the start |
 
-No way was found in 4 and 76, where he swims. 6, 67, 72, 73, 75 and 77 have no goal of this kind.
+| 13 Barrel Bayou | from the ground at 7924,196 to the barrel that shoots at 8068,234: played by script, a running jump ends 12 pixels short, one out of a roll gets there. The other eight that `levels_jumps.py` names were done with running jumps by script |
+| 101 Rattle Battle, first bonus room | 96 and 194 pixels up: it is Rattly's room |
+| 107 Bramble Blast, first bonus room | from the ground at 108,420 to the barrel at 180,352: 10 pixels more than the limits; done by script |
+
+No way was found in 4 and 76, where he swims. In 15, 16, 17, 103 and 108 none was
+found either: `levels_jumps.py` does not know the plants, Rattly, water that rises
+and flights that change their direction. 14, 98 and 99 are swum. 6, 67, 72, 73, 75 and 77 have no goal of this kind.
 
 Just within the limits, so a place to look at first when the hooks work:
 
@@ -442,6 +515,12 @@ Just within the limits, so a place to look at first when the hooks work:
 - Pictures of rooms 1-5 at eight or more places along the way, of the star
   barrels, and of the start of all twenty rooms.
 - `levels_check.py` on all rooms of World 1: no wrong tile, no wrong height.
+- World 3: `levels_check.py` on all 21 rooms: no wrong tile, and only in room 14 two
+  heights that are off by one, where a swimming Kong is not drawn to the ground. The
+  start of every room, 26 more places in rooms 13-18 and the star barrels of 13,
+  16 and 17 were looked at. Beside pictures of the GBA game: rooms 13-18, 99, 105 and
+  168. Slime Climb's water rose to seven heights in turn, with the Kong led by
+  script. In 1080 frames of running or swimming, in five levels, at most 5 were lost.
 - Water, by script with screenshots: the dry start of Lockjaw's Locker, falling
   in, swimming, jumping out onto the first crates, eight of its nine triggers,
   the water reaching a standing Kong, a Kong with a barrel and one with his
@@ -456,8 +535,10 @@ the water.
 - No parallax: sky and playfield scroll as one.
 - Pits are only in the JSON (ropes and hooks: `objects.md`). Below the picture a
   Kong dies by the engine's own rule.
-- Of worlds 3 to 7 only the converter was run; their far backgrounds have no
+- Of worlds 4 to 7 only the converter was run; their far backgrounds have no
   `BACKDROPS` function yet.
+- Rattle Battle's rigging in the very front, and the dark clouds before Slime Climb's
+  bonus rooms, are left out like the rigging of world 1.
 
 ## World 2, Crocodile Cauldron
 
