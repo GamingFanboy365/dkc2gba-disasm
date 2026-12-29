@@ -170,6 +170,9 @@ Dkc2_BounceOrHurt::
 	cp HIT_STOMP
 	jr nz, .hurt
 	rst_farcall BouncePlayer
+	; he can be bounced on without end: no extra lives for it
+	xor a
+	ld [wPlayer + PLAYER_BOUNCES], a
 	ret
 
 .hurt:
