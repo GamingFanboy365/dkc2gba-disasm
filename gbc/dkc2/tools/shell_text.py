@@ -5,6 +5,8 @@ DKC2 (USA) has English only and the DKC2 build never leaves language 0, so the o
 A shop's text box shows three lines of 18 letters. LoadTextString writes at most 31 lines, and the box goes on by four
 lines at a time, so a page is three lines and an empty one.
 """
+import re
+
 import text
 
 NAMES_COLUMNS = 10                  # sprites on one line
@@ -16,11 +18,11 @@ FLY = "A: Fly!\nB: Go back"
 NO_QUIZ = "(There is no quiz\nin this version.)"
 
 # groups 0 to 14: d for LoadTextString and LoadRandomText is twice the number (dkc2/shell_shop.asm uses them).
-# An entry is a list of string numbers, (number, pages to take) or text of our own.
+# An entry is a list of string numbers, (number, sentences to take) or text of our own.
 GROUPS = {
     0: [[296], [297], [298]],                                       # Cranky: welcome
     1: [[341], [342], [343], [344], [345]],                         # Cranky: hints for World 1 (chosen by their wording)
-    2: [[(698, 1)]],                                                # Wrinkly: first visit
+    2: [[(698, 3)]],                                                # Wrinkly: first visit
     3: [[699], [700], [701], [702], [703], [704], [706]],           # Wrinkly: later
     4: [[(412, 2), NO_QUIZ]],                                       # Swanky: first visit
     5: [[94, NO_QUIZ]],                                             # Swanky: later
@@ -55,10 +57,10 @@ def box_text(strings, parts):
             pages.append(lines + [""] * (BOX_LINES - len(lines)))
             continue
         number, take = part if isinstance(part, tuple) else (part, None)
-        for page in strings[number].split("\f")[:take]:
-            lines = wrap(page, BOX_COLUMNS)
-            for i in range(0, len(lines), BOX_LINES):
-                pages.append((lines[i:i + BOX_LINES] + [""] * BOX_LINES)[:BOX_LINES])
+        sentences = re.split(r"(?<=[.!?])\s+", strings[number])
+        lines = wrap(" ".join(sentences[:take]), BOX_COLUMNS)
+        for i in range(0, len(lines), BOX_LINES):
+            pages.append((lines[i:i + BOX_LINES] + [""] * BOX_LINES)[:BOX_LINES])
     if len(pages) > MAX_PAGES:
         raise SystemExit("string %s: %d pages, at most %d fit" % (parts, len(pages), MAX_PAGES))
     if len(pages) == 1:

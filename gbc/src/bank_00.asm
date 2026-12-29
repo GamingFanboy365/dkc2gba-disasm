@@ -822,7 +822,11 @@ State_EnterShop::
 	call FillMemory
 	ld de, wWRAMX
 	ld hl, $1c00
+IF DEF(DKC2)
+	ld bc, $003f                               ; see LoadTextString
+ELSE
 	ld bc, $0023
+ENDC
 	call HDMACopy
 	ld a, $01
 	ldh [hObjectRunMask], a
@@ -1080,7 +1084,11 @@ LoadTextString::
 	res 3, [hl]
 	ld de, wWRAMX
 	ld hl, $1c00
+IF DEF(DKC2)
+	ld bc, $003f                               ; all 32 rows: some of DKC2's lines are long
+ELSE
 	ld bc, $0023
+ENDC
 	call HDMACopy
 	ld hl, rSTAT
 	set 3, [hl]
