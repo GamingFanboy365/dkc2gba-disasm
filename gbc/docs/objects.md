@@ -26,16 +26,17 @@ full-size levels.
 |---|---|---|
 | 4-9 ExtraLifeBalloon | DKC1 balloons | stands in its place, seen |
 | 10-13 KongLetter | DKC1 letters | stands in its place, seen |
-| 14 StarBarrel | DKC1 StarBarrel | stands in its place, seen; restart from it untried |
+| 14 StarBarrel | DKC1 StarBarrel | restart from it, seen |
 | 17, 18 DkBarrel | DKC1 barrels (`ObjInit_Barrel_9`, `_DKBarrel_2`) | 17 lifted, carried and thrown, seen; 18 in place |
 | 19 Barrel | DKC1 barrel | lifted and carried, seen |
-| 20 Crate | `Init_Crate` | lifted, seen; hitting something with it untried |
+| 20 Crate | `Init_Crate` | lifted, breaks a wall, seen |
 | 42 Cannonball | `Init_Cannonball` | carried and thrown, seen |
-| 73 KongCannon | `Dkc2_TouchKongCannon` | the Kong gets in, seen; loading it with a cannonball untried |
+| 73 KongCannon | `Dkc2_TouchKongCannon` | takes a cannonball, then the Kong, seen |
 | 45 TreasureChest | `Init_Chest` | thrown, opened on a red Zinger, seen |
 | 16 BonusBarrel | `Dkc2_TouchBonusBarrel` | leads there; time over and Kremkoin lead back, seen |
 | 30 WarpBarrel, 37 exit | `Dkc2_GoToRoom`, DKC1 ReturnExit | seen in rooms 67, 72 and 77 (way back: 67) |
-| 57, 58 BreakableWall | `Dkc2_TouchWall` | untried |
+| 28 RoomWarp28 | `Dkc2_TouchOpenWay` | open to a Kong on the ground or an animal, seen |
+| 57, 58 BreakableWall | `Dkc2_TouchWall` | Rambi, Enguarde or a thrown thing breaks it, then an open way, seen |
 | 34, 35, 38 barrel cannons | DKC1 BarrelCannon | auto and arrow barrels, seen |
 | 41 Hook | `Init_Hook` | seen |
 | ropes (zones 5, 7) | `Dkc2_Ropes` | both, up, down and sideways, seen |
@@ -44,15 +45,15 @@ full-size levels.
 | 85, 86, 87, 88 Kremkoin, BananaCoin, DkCoin, GoldenFeather | `Dkc2_TouchItem` | Kremkoin taken; the others in place |
 | 95 LevelTarget | `Dkc2_LevelTarget` | prize and end of the level, seen in room 1 |
 | bananas | `Dkc2_Bananas` | seen; hidden ones (15) missing |
-| 89-91 Zinger, red Zinger | `Dkc2_Flyer` | in place and flying; attacks untried |
+| 89-91 Zinger, red Zinger | `Dkc2_Flyer` | hurts, seen; a barrel on the yellow one untried |
 | 96, 97 Neek | `Dkc2_Walker` | rolled through, jumped over, hit by a barrel, seen |
-| 98 Klobber | `Dkc2_Klobber*` | wakes and pushes, seen; back into the barrel untried |
+| 98 Klobber | `Dkc2_Klobber*` | wakes, pushes, back into the barrel, thrown in it, seen |
 | 102, 103 Klomp | `Dkc2_Klomp` | rolled through, hit by a thrown partner, seen |
-| 104, 105 ClickClack | `Dkc2_TouchClickClack` | walks, falls on its back when stomped, seen; throwing it untried |
-| 106, 107 Kruncha | `Dkc2_Kruncha` | a roll does not defeat it, seen; barrel untried |
+| 104, 105 ClickClack | `Dkc2_TouchClickClack` | walks, falls on its back when stomped, thrown, seen |
+| 106, 107 Kruncha | `Dkc2_Kruncha` | a roll does not defeat it, a chest does, seen |
 | 112 Klinger | `Dkc2_Klinger*` | seen |
 | 114, 115 Flitter | `Dkc2_Flyer` | stomped, seen |
-| 122, 123 Flotsam, 125 Lockjaw, 135 Shuri | `Dkc2_Flyer`, `Dkc2_Lockjaw`, `Init_Shuri` | swim, Flotsam hurts, seen; the others' contact and Enguarde's stab untried |
+| 122, 123 Flotsam, 125 Lockjaw, 135 Shuri | `Dkc2_Flyer`, `Dkc2_Lockjaw`, `Init_Shuri` | swim and hurt; Enguarde defeats Lockjaw and Shuri when he faces them (DKC1's rule), seen |
 | 133 Kaboing | `Dkc2_Kaboing*` | hops, rolled through, seen |
 | 23 Rattly and his crate, 65 no-animal sign, 168 message scroll | - | missing |
 | 203 Krow, 204 KrowEgg | `Dkc2_Krow*`, `Dkc2_Egg*` | won and lost from start to end, seen |

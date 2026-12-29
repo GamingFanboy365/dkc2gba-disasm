@@ -336,7 +336,9 @@ class Converter:
             if cls == 37:
                 simple("ObjInit_ReturnExit")
                 return
-            base = {16: "Init_BonusBarrel", 30: "Init_WarpBarrel", 73: "Init_KongCannon"}.get(cls, "Init_Wall")
+            base = {16: "Init_BonusBarrel", 28: "Init_OpenWay", 30: "Init_WarpBarrel", 73: "Init_KongCannon"}.get(cls, "Init_Wall")
+            if cls in (28, 57, 58):
+                y += 20                               # from the GBA's middle to the bottom of the box
             to, entry = p[0], p[1]                    # entry: where the Kongs come back to, in this room
             self.ways.append((to, entry))
             more = [("obj_byte", "D2_B", to), ("obj_byte", "D2_B + 1", entry)]

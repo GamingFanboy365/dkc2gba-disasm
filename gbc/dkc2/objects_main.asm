@@ -155,10 +155,37 @@ Dkc2_FaceMovement::
 Dkc2_TouchSoftEnemy::
 	call Dkc2_IsHitForSure
 	jr nz, Dkc2_HitByObject
-	far_call CheckPlayerAttack
+	call Dkc2_CheckAttack
 	ret nc
 	rst_farcall BouncePlayer
 	jr Dkc2_Defeat
+
+; Carry = the player defeats the enemy; if not, he may have been hurt.
+; Enguarde defeats what he faces, as in DKC1 (Fish_HandleContact).
+Dkc2_CheckAttack:
+	ld a, [wPlayer + PLAYER_ANIMAL]
+	cp $28
+	jr z, .enguarde
+	far_call CheckPlayerAttack
+	ret
+
+.enguarde:
+	field OBJ_X
+	ld a, [wPlayer + OBJ_X]
+	sub [hl]
+	inc l
+	ld a, [wPlayer + OBJ_X + 1]
+	sbc a, [hl]
+	rrca
+	rrca
+	ld hl, wPlayer + OBJ_OAM_ATTR
+	xor [hl]
+	and $20
+	scf
+	ret nz
+	rst_farcall HurtPlayer
+	or a
+	ret
 
 ; zero flag clear = an object touches the enemy, or an invincible player
 Dkc2_IsHitForSure:
@@ -632,11 +659,18 @@ ObjInit_ClickClack_Back:
 	obj_touch Dkc2_TouchClickClackBack
 	obj_byte OBJ_COLLISION, $04
 	obj_byte D2_THROW, THROW_CLICKCLACK
+	obj_byte D2_B, 0
 	obj_byte OBJ_KIND, $00
 	obj_end
 
 Dkc2_ClickClackBack::
 	call Dkc2_MoveOnTerrain
+	field D2_B ; frames since a Kong stood against it
+	ld a, [hl]
+	or a
+	jr z, .nobody_near
+	dec [hl]
+.nobody_near:
 	call Dkc2_Timer
 	jr nz, .draw
 	; it hops back on its feet
@@ -683,10 +717,20 @@ Dkc2_TouchClickClackBack::
 	jp nz, Dkc2_HitByObject
 	call Dkc2_GetPlayerHit
 	or a ; HIT_NONE
-	jp nz, .hit
+	jr nz, .hit
+	set_byte D2_B, 6
 	jp Dkc2_TouchPickUp
 
 .hit:
+	; He stood or walked against it just now: then the roll that B has started
+	; is not meant as one, and he picks it up.
+	cp HIT_STOMP
+	jr z, .defeat
+	field D2_B
+	ld a, [hl]
+	or a
+	jp nz, Dkc2_TouchPickUp
+.defeat:
 	; the hop it was turned over with still lifts it: not twice in one jump
 	field D2_TIMER
 	ld a, [hl]
@@ -702,8 +746,38 @@ Dkc2_TouchClickClackBack::
 ; carrying, throwing, putting down) is that of the barrels: Barrel_Touch in
 ; bank 9 and dkc2/kongs_barrels.asm.
 
+; Klobber's barrel. In the Kong's hands it is one of DKC1's wooden barrels, and
+; has their colours.
+Dkc2_TouchKlobberBarrel::
+	call Dkc2_PickUp
+	ret nc
+	rst_farcall Dkc2_SetBarrelPalette
+	ld hl, ObjInit_Klobber_Carried
+	jp ApplyObjInit
+
+ObjInit_Klobber_Carried:
+	obj_handler Barrel_Carried
+	obj_word OBJ_TOUCH_HANDLER, Barrel_Touch
+	obj_byte OBJ_COLLISION, $00
+	obj_byte OBJ_HITBOX, $07
+	obj_word OBJ_ANIM, OBJGFX_BARREL_CARRIED
+	obj_byte OBJ_ANIM_TIMER, 0
+	obj_byte BARREL_TYPE, $01
+	obj_byte BARREL_FRAGILE, $01
+	obj_end
+
 ; Touch routine of one lying around: picked up as DKC1's barrels are.
 Dkc2_TouchPickUp::
+	call Dkc2_PickUp
+	ret nc
+	ld hl, ObjInit_Throwable_Carried
+	call ApplyObjInit
+	ld a, $02
+	call Dkc2_SetThrowAnim
+	jp MarkObjectSpawnDone
+
+; Carry = the player has taken the object that he touches.
+Dkc2_PickUp:
 	ld hl, hContactObject
 	ld a, [hli]
 	or [hl]
@@ -711,8 +785,6 @@ Dkc2_TouchPickUp::
 	ldh a, [hJoyHeld]
 	bit 1, a
 	ret z
-	and $30
-	ret nz
 	ld a, [wPlayer + PLAYER_HOLD_KIND]
 	or a
 	ret nz
@@ -727,11 +799,8 @@ Dkc2_TouchPickUp::
 	ld a, c
 	ld [hli], a
 	ld [hl], b
-	ld hl, ObjInit_Throwable_Carried
-	call ApplyObjInit
-	ld a, $02
-	call Dkc2_SetThrowAnim
-	jp MarkObjectSpawnDone
+	scf
+	ret
 
 ; Animation scripts by D2_THROW: lying there, in the hands or thrown
 Dkc2_ThrowAnims:
@@ -1036,7 +1105,7 @@ Dkc2_KlobberWithdraw::
 
 ObjInit_Klobber_InBarrel:
 	obj_handler Dkc2_KlobberBarrel
-	obj_word OBJ_TOUCH_HANDLER, Barrel_Touch
+	obj_touch Dkc2_TouchKlobberBarrel
 	obj_byte OBJ_COLLISION, $08
 	obj_byte OBJ_KIND, $0c
 	obj_byte OBJ_HITBOX, $07
