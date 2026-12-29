@@ -22,6 +22,13 @@ SECTION "DKC2 bonus rooms", ROMX, BANK[$fa]
 
 ; At the start of a level, from Dkc2_SpawnHUD.
 Dkc2_SpawnRoomThings::
+	ld a, [sLevelObjState + $fd]
+	cp DKC2_ROPES_STATE
+	ld a, DKC2_OBJ_MORE_BANK
+	jr nz, .got_bank
+	ld a, [sLevelObjInit + $fd]
+.got_bank:
+	ld [wObjMoreBank], a
 	call Dkc2_SpawnBonusRoom
 	rst_farcall Dkc2_SpawnRopes
 	rst_farcall W3_SpawnSnapjaw
