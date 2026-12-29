@@ -334,7 +334,7 @@ Init_Bananas::
 	obj_byte OBJ_COLLISION, $00
 	obj_end
 
-; The lists of the rooms, DKC2_LevelObjects_RoomNNN
+; What the lists of the rooms point to. The lists themselves: dkc2/levels_data.asm
 INCLUDE "build/gen/objects/levels.inc"
 
 IF DEF(DKC2_OBJECTS_TEST)

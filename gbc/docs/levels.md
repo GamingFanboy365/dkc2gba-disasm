@@ -37,7 +37,9 @@ run 350
 
 That starts level $21; the Kong can be moved after about 200 frames. World 1:
 $21 Pirate Panic, $01 Mainbrace Mayhem, $04 Gangplank Galley, $13 Lockjaw's
-Locker, $03 Topsail Trouble, $23 Krow's Nest.
+Locker, $03 Topsail Trouble, $23 Krow's Nest. World 2: $0C Hot-Head Hop, $10
+Kannon's Klaim, $05 Lava Lagoon, $0E Red-Hot Ride, $15 Squawks's Shaft, $24
+Kleever's Kiln.
 
 For a star barrel or a bonus room name the start itself. Take the address of
 `DKC2_Entrance_RoomNNN_Start` or `_Star` from `dkc2.sym` and poke it, low byte
@@ -62,8 +64,9 @@ early where he leaves the room by an exit, its goal or because time is up. If `m
 1. Its number in `LEVELS_ROOMS` (`dkc2/levels.mk`).
 2. A line `level RoomNNN, kind, song` in `dkc2/levels_data.asm`; kind $07 is
    under water.
-3. Its label in the empty object lists there, and, if a level number leads to
-   it, a line in `DKC2_LevelTable`.
+3. If a level number leads to it, a line in `DKC2_LevelTable` there and its
+   bonus flags in `LevelBonusMasks` (`src/bank_0f.asm`).
+4. Its number in the lists at the top of `dkc2/tools/objects_convert.py`.
 
 A sky or far background is drawn by the function that `BACKDROPS` in
 `levels_picture.py` names for its map number. Without one it is black; those of
@@ -273,11 +276,11 @@ screen, frame by frame, away from the limits):
 ## ROM
 
 Banks: $CC data; part of $57 the water; tiles, blocks, terrain and maps in
-`RUNS` of `levels_convert.py`: $76-$7D, $81-$8A, $90-$9F, $A1, $A2, $A4-$AE,
-$B0-$CB, $CD-$DF and $E0-$EB, 106 banks. Most of them held the first game's
+`RUNS` of `levels_convert.py`: $76-$7D, $81-$8A, $90-$9F, $A4-$AE, $B0-$CB,
+$CD-$DF and $E0-$EB, 104 banks. Most of them held the first game's
 levels, which are left out of this build (`IF !DEF(DKC2)`), with the part of
 bank $04 that names them: level table, entrances, level descriptions, map
-headers. $EC is free too, but kept for the maps.
+headers. $EC is kept for the maps, $A2 has the rooms' lists of objects.
 
 `levels_convert.py <directory> --look <rooms>` converts any rooms without
 looking for space in the ROM; `check_NNN.png` in the directory shows the
@@ -289,7 +292,7 @@ rooms:
 | World | Banks | |
 |---|---|---|
 | 1 | 38.8 | in the game |
-| 2 | 37.3 | with far backgrounds (27 without) |
+| 2 | 37 | in the game; 27 without its far backgrounds |
 | 3 | 44 | without; room 16 is a guess |
 | 4 | 52 | without; rooms 20-23 are guesses |
 | 5 | 49 | without; room 28 is a guess |
@@ -300,8 +303,7 @@ rooms:
 The levels of worlds 3 to 7 will take more with their backgrounds: World 2 grew
 by 38%.
 
-Of the 106 banks World 1 leaves 67, and World 2 will leave 30: a part of World 3,
-if enemies, music and pictures of later worlds need none of it.
+Worlds 1 and 2 leave 28 of the 104 banks: a part of World 3, if enemies, music and pictures of later worlds need none of it.
 
 More could be freed: in banks $0B, $0C, $06 and $80 the first game's object lists,
 camera regions and object palettes of levels are named by nothing any more.

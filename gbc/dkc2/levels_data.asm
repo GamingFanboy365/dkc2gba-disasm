@@ -2,6 +2,7 @@
 ; data of the rooms come from dkc2/tools/levels_convert.py (docs/levels.md).
 INCLUDE "include/common.inc"
 INCLUDE "dkc2/levels.inc"
+INCLUDE "dkc2/objects.inc"
 
 ; entrance kind ($01 start, $02 star barrel; $40 looking to the left), x, y, how the Kong arrives: 0 standing, 1 walking in, 2 thrown out of a door, 3 in a barrel
 MACRO entrance
@@ -34,24 +35,33 @@ SECTION "DKC2 level data", ROMX[$4000], BANK[LEVEL_DATA_BANK]
 ; By level number: where it starts, and where it starts once the star barrel was reached. Levels that are not made yet lead
 ; to the first one.
 DKC2_LevelTable::
-	dw 0, 0                                                              ; $00
-	dw DKC2_Entrance_Room002_Start, DKC2_Entrance_Room002_Star           ; $01 Mainbrace Mayhem
-	dw DKC2_Entrance_Room001_Start, DKC2_Entrance_Room001_Star           ; $02
-	dw DKC2_Entrance_Room005_Start, DKC2_Entrance_Room005_Star           ; $03 Topsail Trouble
-	dw DKC2_Entrance_Room003_Start, DKC2_Entrance_Room003_Star           ; $04 Gangplank Galley
-	REPT $13 - $05
-	dw DKC2_Entrance_Room001_Start, DKC2_Entrance_Room001_Star           ; $05-$12
+DEF NEXT_LEVEL = 0
+; level number, room[, "BOSS"]
+MACRO level_number
+	REPT \1 - NEXT_LEVEL ; not made yet
+		dw DKC2_Entrance_Room001_Start, DKC2_Entrance_Room001_Star
 	ENDR
-	dw DKC2_Entrance_Room004_Start, DKC2_Entrance_Room004_Star           ; $13 Lockjaw's Locker
-	REPT $21 - $14
-	dw DKC2_Entrance_Room001_Start, DKC2_Entrance_Room001_Star           ; $14-$20
-	ENDR
-	dw DKC2_Entrance_Room001_Start, DKC2_Entrance_Room001_Star           ; $21 Pirate Panic
-	dw DKC2_Entrance_Room001_Start, DKC2_Entrance_Room001_Star           ; $22
-	dw DKC2_Entrance_Room006_Start, 0                                    ; $23 Krow's Nest
-	REPT $2a - $24
-	dw DKC2_Entrance_Room001_Start, 0                                    ; $24-$29
-	ENDR
+	IF _NARG > 2 ; no star barrel
+		dw DKC2_Entrance_\2_Start, 0
+	ELSE
+		dw DKC2_Entrance_\2_Start, DKC2_Entrance_\2_Star
+	ENDC
+	DEF NEXT_LEVEL = \1 + 1
+ENDM
+
+	level_number $01, Room002 ; Mainbrace Mayhem
+	level_number $03, Room005 ; Topsail Trouble
+	level_number $04, Room003 ; Gangplank Galley
+	level_number $05, Room009 ; Lava Lagoon
+	level_number $0c, Room007 ; Hot-Head Hop
+	level_number $0e, Room010 ; Red-Hot Ride
+	level_number $10, Room008 ; Kannon's Klaim
+	level_number $13, Room004 ; Lockjaw's Locker
+	level_number $15, Room011 ; Squawks's Shaft
+	level_number $21, Room001 ; Pirate Panic
+	level_number $23, Room006, "BOSS" ; Krow's Nest
+	level_number $24, Room012, "BOSS" ; Kleever's Kiln
+	level_number $29, Room001 ; the last number the first game has
 
 INCLUDE "build/gen/levels/levels_rooms.inc"
 
@@ -78,6 +88,12 @@ INCLUDE "dkc2/levels_left_out.inc"
 	level Room004, $07, SONG_DKC2_ROOM_4
 	level Room005, $00, SONG_DKC2_ROOM_5
 	level Room006, $00, SONG_DKC2_ROOM_6, $20
+	level Room007, $00, SONG_DKC2_ROOM_7
+	level Room008, $00, SONG_DKC2_ROOM_8
+	level Room009, $07, SONG_DKC2_ROOM_9
+	level Room010, $00, SONG_DKC2_ROOM_10
+	level Room011, $00, SONG_DKC2_ROOM_11
+	level Room012, $00, SONG_DKC2_ROOM_12, $20
 	; World 1's bonus rooms (BR) and warp rooms (WR). No level number leads to them: their entrances do.
 	; $80 in the kind of a bonus room: who is hurt or falls out goes back to the level
 	level Room065, $80, SONG_DKC2_ROOM_65      ; Pirate Panic BR 1
@@ -96,37 +112,32 @@ INCLUDE "dkc2/levels_left_out.inc"
 	level Room078, $80, SONG_DKC2_ROOM_78      ; Topsail Trouble BR 1
 	level Room079, $80, SONG_DKC2_ROOM_79      ; BR 2
 	level Room080, $00, SONG_DKC2_ROOM_80      ; WR
+	; World 2's
+	level Room081, $80, SONG_DKC2_ROOM_81      ; Hot-Head Hop BR 1
+	level Room082, $80, SONG_DKC2_ROOM_82      ; BR 2
+	level Room083, $00, SONG_DKC2_ROOM_83      ; WR
+	level Room084, $80, SONG_DKC2_ROOM_84      ; Kannon's Klaim BR 1
+	level Room085, $80, SONG_DKC2_ROOM_85      ; BR 3
+	level Room086, $00, SONG_DKC2_ROOM_86      ; WR
+	level Room087, $87, SONG_DKC2_ROOM_87      ; Lava Lagoon BR 1
+	level Room088, $07, SONG_DKC2_ROOM_88      ; WR
+	level Room089, $80, SONG_DKC2_ROOM_89      ; Red-Hot Ride BR 1
+	level Room090, $80, SONG_DKC2_ROOM_90      ; BR 2
+	level Room091, $00, SONG_DKC2_ROOM_91      ; WR
+	level Room092, $80, SONG_DKC2_ROOM_92      ; Squawks's Shaft BR 1
+	level Room093, $80, SONG_DKC2_ROOM_93      ; BR 2
+	level Room094, $80, SONG_DKC2_ROOM_94      ; BR 3
+	level Room095, $00, SONG_DKC2_ROOM_95      ; WR
+	level Room167, $80, SONG_DKC2_ROOM_167     ; Hot-Head Hop BR 3
+	level Room211, $80, SONG_DKC2_ROOM_211     ; Kannon's Klaim BR 2
 
 IF DEF(DKC2_OBJECTS)
 ; Where the Kongs come back to from bonus and warp rooms
 INCLUDE "build/gen/objects/ways_back.inc"
 ENDC
 
-IF !DEF(DKC2_OBJECTS)
-; No objects yet: one empty list for all rooms
-DKC2_LevelObjects_Room001::
-DKC2_LevelObjects_Room002::
-DKC2_LevelObjects_Room003::
-DKC2_LevelObjects_Room004::
-DKC2_LevelObjects_Room005::
-DKC2_LevelObjects_Room006::
-DKC2_LevelObjects_Room065::
-DKC2_LevelObjects_Room066::
-DKC2_LevelObjects_Room067::
-DKC2_LevelObjects_Room068::
-DKC2_LevelObjects_Room069::
-DKC2_LevelObjects_Room070::
-DKC2_LevelObjects_Room071::
-DKC2_LevelObjects_Room072::
-DKC2_LevelObjects_Room073::
-DKC2_LevelObjects_Room074::
-DKC2_LevelObjects_Room075::
-DKC2_LevelObjects_Room076::
-DKC2_LevelObjects_Room077::
-DKC2_LevelObjects_Room078::
-DKC2_LevelObjects_Room079::
-DKC2_LevelObjects_Room080::
-	db 0
-ENDC
-
 INCLUDE "build/gen/levels/levels_banks.inc"
+
+; The objects of the rooms, DKC2_LevelObjects_RoomNNN. What they point to is in dkc2/objects_data.asm
+SECTION "DKC2 level objects", ROMX, BANK[$a2]
+INCLUDE "build/gen/objects/lists.inc"
