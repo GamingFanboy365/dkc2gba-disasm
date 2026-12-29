@@ -9,6 +9,8 @@ out where it is not needed (rooms by their GBA numbers; a room the levels part h
   place(conv, cls, name, right, flags, x, y, p)     a class of that world's own, for whatever room; False = not mine
   finish(conv)                   after all of a room is placed
   files(rom, rooms, dest)        writes files of its own; rooms: {room: its Converter}
+  LISTS_BANK, BANANAS            a bank for what the records of its rooms point to (initialiser lists and groups of bananas; it goes to
+                                 more_4.inc and so on), and the label of that bank's copy of the bananas' code (objects_bananas.inc)
 The lists of objects of its rooms go to lists_4.inc and so on, which that world's objects_world4.asm takes in.
 
 Usage: objects_convert.py <baserom_us.gba> <out dir>       writes levels.inc, lists.inc, ways*.inc, scale.inc, report.txt
@@ -52,7 +54,7 @@ FLAG_BONUS, FLAG_KREMKOIN, FLAG_DK_COIN, FLAG_FEATHER = 4, 8, 12, 13
 
 # at most this many objects in one cell of the engine's grid, and in a level
 SPREAD = 80                     # spread_bananas: so far at most, or it would come and go with the wrong part of the view
-CELL_TALL, CELL_WIDE, MOST = 7, 15, 252              # 252 to 255 are the wind, the bank of the lists, the bonus room and the ropes
+CELL_TALL, CELL_WIDE, MOST = 7, 15, 251              # 252 to 255 are the wind, the bank of the lists, the bonus room and the ropes
 
 # These are placed by their tops, on which one stands: so far above their place on the GBA
 KROCKHEAD_TOP, BALLOON_TOP = 6, 24
@@ -145,7 +147,7 @@ class Rom:
 
 class Room:
     def __init__(self, rom, n):
-        self.n, self.bonus = n, rom.bonus(n)
+        self.n, self.bonus, self.rom = n, rom.bonus(n), rom
         rec = rom.table + n * REC_SIZE
         self.read_zones(rom, u16(rom.d, rec + 10))
         self.read_actors(rom, u16(rom.d, rec + 12))
@@ -868,15 +870,18 @@ class Converter:
 
 def write(conv, data, out, lists):
     """out: the records, in any bank; data: what they point to, in the bank of the initialiser lists. lists: what single objects have.
-    Those with bananas are in that bank too, the others in one of their own (Init_More_*, + $8000 in the record)"""
+    Those with bananas are in that bank too, the others in one of their own (Init_More_*, + $8000 in the record). In a world with a
+    LISTS_BANK all of them are in that one (Init_W6_*)"""
+    world = WORLD_OF.get(conv.room.n)
+    own_bank = getattr(WORLDS.get(world), "LISTS_BANK", None)
     out.append("\n; room %d: %d objects, %d bananas" % (conv.room.n, len(conv.records), conv.count))
     out.append("DKC2_LevelObjects_Room%03d::" % conv.room.n)
     for i, (x, y, state, base, fields) in enumerate(conv.records, 1):
         name = base
         if fields:
-            kind = "Room" if fields[0][0] == "bananas" else "More"
+            kind = "W%d" % world if own_bank else "Room" if fields[0][0] == "bananas" else "More"
             name = lists.setdefault((base, fields), "Init_%s_%d" % (kind, len(lists) + 1))
-            if kind == "More":
+            if kind != "Room":
                 assert state == "DKC2_OBJ_STATE"
                 name += " + DKC2_OBJ_MORE"
         out.append("\tdb %d, %s" % (i, state))
@@ -884,6 +889,8 @@ def write(conv, data, out, lists):
     if conv.rigging or conv.hanging:
         out.append("\tdb $ff, DKC2_ROPES_STATE\n\tdw 0, 0, DKC2_LevelRopes_Room%03d" % conv.room.n)
     out += conv.extra
+    if own_bank:
+        out.append("\tdb $fd, DKC2_ROPES_STATE\n\tdw 0, 0, $%02x" % own_bank)
     if conv.bonus:
         out.append("\tdb $fe, DKC2_ROPES_STATE\n\tdw 0, 0, DKC2_LevelBonus_Room%03d" % conv.room.n)
     out.append("\tdb 0")
@@ -899,11 +906,12 @@ def write(conv, data, out, lists):
             data += ["\tdw %d, %d, %d, %d" % r for r in ropes]
 
 
-def write_lists(lists, out, more):
+def write_lists(lists, out, more, bananas=None):
+    """bananas: the label of their code, for lists that are in another bank than the code of worlds 1 to 3"""
     out.append("\n; ---- groups of bananas")
     for (base, fields), name in lists.items():
         if fields[0][0] == "bananas":
-            out.append("\n%s::\n\tobj_include %s" % (name, base))
+            out.append("\n%s::\n\t" % name + ("dw %s\n\tobj_handler %s" % (base, bananas) if bananas else "obj_include " + base))
             _, corner, spots = fields[0]
             out.append("\tobj_word $34, .list\n\tobj_end\n.list:")
             out.append("\tdb %d, %d" % corner)
@@ -953,17 +961,19 @@ def main():
     out, lists, report = ["; made by dkc2/tools/objects_convert.py from the GBA ROM"], {}, []
     records, records3, more = out[:], out[:], out[:]
     world_records = {w: out[:] for w in WORLDS}
+    world_lists = {w: {} for w, m in WORLDS.items() if hasattr(m, "LISTS_BANK")}
     done = {}
     ways, splashes = [], []
     for n in ROOMS:
-        if n in WORLD_OF and n not in levels:
+        if n not in levels:
             continue
         level = n if n in LEVELS else next((k for k, r in BONUS.items() if n in r), 0)
         c = Converter(Room(rom, n), level)
         c.room.tall = levels[n]["vertical_map"]
         c.run()
         fullest, most = c.check()
-        write(c, out, records if n in WORLDS_1_2 else world_records[WORLD_OF[n]] if n in WORLD_OF else records3, lists)
+        write(c, out, records if n in WORLDS_1_2 else world_records[WORLD_OF[n]] if n in WORLD_OF else records3,
+              world_lists.get(WORLD_OF.get(n), lists))
         done[n] = c
         ways += [(to, entry, n) for to, entry in c.ways]
         if c.bonus:
@@ -984,6 +994,11 @@ def main():
     for w, lines in world_records.items():
         with open(os.path.join(dest, "lists_%d.inc" % w), "w") as f:
             f.write("\n".join(lines) + "\n")
+        if w in world_lists:
+            lines = ["; made by dkc2/tools/objects_convert.py from the GBA ROM"]
+            write_lists(world_lists[w], lines, lines, WORLDS[w].BANANAS)
+            with open(os.path.join(dest, "more_%d.inc" % w), "w") as f:
+                f.write("\n".join(lines) + "\n")
         getattr(WORLDS[w], "files", lambda *a: None)(rom, done, dest)
     with open(os.path.join(dest, "more.inc"), "w") as f:
         f.write("\n".join(more) + "\n")

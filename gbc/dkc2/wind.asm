@@ -1,7 +1,7 @@
 ; Donkey Kong Country 2: wind that pushes the Kongs in the air (GBA: WindZone, GustyGladeFx_Draw,
 ; PlayerKong_UpdateRoomPush).
 ;
-; One object per room plays it: Wind_Spawn makes it from the level object 253, whose list (in this bank) is
+; One object per room plays it: Wind_Spawn makes it from the level object 252, whose list (in this bank) is
 ;   db kind, WIND_*
 ; and then what that kind needs. The player's code (Player_Move in src/bank_09.asm) asks Wind_Move for the push: a speed
 ; of its own that is added to his for the way of one frame only. Another kind of wind (one that blows upwards) needs an
@@ -11,8 +11,8 @@ INCLUDE "include/common.inc"
 INCLUDE "dkc2/levels.inc"
 INCLUDE "dkc2/objects.inc"
 INCLUDE "dkc2/objects_gfx.inc"
+INCLUDE "dkc2/kongs_consts.inc"
 
-DEF WIND_LIST   EQU $2e ; (word) the zones of the room
 DEF WIND_ZONE   EQU $30 ; (word) the one the player is in, 0 = none
 DEF WIND_TIMER  EQU $32 ; frames left of the pause or of the gust
 DEF WIND_BLOWS  EQU $33 ; 0 = pause, 1 = gust
@@ -59,6 +59,7 @@ Wind_Spawn::
 	ld h, a
 	ld a, [hli]
 	push hl
+	push af
 	add a, a
 	add a, LOW(Wind_Inits)
 	ld l, a
@@ -69,11 +70,16 @@ Wind_Spawn::
 	ld h, [hl]
 	ld l, a
 	call ApplyObjInit
+	pop af
 	pop de
+	push af
 	field WIND_LIST
 	ld a, e
 	ld [hli], a
 	ld [hl], d
+	pop af
+	or a ; WIND_SIDEWAYS
+	jr nz, .none ; the others do not push
 	ld a, b
 	or c
 	ld [wWindSlot], a
@@ -83,6 +89,18 @@ Wind_Spawn::
 
 Wind_Inits:
 	dw .zones ; WIND_SIDEWAYS
+	dw .updrafts ; WIND_UP
+	dw .floor ; WIND_FLOOR
+
+.updrafts:
+	obj_byte OBJ_FLAGS, $01
+	obj_handler Wind_Updrafts
+	obj_end
+
+.floor:
+	obj_byte OBJ_FLAGS, $01
+	obj_handler CastleFloor_Rise
+	obj_end
 
 .zones:
 	obj_byte OBJ_FLAGS, $01 ; it draws the leaves itself
@@ -560,4 +578,66 @@ Wind_DrawLeaf:
 	dw Frame_Dkc2_Leaf_Turn_1, Frame_Dkc2_Leaf_Turn_2, Frame_Dkc2_Leaf_Turn_3, Frame_Dkc2_Leaf_Turn_2
 
 ; The zones of the rooms, made by dkc2/tools/objects_convert.py
+; ---------------------------------------------------------------------------
+; Updraughts: boxes in which a falling Kong is carried up (Kong_UpdateFloat).
+; One object looks after all of the room's, because many are larger than the
+; screen. WIND_LIST = their list, from top to bottom:
+;   dw top, bottom, left, right    $7fff = the end
+; GBA: WindUpdraft_IsPlayerInside.
+Wind_Updrafts::
+	field WIND_LIST
+	ld a, [hli]
+	ld h, [hl]
+	ld l, a
+.next:
+	ld de, wPlayer + OBJ_Y
+	call Wind_IsPast
+	jr c, .done
+	inc hl
+	call Wind_IsPast
+	inc hl
+	jr nc, .skip
+	ld de, wPlayer + OBJ_X
+	call Wind_IsPast
+	jr c, .skip_right
+	inc hl
+	call Wind_IsPast
+	jr c, .inside
+	inc hl
+	jr .next
+
+.skip:
+	inc hl
+	inc hl
+	jr .skip_word
+
+.skip_right:
+	inc hl
+.skip_word:
+	inc hl
+	inc hl
+	jr .next
+
+.inside:
+	ld a, 1
+	jr .set
+
+.done:
+	xor a
+.set:
+	ld [wKongUpdraft], a
+	jp NextObject
+
+; Carry = the word at de is less than the one at hl. hl goes to its high byte.
+Wind_IsPast:
+	push de
+	ld a, [de]
+	sub [hl]
+	inc de
+	inc hl
+	ld a, [de]
+	sbc a, [hl]
+	pop de
+	ret
+
 INCLUDE "build/gen/objects/wind.inc"

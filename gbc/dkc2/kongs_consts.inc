@@ -196,7 +196,7 @@ DEF wKongPartner     RW 1 ; slot of the partner object while there is one
 DEF wKongThrowUp     RB 1 ; the partner is thrown upwards
 DEF wKongBarrelTimer RB 1 ; frames since lifting, throwing or putting down began
 DEF wKongSpinSound   RB 1 ; frames until the spin's sound starts again
-DEF wKongUpdraft     RB 1 ; not 0: he is in an updraught in this frame (W6_Updrafts writes it)
+DEF wKongUpdraft     RB 1 ; not 0: he is in an updraught in this frame (Wind_Updrafts writes it)
 DEF wKongVarsEnd     RB 0
 DEF KONG_VARS_SIZE EQU wKongVarsEnd - wKongFlags
 

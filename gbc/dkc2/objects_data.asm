@@ -698,6 +698,23 @@ Init_DixieBarrel::
 
 ; ---- World 6 (dkc2/objects_world6.asm)
 
+; What the castle is decorated with
+Init_Torch::
+	obj_byte OBJ_FLAGS, $11
+	obj_handler W6_Draw
+	obj_byte OBJ_LAYER, $02
+	obj_byte OBJ_PALETTE, OBJGFX_TORCH_PAL
+	obj_word OBJ_ANIM, OBJGFX_TORCH_BURN
+	obj_end
+
+Init_Moth::
+	obj_byte OBJ_FLAGS, $11
+	obj_handler W6_Moth
+	obj_byte OBJ_LAYER, $02
+	obj_byte OBJ_PALETTE, OBJGFX_MOTH_PAL
+	obj_word OBJ_ANIM, OBJGFX_MOTH_FLY
+	obj_end
+
 ; D2_A = the path
 Init_ShuriPath::
 	obj_include Init_Shuri

@@ -104,7 +104,7 @@ swimming agree exactly. A spin falls at $A0 (jump held for 35 frames, B from the
 
 ## In an updraught
 
-`wKongUpdraft` is not 0 while he is in one (`W6_Updrafts` in `objects_world6.asm`). A Kong who falls in it, out of a jump, a
+`wKongUpdraft` is not 0 while he is in one (`Wind_Updrafts` in `wind.asm`). A Kong who falls in it, out of a jump, a
 bounce or a roll, but not in Dixie's spin, begins to float (`KONGF_FLOAT`, `Kong_UpdateFloat`): he dips with at least
 $300 a frame and then rises with $80, $100 with UP and $70 with DOWN; sideways he goes at most $100. A barrel is
 dropped and a partner on the shoulders is along again. Above it he gets upright (`KANIM_FLOAT_END`), falls, and is
