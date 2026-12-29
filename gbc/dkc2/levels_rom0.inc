@@ -6,8 +6,20 @@
 ; terrain as before. A block is 32 bytes in ROM: 16 pairs of (low byte of the tile, attribute); bits 3-6 of the
 ; attribute are the tile's high bits, bits 0-2 the palette and bit 7 the priority.
 
-; Called at the start of VBlank.
+; Called at the start of VBlank, or later if a frame took too long. Then new cells wait for the next VBlank, because
+; writes during the picture would be lost.
 WriteScrollEdges::
+	ld a, [wEdgeColumnX]
+	ld hl, wEdgeRowY
+	and [hl]
+	inc a
+	jr z, .in_time
+.wait_vblank:
+	ldh a, [rLY]
+	sub $90
+	cp $04
+	jr nc, .wait_vblank
+.in_time:
 	ldh a, [hCameraX]
 	ldh [rSCX], a
 	ldh a, [hCameraY]
@@ -238,8 +250,13 @@ FlushTiles::
 ; and two on the side that it moves to when that is left or right.
 UpdateMapScroll::
 	call MoveWindow
-	; more tiles than the next VBlank has time for: copy some now
+	; copy the new tiles now if there is time left in the frame, otherwise only those that the next VBlank is too short for
+	ldh a, [rLY]
+	cp $60
+	ld c, $01
+	jr c, .copy
 	ld c, 4 * 5 + 1
+.copy:
 	jp FlushTiles.leave_some
 
 
@@ -938,9 +955,12 @@ ApplyMapPatch::
 	ret
 
 
-; b = row, c = column of a block, hl = its new number (word) and terrain, in the bank that is mapped. Returns hl after them
+; b = row, c = column of a block, hl = its new number (word) and terrain, in the bank that is mapped. Returns hl after them,
+; and leaves WRAM bank 4 mapped as RunObjects needs it
 SetMapCell::
 	ld a, [$4000]
+	push af
+	ldh a, [rVBK]
 	push af
 	ld a, [hli]
 	ld [wPatchBlock], a
@@ -982,6 +1002,10 @@ SetMapCell::
 	xor a
 	call .walk_block
 	pop hl
+	pop af
+	ldh [rVBK], a
+	ld a, $04
+	ldh [rSVBK], a
 	pop af
 	ld [rROMB0], a
 	ret
