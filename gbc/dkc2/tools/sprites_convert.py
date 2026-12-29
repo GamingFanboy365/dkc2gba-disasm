@@ -111,7 +111,9 @@ def look_of(group):
     names = list(group.palettes) + ([group.own] if group.own else [])
     tags = [0x80 | table.FIXED.index(p) for p in group.palettes] + ([0] if group.own else [])
     return lib.Look(table.COLOURS, [table.PALETTES[p][0] for p in names], tags, group.threshold, group.scale,
-                    group.cost, group.line, group.outline, names.index(group.last) if group.last else None)
+                    group.cost, group.line, group.outline, names.index(group.last) if group.last else None,
+                    group.scales and (table.PALETTES[group.own][0],) + group.scales,
+                    [lib.luma(c) / 31 for c in gba.palette(gba.bank(group.bank)[1])] if group.scales else ())
 
 
 def make_frame(job):
@@ -123,7 +125,7 @@ def make_frame(job):
             pic.update(px)
             continue
         s, w = letters[name]
-        pic.update(lib.shrink(px, s, w, look.threshold, look.scale))
+        pic.update(lib.scaly(px, s, look) if look.scales else lib.shrink(px, s, w, look.threshold, look.scale))
     if hair:
         for (x, y), c in pic.items():
             if hair[0] <= x <= hair[1] and y <= table.HAIR_Y and c in "Tb":

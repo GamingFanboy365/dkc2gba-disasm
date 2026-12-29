@@ -87,21 +87,21 @@ SWANKY = """
 ,,,,KKKssKKK,,,,
 ,,,,,,KKKK,,,,,,"""
 KLUBBA = """
-................
-......kk.kkk....
-....kkgkkgggk...
-...kggkwkkgkgk..
-..kkgkkwwkgkggk.
-.kgkggkkkgggkggk
-.kggkgggggggggkk
-kgkgggkgggkggggk
-kggkkggggggkgkgk
-kkgkwkkkkkkkwkkk
-.kkkkwkwkwkwkkk.
-..kkkkkkkkkkkk..
-..kkgwkwkwkggk..
-...kkgggggkkk...
-.....kkkkkk.....
+......kk...kk...
+.....kggk.kggk..
+....kkgggkgggk..
+...kkgkkggkkgk..
+..kkgggwkgwkgk..
+..kkggggggggggk.
+.kkgggggggkgkgk.
+.kkggggggggggggk
+.kkggggggggggggk
+.kkgkwkkkkkkwkk.
+.kkggwwkkkkwwgk.
+..kkgggggggggggk
+..kkkggggggggggk
+...kkkggggggggk.
+.....kkkkkkkkk..
 ................"""
 
 

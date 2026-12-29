@@ -160,7 +160,10 @@ sprites share a line than the group allows (`line`, mostly 6), the search is rep
   the object's palette. Bit 6: two bytes, in the object's palette. Both: two bytes, always in Diddy's slot; the first
   game's Diddy frames have this, because he is in Donkey Kong's place now.
 * Tiles and sprite lists fill the banks `$16`, `$17`, `$1C`-`$1F`, `$3B`-`$3F`, `$ED`-`$EF`, `$F4`, `$7E`, `$7F`.
-* Converted enemies and animals get a dark outline of one pixel (`outline=True` in the table, `outline()` in
+* Klomp and Kaboing are shaded the way the first game shades its Kritters (`scales=` in the table, `scaly()` in
+  `sprites_lib.py`): no dark line around them, the edge is the middle colour, the folds are dark, and the light breaks
+  up into small specks like scales.
+* The other converted enemies and animals get a dark outline of one pixel (`outline=True` in the table, `outline()` in
   `sprites_lib.py`), like the first game's sprites: the GBA drawings have none and would melt into a GBC background. Not
   Krow, who is dark himself; the sprites for his outline would cost his claws their colour.
 * Hitboxes 83 and up are in the free space of bank `$09` (`GetHitbox`). They are the GBA's `gHitboxDefs`, 5/6 as wide: that
