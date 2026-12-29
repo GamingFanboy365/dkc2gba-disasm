@@ -1173,7 +1173,11 @@ Save_Checksum::
 	rrca
 	ld l, a
 	ld h, HIGH(sSaveFile0)
+IF DEF(DKC2)
+	ld bc, $d2c2                               ; another seed, so that the first game's files do not pass
+ELSE
 	ld bc, $aa55
+ENDC
 	ld e, $3e
 .next_byte:
 	ld a, [hli]

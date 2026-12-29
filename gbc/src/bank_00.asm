@@ -10611,6 +10611,27 @@ LoadBGPaletteSet::
 	ret
 
 
+IF DEF(DKC2)
+; dkc2/shell_menu.asm instead of the front-end program in banks $f0-$fe
+State_FrontEndLanguageSelect::
+	jp RunFlowScript
+
+
+State_FrontEndMainMenu::
+	ld a, BANK(ShellMenu_Init)
+	ld [rROMB0], a
+	jp ShellMenu_Init
+
+
+State_FrontEnd::
+	ld a, BANK(ShellMenu_Update)
+	ld [rROMB0], a
+	jp ShellMenu_Update
+
+
+INCLUDE "dkc2/shell_home.inc"
+	ds $3d92 - @
+ELSE
 State_FrontEndLanguageSelect::
 	ld l, $00
 	ld d, $01
@@ -10702,6 +10723,7 @@ State_FrontEnd::
 	ei
 	jp RunFlowScript
 
+ENDC
 	ds 366, $00 ; $3d92
 
 

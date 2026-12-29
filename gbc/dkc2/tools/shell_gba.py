@@ -79,3 +79,34 @@ def sprite_frame(rom, bank, anim=0, frame=0, palette=None):
     pid, an = rom.banks[bank]
     pal = anims.palette(rom.d, rom.ar, pid if palette is None else palette)
     return anims.frame_image(an[anim][frame], pal)
+
+
+# The red and yellow menu font: 8 x 32 cells, four tiles one below the other (third font of GetFont's table is wider)
+MENU_FONT_TILES, MENU_FONT_WIDTHS = 1, 0x087F977C       # archive type 4 entry; a table of {tile, accent, width, 0}
+YELLOW, RED, DARK_RED = (247, 247, 60), (247, 60, 50), (180, 0, 0)
+
+
+def menu_glyph(rom, ch):
+    """Rows of colour numbers, 8 x 32 (0 clear, 1 yellow, 2 red, 3 dark red), and the width."""
+    raw = rom.ar.load(4, MENU_FONT_TILES)
+    e = MENU_FONT_WIDTHS - 0x08000000 + 4 * (ord(ch) - 32)
+    n, w = rom.d[e], rom.d[e + 2]
+    if ch == " ":
+        return [[0] * 8 for _ in range(32)], w
+    px = [[raw[4 + n * 128 + y * 4 + x // 2] >> 4 * (x & 1) & 15 for x in range(8)] for y in range(32)]
+    return [[0 if v == 0 else 1 if v < 7 else 2 if v >= 10 else 3 for v in row] for row in px], w
+
+
+def draw_menu_text(rom, img, x, y, text, spacing=0):
+    """Draw onto a picture; y is the top of the capitals. x None: centred."""
+    if x is None:
+        x = (img.width - sum(menu_glyph(rom, c)[1] + spacing for c in text)) // 2
+    px = img.load()
+    for c in text:
+        g, w = menu_glyph(rom, c)
+        for j, row in enumerate(g[7:]):
+            for i, v in enumerate(row):
+                if v and 0 <= x + i < img.width and 0 <= y + j < img.height:
+                    px[x + i, y + j] = (YELLOW, RED, DARK_RED)[v - 1]
+        x += w + spacing
+    return x
