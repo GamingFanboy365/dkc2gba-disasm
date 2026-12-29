@@ -110,8 +110,9 @@ SIDE = True                                                 # a side way is not 
 # places, in the order in which they open: node, type, what (a level's number, a world's number, a shop)[, SIDE].
 MAPS = {
     0: dict(picture=island_picture, nodes=island_nodes, paths=island_paths, extra={},
-            crop=(0, 6, 1080, 978), columns=20, gamma=1.25, saturation=0.95, detail=5,
-            places=[(0, WORLD, 1), (1, WORLD, 2), (2, WORLD, 3), (3, WORLD, 4)]),
+            crop=(212, 6, 812, 966), columns=20, rows=32, gamma=1.25, saturation=0.95, detail=5,
+            places=[(0, WORLD, 1), (1, WORLD, 2), (2, WORLD, 3), (3, WORLD, 4), (4, WORLD, 5), (5, WORLD, 6),
+                    (6, WORLD, 7)]),
     1: dict(picture=ship_picture, nodes=gba_nodes(7), paths=gba_paths(7),
             extra={FLY_FROM: (490, 300, 0)},                # beside node 0
             moved={8: (233, 95)},                           # Funky: out from under the name
@@ -194,15 +195,15 @@ def places(number, open_levels):
 
 # With the player's Donkey Kong Land 2 its pictures, coloured, take the place of the GBA's; the ways are the same, as
 # straight lines. Its Krem Cauldron is no world of this game: Crocodile Cauldron keeps the picture above.
-def dkl2(world, nodes, ways, crop=(0, 0, 160, 144), extra=None):
+def dkl2(world, nodes, ways, rows=ROWS, extra=None):
     return dict(picture=lambda rom: shell_dkl2.picture(rom.dkl2, world), fit=paint.fit, nodes=lambda rom: nodes,
-                paths=lambda rom: [(a, b, []) for a, b in ways], extra=extra or {}, moved={}, crop=crop, columns=20,
+                paths=lambda rom: [(a, b, []) for a, b in ways], extra=extra or {}, moved={}, crop=(0, 0, 160, rows * 8), columns=20, rows=rows,
                 gamma=1, saturation=1)
 
 
 DKL2_MAPS = {
-    0: dkl2(0, {0: (143, 182), 1: (116, 222), 2: (68, 230), 3: (64, 172)}, [(0, 1), (1, 2), (2, 3)],
-            crop=(0, 112, 160, 256)),
+    0: dkl2(0, {0: (143, 182), 1: (116, 222), 2: (68, 230), 3: (64, 172), 4: (74, 126), 5: (76, 84), 6: (75, 32)},
+            [(0, 1), (1, 2), (2, 3), (3, 4), (4, 5), (5, 6)], rows=32),
     1: dkl2(1, {0: (19, 79), 1: (63, 42), 2: (64, 76), 3: (64, 109), 4: (24, 128), 5: (110, 130), 6: (144, 120),
                 7: (110, 93), 8: (136, 60), 9: (109, 46)},
             [(0, 1), (1, 2), (2, 3), (3, 4), (3, 5), (5, 6), (5, 7), (7, 8), (8, 9)], extra={FLY_FROM: (20, 102, 0)}),
