@@ -92,9 +92,23 @@ and the level cleared after that; the name is then red. A gold coin follows when
 GBC ROM. Dixie and Wrinkly are Diddy's face, blinking and talking as Diddy does, under a second layer of sprites with
 beret, hair (Dixie's lock at the cheek too) or glasses; Swanky and Klubba are drawn whole. The drawings are in `shell_icons.py`, as letters for pixels.
 
-**Shopkeepers.** They stand in the pictures as on the GBA: Cranky, Funky and Klubba are drawn looking right and mirrored by
-their `Init` code when bit 0 of the placement's flags is clear, so that they look at the Kong who comes in from the left;
-Klubba stands in animation 1. `shell_shops.py` puts a dark line around each and lets his colours count more than the room's.
+**Shopkeepers.** Swanky stands in the picture as on the GBA, and so do Wrinkly and Klubba without Donkey Kong Land 2 (`LAYERS`, `POSE`).
+The GBA mirrors who stands at the right (bit 0 of the placement's flags), so that he looks at the Kong who comes in. `shell_shops.py` puts a dark line around
+each and lets his colours count more than the room's.
+
+Cranky in his rocking chair and Funky with his board are the first game's objects (`ShellOldKeeper_Spawn`), with its
+animations and palettes; the GBA's picture is without them (`FIRST_GAMES`).
+
+**Donkey Kong Land 2's rooms.** With `baserom_dkl2.gb` Klubba's Kiosk and Kong Kollege are that game's pictures, coloured by
+areas like its maps (`shell_kiosk.py`, mirrored; `shell_kollege.py`, as it is), and their keepers are its animated
+sprites (`shell_keepers.py`). `ShellKeeper_Draw` copies a picture's tiles to VRAM bank 0 or 1 by turns when it changes and
+puts its sprites into the entries `BuildOAM` left free. Klubba is wider than ten sprites on a line, less the Kong's five,
+allow: the background shows each of his three pictures (`.maps`, 7 x 8 tiles, copied in the vertical blank) and sprites
+only what the background's palettes get wrong. Without the ROM both are in the GBA's picture and stand still.
+
+**The Kong in a shop.** As in the first game the one who leads stands there: at the left at Cranky's, Funky's and Klubba's,
+at the right in Kong Kollege and at Swanky's (`ShellKongPlaces`). The D-pad towards his edge makes him walk out; at Funky's
+A makes him jump to the copter. He is an ordinary object (`ShellKong_Update`).
 
 **Text.** Strings are named by their number in the GBA ROM's text bank 0; the text itself is never in the repository.
 DKC2 (USA) has English only: the language stays 0, so every player gets English and banks `$11`-`$14` are not reached.
@@ -105,6 +119,8 @@ game counts as damaged and its files come up empty. The first game keeps no coin
 $40 bytes for each file: a byte per level with the Kremkoins in bits 0-2 and the DK coin in bit 4, then a checksum) and a
 copy at `sCoinsCopy` (`$b600`). They are written when a coin is taken, read by `Dkc2_InitGame`, copied with the file by
 `Dkc2_CopyFile`. A file without a cleared level starts with none.
+The game saves by itself, as the first game does: when a level is cleared or a boss beaten, and when a Kremkoin or
+DK Coin is taken. So Wrinkly sells no saves, and her lines about them are left out; she says that it saves and teaches (`LESSONS`).
 
 ## Done
 
@@ -123,7 +139,8 @@ copy at `sCoinsCopy` (`$b600`). They are written when a coin is taken, read by `
 * Worlds 3 to 7. The rows of `MAPS`, their names, Cranky's hints (text groups 9 to 13) and the world's type in map 0 are
   what has to be added.
 * Klubba takes no Kremkoins yet (they are counted and saved), and there is no Lost World.
-* Swanky has no quiz, Cranky no coins, and Wrinkly's lessons and Funky's missions are missing. Nothing costs coins.
-* The shopkeepers don't move: they are part of the picture.
+* Swanky has no quiz, Cranky no coins, and Wrinkly's homework (the scrapbook) and Funky's missions are missing. Nothing costs coins.
+* Swanky doesn't move: he is part of the picture. So are Klubba and Wrinkly without `baserom_dkl2.gb`.
+* The scrapbook: Wrinkly's homework, with pages like the first game's sticker album.
 * The percentage is still counted over all of the first game's levels, so Worlds 1 and 2 stay far below 100.
 * The ending is still the first game's; nothing leads to it. The songs are chosen by the first game's numbers.

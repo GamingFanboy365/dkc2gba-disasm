@@ -29,7 +29,7 @@ COLOURS = {
     "D": (4, 1, 0),                                              # the dark of every palette stands in for this one
     "g": (19, 12, 0), "y": (31, 31, 0),                          # gold, yellow
     "r": (15, 3, 3), "T": (31, 12, 12), "b": (16, 4, 0),         # Diddy's red, skin, brown
-    "p": (31, 7, 28),                                            # pink
+    "p": (31, 7, 28), "h": (31, 19, 12),                         # pink; Dixie's skin in the light
     "R": (31, 0, 0), "m": (13, 0, 0),                            # reds
     "G": (5, 5, 5), "s": (11, 11, 11), "w": (26, 26, 26), "W": (31, 31, 29),        # greys, white
     "n": (11, 17, 3), "N": (24, 28, 12),                         # greens
@@ -46,7 +46,7 @@ PALETTES = {
     "YELLOW": ("Dgy", (7, 2, 0), 0x00),                          # the first game's; so are BROWN, RED, GREY, BRIGHT
     "BROWN": ("DbT", (4, 1, 0), 0x01),
     "RED": ("rDT", (15, 3, 3), 0x02),
-    "PINK": ("DpT", (6, 1, 2), 0x3B),
+    "PINK": ("bph", (12, 4, 1), 0x3B),
     "GREY": ("Gsw", (5, 5, 5), 0x03),
     "BRIGHT": ("mRT", (13, 0, 0), 0x04),
     "ORANGE": ("DOe", (8, 2, 0), 0x3C),
@@ -67,7 +67,7 @@ FIXED = ["YELLOW", "BROWN", "RED", "PINK"]      # object palette slots 0-3 of ev
 LETTERS = {
     262: ("DDDDDggggDDDDDD", {}), 264: ("DDDDDggggDDDDDD", {}), 265: ("DDDDDggggDDDDDD", {}),        # pictures on the crates
     0: ("DDDrTTTTTTrrrDT", {}),                                  # Diddy, as the first game has him: his fur is the dark
-    1: ("DDDbTTTDgypppDT", {}),                                  # Dixie, in the same way
+    1: ("DbbbThhDgypppDh", {}),                                  # Dixie: brown fur, two shades of skin
     35: ("RRyyyWWyyRRRRRy", {}), 36: ("RRyyyWWyyRRRRRy", {}),    # the letters B and W: white on a red and yellow burst
     267: ("DDbbbbbRmmDTTTT", {}),
     351: ("DDDOOOOOOeeeeee", {}),                                # where Kleever's fire bursts
@@ -91,7 +91,7 @@ class Group:
     """Animations that share a bank, palettes and a name: scripts become Anim_Dkc2_<name>_<script>."""
 
     def __init__(self, name, bank, palettes, scripts, own=None, letters=None, cost=None, threshold=4, scale=1.0,
-                 cls="", note="", dy=0, line=6, outline=False, last=None, scales=None):
+                 cls="", note="", dy=0, line=6, outline=False, last=None, scales=None, strong=""):
         self.name, self.bank, self.palettes, self.scripts, self.own = name, bank, palettes, scripts, own
         self.letters = {bank: letters} if letters else {}
         self.cost, self.threshold, self.scale, self.line = cost, threshold, scale, line
@@ -99,6 +99,7 @@ class Group:
         self.outline = outline                                   # a dark line around it, as the first game draws them
         self.scales = scales                                     # shaded like a Kritter: {digit in letters: (colours, darkest, lightest)}
         self.last = last                                         # palette of the part that may go when a line is full
+        self.strong = strong                                     # letters whose colour matters most when sprites are few
         self.cls, self.note = cls, note                          # actor class on the GBA; a remark for the list
 
     def letters_of(self, bank):
@@ -260,7 +261,7 @@ def turn(speed, anim, last, then):
 
 GROUPS = [
     Group("Diddy", 0, ["RED"], DIDDY, cls="PlayerKong", dy=GROUND),
-    Group("Dixie", 1, ["YELLOW", "PINK"], DIXIE, cost=6, cls="PlayerKong", dy=GROUND),
+    Group("Dixie", 1, ["YELLOW", "PINK", "BROWN"], DIXIE, cost=14, line=5, strong="py", cls="PlayerKong", dy=GROUND),
 
     # ---- enemies. Frames per step are the GBA game's (docs/sprites.md)
     Group("Neek", 325, ["BROWN"], {

@@ -56,7 +56,8 @@ at full size it needs more sprites than the hardware has.
 ## Palettes
 
 Slots 0-3 hold the same four palettes in every level: `YELLOW`, `BROWN` and `RED`, which are the first game's own for
-bananas, barrels and Diddy, and Dixie's `PINK`. Every sprite of a DKC2 frame can use them, whatever the object's
+bananas, barrels and Diddy, and Dixie's `PINK`: brown, pink and the light side of her skin. Dixie is made of `YELLOW` (hair),
+`PINK` and `BROWN` (dark fur and the shaded side of her skin). Every sprite of a DKC2 frame can use them, whatever the object's
 `OBJ_PALETTE` is. Things in other colours have one palette of their own in the table below, which must be the object's
 `OBJ_PALETTE`. For groups with "any" use `PAL_DKC2_YELLOW`, which is never loaded a second time. **Four slots are left**,
 so at most four of the other palettes can be on the screen at once (boss levels of the first game load four at the start).

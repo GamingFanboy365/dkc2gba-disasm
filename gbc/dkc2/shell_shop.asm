@@ -1,9 +1,15 @@
 ; Cranky, Funky, Wrinkly and Swanky: a picture of the room and a text box (dkc2/tools/shell_shops.py, shell_text.py).
 ; wLevel holds the shop: 0 Cranky, 1 Funky, 2 Wrinkly, 3 Swanky, 10 Klubba (WorldMapLocations, type 4).
-; A goes on (at Funky's: take the copter), B or Start leaves.
+; A goes on (at Funky's: take the copter), B or Start leaves, and so does the way the Kong came in.
 INCLUDE "include/common.inc"
 INCLUDE "build/gen/shell/texts.inc"
 INCLUDE "dkc2/shell_ram.inc"
+
+DEF OAM_XFLIP EQU $20
+DEF OAM_BANK1 EQU $08
+DEF PAD_RIGHT EQU $10
+DEF PAD_LEFT  EQU $20
+DEF B_PAD_A   EQU 0
 
 ; bank and record of the picture, song, bit of wMapFlags for the first visit (0: none), then group and number of texts:
 ; first visit, later, after the welcome (0 texts: nothing more)
@@ -67,6 +73,9 @@ ShellShop_Init::
 	ld hl, $0800
 	ld c, $7f
 	call FarHDMACopy
+	rst_farcall ShellKeeper_Init
+	call ShellKong_Spawn
+	call ShellOldKeeper_Spawn
 	pop hl
 	ld a, [hli]                                ; first visit?
 	or a
@@ -113,6 +122,228 @@ ShellShop_Init::
 	ld a, [hl]
 	ld [wShellShopMore + 1], a
 	jp LoadRandomText
+
+; The Kong who leads, as in the first game's shops: at the left, or at the right where the keeper stands at the left
+RSSET OBJ_VAR_30                               ; Shop_Update writes to SHOP_BUSY, $2f
+DEF SHELLKONG_STEP RB 1                        ; 0 waits, 1 turns to leave, 2 walks, 3 jumps to the copter
+DEF SHELLKONG_TIME RB 1                        ; frames left of steps 2 and 3
+
+ShellKongPlaces:                               ; X, OBJ_OAM_ATTR
+	db 40, 0                                   ; Cranky
+	db 20, 0                                   ; Funky
+	db 120, OAM_XFLIP                          ; Wrinkly
+	db 120, OAM_XFLIP                          ; Swanky
+	db 0, 0
+	db 0, 0
+	db 0, 0
+	db 0, 0
+	db 0, 0
+	db 0, 0
+	db 40, 0                                   ; Klubba
+
+ShellKongPalettes:                             ; the fixed ones of the levels, slots 0-3
+	INCBIN "build/gen/shell/kongs.pal"
+
+ObjInit_ShellKong:
+	obj_byte OBJ_FLAGS, $19
+	obj_byte OBJ_BANK, BANK(ShellKong_Update)
+	obj_word OBJ_HANDLER, ShellKong_Update
+	obj_byte OBJ_ANIM_FLAGS, 0
+	obj_byte OBJ_ANIM_TIMER, 0
+	obj_byte OBJ_LAYER, 1
+	obj_word OBJ_Y, 100
+	obj_byte SHELLKONG_STEP, 0
+	obj_end
+
+ShellKong_Spawn:
+	ld de, ShellKongPalettes
+	ld hl, wOBJPalettes
+	ld bc, 4 * 8
+	call CopyBytes
+	ld bc, 0                                   ; object 0
+	ld hl, ObjInit_ShellKong
+	call ApplyObjInit
+	ld a, [wLevel]
+	add a, a
+	ld e, a
+	ld d, 0
+	ld hl, ShellKongPlaces
+	add hl, de
+	ld a, [hli]
+	ld [wPlayer + OBJ_X], a
+	xor a
+	ld [wPlayer + OBJ_X + 1], a
+	ld a, [hl]
+	ld [wPlayer + OBJ_OAM_ATTR], a
+	ld hl, ShellKongIdle
+	; fall through
+
+; hl: a script for Diddy, one for Dixie
+ShellKong_SetAnim:
+	ld a, [wKongs]
+	rrca
+	jr nc, .got_script
+	inc hl
+	inc hl
+.got_script:
+	ld a, [hli]
+	ld [wPlayer + OBJ_ANIM], a
+	ld a, [hl]
+	ld [wPlayer + OBJ_ANIM + 1], a
+	xor a
+	ld [wPlayer + OBJ_ANIM_TIMER], a
+	ret
+
+; Cranky and Funky are the first game's own, animated as there, in palettes 4 to 6
+ObjInit_ShellCranky:
+	obj_byte OBJ_FLAGS, $19
+	obj_byte OBJ_BANK, BANK(Obj_Animate)
+	obj_word OBJ_HANDLER, Obj_Animate
+	obj_byte OBJ_OAM_ATTR, $10 | OAM_XFLIP | 4 ; $10: sprites of several palettes
+	obj_word OBJ_ANIM, Anim_Shop_KongCelebrate_1
+	obj_word OBJ_X, 112
+	obj_word OBJ_Y, 100
+	obj_end
+
+ObjInit_ShellFunky:
+	obj_byte OBJ_FLAGS, $19
+	obj_byte OBJ_BANK, BANK(Obj_Animate)
+	obj_word OBJ_HANDLER, Obj_Animate
+	obj_byte OBJ_OAM_ATTR, $10 | OAM_XFLIP | 4
+	obj_word OBJ_ANIM, Anim_Obj_Animate_1
+	obj_word OBJ_X, 112
+	obj_word OBJ_Y, 90                         ; on the path to his hut
+	obj_end
+
+ShellOldCrankyPalettes: INCBIN "build/gen/shell/cranky_keeper.pal"
+ShellOldFunkyPalettes:  INCBIN "build/gen/shell/funky_keeper.pal"
+
+ShellOldKeeper_Spawn:
+	ld a, [wLevel]
+	cp 2
+	ret nc
+	or a
+	ld hl, ObjInit_ShellCranky
+	ld de, ShellOldCrankyPalettes
+	jr z, .got_keeper
+	ld hl, ObjInit_ShellFunky
+	ld de, ShellOldFunkyPalettes
+.got_keeper:
+	push de
+	ld bc, 2 * OBJ_SIZE                        ; object 1's memory holds the variables of shell_ram.inc
+	call ApplyObjInit
+	pop de
+	ld hl, wOBJPalettes + 4 * 8
+	ld bc, 3 * 8
+	jp CopyBytes
+
+ShellKongIdle: dw Anim_DK_Idle, Anim_Diddy_Idle
+ShellKongTurn: dw Anim_DK_Turn, Anim_Diddy_Turn
+ShellKongWalk: dw Anim_DK_Walk, Anim_Diddy_Walk
+ShellKongJump: dw Anim_DK_Jump, Anim_Diddy_Jump
+
+ShellKong_Update::
+	ld a, [wPlayer + SHELLKONG_STEP]
+	or a
+	jr z, .waits
+	dec a
+	jr z, .turns
+	ld hl, wPlayer + SHELLKONG_TIME
+	dec [hl]
+	jr z, .gone
+	dec a
+	call nz, UpdateVelocity                    ; the jump
+	call ApplyVelocity
+.animate:
+	call AnimateObject
+	jp NextObject
+
+.gone:
+	ld d, $ff                                  ; Shop_Update: out
+	dec a
+	jr z, .got_exit
+	dec d                                      ; or off with the copter
+.got_exit:
+	ld a, d
+	ld [wShopExit], a
+	xor a
+	ld [wPlayer + SHELLKONG_STEP], a
+	ld [wPlayer + OBJ_FLAGS], a
+	jp NextObject
+
+.waits:
+	ld a, [wPlayer + OBJ_OAM_ATTR]
+	and OAM_XFLIP
+	ld d, PAD_LEFT                             ; the way he came in
+	jr z, .got_way
+	ld d, PAD_RIGHT
+.got_way:
+	ldh a, [hJoyPressed]
+	ld e, a
+	and d
+	jr nz, .leave
+	bit B_PAD_A, e                             ; A at Funky's when all is said
+	jr z, .animate
+	ld a, [wLevel]
+	dec a
+	jr nz, .animate
+	ld a, [wShopExit]
+	cp 3
+	jr nz, .animate
+	ld a, [wShellShopMore + 1]
+	or a
+	jr nz, .animate
+	ld hl, ObjInit_ShellKongJump
+	call ApplyObjInit
+	ld hl, ShellKongJump
+	jr .new_step
+
+.leave:
+	ld a, 1
+	ld [wPlayer + SHELLKONG_STEP], a
+	ld a, $80                                  ; cleared by the script
+	ld [wPlayer + OBJ_ANIM_FLAGS], a
+	ld hl, ShellKongTurn
+	jr .new_step
+
+.turns:
+	ld a, [wPlayer + OBJ_ANIM_FLAGS]
+	rlca
+	jr c, .animate
+	ld hl, ObjInit_ShellKongWalkRight
+	ld a, [wPlayer + OBJ_OAM_ATTR]
+	and OAM_XFLIP
+	jr z, .got_walk
+	ld hl, ObjInit_ShellKongWalkLeft
+.got_walk:
+	call ApplyObjInit
+	ld hl, ShellKongWalk
+.new_step:
+	call ShellKong_SetAnim
+	jr .animate
+
+ObjInit_ShellKongWalkLeft:
+	obj_byte SHELLKONG_STEP, 2
+	obj_byte SHELLKONG_TIME, 56
+	obj_word OBJ_XVEL, -$133
+	obj_end
+
+ObjInit_ShellKongWalkRight:
+	obj_byte SHELLKONG_STEP, 2
+	obj_byte SHELLKONG_TIME, 56
+	obj_word OBJ_XVEL, $133
+	obj_end
+
+ObjInit_ShellKongJump:                         ; the first game's, further to the right
+	obj_byte SHELLKONG_STEP, 3
+	obj_byte SHELLKONG_TIME, 35
+	obj_word OBJ_XVEL, $220
+	obj_word OBJ_TARGET_XVEL, $220
+	obj_word OBJ_YVEL, -$700
+	obj_word OBJ_YACCEL, $50
+	obj_word OBJ_TARGET_YVEL, $7ff
+	obj_byte OBJ_ANIM_FLAGS, 6
+	obj_end
 
 ShellCrankyScreen:
 	dw ShellCrankyPalettes, ShellCrankyMap, ShellCrankyTiles
@@ -162,6 +393,183 @@ ShellSwankyMap:
 	ds ALIGN[4]
 ShellSwankyTiles:
 	INCBIN "build/gen/shell/swanky.tiles"
+
+; Klubba and Wrinkly as sprites, if their pictures come from Donkey Kong Land 2 (dkc2/tools/shell_keepers.py); else they
+; are in the background like the other keepers. Their tiles are the 64 at $8000, by turns in both VRAM banks, so that a
+; picture on screen is never written over; object palettes 4-7 are theirs.
+SECTION "Shell keepers", ROMX, BANK[$af]
+INCLUDE "build/gen/shell/keeper_klubba.inc"
+INCLUDE "build/gen/shell/keeper_wrinkly.inc"
+
+; hl: what shell_keepers.py wrote for this shop; carry if its keeper is no sprite
+ShellKeeper_Find:
+	ld a, [wLevel]
+IF SHELL_KEEPER_KLUBBA
+	ld hl, ShellKeeper_Klubba
+	cp 10
+	ret z
+	ld hl, ShellKeeper_Wrinkly
+	cp 2
+	ret z
+ENDC
+	scf
+	ret
+
+ShellKeeper_Init::
+	ld a, $ff
+	ld [wShellKeeperTime], a
+	ld [wShellKeeperPicture], a
+	xor a
+	ld [wShellKeeperBank], a
+	call ShellKeeper_Find
+	ret c
+	inc hl
+	ld a, [hli]
+	ld e, a
+	ld d, [hl]
+	ld hl, wOBJPalettes + 4 * 8
+	ld bc, 4 * 8
+	call CopyBytes
+	; fall through: the keeper is there while the picture fades in
+
+; Every frame, after BuildOAM
+ShellKeeper_Draw::
+	call ShellKeeper_Find
+	ret c
+	ld a, [hli]
+	ld b, a
+	inc hl                                     ; the palettes
+	inc hl
+	ld a, [hli]
+	ld [wShellKeeperMaps], a
+	ld a, [hli]
+	ld [wShellKeeperMaps + 1], a
+	ld a, [hli]
+	ld e, a
+	ld a, [hli]
+	ld d, a                                    ; the pictures
+	ld a, [wShellKeeperTime]
+	inc a
+	cp b
+	jr c, .got_time
+	xor a
+.got_time:
+	ld [wShellKeeperTime], a
+	ld b, a
+.next_time:
+	ld a, [hli]
+	ld c, [hl]
+	inc hl
+	cp b
+	jr z, .next_time
+	jr c, .next_time
+	ld l, c
+	ld h, 0
+	add hl, hl
+	add hl, de
+	ld a, [hli]
+	ld h, [hl]
+	ld l, a
+	ld a, [hli]
+	ld e, a
+	ld a, [hli]
+	ld d, a                                    ; its tiles
+	ld a, [hli]
+	ld b, a                                    ; and how many
+	ld a, [wShellKeeperPicture]
+	sub c
+	ld [wShellKeeperNew], a                    ; 0: the same as before
+	jr z, .got_tiles
+	ld a, c
+	ld [wShellKeeperPicture], a
+	ld a, [wShellKeeperBank]
+	xor OAM_BANK1
+	ld [wShellKeeperBank], a
+	swap a
+	rlca
+	and 1
+	ldh [rVBK], a
+	ld c, b
+	push hl
+	ld hl, $0000
+	call HDMACopy
+	pop hl
+.got_tiles:
+	ld a, [hli]
+	ld b, a
+	ld de, wShadowOAM
+.next_sprite:
+	ld a, [de]                                 ; a free entry: BuildOAM fills them from the end or from the start, by turns
+	or a
+	jr z, .got_entry
+	ld a, e
+	add a, 4
+	ld e, a
+	cp LOW(wShadowOAMEnd)
+	jr c, .next_sprite
+	jr .show_map
+
+.got_entry:
+REPT 3
+	ld a, [hli]
+	ld [de], a
+	inc e
+ENDR
+	ld a, [wShellKeeperBank]
+	or [hl]
+	inc hl
+	ld [de], a
+	inc e
+	ld a, e
+	cp LOW(wShadowOAMEnd)
+	jr nc, .show_map
+	dec b
+	jr nz, .next_sprite
+	; fall through
+
+; The background's share of a new picture, if it has any: in the vertical blank that also shows the new sprites
+.show_map:
+IF SHELL_KEEPER_KLUBBA
+	ld a, [wShellKeeperNew]
+	or a
+	ret z
+	ld hl, wShellKeeperMaps
+	ld a, [hli]
+	ld h, [hl]
+	ld l, a
+	or h
+	ret z
+DEF KEEPER_MAP_SIZE EQU SHELL_KEEPER_ROWS * 32
+	ld a, [wShellKeeperPicture]
+	add a, a
+	ASSERT KEEPER_MAP_SIZE == 256
+	add a, h
+	ld h, a                                    ; two maps' halves of 256 bytes for each picture
+.wait_vblank:
+	ldh a, [rLY]
+	cp 145                                     ; its interrupt comes first
+	jr c, .wait_vblank
+	cp 150
+	jr nc, .wait_vblank
+	xor a
+	ldh [rVBK], a
+	call .copy                                 ; cells
+	inc h
+	ld a, 1
+	ldh [rVBK], a                              ; attributes
+.copy:
+	ld a, h
+	ldh [rHDMA1], a
+	ld a, l
+	ldh [rHDMA2], a
+	ld a, HIGH($9800 + SHELL_KEEPER_ROW * 32)
+	ldh [rHDMA3], a
+	ld a, LOW($9800 + SHELL_KEEPER_ROW * 32)
+	ldh [rHDMA4], a
+	ld a, KEEPER_MAP_SIZE / 16 - 1
+	ldh [rHDMA5], a                            ; at once
+ENDC
+	ret
 
 SECTION "Shell game over", ROMX, BANK[$af]
 ShellGameOverScreen::

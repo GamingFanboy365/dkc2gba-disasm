@@ -113,7 +113,7 @@ def look_of(group):
     return lib.Look(table.COLOURS, [table.PALETTES[p][0] for p in names], tags, group.threshold, group.scale,
                     group.cost, group.line, group.outline, names.index(group.last) if group.last else None,
                     group.scales,
-                    [lib.luma(c) / 31 for c in gba.palette(gba.bank(group.bank)[1])] if group.scales else ())
+                    [lib.luma(c) / 31 for c in gba.palette(gba.bank(group.bank)[1])] if group.scales else (), group.strong)
 
 
 def make_frame(job):
@@ -128,8 +128,8 @@ def make_frame(job):
         pic.update(lib.scaly(px, s, look) if look.scales else lib.shrink(px, s, w, look.threshold, look.scale))
     if hair:
         for (x, y), c in pic.items():
-            if hair[0] <= x <= hair[1] and y <= table.HAIR_Y and c in "Tb":
-                pic[x, y] = "y" if c == "T" else "g"
+            if hair[0] <= x <= hair[1] and y <= table.HAIR_Y and c in "Thb":
+                pic[x, y] = "g" if c == "b" else "y"
     if look.outline:
         pic = lib.outline(pic, look)
     # the hardware shows 10 sprites per line and a Kong needs 4 of them: make sprites dearer until few enough are left
@@ -139,7 +139,7 @@ def make_frame(job):
         rows = [y + r for _, y, _, _ in sprites for r in range(16)]
         if max(map(rows.count, rows)) <= look.line or price > 200:
             break
-        price *= 1.4
+        price *= 1.1 if look.strong else 1.4
     if look.last is not None:
         sprites.sort(key=lambda s: s[2] == look.last)            # the hardware drops the last ones of a full line
     tiles, offs, three = lib.encode(sprites, look)

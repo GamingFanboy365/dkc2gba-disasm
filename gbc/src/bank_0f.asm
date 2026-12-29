@@ -549,10 +549,15 @@ Shop_FlyAwayTimer::
 Shop_Update::
 IF DEF(DKC2)
 INCLUDE "dkc2/shell_ram.inc"
+	rst_farcall ShellKeeper_Draw
 	ldh a, [hJoyPressed]
 	and $0a
 	jp nz, RunFlowScript
 	ld a, [wShopExit]
+	cp $ff
+	jp z, RunFlowScript                        ; the Kong walked out (ShellKong_Update)
+	cp $fe
+	jp z, Shop_SetDestination                  ; or is in the copter
 	or a
 	jr z, .place_box
 	dec a
@@ -581,7 +586,7 @@ INCLUDE "dkc2/shell_ram.inc"
 	ret nc
 	ld a, [wLevel]
 	dec a
-	jp z, Shop_SetDestination                  ; Funky: off with the copter
+	ret z                                      ; Funky: the Kong jumps to the copter
 	jp RunFlowScript
 
 	ds $4456 - @                               ; the rest keeps its place

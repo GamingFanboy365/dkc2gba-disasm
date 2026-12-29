@@ -27,6 +27,7 @@ from decompress import Archive, decompress  # noqa: E402
 # Costs of the cover, in "wrong pixels" (a pixel shown in a neighbouring colour costs about 1).
 SPRITE_COST = 8.0       # what one more sprite must be worth
 LOST_COST = 0.9         # an opaque pixel left out
+STRONG = 3.5            # times as wrong is a pixel of a "strong" letter in another colour
 
 
 class Gba:
@@ -84,7 +85,7 @@ class Look:
     tags: the byte added per sprite for each palette (see encode), or None for plain (dx, dy) lists."""
 
     def __init__(self, colours, palettes, tags=None, threshold=4, scale=1.0, sprite_cost=None, line=6,
-                 outline=False, last=None, scales=None, luma=()):
+                 outline=False, last=None, scales=None, luma=(), strong=""):
         self.colours = colours
         self.palettes = palettes
         self.tags = tags
@@ -104,11 +105,12 @@ class Look:
                 d = [0 if ch == q else 0.35 + distance(colours[ch], colours[q]) for q in pal]
                 k = min(range(3), key=d.__getitem__)
                 self.index[p, ord(ch)] = k + 1
-                self.cost[p, ord(ch)] = d[k]
+                self.cost[p, ord(ch)] = d[k] * (STRONG if ch in strong else 1)
+        self.strong = strong                                     # letters that must keep their colour
 
     def key(self):
         return repr((sorted(self.colours.items()), self.palettes, self.tags, self.threshold, self.scale,
-                     self.sprite_cost, self.line, self.outline, self.scales, self.luma))
+                     self.sprite_cost, self.line, self.outline, self.scales, self.luma) + ((self.strong,) if self.strong else ()))
 
 
 def shrink(px, letters, weight, threshold=4, scale=1.0):

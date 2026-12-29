@@ -21,7 +21,7 @@ def main():
     ap.add_argument("rom")
     ap.add_argument("base", help="Donkey Kong Country (GBC): Donkey Kong, the coins' words, PRESS START")
     ap.add_argument("outdir")
-    ap.add_argument("--dkl2", help="Donkey Kong Land 2 (Game Boy): world maps")
+    ap.add_argument("--dkl2", help="Donkey Kong Land 2 (Game Boy): world maps, Klubba's Kiosk, Wrinkly")
     ap.add_argument("--preview", help="also write PNGs of the converted pictures to this folder")
     a = ap.parse_args()
     os.makedirs(a.outdir, exist_ok=True)
@@ -37,7 +37,7 @@ def main():
     pictures.update(shell_splash.build(rom, base, out))
     pictures.update(shell_mode.build(rom, base, out))
     shell_text.build(rom, out)
-    pictures.update(shell_shops.build(rom, out))
+    pictures.update(shell_shops.build(rom, base, out))
     pictures.update(shell_maps.build(rom, base, out))
     if a.preview:
         os.makedirs(a.preview, exist_ok=True)

@@ -47,9 +47,9 @@ def snap(img, size, gamma, areas):
     return Image.fromarray(out)
 
 
-def fit(img):
+def fit(img, weight=None):
     """The best eight sets of four of the picture's own colours, so that nothing is mixed: one set after the other, then
-    each once more against the other seven until nothing gets better."""
+    each once more against the other seven until nothing gets better. weight: how much each tile counts, by row and column."""
     a = np.asarray(img, int)
     colours, index = np.unique(a.reshape(-1, 3), axis=0, return_inverse=True)
     height, width = a.shape[0] // 8, a.shape[1] // 8
@@ -58,6 +58,8 @@ def fit(img):
     apart = ((colours[:, None] - colours[None]) ** 2).sum(-1)
     sets = np.array(list(itertools.combinations(range(len(colours)), 4)))
     error = count @ apart[:, sets].min(2)                       # tile, set
+    if weight is not None:
+        error = error * weight.reshape(-1, 1)
     chosen, best = [], np.full(len(tiles), 1 << 40)
     for _ in range(8):
         chosen.append(np.minimum(best[:, None], error).sum(0).argmin())

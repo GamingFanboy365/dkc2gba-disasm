@@ -17,17 +17,23 @@ WORLDS, LEVELS, SHOPS = 0, 1, 2     # string numbers: lists of names, one a line
 FLY = "A: Fly!\nB: Go back"
 NO_QUIZ = "(There is no quiz\nin this version.)"
 
+SAVED = "(The game saves\nby itself after\nevery level.)"        # so she sells no saves, and her lesson on them is left out
 NO_LOST_WORLD = "(The Lost World is\nnot open yet.)"
 # The GBA has six hints for every world, from string 340 on; string 405 and on name the levels they are for, a world each.
 HINT = "hint"
+# Wrinkly's lessons that are true here: the string with their names, the line of it, the lesson
+LESSONS = [(777, 2, 739), (777, 4, 742), (778, 0, 743), (778, 2, 745), (778, 4, 748), (779, 0, 749), (779, 1, 751),
+           (780, 0, 757), (780, 1, 759), 734, 740]
+BUTTONS = {"\x01": "A", "\x02": "B"}
 
 # groups 0 to 14: d for LoadTextString and LoadRandomText is twice the number (dkc2/shell_shop.asm uses them).
 # An entry is a list of string numbers, (number, sentences to take) or text of our own.
 GROUPS = {
     0: [[296], [297], [298]],                                       # Cranky: welcome
     1: [[(HINT, i)] for i in range(6)],                             # Cranky: World 1's hints
-    2: [[(698, 3)]],                                                # Wrinkly: first visit
-    3: [[699], [700], [701], [702], [703], [704], [706]],           # Wrinkly: later
+    2: [[(698, 4), SAVED]],                                         # Wrinkly: first visit
+    3: [[699], [700], [701], [702], [703], [704], [706]]            # Wrinkly: later
+       + [[lesson] for lesson in LESSONS],
     4: [[(783, 2), NO_LOST_WORLD]],                                 # Klubba: first visit
     5: [[94, NO_QUIZ]],                                             # Swanky: later
     6: [[(648, 2), FLY]],                                           # Funky: first visit
@@ -66,6 +72,12 @@ def box_text(strings, parts):
             lines = part.split("\n")
             pages.append(lines + [""] * (BOX_LINES - len(lines)))
             continue
+        if isinstance(part, tuple) and len(part) == 3:
+            names, line, number = part
+            lines = wrap("%s: %s" % (strings[names].split("\n")[line], strings[number]), BOX_COLUMNS)
+            for i in range(0, len(lines), BOX_LINES):
+                pages.append((lines[i:i + BOX_LINES] + [""] * BOX_LINES)[:BOX_LINES])
+            continue
         number, take = part if isinstance(part, tuple) else (part, None)
         if number == HINT:
             level = strings[405 + take // 6].split("\n")[take % 6]
@@ -94,7 +106,7 @@ def encoded(s):
 
 
 def build(rom, out):
-    strings = {n: s for n, (_, s) in text.bank_strings(rom.d, rom.ar.types[8][0]).items()}
+    strings = {n: s.translate(str.maketrans(BUTTONS)) for n, (_, s) in text.bank_strings(rom.d, rom.ar.types[8][0]).items()}
     rows = ["; Made by dkc2/tools/shell_text.py from the GBA ROM: do not commit", "ShellTextGroups:"]
     rows.append("\tdw " + ", ".join(".group%d" % i if i in GROUPS or i == 15 else ".empty" for i in range(16)))
     body = []
