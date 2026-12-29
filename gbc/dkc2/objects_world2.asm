@@ -465,6 +465,38 @@ Dkc2_PuftupPatrol::
 	call Dkc2_SetAnim
 	jr Dkc2_PuftupDraw
 
+; swims to and fro and is large one way: D2_B = 1 to the right, 0 to the left
+Dkc2_PuftupSwims::
+	field OBJ_TARGET_XVEL + 1
+	ld a, [hl]
+	push af
+	call Dkc2_Fly
+	pop af
+	field OBJ_TARGET_XVEL + 1
+	xor [hl]
+	rlca
+	jr nc, Dkc2_PuftupDraw
+	; it has turned
+	bit 7, [hl]
+	ld de, $0100                    ; d = 1: to the right; e = attribute, the pictures look to the right
+	jr z, .got_way
+	ld de, $0020
+.got_way:
+	field OBJ_OAM_ATTR
+	ld a, [hl]
+	and ~$20
+	or e
+	ld [hl], a
+	field D2_B
+	ld a, [hl]
+	cp d
+	ld de, OBJGFX_PUFTUP_INFLATE
+	jr z, .got_anim
+	ld de, OBJGFX_PUFTUP_DEFLATE
+.got_anim:
+	call Dkc2_SetAnim
+	jr Dkc2_PuftupDraw
+
 ; comes up from the deep, large for 200 frames
 Dkc2_PuftupRise::
 	call Dkc2_Timer

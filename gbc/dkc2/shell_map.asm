@@ -25,6 +25,10 @@ SECTION "Shell map tiles 5", ROMX, BANK[$cb], ALIGN[4]
 ShellMap5Tiles::
 	INCBIN "build/gen/shell/map5.tiles"
 
+SECTION "Shell map tiles 6", ROMX, BANK[$cb], ALIGN[4]
+ShellMap6Tiles::
+	INCBIN "build/gen/shell/map6.tiles"
+
 SECTION "Shell map sprites", ROMX, BANK[$8e], ALIGN[4]
 ShellMapObjTiles::
 	INCBIN "build/gen/shell/map_obj.tiles"
@@ -209,6 +213,8 @@ ShellMap4Columns::
 	INCBIN "build/gen/shell/map4.map"
 ShellMap5Columns::
 	INCBIN "build/gen/shell/map5.map"
+ShellMap6Columns::
+	INCBIN "build/gen/shell/map6.map"
 ShellMap0Palettes::
 	INCBIN "build/gen/shell/map0.pal"
 	ds $40
@@ -226,4 +232,7 @@ ShellMap4Palettes::
 	ds $40
 ShellMap5Palettes::
 	INCBIN "build/gen/shell/map5.pal"
+	ds $40
+ShellMap6Palettes::
+	INCBIN "build/gen/shell/map6.pal"
 	ds $40
