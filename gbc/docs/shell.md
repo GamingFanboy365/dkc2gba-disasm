@@ -91,6 +91,10 @@ game counts as damaged and its files come up empty.
 
 ## Not done
 
+* A BONUS coin in the file menu, for when there are more minigames: Bag a Bug, Expresso Racing and the first game's
+  Funky's Fishing; no Crosshair Cranky. Funky's Fishing still works (action `$89`, its high scores `$8D`). What it lacks is
+  ring 2, to which `FE_RestartFrontEnd` returns after it: as long as `RingTable` has 0 there, the menu crashes then. The
+  ring of files is full: 90 steps and the memory for a ring allow six coins.
 * Worlds 3 to 7. The rows of `MAPS`, their names, Cranky's hints (text groups 9 to 13) and the world's type in map 0 are
   what has to be added.
 * Klubba takes no Kremkoins, and there is no Lost World.
