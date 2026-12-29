@@ -66,8 +66,8 @@ early where he leaves the room by an exit, its goal or because time is up. If `m
    it, a line in `DKC2_LevelTable`.
 
 A sky or far background is drawn by the function that `BACKDROPS` in
-`levels_picture.py` names for its map number. Without one it is black: only
-World 1's three are there.
+`levels_picture.py` names for its map number. Without one it is black; those of
+worlds 1 and 2 are there.
 
 ## Objects
 
@@ -276,18 +276,44 @@ Banks: $CC data; part of $57 the water; $CD-$DF, $76-$7D and $90-$9F tiles, bloc
 (`RUNS` in `levels_convert.py`). $90-$9F held levels of the first game; their
 files are left out of this build (`IF !DEF(DKC2)`).
 
-World 1 takes 37.7 banks (603 KB) besides $CC; five banks and a third are free.
-The first game's levels take 41 more ($A1, $A2, $A4-$AE, $B0-$CB, some only
-partly), which might be given up in the same way.
+`levels_convert.py <directory> --look <rooms>` converts any rooms without
+looking for space in the ROM; `check_NNN.png` in the directory shows the
+picture with the grounds, the last line how many banks they take.
 
-All other rooms were converted once to see what they need, with black instead
-of their far backgrounds: about 27 banks for World 2, 44 for 3, 52 for 4, 49
-for 5, 32 for 6, 53 for 7 and the Lost World. That is with guesses for eight
-large rooms the converter stops at, and counts tiles twice that rooms of
-different worlds could share. With World 1 it is about 295 banks, more than
-the 256 of a 4 MiB ROM. As it is there is room for World 2 and a part of 3.
-The MBC5 can address 512 banks (8 MiB), but the engine writes only the low
-8 bits of a bank number.
+What each world takes, in banks of 16 KB, main levels with bonus and warp
+rooms:
+
+| World | Banks | |
+|---|---|---|
+| 1 | 38.8 | in the game |
+| 2 | 37.3 | with far backgrounds (27 without) |
+| 3 | 44 | without; room 16 is a guess |
+| 4 | 52 | without; rooms 20-23 are guesses |
+| 5 | 49 | without; room 28 is a guess |
+| 6 | 32 | without |
+| 7 and Lost World | 53 | without; rooms 40, 44 and 158-161 are guesses |
+| all | 306 | more than the 256 of a 4 MiB ROM |
+
+The levels of worlds 3 to 7 will take more with their backgrounds: World 2 grew
+by 38%.
+
+What there is for them, in a ROM of 4 MiB:
+
+| | Banks | Sum |
+|---|---|---|
+| `RUNS` | 43 | 43 |
+| first game's blocks and terrain: $A1, $A2, $A4-$AE, $B0-$CB | 41 | 84 |
+| first game's level maps: $E0-$EC | 13 | 97 |
+| first game's level tiles: $81-$8A | 10 | 107 |
+
+The last three rows are still in the ROM. In the sources only the first game's
+map headers in bank $04 name them, and this build does not load those; leaving
+them out was not tried. Then Worlds 1 and 2 fit (76 of 107) with 31 banks left:
+a part of World 3, if enemies, music and pictures of later worlds need none of
+it. Without them World 2 does not fit: 4 banks are free.
+
+All worlds need a ROM of 8 MiB, or much plainer pictures. The MBC5 can address
+512 banks, but the engine writes only the low 8 bits of a bank number.
 
 Rooms the converter stops at: more than 4096 blocks in Hornet Hole (20),
 Target Terror (21), Bramble Scramble (22), Rickety Race (23), Haunted Hall
@@ -343,5 +369,27 @@ the water.
 - No parallax: sky and playfield scroll as one.
 - Pits are only in the JSON (ropes and hooks: `objects.md`). Below the picture a
   Kong dies by the engine's own rule.
-- Other worlds: only the converter was run, see ROM; nothing of them was looked
-  at or played. Their far backgrounds have no `BACKDROPS` function yet.
+- World 2 is not in the game, see below. Of the other worlds only the converter
+  was run; their far backgrounds have no `BACKDROPS` function yet.
+
+## A first look at World 2
+
+Crocodile Cauldron (rooms 7 to 12) was converted and, in a test build of its
+own, put in the place of World 1's levels, with World 1's objects:
+
+- `levels_check.py`: no wrong tile in the six rooms. It names nine heights in
+  rooms 7 and 10; looked at one by one, they are steep edges he slides off, or
+  the place after such a fall, not wrong ground.
+- Pictures at two to four places of each room.
+- Kannon's Klaim and Squawks's Shaft: no frame lost in four stretches of 50
+  while running. Hot-Head Hop lost up to 4 of 50 on its first hills.
+- Lava Lagoon (9) has a table of water like Lockjaw's Locker: he starts dry
+  and jumps into it. It has 478 kinds of terrain; two banks hold them, with
+  heights that are off by at most one pixel.
+
+What is missing for these levels: the seal that cools the lagoon (its water is
+blue here all the time; hot, it would need a second set of palettes and must
+hurt), the hot air balloons, lava that kills (the zones of type 3 in the JSON of
+Hot-Head Hop and Red-Hot Ride), and the objects and enemies. How high the volcano
+stands behind the levels is a guess (`LAVA_EDGE`), the GBA moves its three layers
+at different speeds.
