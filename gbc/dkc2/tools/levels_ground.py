@@ -117,7 +117,7 @@ def terrain(polygons, width, height):
 
 
 def fewer_types(cells, types, most):
-    """Joins the terrain types that differ least until there are no more than `most`. Returns them and the largest
+    """Joins the terrain types that differ least, but not the first, until there are no more than `most`. Returns them and the largest
     difference in height that came of it."""
     t = np.frombuffer(b"".join(types), np.uint8).reshape(-1, 64).astype(int)
     h, f = t[:, :32] & 31, t[:, :32] & 0xE0
@@ -126,6 +126,7 @@ def fewer_types(cells, types, most):
     to = np.arange(len(t))
     cost = np.abs(h[:, None] - h[None]).max(2) * 4 + 12 * (f[:, None] != f[None]).sum(2) + (t[:, None, 32:] != t[None, :, 32:]).mean(2)
     cost[np.arange(len(t)), np.arange(len(t))] = 1e9
+    cost[0] = cost[:, 0] = 1e9      # number 0 stays what it is: the engine takes it for air
     worst = 0
     while alive.sum() > most:
         i, j = np.unravel_index(cost.argmin(), cost.shape)
