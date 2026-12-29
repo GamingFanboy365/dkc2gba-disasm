@@ -42,16 +42,28 @@ GROUPS = {
     9: [[(HINT, i)] for i in range(12, 18)],
     14: [[785, NO_LOST_WORLD], [789], [790]],                       # Klubba: later
 }
-# group 15: names, by the numbers in shell_maps.py's MAPS: (list, line) or text of our own
-NAMES = {
-    0x21: (LEVELS, 0), 0x01: (LEVELS, 1), 0x04: (LEVELS, 2), 0x13: (LEVELS, 3), 0x03: (LEVELS, 4), 0x28: (LEVELS, 5),
-    0x0C: (LEVELS, 6), 0x10: (LEVELS, 7), 0x05: (LEVELS, 8), 0x0E: (LEVELS, 9), 0x15: (LEVELS, 10), 0x29: (LEVELS, 11),
-    0x22: (WORLDS, 0), 0x23: (WORLDS, 1), 0x24: (WORLDS, 2), 0x25: "World 4:\nnot open yet",
-    0x06: (LEVELS, 12), 0x07: (LEVELS, 13), 0x08: (LEVELS, 14), 0x09: (LEVELS, 15), 0x0A: (LEVELS, 16), 0x0D: (LEVELS, 17),
-    0x2A: (LEVELS, 18),
-    0x2F: (SHOPS, 0), 0x30: (SHOPS, 4), 0x31: (SHOPS, 1), 0x32: (SHOPS, 2), 0x33: (SHOPS, 3),
-}
-LAST_NAME = 0x3A
+# group 15: names. A level's is its number, then the worlds, the shops, and the worlds that are not open yet
+WORLD_NAMES, SHOP_NAMES, SHUT_WORLDS, SHUT_LEVEL = 0x30, 0x38, 0x3D, 0x45
+
+
+def level_name(level, is_open):
+    return level if is_open else SHUT_LEVEL
+
+
+def world_name(world, is_open):
+    return (WORLD_NAMES if is_open else SHUT_WORLDS) + world - 1
+
+
+# the levels' numbers in the order of the GBA's lists (docs/worlds.md)
+LEVEL_ORDER = [0x21, 0x01, 0x04, 0x13, 0x03, 0x23, 0x0C, 0x10, 0x05, 0x0E, 0x15, 0x24, 0x06, 0x07, 0x08, 0x09, 0x0A, 0x0D,
+               0x25, 0x02, 0x0F, 0x11, 0x12, 0x14, 0x16, 0x26, 0x17, 0x18, 0x19, 0x1A, 0x1B, 0x27, 0x1C, 0x1D, 0x1E, 0x1F,
+               0x20, 0x22, 0x28, 0x2A, 0x29, 0x2B, 0x2C, 0x2E, 0x2F, 0x2D, 0x0B]
+NAMES = {level: (LEVELS, i) for i, level in enumerate(LEVEL_ORDER)}         # (list, line) or text of our own
+NAMES.update({WORLD_NAMES + i: (WORLDS, i) for i in range(8)})
+NAMES.update({SHUT_WORLDS + i: "World %d:\nnot open yet" % (i + 1) for i in range(8)})
+NAMES.update({SHOP_NAMES + i: (SHOPS, line) for i, line in enumerate((0, 4, 1, 2, 3))})
+NAMES[SHUT_LEVEL] = "This level is\nnot open yet"
+LAST_NAME = SHUT_LEVEL
 
 
 def wrap(s, columns):

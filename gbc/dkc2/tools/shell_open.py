@@ -1,0 +1,11 @@
+"""Which levels the maps let the player into, by level number (docs/worlds.md). A level that is not in this list is shown on
+its map but shut, and the map ends there; a world whose first level is not here is shut on the overview.
+
+`make dkc2 SHELL_OPEN=all` opens every level, for tests."""
+
+OPEN = {
+    0x21, 0x01, 0x04, 0x13, 0x03, 0x23,                 # World 1, Gangplank Galleon
+    0x0C, 0x10, 0x05, 0x0E, 0x15, 0x24,                 # World 2, Crocodile Cauldron
+    0x06, 0x07, 0x08, 0x09, 0x0A, 0x0D, 0x25,           # World 3, Krem Quay
+}
+EVERY = set(range(1, 0x30))

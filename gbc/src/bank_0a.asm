@@ -2873,7 +2873,11 @@ BossDefeated_Banana::
 	ld hl, wMapFlags
 	set 6, [hl]
 	ld a, [wWorld]
+IF DEF(DKC2)
+	add a, MAP_WORLDS - 1
+ELSE
 	add a, $29
+ENDC
 	ld [wMapLocation], a
 .spawn_banana:
 	push bc

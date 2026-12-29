@@ -84,7 +84,7 @@ ENDM
 	level_number $23, Room006, "BOSS" ; Krow's Nest
 	level_number $24, Room012, "BOSS" ; Kleever's Kiln
 	level_number $25, Room019, "BOSS" ; Kudgel's Kontest
-	level_number $29, Room001 ; the last number the first game has
+	level_number LEVELS - 1, Room001 ; the last number
 
 INCLUDE "build/gen/levels/levels_rooms.inc"
 

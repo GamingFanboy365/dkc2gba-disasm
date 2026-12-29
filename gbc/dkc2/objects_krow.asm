@@ -927,7 +927,7 @@ Dkc2_EndBossLevel:
 	ld hl, wMapFlags
 	set 6, [hl]
 	ld a, [wWorld]
-	add a, $29
+	add a, MAP_WORLDS - 1
 	ld [wMapLocation], a
 	rst_farcall Dkc2_MarkLevelCleared
 	rst_farcall Player_WinAndExit
