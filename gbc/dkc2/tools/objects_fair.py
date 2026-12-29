@@ -9,7 +9,6 @@ CHANGES = [
     (2, 96, 93, 1035, None, "one of eight Neeks on a deck: with all of them the game runs at 45 frames per second there"),
     (2, 96, 222, 1036, None, "the same; the six left run at 60"),
     (3, 35, 3634, 356, {"x": 3684}, "shoots to the right, and the first game's flight ends where the head touches the deck"),
-    (3, 35, 4341, 347, {"x": 4330}, "shoots at the hook above it"),
     (3, 103, 3302, 307, {"range": (125, 80)}, "walked to where the Kongs land, 104 pixels below a deck"),
     (5, 90, 163, 1148, {"speed": 384}, "came over the screen's edge less than half a second before it hit"),
 ]
