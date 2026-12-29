@@ -311,7 +311,7 @@ class Converter:
                     more.append(("obj_byte", "ENTRANCE_FLAG", kremkoin_flag()))
                 self.add(name, x, y, "Init_Chest", *more)
             else:
-                simple({17: "ObjInit_DKBarrel_1", 19: "ObjInit_Barrel_11", 20: "Init_Crate", 42: "Init_Cannonball"}[cls])
+                simple({17: "ObjInit_Barrel_9", 19: "ObjInit_Barrel_11", 20: "Init_Crate", 42: "Init_Cannonball"}[cls])
         elif cls == 18:
             simple("ObjInit_DKBarrel_2")
         elif cls in (16, 28, 30, 37, 57, 58, 73):
