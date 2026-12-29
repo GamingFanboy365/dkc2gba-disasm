@@ -1,6 +1,8 @@
 """Turns GBA rooms into Game Boy Color tiles: one flat picture per room, 8 palettes of 4 colours for it, and 8x8 tiles."""
 import numpy as np
 
+from sprites_lib import Gba
+
 # Colours are compared as brightness and two colour differences (blue, red), with these weights.
 SEE = (np.array([[0.30, 0.59, 0.11], [-0.17, -0.33, 0.50], [0.50, -0.42, -0.08]]) * [[2.0], [1.7], [2.2]]).T.astype(np.float32)
 UNSEE = np.linalg.inv(SEE)
@@ -105,6 +107,10 @@ LAVA_EDGE = 96
 SKY = 189, 90, 41
 # what goes behind the playfield, by the number of a layer's map (archive type 3): function to call with all layers
 BACKDROPS = {222: sky_and_sea, 229: clouds, 219: hold, 225: crystals, 214: volcano, 210: forest, 215: brambles}
+# actors that are too large to be made of sprites here: they become part of the picture. Class -> their sprite banks,
+# from back to front. 72: the plants of Krockhead Klamber that one climbs
+SCENERY = {72: (335, 334)}
+SPRITES = Gba()
 # rooms with this palette are full of green water, which the GBA lays over the picture: (part of the picture, colour added)
 GALLEON_PALETTE = 0x165
 PORTHOLE = 100, 215, 160
@@ -131,6 +137,13 @@ def flat_picture(room):
         own[:a, :b] |= m
         if lay.priority < low:
             front[:a, :b] |= m
+    for actor in room.actors:
+        for bank in SCENERY.get(actor["class"], ()):
+            colours = SPRITES.palette(SPRITES.bank(bank)[1])
+            for (x, y), v in SPRITES.pixels(bank, 0, 0).items():
+                x, y = actor["x"] + x, actor["y"] + y
+                if 0 <= x < ww and 0 <= y < hh:
+                    out[y, x], own[y, x] = [c * 255 // 31 for c in colours[v]], True
     if room.palette_id == GALLEON_PALETTE:
         out = out * WATER_COLOUR[0] + WATER_COLOUR[1]
     return np.round(out / 255 * 31).astype(np.uint8), front, own

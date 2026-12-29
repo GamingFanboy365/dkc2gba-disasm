@@ -25,11 +25,11 @@ from lzcomp import compress  # noqa: E402
 BANK = 0x4000
 LOOK = "--look"  # option: as if there were 256 more banks, to see what rooms look like and need
 # banks for tiles, blocks, terrain and maps
-RUNS = [(0xCD, 0xDF), (0x76, 0x7D), (0x90, 0x9F), (0x81, 0x8A), (0xB0, 0xCB), (0xA6, 0xAE), (0xE0, 0xEB)]
+RUNS = [(0xCD, 0xDF), (0x76, 0x7D), (0x90, 0x9F), (0x81, 0x8A), (0xB0, 0xCB), (0xA6, 0xAE), (0xE6, 0xEB)]
 WINDOW = 24, 21                         # tiles kept in VRAM around the screen (levels.inc)
-HIGH = "--8mib"  # option: a ROM of 8 MiB, where all rooms but those of LOW_ROOMS are in the upper half
+HIGH = "--8mib"  # option: a ROM of 8 MiB, where rooms that find no place in the lower half are in the upper one
 UPPER_HALF = 0x100, 0x1FF
-LOW_ROOMS = set(range(1, 7)) | set(range(65, 81))
+LOWER_BANKS = 86                        # of the 96 in RUNS: so much goes there by the estimate, the rest is lost in gaps
 PLACES = 255                            # VRAM tiles for them in each VRAM bank
 MAX_TILES = 4095
 LIMITS = 0.9, 1.3, 1.9, 2.7, 4          # how much alike two tiles must be to become one; the first that gives few enough
@@ -367,6 +367,16 @@ def heated(colour, step):
     return tuple((h * (HEAT_STEPS - step) + c * step) // HEAT_STEPS for h, c in zip(hot, under_water(colour)))
 
 
+def choose_half(groups, rooms):
+    """The lower half of the ROM takes themes in the order of `rooms` until it is full; the others go to the upper one"""
+    used = 0
+    for g in sorted(groups, key=lambda g: min(rooms.index(lv.n) for lv in g.levels)):
+        size = len(g.tiles) + len(g.blocks) + 2 * sum(lv.block_map.size for lv in g.levels)     # packed maps are smaller
+        size = size / BANK + sum(len(p) for lv in g.levels for p in lv.parts()) / 255
+        g.high = LOOK in sys.argv or HIGH in sys.argv and used + size > LOWER_BANKS
+        used += 0 if g.high else size
+
+
 def main():
     out, rooms = sys.argv[1], [int(a) for a in sys.argv[2:] if a not in (LOOK, HIGH)]
     if HIGH in sys.argv or LOOK in sys.argv:
@@ -377,8 +387,7 @@ def main():
     with ProcessPoolExecutor(3) as pool:
         groups = [g for some in pool.map(make_themes, themes(rooms)) for g in some]
     levels = sorted((lv for g in groups for lv in g.levels), key=lambda lv: lv.n)
-    for g in groups:
-        g.high = LOOK in sys.argv or HIGH in sys.argv and not {lv.n for lv in g.levels} & LOW_ROOMS
+    choose_half(groups, rooms)
     # terrain types: as many rooms as fit share a bank. A split room has two, one after the other
     banks, pairs, half = [], [], {}
     for lv in sorted(levels, key=lambda lv: not lv.split):
