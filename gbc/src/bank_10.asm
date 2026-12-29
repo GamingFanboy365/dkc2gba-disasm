@@ -3,6 +3,10 @@ INCLUDE "include/common.inc"
 
 SECTION "Bank $10", ROMX[$4000], BANK[$10]
 
+IF DEF(DKC2)
+TextGroups_10::
+INCLUDE "build/gen/shell/texts.asm"
+ELSE
 TextGroups_10::
 	dw TextGroup_English_00, TextGroup_English_02, TextGroup_English_01, TextGroup_English_03
 	dw TextGroup_English_04, TextGroup_English_05, TextGroup_English_06, TextGroup_English_07
@@ -1625,4 +1629,4 @@ Text_INeverLikedThose::
 	db "turn green!", $0d
 	db $00
 	ds 3872, $00 ; $70e0
-
+ENDC
