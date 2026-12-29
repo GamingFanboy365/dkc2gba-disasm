@@ -411,7 +411,7 @@ Wind_Leaves:
 	sub [hl]
 	ld [hl], e
 	ld e, a
-	; hTempX2 = how far the wind takes them, one and a half times as fast as the push
+	; hTempX2 = how far the wind takes them, three times as fast as the push (5.5 times on the GBA)
 	push de
 	field OBJ_XVEL
 	ld a, [hli]
@@ -419,8 +419,7 @@ Wind_Leaves:
 	ld e, a
 	ld h, d
 	ld l, e
-	sra d
-	rr e
+	add hl, hl
 	add hl, de
 	ld a, [wFrameCounter] ; the fraction, in eighths
 	and $07

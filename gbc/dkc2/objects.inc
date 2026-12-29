@@ -84,7 +84,7 @@ DEF wKrowEggs       EQU $c33e ; Krow's eggs that fall or roll
 DEF wKrowBeaten     EQU $c33f ; not 0: the fight is over
 DEF wBonusStars     EQU wKrowEggs ; attributes of a star's sprite in a room full of them, else 0
 DEF wKrockTime      EQU wKrowBeaten ; frames / 2 since then
-DEF wSecondPalette  EQU $c47c ; slot of the palette for the skin of a Kutlass (GREEN), 0 = not loaded yet. $c47c-$c47f are free in the first game
+DEF wSecondPalette  EQU $c47c ; slot of the palette for the skin of a Kutlass or Krook (GREEN), 0 = not loaded yet. $c47c-$c47f are free in the first game
 DEF wObjMoreBank    EQU $c47d ; bank of the lists marked DKC2_OBJ_MORE in this room
 DEF wWindSlot       EQU $c47e ; where the object is that makes wind (dkc2/wind.asm): high | low byte of its slot, 0 = there is none
 DEF WIND_SIDEWAYS   EQU 0 ; kinds of wind (Wind_Inits)

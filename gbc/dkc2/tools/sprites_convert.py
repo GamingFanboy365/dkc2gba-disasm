@@ -16,6 +16,7 @@ Usage: sprites_convert.py OUTDIR
 """
 import hashlib
 import json
+import math
 import multiprocessing
 import os
 import re
@@ -56,31 +57,83 @@ def numbers(text):
 
 
 def layer(text, bank):
-    """"b1/38:4,5@0,2" -> [(bank, anim, frame, x, y, upside down), ...]"""
+    """"b1/38:4,5@0,2" -> [(bank, anim, frame, x, y, turn), ...]; turn: bit 0 upside down, from bit 1 on the angle"""
     m = re.fullmatch(r"art:(\w+)@(-?\d+),(-?\d+)", text)
     if m:
         return [("art", m[1], 0, int(m[2]), int(m[3]), 0)]
-    m = re.fullmatch(r"land:([\d,-]+)", text)                     # pictures of group.land2
+    m = re.fullmatch(r"land(\d?):([\d,-]+)(?:=(\d+):([\d,-]+))?", text)      # pictures of group.land2
     if m:
-        return [("land", bank, f, 0, 0, 0) for f in numbers(m[1])]
-    m = re.fullmatch(r"(?:b(\d+)/)?(\d+):([\d,/-]+?)(v?)(?:@(-?\d+),(-?\d+))?", text)
+        group = bank
+        address, shades = group.land2[:2]
+        if isinstance(address[0], tuple):
+            address = address[int(m[1] or 0)]
+        if not m[3]:
+            return [("land", (address, shades), f, 0, 0, 0) for f in numbers(m[2])]
+        kinds = (shades[0], tuple(sorted(shades[1].items())))
+        return [("land", (address, kinds, (group.bank, int(m[3]), g)), f, 0, 0, 0) for f, g in zip(numbers(m[2]), numbers(m[4]), strict=True)]
+    if text[:4] == "cut:":
+        return [("cut", la[:2]) + la[2:] for la in layer(text[4:], bank)]
+    m = re.fullmatch(r"(?:b(\d+)/)?(\d+):([\d,/-]+?)(v?)(?:r(-?\d+))?(?:@(-?\d+),(-?\d+))?", text)
     if not m:
         raise ValueError("frame %r" % text)
     b = int(m[1]) if m[1] else bank
-    return [(b, int(m[2]), f, int(m[5] or 0), int(m[6] or 0), int(m[4] == "v")) for f in numbers(m[3])]
+    turn = int(m[4] == "v") | (int(m[5] or 0) & 255) << 1
+    return [(b, int(m[2]), f, int(m[6] or 0), int(m[7] or 0), turn) for f in numbers(m[3])]
+
+
+def turned(px, angle):
+    """px turned clockwise about the object's position, angle in 256ths of a turn"""
+    s, c = math.sin(angle * math.pi / 128), math.cos(angle * math.pi / 128)
+    r = int(max(math.hypot(x, y) for x, y in px)) + 2
+    out = {}
+    for y in range(-r, r):
+        for x in range(-r, r):
+            u, v = x + 0.5, y + 0.5
+            k = px.get((math.floor(u * c + v * s), math.floor(v * c - u * s)))
+            if k is not None:
+                out[x, y] = k
+    return out
+
+
+def coloured(land, like, kinds, shades):
+    """A picture of Donkey Kong Land 2 in letters. What a pixel belongs to is looked up at the same place of the GBA's
+    picture of that pose (like); its shade says which letter of that kind it gets."""
+    shades = dict(shades)
+    box = lambda p: (min(x for x, _ in p), max(x for x, _ in p) + 1, min(y for _, y in p), max(y for _, y in p) + 1)
+    a, b = box(land), box(like)
+    out = {}
+    for (x, y), s in land.items():
+        u = b[0] + (x + 0.5 - a[0]) * (b[1] - b[0]) / (a[1] - a[0])
+        v = b[2] + (y + 0.5 - a[2]) * (b[3] - b[2]) / (a[3] - a[2])
+        votes = {}
+        for i in range(int(u) - 3, int(u) + 4):
+            for j in range(int(v) - 3, int(v) + 4):
+                kind = kinds[like[i, j] - 1] if (i, j) in like else "D"
+                if kind != "D":
+                    light = lib.luma(table.COLOURS[shades[kind][0]]) > lib.luma(table.COLOURS["O"])
+                    votes[kind] = votes.get(kind, 0) + (1 if kind == "n" or (s == 1) == light else 0.45) / (
+                        1 + (i + 0.5 - u) ** 2 + (j + 0.5 - v) ** 2)
+        kind = max(sorted(votes), key=votes.get) if votes else sorted(shades)[0]
+        out[x, y] = shades[kind][s - 1]
+    return out
 
 
 def layer_pixels(la):
     """The GBA pixels of one layer, moved into place. Upside down means mirrored at the object's position, as the GBA
     does it."""
     b, a, f, dx, dy, v = la
+    if b == "cut":
+        return layer_pixels(a + la[2:])
     if b == "art":                                               # drawn by hand
         rows = table.ART[a]
         return {(x + dx, y + dy): c for y, row in enumerate(rows) for x, c in enumerate(row) if c != "."}
     if b == "land":
-        address, shades = a
+        address, shades = a[:2]
+        if a[2:]:
+            return {(x + dx, y + dy): c for (x, y), c in coloured(dkl2.sprites(*address)[f], gba.pixels(*a[2]), *shades).items()}
         return {(x + dx, y + dy): shades[c - 1] for (x, y), c in dkl2.sprites(*address)[f].items()}
-    return {(x + dx, (-1 - y if v else y) + dy): c for (x, y), c in gba.pixels(b, a, f).items()}
+    px = {(x + dx, (-1 - y if v & 1 else y) + dy): c for (x, y), c in gba.pixels(b, a, f).items()}
+    return turned(px, v >> 1) if v > 1 else px
 
 
 def parse(group, text):
@@ -106,7 +159,7 @@ def parse(group, text):
         elif tok[:4] in ("pos:", "sfx:"):
             ops.append((tok[:3], [int(v, 0) for v in tok[4:].split(",")]))
         else:
-            layers = [layer(t, group.land2[:2] if t[:5] == "land:" else group.bank) for t in tok.split("&")]
+            layers = [layer(t, group if t[:4] == "land" else group.bank) for t in tok.split("&")]
             n = len(layers[0])
             for k in range(1, len(layers)):
                 if len(layers[k]) == 1:
@@ -147,6 +200,9 @@ def make_frame(job):
     for px, name in layers:
         if name in ("art", "land"):
             pic.update(px)
+            continue
+        if name == "cut":
+            pic = {k: c for k, c in pic.items() if k not in px}
             continue
         s, w = letters[name]
         pic.update(lib.scaly(px, s, look) if look.scales else lib.shrink(px, s, w, look.threshold, look.scale))
@@ -268,7 +324,7 @@ def main():
                     frames[g.name, arg] = rec
                     order.append(rec)
                     layers = [(layer_pixels(la), la[0]) for la in arg]
-                    letters = {b: g.letters_of(b) for _, b in layers if b not in ("art", "land")}
+                    letters = {b: g.letters_of(b) for _, b in layers if b not in ("art", "land", "cut")}
                     hair = table.HAIR.get(arg[0][:3])
                     key = hashlib.sha1(code + repr((g.name, hair, key_of(look, layers, letters), sorted((b, s, sorted(w.items())) for b, (s, w)
                                        in letters.items()), [(sorted(p.items()), b) for p, b in layers])).encode()).hexdigest()

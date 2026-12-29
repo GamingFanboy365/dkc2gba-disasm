@@ -10,7 +10,7 @@ You need the first two ROMs, [RGBDS](https://rgbds.gbdev.io) 1.0.4, GNU Make and
 |---|---|
 | `baserom_us.gba` (the folder above) | Donkey Kong Country 2 (GBA, USA) |
 | `gbc/baserom.gbc` | Donkey Kong Country (GBC, USA/Europe) |
-| `gbc/baserom_dkl2.gb` | optional: Donkey Kong Land 2 (Game Boy, USA/Europe), for its world maps, Klubba's Kiosk, Kong Kollege and the Krockheads, coloured |
+| `gbc/baserom_dkl2.gb` | optional: Donkey Kong Land 2 (Game Boy, USA/Europe), for its world maps, Klubba's Kiosk, Kong Kollege, the Krockheads, Krooks and Zingers, coloured |
 
 ```bash
 make -C gbc dkc2

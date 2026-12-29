@@ -22,7 +22,8 @@ The order of a level's bonus rooms is that of `gBonusRooms` in the GBA ROM; chec
 
 | Banks | For |
 |---|---|
-| `$B0`-`$BF` | sprites (`DATA_BANKS` in `sprites_convert.py` has them) |
+| `$B0`-`$BE` | sprites (`DATA_BANKS` in `sprites_convert.py` has them) |
+| `$BF` | headers of the frames that bank `$20` has no room for |
 | `$C0`, `$C1` | code and lists of world 4 |
 | `$C2`, `$C3` | world 5 |
 | `$C4`, `$C5` | world 6 |
@@ -61,6 +62,9 @@ also `$33`, `$34` (shopkeepers) and `$37`. Look for `ld a, $xx` before `AllocObj
 | 5 | `$35`, `$36`, `$38`, `$3A` |
 | 6 | `$29`, `$2B`, `$2D`, `$2F` |
 | 7, Lost World | `$2A`, `$20`, `$21`, `$3F` |
+
+`$1D` is Krook's coat and hooks (`KROOK`); a Krook also needs `GREEN` for his skin (`Dkc2_LoadGreenSkin`), as a Kutlass does, so he
+takes two of the four.
 
 RAM for new objects: `$C47C` wSecondPalette, `$C47D` wObjMoreBank (world 6), `$C47E` wWindSlot (world 5); `$C0D0`-`$C0DF` levels.
 

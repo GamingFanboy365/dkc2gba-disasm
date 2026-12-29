@@ -274,3 +274,84 @@ W5_GhostSound:
 	ret nc
 	dkc2_sfx WATER
 	ret
+
+; ---------------------------------------------------------------------------
+; The butterfly at the end of Web Woods flies from place to place, rests at each, and away in the end.
+; GBA: PathCritter_*, path 0 of the room.
+DEF BUTTERFLY_LEG EQU D2_A
+DEF BUTTERFLY_LEGS EQU 7
+
+W5_Butterfly::
+	call W5_Timer
+	jr nz, .fly
+	field BUTTERFLY_LEG
+	ld a, [hl]
+	inc [hl]
+	cp BUTTERFLY_LEGS
+	jr c, .got_leg
+	ld a, BUTTERFLY_LEGS - 1
+.got_leg:
+	ld e, a
+	add a, a
+	add a, a
+	add a, e
+	add a, LOW(.legs)
+	ld l, a
+	adc a, HIGH(.legs)
+	sub l
+	ld h, a
+	ld a, [hli]
+	push af
+	ld a, [hli]
+	ld e, a
+	ld a, [hli]
+	ld d, a
+	push hl
+	call W5_SetXVel
+	pop hl
+	ld a, [hli]
+	ld d, [hl]
+	ld e, a
+	call W5_SetYVel
+	pop af
+	field D2_TIMER
+	ld [hl], a
+.fly:
+	call ApplyVelocity
+	; flutters
+	ld a, [wFrameCounter]
+	and $03
+	jr nz, .draw
+	ld a, [wFrameCounter]
+	bit 4, a
+	ld de, 1
+	jr z, .got_step
+	ld de, -1
+.got_step:
+	field OBJ_Y
+	ld a, [hl]
+	add a, e
+	ld [hli], a
+	ld a, [hl]
+	adc a, d
+	ld [hl], a
+.draw:
+	call AnimateObject
+	call DespawnIfOutOfRange
+	jp NextObject
+
+.legs: ; frames, speed to the right and down
+	db 47
+	dw 376, -82
+	db 90
+	dw 0, 0
+	db 52
+	dw 374, -103
+	db 120
+	dw 0, 0
+	db 77
+	dw 243, 296
+	db 90
+	dw 0, 0
+	db 250
+	dw 384, -96

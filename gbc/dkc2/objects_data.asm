@@ -3,6 +3,7 @@
 INCLUDE "include/common.inc"
 INCLUDE "dkc2/objects.inc"
 INCLUDE "dkc2/objects_gfx.inc"
+INCLUDE "dkc2/objects_cart.inc"
 INCLUDE "build/gen/objects/config.inc"
 
 SECTION "DKC2 object data bank number", ROMX[$4000], BANK[$fa]
@@ -103,6 +104,34 @@ Init_Kaboom::
 	obj_word OBJ_ANIM, OBJGFX_KABOOM_BARREL
 	obj_byte BARREL_TYPE, $03
 	obj_byte KLOBBER_STEALS, KLOBBER_IS_KABOOM
+	obj_end
+
+; small animals of World 5 that nothing happens to
+Init_Bird::
+	obj_include Init_Flyer
+	obj_handler Dkc2_Flyer
+	obj_byte OBJ_COLLISION, $00
+	obj_byte OBJ_LAYER, $02
+	obj_byte OBJ_PALETTE, PAL_DKC2_BIRD
+	obj_word OBJ_ANIM, OBJGFX_BIRD_ANIM
+	obj_end
+
+Init_Spider::
+	obj_include Init_Walker
+	obj_handler Dkc2_Walker
+	obj_byte OBJ_COLLISION, $00
+	obj_byte OBJ_LAYER, $02
+	obj_byte OBJ_PALETTE, PAL_DKC2_BROWN
+	obj_word OBJ_ANIM, OBJGFX_SPIDER_ANIM
+	obj_end
+
+Init_Butterfly::
+	obj_byte OBJ_FLAGS, $11
+	obj_handler W5_Butterfly
+	obj_byte OBJ_COLLISION, $00
+	obj_byte OBJ_LAYER, $02
+	obj_byte OBJ_PALETTE, PAL_DKC2_VIOLET
+	obj_word OBJ_ANIM, OBJGFX_BUTTERFLY_ANIM
 	obj_end
 
 ; GHOST_TIMER = frames until it comes the first time, GHOST_HIDES, GHOST_HOLDS_FOR
@@ -273,6 +302,19 @@ Init_Kutlass::
 Init_Spiny::
 	obj_include Init_Walker
 	init_enemy SPINY, Dkc2_Walker, Dkc2_TouchSpiny
+	obj_end
+
+; D2_A = frames until it walks
+Init_SpinyWaits::
+	obj_include Init_Spiny
+	obj_handler W4_SpinyWaits
+	obj_end
+
+Init_CatO9Tails::
+	obj_include Init_Walker
+	init_enemy CAT, W4_Cat, W4_TouchCat
+	obj_word OBJ_XACCEL, $0020
+	obj_word OBJ_YACCEL, $0020
 	obj_end
 
 ; D2_A = W3_KloakPath*
@@ -466,8 +508,17 @@ Init_Rattly::
 	init_animal ANIMAL_RATTLY, OBJGFX_RATTLY_IDLE, OBJGFX_RATTLY_PAL, HITBOX_DKC2_RATTLY, 0
 Init_Squawks::
 	init_animal ANIMAL_SQUAWKS, OBJGFX_SQUAWKS_ANIM, OBJGFX_SQUAWKS_PAL, HITBOX_DKC2_SQUAWKS, 0
+; barrels in which a Kong becomes the animal
 Init_RattlyBarrel::
 	init_animal ANIMAL_RATTLY, OBJGFX_RATTLYBARREL_ANIM, OBJGFX_RATTLYBARREL_PAL, HITBOX_DKC2_CANNON, 2
+Init_RambiBarrel::
+	init_animal $08, OBJGFX_RAMBIBARREL_ANIM, OBJGFX_RAMBIBARREL_PAL, HITBOX_DKC2_CANNON, 2
+Init_EnguardeBarrel::
+	init_animal $28, OBJGFX_ENGUARDEBARREL_ANIM, OBJGFX_ENGUARDEBARREL_PAL, HITBOX_DKC2_CANNON, 2
+Init_SquawksBarrel::
+	init_animal ANIMAL_SQUAWKS, OBJGFX_SQUAWKSBARREL_ANIM, OBJGFX_SQUAWKSBARREL_PAL, HITBOX_DKC2_CANNON, 2
+Init_SquitterBarrel::
+	init_animal ANIMAL_SQUITTER, OBJGFX_SQUITTERBARREL_ANIM, OBJGFX_SQUITTERBARREL_PAL, HITBOX_DKC2_CANNON, 2
 Init_Enguarde::
 	init_animal $28, Anim_PlayerEnguarde_1, $12, $30, 0
 
@@ -719,6 +770,58 @@ Init_Moth::
 Init_ShuriPath::
 	obj_include Init_Shuri
 	obj_handler W6_FollowPath
+	obj_end
+
+; ---- skull carts (objects_cart.asm). The numbers of each class: SkullCart_Init174 and so on
+
+Init_SkullCart:
+	obj_byte OBJ_FLAGS, $11
+	obj_handler Cart_Wait
+	obj_touch Cart_Touch
+	obj_byte OBJ_COLLISION, $08
+	obj_byte OBJ_HITBOX, HITBOX_DKC2_SKULLCART
+	obj_byte OBJ_LAYER, $02
+	obj_byte OBJ_PALETTE, PAL_DKC2_BONE
+	obj_word OBJ_ANIM, Anim_Dkc2_SkullCart_Stand ; after a hit: DKC1's Player_LetGoWhenHurt
+	obj_byte OBJ_ANIM_TIMER, $ff
+	obj_word OBJ_YACCEL, CART2_GRAVITY
+	obj_word OBJ_TARGET_YVEL, CART2_FALL
+	obj_word CART2_LAST, $7fff
+	obj_end
+
+; init_cart max, lowest, first speed, CART2_HOW
+MACRO init_cart
+	obj_include Init_SkullCart
+	obj_word CART2_MAX, \1
+	obj_word CART2_CRUISE, \2
+	obj_word CART2_SPEED, \3
+	obj_byte CART2_HOW, \4
+	obj_end
+ENDM
+
+Init_SkullCart174:: ; Target Terror: the Kong jumps out
+	init_cart $0350, $0260, $0260, 0
+Init_SkullCart175:: ; Rickety Race
+	init_cart $0480, $0300, $0300, 1 << CART2_JUMPS_BIT | 1 << CART2_STEER_BIT
+Init_SkullCart176:: ; bonus rooms
+	init_cart $0350, $0260, $0260, 1 << CART2_JUMPS_BIT
+; World 5
+Init_SkullCart193::
+	init_cart $0800, $0300, $0800, 1 << CART2_JUMPS_BIT
+Init_SkullCart194::
+	init_cart $0300, $0100, $0300, 1 << CART2_JUMPS_BIT
+Init_SkullCart195:: ; backwards at first, faster by $0a a frame
+	init_cart $0400, -$0400, -$0400, 1 << CART2_PUSHED_BIT
+Init_SkullCart196::
+	init_cart $0500, $0400, $0500, 1 << CART2_JUMPS_BIT
+
+; a Klank in his cart; CART2_MAX, _CRUISE and _SPEED = his speed
+Init_KlankCart::
+	obj_include Init_SkullCart
+	obj_handler Cart_Klank
+	obj_touch Cart_TouchKlank
+	obj_byte OBJ_HITBOX, HITBOX_DKC2_KLANKCART
+	obj_word CART2_RIDER, 0
 	obj_end
 
 ; ---- bananas: the word at $34 = the group (objects_bananas.asm)

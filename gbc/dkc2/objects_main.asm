@@ -44,6 +44,7 @@ ENDM
 	enemy_anims SPINY
 	enemy_anims KLOAK
 	enemy_anims FROG
+	enemy_anims CAT
 
 ; OBJ_ANIM = script a / 2 of the object's class (0 walk, 2 turn, 4 defeated).
 ; Zero flag set if there is none; then nothing changes.
@@ -1116,7 +1117,7 @@ Dkc2_KaboomExplodes:
 	set_byte OBJ_KIND, $0c
 	set_byte BARREL_TYPE, $03
 	rst_farcall BreakBarrel
-	ret
+	jp AnimateObject ; not his picture in the explosion's colours for a frame
 
 ; Zero flag set if it is one. e is kept
 Dkc2_IsKaboom:
