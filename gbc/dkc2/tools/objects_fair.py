@@ -6,8 +6,10 @@ All numbers are GBA pixels. docs/objects.md has the rules behind it."""
 HOOK = 41
 
 # (room, class number, x, y on the GBA, what changes, why)
-# what changes: x, y; "range": (length, start in it) of a patrol; "speed": 1/256 pixels a frame
+# what changes: None: left out; x, y; "range": (length, start in it) of a patrol; "speed": 1/256 pixels a frame
 CHANGES = [
+    (2, 96, 93, 1035, None, "one of eight Neeks on a deck: with all of them the game runs at 45 frames per second there"),
+    (2, 96, 222, 1036, None, "the same; the six left run at 60"),
     # to the right from the way out of the bonus room: 97 pixels from hook to hook, 82 can be jumped
     (3, HOOK, 245, 12, {"x": 212, "y": 10}, "with an added hook 64 pixels from one to the next"),
     # up to the DK barrel
@@ -66,6 +68,8 @@ def changed(room, actors):
     out = []
     for cls, flags, x, y, p in actors:
         what = changes.pop((cls, x, y), {})
+        if what is None:
+            continue
         p = list(p)
         if "range" in what:
             p[2:4] = what["range"]
