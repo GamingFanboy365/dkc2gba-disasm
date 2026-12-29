@@ -16,11 +16,13 @@ HEIGHT = 104                        # lines of the picture: 156 at 2/3
 MAX_TILES = 384                     # the font takes the last 128 of the 512
 
 # room, animation bank of the keeper, where he stands (from the room's list of actors), brightness
+KLUBBA_CLUB = 243                   # drawn with him, on the same point
 SHOPS = {
     "cranky": (51, 226, (130, 141), 1.1),    # 167 on the GBA, where goods hide him at this size
     "wrinkly": (52, 230, (42, 129), 1.0),
     "swanky": (156, 234, (29, 127), 1.15),
     "funky": (54, 251, (182, 108), 1.2),
+    "klubba": (53, 242, (154, 113), 1.25),
 }
 
 
@@ -29,6 +31,14 @@ def picture(rom, room, bank, at, gamma):
     whole = Image.new("RGB", (160, 144))
     whole.paste(sc.prepare(img, (160, HEIGHT), gamma=gamma, saturation=1.15), (0, 0))
     keeper, origin = shell_gba.sprite_frame(rom, bank)      # at full size, so that he can be made out
+    if room == 53:
+        club, o = shell_gba.sprite_frame(rom, KLUBBA_CLUB)
+        l, t = max(origin[0], o[0]), max(origin[1], o[1])
+        both = Image.new("RGBA", (l + max(keeper.width - origin[0], club.width - o[0]),
+                                  t + max(keeper.height - origin[1], club.height - o[1])))
+        both.alpha_composite(club, (l - o[0], t - o[1]))
+        both.alpha_composite(keeper, (l - origin[0], t - origin[1]))
+        keeper, origin = both, (l, t)
     x = min(max(at[0] * 2 // 3 - origin[0], 2), 158 - keeper.width)
     y = min(at[1] * 2 // 3 - origin[1] + 8, HEIGHT - 2 - keeper.height)
     whole.paste(keeper, (x, y), keeper)

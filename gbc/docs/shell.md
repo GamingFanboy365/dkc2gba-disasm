@@ -68,18 +68,19 @@ game counts as damaged and its files come up empty.
 ## Done
 
 * Title, file menu (start, copy, erase with a question, time and percentage), options (sound effects, music test).
-* Overview and World 1 with Diddy's and Dixie's heads and walks, the shopkeepers, the copter; the way to the next place
-  after a first clear; World 2 is shown as not open.
-* Cranky (greeting, then a hint for World 1), Wrinkly, Swanky, Funky (flight), game over.
+* Overview, World 1 and World 2 (Crocodile Cauldron) with Diddy's and Dixie's heads and walks, the shopkeepers, the copter; the way to the next place
+  after a first clear; World 3 is shown as not open.
+* Cranky (greeting, then one of the world's six hints with its level's name, by the GBA's own list), Wrinkly, Swanky,
+  Funky (flight), Klubba (shop type 10; he only talks), game over.
 * Of the first game's front end (banks `$F0`-`$FE`) only the wheel of coins is used. Funky's Fishing, Crosshair Cranky,
   stickers, printer and link cannot be reached.
 
 ## Not done
 
-* Worlds 2 to 7. The rows of `MAPS`, their names and World 2's type in map 0 are what has to be added.
-* Klubba is not on the map of World 1 on the GBA either; his kiosk belongs to later worlds.
+* Worlds 3 to 7. The rows of `MAPS`, their names, Cranky's hints (text groups 9 to 13) and the world's type in map 0 are
+  what has to be added.
+* Klubba takes no Kremkoins, and there is no Lost World.
 * Swanky has no quiz, Cranky no coins, and Wrinkly's lessons and Funky's missions are missing. Nothing costs coins.
 * The shopkeepers don't move: they are part of the picture.
-* The percentage is still counted over all of the first game's levels, so World 1 alone stays far below 100.
-* Which of Cranky's hints belong to World 1 was chosen by reading them, not from the GBA's tables.
+* The percentage is still counted over all of the first game's levels, so Worlds 1 and 2 stay far below 100.
 * The ending is still the first game's; nothing leads to it. The songs are chosen by the first game's numbers.

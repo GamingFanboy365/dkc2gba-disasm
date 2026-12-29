@@ -5384,7 +5384,7 @@ IF DEF(DKC2)
 	ld b, BANK(ShellMapObjTiles)
 	ld de, ShellMapObjTiles + $c00
 	ld hl, $0400
-	ld c, $0f
+	ld c, $13
 ELSE
 	ld b, $41
 	ld de, $5220
