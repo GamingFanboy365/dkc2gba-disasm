@@ -70,7 +70,7 @@ World 2, Crocodile Cauldron, has numbers of the first game's World 2 and its bos
 | `$EC` | kept for the maps |
 | `$A1` | nobody |
 | `$15`-`$17`, `$1C`-`$1F`, `$3B`-`$3F`, `$ED`-`$EF`, `$F4`, `$7E`, `$7F` | sprites |
-| `$57`, `$8B` | the Kongs' moves |
+| `$57`, `$8B` | the Kongs' moves; `$57` also the water with its palettes |
 | `$8C`, `$8D`, `$FA` | objects and enemies |
 | `$8E`, `$8F`, `$A0`, `$A3`, `$AF` | title, map, menus, text |
 | `$F9`, `$FB`-`$FD` | music and sound effects |

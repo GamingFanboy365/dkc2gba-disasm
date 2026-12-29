@@ -154,6 +154,7 @@ the surface is not shown: all is under water there, or all above it.
 `wRoomWater` holds the address of the room's table in bank `WATER_BANK`, or 0:
 
 ```
+    dw palettes          ; from hot to cool water, 0 = the water does not hurt
     dw x, surface        ; one per entry point: the nearest one counts
     db star              ; 1 = the star barrel
     ...
@@ -173,9 +174,31 @@ One trigger is looked at per frame. In the JSON the same is in `water`:
 `start` by entry number, `triggers` as a list.
 
 Which start belongs to which WaterArea was guessed from the distance between
-them. Not made: splashes and the sound of rising water, Klomps slowed down
-under water, the Lockjaws that a trigger can call (bit 6; no trigger of World 1
-has it).
+them. Not made: Klomps slowed down under water, the Lockjaws that a trigger can
+call (bit 6; no trigger of Worlds 1 and 2 has it).
+
+When the leading Kong gets into the water (12 pixels deep) or out of it, a
+splash stands on the surface and `SFX_DKC2_SPLASH` is heard. Only his: barrels
+and enemies make none. While the surface moves, `SFX_DKC2_WATER` is played over
+and over; it takes the noise channel from the music for that time.
+
+### Hot water
+
+Lava Lagoon's water (9) hurts from the depth at which a Kong swims, as a touch
+of an enemy does: blinking and invincible Kongs are safe (`Water_Hurt`). The
+Clapper, a seal, cools it. As on the GBA (`LavaLagoonFx_Draw`):
+
+- `wWaterCool` (word) is the number of frames the water stays cool. The Clapper
+  is to set it to its first parameter * 15 / 64, 300 to 1200 frames.
+- `wWaterBlend` goes from 0 (hot) to 256 (cool) in 32 frames when that begins,
+  and back in 256 frames after it. The water hurts only at 0.
+- The colours follow in 8 steps (`heated` in the converter): 12/16 of the GBA's
+  orange over 4/16 of the picture when hot, those of other water when cool.
+
+**The Clapper is not made yet**, and without him the level cannot be crossed. So
+`WATER_WITHOUT_CLAPPER` in `levels.inc` is 1: the water starts cool and stays
+so. Set it to 0 when he is there. The warp room 88 looks hot but does not hurt,
+on the GBA too.
 
 ## How the picture is made
 
@@ -210,7 +233,7 @@ after row, as wide as the room is. WRAM bank 7 has the address of every row.
 So the shape of a room does not matter, only blocks across times (blocks down
 + 1), which may be 4096, and 511 rows.
 
-RAM: $C380-$C3FF, for the water $C350-$C363, and WRAM banks 5, 6 and 7 while a
+RAM: $C380-$C3FF, for the water $C350-$C36D, and WRAM banks 5, 6 and 7 while a
 level runs.
 
 Map header, 22 bytes: bank of the blocks, bank of the terrain types, flags
@@ -303,7 +326,8 @@ rooms:
 The levels of worlds 3 to 7 will take more with their backgrounds: World 2 grew
 by 38%.
 
-Worlds 1 and 2 leave 28 of the 104 banks: a part of World 3, if enemies, music and pictures of later worlds need none of it.
+Worlds 1 and 2 leave 28 of the 104 banks ($B6-$CB in part, $A4-$AE, $E0-$EB): a
+part of World 3, if enemies, music and pictures of later worlds need none of it.
 
 More could be freed: in banks $0B, $0C, $06 and $80 the first game's object lists,
 camera regions and object palettes of levels are named by nothing any more.
@@ -361,31 +385,34 @@ the water.
 
 ## Not done
 
-- Splashes and sounds of the water, see above.
 - No parallax: sky and playfield scroll as one.
 - Pits are only in the JSON (ropes and hooks: `objects.md`). Below the picture a
   Kong dies by the engine's own rule.
-- World 2 is not in the game, see below. Of the other worlds only the converter
-  was run; their far backgrounds have no `BACKDROPS` function yet.
+- Of worlds 3 to 7 only the converter was run; their far backgrounds have no
+  `BACKDROPS` function yet.
 
-## A first look at World 2
+## World 2, Crocodile Cauldron
 
-Crocodile Cauldron (rooms 7 to 12) was converted and, in a test build of its
-own, put in the place of World 1's levels, with World 1's objects:
+Rooms 7 to 12 and their bonus and warp rooms (81-95, 167, 211) are in the game;
+their level numbers are in `port.md`. Checked:
 
-- `levels_check.py`: no wrong tile in the six rooms. It names nine heights in
-  rooms 7 and 10; looked at one by one, they are steep edges he slides off, or
-  the place after such a fall, not wrong ground.
-- Pictures at two to four places of each room.
-- Kannon's Klaim and Squawks's Shaft: no frame lost in four stretches of 50
-  while running. Hot-Head Hop lost up to 4 of 50 on its first hills.
-- Lava Lagoon (9) has a table of water like Lockjaw's Locker: he starts dry
-  and jumps into it. It has 478 kinds of terrain; two banks hold them, with
-  heights that are off by at most one pixel.
+- The six levels by number, all star barrels and all 17 side rooms: they load,
+  the pictures are right, the Kong stands on the ground.
+- `levels_check.py`: no wrong tile. It names a few heights in rooms 7, 9 and
+  10; looked at one by one, they are steep edges he slides off, or the place
+  after such a fall or a hit, not wrong ground.
+- Lava Lagoon: he starts dry and jumps in; hot water with one and with two
+  Kongs, cooling and warming up (in a build with `WATER_WITHOUT_CLAPPER` 0).
+  The room has 478 kinds of terrain; two banks hold them, with heights that are
+  off by at most one pixel.
+- Lava needs no code: every pit zone (type 3) of these rooms lies at the bottom
+  of the camera or below it, where a Kong dies by the engine's own rule. Nothing
+  else in these rooms' own data hurts: zones of type 20, which seem to be the
+  brambles of later worlds, do not occur in worlds 1 and 2.
 
-What is missing for these levels: the seal that cools the lagoon (its water is
-blue here all the time; hot, it would need a second set of palettes and must
-hurt), the hot air balloons, lava that kills (the zones of type 3 in the JSON of
-Hot-Head Hop and Red-Hot Ride), and the objects and enemies. How high the volcano
-stands behind the levels is a guess (`LAVA_EDGE`), the GBA moves its three layers
-at different speeds.
+Missing: the objects World 1 does not have (`build/gen/objects/report.txt` lists
+them per room). Hot-Head Hop cannot be crossed without the crocodile heads: its
+star barrel shoots the Kong out over the lava to where the first one swims. The
+sizzle when a Kong falls into the lava is not made. How high the volcano stands
+behind the levels is a guess (`LAVA_EDGE`), the GBA moves its three layers at
+different speeds.
