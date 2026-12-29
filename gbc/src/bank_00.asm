@@ -822,7 +822,11 @@ State_EnterShop::
 	call FillMemory
 	ld de, wWRAMX
 	ld hl, $1c00
+IF DEF(DKC2)
+	ld bc, $003f                               ; see LoadTextString
+ELSE
 	ld bc, $0023
+ENDC
 	call HDMACopy
 	ld a, $01
 	ldh [hObjectRunMask], a
@@ -834,6 +838,13 @@ State_EnterShop::
 	ld [wShopExit], a
 	ld [wShopState], a
 	ld [wLastRandom], a
+IF DEF(DKC2)
+	rst_farcall ShellShop_Init
+	ei
+	jp RunFlowScript
+
+	ds $0604 - @                               ; State_Shop keeps its place
+ELSE
 	ld a, [wLevel]
 	or a
 	jr z, .cranky
@@ -890,6 +901,7 @@ State_EnterShop::
 	call Shop_BananaHoard
 	ei
 	jp RunFlowScript
+ENDC
 
 
 State_Shop::
@@ -1072,7 +1084,11 @@ LoadTextString::
 	res 3, [hl]
 	ld de, wWRAMX
 	ld hl, $1c00
+IF DEF(DKC2)
+	ld bc, $003f                               ; all 32 rows: some of DKC2's lines are long
+ELSE
 	ld bc, $0023
+ENDC
 	call HDMACopy
 	ld hl, rSTAT
 	set 3, [hl]
@@ -4590,9 +4606,15 @@ State_WorldMapInit::
 	ld a, $14
 .play_song:
 	call PlaySong
+IF DEF(DKC2)
+	ld a, BANK(ShellMapObjPalettes)
+	ld [rROMB0], a
+	ld de, ShellMapObjPalettes
+ELSE
 	ld a, $41
 	ld [rROMB0], a
 	ld de, $5380
+ENDC
 	ld hl, wOBJPalettes
 	ld bc, $0040
 	call CopyBytes
@@ -4640,7 +4662,11 @@ State_WorldMapInit::
 	ld a, [hli]
 	ld d, a
 	push hl
+IF DEF(DKC2)
+	ld a, BANK(ShellMap0Columns)
+ELSE
 	ld a, $0f
+ENDC
 	ld [rROMB0], a
 	call CopyWorldTileMap
 	pop hl
@@ -4664,7 +4690,11 @@ State_WorldMapInit::
 	ld a, [hli]
 	ld d, a
 	push hl
+IF DEF(DKC2)
+	ld a, BANK(ShellMap0Columns)
+ELSE
 	ld a, $0f
+ENDC
 	ld [rROMB0], a
 	ld hl, wBGPalettes
 	ld bc, $0080
@@ -5098,12 +5128,19 @@ WorldMap_ReadNode::
 .unreached_1db5:
 	db $c9 ; ret, never reached
 .crosshair_cranky:
+IF DEF(DKC2)
+	ld a, $27                                  ; no
+	ld [wSFXQueue + 1], a                      ; a world that is not open yet
+	ret
+	ds 6
+ELSE
 	ld a, e
 	or a
 	ret z
 	ld [wLevel], a
 	ld de, Flow_CrosshairCranky
 	jp SetFlowPointer
+ENDC
 
 .check_node:
 	ld e, a
@@ -5274,10 +5311,17 @@ InitWorldMapGraphics::
 	pop af
 	dec a
 	jr nz, .next_tile_set
+IF DEF(DKC2)
+	ld b, BANK(ShellMapObjTiles)
+	ld de, ShellMapObjTiles + $c00
+	ld hl, $0400
+	ld c, $0f
+ELSE
 	ld b, $41
 	ld de, $5220
 	ld hl, $0400
 	ld c, $1c
+ENDC
 	call FarHDMACopy
 	ret
 
@@ -5321,14 +5365,23 @@ AnimateWorldMapTiles::
 	ld l, a
 	ld h, $00
 	add hl, hl
+IF DEF(DKC2)
+	ld b, BANK(ShellMapObjTiles)
+ELSE
 	ld b, $41
+ENDC
 	ld c, $03
 	call FarHDMACopy
 	ret
 
 
 WordTable_AnimateWorldMapTiles::
+IF DEF(DKC2)
+	dw ShellMapObjTiles, ShellMapObjTiles + $200, ShellMapObjTiles + $400, ShellMapObjTiles + $600
+	dw ShellMapObjTiles + $800, ShellMapObjTiles + $900, ShellMapObjTiles + $a00, ShellMapObjTiles + $b00
+ELSE
 	dw $4620, $4820, $4a20, $4c20, $4e20, $5020, $4f20, $5120
+ENDC
 
 DrawWorldMapScreen::
 	call GetWorldMapScrollTarget
@@ -5560,7 +5613,11 @@ WorldMap_UpdateNodeSong::
 	ld e, a
 	ld a, [hli]
 	ld d, a
+IF DEF(DKC2)
+	ld bc, $1000                               ; in the band above the map
+ELSE
 	ld bc, $1400
+ENDC
 	ld hl, wShadowOAM
 .next_char:
 	ld a, [de]
@@ -6198,6 +6255,21 @@ GetTerrainUnderObject::
 	ret
 
 
+IF DEF(DKC2)
+; dkc2/shell_title.asm
+State_TitleInit::
+	ld a, BANK(ShellTitle_Init)
+	ld [rROMB0], a
+	jp ShellTitle_Init
+
+
+State_Title::
+	ld a, BANK(ShellTitle_Update)
+	ld [rROMB0], a
+	jp ShellTitle_Update
+
+	ds 6 ; bank 0 is full of fixed addresses: keep the length
+ELSE
 State_TitleInit::
 	ld a, $07
 	ld [rROMB0], a
@@ -6213,6 +6285,7 @@ State_Title::
 	call Title_UpdatePalettes
 	ret
 
+ENDC
 
 RasterVBlankHandler::
 	push af
@@ -8109,7 +8182,11 @@ StartSFX::
 	and $fe
 	ld l, a
 	ld h, $00
+IF DEF(DKC2)
+	ld de, SFXTable
+ELSE
 	ld de, $70e4
+ENDC
 	add hl, de
 	ld a, [hli]
 	ld d, [hl]
@@ -8400,6 +8477,109 @@ SfxCmd_Sweep::
 	jr SfxCmd_Regs.store_regs
 
 
+IF DEF(DKC2)
+; DKC2's songs are in banks of their own (dkc2/sound_data.asm). A request for one
+; of the first game's songs gets the DKC2 song that takes its place.
+PlaySong::
+	cp SONG_DKC2_FIRST
+	jr c, .first_game_song
+	cp $80
+	jr c, .got_song
+	and $7f ; bit 7: start it even if it is playing
+	cp SONG_DKC2_FIRST
+	jr nc, .start
+	call .replace
+	jr .start
+
+.first_game_song:
+	call .replace
+.got_song:
+	ld hl, wSong
+	cp [hl]
+	ret z
+.start:
+	ld [wSong], a
+	push af
+	ld a, $04
+	ldh [rSVBK], a
+	xor a
+	ld hl, wWRAMX
+	ld bc, $0400
+	call FillMemory
+	pop af
+	ld l, a
+	ld a, [$4000]
+	push af
+	ld a, BANK(DKC2SongTable)
+	ld [rROMB0], a
+	xor a
+	ld [wMusicSweep], a
+	ld [wMusicTempoCounter], a
+	ld h, a
+	ld d, a
+	add hl, hl
+	ld e, l
+	add hl, hl
+	add hl, hl
+	add hl, de
+	ld de, DKC2SongTable
+	add hl, de
+	ld a, [hli]
+	ld [wMusicBank], a
+	ld a, [hli]
+	ld [wMusicTempo], a
+	ld d, h
+	ld e, l
+	ld h, HIGH(wSoundChannel1)
+	ld bc, $0101 ; channel active, one tick to the first note
+.init_channel:
+	ld l, $1f
+	ld a, c
+	ld [hli], a
+	ld a, b
+	ld [hli], a
+	ld a, [de]
+	inc de
+	ld [hli], a
+	ld a, [de]
+	inc de
+	ld [hli], a
+	inc h
+	ld a, h
+	cp HIGH(wSoundChannel4) + 1
+	jr c, .init_channel
+	pop af
+	ld [rROMB0], a
+	ret
+
+.replace:
+	cp $09 ; won: a boss and a bonus room have different songs
+	jr nz, .not_won
+	ld a, [wSong]
+	cp SONG_DKC2_BossBossaNova
+	ld a, SONG_DKC2_LevelComplete
+	ret z
+	ld a, $09
+.not_won:
+	cp $0a ; the last Kong is lost: each Kong has a song
+	jr nz, .look_up
+	ld a, [wKongs]
+	rrca
+	ld a, SONG_DKC2_DixieDefeated
+	ret c
+	ld a, $0a
+.look_up:
+	ld hl, DKC2SongReplacements
+	add a, l
+	ld l, a
+	adc a, h
+	sub l
+	ld h, a
+	ld a, [hl]
+	ret
+
+	ds $3167 - @, $00
+ELSE
 SongBanks::
 	db $00, $02, $02, $02, $02, $02, $02, $02 ; songs $00-
 	db $02, $02, $02, $02, $02, $02, $02, $01 ; songs $08-
@@ -8484,6 +8664,7 @@ PlaySong::
 	ld [rROMB0], a
 	ret
 
+ENDC
 
 UpdateSound::
 	ld a, $04
@@ -9623,6 +9804,11 @@ NoiseNotes::
 	dw $0060, $0060, $0061, $0070, $0062, $0079, $007a, $006e
 	dw $007d
 
+IF DEF(DKC2)
+; more noise notes in place of a routine nothing calls: entries 80-87
+	dw $0022, $0031, $002a, $003b, $004b, $005c, $0041, $0052
+	ds $36b8 - @, $00
+ELSE
 ResetSoundHardware::
 	xor a
 	ldh [rNR52], a
@@ -9633,6 +9819,8 @@ ResetSoundHardware::
 	ld a, $77
 	ldh [rNR50], a
 	ld a, $10
+
+ENDC
 
 LoadWavePattern::
 	ld l, a
@@ -9708,6 +9896,11 @@ WavePatterns::
 Song00_Ch1::
 	mus_end 
 
+IF DEF(DKC2)
+INCLUDE "dkc2/sound_replace.inc"
+; free: DKC2's song table is in bank $f9
+	ds $38c4 - @, $00
+ELSE
 SongTempos::
 	db $60, $ba, $80, $ba, $a0, $d0, $80, $ba
 	db $7a, $d0, $e0, $ea, $80, $58, $a0, $80
@@ -9751,6 +9944,8 @@ SongChannels::
 	dw Song20_Ch1, Song20_Ch2, Song20_Ch3, Song20_Ch4 ; song $20
 	dw Song21_Ch1, Song00_Ch1, Song00_Ch1, Song00_Ch1 ; song $21
 	dw Song22_Ch1, Song22_Ch2, Song00_Ch1, Song22_Ch4 ; song $22
+
+ENDC
 
 Song22_Ch1::
 	mus_end 
@@ -10595,6 +10790,27 @@ LoadBGPaletteSet::
 	ret
 
 
+IF DEF(DKC2)
+; dkc2/shell_menu.asm instead of the front-end program in banks $f0-$fe
+State_FrontEndLanguageSelect::
+	jp RunFlowScript
+
+
+State_FrontEndMainMenu::
+	ld a, BANK(ShellMenu_Init)
+	ld [rROMB0], a
+	jp ShellMenu_Init
+
+
+State_FrontEnd::
+	ld a, BANK(ShellMenu_Update)
+	ld [rROMB0], a
+	jp ShellMenu_Update
+
+
+INCLUDE "dkc2/shell_home.inc"
+	ds $3d92 - @
+ELSE
 State_FrontEndLanguageSelect::
 	ld l, $00
 	ld d, $01
@@ -10686,6 +10902,7 @@ State_FrontEnd::
 	ei
 	jp RunFlowScript
 
+ENDC
 	ds 366, $00 ; $3d92
 
 
