@@ -18,6 +18,7 @@ items only DKC2 has follow the GBA code. The Zinger looks and behaves as in DKC2
 | `dkc2/objects_data.asm`, `_bananas`, `_bonus`, `_ropes` (bank $FA) | lists, bananas, bonus rooms, ropes |
 | `dkc2/objects_gfx.inc` | every script, frame, palette and hitbox used |
 | `dkc2/objects_home.inc` | bank 0: lists from bank $FA, limits, touch dispatch |
+| `dkc2/objects_draw.inc` | bank 0: what is not drawn, tiles used twice |
 
 ## State
 
@@ -180,9 +181,13 @@ There are 32 slots. A placed object only appears while more than
 `DKC2_SPARE_SLOTS` (4) are free, and appears later otherwise. Objects go away
 64 pixels above the screen instead of 256.
 
-Frame rate: measured by standing beside the objects of rooms 1-5. Nearly all
-places run at 60; the lowest found were 50 in Lockjaw's Locker near (136, 963),
-30 in room 70 (above), and 56 at two places in rooms 1 and 3. Eight Neeks on one deck of
+Sending a picture's tiles takes a line of the screen per tile, which is most of
+the time a crowded frame needs. A picture that is drawn again in the same frame
+(steam jets, Zingers, hooks) uses the tiles already sent (`objects_draw.inc`).
+
+Frame rate: measured by standing beside the objects of rooms 1-11. Nearly all
+places run at 60; the lowest found were 30 for a moment in
+Red-Hot Ride near (5180, 200), 30 in room 70 (above), and 54 at a place in room 1. Eight Neeks on one deck of
 Mainbrace Mayhem made 45: two are left out.
 
 ## Fairness on the small screen

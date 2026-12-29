@@ -1,5 +1,32 @@
-; Bank 0, called from DrawSpriteFrame (included by src/bank_00.asm).
-;
+; Bank 0, called from DrawObject and DrawSpriteFrame (included by
+; src/bank_00.asm).
+
+; In DrawObject: leaves it when the object is far off the screen. DKC2's rooms
+; have more objects above and below the screen, and each costs time and tiles.
+Dkc2_GetScreenPos:
+	call GetObjectScreenPos
+	ldh a, [hSpriteX]
+	add a, 40
+	ld l, a
+	ldh a, [hSpriteX + 1]
+	adc a, 0
+	jr nz, .off
+	ld a, l
+	cp 40 + 168 + 40
+	jr nc, .off
+	ldh a, [hSpriteY]
+	add a, 24
+	ld l, a
+	ldh a, [hSpriteY + 1]
+	adc a, 0
+	jr nz, .off
+	ld a, l
+	cp 24 + 160 + 64 ; the picture is above the position
+	ret c
+.off:
+	pop hl
+	jp DrawObject.restore_bank
+
 ; Each picture sends its tiles to VRAM, and that takes one line of the screen for
 ; every 8x8 tile: four steam jets of 14 tiles take a third of a frame. When the
 ; same picture is drawn again in the same frame, its sprites use the tiles that
