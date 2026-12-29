@@ -634,8 +634,8 @@ Partner_Release:
 	add hl, bc
 	ld [hli], a
 	ld [hl], a
-	partner_set_word OBJ_TARGET_YVEL, KONG_MAX_FALL
-	partner_set_word OBJ_YACCEL, KONG_GRAVITY
+	partner_set_word OBJ_TARGET_YVEL, TEAM_MAX_FALL
+	partner_set_word OBJ_YACCEL, TEAM_GRAVITY
 	ld hl, wObjects + PARTNER_TIMER
 	add hl, bc
 	ld [hl], $00
@@ -700,7 +700,7 @@ Partner_ThrownAside::
 	jr .fly
 
 .fall:
-	partner_set_word OBJ_YACCEL, KONG_GRAVITY
+	partner_set_word OBJ_YACCEL, TEAM_GRAVITY
 .fly:
 	call Partner_Fly
 	jr nz, Partner_Returns

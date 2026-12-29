@@ -1,4 +1,4 @@
-; How the Kongs move in Donkey Kong Country 2: walking, running, jumping,
+; How the Kongs move, with the first game's numbers and DKC2's moves: walking, running, jumping,
 ; the helicopter spin, roll and cartwheel, crouching, swimming, climbing.
 ; bank_09.asm keeps the engine's states (the player's OBJ_HANDLER); each of
 ; them calls its routine here, then checks contacts and animates as before.
@@ -23,6 +23,8 @@ KongSpeeds_Walk::
 	kong_speeds KONG_WALK_SPEED, KONG_WALK_ACCEL, KONG_WALK_TURN, KONG_OVER_BRAKE, KONG_BRAKE
 KongSpeeds_Run::
 	kong_speeds KONG_RUN_SPEED, KONG_RUN_ACCEL, KONG_RUN_TURN, KONG_OVER_BRAKE, KONG_BRAKE
+KongSpeeds_Air::
+	kong_speeds KONG_RUN_SPEED, KONG_AIR_ACCEL, KONG_AIR_ACCEL, KONG_AIR_ACCEL, KONG_AIR_ACCEL
 KongSpeeds_Spin:
 	kong_speeds KONG_SPIN_SPEED, KONG_SPIN_ACCEL, KONG_SPIN_TURN, KONG_OVER_BRAKE, KONG_BRAKE
 KongSpeeds_Swim:
@@ -264,28 +266,20 @@ Kong_SetMaxFall:
 	ret
 
 
-; Gravity of a jump: less while the Kong goes up and the button is still held
-; since the jump
+; Gravity of a jump: less while the button is still held since the jump, and after a bounce off an enemy
 Kong_JumpGravity::
 	ld hl, wKongFlags
+	bit KONGF_BOUNCED, [hl]
+	jr nz, .light
 	bit KONGF_JUMP_CUT, [hl]
 	jr nz, Kong_Fall
 	ldh a, [hJoyHeld]
 	bit KONG_JUMP_BIT, a
-	jr z, .cut
-	ld a, [wPlayer + OBJ_YVEL + 1]
-	rlca
-	jr c, .going_up
-	ld hl, wPlayer + OBJ_YVEL
-	ld a, [hli]
-	or [hl]
-	jr z, .going_up
-.cut:
-	ld hl, wKongFlags
+	jr nz, .light
 	set KONGF_JUMP_CUT, [hl]
 	jr Kong_Fall
 
-.going_up:
+.light:
 	kong_set_word OBJ_YACCEL, KONG_GRAVITY_HELD
 	jr Kong_SetMaxFall
 
@@ -367,8 +361,17 @@ Kong_OnGround::
 	cp $06
 	jp c, Kong_JumpNow
 .no_jump:
+	ld hl, wPlayer + PLAYER_ROLL_PAUSE
+	ld a, [hl]
+	or a
+	jr z, .may_roll
+	dec [hl]
+	jr .no_roll
+
+.may_roll:
 	call Kong_RollPressed
 	jp nz, Kong_StartRoll
+.no_roll:
 	ldh a, [hJoyPressed]
 	bit KONG_SWAP_BIT, a
 	jp nz, .swap
@@ -522,7 +525,7 @@ Kong_InAir::
 	ld hl, wKongFlags
 	bit KONGF_SPIN, [hl]
 	jr nz, .spinning
-	call Kong_GetSpeeds
+	ld hl, KongSpeeds_Air
 	call Kong_SteerX
 	call Kong_JumpGravity
 	; near the ground the arms come down
@@ -609,6 +612,7 @@ Kong_UpdateSpin:
 	set KONGF_SPIN, [hl]
 	set KONGF_SPIN_USED, [hl]
 	set KONGF_JUMP_CUT, [hl]
+	res KONGF_BOUNCED, [hl]
 	xor a
 	ld [wKongRollBuffer], a ; the button is used up
 	kong_anim KANIM_HELISPIN | $80
@@ -639,8 +643,9 @@ Kong_UpdateSpin:
 
 ; Off an enemy: called by BouncePlayer (bank $09) in place of its launch
 Kong_Bounce::
-	xor a
+	ld a, 1 << KONGF_BOUNCED
 	ld [wKongFlags], a
+	xor a
 	ld [wPlayer + PLAYER_LOCK_TIMER], a
 	ld [wPlayer + PLAYER_COAST_TIMER], a
 	kong_set_word OBJ_YVEL, -KONG_BOUNCE_SPEED
@@ -732,14 +737,6 @@ KongRoll_Speeds:
 	dw DIXIE_ROLL_SPEED
 	db DIXIE_ROLL_ACCEL, DIXIE_ROLL_TIME
 
-; The speeds after the first, second ... enemy hit by one roll
-KongRoll_Chain:
-	dw ($440 * 2 + 1) / 3, ($480 * 2 + 1) / 3, ($4C0 * 2 + 1) / 3, ($540 * 2 + 1) / 3
-	dw ($580 * 2 + 1) / 3, ($5C0 * 2 + 1) / 3, ($640 * 2 + 1) / 3, ($680 * 2 + 1) / 3
-.dixie:
-	dw ($340 * 2 + 1) / 3, ($380 * 2 + 1) / 3, ($3C0 * 2 + 1) / 3, ($440 * 2 + 1) / 3
-	dw ($480 * 2 + 1) / 3, ($4C0 * 2 + 1) / 3, ($540 * 2 + 1) / 3, ($580 * 2 + 1) / 3
-
 ; hl = the leader's entry in KongRoll_Speeds
 Kong_GetRollSpeeds:
 	ld hl, KongRoll_Speeds
@@ -753,60 +750,24 @@ Kong_StartRoll:
 	xor a
 	ld [wKongFlags], a
 	ld [wKongRollTime], a
-	ld [wKongRollHang], a
 	ld [wKongRollChain], a
+	ld a, ROLL_FLOAT
+	ld [wKongRollHang], a
 	ld a, LOW(KONG_ROLL_SLOW)
 	ld [wKongRollCap], a
 	ld a, HIGH(KONG_ROLL_SLOW)
 	ld [wKongRollCap + 1], a
-	; started past a ledge: that ledge gives nothing any more
-	ld a, [wPlayer + OBJ_CONTACT]
-	rrca
-	jr c, .start
-	ld hl, wKongFlags
-	set KONGF_ROLL_LEDGE, [hl]
-.start:
 	kong_state Player_Roll
 	kong_anim KANIM_ROLL | $80
 	dkc2_sfx CARTWHEEL
 Kong_Roll::
 	call Kong_JumpPressed
-	jp nz, Kong_JumpNow
-	; leaving a ledge starts the roll again, and it hangs in the air a little
-	ld a, [wPlayer + OBJ_CONTACT]
-	rrca
-	jr c, .check_direction
-	ld hl, wKongFlags
-	bit KONGF_ROLL_LEDGE, [hl]
-	jr nz, .check_direction
-	set KONGF_ROLL_LEDGE, [hl]
-	ld a, [wKongRollTime]
-	cp ROLL_LEDGE_EARLY + 1
-	jr nc, .restart
-	ld a, ROLL_LEDGE_HANG
-	ld [wKongRollHang], a
-.restart:
-	xor a
-	ld [wKongRollTime], a
-	ld a, LOW(KONG_ROLL_SLOW)
-	ld [wKongRollCap], a
-	ld a, HIGH(KONG_ROLL_SLOW)
-	ld [wKongRollCap + 1], a
-	; faster at once, if a direction is held (else the slow speed cuts it)
-	ld a, [wPlayer + OBJ_XVEL + 1]
-	rlca
-	ld de, ($100 * 2 + 1) / 3
-	jr nc, .add
-	ld de, -(($100 * 2 + 1) / 3)
-.add:
-	ld hl, wPlayer + OBJ_XVEL
-	ld a, [hl]
-	add a, e
-	ld [hli], a
-	ld a, [hl]
-	adc a, d
-	ld [hl], a
-	kong_anim KANIM_ROLL | $80
+	jr z, .no_jump
+	rst_farcall Player_Jump
+	kong_set_word OBJ_YVEL, -KONG_ROLL_JUMP_SPEED
+	jp Kong_InAir
+
+.no_jump:
 .check_direction:
 	ldh a, [hJoyHeld]
 	and $30
@@ -816,7 +777,7 @@ Kong_Roll::
 	cp LOW(KONG_ROLL_SLOW)
 	jr nz, .check_turn
 	ld a, [wKongRollCap + 1]
-	or a
+	cp HIGH(KONG_ROLL_SLOW)
 	jr nz, .check_turn
 	call Kong_GetRollSpeeds
 	ld a, [hli]
@@ -928,6 +889,8 @@ Kong_Roll::
 	rrca
 	jr nc, .stop_in_air
 	rst_farcall Player_SetKongOnLand
+	ld a, ROLL_PAUSE
+	ld [wPlayer + PLAYER_ROLL_PAUSE], a
 	jp Kong_OnGround
 
 .stop_in_air:
@@ -980,29 +943,20 @@ Kong_RollHit::
 	ld [wKongRollTime], a
 	ld a, ROLL_HIT_HANG
 	ld [wKongRollHang], a
+	; ROLL_HIT_BOOST faster, up to eight times
 	ld hl, wKongRollChain
 	ld a, [hl]
 	cp $08
-	jr c, .count
-	ld a, $07
-.count:
-	inc a
-	ld [hl], a
-	dec a
-	add a, a
-	ld e, a
-	ld d, $00
-	ld hl, KongRoll_Chain
-	ld a, [wKongs]
-	rrca
-	jr nc, .got_table
-	ld hl, KongRoll_Chain.dixie
-.got_table:
-	add hl, de
-	ld a, [hli]
-	ld [wKongRollCap], a
+	jr nc, .fast_enough
+	inc [hl]
+	ld hl, wKongRollCap
 	ld a, [hl]
-	ld [wKongRollCap + 1], a
+	add a, LOW(ROLL_HIT_BOOST)
+	ld [hli], a
+	ld a, [hl]
+	adc a, HIGH(ROLL_HIT_BOOST)
+	ld [hl], a
+.fast_enough:
 	kong_anim KANIM_ROLL | $80
 	dkc2_sfx CARTWHEEL
 	ret

@@ -198,7 +198,7 @@ Kong_HoldBarrel::
 	kong_set_word OBJ_YVEL, -KONG_JUMP_SPEED
 .in_air:
 	call Kong_FaceInput
-	ld hl, KongSpeeds_Run
+	ld hl, KongSpeeds_Air
 	call Kong_SteerX
 	call Kong_JumpGravity
 	ld e, $10
@@ -239,21 +239,11 @@ Kong_StartCarryJump::
 	ret
 
 
-; Player_ThrowBarrel: he stands still, in the air too
+; Player_ThrowBarrel: he comes to a stop, in the air he goes on falling
 Kong_ThrowBarrel::
-	xor a
-	ld hl, wPlayer + OBJ_XVEL
-	ld [hli], a
-	ld [hl], a
-	ld hl, wPlayer + OBJ_TARGET_XVEL
-	ld [hli], a
-	ld [hl], a
-	ld hl, wPlayer + OBJ_YVEL
-	ld [hli], a
-	ld [hl], a
-	ld hl, wPlayer + OBJ_YACCEL
-	ld [hli], a
-	ld [hl], a
+	call Kong_GroundOrFall
+	ld hl, KongSpeeds_Walk + 2
+	call Kong_SteerX.stop
 	ld hl, KongTimes_Throw
 	ld a, [wKongThrowUp]
 	or a
@@ -270,7 +260,7 @@ Kong_ThrowBarrel::
 	call Barrel_Release
 	pop bc
 .move:
-	rst_farcall Player_Move
+	rst_farcall Player_ApplySlope_Entry
 	ret
 
 .over:
@@ -351,9 +341,6 @@ ObjInit_Dkc2_Barrel_Thrown:
 	obj_end
 
 ; the release: x ahead of the Kong's feet, y; sideways, then upwards
-BarrelRelease_Diddy:
-	dw BARREL_RELEASE_DX_DIDDY, BARREL_RELEASE_DY_DIDDY
-	dw BARREL_RELEASE_DX_DIDDY, BARREL_RELEASE_DY_DIDDY
 BarrelRelease_Dixie:
 	dw BARREL_RELEASE_DX_DIXIE, BARREL_RELEASE_DY_DIXIE
 	dw BARREL_RELEASE_UP_DX_DIXIE, BARREL_RELEASE_UP_DY_DIXIE
@@ -401,12 +388,10 @@ Barrel_Release:
 	and 1 << 6
 	ld [wKongThrowUp], a
 	; place
-	ld hl, BarrelRelease_Diddy
 	ld a, [wKongs]
 	rrca
-	jr nc, .got_kong
+	jr nc, .placed ; Diddy's flies from where he holds it
 	ld hl, BarrelRelease_Dixie
-.got_kong:
 	ld a, [wKongThrowUp]
 	or a
 	jr z, .got_place
@@ -437,39 +422,21 @@ Barrel_Release:
 	ld [hl], e
 	inc l
 	ld [hl], d
-	; motion
-	ld a, [wKongThrowUp]
-	or a
-	jr nz, .up
-	barrel_set_word OBJ_YVEL, 0
-	barrel_set_word OBJ_XACCEL, BARREL_BRAKE
-	ld de, BARREL_ROLL_SPEED
-	call Barrel_SetTarget
-	; a DK barrel falls at once, the others fly level first
-	ld hl, wObjects + BARREL_TYPE
-	add hl, bc
-	ld a, [hl]
-	or a
-	ld de, BARREL_GRAVITY
-	ld l, 0
-	jr z, .set_gravity
-	ld de, 0
-	ld l, BARREL_NO_FALL + 1
-.set_gravity:
-	ld a, l
+.placed:
+	xor a
 	ld hl, wObjects + BARREL_BOUNCES
 	add hl, bc
 	ld [hl], a
-	ld hl, wObjects + OBJ_YACCEL
-	add hl, bc
-	ld [hl], e
-	inc l
-	ld [hl], d
-	ld de, BARREL_SPEED_DIDDY
-	ld a, [wKongs]
-	rrca
-	jr nc, .set_speed
-	ld de, BARREL_SPEED_DIXIE
+	ld a, [wKongThrowUp]
+	or a
+	jr nz, .up
+.aside:
+	barrel_set_word OBJ_YVEL, -BARREL_THROW_LIFT
+	barrel_set_word OBJ_YACCEL, BARREL_GRAVITY
+	barrel_set_word OBJ_XACCEL, 0
+	ld de, BARREL_SPEED
+	call Barrel_SetTarget
+	ld de, BARREL_SPEED
 	jr .set_speed
 
 .up:
@@ -478,10 +445,6 @@ Barrel_Release:
 	barrel_set_word OBJ_XACCEL, BARREL_UP_BRAKE
 	ld de, 0
 	call Barrel_SetTarget
-	xor a
-	ld hl, wObjects + BARREL_BOUNCES
-	add hl, bc
-	ld [hl], a
 	ld de, BARREL_SPEED_UP_X
 .set_speed:
 	call Barrel_FaceDE
@@ -503,38 +466,23 @@ Barrel_SetTarget:
 	ret
 
 
-; Player_ThrowCarried: the Kong was hit or bounced off something. The barrel
-; falls out of his hands and rolls slowly on.
+; Player_ThrowCarried: the Kong was hit or bounced off something. The barrel flies as if thrown.
 Kong_DropCarried::
 	push bc
 	call Kong_GetBarrel
 	ld hl, ObjInit_Dkc2_Barrel_Thrown
 	call ApplyObjInit
-	barrel_set_word OBJ_YVEL, 0
-	barrel_set_word OBJ_YACCEL, BARREL_FULL_GRAVITY
-	barrel_set_word OBJ_XACCEL, BARREL_DROP_BRAKE
-	ld de, BARREL_DROP_ROLL
-	call Barrel_SetTarget
 	xor a
 	ld hl, wObjects + BARREL_BOUNCES
 	add hl, bc
 	ld [hl], a
-	ld de, BARREL_DROP_SPEED
-	call Barrel_Release.set_speed
+	call Barrel_Release.aside
 	pop bc
 	ret
 
 
 ; One frame of flight, for Barrel_Thrown
 Barrel_Fly::
-	ld hl, wObjects + BARREL_BOUNCES
-	add hl, bc
-	ld a, [hl]
-	or a
-	jr z, Barrel_Move
-	dec [hl]
-	jr nz, Barrel_Move
-	barrel_set_word OBJ_YACCEL, BARREL_GRAVITY
 Barrel_Move:
 	call UpdateVelocity
 	call ApplyVelocity
