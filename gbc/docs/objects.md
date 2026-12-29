@@ -97,11 +97,12 @@ Mainbrace Mayhem made 45: two are left out.
 
 The camera and the jumps are the first game's: about 100 pixels are to be seen
 in front of the Kong, 57 below his feet. A running jump is 71 pixels high and 88
-long, one from a rope or hook 27 high. `objects_fair.py` lists every change:
+long; from a hanging rope or hook as high and about 110 long, from a rope to
+climb 27 high. `objects_fair.py` lists every change:
 
 - An enemy can be seen for about half a second before it reaches a running Kong.
 - No enemy walks where the way on leads down from out of sight.
-- Hooks can be reached with those jumps; some were moved and ten added.
+- Hooks stand where they do on the GBA; their jumps can be made.
 - A Klobber wakes at 96 pixels instead of 128, and Klinger only slides down
   while he can be seen.
 

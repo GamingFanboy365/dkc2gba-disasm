@@ -1125,8 +1125,8 @@ KongSwim_Down:
 ; Ropes: speeds for Player_OnRope (bank $09)
 
 ; The start of Player_OnRope: the player goes where the rope is. A hanging rope
-; is DKC2's: he turns at once and goes hand over hand. Jumping off and letting
-; go (down) stay the first game's. d = 0: go on there.
+; is DKC2's: he turns at once and goes hand over hand, and jumps off it as from
+; the ground. Letting go (down) stays the first game's. d = 0: go on there.
 Kong_OnRope::
 	ld hl, wPlayer + PLAYER_HELD_OBJECT
 	ld a, [hli]
@@ -1145,7 +1145,7 @@ Kong_OnRope::
 	jr z, .go_on
 	ldh a, [hJoyPressed]
 	rrca
-	jr c, .go_on
+	jr c, .jump
 	ldh a, [hJoyHeld]
 	rlca
 	jr c, .go_on
@@ -1208,6 +1208,36 @@ Kong_OnRope::
 .go_on:
 	ld d, 0
 	ret
+
+; Off a hanging rope or hook with a whole jump, or with DOWN by just letting go, as on the GBA. Sideways as from the
+; first game's ropes.
+.jump:
+	ld hl, hJoyUsed
+	set KONG_JUMP_BIT, [hl]
+	ldh a, [hJoyHeld]
+	ld de, $0000
+	and $30
+	jr z, .set_speed
+	ld de, KONG_ROPE_JUMP_X
+	and $10
+	jr nz, .set_speed
+	ld de, -KONG_ROPE_JUMP_X
+.set_speed:
+	ld hl, wPlayer + OBJ_XVEL
+	ld a, e
+	ld [hli], a
+	ld [hl], d
+	rst_farcall Player_Jump
+	kong_set_word OBJ_YACCEL, KONG_GRAVITY
+	ldh a, [hJoyHeld]
+	rlca
+	jr nc, .let_go
+	kong_set_word OBJ_YVEL, $0000
+	ld hl, wKongFlags
+	set KONGF_JUMP_CUT, [hl]
+.let_go:
+	rst_farcall Player_LetGoOfRope
+	jr .done
 
 Kong_ClimbUp::
 	ld de, -KONG_CLIMB_SPEED
