@@ -92,6 +92,10 @@ and the level cleared after that; the name is then red. A gold coin follows when
 GBC ROM. Dixie and Wrinkly are Diddy's face, blinking and talking as Diddy does, under a second layer of sprites with
 beret, hair (Dixie's lock at the cheek too) or glasses; Swanky and Klubba are drawn whole. The drawings are in `shell_icons.py`, as letters for pixels.
 
+**Shopkeepers.** They stand in the pictures as on the GBA: Cranky, Funky and Klubba are drawn looking right and mirrored by
+their `Init` code when bit 0 of the placement's flags is clear, so that they look at the Kong who comes in from the left;
+Klubba stands in animation 1. `shell_shops.py` puts a dark line around each and lets his colours count more than the room's.
+
 **Text.** Strings are named by their number in the GBA ROM's text bank 0; the text itself is never in the repository.
 DKC2 (USA) has English only: the language stays 0, so every player gets English and banks `$11`-`$14` are not reached.
 Shop lines are wrapped to pages of three lines of 18 letters, names to lines of 10.
