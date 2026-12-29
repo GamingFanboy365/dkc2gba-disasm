@@ -68,6 +68,8 @@ def layer(text, bank):
         if isinstance(address[0], tuple):
             address = address[int(m[1] or 0)]
         if not m[3]:
+            if isinstance(shades, dict):
+                shades = tuple(shades.items())
             return [("land", (address, shades), f, 0, 0, 0) for f in numbers(m[2])]
         kinds = (shades[0], tuple(sorted(shades[1].items())))
         return [("land", (address, kinds, (group.bank, int(m[3]), g)), f, 0, 0, 0) for f, g in zip(numbers(m[2]), numbers(m[4]), strict=True)]
@@ -97,11 +99,14 @@ def turned(px, angle):
 
 def coloured(land, like, kinds, shades):
     """A picture of Donkey Kong Land 2 in letters. What a pixel belongs to is looked up at the same place of the GBA's
-    picture of that pose (like); its shade says which letter of that kind it gets."""
+    picture of that pose (like); its shade says which letter of that kind it gets. A kind with (address, picture, box,
+    kind) instead of three shades is writing: what is white and black in that box of another picture of Donkey Kong Land 2 is
+    drawn onto the middle of what is of that other kind. The kind "^" counts
+    only in the top quarter of the picture, elsewhere its pixels are of no kind."""
     shades = dict(shades)
     box = lambda p: (min(x for x, _ in p), max(x for x, _ in p) + 1, min(y for _, y in p), max(y for _, y in p) + 1)
     a, b = box(land), box(like)
-    out = {}
+    out, places = {}, {}
     for (x, y), s in land.items():
         u = b[0] + (x + 0.5 - a[0]) * (b[1] - b[0]) / (a[1] - a[0])
         v = b[2] + (y + 0.5 - a[2]) * (b[3] - b[2]) / (a[3] - a[2])
@@ -109,13 +114,34 @@ def coloured(land, like, kinds, shades):
         for i in range(int(u) - 3, int(u) + 4):
             for j in range(int(v) - 3, int(v) + 4):
                 kind = kinds[like[i, j] - 1] if (i, j) in like else "D"
-                if kind != "D":
+                if kind != "D" and isinstance(shades[kind], str) and not (kind == "^" and 4 * (j - b[2]) >= b[3] - b[2]):
                     light = lib.luma(table.COLOURS[shades[kind][0]]) > lib.luma(table.COLOURS["O"])
                     votes[kind] = votes.get(kind, 0) + (1 if kind == "n" or (s == 1) == light else 0.45) / (
                         1 + (i + 0.5 - u) ** 2 + (j + 0.5 - v) ** 2)
-        kind = max(sorted(votes), key=votes.get) if votes else sorted(shades)[0]
+        kind = max(sorted(votes), key=votes.get) if votes else min(k for k in shades if k != "^" and isinstance(shades[k], str))
         out[x, y] = shades[kind][s - 1]
+        places.setdefault(kind, []).append((x, y))
+    for address, f, (x0, y0, x1, y1), kind in (v for v in shades.values() if isinstance(v, tuple)):
+        text = {(x, y): c for (x, y), c in dkl2.sprites(*address)[f].items() if x0 <= x < x1 and y0 <= y < y1 and c != 2}
+        on = sorted(places[kind])
+        ys = sorted(y for _, y in on)
+        # its middle, without what sticks out
+        left = (on[len(on) // 20][0] + on[-len(on) // 20][0] + 1 - x0 - x1) // 2
+        top = (ys[len(ys) // 20] + ys[-len(ys) // 20] + 1 - y0 - y1) // 2
+        for (x, y), c in text.items():
+            if c == 1:
+                out[left + x, top + y] = "W"
+            elif any(text.get((x + i, y + j)) == 1 for i, j in ((-1, 0), (1, 0), (0, -1), (0, 1))) and (left + x, top + y) in out:
+                out[left + x, top + y] = "D"
     return out
+
+
+def shade_of(shades, f, x, y):
+    """The letters of the three shades at a place: always the same ones, or {picture: ((x0, y0, x1, y1, letters), ...),
+    None: letters elsewhere}; the first box that fits counts."""
+    if isinstance(shades, str):
+        return shades
+    return next((b[4] for b in shades.get(f, ()) if b[0] <= x < b[2] and b[1] <= y < b[3]), shades[None])
 
 
 def layer_pixels(la):
@@ -131,7 +157,7 @@ def layer_pixels(la):
         address, shades = a[:2]
         if a[2:]:
             return {(x + dx, y + dy): c for (x, y), c in coloured(dkl2.sprites(*address)[f], gba.pixels(*a[2]), *shades).items()}
-        return {(x + dx, y + dy): shades[c - 1] for (x, y), c in dkl2.sprites(*address)[f].items()}
+        return {(x + dx, y + dy): shade_of(dict(shades) if isinstance(shades, tuple) else shades, f, x, y)[c - 1] for (x, y), c in dkl2.sprites(*address)[f].items()}
     px = {(x + dx, (-1 - y if v & 1 else y) + dy): c for (x, y), c in gba.pixels(b, a, f).items()}
     return turned(px, v >> 1) if v > 1 else px
 
@@ -456,6 +482,8 @@ def main():
     text += ["DEF HITBOX_DKC2_%-20s EQU %s" % (n, v[1:]) for n, v in table.HITBOXES.items() if isinstance(v, str)]
     text.append("DEF FIRST_HITBOX_DKC2 EQU %d" % FIRST_HITBOX)
     text += ["DEF PAL_DKC2_%-23s EQU $%02x" % (n, p[2]) for n, p in table.PALETTES.items()]
+    if dkl2:
+        text.append("DEF DKC2_LAND2_TNT EQU 1                          ; there are Donkey Kong Land 2's pictures of the TNT barrel")
     write(os.path.join(out, "sprites.inc"), "\n".join(text) + "\n")
     text = ["; Made by dkc2/tools/sprites_convert.py", "MACRO dkc2_obj_palette"]
     for i, n in enumerate(table.OURS):
