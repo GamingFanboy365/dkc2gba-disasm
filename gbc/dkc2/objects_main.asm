@@ -1163,7 +1163,8 @@ Dkc2_KlingerPause::
 	call AnimateObject
 	jp NextObject
 
-; carry = the object's position is on the screen. Keeps hl.
+; carry = the object's position is on the screen, 16 pixels or more from the top.
+; Keeps hl.
 Dkc2_IsOnScreen:
 	push hl
 	call GetObjectScreenPos
@@ -1177,7 +1178,8 @@ Dkc2_IsOnScreen:
 	cp 160 + 8
 	ret nc
 	ldh a, [hSpriteY]
-	cp 144 + 16
+	sub 16 + 16
+	cp 144 - 16
 	ret
 
 ; carry = OBJ_Y is less than the word at hl
