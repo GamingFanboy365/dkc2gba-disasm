@@ -188,6 +188,36 @@ DEF OBJGFX_SQUAWKS_PAL EQU $06
 DEF OBJGFX_CANNON_PAL EQU $01
 DEF OBJGFX_CANNON_BOX EQU $45
 
+; Kleever and his hand are shown picture by picture
+MACRO kleever_frames
+FOR I, 1, 17
+	dw Frame_Dkc2_Kleever_Slash_{d:I}
+ENDR
+FOR I, 1, 4
+	dw Frame_Dkc2_Kleever_Turn_{d:I}
+ENDR
+ENDM
+MACRO kleever_hand_frames ; 0-3 sways, 4-11 throws
+FOR I, 1, 5
+	dw Frame_Dkc2_KleeverHand_Sway_{d:I}
+ENDR
+FOR I, 1, 9
+	dw Frame_Dkc2_KleeverHand_Throw_{d:I}
+ENDR
+ENDM
+MACRO kleever_shards
+	dw Anim_Dkc2_KleeverShard_A, Anim_Dkc2_KleeverShard_B, Anim_Dkc2_KleeverShard_C, Anim_Dkc2_KleeverShard_D
+ENDM
+DEF OBJGFX_KLEEVER_FRAME     EQUS "Frame_Dkc2_Kleever_Slash_6"
+DEF OBJGFX_KLEEVERHAND_FRAME EQUS "Frame_Dkc2_KleeverHand_Sway_1"
+DEF OBJGFX_KLEEVER_PAL       EQU PAL_DKC2_VIOLET
+DEF OBJGFX_KLEEVER_BOXES     EQU HITBOX_DKC2_KLEEVER_0 ; 14, by picture
+DEF OBJGFX_KLEEVERFIRE_PAL   EQU PAL_DKC2_ORANGE
+DEF OBJGFX_KLEEVERFIRE_BOX   EQU HITBOX_DKC2_KLEEVER_FIRE
+	gfx KLEEVER_HILT, KleeverShard_Hilt
+	gfx KLEEVERFIRE_FLY, KleeverFire_Fly
+	gfx KLEEVERFIRE_BURST, KleeverFire_Burst ; 32 frames
+
 ; one after the other: Dkc2_Steam shows them without a script
 MACRO steam_frames
 FOR I, 1, 9
@@ -207,5 +237,14 @@ DEF OBJGFX_SFX_EGG        EQU $1d
 ; for wSFXQueue + 3
 DEF OBJGFX_SFX_EGG_BREAKS EQU $12
 DEF OBJGFX_SFX_THUD       EQU $16
+; Kleever's; _CH = channel less 1
+DEF OBJGFX_SFX_KLEEVER_BREAKS EQU $12
+DEF OBJGFX_SFX_HOOK       EQU $1d
+DEF OBJGFX_SFX_LAVA       EQU SFX_DKC2_SPLASH
+DEF OBJGFX_SFX_LAVA_CH    EQU SFX_DKC2_SPLASH_CH - 1
+DEF OBJGFX_SFX_SLASH      EQU SFX_DKC2_THROW
+DEF OBJGFX_SFX_SLASH_CH   EQU SFX_DKC2_THROW_CH - 1
+DEF OBJGFX_SFX_FIRE       EQU SFX_DKC2_CARTWHEEL
+DEF OBJGFX_SFX_FIRE_CH    EQU SFX_DKC2_CARTWHEEL_CH - 1
 
 ENDC

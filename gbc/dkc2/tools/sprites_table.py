@@ -63,6 +63,7 @@ LETTERS = {
     1: ("DDDbTTTDgypppDT", {}),                                  # Dixie, in the same way
     35: ("DDggyyyygDDDDDD", {}), 36: ("DDggyyyygDDDDDD", {}),    # the letters B and W: dark on a yellow star
     267: ("DDbbbbbRmmDTTTT", {}),
+    351: ("DDDOOOOOOeeeeee", {}),                                # where Kleever's fire bursts
     298: ("DrrrTTTTTTrTTDT", {}), 299: ("DbbTTTTgyypppDy", {}),  # the Kongs' heads on their barrels
 }
 
@@ -114,6 +115,13 @@ HITBOXES = {
     "CRATE": 45, "CHEST": 47, "CANNON": 52, "ARROW": 54, "KONGCANNON": 71,
     "BANANACOIN": 97, "KREMKOIN": 96, "DKCOIN": 95, "FEATHER": 98, "BONUSSTAR": 100, "TARGET": 94, "HOOK": 70,
     "SQUAWKSEGG": 60, "RATTLY": 85, "SQUITTER": (14, 9, 0, -9),
+    # Kleever: gKleeverSwingHitboxes by picture, 0-13 (14 and 15 are as 13)
+    "KLEEVER_0": (4, 28, 16, -12), "KLEEVER_1": (4, 28, 12, -12), "KLEEVER_2": (4, 28, 8, -12),
+    "KLEEVER_3": (4, 28, 4, -12), "KLEEVER_4": (4, 28, 0, -12), "KLEEVER_5": (4, 28, 0, -12),
+    "KLEEVER_6": (4, 28, -4, -12), "KLEEVER_7": (8, 28, -5, -12), "KLEEVER_8": (13, 28, -5, -12),
+    "KLEEVER_9": (20, 26, -4, -10), "KLEEVER_10": (22, 24, -6, -8), "KLEEVER_11": (24, 18, -8, -6),
+    "KLEEVER_12": (28, 14, -12, -2), "KLEEVER_13": (28, 12, -12, 0),
+    "KLEEVER_FIRE": 128,
 }
 
 
@@ -339,6 +347,17 @@ GROUPS = [
         "Turn": "h:EGG s:3 | 0:0-15/2", "Still": "h:EGG | 0:0", "Crack": "h:EGG s:5 1:0-4 !", "Shell": "s:3 | 2:0-7",
         "Twigs": "s:3 | 3:0-5",
     }, own="GREY", letters=("DDsssssWWWWWWWW", {}), cls="KrowEgg", dy=GROUND),
+
+    # dkc2/objects_kleever.asm shows most of these picture by picture, without the scripts
+    Group("Kleever", 346, [], {"Slash": "| 0:0-15", "Turn": "| 1:0-2"}, own="VIOLET",
+          letters=("DDvvvVVVVVVDVVD", {}), cost=12, line=8, cls="Kleever"),
+    Group("KleeverHand", 348, [], {"Sway": "| 0:0-7/2", "Throw": "| 1:0-14/2"}, own="ORANGE",
+          letters=("DDDOOOOOOeeeeee", {}), cls="Kleever", note="the hand of lava, behind him"),
+    Group("KleeverShard", 347, [], {
+        "A": "s:2 | 3:0-7", "B": "s:2 | 4:0-7", "C": "s:2 | 5:0-7", "D": "s:2 | 6:0-7", "Hilt": "s:3 | 7:0-7",
+    }, own="VIOLET", letters=("DDvvvVVVVVVDVVD", {}), cls="KleeverShard"),
+    Group("KleeverFire", 350, [], {"Fly": "h:KLEEVER_FIRE s:3 | 0:0-7/2", "Burst": "s:3 b351/0:0-14/2 !"},
+          own="ORANGE", letters=("OOOOODODOOOOeee", {}), cls="KleeverFireball"),
 
     # ---- barrels and what is made of wood
     Group("Crate", 33, ["BROWN"], {

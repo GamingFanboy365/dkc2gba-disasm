@@ -92,6 +92,8 @@ DEF CHEST_DK_BARREL   EQU 14
 DEF KIND_THROWABLE EQU $0f
 ; of the ropes with a handler of their own (Dkc2_RopeReady)
 DEF KIND_ROPES EQU $10
+; of Kleever's hooks (Dkc2_RopeReady)
+DEF KIND_BOSSHOOK EQU $12
 ; of the steam that carries balloons (Dkc2_IsOverSteam)
 DEF KIND_STEAM EQU $11
 DEF THROW_CRATE      EQU 0 ; breaks on the ground, on a wall, on an enemy
