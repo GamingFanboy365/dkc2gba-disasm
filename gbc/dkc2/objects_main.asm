@@ -273,8 +273,23 @@ ObjInit_Dkc2_Defeated:
 Dkc2_GetPlayerHit::
 	ld a, [wPlayer + PLAYER_ANIMAL]
 	or a
+	jr z, .kong
+	cp ANIMAL_RATTLY
+	jr z, .jumper
+	bit 4, a ; Squitter
+	jr nz, .none
+	cp ANIMAL_SQUAWKS
+	jr z, .none
 	ld a, HIT_ANIMAL
-	ret nz
+	ret
+
+.jumper: ; only from above. GBA: PlayerKong_ReadContacts, classes $16-$1b
+	ld a, [wPlayer + OBJ_CONTACT]
+	rrca
+	jr c, .none
+	jr .above
+
+.kong:
 	ld a, [wPlayer + OBJ_ANIM_FLAGS]
 	and $7f
 	ld e, a
@@ -295,7 +310,7 @@ Dkc2_GetPlayerHit::
 	ld a, e
 	cp $0a
 	jr z, .stomp ; bouncing already
-	; above the object's position by more than 4 pixels?
+.above: ; the object's position, by more than 4 pixels?
 	ld a, [wPlayer + OBJ_Y]
 	add a, $04
 	ld e, a
@@ -929,6 +944,8 @@ Dkc2_ThrowableHit:
 	jr z, Dkc2_BreakThrowable
 	cp THROW_EGG
 	jp z, Dkc2_BreakEgg
+	cp THROW_WEB
+	jp z, DeleteObject
 	cp THROW_CHEST
 	ret nz
 	field D2_A

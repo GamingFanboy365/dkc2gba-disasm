@@ -94,6 +94,25 @@ DEF THROW_CHEST      EQU 1 ; stops on the ground; breaks after D2_A hits on enem
 DEF THROW_CANNONBALL EQU 2 ; rolls until it stops
 DEF THROW_CLICKCLACK EQU 3 ; slides until it stops, then lies on its back
 DEF THROW_EGG        EQU 4 ; Krow's: breaks on the ground, on a wall, on Krow
+DEF THROW_WEB        EQU 5 ; Squitter's web, Squawks's egg: gone after a hit
+
+; Animal friends (dkc2/objects_animals.asm). PLAYER_ANIMAL has the first game's
+; $08 Rambi and $28 Enguarde; its bird and frog are Squitter and Rattly here.
+DEF ANIMAL_SQUITTER EQU $18
+DEF ANIMAL_RATTLY   EQU $38
+DEF ANIMAL_SQUAWKS  EQU $48
+DEF ANIMAL_OPEN EQU D2_A     ; not 0: it is in a crate
+DEF SIGN_LEFT   EQU D2_A + 1 ; no-animal sign: not 0 = the way leads to the left
+DEF SIGN_TOP    EQU D2_B + 1 ; from this Y on (one byte)
+DEF SIGN_REACH  EQU $2e      ; (word) and so far to the right of it
+DEF CHEST_GREEN_BALLOON EQU 5
+DEF RATTLY_CHARGED EQU 40    ; frames SELECT is held for the high jump
+DEF SQUAWKS_ABOVE  EQU 26    ; pixels from the Kong up to the bird
+; not used by the first game; dkc2/levels.inc has $c350-$c36d
+DEF wWebDelay         EQU $c378 ; frames until the next web or egg
+DEF wWebPlatformDelay EQU $c379
+DEF wRattlyCharge     EQU $c37a ; frames SELECT has been held
+DEF wRattlyHigh       EQU $c37b ; not 0: rises in the high jump
 
 ; far_call: call a routine in another bank and keep its answer in carry and
 ; zero. bc is kept, a, de and hl are not. (rst_farcall loses the flags.)
