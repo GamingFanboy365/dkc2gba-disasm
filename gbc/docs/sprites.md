@@ -32,7 +32,7 @@ Whatever the first game has a sprite for keeps it, with its script and palette. 
 
 | Thing | Name of the first game |
 |---|---|
-| Diddy | `Frame_Diddy_*`, put into scripts by `sprites_table.py` (`f:`). From the GBA are only `Dizzy`, `Team*`, `OnShoulders`, `Ropes*`, `HookHang` |
+| Diddy | `Frame_Diddy_*`, put into scripts by `sprites_table.py` (`f:`). From the GBA are only `Dizzy`, `Team*`, `OnShoulders`, `HangRope*`, `Ropes*`, `HookHang` |
 | Barrel | `Anim_Barrel_Stand`, `_Held`, `_PickUp`, `_PutDown`, `_Roll` |
 | DK barrel | `Anim_DKBarrel_Stand`, `_Held`, `_PickUp`, `_PutDown`, `_Touch_1/2` |
 | TNT barrel | `Anim_TNTBarrel_Stand`, `_Held`, `_PickUp`, `_PutDown` |

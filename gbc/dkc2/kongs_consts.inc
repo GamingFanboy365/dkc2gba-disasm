@@ -79,6 +79,7 @@ DEF KONG_SLIDE_ACCEL EQU $40
 DEF KONG_SLIDE_FAST EQU $1C2
 DEF KONG_CLIMB_BRAKE EQU $40
 DEF KONG_ROPE_DELAY EQU $0A ; frames until the same rope can be caught again
+DEF KONG_ROPE_JUMP_X EQU $540 ; sideways off any rope
 
 ; Thrown back by something he can't hurt; no steering until he lands
 DEF KONG_RECOIL_X EQU $200
@@ -163,6 +164,8 @@ DEF KANIM_TEAM_WALK  RB 1
 DEF KANIM_TEAM_JUMP  RB 1
 DEF KANIM_TEAM_THROW RB 1
 DEF KANIM_TEAM_FLY   RB 1 ; the leader flies to the partner, rolled up
+DEF KANIM_HANG       RB 1 ; on a hanging rope
+DEF KANIM_HANG_MOVE  RB 1 ; along it hand over hand
 DEF KANIM_END        RB 0
 
 ; Variables, in a stretch of WRAM bank 0 that the first game leaves unused

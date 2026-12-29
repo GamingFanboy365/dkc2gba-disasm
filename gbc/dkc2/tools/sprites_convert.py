@@ -111,7 +111,7 @@ def look_of(group):
     names = list(group.palettes) + ([group.own] if group.own else [])
     tags = [0x80 | table.FIXED.index(p) for p in group.palettes] + ([0] if group.own else [])
     return lib.Look(table.COLOURS, [table.PALETTES[p][0] for p in names], tags, group.threshold, group.scale,
-                    group.cost, group.line, group.outline)
+                    group.cost, group.line, group.outline, names.index(group.last) if group.last else None)
 
 
 def make_frame(job):
@@ -138,6 +138,8 @@ def make_frame(job):
         if max(map(rows.count, rows)) <= look.line or price > 200:
             break
         price *= 1.4
+    if look.last is not None:
+        sprites.sort(key=lambda s: s[2] == look.last)            # the hardware drops the last ones of a full line
     tiles, offs, three = lib.encode(sprites, look)
     return {"tiles": tiles.hex(), "offsets": offs.hex(), "three": three, "sprites": len(sprites)}
 

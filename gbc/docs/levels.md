@@ -52,7 +52,9 @@ run 350
 
 `python3 dkc2/tools/levels_check.py [room...]` does this, leads the Kong
 through the room at 6 pixels a frame and counts tiles on the screen that are
-not those of the map. If `make dkc2` misses `levels_maps.inc`, delete
+not those of the map. Then it puts him just above the ground at up to 200
+places and compares the height the engine finds with the JSON's. Both stop
+early where he leaves the room by an exit, its goal or because time is up. If `make dkc2` misses `levels_maps.inc`, delete
 `build/dkc2/levels_data.d`, which is from an older version.
 
 ## Adding a room
@@ -109,18 +111,49 @@ In World 1 these are 2, 4, 5, 69, 71, 76 and 79.
 
 ## Water with a surface
 
-Lockjaw's Locker (4) and its two side rooms (76, 77) have a water surface. It
-does not come from zones but from actors of class 44, WaterArea: the first one
-sets the surface at the start, the others move it when the leading Kong gets
-to one side of them. Room 4 starts dry (surface at 777, the Kong at 1) and is
-flooded in steps.
+Lockjaw's Locker (4) and its two side rooms (76, 77) have a water surface that
+moves. It does not come from zones but from actors of class 44, WaterArea: the
+first one sets the surface at the start, the others move it when the leading
+Kong gets to one side of them. Room 4 starts dry (surface at 1166, the Kong
+falls from y 1 to the ground at 1126) and is flooded in steps.
 
-Nothing uses this yet: the engine swims all through a level of kind $07.
-`wRoomWater` holds the address of the room's table in bank `LEVEL_DATA_BANK`,
-or 0:
+`dkc2/levels_water.asm` (bank $57) runs once a frame at the end of
+`UpdateMapScroll`, in rooms whose map header names a water table; it changes
+nothing in the first game's own code for walking and swimming:
+
+- The low digit of `wLevelKind` is 7 (under water) while the leading Kong's
+  feet are 24 pixels or more below the surface, else 0. Everything in the
+  engine that asks for the kind (after a swap, a hit, a cannon, an animal) then
+  picks the right handler by itself.
+- A Kong who gets that deep while he walks, jumps, rolls, crouches, carries a
+  barrel or his partner starts to swim (`Player_SetKongSwimming`); barrel and
+  partner are let go. On ropes, in barrels, when hurt or leaving, he is left
+  alone until that is over.
+- A swimming Kong gets no higher than 12 pixels below the surface. From less
+  than 24 he jumps out with the jump button, and where the ground is that high
+  he stands. These numbers are the GBA's.
+- Enguarde stays 14 pixels or more below the surface (the GBA only tests him
+  at that depth; what he does there was not looked into).
+- Flotsam, Lockjaw and Shuri stay 12 pixels below it (`Water_ReturnFish`,
+  `Water_KeepFishBelow`, called from `objects_main.asm`), and a Flotsam rises
+  back to its place with the water, as on the GBA.
+- Bubbles are only drawn below it (`IsBubbleShown`).
+
+The picture below the surface is darker and bluer. The converter writes a
+second set of 8 palettes behind the first (`under_water`; the colours are a
+guess, the GBA draws waves and a lighter surface instead). Both lie in
+`wBGPalettesOut`, so fades work on both. An LCD interrupt at the line above the
+surface loads the second set, which takes the three or four lines from there
+on, and one at line 152 the set for the top of the next picture
+(`levels_water_rom0.inc`). In the top 4 and the bottom 7 lines of the screen
+the surface is not shown: all is under water there, or all above it.
+
+`wRoomWater` holds the address of the room's table in bank `WATER_BANK`, or 0:
 
 ```
-    dw x, surface        ; one per start: the one with the Kong's x
+    dw x, surface        ; one per entry point: the nearest one counts
+    db star              ; 1 = the star barrel
+    ...
     dw $ffff
     db type              ; bits 0-1 the side, bit 6 Lockjaw comes,
                          ; bit 7 gone if he starts at the star barrel
@@ -129,14 +162,17 @@ or 0:
     db $ff
 ```
 
-A Kong is in the water if his y is at or below `surface` (it may be negative:
-all is flooded). Sides: 0 left of x and above y, 1 right and above, 2 left and
-below, 3 right and below. Then the surface moves to the new height at `speed`
-(1/256 pixel per frame), and that trigger is used up. In the JSON the same is
-in `water`: `start` by entry number, `triggers` as a list.
+Sides: 0 left of x and above y, 1 right and above, 2 left and below, 3 right
+and below. A trigger counts from when the view first comes near it (as on the
+GBA, where it is an object). Once the Kong is on its side the surface moves to
+the new height at `speed` (1/256 pixel per frame), and the trigger is used up.
+One trigger is looked at per frame. In the JSON the same is in `water`:
+`start` by entry number, `triggers` as a list.
 
 Which start belongs to which WaterArea was guessed from the distance between
-them. The picture is the same above and below the surface.
+them. Not made: splashes and the sound of rising water, Klomps slowed down
+under water, the Lockjaws that a trigger can call (bit 6; no trigger of World 1
+has it).
 
 ## How the picture is made
 
@@ -171,22 +207,35 @@ after row, as wide as the room is. WRAM bank 7 has the address of every row.
 So the shape of a room does not matter, only blocks across times (blocks down
 + 1), which may be 4096, and 511 rows.
 
-RAM: $C380-$C3FF, and WRAM banks 5, 6 and 7 while a level runs.
+RAM: $C380-$C3FF, for the water $C350-$C363, and WRAM banks 5, 6 and 7 while a
+level runs.
 
-Map header, 21 bytes: bank of the blocks, bank of the terrain types, flags
+Map header, 22 bytes: bank of the blocks, bank of the terrain types, flags
 (bit 0: higher than 512 pixels); blocks across, end of a map layer; camera
 regions; bank and first number of the tiles; bank of the packed map, addresses
-of its layers of block numbers low, high, and of terrain; water table. A block
+of its layers of block numbers low, high, and of terrain; water table (bank
+$57); number of columns with the second terrain bank. A block
 is 16 cells of tile low byte and attributes (bits 0-2 palette, 3-6 tile high
 bits, 7 in front of sprites).
 
 `ApplyMapPatch` (hl: address in `LEVEL_DATA_BANK`) replaces blocks in a
 running level: `db column, row, width, height`, then for each block, row by
 row, `dw` block number (as in the JSON's `block_map`) and `db` terrain type
-(as in the packed map's third layer). `SetMapCell` does one block (b row, c
+(as in the packed map's third layer; left of the split
+it is a type of the second bank). `SetMapCell` does one block (b row, c
 column, hl to the three bytes). Both leave WRAM bank 4 mapped, as objects
 expect. Columns and rows are bytes, so blocks beyond 255 cannot be replaced;
 World 1 has none.
+
+A terrain bank holds 255 types of 32x32 pixels. A room with more has two: the
+columns of blocks before the split use the bank after the other's
+(`wTerrainSplit`). In World 1 only Lockjaw's Locker needs that (381 types, split
+at column 30), so all heights are now those of the GBA's polygons.
+
+An object that falls one pixel past ground that can be jumped through may land
+in the next cell, where there is nothing: `GetTerrainUnderObject` then looks at
+the last rows of the cell above too. Without that the Kong fell through some
+rigging and planks, such as Mainbrace Mayhem's at 270,1887.
 
 ## Camera
 
@@ -223,7 +272,7 @@ screen, frame by frame, away from the limits):
 
 ## ROM
 
-Banks: $CC data; $CD-$DF, $76-$7D and $90-$9F tiles, blocks, terrain and maps
+Banks: $CC data; part of $57 the water; $CD-$DF, $76-$7D and $90-$9F tiles, blocks, terrain and maps
 (`RUNS` in `levels_convert.py`). $90-$9F held levels of the first game; their
 files are left out of this build (`IF !DEF(DKC2)`).
 
@@ -278,17 +327,20 @@ Just within the limits, so a place to look at first when the hooks work:
   only, past the target at 5285.
 - Pictures of rooms 1-5 at eight or more places along the way, of the star
   barrels, and of the start of all twenty rooms.
-- `levels_check.py` on all twenty rooms: no wrong tile.
+- `levels_check.py` on all rooms of World 1: no wrong tile, no wrong height.
+- Water, by script with screenshots: the dry start of Lockjaw's Locker, falling
+  in, swimming, jumping out onto the first crates, eight of its nine triggers,
+  the water reaching a standing Kong, a Kong with a barrel and one with his
+  partner on his shoulders, swapping above and below, Enguarde at the surface,
+  pause, a lost life and the game over screen after it, rooms 76 and 77.
 
 The other levels were not played through: they need ropes, hooks, barrels or
 the water.
 
 ## Not done
 
-- Water with a surface, see above.
+- Splashes and sounds of the water, see above.
 - No parallax: sky and playfield scroll as one.
-- Lockjaw's Locker has 381 terrain types, one bank holds 256: some of its
-  heights are off by up to 4 pixels.
 - Pits are only in the JSON (ropes and hooks: `objects.md`). Below the picture a
   Kong dies by the engine's own rule.
 - Other worlds: only the converter was run, see ROM; nothing of them was looked

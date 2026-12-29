@@ -18,8 +18,9 @@ DEF ROPE_LIST   EQU $2e ; (word)
 DEF ROPE_NEXT_X EQU $30 ; (word) where the rope is that is held or swung to
 DEF HANG_LEFT   EQU $38 ; (word) ends of the hanging rope that is held
 DEF HANG_RIGHT  EQU $3a ; (word)
-DEF HANG_TOP    EQU 27 SCALED - 3 ; a hanging rope is held 27 pixels above the feet
+DEF HANG_TOP    EQU 27 SCALED - 3 ; a hanging rope is held 27 pixels above the feet, as on the GBA
 DEF ROPE_STEP   EQU 24 SCALED
+DEF ROPE_END    EQU 12 ; no lower than this above the end: the first game draws him around his position, not above it
 
 SECTION "DKC2 ropes", ROMX, BANK[$fa]
 
@@ -241,10 +242,30 @@ Dkc2_HoldClimbRope:
 	inc hl
 	inc hl
 	ld a, [hli]
-	sub e
+	sub ROPE_END
 	ld e, a
 	ld a, [hl]
-	sbc a, d
+	sbc a, 0
+	ld d, a
+	; de = the lowest place: up to there, if he caught it lower
+	ld hl, wPlayer + OBJ_Y
+	ld a, e
+	sub [hl]
+	inc hl
+	ld a, d
+	sbc a, [hl]
+	jr nc, .high_enough
+	ld a, d
+	ld [hld], a
+	ld [hl], e
+.high_enough:
+	field OBJ_Y
+	ld a, e
+	sub [hl]
+	inc hl
+	ld e, a
+	ld a, d
+	sbc a, [hl]
 	ld d, a
 	field ROPE_BOTTOM
 	ld a, e
@@ -298,7 +319,7 @@ Dkc2_HoldHangRope:
 	ld a, e
 	ld [hli], a
 	ld [hl], d
-	set_word ROPE_TOP, HANG_TOP
+	set_word ROPE_TOP, HANG_TOP + 3 ; Kong_OnRope pulls him up to there
 	set_word ROPE_BOTTOM, HANG_TOP + 6
 	set_state Dkc2_HangRopeHeld
 	ret
@@ -417,7 +438,16 @@ ENDC
 	ldh a, [hTempX]
 	sub e
 	call Dkc2_ModRopeStep
-	cp ROPE_STEP / 2 ; exactly at a rope
+	; where the edge of a rope begins on his way: the hanging rope may end there
+	ld e, ROPE_STEP / 2 - 2
+	ld d, a
+	ldh a, [hJoyHeld]
+	bit 4, a
+	jr nz, .got_edge
+	ld e, ROPE_STEP / 2 + 2
+.got_edge:
+	ld a, d
+	cp e
 	jp nz, NextObject
 	call Dkc2_HoldClimbRope
 	jp NextObject

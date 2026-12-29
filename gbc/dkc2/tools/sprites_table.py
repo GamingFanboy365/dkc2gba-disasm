@@ -81,12 +81,13 @@ class Group:
     """Animations that share a bank, palettes and a name: scripts become Anim_Dkc2_<name>_<script>."""
 
     def __init__(self, name, bank, palettes, scripts, own=None, letters=None, cost=None, threshold=4, scale=1.0,
-                 cls="", note="", dy=0, line=6, outline=False):
+                 cls="", note="", dy=0, line=6, outline=False, last=None):
         self.name, self.bank, self.palettes, self.scripts, self.own = name, bank, palettes, scripts, own
         self.letters = {bank: letters} if letters else {}
         self.cost, self.threshold, self.scale, self.line = cost, threshold, scale, line
         self.dy = dy                                             # pictures are drawn this much lower
         self.outline = outline                                   # a dark line around it, as the first game draws them
+        self.last = last                                         # palette of the part that may go when a line is full
         self.cls, self.note = cls, note                          # actor class on the GBA; a remark for the list
 
     def letters_of(self, bank):
@@ -157,6 +158,9 @@ DIDDY = {
     "RopesTurn": "h:KONG_ROPE s:2 at:1,15 15:0-5 ! >RopesHang",  # between two ropes, facing the player
     "RopesHang": "h:KONG_ROPE s:4 at:1,15 | 16:0",
     "RopesClimb": "h:KONG_ROPE s:3 at:1,15 | 16:0-7",
+    # on a hanging rope, and along it hand over hand
+    "HangRope": "h:KONG_ROPE s:6 at:0,3 | 25:0",
+    "HangRopeMove": "h:KONG_ROPE s:3 at:0,3 | 26:0-17",
     # with Dixie on the shoulders; she is an object of her own, in front of him
     "TeamUp": "h:KONG_TEAM s:5 37:0-2 ! | 38:3",
     "TeamIdle": "h:KONG_TEAM s:9 | 38:3-5,4",
@@ -206,6 +210,8 @@ DIXIE = {
     "RopesTurn": "h:KONG_ROPE s:2 at:1,15 15:0-5 ! >RopesHang",
     "RopesHang": "h:KONG_ROPE s:4 at:1,15 | 16:0",
     "RopesClimb": "h:KONG_ROPE s:3 at:1,15 | 16:0-7",
+    "HangRope": "h:KONG_ROPE s:6 at:0,3 | 26:0-4,3-1",
+    "HangRopeMove": "h:KONG_ROPE s:3 at:0,3 | 27:0-15",
     "TeamUp": "h:KONG_TEAM s:5 36:0-2 ! | 37:4",
     "TeamIdle": "h:KONG_TEAM s:9 | 37:4-6,5",
     "TeamWalk": "h:KONG_TEAM s:3 | 37:0-5 ! 37:6-10",
@@ -341,7 +347,7 @@ GROUPS = [
           cls="GoldenFeather"),
     Group("BonusStar", 296, ["YELLOW"], {"Spin": "h:BONUSSTAR s:3 | 0:0-7"}, letters=("DggyyyyyDDDgyyy", {}), cls="BonusStar"),
     Group("LevelTarget", 245, ["RED", "BROWN"], {"Plate": "h:TARGET | 0:0", "Hit": "h:TARGET s:3 | 0:1,0", "Pole": "| 1:0"},
-          own="BLUE", letters=("DDrLTDbbTbbDLll", {}), cost=12, line=10, cls="LevelTarget", dy=GROUND),
+          own="BLUE", letters=("DDrLTDbbTbbDLll", {}), cost=12, line=9, last="BROWN", cls="LevelTarget", dy=GROUND),
     Group("Hook", 45, [], {"Hang": "h:HOOK | 0:0"}, own="GREY", letters=("WWWWWWWWWWWsDDD", {}), cls="Hook"),
 
     # ---- animal friends

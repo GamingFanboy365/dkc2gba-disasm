@@ -5996,6 +5996,7 @@ SetCameraRegion::
 
 IF DEF(DKC2)
 INCLUDE "dkc2/levels_terrain.inc"
+INCLUDE "dkc2/levels_water_rom0.inc"
 	ds $23ea - @, $00
 ELSE
 GetTerrainUnderObject::
@@ -6773,10 +6774,15 @@ ENDC
 	bit 5, a
 	ret z
 .leave_level:
+IF DEF(DKC2)
+	call LeaveLevelScreen
+	ds 10 - 3, $00
+ELSE
 	xor a
 	ld hl, wBGPalettesOut
 	ld bc, $0100
 	call FillMemory
+ENDC
 	call UploadBGPalettes
 	call UploadOBJPalettes
 	ld hl, rLCDC
@@ -7948,6 +7954,10 @@ LoadBGPalettesHL::
 
 
 UploadBGPalettes::
+IF DEF(DKC2)
+	jp UploadLevelPalettes
+	ds 37 - 3, $00
+ELSE
 	ld hl, wBGPalettesOut
 	ld a, $80
 	ld c, $68
@@ -7977,6 +7987,7 @@ UploadBGPalettes::
 	dec b
 	jr nz, .next_palette
 	ret
+ENDC
 
 
 LoadOBJPalettesHL::

@@ -47,7 +47,7 @@ Diddy's numbers.
 | Off an enemy | -$700 with gravity $50 |
 | Roll and cartwheel | $2C2 for 44 frames, half without a direction; the first 20 frames without gravity; $90 faster per hit; 10 frames until the next |
 | Swimming | sideways $133, $10 per frame; sinking $80, with DOWN $186; stroke -$227, with DOWN -$117; gravity $20 |
-| Rope | $15B, with B $1C2; jump off it $540 sideways, -$433 |
+| Rope to climb | $15B, with B $1C2; jump off it $540 sideways, -$433 |
 | Barrel | thrown at $400, first upwards at $300, gravity $80, rolls on as fast |
 | Thrown back by an enemy | $200, -$400, gravity $80 |
 
@@ -57,6 +57,7 @@ Diddy's numbers.
 | A ledge still allows a jump for | 3 frames walking, 4 running |
 | Spin: falling, speeding up, turning (sideways: as fast as a jump) | $99, $1E, $3C |
 | Crouching | speed - 1/8 per frame |
+| Hanging rope or hook: jump off it | as high as from the ground (sideways $540, the first game's); with DOWN he only lets go |
 | Partner: thrown aside; upwards; gravity | $450; -$650; $46 |
 | steering him: speed, speeding up, turning | $200, $1E, $3C |
 | jump with him on the shoulders | -$630: the first game's jump, lower by as much as on the GBA |

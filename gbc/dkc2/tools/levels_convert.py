@@ -93,10 +93,17 @@ class Level:
             some = [(k, a, b) for k, a, b in lost if k // 32 == x]
             print("room %d: columns %d-%d: ground at y %d left out, too close to %d" % (
                 self.n, some[0][0], some[-1][0], some[0][1], some[0][2]))
+        # a bank holds 255 types. A room with more gets two: one for its left part and one for the rest
+        self.split = 0
         if len(self.types) > 255:
-            n = len(self.types)
-            self.terrain, self.types, worst = ground.fewer_types(self.terrain, self.types, 255)
-            print("room %d: %d terrain types made 255, heights off by up to %d" % (self.n, n, worst))
+            seen = [set(self.terrain[:, :k].ravel()) | {0} for k in range(1, min(self.terrain.shape[1], 256))]
+            rest = [set(self.terrain[:, k:].ravel()) | {0} for k in range(1, min(self.terrain.shape[1], 256))]
+            most = [max(len(a), len(b)) for a, b in zip(seen, rest)]
+            self.split = int(np.argmin(most)) + 1
+            if min(most) > 255:
+                n, self.split = len(self.types), 0
+                self.terrain, self.types, worst = ground.fewer_types(self.terrain, self.types, 255)
+                print("room %d: %d terrain types made 255, heights off by up to %d" % (self.n, n, worst))
         size = self.room.height
         if self.flags:
             t = b = 0
@@ -108,11 +115,19 @@ class Level:
             self.regions = ground.camera_regions(ground.camera_limits(self.room.camera, self.width, size), self.width, size)
         self.regions[-1][1] = self.room.width
 
-    def layers(self, block_base, type_numbers):
+    def parts(self):
+        """The terrain types of the columns from the split on, and of those before it"""
+        return [[self.types[k] for k in sorted(set(part.ravel()) | {0})]
+                for part in (self.terrain[:, self.split:], self.terrain[:, :self.split]) if part.size]
+
+    def layers(self, block_base):
         """The three map layers, packed: numbers low, high, terrain"""
         n = self.block_map + block_base
-        return [compress(v.astype(np.uint8).tobytes())
-                for v in (n & 255, n >> 8, np.array(type_numbers)[self.terrain])]
+        numbers = [np.array([b.get(t, 0) for t in self.types]) for b in self.banks]
+        terrain = numbers[0][self.terrain]
+        if self.split:
+            terrain[:, :self.split] = numbers[1][self.terrain[:, :self.split]]
+        return [compress(v.astype(np.uint8).tobytes()) for v in (n & 255, n >> 8, terrain)]
 
     def entrances(self):
         """number -> [x, y, facing] of the room's entry points, and the star barrel's as "star". Who comes in at the right
@@ -301,33 +316,44 @@ class Space:
 REL = "build/gen/levels"
 
 
+def under_water(colour):
+    """The GBA lays waves and a surface over the picture; here the colours turn darker and bluer."""
+    r, g, b = colour
+    return r * 9 // 16, g * 13 // 16, min(31, b * 15 // 16 + 3)
+
+
 def main():
     out, rooms = sys.argv[1], [int(a) for a in sys.argv[2:]]
     os.makedirs(out, exist_ok=True)
     space = Space()
-    text = []
+    text, waters = [], []
     with ProcessPoolExecutor(3) as pool:
         groups = [g for some in pool.map(make_themes, themes(rooms)) for g in some]
     levels = sorted((lv for g in groups for lv in g.levels), key=lambda lv: lv.n)
-    # terrain types: as many rooms as fit share a bank
-    banks = []
-    for lv in levels:
-        for b in banks:
-            new = [t for t in lv.types if t not in b]
-            if len(b) + len(new) <= 256:
-                break
-        else:
-            b, new = {}, lv.types
-            banks.append(b)
-        for t in new:
-            b[t] = len(b)
-        lv.bank = b
-        if len(b) > 256:
-            raise SystemExit("room %d: %d terrain types" % (lv.n, len(b)))
+    # terrain types: as many rooms as fit share a bank. A split room has two, one after the other
+    banks, pairs = [], []
+    for lv in sorted(levels, key=lambda lv: not lv.split):
+        lv.banks = []
+        for types in lv.parts():
+            for b in [] if lv.split else banks:
+                new = [t for t in types if t not in b]
+                if len(b) + len(new) <= 255:
+                    break
+            else:
+                b, new = {}, types
+                banks.append(b)
+            for t in new:
+                b[t] = len(b)
+            lv.banks.append(b)
+        if len(lv.banks) == 2:
+            pairs.append(lv.banks)
     where = {}
-    for k, b in enumerate(banks):
-        data = leveldata.to_rom("terrain", b"".join(b).ljust(0x4000, b"\0"))
-        where[id(b)] = space.put(data, BANK, "terrain")[0]
+    for some in pairs + [[b] for b in banks if not any(b is c for p in pairs for c in p)]:
+        data = b"".join(leveldata.to_rom("terrain", b"".join(b).ljust(BANK, b"\0")) for b in some)
+        first = space.put(data, BANK, "terrain")[0]
+        for k, b in enumerate(some):
+            where[id(b)] = first + k
+    print("terrain types: %d banks" % len(banks))
     for g in sorted(groups, key=lambda g: -len(g.tiles)):
         g.tile_at = space.put(g.tiles, 16, "tiles of room %d" % g.levels[0].n)
         g.block_at = space.put(g.blocks, 32, "blocks of room %d" % g.levels[0].n)
@@ -337,15 +363,18 @@ def main():
         (tile_bank, tile_at), (block_bank, block_at) = lv.theme.tile_at, lv.theme.block_at
         lv.block_base = block_at // 32
         name = "Room%03d" % lv.n
-        layers = lv.layers(block_at // 32, [lv.bank[t] for t in lv.types])
+        layers = lv.layers(block_at // 32)
         map_bank, map_at = space.put(b"".join(layers), 1, "map of room %d" % lv.n, True)
         lv.map_size = sum(map(len, layers))
         text.append("DKC2_Palettes%s::" % name)
         for p in lv.pals:
             text.append("\trgb " + ", ".join("%d, %d, %d" % tuple(c) for c in p))
-        text.append("\tds $40, $00\n")
+        text.append("\t; the same under water")
+        for p in lv.pals:
+            text.append("\trgb " + ", ".join("%d, %d, %d" % under_water(c) for c in p))
+        text.append("")
         text.append("DKC2_MapHeader%s::\n\tdb $%02x, $%02x, $%02x ; bank of the blocks, of the terrain, flags" % (
-            name, block_bank, where[id(lv.bank)], lv.flags))
+            name, block_bank, where[id(lv.banks[0])], lv.flags))
         text.append("\tdw %d, wWRAMX + %d * %d ; blocks across, end of a map layer" % (
             lv.width // 32, lv.width // 32, lv.height // 32))
         text.append("\tdw DKC2_CameraRegions%s\n\tdb $%02x ; tiles: bank, number of the first in it\n\tdw %d" % (
@@ -353,7 +382,8 @@ def main():
         text.append("\tdb $%02x ; the map's layers: bank, block numbers low, high, terrain\n\tdw $%04x, $%04x, $%04x" % (
             (map_bank,) + tuple(0x4000 + map_at + sum(map(len, layers[:k])) for k in range(3))))
         water = lv.water()
-        text.append("\tdw %s ; water\n" % ("DKC2_Water" + name if water else "0"))
+        text.append("\tdw %s ; water\n\tdb %d ; columns whose terrain is in the bank after the other's\n" % (
+            "DKC2_Water" + name if water else "0", lv.split))
         text.append("\tds align[4]\nDKC2_CameraRegions%s::" % name)
         for k, (l, r, t, b) in enumerate(lv.regions):
             link = ["DKC2_CameraRegions%s + $%x" % (name, 16 * j + 3) if 0 <= j < len(lv.regions) else "0"
@@ -362,15 +392,15 @@ def main():
         text.append("")
         ents = lv.entrances()
         if water:
-            text.append("DKC2_Water%s:: ; by x of the place where he starts: height of the surface" % name)
+            waters.append("DKC2_Water%s::\n\t; x of an entry point, height of the surface when the level starts there, 1 = star barrel" % name)
             for k, y in water[0].items():
-                text.append("\tdw %d, %d" % (ents[k][0], y))
-            text.append("\tdw $ffff\n\t; triggers: type and flags, x, y, new height, speed")
+                waters.append("\tdw %d, %d\n\tdb %d" % (ents[k][0], y, k == "star"))
+            waters.append("\tdw $ffff\n\t; triggers: type and flags, x, y, new height, speed")
             for t in water[1]:
-                text.append("\tdb $%02x\n\tdw %d, %d, %d, %d" % (
+                waters.append("\tdb $%02x\n\tdw %d, %d, %d, %d" % (
                     t["type"] | t["gone_after_star_barrel"] << 7 | t["lockjaw"] << 6, t["x"], t["y"], t["surface"],
                     t["speed"]))
-            text.append("\tdb $ff\n")
+            waters.append("\tdb $ff\n")
         for k, (x, y, facing) in sorted(ents.items(), key=str):
             text.append("DEF Room%03d_ENTRY_%s_X EQU %d\nDEF Room%03d_ENTRY_%s_Y EQU %d\n"
                         "DEF Room%03d_ENTRY_%s_LEFT EQU $%02x" % (
@@ -384,6 +414,7 @@ def main():
                                  len(lv.types), len(lv.regions), lv.map_size))
     open(os.path.join(out, "levels_banks.inc"), "w").write("\n".join(space.write(out)))
     open(os.path.join(out, "levels_rooms.inc"), "w").write("\n".join(text))
+    open(os.path.join(out, "levels_water.inc"), "w").write("\n".join(waters))
     for first, buf, banks in space.runs:
         print("banks $%02x-: %.1f of %d used" % (first, len(buf) / BANK, banks))
 

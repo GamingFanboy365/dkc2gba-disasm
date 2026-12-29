@@ -503,7 +503,8 @@ class Converter:
             xs, ys = [p[0] for p in points], [p[1] for p in points]
             if kind == 7:
                 y = param + 13 + 24 * round((min(ys) + max(ys) - 2 * param - 26) / 48)
-                self.hanging.append((px(min(xs)), px(max(xs)), px(y) - 3, px(y) + 3))
+                feet = px(y + 27)       # the hands are on the rope
+                self.hanging.append((px(min(xs)), px(max(xs)), feet - 3, feet + 3))
                 continue
             for x in range(param + 13 + 24 * ((min(xs) - param - 13) // 24), max(xs) + 24, 24):
                 # a zone may cover only a part of the 5 pixels of the rope
