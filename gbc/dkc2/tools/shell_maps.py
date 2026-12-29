@@ -122,6 +122,7 @@ MAPS = {
                     (9, 0x36, LEVEL, 0x23, 0x28, False)]),  # Krow's Nest
     2: dict(picture=lambda rom: shell_gba.room_picture(rom, 57), nodes=gba_nodes(8), paths=gba_paths(8),
             extra={FLY_FROM: (400, 392, 0)},
+            moved={5: (367, 212)},                          # Wrinkly: ten sprites a line
             crop=(0, 0, 635, 408), columns=28, gamma=1.3, fit=paint.fit,
             areas=[((paint.ROCK, paint.LAVA), ()),
                    ((paint.WALL,), [(0, 0), (224, 0), (224, 75), (195, 60), (176, 34), (166, 62), (82, 62), (50, 58),
