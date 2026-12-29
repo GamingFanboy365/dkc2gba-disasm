@@ -11,9 +11,9 @@ CHANGES = [
     # to the right from the way out of the bonus room: 97 pixels from hook to hook, 82 can be jumped
     (3, HOOK, 245, 12, {"x": 212, "y": 10}, "with an added hook 64 pixels from one to the next"),
     # up to the DK barrel
-    (3, HOOK, 1748, 181, {"y": 187}, "50 pixels above the end of the jump from the deck"),
-    (3, HOOK, 1806, 139, {"x": 1808, "y": 172}, "42 pixels higher than the one before, 25 can be jumped"),
-    (3, HOOK, 1865, 104, {"x": 1868, "y": 157}, "35 pixels higher than the one before"),
+    (3, HOOK, 1748, 181, {"x": 1766, "y": 187}, "50 pixels up from the deck, and a jump of 71 comes down there"),
+    (3, HOOK, 1806, 139, {"x": 1820, "y": 172}, "42 pixels higher than the one before, 25 can be jumped"),
+    (3, HOOK, 1865, 104, {"x": 1874, "y": 157}, "35 pixels higher than the one before"),
     (3, HOOK, 2303, 35, {"y": 43}, "52 pixels up and 63 away from the deck: out of reach"),
     (3, HOOK, 2438, 35, {"y": 43}, "the same from the next deck"),
     (3, 35, 3634, 356, {"x": 3684}, "shoots to the right, and the first game's flight ends where the head touches the deck"),
@@ -28,11 +28,11 @@ CHANGES = [
 
     (3, 103, 3302, 307, {"range": (125, 80)}, "walked to where the Kongs land, 104 pixels below a deck"),
     # up to the ledge at 1878 and on to the deck at 1786: 49 and 69 pixels in one jump on the GBA
-    (5, HOOK, 35, 1900, {"x": 70, "y": 1893}, "first of two up to the ledge"),
+    (5, HOOK, 35, 1900, {"x": 104, "y": 1893}, "first of two up to the ledge"),
     (5, HOOK, 37, 1782, {"y": 1790}, "first of two up to the deck"),
     (5, HOOK, 350, 1640, {"y": 1634}, "29 pixels below the deck it leads to"),
     # up to the ledge at 106, where the shell for the bonus barrel is: 55 and 41 pixels on the GBA
-    (5, HOOK, 10, 120, {"y": 127}, "third of four"),
+    (5, HOOK, 10, 120, {"y": 137}, "third of five, which go to and fro 19 pixels apart"),
     (5, 90, 163, 1148, {"speed": 384}, "came over the screen's edge less than half a second before it hit"),
 ]
 
@@ -40,10 +40,11 @@ CHANGES = [
 ADDED = [
     (3, HOOK, 0, 276, 25, (0, -1, -1), "between two hooks that were 95 pixels apart"),
     (3, HOOK, 0, 5864, 206, (0, -1, -1), "between two hooks that were 103 pixels apart"),
-    (5, HOOK, 0, 30, 1872, (0, -1, -1), "second of two up to the ledge at 1878"),
+    (5, HOOK, 0, 60, 1872, (0, -1, -1), "second of two up to the ledge at 1878"),
     (5, HOOK, 0, 75, 1770, (0, -1, -1), "second of two up to the deck at 1786"),
-    (5, HOOK, 0, 54, 151, (0, -1, -1), "second of four up to the ledge at 106"),
-    (5, HOOK, 0, 54, 103, (0, -1, -1), "fourth of four"),
+    (5, HOOK, 0, 46, 156, (0, -1, -1), "second of five up to the ledge at 106"),
+    (5, HOOK, 0, 46, 118, (0, -1, -1), "fourth of five"),
+    (5, HOOK, 0, 10, 99, (0, -1, -1), "last of five"),
 ]
 
 

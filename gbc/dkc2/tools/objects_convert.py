@@ -412,6 +412,8 @@ class Converter:
         if cls == 38:                                 # arrow barrel: wait, direction, coast, lock
             rest = aim = p[1] * 2
             turn, options, coast, lock = 7, 0x08, p[2], p[3]
+            if aim == 0:                              # rises 78 pixels after that, 112 with the GBA's gravity of $38
+                coast += 5
         elif cls == 35:                               # turns to its aim and shoots
             rest, aim, coast, lock = p[10] * 2, p[11] * 2, p[12], p[13]
             turn, options = 2, 0x08                   # GBA: a 16th in |p9| = 10 frames, 1.6 here
