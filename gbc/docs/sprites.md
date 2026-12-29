@@ -205,6 +205,9 @@ sprites share a line than the group allows (`line`, mostly 6), the search is rep
 * Sprites per frame: Dixie 4-10, small enemies 4-11, Klomp and Klobber 8-14, Kruncha 7-15, Krow 9-16, Kannon 15-18; the first
   game's Klump has 10-14 and its Krusha 9-12.
 * Space: 203 of 272 KB, 819 of 1383 frame headers.
+* When the 1383 are used up, headers go to bank `$BF` (`HEADER_BANK_2`, `frames_3.inc`): bit 15 of such a frame's address is
+  set, and `Dkc2_MapHeaderBank` in bank 0 picks the bank. Neither the scripts nor the handlers see a difference.
+* Sprites of the worlds from 4 on stand in `dkc2/tools/sprites_world4.py` and so on, which `sprites_table.py` takes in.
 * Guessed hitboxes: Puftup, Squitter and `KONG_TEAM`.
 * Not seen in the game: the palettes of the boss levels, and the star barrel and an opening DK barrel since they
   have the first game's pictures again.
