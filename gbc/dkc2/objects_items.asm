@@ -93,6 +93,9 @@ Dkc2_ReleaseChestItem::
 	field D2_B
 	ld a, [hl]
 	ldh [hScratch2], a
+	field ENTRANCE_FLAG ; of a Kremkoin inside
+	ld a, [hl]
+	ldh [hScratch2 + 1], a
 	push bc
 	call AllocObject
 	jr c, .no_room
@@ -118,6 +121,9 @@ Dkc2_ReleaseChestItem::
 	rst_farcall MoveObjectToSavedPosition
 	ld hl, ObjInit_ChestItem
 	call ApplyObjInit
+	ldh a, [hScratch2 + 1]
+	field ENTRANCE_FLAG
+	ld [hl], a
 .no_room:
 	pop bc
 	ret

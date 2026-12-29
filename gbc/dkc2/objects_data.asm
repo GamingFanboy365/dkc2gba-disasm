@@ -310,11 +310,43 @@ Init_Hook::
 	obj_word ROPE_BOTTOM, 21
 	obj_end
 
+; ---- DKC1's objects with fields of their own (their lists are in bank $0E)
+
+; CRATE_ANIMAL = 0 Rambi, 2 Enguarde
+Init_AnimalCrate::
+	obj_byte OBJ_FLAGS, $13
+	obj_byte OBJ_BANK, BANK(AnimalCrate)
+	obj_word OBJ_HANDLER, AnimalCrate
+	obj_word OBJ_TOUCH_HANDLER, AnimalCrate_Touch
+	obj_byte OBJ_LAYER, $02
+	obj_byte OBJ_PALETTE, OBJGFX_ANIMALCRATE_PAL
+	obj_byte OBJ_HITBOX, OBJGFX_ANIMALCRATE_BOX
+	obj_byte OBJ_COLLISION, $08
+	obj_end
+
+; the CANNON_* fields
+Init_BarrelCannon::
+	obj_byte OBJ_FLAGS, $11
+	obj_byte OBJ_BANK, BANK(BarrelCannon)
+	obj_word OBJ_HANDLER, BarrelCannon
+	obj_word OBJ_TOUCH_HANDLER, BarrelCannon_Touch
+	obj_byte OBJ_PALETTE, OBJGFX_BARRELCANNON_PAL
+	obj_byte OBJ_COLLISION, $08
+	obj_byte OBJ_HITBOX, $45
+	obj_word OBJ_XACCEL, $0073
+	obj_word OBJ_YACCEL, $0073
+	obj_end
+
+; ---- bananas: the word at $34 = the group (objects_bananas.asm)
+
 Init_Bananas::
 	obj_byte OBJ_FLAGS, $03
 	obj_handler Dkc2_Bananas
 	obj_byte OBJ_COLLISION, $00
 	obj_end
+
+; The lists of the rooms, DKC2_LevelObjects_RoomNNN
+INCLUDE "build/gen/objects/levels.inc"
 
 IF DEF(DKC2_OBJECTS_TEST)
 INCLUDE "dkc2/objects_test.inc"

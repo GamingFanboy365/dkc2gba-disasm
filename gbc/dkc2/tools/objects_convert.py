@@ -1,0 +1,584 @@
+#!/usr/bin/env python3
+"""Object lists of the World 1 rooms for the GBC engine, from the placements (archive type 6), the banana layouts and the
+rope zones (archive type 5) of the GBA ROM. docs/objects.md describes both formats.
+
+Usage: objects_convert.py <baserom_us.gba> <out dir>       writes levels.inc and report.txt
+"""
+import os
+import re
+import struct
+import sys
+from collections import Counter, defaultdict
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.join(HERE, "..", "..", "..")
+sys.path.insert(0, os.path.join(ROOT, "tools"))
+from actor_names import CLASSES                       # noqa: E402
+from actors import class_table                        # noqa: E402
+from common import ROM_BASE, load, u16                # noqa: E402
+from decompress import Archive                        # noqa: E402
+from levels import REC_SIZE, find_table               # noqa: E402
+
+LEVELS = (1, 2, 3, 4, 5, 6)
+# bonus rooms of each level in the order of their numbers; the other rooms (warp rooms, the cabin) have no flag
+BONUS = {1: (65, 66), 2: (69, 70, 71), 3: (73, 74), 4: (76,), 5: (78, 79), 6: ()}
+ROOMS = LEVELS + tuple(range(65, 81))
+VERTICAL = (2, 4, 5, 69)                              # higher than 512 pixels: maps with 128 x 128 cells of objects
+
+# bits of the level's flags (wBonusesFound), LevelBonusMasks in src/bank_0f.asm counts the Kremkoins
+FLAG_BONUS, FLAG_KREMKOIN, FLAG_DK_COIN = 4, 8, 12
+
+# at most this many objects in one cell of the engine's grid, and in a level
+CELL_TALL, CELL_WIDE, MOST = 7, 15, 255
+
+# classes that are nothing to touch or that another part makes
+OTHERS = {
+    3: "entry point, made by the levels part", 21: "entry point, made by the levels part",
+    50: "darkness in a hidden place", 54: "darkness in a hidden place",
+    44: "water, made by the levels part", 171: "stars of the two-player game",
+    254: "decoration", 261: "decoration", 262: "decoration", 263: "decoration", 268: "decoration",
+}
+# classes without a handler here yet
+MISSING = {23: "Rattly", 65: "no-animal sign", 168: "message scroll", 203: "Krow"}
+
+
+def s16(d, a):
+    return struct.unpack_from("<h", d, a)[0]
+
+
+def px(v):
+    """GBA pixels to GBC pixels"""
+    return round(v * 2 / 3)
+
+
+def speed(v):
+    return round(v * 2 / 3)
+
+
+class Rom:
+    def __init__(self, path):
+        self.d = load(path)
+        self.ar = Archive(self.d)
+        self.table = find_table(self.d)[0]
+        self.classes = class_table(self.d)[0]
+        self.sizes = self.object_sizes()
+        self.bananas = {}
+        with open(os.path.join(ROOT, "symbols", "us.sym")) as f:
+            for m in re.finditer(r"^([0-9A-F]{8}) gBananas_\w+_(\d+)\b", f.read(), re.M):
+                self.bananas[int(m[2])] = int(m[1], 16) - ROM_BASE
+
+    def object_sizes(self):
+        """gObjectTypeSizes: per type of zone the sizes of its record and of a point"""
+        d, k = self.d, 0
+        while True:
+            k = d.index(struct.pack("<I", 1), k)
+            if k % 4 == 0 and d[k - 16:k] == bytes(16) and d[k + 12:k + 14] == b"\x0a\x06" and all(
+                    struct.unpack_from("<I", d, k + 16 * i)[0] == i + 1 for i in range(15)):
+                break
+            k += 1
+        out, i = {}, 0
+        while struct.unpack_from("<I", d, k + 16 * i)[0] == i + 1:
+            out[i + 1] = d[k + 16 * i + 12:k + 16 * i + 14]
+            i += 1
+        return out
+
+
+class Room:
+    def __init__(self, rom, n):
+        self.n = n
+        rec = rom.table + n * REC_SIZE
+        self.read_zones(rom, u16(rom.d, rec + 10))
+        self.read_actors(rom, u16(rom.d, rec + 12))
+        self.read_bananas(rom)
+
+    def read_zones(self, rom, i):
+        """Polygons of the ground and the rope zones"""
+        self.solids, self.decks, self.ropes = [], [], []
+        x = rom.ar.load(5, i)
+        recs, p = [], 2
+        for _ in range(u16(x, 0)):
+            kind = u16(x, p)
+            size = rom.sizes[kind][0]
+            recs.append((kind, struct.unpack_from("<%dh" % (size // 2), x, p)))
+            p += size
+        p = p + 3 & ~3
+        for kind, r in recs:
+            a, b = r[1], r[2]
+            points = [(a, b)]
+            for _ in range(r[3]):
+                dx, dy = struct.unpack_from("<2b", x, p)
+                p += rom.sizes[kind][1]
+                a, b = a + 2 * dx, b + 2 * dy
+                points.append((a, b))
+            if kind in (1, 2, 4):
+                (self.solids if r[4] & 6 else self.decks).append(points)
+            elif kind in (5, 7):
+                self.ropes.append((kind, r[8], points))
+
+    def read_actors(self, rom, i):
+        """(class, flags, x, y, parameters)"""
+        x = rom.ar.load(6, i)
+        self.actors, p = [], 2
+        for _ in range(u16(x, 0)):
+            cls = u16(x, p + 2)
+            size = u16(rom.d, rom.classes + cls * 28 + 0x18)
+            v = struct.unpack_from("<%dh" % ((size - 4) // 2), x, p + 4)
+            self.actors.append((cls, u16(x, p), v[0], v[1], v[2:]))
+            p += size
+
+    def read_bananas(self, rom):
+        """Middle of each banana (x, y) and whether it is hidden"""
+        self.bananas = []
+        a = rom.bananas.get(self.n)
+        if a is None:
+            return
+        d = rom.d
+        for g in range(s16(d, a)):
+            q = struct.unpack_from("<I", d, a + 4 + 4 * g)[0] - ROM_BASE
+            left, _, top, _, count = struct.unpack_from("<5h", d, q)
+            for k in range(count):
+                dx, dy, number = struct.unpack_from("<BBH", d, q + 10 + 4 * k)
+                self.bananas.append((left + dx, top + dy - 3, number & 1))
+
+    # ---- ground, in GBA pixels
+
+    def column(self, x):
+        """(tops of what one can stand on, [(top, bottom)] of the solid parts) at x + 1/2"""
+        x += 0.5
+        solid = []
+        for p in self.solids:
+            c = sorted(crossings(p, x))
+            solid += [[a[0], b[0]] for a, b in zip(c[::2], c[1::2])]
+        solid.sort()
+        joined = []
+        for s in solid:
+            if joined and s[0] <= joined[-1][1] + 6:
+                joined[-1][1] = max(joined[-1][1], s[1])
+            else:
+                joined.append(s)
+        tops = [s[0] for s in joined]
+        for p in self.decks:
+            tops += [y for y, right in crossings(p, x) if right]
+        return sorted(tops), joined
+
+    def ground_near(self, x, y, up=24, down=48):
+        """Ground at x nearest to y, None if there is none"""
+        t = [g for g in self.column(x)[0] if y - up <= g <= y + down]
+        return min(t, key=lambda g: abs(g - y)) if t else None
+
+    def walk(self, x, y, step, width):
+        """Goes from x, y in steps of 1 or -1 until a wall or the edge of the room, falling down ledges. Returns the last
+        x, y."""
+        while 0 <= x + step < width:
+            tops, solid = self.column(x + step)
+            if any(a < y - 5 < b for a, b in solid):
+                break
+            below = [t for t in tops if t >= y - 5]
+            if not below:
+                x += 100 * step                       # falls out of the room
+                break
+            x, y = x + step, below[0]
+        return x, y
+
+    def swim(self, x, y, step, width):
+        """The same without falling"""
+        while 0 <= x + step < width and not any(a <= y <= b for a, b in self.column(x + step)[1]):
+            x += step
+        return x
+
+
+def crossings(points, x):
+    """[(y, whether the line goes to the right)] where a polygon crosses the vertical line at x"""
+    out = []
+    for (ax, ay), (bx, by) in zip(points, points[1:] + points[:1]):
+        if (ax <= x) != (bx <= x):
+            out.append((ay + (x - ax) * (by - ay) / (bx - ax), bx > ax))
+    return out
+
+
+class Converter:
+    def __init__(self, room, level):
+        self.room, self.level = room, level
+        self.width = max(x for p in room.solids + room.decks for x, _ in p)
+        self.records = []                             # (x, y, state, initialiser list)
+        self.report, self.missing, self.kinds = [], Counter(), Counter()
+        self.bonuses = {r: k for k, r in enumerate(BONUS.get(level, ()))}
+
+    def add(self, name, x, y, base, *fields, bank_0e=False):
+        """x, y in GBA pixels. fields: (macro, field, value). Lists of bank $0E can have no fields."""
+        assert not (bank_0e and fields)
+        self.records.append((px(x), px(y), "$b0" if bank_0e else "DKC2_OBJ_STATE", base, fields))
+        self.kinds[name] += 1
+
+    def run(self):
+        for a in self.room.actors:
+            self.place(*a)
+        self.place_bananas()
+        self.place_ropes()
+
+    # ---- enemies
+
+    def on_ground(self, name, x, y):
+        g = self.room.ground_near(x, y)
+        if g is None:
+            self.report.append("%s at %d,%d: no ground near it" % (name, x, y))
+            return y
+        if abs(g - y) > 12:
+            self.report.append("%s at %d,%d: ground at %d" % (name, x, y, g))
+        return g
+
+    def patrol(self, x, y, right, v, limits, accel=0x10):
+        """Target speed and range. limits: (range, start in it), which the GBA game makes shorter at both ends by the way
+        an enemy needs to turn, or (first x, last x)."""
+        if limits[0] == "range":
+            _, size, start = limits
+            turn = v * v / (2 * accel) / 256
+            minus, plus = max(start - turn, 0), max(size - start - turn, 0)
+        else:
+            _, a, b = limits
+            minus, plus = x - a, b - x
+        v = speed(v) if right else -speed(v)
+        return [("obj_word", "OBJ_TARGET_XVEL", v), ("obj_word", "RANGE_MINUS", px(minus)),
+                ("obj_word", "RANGE_PLUS", px(plus))]
+
+    def walked(self, x, y, right):
+        """Where an enemy gets to that only turns at walls"""
+        first = 1 if right else -1
+        a, h = self.room.walk(x, y, first, self.width)
+        b, _ = self.room.walk(a, h, -first, self.width) if 0 <= a < self.width else (x, y)
+        c, _ = self.room.walk(x, y, -first, self.width) if not 0 <= a < self.width else (b, y)
+        out = (min(x, a, b, c), max(x, a, b, c))
+        return "walls", out[0] + 6, out[1] - 6        # half the enemy's width stays outside of the wall
+
+    def walker(self, name, base, x, y, right, v, limits=None, extra=()):
+        y = self.on_ground(name, x, y)
+        if limits is None:
+            limits = self.walked(x, y, right)
+        self.add(name, x, y, base, *self.patrol(x, y, right, v, limits), *extra, *self.look(right))
+
+    @staticmethod
+    def look(right):
+        """Sprites look to the right; attribute bit 5 turns them"""
+        return () if right else (("obj_byte", "OBJ_OAM_ATTR", "$20"),)
+
+    def place(self, cls, flags, x, y, p):
+        name, right = CLASSES.get(cls, "class %d" % cls), bool(flags & 1)
+        if cls in OTHERS:
+            return
+        if cls in MISSING:
+            self.missing[MISSING[cls]] += 1
+            return
+
+        def simple(base):
+            self.add(name, x, y, base, bank_0e=base.startswith("ObjInit_"))
+
+        def hidden():
+            return (("obj_byte", "OBJ_FLAGS", "$01"),) if p[0] else ()
+
+        def kremkoin_flag():
+            return FLAG_KREMKOIN + ({r: k for k, r in enumerate(BONUS.get(self.level, ()))}.get(self.room.n, 0))
+
+        if 4 <= cls <= 9:
+            simple("ObjInit_ExtraLifeBalloon_%d" % {4: 8, 5: 10, 6: 11, 7: 12, 8: 14, 9: 15}[cls])
+        elif 10 <= cls <= 13:
+            simple("ObjInit_KongLetter_%d" % (cls + 2))
+        elif cls == 14:
+            simple("ObjInit_StarBarrel")
+        elif cls in (17, 19, 20, 42, 45):
+            y = self.on_ground(name, x, y)
+            if cls == 45:
+                hits, item = p[0], p[1]
+                more = [("obj_byte", "D2_A", hits), ("obj_byte", "D2_B", item)]
+                if item == 1:
+                    more.append(("obj_byte", "ENTRANCE_FLAG", kremkoin_flag()))
+                self.add(name, x, y, "Init_Chest", *more)
+            else:
+                simple({17: "ObjInit_DKBarrel_1", 19: "ObjInit_Barrel_11", 20: "Init_Crate", 42: "Init_Cannonball"}[cls])
+        elif cls == 18:
+            simple("ObjInit_DKBarrel_2")
+        elif cls in (16, 28, 30, 37, 57, 58, 73):
+            if cls == 37:
+                self.missing["way out of a bonus room"] += 1
+                return
+            base = {16: "Init_BonusBarrel", 30: "Init_WarpBarrel", 73: "Init_KongCannon"}.get(cls, "Init_Wall")
+            to, entry = p[0], p[1]
+            more = [("obj_byte", "D2_B", to), ("obj_byte", "D2_B + 1", entry)]
+            if to in self.bonuses:
+                more.append(("obj_byte", "ENTRANCE_FLAG", FLAG_BONUS + self.bonuses[to]))
+            self.add(name, x, y, base, *more)
+        elif cls in (34, 35, 38):
+            self.cannon(cls, name, x, y, p)
+        elif cls == 41:
+            simple("Init_Hook")
+        elif cls == 61:
+            if p[0] == 1:
+                self.missing["Rattly's crate"] += 1
+                return
+            self.add(name, x, y, "Init_AnimalCrate", ("obj_byte", "CRATE_ANIMAL", p[0]))
+        elif cls == 68:
+            simple("Init_InvincibilityBarrel")
+        elif cls == 85:
+            self.add(name, x, y, "Init_Kremkoin", ("obj_byte", "ENTRANCE_FLAG", kremkoin_flag()))
+        elif cls == 86:
+            self.add(name, x, y, "Init_BananaCoin", *hidden())
+        elif cls == 87:
+            self.add(name, x, y, "Init_DkCoin", ("obj_byte", "ENTRANCE_FLAG", FLAG_DK_COIN))
+        elif cls == 88:
+            simple("Init_GoldenFeather")
+        elif cls == 95:
+            y = self.on_ground(name, x, y)
+            self.add(name, x, y, "Init_LevelTarget",
+                     ("obj_word", "D2_A", "Dkc2_Prizes_Coins" if self.room.n == 5 else "Dkc2_Prizes_Bananas"))
+        elif cls == 89:
+            simple("Init_RedZinger" if p[2] else "Init_Zinger")
+        elif cls == 90:
+            red = p[5]
+            self.add(name, x, y, "Init_RedZingerFlying" if red else "Init_ZingerFlying",
+                     *self.patrol(x, y, right, p[4], ("range", p[2], p[3])), *self.look(right))
+        elif cls == 91:
+            down = flags & 2
+            f = self.patrol(x, y, down, p[4], ("range", p[2], p[3]))
+            f[0] = ("obj_word", "OBJ_TARGET_YVEL", f[0][2])
+            self.add(name, x, y, "Init_RedZinger" if p[5] else "Init_Zinger", *f)
+        elif cls in (96, 102):
+            self.walker(name, {96: "Init_Neek", 102: "Init_Klomp"}[cls], x, y, right, p[2])
+        elif cls in (97, 103):
+            self.walker(name, {97: "Init_Neek", 103: "Init_Klomp"}[cls], x, y, right, p[4], ("range", p[2], p[3]))
+        elif cls == 98:
+            y = self.on_ground(name, x, y)
+            self.add(name, x, y, "Init_Klobber", *self.look(right))
+        elif cls in (104, 105):
+            v, limits = (p[2], None) if cls == 104 else (p[4], ("range", p[2], p[3]))
+            self.walker(name, "Init_ClickClack", x, y, right, v, limits, (("obj_word", "D2_A", speed(v)),))
+        elif cls in (106, 107):
+            v, limits = (p[2], None) if cls == 106 else (p[4], ("range", p[2], p[3]))
+            self.walker(name, "Init_Kruncha", x, y, right, v, limits)
+        elif cls == 112:
+            top = y - p[3]
+            self.add(name, x, y, "Init_Klinger", ("obj_word", "D2_A", px(top)), ("obj_word", "D2_B", px(top + p[2])),
+                     *self.look(right))
+        elif cls == 114:
+            self.add(name, x, y, "Init_Flitter", *self.look(right))
+        elif cls == 115:
+            self.add(name, x, y, "Init_Flitter", *self.patrol(x, y, right, p[4], ("range", p[2], p[3])), *self.look(right))
+        elif cls == 122:
+            a = self.room.swim(x, y, -1, self.width) + 12, self.room.swim(x, y, 1, self.width) - 12
+            self.add(name, x, y, "Init_Flotsam", *self.patrol(x, y, right, p[2], ("walls",) + a), *self.look(right))
+        elif cls == 123:
+            self.add(name, x, y, "Init_Flotsam", *self.patrol(x, y, right, p[4], ("range", p[2], p[3])), *self.look(right))
+        elif cls == 125:
+            self.add(name, x, y, "Init_Lockjaw", *self.patrol(x, y, right, p[4], ("range", p[2], p[3])),
+                     ("obj_byte", "D2_THROW", speed(p[4])), *self.look(right))
+        elif cls == 135:
+            vx, vy = speed(p[2] * 85 >> 8), speed(p[2] * 170 >> 8)
+            self.add(name, x, y, "Init_Shuri", ("obj_word", "OBJ_TARGET_XVEL", vx if right else -vx),
+                     ("obj_word", "OBJ_TARGET_YVEL", vy if flags & 2 else -vy))
+        elif cls == 133:
+            y = self.on_ground(name, x, y)
+            v, script, wait = p[2], p[4], p[5]
+            # five scripts for those that move and five for those that stay; F, G and H are B, C and D again
+            letter = "ABCDE"[script] if v else "BCDIJ"[script]
+            self.add(name, x, y, "Init_Kaboing", ("obj_word", "D2_A", speed(v)),
+                     ("obj_word", "D2_B", "Dkc2_KaboingScript" + letter), ("obj_byte", "D2_TIMER", max(wait, 1)),
+                     *self.look(right))
+        else:
+            self.missing["%s (class %d)" % (name, cls)] += 1
+
+    # ---- barrels to be shot from
+
+    def cannon(self, cls, name, x, y, p):
+        """AIM: high nibble at rest, low nibble the shot, in 16ths of a turn from upwards"""
+        full = 0x4AB                                  # $700 on the GBA
+        move = []
+        if cls == 38:                                 # arrow barrel: wait, direction, coast, lock
+            rest = aim = p[1] * 2
+            turn, options, coast, lock = 7, 0x08, p[2], p[3]
+        elif cls == 35:                               # turns to its aim and shoots
+            rest, aim, coast, lock = p[10] * 2, p[11] * 2, p[12], p[13]
+            turn, options = 2, 0x08                   # GBA: a 16th in |p9| = 10 frames, 1.6 here
+        else:                                         # waits for the jump button
+            rest, aim, coast, lock = p[11] * 2, p[12] * 2, p[13], p[14]
+            turn, options = 7, 0
+            if p[8] == 2:                             # swings between the two
+                options, turn = 0x40, max(1, p[9] // 16)
+            if p[1] == 5:                             # moves along X with a Kong inside
+                options |= 0x02
+                move = [("obj_word", "OBJ_TARGET_XVEL", speed(p[7])), ("obj_word", "RANGE_MINUS", 0),
+                        ("obj_word", "RANGE_PLUS", px(p[4]))]
+            elif p[1]:
+                self.report.append("%s at %d,%d: moves in a way not made here (%d)" % (name, x, y, p[1]))
+        # the engine gives both axes the whole speed when it shoots at 45 degrees
+        v = round(full * 0.707) if aim % 4 == 2 and options != 0x40 else full
+        camera = {0: 0x8650, 4: 0x731E, 8: 0x0A50, 12: 0x731E + 0x64}.get(aim, 0x731E if aim < 8 else 0x7381)
+        self.add(name, x, y, "Init_BarrelCannon",
+                 ("obj_byte", "CANNON_OPTIONS", options), ("obj_byte", "CANNON_AIM", (rest << 4 | aim) & 255),
+                 ("obj_byte", "CANNON_TURN_SPEED", turn), ("obj_word", "CANNON_LAUNCH_SPEED", v),
+                 ("obj_byte", "CANNON_COAST_TIME", coast), ("obj_byte", "CANNON_LOCK_TIME", lock),
+                 ("obj_word", "CANNON_CAMERA", camera), *move)
+
+    # ---- bananas
+
+    def place_bananas(self):
+        """Groups of at most 8 that are at most 112 x 48 pixels large"""
+        left = sorted((round(x * 2 / 3) - 4, round(y * 2 / 3) - 8) for x, y, hidden in self.room.bananas if not hidden)
+        self.missing["hidden banana"] += sum(h for _, _, h in self.room.bananas)
+        self.count = len(left)
+        while left:
+            group = [left.pop(0)]
+            while len(group) < 8:
+                x0, y0 = min(b[0] for b in group), min(b[1] for b in group)
+                x1, y1 = max(b[0] for b in group), max(b[1] for b in group)
+                fits = [b for b in left if max(x1, b[0]) - min(x0, b[0]) <= 104 and max(y1, b[1]) - min(y0, b[1]) <= 32]
+                if not fits:
+                    break
+                near = min(fits, key=lambda b: min((b[0] - g[0]) ** 2 + (b[1] - g[1]) ** 2 for g in group))
+                left.remove(near)
+                group.append(near)
+            x0, y0 = min(b[0] for b in group), min(b[1] for b in group)
+            x1, y1 = max(b[0] for b in group), max(b[1] for b in group)
+            cx, cy = (x0 + x1 + 8) // 2, (y0 + y1 + 16) // 2
+            self.records.append((cx, cy, "DKC2_OBJ_STATE", "Init_Bananas",
+                                 (("bananas", (cx - x0, cy - y0), tuple((x - x0, y - y0) for x, y in group)),)))
+            self.kinds["bananas"] += 1
+
+    # ---- ropes
+
+    def place_ropes(self):
+        """Rigging has a rope every 24 pixels (Zones_GetGridPhase), each with an end of its own; neighbours with the same
+        ends are one object. Hanging ropes go from left to right."""
+        ropes = defaultdict(list)
+        for kind, param, points in self.room.ropes:
+            xs, ys = [p[0] for p in points], [p[1] for p in points]
+            if kind == 7:
+                y = param + 13 + 24 * round((min(ys) + max(ys) - 2 * param - 26) / 48)
+                a, b = px(min(xs)), px(max(xs))
+                self.records.append(((a + b) // 2, px(y) - 18, "DKC2_OBJ_STATE", "Init_HangRope",
+                                     (("obj_word", "RANGE_MINUS", a), ("obj_word", "RANGE_PLUS", b))))
+                self.kinds["hanging rope"] += 1
+                continue
+            for x in range(param + 13 + 24 * ((min(xs) - param - 13) // 24), max(xs) + 24, 24):
+                # a zone may cover only a part of the 5 pixels of the rope
+                spans = []
+                for dx in (0, -1, 1, -2, 2):
+                    c = sorted(c[0] for c in crossings(points, x + dx + 0.5))
+                    if c:
+                        spans = [(a, b) for a, b in zip(c[::2], c[1::2]) if b - a > 8]
+                        break
+                ropes[x] += spans
+        ends = []
+        for x in sorted(ropes):
+            joined = []
+            for a, b in sorted(ropes[x]):
+                if joined and a <= joined[-1][1] + 4:
+                    joined[-1][1] = max(joined[-1][1], b)
+                else:
+                    joined.append([a, b])
+            ends += [(x, a, b) for a, b in joined]
+        fields = []
+        for x, a, b in ends:
+            for f in fields:
+                if f[1] == x - 24 and abs(f[2] - a) <= 6 and abs(f[3] - b) <= 6:
+                    f[1] = x
+                    break
+            else:
+                fields.append([x, x, a, b])
+        for x0, x1, a, b in fields:
+            # Dkc2_ClimbField puts the Kong 8 pixels right of RANGE_MINUS + a multiple of 16
+            left, top, bottom = round(x0 * 2 / 3) - 8, px(a), px(b)
+            right = left + 16 * ((x1 - x0) // 24) + 15
+            cy = (top + bottom) // 2
+            self.records.append(((left + right) // 2, cy, "DKC2_OBJ_STATE", "Init_ClimbField",
+                                 (("obj_word", "RANGE_MINUS", left), ("obj_word", "RANGE_PLUS", right),
+                                  ("obj_word", "ROPE_TOP", top - cy), ("obj_word", "ROPE_BOTTOM", bottom - cy))))
+            self.kinds["rigging"] += 1
+
+    # ---- limits of the engine
+
+    def check(self):
+        tall = self.room.n in VERTICAL
+        most = CELL_TALL if tall else CELL_WIDE
+
+        def cell(r):
+            return (r[0] >> 7, r[1] >> 7) if tall else (r[0] >> 7,)
+
+        cells = Counter(cell(r) for r in self.records)
+        for i, r in enumerate(self.records):
+            if not tall and cells[cell(r)] > most and r[3] == "Init_ClimbField":
+                # it goes to where the player is, so that its own X only says when it appears
+                for to in ((r[0] & ~127) - 1, (r[0] | 127) + 1):
+                    if abs(to - r[0]) <= 48 and to >= 0 and cells[(to >> 7,)] < most:
+                        cells[cell(r)] -= 1
+                        self.records[i] = (to,) + r[1:]
+                        cells[(to >> 7,)] += 1
+                        break
+            elif tall and cells[cell(r)] > most and r[3] == "Init_ClimbField":
+                # its place is free as long as the rope is not longer than the distance at which objects appear
+                x, y, state, base, f = r
+                top, bottom = y + f[2][2], y + f[3][2]
+                for to in ((y & ~127) - 1, (y | 127) + 1):
+                    if bottom - to <= 100 and to - top <= 100 and cells[(x >> 7, to >> 7)] < most:
+                        cells[cell(r)] -= 1
+                        self.records[i] = r = (x, to, state, base, f[:2] + (
+                            f[2][:2] + (top - to,), f[3][:2] + (bottom - to,)))
+                        cells[cell(r)] += 1
+                        break
+        for c, n in sorted(cells.items()):
+            if n > most:
+                raise SystemExit("room %d: %d objects in cell %s, there is room for %d" % (self.room.n, n, c, most))
+        if len(self.records) > MOST:
+            raise SystemExit("room %d: %d objects, there is room for %d" % (self.room.n, len(self.records), MOST))
+        return max(cells.values(), default=0), most
+
+
+def write(conv, out, lists):
+    out.append("\n; room %d: %d objects, %d bananas" % (conv.room.n, len(conv.records), conv.count))
+    out.append("DKC2_LevelObjects_Room%03d::" % conv.room.n)
+    for i, (x, y, state, base, fields) in enumerate(conv.records, 1):
+        name = base
+        if fields:
+            name = lists.setdefault((base, fields), "Init_Room_%d" % (len(lists) + 1))
+        out.append("\tdb %d, %s" % (i, state))
+        out.append("\tdw %d, %d, %s" % (x, y, name))
+    out.append("\tdb 0")
+
+
+def write_lists(lists, out):
+    out.append("\n; ---- what single objects have")
+    for (base, fields), name in lists.items():
+        out.append("\n%s:\n\tobj_include %s" % (name, base))
+        if fields[0][0] == "bananas":
+            _, corner, spots = fields[0]
+            out.append("\tobj_word $34, .list\n\tobj_end\n.list:")
+            out.append("\tdb %d, %d" % corner)
+            out.append("\tdb " + ", ".join("%d, %d" % s for s in spots))
+            out.append("\tdb $ff, $%02x" % ((1 << len(spots)) - 1))
+            continue
+        for macro, field, value in fields:
+            out.append("\t%s %s, %s" % (macro, field, value))
+        out.append("\tobj_end")
+
+
+def main():
+    rom, dest = Rom(sys.argv[1]), sys.argv[2]
+    out, lists, report = ["; made by dkc2/tools/objects_convert.py from the GBA ROM"], {}, []
+    for n in ROOMS:
+        level = n if n in LEVELS else next((k for k, r in BONUS.items() if n in r), 0)
+        c = Converter(Room(rom, n), level)
+        c.run()
+        fullest, most = c.check()
+        write(c, out, lists)
+        report.append("room %d: %d objects, %d bananas, fullest cell %d of %d" % (
+            n, len(c.records), c.count, fullest, most))
+        report.append("  " + ", ".join("%s %d" % k for k in sorted(c.kinds.items())))
+        report += ["  not made: %s %d" % k for k in sorted(c.missing.items()) if k[1]]
+        report += ["  " + r for r in c.report]
+    write_lists(lists, out)
+    os.makedirs(dest, exist_ok=True)
+    with open(os.path.join(dest, "levels.inc"), "w") as f:
+        f.write("\n".join(out) + "\n")
+    with open(os.path.join(dest, "report.txt"), "w") as f:
+        f.write("\n".join(report) + "\n")
+
+
+if __name__ == "__main__":
+    main()
