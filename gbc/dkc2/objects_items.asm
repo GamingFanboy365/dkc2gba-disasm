@@ -124,6 +124,8 @@ Dkc2_ReleaseChestItem::
 	call AllocObject
 	jr c, .no_room
 	ldh a, [hScratch2]
+	cp CHEST_DK_COIN
+	jr nc, .other
 	cp CHEST_K
 	jr nc, .letter
 .other:
@@ -143,8 +145,21 @@ Dkc2_ReleaseChestItem::
 	ld l, e
 	call Dkc2_InitFromBank
 	rst_farcall MoveObjectToSavedPosition
+	; things to carry keep their own handlers
+	ldh a, [hScratch2]
+	ld hl, ObjInit_ChestThing
+	cp CHEST_CANNONBALL
+	jr z, .fly
+	cp CHEST_DK_BARREL
+	jr z, .fly
 	ld hl, ObjInit_ChestItem
+.fly:
 	call ApplyObjInit
+	ldh a, [hScratch2]
+	cp CHEST_CANNONBALL
+	jr z, .no_room
+	cp CHEST_DK_BARREL
+	jr z, .no_room
 	ldh a, [hScratch2 + 1]
 	field ENTRANCE_FLAG
 	ld [hl], a
@@ -181,19 +196,27 @@ MACRO chest_item ; list, 0 to fill up
 	dw \1
 	db BANK(\1), 0
 ENDM
-.lists:
-	chest_item ObjInit_BananaBunch_6 ; 0: not used
+.lists: ; GBA: TreasureItem_Release
+	chest_item ObjInit_BananaBunch_6 ; 0 (one banana on the GBA)
 	chest_item Init_Kremkoin ; 1
 	chest_item Init_BananaCoin ; 2
 	chest_item ObjInit_BananaBunch_6 ; 3
 	chest_item ObjInit_ExtraLifeBalloon_12 ; 4 red
 	chest_item ObjInit_ExtraLifeBalloon_14 ; 5 green
 	chest_item ObjInit_ExtraLifeBalloon_15 ; 6 blue
-	chest_item Init_Kremkoin ; 7
+	chest_item Init_Cannonball ; 7
 	chest_item ObjInit_KongLetter_12 ; 8 K
 	chest_item ObjInit_KongLetter_13 ; O
 	chest_item ObjInit_KongLetter_14 ; N
 	chest_item ObjInit_KongLetter_15 ; G
+	chest_item Init_DkCoin ; 12
+	chest_item Init_GoldenFeather ; 13
+	chest_item ObjInit_Barrel_9 ; 14
+
+ObjInit_ChestThing:
+	obj_byte OBJ_CONTACT, $00
+	obj_word OBJ_YVEL, -$0400 SCALED
+	obj_end
 
 ObjInit_ChestItem:
 	obj_byte OBJ_CONTACT, $00

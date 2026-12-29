@@ -340,6 +340,10 @@ class Converter:
                 more = [("obj_byte", "D2_A", hits), ("obj_byte", "D2_B", item)]
                 if item == 1:
                     more.append(("obj_byte", "ENTRANCE_FLAG", kremkoin_flag()))
+                elif item == 12:
+                    more.append(("obj_byte", "ENTRANCE_FLAG", FLAG_DK_COIN))
+                elif item > 14:
+                    raise SystemExit("room %d: a chest with the unknown item %d" % (self.room.n, item))
                 self.add(name, x, y, "Init_Chest", *more)
             else:
                 simple({17: "ObjInit_Barrel_9", 19: "ObjInit_Barrel_11", 20: "Init_Crate", 42: "Init_Cannonball"}[cls])
