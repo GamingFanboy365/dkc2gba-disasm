@@ -57,3 +57,42 @@ DEF SONG_DKC2_FunkysFlights          EQU $51 ; Funky's Flights
 DEF SONG_DKC2_COUNT EQU 47
 
 ENDC
+
+; Sound effects of this port (streams: sound_sfx.inc). SFX_DKC2_X is the number,
+; SFX_DKC2_X_CH the channel it is meant for (1-4). In code:
+;	dkc2_sfx JUMP        ; changes a
+; in an animation script:
+;	anim_sfx SFX_DKC2_JUMP_CH, SFX_DKC2_JUMP
+; Add 1 to the number to start it over an effect that is still playing.
+; The first five replace effects of the first game that the engine plays for the
+; same event.
+DEF SFX_DKC2_COIN            EQU $06
+DEF SFX_DKC2_COIN_CH         EQU 2
+DEF SFX_DKC2_BARREL_BREAK    EQU $12 ; and $14
+DEF SFX_DKC2_BARREL_BREAK_CH EQU 4
+DEF SFX_DKC2_THROW           EQU $32
+DEF SFX_DKC2_THROW_CH        EQU 2
+DEF SFX_DKC2_HIT             EQU $3c ; and $36
+DEF SFX_DKC2_HIT_CH          EQU 2
+DEF SFX_DKC2_STOMP           EQU $5c
+DEF SFX_DKC2_STOMP_CH        EQU 2
+DEF SFX_DKC2_JUMP            EQU $9e
+DEF SFX_DKC2_JUMP_CH         EQU 2
+DEF SFX_DKC2_SPIN            EQU $a0
+DEF SFX_DKC2_SPIN_CH         EQU 4
+DEF SFX_DKC2_CARTWHEEL       EQU $a2
+DEF SFX_DKC2_CARTWHEEL_CH    EQU 4
+DEF SFX_DKC2_TEAM_UP         EQU $a4
+DEF SFX_DKC2_TEAM_UP_CH      EQU 2
+DEF SFX_DKC2_KREMKOIN        EQU $a6
+DEF SFX_DKC2_KREMKOIN_CH     EQU 2
+DEF SFX_DKC2_DK_BARREL       EQU $a8
+DEF SFX_DKC2_DK_BARREL_CH    EQU 2
+DEF SFX_DKC2_PEG_LEG         EQU $aa
+DEF SFX_DKC2_PEG_LEG_CH      EQU 4
+DEF SFX_DKC2_END             EQU $ac
+
+MACRO dkc2_sfx
+	ld a, SFX_DKC2_\1
+	ld [wSFXQueue + SFX_DKC2_\1_CH - 1], a
+ENDM

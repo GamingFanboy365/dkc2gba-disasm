@@ -265,10 +265,48 @@ def same_after(notes, a, length):
     return True
 
 
+def sfx(gb):
+    """Play every new effect in the driver on its channel; its length, and
+    whether the channel is silent afterwards. WAVs in build/sound/."""
+    sym = {}
+    for ln in open(os.path.join(GBC, "dkc2", "sound_songs.inc")):
+        p = ln.split()
+        if len(p) > 3 and p[0] == "DEF" and p[1].startswith("SFX_DKC2_"):
+            sym[p[1][9:]] = int(p[3].replace("$", ""), 16)
+    print("effect        no  ch   length  registers written  after it")
+    for name, num in sym.items():
+        if name == "END" or name.endswith("_CH"):
+            continue
+        ch = sym[name + "_CH"] - 1
+        m = machine(gb)
+        apu = se.APU(RATE)
+        for r, v in ((0x26, 0x8F), (0x24, 0x77), (0x25, 0xFF)):
+            apu.write(r, v)
+        m.queue_sfx(ch, num | 1)
+        blocks, last, writes = [], 0, 0
+        for f in range(120):
+            for r, v in m.frame():
+                apu.write(r, v)
+                writes += 1
+            for q in range(int(f * 512 / conv.FPS), int((f + 1) * 512 / conv.FPS)):
+                apu.clock()
+                blocks.append(apu.render((q + 1) * RATE // 512 - q * RATE // 512))
+            c = apu.ch[ch]
+            if c.on and c.vol and apu.dac(ch):
+                last = f
+        busy = m.wram[4][ch * 256 + 0x39]
+        write_wav(os.path.join(GBC, "build", "sound", "sfx_%s.wav" % name.lower()),
+                  np.concatenate([b[0] for b in blocks]), np.concatenate([b[1] for b in blocks]))
+        print("%-12s $%02x   %d   %.2f s  %4d               %s" % (
+            name, num, ch + 1, (last + 1) / conv.FPS, writes, "silent" if last < 118 and not busy else "STILL ON"))
+
+
 def main():
     args = sys.argv[1:]
     rom = conv.Rom(args[0])
     gb = open(os.path.join(GBC, "dkc2.gbc"), "rb").read()
+    if "--sfx" in args:
+        return sfx(gb)
     only = None
     if "--song" in args:
         only = [int(x) for x in args[args.index("--song") + 1].split(",")]

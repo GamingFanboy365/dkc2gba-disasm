@@ -7031,6 +7031,9 @@ Mus_Song01_Ch4_Sub_4::
 	mus_ret 
 
 ENDC
+IF DEF(DKC2)
+	INCLUDE "dkc2/sound_sfx.inc"
+ELSE
 SFXTable::
 	dw SFX_00, SFX_02, SFX_04, SFX_06 ; effects $00-
 	dw SFX_08, SFX_0A, SFX_0C, SFX_0E ; effects $08-
@@ -7052,6 +7055,7 @@ SFXTable::
 	dw SFX_88, SFX_8A, SFX_8C, SFX_8E ; effects $88-
 	dw SFX_90, SFX_92, SFX_94, SFX_96 ; effects $90-
 	dw SFX_98, SFX_9A, SFX_9C ; effects $98-
+ENDC
 
 SFX_9C::
 	sfx_header 216, $80, $71, $80 ; speed, NRx1, NRx2, flags
