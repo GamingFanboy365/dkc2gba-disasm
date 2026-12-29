@@ -5,7 +5,7 @@ All numbers are GBA pixels. docs/objects.md has the rules behind it."""
 
 # (room, class number, x, y on the GBA, what changes, why)
 # what changes: None: left out; x, y; "range": (length, start in it) of a patrol; "speed": 1/256 pixels a frame; "radius" of a circle;
-# "lock": frames after a shot from an arrow barrel in which the player cannot steer
+# "lock": frames after a shot from an arrow barrel in which the player cannot steer; "coast": frames that he flies straight on after it
 CHANGES = [
     (2, 96, 93, 1035, None, "one of eight Neeks on a deck: with all of them the game runs at 45 frames per second there"),
     (2, 96, 222, 1036, None, "the same; the six left run at 60"),
@@ -24,6 +24,9 @@ CHANGES = [
     (15, 120, 7242, 229, {"x": 7232, "y": 238}, "out of a running jump's reach"),
     (15, 120, 7344, 228, {"x": 7332, "y": 236}, "the same"),
     (15, 120, 7468, 259, {"x": 7436}, "the same"),
+    # Bramble Blast
+    (18, 38, 483, 1779, {"coast": 5}, "the flight went over the barrel at 649,1837 that catches the Kong on the GBA (its barrels catch from "
+                                      "farther away, a guess)"),
     (15, 92, 3216, 196, None, "circled over the Flitter at 3217. A GBA Kong jumps the 144 pixels between the plants over both, these must "
                               "bounce on the Flitter and were hit"),
 ]
@@ -62,6 +65,9 @@ def changed(room, actors):
         if "radius" in what:
             assert cls in (92, 117)
             p[2] = what["radius"]
+        if "coast" in what:
+            assert cls == 38
+            p[2] = what["coast"]
         if "lock" in what:
             assert cls == 38
             p[3] = what["lock"]

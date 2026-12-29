@@ -3086,7 +3086,17 @@ ENDC
 	inc l
 	ld [hl], $07
 	ld hl, wPlayer + OBJ_YACCEL
+IF DEF(DKC2)
+	ld a, [wLevel]
+	cp $0d ; Bramble Blast is nothing but such flights: the GBA's weight there
+	ld a, $46
+	jr z, .got_weight
+	ld a, $50
+.got_weight:
+	ld [hl], a
+ELSE
 	ld [hl], $50
+ENDC
 	inc l
 	ld [hl], $00
 	ld hl, wPlayer + OBJ_XACCEL

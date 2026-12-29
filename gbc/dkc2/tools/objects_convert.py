@@ -593,7 +593,10 @@ class Converter:
             elif aim == 0:                            # rises 78 pixels after that, 112 with the GBA's gravity of $38
                 coast += 6
         elif cls == 35:                               # turns to its aim and shoots
-            rest, aim, coast, lock = p[10] * 2, (p[11] if p[11] >= 0 else p[10]) * 2, p[12], p[13]
+            # AutoFireBarrel_ReadPlacement: p8 = 0 does not turn, 1 has 8 directions and 2 has 16
+            rest, aim, coast, lock = p[10] * 2, (p[11] if p[8] and p[11] >= 0 else p[10]) * 2, p[12], p[13]
+            if p[8] == 2:
+                rest, aim = p[10:12]
             turn, options = 2, 0x08                   # GBA: a 16th in |p9| = 10 frames, 1.6 here
             if p[1] == 1:                             # moves along X all the time
                 options |= 0x03
@@ -626,7 +629,8 @@ class Converter:
             elif p[1]:
                 self.report.append("%s at %d,%d: moves in a way not made here (%d)" % (name, x, y, p[1]))
         # the engine gives both axes the whole speed when it shoots at 45 degrees
-        v = round(full * 0.707) if aim % 4 == 2 and options not in (0x20, 0x40) else full
+        # and between those, one of them the whole and one the half
+        v = round(full * (1, 0.9, 0.707, 0.9)[aim % 4]) if options not in (0x20, 0x40) else full
         camera = {0: 0x8650, 4: 0x731E, 8: 0x0A50, 12: 0x731E + 0x64}.get(aim, 0x731E if aim < 8 else 0x7381)
         base = "Init_BarrelCannon"
         if cls in (38, 70, 71):                       # pictures to the right are turned round for the left
@@ -670,10 +674,11 @@ class Converter:
             return ()
         return (("obj_byte", "D2_TIMER", 255),)
 
-    @staticmethod
-    def longer(coast, aim=0):
+    def longer(self, coast, aim=0):
         """The first game's Kong falls faster (80 instead of 56 a frame): flights that do not go down begin with 5 frames more straight on,
-        which makes them about as long and high as the GBA's"""
+        which makes them about as long and high as the GBA's. Not in Bramble Blast, where he has the GBA's weight (BarrelCannon_Fire)"""
+        if self.room.n in (18, 107, 108):
+            return coast
         return coast + 5 if coast < 60 and not 4 < aim < 12 else coast
 
     def shot(self, coast, lock):
