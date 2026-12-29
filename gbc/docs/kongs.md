@@ -151,5 +151,3 @@ Position: `wPlayer+0x13` (x: sub-pixel, low, high), `+0x1C` (y).
 - The same rope can be caught again after 16 frames instead of 10.
 - A barrel thrown upwards rolls out and then stands, to be picked up again.
   What the GBA game does with it then was not looked at.
-- Animations are the first game's, so the partner covers the leader and the
-  barrel jumps to its release point.

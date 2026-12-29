@@ -42,11 +42,26 @@ never loaded a second time. **Four slots are left**, so at most four of the othe
 ## The player
 
 The scripts have the engine's names: `Anim_DK_*` is Diddy, `Anim_Diddy_*` is Dixie (`dkc2/sprites_scripts.asm`), so the
-tables of bank `$09` are as before. New ones, for the DKC2 moves: `HeliSpin` (Dixie), `Cartwheel` = `Roll` (Diddy),
-`TeamUp`, `TeamIdle`, `TeamWalk`, `TeamJump`, `TeamThrow` (the partner on the shoulders is part of the frame), `Thrown` and
-`OnShoulders` (the partner alone), `Land`, `Teeter`, `HardFall`, `RopesTurn/Hang/Climb` (between two ropes), `HookHang`,
-`HeldUp`, `Win`, `Lose`, `SkullCart`. While something is carried, `OBJ_ANIM_WORD` follows the hands (x in the low byte, y in
-the high byte), as in the first game.
+tables of bank `$09` are as before. While something is carried, `OBJ_ANIM_WORD` follows the hands (x in the low byte, y in
+the high byte), as in the first game. The new moves are chosen in `dkc2/kongs_anims.inc`; `HeliSpin` is Dixie's only,
+`Cartwheel` is Diddy's `Roll`. The lengths of `Roll`, `PickUp`, `PutDown`, `Throw` and `TeamThrow` fit the times in
+`dkc2/kongs_consts.inc`: change both together, or the barrel jumps when it is let go.
+
+**Two Kongs.** `TeamIdle`, `TeamWalk`, `TeamJump` and `TeamThrow` show the leader alone. The partner is an object of his
+own `TEAM_HEIGHT` above, with `OnShoulders`, whose frames are 22 pixels lower than on the GBA for that reason; on his way
+he has `Thrown`, on the ground `Dizzy`. Kong frames only use the fixed palettes, so his `OBJ_PALETTE` does not matter.
+
+**Partner icon.** The small DK barrel in the corner is `PARTNER_ICON` in `sprites_table.py`: tiles `$7C`-`$7F` of bank `$41`.
+
+Not used by any state yet: `TeamUp`, `Land`, `HardFall`, `RopesTurn/Hang/Climb` (between two ropes), `HookHang`, `HeldUp`,
+`SkullCart`. They were looked at by starting them on the standing player; whether `HookHang` meets a hook was not checked.
+
+## The first game's own objects
+
+In bank `$04` the scripts of barrels, DK barrels, TNT barrels, their splinters and smoke and the star barrel jump to DKC2's
+(`DKBarrel_Open` in bank `$0A` has the palette for it), so these objects of the engine already look right. Everything else
+the first game has still looks like the first game's until an object uses the names below: animal crate, enemies, bananas,
+letters, balloons, tokens, tyres, barrel cannons, Expresso, Winky, and the sparkle of the star barrel.
 
 ## All names
 
@@ -137,3 +152,10 @@ frame, so overlapping ones would flicker.
 * Hitboxes 83 and up are 2/3 of the GBA's `gHitboxDefs`, in the free space of bank `$09` (`GetHitbox`).
 * Bank 0 has room for few hooks: `dkc2/sprites_home.inc`. **Nothing in banks 0, 4, 9 or `$20` may move**: the first game's
   code has addresses there as plain numbers (interrupt handlers, song tables, `LevelTable` and more).
+
+## Limits
+
+* The hardware shows 10 sprites on a line. Two Kongs on the ground beside each other and a row of bananas are more; the
+  engine reverses the order every frame, so they flicker instead of missing for good.
+* The space is nearly used up: 223 of 240 KB, 1314 of 1495 frame headers.
+* Not seen in the game: the palettes of the boss levels, the star barrel, winning and losing in a bonus room.
