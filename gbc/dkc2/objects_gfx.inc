@@ -137,8 +137,7 @@ ENDM
 	gfx SQUITTER_SHOOT, Squitter_Shoot
 	DEF OBJGFX_SQUITTER_PAL EQU PAL_DKC2_GREY
 	gfx WEB_FLY, SquitterWeb_Fly
-	gfx WEB_BALL, SquitterWeb_Fly
-	gfx WEB_OPEN, SquitterWeb_Open
+	gfx WEB_BALL, SquitterWeb_Ball
 	gfx WEB_PLATFORM, SquitterWeb_Platform
 	gfx WEB_VANISH, SquitterWeb_Vanish
 	DEF OBJGFX_WEB_PAL EQU PAL_DKC2_GREY

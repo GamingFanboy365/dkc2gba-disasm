@@ -171,6 +171,10 @@ Dkc2_CheckAttack::
 	ld a, [wPlayer + PLAYER_ANIMAL]
 	cp $28
 	jr z, .enguarde
+	cp ANIMAL_SQUITTER
+	jr z, .hurt ; only their webs and eggs defeat something
+	cp ANIMAL_SQUAWKS
+	jr z, .hurt
 	far_call CheckPlayerAttack
 	ret
 
@@ -188,6 +192,7 @@ Dkc2_CheckAttack::
 	and $20
 	scf
 	ret nz
+.hurt:
 	rst_farcall HurtPlayer
 	or a
 	ret

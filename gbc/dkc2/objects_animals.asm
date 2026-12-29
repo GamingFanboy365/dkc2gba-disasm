@@ -329,6 +329,7 @@ Dkc2_SquitterShoots:
 	ld b, d
 	ld c, e
 	set_state Dkc2_WebPlatform
+	set_byte OBJ_LAYER, $02 ; behind him
 	new_anim OBJGFX_WEB_PLATFORM
 	xor a
 	field OBJ_XVEL
@@ -914,6 +915,9 @@ Dkc2_AnimalOpens::
 	ld l, a
 	ld h, HIGH(sLevelObjState)
 	set 2, [hl]
+	field ANIMAL_OPEN
+	ld a, [hl]
+	ldh [hScratch2 + 1], a
 	field D2_B
 	ld a, [hl]
 	push af
@@ -941,6 +945,16 @@ Dkc2_AnimalOpens::
 	rst_farcall Player_SetEnguarde
 .mounted:
 	pop bc
+	; an animal of a bonus room does not come along to the level (a guess:
+	; not checked in the GBA game)
+	ldh a, [hScratch2 + 1]
+	or a
+	jr nz, .comes_along
+	ld hl, wKongs
+	ld a, [hl]
+	and $03
+	ld [hl], a
+.comes_along:
 	ldh a, [hObjectRunMask]
 	and $fc
 	or $01
@@ -966,14 +980,16 @@ Dkc2_NoAnimalSign::
 	ld a, [hl]
 	cp e
 	jr nz, .draw
-	; not below the sign, nor above SIGN_TOP
+	; not below the sign (8 pixels are left for the ground), nor above SIGN_TOP
 	field OBJ_Y
 	ld a, [wPlayer + OBJ_Y]
+	sub 8
 	ld e, a
+	ld a, [wPlayer + OBJ_Y + 1]
+	sbc a, 0
+	ld d, a
 	ld a, [hli]
 	sub e
-	ld a, [wPlayer + OBJ_Y + 1]
-	ld d, a
 	ld a, [hl]
 	sbc a, d
 	jr c, .draw

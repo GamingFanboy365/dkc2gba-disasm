@@ -58,7 +58,8 @@ MISSING = {168: "message scroll"}
 # parameter 0 of animal crates and signs (4 = the purple parrot, in no room of these worlds)
 CRATES = {0: "ObjInit_AnimalCrate_2", 1: "Init_CrateRattly", 2: "ObjInit_AnimalCrate_4", 3: "Init_CrateSquawks", 5: "Init_CrateSquitter"}
 SIGNS = {0: "Rambi", 1: "Rattly", 2: "Enguarde", 3: "Squawks", 5: "Squitter"}
-PRIZES = {0: "CHEST_RED_BALLOON", 1: "CHEST_GREEN_BALLOON", 2: "CHEST_BUNCH", 3: "CHEST_BANANA_COIN"}   # parameter 1 of signs; the other numbers are in no room of these worlds
+PRIZES = {0: "CHEST_RED_BALLOON", 1: "CHEST_GREEN_BALLOON", 2: "CHEST_BUNCH", 3: "CHEST_BANANA_COIN"}
+#   parameter 1 of signs; the other numbers are in no room of these worlds, and stop the converter
 
 
 def s16(d, a):
@@ -369,6 +370,8 @@ class Converter:
         elif cls == 61:
             simple(CRATES[p[0]])
         elif cls in (23, 24, 27):
+            if cls != 24:                             # Enguarde floats
+                y = self.on_ground(name, x, y)
             self.add(name, x, y, {23: "Init_Rattly", 24: "Init_Enguarde", 27: "Init_Squitter"}[cls], *self.look(right))
         elif cls == 65:
             # NoAnimalSign_Update has limits for room 87, where there are other ways above and to the right of the sign
@@ -515,6 +518,8 @@ class Converter:
         elif cls == 35:                               # turns to its aim and shoots
             rest, aim, coast, lock = p[10] * 2, p[11] * 2, p[12], p[13]
             turn, options = 2, 0x08                   # GBA: a 16th in |p9| = 10 frames, 1.6 here
+            if aim in (4, 12) and coast < 60:         # as above: falls 122 pixels in 28 frames, on the GBA in 33
+                coast += 5
         else:                                         # waits for the jump button
             rest, aim, coast, lock = p[11] * 2, p[12] * 2, p[13], p[14]
             turn, options = 7, 0

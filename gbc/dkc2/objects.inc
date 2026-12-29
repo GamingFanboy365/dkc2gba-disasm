@@ -81,6 +81,7 @@ DEF CHEST_KREMKOIN    EQU 1
 DEF CHEST_BANANA_COIN EQU 2
 DEF CHEST_BUNCH       EQU 3
 DEF CHEST_RED_BALLOON EQU 4
+DEF CHEST_GREEN_BALLOON EQU 5
 DEF CHEST_CANNONBALL  EQU 7
 DEF CHEST_K           EQU 8 ; then O, N, G
 DEF CHEST_DK_COIN     EQU 12
@@ -109,9 +110,8 @@ DEF ANIMAL_OPEN EQU D2_A     ; not 0: it is in a crate
 DEF SIGN_LEFT   EQU D2_A + 1 ; no-animal sign: not 0 = the way leads to the left
 DEF SIGN_TOP    EQU D2_B + 1 ; from this Y on (one byte)
 DEF SIGN_REACH  EQU $2e      ; (word) and so far to the right of it
-DEF CHEST_GREEN_BALLOON EQU 5
 DEF RATTLY_CHARGED EQU 40    ; frames SELECT is held for the high jump
-DEF SQUAWKS_ABOVE  EQU 26    ; pixels from the Kong up to the bird
+DEF SQUAWKS_ABOVE  EQU 31    ; pixels from the Kong up to the bird
 ; not used by the first game; dkc2/levels.inc has $c350-$c36d
 DEF wWebDelay         EQU $c378 ; frames until the next web or egg
 DEF wWebPlatformDelay EQU $c379

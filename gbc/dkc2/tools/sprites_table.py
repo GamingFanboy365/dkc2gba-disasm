@@ -399,7 +399,8 @@ GROUPS = [
         "Stand": "h:SQUITTER | 1:0", "Shoot": "h:SQUITTER s:2 1:0-12 !", "Hurt": "s:4 | 2:0",
     }, own="GREY", letters=("DrrrrrrrTrTswww", {}), outline=True, cls="Squitter", dy=GROUND),
     Group("SquitterWeb", 13, [], {
-        "Fly": "s:2 0:0-2 | 1:0-4", "Open": "s:2 2:0-6", "Platform": "s:4 | 3:0-7", "Vanish": "s:3 4:0-3 !",
+        "Fly": "s:2 2:0-6 1:0-4 | 1:3-0,1-4", "Ball": "s:3 | 0:0-2,1", "Platform": "s:3 3:0-7 | 4:0",
+        "Vanish": "s:3 4:1,0-3,2-0 3:7-0 !",
     }, own="GREY", letters=("wwwwwwwwwwwwwww", {}), cls="SquitterWeb"),
 
     # ---- effects
