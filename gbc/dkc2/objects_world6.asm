@@ -10,11 +10,29 @@ INCLUDE "dkc2/kongs_consts.inc"
 SECTION "DKC2 World 6 objects bank number", ROMX[$4000], BANK[$c4]
 	db $c4 ; rst_farcall restores the bank from here
 
+SECTION "DKC2 level objects of World 6", ROMX, BANK[$c4]
+INCLUDE "build/gen/objects/lists_6.inc"
+
+; What the objects' records point to (record 253 of the rooms), with a copy of the bananas' code: their positions are read
+; every frame.
+SECTION "DKC2 World 6 lists bank number", ROMX[$4000], BANK[$c5]
+	db $c5
+
+SECTION "DKC2 World 6 lists", ROMX, BANK[$c5]
+INCLUDE "build/gen/objects/more_6.inc"
+
+DEF BANANAS EQUS "Dkc2_Bananas_World6"
+INCLUDE "dkc2/objects_bananas.inc"
+PURGE BANANAS
+
 SECTION "DKC2 World 6 objects", ROMX, BANK[$c4]
 
 DEF OBJ_LIB EQUS "W6"
 INCLUDE "dkc2/objects_helpers.inc"
 
+; flies straight on, far away
+W6_Moth::
+	call ApplyVelocity
 W6_Draw::
 	call AnimateObject
 	call DespawnIfOutOfRange
@@ -94,75 +112,19 @@ W6_LostLife::
 
 
 ; ---------------------------------------------------------------------------
-; Updraughts: boxes in which a falling Kong is carried up (Kong_UpdateFloat).
-; One object looks after all of the room's, because many are larger than the
-; screen. D2_A = their list, from top to bottom:
-;   dw top, bottom, left, right    $7fff = the end
-; GBA: WindUpdraft_IsPlayerInside.
-W6_Updrafts::
-	field D2_A
-	ld a, [hli]
-	ld h, [hl]
-	ld l, a
-.next:
-	ld de, wPlayer + OBJ_Y
-	call W6_IsPast
-	jr c, .done
-	inc hl
-	call W6_IsPast
-	inc hl
-	jr nc, .skip
-	ld de, wPlayer + OBJ_X
-	call W6_IsPast
-	jr c, .skip_right
-	inc hl
-	call W6_IsPast
-	jr c, .inside
-	inc hl
-	jr .next
-
-.skip:
-	inc hl
-	inc hl
-	jr .skip_word
-
-.skip_right:
-	inc hl
-.skip_word:
-	inc hl
-	inc hl
-	jr .next
-
-.inside:
-	ld a, 1
-	jr .set
-
-.done:
-	xor a
-.set:
-	ld [wKongUpdraft], a
-	jp NextObject
-
-; Carry = the word at de is less than the one at hl. hl goes to its high byte.
-W6_IsPast:
-	push de
-	ld a, [de]
-	sub [hl]
-	inc de
-	inc hl
-	ld a, [de]
-	sbc a, [hl]
-	pop de
-	ret
-
-
-; ---------------------------------------------------------------------------
 ; Flies round and round along lines, for the Shuris of class 138 (GBA: MapNav_Step).
 ; D2_A = the path, made by objects_world6.py:
 ;   dw x, y               where it begins and ends
 ;   db frames, dw speed along X, dw speed along Y    for each line; frames = 0: the end
+; Under water it is not seen above the surface, but the way goes on there.
 DEF PATH_NEXT EQU D2_B
+DEF PATH_Y    EQU OBJ_TARGET_YVEL ; (word) where it would be without the water
 W6_FollowPath::
+	field PATH_Y
+	ld e, l
+	ld d, h
+	field OBJ_Y
+	call .copy_word
 	field D2_TIMER
 	ld a, [hl]
 	or a
@@ -208,6 +170,12 @@ W6_FollowPath::
 .fly:
 	dec [hl]
 	call ApplyVelocity
+	field OBJ_Y
+	ld e, l
+	ld d, h
+	field PATH_Y
+	call .copy_word
+	rst_farcall Water_KeepFishBelow
 	jp W6_Draw
 
 .copy_word:
@@ -218,3 +186,5 @@ W6_FollowPath::
 	inc de
 	ld [hl], a
 	ret
+
+INCLUDE "build/gen/objects/shuri_paths.inc"

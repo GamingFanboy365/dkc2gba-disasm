@@ -6,7 +6,8 @@ OBJECTS_GEN := build/gen/objects
 dkc2.gbc: RGBASM += -D DKC2_OBJECTS
 # what the modules of the worlds from 4 on write, dkc2/tools/objects_world4.py and so on
 OBJECTS_WORLDS := $(wildcard dkc2/tools/objects_world*.py)
-OBJECTS_WORLD_FILES := $(OBJECTS_WORLDS:dkc2/tools/objects_world%.py=$(OBJECTS_GEN)/lists_%.inc) $(if $(wildcard dkc2/tools/objects_world5.py),$(OBJECTS_GEN)/wind.inc)
+OBJECTS_WORLD_FILES := $(OBJECTS_WORLDS:dkc2/tools/objects_world%.py=$(OBJECTS_GEN)/lists_%.inc) $(if $(wildcard dkc2/tools/objects_world5.py),$(OBJECTS_GEN)/wind.inc) \
+	$(if $(wildcard dkc2/tools/objects_world6.py),$(addprefix $(OBJECTS_GEN)/,more_6.inc room_things.inc shuri_paths.inc))
 DKC2_STAMPS += $(OBJECTS_GEN)/config.inc $(OBJECTS_GEN)/levels.inc $(OBJECTS_GEN)/lists.inc $(OBJECTS_GEN)/lists_3.inc $(OBJECTS_GEN)/more.inc $(OBJECTS_GEN)/ways.inc $(OBJECTS_GEN)/ways_back.inc $(OBJECTS_GEN)/splashes.inc $(OBJECTS_GEN)/scale.inc $(OBJECTS_GEN)/krow_paths.inc $(OBJECTS_GEN)/kleever_hooks.inc $(OBJECTS_GEN)/text.inc \
 	$(OBJECTS_WORLD_FILES)
 

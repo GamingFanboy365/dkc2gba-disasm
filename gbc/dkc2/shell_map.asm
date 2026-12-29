@@ -1,5 +1,6 @@
 ; World maps: pictures and sprites (dkc2/tools/shell_maps.py). Their records are in bank 5 (build/gen/shell/maps.inc).
 INCLUDE "include/common.inc"
+INCLUDE "dkc2/objects.inc"
 
 SECTION "Shell map tiles 0", ROMX, BANK[$ca], ALIGN[4]
 ShellMap0Tiles::
@@ -32,6 +33,10 @@ ShellMap6Tiles::
 SECTION "Shell map tiles 7", ROMX, BANK[$c9], ALIGN[4]
 ShellMap7Tiles::
 	INCBIN "build/gen/shell/map7.tiles"
+
+SECTION "Shell map tiles 8", ROMX, BANK[$a3], ALIGN[4]
+ShellMap8Tiles::
+	INCBIN "build/gen/shell/map8.tiles"
 
 SECTION "Shell map sprites", ROMX, BANK[$8e], ALIGN[4]
 ShellMapObjTiles::
@@ -136,6 +141,179 @@ WorldMap_Scroll::
 	ld a, 7
 	ret
 
+; A on a place of type 6. e = its argument
+WorldMap_ShutPlace::
+	inc e
+	jr z, .leave
+	ld a, $27                                  ; no: it is not open yet
+	ld [wSFXQueue + 1], a
+	ret
+
+.leave:                                            ; out of the Lost World, to the kiosk that he came through
+	ld a, [wSaveFile]
+	rrca
+	rrca
+	add a, COINS_KIOSK
+	ld l, a
+	ld h, HIGH(sCoins)
+	ld a, [hl]
+	dec a
+	ld b, a
+	add a, a
+	add a, a
+	add a, b
+	add a, KLUBBA_PLACE
+	ld [wMapLocation], a
+	ld de, Flow_FadeToWorldMap
+	jp SetFlowPointer
+
+; Before each step on a way: past the PASS signs in it, but for those behind a place that is there: he stays on it
+WorldMap_NextStep::
+	ld hl, wMapPath
+	ld a, [hli]
+	ld h, [hl]
+	ld l, a
+	ld a, [hli]
+	cp $fe
+	ret nz
+	ld a, [wMapNode]
+	ld e, a
+	ld d, HIGH(wMapNodeState)
+	ld a, [de]
+	or a
+	jr z, .got_step
+	ld hl, .end
+.got_step:
+	ld a, l
+	ld [wMapPath], a
+	ld a, h
+	ld [wMapPath + 1], a
+	ret
+
+.end:
+	db $ff
+
+; From WorldMap_SetUpMarkers: bc = the first place's location, e = its number. The Lost World's levels are there when they
+; were paid for, and stand open in any order; Krocodile Kore when those five are done and K. Rool was beaten.
+WorldMap_LostWorld::
+	ld a, [bc]
+	cp $ff
+	jp z, WorldMap_SetUpMarkers.end_list
+	or a
+	jr z, .away
+	cp KLUBBA_PLACE + 5 * (LOST_WORLD - 1)
+	jr z, .bridge
+	cp LEVELS
+	ld d, $04                                  ; Cranky
+	jr nc, .there
+	cp KORE_LEVEL
+	jr nz, .paid
+	call .kore
+	jr .got_level
+
+.paid:
+	sub LOST_LEVELS
+	ld d, a
+	ld a, [wSaveFile]
+	rrca
+	rrca
+	add a, COINS_PAID
+	ld l, a
+	ld h, HIGH(sCoins)
+	ld a, [hl]
+	inc d
+.next_bit:
+	rrca
+	dec d
+	jr nz, .next_bit
+.got_level:
+	jr nc, .away
+	ld a, [bc]
+	ld l, a
+	call WorldMap_GetLevelState
+	ld a, [de]
+	ld d, a
+	jr .there
+
+.away:
+	xor a
+	ld d, HIGH(wMapNodeState)
+	ld [de], a
+	ld d, HIGH(wMapNodeExits)
+	ld [de], a
+	ld d, HIGH(wMapNodePaths)
+	ld [de], a
+	jr .advance
+
+.bridge:
+	ld d, $0e
+	call .kore
+	ccf
+	jr .got_ways
+
+.there:
+	or a
+.got_ways:                                         ; d = the icon, carry: the second set of ways
+	push af
+	ld h, d
+	ld d, HIGH(wMapNodeState)
+	ld a, h
+	ld [de], a
+	ld a, [bc]
+	ld l, a
+	ld h, 0
+	add hl, hl
+	add hl, hl
+	pop af
+	push af
+	jr nc, .got_set
+	inc hl
+.got_set:
+	call WorldMap_GetPathBits
+	pop af
+	jr nc, .advance
+	ld d, HIGH(wMapNodeExits)
+	ld a, [de]
+	res 6, a                                   ; up leads to Krocodile Kore
+	ld [de], a
+.advance:
+	inc bc
+	inc bc
+	inc bc
+	inc bc
+	inc e
+	jr WorldMap_LostWorld
+
+; Carry: Krocodile Kore is there. Keeps bc, de
+.kore:
+	push bc
+	ld a, [wSaveFile]
+	rrca
+	rrca
+	ld c, a
+	ld a, [wGameModeBit]
+	ld b, a
+	ld h, HIGH(sSaveFile0)
+	ld a, c
+	add a, KROOL_LEVEL
+	ld l, a
+	ld a, [hl]
+	ld l, c
+	set 5, l
+	set 3, l                                   ; LOST_LEVELS
+	inc l
+	inc l
+	inc l
+REPT 5
+	and [hl]
+	inc l
+ENDR
+	and b
+	pop bc
+	ret z                                      ; carry is clear
+	scf
+	ret
+
 ; SELECT and the D-pad: look around. a = the keys
 WorldMap_LookAround::
 	ld b, a
@@ -221,6 +399,8 @@ ShellMap6Columns::
 	INCBIN "build/gen/shell/map6.map"
 ShellMap7Columns::
 	INCBIN "build/gen/shell/map7.map"
+ShellMap8Columns::
+	INCBIN "build/gen/shell/map8.map"
 ShellMap0Palettes::
 	INCBIN "build/gen/shell/map0.pal"
 	ds $40
@@ -244,4 +424,7 @@ ShellMap6Palettes::
 	ds $40
 ShellMap7Palettes::
 	INCBIN "build/gen/shell/map7.pal"
+	ds $40
+ShellMap8Palettes::
+	INCBIN "build/gen/shell/map8.pal"
 	ds $40

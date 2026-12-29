@@ -18,7 +18,9 @@ FLY = "A: Fly!\nB: Go back"
 NO_QUIZ = "(There is no quiz\nin this version.)"
 
 SAVED = "(The game saves\nby itself after\nevery level.)"        # so she sells no saves, and her lesson on them is left out
-NO_LOST_WORLD = "(The Lost World is\nnot open yet.)"
+NO_LOST_WORLD = "(The Lost World is\nnot open yet.)"      # while the level that he sells is not made
+PAY = "A: Pay up\n(15 Kremkoins)\nB: Run away"
+ENTER = "A: Enter the\nLost World\nB: Go back"
 # The GBA has six hints for every world, from string 340 on; string 405 and on name the levels they are for, a world each.
 HINT = "hint"
 # Wrinkly's lessons that are true here: the string with their names, the line of it, the lesson
@@ -26,7 +28,7 @@ LESSONS = [(777, 2, 739), (777, 4, 742), (778, 0, 743), (778, 2, 745), (778, 4, 
            (780, 0, 757), (780, 1, 759), 734, 740]
 BUTTONS = {"\x01": "A", "\x02": "B"}
 
-# groups 0 to 14: d for LoadTextString and LoadRandomText is twice the number (dkc2/shell_shop.asm uses them).
+# groups 0 to 14 and 16 on: d for LoadTextString and LoadRandomText is twice the number (dkc2/shell_shop.asm uses them).
 # An entry is a list of string numbers, (number, sentences to take) or text of our own.
 GROUPS = {
     0: [[296], [297], [298]],                                       # Cranky: welcome
@@ -45,9 +47,15 @@ GROUPS = {
     12: [[(HINT, i)] for i in range(30, 36)],
     13: [[(HINT, i)] for i in range(36, 41)],                       # the Lost World's; Cranky is not in World 7
     14: [[785, NO_LOST_WORLD], [789], [790]],                       # Klubba: later
+    16: [[(783, 4), PAY]],                                          # Klubba with something to sell: first visit
+    17: [[n, PAY] for n in range(784, 792)],                        # later
+    18: [[n, ENTER] for n in range(808, 816)],                      # when it is paid for
+    19: [[n] for n in range(792, 800)],                             # not enough
+    20: [[n] for n in range(808, 816)],                             # paid now
+    21: [[(381, 3), 382], [382], [383]],                              # Cranky's welcome in the Lost World
 }
 # group 15: names. A level's is its number, then the worlds, the shops, and the worlds that are not open yet
-WORLD_NAMES, SHOP_NAMES, SHUT_WORLDS, SHUT_LEVEL = 0x30, 0x38, 0x3D, 0x45
+WORLD_NAMES, SHOP_NAMES, SHUT_WORLDS, SHUT_LEVEL, LEAVE_NAME = 0x30, 0x38, 0x3D, 0x45, 0x46
 
 
 def level_name(level, is_open):
@@ -67,7 +75,8 @@ NAMES.update({WORLD_NAMES + i: (WORLDS, i) for i in range(8)})
 NAMES.update({SHUT_WORLDS + i: "World %d:\nnot open yet" % (i + 1) for i in range(8)})
 NAMES.update({SHOP_NAMES + i: (SHOPS, line) for i, line in enumerate((0, 4, 1, 2, 3))})
 NAMES[SHUT_LEVEL] = "This level:\nnot open yet"
-LAST_NAME = SHUT_LEVEL
+NAMES[LEAVE_NAME] = (2, 5)          # Leave Lost World
+LAST_NAME = LEAVE_NAME
 
 
 def wrap(s, columns):
@@ -121,10 +130,10 @@ def encoded(s):
     return raw + b"\0"
 
 
-def build(rom, out):
+def build(rom, out, open_levels):
     strings = {n: s.translate(str.maketrans(BUTTONS)) for n, (_, s) in text.bank_strings(rom.d, rom.ar.types[8][0]).items()}
     rows = ["; Made by dkc2/tools/shell_text.py from the GBA ROM: do not commit", "ShellTextGroups:"]
-    rows.append("\tdw " + ", ".join(".group%d" % i if i in GROUPS or i == 15 else ".empty" for i in range(16)))
+    rows.append("\tdw " + ", ".join(".group%d" % i if i in GROUPS or i == 15 else ".empty" for i in range(max(GROUPS) + 1)))
     body = []
     count = {}
     for g, entries in GROUPS.items():
@@ -143,5 +152,7 @@ def build(rom, out):
     for label, s in body:
         rows.append("%s: db %s" % (label, ", ".join(map(str, encoded(s)))))
     out("texts.asm", "\n".join(rows) + "\n")
-    out("texts.inc", "".join("DEF SHELL_TEXTS_%d EQU %d\n" % kv for kv in count.items()))
+    out("texts.inc", "".join("DEF SHELL_TEXTS_%d EQU %d\n" % kv for kv in count.items())
+        + "DEF LOST_OPEN EQU %%%s ; the Lost World's levels that are made, from the first on\n"
+        % "".join("01"[level in open_levels] for level in range(0x2F, 0x2A, -1)))
     return {}
