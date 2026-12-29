@@ -384,6 +384,9 @@ Frame_DKBarrel_PickUp_3::
 Frame_DKBarrel_PickUp_4::
 	frame FrameTiles_DKBarrel_PickUp_4, FrameSprites_DKBarrel_PickUp_4, 12
 
+IF DEF(DKC2)
+INCLUDE "build/gen/sprites/frames_1.inc" ; 68 headers, as many as here
+ELSE
 Frame_DK_Bounce_1::
 	frame FrameTiles_DK_Bounce_1, FrameSprites_DK_Bounce_1, 12
 
@@ -587,6 +590,8 @@ Frame_DK_RopeClimbUp_2::
 
 Frame_DK_RopeClimbUp_3::
 	frame FrameTiles_DK_RopeClimbUp_3, FrameSprites_DK_RopeClimbUp_3, 18
+
+ENDC
 
 Frame_DK_Idle_1::
 	frame FrameTiles_DK_Idle_1, FrameSprites_DK_Idle_1, 14
@@ -927,6 +932,9 @@ Frame_SwingingRope_SetFrame_16::
 Frame_SwingingRope_SetFrame_17::
 	frame FrameTiles_SwingingRope_SetFrame_17, FrameSprites_SwingingRope_SetFrame_17, 16
 
+IF DEF(DKC2)
+INCLUDE "build/gen/sprites/frames_2.inc" ; 56 headers, as many as here
+ELSE
 Frame_Diddy_PickUp_1::
 	frame FrameTiles_Diddy_PickUp_1, FrameSprites_Diddy_PickUp_1, 14
 
@@ -1094,6 +1102,8 @@ Frame_Diddy_Roll_9::
 
 Frame_Diddy_Roll_10::
 	frame FrameTiles_Diddy_Roll_10, FrameSprites_Diddy_Roll_10, 14
+
+ENDC
 
 Frame_DK_Crouch_1::
 	frame FrameTiles_DK_Crouch_1, FrameSprites_DK_Crouch_1, 18
@@ -3822,6 +3832,9 @@ Frame_AnimalToken_15::
 Frame_AnimalToken_16::
 	frame FrameTiles_AnimalToken_16, FrameSprites_AnimalToken_16, 8
 
+IF DEF(DKC2)
+INCLUDE "build/gen/sprites/frames_3.inc" ; 56 headers, as many as here
+ELSE
 Frame_Player_ExitAfterJingle_1::
 	frame FrameTiles_Player_ExitAfterJingle_1, FrameSprites_Player_ExitAfterJingle_1, 14
 
@@ -3989,6 +4002,8 @@ Frame_Player_ExitAfterJingle_51::
 
 Frame_Player_ExitAfterJingle_52::
 	frame FrameTiles_Player_ExitAfterJingle_52, FrameSprites_Player_ExitAfterJingle_52, 14
+
+ENDC
 
 Frame_Coconut_1::
 	frame FrameTiles_Coconut_1, FrameSprites_Coconut_1, 4
@@ -4247,5 +4262,10 @@ Frame_Squawks_8::
 
 Frame_Squawks_9::
 	frame FrameTiles_Squawks_9, FrameSprites_Squawks_9, 6
+IF DEF(DKC2)
+INCLUDE "build/gen/sprites/frames_4.inc"
+	ds $8000 - @, $00
+ELSE
 	ds 7894, $00 ; $612a
+ENDC
 
