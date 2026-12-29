@@ -23,7 +23,7 @@ from levels_gba import BG_BLOCKS, REC_SIZE, SCALE, Rom, Room, gbc  # noqa: E402
 from lzcomp import compress  # noqa: E402
 
 BANK = 0x4000
-RUNS = [(0xCD, 0xDF), (0x76, 0x7F), (0x90, 0x9F)]     # banks for tiles, blocks, terrain and maps
+RUNS = [(0xCD, 0xDF), (0x76, 0x7D), (0x90, 0x9F)]     # banks for tiles, blocks, terrain and maps
 WINDOW = 24, 21                         # tiles kept in VRAM around the screen (levels.inc)
 PLACES = 255                            # VRAM tiles for them in each VRAM bank
 MAX_TILES = 4095

@@ -800,7 +800,11 @@ Kong_Roll::
 	ld hl, wPlayer + OBJ_XVEL
 	ld [hli], a
 	ld [hl], a
-	call Kong_FaceInput
+	; he turns, but as in the first game the camera only follows after the roll
+	ld hl, wPlayer + OBJ_OAM_ATTR
+	ld a, [hl]
+	xor $20
+	ld [hl], a
 .speed_up:
 	call Kong_GetRollSpeeds
 	inc hl
