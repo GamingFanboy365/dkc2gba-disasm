@@ -6198,6 +6198,21 @@ GetTerrainUnderObject::
 	ret
 
 
+IF DEF(DKC2)
+; dkc2/shell_title.asm
+State_TitleInit::
+	ld a, BANK(ShellTitle_Init)
+	ld [rROMB0], a
+	jp ShellTitle_Init
+
+
+State_Title::
+	ld a, BANK(ShellTitle_Update)
+	ld [rROMB0], a
+	jp ShellTitle_Update
+
+	ds 6 ; bank 0 is full of fixed addresses: keep the length
+ELSE
 State_TitleInit::
 	ld a, $07
 	ld [rROMB0], a
@@ -6213,6 +6228,7 @@ State_Title::
 	call Title_UpdatePalettes
 	ret
 
+ENDC
 
 RasterVBlankHandler::
 	push af
