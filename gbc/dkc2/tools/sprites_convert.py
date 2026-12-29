@@ -139,6 +139,25 @@ def hand_positions():
     return out
 
 
+def partner_icon():
+    """The icon of the second Kong, 16x16 in the FUR palette: two 8x16 sprites (DrawIcon16)."""
+    bank, text, scale = table.PARTNER_ICON
+    pic = {}
+    for la in parse(table.Group("", bank, [], {}), text)[0][1]:
+        px = layer_pixels(la)
+        pic.update(px if la[0] == "art" else lib.shrink(px, *table.WOOD, 4, scale))
+    letters = table.PALETTES["FUR"][0]
+    left, top = min(x for x, _ in pic), min(y for _, y in pic)
+    left -= (16 - (max(x for x, _ in pic) - left + 1)) // 2      # in the middle
+    out = bytearray()
+    for tx in (0, 8):
+        for y in range(16):
+            row = [letters.find(pic.get((left + tx + x, top + y), ".")) + 1 for x in range(8)]      # 0: nothing there
+            out += bytes((sum((v & 1) << (7 - x) for x, v in enumerate(row)),
+                          sum((v >> 1) << (7 - x) for x, v in enumerate(row))))
+    return bytes(out)
+
+
 def scaled(v):
     return int(round(v * 2 / 3))
 
@@ -348,6 +367,7 @@ def main():
     text += ["\tELSE\n\t\tFAIL \"not a DKC2 object palette\"\n\tENDC", "ENDM"]
     write(os.path.join(out, "palettes.inc"), "\n".join(text) + "\n")
 
+    write(os.path.join(out, "partner_icon.2bpp"), partner_icon())
     with open(os.path.join(out, "frames.json"), "w") as f:
         json.dump({"frames": order, "scripts": [[g.name, s, [[op, a] for op, a in ops]] for g, s, ops in scripts]}, f)
     used = sum(0x4000 - r for r in room.values())

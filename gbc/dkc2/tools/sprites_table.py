@@ -99,6 +99,13 @@ ART = {
              "DD.DDDDDD.",
              "DD.DDDD.DD",
              "DDDD.DD.DD"],
+    "DKSMALL": ["DDDDDDDDDD",
+                "DTTDDTDTDD",
+                "DTDTDTDTDD",
+                "DTDTDTTDDD",
+                "DTDTDTDTDD",
+                "DTTDDTDTDD",
+                "DDDDDDDDDD"],
     "CHECK": [".........DD",
               "........DD.",
               "DD.....DD..",
@@ -285,6 +292,9 @@ CRATE = ("DDbbbbTTTDDbTTT", {})
 GOLD = "DDggggggyyyyyyy"
 
 TURN = "s:%d %d:0-%d flip %d:%d-0 ! >%s"                         # half way to the player, then the same back
+
+
+PARTNER_ICON = (31, "3:0&art:DKSMALL@-5,-11", 0.84)             # DK barrel in the corner when both Kongs are along
 
 
 def turn(speed, anim, last, then):
@@ -495,6 +505,8 @@ GROUPS = [
 
     # ---- effects
     Group("Smoke", 28, [], {"Puff": "s:2 0:0-14/2 !"}, own="GREY", letters=("sssssssssWWWWWW", {}), scale=0.75, cost=8),
+    Group("Dust", 28, ["FUR"], {"Puff": "s:3 0:0-14/2 !"}, letters=("DDDbbbbbbTTTTTT", {}), scale=0.75, cost=8,
+          note="smoke for any object: where a barrel breaks"),
     Group("Explosion", 38, ["RED", "YELLOW"], {"Burst": "s:2 0:0-14/2 !"}, letters=("rDDrrDrDrgggyyy", {}), scale=0.5,
           cost=8, cls="TntBarrel"),
     Group("Hit", 40, ["RED", "YELLOW"], {"Burst": "s:3 0:2-12/2 !"}, letters=("DggyyyyggDrrgyy", {}), note="where a hit lands"),
