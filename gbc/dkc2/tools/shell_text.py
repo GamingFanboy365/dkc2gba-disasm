@@ -38,8 +38,12 @@ GROUPS = {
     5: [[94, NO_QUIZ]],                                             # Swanky: later
     6: [[(648, 2), FLY]],                                           # Funky: first visit
     7: [[649, FLY], [655, FLY], [656, FLY]],                        # Funky: later
-    8: [[(HINT, i)] for i in range(6, 12)],                         # Cranky: World 2's hints, and so on up to group 13
+    8: [[(HINT, i)] for i in range(6, 12)],                         # Cranky: World 2's hints, and so on
     9: [[(HINT, i)] for i in range(12, 18)],
+    10: [[(HINT, i)] for i in range(18, 24)],
+    11: [[(HINT, i)] for i in range(24, 30)],
+    12: [[(HINT, i)] for i in range(30, 36)],
+    13: [[(HINT, i)] for i in range(36, 41)],                       # the Lost World's; Cranky is not in World 7
     14: [[785, NO_LOST_WORLD], [789], [790]],                       # Klubba: later
 }
 # group 15: names. A level's is its number, then the worlds, the shops, and the worlds that are not open yet
@@ -62,7 +66,7 @@ NAMES = {level: (LEVELS, i) for i, level in enumerate(LEVEL_ORDER)}         # (l
 NAMES.update({WORLD_NAMES + i: (WORLDS, i) for i in range(8)})
 NAMES.update({SHUT_WORLDS + i: "World %d:\nnot open yet" % (i + 1) for i in range(8)})
 NAMES.update({SHOP_NAMES + i: (SHOPS, line) for i, line in enumerate((0, 4, 1, 2, 3))})
-NAMES[SHUT_LEVEL] = "This level is\nnot open yet"
+NAMES[SHUT_LEVEL] = "This level:\nnot open yet"
 LAST_NAME = SHUT_LEVEL
 
 

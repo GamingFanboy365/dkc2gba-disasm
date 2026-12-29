@@ -94,9 +94,22 @@ ROPE = (255, 240, 200), (216, 168, 104), (152, 92, 40), (88, 40, 16)
 ROCK = (248, 236, 200), (192, 176, 136), (136, 112, 84), (72, 52, 40)
 GREEN = (216, 240, 104), (112, 200, 56), (40, 136, 40), (16, 72, 32)
 LAVA = (255, 224, 88), (248, 136, 32), (192, 48, 16), (88, 24, 16)
+# the fairground at night: green, brown and honey as on the GBA's map, whose sign has these magenta letters
+NIGHT = (255, 248, 192), (112, 112, 208), (32, 32, 96), (40, 20, 24)
+MEADOW = (208, 240, 128), (56, 152, 56), (24, 96, 48), (40, 20, 24)
+THORNS = (255, 216, 72), (176, 128, 88), (32, 32, 96), (40, 20, 24)
+WHEEL = (255, 248, 192), (240, 168, 64), (32, 32, 96), (216, 40, 56)
+WHEEL_FOOT = (255, 248, 192), (56, 152, 56), (24, 96, 48), (216, 40, 56)
+RAIL = (255, 255, 255), (240, 168, 64), (136, 72, 40), (40, 20, 24)
+POST = (255, 224, 136), (56, 152, 56), (136, 72, 40), (40, 20, 24)
+FRAME = (255, 216, 72), (56, 152, 56), (16, 56, 40), (40, 20, 24)
+LETTERS = (255, 88, 208), (152, 32, 136), (16, 56, 40), (40, 20, 24)
+HONEY = (255, 224, 136), (240, 168, 64), (184, 96, 32), (40, 20, 24)
+POND = (224, 228, 232), (40, 112, 144), (120, 124, 144), (40, 20, 24)
 
-# number of the picture: horizon, height of sky to add on top, pixels of the smallest thing that is
-# no cloud or wave, material of everything, areas of others (later ones win)
+# number of the picture: horizon, height of sky to add on top, pixels of the smallest thing that is no cloud or wave,
+# back: material and empty shade above and below the horizon (if not SKY's white and SEA's light grey), material of
+# everything else, areas of others (later ones win; True: also over the background)
 PICTURES = {
     0: dict(horizon=160, sky=0, least=150, material=ROCK, areas=[
         (GREEN, [(44, 112), (101, 112), (104, 136), (44, 136)]),
@@ -108,6 +121,24 @@ PICTURES = {
         (WOOD, [(16, 208), (48, 208), (72, 216), (92, 222), (97, 224), (94, 246), (70, 246), (44, 238), (43, 224), (16, 224)]),
         (LAVA, [(96, 192), (113, 192), (136, 192), (152, 232), (134, 247), (106, 247), (96, 236)]),
         (WOOD, [(128, 164), (159, 164), (159, 194), (130, 194)]),
+    ]),
+    3: dict(horizon=56, sky=0, least=60, back=((NIGHT, 2), (MEADOW, 1)), material=POST, areas=[
+        (THORNS, [(0, 0), (88, 0), (88, 24), (80, 56), (80, 72), (64, 75), (40, 80), (16, 80), (16, 64), (0, 56)], True),
+        (WHEEL, [(118, 32), (122, 22), (134, 14), (146, 14), (159, 24), (159, 55), (120, 55)], True),
+        (WHEEL_FOOT, [(122, 56), (155, 56), (150, 67), (124, 67)]),
+        (WHEEL, [(103, 42), (116, 42), (116, 61), (103, 61)]),
+        (RAIL, [(80, 56), (92, 55), (128, 87), (159, 87), (159, 93), (128, 95), (102, 82), (94, 72), (86, 63)]),
+        (FRAME, [(4, 85), (20, 79), (84, 71), (96, 74), (96, 92), (88, 106), (76, 118), (68, 116), (62, 103), (50, 99),
+                 (40, 104), (39, 118), (24, 128), (18, 124)]),
+        (LETTERS, [(9, 90), (24, 86), (48, 82), (88, 76), (91, 80), (90, 94), (86, 101), (78, 110), (72, 111), (64, 100),
+                   (49, 97), (40, 102), (34, 117), (25, 121), (21, 118), (14, 104)], True),
+        (HONEY, [(86, 112), (95, 112), (98, 130), (98, 141), (102, 142), (105, 132), (113, 112), (121, 112), (126, 133),
+                 (128, 136), (131, 134), (135, 124), (138, 120), (148, 120), (151, 134), (151, 144), (153, 152),
+                 (157, 166), (159, 172), (159, 191), (146, 193), (134, 193), (124, 190), (116, 186), (112, 180), (112, 170), (112, 165),
+                 (104, 164), (96, 167), (80, 167), (72, 162), (69, 156), (72, 146), (78, 140), (82, 130), (86, 120)], True),
+        (POND, [(6, 171), (20, 170), (27, 173), (24, 177), (10, 179), (3, 175)], True),
+        (POND, [(30, 163), (44, 162), (51, 165), (48, 169), (34, 171), (27, 167)], True),
+        (POND, [(62, 187), (76, 186), (83, 189), (80, 193), (66, 195), (59, 191)], True),
     ]),
     1: dict(horizon=64, sky=16, least=400, material=WOOD, areas=[
         (ROPE, [(0, 0), (160, 0), (160, 64), (110, 80), (88, 76), (96, 40), (48, 30), (44, 40), (0, 48)]),
@@ -150,12 +181,15 @@ def picture(rom, world):
     sky = y < p["horizon"]
     edge = np.zeros_like(sky)
     edge[0], edge[-1], edge[:, 0], edge[:, -1] = True, True, True, True
-    empty = fill(sky & (s == 0), edge & sky) | fill(~sky & (s == 1), edge & ~sky)
+    (above, high), (below, low) = p.get("back", ((SKY, 0), (SEA, 1)))
+    empty = fill(sky & (s == high), edge & sky) | fill(~sky & (s == low), edge & ~sky)
     back = ~islands(~empty, p["least"])
-    material = Image.new("L", (width, height), 0)
-    draw = ImageDraw.Draw(material)
-    for i, (_, area) in enumerate(p["areas"], 1):
-        draw.polygon([(a, b + p["sky"]) for a, b in area], fill=i)
-    ramps = np.array([p["material"]] + [m for m, _ in p["areas"]] + [SKY, SEA], np.uint8)
+    material, over = Image.new("L", (width, height), 0), Image.new("L", (width, height), 0)
+    for i, (_, area, *always) in enumerate(p["areas"], 1):
+        corners = [(a, b + p["sky"]) for a, b in area]
+        ImageDraw.Draw(material).polygon(corners, fill=i)
+        ImageDraw.Draw(over).polygon(corners, fill=bool(always))
+    ramps = np.array([p["material"]] + [m for m, *_ in p["areas"]] + [above, below], np.uint8)
+    back &= ~np.asarray(over, bool)
     which = np.where(back, np.where(sky, len(ramps) - 2, len(ramps) - 1), np.asarray(material))
     return Image.fromarray(ramps[which, s])
