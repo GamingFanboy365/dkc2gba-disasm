@@ -73,6 +73,29 @@ Dkc2_Walker::
 	call DespawnIfOutOfRange
 	jp NextObject
 
+; Klomp: the same, and its peg leg is heard once in every 32 frames of the
+; walk while it is on the screen. GBA: Klomp_StateWalk, frame 7 of 8.
+Dkc2_Klomp::
+	ld a, [wFrameCounter]
+	and $1f
+	jr nz, Dkc2_Walker
+	field OBJ_X
+	ldh a, [hCameraX]
+	ld e, a
+	ld a, [hli]
+	sub e
+	ld e, a
+	ldh a, [hCameraX + 1]
+	ld d, a
+	ld a, [hl]
+	sbc a, d
+	jr nz, Dkc2_Walker
+	ld a, e
+	cp 160
+	jr nc, Dkc2_Walker
+	dkc2_sfx PEG_LEG
+	jr Dkc2_Walker
+
 ; Turn at a wall or at the end of the range, then move on the terrain.
 Dkc2_Patrol::
 	field OBJ_CONTACT
@@ -669,7 +692,8 @@ Dkc2_TouchClickClackBack::
 ; Things to carry and throw that are not DKC1 barrels: crates, treasure
 ; chests, cannonballs, Click-Clack. OBJ_KIND = KIND_THROWABLE while carried or
 ; thrown; D2_THROW says what happens then. The player's side (lifting,
-; carrying, throwing, putting down) is DKC1's barrel code in bank 9.
+; carrying, throwing, putting down) is that of the barrels: Barrel_Touch in
+; bank 9 and dkc2/kongs_barrels.asm.
 
 ; Touch routine of one lying around: picked up as DKC1's barrels are.
 Dkc2_TouchPickUp::
@@ -740,15 +764,13 @@ Dkc2_AfterThrow::
 	ld a, [hl]
 	cp KIND_THROWABLE
 	ret nz
-	set_word OBJ_YACCEL, $001b
-	set_word OBJ_TARGET_YVEL, $07ff
-	set_byte D2_TIMER, 0
 	set_state Dkc2_Thrown
 	ret
 
-; Thrown. The speed is set by Player_ThrowCarried.
+; Thrown, with the speeds of a thrown barrel (dkc2/kongs_barrels.asm). D2_TIMER
+; = BARREL_BOUNCES, frames of level flight.
 Dkc2_Thrown::
-	call Dkc2_MoveOnTerrain
+	rst_farcall Barrel_Fly
 	call Dkc2_CheckThrownContact
 	field OBJ_FLAGS
 	ld a, [hl]
@@ -815,6 +837,7 @@ ObjInit_Throwable_Rest:
 	obj_handler Dkc2_ThrowableIdle
 	obj_touch Dkc2_TouchPickUp
 	obj_byte OBJ_COLLISION, $08
+	obj_word OBJ_YACCEL, $001b
 	obj_end
 
 Dkc2_ThrowableIdle::

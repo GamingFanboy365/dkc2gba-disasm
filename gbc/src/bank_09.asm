@@ -3825,13 +3825,8 @@ ELSE
 	ld a, [hli]
 	ld b, [hl]
 	ld c, a
-IF DEF(DKC2)
-	call Dkc2_ThrowObject
-	ds 3, $00
-ELSE
 	ld hl, ObjInit_Barrel_Thrown
 	call ApplyObjInit
-ENDC
 	ld a, [wPlayer + OBJ_OAM_ATTR]
 	bit 5, a
 	ld de, $0400
@@ -7317,8 +7312,12 @@ BreakBarrel::
 	ld a, [wKongs]
 	bit 1, a
 	jr nz, .delete
+IF DEF(DKC2)
+	dkc2_sfx DK_BARREL
+ELSE
 	ld a, $12
 	ld [wSFXQueue + 3], a
+ENDC
 	ldh a, [hObjectRunMask]
 	and $fc
 	or $02

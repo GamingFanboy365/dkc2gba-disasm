@@ -69,6 +69,8 @@ Dkc2_IsFlagSet::
 	ld a, [wLevel]
 	add a, a
 	add a, a
+	inc a
+	inc a ; the second word: a restart at the star barrel clears the first
 	ld l, a
 	ld h, HIGH(wBonusesFound)
 	ld a, [hli]
@@ -469,6 +471,8 @@ Dkc2_TouchLevelTarget::
 	ld [wItemsInFlight], a
 	push bc
 	rst_farcall BouncePlayer
+	ld a, SONG_DKC2_LevelComplete
+	call PlaySong
 	pop bc
 	rst_farcall Save_MarkLevelCleared
 	ld a, $04

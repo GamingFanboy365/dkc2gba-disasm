@@ -490,6 +490,7 @@ Barrel_Release:
 	ld [hl], e
 	inc l
 	ld [hl], d
+	rst_farcall Dkc2_AfterThrow ; crates, chests and other things of objects_main.asm
 	ret
 
 

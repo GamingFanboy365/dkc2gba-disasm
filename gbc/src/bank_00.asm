@@ -10996,18 +10996,8 @@ Dkc2_CheckThrownContact::
 	ret
 
 
-; In place of the start of Player_ThrowCarried and Barrel_PutDown (bank 9):
-; things of dkc2/ get their own handlers.
-Dkc2_ThrowObject::
-	ld hl, ObjInit_Barrel_Thrown
-	call ApplyObjInit
-	field OBJ_KIND
-	ld a, [hl]
-	cp KIND_THROWABLE
-	ret nz
-	set_state Dkc2_Thrown
-	ret
-
+; In place of the start of Barrel_PutDown (bank 9): things of dkc2/ get their
+; own handlers.
 Dkc2_DropObject::
 	ld hl, ObjInit_Barrel_Dropped
 	call ApplyObjInit

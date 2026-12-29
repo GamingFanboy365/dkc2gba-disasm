@@ -49,7 +49,7 @@ Init_Neek::
 
 Init_Klomp::
 	obj_include Init_Walker
-	init_enemy KLOMP, Dkc2_Walker, Dkc2_TouchSoftEnemy
+	init_enemy KLOMP, Dkc2_Klomp, Dkc2_TouchSoftEnemy
 	obj_end
 
 Init_Kruncha::
