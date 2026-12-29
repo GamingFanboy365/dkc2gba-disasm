@@ -78,7 +78,7 @@ full-size levels.
 | 203 Krow, 204 KrowEgg | `Dkc2_Krow*`, `Dkc2_Egg*` | won and lost from start to end, seen |
 | 205 Kleever, 206 KleeverFireball, 207 BossHook, 209 KleeverShard | `Dkc2_Kleever*` | won and lost from start to end, seen |
 | 208 KleeverPart, embers | `Dkc2_KleeverLava`, `Dkc2_KleeverEmbers` | lava splashes round the hand, spouts when he comes up; seen |
-| the glow behind him while he shoots | - | missing: 11 sprites more in the fullest frame |
+| the glow behind him while he shoots | - | left out: 7 to 17 sprites more in the fullest frames |
 | what a bonus room asks for, what is left | `Dkc2_BonusRoom` | seen |
 | stars (room 71) | `objects_bananas.asm` | seen |
 
