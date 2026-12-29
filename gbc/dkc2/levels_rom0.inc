@@ -260,15 +260,29 @@ UpdateMapScroll::
 	jr z, .no_water
 	rst_farcall Water_Tick
 .no_water:
+	; tiles that are still waiting from the frame before: a VBlank with new cells has no time for them
+	ld hl, wUploadHead
+	ld a, [hli]
+	ld b, [hl]
+	inc l                           ; wUploadTail
+	sub [hl]
+	ld c, a
+	inc l
+	ld a, b
+	sub [hl]
+	or c
+	push af
 	call MoveWindow
+	pop af
+	ld c, $01
+	jr nz, FlushTiles.leave_some    ; they would be seen missing if they waited longer
 	; copy the new tiles now if there is time left in the frame, otherwise only those that the next VBlank is too short for
 	ldh a, [rLY]
 	cp $60
-	ld c, $01
 	jr c, .copy
 	ld c, 4 * 2 + 1
 .copy:
-	jp FlushTiles.leave_some
+	jr FlushTiles.leave_some
 
 
 MoveWindow::

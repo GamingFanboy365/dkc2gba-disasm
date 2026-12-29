@@ -30,7 +30,7 @@ IF DEF(LEVELS_8MIB)
 ENDC
 ENDM
 
-DEF wLevelHalf     EQU $c36e ; 1 = the room is in banks $100-$1ff
+DEF wLevelHalf     EQU $c37b ; 1 = the room is in banks $100-$1ff
 
 ; The part of the map that is loaded: a window of 24x21 tiles around the screen. Every tile in it has its own place in
 ; VRAM, so a room may use up to 4095 tiles.

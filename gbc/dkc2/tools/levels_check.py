@@ -90,7 +90,7 @@ def check(rom, room, info, seed=0, stops=30, speed=6):
             ty = min(ty, low - 16)
             y = min(y + max(-speed, min(speed, ty - y)), low - 16)
             script.append("poke wPlayer+0x14 %02X%02X\npoke wPlayer+0x1d %02X%02X\nrun 1" % (
-                x & 255, x >> 8, y & 255, y >> 8) + ROOM)
+                x & 255, x >> 8, y & 255, y >> 8))
             count += 1
             if count % 7 == 0:
                 script.append("poke wPlayer+0x30 FF")  # blinking: nothing hurts him

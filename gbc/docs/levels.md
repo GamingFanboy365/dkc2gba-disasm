@@ -225,7 +225,10 @@ come near. `UpdateMapScroll` keeps a window of 24x21 tiles around the screen:
   numbers them so that no window needs more than 255 in either, and stops if
   that fails. World 1 needs at most 238.
 - Tiles are copied in VBlank by general DMA, and by HBlank DMA if there are
-  too many or time is left. The map cells follow in the next VBlank.
+  too many or time is left. The map cells follow in the next VBlank. Two tiles
+  of each VRAM bank may wait for that VBlank too, but only once: one with a new
+  row and column has no time left for them, and at full speed that is nearly
+  every one.
 
 The map lies in WRAM banks 1 to 3 (block number low, high, terrain type), row
 after row, as wide as the room is. WRAM bank 7 has the address of every row.
