@@ -154,7 +154,7 @@ class Room:
 
     def read_zones(self, rom, i):
         """Polygons of the ground and the rope zones"""
-        self.solids, self.decks, self.ropes = [], [], []
+        self.solids, self.decks, self.ropes, self.stuck = [], [], [], []
         x = rom.ar.load(5, i)
         recs, p = [], 2
         for _ in range(u16(x, 0)):
@@ -171,10 +171,12 @@ class Room:
                 p += rom.sizes[kind][1]
                 a, b = a + 2 * dx, b + 2 * dy
                 points.append((a, b))
-            if kind in (1, 2, 4):
+            if kind in (1, 2, 4, 11):                                # 11: rails
                 (self.solids if r[4] & 6 else self.decks).append(points)
             elif kind in (5, 7):
                 self.ropes.append((kind, r[8], points))
+            elif kind == 25:                                         # a skull cart does not jump here
+                self.stuck.append((min(x for x, _ in points), max(x for x, _ in points)))
 
     def read_actors(self, rom, i):
         """(class, flags, x, y, parameters)"""
@@ -349,6 +351,10 @@ class Converter:
         return (("obj_byte", "ANIMAL_OPEN", 0x80),) if self.room.n in LEVELS else ()
 
     @staticmethod
+    def px(v):
+        return px(v)
+
+    @staticmethod
     def radius(r):
         assert 0 < r < 127
         return r
@@ -404,12 +410,14 @@ class Converter:
                 simple({17: "ObjInit_Barrel_9", 19: "ObjInit_Barrel_11", 20: "Init_Crate", 42: "Init_Cannonball"}[cls])
         elif cls == 18:
             simple("ObjInit_DKBarrel_2")
-        elif cls in (16, 28, 29, 30, 37, 57, 58, 73, 78):
+        elif cls == 79:                               # the end of a level that goes on in another room
+            self.way(name, x, y + 20, "Init_OpenWay", p[0], 0)
+        elif cls in (16, 28, 29, 30, 37, 57, 58, 59, 60, 73, 77, 78):
             if cls == 37:
                 simple("ObjInit_ReturnExit")
                 return
             base = {16: "Init_BonusBarrel", 28: "Init_OpenWay", 29: "Init_OpenWay", 30: "Init_WarpBarrel", 73: "Init_KongCannon"}.get(cls, "Init_Wall")
-            if cls in (28, 29, 57, 58, 78):
+            if cls in (28, 29, 57, 58, 59, 60, 77, 78):
                 y += 20                               # from the GBA's middle to the bottom of the box
             self.way(name, x, y, base, p[0], p[1])
         elif cls in (34, 35, 38, 70, 71):
@@ -424,8 +432,7 @@ class Converter:
         elif cls == 61:
             simple(CRATES[p[0]])
         elif cls == 67:
-            assert p[0] == 1
-            self.add(name, x, y, "Init_RattlyBarrel", *self.look(right))
+            self.add(name, x, y, "Init_%sBarrel" % SIGNS[p[0]], *self.look(right))
         elif cls in (23, 24, 25, 27):
             if cls in (23, 27):                       # the others float
                 y = self.on_ground(name, x, y)
@@ -956,7 +963,7 @@ def main():
     done = {}
     ways, splashes = [], []
     for n in ROOMS:
-        if n in WORLD_OF and n not in levels:
+        if n not in levels:                           # a build of a few rooms (LEVELS_ROOMS), or not converted yet
             continue
         level = n if n in LEVELS else next((k for k, r in BONUS.items() if n in r), 0)
         c = Converter(Room(rom, n), level)
@@ -965,7 +972,7 @@ def main():
         fullest, most = c.check()
         write(c, out, records if n in WORLDS_1_2 else world_records[WORLD_OF[n]] if n in WORLD_OF else records3, lists)
         done[n] = c
-        ways += [(to, entry, n) for to, entry in c.ways]
+        ways += [(to, entry, n) for to, entry in c.ways if to in levels]       # not in a build of a few rooms
         if c.bonus:
             splashes.append((n, c.bonus[2]))
         report.append("room %d: %d objects, %d bananas, fullest cell %d of %d" % (
