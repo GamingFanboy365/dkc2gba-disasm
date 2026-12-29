@@ -35,14 +35,13 @@ Dkc2_ReadTileCount:
 
 
 ; DrawSpriteFrame: a = attributes of a sprite whose list entry has its third byte at hl: that is added to the object's
-; attributes, or, if it is $80 + n, the sprite uses palette slot n.
+; attributes, or, if it is $80 + n, the sprite uses palette slot n; $40: the slot in wSecondPalette.
 Dkc2_GetSpriteAttr:
 	ldh a, [hSpriteAttr]
 	bit 7, [hl]
-	jr z, .add
+	jp z, DrawSpriteFrame.get_attr
 	and $f8
 	xor $80 ; the $80 of the byte turns this back
-.add:
 	add a, [hl]
 	ret
 

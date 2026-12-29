@@ -2843,7 +2843,22 @@ ENDC
 .got_sprite_count:
 IF DEF(DKC2)
 	jp Dkc2_SendTiles
-	ds 24 - 3
+
+; For Dkc2_GetSpriteAttr (dkc2/sprites_home.inc), in the room that is left here.
+.get_attr:
+	bit 6, [hl]
+	jr nz, .get_attr_second
+	add a, [hl]
+	ret
+
+.get_attr_second:
+	and $f8
+	push hl
+	ld hl, wSecondPalette
+	add a, [hl]
+	pop hl
+	ret
+	ds 24 - 3 - (@ - .get_attr)
 .tiles_sent:
 ELSE
 	ld a, c

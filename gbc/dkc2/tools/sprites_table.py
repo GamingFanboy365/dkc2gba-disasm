@@ -39,6 +39,7 @@ COLOURS = {
     "B": (1, 1, 12), "o": (31, 15, 1),                           # dark blue; orange (only looked for, in no palette)
     "O": (25, 11, 1), "e": (31, 23, 11),                         # orange, cream
     "k": (7, 19, 3), "Y": (31, 28, 6), "q": (29, 5, 2), "M": (13, 0, 2),            # DKC2's animals: green, yellow, reds
+    "a": (5, 5, 6), "t": (17, 16, 20),                           # steel
     "K": (0, 0, 0), "x": (3, 16, 3),                             # the Kremling of the world map
 }
 # name: (colours, first colour as shown, palette number in bank $80)
@@ -60,9 +61,10 @@ PALETTES = {
     "RATTLY": ("MkY", (13, 0, 2), 0x28),                         # and Squawks
     "STEAM": ("swW", (17, 17, 19), 0x31),                        # white: only its edges are dark
     "KROCKHEAD": ("DqY", (8, 0, 0), 0x32),                       # the red one, a springboard
+    "STEEL": ("atW", (5, 5, 6), 0x33),                           # Kutlass and his swords
     "KREMLING": ("KxW", (0, 0, 0), 0x23),                        # icon in the bonus rooms (objects_text.py)
 }
-OURS = ["PINK", "ORANGE", "GREEN", "BLUE", "TEAL", "VIOLET", "BURST", "SQUITTER", "RATTLY", "KREMLING", "STEAM", "KROCKHEAD"]    # written into bank $80; the others are there
+OURS = ["PINK", "ORANGE", "GREEN", "BLUE", "TEAL", "VIOLET", "BURST", "SQUITTER", "RATTLY", "KREMLING", "STEAM", "KROCKHEAD", "STEEL"]    # written into bank $80; the others are there
 FIXED = ["YELLOW", "BROWN", "RED", "PINK"]      # object palette slots 0-3 of every level
 
 # GBA bank -> what its palette's colours 1-15 become ("." is left out), and weights of colours in the vote.
@@ -97,7 +99,7 @@ class Group:
 
     def __init__(self, name, bank, palettes, scripts, own=None, letters=None, cost=None, threshold=4, scale=1.0,
                  cls="", note="", dy=0, line=6, outline=False, last=None, scales=None, strong="",
-                 land2=None):
+                 land2=None, second=None):
         self.name, self.bank, self.palettes, self.scripts, self.own = name, bank, palettes, scripts, own
         self.letters = {bank: letters} if letters else {}
         self.cost, self.threshold, self.scale, self.line = cost, threshold, scale, line
@@ -110,6 +112,7 @@ class Group:
 
         # from Donkey Kong Land 2, if there is that ROM: (bank, address of the set), its three shades, scripts, dy
         self.land2 = land2
+        self.second = second                                     # one more palette of its own; its slot is in wSecondPalette
 
     def use_land2(self):
         if self.land2:
@@ -378,12 +381,12 @@ GROUPS = [
 
     # ---- World 3
     # yellow, as the one of Krockhead Klamber (class 142) is on the GBA; his swords are the object's own palette
-    Group("Kutlass", 321, ["YELLOW", "RED"], {
+    Group("Kutlass", 321, ["RED"], {
         "Walk": "h:KUTLASS s:7 | 2:0-14/2", "Turn": turn(4, 0, 1, "Walk"), "Charge": "h:KUTLASS s:3 | 2:0-14/2",
         "WindUp": "h:KUTLASS s:4 1:0-14/2 s:2 1:15-20", "Swing": "h:KUTLASS s:3 1:21-25 s:15 1:25 s:3 1:25-21 >Struggle",
         "Struggle": "h:KUTLASS s:3 1:21-25 s:15 1:25 s:3 1:25-21,21-23,22,21,21-25,0-2 ! >Walk",
         "Defeated": "s:7 3:0-2 s:3 | 3:2",
-    }, own="GREY", letters=("GGssswwgyyygDrw", {14: 0.4}), cost=9, line=8, outline=True, cls="Kutlass", dy=GROUND),
+    }, own="STEEL", second="GREEN", letters=("aattWWWnnNNNnrW", {}), cost=9, line=8, outline=True, cls="Kutlass", dy=GROUND),
     Group("Spiny", 329, [], {
         "Walk": "h:SPINY s:3 | 2:0-7", "Turn": turn(4, 1, 1, "Walk"), "Defeated": "s:4 0:0-4",
     }, own="ORANGE", letters=("DDDDOOOOOOeeeDe", {}), cost=9, line=8, outline=True, cls="Spiny", dy=GROUND),

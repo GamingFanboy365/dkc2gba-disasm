@@ -104,7 +104,7 @@ DEF OBJGFX_ZINGERRED_BOX EQU HITBOX_DKC2_ZINGER
 	gfx PUFTUP_SPINE, Puftup_Spine
 	gfx SHURI_WAIT, Shuri_Wait
 	DEF OBJGFX_SHURIRED_PAL EQU PAL_DKC2_PINK
-	gfx_enemy KUTLASS, Kutlass, Walk, Turn, GREY
+	gfx_enemy KUTLASS, Kutlass, Walk, Turn, STEEL
 	gfx KUTLASS_CHARGE, Kutlass_Charge
 	gfx KUTLASS_WINDUP, Kutlass_WindUp ; 58 frames
 	gfx KUTLASS_SWING, Kutlass_Swing   ; goes on with the struggle

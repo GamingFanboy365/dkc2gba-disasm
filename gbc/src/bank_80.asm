@@ -193,7 +193,11 @@ ELSE
 ENDC
 
 ObjPalette_33::
+IF DEF(DKC2)
+	dkc2_obj_palette $33
+ELSE
 	rgb  0,  0,  0,   4,  0,  0,  26,  0,  0,  31, 12, 12
+ENDC
 
 ObjPalette_34::
 	rgb  0,  0,  0,  24, 24, 24,  16,  4,  0,  31, 12, 12

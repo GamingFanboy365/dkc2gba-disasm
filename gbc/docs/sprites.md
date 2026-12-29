@@ -61,18 +61,22 @@ bananas, barrels and Diddy, and Dixie's `PINK`: brown, pink and the light side o
 `OBJ_PALETTE` is. Things in other colours have one palette of their own in the table below, which must be the object's
 `OBJ_PALETTE`. For groups with "any" use `PAL_DKC2_YELLOW`, which is never loaded a second time. **Four slots are left**,
 so at most four of the other palettes can be on the screen at once (boss levels of the first game load four at the start).
+A group with `second` has two: the sprites with the third byte `$40` take the slot in `wSecondPalette`, which the object's
+code must fill (`W3_Kutlass`).
 
 | Palette | Used by |
 |---|---|
 | `GREY` (the first game's `$03`) | Neek, Puftup, Kannon, cannonball, Krow and egg, Kong cannon, hook, splash |
 | `BRIGHT` (the first game's `$04`) | explosion |
 | `ORANGE` | Kaboing, Klinger, Lockjaw, Shuri |
-| `GREEN` | Klomp, Klobber |
+| `GREEN` | Klomp, Klobber, the green Krockhead, Kutlass's skin |
 | `BLUE` | Zinger's wings, Flitter, Flotsam, level target |
 | `TEAL`, `VIOLET` | Kruncha; Click-Clack, Kleever |
 | `BURST` | the star on Bonus and Warp Barrels; the wood is `BROWN` |
 | `SQUITTER`, `RATTLY` | Squitter and his web; Rattly and Squawks |
 | `STEAM` | the jets under the balloons |
+| `STEEL` | Kutlass, with `GREEN` as the second palette for his skin |
+| `KROCKHEAD` | the red Krockhead |
 | `KREMLING` | the Kremling's head beside the number of enemies in bonus rooms |
 
 ## The player
@@ -115,15 +119,24 @@ The number in brackets is how many frames a script has that none before it has.
 | Puftup (326) | **Puftup**: `Swim` (7), `Turn` (6), `Inflate` (7), `Deflate`, `Burst`, `Defeated` (4), `Spine` (8) | `GREY` | `PUFTUP`, `PUFTUP_BIG`, `PUFTUP_SPINE` |  |
 | Kannon (311) | **Kannon**: `Idle` (3), `FireBall` (6), `IdleBarrel` (1), `FireBarrel` (4), `Recoil` (2), `Defeated` (6) | `GREY` | `KANNON` |  |
 | Klampon (312) | **Klampon**: `Walk` (11), `Turn` (2), `Defeated` (5) | `BLUE` | `KLAMPON` |  |
-| Krockhead (318) | **Krockhead**: `Wait` (1), `Blink` (1), `Rise` (8), `Sink`, `Snap` (8) | `GREEN`, the red one `KROCKHEAD` | `KROCKHEAD` | with `baserom_dkl2.gb` Donkey Kong Land 2's eight pictures (`land2`) |
+| Krockhead (318) | **Krockhead**: `Wait` (1), `Blink` (1), `Rise` (8), `Sink`, `Snap` (8) | `GREEN` | `KROCKHEAD` |  |
 | Krook (319) | **Krook**: `Walk` (11), `Turn` (2), `Stand` (2), `Throw` (11), `Empty` (3), `Catch` (3), `Defeated` (5) | `GREY` | `KROOK` |  |
 | KrookHook (319) | **KrookHook**: `Fly` (10) | `GREY` | `KROOKHOOK` |  |
 | Clapper (336) | **Clapper**: `Wait` (1), `Clap` (8), `Hit` (10), `Blow` (7), `Recover` (9) | `GREY` | `CLAPPER` |  |
 | HotAirBalloon (332) | **Balloon**: `Float` (8) | `BLUE` | `BALLOON` |  |
-| SteamJet (333) | **Steam**: `Low` (8), `High` (8) | `GREY` | - | two halves, shown in turn |
+| SteamJet (333) | **Steam**: `Low` (8), `High` (8) | `STEAM` | - | two halves, shown in turn |
 | KannonBall (227) | **Cannonball**: `Fly` (8), `Spikes` (7) | `GREY` | `CANNONBALL` |  |
 | Krow (362) | **Krow**: `Fly` (12), `Hold` (3), `Dive` (6), `Lie` (2), `Defeated` | `GREY` | `KROW` |  |
 | KrowEgg (228) | **KrowEgg**: `Turn` (8), `Still`, `Crack` (5), `Shell` (8), `Twigs` (6) | `GREY` | `EGG` |  |
+| Kutlass (321) | **Kutlass**: `Walk` (8), `Turn` (2), `Charge`, `WindUp` (14), `Swing` (5), `Struggle` (1), `Defeated` (3) | `STEEL` | `KUTLASS` |  |
+| Spiny (329) | **Spiny**: `Walk` (8), `Turn` (2), `Defeated` (5) | `ORANGE` | `SPINY` |  |
+| Kloak (314) | **Kloak**: `Glide` (12), `Throw` (17), `Turn` (2), `Defeated` (5) | `GREEN` | `KLOAK` |  |
+| Glimmer (14) | **Glimmer**: `Follow` (8), `Turn` (8) | `ORANGE` | - |  |
+| KrockheadBarrel (31) | **KrockheadBarrel**: `Stand` (1), `Lit` (1) | `GREEN` | `CRATE` |  |
+| RotatableBarrel (268) | **BarrelSign**: `Digit` (5) | any | - |  |
+| AnimalBarrel (44) | **RattlyBarrel**: `Stand` (1) | `GREEN` | `CANNON` |  |
+| AmbientCritter (149) | **Frog**: `Hop` (7), `Turn` (2) | `GREEN` | - | decoration |
+| Kudgel (242) | **Kudgel**: `Raise` (3), `Swing` (11), `Landed` (3), `Hop`, `Drop`, `Knocked` (2), `Fall` (2) | `GREY` | - |  |
 | Kleever (346) | **Kleever**: `Slash` (16), `Turn` (3) | `VIOLET` | - |  |
 | Kleever (348) | **KleeverHand**: `Sway` (4), `Throw` (8) | `ORANGE` | - | the hand of lava, behind him |
 | KleeverShard (347) | **KleeverShard**: `A` (8), `B` (8), `C` (8), `D` (8), `Hilt` (8) | `VIOLET` | - |  |
@@ -136,7 +149,7 @@ The number in brackets is how many frames a script has that none before it has.
 | WarpBarrel (44) | **WarpBarrel**: `Stand` (1) | `BURST` | `CANNON` |  |
 | ArrowBarrel (259) | **ArrowBarrel**: `Up` (1), `UpRight` (1), `Right` (1), `DownRight` (1), `Down` (1) | any | `ARROW` | flip the object for the directions to the left |
 | DiddyBarrel (44) | **DiddyBarrel**: `Up` (1), `DownRight` (1) | any | `KONGBARREL` |  |
-| DixieBarrel (44) | **DixieBarrel**: `Up` (1), `DownRight` (1) | any | `KONGBARREL` |  |
+| DixieBarrel (44) | **DixieBarrel**: `Up` (1), `DownRight` (1), `Down` (1) | any | `KONGBARREL` |  |
 | InvincibilityBarrel (269) | **InvincibilityBarrel**: `Stand` (1) | any | `CANNON` |  |
 | KongCannon (297) | **KongCannon**: `Stand` (1) | `GREY` | `KONGCANNON` |  |
 | NoAnimalSign (266) | **NoAnimalSign**: `Rambi` (1), `Enguarde` (1), `Squawks` (1), `Rattly` (1), `Squitter` (1) | `BRIGHT` | - |  |

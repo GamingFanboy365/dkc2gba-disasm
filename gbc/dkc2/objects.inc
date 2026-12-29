@@ -73,6 +73,7 @@ DEF wKrowEggs       EQU $c33e ; Krow's eggs that fall or roll
 DEF wKrowBeaten     EQU $c33f ; not 0: the fight is over
 DEF wBonusStars     EQU wKrowEggs ; attributes of a star's sprite in a room full of them, else 0
 DEF wKrockTime      EQU wKrowBeaten ; frames / 2 since then
+DEF wSecondPalette  EQU $c47c ; slot of the palette for the skin of a Kutlass (GREEN), 0 = not loaded yet. $c47c-$c47f are free in the first game
 DEF wVBlanks        EQU $c34c ; counts the pictures shown, also while the game is too slow for one each
 DEF wBonusSeconds   EQU $c34d ; left in the bonus room (BCD)
 ; Or, on the way to a bonus room, the picture that is shown before it (no BCD number); its first digit is $a.

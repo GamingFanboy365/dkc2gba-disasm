@@ -116,9 +116,13 @@ def parse(group, text):
     return ops
 
 
+def names_of(group):
+    return list(group.palettes) + [p for p in (group.own, group.second) if p]
+
+
 def look_of(group):
-    names = list(group.palettes) + ([group.own] if group.own else [])
-    tags = [0x80 | table.FIXED.index(p) for p in group.palettes] + ([0] if group.own else [])
+    names = names_of(group)
+    tags = [0x80 | table.FIXED.index(p) for p in group.palettes] + ([0] if group.own else []) + ([0x40] if group.second else [])
     return lib.Look(table.COLOURS, [table.PALETTES[p][0] for p in names], tags, group.threshold, group.scale,
                     group.cost, group.line, group.outline, names.index(group.last) if group.last else None,
                     group.scales,
@@ -249,7 +253,7 @@ def main():
                 if arg not in used:
                     used[arg] = sum(1 for f in order if f["group"] == g.name and f["script"] == sname) + 1
                     rec = {"group": g.name, "script": sname, "label": "Frame_Dkc2_%s_%s_%d" % (g.name, sname, used[arg]),
-                           "layers": [list(x) for x in arg], "palettes": list(g.palettes) + ([g.own] if g.own else [])}
+                           "layers": [list(x) for x in arg], "palettes": names_of(g)}
                     frames[g.name, arg] = rec
                     order.append(rec)
                     layers = [(layer_pixels(la), la[0]) for la in arg]

@@ -34,6 +34,7 @@ Dkc2_SpawnBonusRoom:
 	ld [wBonusStars], a
 	ld [wBonusGoal], a
 	ld [wBonusGoalAttr], a ; also wKrockGroup
+	ld [wSecondPalette], a
 	ld a, [sLevelObjState + $fe]
 	cp DKC2_ROPES_STATE
 	ret nz
