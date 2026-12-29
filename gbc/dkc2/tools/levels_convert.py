@@ -27,12 +27,13 @@ LOOK = "--look"  # option: as if there were 256 more banks, to see what rooms lo
 # banks for tiles, blocks, terrain and maps
 RUNS = [(0xCD, 0xDF), (0x76, 0x7D), (0x90, 0x9F), (0x81, 0x8A), (0xB0, 0xCB), (0xA6, 0xAE), (0xE6, 0xEB)]
 WINDOW = 24, 21                         # tiles kept in VRAM around the screen (levels.inc)
-HIGH = "--8mib"  # option: a ROM of 8 MiB, where all rooms but those of LOW_ROOMS are in the upper half
+HIGH = "--8mib"  # option: a ROM of 8 MiB, where rooms that find no place in the lower half are in the upper one
 UPPER_HALF = 0x100, 0x1FF
-LOW_ROOMS = set(range(1, 7)) | set(range(65, 81))
+LOWER_BANKS = 86                        # of the 96 in RUNS: so much goes there by the estimate, the rest is lost in gaps
 PLACES = 255                            # VRAM tiles for them in each VRAM bank
 MAX_TILES = 4095
 LIMITS = 0.9, 1.3, 1.9, 2.7, 4          # how much alike two tiles must be to become one; the first that gives few enough
+EDGES = 5000, 4600, 4200                # too many tiles: so many are left before that, if they can be merged into few enough
 MAX_BLOCKS = 4096                       # a map layer and one row more (BELOW_MAP) fill one bank of WRAM
 MAX_ROWS = 511                          # wMapRows (levels.inc)
 ENTRY, STAR_BARREL, WATER = 3, 14, 44   # actor classes
@@ -82,10 +83,11 @@ class Level:
     def __init__(self, n):
         self.n = n
         self.room = Room(Rom(), n)
-        self.flat, front = picture.flat_picture(self.room)
+        self.flat, front, own = picture.flat_picture(self.room)
         self.height, self.width = self.flat.shape[:2]
         h, w = self.height // 8, self.width // 8
         self.front = front.reshape(h, 8, w, 8).mean((1, 3)) > 0.4
+        self.own = picture.cut(own[..., None]).reshape(h, w, 64)
         if (self.height // 32 + 1) * (self.width // 32) > MAX_BLOCKS or self.height // 32 > MAX_ROWS:
             raise SystemExit("room %d: %dx%d blocks, more than %d" % (n, self.width // 32, self.height // 32, MAX_BLOCKS))
         # the engine sorts the objects of a tall room into squares of 128 pixels, of others into columns of 64
@@ -228,12 +230,17 @@ class TooMany(Exception):
 class Theme:
     """Rooms that the GBA game draws with the same tiles and palettes. Here they share palettes, tiles and blocks."""
 
-    def __init__(self, levels):
+    def __init__(self, levels, edges=None):
+        """edges: at most so many different tiles before those that look alike become one (picture.fewer_edges)"""
         self.levels, rooms = levels, [lv.n for lv in levels]
         cut, self.sizes = [], []
         for lv in self.levels:
             t = picture.cut(lv.flat)
             self.sizes.append(t.shape[:2])
+            if edges:
+                some, limit = picture.fewer_edges(t.reshape(-1, 64, 3), lv.own.reshape(-1, 64), edges)
+                print("room %d: other background behind the edges of the playfield, differs by up to %.0f" % (lv.n, limit))
+                t = some.reshape(t.shape)
             cut.append(np.concatenate([t.reshape(-1, 192), lv.front.reshape(-1, 1)], 1))
         u, inv, count = np.unique(np.concatenate(cut), axis=0, return_inverse=True, return_counts=True)
         pals, idx, pal_of, limit = picture.reduce(u[:, :-1].reshape(-1, 64, 3), count, u[:, -1] > 0,
@@ -273,6 +280,16 @@ class Theme:
         return out
 
 
+def fewer(levels):
+    """A Theme for a room that has too many tiles"""
+    for most in EDGES:
+        try:
+            return Theme(levels, most)
+        except TooMany as e:
+            why = str(e)
+    raise SystemExit(why)
+
+
 def make_themes(rooms):
     """One Theme for the rooms, or more if they have too many tiles for one: then the largest gets its own"""
     todo, out = [sorted((Level(n) for n in rooms), key=lambda lv: lv.width * lv.height)], []
@@ -282,7 +299,8 @@ def make_themes(rooms):
             out.append(Theme(levels))
         except TooMany as e:
             if len(levels) == 1:
-                raise SystemExit(str(e))
+                out.append(fewer(levels))
+                continue
             todo += [levels[:-1], levels[-1:]]
     return out
 
@@ -349,6 +367,16 @@ def heated(colour, step):
     return tuple((h * (HEAT_STEPS - step) + c * step) // HEAT_STEPS for h, c in zip(hot, under_water(colour)))
 
 
+def choose_half(groups, rooms):
+    """The lower half of the ROM takes themes in the order of `rooms` until it is full; the others go to the upper one"""
+    used = 0
+    for g in sorted(groups, key=lambda g: min(rooms.index(lv.n) for lv in g.levels)):
+        size = len(g.tiles) + len(g.blocks) + 2 * sum(lv.block_map.size for lv in g.levels)     # packed maps are smaller
+        size = size / BANK + sum(len(p) for lv in g.levels for p in lv.parts()) / 255
+        g.high = LOOK in sys.argv or HIGH in sys.argv and used + size > LOWER_BANKS
+        used += 0 if g.high else size
+
+
 def main():
     out, rooms = sys.argv[1], [int(a) for a in sys.argv[2:] if a not in (LOOK, HIGH)]
     if HIGH in sys.argv or LOOK in sys.argv:
@@ -359,8 +387,7 @@ def main():
     with ProcessPoolExecutor(3) as pool:
         groups = [g for some in pool.map(make_themes, themes(rooms)) for g in some]
     levels = sorted((lv for g in groups for lv in g.levels), key=lambda lv: lv.n)
-    for g in groups:
-        g.high = LOOK in sys.argv or HIGH in sys.argv and not {lv.n for lv in g.levels} & LOW_ROOMS
+    choose_half(groups, rooms)
     # terrain types: as many rooms as fit share a bank. A split room has two, one after the other
     banks, pairs, half = [], [], {}
     for lv in sorted(levels, key=lambda lv: not lv.split):
