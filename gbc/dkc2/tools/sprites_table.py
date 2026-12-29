@@ -315,8 +315,8 @@ GROUPS = [
     Group("Puftup", 326, ["BROWN"], {
         "Swim": "h:PUFTUP s:9 | 2:0-12/2", "Turn": "h:PUFTUP s:4 3:0-5 flip ! >Swim",
         "Inflate": "h:PUFTUP_BIG s:5 1:0-10/2 1:11 !", "Deflate": "h:PUFTUP s:5 1:11,10-0/2 ! >Swim",
-        "Burst": "h:PUFTUP_BIG s:3 1:10,8,10,11 !", "Defeated": "s:4 0:0-3",
-        "Spine": "h:PUFTUP_SPINE s:3 4:0-7",
+        "Burst": "h:PUFTUP_BIG s:3 | 1:10,8,10,11", "Defeated": "s:4 0:0-3",
+        "Spine": "h:PUFTUP_SPINE s:3 | 4:0-7",
     }, own="GREY", letters=("DbbTTDsWsssWWbW", {}), cost=9, line=8, outline=True, cls="Puftup"),
     Group("Kannon", 311, ["BROWN", "YELLOW"], {
         "Idle": "h:KANNON s:10 | 0:0-2,1", "FireBall": "h:KANNON s:3 2:0-10/2 ! 2:8,6 >Idle",
@@ -381,14 +381,15 @@ GROUPS = [
     # the head on the barrel that calls the Krockheads, and the numbers on the barrels that turn
     Group("KrockheadBarrel", 31, ["BROWN"], {"Stand": "h:CRATE | 0:0&b300/0:0", "Lit": "h:CRATE | 0:0&b300/0:2"},
           own="GREEN", letters=WOOD, cost=6, cls="KrockheadBarrel", dy=GROUND),
-    Group("BarrelSign", 268, [], {"Digit": "0:0-4", "Free": "b275/0:0"}, own="GREY", letters=("GGGGGGGGGGswwWW", {}), outline=True, cls="RotatableBarrel"),
+    Group("BarrelSign", 268, ["YELLOW"], {"Digit": "0:0-4"}, letters=("DDDDggggggyyyyy", {}), outline=True, cls="RotatableBarrel"),
     Group("RattlyBarrel", 44, ["BROWN"], {"Stand": "h:CANNON | 0:0&b272/0:0@0,-12"}, own="GREEN", letters=WOOD, cost=6, cls="AnimalBarrel"),
     Group("Frog", 149, [], {"Hop": "s:7 | 0:0,3-13/2", "Turn": "s:3 1:0,1 flip ! >Hop"}, own="GREEN", letters=("DnnnNNWWWWWWWWW", {}),
           cls="AmbientCritter", note="decoration", dy=GROUND),
     Group("Kudgel", 242, ["BROWN"], {
         "Raise": "s:5 1:0-2&b243/1:0-2@0,0 s:26 1:2&b243/1:2@0,0 s:5 1:1,0&b243/1:1,0@0,0 !",
         "Swing": "s:3 0:0-10&b243/0:0-10@0,0 !", "Landed": "s:2 2:1,2,0&b243/2:1,2,0@0,0 !",
-        "Hop": "s:7 2:0,2,1&b243/2:0,2,1@0,0", "Knocked": "s:5 | 3:0,1&b243/3:0,1@0,0", "Fall": "s:7 | 4:0,1&b243/4:0,1@0,0",
+        "Hop": "s:7 2:0,2,1&b243/2:0,2,1@0,0",
+        "Drop": "s:15 | 2:1&b243/2:1@0,0", "Knocked": "s:5 | 3:0,1&b243/3:0,1@0,0", "Fall": "s:7 | 4:0,1&b243/4:0,1@0,0",
     }, own="GREY", letters=("1111111111bbTbw", {}), scales={"1": ("Gsw", 0.34, 0.86)}, cost=16, line=8, cls="Kudgel", dy=GROUND),
 
     # dkc2/objects_kleever.asm shows most of these picture by picture, without the scripts
@@ -425,7 +426,7 @@ GROUPS = [
     # only the Kong whose head is on it gets in
     Group("DiddyBarrel", 44, ["BROWN", "RED", "YELLOW"], {"Up": "h:KONGBARREL | 0:0&b298/0:0@0,-10", "DownRight": "h:KONGBARREL | 0:6&b298/0:0@0,-10"},
           letters=WOOD, cost=12, line=8, cls="DiddyBarrel"),
-    Group("DixieBarrel", 44, ["BROWN", "PINK", "YELLOW"], {"Up": "h:KONGBARREL | 0:0&b299/0:0@0,-10", "DownRight": "h:KONGBARREL | 0:6&b299/0:0@0,-10"},
+    Group("DixieBarrel", 44, ["BROWN", "PINK", "YELLOW"], {"Up": "h:KONGBARREL | 0:0&b299/0:0@0,-10", "DownRight": "h:KONGBARREL | 0:6&b299/0:0@0,-10", "Down": "h:KONGBARREL | 0:8&b299/0:0@0,-10"},
           letters=WOOD, cost=12, line=8, cls="DixieBarrel"),
     Group("InvincibilityBarrel", 269, ["BROWN"], {"Stand": "h:CANNON | 0:0"}, letters=WOOD,
           cls="InvincibilityBarrel"),

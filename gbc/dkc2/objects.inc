@@ -11,11 +11,16 @@ DEF SCALED EQUS "* SCALE_NUM / SCALE_DEN"
 ; Banks of this part
 DEF DKC2_OBJ_CODE_BANK  EQU $8c ; enemies
 DEF DKC2_OBJ_ITEM_BANK  EQU $8d ; items, barrels, targets
+DEF DKC2_OBJ_WORLD3_BANK EQU $e0 ; enemies of World 3
 DEF DKC2_OBJ_DATA_BANK  EQU $fa ; object lists and initialiser lists
 
 ; State byte of a level object whose initialiser list is in bank $FA.
 ; DKC1's lists use $80 (bananas), $90 (group) and $b0 (list in bank $0E).
 DEF DKC2_OBJ_STATE EQU $a0
+; Added to the list's address in such a record: the list is in bank $E5 and
+; starts with the address of another one in bank $FA that is applied before it.
+DEF DKC2_OBJ_MORE EQU $8000
+DEF DKC2_OBJ_MORE_BANK EQU $e5
 ; State byte of the ropes of a room, level object 255 (objects_ropes.asm), and
 ; of the record of a bonus room, 254 (objects_bonus.asm)
 DEF DKC2_ROPES_STATE EQU $e0
@@ -46,6 +51,9 @@ DEF KROOK_AIM   EQU D2_B
 DEF KROOK_PAUSE EQU D2_B + 1
 DEF KANNON_SHOTS EQU D2_A
 DEF KONGBARREL_DIXIE EQU $2e
+; barrels that turn (dkc2/objects_world3.asm), in the place of the animation
+DEF CANNON_SECONDS EQU $23 ; left, shown above it
+DEF CANNON_LIMIT   EQU $25 ; that it starts with
 
 ; Counters. DKC2 has none of DKC1's animal tokens, whose counters are kept from
 ; level to level and cleared by a new game: these take their place.
@@ -64,6 +72,8 @@ DEF wBonusLeft      EQU $c33d ; enemies or stars to get before the Kremkoin show
 DEF wKrowEggs       EQU $c33e ; Krow's eggs that fall or roll
 DEF wKrowBeaten     EQU $c33f ; not 0: the fight is over
 DEF wBonusStars     EQU wKrowEggs ; attributes of a star's sprite in a room full of them, else 0
+DEF wKrockGroup     EQU wKrowEggs ; Krockhead Klamber: the group of heads that was called last, 0: none
+DEF wKrockTime      EQU wKrowBeaten ; frames / 2 since then
 DEF wVBlanks        EQU $c34c ; counts the pictures shown, also while the game is too slow for one each
 DEF wBonusSeconds   EQU $c34d ; left in the bonus room (BCD)
 ; Or, on the way to a bonus room, the picture that is shown before it (no BCD number); its first digit is $a.
@@ -119,7 +129,7 @@ DEF THROW_WEB        EQU 5 ; Squitter's web, Squawks's egg: gone after a hit
 DEF ANIMAL_SQUITTER EQU $18
 DEF ANIMAL_RATTLY   EQU $38
 DEF ANIMAL_SQUAWKS  EQU $48
-DEF ANIMAL_OPEN EQU D2_A     ; not 0: it is in a crate
+DEF ANIMAL_OPEN EQU D2_A     ; bit 0: it is in a crate; bit 1: in a barrel; 0: stays in this room; $80: does not
 DEF SIGN_LEFT   EQU D2_A + 1 ; no-animal sign: not 0 = the way leads to the left
 DEF SIGN_TOP    EQU D2_B + 1 ; from this Y on (one byte)
 DEF SIGN_REACH  EQU $2e      ; (word) and so far to the right of it
@@ -205,6 +215,13 @@ MACRO knock_player ; X speed, Y speed
 	ld a, HIGH(\2)
 	ldh [hTempY + 1], a
 	call Dkc2_KnockPlayerBack
+ENDM
+
+; A box in front of an object for W3_StrikeBox: left, right, top, bottom, with
+; the player's size (half of 14 pixels, 24 high) and $80 added
+MACRO strike_box ; left, right, top, bottom
+	ASSERT (\1) >= -121 && (\2) <= 120 && (\4) <= 103
+	db (\1) - 7 + $80, (\2) + 7 + $80, (\3) + $80, (\4) + 24 + $80
 ENDM
 
 ; carry = Dixie leads (the engine's Diddy)

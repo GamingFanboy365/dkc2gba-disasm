@@ -198,10 +198,109 @@ Init_PuftupRise::
 	obj_byte D2_TIMER, 200
 	obj_end
 
-; D2_A = angle, D2_B = speed
+; D2_A = angle, OBJ_XVEL and OBJ_TARGET_XVEL = speed, CIRCLE_RADIUS ($3a), and
+; for a part of a circle ARC_MIN ($2e) and ARC_MAX ($30) (objects_world3.asm)
 Init_ZingerCircle::
 	obj_include Init_Zinger
-	obj_handler Dkc2_ZingerCircle
+	obj_handler W3_Circle
+	obj_end
+
+Init_RedZingerCircle::
+	obj_include Init_RedZinger
+	obj_handler W3_Circle
+	obj_end
+
+Init_ZingerArc::
+	obj_include Init_Zinger
+	obj_handler W3_Arc
+	obj_end
+
+Init_RedZingerArc::
+	obj_include Init_RedZinger
+	obj_handler W3_Arc
+	obj_end
+
+Init_FlitterCircle::
+	obj_include Init_Flitter
+	obj_handler W3_Circle
+	obj_byte $3b, 1 ; CIRCLE_TURNS
+	obj_end
+
+; up and down, looks at the player
+Init_FlitterUpDown::
+	obj_include Init_Flitter
+	obj_handler Dkc2_FlyerFacingPlayer
+	obj_end
+
+; ---- World 3 (dkc2/objects_world3.asm)
+
+; D2_A = walking speed
+Init_Kutlass::
+	obj_include Init_Walker
+	init_enemy KUTLASS, W3_Kutlass, Dkc2_TouchSpikyEnemy
+	obj_end
+
+Init_Spiny::
+	obj_include Init_Walker
+	init_enemy SPINY, Dkc2_Walker, Dkc2_TouchSpiny
+	obj_end
+
+; D2_A = W3_KloakPath*
+Init_Kloak::
+	obj_include Init_Flyer
+	init_enemy KLOAK, W3_Kloak, W3_TouchKloak
+	obj_byte OBJ_FLAGS, $01
+	obj_byte OBJ_COLLISION, $00
+	obj_word OBJ_XACCEL, $0008
+	obj_word OBJ_YACCEL, $0008
+	obj_end
+
+; The chests it throws
+Init_KloakChestCannonball::
+	obj_include Init_Chest
+	obj_byte D2_A, 1
+	obj_byte D2_B, CHEST_CANNONBALL
+	obj_end
+
+Init_KloakChestBalloon::
+	obj_include Init_Chest
+	obj_byte D2_A, 1
+	obj_byte D2_B, CHEST_GREEN_BALLOON
+	obj_end
+
+; D2_A = 1: its spines fly diagonally
+Init_PuftupBurst::
+	obj_include Init_Puftup
+	obj_handler W3_PuftupWait
+	obj_end
+
+Init_ShuriWait::
+	obj_include Init_Shuri
+	obj_handler W3_ShuriWait
+	obj_word OBJ_ANIM, OBJGFX_SHURI_WAIT
+	obj_byte OBJ_PALETTE, OBJGFX_SHURIRED_PAL
+	obj_end
+
+Init_Glimmer::
+	obj_byte OBJ_FLAGS, $11
+	obj_byte OBJ_LAYER, $02
+	obj_handler W3_Glimmer
+	obj_word OBJ_XACCEL, $0040
+	obj_word OBJ_YACCEL, $0040
+	obj_word OBJ_ANIM, OBJGFX_GLIMMER_FOLLOW
+	obj_byte OBJ_PALETTE, OBJGFX_GLIMMER_PAL
+	obj_end
+
+Init_Frog::
+	obj_byte OBJ_FLAGS, $11
+	obj_byte OBJ_LAYER, $02
+	obj_word OBJ_XACCEL, $0100
+	obj_word OBJ_YACCEL, $0080
+	obj_word OBJ_TARGET_YVEL, $07ff
+	obj_handler Dkc2_Walker
+	obj_byte OBJ_PALETTE, OBJGFX_FROG_PAL
+	obj_word OBJ_ANIM, OBJGFX_FROG_WALK
+	obj_byte D2_CLASS, D2CLASS_FROG
 	obj_end
 
 ; D2_A = frames the water stays cool, D2_B = side he throws to
@@ -230,6 +329,25 @@ Init_Krockhead::
 Init_KrockheadSnapper::
 	obj_include Init_Krockhead
 	obj_byte OBJ_PALETTE, PAL_DKC2_ORANGE
+	obj_end
+
+; D2_A = its group, D2_B = frames it stays / 2
+Init_KrockheadCalled::
+	obj_include Init_Krockhead
+	obj_byte OBJ_FLAGS, $01
+	obj_handler W3_KrockheadHidden
+	obj_end
+
+; D2_A = its group, D2_B = frames its lamp is lit / 2
+Init_KrockheadBarrel::
+	obj_byte OBJ_FLAGS, $11
+	obj_handler W3_KrockheadBarrel
+	obj_touch W3_TouchKrockheadBarrel
+	obj_byte OBJ_COLLISION, $02
+	obj_byte OBJ_LAYER, $02
+	obj_byte OBJ_HITBOX, HITBOX_DKC2_CRATE
+	obj_word OBJ_ANIM, OBJGFX_KROCKBARREL_ANIM
+	obj_byte OBJ_PALETTE, OBJGFX_KROCKBARREL_PAL
 	obj_end
 
 Init_Balloon::
@@ -316,6 +434,10 @@ Init_Squitter::
 	init_animal ANIMAL_SQUITTER, OBJGFX_SQUITTER_STAND, OBJGFX_SQUITTER_PAL, HITBOX_DKC2_SQUITTER, 0
 Init_Rattly::
 	init_animal ANIMAL_RATTLY, OBJGFX_RATTLY_IDLE, OBJGFX_RATTLY_PAL, HITBOX_DKC2_RATTLY, 0
+Init_Squawks::
+	init_animal ANIMAL_SQUAWKS, OBJGFX_SQUAWKS_ANIM, OBJGFX_SQUAWKS_PAL, HITBOX_DKC2_SQUAWKS, 0
+Init_RattlyBarrel::
+	init_animal ANIMAL_RATTLY, OBJGFX_RATTLYBARREL_ANIM, OBJGFX_RATTLYBARREL_PAL, HITBOX_DKC2_CANNON, 2
 Init_Enguarde::
 	init_animal $28, Anim_PlayerEnguarde_1, $12, $30, 0
 
@@ -365,6 +487,18 @@ Init_Kleever::
 	obj_byte OBJ_PALETTE, OBJGFX_KLEEVER_PAL
 	obj_word OBJ_FRAME, OBJGFX_KLEEVER_FRAME
 	obj_byte $3a, $ff ; KL_LAYOUT
+	obj_end
+
+; Kudgel, from the start of the level on (dkc2/objects_kudgel.asm)
+Init_Kudgel::
+	obj_byte OBJ_FLAGS, $11
+	obj_handler W3_Kudgel
+	obj_touch W3_TouchKudgel
+	obj_byte OBJ_COLLISION, OBJGFX_KUDGEL_MASK
+	obj_byte OBJ_LAYER, $01
+	obj_byte OBJ_HITBOX, OBJGFX_KUDGEL_BOX
+	obj_byte OBJ_PALETTE, OBJGFX_KUDGEL_PAL
+	obj_word OBJ_ANIM, OBJGFX_KUDGEL_FALLS
 	obj_end
 
 ; TARGET_PRIZES (D2_A) = Dkc2_Prizes_*
@@ -459,6 +593,12 @@ Init_OpenWay::
 	obj_touch Dkc2_TouchOpenWay
 	obj_end
 
+; in the air, above a barrel that shoots there
+Init_WayAbove::
+	obj_include Init_Wall
+	obj_touch Dkc2_TouchWayAbove
+	obj_end
+
 Init_Wall::
 	obj_byte OBJ_FLAGS, $01
 	obj_byte OBJ_COLLISION, $28
@@ -497,6 +637,18 @@ Init_BarrelCannon::
 	obj_word OBJ_YACCEL, $0073
 	obj_end
 
+; turns with LEFT and RIGHT: CANNON_LIMIT, CANNON_SECONDS
+Init_TurnBarrel::
+	obj_include Init_BarrelCannon
+	obj_touch W3_TouchTurnBarrel
+	obj_end
+
+; turns to and fro: CANNON_ARC ($23), CANNON_SPIN ($24), CANNON_REST ($25)
+Init_SpinBarrel::
+	obj_include Init_BarrelCannon
+	obj_touch W3_TouchSpinBarrel
+	obj_end
+
 ; its picture stays: CANNON_OPTIONS bit 4
 Init_ArrowBarrel::
 	obj_include Init_BarrelCannon
@@ -525,6 +677,17 @@ Init_Bananas::
 ; What the lists of the rooms point to. The lists themselves: dkc2/levels_data.asm
 INCLUDE "build/gen/objects/levels.inc"
 
+; What single objects have besides one of the lists above
+SECTION "DKC2 more object data bank number", ROMX[$4000], BANK[DKC2_OBJ_MORE_BANK]
+	db DKC2_OBJ_MORE_BANK
+SECTION "DKC2 more object data", ROMX, BANK[DKC2_OBJ_MORE_BANK]
+INCLUDE "build/gen/objects/more.inc"
+
+; The objects of World 3's rooms; the others: dkc2/levels_data.asm
+SECTION "DKC2 level objects of World 3", ROMX, BANK[$e4]
+INCLUDE "build/gen/objects/lists_3.inc"
+
 IF DEF(DKC2_OBJECTS_TEST)
+SECTION "DKC2 test objects", ROMX, BANK[$fa]
 INCLUDE "dkc2/objects_test.inc"
 ENDC

@@ -39,6 +39,10 @@ ENDM
 	enemy_anims PUFTUP
 	enemy_anims KANNON
 	enemy_anims MININECKY
+	enemy_anims KUTLASS
+	enemy_anims SPINY
+	enemy_anims KLOAK
+	enemy_anims FROG
 
 ; OBJ_ANIM = script a / 2 of the object's class (0 walk, 2 turn, 4 defeated).
 ; Zero flag set if there is none; then nothing changes.
@@ -158,6 +162,19 @@ Dkc2_TouchSoftEnemy::
 	ret nc
 	rst_farcall BouncePlayer
 	jr Dkc2_Defeat
+
+; A boss a jump does nothing to but throw the player up again. bc = the boss,
+; the player touches it.
+Dkc2_BounceOrHurt::
+	call Dkc2_GetPlayerHit
+	cp HIT_STOMP
+	jr nz, .hurt
+	rst_farcall BouncePlayer
+	ret
+
+.hurt:
+	rst_farcall HurtPlayer
+	ret
 
 ; Carry = the player defeats the enemy; if not, he may have been hurt.
 ; Enguarde defeats what he faces, as in DKC1 (Fish_HandleContact).
@@ -569,6 +586,9 @@ Dkc2_KaboingScriptJ::
 	kaboing_jump 896, 48
 	kaboing_jump 1344, 56
 	kaboing_loop Dkc2_KaboingScriptJ
+Dkc2_KaboingScriptK:: ; class 134: 140 pixels far, 80 high
+	kaboing_jump 1170, 33
+	kaboing_loop Dkc2_KaboingScriptK
 
 
 ; ---------------------------------------------------------------------------
@@ -1471,7 +1491,7 @@ ENDC
 
 ; Target speeds and accelerations towards the point in D2_A, D2_B: $200 on the
 ; straight line, reached in 16 frames.
-Dkc2_AimAtTarget:
+Dkc2_AimAtTarget::
 	field D2_A
 	ld d, h
 	ld e, l

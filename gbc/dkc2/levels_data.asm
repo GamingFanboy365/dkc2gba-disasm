@@ -44,7 +44,7 @@ DKC2_LevelObjects_Room\1::
 		SHIFT
 	ENDR
 ENDM
-	no_objects_yet 013, 014, 015, 016, 017, 018, 019, 096, 097, 098, 099, 100, 101, 102, 103, 104, 105, 106, 107, 108, 168
+	; no_objects_yet 020, ... (none at the moment)
 
 SECTION "DKC2 level data", ROMX[$4000], BANK[LEVEL_DATA_BANK]
 

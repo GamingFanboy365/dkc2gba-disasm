@@ -1729,6 +1729,35 @@ Player_TeamFly:: ; flying to the partner: nothing touches the leader
 	rst_farcall Kong_TeamFly
 	jp HurtKong_RunAway.common_update
 
+; Kudgel has shaken the ground (dkc2/objects_kudgel.asm): what the Kong carries
+; drops, and he cannot move.
+Player_SetStunned::
+	ld a, [wPlayer + PLAYER_HOLD_KIND]
+	cp $01
+	jr nz, .no_barrel
+	ld hl, wPlayer + PLAYER_HELD_OBJECT
+	push bc
+	ld a, [hli]
+	ld b, [hl]
+	ld c, a
+	call Barrel_PutDown
+	pop bc
+.no_barrel:
+	xor a
+	ld [wPlayer + PLAYER_HOLD_KIND], a
+	ld hl, wPlayer + OBJ_BANK
+	ld a, BANK(Player_Stunned)
+	ld [hli], a
+	ld a, LOW(Player_Stunned)
+	ld [hli], a
+	ld [hl], HIGH(Player_Stunned)
+	ld a, $19
+	jp SetPlayerAnimation
+
+Player_Stunned::
+	rst_farcall W3_PlayerStunned
+	jp Kong_FinishState
+
 	ds ($4cff - $4aff) - (@ - Player_OnGround), $00
 
 ELSE

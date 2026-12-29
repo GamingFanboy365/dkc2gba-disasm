@@ -2,11 +2,28 @@
 
 ; Applies the initialiser list hl of a level object that is neither bananas
 ; nor a group: from bank $FA for DKC2's (state $a0, a = $20 here), else $0E.
+; With DKC2_OBJ_MORE: first the one in bank $FA it names, then its own fields.
 Dkc2_InitLevelObject::
 	cp DKC2_OBJ_STATE & $30
+	ld a, $0e
+	jr nz, .got_bank
+	bit 7, h
 	ld a, DKC2_OBJ_DATA_BANK
 	jr z, .got_bank
-	ld a, $0e
+	res 7, h
+	ld a, DKC2_OBJ_MORE_BANK
+	ld [rROMB0], a
+	ld a, [hli]
+	ld e, a
+	ld a, [hli]
+	push hl
+	ld h, a
+	ld l, e
+	ld a, DKC2_OBJ_DATA_BANK
+	ld [rROMB0], a
+	call ApplyObjInit
+	pop hl
+	ld a, DKC2_OBJ_MORE_BANK
 .got_bank:
 	ld [rROMB0], a
 	jp InitObject

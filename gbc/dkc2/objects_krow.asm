@@ -890,6 +890,31 @@ Dkc2_KrowPrize::
 	inc [hl]
 	jp Krow_Draw
 
+; Kudgel's: from the top of the picture to where the Kong can reach it
+Dkc2_SpawnKudgelPrize::
+	call Dkc2_NewBossPrize
+	ret c
+	set_state Dkc2_KudgelPrize
+	field OBJ_X
+	ldh a, [hCameraX]
+	add a, 80
+	ld [hli], a
+	ldh a, [hCameraX + 1]
+	adc a, $00
+	ld [hl], a
+	field OBJ_Y
+	ldh a, [hCameraY]
+	ld [hl], a
+	ret
+
+Dkc2_KudgelPrize::
+	field OBJ_Y
+	ld a, [hl]
+	cp 150 - 14
+	jp nc, Krow_Draw
+	inc [hl]
+	jp Krow_Draw
+
 Dkc2_TouchKrowPrize::
 	ld hl, hContactObject
 	ld a, [hli]
