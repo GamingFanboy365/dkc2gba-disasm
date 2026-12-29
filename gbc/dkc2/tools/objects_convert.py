@@ -55,7 +55,12 @@ OTHERS = {
 # classes without a handler here yet
 KINDS = {2: "BONUS_STARS", 3: "BONUS_DEFEAT", 4: "BONUS_FIND"}     # of bonus rooms
 CROWDED = (70, 73, 81, 90)              # bonus rooms with so many sprites that the two lines of text show one after the other
-MISSING = {23: "Rattly", 65: "no-animal sign", 168: "message scroll"}
+MISSING = {168: "message scroll"}
+# parameter 0 of animal crates and signs (4 = the purple parrot, in no room of these worlds)
+CRATES = {0: "ObjInit_AnimalCrate_2", 1: "Init_CrateRattly", 2: "ObjInit_AnimalCrate_4", 3: "Init_CrateSquawks", 5: "Init_CrateSquitter"}
+SIGNS = {0: "Rambi", 1: "Rattly", 2: "Enguarde", 3: "Squawks", 5: "Squitter"}
+PRIZES = {0: "CHEST_RED_BALLOON", 1: "CHEST_GREEN_BALLOON", 2: "CHEST_BUNCH", 3: "CHEST_BANANA_COIN"}
+#   parameter 1 of signs; the other numbers are in no room of these worlds, and stop the converter
 
 
 def s16(d, a):
@@ -364,10 +369,16 @@ class Converter:
         elif cls == 41:
             simple("Init_Hook")
         elif cls == 61:
-            if p[0] == 1:
-                self.missing["Rattly's crate"] += 1
-                return
-            simple("ObjInit_AnimalCrate_4" if p[0] == 2 else "ObjInit_AnimalCrate_2")
+            simple(CRATES[p[0]])
+        elif cls in (23, 24, 27):
+            if cls != 24:                             # Enguarde floats
+                y = self.on_ground(name, x, y)
+            self.add(name, x, y, {23: "Init_Rattly", 24: "Init_Enguarde", 27: "Init_Squitter"}[cls], *self.look(right))
+        elif cls == 65:
+            # NoAnimalSign_Update has limits for room 87, where there are other ways above and to the right of the sign
+            limits = [("obj_byte", "SIGN_TOP", 153), ("obj_word", "SIGN_REACH", 369 - x)] if self.room.n == 87 else []
+            self.add(name, x, y, "Init_Sign" + SIGNS[p[0]], ("obj_byte", "D2_B", PRIZES[p[1]]),
+                     ("obj_byte", "SIGN_LEFT", int(right)), *limits)
         elif cls == 68:
             simple("Init_InvincibilityBarrel")
         elif cls == 203:
@@ -504,15 +515,20 @@ class Converter:
             rest = aim = p[1] * 2
             turn, options, coast, lock = 7, 0x08, p[2], p[3]
             if aim == 0:                              # rises 78 pixels after that, 112 with the GBA's gravity of $38
-                coast += 5
+                coast += 6
         elif cls == 35:                               # turns to its aim and shoots
             rest, aim, coast, lock = p[10] * 2, p[11] * 2, p[12], p[13]
             turn, options = 2, 0x08                   # GBA: a 16th in |p9| = 10 frames, 1.6 here
+            if aim in (4, 12) and coast < 60:         # as above: falls 122 pixels in 28 frames, on the GBA in 33
+                coast += 5
         else:                                         # waits for the jump button
             rest, aim, coast, lock = p[11] * 2, p[12] * 2, p[13], p[14]
             turn, options = 7, 0
             if p[8] == 2:                             # swings between the two
                 options, turn = 0x40, max(1, p[9] // 16)
+            elif p[8] == 3:                           # turns round and round with a Kong inside, p9 / 256 of a 16th a frame
+                rest = aim = p[10] * 2
+                options, turn = 0x20, round(p[9] / 16) & 255
             if p[1] == 5:                             # moves along X with a Kong inside
                 options |= 0x02
                 move = [("obj_word", "OBJ_TARGET_XVEL", speed(p[7])), ("obj_word", "RANGE_MINUS", 0),
@@ -520,7 +536,7 @@ class Converter:
             elif p[1]:
                 self.report.append("%s at %d,%d: moves in a way not made here (%d)" % (name, x, y, p[1]))
         # the engine gives both axes the whole speed when it shoots at 45 degrees
-        v = round(full * 0.707) if aim % 4 == 2 and options != 0x40 else full
+        v = round(full * 0.707) if aim % 4 == 2 and options not in (0x20, 0x40) else full
         camera = {0: 0x8650, 4: 0x731E, 8: 0x0A50, 12: 0x731E + 0x64}.get(aim, 0x731E if aim < 8 else 0x7381)
         base = "Init_BarrelCannon"
         if cls in (38, 70, 71):                       # pictures to the right are turned round for the left
@@ -531,7 +547,9 @@ class Converter:
         self.add(name, x, y, base,
                  ("obj_byte", "CANNON_OPTIONS", options), ("obj_byte", "CANNON_AIM", (rest << 4 | aim) & 255),
                  ("obj_byte", "CANNON_TURN_SPEED", turn), ("obj_word", "CANNON_LAUNCH_SPEED", v),
-                 ("obj_byte", "CANNON_COAST_TIME", coast), ("obj_byte", "CANNON_LOCK_TIME", lock),
+                 ("obj_byte", "CANNON_COAST_TIME", coast), 
+                 # Player_Launched counts it down before it looks: with 0 he could not be steered in the whole flight
+                 ("obj_byte", "CANNON_LOCK_TIME", max(lock, 1)),
                  ("obj_word", "CANNON_CAMERA", camera), *move)
 
     # ---- bananas

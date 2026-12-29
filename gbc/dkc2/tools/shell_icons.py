@@ -1,7 +1,9 @@
 """The small sprites on the world maps, in the first game's style.
 
 Diddy (head and walk), Cranky, Funky and the Kremling are the first game's own, read from the player's DKC GBC ROM with
-its palettes. Dixie, Wrinkly, Swanky and Klubba are drawn here to go with them: a dark outline, flat colours.
+its palettes. The others follow the way those are made: a head turned to the right, brown fur shading round a bright
+face, a broken dark outline, and a second layer of sprites for more colours. Dixie and Wrinkly have Diddy's face, with
+its animation; what lies over it, Swanky and Klubba are drawn here.
 """
 import numpy as np
 
@@ -9,187 +11,151 @@ BANK = 0x41
 SETS = dict(diddy=0x4820, diddy_walk=0x4C20, cranky=0x4E20, funky=0x5020, kremling=0x5120)    # frames of 4 tiles
 FUNKY_BLACK, KREMLING_JAW = (0x5340, 4), (0x5320, 2)                                           # still parts: tiles
 PALETTES = 0x5380
-DIXIE_PALETTE = 7                                                                             # the ship's in the first game
-DIXIE_COLOURS = (4, 1, 0), (31, 12, 12), (31, 27, 3)                                          # dark, skin, hair
+HAIR_PALETTE = 7                                                                              # the ship's in the first game
+HAIR = (31, 27, 3)                                                                            # Diddy's palette with it for skin
 
-# k dark, s skin, y hair, p pink (a sprite of its own on top, with Funky's palette)
+# In the drawings: b brown fur, d dark, s skin (these three are Diddy's palette); m beret, n its shade; y yellow hair;
+# K black, W white. "," clears, "." keeps the pixel of Diddy's icon.
+# A row of the screen shows ten sprites, all of it forty, so an icon is two sprites with palettes of their own, and only
+# Dixie and Wrinkly have a third on top.
 DIXIE = """
-......kkkkkk....
-....kkppppppk...
-...kppppppppppk.
-..kpppppppppppk.
-..kkkppppppppk..
-..kyykkkkkkkk...
-.kyyykksskssk...
-kyyykksksskssk..
-kyyyksssssssskk.
-kyykkssssssssssk
-kyykkssssssssssk
-.kyykkssssssssk.
-.kyyk.kskkkkkk..
-..kkk..kssssk...
-........kkkk....
+,,,,,,,ddddd,,,,
+,,,,,ddmmmmmdd,,
+,,,,ddmmmmmmmmd,
+,,,dbbmmmmmmmnd,
+,,,dddnnnnnnndd,
+,,dy............
+,dyyd...........
+,dyyd...........
+dyyd............
+dyyd............
+dyyyd...........
+,dyyd...........
+,dyyyd..........
+,,dyyd..........
+,,,dd...........
 ................"""
-DIXIE_TALKS = """
-......kkkkkk....
-....kkppppppk...
-...kppppppppppk.
-..kpppppppppppk.
-..kkkppppppppk..
-..kyykkkkkkkk...
-.kyyykksskssk...
-kyyykksksskssk..
-kyyyksssssssskk.
-kyykkssssssssssk
-kyykkssssssssssk
-.kyykkssssssssk.
-.kyyk.kskkkkkk..
-..kkk.kskkkkk...
-......kkssssk...
-........kkkk...."""
-WALK_BODY = """
-..........kkkk..
-.........kppppk.
-.........kpppppk
-........kkkkkkk.
-.......yyksksk..
-........kksssss.
-.........kkssss.
-.........kkkss..
-........kppkk...
-.......kkppkks..
-.......kkppk.s..
-.......kkkkk....""".split()
-TAILS = ["""
-.kkk............
-kyyykk..........
-.kyyyykkk.......
-..kkyyyyyyk.....
-....kkkyyk......""".split(), """
+WALK = """
+,,,,,,,,,,,,,,,,
+,,,,,,,,,dddd,,,
+,,,,,,,,dmmmmd,,
+,dd,,,,dmmmmmmd,
+dyyddddddnnmmnd,
+,dyyyyyd........
+,,ddyyd.........
+,,,,dd..........
 ................
-..kkk...........
-kkyyykkk........
-kyyyyyyyyyk.....
-.kkkkkyyk.......""".split()]
-LEGS = ["......kkkkkk....|.....kk...kk....|.....ss....sss..".split("|"),
-        "......kkkkk.....|......kk.kk.....|......sss.ss....".split("|"),
-        ".......kkkk.....|........kkk.....|........sss.....".split("|"),
-        "......kkkkk.....|.....kk..kk.....|.....ss..sss....".split("|")]
-
-# k black, s skin, w white
+................
+................
+................
+................
+................
+................
+................"""
 WRINKLY = """
-.....kkkkkk.....
-...kkwwwwwwkk...
-..kwwwwwwwwwwk..
-.kwwwwwwkkkwwk..
-.kwwwwkksssskk..
-kwwwwkssssssk...
-kwwwkkkkkkkkkkk.
-kwwwkskwwkkwwkk.
-kwwkssskwwkkwwk.
-.kwksssskkkskkk.
-.kkksssssssssssk
-..kkssssssssssk.
-..kwkssssssssk..
-...kkksskkkkk...
-.....kkssssk....
-.......kkkk....."""
-WRINKLY_TALKS = """
-.....kkkkkk.....
-...kkwwwwwwkk...
-..kwwwwwwwwwwk..
-.kwwwwwwkkkwwk..
-.kwwwwkksssskk..
-kwwwwkssssssk...
-kwwwkkkkkkkkkkk.
-kwwwkskwwkkwwkk.
-kwwkssskwwkkwwk.
-.kwksssskkkskkk.
-.kkksssssssssssk
-..kkssssssssssk.
-..kwkskkkkkkkk..
-...kkkskkkkk....
-.....kksssssk...
-.......kkkkk...."""
-SWANKY = """
-....kkkkkkkk....
-..kkkkkkkkkkkk..
-.kkkkwwwwkkkkkk.
-.kkkwkkkkkkkkkk.
-.kkkkkkssskkkk..
-.kkksssssssssk..
-.kskskkwskkwsk..
-.ksskskkwskkwk..
-..kksssssssssk..
-..kkssssssssssk.
-..kksssssssssssk
-..kkskwwwwwwwwk.
-...kkskwwwwwwk..
-...kkssskkkkk...
-....kkssssssk...
-......kkkkkk...."""
-# k black, g green, w white
-KLUBBA = """
+,,,,,KKKKK,,,,,,
+,,,KKWWWWWKK,,,,
+,,KWWWsKWWWWK,,,
+,KWWKsssbbKWWK,,
+,KWKsKssbbbKWK,,
+KWWKsKKsdbdbKK,,
+KWKKKKKKKKKKK,,,
+KWKs.KWWKWWK....
+KWWK..KK.KK.....
+,KWWK...........
+,KWKs...........
+,,KK............
 ................
-.....kk..kk.....
-....kwwkkwwk....
-...kgwkggwkgk...
-..kgggggggggggk.
-.kggggggggggggk.
-kgggkggggggkgggk
-kggggggggggggggk
-kgkkkkkkkkkkkkgk
-kgkwkkwkkwkkwkgk
-kgkkkkkkkkkkkkgk
-.kgkwkkwkkwkkgk.
-.kggkkkkkkkkggk.
-..kkggggggggkk..
-....kkkkkkkk....
+................
+................
+................"""
+SWANKY = """
+,,,,KKKKKKKK,,,,
+,,,KKKKKKKKKKK,,
+,,KKKWWWKKKKKK,,
+,,KKKKKKKKKKKKK,
+,,KKKKKKKKKKKK,,
+,,KsKKsssKKKKK,,
+,KsKKsWKsWKsK,,,
+,KsKsssssssKK,,,
+,,KKsssKssKsK,,,
+,,KsKsssssssKK,,
+,,KKssssssssssK,
+,,,KWWWWWWWWsK,,
+,,,KsWWWWWWsKK,,
+,,,KKssssssKK,,,
+,,,,KKKssKKK,,,,
+,,,,,,KKKK,,,,,,"""
+KLUBBA = """
+......kk...kk...
+.....kggk.kggk..
+....kkgggkgggk..
+...kkgkkggkkgk..
+..kkgggwkgwkgk..
+..kkggggggggggk.
+.kkgggggggkgkgk.
+.kkggggggggggggk
+.kkggggggggggggk
+.kkgkwkkkkkkwkk.
+.kkggwwkkkkwwgk.
+..kkgggggggggggk
+..kkkggggggggggk
+...kkkggggggggk.
+.....kkkkkkkkk..
 ................"""
 
 
-def drawing(text, colours):
-    """Tiles of the letters in `colours` (for the numbers 1, 2, 3); all other pixels are clear."""
-    rows = text if isinstance(text, list) else text.split()
+def grid(tiles):
+    """16 x 16 colour numbers of a frame: two sprites of 8 x 16."""
+    bits = np.unpackbits(np.frombuffer(tiles, np.uint8).reshape(2, 16, 2), axis=2).reshape(2, 16, 2, 8)
+    return np.hstack(list(bits[:, :, 0] + 2 * bits[:, :, 1]))
+
+
+def pack(num):
+    planes = [np.packbits(num >> b & 1, axis=1) for b in (0, 1)]
+    return b"".join(np.stack([p[:, x] for p in planes], 1).tobytes() for x in (0, 1))
+
+
+def drawing(text, face=None):
+    """16 rows of 16 letters; "." is the pixel of `face`"""
+    rows = text.split()
     if len(rows) != 16 or any(len(r) != 16 for r in rows):
         raise SystemExit("an icon is not 16 x 16: %s" % [len(r) for r in rows])
-    num = np.array([[colours.find(c) + 1 if c != "." and c in colours else 0 for c in r] for r in rows])
-    out = bytearray()
-    for x in (0, 8):
-        for r in num[:, x:x + 8]:
-            out += bytes(int("".join(str(int(v) >> b & 1) for v in r), 2) for b in (0, 1))
-    return bytes(out)
+    return [[" bds"[face[y, x]] if c == "." and face is not None else c for x, c in enumerate(r)]
+            for y, r in enumerate(rows)]
 
 
-def walk(frame):
-    rows = [list(r) for r in WALK_BODY + ["." * 16] * 4]
-    for y, r in enumerate(TAILS[frame // 2 % 2]):
-        for x, c in enumerate(r):
-            if c != "." and rows[2 + y][x] == ".":
-                rows[2 + y][x] = c
-    for y, r in enumerate(LEGS[frame % 4]):
-        rows[13 + y] = list(r)
-    rows[12] = list(".......kkkkk....")
-    return ["".join(r) for r in rows]
+def sprite(rows, x, **colours):
+    """Two tiles, from column x on; colours: the letters of each colour number, c1, c2, c3"""
+    num = np.zeros((16, 16), np.uint8)
+    for y, r in enumerate(rows):
+        for i, c in enumerate(r[x:x + 8]):
+            num[y, i] = next((k for k in (1, 2, 3) if c in colours.get("c%d" % k, "")), 0)
+    return pack(num)[:32]
 
 
 def tiles(base):
     """(the eight animated sets in the order of AnimateWorldMapTiles, the still tiles after the arrows and the copter)"""
     rare = lambda name, frames: base.at(BANK, SETS[name], frames * 64)
-    dixie = [drawing(t, "ksy") for t in (DIXIE, DIXIE_TALKS)]
-    wrinkly = [drawing(t, "ksw") for t in (WRINKLY, WRINKLY_TALKS)]
-    moving = rare("diddy", 8) + b"".join(dixie[f in (2, 3, 6)] for f in range(8)) + rare("diddy_walk", 8)
-    moving += b"".join(drawing(walk(f), "ksy") for f in range(8)) + rare("cranky", 4) + rare("funky", 4)
-    moving += wrinkly[0] * 2 + wrinkly[1] + wrinkly[0] + rare("kremling", 4)
+    frames = lambda name, order: [grid(rare(name, 8)[f * 64:f * 64 + 64]) for f in order]
+    right = lambda d: sprite(d, 8, c1="b", c2="d", c3="s")
+    dixie = [drawing(DIXIE, np.roll(g, 2, axis=1)) for g in frames("diddy", range(8))]
+    walk = [drawing(WALK, g) for g in frames("diddy_walk", range(8))]
+    wrinkly = [drawing(WRINKLY, g) for g in frames("diddy", (0, 1, 0, 6))]
+    haired = lambda pics: b"".join(sprite(d, 0, c1="bs", c2="d", c3="y") + right(d) for d in pics)
+    moving = rare("diddy", 8) + haired(dixie) + rare("diddy_walk", 8) + haired(walk) + rare("cranky", 4)
+    moving += rare("funky", 4) + b"".join(sprite(d, 0, c1="Kdb", c2="s", c3="W") + right(d) for d in wrinkly)
     still = b"".join(base.at(BANK, a, n * 16) for a, n in (FUNKY_BLACK, KREMLING_JAW))
-    still += drawing(DIXIE, "\0p\0") + drawing(walk(0), "\0p\0")[32:]
-    still += drawing(SWANKY, "ksw") + drawing(KLUBBA, "kgw")
-    return moving, still
+    still += sprite(dixie[0], 6, c2="m", c3="n") + sprite(walk[0], 7, c2="m", c3="n")
+    still += sprite(wrinkly[0], 8, c1="K", c3="W")
+    for text, colours in ((SWANKY, dict(c1="K", c2="s", c3="W")), (KLUBBA, dict(c1="k", c2="g", c3="w"))):
+        still += sprite(drawing(text), 0, **colours) + sprite(drawing(text), 8, **colours)
+    return moving + rare("kremling", 4), still
 
 
 def palettes(base, text_palette):
     rgb = lambda c: int(c[0] | c[1] << 5 | c[2] << 10).to_bytes(2, "little")
     pal = [base.at(BANK, PALETTES + 8 * p, 8) for p in range(8)]
     pal[3] = bytes(2) + b"".join(map(rgb, text_palette))
-    pal[DIXIE_PALETTE] = bytes(2) + b"".join(map(rgb, DIXIE_COLOURS))
+    pal[HAIR_PALETTE] = pal[4][:6] + rgb(HAIR)
     return b"".join(pal)

@@ -41,7 +41,7 @@ full-size levels.
 | 34, 35, 38 barrel cannons | DKC1 BarrelCannon | auto and arrow barrels, seen |
 | 41 Hook | `Init_Hook` | seen |
 | ropes (zones 5, 7) | `Dkc2_Ropes` | both, up, down and sideways, seen |
-| 61 AnimalCrate | DKC1 AnimalCrate | Rambi and Enguarde, seen |
+| 61 AnimalCrate | DKC1 AnimalCrate; `Dkc2_AnimalWaits` for Squitter, Rattly, Squawks | seen, all five |
 | 68 InvincibilityBarrel | `Dkc2_TouchInvincibility` | seen, Neeks fall at a touch |
 | 85, 86, 87, 88 Kremkoin, BananaCoin, DkCoin, GoldenFeather | `Dkc2_TouchItem` | Kremkoin taken; the others in place |
 | 95 LevelTarget | `Dkc2_LevelTarget` | prize and end of the level, seen in room 1 |
@@ -70,7 +70,9 @@ full-size levels.
 | 149 Kannon | `Dkc2_Kannon*` | balls and barrels, to a side and up, seen; he does not hop back when he shoots |
 | 163, 164 HotAirBalloon, steam | `Dkc2_Balloon`, `Dkc2_Steam` | rises over steam, sinks without, is pushed by the Kong, seen |
 | 167 Clapper | `Dkc2_Clapper*` | throws the Kong back and cools the water, seen |
-| 23 Rattly and his crate, 65 no-animal sign, 168 message scroll | - | missing |
+| 23 Rattly, 24 Enguarde, 27 Squitter | `Dkc2_AnimalWaits` | wait without a crate; after a bonus room the Kong is on foot again (a guess), seen |
+| 65 NoAnimalSign | `Dkc2_NoAnimalSign` | the animal goes, a prize comes (balloon, bunch), seen for Squitter, Rambi, Squawks |
+| 168 message scroll | - | missing |
 | 203 Krow, 204 KrowEgg | `Dkc2_Krow*`, `Dkc2_Egg*` | won and lost from start to end, seen |
 | what a bonus room asks for, what is left | `Dkc2_BonusRoom` | seen |
 | stars (room 71) | `objects_bananas.asm` | seen |
@@ -173,3 +175,23 @@ the hero coin.
 
 `make dkc2 OBJECTS_TEST=n` (1-8) puts a small arrangement at the start of the
 first level (`dkc2/objects_test.inc`).
+
+## Animal friends
+
+As in DKC1, the Kong becomes the animal; Rambi and Enguarde are DKC1's. The
+others are in `dkc2/objects_animals.asm`. Squitter has the place of DKC1's bird
+(`PLAYER_ANIMAL` $18), Rattly of its frog ($38), Squawks is new ($48) and
+carries the Kong, with DKC1's pictures.
+
+| Button | Squitter | Rattly | Squawks |
+|---|---|---|---|
+| B | web that defeats enemies; held: faster | - | egg; held: faster |
+| A | jump, 57 pixels | jump, 102 pixels | flap; UP: harder, DOWN: hardly |
+| SELECT (R on the GBA) | web to stand on: shoots, then opens it | held for 40 frames, then let go: jumps 187 pixels | - |
+| DOWN + SELECT | get off | get off | get off |
+
+UP or DOWN held at the shot bends the way of a web. Three webs are open at
+most, each for 300 frames. Rattly defeats what he jumps on, Squitter and
+Squawks only with what they shoot. Speeds are the GBA's (`Diddy_StateSquitter*`,
+`_StateRattly*`, `_StateSquawks`); jumps have its height with DKC1's gravity.
+Not made: an egg flies off what it hits on the GBA, here it is gone.

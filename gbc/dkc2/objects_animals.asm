@@ -1,0 +1,1049 @@
+; Donkey Kong Country 2: Squitter, Rattly and Squawks, their crates, and the
+; signs they do not get past. As the first game's animal friends: the Kong
+; becomes the animal. Squawks alone (the first game's pictures) carries him.
+;
+; Buttons: A jump, or flap; B faster, and shoot; SELECT what R does on the GBA
+; (Squitter's web to stand on, Rattly's high jump); DOWN + SELECT get off.
+INCLUDE "include/common.inc"
+INCLUDE "dkc2/objects.inc"
+INCLUDE "dkc2/objects_gfx.inc"
+INCLUDE "dkc2/kongs_consts.inc"
+
+SECTION "DKC2 animal friends", ROMX, BANK[$8d]
+
+; SetX routines: bc = 0 (the player).
+
+Dkc2_SetSquitter::
+	ld e, OBJGFX_SQUITTER_PAL
+	ld hl, ObjInit_PlayerSquitter
+	jr Dkc2_SetAnimal
+
+Dkc2_SetRattlyOrSquawks::
+	ld a, [wPlayer + PLAYER_ANIMAL]
+	cp ANIMAL_SQUAWKS
+	jr z, Dkc2_SetSquawks
+	or a
+	jr nz, Dkc2_SetRattly
+	ld a, [wKongs]
+	and $f0
+	cp ANIMAL_SQUAWKS & $f0 ; into another room
+	jr z, Dkc2_SetSquawks
+Dkc2_SetRattly::
+	ld e, OBJGFX_RATTLY_PAL
+	ld hl, ObjInit_PlayerRattly
+Dkc2_SetAnimal:
+	push hl
+	rst_farcall Dkc2_SetPlayerPalette
+	pop hl
+	jr Dkc2_StartAnimal
+
+Dkc2_SetSquawks::
+	ld e, KANIM_HANG
+	rst_farcall Dkc2_SetPlayerAnimation
+	ld hl, ObjInit_PlayerSquawks
+Dkc2_StartAnimal:
+	call ApplyObjInit
+	ld a, [wPlayer + PLAYER_ANIMAL]
+	ld e, a
+	ld a, [wKongs]
+	and $03
+	or e
+	ld [wKongs], a
+	rst_farcall Player_StoreFacing
+	xor a
+	ld hl, wWebDelay ; to wRattlyHigh
+	ld [hli], a
+	ld [hli], a
+	ld [hli], a
+	ld [hl], a
+	ld a, [wPlayer + PLAYER_ANIMAL]
+	cp ANIMAL_SQUAWKS
+	ret nz
+	; the camera follows him up and down
+	ld hl, wPlayer + PLAYER_STATE
+	set 0, [hl]
+	ld hl, Dkc2_SquawksAbove
+	call Dkc2_FindHandler
+	ret z ; he is there already
+	call AllocObject
+	ld hl, ObjInit_SquawksAbove
+	call nc, InitObject
+	ld bc, 0
+	ret
+
+ObjInit_PlayerAnimal:
+	obj_byte OBJ_FLAGS, $91
+	obj_byte OBJ_ANIM_FLAGS, $00
+	obj_byte OBJ_ANIM_TIMER, $00
+	obj_word OBJ_XVEL, $0000
+	obj_word OBJ_XACCEL, $0028
+	obj_word OBJ_YACCEL, $0080
+	obj_word OBJ_TARGET_YVEL, $07ff
+	obj_end
+
+ObjInit_PlayerSquitter:
+	obj_include ObjInit_PlayerAnimal
+	obj_handler Player_Squitter
+	obj_byte OBJ_HITBOX, HITBOX_DKC2_SQUITTER
+	obj_word OBJ_ANIM, OBJGFX_SQUITTER_STAND
+	obj_byte PLAYER_ANIMAL, ANIMAL_SQUITTER
+	obj_end
+
+ObjInit_PlayerRattly:
+	obj_include ObjInit_PlayerAnimal
+	obj_handler Player_Rattly
+	obj_byte OBJ_HITBOX, HITBOX_DKC2_RATTLY
+	obj_word OBJ_ANIM, OBJGFX_RATTLY_IDLE
+	obj_byte PLAYER_ANIMAL, ANIMAL_RATTLY
+	obj_end
+
+ObjInit_PlayerSquawks:
+	obj_byte OBJ_FLAGS, $91
+	obj_handler Player_Squawks
+	obj_word OBJ_XVEL, $0000
+	obj_word OBJ_YVEL, $0000
+	obj_word OBJ_XACCEL, $001e
+	obj_word OBJ_YACCEL, $000a
+	obj_word OBJ_TARGET_YVEL, $0120
+	obj_byte PLAYER_ANIMAL, ANIMAL_SQUAWKS
+	obj_end
+
+; Carry: DOWN + SELECT, and the Kong is on foot again.
+Dkc2_AnimalGetsOff:
+	ldh a, [hJoyPressed]
+	and $04
+	ret z
+	ldh a, [hJoyHeld]
+	and $80
+	ret z
+	ld a, $1e
+	ld [wSFXQueue + 1], a
+	rst_farcall Player_LeaveAnimal
+	scf
+	ret
+
+; Plays script de as number a, unless it does.
+Dkc2_AnimalAnim:
+	ld hl, wPlayer + OBJ_ANIM_FLAGS
+	cp [hl]
+	ret z
+	ld [hl], a
+	ld hl, wPlayer + OBJ_ANIM
+	ld a, e
+	ld [hli], a
+	ld [hl], d
+	xor a
+	ld [wPlayer + OBJ_ANIM_TIMER], a
+	ret
+
+; To the sides: at $0180, with B faster (c is 0 here). de = speed with B.
+Dkc2_AnimalSteer:
+	ldh a, [hJoyHeld]
+	bit 1, a
+	jr nz, .got_speed
+	ld de, $0180
+.got_speed:
+	rst_farcall Player_SteerX
+	ret
+
+; Carry = A was just pressed and there is room to jump.
+Dkc2_AnimalJumps:
+	ldh a, [hJoyHeld]
+	rrca
+	ret nc
+	ldh a, [hJoyUsed]
+	bit 0, a
+	jr nz, .no ; still the last press
+	set 0, a
+	ldh [hJoyUsed], a
+	ld a, [wPlayer + OBJ_TERRAIN_B]
+	and $07
+	cp $06
+	ret
+
+.no:
+	or a
+	ret
+
+; hl = Y speed
+Dkc2_AnimalLeap:
+	ld a, l
+	ld [wPlayer + OBJ_YVEL], a
+	ld a, h
+	ld [wPlayer + OBJ_YVEL + 1], a
+	ld hl, wPlayer + OBJ_CONTACT
+	res 0, [hl]
+	ret
+
+
+; ---------------------------------------------------------------------------
+; Squitter. GBA: Diddy_StateSquitter*; jumps 57 pixels high ($0480 with gravity
+; $2d there).
+
+Dkc2_SquitterJump::
+	ld a, $68
+	ld [wSFXQueue + 1], a
+	ld hl, -$0600
+	call Dkc2_AnimalLeap
+	ld a, $06
+	ld de, OBJGFX_SQUITTER_JUMP
+	jr Dkc2_AnimalAnim
+
+Dkc2_Squitter::
+	call Dkc2_AnimalGetsOff
+	ret c
+	call Dkc2_SquitterShoots
+	ld de, $0260
+	call Dkc2_AnimalSteer
+	ld a, [wPlayer + OBJ_CONTACT]
+	rrca
+	jr nc, .in_air
+	call Dkc2_AnimalJumps
+	jr c, .jump
+	ld hl, wPlayer + OBJ_XVEL
+	ld a, [hli]
+	or [hl]
+	ld a, $00
+	ld de, OBJGFX_SQUITTER_STAND
+	jr z, .got_anim
+	inc a
+	ld de, OBJGFX_SQUITTER_WALK
+.got_anim:
+	call Dkc2_AnimalAnim
+	ld hl, wPlayer + OBJ_YACCEL
+	ld a, $80
+	ld [hli], a
+	ld [hl], $00
+	rst_farcall Player_ApplySlope_Entry
+	ret
+
+.jump:
+	call Dkc2_SquitterJump
+.in_air:
+	rst_farcall Player_SetGravity
+	rst_farcall Player_Move
+	ret
+
+; B: a web that defeats enemies, one in 20 frames. SELECT: a web to stand on;
+; pressed again it opens. GBA: Player_SquitterShootWeb, _SquitterWebPlatform.
+Dkc2_SquitterShoots:
+	ld hl, wWebDelay
+	ld a, [hl]
+	or a
+	jr z, .shot_ready
+	dec [hl]
+	jr .check_platform
+
+.shot_ready:
+	ldh a, [hJoyPressed]
+	bit 1, a
+	jr z, .check_platform
+	ld [hl], 20
+	ld hl, ObjInit_Web
+	call .shoot
+.check_platform:
+	ld hl, wWebPlatformDelay
+	ld a, [hl]
+	or a
+	jr z, .platform_ready
+	dec [hl]
+	ret
+
+.platform_ready:
+	ldh a, [hJoyPressed]
+	bit 2, a
+	ret z
+	ld hl, Dkc2_WebFlies
+	call Dkc2_FindHandler
+	jr z, .open
+	ld hl, ObjInit_WebPlatform
+.shoot:
+	push hl
+	rst_farcall SaveObjectPosition
+	call AllocObject
+	pop hl
+	jr c, .done
+	call InitObject
+	rst_farcall MoveObjectToSavedPosition
+	; its speed is added to Squitter's
+	field OBJ_XVEL
+	ld a, [hli]
+	ld d, [hl]
+	ld e, a
+	ld a, [wPlayer + OBJ_OAM_ATTR]
+	and $20
+	push af
+	jr z, .to_right
+	xor a
+	sub e
+	ld e, a
+	ld a, 0
+	sbc a, d
+	ld d, a
+	field OBJ_OAM_ATTR
+	set 5, [hl]
+.to_right:
+	ld hl, wPlayer + OBJ_XVEL
+	ld a, [hli]
+	add a, e
+	ld e, a
+	ld a, [hl]
+	adc a, d
+	ld d, a
+	field OBJ_XVEL
+	ld a, e
+	ld [hli], a
+	ld [hl], d
+	; from his head
+	pop af
+	ld de, 12
+	jr z, .got_offset
+	ld de, -12
+.got_offset:
+	field OBJ_X
+	ld a, [hl]
+	add a, e
+	ld [hli], a
+	ld a, [hl]
+	adc a, d
+	ld [hl], a
+	; UP and DOWN bend its way
+	ldh a, [hJoyHeld]
+	ld e, -10
+	bit 6, a
+	jr nz, .got_bend
+	ld e, 10
+	bit 7, a
+	jr nz, .got_bend
+	ld e, 0
+.got_bend:
+	field D2_B
+	ld [hl], e
+	dkc2_sfx THROW
+.done:
+	ld bc, 0
+	ret
+
+; The web de opens; if three are open already, the oldest goes.
+.open:
+	ld b, d
+	ld c, e
+	set_state Dkc2_WebPlatform
+	set_byte OBJ_LAYER, $02 ; behind him
+	new_anim OBJGFX_WEB_PLATFORM
+	xor a
+	field OBJ_XVEL
+	ld [hli], a
+	ld [hl], a
+	field OBJ_YVEL
+	ld [hli], a
+	ld [hl], a
+	set_word D2_A, 300
+	ld a, 30
+	ld [wWebPlatformDelay], a
+	call Dkc2_LimitWebs
+	jr .done
+
+; de = an object with handler hl of this bank and zero flag, or zero flag clear
+Dkc2_FindHandler:
+	ld a, l
+	ldh [hTempY], a
+	ld a, h
+	ldh [hTempY + 1], a
+	ld de, $0080
+.next_object:
+	ld hl, wObjects + OBJ_FLAGS
+	add hl, de
+	bit 0, [hl]
+	jr z, .no
+	ld hl, wObjects + OBJ_BANK
+	add hl, de
+	ld a, [hli]
+	cp BANK(@)
+	jr nz, .no
+	ldh a, [hTempY]
+	cp [hl]
+	jr nz, .no
+	inc l
+	ldh a, [hTempY + 1]
+	cp [hl]
+	ret z
+.no:
+	ld hl, $0040
+	add hl, de
+	ld d, h
+	ld e, l
+	ld a, d
+	cp $08
+	jr nz, .next_object
+	or a
+	ret
+
+; More than three webs open: the one with the least time left closes.
+Dkc2_LimitWebs:
+	ld bc, $0080
+	ld e, 0 ; how many
+	ld a, $ff
+	ldh [hScratch2 + 1], a ; least time, high and low byte
+	ldh [hScratch2], a
+.next_object:
+	field OBJ_FLAGS
+	bit 0, [hl]
+	jr z, .no
+	field OBJ_BANK
+	ld a, [hli]
+	cp BANK(Dkc2_WebPlatform)
+	jr nz, .no
+	ld a, [hli]
+	cp LOW(Dkc2_WebPlatform)
+	jr nz, .no
+	ld a, [hl]
+	cp HIGH(Dkc2_WebPlatform)
+	jr nz, .no
+	field D2_A
+	ld a, [hli]
+	ld d, a
+	or [hl]
+	jr z, .no ; closing
+	inc e
+	ldh a, [hScratch2]
+	cp d
+	ldh a, [hScratch2 + 1]
+	sbc a, [hl]
+	jr c, .no
+	ld a, d
+	ldh [hScratch2], a
+	ld a, [hl]
+	ldh [hScratch2 + 1], a
+	ld a, c
+	ldh [hTempY], a
+	ld a, b
+	ldh [hTempY + 1], a
+.no:
+	ld a, c
+	add a, $40
+	ld c, a
+	adc a, b
+	sub c
+	ld b, a
+	cp $08
+	jr nz, .next_object
+	ld a, e
+	cp 4
+	ret c
+	ldh a, [hTempY]
+	ld c, a
+	ldh a, [hTempY + 1]
+	ld b, a
+	set_word D2_A, 1
+	ret
+
+ObjInit_Web:
+	obj_byte OBJ_FLAGS, $11
+	obj_byte OBJ_LAYER, $01
+	obj_handler Dkc2_Web
+	obj_byte OBJ_HITBOX, OBJGFX_WEB_BOX
+	obj_byte OBJ_PALETTE, OBJGFX_WEB_PAL
+	obj_byte OBJ_KIND, KIND_THROWABLE
+	obj_byte D2_THROW, THROW_WEB
+	obj_word OBJ_XVEL, $0300
+	obj_word OBJ_ANIM, OBJGFX_WEB_FLY
+	obj_end
+
+ObjInit_WebPlatform:
+	obj_byte OBJ_FLAGS, $11
+	obj_byte OBJ_LAYER, $01
+	obj_handler Dkc2_WebFlies
+	obj_byte OBJ_PALETTE, OBJGFX_WEB_PAL
+	obj_word OBJ_XVEL, $0180
+	obj_word OBJ_ANIM, OBJGFX_WEB_BALL
+	obj_end
+
+; 10/256 pixel a frame faster up or down
+Dkc2_BendWeb:
+	field D2_B
+	ld a, [hl]
+	ld e, a
+	rlca
+	sbc a, a
+	ld d, a
+	field OBJ_YVEL
+	ld a, [hl]
+	add a, e
+	ld [hli], a
+	ld a, [hl]
+	adc a, d
+	ld [hl], a
+	jp ApplyVelocity
+
+Dkc2_Web::
+	call Dkc2_BendWeb
+	call Dkc2_CheckThrownContact
+	field OBJ_FLAGS
+	bit 0, [hl]
+	jp z, NextObject ; it hit something
+	jr Dkc2_AnimateFlying
+
+Dkc2_WebFlies::
+	call Dkc2_BendWeb
+Dkc2_AnimateFlying:
+	call AnimateObject
+	call DespawnIfOutOfRange
+	jp NextObject
+
+; Open: 300 frames. GBA: SquitterWebPlatform_StatePlatform.
+Dkc2_WebPlatform::
+	field D2_A
+	ld a, [hl]
+	or a
+	jr nz, .count
+	inc l
+	or [hl]
+	jr z, .closing
+	dec [hl]
+	dec l
+.count:
+	dec [hl]
+	ld a, [hli]
+	or [hl]
+	jr nz, .stand
+	new_anim OBJGFX_WEB_VANISH
+	field OBJ_ANIM_FLAGS
+	set 7, [hl]
+	jr .draw
+
+.stand:
+	rst_farcall Platform_Register
+.draw:
+	call AnimateObject
+	call DespawnIfOutOfRange
+	jp NextObject
+
+.closing:
+	field OBJ_ANIM_FLAGS
+	bit 7, [hl]
+	jr nz, .draw
+	call DeleteObject
+	jp NextObject
+
+
+; ---------------------------------------------------------------------------
+; Rattly. GBA: Diddy_StateRattly*; he hops along, 16 pixels high ($0300,
+; gravity $46), jumps 102 pixels high ($0600, $2d), and 187 when he has
+; coiled himself up for long enough ($0A20, $46).
+
+Dkc2_RattlyJump::
+	ld a, $10
+	ld [wSFXQueue + 1], a
+	ld hl, -$0800
+	call Dkc2_AnimalLeap
+Dkc2_RattlyBounced::
+	xor a
+	ld [wPlayer + OBJ_ANIM_TIMER], a
+	ld hl, wPlayer + OBJ_YVEL
+	ld [hli], a
+	ld [hl], HIGH(-$0800)
+	ld a, $5c
+	ld [wSFXQueue + 1], a
+	ld a, $06
+	ld de, OBJGFX_RATTLY_JUMP
+	jp Dkc2_AnimalAnim
+
+Dkc2_Rattly::
+	call Dkc2_AnimalGetsOff
+	ret c
+	ld de, $0200
+	call Dkc2_AnimalSteer
+	ld a, [wPlayer + OBJ_CONTACT]
+	rrca
+	jr nc, .in_air
+	call Dkc2_AnimalJumps
+	jr c, .jump
+	ld hl, wRattlyCharge
+	ldh a, [hJoyHeld]
+	bit 2, a
+	jr nz, .charge
+	ld a, [hl]
+	ld [hl], 0
+	cp RATTLY_CHARGED
+	jr nc, .high_jump
+	ld hl, wPlayer + OBJ_TARGET_XVEL
+	ld a, [hli]
+	or [hl]
+	jr z, .stand
+	; the next hop
+	ld a, $01
+	ld de, OBJGFX_RATTLY_HOP
+	call Dkc2_AnimalAnim
+	xor a
+	ld [wPlayer + OBJ_ANIM_TIMER], a
+	ld hl, -$0400
+	call Dkc2_AnimalLeap
+	jr .in_air
+
+.stand:
+	xor a
+	ld de, OBJGFX_RATTLY_IDLE
+	call Dkc2_AnimalAnim
+.on_ground:
+	ld hl, wPlayer + OBJ_YACCEL
+	ld a, $80
+	ld [hli], a
+	ld [hl], $00
+	rst_farcall Player_ApplySlope_Entry
+	ret
+
+; SELECT held: no walking
+.charge:
+	ld a, [hl]
+	cp RATTLY_CHARGED
+	jr nc, .charged
+	inc [hl]
+.charged:
+	xor a
+	ld hl, wPlayer + OBJ_TARGET_XVEL
+	ld [hli], a
+	ld [hl], a
+	ld a, $02
+	ld de, OBJGFX_RATTLY_CHARGE
+	call Dkc2_AnimalAnim
+	jr .on_ground
+
+.high_jump:
+	call Dkc2_RattlyJump
+	ld hl, -$0ad0
+	call Dkc2_AnimalLeap
+	ld a, 1
+	ld [wRattlyHigh], a
+	jr .in_air
+
+.jump:
+	xor a
+	ld [wRattlyCharge], a
+	call Dkc2_RattlyJump
+.in_air:
+	; the high jump does not end when a button is let go
+	ld a, [wPlayer + OBJ_YVEL + 1]
+	rlca
+	ld hl, wRattlyHigh
+	jr c, .rising
+	ld [hl], 0
+.rising:
+	ld a, [hl]
+	or a
+	jr z, .gravity
+	ld hl, wPlayer + OBJ_YACCEL
+	ld a, $50
+	ld [hli], a
+	ld [hl], $00
+	jr .move
+
+.gravity:
+	rst_farcall Player_SetGravity
+.move:
+	rst_farcall Player_Move
+	ret
+
+
+; ---------------------------------------------------------------------------
+; Squawks. GBA: Diddy_StateSquawks with class $19.
+
+Dkc2_Squawks::
+	call Dkc2_AnimalGetsOff
+	ret c
+	ldh a, [hJoyHeld]
+	bit 1, a
+	ld de, $0240
+	call Dkc2_AnimalSteer
+	; a flap: harder with UP held, hardly with DOWN
+	ldh a, [hJoyPressed]
+	rrca
+	jr nc, .no_flap
+	ld a, $68
+	ld [wSFXQueue + 1], a
+	ldh a, [hJoyHeld]
+	ld de, -$0280
+	bit 6, a
+	jr nz, .flap
+	ld de, -$00c0
+	bit 7, a
+	jr nz, .flap
+	ld de, -$0180
+.flap:
+	ld hl, wPlayer + OBJ_YVEL
+	ld a, e
+	ld [hli], a
+	ld [hl], d
+.no_flap:
+	; how fast he sinks
+	ldh a, [hJoyHeld]
+	ld de, $00c0
+	ld l, $0a
+	bit 6, a
+	jr nz, .got_fall
+	ld de, $0120
+	bit 7, a
+	jr z, .got_fall
+	ld de, $0200
+	ld l, $0f
+.got_fall:
+	ld a, l
+	ld hl, wPlayer + OBJ_YACCEL
+	ld [hli], a
+	ld [hl], 0
+	ld hl, wPlayer + OBJ_TARGET_YVEL
+	ld a, e
+	ld [hli], a
+	ld [hl], d
+	; off the ground again
+	ld a, [wPlayer + OBJ_CONTACT]
+	rrca
+	jr nc, .move
+	ld hl, wPlayer + OBJ_YVEL
+	ld a, LOW(-$00c0)
+	ld [hli], a
+	ld [hl], HIGH(-$00c0)
+.move:
+	rst_farcall Player_Move
+	; B: an egg, one in 20 frames
+	ld hl, wWebDelay
+	ld a, [hl]
+	or a
+	jr z, .ready
+	dec [hl]
+	ret
+
+.ready:
+	ldh a, [hJoyPressed]
+	bit 1, a
+	ret z
+	ld [hl], 20
+	ld hl, ObjInit_SquawksEgg
+	jp Dkc2_SquitterShoots.shoot
+
+ObjInit_SquawksEgg:
+	obj_include ObjInit_Web
+	obj_handler Dkc2_SquawksEgg
+	obj_byte OBJ_PALETTE, OBJGFX_SQUAWKSEGG_PAL
+	obj_word OBJ_ANIM, OBJGFX_SQUAWKSEGG_ANIM
+	obj_word OBJ_YVEL, -$0080
+	obj_word OBJ_TARGET_YVEL, $07ff
+	obj_end
+
+; Falls faster and faster. GBA: SquawksEgg_Update (there it flies off what it
+; has hit).
+Dkc2_SquawksEgg::
+	field D2_A
+	ld a, [hl]
+	cp $28
+	jr nc, .falls
+	add a, 2
+	ld [hl], a
+.falls:
+	ld e, a
+	field OBJ_YVEL
+	ld a, [hl]
+	add a, e
+	ld [hli], a
+	jr nc, .move
+	inc [hl]
+.move:
+	call ApplyVelocity
+	call Dkc2_CheckThrownContact
+	field OBJ_FLAGS
+	bit 0, [hl]
+	jp z, NextObject
+	jp Dkc2_AnimateFlying
+
+; The bird above the Kong, with the first game's pictures.
+ObjInit_SquawksAbove:
+	obj_byte OBJ_FLAGS, $11
+	obj_byte OBJ_LAYER, $01
+	obj_handler Dkc2_SquawksAbove
+	obj_word OBJ_ANIM, OBJGFX_SQUAWKS_ANIM
+	obj_byte OBJ_PALETTE, OBJGFX_SQUAWKS_PAL
+	obj_end
+
+Dkc2_SquawksAbove::
+	ld a, [wPlayer + PLAYER_ANIMAL]
+	cp ANIMAL_SQUAWKS
+	jr nz, .let_go
+	ld hl, wPlayer + OBJ_X
+	ld a, [hli]
+	ld e, a
+	ld d, [hl]
+	field OBJ_X
+	ld a, e
+	ld [hli], a
+	ld [hl], d
+	ld hl, wPlayer + OBJ_Y
+	ld a, [hli]
+	sub SQUAWKS_ABOVE
+	ld e, a
+	ld a, [hl]
+	sbc a, 0
+	ld d, a
+	field OBJ_Y
+	ld a, e
+	ld [hli], a
+	ld [hl], d
+	ld a, [wPlayer + OBJ_OAM_ATTR]
+	and $20
+	ld e, a
+	field OBJ_OAM_ATTR
+	ld a, [hl]
+	and ~$20
+	or e
+	ld [hl], a
+	call AnimateObject
+	jp NextObject
+
+; Without the Kong he flies away.
+.let_go:
+	ld a, [wPlayer + PLAYER_HOLD_KIND]
+	or a
+	jr nz, .fly
+	ld hl, wPlayer + PLAYER_STATE
+	res 0, [hl]
+.fly:
+	set_state Dkc2_AnimateAway
+	set_word OBJ_YVEL, -$0200
+	set_word OBJ_XVEL, $0100
+Dkc2_AnimateAway::
+	call ApplyVelocity
+	jp Dkc2_AnimateFlying
+
+
+; ---------------------------------------------------------------------------
+; Crates, and animals that wait without one (ANIMAL_OPEN = 0). D2_B = the
+; animal, as in PLAYER_ANIMAL. As the first game's AnimalCrate: they are back
+; when the player has lost the animal, or got off.
+
+Dkc2_AnimalWaits::
+	field OBJ_SPAWN_INDEX
+	ld l, [hl]
+	ld h, HIGH(sLevelObjState)
+	bit 2, [hl]
+	jr z, .draw
+	ld a, [wPlayer + PLAYER_ANIMAL]
+	or a
+	jr nz, .hidden
+	res 2, [hl]
+	set_byte OBJ_COLLISION, $08
+	field OBJ_FLAGS
+	set 4, [hl]
+.draw:
+	call AnimateObject
+	call DespawnIfOutOfRange
+	jp NextObject
+
+.hidden:
+	field OBJ_FLAGS
+	res 4, [hl]
+	set_byte OBJ_COLLISION, $00
+	jr .draw
+
+Dkc2_TouchAnimal::
+	ld hl, hContactObject
+	ld a, [hli]
+	or [hl]
+	ret nz
+	ld a, [wPlayer + PLAYER_ANIMAL]
+	or a
+	ret nz
+	ld a, [wPlayer + PLAYER_STATE]
+	rlca
+	ret c
+	; from above, and not rolling; Enguarde from any side
+	field D2_B
+	ld a, [hl]
+	cp $28
+	jr z, .open
+	ld a, [wPlayer + OBJ_YVEL + 1]
+	rlca
+	ret c
+	ld a, [wPlayer + OBJ_CONTACT]
+	rrca
+	ret c
+	ld a, [wPlayer + OBJ_ANIM_FLAGS]
+	and $7f
+	cp $03
+	ret z
+	cp $04
+	ret z
+.open:
+	set_state Dkc2_AnimalOpens
+	set_byte OBJ_COLLISION, $00
+	set_byte OBJ_LAYER, $00
+	set_byte D2_TIMER, 1
+	field ANIMAL_OPEN
+	ld a, [hl]
+	or a
+	jr z, .frozen
+	set_byte D2_TIMER, 24
+	new_anim OBJGFX_CRATE_OPEN
+.frozen:
+	; everything else waits
+	ldh a, [hObjectRunMask]
+	and $fc
+	or $02
+	ldh [hObjectRunMask], a
+	ld hl, wPlayer + OBJ_FLAGS
+	res 4, [hl]
+	xor a
+	ld [wPlayer + OBJ_COLLISION], a
+	ldh [hContactMask], a
+	rst_farcall SaveObjectPosition
+	push bc
+	ld bc, $0000
+	rst_farcall MoveObjectToSavedPosition
+	pop bc
+	ret
+
+Dkc2_AnimalOpens::
+	field D2_TIMER
+	dec [hl]
+	jr z, .opened
+	call AnimateObject
+	jp NextObject
+
+.opened:
+	rst_farcall Player_DropCarried
+	field OBJ_SPAWN_INDEX
+	ld a, [hl]
+	ld [wPlayer + PLAYER_HELD_OBJECT], a
+	ld l, a
+	ld h, HIGH(sLevelObjState)
+	set 2, [hl]
+	field ANIMAL_OPEN
+	ld a, [hl]
+	ldh [hScratch2 + 1], a
+	field D2_B
+	ld a, [hl]
+	push af
+	call DeleteObject
+	pop af
+	push bc
+	ld bc, $0000
+	ld [wPlayer + PLAYER_ANIMAL], a
+	cp ANIMAL_SQUITTER
+	jr z, .squitter
+	cp $28
+	jr z, .enguarde
+	call Dkc2_SetRattlyOrSquawks
+	jr .mounted
+
+.squitter:
+	call Dkc2_SetSquitter
+	jr .mounted
+
+.enguarde:
+	ld a, [wKongs]
+	and $03
+	or $28
+	ld [wKongs], a
+	rst_farcall Player_SetEnguarde
+.mounted:
+	pop bc
+	; an animal of a bonus room does not come along to the level (a guess:
+	; not checked in the GBA game)
+	ldh a, [hScratch2 + 1]
+	or a
+	jr nz, .comes_along
+	ld hl, wKongs
+	ld a, [hl]
+	and $03
+	ld [hl], a
+.comes_along:
+	ldh a, [hObjectRunMask]
+	and $fc
+	or $01
+	ldh [hObjectRunMask], a
+	ld a, $01
+	ld [wPlayer + OBJ_COLLISION], a
+	jp NextObject
+
+
+; ---------------------------------------------------------------------------
+; No-animal sign: the animal D2_A disappears when it gets past it, for a prize
+; (D2_B, CHEST_*). SIGN_LEFT: the way leads to the left. GBA: NoAnimalSign.
+
+Dkc2_NoAnimalSign::
+	field OBJ_SPAWN_INDEX
+	ld l, [hl]
+	ld h, HIGH(sLevelObjState)
+	bit 2, [hl]
+	jr nz, .draw ; has done its work
+	ld a, [wPlayer + PLAYER_ANIMAL]
+	ld e, a
+	field D2_A
+	ld a, [hl]
+	cp e
+	jr nz, .draw
+	; not below the sign (8 pixels are left for the ground), nor above SIGN_TOP
+	field OBJ_Y
+	ld a, [wPlayer + OBJ_Y]
+	sub 8
+	ld e, a
+	ld a, [wPlayer + OBJ_Y + 1]
+	sbc a, 0
+	ld d, a
+	ld a, [hli]
+	sub e
+	ld a, [hl]
+	sbc a, d
+	jr c, .draw
+	field SIGN_TOP
+	ld a, d
+	or a
+	jr nz, .low_enough
+	ld a, e
+	cp [hl]
+	jr c, .draw
+.low_enough:
+	field OBJ_X
+	ld a, [wPlayer + OBJ_X]
+	ld e, a
+	ld a, [hli]
+	sub e
+	ld e, a
+	ld a, [wPlayer + OBJ_X + 1]
+	ld d, a
+	ld a, [hl]
+	sbc a, d
+	ld d, a
+	or e
+	jr z, .draw
+	; de = sign - player
+	field SIGN_LEFT
+	ld a, d
+	rlca
+	sbc a, a ; $ff = the player is to the right
+	inc a
+	cp [hl]
+	jr nz, .draw
+	or a
+	jr nz, .past_it
+	field SIGN_REACH ; sign - player + reach < 0: too far
+	ld a, [hli]
+	add a, e
+	ld a, [hl]
+	adc a, d
+	rlca
+	jr c, .draw
+.past_it:
+	field OBJ_SPAWN_INDEX
+	ld l, [hl]
+	ld h, HIGH(sLevelObjState)
+	set 2, [hl]
+	call Dkc2_ReleaseChestItem
+	push bc
+	ld bc, $0000
+	rst_farcall Player_LeaveAnimal
+	pop bc
+	ld a, $1e
+	ld [wSFXQueue + 1], a
+.draw:
+	call AnimateObject
+	call DespawnIfOutOfRange
+	jp NextObject

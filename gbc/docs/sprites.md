@@ -136,10 +136,11 @@ The number in brackets is how many frames a script has that none before it has.
 | BonusStar (296) | **BonusStar**: `Spin` (8) | any | `BONUSSTAR` |  |
 | LevelTarget (245) | **LevelTarget**: `Plate` (1), `Hit` (1), `Pole` (1) | `BLUE` | `TARGET` |  |
 | Hook (45) | **Hook**: `Hang` (1) | `GREY` | `HOOK` |  |
+| AnimalCrate (260) | **AnimalCrate**: `Rattly` (1), `Squitter` (1), `Squawks` (1), `Open` (1) | any | - |  |
 | SquawksEgg (11) | **SquawksEgg**: `Fly` (8) | any | `SQUAWKSEGG` |  |
 | Rattly (8) | **Rattly**: `Idle` (5), `Hop` (2), `Jump` (2), `Land` (1), `Charge` | `GREEN` | `RATTLY` |  |
 | Squitter (12) | **Squitter**: `Walk` (16), `Jump` (7), `Land`, `Stand`, `Shoot` (6), `Hurt` (1) | `GREY` | `SQUITTER` |  |
-| SquitterWeb (13) | **SquitterWeb**: `Fly` (8), `Open` (7), `Platform` (8), `Vanish` (4) | `GREY` | - |  |
+| SquitterWeb (13) | **SquitterWeb**: `Fly` (12), `Ball` (3), `Platform` (9), `Vanish` (3) | `GREY` | - |  |
 | TntBarrel (38) | **Explosion**: `Burst` (8) | `BRIGHT` | - |  |
 | - (40) | **Hit**: `Burst` (6) | any | - | where a hit lands |
 | - (375) | **Splash**: `Up` (8) | `GREY` | - | water |
@@ -159,7 +160,10 @@ sprites share a line than the group allows (`line`, mostly 6), the search is rep
   the object's palette. Bit 6: two bytes, in the object's palette. Both: two bytes, always in Diddy's slot; the first
   game's Diddy frames have this, because he is in Donkey Kong's place now.
 * Tiles and sprite lists fill the banks `$16`, `$17`, `$1C`-`$1F`, `$3B`-`$3F`, `$ED`-`$EF`, `$F4`, `$7E`, `$7F`.
-* Converted enemies and animals get a dark outline of one pixel (`outline=True` in the table, `outline()` in
+* Klomp and Kaboing are shaded the way the first game shades its Kritters (`scales=` in the table, `scaly()` in
+  `sprites_lib.py`): no dark line around them, the edge is the middle colour, the folds are dark, and the light breaks
+  up into small specks like scales.
+* The other converted enemies and animals get a dark outline of one pixel (`outline=True` in the table, `outline()` in
   `sprites_lib.py`), like the first game's sprites: the GBA drawings have none and would melt into a GBC background. Not
   Krow, who is dark himself; the sprites for his outline would cost his claws their colour.
 * Hitboxes 83 and up are in the free space of bank `$09` (`GetHitbox`). They are the GBA's `gHitboxDefs`, 5/6 as wide: that

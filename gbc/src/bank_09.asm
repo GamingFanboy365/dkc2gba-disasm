@@ -2804,6 +2804,44 @@ PlayerRambi_Bounce::
 	ret
 
 
+IF DEF(DKC2)
+; Squitter has the first game's bird's place, Rattly the frog's and Squawks one
+; of his own. What they do is in dkc2/objects_animals.asm; the states have to
+; be in this bank because barrel cannons change the handler alone.
+Player_SetExpresso::
+	rst_farcall Dkc2_SetSquitter
+	ret
+
+PlayerExpresso_Jump::
+	rst_farcall Dkc2_SquitterJump
+	ret
+
+Player_Squitter::
+	rst_farcall Dkc2_Squitter
+	jr Animal_FinishState
+
+Player_Rattly::
+	rst_farcall Dkc2_Rattly
+	jr Animal_FinishState
+
+Player_Squawks::
+	rst_farcall Dkc2_Squawks
+Animal_FinishState:
+	ld a, $5e
+	call CheckPlayerContact
+	jp HurtKong_RunAway.common_update
+
+; a routine called from another bank cannot be given a
+Dkc2_SetPlayerPalette:: ; e = palette number
+	ld a, e
+	jp SetPlayerPalette
+
+Dkc2_SetPlayerAnimation:: ; e = KANIM_*
+	ld a, e
+	jp SetPlayerAnimation
+
+	ds $1b9 - (@ - Player_SetExpresso), $00
+ELSE
 Player_SetExpresso::
 	ld a, $0d
 	call SetPlayerPalette
@@ -3035,6 +3073,7 @@ PlayerExpresso_Flap::
 	ld a, $5e
 	call CheckPlayerContact
 	jp HurtKong_RunAway.common_update
+ENDC
 
 
 Player_SetEnguarde::
@@ -3169,6 +3208,22 @@ PlayerEnguarde_Stab::
 	ret
 
 
+IF DEF(DKC2)
+Player_SetWinky::
+	rst_farcall Dkc2_SetRattlyOrSquawks
+	ret
+
+PlayerWinky_Jump::
+	rst_farcall Dkc2_RattlyJump
+	ret
+
+PlayerWinky_InAir:: ; only for BouncePlayer
+.bounced:
+	rst_farcall Dkc2_RattlyBounced
+	ret
+
+	ds $195 - (@ - Player_SetWinky), $00
+ELSE
 Player_SetWinky::
 	ld a, $10
 	call SetPlayerPalette
@@ -3382,6 +3437,7 @@ PlayerWinky_InAir::
 	inc l
 	ld [hl], $f8
 	ret
+ENDC
 
 
 Player_LeaveAnimal::
@@ -3544,9 +3600,14 @@ ENDC
 	jr z, .expresso
 	cp $28
 	jr z, .enguarde
+IF DEF(DKC2)
+	jr .winky ; Rattly or Squawks
+	ds 3, $00
+ELSE
 	cp $38
 	jr z, .winky
 	ret
+ENDC
 
 .rambi:
 	call Player_SetRambi
