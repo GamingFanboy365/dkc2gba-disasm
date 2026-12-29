@@ -413,9 +413,14 @@ InstallInterruptTrampolines::
 DoOAMDMA::
 	ld a, $c0
 	call hOAMDMA
+IF DEF(DKC2)
+	ld a, $01
+	jp Dkc2_CountVBlank
+ELSE
 	ld a, $01
 	ldh [hVBlankDone], a
 	ret
+ENDC
 
 
 SimpleVBlankHandler::
@@ -2676,7 +2681,11 @@ CopyOAMBuffersForward::
 
 
 CopyOAMBuffersBackward::
+IF DEF(DKC2)
+	call Dkc2_GetFirstOAM
+ELSE
 	ld hl, wShadowOAM
+ENDC
 	ldh a, [hSpriteLayerFill]
 	ld d, HIGH(wSpriteLayer0)
 	ld e, a

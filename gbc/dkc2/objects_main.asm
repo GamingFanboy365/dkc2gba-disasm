@@ -1840,6 +1840,22 @@ Shuri_KeepBelow:
 ; the layers are copied the other way round and other objects lose, so nothing
 ; stays invisible.
 Dkc2_TrimSprites::
+	; the first sprites are kept for Dkc2_DrawBonusCounters
+	ld a, [wBonusRoom]
+	or a
+	jr z, .got_reserve
+	ld a, [wBonusGoal]
+	add a, LOW(.reserves)
+	ld l, a
+	adc a, HIGH(.reserves)
+	sub l
+	ld h, a
+	ld a, [hl]
+.got_reserve:
+	ld [wOAMReserve], a
+	ld a, [wBonusGoal]
+	or a
+	call nz, .lower_bananas
 	ldh a, [hSpriteBufferPhase]
 	rrca
 	ld a, 0
@@ -1851,7 +1867,9 @@ Dkc2_TrimSprites::
 	add a, e
 	ret c
 	ld e, a
-	ld a, 40 * 4
+	ld a, [wOAMReserve]
+	cpl
+	add a, 40 * 4 + 1
 	sub e
 	jr nc, .got_room
 	xor a
@@ -1866,4 +1884,51 @@ Dkc2_TrimSprites::
 	ret c
 	ld a, e
 	ldh [hSpriteLayerFill + 1], a
+	ret
+
+.reserves: ; two digits, and what BONUS_FIND, _DEFEAT and _STARS need
+	db 2 * 4, (2 + 5) * 4, (2 + 3) * 4
+
+; The banana counter (HUD_DrawBananas) goes below the goal of the bonus room.
+.lower_bananas:
+	ld hl, wSpriteLayer0
+	ldh a, [hSpriteLayerFill]
+	ld e, a
+.next_sprite:
+	ld a, l
+	cp e
+	ret nc
+	inc l
+	ld a, [hli] ; x
+	cp $0c
+	jr nz, .not_it
+	ld a, [hl]
+	cp $78 ; its banana
+	jr z, .found
+.not_it:
+	inc l
+	inc l
+	jr .next_sprite
+
+.found:
+	dec l
+	dec l
+	ld d, 3 ; and at most two digits
+.lower:
+	ld a, [hl]
+	add a, 18
+	ld [hli], a
+	inc l
+	inc l
+	inc l
+	ld a, l
+	cp e
+	ret nc
+	dec d
+	ret z
+	inc l
+	ld a, [hl]
+	dec l
+	cp $1f ; x of the last digit is $1e
+	jr c, .lower
 	ret

@@ -84,7 +84,7 @@ class Look:
     tags: the byte added per sprite for each palette (see encode), or None for plain (dx, dy) lists."""
 
     def __init__(self, colours, palettes, tags=None, threshold=4, scale=1.0, sprite_cost=None, line=6,
-                 outline=False, last=None):
+                 outline=False, last=None, scales=None, luma=()):
         self.colours = colours
         self.palettes = palettes
         self.tags = tags
@@ -92,6 +92,8 @@ class Look:
         self.scale = scale
         self.sprite_cost = sprite_cost or SPRITE_COST
         self.outline = outline
+        self.scales = scales                                     # see scaly(); luma: brightness of the GBA's colours, 0-1
+        self.luma = luma
         self.last = last                                         # number of a palette whose sprites come last
         self.line = line                                         # how many sprites may share a line, if possible
         # per palette and letter: the colour number to use, and how wrong it is
@@ -106,7 +108,7 @@ class Look:
 
     def key(self):
         return repr((sorted(self.colours.items()), self.palettes, self.tags, self.threshold, self.scale,
-                     self.sprite_cost, self.line, self.outline))
+                     self.sprite_cost, self.line, self.outline, self.scales, self.luma))
 
 
 def shrink(px, letters, weight, threshold=4, scale=1.0):
@@ -141,6 +143,48 @@ def shrink(px, letters, weight, threshold=4, scale=1.0):
         on = [(p[0] + dx, p[1] + dy) in out for dx, dy in ring]
         if sum(on) >= 2 and sum(on[i] and not on[i - 1] and not on[i - 2] for i in range(8)) >= 2:
             out[p] = max(sorted(v), key=v.get)
+    return drop_specks(out)
+
+
+def scaly(px, letters, look):
+    """{(x, y): letter} of a picture as the first game shades its Kritters and animals: no dark line around it, the edge
+    is the body's middle colour; dark in the folds; the light in short rows of specks, like scales. look.scales has for
+    each digit in letters the three colours of that part from dark to light, and the brightness below which it is dark
+    and above which it is light. The other letters stand for themselves. "eye": (GBA colour of the eye, colour of the
+    pupil, which looks to the right)."""
+    level = {}
+    for (x, y), v in px.items():
+        part = letters[v - 1]
+        if part in look.scales:
+            near = [look.luma[px[q]] for dx in range(-2, 3) for dy in range(-2, 3) if (q := (x + dx, y + dy)) in px
+                    and (letters[px[q] - 1] == part or letters[px[q] - 1] not in look.scales)]
+            level[x, y] = 2 * look.luma[v] - sum(near) / len(near)   # sharpened
+        else:
+            level[x, y] = look.luma[v]
+    out = {}
+    for (x, y), v in px.items():
+        ch = letters[v - 1]
+        if ch in look.scales:
+            (dark, mid, light), low, high = look.scales[ch]
+            here = level[x, y]
+            sides = [level[q] for q in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)) if q in px]
+            if len(sides) < 4:
+                ch = dark if sides and max(sides + [here]) < low else mid
+            elif here > high:
+                rim = level[x, y - 1] <= high or level[x - 1, y] <= high
+                ch = light if (rim and (x + 2 * y) % 4) or (not rim and (x + 2 * y) % 5 == 0) else mid
+            else:
+                ch = dark if here < low or (here < low + 0.14 and (x + 2 * y) % 5 == 2) else mid
+        if ch != ".":
+            out[x, y] = ch
+    if "eye" in look.scales:
+        white, pupil = look.scales["eye"]
+        eye = [q for q, v in px.items() if v == white]
+        if len(eye) >= 6:
+            x, y = max(x for x, _ in eye) - 1, round(sum(y for _, y in eye) / len(eye))
+            for q in ((x, y), (x, y + 1)):
+                if q in eye:
+                    out[q] = pupil
     return drop_specks(out)
 
 

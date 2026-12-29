@@ -83,8 +83,28 @@ full-size levels.
 
 Bonus rooms: each of World 1's ten (65, 66, 69, 70, 71, 73, 74, 76, 78, 79) was
 won with the buttons alone and also left to run out of time. The clock starts
-when the text has gone. Rooms 70, 73, 81 and 90 show the two lines of the text one
-after the other, because of their many sprites (`BONUS_x_LINES`).
+when the text has gone. The rooms with many sprites (`CROWDED` in `objects_convert.py`)
+show the two lines of the text one after the other (`BONUS_x_LINES`).
+
+The clock counts pictures shown (`wVBlanks`, counted in the VBlank interrupt), not
+passes of the main loop, so a second is 60 pictures even where the game slows down;
+measured in 20 rooms, standing and running about. It stops while the game is paused,
+ticks (`SFX_DKC2_TICK`) and blinks below ten seconds. What is to be got is in the
+top left corner with the number left beside it: the Kremling's head of DKC1's map
+with its mouth open (`KremlingIcon`), or a star. The banana counter moves down for it.
+
+Clock and goal are drawn after `BuildOAM` into the first sprites of all, so the
+hardware never drops them. `Dkc2_TrimSprites` keeps that many free (`wOAMReserve`)
+and `Dkc2_GetFirstOAM` lets the copy that fills from the front start after them.
+
+| Address | Name | |
+|---|---|---|
+| `$c34c` | `wVBlanks` | pictures shown, one byte |
+| `$c34d` | `wBonusSeconds` | seconds left, BCD |
+| `$c34e` | `wBonusGoal` | 0 the Kremkoin, 1 enemies, 2 stars |
+| `$c34f` | `wBonusGoalAttr` | palette of the Kremling's head |
+| `$c37c` | `wOAMReserve` | bytes of OAM kept free in this frame |
+
 Room 78 was won without Rattly, by jumping on the Flitters. Room 70 runs at 30
 frames per second while all five Klingers are on the screen.
 
@@ -203,10 +223,11 @@ first level (`dkc2/objects_test.inc`).
 
 ## Animal friends
 
-As in DKC1, the Kong becomes the animal; Rambi and Enguarde are DKC1's. The
+As in DKC1, the Kong becomes the animal, with all five, and is a Kong again after
+the no-animal sign; Rambi and Enguarde are DKC1's. The
 others are in `dkc2/objects_animals.asm`. Squitter has the place of DKC1's bird
-(`PLAYER_ANIMAL` $18), Rattly of its frog ($38), Squawks is new ($48) and
-carries the Kong, with DKC1's pictures.
+(`PLAYER_ANIMAL` $18), Rattly of its frog ($38), Squawks is new ($48). On the
+GBA Squawks carries the Kong; here the Kong turns into Squawks as well.
 
 | Button | Squitter | Rattly | Squawks |
 |---|---|---|---|

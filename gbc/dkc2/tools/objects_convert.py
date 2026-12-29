@@ -53,7 +53,7 @@ OTHERS = {
 }
 # classes without a handler here yet
 KINDS = {2: "BONUS_STARS", 3: "BONUS_DEFEAT", 4: "BONUS_FIND"}     # of bonus rooms
-CROWDED = (70, 73, 81, 90)              # bonus rooms with so many sprites that the two lines of text show one after the other
+CROWDED = {70, 73, 78, 81, 87, 90, 92, 94}              # bonus rooms with so many sprites that the two lines of text show one after the other
 MISSING = {168: "message scroll"}
 # parameter 0 of animal crates and signs (4 = the purple parrot, in no room of these worlds)
 CRATES = {0: "ObjInit_AnimalCrate_2", 1: "Init_CrateRattly", 2: "ObjInit_AnimalCrate_4", 3: "Init_CrateSquawks", 5: "Init_CrateSquitter"}
