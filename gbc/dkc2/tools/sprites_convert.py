@@ -61,16 +61,16 @@ def layer(text, bank):
     m = re.fullmatch(r"land:([\d,-]+)", text)                     # pictures of group.land2
     if m:
         return [("land", bank, f, 0, 0, 0) for f in numbers(m[1])]
-    m = re.fullmatch(r"(?:b(\d+)/)?(\d+):([\d,/-]+?)(v?)(?:@(-?\d+),(-?\d+))?", text)
+    m = re.fullmatch(r"(?:b(\d+)/)?(\d+):([\d,/-]+?)([vrl]?)(?:@(-?\d+),(-?\d+))?", text)
     if not m:
         raise ValueError("frame %r" % text)
     b = int(m[1]) if m[1] else bank
-    return [(b, int(m[2]), f, int(m[5] or 0), int(m[6] or 0), int(m[4] == "v")) for f in numbers(m[3])]
+    return [(b, int(m[2]), f, int(m[5] or 0), int(m[6] or 0), " vrl".index(m[4] or " ")) for f in numbers(m[3])]
 
 
 def layer_pixels(la):
     """The GBA pixels of one layer, moved into place. Upside down means mirrored at the object's position, as the GBA
-    does it."""
+    does it; r and l turn it by a quarter."""
     b, a, f, dx, dy, v = la
     if b == "art":                                               # drawn by hand
         rows = table.ART[a]
@@ -78,7 +78,12 @@ def layer_pixels(la):
     if b == "land":
         address, shades = a
         return {(x + dx, y + dy): shades[c - 1] for (x, y), c in dkl2.sprites(*address)[f].items()}
-    return {(x + dx, (-1 - y if v else y) + dy): c for (x, y), c in gba.pixels(b, a, f).items()}
+    way = {0: lambda x, y: (x, y), 1: lambda x, y: (x, -1 - y), 2: lambda x, y: (-1 - y, x), 3: lambda x, y: (y, -1 - x)}[v]
+    out = {}
+    for q, c in gba.pixels(b, a, f).items():
+        x, y = way(*q)
+        out[x + dx, y + dy] = c
+    return out
 
 
 def parse(group, text):

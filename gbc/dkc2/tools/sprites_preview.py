@@ -33,12 +33,10 @@ def gbc_pixels(f):
     for name in f["palettes"]:
         letters, first, _ = table.PALETTES[name]
         pals.append([None, rgb(first)] + [rgb(table.COLOURS[c]) for c in letters[1:]])
-    tags = {0x80 | i: k for i, n in enumerate(table.FIXED) for k, m in enumerate(f["palettes"]) if m == n}
+    group = next(g for g in table.GROUPS if g.name == f["group"])
+    tags = {t: k for k, t in enumerate(conv.look_of(group).tags)}
     t, o = bytes.fromhex(f["tiles"]), bytes.fromhex(f["offsets"])
     step = 3 if f["three"] else 2
-    second = any(g.name == f["group"] and g.second for g in table.GROUPS)
-    tags[0] = len(pals) - 1 - second
-    tags[0x40] = len(pals) - 1
     out = {}
     x = y = 0
     for k in range(len(o) // step):

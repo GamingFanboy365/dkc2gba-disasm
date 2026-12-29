@@ -18,7 +18,7 @@ Scripts are strings of
     at:x,y       from here on, pictures are moved by (x, y), and by Group.dy no more
     h:NAME       hitbox            |        the loop starts here
     !            anim_clear_flag   >Name    go on with that script of the group (>=Label: any label)
-    3:0v         the frame upside down
+    3:0v         the frame upside down; 3:0r and 3:0l turned by a quarter to the right or left
     flip         turn round        held     from here on, the held object follows the Kong's hands
     pos:x,y      anim_var38        sfx:c,n  sound effect n on channel c
 A script without `|` or `>` keeps its last picture.
