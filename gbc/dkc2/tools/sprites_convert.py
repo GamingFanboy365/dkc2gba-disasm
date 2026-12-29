@@ -172,7 +172,7 @@ def parse(group, text):
 
 
 def names_of(group):
-    return list(group.palettes) + [p for p in (group.own, group.second) if p]
+    return list(group.palettes) + [p for p in (group.own, group.second) if p] + list(group.slots)
 
 
 def key_of(look, layers, letters):
@@ -187,6 +187,7 @@ def key_of(look, layers, letters):
 def look_of(group):
     names = names_of(group)
     tags = [0x80 | table.FIXED.index(p) for p in group.palettes] + ([0] if group.own else []) + ([0x40] if group.second else [])
+    tags += [0x80 | slot for slot in group.slots.values()]
     return lib.Look(table.COLOURS, [table.PALETTES[p][0] for p in names], tags, group.threshold, group.scale,
                     group.cost, group.line, group.outline, names.index(group.last) if group.last else None,
                     group.scales,
