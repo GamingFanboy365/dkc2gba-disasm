@@ -59,6 +59,8 @@ DEF KONGBARREL_DIXIE EQU $2e
 DEF GHOST_TIMER     EQU $2f ; frames left of what it does
 DEF GHOST_HIDES     EQU $3a ; for how many frames it is gone
 DEF GHOST_HOLDS_FOR EQU $3b ; and holds before it blinks
+DEF KREEPY_HOOK_Y     EQU $2e ; (word) where a hook of Kreepy Krow's room hangs
+DEF KREEPY_HOOK_GROUP EQU $31 ; its bit in wKreepyHooks
 ; barrels that turn (dkc2/objects_world3.asm), in the place of the animation
 DEF CANNON_SECONDS EQU $23 ; left, shown above it
 DEF CANNON_LIMIT   EQU $25 ; that it starts with
@@ -83,6 +85,7 @@ DEF wBonusRoom      EQU $c33c ; in a bonus room: BONUS_*, else 0
 DEF wBonusLeft      EQU $c33d ; enemies or stars to get before the Kremkoin shows
 DEF wKrowEggs       EQU $c33e ; Krow's eggs that fall or roll
 DEF wKrowBeaten     EQU $c33f ; not 0: the fight is over
+DEF wKreepyHooks    EQU wKrowEggs ; Kreepy Krow: groups of hooks that have come down
 DEF wBonusStars     EQU wKrowEggs ; attributes of a star's sprite in a room full of them, else 0
 DEF wKrockTime      EQU wKrowBeaten ; frames / 2 since then
 DEF wSecondPalette  EQU $c47c ; slot of the palette for the skin of a Kutlass or Krook (GREEN), 0 = not loaded yet. $c47c-$c47f are free in the first game

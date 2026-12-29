@@ -568,6 +568,25 @@ Init_Kudgel::
 	obj_word OBJ_ANIM, OBJGFX_KUDGEL_FALLS
 	obj_end
 
+; Kreepy Krow and the hooks he makes come (dkc2/objects_kreepy.asm)
+Init_KreepyKrow::
+	obj_byte OBJ_FLAGS, $31 ; flickers at first
+	obj_handler W5_Kreepy
+	obj_touch W5_TouchKreepy
+	obj_byte OBJ_COLLISION, 0
+	obj_byte OBJ_LAYER, $01
+	obj_byte OBJ_HITBOX, OBJGFX_KROW_BOX
+	obj_byte OBJ_PALETTE, OBJGFX_KREEPY_PAL
+	obj_word OBJ_ANIM, OBJGFX_KREEPY_FLY
+	obj_end
+
+Init_KreepyHook::
+	obj_include Init_Hook
+	obj_byte OBJ_FLAGS, $01 ; not seen
+	obj_handler W5_KreepyHook
+	obj_byte OBJ_KIND, KIND_BOSSHOOK
+	obj_end
+
 ; TARGET_PRIZES (D2_A) = Dkc2_Prizes_*
 Init_LevelTarget::
 	obj_byte OBJ_FLAGS, $11

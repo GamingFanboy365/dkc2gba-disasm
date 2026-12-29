@@ -33,6 +33,11 @@ def place(conv, cls, name, right, flags, x, y, p):
                     (("obj_word", "D2_A", p[4]), ("obj_byte", "KUTLASS_SKIN", 1)))
     elif cls == 101:
         conv.add(name, x, conv.on_ground(name, x, y), "Init_Kaboom", *conv.look(right))
+    elif cls == 213:
+        # he waits at (205, 2033), too far from the entrance to be there at once: W5_Kreepy puts him in his place
+        conv.add(name, 128, 2100, "Init_KreepyKrow")
+    elif cls == 207:
+        conv.add(name, x, y, "Init_KreepyHook", ("obj_byte", "KREEPY_HOOK_GROUP", 1 << p[0]))
     else:
         return False
     return True
