@@ -21,6 +21,7 @@ Dkc2_AllocLevelObject::
 ; At the start of a level.
 Dkc2_SpawnHUD::
 	call SpawnHUD
+	rst_farcall Dkc2_SpawnBonusRoom
 	rst_farcall Dkc2_SpawnRopes
 	ret
 

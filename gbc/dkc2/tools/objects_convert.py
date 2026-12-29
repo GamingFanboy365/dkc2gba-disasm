@@ -29,7 +29,7 @@ VERTICAL = (2, 4, 5, 69)                              # higher than 512 pixels: 
 FLAG_BONUS, FLAG_KREMKOIN, FLAG_DK_COIN = 4, 8, 12
 
 # at most this many objects in one cell of the engine's grid, and in a level
-CELL_TALL, CELL_WIDE, MOST = 7, 15, 254              # 255 is for the ropes
+CELL_TALL, CELL_WIDE, MOST = 7, 15, 253              # 254 and 255 are the bonus room and the ropes
 
 # classes that are nothing to touch or that another part makes
 OTHERS = {
@@ -64,8 +64,19 @@ class Rom:
         self.sizes = self.object_sizes()
         self.bananas = {}
         with open(os.path.join(ROOT, "symbols", "us.sym")) as f:
-            for m in re.finditer(r"^([0-9A-F]{8}) gBananas_\w+_(\d+)\b", f.read(), re.M):
-                self.bananas[int(m[2])] = int(m[1], 16) - ROM_BASE
+            names = f.read()
+        for m in re.finditer(r"^([0-9A-F]{8}) gBananas_\w+_(\d+)\b", names, re.M):
+            self.bananas[int(m[2])] = int(m[1], 16) - ROM_BASE
+        self.bonus_rooms = int(re.search(r"^([0-9A-F]{8}) gBonusRooms\b", names, re.M)[1], 16) - ROM_BASE
+
+    def bonus(self, n):
+        """(seconds, enemies or bananas to get) in bonus room n, None if there is nothing to win. gBonusRooms: 10 words per
+        room; world, room, kind (1 cabin, 2 bananas, 3 enemies, 4 find the Kremkoin, 5 warp room), ?, ?, seconds, goal..."""
+        for i in range(0x58):
+            r = struct.unpack_from("<7I", self.d, self.bonus_rooms + i * 0x28)
+            if r[1] == n:
+                return (r[5], r[6]) if r[2] in (2, 3, 4) else None
+        return None
 
     def object_sizes(self):
         """gObjectTypeSizes: per type of zone the sizes of its record and of a point"""
@@ -85,7 +96,7 @@ class Rom:
 
 class Room:
     def __init__(self, rom, n):
-        self.n = n
+        self.n, self.bonus = n, rom.bonus(n)
         rec = rom.table + n * REC_SIZE
         self.read_zones(rom, u16(rom.d, rec + 10))
         self.read_actors(rom, u16(rom.d, rec + 12))
@@ -202,6 +213,7 @@ class Converter:
         self.width = max(x for p in room.solids + room.decks for x, _ in p)
         self.records = []                             # (x, y, state, initialiser list)
         self.report, self.missing, self.kinds = [], Counter(), Counter()
+        self.ways, self.bonus = [], room.bonus
         self.bonuses = {r: k for k, r in enumerate(BONUS.get(level, ()))}
 
     def add(self, name, x, y, base, *fields, bank_0e=False):
@@ -298,10 +310,11 @@ class Converter:
             simple("ObjInit_DKBarrel_2")
         elif cls in (16, 28, 30, 37, 57, 58, 73):
             if cls == 37:
-                self.missing["way out of a bonus room"] += 1
+                simple("ObjInit_ReturnExit")
                 return
             base = {16: "Init_BonusBarrel", 30: "Init_WarpBarrel", 73: "Init_KongCannon"}.get(cls, "Init_Wall")
-            to, entry = p[0], p[1]
+            to, entry = p[0], p[1]                    # entry: where the Kongs come back to, in this room
+            self.ways.append((to, entry))
             more = [("obj_byte", "D2_B", to), ("obj_byte", "D2_B + 1", entry)]
             if to in self.bonuses:
                 more.append(("obj_byte", "ENTRANCE_FLAG", FLAG_BONUS + self.bonuses[to]))
@@ -520,7 +533,11 @@ def write(conv, out, lists):
         out.append("\tdw %d, %d, %s" % (x, y, name))
     if conv.rigging or conv.hanging:
         out.append("\tdb $ff, DKC2_ROPES_STATE\n\tdw 0, 0, .ropes")
+    if conv.bonus:
+        out.append("\tdb $fe, DKC2_ROPES_STATE\n\tdw 0, 0, .bonus")
     out.append("\tdb 0")
+    if conv.bonus:
+        out.append(".bonus:\n\tdb $%d, %d ; seconds, enemies or bananas to get" % conv.bonus)
     if conv.rigging or conv.hanging:
         out.append(".ropes:\n\tdw .hanging")
         for label, ropes in (("", conv.rigging), (".hanging:", conv.hanging)):
@@ -548,12 +565,14 @@ def write_lists(lists, out):
 def main():
     rom, dest = Rom(sys.argv[1]), sys.argv[2]
     out, lists, report = ["; made by dkc2/tools/objects_convert.py from the GBA ROM"], {}, []
+    ways = []
     for n in ROOMS:
         level = n if n in LEVELS else next((k for k, r in BONUS.items() if n in r), 0)
         c = Converter(Room(rom, n), level)
         c.run()
         fullest, most = c.check()
         write(c, out, lists)
+        ways += [(to, entry, n) for to, entry in c.ways]
         report.append("room %d: %d objects, %d bananas, fullest cell %d of %d" % (
             n, len(c.records), c.count, fullest, most))
         report.append("  " + ", ".join("%s %d" % k for k in sorted(c.kinds.items())))
@@ -563,6 +582,16 @@ def main():
     os.makedirs(dest, exist_ok=True)
     with open(os.path.join(dest, "levels.inc"), "w") as f:
         f.write("\n".join(out) + "\n")
+    head = "; made by dkc2/tools/objects_convert.py from the GBA ROM\n"
+    with open(os.path.join(dest, "ways.inc"), "w") as f:
+        f.write(head)
+        for to, entry, n in ways:
+            f.write("\tdb %d, %d\n\tdw DKC2_Entrance_Room%03d_Start, DKC2_Entrance_Room%03d_Back%d\n" % (to, entry, to, n, entry))
+    with open(os.path.join(dest, "ways_back.inc"), "w") as f:
+        f.write(head)
+        for n, entry in sorted({(n, entry) for _, entry, n in ways}):
+            at = "Room%03d_ENTRY_%d" % (n, entry)
+            f.write("DKC2_Entrance_Room%03d_Back%d::\n\tentrance Room%03d, $01 | %s_LEFT, %s_X, %s_Y, 0\n" % (n, entry, n, at, at, at))
     with open(os.path.join(dest, "report.txt"), "w") as f:
         f.write("\n".join(report) + "\n")
 

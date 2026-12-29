@@ -1,9 +1,7 @@
 ; Donkey Kong Country 2: objects. Constants shared by the hooks in src/ and
-; dkc2/objects_*.asm. The levels part uses the generated lists when
-; DKC2_OBJECTS is defined.
+; dkc2/objects_*.asm.
 
-IF !DEF(DKC2_OBJECTS)
-DEF DKC2_OBJECTS EQU 1
+IF !DEF(DKC2_OBJ_STATE)
 
 ; Banks of this part
 DEF DKC2_OBJ_CODE_BANK  EQU $8c ; enemies
@@ -13,7 +11,8 @@ DEF DKC2_OBJ_DATA_BANK  EQU $fa ; object lists and initialiser lists
 ; State byte of a level object whose initialiser list is in bank $FA.
 ; DKC1's lists use $80 (bananas), $90 (group) and $b0 (list in bank $0E).
 DEF DKC2_OBJ_STATE EQU $a0
-; State byte of the ropes of a room, level object 255 (objects_ropes.asm)
+; State byte of the ropes of a room, level object 255 (objects_ropes.asm), and
+; of the record of a bonus room, 254 (objects_bonus.asm)
 DEF DKC2_ROPES_STATE EQU $e0
 ; Slots that level objects leave free, for what appears while playing: the fade,
 ; coins out of chests, collected bananas, splinters
@@ -35,6 +34,10 @@ DEF wKremkoins      EQU wAnimalTokens + 1
 DEF wDkCoins        EQU wAnimalTokens + 2
 DEF wGoldenFeathers EQU wAnimalTokens + 3
 DEF wInvincible     EQU $c33a ; (word) frames of invincibility left
+DEF wBonusRoom      EQU $c33c ; in a bonus room: BONUS_*, else 0
+DEF wBonusLeft      EQU $c33d ; enemies or bananas to get before the Kremkoin shows
+DEF BONUS_RUNNING EQU 1
+DEF BONUS_WON     EQU 2 ; the Kremkoin was taken
 
 ; Items to collect (D2_A of Dkc2_TouchItem): number of the counter
 DEF ITEM_BANANA_COIN    EQU 0

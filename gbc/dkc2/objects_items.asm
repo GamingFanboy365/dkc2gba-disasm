@@ -18,6 +18,19 @@ Dkc2_TouchItem::
 	ld a, [hli]
 	or [hl]
 	ret nz ; only the player collects
+	; the Kremkoin of a bonus room wins it, but counts only once
+	field D2_A
+	ld a, [hl]
+	cp ITEM_KREMKOIN
+	jr nz, .count
+	ld hl, wBonusRoom
+	ld a, [hl]
+	or a
+	jr z, .count
+	ld [hl], BONUS_WON
+	call Dkc2_IsFlagSet
+	jp nz, DeleteObjectForGood
+.count:
 	field D2_A
 	ld a, [hl]
 	push af
@@ -48,6 +61,17 @@ Dkc2_ItemSounds:
 ; First frame of a Kremkoin or DK coin: not there if it was taken before.
 ; ENTRANCE_FLAG = its bit in the level's bonuses (wBonusesFound), from 1.
 Dkc2_FlaggedItem::
+	ld a, [wBonusRoom]
+	or a
+	jr z, .in_level
+	; a bonus room can be won again, even if this gives nothing
+	field OBJ_FLAGS
+	ld [hl], $01
+	set_byte OBJ_COLLISION, $00
+	set_state Dkc2_HiddenKremkoin
+	jp NextObject
+
+.in_level:
 	call Dkc2_IsFlagSet
 	jr nz, .taken
 	set_state Obj_AnimateAndDespawn
@@ -724,21 +748,11 @@ Dkc2_CompareHomeY:
 ; D2_B = room, D2_B + 1 = entry point in it, as in the GBA placements;
 ; ENTRANCE_FLAG = the level flag of the bonus, 0 = none.
 ;
-; The levels part gives the way there: when DKC2_ROOM_ENTRANCES is defined,
-; build/gen/levels/room_entrances.inc has a line
-;	room_entrance room, entry, LevelEntrance_x, LevelEntrance_y
-; for each, y being where the player comes back to. Without a line for it, the
-; barrel does nothing.
-
-MACRO room_entrance
-	db \1, \2
-	dw \3, \4
-ENDM
+; Dkc2_RoomEntrances, made by the converter: db room, entry / dw entrance of
+; that room, entrance where the player comes back to (dkc2/levels_data.asm).
 
 Dkc2_RoomEntrances:
-IF DEF(DKC2_ROOM_ENTRANCES)
-	INCLUDE "build/gen/levels/room_entrances.inc"
-ENDC
+	INCLUDE "build/gen/objects/ways.inc"
 	db $00
 
 Dkc2_TouchBonusBarrel:: ; also the warp barrel

@@ -171,6 +171,12 @@ Dkc2_Bananas::
 	ldh a, [hSpriteAttr]
 	or c
 	ld c, a
+	ld hl, wBonusLeft
+	ld a, [hl]
+	or a
+	jr z, .counted
+	dec [hl]
+.counted:
 	push bc
 	push de
 	; world position of the middle of the sprite

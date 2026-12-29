@@ -207,6 +207,12 @@ Dkc2_UseUpObject::
 ; The enemy is beaten: it hops and falls off the screen.
 ; GBA: velY -$300, gravity $28, velX 0 in every *_StateDefeated.
 Dkc2_Defeat::
+	ld hl, wBonusLeft
+	ld a, [hl]
+	or a
+	jr z, .counted
+	dec [hl]
+.counted:
 	call MarkObjectSpawnDone
 	ld hl, ObjInit_Dkc2_Defeated
 	call ApplyObjInit
