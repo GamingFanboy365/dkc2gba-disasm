@@ -750,13 +750,13 @@ ShellMenuFilesMap:
 	INCBIN "build/gen/shell/menu.map"
 ShellMenuOptionsMap:
 	INCBIN "build/gen/shell/options.map"
-	ALIGN 4
+	ds ALIGN[4]
 ShellMenuFilesTiles:
 	INCBIN "build/gen/shell/menu.tiles"
-	ALIGN 4
+	ds ALIGN[4]
 ShellMenuOptionsTiles:
 	INCBIN "build/gen/shell/options.tiles"
-	ALIGN 4
+	ds ALIGN[4]
 ShellMenuObjTiles:
 	INCBIN "build/gen/shell/menu_obj.tiles"
 .end:

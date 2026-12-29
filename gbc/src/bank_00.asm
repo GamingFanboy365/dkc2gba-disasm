@@ -834,6 +834,13 @@ State_EnterShop::
 	ld [wShopExit], a
 	ld [wShopState], a
 	ld [wLastRandom], a
+IF DEF(DKC2)
+	rst_farcall ShellShop_Init
+	ei
+	jp RunFlowScript
+
+	ds $0604 - @                               ; State_Shop keeps its place
+ELSE
 	ld a, [wLevel]
 	or a
 	jr z, .cranky
@@ -890,6 +897,7 @@ State_EnterShop::
 	call Shop_BananaHoard
 	ei
 	jp RunFlowScript
+ENDC
 
 
 State_Shop::

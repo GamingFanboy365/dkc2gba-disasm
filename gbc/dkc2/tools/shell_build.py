@@ -9,6 +9,8 @@ import os
 import shell_gba
 import shell_maps
 import shell_menu
+import shell_shops
+import shell_text
 import shell_title
 
 
@@ -27,6 +29,8 @@ def main():
     rom = shell_gba.Rom(a.rom)
     pictures = {"title": shell_title.build(rom, out)}
     pictures.update(shell_menu.build(rom, out))
+    shell_text.build(rom, out)
+    pictures.update(shell_shops.build(rom, out))
     pictures.update(shell_maps.build(rom, out))
     if a.preview:
         os.makedirs(a.preview, exist_ok=True)

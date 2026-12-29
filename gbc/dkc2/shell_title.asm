@@ -275,11 +275,11 @@ ShellTitleObjPalette:
 	INCBIN "build/gen/shell/title_obj.pal"
 ShellTitleFade:
 	INCBIN "build/gen/shell/title.fade"
-	ALIGN 4
+	ds ALIGN[4]
 ShellTitleTiles:
 	INCBIN "build/gen/shell/title.tiles"
 .end:
-	ALIGN 4
+	ds ALIGN[4]
 ShellTitleObjTiles:
 	INCBIN "build/gen/shell/title_obj.tiles"
 .end:
