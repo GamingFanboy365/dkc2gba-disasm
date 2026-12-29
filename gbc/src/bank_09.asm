@@ -5005,7 +5005,7 @@ IF DEF(DKC2)
 	xor a
 	ld [wKongFlags], a
 	ld de, -KONG_JUMP_SPEED ; the same for both
-	ds 5, $00
+	dkc2_sfx JUMP
 ELSE
 	ld a, [wKongs]
 	rrca

@@ -612,6 +612,10 @@ Kong_UpdateSpin:
 	xor a
 	ld [wKongRollBuffer], a ; the button is used up
 	kong_anim KANIM_HELISPIN | $80
+.start_sound:
+	dkc2_sfx SPIN
+	ld a, KONG_SPIN_SOUND
+	ld [wKongSpinSound], a
 	ret
 
 .spinning:
@@ -620,7 +624,12 @@ Kong_UpdateSpin:
 	jr z, .end
 	ld a, [wPlayer + OBJ_CONTACT]
 	bit 1, a
-	ret z
+	jr nz, .end
+	ld hl, wKongSpinSound
+	dec [hl]
+	ret nz
+	jr .start_sound
+
 .end:
 	ld hl, wKongFlags
 	res KONGF_SPIN, [hl]
@@ -759,6 +768,7 @@ Kong_StartRoll:
 .start:
 	kong_state Player_Roll
 	kong_anim KANIM_ROLL | $80
+	dkc2_sfx CARTWHEEL
 Kong_Roll::
 	call Kong_JumpPressed
 	jp nz, Kong_JumpNow
@@ -994,6 +1004,7 @@ Kong_RollHit::
 	ld a, [hl]
 	ld [wKongRollCap + 1], a
 	kong_anim KANIM_ROLL | $80
+	dkc2_sfx CARTWHEEL
 	ret
 
 ; ---------------------------------------------------------------------------

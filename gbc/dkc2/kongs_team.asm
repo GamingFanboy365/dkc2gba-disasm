@@ -112,8 +112,7 @@ Kong_TeamUp::
 	ld a, TEAM_JOINING
 	ld [wKongTeam], a
 	call Kong_Freeze
-	ld a, $1e
-	ld [wSFXQueue + 1], a
+	dkc2_sfx TEAM_UP
 	kong_anim KANIM_TEAM_IDLE
 	xor a
 	ld hl, wPlayer + OBJ_XVEL
@@ -250,6 +249,7 @@ Kong_Team::
 .jump:
 	call Kong_StartCarryJump
 	kong_set_word OBJ_YVEL, -KONG_CARRIED_JUMP_SPEED
+	dkc2_sfx JUMP
 .in_air:
 	call Kong_FaceInput
 	ld hl, KongSpeeds_Walk
@@ -607,6 +607,7 @@ Partner_Leave::
 
 ; The leader lets go
 Partner_Release:
+	dkc2_sfx THROW
 	ld a, TEAM_THROWN
 	ld [wKongTeam], a
 	call Partner_FaceAsLeader

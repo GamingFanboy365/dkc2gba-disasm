@@ -81,6 +81,9 @@ frame where the code alone did not say.
 - **Weight.** Both Kongs are light: what Donkey Kong alone could defeat by
   jumping on it throws both back.
 - **Hand slap.** Gone; DOWN only crouches.
+- **Sounds.** `JUMP` in `Player_Jump` and for the jump with the partner,
+  `CARTWHEEL` at the start of a roll and after each hit, `SPIN` again every 19
+  frames, `TEAM_UP` when the partner comes, `THROW` when he is let go.
 
 ## Measured
 
@@ -91,6 +94,7 @@ Same input in both games, GBA value x 2/3 against this build.
 | Jump, A held: height, frames in the air | 44.6 px, 49 | 44.1 px, 48 |
 | A for 3 frames | 35.2 px, 40 | 35.0 px, 39 |
 | Running jump: height, frames, length | 44.6 px, 48.1, 82.1 px | 44.1 px, 47.5, 81.0 px |
+| Walking jump, A held: frames, length | 49, 51.0 px | 48, 50.1 px |
 | Walk 40 frames, then let go: way | 39.5 px | 39.6 px |
 | Cartwheel, then running, 40 frames, then let go | 77.4 px | 77.5 px |
 | Dixie's roll, then running, 52 frames | 74.2 px | 74.4 px |
@@ -124,7 +128,10 @@ harm is DKC2's.
 
 `tools/emu/gbrun dkc2.gbc` takes its commands from standard input.
 
-1. `docs/shell.md` has the quickest way into a level.
+1. `docs/shell.md` has the quickest way into a level. For any other one,
+   `poke wLevel NN` before each of the 60 single `run 1` after the last A
+   ($01-$1E; the first game's $07, Elevator Antics, has ropes, $11, Poison
+   Pond, is under water).
 2. `poke wKongs XX`: 00 Diddy, 01 Dixie, 02 and 03 the same with the other
    along. The palette follows at the next landing.
 3. `poke wPlayer+0x30 FF` now and then keeps enemies away. Not in the star

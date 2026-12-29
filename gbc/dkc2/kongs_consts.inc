@@ -186,8 +186,11 @@ DEF wKongTeamTimer   RB 1
 DEF wKongPartner     RW 1 ; slot of the partner object while there is one
 DEF wKongThrowUp     RB 1 ; the partner is thrown upwards
 DEF wKongBarrelTimer RB 1 ; frames since lifting, throwing or putting down began
+DEF wKongSpinSound   RB 1 ; frames until the spin's sound starts again
 DEF wKongVarsEnd     RB 0
 DEF KONG_VARS_SIZE EQU wKongVarsEnd - wKongFlags
+
+DEF KONG_SPIN_SOUND EQU 19 ; frames the spin's sound lasts (0.32 s)
 
 DEF KONGF_JUMP_CUT   EQU 0 ; the jump button was released, or the Kong falls: full gravity
 DEF KONGF_SPIN       EQU 1 ; spinning
