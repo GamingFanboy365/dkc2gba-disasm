@@ -26,9 +26,9 @@ DEF MENU_SURE      EQU 4                           ; no or yes
 DEF MENU_OPTIONS   EQU 5
 DEF MENU_START     EQU 6
 
-DEF MENU_LINE_1    EQU 38                          ; top of the first file's line in the picture
-DEF MENU_LINE_STEP EQU 20
-DEF MENU_QUESTION  EQU 98
+DEF MENU_LINE_1    EQU 29                          ; top of the first file's line in the picture
+DEF MENU_LINE_STEP EQU 18
+DEF MENU_QUESTION  EQU 84
 DEF OPTION_LINE_1  EQU 40
 DEF MENU_LAST_SONG EQU $22
 
@@ -236,10 +236,23 @@ ShellMenu_Control:
 	ld a, b
 	bit 6, a
 	jr z, .not_up
+	ld a, c                                    ; Options is below Erase and Copy
 	ld c, 2
+	cp 5
+	jr nz, .move
+	inc c
 	jr .move
 
 .not_up:
+	bit 7, a
+	jr z, .not_down
+	ld a, c
+	ld c, 5
+	cp c
+	ret z
+	jr .move
+
+.not_down:
 	bit 5, a                                   ; left
 	jr z, .not_left
 	ld a, c
@@ -303,14 +316,14 @@ ShellMenu_Control:
 	ld a, [wMenuCursor]
 	ld c, a
 	bit 6, b
-	jr nz, .file_up
+	jp nz, .file_up
 	bit 7, b
 	ret z
 	ld a, c
 	cp 2
 	ret z
 	inc c
-	jr .move
+	jp .move
 
 .cancel:
 	xor a
@@ -596,11 +609,11 @@ ShellMenu_DrawFiles:
 .next_file:
 	ld a, b
 	add a, a
-	add a, a
 	ld e, a
 	add a, a
 	add a, a
-	add a, e                                   ; * 20
+	add a, a
+	add a, e                                   ; * MENU_LINE_STEP
 	add a, MENU_LINE_1
 	ld e, a
 	ld d, 44
@@ -680,7 +693,7 @@ ShellMenu_DrawFiles:
 	jp ShellMenu_DrawText
 
 .cursors:                                          ; x, y
-	db 7, 38, 7, 58, 7, 78, 16, 103, 62, 103, 116, 103
+	db 7, 29, 7, 47, 7, 65, 13, 102, 85, 102, 34, 121
 .empty:      db "EMPTY@"
 .which_file: db "ERASE?@"
 .copy_from:  db "COPY FROM?@"
