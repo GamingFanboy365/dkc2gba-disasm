@@ -88,6 +88,9 @@ DEF wSecondPalette  EQU $c47c ; slot of the palette for the skin of a Kutlass or
 DEF wObjMoreBank    EQU $c47d ; bank of the lists marked DKC2_OBJ_MORE in this room
 DEF wWindSlot       EQU $c47e ; where the object is that makes wind (dkc2/wind.asm): high | low byte of its slot, 0 = there is none
 DEF WIND_SIDEWAYS   EQU 0 ; kinds of wind (Wind_Inits)
+DEF WIND_UP         EQU 1 ; updraughts: boxes in which a falling Kong floats
+DEF WIND_FLOOR      EQU 2 ; not a wind: the rising floor of Castle Crush (dkc2/castle_floor.asm)
+DEF WIND_LIST       EQU $2e ; (word) field of that object: its list, after the kind
 DEF wVBlanks        EQU $c34c ; counts the pictures shown, also while the game is too slow for one each
 DEF wBonusSeconds   EQU $c34d ; left in the bonus room (BCD)
 ; Or, on the way to a bonus room, the picture that is shown before it (no BCD number); its first digit is $a.
@@ -133,6 +136,8 @@ DEF KIND_ROPES EQU $10
 DEF KIND_GHOSTROPE EQU $13
 ; of Kleever's hooks (Dkc2_RopeReady)
 DEF KIND_BOSSHOOK EQU $12
+; of the hooks of the levels (Dkc2_RopeReady)
+DEF KIND_HOOK EQU $14
 ; of the steam that carries balloons (Dkc2_IsOverSteam)
 DEF KIND_STEAM EQU $11
 DEF THROW_CRATE      EQU 0 ; breaks on the ground, on a wall, on an enemy
