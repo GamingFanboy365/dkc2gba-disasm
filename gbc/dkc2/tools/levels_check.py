@@ -2,7 +2,8 @@
 """Plays a level of dkc2.gbc in tools/emu/gbrun and compares what is in VRAM with the level's map: levels_check.py [room...]
 
 The Kong is led to many places of the room, and the view follows him there, so that columns and rows are loaded in every
-direction. Every few frames each tile on the screen must be the right one, with the right palette."""
+direction. Every few frames each tile on the screen must be the right one, with the right palette. Then the heights of the
+ground are compared."""
 import os
 import random
 import re
@@ -19,6 +20,7 @@ poke wLevelEntrance %s
 poke hGameState 01
 run 150
 """
+ROOM = "peek wLevelEntrance 2\npeek hGameState 1"
 
 
 class Rom:
@@ -66,6 +68,11 @@ def play(rom, room, script):
     return r.stdout
 
 
+def out_room(rom, room):
+    """What ROOM shows while the room is being played"""
+    return bytes.fromhex(rom.word("DKC2_Entrance_Room%03d_Start" % room)) + b"\x40"
+
+
 def check(rom, room, info, seed=0, stops=30, speed=6):
     """Leads the Kong through the room at `speed` pixels a frame, faster than he runs or falls for long."""
     rng = random.Random(room + seed)
@@ -82,14 +89,14 @@ def check(rom, room, info, seed=0, stops=30, speed=6):
             ty = min(ty, low - 16)
             y = min(y + max(-speed, min(speed, ty - y)), low - 16)
             script.append("poke wPlayer+0x14 %02X%02X\npoke wPlayer+0x1d %02X%02X\nrun 1" % (
-                x & 255, x >> 8, y & 255, y >> 8))
+                x & 255, x >> 8, y & 255, y >> 8) + ROOM)
             count += 1
             if count % 7 == 0:
                 script.append("poke wPlayer+0x30 FF")  # blinking: nothing hurts him
-                script.append("echo LOOK\npeek hCameraX 4\npeek rSCY 2\nvram 0 0x8000 0x2000\nvram 1 0x8000 0x2000")
+                script.append("echo LOOK\npeek hCameraX 4\npeek rSCY 2\n" + ROOM + "\nvram 0 0x8000 0x2000\nvram 1 0x8000 0x2000")
     out = play(rom, room, "\n".join(script) + "\n").split("LOOK\n")[1:]
     m = Map(rom, room)
-    bad = seen = 0
+    bad = seen = looks = 0
     views = set()
     for part in out:
         v = bytes(int(w, 16) for w in part.split() if re.fullmatch("[0-9A-F]{2}", w))
@@ -97,8 +104,12 @@ def check(rom, room, info, seed=0, stops=30, speed=6):
         cx, cy = v[0] | v[1] << 8, v[2] | v[3] << 8
         cx -= (cx - v[5] + 128) % 256 - 128
         cy -= (cy - v[4] + 128) % 256 - 128
+        if v[6:9] != out_room(rom, room):
+            print("  room %d: left by one of its exits, by time or by its goal" % room)
+            break
+        looks += 1
         views.add((cx, cy))
-        vram = v[6:6 + 0x2000], v[6 + 0x2000:6 + 0x4000]
+        vram = v[9:9 + 0x2000], v[9 + 0x2000:9 + 0x4000]
         for y in range(cy >> 3, (cy + 143 >> 3) + 1):
             for x in range(cx >> 3, (cx + 159 >> 3) + 1):
                 k = 0x1800 + (y & 31) * 32 + (x & 31)
@@ -110,7 +121,37 @@ def check(rom, room, info, seed=0, stops=30, speed=6):
                     bad += 1
                     if bad < 5:
                         print("  room %d: view %d,%d tile %d,%d differs" % (room, cx, cy, x, y))
-    print("room %d: %d looks at %d places, %d tiles, %d wrong" % (room, len(out), len(views), seen, bad))
+    print("room %d: %d looks at %d places, %d tiles, %d wrong" % (room, looks, len(views), seen, bad))
+    return bad
+
+
+def check_ground(rom, room, info):
+    """Puts the Kong just above the ground at up to 200 places and compares the height the engine finds there."""
+    rng = random.Random(room)
+    columns = [g for count, g in info["ground"] for _ in range(count)]
+    width, height = min(info["size"][0], info["used"][0]), info["size"][1]
+    script, places = [], []
+    for x in range(24, width - 24, max(1, width // 200)):
+        some = [g[0] for g in columns[x] if 20 < g[0] < height - 20]
+        if some:
+            y = rng.choice(some) - 1
+            places.append((x, y))
+            # not moving, and with time for the engine to find him a place outside of what is solid
+            script.append("poke wPlayer+0x30 FF\npoke wPlayer+0x11 0000\npoke wPlayer+0x1a 0000\n"
+                          "poke wPlayer+0x14 %02X%02X\npoke wPlayer+0x1d %02X%02X\nrun 8\n"
+                          "echo LOOK\npeekw wPlayer+0x14\npeekw wPlayer+0x06\n" % (x & 255, x >> 8, y & 255, y >> 8) + ROOM)
+    bad = seen = 0
+    for place, part in zip(places, play(rom, room, "\n".join(script) + "\n").split("LOOK\n")[1:]):
+        lines = part.split("\n")
+        if bytes.fromhex("".join(lines[2:4])) != out_room(rom, room):
+            print("  room %d: left by one of its exits, by time or by its goal" % room)
+            break
+        x, y = (int(line.split("=")[1]) for line in lines[:2])
+        seen += 1
+        if not 0 <= x < len(columns) or y not in [g[0] for g in columns[x]]:
+            bad += 1
+            print("  room %d: led to %d,%d: at x %d the ground is said to be at %d" % ((room,) + place + (x, y)))
+    print("room %d: ground at %d places, %d wrong" % (room, seen, bad))
     return bad
 
 
@@ -120,7 +161,8 @@ def main():
     rooms = [int(a) for a in sys.argv[1:]] or [1, 2, 3, 4, 5, 6]
     bad = 0
     for n in rooms:
-        bad += check(rom, n, json.load(open(os.path.join(GBC, "build/gen/levels/room_%03d.json" % n))))
+        info = json.load(open(os.path.join(GBC, "build/gen/levels/room_%03d.json" % n)))
+        bad += check(rom, n, info) + check_ground(rom, n, info)
     sys.exit(bad > 0)
 
 

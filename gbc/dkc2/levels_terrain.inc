@@ -24,8 +24,7 @@ GetTerrainUnderObject::
 	jp nc, .no_ground
 	ldh [hTerrainTemp + 2], a
 	ld a, l
-	and $e0
-	ldh [hTerrainTemp + 1], a       ; + 1, + 2: top of the cell
+	ldh [hTerrainTemp + 1], a       ; + 1, + 2: its height
 	add hl, hl
 	add hl, hl
 	add hl, hl
@@ -60,6 +59,17 @@ GetTerrainUnderObject::
 	adc a, a
 	ld h, a
 	call LimitMapColumn
+	ld a, h
+	or a
+	jr nz, .got_bank
+	ld a, [wTerrainSplit]
+	scf
+	sbc a, l
+	jr c, .got_bank
+	ldh a, [hMapTerrainBank]
+	inc a
+	ld [rROMB0], a
+.got_bank:
 	add hl, de                      ; hl = cell, bc = cells in a row
 	ldh a, [hTerrainTemp]
 	ld d, a                         ; d = high byte of the column's height in any terrain type
@@ -69,13 +79,13 @@ GetTerrainUnderObject::
 	ldh [rSVBK], a
 	ld a, [hl]
 	or a
-	jr z, .search_down
+	jr z, .no_ground_here
 	ld e, a
 	ld a, [de]
 	bit 5, a
 	jr z, .found
 	rrca
-	jr nc, .search_down
+	jr nc, .no_ground_here
 .search_up:
 	ldh a, [hTerrainTemp]
 	dec a
@@ -95,6 +105,34 @@ GetTerrainUnderObject::
 	ld a, [de]
 	bit 5, a
 	jr nz, .search_up
+	jr .found
+
+.no_ground_here:
+	; just fallen past ground that can be jumped through, at the bottom of the cell above: CollideWithTerrain puts
+	; an object back on top of it when it is less than 12 pixels below
+	push hl
+	ld a, l
+	sub c
+	ld l, a
+	ld a, h
+	sbc a, b
+	ld h, a
+	cp HIGH(wWRAMX)
+	jr c, .not_above
+	ld e, [hl]
+	ldh a, [hTerrainTemp + 1]
+	and $1f
+	add a, $80 + 32 - 12 + 1
+	ld l, a
+	ld a, [de]
+	cp l                            ; bit 7: can be jumped through
+.not_above:
+	pop hl
+	jr c, .search_down
+	ld l, a
+	ld a, $ff
+	ldh [hTerrainTemp], a
+	ld a, l
 	jr .found
 
 .search_down:
@@ -132,6 +170,7 @@ GetTerrainUnderObject::
 	add hl, hl
 	ENDR
 	ldh a, [hTerrainTemp + 1]
+	and $e0                         ; top of the cell
 	or e
 	ld e, a
 	ldh a, [hTerrainTemp + 2]
