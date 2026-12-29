@@ -366,6 +366,10 @@ GROUPS = [
     }, own="VIOLET", letters=("DDvvvVVVVVVDVVD", {}), cls="KleeverShard"),
     Group("KleeverFire", 350, [], {"Fly": "h:KLEEVER_FIRE s:3 | 0:0-7/2", "Burst": "s:3 b351/0:0-14/2 !"},
           own="ORANGE", letters=("OOOOODODOOOOeee", {}), cls="KleeverFireball"),
+    Group("KleeverLava", 352, [], {"Splash": "s:11 | 0:0-15/2"}, own="ORANGE", letters=("DDDOOOOOOOOeeee", {}),
+          cls="KleeverPart", note="where the hand comes out of the lava"),
+    Group("KleeverEmbers", 375, [], {"Slow": "s:11 0:0-15/2 !", "Fast": "s:5 0:0-15/2 !"}, own="ORANGE",
+          letters=("OOOOOOOOOOeeeee", {}), note="something comes out of the lava or falls into it"),
 
     # ---- barrels and what is made of wood
     Group("Crate", 33, ["BROWN"], {

@@ -77,7 +77,8 @@ full-size levels.
 | 168 message scroll | - | missing |
 | 203 Krow, 204 KrowEgg | `Dkc2_Krow*`, `Dkc2_Egg*` | won and lost from start to end, seen |
 | 205 Kleever, 206 KleeverFireball, 207 BossHook, 209 KleeverShard | `Dkc2_Kleever*` | won and lost from start to end, seen |
-| 208 KleeverPart, the glow of the shot, embers | - | missing |
+| 208 KleeverPart, embers | `Dkc2_KleeverLava`, `Dkc2_KleeverEmbers` | lava splashes round the hand, spouts when he comes up; seen |
+| the glow behind him while he shoots | - | missing: 11 sprites more in the fullest frame |
 | what a bonus room asks for, what is left | `Dkc2_BonusRoom` | seen |
 | stars (room 71) | `objects_bananas.asm` | seen |
 
@@ -153,7 +154,7 @@ Different from the GBA, because of the smaller screen: he begins when the Kong i
 at x 76, where he can be seen; the pieces and the handle fly less far to the
 sides. A shot bursts at the height of the ground without looking at the terrain.
 Kleever's many sprites cost time: standing at his side the game keeps 60 frames
-per second, over the hooks it is mostly 53-58.
+per second, over the hooks it is mostly 50-58.
 
 ## Lists
 

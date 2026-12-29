@@ -19,6 +19,7 @@ DEF KLEEVER_BELOW  EQU 408 ; Y under the lava he comes from
 DEF KLEEVER_GROUND EQU 302 ; Y of the ground, which is to the left of 165
 DEF KLEEVER_SHORE_LEFT  EQU 165 ; and to the right of 535
 DEF KLEEVER_SHORE_RIGHT EQU 535
+DEF KLEEVER_SURFACE EQU 350 ; of the lava
 DEF KLEEVER_LAVA   EQU 366 ; what falls in is gone
 DEF KLEEVER_UPRIGHT EQU 5  ; pictures of the sword: 0 leans back, 5 upright,
                            ; 15 level in front of him, 16-18 turning round
@@ -483,11 +484,114 @@ Kleever_NewHand:
 	ld [hl], e
 	inc l
 	ld [hl], d
-	ret
-
+	; the lava splashes where the hand is
+	push bc
+	push de
+	call AllocObject
+	pop de
+	jr c, .none
+	push de
+	ld hl, ObjInit_KleeverLava
+	call InitObject
+	pop de
+	field D2_A
+	ld [hl], e
+	inc l
+	ld [hl], d
 .none:
 	pop bc
 	ret
+
+; GBA: KleeverPart
+ObjInit_KleeverLava:
+	obj_byte OBJ_FLAGS, $01
+	obj_handler Dkc2_KleeverLava
+	obj_byte OBJ_LAYER, $01
+	obj_byte OBJ_PALETTE, OBJGFX_KLEEVERFIRE_PAL
+	obj_word OBJ_ANIM, OBJGFX_KLEEVER_LAVA
+	obj_word OBJ_Y, KLEEVER_SURFACE
+	obj_word OBJ_X, KLEEVER_LEFT
+	obj_end
+
+Dkc2_KleeverLava::
+	; D2_A = the hand: is it still there?
+	field D2_A
+	ld a, [hli]
+	ld h, [hl]
+	add a, LOW(wObjects)
+	ld l, a
+	ld a, h
+	adc a, HIGH(wObjects)
+	ld h, a
+	bit 0, [hl]
+	jr z, .gone
+	inc l
+	inc l
+	ld a, [hl]
+	cp LOW(Dkc2_KleeverHand)
+	jr nz, .gone
+	ld a, l
+	add a, OBJ_X - OBJ_HANDLER
+	ld l, a
+	ld a, [hli]
+	ld d, [hl]
+	field OBJ_X
+	ld [hli], a
+	ld [hl], d
+	ld e, 24
+	call Kleever_DrawIfSeen
+	field OBJ_FLAGS
+	bit 4, [hl]
+	call nz, AnimateObject
+	jp NextObject
+
+.gone:
+	call DeleteObject
+	jp NextObject
+
+; Lava spouts where object bc is. hl = one of the two lists
+Kleever_SpawnEmbers:
+	push bc
+	push hl
+	field OBJ_X
+	ld a, [hli]
+	ld d, [hl]
+	ld e, a
+	call AllocObject
+	pop hl
+	jr c, .none
+	push de
+	call InitObject
+	pop de
+	field OBJ_X
+	ld [hl], e
+	inc l
+	ld [hl], d
+.none:
+	pop bc
+	ret
+
+ObjInit_KleeverEmbers: ; when he comes up
+	obj_byte OBJ_FLAGS, $11
+	obj_handler Dkc2_KleeverEmbers
+	obj_byte OBJ_LAYER, $00
+	obj_byte OBJ_PALETTE, OBJGFX_KLEEVERFIRE_PAL
+	obj_word OBJ_ANIM, OBJGFX_KLEEVER_EMBERS_SLOW
+	obj_word OBJ_Y, KLEEVER_SURFACE
+	obj_byte D2_TIMER, 11 * 8 - 1
+	obj_end
+
+ObjInit_KleeverEmbers_Fast: ; when the handle falls in
+	obj_include ObjInit_KleeverEmbers
+	obj_word OBJ_ANIM, OBJGFX_KLEEVER_EMBERS_FAST
+	obj_byte D2_TIMER, 5 * 8 - 1
+	obj_end
+
+Dkc2_KleeverEmbers::
+	call AnimateObject
+	call Dkc2_Timer
+	call z, DeleteObject
+	jp NextObject
 
 ObjInit_KleeverHand:
 	obj_byte OBJ_FLAGS, $11
@@ -639,6 +743,8 @@ Kleever_Emerge:
 	set_word OBJ_YACCEL, $0028
 	ld a, OBJGFX_SFX_LAVA
 	ld [wSFXQueue + OBJGFX_SFX_LAVA_CH], a
+	ld hl, ObjInit_KleeverEmbers
+	call Kleever_SpawnEmbers
 .go_on:
 	call Kleever_StandUpright
 	call UpdateVelocity
@@ -1472,6 +1578,8 @@ Kleever_BreakApart:
 	ret c
 	ld a, OBJGFX_SFX_LAVA
 	ld [wSFXQueue + OBJGFX_SFX_LAVA_CH], a
+	ld hl, ObjInit_KleeverEmbers_Fast
+	call Kleever_SpawnEmbers
 	push bc
 	call Kleever_SpawnPrize
 	pop bc
