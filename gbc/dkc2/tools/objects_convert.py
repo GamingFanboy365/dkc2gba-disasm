@@ -38,6 +38,7 @@ UNFINISHED = tuple(range(7, 13)) + tuple(range(81, 96)) + (167, 211)
 FLAG_BONUS, FLAG_KREMKOIN, FLAG_DK_COIN = 4, 8, 12
 
 # at most this many objects in one cell of the engine's grid, and in a level
+SPREAD = 80                     # spread_bananas: so far at most, or it would come and go with the wrong part of the view
 CELL_TALL, CELL_WIDE, MOST = 7, 15, 253              # 254 and 255 are the bonus room and the ropes
 
 # classes that are nothing to touch or that another part makes
@@ -549,10 +550,36 @@ class Converter:
 
     # ---- limits of the engine
 
+    def spread_bananas(self, most):
+        """Where too many objects are in a cell, a group of bananas counts for the next cell, to the right or below: its
+        position moves over the edge, the bananas stay where they are."""
+        def cell(x, y):
+            return x >> 7 & 15, y >> 7 & 15             # rows 2048 pixels apart share a cell
+
+        cells = Counter(cell(x, y) for x, y, *_ in self.records)
+        for _ in range(sum(max(n - most, 0) for n in cells.values())):
+            choice = []
+            for i, (x, y, _, _, fields) in enumerate(self.records):
+                if cells[cell(x, y)] <= most or not fields or fields[0][0] != "bananas":
+                    continue
+                for dx, dy in (128 - x % 128, 0), (0, 128 - y % 128):
+                    if cells[cell(x + dx, y + dy)] < most and max(dx, dy) <= SPREAD:
+                        choice.append((dx + dy, i, dx, dy))
+            if not choice:
+                return
+            _, i, dx, dy = min(choice)
+            x, y, state, base, fields = self.records[i]
+            (word, (left, top), spots), *more = fields
+            cells[cell(x, y)] -= 1
+            cells[cell(x + dx, y + dy)] += 1
+            self.records[i] = x + dx, y + dy, state, base, ((word, (left + dx, top + dy), spots), *more)
+
     def check(self):
         tall = self.room.tall
         most = CELL_TALL if tall else CELL_WIDE
 
+        if tall:
+            self.spread_bananas(most)
         cells = Counter((x >> 7 & 15, y >> 7 & 15) if tall else (x >> 7,) for x, y, *_ in self.records)
         if self.room.n in UNFINISHED:
             kept = Counter()
