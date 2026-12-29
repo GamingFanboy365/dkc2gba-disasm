@@ -372,7 +372,10 @@ Dkc2_NextPrize:
 	field OBJ_ANIM_TIMER
 	ld [hl], $00
 	pop af
-; Gives the object palette a in place of the one it has.
+; Gives the object the wooden barrel's palette in place of the one it has.
+Dkc2_SetBarrelPalette::
+	ld a, OBJGFX_BARREL_PAL
+; the same with palette a
 Dkc2_SetPalette:
 	push af
 	field OBJ_PALETTE
@@ -803,7 +806,24 @@ Dkc2_TouchWall::
 .break:
 	ld a, $2b
 	ld [wSFXQueue + 1], a
-	jr Dkc2_GoToRoom
+	rst_farcall SpawnBarrelDebris
+	set_word D2_TOUCH, Dkc2_TouchOpenWay
+	ret
+
+; A way that is open: for a Kong on the ground or an animal.
+; GBA: RoomWarp28, and a wall once it is broken; PlayerKong_ReadContacts, $19, $1a.
+Dkc2_TouchOpenWay::
+	ld hl, hContactObject
+	ld a, [hli]
+	or [hl]
+	ret nz
+	ld a, [wPlayer + PLAYER_ANIMAL]
+	or a
+	jp nz, Dkc2_GoToRoom
+	ld a, [wPlayer + OBJ_CONTACT]
+	rrca
+	ret nc
+	jp Dkc2_GoToRoom
 
 ; Kong's cannon: takes a cannonball thrown into it, then the player.
 ; GBA: KongCannon_HandleMessage ($12: loaded, 4: entered).

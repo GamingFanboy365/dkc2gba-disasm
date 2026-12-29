@@ -74,7 +74,7 @@ Init_Kaboing::
 Init_Klobber::
 	obj_include Init_Walker
 	obj_handler Dkc2_KlobberBarrel
-	obj_word OBJ_TOUCH_HANDLER, Barrel_Touch
+	obj_touch Dkc2_TouchKlobberBarrel
 	obj_byte OBJ_COLLISION, $08
 	obj_byte OBJ_KIND, $0c
 	obj_byte OBJ_HITBOX, HITBOX_DKC2_KLOBBER_HIDDEN
@@ -281,11 +281,16 @@ Init_KongCannon::
 	obj_touch Dkc2_TouchKongCannon
 	obj_end
 
-; no picture: the map shows it
+; No picture: the map shows them. The box, 16 x 32, ends at the object's place.
+Init_OpenWay::
+	obj_include Init_Wall
+	obj_touch Dkc2_TouchOpenWay
+	obj_end
+
 Init_Wall::
 	obj_byte OBJ_FLAGS, $01
 	obj_byte OBJ_COLLISION, $28
-	obj_byte OBJ_HITBOX, $12
+	obj_byte OBJ_HITBOX, $10
 	obj_byte OBJ_BANK, BANK(Obj_Idle)
 	obj_word OBJ_HANDLER, Obj_Idle
 	obj_touch Dkc2_TouchWall
@@ -334,7 +339,7 @@ Init_Bananas::
 	obj_byte OBJ_COLLISION, $00
 	obj_end
 
-; The lists of the rooms, DKC2_LevelObjects_RoomNNN
+; What the lists of the rooms point to. The lists themselves: dkc2/levels_data.asm
 INCLUDE "build/gen/objects/levels.inc"
 
 IF DEF(DKC2_OBJECTS_TEST)

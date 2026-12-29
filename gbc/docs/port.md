@@ -46,12 +46,29 @@ The moves and the behaviour of enemies come from reading the disassembly in `../
 | Barrel Cannon Canyon | Topsail Trouble | 5 |
 | Very Gnawty's Lair | Krow's Nest | 6 |
 
+World 2, Crocodile Cauldron, has numbers of the first game's World 2 and its boss:
+
+| Number | DKC2 level | GBA room | Bonus rooms | Warp room |
+|---|---|---|---|---|
+| `$0C` | Hot-Head Hop | 7 | 81, 82, 167 | 83 |
+| `$10` | Kannon's Klaim | 8 | 84, 211, 85 | 86 |
+| `$05` | Lava Lagoon | 9 | 87 | 88 |
+| `$0E` | Red-Hot Ride | 10 | 89, 90 | 91 |
+| `$15` | Squawks's Shaft | 11 | 92, 93, 94 | 95 |
+| `$24` | Kleever's Kiln (boss) | 12 | | |
+
+  Do not use `$0B`: `SpawnMineCart` treats that number in its own way. Numbers go up to `$29`. World 1 has `$21`, `$01`,
+  `$04`, `$13`, `$03` and `$23`, in the order of the table above. `LevelBonusMasks` in `src/bank_0f.asm` says which bonus
+  flags a level number has.
+
 * **New banks.** The base leaves 57 banks empty (`grep "ds \$4000" src/data_banks.asm`). They are shared out like this:
 
 | Banks | Used by |
 |---|---|
-| `$CC`-`$DF`, `$76`-`$7D`, `$81`-`$8A`, `$90`-`$9F`, `$A1`, `$A2`, `$A4`-`$AE`, `$B0`-`$CB`, `$E0`-`$EB` | levels: tiles, blocks, terrain, maps, palettes. All from `$81` on but `$CC`-`$DF` were the first game's levels |
-| `$EC` | was the first game's levels; kept for the maps |
+| `$CC`-`$DF`, `$76`-`$7D`, `$81`-`$8A`, `$90`-`$9F`, `$A4`-`$AE`, `$B0`-`$CB`, `$E0`-`$EB` | levels: tiles, blocks, terrain, maps, palettes. All from `$81` on but `$CC`-`$DF` were the first game's levels |
+| `$A2` | the rooms' lists of objects |
+| `$EC` | kept for the maps |
+| `$A1` | nobody |
 | `$15`-`$17`, `$1C`-`$1F`, `$3B`-`$3F`, `$ED`-`$EF`, `$F4`, `$7E`, `$7F` | sprites |
 | `$57`, `$8B` | the Kongs' moves |
 | `$8C`, `$8D`, `$FA` | objects and enemies |
