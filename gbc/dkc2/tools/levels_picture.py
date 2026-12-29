@@ -1,106 +1,63 @@
-"""Turns GBA rooms into Game Boy Color tiles: one flat picture per room at 2/3 size, 8 palettes of 4 colours for all rooms
-that share them, and 8x8 tiles."""
+"""Turns GBA rooms into Game Boy Color tiles: one flat picture per room, 8 palettes of 4 colours for it, and 8x8 tiles."""
 import numpy as np
 
-GAMMA = 1.6     # averages are taken on brightened values, so thin light lines on dark ground stay as bright as they look
 # Colours are compared as brightness and two colour differences (blue, red), with these weights.
 SEE = (np.array([[0.30, 0.59, 0.11], [-0.17, -0.33, 0.50], [0.50, -0.42, -0.08]]) * [[2.0], [1.7], [2.2]]).T.astype(np.float32)
 UNSEE = np.linalg.inv(SEE)
 
 
 # ------------------------------------------------------------------ the flat picture
-def shrink(a, axis):
-    """2/3 size along one axis by area: each new pixel covers 1.5 old ones."""
-    a = np.moveaxis(a, axis, 0)
-    n = a.shape[0] // 3
-    p = a[:n * 3].reshape(n, 3, *a.shape[1:])
-    a = np.stack([(p[:, 0] + p[:, 1] / 2) / 1.5, (p[:, 1] / 2 + p[:, 2]) / 1.5], 1).reshape(n * 2, *a.shape[1:])
-    return np.moveaxis(a, 0, axis)
-
-
-def resample(a, axis, size):
-    """Any new size along one axis, by area."""
-    a = np.moveaxis(a, axis, 0)
-    n = a.shape[0]
-    s = np.concatenate([np.zeros((1, *a.shape[1:]), np.float64), np.cumsum(a, 0, dtype=np.float64)])
-    e = np.arange(size + 1) * n / size
-    i = np.minimum(e.astype(int), n - 1)
-    f = (e - i).reshape(-1, *[1] * (a.ndim - 1))
-    c = s[i] * (1 - f) + s[i + 1] * f
-    return np.moveaxis((c[1:] - c[:-1]) * size / n, 0, axis).astype(np.float32)
-
-
-def linear(rgb):
-    return (rgb.astype(np.float32) / 255) ** GAMMA
-
-
-def small(layer):
-    """A layer at 2/3 size: colour (times opacity) and opacity."""
-    m = layer.mask.astype(np.float32)[:, :, None]
-    return shrink(shrink(linear(layer.rgb) * m, 0), 1), shrink(shrink(m, 0), 1)
-
-
 def repeat(pic, h, w):
     return pic[np.ix_(np.arange(h) % pic.shape[0], np.arange(w) % pic.shape[1])]
 
 
 def sky_and_sea(layer, h, w):
     """The deck levels' clouds, horizon and sea. On the GBA this picture stands still behind the ship; here it scrolls with
-    it. So the clouds go on upwards, mirrored, and the sea downwards. The picture repeats every 176 pixels, which is whole
-    tiles and less than the engine keeps loaded."""
-    p = resample(shrink(linear(layer.rgb[:160, :256]), 0), 1, 176)      # 106 rows; the horizon is row 53
-    top = 80        # where the picture's first row goes
-    y = np.arange(h) - top
+    it. So the clouds go on upwards, mirrored, and the sea downwards. It repeats every 256 pixels."""
+    p = layer.rgb[:160, :256]       # the horizon is row 80
+    y = np.arange(h) - SKY_TOP
     y = np.where(y < 0, -1 - y, y)
     last = len(p) - 1
-    y = np.where(y > last, last - (y - last - 1) % 40, y)
+    y = np.where(y > last, last - (y - last - 1) % 56, y)
     return repeat(p[y], h, w)
 
 
 def clouds(layer, h, w):
-    """The rigging levels' sky repeats every 264 pixels both ways, 176 here."""
-    return repeat(shrink(shrink(linear(layer.rgb[:264, :264]), 0), 1), h, w)
+    """The rigging levels' sky repeats every 264 pixels both ways."""
+    return repeat(layer.rgb[:264, :264], h, w)
 
 
 def hold(layer, h, w):
     """The flooded hold: the ship's planks, darker and bluer, as they look through the water."""
-    p = linear(layer.rgb[:240, :256])
-    p = resample(resample(p, 0, 160), 1, 176)
-    p = p * np.array([0.30, 0.42, 0.55]) + linear(np.array([[[0, 24, 72]]], np.uint8))
-    return repeat(p, h, w)
+    p = layer.rgb[:240, :256].astype(float)
+    p[~layer.mask[:240, :256]] = 30, 60, 100        # the portholes
+    # more contrast than there is, or the planks would be one colour in the end
+    p = np.clip((p.mean(2, keepdims=True) * 1.4 - 40), 0, 110) * [0.45, 0.60, 0.85] + [6, 14, 40]
+    return repeat(np.clip(p, 0, 255).astype(np.uint8), h, w)
 
 
+SKY_TOP = 120   # the line of the room where the first line of the GBA's sky goes
 # what goes behind the playfield, by the number of the layer's map (archive type 3): function to call
 BACKDROPS = {222: sky_and_sea, 229: clouds, 219: hold}
 
 
-SCREEN = 144
-
-
 def flat_picture(room):
-    """The room at 2/3 size as RGB 0-31 (h, w, 3), and how much of each pixel stands in front of the sprites. The size is
-    rounded up to whole 32-pixel blocks, and to a whole screen (a GBA screen is only 107 lines high here)."""
-    h, w = room.height * 2 // 3, room.width * 2 // 3
-    hh, ww = max((h + 31) // 32 * 32, 160), max((w + 31) // 32 * 32, 160)
+    """The room as RGB 0-31 (h, w, 3), and which pixels stand in front of the sprites. The size is rounded up to whole
+    32-pixel blocks."""
+    hh, ww = (room.height + 31) // 32 * 32, (room.width + 31) // 32 * 32
     fields = [x for x in room.layers if x.present and x.ratio == 1 and not x.flags & 0x40]
-    back = None
+    out, front = np.zeros((hh, ww, 3), np.uint8), np.zeros((hh, ww), bool)
     for x in room.layers:
         if x.present and x not in fields and x.map in BACKDROPS:
-            back = BACKDROPS[x.map](x, hh, ww)
-    if back is None:
-        back = np.zeros((hh, ww, 3), np.float32)
-    out, front = back.copy(), np.zeros((hh, ww), np.float32)
+            out = BACKDROPS[x.map](x, hh, ww).copy()
     low = max(f.priority for f in fields)
     for lay in sorted(fields, key=lambda x: (-x.priority, -x.index)):
-        c, m = small(lay)
-        a, b = min(hh, c.shape[0]), min(ww, c.shape[1])
-        out[:a, :b] = out[:a, :b] * (1 - m[:a, :b]) + c[:a, :b]
+        a, b = min(hh, lay.mask.shape[0]), min(ww, lay.mask.shape[1])
+        m = lay.mask[:a, :b]
+        out[:a, :b][m] = lay.rgb[:a, :b][m]
         if lay.priority < low:
-            front[:a, :b] = np.maximum(front[:a, :b], m[:a, :b, 0])
-    if h < SCREEN:      # the room's end is on the screen: what follows is its reflection
-        out[h:] = out[2 * h - hh:h][::-1]
-        front[h:] = 0
-    return out ** (1 / GAMMA) * 31, front
+            front[:a, :b] |= m
+    return np.round(out / 255 * 31).astype(np.uint8), front
 
 
 # ------------------------------------------------------------------ palettes
@@ -117,6 +74,7 @@ def nearest(px, pal):
     return i, np.take_along_axis(d, i[..., None], -1)[..., 0]
 
 
+MOST = 3000     # so many tiles are enough to choose palettes by
 MEAN = 3.0      # a tile whose average colour is off shows as a square, so that error counts this many times more
 
 
@@ -148,6 +106,9 @@ def fit_palettes(tiles, count, seed=1, tries=6, rounds=14):
     """8 palettes of 4 colours for the tiles (n, 64, 3), which appear count times each. Returns palettes (8, 4, 3) in
     whole steps of 0-31."""
     rng = np.random.default_rng(seed)
+    if len(tiles) > MOST:
+        some = rng.choice(len(tiles), MOST, False)
+        tiles, count = tiles[some], count[some]
     t = tiles.astype(np.float32) @ SEE
     weight = np.sqrt(count).astype(np.float32)
     mean = np.concatenate([t.mean(1), t.std(1), np.percentile(t, (10, 90), 1).transpose(1, 0, 2).reshape(len(t), -1)], 1)
@@ -254,9 +215,9 @@ def merge(a, idx, pals, count, limit=0.9):
     return out
 
 
-def reduce(tiles, count, front):
+def reduce(tiles, count, front, limits, most):
     """The whole way for the different tiles (n, 64, 3) of a picture, which appear count times each: 8 palettes, the
-    colour numbers of each tile and its palette. Sprites behind the tiles marked in `front` still show through colour 0,
+    colour numbers of each tile, its palette, and which of `limits` was used to get at most `most` different tiles. Sprites behind the tiles marked in `front` still show through colour 0,
     so those tiles do without it, and it is the one that they miss least."""
     pals, _ = fit_palettes(tiles, count)
     pals = share_colours(pals)
@@ -273,7 +234,10 @@ def reduce(tiles, count, front):
         other = 1 + ((c[1:] - c[0]) ** 2).sum(1).argmin()
         own = np.flatnonzero(front & (a == k))
         idx[own] = np.where(idx[own] == 0, other, idx[own])
-    out = idx.copy()
-    for side in (front, ~front):
-        out[side] = merge(a[side], idx[side], pals, count[side])
-    return pals, out, a
+    for limit in limits:
+        out = idx.copy()
+        for side in (front, ~front):
+            out[side] = merge(a[side], idx[side], pals, count[side], limit)
+        if len(np.unique(out, axis=0)) <= most:
+            break
+    return pals, out, a, limit

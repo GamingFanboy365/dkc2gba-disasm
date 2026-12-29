@@ -44,14 +44,14 @@ class Map:
     def __init__(self, rom, n):
         self.d = rom.d
         h = rom.at(*rom.sym["DKC2_MapHeaderRoom%03d" % n])
-        f = self.d[h:h + 15]
-        self.blocks, self.vertical = f[0], f[2] & 1
-        self.tiles = f[5] * 0x4000 + 16 * (f[6] | f[7] << 8)
-        self.low, self.high = (decompress(self.d, rom.at(f[8], f[k] | f[k + 1] << 8)) for k in (9, 11))
+        f = self.d[h:h + 19]
+        self.blocks, self.wide = f[0], f[3] | f[4] << 8
+        self.tiles = f[9] * 0x4000 + 16 * (f[10] | f[11] << 8)
+        self.low, self.high = (decompress(self.d, rom.at(f[12], f[k] | f[k + 1] << 8)) for k in (13, 15))
         self.low, self.high = (x[0] if isinstance(x, tuple) else x for x in (self.low, self.high))
 
     def cell(self, x, y):
-        k = (y >> 2) * 64 + (x >> 2) if self.vertical else (y >> 2) * 256 + (x >> 2)
+        k = (y >> 2) * self.wide + (x >> 2)
         n = self.low[k] | self.high[k] << 8
         b = self.blocks * 0x4000 + 32 * n + 8 * (y & 3) + 2 * (x & 3)
         tile, attr = self.d[b], self.d[b + 1]

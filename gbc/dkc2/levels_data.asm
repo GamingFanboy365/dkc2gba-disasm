@@ -31,6 +31,8 @@ ENDC
 
 SECTION "DKC2 level data", ROMX[$4000], BANK[LEVEL_DATA_BANK]
 
+DKC2_LevelLeftOut:: ; levels_left_out.inc
+
 ; By level number: where it starts, and where it starts once the star barrel was reached. Levels that are not made yet lead
 ; to the first one.
 DKC2_LevelTable::
@@ -122,8 +124,5 @@ DKC2_LevelObjects_Room079::
 DKC2_LevelObjects_Room080::
 	db 0
 ENDC
-
-SECTION "DKC2 level maps", ROMX[$4000], BANK[LEVEL_MAP_BANK]
-INCLUDE "build/gen/levels/levels_maps.inc"
 
 INCLUDE "build/gen/levels/levels_banks.inc"

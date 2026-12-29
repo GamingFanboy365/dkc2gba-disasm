@@ -6,6 +6,10 @@ SECTION "Bank $04", ROMX[$4000], BANK[$04]
 BankNumber_04::
 	db $04 ; bank number
 
+IF DEF(DKC2)
+INCLUDE "dkc2/levels_left_out.inc"
+ENDC
+
 IF DEF(DKC2) ; the Kongs' scripts are in dkc2/sprites_scripts.asm; these stay, for Diddy at the end of a bonus level
 	ds $4663 - @, $00
 DEF Anim_Player_ExitAfterJingle_5 EQUS "Anim_Dkc2_Diddy_Lose"

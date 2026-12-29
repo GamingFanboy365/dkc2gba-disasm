@@ -15,10 +15,19 @@ from common import ROM_BASE, cstr, u16, u32  # noqa: E402
 from decompress import Archive  # noqa: E402
 from levels import BG_BLOCKS, REC_SIZE, find_table  # noqa: E402
 
+# GBC pixels per GBA pixel, for all of the levels: pictures, ground, placements. The view shows 160x144 of the GBA's
+# 240x160 pixels, as close up as the first game. Pictures are taken pixel by pixel, so nothing but 1 works for them.
+SCALE = 1
+
 NONE = 0xFFFF
 # kinds of record in a room's object list (archive type 5)
 DECK, GROUND, CAMERA_LINE = 1, 4, 8
 KNOWN_DECKS = (1, 2, 4)
+
+
+def gbc(v):
+    """A GBA position or length in GBC pixels"""
+    return round(v * SCALE)
 
 
 class Rom:
