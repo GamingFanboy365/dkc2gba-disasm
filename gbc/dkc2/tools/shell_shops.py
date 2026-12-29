@@ -1,4 +1,4 @@
-"""The shops' rooms with their keepers as full screens: the GBA room at 2/3 above, black for the text box below.
+"""The game over screen, and the shops' rooms with their keepers as full screens: the GBA room at 2/3 above, black for the text box below.
 
 Writes NAME.pal (128 bytes: 8 background palettes, then the greys that fade the text in at the edges of its box), .map
 and .tiles for each row of SHOPS.
@@ -37,6 +37,14 @@ def picture(rom, room, bank, at, gamma):
     return whole, np.where(cover.reshape(18, 8, 20, 8).mean((1, 3)) > 40, 12, 1)    # his colours count more
 
 
+def game_over(rom):
+    """The room's picture is 240 x 216 above empty space, so all of it fits; the words are a layer of their own."""
+    layers = {n: im for _, n, im in shell_gba.room_layers(rom, 183)[0]}
+    img = layers[0].crop((0, 112, 240, 328))
+    img.alpha_composite(layers[1].crop((0, 0, 240, 48)), (0, 6))
+    return sc.prepare(img.convert("RGB"), (160, 144), gamma=1.0, saturation=1.1)
+
+
 def build(rom, out):
     made = {}
     greys = b"".join(struct.pack("<H", v * 0x421) for v in (8, 16, 24, 31)) + bytes(56)
@@ -47,4 +55,10 @@ def build(rom, out):
         out(name + ".map", screen_map(s))
         out(name + ".tiles", s.tile_bytes())
         made[name] = img, s.image()
+    img = game_over(rom)
+    s = sc.fit(img, dither=0.4, max_tiles=512)
+    out("gameover.pal", s.palette_bytes() + bytes(64))
+    out("gameover.map", screen_map(s))
+    out("gameover.tiles", s.tile_bytes())
+    made["gameover"] = img, s.image()
     return made

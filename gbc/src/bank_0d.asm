@@ -3143,7 +3143,11 @@ Flow_EnterShop::
 
 Flow_GameOver::
 	flow_play_song $19
+IF DEF(DKC2)
+	flow_load_screen ShellGameOverScreen
+ELSE
 	flow_load_screen Screen_GameOver
+ENDC
 	db FLOW_SCREEN_PALETTES
 	db FLOW_SCREEN_MAP
 	db FLOW_SCREEN_TILES_0

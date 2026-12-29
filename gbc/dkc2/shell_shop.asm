@@ -135,3 +135,14 @@ ShellSwankyMap:
 	ds ALIGN[4]
 ShellSwankyTiles:
 	INCBIN "build/gen/shell/swanky.tiles"
+
+SECTION "Shell game over", ROMX, BANK[$af]
+ShellGameOverScreen::
+	dw ShellGameOverPalettes, ShellGameOverMap, ShellGameOverTiles
+ShellGameOverPalettes:
+	INCBIN "build/gen/shell/gameover.pal"
+ShellGameOverMap:
+	INCBIN "build/gen/shell/gameover.map"
+	ds ALIGN[4]
+ShellGameOverTiles:
+	INCBIN "build/gen/shell/gameover.tiles"
