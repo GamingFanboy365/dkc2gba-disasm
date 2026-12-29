@@ -38,6 +38,8 @@ COLOURS = {
     "v": (10, 8, 20), "V": (23, 22, 30),                         # violets
     "B": (1, 1, 12), "o": (31, 15, 1),                           # dark blue; orange (only looked for, in no palette)
     "O": (25, 11, 1), "e": (31, 23, 11),                         # orange, cream
+    "k": (7, 19, 3), "Y": (31, 28, 6), "q": (29, 5, 2), "M": (13, 0, 2),            # DKC2's animals: green, yellow, reds
+    "K": (0, 0, 0), "x": (3, 16, 3),                             # the Kremling of the world map
 }
 # name: (colours, first colour as shown, palette number in bank $80)
 PALETTES = {
@@ -52,8 +54,13 @@ PALETTES = {
     "BLUE": ("BlL", (2, 1, 11), 0x3E),
     "TEAL": ("DcC", (1, 6, 7), 0x18),
     "VIOLET": ("DvV", (3, 1, 8), 0x1C),
+    "BURST": ("RyW", (26, 0, 0), 0x16),                          # the letter on a Bonus Barrel
+    # one palette for a whole animal, as the first game's have
+    "SQUITTER": ("MqW", (13, 0, 2), 0x22),
+    "RATTLY": ("MkY", (13, 0, 2), 0x28),                         # and Squawks
+    "KREMLING": ("KxW", (0, 0, 0), 0x23),                        # icon in the bonus rooms (objects_text.py)
 }
-OURS = ["PINK", "ORANGE", "GREEN", "BLUE", "TEAL", "VIOLET"]              # written into bank $80; the others are there
+OURS = ["PINK", "ORANGE", "GREEN", "BLUE", "TEAL", "VIOLET", "BURST", "SQUITTER", "RATTLY", "KREMLING"]    # written into bank $80; the others are there
 FIXED = ["YELLOW", "BROWN", "RED", "PINK"]      # object palette slots 0-3 of every level
 
 # GBA bank -> what its palette's colours 1-15 become ("." is left out), and weights of colours in the vote.
@@ -61,7 +68,7 @@ LETTERS = {
     262: ("DDDDDggggDDDDDD", {}), 264: ("DDDDDggggDDDDDD", {}), 265: ("DDDDDggggDDDDDD", {}),        # pictures on the crates
     0: ("DDDrTTTTTTrrrDT", {}),                                  # Diddy, as the first game has him: his fur is the dark
     1: ("DDDbTTTDgypppDT", {}),                                  # Dixie, in the same way
-    35: ("DDggyyyygDDDDDD", {}), 36: ("DDggyyyygDDDDDD", {}),    # the letters B and W: dark on a yellow star
+    35: ("RRyyyWWyyRRRRRy", {}), 36: ("RRyyyWWyyRRRRRy", {}),    # the letters B and W: white on a red and yellow burst
     267: ("DDbbbbbRmmDTTTT", {}),
     298: ("DrrrTTTTTTrTTDT", {}), 299: ("DbbTTTTgyypppDy", {}),  # the Kongs' heads on their barrels
 }
@@ -89,7 +96,7 @@ class Group:
         self.cost, self.threshold, self.scale, self.line = cost, threshold, scale, line
         self.dy = dy                                             # pictures are drawn this much lower
         self.outline = outline                                   # a dark line around it, as the first game draws them
-        self.scales = scales                                     # or shaded like a Kritter: darkest, lightest (scaly)
+        self.scales = scales                                     # shaded like a Kritter: {digit in letters: (colours, darkest, lightest)}
         self.last = last                                         # palette of the part that may go when a line is full
         self.cls, self.note = cls, note                          # actor class on the GBA; a remark for the list
 
@@ -114,7 +121,7 @@ HITBOXES = {
     "KLAMPON": 102, "KROCKHEAD": 106, "KROOK": 117, "KROOKHOOK": 118, "CLAPPER": 141, "KONGBARREL": 63, "BALLOON": 139,
     "CRATE": 45, "CHEST": 47, "CANNON": 52, "ARROW": 54, "KONGCANNON": 71,
     "BANANACOIN": 97, "KREMKOIN": 96, "DKCOIN": 95, "FEATHER": 98, "BONUSSTAR": 100, "TARGET": 94, "HOOK": 70,
-    "SQUAWKSEGG": 60, "RATTLY": 85, "SQUITTER": (14, 9, 0, -9),
+    "SQUAWKSEGG": 60, "RATTLY": 85, "SQUITTER": (14, 9, 0, -9), "SQUAWKS": (8, 10, 0, -12),
 }
 
 
@@ -253,7 +260,7 @@ GROUPS = [
     }, own="GREY", letters=("DDsssWWWbbTTTWW", {1: 0.8}), outline=True, cls="Neek", dy=GROUND),
     Group("Klomp", 317, ["YELLOW"], {
         "Walk": "h:KLOMP s:3 | 2:0-8", "Turn": turn(3, 1, 2, "Walk"), "Defeated": "s:3 0:0-5",
-    }, own="GREEN", letters=("DDnnnNNNNggyyNN", {}), scales=(0.44, 0.66), cls="Klomp", dy=GROUND),
+    }, own="GREEN", letters=("111111111ggyy11", {}), scales={"1": ("DnN", 0.44, 0.66)}, cls="Klomp", dy=GROUND),
     Group("Klobber", 315, ["BROWN"], {
         "Hidden": "h:KLOBBER_HIDDEN | 0:0", "PopOut": "h:KLOBBER s:3 0:0-11 ! >Run", "Run": "h:KLOBBER s:1 | 1:0-10",
         "Withdraw": "h:KLOBBER s:3 0:11-0 ! >Hidden", "Turn": turn(3, 3, 2, "Run"), "Defeated": "s:3 | 2:0",
@@ -261,7 +268,7 @@ GROUPS = [
     Group("Kaboing", 309, [], {
         "Wait": "h:KABOING s:5 | 2:0-2,1", "Launch": "h:KABOING s:1 1:5-12", "Airborne": "h:KABOING s:1 1:12-8",
         "Land": "h:KABOING s:1 1:0-4 ! >Wait", "Turn": turn(4, 3, 1, "Wait"), "Defeated": "s:4 0:0-4",
-    }, own="ORANGE", letters=("DOOeeeOOOeeOeee", {}), scales=(0.52, 0.74), cls="Kaboing", dy=GROUND),
+    }, own="ORANGE", letters=("1" * 15, {}), scales={"1": ("DOe", 0.52, 0.74)}, cls="Kaboing", dy=GROUND),
     Group("Kruncha", 320, ["YELLOW"], {
         "Walk": "h:KRUNCHA s:3 | 3:0-10", "Turn": turn(2, 2, 1, "Walk"),
         "GetAngry": "h:KRUNCHA s:2 0:0-9 0:8,7-9 0:8,7-0 ! >Walk", "Defeated": "s:4 0:0 1:0-5",
@@ -282,7 +289,7 @@ GROUPS = [
     }, own="BLUE", letters=("DrrLlDLBLrrTTTL", {10: 0.8}), outline=True, cls="Zinger"),
     Group("Flitter", 306, [], {
         "Fly": "h:FLITTER s:1 | 0:0-7", "Turn": "h:FLITTER s:2 2:0-7 flip ! >Fly", "Defeated": "s:2 1:0-2 s:5 | 1:3-11/2",
-    }, own="BLUE", letters=("BBllLLLBBlllLLL", {}), outline=True, cls="Flitter"),
+    }, own="BLUE", letters=("BB2222211111111", {}), scales={"1": ("BlL", 0.20, 0.62), "2": ("lLL", 0.40, 0.70)}, cls="Flitter"),
     Group("Flotsam", 308, [], {
         "Swim": "h:FLOTSAM s:7 | 1:0-10/2", "Turn": "h:FLOTSAM s:3 2:0-7 flip ! >Swim", "Defeated": "s:3 0:0-3",
     }, own="BLUE", letters=("BBBBBllllLlLlLL", {}), outline=True, cls="Flotsam"),
@@ -347,11 +354,11 @@ GROUPS = [
         "PutDown": "h:CRATE s:3 0:3-0 ! >Stand",
     }, letters=CRATE, cls="Crate", dy=GROUND),
     Group("Chest", 34, ["BROWN"], {"Stand": "h:CHEST s:3 | 0:0"}, letters=WOOD, cls="TreasureChest", dy=GROUND),
-    Group("BonusBarrel", 44, ["BROWN", "YELLOW"], {
+    Group("BonusBarrel", 44, ["BROWN"], {
         "Stand": "h:CANNON s:3 | 0:0&b35/0:0@0,-14", "LetterBurst": "s:5 b35/1:0-8/2 !",
-    }, letters=WOOD, cost=12, cls="BonusBarrel"),
-    Group("WarpBarrel", 44, ["BROWN", "YELLOW"], {"Stand": "h:CANNON s:3 | 0:0&b36/0:0@0,-14"},
-          letters=WOOD, cost=12, cls="WarpBarrel"),
+    }, own="BURST", letters=WOOD, cost=12, cls="BonusBarrel"),
+    Group("WarpBarrel", 44, ["BROWN"], {"Stand": "h:CANNON s:3 | 0:0&b36/0:0@0,-14"},
+          own="BURST", letters=WOOD, cost=12, cls="WarpBarrel"),
     Group("ArrowBarrel", 259, ["BROWN"], {
         "Up": "h:ARROW | 0:0", "UpRight": "h:ARROW | 0:1",
         "Right": "h:ARROW | 0:2",
@@ -391,18 +398,22 @@ GROUPS = [
     }, letters=("DDDgggyyyDggyyy", {}), scale=0.62, cls="AnimalCrate"),
     Group("SquawksEgg", 11, ["YELLOW"], {"Fly": "h:SQUAWKSEGG s:1 | 0:0-7"}, letters=("DDgggyDgggyyDgy", {}),
           cls="SquawksEgg"),
-    Group("Rattly", 8, ["RED", "YELLOW"], {
+    Group("Rattly", 8, [], {
         "Idle": "h:RATTLY s:5 | 0:0-4,3-1", "Hop": "h:RATTLY s:1 0:3-6 0:5-0 ! >Idle", "Jump": "h:RATTLY s:1 0:1-9/2",
         "Land": "h:RATTLY s:1 0:8-0 ! >Idle", "Charge": "h:RATTLY s:3 0:0-6",
-    }, own="GREEN", letters=("DDnnNNrrTTggyyN", {}), outline=True, cls="Rattly", dy=GROUND),
-    Group("Squitter", 12, ["RED"], {
+    }, own="RATTLY", letters=("111111MM1Yk2222", {}), scales={"1": ("MkY", 0.22, 0.72), "2": ("kYY", 0.50, 0.90)},
+          cls="Rattly", dy=GROUND),
+    Group("Squitter", 12, [], {
         "Walk": "h:SQUITTER s:3 | 0:0-15", "Jump": "h:SQUITTER s:2 1:0-6 | 1:6", "Land": "h:SQUITTER s:2 1:6-0 ! >Stand",
         "Stand": "h:SQUITTER | 1:0", "Shoot": "h:SQUITTER s:2 1:0-12 !", "Hurt": "s:4 | 2:0",
-    }, own="GREY", letters=("DrrrrrrrTrTswww", {}), outline=True, cls="Squitter", dy=GROUND),
+    }, own="SQUITTER", letters=("111111111112222", {}), scales={"1": ("MqW", 0.19, 0.62), "2": ("MWW", 0.62, 0.99)},
+          cls="Squitter", dy=GROUND),
     Group("SquitterWeb", 13, [], {
         "Fly": "s:2 2:0-6 1:0-4 | 1:3-0,1-4", "Ball": "s:3 | 0:0-2,1", "Platform": "s:3 3:0-7 | 4:0",
         "Vanish": "s:3 4:1,0-3,2-0 3:7-0 !",
-    }, own="GREY", letters=("wwwwwwwwwwwwwww", {}), cls="SquitterWeb"),
+    }, own="SQUITTER", letters=("W" * 15, {}), cls="SquitterWeb"),
+    Group("Squawks", 10, [], {"Fly": "h:SQUAWKS s:2 | 0:0-12/2"}, own="RATTLY", letters=("111111MM2222MMY", {}),
+          scales={"1": ("MkY", 0.16, 0.99), "2": ("MYY", 0.30, 0.95)}, cls="Squawks", dy=-3),
 
     # ---- effects
     Group("Explosion", 38, ["YELLOW"], {"Burst": "s:2 0:0-14/2 !"}, own="BRIGHT", letters=("RmmRRmRmRRyyyyy", {}), scale=0.6,

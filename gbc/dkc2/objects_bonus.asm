@@ -14,7 +14,7 @@ INCLUDE "dkc2/objects_gfx.inc"
 ; At the start two lines of text say what to do (dkc2/tools/objects_text.py);
 ; the clock waits for them.
 DEF BONUS_FRAMES  EQU $32 ; left of this second
-DEF BONUS_SECONDS EQU $33 ; left (BCD)
+DEF BONUS_CLOCK   EQU $33 ; wVBlanks when it was last looked at
 DEF BONUS_TEXT    EQU $34 ; frames the text still shows
 DEF BONUS_KIND    EQU $35
 
@@ -23,11 +23,17 @@ DEF BONUS_TEXT_TIME EQU 120
 SECTION "DKC2 bonus rooms", ROMX, BANK[$fa]
 
 ; At the start of a level, from Dkc2_SpawnHUD.
-Dkc2_SpawnBonusRoom::
+Dkc2_SpawnRoomThings::
+	call Dkc2_SpawnBonusRoom
+	rst_farcall Dkc2_SpawnRopes
+	ret
+
+Dkc2_SpawnBonusRoom:
 	xor a
 	ld [wBonusRoom], a
 	ld [wBonusLeft], a
 	ld [wBonusStars], a
+	ld [wBonusGoal], a
 	ld a, [sLevelObjState + $fe]
 	cp DKC2_ROPES_STATE
 	ret nz
@@ -36,19 +42,31 @@ Dkc2_SpawnBonusRoom::
 	ld a, [sLevelObjInit + $1fe]
 	ld h, a
 	ld a, [hli]
-	ld e, a
+	ld [wBonusSeconds], a
 	ld a, [hli]
 	ld [wBonusLeft], a
 	ld a, [hl]
 	ld d, a
+	bit 7, a ; BONUS_x_LINES
+	jr z, .got_goal
+	and $06
+	rrca
+.got_goal:
+	ld [wBonusGoal], a
 	cp BONUS_STARS
-	jr z, .stars
-	cp BONUS_STARS_LINES
 	jr nz, .no_stars
-.stars:
 	ld a, $08
 	ld [wBonusStars], a
 .no_stars:
+	cp BONUS_DEFEAT
+	jr nz, .no_enemies
+	ld a, PAL_DKC2_KREMLING
+	push de
+	call AllocObjPalette
+	pop de
+	or $08
+	ld [wBonusGoalAttr], a
+.no_enemies:
 	ld a, BONUS_RUNNING
 	ld [wBonusRoom], a
 	; the first of the free slots: what is drawn first has all the tiles it needs
@@ -72,10 +90,7 @@ ENDR
 	ld hl, .init
 	call ApplyObjInit
 	pop de
-	field BONUS_SECONDS
-	ld [hl], e
-	inc l
-	inc l ; BONUS_KIND
+	field BONUS_KIND
 	ld [hl], d
 	ret
 
@@ -87,8 +102,19 @@ ENDR
 	obj_end
 
 Dkc2_BonusRoom::
-	call .draw_seconds
 	call .spin_stars
+	; pictures shown since the last time. More than eight: the game was stopped
+	ld a, [wVBlanks]
+	ld e, a
+	field BONUS_CLOCK
+	ld a, e
+	sub [hl]
+	ld [hl], e
+	cp 9
+	jr c, .got_time
+	ld a, 1
+.got_time:
+	ld d, a
 	ldh a, [hObjectRunMask]
 	and $02
 	jp nz, NextObject
@@ -100,19 +126,30 @@ Dkc2_BonusRoom::
 	or a
 	jr nz, .show_text
 	field BONUS_FRAMES
-	dec [hl]
-	jp nz, NextObject
-	ld [hl], 60
-	inc l ; BONUS_SECONDS
+	ld a, [hl]
+	sub d
+	jr z, .second
+	jr c, .second
+	ld [hl], a
+	jp NextObject
+
+.second:
+	add a, 60
+	ld [hl], a
+	ld hl, wBonusSeconds
 	ld a, [hl]
 	or a
 	jr z, .lost
 	dec a
 	daa
 	ld [hl], a
+	dkc2_sfx TICK
 	jp NextObject
 
 .show_text:
+	cp BONUS_TEXT_TIME
+	call z, .load_icon
+	field BONUS_TEXT
 	dec [hl]
 	push bc
 	call .draw_text
@@ -144,7 +181,6 @@ Dkc2_BonusRoom::
 	jp NextObject
 
 Dkc2_BonusRoomOver::
-	call Dkc2_BonusRoom.draw_seconds
 	call Dkc2_BonusRoom.spin_stars
 	jp NextObject
 
@@ -291,16 +327,55 @@ Dkc2_BonusRoom.draw_text:
 	dw BonusText_Stars1, BonusText_Stars1.letters
 	dw BonusText_Stars2, BonusText_Stars2.letters
 
-; Two digits at the top, as DKC1's counters are drawn, and on the left how
-; many enemies or stars are left.
-Dkc2_BonusRoom.draw_seconds:
-	field BONUS_SECONDS
-	ld d, [hl]
-	ldh a, [hSpriteLayerFill]
-	bit 7, a
-	ret nz ; no room for more sprites
+; The Kremling's head goes to tiles that nothing uses, $60-$65 of the second
+; bank.
+Dkc2_BonusRoom.load_icon:
+	ld a, 1
+	ldh [rVBK], a
+	ld a, HIGH(KremlingIcon)
+	ldh [rHDMA1], a
+	ld a, LOW(KremlingIcon)
+	ldh [rHDMA2], a
+	ld a, HIGH($8600 - $8000)
+	ldh [rHDMA3], a
+	ld a, LOW($8600)
+	ldh [rHDMA4], a
+	ld a, $80 | 5
+	ldh [rHDMA5], a
+	jp .wait_hdma
+
+DEF COUNTERS_Y EQU 20
+
+; After BuildOAM, over the first sprites of all, so that they are never among
+; the ones the hardware drops: the seconds as two digits, blinking when there
+; are less than ten, and in the corner what is to be got and how many are left.
+; GBA: BonusRoom_DrawTimer.
+Dkc2_DrawBonusCounters::
+	ld a, [wOAMReserve]
+	or a
+	ret z
 	ld l, a
-	ld h, HIGH(wSpriteLayer0)
+	ld h, HIGH(wShadowOAM)
+	xor a
+	ld [wOAMReserve], a ; other screens use the same routines
+.hide:
+	dec l
+	dec l
+	dec l
+	dec l
+	ld [hl], a
+	jr nz, .hide
+	ld a, [wBonusSeconds]
+	ld d, a
+	or a
+	jr z, .clock
+	cp $10
+	jr nc, .clock
+	ld a, [wFrameCounter]
+	and $0f
+	cp 11
+	jr nc, .goal
+.clock:
 	ld e, 80
 	ld a, d
 	swap a
@@ -308,22 +383,30 @@ Dkc2_BonusRoom.draw_seconds:
 	ld e, 89
 	ld a, d
 	call .digit
+.goal:
 	ld a, [wBonusLeft]
 	or a
-	jr z, .drawn
+	ret z
 	ld d, a
-	ld a, [wBonusStars]
-	or a
-	jr z, .number
-	; a star before the number
-	ld [hl], 24
-	inc l
-	ld [hl], 13
-	inc l
-	ld [hl], $74
-	inc l
-	ld [hli], a
-.number:
+	ld a, [wBonusGoal]
+	ld bc, $0874 ; one sprite, the star
+	ld e, 14
+	cp BONUS_STARS
+	jr z, .star
+	ld a, [wBonusGoalAttr]
+	ld b, a
+	ld c, $60
+	ld e, 12
+	call .icon
+	ld e, 20
+	call .icon
+	ld b, $09 ; the brown palette for his mouth: its third colour is pink
+	ld e, 20
+.star:
+	call .icon
+	ld a, e
+	add a, 10
+	ld e, a
 	ld a, d
 	ld d, -1
 .tens:
@@ -331,21 +414,18 @@ Dkc2_BonusRoom.draw_seconds:
 	sub 10
 	jr nc, .tens
 	add a, 10
-	ld e, 33
-	push af
+	ld c, a
 	ld a, d
 	or a
-	call nz, .digit
-	pop af
-	ld e, 42
+	jr z, .units
 	call .digit
-.drawn:
-	ld a, l
-	ldh [hSpriteLayerFill], a
-	ret
-
-.digit:
-	ld [hl], 24
+	ld a, e
+	add a, 9
+	ld e, a
+.units:
+	ld a, c
+.digit: ; a at x = e
+	ld [hl], COUNTERS_Y
 	inc l
 	ld [hl], e
 	inc l
@@ -354,6 +434,19 @@ Dkc2_BonusRoom.draw_seconds:
 	add a, $60
 	ld [hli], a
 	xor a
+	ld [hli], a
+	ret
+
+.icon: ; tile c with attributes b
+	ld [hl], COUNTERS_Y
+	inc l
+	ld [hl], e
+	inc l
+	ld a, c
+	ld [hli], a
+	inc c
+	inc c
+	ld a, b
 	ld [hli], a
 	ret
 

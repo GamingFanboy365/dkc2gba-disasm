@@ -1,6 +1,6 @@
 ; Donkey Kong Country 2: Squitter, Rattly and Squawks, their crates, and the
 ; signs they do not get past. As the first game's animal friends: the Kong
-; becomes the animal. Squawks alone (the first game's pictures) carries him.
+; becomes the animal, and himself again at the sign.
 ;
 ; Buttons: A jump, or flap; B faster, and shoot; SELECT what R does on the GBA
 ; (Squitter's web to stand on, Rattly's high jump); DOWN + SELECT get off.
@@ -38,8 +38,8 @@ Dkc2_SetAnimal:
 	jr Dkc2_StartAnimal
 
 Dkc2_SetSquawks::
-	ld e, KANIM_HANG
-	rst_farcall Dkc2_SetPlayerAnimation
+	ld e, OBJGFX_SQUAWKS_PAL
+	rst_farcall Dkc2_SetPlayerPalette
 	ld hl, ObjInit_PlayerSquawks
 Dkc2_StartAnimal:
 	call ApplyObjInit
@@ -62,11 +62,11 @@ Dkc2_StartAnimal:
 	; the camera follows him up and down
 	ld hl, wPlayer + PLAYER_STATE
 	set 0, [hl]
-	ld hl, Dkc2_SquawksAbove
+	ld hl, Dkc2_SquawksCamera
 	call Dkc2_FindHandler
-	ret z ; he is there already
+	ret z ; it is there already
 	call AllocObject
-	ld hl, ObjInit_SquawksAbove
+	ld hl, ObjInit_SquawksCamera
 	call nc, InitObject
 	ld bc, 0
 	ret
@@ -100,6 +100,10 @@ ObjInit_PlayerRattly:
 ObjInit_PlayerSquawks:
 	obj_byte OBJ_FLAGS, $91
 	obj_handler Player_Squawks
+	obj_byte OBJ_ANIM_FLAGS, $00
+	obj_byte OBJ_ANIM_TIMER, $00
+	obj_byte OBJ_HITBOX, HITBOX_DKC2_SQUAWKS
+	obj_word OBJ_ANIM, OBJGFX_SQUAWKS_ANIM
 	obj_word OBJ_XVEL, $0000
 	obj_word OBJ_YVEL, $0000
 	obj_word OBJ_XACCEL, $001e
@@ -755,63 +759,25 @@ Dkc2_SquawksEgg::
 	jp z, NextObject
 	jp Dkc2_AnimateFlying
 
-; The bird above the Kong, with the first game's pictures.
-ObjInit_SquawksAbove:
-	obj_byte OBJ_FLAGS, $11
-	obj_byte OBJ_LAYER, $01
-	obj_handler Dkc2_SquawksAbove
-	obj_word OBJ_ANIM, OBJGFX_SQUAWKS_ANIM
-	obj_byte OBJ_PALETTE, OBJGFX_SQUAWKS_PAL
+; Without a picture: the camera stops following up and down when the Kong is
+; himself again.
+ObjInit_SquawksCamera:
+	obj_byte OBJ_FLAGS, $01
+	obj_handler Dkc2_SquawksCamera
 	obj_end
 
-Dkc2_SquawksAbove::
+Dkc2_SquawksCamera::
 	ld a, [wPlayer + PLAYER_ANIMAL]
 	cp ANIMAL_SQUAWKS
-	jr nz, .let_go
-	ld hl, wPlayer + OBJ_X
-	ld a, [hli]
-	ld e, a
-	ld d, [hl]
-	field OBJ_X
-	ld a, e
-	ld [hli], a
-	ld [hl], d
-	ld hl, wPlayer + OBJ_Y
-	ld a, [hli]
-	sub SQUAWKS_ABOVE
-	ld e, a
-	ld a, [hl]
-	sbc a, 0
-	ld d, a
-	field OBJ_Y
-	ld a, e
-	ld [hli], a
-	ld [hl], d
-	ld a, [wPlayer + OBJ_OAM_ATTR]
-	and $20
-	ld e, a
-	field OBJ_OAM_ATTR
-	ld a, [hl]
-	and ~$20
-	or e
-	ld [hl], a
-	call AnimateObject
-	jp NextObject
-
-; Without the Kong he flies away.
-.let_go:
+	jp z, NextObject
 	ld a, [wPlayer + PLAYER_HOLD_KIND]
 	or a
-	jr nz, .fly
+	jr nz, .done
 	ld hl, wPlayer + PLAYER_STATE
 	res 0, [hl]
-.fly:
-	set_state Dkc2_AnimateAway
-	set_word OBJ_YVEL, -$0200
-	set_word OBJ_XVEL, $0100
-Dkc2_AnimateAway::
-	call ApplyVelocity
-	jp Dkc2_AnimateFlying
+.done:
+	call DeleteObject
+	jp NextObject
 
 
 ; ---------------------------------------------------------------------------

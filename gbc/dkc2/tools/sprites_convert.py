@@ -112,7 +112,7 @@ def look_of(group):
     tags = [0x80 | table.FIXED.index(p) for p in group.palettes] + ([0] if group.own else [])
     return lib.Look(table.COLOURS, [table.PALETTES[p][0] for p in names], tags, group.threshold, group.scale,
                     group.cost, group.line, group.outline, names.index(group.last) if group.last else None,
-                    group.scales and (table.PALETTES[group.own][0],) + group.scales,
+                    group.scales,
                     [lib.luma(c) / 31 for c in gba.palette(gba.bank(group.bank)[1])] if group.scales else ())
 
 

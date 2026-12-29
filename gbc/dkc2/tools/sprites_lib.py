@@ -147,18 +147,24 @@ def shrink(px, letters, weight, threshold=4, scale=1.0):
 
 
 def scaly(px, letters, look):
-    """{(x, y): letter} of a Kremling as the first game shades its Kritters: no dark line around it, the edge is the
-    body's middle colour; dark in the folds; the light in short rows of specks, like scales. look.scales: the letters
-    of the body from dark to light, and the brightness below which it is dark and above which it is light."""
-    (dark, mid, light), low, high = look.scales
+    """{(x, y): letter} of a picture as the first game shades its Kritters and animals: no dark line around it, the edge
+    is the body's middle colour; dark in the folds; the light in short rows of specks, like scales. look.scales has for
+    each digit in letters the three colours of that part from dark to light, and the brightness below which it is dark
+    and above which it is light. The other letters stand for themselves."""
     level = {}
     for (x, y), v in px.items():
-        near = [look.luma[px[q]] for dx in range(-2, 3) for dy in range(-2, 3) if (q := (x + dx, y + dy)) in px]
-        level[x, y] = 2 * look.luma[v] - sum(near) / len(near)   # sharpened
+        part = letters[v - 1]
+        if part in look.scales:
+            near = [look.luma[px[q]] for dx in range(-2, 3) for dy in range(-2, 3) if (q := (x + dx, y + dy)) in px
+                    and (letters[px[q] - 1] == part or letters[px[q] - 1] not in look.scales)]
+            level[x, y] = 2 * look.luma[v] - sum(near) / len(near)   # sharpened
+        else:
+            level[x, y] = look.luma[v]
     out = {}
     for (x, y), v in px.items():
         ch = letters[v - 1]
-        if ch in (dark, mid, light):
+        if ch in look.scales:
+            (dark, mid, light), low, high = look.scales[ch]
             here = level[x, y]
             sides = [level[q] for q in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)) if q in px]
             if len(sides) < 4:

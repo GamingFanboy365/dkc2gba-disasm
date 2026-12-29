@@ -46,13 +46,30 @@ Dkc2_GetScreenPos:
 
 Dkc2_BuildOAM::
 	rst_farcall Dkc2_TrimSprites
-	jp BuildOAM
+	call BuildOAM
+	rst_farcall Dkc2_DrawBonusCounters
+	ret
+
+; The end of DoOAMDMA
+Dkc2_CountVBlank::
+	ldh [hVBlankDone], a
+	push hl
+	ld hl, wVBlanks
+	inc [hl]
+	pop hl
+	ret
+
+; hl = where the sprite layers may start in the OAM
+Dkc2_GetFirstOAM:
+	ld hl, wOAMReserve
+	ld l, [hl]
+	ld h, HIGH(wShadowOAM)
+	ret
 
 ; At the start of a level.
 Dkc2_SpawnHUD::
 	call SpawnHUD
-	rst_farcall Dkc2_SpawnBonusRoom
-	rst_farcall Dkc2_SpawnRopes
+	rst_farcall Dkc2_SpawnRoomThings
 	ret
 
 ; call Dkc2_FarCall / dw routine / db bank: as rst $00, but the flags the

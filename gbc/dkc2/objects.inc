@@ -59,6 +59,11 @@ DEF wBonusLeft      EQU $c33d ; enemies or stars to get before the Kremkoin show
 DEF wKrowEggs       EQU $c33e ; Krow's eggs that fall or roll
 DEF wKrowBeaten     EQU $c33f ; not 0: the fight is over
 DEF wBonusStars     EQU wKrowEggs ; attributes of a star's sprite in a room full of them, else 0
+DEF wVBlanks        EQU $c34c ; counts the pictures shown, also while the game is too slow for one each
+DEF wBonusSeconds   EQU $c34d ; left in the bonus room (BCD)
+DEF wBonusGoal      EQU $c34e ; icon beside the number that is left: 0 = none, 1 = Kremling, 2 = star
+DEF wBonusGoalAttr  EQU $c34f ; attributes of the Kremling's sprites
+DEF wOAMReserve     EQU $c37c ; bytes at the start of the OAM kept for the counters of a bonus room
 DEF BONUS_RUNNING EQU 1
 DEF BONUS_WON     EQU 2 ; the Kremkoin was taken
 ; what a bonus room asks for (GBA: kinds 4, 3, 2)
@@ -111,7 +116,6 @@ DEF SIGN_LEFT   EQU D2_A + 1 ; no-animal sign: not 0 = the way leads to the left
 DEF SIGN_TOP    EQU D2_B + 1 ; from this Y on (one byte)
 DEF SIGN_REACH  EQU $2e      ; (word) and so far to the right of it
 DEF RATTLY_CHARGED EQU 40    ; frames SELECT is held for the high jump
-DEF SQUAWKS_ABOVE  EQU 31    ; pixels from the Kong up to the bird
 ; not used by the first game; dkc2/levels.inc has $c350-$c36d
 DEF wWebDelay         EQU $c378 ; frames until the next web or egg
 DEF wWebPlatformDelay EQU $c379
