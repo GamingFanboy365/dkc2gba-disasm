@@ -99,7 +99,7 @@ class Group:
 
     def __init__(self, name, bank, palettes, scripts, own=None, letters=None, cost=None, threshold=4, scale=1.0,
                  cls="", note="", dy=0, line=6, outline=False, last=None, scales=None, strong="",
-                 land2=None, second=None):
+                 land2=None, second=None, slots=None):
         self.name, self.bank, self.palettes, self.scripts, self.own = name, bank, palettes, scripts, own
         self.letters = {bank: letters} if letters else {}
         self.cost, self.threshold, self.scale, self.line = cost, threshold, scale, line
@@ -113,6 +113,7 @@ class Group:
         # from Donkey Kong Land 2, if there is that ROM: (bank, address of the set), its three shades, scripts, dy
         self.land2 = land2
         self.second = second                                     # one more palette of its own; its slot is in wSecondPalette
+        self.slots = slots or {}                                 # more palettes, {name: slot}: for a boss, whose code loads them there
 
     def use_land2(self):
         if self.land2:
@@ -501,3 +502,13 @@ GROUPS = [
     Group("Splash", 375, [], {"Up": "s:2 0:0-14/2 !"}, own="GREY", letters=("ssssssssWWWWWWW", {}), threshold=3, cost=7,
           note="water"),
 ]
+
+# Worlds with a file of their own. It is loaded here, at the end, because it uses the names above.
+import sprites_world7  # noqa: E402
+for world in (sprites_world7,):
+    COLOURS.update(world.COLOURS)
+    PALETTES.update(world.PALETTES)
+    OURS += world.PALETTES
+    LETTERS.update(world.LETTERS)
+    HITBOXES.update(world.HITBOXES)
+    GROUPS += world.GROUPS
