@@ -7882,7 +7882,11 @@ Snowflakes::
 	ldh a, [hCameraY]
 	cpl
 	add a, d
+IF DEF(DKC2)
+	call IsBubbleShown ; not above the water
+ELSE
 	cp $f0
+ENDC
 	jr nc, .respawn
 	ld [bc], a
 	ld a, c
@@ -7903,8 +7907,12 @@ Snowflakes::
 	inc c
 .check_end:
 	ld a, l
+IF DEF(DKC2)
+	cp LOW(wSnowflakes) + $30 ; (shorter: the bank is full)
+ELSE
 	and $3f
 	cp $30
+ENDC
 	jr nz, .next_snowflake
 .finish:
 	ld a, c

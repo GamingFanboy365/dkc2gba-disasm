@@ -85,6 +85,7 @@ def check(rom, room, info, seed=0, stops=30, speed=6):
                 x & 255, x >> 8, y & 255, y >> 8))
             count += 1
             if count % 7 == 0:
+                script.append("poke wPlayer+0x30 FF")  # blinking: nothing hurts him
                 script.append("echo LOOK\npeek hCameraX 4\npeek rSCY 2\nvram 0 0x8000 0x2000\nvram 1 0x8000 0x2000")
     out = play(rom, room, "\n".join(script) + "\n").split("LOOK\n")[1:]
     m = Map(rom, room)

@@ -24,6 +24,8 @@ WriteScrollEdges::
 	ldh [rSCX], a
 	ldh a, [hCameraY]
 	ldh [rSCY], a
+	ld a, [wWaterNextLine]
+	ld [wWaterLine], a
 	ld a, [wEdgeColumnX]
 	inc a
 	jr z, .no_column
@@ -249,6 +251,11 @@ FlushTiles::
 ; Moves the window along with the camera, at most one column and one row a frame. It reaches one tile past the screen,
 ; and two on the side that it moves to when that is left or right.
 UpdateMapScroll::
+	ld a, [wRoomWater + 1]
+	or a
+	jr z, .no_water
+	rst_farcall Water_Tick
+.no_water:
 	call MoveWindow
 	; copy the new tiles now if there is time left in the frame, otherwise only those that the next VBlank is too short for
 	ldh a, [rLY]
@@ -906,6 +913,10 @@ LoadMap::
 	ld [wRoomWater], a
 	ld a, [hl]
 	ld [wRoomWater + 1], a
+	xor a
+	ld [wWaterState], a
+	ld [wWaterOn], a
+	ld [wBubbleLine], a
 	ret
 
 
