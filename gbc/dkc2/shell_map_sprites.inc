@@ -8,16 +8,15 @@ WorldMapMetasprites::
 	dw .flight
 
 .diddy_head:    db -8, -8, $00, $04, 0, 8, $02, $04, $80
-.dixie_head:    db -8, -8, $52, $02, 0, 8, $54, $02             ; the beret lies on top
-                db 0, -8, $04, $07, 0, 8, $06, $07, $80
+.dixie_head:    db -8, -4, $52, $02, 0, -6, $04, $07, 0, 8, $06, $04, $80         ; the beret lies on top
 .diddy_right:   db -8, -8, $08, $04, 0, 8, $0a, $04, $80
 .diddy_left:    db -8, -8, $0a, $24, 0, 8, $08, $24, $80
-.dixie_right:   db -8, 0, $56, $02, 0, -8, $0c, $07, 0, 8, $0e, $07, $80
-.dixie_left:    db -8, -8, $56, $22, 0, 0, $0e, $27, 0, 8, $0c, $27, $80
+.dixie_right:   db -8, -1, $54, $02, 0, -7, $0c, $07, 0, 8, $0e, $04, $80
+.dixie_left:    db -8, -7, $54, $22, 0, -1, $0e, $24, 0, 8, $0c, $27, $80
 .cranky_head:   db -8, -8, $10, $01, 0, 8, $12, $00, $80
 .funky_head:    db -8, -8, $4c, $02, 0, 8, $4e, $02
                 db 0, -8, $14, $00, 0, 8, $16, $00, $80
-.wrinkly_head:  db -8, -8, $18, $01, 0, 8, $1a, $01, $80
+.wrinkly_head:  db -8, 0, $56, $01, 0, -8, $18, $01, 0, 8, $1a, $04, $80          ; so does the hair
 .kremling_head: db -8, -8, $1c, $05, 0, 8, $1e, $01, 0, 0, $50, $05, $80
 .swanky_head:   db -8, -8, $58, $01, 0, 8, $5a, $01, $80
 .klubba_head:   db -8, -8, $5c, $05, 0, 8, $5e, $05, $80

@@ -59,7 +59,9 @@ gives the crop, the width and the places in the order in which they open. The to
 name. A place is a `WorldMapLocations` entry; type 6, the first game's Crosshair Cranky, is a world that is not open yet.
 
 **Icons.** Diddy's head and walk, Cranky, Funky and the Kremling on the maps are the first game's, from the player's DKC
-GBC ROM. Dixie, Wrinkly, Swanky and Klubba are drawn in `shell_icons.py` to match them, as letters for pixels.
+GBC ROM. Dixie and Wrinkly are
+Diddy's face, blinking and talking as Diddy does, under a second layer of sprites with beret, hair or glasses; Swanky and
+Klubba are drawn whole. The drawings are in `shell_icons.py`, as letters for pixels.
 
 **Text.** Strings are named by their number in the GBA ROM's text bank 0; the text itself is never in the repository.
 DKC2 (USA) has English only: the language stays 0, so every player gets English and banks `$11`-`$14` are not reached.
