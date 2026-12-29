@@ -136,10 +136,11 @@ The number in brackets is how many frames a script has that none before it has.
 | BonusStar (296) | **BonusStar**: `Spin` (8) | any | `BONUSSTAR` |  |
 | LevelTarget (245) | **LevelTarget**: `Plate` (1), `Hit` (1), `Pole` (1) | `BLUE` | `TARGET` |  |
 | Hook (45) | **Hook**: `Hang` (1) | `GREY` | `HOOK` |  |
+| AnimalCrate (260) | **AnimalCrate**: `Rattly` (1), `Squitter` (1), `Squawks` (1), `Open` (1) | any | - |  |
 | SquawksEgg (11) | **SquawksEgg**: `Fly` (8) | any | `SQUAWKSEGG` |  |
 | Rattly (8) | **Rattly**: `Idle` (5), `Hop` (2), `Jump` (2), `Land` (1), `Charge` | `GREEN` | `RATTLY` |  |
 | Squitter (12) | **Squitter**: `Walk` (16), `Jump` (7), `Land`, `Stand`, `Shoot` (6), `Hurt` (1) | `GREY` | `SQUITTER` |  |
-| SquitterWeb (13) | **SquitterWeb**: `Fly` (8), `Open` (7), `Platform` (8), `Vanish` (4) | `GREY` | - |  |
+| SquitterWeb (13) | **SquitterWeb**: `Fly` (12), `Ball` (3), `Platform` (9), `Vanish` (3) | `GREY` | - |  |
 | TntBarrel (38) | **Explosion**: `Burst` (8) | `BRIGHT` | - |  |
 | - (40) | **Hit**: `Burst` (6) | any | - | where a hit lands |
 | - (375) | **Splash**: `Up` (8) | `GREY` | - | water |

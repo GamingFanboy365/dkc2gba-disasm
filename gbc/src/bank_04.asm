@@ -1173,8 +1173,12 @@ Anim_Unused_6::
 	anim_jump Anim_Unused_6
 
 Anim_PlayerExpresso_1::
+IF DEF(DKC2)
+	anim_jump Anim_Dkc2_Squitter_Stand ; shot out of a barrel cannon
+ELSE
 	anim_speed 20
 	anim_frame Frame_PlayerExpresso_1
+ENDC
 	anim_speed 5
 	anim_frame Frame_PlayerExpresso_2
 	anim_frame Frame_PlayerExpresso_3
@@ -1271,10 +1275,18 @@ Anim_Unused_8::
 	anim_jump Anim_Unused_8
 
 Anim_PlayerWinky_1::
+IF DEF(DKC2)
+	db $00, $80 ; anim_jump, shot out of a barrel cannon
+ELSE
 	anim_speed 8
+ENDC
 
 Anim_PlayerWinky_2::
+IF DEF(DKC2)
+	dw Anim_Dkc2_Rattly_Idle
+ELSE
 	anim_frame Frame_PlayerWinky_1
+ENDC
 	anim_frame Frame_PlayerWinky_2
 	anim_frame Frame_PlayerWinky_3
 	anim_frame Frame_PlayerWinky_4

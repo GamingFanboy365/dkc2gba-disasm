@@ -58,6 +58,7 @@ FIXED = ["YELLOW", "BROWN", "RED", "PINK"]      # object palette slots 0-3 of ev
 
 # GBA bank -> what its palette's colours 1-15 become ("." is left out), and weights of colours in the vote.
 LETTERS = {
+    262: ("DDDDDggggDDDDDD", {}), 264: ("DDDDDggggDDDDDD", {}), 265: ("DDDDDggggDDDDDD", {}),        # pictures on the crates
     0: ("DDDrTTTTTTrrrDT", {}),                                  # Diddy, as the first game has him: his fur is the dark
     1: ("DDDbTTTDgypppDT", {}),                                  # Dixie, in the same way
     35: ("DDggyyyygDDDDDD", {}), 36: ("DDggyyyygDDDDDD", {}),    # the letters B and W: dark on a yellow star
@@ -383,6 +384,10 @@ GROUPS = [
     Group("Hook", 45, [], {"Hang": "h:HOOK | 0:0"}, own="GREY", letters=("WWWWWWWWWWWsDDD", {}), cls="Hook"),
 
     # ---- animal friends
+    # as large as the first game's crates
+    Group("AnimalCrate", 260, ["YELLOW"], {
+        "Rattly": "0:0&b264/0:0@0,-2", "Squitter": "0:0&b265/0:0@0,-2", "Squawks": "0:0&b262/0:0@0,-2", "Open": "1:0",
+    }, letters=("DDDgggyyyDggyyy", {}), scale=0.62, cls="AnimalCrate"),
     Group("SquawksEgg", 11, ["YELLOW"], {"Fly": "h:SQUAWKSEGG s:1 | 0:0-7"}, letters=("DDgggyDgggyyDgy", {}),
           cls="SquawksEgg"),
     Group("Rattly", 8, ["RED", "YELLOW"], {
@@ -394,7 +399,8 @@ GROUPS = [
         "Stand": "h:SQUITTER | 1:0", "Shoot": "h:SQUITTER s:2 1:0-12 !", "Hurt": "s:4 | 2:0",
     }, own="GREY", letters=("DrrrrrrrTrTswww", {}), outline=True, cls="Squitter", dy=GROUND),
     Group("SquitterWeb", 13, [], {
-        "Fly": "s:2 0:0-2 | 1:0-4", "Open": "s:2 2:0-6", "Platform": "s:4 | 3:0-7", "Vanish": "s:3 4:0-3 !",
+        "Fly": "s:2 2:0-6 1:0-4 | 1:3-0,1-4", "Ball": "s:3 | 0:0-2,1", "Platform": "s:3 3:0-7 | 4:0",
+        "Vanish": "s:3 4:1,0-3,2-0 3:7-0 !",
     }, own="GREY", letters=("wwwwwwwwwwwwwww", {}), cls="SquitterWeb"),
 
     # ---- effects

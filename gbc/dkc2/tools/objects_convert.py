@@ -54,7 +54,12 @@ OTHERS = {
 # classes without a handler here yet
 KINDS = {2: "BONUS_STARS", 3: "BONUS_DEFEAT", 4: "BONUS_FIND"}     # of bonus rooms
 CROWDED = (70, 73, 81, 90)              # bonus rooms with so many sprites that the two lines of text show one after the other
-MISSING = {23: "Rattly", 65: "no-animal sign", 168: "message scroll"}
+MISSING = {168: "message scroll"}
+# parameter 0 of animal crates and signs (4 = the purple parrot, in no room of these worlds)
+CRATES = {0: "ObjInit_AnimalCrate_2", 1: "Init_CrateRattly", 2: "ObjInit_AnimalCrate_4", 3: "Init_CrateSquawks", 5: "Init_CrateSquitter"}
+SIGNS = {0: "Rambi", 1: "Rattly", 2: "Enguarde", 3: "Squawks", 5: "Squitter"}
+PRIZES = {0: "CHEST_RED_BALLOON", 1: "CHEST_GREEN_BALLOON", 2: "CHEST_BUNCH", 3: "CHEST_BANANA_COIN"}
+#   parameter 1 of signs; the other numbers are in no room of these worlds, and stop the converter
 
 
 def s16(d, a):
@@ -363,10 +368,16 @@ class Converter:
         elif cls == 41:
             simple("Init_Hook")
         elif cls == 61:
-            if p[0] == 1:
-                self.missing["Rattly's crate"] += 1
-                return
-            simple("ObjInit_AnimalCrate_4" if p[0] == 2 else "ObjInit_AnimalCrate_2")
+            simple(CRATES[p[0]])
+        elif cls in (23, 24, 27):
+            if cls != 24:                             # Enguarde floats
+                y = self.on_ground(name, x, y)
+            self.add(name, x, y, {23: "Init_Rattly", 24: "Init_Enguarde", 27: "Init_Squitter"}[cls], *self.look(right))
+        elif cls == 65:
+            # NoAnimalSign_Update has limits for room 87, where there are other ways above and to the right of the sign
+            limits = [("obj_byte", "SIGN_TOP", 153), ("obj_word", "SIGN_REACH", 369 - x)] if self.room.n == 87 else []
+            self.add(name, x, y, "Init_Sign" + SIGNS[p[0]], ("obj_byte", "D2_B", PRIZES[p[1]]),
+                     ("obj_byte", "SIGN_LEFT", int(right)), *limits)
         elif cls == 68:
             simple("Init_InvincibilityBarrel")
         elif cls == 203:
@@ -507,6 +518,8 @@ class Converter:
         elif cls == 35:                               # turns to its aim and shoots
             rest, aim, coast, lock = p[10] * 2, p[11] * 2, p[12], p[13]
             turn, options = 2, 0x08                   # GBA: a 16th in |p9| = 10 frames, 1.6 here
+            if aim in (4, 12) and coast < 60:         # as above: falls 122 pixels in 28 frames, on the GBA in 33
+                coast += 5
         else:                                         # waits for the jump button
             rest, aim, coast, lock = p[11] * 2, p[12] * 2, p[13], p[14]
             turn, options = 7, 0

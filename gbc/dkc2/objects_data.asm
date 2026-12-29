@@ -288,6 +288,58 @@ Init_DkCoin::
 	obj_handler Dkc2_FlaggedItem
 	obj_end
 
+; Animals in crates, and those that wait without one. D2_B = PLAYER_ANIMAL;
+; Rambi's and Enguarde's crates are the first game's.
+MACRO init_animal ; animal, script, palette, hitbox, 1 = in a crate
+	obj_byte OBJ_FLAGS, $13
+	obj_handler Dkc2_AnimalWaits
+	obj_touch Dkc2_TouchAnimal
+	obj_byte OBJ_COLLISION, $08
+	obj_byte OBJ_LAYER, $01
+	obj_byte OBJ_HITBOX, \4
+	obj_byte OBJ_PALETTE, \3
+	obj_word OBJ_ANIM, \2
+	obj_byte D2_B, \1
+	obj_byte ANIMAL_OPEN, \5
+	obj_end
+ENDM
+
+Init_CrateSquitter::
+	init_animal ANIMAL_SQUITTER, OBJGFX_CRATE_SQUITTER, OBJGFX_ANIMALCRATE_PAL, OBJGFX_ANIMALCRATE_BOX, 1
+Init_CrateRattly::
+	init_animal ANIMAL_RATTLY, OBJGFX_CRATE_RATTLY, OBJGFX_ANIMALCRATE_PAL, OBJGFX_ANIMALCRATE_BOX, 1
+Init_CrateSquawks::
+	init_animal ANIMAL_SQUAWKS, OBJGFX_CRATE_SQUAWKS, OBJGFX_ANIMALCRATE_PAL, OBJGFX_ANIMALCRATE_BOX, 1
+Init_Squitter::
+	init_animal ANIMAL_SQUITTER, OBJGFX_SQUITTER_STAND, OBJGFX_SQUITTER_PAL, HITBOX_DKC2_SQUITTER, 0
+Init_Rattly::
+	init_animal ANIMAL_RATTLY, OBJGFX_RATTLY_IDLE, OBJGFX_RATTLY_PAL, HITBOX_DKC2_RATTLY, 0
+Init_Enguarde::
+	init_animal $28, Anim_PlayerEnguarde_1, $12, $30, 0
+
+; no-animal signs. D2_B = the prize, CHEST_*
+MACRO init_sign ; animal, script
+	obj_byte OBJ_FLAGS, $11
+	obj_handler Dkc2_NoAnimalSign
+	obj_byte OBJ_LAYER, $02
+	obj_byte OBJ_PALETTE, OBJGFX_SIGN_PAL
+	obj_word OBJ_ANIM, Anim_Dkc2_NoAnimalSign_\2
+	obj_byte D2_A, \1
+	obj_word SIGN_REACH, $7fff
+	obj_end
+ENDM
+
+Init_SignRambi::
+	init_sign $08, Rambi
+Init_SignRattly::
+	init_sign ANIMAL_RATTLY, Rattly
+Init_SignEnguarde::
+	init_sign $28, Enguarde
+Init_SignSquawks::
+	init_sign ANIMAL_SQUAWKS, Squawks
+Init_SignSquitter::
+	init_sign ANIMAL_SQUITTER, Squitter
+
 ; Krow, from the start of the level on (dkc2/objects_krow.asm)
 Init_Krow::
 	obj_byte OBJ_FLAGS, $11
