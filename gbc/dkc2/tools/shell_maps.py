@@ -23,7 +23,7 @@ import shell_screen as sc
 import shell_text
 from shell_title import obj_tiles
 
-ROWS = 18
+ROWS = 18                           # of a picture that is as high as the screen; 32 at most, the background has no more
 NAME_LINES = 20                     # the name of the place stands over the map; its sprites begin below, as in the first game
 STEP = 13                           # pixels between two points of a path (the Kong takes 16 frames for each step)
 # numbers of the places, as in dkc2/shell_places.inc: a level has its own number
@@ -36,7 +36,14 @@ PATH_RECORD = struct.Struct("<8h")  # 0, x, y, node (-1: only a point), up to fo
 def gba_records(rom, resource):
     raw = rom.ar.load(7, resource)
     n, = struct.unpack_from("<H", raw)
-    return [PATH_RECORD.unpack_from(raw, 2 + 16 * i) for i in range(n)]
+    out, at = [], 2
+    for _ in range(n):
+        if raw[at]:                                     # 12 bytes: the way that the roller coaster takes; not counted
+            at += 12
+        else:
+            out.append(PATH_RECORD.unpack_from(raw, at))
+            at += 16
+    return out
 
 
 def gba_nodes(resource):
@@ -206,12 +213,12 @@ BUTTONS = ((4, (3, 4, 5)), (0, (7, 0, 1)), (6, (5, 6, 7)), (2, (1, 2, 3)))   # d
 def convert(rom, number, m):
     x0, y0, x1, y1 = m["crop"]
     img = m["picture"](rom).crop(m["crop"])
-    w = m["columns"] * 8
-    kx, ky = w / (x1 - x0), ROWS * 8 / (y1 - y0)
+    size = m["columns"] * 8, m.get("rows", ROWS) * 8
+    kx, ky = size[0] / (x1 - x0), size[1] / (y1 - y0)
     if "areas" in m:
-        small = paint.snap(img, (w, ROWS * 8), m["gamma"], m["areas"])
+        small = paint.snap(img, size, m["gamma"], m["areas"])
     else:
-        small = sc.prepare(img, (w, ROWS * 8), gamma=m["gamma"], saturation=m["saturation"])
+        small = sc.prepare(img, size, gamma=m["gamma"], saturation=m["saturation"])
     whole = small.convert("RGB")
     on_map = lambda p: ((p[0] - x0) * kx, (p[1] - y0) * ky)
     nodes = dict(m["nodes"](rom))
@@ -267,7 +274,7 @@ def direction(a, b):
 
 
 def fit(whole, m):
-    detail = np.asarray(whole, float).mean(2).reshape(18, 8, -1, 8).std((1, 3))
+    detail = np.asarray(whole, float).mean(2).reshape(whole.height // 8, 8, -1, 8).std((1, 3))
     return sc.fit(whole, dither=0.35, max_tiles=512, weight=np.where(detail > 22, m.get("detail", 1), 1))
 
 
@@ -291,24 +298,20 @@ def build(rom, base, out, open_levels):
             s = m["fit"](whole)
         else:
             s = fit(whole, m)
-        w = m["columns"]
-        cells = [(s.map[y * w + x]) for x in range(w) for y in range(18)]
-        columns = bytearray([32])
-        for x in range(32):
-            c = cells[min(x, w - 1) * 18:][:18]
-            columns += bytes(k & 255 for k, _ in c) + bytes(at | (k >> 8) << 3 for k, at in c)
-        out("map%d.map" % number, bytes(columns))
+        rows, w = s.shape
+        out("map%d.map" % number, bytes([w, rows]) + bytes(k & 255 for k, _ in s.map)
+            + bytes(at | (k >> 8) << 3 for k, at in s.map))
         out("map%d.pal" % number, s.palette_bytes())
         out("map%d.tiles" % number, s.tile_bytes())
         made["map%d" % number] = whole, s.image()
 
-        asm += ["WorldMap_%d::" % number, "\tdb %d, 0" % (w * 8 - 160),
+        asm += ["WorldMap_%d::" % number, "\tdb %d, %d" % (w * 8 - 160, rows * 8 - 144),
                 "\tdw WorldMapMarkers_%d, ShellMap%dColumns, WorldMapList_0, ShellMap%dPalettes, ShellMap%dTiles"
                 % ((number,) * 4),
                 "\tdb BANK(ShellMap%dTiles)" % number,
-                "WorldMapMarkers_%d::                              ; x, y, location" % number]
+                "WorldMapMarkers_%d::                              ; x + 8, y, location" % number]
         for x, y, location in listed:
-            asm.append("\tdb LOW(%d), HIGH(%d), %d, $%02x" % (round(x) + 8, round(x) + 8, round(y) + 16, location))
+            asm.append("\tdb LOW(%d), HIGH(%d), %d, $%02x" % (round(x) + 8, round(x) + 8, round(y), location))
         asm.append("\tdb $ff, $ff, $ff, $ff")
 
         place = {p[0]: p for p in m["places"]}
