@@ -163,6 +163,8 @@ DEF KANIM_TEAM_WALK  RB 1
 DEF KANIM_TEAM_JUMP  RB 1
 DEF KANIM_TEAM_THROW RB 1
 DEF KANIM_TEAM_FLY   RB 1 ; the leader flies to the partner, rolled up
+DEF KANIM_HANG       RB 1 ; on a hanging rope
+DEF KANIM_HANG_MOVE  RB 1 ; along it hand over hand
 DEF KANIM_END        RB 0
 
 ; Variables, in a stretch of WRAM bank 0 that the first game leaves unused

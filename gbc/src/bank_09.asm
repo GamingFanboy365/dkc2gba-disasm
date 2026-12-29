@@ -3942,6 +3942,13 @@ Player_BeginThrow::
 
 
 Player_OnRope::
+IF DEF(DKC2)
+	rst_farcall Kong_OnRope
+	ld a, d
+	or a
+	jp nz, .rope_moved
+	ds 9, $00
+ELSE
 	ld hl, wPlayer + PLAYER_HELD_OBJECT
 	ld a, [hli]
 	ld d, [hl]
@@ -3952,6 +3959,7 @@ Player_OnRope::
 	ld [wPlayer + OBJ_X], a
 	ld a, [hl]
 	ld [wPlayer + OBJ_X + 1], a
+ENDC
 	ldh a, [hJoyPressed]
 	bit 0, a
 	jp nz, .jump_off
@@ -4093,6 +4101,7 @@ ENDC
 	ld e, $0f
 .set_look:
 	call Player_SetFacingBits
+.rope_moved:
 	call UpdateVelocity
 	call ApplyVelocity
 	call Player_ClampToLevel

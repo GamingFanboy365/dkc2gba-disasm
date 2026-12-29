@@ -157,6 +157,9 @@ DIDDY = {
     "RopesTurn": "h:KONG_ROPE s:2 at:1,15 15:0-5 ! >RopesHang",  # between two ropes, facing the player
     "RopesHang": "h:KONG_ROPE s:4 at:1,15 | 16:0",
     "RopesClimb": "h:KONG_ROPE s:3 at:1,15 | 16:0-7",
+    # on a hanging rope, and along it hand over hand
+    "HangRope": "h:KONG_ROPE s:6 at:0,3 | 25:0",
+    "HangRopeMove": "h:KONG_ROPE s:3 at:0,3 | 26:0-17",
     # with Dixie on the shoulders; she is an object of her own, in front of him
     "TeamUp": "h:KONG_TEAM s:5 37:0-2 ! | 38:3",
     "TeamIdle": "h:KONG_TEAM s:9 | 38:3-5,4",
@@ -206,6 +209,8 @@ DIXIE = {
     "RopesTurn": "h:KONG_ROPE s:2 at:1,15 15:0-5 ! >RopesHang",
     "RopesHang": "h:KONG_ROPE s:4 at:1,15 | 16:0",
     "RopesClimb": "h:KONG_ROPE s:3 at:1,15 | 16:0-7",
+    "HangRope": "h:KONG_ROPE s:6 at:0,3 | 26:0-4,3-1",
+    "HangRopeMove": "h:KONG_ROPE s:3 at:0,3 | 27:0-15",
     "TeamUp": "h:KONG_TEAM s:5 36:0-2 ! | 37:4",
     "TeamIdle": "h:KONG_TEAM s:9 | 37:4-6,5",
     "TeamWalk": "h:KONG_TEAM s:3 | 37:0-5 ! 37:6-10",

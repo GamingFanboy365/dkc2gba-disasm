@@ -1124,6 +1124,91 @@ KongSwim_Down:
 ; ---------------------------------------------------------------------------
 ; Ropes: speeds for Player_OnRope (bank $09)
 
+; The start of Player_OnRope: the player goes where the rope is. A hanging rope
+; is DKC2's: he turns at once and goes hand over hand. Jumping off and letting
+; go (down) stay the first game's. d = 0: go on there.
+Kong_OnRope::
+	ld hl, wPlayer + PLAYER_HELD_OBJECT
+	ld a, [hli]
+	ld d, [hl]
+	ld e, a
+	ld hl, wObjects + OBJ_X
+	add hl, de
+	ld a, [hli]
+	ld [wPlayer + OBJ_X], a
+	ld a, [hl]
+	ld [wPlayer + OBJ_X + 1], a
+	ld hl, wObjects + ROPE_TOP ; only a hanging rope's is not 0
+	add hl, de
+	ld a, [hl]
+	or a
+	jr z, .go_on
+	ldh a, [hJoyPressed]
+	rrca
+	jr c, .go_on
+	ldh a, [hJoyHeld]
+	rlca
+	jr c, .go_on
+	; to where his hands are on it, from above or below
+	push hl
+	ld hl, wObjects + OBJ_Y
+	add hl, de
+	ld a, [hl]
+	pop hl
+	add a, [hl]
+	ld hl, wPlayer + OBJ_Y
+	sub [hl]
+	jr z, .at_rope
+	rlca ; carry: he is too low
+	ld a, [hl]
+	jr c, .up
+	add a, 1
+	ld [hli], a
+	jr nc, .at_rope
+	inc [hl]
+	jr .at_rope
+
+.up:
+	sub 1
+	ld [hli], a
+	jr nc, .at_rope
+	dec [hl]
+.at_rope:
+	xor a
+	ld hl, wPlayer + OBJ_YVEL
+	ld [hli], a
+	ld [hl], a
+	ld hl, wPlayer + OBJ_TARGET_YVEL
+	ld [hli], a
+	ld [hl], a
+	ld a, $64 ; as on every rope
+	ld [wCameraPlayerY], a
+	ldh a, [hJoyHeld]
+	and $30
+	ld e, KANIM_HANG
+	jr z, .animate
+	and $10
+	jr z, .left
+	call Kong_FaceRight
+	jr .moving
+
+.left:
+	call Kong_FaceLeft
+.moving:
+	ld e, KANIM_HANG_MOVE
+.animate:
+	ld a, [wPlayer + OBJ_ANIM_FLAGS]
+	cp e
+	jr z, .done
+	rst_farcall Kong_SetAnimation_E
+.done:
+	ld d, 1
+	ret
+
+.go_on:
+	ld d, 0
+	ret
+
 Kong_ClimbUp::
 	ld de, -KONG_CLIMB_SPEED
 	ld l, KONG_CLIMB_ACCEL

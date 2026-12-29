@@ -58,8 +58,9 @@ full-size levels.
 
 Room 78 is built around Rattly; whether it can be won without him was not tried.
 
-On a rope the first game turns the Kong to the side he hangs on, so he looks
-back while he goes along a hanging rope (`Player_OnRope`, bank $09).
+On a hanging rope he turns at once and goes hand over hand
+(`Kong_OnRope`, `dkc2/kongs_moves.asm`); climbing, jumping off and letting go are
+the first game's (`Player_OnRope`, bank $09).
 
 ## Lists
 
