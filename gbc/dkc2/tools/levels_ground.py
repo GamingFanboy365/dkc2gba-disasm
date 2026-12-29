@@ -9,13 +9,15 @@ from levels_gba import SCALE
 AIR, INSIDE = 0x20, 0x21        # column without ground in this cell: look further down, or up
 CEILING, ONE_WAY = 0x40, 0x80
 CLOSE = 9                       # solids with a smaller gap between them count as one
+WALL = 1.85                     # from this slope on it is a wall: the engine's types 6 and 7, see slope_byte
+STEP = 13                       # what is so much higher than the Kong's feet stops him, less lifts him (CollideWithTerrain)
 
 
 def slope_byte(s):
     """Bits 0-2 how steep (6 and more: a wall to whoever walks up), bit 3 set where the ground falls to the right. The
     limits were measured from the first game's terrain types."""
     a = abs(s)
-    k = sum(a >= limit for limit in (0.2, 0.5, 0.8, 0.95, 1.4, 1.85))
+    k = sum(a >= limit for limit in (0.2, 0.5, 0.8, 0.95, 1.4, WALL))
     return k | (8 if k and s > 0 else 0)
 
 
@@ -78,6 +80,43 @@ def fit_cells(grounds, rows, lost):
     return cells
 
 
+def clear_feet(columns):
+    """Where a wall goes up from the ground, the ground goes on below its first STEP pixels. The Kong would creep onto the
+    wall there, and on ground so steep he can neither walk on nor jump. Returns the feet: (x, y, columns, rise)."""
+    feet = []
+
+    def next_to(x, y):
+        """The ground of column x that goes on from height y"""
+        near = [g for g in columns[x].grounds if abs(g[0] - y) <= abs(g[1]) + 2] if 0 <= x < len(columns) else []
+        return min(near, key=lambda g: abs(g[0] - y)) if near else None
+
+    for side in 1, -1:                              # walls that go up to the right, to the left
+        def is_wall(g):
+            return not g[2] and -g[1] * side >= WALL
+
+        for x in range(len(columns))[::side]:
+            for foot in list(columns[x].grounds):
+                if is_wall(foot):
+                    continue
+                run, at, y = [], x + side, foot[0]
+                while True:
+                    g = next_to(at, y)
+                    if g is None or not is_wall(g) or g[0] > foot[0]:
+                        break
+                    run.append((at, g))
+                    at, y = at + side, g[0]
+                if not run:
+                    continue
+                feet.append((x, foot[0], len(run), foot[0] - run[-1][1][0]))
+                for at, g in run:
+                    if foot[0] - g[0] >= STEP:
+                        break
+                    c = columns[at]
+                    c.grounds[c.grounds.index(g)] = (foot[0], 0, False)
+                    c.solid = [(foot[0], b) if a == g[0] and b > foot[0] else (a, b) for a, b in c.solid]
+    return feet
+
+
 def terrain(polygons, width, height):
     """Returns (cells, types, columns, lost): cells is a rows x columns array of indices into types (64 bytes each)."""
     solids = [[(x * SCALE, y * SCALE) for x, y in p["points"]] for p in polygons if p["mask"] & 6]
@@ -85,10 +124,10 @@ def terrain(polygons, width, height):
     rows, cols = height // 32, width // 32
     a = np.full((rows, width), AIR, np.uint8)
     b = np.zeros((rows, width), np.uint8)
-    lost, columns = [], []
-    for x in range(width):
-        c = Column(solids, decks, x + 0.5)
-        columns.append(c)
+    lost = []
+    columns = [Column(solids, decks, x + 0.5) for x in range(width)]
+    clear_feet(columns)
+    for x, c in enumerate(columns):
         gone = []
         cells = fit_cells(c.grounds, rows, gone)
         lost += [(x,) + g for g in gone]

@@ -57,6 +57,12 @@ class Rom:
         return out
 
 
+# Squawks's Shaft: the GBA's camera never shows the left end of two platforms, so they are not painted there; ours does.
+# By the number of the map: row, column, metatiles to put there
+UNPAINTED = {81: ((65, 0, (103, 162, 110, 111, 103, 162)), (66, 0, (116, 117, 118, 119, 119, 119)),
+                  (73, 0, (103, 162, 162)), (74, 0, (116, 119, 119)))}
+
+
 class Layer:
     """One background layer: rgb (h, w, 3) and mask (h, w), at GBA size."""
 
@@ -95,6 +101,8 @@ class Layer:
                 p = p[::-1] if vf else p
                 mt[n, i // 3 * 8:i // 3 * 8 + 8, i % 3 * 8:i % 3 * 8 + 8] = np.where(p, p + 16 * bank, 0)
         self.cells = np.minimum(cells, len(metas))
+        for row, column, some in UNPAINTED.get(mid, ()):
+            self.cells[row, column:column + len(some)] = some
         pic = mt[self.cells].transpose(0, 2, 1, 3).reshape(h * 24, w * 24)
         self.mask = pic & 15 != 0
         self.rgb = pal[pic]
