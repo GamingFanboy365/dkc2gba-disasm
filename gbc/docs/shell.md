@@ -9,7 +9,7 @@ For `tools/emu/gbrun` (keys held for 5 frames; an empty save):
 
 | Frames to wait first | Key | Then on screen |
 |---|---|---|
-| 120 | START | file menu |
+| 900 | START | the wheel of coins, on file 1 |
 | 120 | A | file 1 opens; overview map |
 | 150 | A | map of World 1, on Pirate Panic |
 | 200 | A | the level (about 200 frames later) |
@@ -24,7 +24,7 @@ LEFT Krow's Nest.
 | Part | Code | Converter |
 |---|---|---|
 | title | `shell_title.asm` | `shell_title.py` |
-| file menu, options | `shell_menu.asm` | `shell_menu.py` |
+| files, copy, erase, options | the first game's front end (`src/bank_f1.asm`), `shell_mode*.asm`/`.inc` | `shell_mode.py` |
 | world maps | bank 5 with tables from `maps.inc`, `shell_map.asm`, `shell_map_sprites.inc` | `shell_maps.py` |
 | shops, game over | `shell_shop.asm`, `Shop_Update` | `shell_shops.py` |
 | names and shop lines | bank `$10` | `shell_text.py` |
@@ -35,6 +35,23 @@ LEFT Krow's Nest.
 are multiples of 8; `weight` makes chosen tiles count more. `fit_rows` gives each tile row four palettes of its own; the
 title uses it and loads palettes during the picture. A screen is 64 bytes of palettes, 360 attributes and 360 tile
 numbers row by row, and the tiles in the order of `LoadTileset`.
+
+**Title.** PRESS and START are the first game's letters, which turn from one word to the other while a light passes over
+them. Tiles and colours come from the player's DKC GBC ROM; steps and times are those of `TitleSpriteFrames`.
+
+**File menu.** This is the first game's mode select: Donkey Kong holds the barrel, the coins turn around it. Its paper is
+DKC2's treasure map (GBA room 204). `RingTable` in `shell_mode_rings.inc` lists the coins:
+
+| Wheel | Coins |
+|---|---|
+| first | file 1, 2, 3, copy, erase, options |
+| options | sound effects on or off, music test (LEFT and RIGHT choose, A plays) |
+| copy from, copy to, erase | files 1, 2, 3; then a question |
+
+B goes back to the coin one came from. A used file shows its time and percentage, an empty one its name. `FE_Enter`
+returns with a file to play; everything else stays inside the front end. Its RAM is `$C800` and up. Nothing in banks
+`$F0` and `$F1` may move, so replaced code there is padded to its old length and new code stands in the free end of
+bank `$F1`. Donkey Kong, the barrel, the coins and the words come from the player's DKC GBC ROM.
 
 **Maps.** A map is one row of `MAPS` in `shell_maps.py`: picture, node positions and paths are three separate inputs, so
 that another source (such as the SNES version's maps) can be put in later without touching the engine code. The row also
@@ -54,8 +71,8 @@ game counts as damaged and its files come up empty.
 * Overview and World 1 with Diddy's and Dixie's heads and walks, the shopkeepers, the copter; the way to the next place
   after a first clear; World 2 is shown as not open.
 * Cranky (greeting, then a hint for World 1), Wrinkly, Swanky, Funky (flight), game over.
-* The first game's front end (banks `$F0`-`$FE`: Funky's Fishing, Crosshair Cranky, stickers, printer, link) cannot be
-  reached.
+* Of the first game's front end (banks `$F0`-`$FE`) only the wheel of coins is used. Funky's Fishing, Crosshair Cranky,
+  stickers, printer and link cannot be reached.
 
 ## Not done
 

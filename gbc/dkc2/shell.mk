@@ -5,9 +5,9 @@ DKC2_STAMPS += $(SHELL_STAMP)
 
 $(SHELL_STAMP): $(wildcard dkc2/tools/shell_*.py) | $(GBA_ROM)
 	@mkdir -p $(SHELL_OUT)
-	$(PYTHON) dkc2/tools/shell_build.py $(GBA_ROM) $(SHELL_OUT)
+	$(PYTHON) dkc2/tools/shell_build.py $(GBA_ROM) $(BASEROM) $(SHELL_OUT)
 	@touch $@
 
 dkc2-previews: | $(GBA_ROM)
-	$(PYTHON) dkc2/tools/shell_build.py $(GBA_ROM) $(SHELL_OUT) --preview build/preview/shell
+	$(PYTHON) dkc2/tools/shell_build.py $(GBA_ROM) $(BASEROM) $(SHELL_OUT) --preview build/preview/shell
 .PHONY: dkc2-previews

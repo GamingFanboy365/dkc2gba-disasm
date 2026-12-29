@@ -10827,21 +10827,40 @@ LoadBGPaletteSet::
 
 
 IF DEF(DKC2)
-; dkc2/shell_menu.asm instead of the front-end program in banks $f0-$fe
+; Only the main menu of the front-end program in banks $f0-$fe is in use (docs/shell.md)
 State_FrontEndLanguageSelect::
+State_FrontEnd::
 	jp RunFlowScript
 
 
 State_FrontEndMainMenu::
-	ld a, BANK(ShellMenu_Init)
+	di
+	xor a
+	ldh [rIF], a
+	ld [wLanguage], a                          ; DKC2 (USA) has English only
+	inc a
+	ldh [rIE], a
+	rst_farcall Save_ComputeSummaries
+	ld l, $00
+	ld d, l
+	ld a, BANK(FE_Enter)
 	ld [rROMB0], a
-	jp ShellMenu_Init
-
-
-State_FrontEnd::
-	ld a, BANK(ShellMenu_Update)
-	ld [rROMB0], a
-	jp ShellMenu_Update
+	call FE_Enter
+	ld a, e
+	ld [wSaveFile], a
+	ld hl, wFlowPointer
+	ld [hl], LOW($5f8c)
+	inc hl
+	ld [hl], HIGH($5f8c)
+	call InstallInterruptTrampolines
+	xor a
+	ldh [rIF], a
+	inc a
+	ldh [rIE], a
+	ld a, $0a
+	ld [rRAMG], a
+	ei
+	jp RunFlowScript
 
 
 INCLUDE "dkc2/shell_home.inc"
