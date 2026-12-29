@@ -42,8 +42,11 @@ Dkc2_SpawnBonusRoom::
 	ld a, [hl]
 	ld d, a
 	cp BONUS_STARS
-	ld a, $08
+	jr z, .stars
+	cp BONUS_STARS_LINES
 	jr nz, .no_stars
+.stars:
+	ld a, $08
 	ld [wBonusStars], a
 .no_stars:
 	ld a, BONUS_RUNNING
@@ -197,8 +200,8 @@ Dkc2_BonusRoom.draw_text:
 	bit 7, a
 	jr z, .got_text
 .got_line:
-	; BONUS_x_LINES: $80 or $82, 1 more for the second line
-	and $03
+	; BONUS_x_LINES: $80, $82 or $84, 1 more for the second line
+	and $07
 	add a, 3
 .got_text:
 	add a, a
@@ -285,6 +288,8 @@ Dkc2_BonusRoom.draw_text:
 	dw BonusText_Token2, BonusText_Token2.letters
 	dw BonusText_Enemies1, BonusText_Enemies1.letters
 	dw BonusText_Enemies2, BonusText_Enemies2.letters
+	dw BonusText_Stars1, BonusText_Stars1.letters
+	dw BonusText_Stars2, BonusText_Stars2.letters
 
 ; Two digits at the top, as DKC1's counters are drawn, and on the left how
 ; many enemies or stars are left.

@@ -62,6 +62,7 @@ LETTERS = {
     1: ("DDDbTTTDgypppDT", {}),                                  # Dixie, in the same way
     35: ("DDggyyyygDDDDDD", {}), 36: ("DDggyyyygDDDDDD", {}),    # the letters B and W: dark on a yellow star
     267: ("DDbbbbbRmmDTTTT", {}),
+    298: ("DrrrTTTTTTrTTDT", {}), 299: ("DbbTTTTgyypppDy", {}),  # the Kongs' heads on their barrels
 }
 
 
@@ -107,7 +108,8 @@ HITBOXES = {
     "NEEK": 92, "KLOMP": 93, "KLOBBER": 131, "KLOBBER_HIDDEN": 45, "KABOING": 112, "KRUNCHA": 107, "CLICKCLACK": 99,
     "KLINGER": 104, "ZINGER": 91, "FLITTER": 105, "FLOTSAM": 108, "LOCKJAW": 109, "SHURI": 113,
     "PUFTUP": (10, 7, 0, -7), "PUFTUP_BIG": (15, 15, 0, 0), "PUFTUP_SPINE": 111,
-    "KANNON": 121, "CANNONBALL": 46, "KROW": 120, "EGG": 48,
+    "KANNON": 121, "CANNONBALL": 46, "KANNONSHOT": (6, 6, 0, 0), "KROW": 120, "EGG": 48,
+    "KLAMPON": 102, "KROCKHEAD": 106, "KROOK": 117, "KROOKHOOK": 118, "CLAPPER": 141, "KONGBARREL": 63, "BALLOON": 139,
     "CRATE": 45, "CHEST": 47, "CANNON": 52, "ARROW": 54, "KONGCANNON": 71,
     "BANANACOIN": 97, "KREMKOIN": 96, "DKCOIN": 95, "FEATHER": 98, "BONUSSTAR": 100, "TARGET": 94, "HOOK": 70,
     "SQUAWKSEGG": 60, "RATTLY": 85, "SQUITTER": (14, 9, 0, -9),
@@ -300,6 +302,31 @@ GROUPS = [
         "IdleBarrel": "h:KANNON s:10 | 3:0", "FireBarrel": "h:KANNON s:3 3:0-8/2 ! 3:6 >IdleBarrel",
         "Recoil": "h:KANNON s:4 4:0,1 ! >Idle", "Defeated": "s:4 1:0-5",
     }, own="GREY", letters=("DssWbbTTTyyybTW", {1: 0.9}), cost=14, line=8, outline=True, cls="Kannon", dy=GROUND),
+    Group("Klampon", 312, ["RED"], {
+        "Walk": "h:KLAMPON s:3 | 2:7-10,0-6", "Turn": turn(3, 1, 1, "Walk"), "Defeated": "s:7 0:0-4",
+    }, own="BLUE", letters=("BBllLLLTTrTTLLL", {}), outline=True, cls="Klampon", dy=GROUND),
+    # the one that throws a Kong up has the same pictures, his object the palette ORANGE
+    Group("Krockhead", 318, ["RED"], {
+        "Wait": "h:KROCKHEAD | 0:0", "Blink": "h:KROCKHEAD s:4 0:0,1 ! >Wait", "Rise": "h:KROCKHEAD s:4 2:0-7 ! >Wait",
+        "Sink": "h:KROCKHEAD s:4 2:7-0 !",
+        "Snap": "h:KROCKHEAD s:0 1:0-4 s:1 1:5 s:2 1:6 s:3 1:7 s:2 1:6-1 s:0 1:0 ! >Wait",
+    }, own="GREEN", letters=("DDnnnTTnNNNTnnN", {}), outline=True, cls="Krockhead", dy=6),
+    Group("Krook", 319, ["BROWN", "YELLOW"], {
+        "Walk": "h:KROOK s:3 | 5:0-10", "Turn": turn(4, 4, 1, "Walk"), "Stand": "h:KROOK s:6 | 6:0,1",
+        "Throw": "h:KROOK s:9 3:0 s:2 3:3-12 !", "Empty": "h:KROOK s:4 | 2:0-2,1", "Catch": "h:KROOK s:4 3:14-16 ! >Stand",
+        "Defeated": "s:7 0:0-4",
+    }, own="GREY", letters=("Dbbgyyy"+"DsswDggw", {}), cost=9, line=8, outline=True, cls="Krook", dy=GROUND),
+    Group("KrookHook", 319, [], {"Fly": "h:KROOKHOOK s:2 | 1:0-9"}, own="GREY",
+          letters=("wwwwwwwGsWWGwwW", {}), cls="KrookHook"),
+    Group("Clapper", 336, ["RED"], {
+        "Wait": "h:CLAPPER s:3 | 2:0", "Clap": "h:CLAPPER s:3 2:0-8,7-5,6-8,7-5,6-8,7-0 ! >Wait",
+        "Hit": "h:CLAPPER s:3 0:0-9 !", "Blow": "h:CLAPPER s:3 0:10-16 !",
+        "Recover": "h:CLAPPER s:3 1:0-8,7,6-8,7,6-8,7-0 ! >Wait",
+    }, own="GREY", letters=("rTTWGssGswGGwsG", {}), cost=9, line=8, outline=True, cls="Clapper", dy=GROUND),
+    Group("Balloon", 332, [], {"Float": "h:BALLOON s:3 | 0:0-7,6-1"}, own="BLUE", letters=("BBBBBlllBBlllLL", {}),
+          outline=True, cls="HotAirBalloon", dy=24),
+    Group("Steam", 333, [], {"Low": "| 0:0-15/2", "High": "| 1:0-15/2"}, own="GREY", letters=("swwwWWWWWWWWWWW", {}),
+          cls="SteamJet", note="two halves, shown in turn"),
     Group("Cannonball", 227, [], {
         "Fly": "h:CANNONBALL s:2 | 0:0-7", "Spikes": "s:3 1:0-6",
     }, own="GREY", letters=("wwwwwwssssGGGGG", {}), cls="KannonBall"),
@@ -328,6 +355,11 @@ GROUPS = [
         "Right": "h:ARROW | 0:2",
         "DownRight": "h:ARROW | 0:1v", "Down": "h:ARROW | 0:0v",
     }, letters=WOOD, cls="ArrowBarrel", note="flip the object for the directions to the left"),
+    # only the Kong whose head is on it gets in
+    Group("DiddyBarrel", 44, ["BROWN", "RED", "YELLOW"], {"Up": "h:KONGBARREL | 0:0&b298/0:0@0,-10", "DownRight": "h:KONGBARREL | 0:6&b298/0:0@0,-10"},
+          letters=WOOD, cost=12, line=8, cls="DiddyBarrel"),
+    Group("DixieBarrel", 44, ["BROWN", "PINK", "YELLOW"], {"Up": "h:KONGBARREL | 0:0&b299/0:0@0,-10", "DownRight": "h:KONGBARREL | 0:6&b299/0:0@0,-10"},
+          letters=WOOD, cost=12, line=8, cls="DixieBarrel"),
     Group("InvincibilityBarrel", 269, ["BROWN"], {"Stand": "h:CANNON | 0:0"}, letters=WOOD,
           cls="InvincibilityBarrel"),
     Group("KongCannon", 297, ["BROWN"], {"Stand": "h:KONGCANNON | 0:0"}, own="GREY",

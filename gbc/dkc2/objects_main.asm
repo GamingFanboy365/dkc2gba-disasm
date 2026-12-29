@@ -34,6 +34,11 @@ ENDM
 	enemy_anims FLOTSAM
 	enemy_anims LOCKJAW
 	enemy_anims SHURI
+	enemy_anims KLAMPON
+	enemy_anims KROOK
+	enemy_anims PUFTUP
+	enemy_anims KANNON
+	enemy_anims MININECKY
 
 ; OBJ_ANIM = script a / 2 of the object's class (0 walk, 2 turn, 4 defeated).
 ; Zero flag set if there is none; then nothing changes.
@@ -162,7 +167,7 @@ Dkc2_TouchSoftEnemy::
 
 ; Carry = the player defeats the enemy; if not, he may have been hurt.
 ; Enguarde defeats what he faces, as in DKC1 (Fish_HandleContact).
-Dkc2_CheckAttack:
+Dkc2_CheckAttack::
 	ld a, [wPlayer + PLAYER_ANIMAL]
 	cp $28
 	jr z, .enguarde
@@ -188,7 +193,7 @@ Dkc2_CheckAttack:
 	ret
 
 ; zero flag clear = an object touches the enemy, or an invincible player
-Dkc2_IsHitForSure:
+Dkc2_IsHitForSure::
 	ld hl, hContactObject
 	ld a, [hli]
 	or [hl]
@@ -262,10 +267,6 @@ ObjInit_Dkc2_Defeated:
 ; ---------------------------------------------------------------------------
 ; What the player does to an object it touches
 
-DEF HIT_NONE   EQU 0 ; only touches it
-DEF HIT_STOMP  EQU 1 ; jumps on it
-DEF HIT_ROLL   EQU 2 ; rolls or cartwheels into it
-DEF HIT_ANIMAL EQU 3 ; rides an animal friend
 
 ; a = HIT_*. The tests are those of DKC1's CheckPlayerAttack, which hurts the
 ; player when it says no; this one only answers.
@@ -360,22 +361,6 @@ Dkc2_KnockPlayerBack::
 	ldh a, [hTempY + 1]
 	ld [hl], a
 	ret
-
-MACRO knock_player ; X speed, Y speed
-	ld de, \1
-	ld a, LOW(\2)
-	ldh [hTempY], a
-	ld a, HIGH(\2)
-	ldh [hTempY + 1], a
-	call Dkc2_KnockPlayerBack
-ENDM
-
-; carry = Dixie leads (the engine's Diddy)
-MACRO lead_is_dixie
-	ld a, [wKongs]
-	rrca
-ENDM
-
 
 ; Flips the object to face the player. Carry = it was turned.
 Dkc2_FacePlayer::
@@ -1078,6 +1063,7 @@ Dkc2_TouchKlobber::
 	ret
 
 .push:
+	call Dkc2_KlobberSteals
 	ld hl, wObjects + OBJ_XVEL
 	call NegateObjectWord
 	lead_is_dixie
@@ -1088,6 +1074,53 @@ Dkc2_TouchKlobber::
 .diddy:
 	knock_player $0080 SCALED, -$0450 SCALED
 	ret
+
+; The yellow one knocks 10 bananas out of the Kong, which are lost.
+; GBA: Klobber_KnockOutBananas.
+Dkc2_KlobberSteals:
+	field KLOBBER_STEALS
+	ld a, [hl]
+	or a
+	ret z
+	ld a, [wPlayer + OBJ_ANIM_FLAGS]
+	and $7f
+	cp $19
+	ret z ; still thrown back
+	ld hl, wBananas
+	ld a, [hl]
+	or a
+	ret z
+	sub $10
+	daa
+	jr nc, .got_count
+	xor a
+.got_count:
+	ld [hl], a
+	ld hl, wHUDFlags
+	set 0, [hl]
+	ld a, [wObjectFreeCount]
+	or a
+	ret z
+	push bc
+	ld bc, 0
+	rst_farcall SaveObjectPosition
+	call AllocObject
+	ld hl, ObjInit_LostBananas
+	call InitObject
+	rst_farcall MoveObjectToSavedPosition
+	pop bc
+	ret
+
+ObjInit_LostBananas:
+	obj_byte OBJ_FLAGS, $11
+	obj_handler Obj_MoveAndAnimate
+	obj_byte OBJ_LAYER, $01
+	obj_word OBJ_ANIM, OBJGFX_BUNCH_ANIM
+	obj_byte OBJ_PALETTE, OBJGFX_BUNCH_PAL
+	obj_word OBJ_YVEL, -$0200
+	obj_word OBJ_YACCEL, $0020
+	obj_word OBJ_TARGET_YVEL, $07ff
+	obj_end
 
 Dkc2_KlobberWithdraw::
 	call Dkc2_MoveOnTerrain
@@ -1119,12 +1152,12 @@ ObjInit_Klobber_InBarrel:
 Dkc2_IsPlayerNear::
 	ld de, wPlayer + OBJ_X
 	field OBJ_X
-	call .distance
+	call Dkc2_Distance
 	ret nc
 	ldh [hTempX], a
 	ld de, wPlayer + OBJ_Y
 	field OBJ_Y
-	call .distance
+	call Dkc2_Distance
 	ret nc
 	ld e, a
 	ldh a, [hTempX]
@@ -1141,7 +1174,7 @@ Dkc2_IsPlayerNear::
 	ret
 
 ; a = distance of two coordinates, carry set if it is below 128
-.distance:
+Dkc2_Distance::
 	ld a, [de]
 	sub [hl]
 	inc e
@@ -1254,7 +1287,7 @@ Dkc2_KlingerPause::
 
 ; carry = the object's position is on the screen, 16 pixels or more from the top.
 ; Keeps hl.
-Dkc2_IsOnScreen:
+Dkc2_IsOnScreen::
 	push hl
 	call GetObjectScreenPos
 	pop hl
@@ -1378,13 +1411,13 @@ Dkc2_Lockjaw::
 	rst_farcall Water_KeepFishBelow ; levels_water.asm
 	ld de, wPlayer + OBJ_X
 	field OBJ_X
-	call Dkc2_IsPlayerNear.distance
+	call Dkc2_Distance
 	jr nc, .draw
 	cp 60 SCALED + 1
 	jr nc, .draw
 	ld de, wPlayer + OBJ_Y
 	field OBJ_Y
-	call Dkc2_IsPlayerNear.distance
+	call Dkc2_Distance
 	jr nc, .draw
 	cp 40 SCALED + 1
 	jr nc, .draw

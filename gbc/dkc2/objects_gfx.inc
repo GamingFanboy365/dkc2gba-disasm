@@ -67,6 +67,38 @@ DEF OBJGFX_ZINGERRED_BOX EQU HITBOX_DKC2_ZINGER
 	gfx SHURI_DEFEATED, Shuri_Defeated
 	DEF OBJGFX_SHURI_PAL EQU PAL_DKC2_ORANGE
 	DEF OBJGFX_SHURI_BOX EQU HITBOX_DKC2_SHURI
+	gfx_enemy KLAMPON, Klampon, Walk, Turn, BLUE
+	gfx_enemy KROOK, Krook, Walk, Turn, GREY
+	gfx KROOK_STAND, Krook_Stand
+	gfx KROOK_THROW, Krook_Throw ; 40 frames
+	gfx KROOK_EMPTY, Krook_Empty
+	gfx KROOK_CATCH, Krook_Catch ; 15 frames
+	gfx KROOKHOOK_FLY, KrookHook_Fly
+	DEF OBJGFX_KROOKHOOK_PAL EQU PAL_DKC2_GREY
+	gfx KROCKHEAD_WAIT, Krockhead_Wait
+	gfx KROCKHEAD_BLINK, Krockhead_Blink
+	gfx KROCKHEAD_RISE, Krockhead_Rise
+	gfx KROCKHEAD_SINK, Krockhead_Sink
+	gfx KROCKHEAD_SNAP, Krockhead_Snap
+	gfx PUFTUP_WALK, Puftup_Swim
+	DEF OBJGFX_PUFTUP_TURN EQUS "0"
+	gfx PUFTUP_DEFEATED, Puftup_Defeated
+	gfx PUFTUP_INFLATE, Puftup_Inflate
+	gfx PUFTUP_DEFLATE, Puftup_Deflate
+	DEF OBJGFX_PUFTUP_PAL EQU PAL_DKC2_GREY
+	DEF OBJGFX_PUFTUP_BOX EQU HITBOX_DKC2_PUFTUP
+	gfx KANNON_WALK, Kannon_Idle
+	gfx KANNON_IDLEUP, Kannon_IdleBarrel
+	DEF OBJGFX_KANNON_TURN EQUS "0"
+	gfx KANNON_DEFEATED, Kannon_Defeated
+	gfx KANNON_FIRE, Kannon_FireBall
+	gfx KANNON_FIREUP, Kannon_FireBarrel
+	DEF OBJGFX_KANNON_PAL EQU PAL_DKC2_GREY
+	DEF OBJGFX_KANNON_BOX EQU HITBOX_DKC2_KANNON
+	gfx KANNONBALL_ANIM, Cannonball_Fly
+	DEF OBJGFX_KANNONBALL_PAL EQU PAL_DKC2_GREY
+	DEF OBJGFX_KANNONBARREL_ANIM EQUS "Anim_Barrel_Roll" ; the first game's
+	DEF OBJGFX_KANNONBARREL_PAL EQU $01
 
 ; gfx_item name, script, palette, hitbox
 MACRO gfx_item
@@ -92,6 +124,13 @@ ENDM
 	gfx_item KONGCANNON, KongCannon_Stand, GREY, KONGCANNON
 	gfx_item HOOK, Hook_Hang, GREY, HOOK
 
+	gfx CLAPPER_WAIT, Clapper_Wait
+	gfx CLAPPER_CLAP, Clapper_Clap
+	gfx CLAPPER_HIT, Clapper_Hit         ; 40 frames
+	gfx CLAPPER_BLOW, Clapper_Blow       ; 28 frames
+	gfx CLAPPER_RECOVER, Clapper_Recover
+	gfx BALLOON_ANIM, Balloon_Float
+
 	gfx KROW_FLY, Krow_Fly
 	gfx KROW_DEFEATED, Krow_Defeated
 	gfx KROW_LIE, Krow_Lie
@@ -113,9 +152,20 @@ DEF OBJGFX_BALLOONRED_ANIM EQUS "Anim_ExtraLifeBalloon_1"
 DEF OBJGFX_BALLOONRED_PAL EQU $04
 DEF OBJGFX_LETTERG_ANIM EQUS "Anim_Dkc2_PrizeLetterG" ; does not turn
 DEF OBJGFX_LETTERG_PAL EQU $00
+DEF OBJGFX_MININECKY_WALK EQUS "Anim_MiniNecky_1"
+DEF OBJGFX_MININECKY_TURN EQUS "0"
+DEF OBJGFX_MININECKY_DEFEATED EQUS "Anim_MiniNecky_1"
+DEF OBJGFX_MININECKY_PAL EQU $07
+DEF OBJGFX_MININECKY_BOX EQU $34
 DEF OBJGFX_CANNON_PAL EQU $01
 DEF OBJGFX_CANNON_BOX EQU $45
 
+; one after the other: Dkc2_Steam shows them without a script
+MACRO steam_frames
+FOR I, 1, 9
+	dw Frame_Dkc2_Steam_Low_{d:I}, Frame_Dkc2_Steam_High_{d:I}
+ENDR
+ENDM
 ; one picture is enough
 DEF OBJGFX_HOOK_FRAME           EQUS "Frame_Dkc2_Hook_Hang_1"
 
