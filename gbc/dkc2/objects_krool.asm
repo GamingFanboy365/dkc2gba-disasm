@@ -424,10 +424,53 @@ KRool_Start::
 .kore:
 	set_word OBJ_X, 411
 	set_word OBJ_Y, KORE_GROUND
+	call KRool_SpawnBeam
 	ld de, KRool_Kore
 .got_place:
 	call KRool_EnterStep
 	set_state KRool_Fights
+	jp NextObject
+
+; What glows at the top of the stairs, into which he falls at the end (GBA class 260).
+; Two halves, each seen in every other frame.
+KRool_SpawnBeam:
+	push bc
+	call AllocObject
+	ld hl, Init_KoreBeam
+	call InitObject
+	call AllocObject
+	ld hl, Init_KoreBeamLeft
+	call InitObject
+	pop bc
+	ret
+
+Init_KoreBeam:
+	obj_byte OBJ_FLAGS, $01
+	obj_handler KRool_Beam
+	obj_byte OBJ_LAYER, $03
+	obj_byte OBJ_PALETTE, PAL_DKC2_GAS
+	obj_word OBJ_X, KORE_WATER_X
+	obj_word OBJ_Y, 56
+	obj_word OBJ_ANIM, Anim_Dkc2_KoreBeam_Rise
+	obj_end
+
+Init_KoreBeamLeft:
+	obj_include Init_KoreBeam
+	obj_byte OBJ_OAM_ATTR, $20
+	obj_byte D2_A, 1
+	obj_end
+
+KRool_Beam::
+	field D2_A
+	ld a, [wFrameCounter]
+	xor [hl]
+	rrca
+	field OBJ_FLAGS
+	res 4, [hl]
+	jr c, .hidden
+	set 4, [hl]
+.hidden:
+	call AnimateObject
 	jp NextObject
 
 KRool_Fights::

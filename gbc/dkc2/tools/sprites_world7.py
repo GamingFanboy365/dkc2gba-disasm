@@ -15,6 +15,7 @@ PALETTES = {
     "GAS": ("12i", (0, 9, 17), 0x3F),                            # blue; objects_krool.asm has the red and the violet one
 }
 LETTERS = {
+    24: ("DgyyyyygDDDDgyy", {}),                                 # digits
     354: ("jjjjJiiJiJjuuuu", {}),                                # K. Rool's gun
     248: ("jjJJJJiiJijjJJJ", {}),                                # the rope around Donkey Kong
 }
@@ -60,6 +61,8 @@ GROUPS = [
     Group("KRoolBarrel", 31, ["BROWN"], {"Roll": "s:2 | 2:0-7/2"}, letters=("DDbbbbbbTjjjJii", {}), slots={"GUN": 5}, cls="KRoolShot321"),
     Group("KRoolGas", 360, [], {"Drift": "s:3 | 0:0-3,2,1"}, own="GAS", letters=("111112222222iii", {}), cost=10, cls="KRoolGas326",
           note="blue, red and violet"),
+    Group("KoreBeam", 140, ["PINK"], {"Rise": "s:4 | 0:0-7", "RiseLater": "s:4 | 0:4-7,0-3"}, own="GAS", letters=("11111ihpi222211", {}),
+          cls="DecorKroctreeSpray", note="half of it, seen in every other frame"),
     Group("KRoolFish", 356, ["RED", "YELLOW"], {"Fly": "s:2 | 0:0-7/2,5-2/2"}, letters=("DrTTTTTTDDJJJii", {}), slots={"GUN": 5}, cls="KRoolDrop330"),
     Group("Shock", 369, ["YELLOW"], {"Burn": "s:2 0:0-15/2 !"}, letters=("ggggggyyyyyyyyy", {}), cost=10, note="where a cannonball burst in his gun"),
     Group("DonkeyKong", 247, ["BROWN", "RED"], {
@@ -70,4 +73,13 @@ GROUPS = [
         "Wave": "s:7 5:0-18/3 | 5:15,12,15,18",
     }, letters=("DDbbbTTRrrTTTTT", {}), slots={"GUN": 5}, cost=12, line=7, cls="CapturedDonkeyKong"),
     Group("DkRope", 248, [], {"Long": "| 3:0"}, letters=("jjJJJJiiJijjJJJ", {}), slots={"GUN": 5}, cls="CapturedDonkeyKong"),
+    # dkc2/objects_world7.asm. 48 pixels wide: a hardware sprite less in every line than with 49
+    Group("RollingTire", 373, [], {"Turn0": "| 0:0", "Turn1": "| 0:1", "Turn2": "| 0:2"}, own="GUN",
+          letters=("jjjjjjJJJJJJiii", {}), scale=0.96, cost=8, cls="RollingTire", dy=GROUND),
+    Group("Screech", 327, ["YELLOW"], {"Fly": "h:SQUAWKS s:2 | 0:0-11", "Turn": "h:SQUAWKS s:3 1:0,1 flip 1:1,0 ! >Fly"}, own="COAT",
+          letters=("DuuUUUyggyyggyy", {}), cls="Screech", dy=-3),
+    Group("RaceLights", 188, ["RED"], {"Dark": "| 0:0", "One": "| 0:1", "Two": "| 0:2", "Go": "| 0:3"}, own="KROOL",
+          letters=("DDDDXXrTTDDXXzz", {}), cls="Screech", note="traffic lights"),
+    Group("RaceFlag", 153, ["YELLOW", "BROWN"], {"First": "| 0:0&b24/0:1@14,0", "Second": "| 0:0&b24/0:2@14,0"}, own="GUN",
+          letters=("bbbbjjJJJJiiiii", {}), cls="Screech", note="which place"),
 ]

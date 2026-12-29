@@ -5,5 +5,22 @@ BONUS = {42: (159,), 43: (160,), 44: (161,), 45: (162,), 46: (163,), 146: ()}
 OTHER_ROOMS = (47, 48, 49, 50)                        # the rest of Animal Antics
 
 
+TIRE_FROM = 170                                       # so far above the ground the tyres begin to fall
+
+
 def place(conv, cls, name, right, flags, x, y, p):
-    return False
+    if cls == 161:
+        conv.add(name, x, conv.on_ground(name, x, y), "Init_RollingTire", ("obj_word", "TIRE_SPEED", p[1] if right else -p[1]))
+    elif cls == 162:                                  # all of them roll to the left
+        ground = conv.on_ground(name, x, y)
+        conv.add(name, x, ground, "Init_TireSpawner", ("obj_word", "D2_A", max(y, ground - TIRE_FROM)),
+                 ("obj_byte", "D2_B", p[2] * 15 >> 6), ("obj_byte", "D2_B + 1", p[1] >> 4))
+    elif cls == 80:                                   # flies as the player wants. p0 frames until it shoots, p1 where to, in eighths
+        seconds, first = ((p[0] - 1) // 60 + 1, (p[0] - 1) % 60 + 1) if p[0] else (0, 1)
+        assert p[4] == 1280 and seconds < 6
+        conv.add(name, x, y, "Init_SteerBarrel", ("obj_byte", "CANNON_OPTIONS", 0x04 if p[0] else 0), ("obj_byte", "CANNON_AIM", p[1] << 5 | 5),
+                 ("obj_byte", "CANNON_SECONDS", seconds), ("obj_byte", "CANNON_LIMIT", seconds), ("obj_byte", "STEER_PART", first),
+                 *conv.shot(p[2], p[3]), ("obj_word", "CANNON_CAMERA", conv.camera(x, y, -1, -1)))
+    else:
+        return False
+    return True
