@@ -37,8 +37,12 @@ CHANGES = [
     (5, HOOK, 10, 120, {"y": 137}, "third of five, which go to and fro 19 pixels apart"),
     (5, 90, 163, 1148, {"speed": 384}, "came over the screen's edge less than half a second before it hit"),
 
+    # Gangplank Galley's first bonus room: the chests break on this Zinger
+    (73, 89, 212, 50, {"y": 80}, "over the screen's edge, and hit on the GBA by throwing upwards, which these Kongs cannot"),
+
     # Gangplank Galley's second bonus room: to the left and back up to the Kremkoin, 60-80 pixels and up to 60 higher each
-    (74, HOOK, 170, 265, {"x": 180, "y": 263}, "at most 56 pixels to the side and 19 up now"),
+    (74, HOOK, 236, 275, {"x": 244}, "68 pixels from the edge and 48 up: only the last step of the deck reached it"),
+    (74, HOOK, 170, 265, {"x": 184, "y": 263}, "at most 56 pixels to the side and 19 up now"),
     (74, HOOK, 101, 249, {"x": 124, "y": 247}, "the same"),
     (74, HOOK, 23, 229, {"x": 68}, "the same"),
     (74, HOOK, 23, 169, {"x": 30, "y": 209}, "the same"),
@@ -60,6 +64,11 @@ ADDED = [
     (74, HOOK, 0, 144, 154, (0, -1, -1), "on the way back up"),
     (74, HOOK, 0, 220, 117, (0, -1, -1), "on the way back up"),
 ]
+
+# bonus room: (seconds, why)
+SECONDS = {
+    71: (45, "35 on the GBA. The first game's Kongs climb sideways at 0.7 pixels a frame (GBA: 1): a sweep without a wrong move took 36"),
+}
 
 
 def changed(room, actors):

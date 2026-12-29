@@ -40,11 +40,19 @@ DEF wDkCoins        EQU wAnimalTokens + 2
 DEF wGoldenFeathers EQU wAnimalTokens + 3
 DEF wInvincible     EQU $c33a ; (word) frames of invincibility left
 DEF wBonusRoom      EQU $c33c ; in a bonus room: BONUS_*, else 0
-DEF wBonusLeft      EQU $c33d ; enemies or bananas to get before the Kremkoin shows
+DEF wBonusLeft      EQU $c33d ; enemies or stars to get before the Kremkoin shows
 DEF wKrowEggs       EQU $c33e ; Krow's eggs that fall or roll
 DEF wKrowBeaten     EQU $c33f ; not 0: the fight is over
+DEF wBonusStars     EQU wKrowEggs ; attributes of a star's sprite in a room full of them, else 0
 DEF BONUS_RUNNING EQU 1
 DEF BONUS_WON     EQU 2 ; the Kremkoin was taken
+; what a bonus room asks for (GBA: kinds 4, 3, 2)
+DEF BONUS_FIND    EQU 0 ; the Kremkoin
+DEF BONUS_DEFEAT  EQU 1 ; all enemies
+DEF BONUS_STARS   EQU 2 ; stars
+; instead of FIND and DEFEAT: one line of the text after the other
+DEF BONUS_FIND_LINES   EQU $80
+DEF BONUS_DEFEAT_LINES EQU $82
 
 ; Items to collect (D2_A of Dkc2_TouchItem): number of the counter
 DEF ITEM_BANANA_COIN    EQU 0

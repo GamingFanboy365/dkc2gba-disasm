@@ -6731,7 +6731,11 @@ State_Level::
 	call ResetOAMBuffers
 	call RunObjects
 	call CommitPlatformList
+IF DEF(DKC2)
+	call Dkc2_BuildOAM
+ELSE
 	call BuildOAM
+ENDC
 	call UpdateSpawnWindow
 	call SpawnObjectsOnScroll
 	call UpdateMapScroll
