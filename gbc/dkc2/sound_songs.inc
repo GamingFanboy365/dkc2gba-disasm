@@ -94,7 +94,9 @@ DEF SFX_DKC2_SPLASH          EQU $ac
 DEF SFX_DKC2_SPLASH_CH       EQU 4
 DEF SFX_DKC2_WATER           EQU $ae
 DEF SFX_DKC2_WATER_CH        EQU 4
-DEF SFX_DKC2_END             EQU $b0
+DEF SFX_DKC2_TICK            EQU $b0
+DEF SFX_DKC2_TICK_CH         EQU 4
+DEF SFX_DKC2_END             EQU $b2
 
 MACRO dkc2_sfx
 	ld a, SFX_DKC2_\1

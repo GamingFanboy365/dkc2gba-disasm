@@ -800,13 +800,8 @@ Dkc2_KrowLies::
 	jp nz, Krow_Draw
 	set_state Dkc2_KrowOver
 	push bc
-	call AllocObject
+	call Dkc2_NewBossPrize
 	jr c, .no_prize
-	ld hl, ObjInit_KrowPrize
-	call InitObject
-	; there is only one; without it the level just ends
-	far_call Dkc2_IsFlagSet
-	jr nz, .taken
 	field OBJ_X
 	ldh a, [hCameraX]
 	add a, 80
@@ -817,15 +812,28 @@ Dkc2_KrowLies::
 	field OBJ_Y
 	ldh a, [hCameraY]
 	ld [hl], a
+.no_prize:
 	pop bc
 	jp Krow_Draw
+
+; bc = the Kremkoin a boss leaves. carry = the player has it already: then the
+; level just ends.
+Dkc2_NewBossPrize::
+	call AllocObject
+	jr c, .no_prize
+	ld hl, ObjInit_KrowPrize
+	call InitObject
+	far_call Dkc2_IsFlagSet
+	jr nz, .taken
+	or a
+	ret
 
 .taken:
 	call DeleteObject
 .no_prize:
-	pop bc
 	call Dkc2_EndBossLevel
-	jp Krow_Draw
+	scf
+	ret
 
 Dkc2_KrowOver::
 	jp Krow_Draw

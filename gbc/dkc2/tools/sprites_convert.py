@@ -26,7 +26,7 @@ import sprites_lib as lib
 import sprites_table as table
 
 SCRIPT_BANK = 0x15
-DATA_BANKS = [0x16, 0x17, 0x1C, 0x1D, 0x1E, 0x1F, 0x3B, 0x3C, 0x3D, 0x3E, 0x3F, 0xED, 0xEE, 0xEF, 0xF4, 0x7E, 0x7F]
+DATA_BANKS = [0x16, 0x17, 0x1C, 0x1D, 0x1E, 0x1F, 0x3B, 0x3C, 0x3D, 0x3E, 0x3F, 0xED, 0xEE, 0xEF, 0xF4, 0x7E, 0x7F, 0xA4, 0xA5]
 FIRST_HITBOX = 83                   # the engine has 0-82
 # Room for frame headers in bank $20: in place of the first game's Donkey Kong and behind everything else. The number of
 # headers in the first spot is that of src/bank_20.asm, since nothing behind it may move.
@@ -112,7 +112,7 @@ def look_of(group):
     tags = [0x80 | table.FIXED.index(p) for p in group.palettes] + ([0] if group.own else [])
     return lib.Look(table.COLOURS, [table.PALETTES[p][0] for p in names], tags, group.threshold, group.scale,
                     group.cost, group.line, group.outline, names.index(group.last) if group.last else None,
-                    group.scales and (table.PALETTES[group.own][0],) + group.scales,
+                    group.scales,
                     [lib.luma(c) / 31 for c in gba.palette(gba.bank(group.bank)[1])] if group.scales else ())
 
 

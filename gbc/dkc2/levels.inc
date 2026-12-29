@@ -64,7 +64,7 @@ DEF wWalkCell      EQU $c3f8 ; (4 bytes) SetMapCell: tile position of the block,
 DEF wPatchBlock    EQU $c3fc ; (2 bytes) SetMapCell: new block
 DEF wRoomWater     EQU $c3fe ; (2 bytes) the room's table of water heights (WATER_BANK), 0 = no water with a surface
 
-; Water with a surface (levels_water.asm). $c34c-$c37f is not used by the first game.
+; Water with a surface (levels_water.asm). $c34c-$c37f is not used by the first game; $c34c-$c34f are in objects.inc.
 DEF WATER_BANK       EQU $57 ; its code and tables: a bank that starts with its own number
 ; 1: Lava Lagoon's water starts cool and stays so. For as long as there is no Clapper (class 167): without one the level
 ; cannot be crossed. 0: hot, as on the GBA.

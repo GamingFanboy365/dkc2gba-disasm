@@ -119,6 +119,7 @@ a note are not followed, and a pitch bend becomes the nearest semitone.
 | `SFX_DKC2_PEG_LEG` | 4 | Klomp's step | no |
 | `SFX_DKC2_SPLASH` | 4 | into the water or out of it (`levels_water.asm`) | no |
 | `SFX_DKC2_WATER` | 4 | the water rises or falls: about a second, started again while it moves | no |
+| `SFX_DKC2_TICK` | 4 | a second of a bonus room's clock (`objects_bonus.asm`) | no |
 
 The code for a move or an object plays one with `dkc2_sfx JUMP`, an animation with
 `anim_sfx SFX_DKC2_JUMP_CH, SFX_DKC2_JUMP`. All other effects are the first game's.

@@ -54,7 +54,7 @@ OTHERS = {
 }
 # classes without a handler here yet
 KINDS = {2: "BONUS_STARS", 3: "BONUS_DEFEAT", 4: "BONUS_FIND"}     # of bonus rooms
-CROWDED = (70, 73, 81, 90)              # bonus rooms with so many sprites that the two lines of text show one after the other
+CROWDED = {70, 73, 78, 81, 87, 90, 92, 94}              # bonus rooms with so many sprites that the two lines of text show one after the other
 MISSING = {168: "message scroll"}
 # parameter 0 of animal crates and signs (4 = the purple parrot, in no room of these worlds)
 CRATES = {0: "ObjInit_AnimalCrate_2", 1: "Init_CrateRattly", 2: "ObjInit_AnimalCrate_4", 3: "Init_CrateSquawks", 5: "Init_CrateSquitter"}
@@ -384,6 +384,10 @@ class Converter:
         elif cls == 203:
             # he waits at (265, 41), too far from the entrance to be there at once: Dkc2_Krow puts him in his place
             self.add(name, 128, 100, "Init_Krow")
+        elif cls == 205:
+            self.add(name, 128, 300, "Init_Kleever")  # Dkc2_Kleever puts him in his place
+        elif cls == 207 and p[0] in (0, 1, 2):
+            pass                                      # write_hooks; Kleever lets them down
         elif cls == 85 and self.room.n in BOSS_ROOMS:
             pass                                      # comes when the boss is beaten
         elif cls == 85:
@@ -736,6 +740,17 @@ def write_paths(paths, name):
         f.write("\n".join(out) + "\n")
 
 
+def write_hooks(actors, name):
+    """Kleever's hooks by layout, for Kleever_SpawnHooks in dkc2/objects_kleever.asm"""
+    out = ["; made by dkc2/tools/objects_convert.py from the GBA ROM"]
+    for k in range(3):
+        out.append(".layout_%d:" % k)
+        out += ["\tdw %d\n\tdb %d" % (px(x), px(y)) for x, y in sorted((x, y) for c, _, x, y, p in actors if c == 207 and p[0] == k)]
+        out.append("\tdw 0")
+    with open(name, "w") as f:
+        f.write("\n".join(out) + "\n")
+
+
 def main():
     global SCALE
     rom, dest = Rom(sys.argv[1]), sys.argv[2]
@@ -771,6 +786,7 @@ def main():
     with open(os.path.join(dest, "scale.inc"), "w") as f:
         f.write("DEF SCALE_NUM EQU %d\nDEF SCALE_DEN EQU %d\n" % (num, den))
     write_paths(Room(rom, 6).paths(rom), os.path.join(dest, "krow_paths.inc"))
+    write_hooks(Room(rom, 12).actors, os.path.join(dest, "kleever_hooks.inc"))
     head = "; made by dkc2/tools/objects_convert.py from the GBA ROM\n"
     with open(os.path.join(dest, "ways.inc"), "w") as f:
         f.write(head)

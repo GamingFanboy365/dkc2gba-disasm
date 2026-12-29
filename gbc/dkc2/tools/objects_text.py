@@ -61,6 +61,27 @@ def star(gba, frame):
     return sprite({p: COLOURS[c] for p, c in px.items()}, left, top - 4)
 
 
+def kremling(rom):
+    """The Kremling of the world map with his mouth open, as three sprites: left and right half, and the mouth, which
+    has another palette with pink as its third colour."""
+    def pixels(address):
+        d = rom[0x41 * 0x4000 + address - 0x4000:][:32]
+        return {(x, y): (d[2 * y] >> (7 - x) & 1) | (d[2 * y + 1] >> (7 - x) & 1) << 1 for y in range(16) for x in range(8)}
+    head, mouth, snout = pixels(0x5120 + 3 * 64), pixels(0x5120 + 3 * 64 + 32), pixels(0x5320)
+    px, pink = {}, {}
+    for (x, y), v in mouth.items():
+        if v == 2:
+            pink[x + 8, y] = 3
+        elif v:
+            px[x + 8, y] = v
+    for dx, part in ((7, snout), (0, head)):
+        for (x, y), v in part.items():
+            if v:
+                px[x + dx, y] = v
+                pink.pop((x + dx, y), None)
+    return sprite(px, 0, 0) + sprite(px, 8, 0) + sprite(pink, 8, 0)
+
+
 def db(data):
     return ["\tdb " + ", ".join("$%02x" % b for b in data[i:i + 16]) for i in range(0, len(data), 16)]
 
@@ -79,6 +100,7 @@ def main():
     out += ["\tds align[4]", "StarTiles::"]
     for k in range(8):
         out += db(star(gba, k))
+    out += ["KremlingIcon::"] + db(kremling(rom))
     with open(os.path.join(sys.argv[2], "text.inc"), "w") as f:
         f.write("\n".join(out) + "\n")
 
