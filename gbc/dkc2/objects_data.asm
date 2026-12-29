@@ -183,6 +183,18 @@ Init_DkCoin::
 	obj_handler Dkc2_FlaggedItem
 	obj_end
 
+; Krow, from the start of the level on (dkc2/objects_krow.asm)
+Init_Krow::
+	obj_byte OBJ_FLAGS, $11
+	obj_handler Dkc2_Krow
+	obj_touch Dkc2_TouchKrow
+	obj_byte OBJ_COLLISION, $04
+	obj_byte OBJ_LAYER, $01
+	obj_byte OBJ_HITBOX, OBJGFX_KROW_BOX
+	obj_byte OBJ_PALETTE, OBJGFX_KROW_PAL
+	obj_word OBJ_ANIM, OBJGFX_KROW_FLY
+	obj_end
+
 ; TARGET_PRIZES (D2_A) = Dkc2_Prizes_*
 Init_LevelTarget::
 	obj_byte OBJ_FLAGS, $11

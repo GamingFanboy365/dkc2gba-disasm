@@ -10,6 +10,7 @@ items only DKC2 has follow the GBA code. The Zinger looks and behaves as in DKC2
 | `dkc2/tools/objects_convert.py` | placements, bananas and ropes to `build/gen/objects/` |
 | `dkc2/tools/objects_fair.py` | what is placed differently from the GBA game, and why |
 | `dkc2/objects_main.asm` (bank $8C) | enemies, crates, chests, throwing |
+| `dkc2/objects_krow.asm` (bank $8C) | Krow and his eggs |
 | `dkc2/objects_items.asm` (bank $8D) | items, level target, ways to other rooms, hooks |
 | `dkc2/objects_data.asm`, `_bananas`, `_bonus`, `_ropes` (bank $FA) | lists, bananas, bonus rooms, ropes |
 | `dkc2/objects_gfx.inc` | every script, frame, palette and hitbox used |
@@ -53,7 +54,7 @@ full-size levels.
 | 122, 123 Flotsam, 125 Lockjaw, 135 Shuri | `Dkc2_Flyer`, `Dkc2_Lockjaw`, `Init_Shuri` | swim, Flotsam hurts, seen; the others' contact and Enguarde's stab untried |
 | 133 Kaboing | `Dkc2_Kaboing*` | hops, rolled through, seen |
 | 23 Rattly and his crate, 65 no-animal sign, 168 message scroll | - | missing |
-| 203 Krow | - | missing: a banana ends Krow's Nest as a boss's does |
+| 203 Krow, 204 KrowEgg | `Dkc2_Krow*`, `Dkc2_Egg*` | won and lost from start to end, seen |
 | what a bonus room asks for | - | missing: only the time is shown |
 
 Room 78 is built around Rattly; whether it can be won without him was not tried.
@@ -61,6 +62,27 @@ Room 78 is built around Rattly; whether it can be won without him was not tried.
 On a hanging rope he turns at once and goes hand over hand
 (`Kong_OnRope`, `dkc2/kongs_moves.asm`); climbing, jumping off and letting go are
 the first game's (`Player_OnRope`, bank $09).
+
+## Krow
+
+Places, speeds, paths and order are those of the GBA code, the paths out of the
+ROM (`krow_paths.inc`). Four hits with an egg, thrown or held against him:
+
+1. Hits 1 and 2: he fetches an egg from the nest, lets it fall at one side of
+   the screen, waits until it lies still, and sweeps along the deck. An egg on
+   the ground hatches after 300 frames; an egg that falls or rolls hurts.
+2. Hits 3 and 4: he flies into the mast and then in circles. Every 240 frames an
+   egg jumps out of the nest: up to four that fall where the Kong is and through
+   the deck, then one that stays to be used. After two of those he sweeps the
+   deck once.
+3. He falls, his ghost rises, and the Kremkoin comes down. Taking it ends the
+   level as beating a boss does in DKC1; if it was taken in an earlier fight, the
+   level ends without it.
+
+Different from the GBA, because the nest's top is above the screen: he waits at
+the start where he can be seen, the places where he drops the egg are inside the
+160 pixels, and eggs out of the nest fall at $200 instead of $400. The screen
+does not shake.
 
 ## Lists
 
@@ -113,7 +135,8 @@ ledge at 264 to the rigging at 394 without a roll-jump or spin.
 ## RAM
 
 Counters use DKC1's animal tokens: `wBananaCoins`, `wKremkoins`, `wDkCoins`,
-`wGoldenFeathers`. `wInvincible`, `wBonusRoom` and `wBonusLeft` are at $c33a-$c33d.
+`wGoldenFeathers`. `wInvincible`, `wBonusRoom` and `wBonusLeft` are at $c33a-$c33d,
+`wKrowEggs` and `wKrowBeaten` at $c33e-$c33f.
 Bits in the level's flags (`wBonusesFound`): 4-6 bonus rooms, 8-10 Kremkoins, 12
 the hero coin.
 

@@ -41,6 +41,8 @@ DEF wGoldenFeathers EQU wAnimalTokens + 3
 DEF wInvincible     EQU $c33a ; (word) frames of invincibility left
 DEF wBonusRoom      EQU $c33c ; in a bonus room: BONUS_*, else 0
 DEF wBonusLeft      EQU $c33d ; enemies or bananas to get before the Kremkoin shows
+DEF wKrowEggs       EQU $c33e ; Krow's eggs that fall or roll
+DEF wKrowBeaten     EQU $c33f ; not 0: the fight is over
 DEF BONUS_RUNNING EQU 1
 DEF BONUS_WON     EQU 2 ; the Kremkoin was taken
 
@@ -65,6 +67,7 @@ DEF THROW_CRATE      EQU 0 ; breaks on the ground, on a wall, on an enemy
 DEF THROW_CHEST      EQU 1 ; stops on the ground; breaks after D2_A hits on enemies
 DEF THROW_CANNONBALL EQU 2 ; rolls until it stops
 DEF THROW_CLICKCLACK EQU 3 ; slides until it stops, then lies on its back
+DEF THROW_EGG        EQU 4 ; Krow's: breaks on the ground, on a wall, on Krow
 
 ; far_call: call a routine in another bank and keep its answer in carry and
 ; zero. bc is kept, a, de and hl are not. (rst_farcall loses the flags.)
