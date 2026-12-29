@@ -1,0 +1,277 @@
+# Routines seen as an object's handler in the running game (tools/emu/analyze.py).
+# handler | objects that ran it (by the handler their list starts with) | came from | went to
+Obj_Idle | Obj_Idle, KongLetter, Entrance, SetBrightness | KongLetter, SetBrightness, ShuffleBonus_Spot, Entrance | KongLetter, KongLetter_FlyUp, Entrance, SetBrightness
+Obj_Animate | MasterNecky, VeryGnawty, MineCart, QueenB | MatchBonus_Item_Cycle, LevelFadeIn, MankyBarrel_Rolling, CollectedBanana_Fly | MankyBarrel_Rolling, Obj_MoveAndAnimate, CollectedBanana_Fly, BouncingCoconut_Bounce
+Obj_AnimateAndDespawn | Obj_AnimateAndDespawn, StarBarrel, StickerBananaBunch, Obj_Idle | StarBarrel, StickerBananaBunch, Obj_FallThenAnimate, BananaBunch_Count | BananaBunch_Count, StarBarrel_Sparkle, StickerBananaBunch, StarBarrel
+Obj_MoveAndAnimate | GroundEnemy, Kritter_Walk, Klaptrap, Army | GroundEnemy_Walk, Kritter_WalkTimed, Klaptrap_Walk, LevelFadeIn | HurtKong_RunAway, CollectedBanana_Fly, DroppedEnemy, Kritter_Walk
+Obj_FallThenIdle | Obj_Idle | Obj_Idle | Obj_Idle
+Obj_FallThenAnimate | Obj_Idle | Obj_Idle, Barrel_Carried | Obj_AnimateAndDespawn, BananaBunch_Count
+SpellBonus_Main | SpellBonus |  | 
+SpellBonus_Item_Spread |  |  | SpellBonus_Item_Circle
+SpellBonus_Item_Circle |  | SpellBonus_Item_Spread | SpellBonus_Item_Gather
+SpellBonus_Item_Gather |  | SpellBonus_Item_Circle | 
+MatchBonus | MatchBonus |  | MatchBonus_Main
+MatchBonus_Main | MatchBonus | MatchBonus | 
+MatchBonus_Item_Cycle |  |  | Obj_Animate, MatchBonus_Item_Stopped
+MatchBonus_Item_Stopped |  | MatchBonus_Item_Cycle | Obj_Animate
+ShuffleBonus | ShuffleBonus |  | ShuffleBonus_Shuffle
+ShuffleBonus_Shuffle | ShuffleBonus | ShuffleBonus | ShuffleBonus_WaitForChoice
+ShuffleBonus_WaitForChoice | ShuffleBonus | ShuffleBonus_Shuffle | 
+ShuffleBonus_Spot |  | LevelFadeIn | Obj_Idle, ShuffleBonus_Spot_Reveal
+ShuffleBonus_Spot_Reveal |  | ShuffleBonus_Spot | Obj_Idle
+StompBonus | StompBonus |  | StompBonus_Main
+StompBonus_Main | StompBonus | StompBonus | 
+StompBonus_Klaptrap_Walk |  | StompBonus_Klaptrap_Stomped | StompBonus_Klaptrap_Stomped
+StompBonus_Klaptrap_Stomped |  | StompBonus_Klaptrap_Walk | StompBonus_Klaptrap_Walk
+StompBonus_Bananas |  | LevelFadeIn, Func_09_4dff | 
+BonusCoin_FlyToHUD | Obj_AnimateAndDespawn | Obj_AnimateAndDespawn | BonusCoin_Count
+BonusCoin_Count | Obj_AnimateAndDespawn | BonusCoin_FlyToHUD | Obj_AnimateAndDespawn
+Tire | Tire |  | 
+Obj_Patrol | Obj_Patrol |  | 
+BarrelCannon | BarrelCannon | BarrelCannon_Idle, BarrelCannon_TurnBack, OldFarCall, BarrelCannon_AfterFire | BarrelCannon_Idle, BarrelCannon_Loaded, BarrelCannon_AutoRotate, BarrelCannon_Fire
+BarrelCannon_Idle | BarrelCannon | BarrelCannon, BarrelCannon_TurnBack | BarrelCannon_Loaded, BarrelCannon, BarrelCannon_Fire, BarrelCannon_AutoRotate
+BarrelCannon_Loaded | BarrelCannon | BarrelCannon_Idle, BarrelCannon, BarrelCannon_Cooldown | BarrelCannon_TurnToAim, BarrelCannon_AutoRotate, BarrelCannon_SwingForward
+BarrelCannon_TurnToAim | BarrelCannon | BarrelCannon_Loaded | BarrelCannon_Fire, BarrelCannon_AutoRotate
+BarrelCannon_Fire | BarrelCannon | BarrelCannon_TurnToAim, BarrelCannon_AutoRotate, BarrelCannon_SwingForward, BarrelCannon_SwingBack | BarrelCannon_AfterFire
+BarrelCannon_AfterFire | BarrelCannon | BarrelCannon_Fire | BarrelCannon_Cooldown, BarrelCannon
+BarrelCannon_Cooldown | BarrelCannon | BarrelCannon_AfterFire | BarrelCannon_TurnBack, BarrelCannon_Loaded
+BarrelCannon_TurnBack | BarrelCannon | BarrelCannon_Cooldown | BarrelCannon_Idle, BarrelCannon, BarrelCannon_Fire, BarrelCannon_AutoRotate
+BarrelCannon_AutoRotate | BarrelCannon | BarrelCannon_TurnToAim, BarrelCannon_Loaded, BarrelCannon_TurnBack, BarrelCannon | BarrelCannon_Fire
+BarrelCannon_SwingForward | BarrelCannon | BarrelCannon_Loaded | BarrelCannon_Fire, BarrelCannon_SwingBack
+BarrelCannon_SwingBack | BarrelCannon | BarrelCannon_SwingForward | BarrelCannon_Fire
+OpenedWall | OpenedWall |  | 
+BreakableWall | BreakableWall | Obj_Idle | Obj_Idle
+Entrance | Entrance | Obj_Idle | Obj_Idle
+Entrance_BananaHoard | Entrance_BananaHoard |  | Obj_Idle
+WinLine | WinLine |  | 
+LoseLine | LoseLine |  | 
+StickerBananaBunch | StickerBananaBunch | Obj_AnimateAndDespawn | Obj_AnimateAndDespawn
+StickerPad | StickerPad | Obj_Idle | Obj_Idle, Sticker_Appear
+Sticker_Appear | StickerPad | StickerPad | Obj_AnimateAndDespawn, Sticker_FlyToHUD
+Sticker_FlyToHUD | StickerPad | Sticker_Appear | Sticker_Count
+Sticker_Count | StickerPad | Sticker_FlyToHUD | 
+MineCartKrash_Parked | MineCartKrash_Parked | MineCartKrash_Parked_Main | MineCartKrash_Parked_Main
+MineCartKrash | MineCartKrash | MineCartKrash_Main | MineCartKrash_Main
+MineCart | MineCart | Obj_Idle | Obj_Idle, MineCart_JumpedOut
+MineCart_JumpedOut | MineCart | Obj_Idle, MineCart | Obj_Animate, MineCart_RollAway
+MineCart_RollAway | MineCart | MineCart_JumpedOut | 
+MineCartKrash_Main | MineCartKrash | MineCartKrash | MineCartKrash
+MineCartKrash_Parked_Main | MineCartKrash_Parked | MineCartKrash_Parked | MineCartKrash_Parked
+AnimalCrate | AnimalCrate | Obj_Idle, AnimalCrate_Open | Obj_Idle
+SquawksCrate | SquawksCrate | Obj_Idle, Squawks | Obj_Idle
+SquawksCrate_Open | SquawksCrate | Obj_Idle | Squawks
+Squawks | SquawksCrate | SquawksCrate_Open | SquawksCrate
+Func_08_5d4a | Player | Snowflakes_Init | 
+MiniAnimalToken_Collected | MiniAnimalToken | MiniAnimalToken, LevelFadeIn | MiniAnimalToken
+BigAnimalToken_Count | Obj_Idle | Obj_Idle | 
+MiniAnimalToken | MiniAnimalToken | MiniAnimalToken_Collected, LevelFadeIn | MiniAnimalToken_Collected
+GroundEnemy | GroundEnemy | GroundEnemy_Walk, Obj_MoveAndAnimate | GroundEnemy_Walk, Obj_MoveAndAnimate, Klump_Recoil
+GroundEnemy_Walk | GroundEnemy | GroundEnemy, Klump_Recoil | Obj_MoveAndAnimate, GroundEnemy, Klump_Recoil
+Gnawty |  | LevelFadeIn, CollectedBanana_Fly, Obj_MoveAndAnimate, Army | Obj_MoveAndAnimate, CollectedBanana_Fly, Func_09_4dff
+Player_EnterLevel | Player | Player_Defeated_Exit, 96:9496, Player_ExitFade, ff:6f10 | Player_OnGround, Player_InAir, Player_Swim, Player_OnRope
+Player_EnterLevel_Walk | Player | Player_EnterLevel | Player_OnGround
+Player_OnGround | Player | Player_EnterLevel, Player_InAir, Player_Launched, Player_Roll | Player_Defeated_Begin, Player_InAir, Player_Defeated_Fall, Player_Roll
+Player_InAir | Player | Player_OnGround, Player_OnRope, Player_Launched, Player_EnterLevel | Player_OnGround, Player_Defeated_Fall, Player_Launched, Player_Defeated_Begin
+Player_Crouch | Player | Player_OnGround, Player_Launched, Player_InAir, Player_HandSlapEnd | Player_HandSlap, Player_Defeated_Fall, Player_InAir, Player_LiftBarrel
+Player_HandSlap | Player | Player_Crouch, Player_InAir | Player_HandSlapEnd, Player_Defeated_Fall, Player_Defeated_Begin
+Func_09_4dff |  | LevelFadeIn, CollectedBanana_Fly, Obj_MoveAndAnimate, BouncingCoconut_Bounce | CollectedBanana_Fly, Nut, BouncingCoconut_Bounce, Gnawty
+Player_HandSlapEnd | Player | Player_HandSlap | Player_Defeated_Fall, Player_Crouch, Player_Defeated_Begin
+Player_Roll | Player | Player_OnGround, Player_Launched, Player_InAir, Player_Hurt | Player_OnGround, Player_Defeated_Begin, Player_Defeated_Fall, Player_ExitWait
+Player_Carry | Player | Player_OnGround, Player_InAir, Player_Roll, Player_Launched | Player_OnGround, Player_Defeated_Fall, Player_AfterThrow, Player_InAir
+Player_AfterThrow | Player | Player_Roll, Player_Carry, Player_OnGround | Player_Defeated_Fall, Player_ExitWait, Player_OnGround, Player_Defeated_Begin
+Player_Swim | Player | Player_EnterLevel, Player_Launched | Player_Defeated_Fall, PlayerEnguarde, Player_ExitWait, Player_InBarrelCannon
+PlayerRambi | Player | PlayerRambi_InAir, Player_InAir, Player_OnGround | PlayerRambi_InAir, Player_ExitWait, Player_Defeated_Begin
+PlayerRambi_InAir | Player | PlayerRambi | PlayerRambi
+PlayerExpresso | Player | PlayerExpresso_InAir, Player_InAir | PlayerExpresso_InAir
+PlayerExpresso_InAir | Player | PlayerExpresso | PlayerExpresso, PlayerExpresso_Flap
+PlayerExpresso_Flap | Player | PlayerExpresso_InAir | 
+PlayerEnguarde | Player | Player_Swim | 
+PlayerWinky | Player | PlayerWinky_InAir | Player_ExitWait, PlayerWinky_InAir
+PlayerWinky_InAir | Player | PlayerWinky | PlayerWinky
+Player_Defeated_Fall | Player | Player_OnGround, Player_InAir, Player_Swim, Player_Roll | Player_Defeated_Begin
+Player_Defeated_Begin | Player | Player_OnGround, Player_Defeated_Fall, Player_InAir, Player_Launched | Player_Defeated_Wait
+Player_Defeated_Wait | Player | Player_Defeated_Begin, Player_EnterLevel, Player_OnGround | Player_Defeated_Exit, Player_OnGround
+Player_Defeated_Exit | Player | Player_Defeated_Wait, Player_OnGround, Player_EnterLevel | Player_EnterLevel, Player_OnGround, Player_Defeated_Begin, Player_InAir
+Player_Launched | Player | Player_InBarrelCannon, Player_OnGround, Player_InAir, Player_EnterLevel | Player_OnGround, Player_InBarrelCannon, Player_Defeated_Begin, Player_InAir
+Player_Hurt | Player | Player_OnGround, Player_Roll, Player_InAir, Player_Launched | Player_OnGround, Player_Roll, Player_InAir, Player_Defeated_Fall
+Player_HoldBarrel | Player | Player_LiftBarrel | Player_PutDownBarrel
+Player_LiftBarrel | Player | Player_Crouch | Player_HoldBarrel
+Player_PutDownBarrel | Player | Player_HoldBarrel | Player_Crouch
+Player_OnRope | Player | Player_InAir, Player_OnGround, Player_EnterLevel, Player_Launched | Player_InAir, Player_Defeated_Fall, Player_OnGround, Player_ExitWait
+Player_InBarrelCannon | Player | Player_Launched, Player_OnGround, Player_InAir, Player_Roll | Player_Launched, Player_InAir
+Player_OnSwingingRope | Player | Player_OnGround, Player_InAir, Player_Launched, Player_Roll | Player_InAir
+HurtKong_RunAway |  | Obj_MoveAndAnimate, MasterNecky_Nut, Func_09_4dff, CollectedBanana_Fly | MasterNecky_Nut, Gnawty, Func_09_4dff
+Player_InMineCart | Player | Player_OnGround, Player_InAir, Player_Launched, Player_MineCartJump | Player_InAir, Player_Defeated_Fall, Player_Launched, Player_Defeated_Begin
+Player_MineCartJump | Player | Player_InMineCart | Player_InMineCart
+Player_ExitWait | Player | Player_OnGround, Player_InAir, Player_Launched, Player_Roll | Player_ExitFade
+Player_ExitAfterJingle | Player | Player_InAir, Player_OnGround | Player_ExitWait
+BananaBunch_Count | Obj_AnimateAndDespawn, StickerBananaBunch, Obj_Idle | Obj_AnimateAndDespawn, Obj_FallThenAnimate | Obj_AnimateAndDespawn
+CollectedBanana_Fly |  | LevelFadeIn, Obj_MoveAndAnimate, ClamboPearl, Gnawty | Obj_MoveAndAnimate, Nut, Gnawty, Obj_Animate
+Barrel_Carried | Obj_Idle, DKBarrel | Obj_Idle, DKBarrel_Wait, Obj_AnimateAndDespawn | Obj_FallThenAnimate, Obj_MoveAndAnimate, DKBarrel_Wait, Obj_AnimateAndDespawn
+ClamboPearl |  | LevelFadeIn, CollectedBanana_Fly, Obj_MoveAndAnimate | CollectedBanana_Fly, Obj_MoveAndAnimate
+Rockkroc | Rockkroc | Rockkroc_Run, Rockkroc_CurledUp | Rockkroc_Run
+Rockkroc_Run | Rockkroc | Rockkroc, Rockkroc_Uncurl | Rockkroc, Rockkroc_CurledUp
+Rockkroc_CurledUp | Rockkroc | Rockkroc_Run, Rockkroc_Uncurl | Rockkroc_Uncurl, Rockkroc
+Rockkroc_Uncurl | Rockkroc | Rockkroc_CurledUp | Rockkroc_Run, Rockkroc_CurledUp
+ArrowPlatform_Move | ArrowPlatform_Wait | ArrowPlatform_Wait | ArrowPlatform_Fall
+Nut |  | LevelFadeIn, CollectedBanana_Fly, Obj_MoveAndAnimate, Func_09_4dff | CollectedBanana_Fly, Func_09_4dff, Obj_MoveAndAnimate
+AnimalCrate_Open | AnimalCrate | Obj_Idle | AnimalCrate
+VeryGnawty | VeryGnawty | VeryGnawty_Recoil, VeryGnawty_AngryLand, VeryGnawty_Hit, Obj_Animate | VeryGnawty_Hop, VeryGnawty_Recoil, VeryGnawty_Hit, VeryGnawty_Land
+VeryGnawty_Hop | VeryGnawty | VeryGnawty_Land, VeryGnawty, VeryGnawty_Hit | VeryGnawty_Land, VeryGnawty_Recoil, VeryGnawty_Hit, BossDefeated
+VeryGnawty_Land | VeryGnawty | VeryGnawty_Hop, VeryGnawty | VeryGnawty_Hop, VeryGnawty_Recoil, VeryGnawty_Hit
+VeryGnawty_Recoil | VeryGnawty | VeryGnawty_Hop, VeryGnawty_Hit, VeryGnawty, VeryGnawty_Land | VeryGnawty_Hit, VeryGnawty
+VeryGnawty_Hit | VeryGnawty | VeryGnawty_Hop, VeryGnawty_Recoil, VeryGnawty, VeryGnawty_Land | VeryGnawty_AngryHop, VeryGnawty_Recoil, VeryGnawty, VeryGnawty_Hop
+VeryGnawty_AngryHop | VeryGnawty | VeryGnawty_Hit, VeryGnawty_AngryLand | VeryGnawty_AngryLand, VeryGnawty_Recoil
+VeryGnawty_AngryLand | VeryGnawty | VeryGnawty_AngryHop, VeryGnawty_Hit | VeryGnawty, VeryGnawty_Recoil, VeryGnawty_AngryHop
+MasterNecky | MasterNecky | MasterNecky_Withdraw | MasterNecky_Enter
+MasterNecky_Enter | MasterNecky | MasterNecky | MasterNecky_Spit, MasterNecky_Recoil, MasterNecky_Withdraw, MasterNecky_Defeated
+MasterNecky_Spit | MasterNecky | MasterNecky_Enter, MasterNecky_Recoil | MasterNecky_AfterSpit, MasterNecky_Recoil
+MasterNecky_AfterSpit | MasterNecky | MasterNecky_Spit, MasterNecky_Recoil | MasterNecky_Pause
+MasterNecky_Pause | MasterNecky | MasterNecky_AfterSpit | MasterNecky_Withdraw
+MasterNecky_Withdraw | MasterNecky | MasterNecky_Pause, MasterNecky_Enter | MasterNecky
+MasterNecky_Defeated | MasterNecky | MasterNecky_Enter | BossDefeated
+MasterNecky_Recoil | MasterNecky | MasterNecky_Enter, MasterNecky_Spit | MasterNecky_Spit, MasterNecky_AfterSpit
+MasterNecky_Nut |  | Obj_MoveAndAnimate, LevelFadeIn, HurtKong_RunAway | HurtKong_RunAway
+QueenB | QueenB | QueenB_Charge | 
+QueenB_Fly | QueenB |  | QueenB_Hit, BossDefeated
+QueenB_Hit | QueenB | QueenB_Fly | QueenB_HitRise
+QueenB_HitRise | QueenB | QueenB_Hit | QueenB_Charge
+QueenB_Charge | QueenB | QueenB_HitRise, QueenB_Wave | QueenB_Wave, QueenB
+QueenB_Wave | QueenB | QueenB_Charge | QueenB_Charge
+BossDefeated | VeryGnawty, KingKRool, MasterNecky, QueenB | VeryGnawty_Hop, MasterNecky_Defeated, QueenB_Fly, KingKRool | Obj_Animate
+DumbDrum | DumbDrum |  | DumbDrum_BeginRound
+DumbDrum_BeginRound | DumbDrum | DumbDrum | DumbDrum_AimAtPlayer
+DumbDrum_AimAtPlayer | DumbDrum | DumbDrum_BeginRound | DumbDrum_Hover
+DumbDrum_Hover | DumbDrum | DumbDrum_AimAtPlayer | DumbDrum_Pause
+DumbDrum_Pause | DumbDrum | DumbDrum_Hover | DumbDrum_Drop
+DumbDrum_Drop | DumbDrum | DumbDrum_Pause | DumbDrum_Rise
+DumbDrum_Rise | DumbDrum | DumbDrum_Drop | DumbDrum_BeginSpawn
+DumbDrum_BeginSpawn | DumbDrum | DumbDrum_Rise | DumbDrum_Descend
+DumbDrum_Descend | DumbDrum | DumbDrum_BeginSpawn | DumbDrum_SpawnEnemies
+DumbDrum_SpawnEnemies | DumbDrum | DumbDrum_Descend | DumbDrum_Leave
+DumbDrum_Leave | DumbDrum | DumbDrum_SpawnEnemies | DumbDrum_WaitForEnemies
+DumbDrum_WaitForEnemies | DumbDrum | DumbDrum_Leave | 
+KingKRool | KingKRool |  | KingKRool_Wait, KingKRool_FakeDefeat, KingKRool_BeginRuns, BossDefeated
+KingKRool_Wait | KingKRool | KingKRool | KingKRool_Throw
+KingKRool_Throw | KingKRool | KingKRool_Wait | KingKRool_WaitForCrown
+KingKRool_WaitForCrown | KingKRool | KingKRool_Throw | 
+KingKRool_BeginRuns | KingKRool | KingKRool, KingKRool_FakeKredits | KingKRool_RunPause
+KingKRool_RunPause | KingKRool | KingKRool_Run, KingKRool_BeginRuns | KingKRool_Run
+KingKRool_Run | KingKRool | KingKRool_RunPause | KingKRool_RunPause
+KingKRool_FakeDefeat | KingKRool | KingKRool | KingKRool_FakeKredits
+KingKRool_FakeKredits | KingKRool | KingKRool_FakeDefeat | KingKRool_BeginRuns
+Crownerang |  | Obj_MoveAndAnimate, Func_09_4dff | Crownerang_Return
+Crownerang_Return |  | Crownerang | 
+GiantBanana |  | Obj_MoveAndAnimate | 
+KingKRool_AfterKredits |  | Obj_MoveAndAnimate | Func_0a_5307
+Func_0a_5307 |  | KingKRool_AfterKredits | Func_0a_53ff
+Func_0a_53ff |  | Func_0a_5307 | 
+HUD_Bananas_Hidden |  | HUD_Bananas_SlideOut | HUD_Bananas_SlideIn
+HUD_Bananas_SlideIn |  | HUD_Bananas_Hidden | HUD_Bananas_Shown
+HUD_Bananas_Shown |  | HUD_Bananas_SlideIn | HUD_Bananas_SlideOut
+HUD_Bananas_SlideOut |  | HUD_Bananas_Shown | HUD_Bananas_Hidden
+HUD_Lives_Hidden |  | HUD_Lives_SlideOut, HUD_Lives_Shown, HUD_Lives_SlideIn | HUD_Lives_SlideIn, HUD_Lives_SlideOut, HUD_Lives_Shown
+HUD_Lives_SlideIn |  | HUD_Lives_Hidden | HUD_Lives_Shown, HUD_Lives_Hidden
+HUD_Lives_Shown |  | HUD_Lives_SlideIn, HUD_Lives_Hidden | HUD_Lives_SlideOut, HUD_Lives_Hidden
+HUD_Lives_SlideOut |  | HUD_Lives_Shown, HUD_Lives_Hidden | HUD_Lives_Hidden
+HUD_PartnerIcon | Player |  | StopGoTimer
+HUD_Items_Hidden | Player | HUD_Items_SlideOut, HUD_Items_Shown | HUD_Items_SlideIn
+HUD_Items_SlideIn |  | HUD_Items_Hidden, HUD_Items_SlideOut | HUD_Items_Shown
+HUD_Items_Shown |  | HUD_Items_SlideIn | HUD_Items_SlideOut, HUD_Items_Hidden
+HUD_Items_SlideOut |  | HUD_Items_Shown | HUD_Items_Hidden, HUD_Items_SlideIn
+KongLetter | KongLetter | Obj_Idle, KongLetter_Collected, OldFarCall | Obj_Idle, KongLetter_FlyUp
+KongLetter_FlyUp | KongLetter | Obj_Idle, KongLetter | KongLetter_Collected
+KongLetter_Collected | KongLetter | KongLetter_FlyUp | KongLetter
+AnimalToken_FlyToHUD | Obj_Idle | Obj_Idle | AnimalToken_Count
+AnimalToken_Count | Obj_Idle | AnimalToken_FlyToHUD | 
+Bananas |  | OldFarCall | 
+StarBarrel_Sparkle | StarBarrel | Obj_AnimateAndDespawn, StarBarrel | StarBarrel
+DKBarrel | DKBarrel | DKBarrel_Wait, DKBarrel_Open | DKBarrel_Wait
+DKBarrel_Wait | DKBarrel, DKBarrel2, Obj_Idle | DKBarrel, Obj_Idle, Barrel_Carried | DKBarrel, DKBarrel_Open, Barrel_Carried
+DKBarrel2 | DKBarrel2 | DKBarrel_Open | 
+BarrelSupply_Wait | BarrelSupply |  | 
+DKBarrel_Open | DKBarrel, DKBarrel2 | DKBarrel_Wait | DKBarrel, DKBarrel2
+StarBarrel | StarBarrel | Obj_AnimateAndDespawn, StarBarrel_Sparkle | Obj_AnimateAndDespawn, StarBarrel_Sparkle
+Kritter_Walk | Kritter_Walk | Kritter_JumpStart, Kritter_WalkTimed, Kritter_Jumping, Obj_MoveAndAnimate | Kritter_JumpStart, Kritter_WalkTimed, Obj_MoveAndAnimate, Kritter_Jumping
+Kritter_WalkTimed | Kritter_Walk | Kritter_Walk, Kritter_Jumping, Kritter_JumpStart | Kritter_JumpStart, Obj_MoveAndAnimate, Kritter_Walk, Kritter_Jumping
+Kritter_JumpStart | Kritter_Walk | Kritter_Jumping, Kritter_Walk, Kritter_WalkTimed | Kritter_Jumping, Kritter_Walk, Obj_MoveAndAnimate, Kritter_WalkTimed
+Kritter_Jumping | Kritter_Walk | Kritter_JumpStart, Kritter_Walk, Kritter_WalkTimed | Kritter_JumpStart, Kritter_WalkTimed, Obj_MoveAndAnimate, Kritter_Walk
+Kritter_Jump | Kritter_Jump | Kritter_Jump_Loop | Kritter_Jump_Loop, Obj_MoveAndAnimate
+Kritter_Jump_Loop | Kritter_Jump | Kritter_Jump | Kritter_Jump, Obj_MoveAndAnimate
+Zinger_Move | Zinger_Move | Zinger_Move_Loop | Zinger_Move_Loop
+Zinger_Move_Loop | Zinger_Move | Zinger_Move | Zinger_Move
+Zinger_Move2 | Zinger_Move2 | Zinger_Move2_Loop, OldFarCall | Zinger_Move2_Loop
+Zinger_Move2_Loop | Zinger_Move2 | Zinger_Move2 | Zinger_Move2
+Zinger_Patrol | Zinger_Patrol | OldFarCall | OldFarCall
+Klump_Recoil | GroundEnemy | GroundEnemy_Walk, GroundEnemy | GroundEnemy_Walk
+Necky_ThrowNuts | Necky_ThrowNuts | Necky_Throw | Necky_Throw, Obj_MoveAndAnimate
+Necky_Throw | Necky_ThrowNuts | Necky_ThrowNuts | Necky_ThrowNuts, Obj_MoveAndAnimate
+BouncingCoconut_Bounce |  | BouncingCoconut_Fall, LevelFadeIn, CollectedBanana_Fly, Func_09_4dff | BouncingCoconut_Fall, CollectedBanana_Fly, Func_09_4dff, Obj_MoveAndAnimate
+BouncingCoconut_Fall |  | BouncingCoconut_Bounce, CollectedBanana_Fly | BouncingCoconut_Bounce, CollectedBanana_Fly, Nut, Obj_MoveAndAnimate
+Rope_Held | Rope | Rope | Rope_Released, Rope
+Rope | Rope | Rope_Released, Rope_Held | Rope_Held
+Rope_Released | Rope | Rope_Held | Rope
+SwingingRope | SwingingRope | SwingingRope_Released, 0a:0000, SwingingRope_Held | SwingingRope_Held, SwingingRope_Released
+SwingingRope_Held | SwingingRope | SwingingRope, SwingingRope_Released | SwingingRope_Released, SwingingRope
+SwingingRope_Released | SwingingRope | SwingingRope_Held, SwingingRope | SwingingRope, SwingingRope_Held
+Army | Army | Army_Idle, LevelFadeIn, CollectedBanana_Fly, Obj_MoveAndAnimate | Army_Idle, Obj_MoveAndAnimate, Army_Roll, Gnawty
+Army_Idle | Army | Army, Army_Roll | Army, Obj_MoveAndAnimate, Army_Roll
+Army_Roll | Army | Army, Army_Idle | Army_Idle
+Bitesize | Bitesize | Bitesize_Swim | Bitesize_Swim
+Bitesize_Wave | Bitesize_Wave | Bitesize_Wave_Loop | Bitesize_Wave_Loop
+Bitesize_Swim | Bitesize | Bitesize | Bitesize
+Bitesize_Wave_Loop | Bitesize_Wave | Bitesize_Wave | Bitesize_Wave, Obj_MoveAndAnimate
+Chomps | Chomps | Chomps_Swim | Chomps_Swim
+Chomps_Swim | Chomps | Chomps | Chomps, Obj_MoveAndAnimate
+ChompsJr | ChompsJr | ChompsJr_Swim | ChompsJr_Swim
+ChompsJr_Swim | ChompsJr | ChompsJr | ChompsJr
+Squidge | Squidge |  | 
+Clambo | Clambo |  | 
+Necky_Fly | Necky_Fly | Obj_MoveAndAnimate, OldFarCall | Obj_MoveAndAnimate, OldFarCall
+Necky_FlyPatrol | Necky_FlyPatrol | Obj_MoveAndAnimate | Obj_MoveAndAnimate
+Klaptrap | Klaptrap | Klaptrap_Walk, Obj_MoveAndAnimate | Klaptrap_Walk, Obj_MoveAndAnimate
+Klaptrap_Walk | Klaptrap | Klaptrap | Obj_MoveAndAnimate, Klaptrap
+Elevator | Elevator |  | 
+LoopElevator | LoopElevator |  | 
+TrackPlatform_Wait | TrackPlatform_Wait |  | TrackPlatform_Move
+TrackPlatform_Move | TrackPlatform_Wait | TrackPlatform_Wait | 
+FuelPlatform_Wait | FuelPlatform_Wait |  | 
+ArrowPlatform_Wait | ArrowPlatform_Wait |  | ArrowPlatform_Move
+ArrowPlatform_Fall | ArrowPlatform_Wait | ArrowPlatform_Move | 
+Krusha | Krusha | Krusha_Walk | Krusha_Walk
+Krusha_Walk | Krusha | Krusha, Krusha2 | Krusha, Krusha2, Obj_MoveAndAnimate
+Krusha2 | Krusha | Krusha_Walk | Krusha_Walk
+MiniNecky | MiniNecky | MiniNecky_Spit, MiniNecky_Hover | MiniNecky_Spit, Obj_MoveAndAnimate, MiniNecky_Swoop
+MiniNecky_Hover | MiniNecky | MiniNecky_Spit | MiniNecky_Spit, Obj_MoveAndAnimate, MiniNecky
+MiniNecky_Spit | MiniNecky | MiniNecky, MiniNecky_Hover, MiniNecky_Swoop, Obj_MoveAndAnimate | MiniNecky_Hover, MiniNecky_Swoop, MiniNecky, Obj_MoveAndAnimate
+MiniNecky_Swoop | MiniNecky | MiniNecky_Spit, MiniNecky | MiniNecky_Spit, Obj_MoveAndAnimate
+MankyKong | MankyKong | MankyKong_Throw, MankyKong_Wait, Obj_MoveAndAnimate | MankyKong_Throw, Obj_MoveAndAnimate
+MankyKong_Throw | MankyKong | MankyKong, MankyKong_Wait | MankyKong_Wait, MankyKong, Obj_MoveAndAnimate
+MankyKong_Wait | MankyKong | MankyKong_Throw | MankyKong_Throw, MankyKong, Obj_MoveAndAnimate
+MankyBarrel_Rolling |  | Obj_Animate | Obj_Animate, CollectedBanana_Fly, Obj_MoveAndAnimate, BouncingCoconut_Bounce
+Croctopus | Croctopus | Croctopus_WaitForPlayer, Croctopus_Chase | Croctopus_WaitForPlayer, Croctopus_Chase
+Croctopus_Stopped | Croctopus | Croctopus_Chase | 
+Croctopus_Chase | Croctopus | Croctopus_WaitForPlayer, Croctopus | Croctopus_Stopped, Croctopus
+Croctopus_WaitForPlayer | Croctopus | Croctopus | Croctopus_Chase, Croctopus
+StopGoBarrel | StopGoBarrel |  | 
+OnOffBarrel | OnOffBarrel |  | 
+StopGoTimer | Player | HUD_PartnerIcon | LevelFadeIn
+LightsTimer |  | CollectedBanana_Fly | LevelFadeIn
+SetBrightness | SetBrightness | Obj_Idle | Obj_Idle
+LevelFadeIn |  | LightsTimer, CollectedBanana_Fly, StopGoTimer, Obj_Animate | CollectedBanana_Fly, Nut, Obj_MoveAndAnimate, BouncingCoconut_Bounce
+Player_ExitFade | Player | Player_ExitWait | Player_EnterLevel, Player_OnGround, ff:6f10, Player_InAir
+Millstone | Millstone | Millstone_Roll | Millstone_Roll
+Millstone_Roll | Millstone | Millstone | Millstone
+Millstone_Scripted | Millstone_Scripted | Millstone_Wait, Millstone_Move | Millstone_Wait
+Millstone_Wait | Millstone_Scripted | Millstone_Scripted | Millstone_Move, Millstone_Scripted
+Millstone_Move | Millstone_Scripted | Millstone_Wait | Millstone_Scripted
+Snowflakes_Init | Player | Snowflakes, 0a:0000 | Snowflakes, Func_08_5d4a
+Snowflakes |  | Snowflakes_Init | Snowflakes_Init, 0a:0000
+BlackDrum | BlackDrum | BlackDrum_Wait | BlackDrum_Wait
+BlackDrum_Wait | BlackDrum | BlackDrum | BlackDrum
+OilDrum | OilDrum | OilDrum_Wait, OilDrum_Burn | OilDrum_Wait, OilDrum_Burn
+OilDrum_Wait | OilDrum | OilDrum_Burn, OilDrum | OilDrum_Burn, OilDrum
+OilDrum_Burn | OilDrum | OilDrum_Wait, OilDrum | OilDrum_Wait, OilDrum
+ExtraLifeBalloon | ExtraLifeBalloon | ExtraLifeBalloon_Count | ExtraLifeBalloon_FlyUp
+ExtraLifeBalloon_FlyUp | ExtraLifeBalloon | ExtraLifeBalloon | ExtraLifeBalloon_Count
+ExtraLifeBalloon_Count | ExtraLifeBalloon | ExtraLifeBalloon_FlyUp | ExtraLifeBalloon
