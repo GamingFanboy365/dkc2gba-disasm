@@ -51,6 +51,9 @@ def numbers(text):
 
 def layer(text, bank):
     """"b1/38:4,5@0,2" -> [(bank, anim, frame, x, y, upside down), ...]"""
+    m = re.fullmatch(r"art:(\w+)@(-?\d+),(-?\d+)", text)
+    if m:
+        return [("art", m[1], 0, int(m[2]), int(m[3]), 0)]
     m = re.fullmatch(r"(?:b(\d+)/)?(\d+):([\d,/-]+?)(v?)(?:@(-?\d+),(-?\d+))?", text)
     if not m:
         raise ValueError("frame %r" % text)
@@ -62,6 +65,9 @@ def layer_pixels(la):
     """The GBA pixels of one layer, moved into place. Upside down means mirrored at the object's position, as the GBA
     does it."""
     b, a, f, dx, dy, v = la
+    if b == "art":                                               # drawn by hand, in GBC pixels: letters
+        rows = table.ART[a[:-2]][::-1] if a.endswith("_v") else table.ART[a]
+        return {(x + dx, y + dy): c for y, row in enumerate(rows) for x, c in enumerate(row) if c != "."}
     return {(x + dx, (-1 - y if v else y) + dy): c for (x, y), c in gba.pixels(b, a, f).items()}
 
 
@@ -106,6 +112,9 @@ def make_frame(job):
     layers, look, letters = job
     pic = {}
     for px, name in layers:
+        if name == "art":
+            pic.update(px)
+            continue
         s, w = letters[name]
         pic.update(lib.shrink(px, s, w, look.threshold, look.scale))
     sprites = lib.cover(pic, look, 40)
@@ -210,7 +219,7 @@ def main():
                     frames[g.name, arg] = rec
                     order.append(rec)
                     layers = [(layer_pixels(la), la[0]) for la in arg]
-                    letters = {b: g.letters_of(b) for _, b in layers}
+                    letters = {b: g.letters_of(b) for _, b in layers if b != "art"}
                     key = hashlib.sha1(code + repr((g.name, look.key(), sorted((b, s, sorted(w.items())) for b, (s, w)
                                        in letters.items()), [(sorted(p.items()), b) for p, b in layers])).encode()).hexdigest()
                     rec["key"] = key

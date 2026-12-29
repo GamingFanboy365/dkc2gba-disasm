@@ -100,6 +100,8 @@ def main():
             g = {}
             for la in arg:
                 b = la[0]
+                if b == "art":
+                    continue
                 if b not in pals:
                     pals[b] = [rgb(c) for c in conv.gba.palette(conv.gba.bank(b)[1])]
                 g.update({p: pals[b][v] for p, v in conv.layer_pixels(la).items()})

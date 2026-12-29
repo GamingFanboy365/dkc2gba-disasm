@@ -31,6 +31,11 @@ ENDM
 	kong_scripts PickUp, PutDown, Throw, CarryWalk, Carry, CarryJump, RopeHang, RopeTurn, RopeClimbUp, RopeSlideDown
 	kong_scripts Swim, SwimStroke, Crouch, StandUp, Crawl, CrawlStop, BarrelRide, HandSlap
 
+	; Diddy's roll is a cartwheel in DKC2: the scripts under that name as well
+	DEF Anim_Dkc2_Diddy_Cartwheel EQU Anim_Dkc2_Diddy_Roll
+	DEF Anim_Dkc2_Diddy_CartwheelOn EQU Anim_Dkc2_Diddy_RollOn
+	EXPORT Anim_Dkc2_Diddy_Cartwheel, Anim_Dkc2_Diddy_CartwheelOn
+
 	; the end of a bonus level or stage: 1 and 7 won, 3 and 5 lost
 	same_script Player_ExitAfterJingle_1, Diddy_Win
 	same_script Player_ExitAfterJingle_3, Diddy_Lose
