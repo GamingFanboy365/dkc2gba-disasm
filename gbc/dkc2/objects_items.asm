@@ -53,6 +53,10 @@ Dkc2_TouchItem::
 	ld [wSFXQueue + 1], a
 	; Kremkoins and DK coins are found once: a bit of the level's bonuses
 	rst_farcall SetLevelFlag
+	call Dkc2_SaveCoins
+	field D2_A
+	ld a, [hl]
+	call Dkc2_ShowCoins
 	jp DeleteObjectForGood
 
 Dkc2_ItemSounds:
@@ -605,7 +609,7 @@ Dkc2_TouchLevelTarget::
 	ld a, SONG_DKC2_LevelComplete
 	call PlaySong
 	pop bc
-	rst_farcall Save_MarkLevelCleared
+	rst_farcall Dkc2_MarkLevelCleared
 	ld a, $04
 	ldh [rSVBK], a
 	ld a, [wLevel]
@@ -813,6 +817,8 @@ Dkc2_GivePrize:
 	jr nc, .coin_done
 	inc [hl]
 .coin_done:
+	ld a, ITEM_BANANA_COIN
+	call Dkc2_ShowCoins
 	ld a, OBJGFX_SFX_COIN
 	ld [wSFXQueue + 1], a
 	jp DeleteObject

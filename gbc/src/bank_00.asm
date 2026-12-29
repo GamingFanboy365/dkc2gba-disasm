@@ -3661,6 +3661,29 @@ HUD_DrawItems::
 	ld [rROMB0], a
 	ret
 
+IF DEF(DKC2)
+.row_of_icons:                                       ; the coins: an icon and how many
+	jr .icon_and_number
+
+.count:                                              ; e = HUD_COUNT in decimal digits
+	ld hl, wObjects + HUD_COUNT
+	add hl, bc
+	ld a, [hl]
+	ld e, $00
+.tens:
+	sub 10
+	jr c, .units
+	inc e
+	jr .tens
+
+.units:
+	add a, 10
+	swap e
+	or e
+	ld e, a
+	ret
+	ds 31
+ELSE
 .row_of_icons:
 	ld a, $42
 	ldh [hSpriteX], a
@@ -3694,11 +3717,18 @@ HUD_DrawItems::
 	ld [rROMB0], a
 	ret
 
+ENDC
 .icon_and_number:
 	ldh a, [hSpriteY]
+IF DEF(DKC2)
+	add a, $12
+	ldh [hSpriteY], a
+	ld a, $34                                  ; left of the bonus rooms' clock
+ELSE
 	add a, $08
 	ldh [hSpriteY], a
 	ld a, $58
+ENDC
 	ldh [hSpriteX], a
 	call AnimateObject
 	ld hl, wObjects + OBJ_FRAME
@@ -3708,9 +3738,14 @@ HUD_DrawItems::
 	ld a, [hli]
 	ldh [hSpriteFrame + 1], a
 	call DrawSpriteFrame
+IF DEF(DKC2)
+	call .count
+	ds 2
+ELSE
 	ld hl, wObjects + HUD_COUNT
 	add hl, bc
 	ld e, [hl]
+ENDC
 	ld hl, wObjects + OBJ_Y
 	add hl, bc
 	ld a, [hl]
@@ -3723,7 +3758,11 @@ HUD_DrawItems::
 	jr c, .number_done
 	ldh a, [hSpriteY]
 	ld [hli], a
+IF DEF(DKC2)
+	ld a, $41
+ELSE
 	ld a, $70
+ENDC
 	ld [hli], a
 	ld a, e
 	swap a
@@ -3739,7 +3778,11 @@ HUD_DrawItems::
 	jr c, .number_done
 	ldh a, [hSpriteY]
 	ld [hli], a
+IF DEF(DKC2)
+	ld a, $49
+ELSE
 	ld a, $78
+ENDC
 	ld [hli], a
 .units_digit:
 	ld a, e
@@ -5410,7 +5453,7 @@ IF DEF(DKC2)
 	ld b, BANK(ShellMapObjTiles)
 	ld de, ShellMapObjTiles + $c00
 	ld hl, $0400
-	ld c, $1f
+	ld c, $20
 ELSE
 	ld b, $41
 	ld de, $5220
@@ -5708,11 +5751,7 @@ WorldMap_UpdateNodeSong::
 	ld e, a
 	ld a, [hli]
 	ld d, a
-IF DEF(DKC2)
-	ld bc, $1000                               ; in the band above the map
-ELSE
 	ld bc, $1400
-ENDC
 	ld hl, wShadowOAM
 .next_char:
 	ld a, [de]
@@ -5774,6 +5813,14 @@ ENDC
 	jr .next_char
 
 .end_of_text:
+IF DEF(DKC2)
+	ld e, l
+	rst_farcall Dkc2_MarkLevelName              ; an exclamation mark, a DK coin; hides the other sprites
+	ld a, $05
+	ld [rROMB0], a
+	ret
+	ds 11
+ELSE
 	ld a, $a0
 	sub l
 	ld b, a
@@ -5790,6 +5837,7 @@ ENDC
 	ld a, $05
 	ld [rROMB0], a
 	ret
+ENDC
 
 
 ByteTable_UpdateWorldMapScroll::
@@ -6468,7 +6516,11 @@ RasterLCDHandler::
 
 
 State_NewGame::
+IF DEF(DKC2)
+	rst_farcall Dkc2_InitGame
+ELSE
 	rst_farcall NewGame_InitState
+ENDC
 	jp RunFlowScript
 
 

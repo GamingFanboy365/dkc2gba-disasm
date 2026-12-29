@@ -69,7 +69,11 @@ LevelExit_Touch::
 	ld [hl], a
 	ldh [hContactMask], a
 	push bc
+IF DEF(DKC2)
+	rst_farcall Dkc2_MarkLevelCleared
+ELSE
 	rst_farcall Save_MarkLevelCleared
+ENDC
 	ld a, $04
 	ldh [rSVBK], a
 	ld a, [wLevel]

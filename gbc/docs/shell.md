@@ -66,8 +66,11 @@ begun; `Dkc2_NextRoom` in bank 0 then takes the title's game states instead of t
 
 **Maps.** A map is one row of `MAPS` in `shell_maps.py`: picture, node positions and paths are three separate inputs, so
 that another source (such as the SNES version's maps) can be put in later without touching the engine code. The row also
-gives the crop, the width and the places in the order in which they open. The top two tile rows are kept free for the
-name. A place is a `WorldMapLocations` entry; type 6, the first game's Crosshair Cranky, is a world that is not open yet.
+gives the crop, the width and the places in the order in which they open. The picture fills the screen, and the
+name stands over it as in the first game (`NAME_LINES`: other sprites begin below it). A place is a `WorldMapLocations` entry; type 6, the first game's Crosshair Cranky, is a world that is not open yet.
+
+**Marks.** After a level's name `Dkc2_MarkLevelName` (`coins.asm`) puts "!" when each of its bonus rooms' Kremkoins was taken
+and the level cleared after that; the name is then red. A gold coin follows when its DK coin was found.
 
 **Icons.** Diddy's head and walk, Cranky, Funky and the Kremling on the maps are the first game's, from the player's DKC
 GBC ROM. Dixie and Wrinkly are Diddy's face, blinking and talking as Diddy does, under a second layer of sprites with
@@ -78,7 +81,10 @@ DKC2 (USA) has English only: the language stays 0, so every player gets English 
 Shop lines are wrapped to pages of three lines of 18 letters, names to lines of 10.
 
 **Saves.** The layout is the first game's. `Save_Checksum` starts from another number (`$d2c2`), so a save of the first
-game counts as damaged and its files come up empty.
+game counts as damaged and its files come up empty. The first game keeps no coins, so ours lie beside it: `sCoins` (`$b500`,
+$40 bytes for each file: a byte per level with the Kremkoins in bits 0-2 and the DK coin in bit 4, then a checksum) and a
+copy at `sCoinsCopy` (`$b600`). They are written when a coin is taken, read by `Dkc2_InitGame`, copied with the file by
+`Dkc2_CopyFile`. A file without a cleared level starts with none.
 
 ## Done
 
@@ -96,7 +102,7 @@ game counts as damaged and its files come up empty.
   options because the ring of files is full: 90 steps and the memory for a ring allow six coins.
 * Worlds 3 to 7. The rows of `MAPS`, their names, Cranky's hints (text groups 9 to 13) and the world's type in map 0 are
   what has to be added.
-* Klubba takes no Kremkoins, and there is no Lost World.
+* Klubba takes no Kremkoins yet (they are counted and saved), and there is no Lost World.
 * Swanky has no quiz, Cranky no coins, and Wrinkly's lessons and Funky's missions are missing. Nothing costs coins.
 * The shopkeepers don't move: they are part of the picture.
 * The percentage is still counted over all of the first game's levels, so Worlds 1 and 2 stay far below 100.

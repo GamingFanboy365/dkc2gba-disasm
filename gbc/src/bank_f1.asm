@@ -2539,6 +2539,16 @@ FE_CopyTo_Confirm::
 	ld a, [wFE_MenuCursor]
 	cp $00
 	jr nz, .show_files
+IF DEF(DKC2)
+	ld a, [wFE_CopySource]
+	ld c, a
+	ld a, [wFE_CopyDest]
+	ld b, a
+	ld a, BANK(Dkc2_CopyFile)
+	ld hl, Dkc2_CopyFile
+	call FarCall_A_HL
+	ds 12
+ELSE
 	ld a, [wFE_CopySource]
 	swap a
 	add a, a
@@ -2558,6 +2568,7 @@ FE_CopyTo_Confirm::
 	inc bc
 	dec d
 	jr nz, .copy
+ENDC
 	ld a, [wFE_CopySource]
 	add a, a
 	add a, a

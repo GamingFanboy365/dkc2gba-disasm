@@ -20,8 +20,8 @@ import shell_icons
 import shell_screen as sc
 from shell_title import obj_tiles
 
-BAND = 2                            # tile rows at the top that carry the name
-ROWS = 18 - BAND
+ROWS = 18
+NAME_LINES = 20                     # the name of the place stands over the map; its sprites begin below, as in the first game
 STEP = 13                           # pixels between two points of a path (the Kong takes 16 frames for each step)
 LOCATIONS = 79
 
@@ -98,13 +98,14 @@ FLY_FROM = "fly"                                            # a place that is no
 # (a side way is not the one taken by itself after a level).
 MAPS = {
     0: dict(picture=island_picture, nodes=island_nodes, paths=island_paths, extra={},
-            crop=(0, 6, 1080, 870), columns=20, gamma=1.25, saturation=0.95, detail=5,
+            crop=(0, 6, 1080, 978), columns=20, gamma=1.25, saturation=0.95, detail=5,
             places=[(0, 0x2A, WORLD, 0x21, 0x22, False),
                     (1, 0x2B, WORLD, 0x0C, 0x23, False),
                     (2, 0x2C, CLOSED, 0, 0x24, False)]),
     1: dict(picture=ship_picture, nodes=gba_nodes(7), paths=gba_paths(7),
             extra={FLY_FROM: (490, 300, 0)},                # beside node 0
-            crop=(0, 8, 720, 469), columns=25, gamma=1.35, saturation=1.2,
+            moved={8: (233, 95)},                           # Funky: out from under the name
+            crop=(0, 0, 720, 480), columns=27, gamma=1.35, saturation=1.2,
             places=[(FLY_FROM, 0x30, FLIGHT, 0x2A, 0x22, True),
                     (0, 0x21, LEVEL, 0x21, 0x21, False),    # Pirate Panic
                     (1, 0x01, LEVEL, 0x01, 0x01, False),    # Mainbrace Mayhem
@@ -118,7 +119,7 @@ MAPS = {
                     (9, 0x36, LEVEL, 0x23, 0x28, False)]),  # Krow's Nest
     2: dict(picture=lambda rom: shell_gba.room_picture(rom, 57), nodes=gba_nodes(8), paths=gba_paths(8),
             extra={FLY_FROM: (400, 392, 0)},
-            crop=(0, 0, 648, 408), columns=25, gamma=1.3, saturation=1.1,
+            crop=(0, 0, 635, 408), columns=28, gamma=1.3, saturation=1.1,
             places=[(FLY_FROM, 0x31, FLIGHT, 0x2B, 0x23, True),
                     (0, 0x0C, LEVEL, 0x0C, 0x0C, False),    # Hot-Head Hop
                     (1, 0x44, SHOP, 3, 0x32, False),        # Swanky
@@ -141,10 +142,10 @@ def convert(rom, number, m):
     w = m["columns"] * 8
     kx, ky = w / (x1 - x0), ROWS * 8 / (y1 - y0)
     small = sc.prepare(img, (w, ROWS * 8), gamma=m["gamma"], saturation=m["saturation"])
-    whole = Image.new("RGB", (w, 144))
-    whole.paste(small, (0, BAND * 8))
-    on_map = lambda p: ((p[0] - x0) * kx, (p[1] - y0) * ky + BAND * 8)
+    whole = small.convert("RGB")
+    on_map = lambda p: ((p[0] - x0) * kx, (p[1] - y0) * ky)
     nodes = dict(m["nodes"](rom))
+    nodes.update(m.get("moved", {}))
     paths = list(m["paths"](rom))
     for name, (x, y, beside) in m["extra"].items():
         nodes[name] = x, y
@@ -255,7 +256,7 @@ def build(rom, base, out):
             forward[location] = onward[0] if onward and kind in (LEVEL, WORLD) else 0
 
     asm += ["WorldMapList_0::                                  ; below the names the map's own sprites",
-            "\tdb %d, 0, HIGH(wObjectFreeList), $ff" % (BAND * 8),
+            "\tdb %d, 0, HIGH(wObjectFreeList), $ff" % NAME_LINES,
             "\tds $491e - @", "WorldMapLocations::                               ; map, node, type, argument"]
     asm += ["\tdb %d, %d, %d, $%02x ; location $%02x" % (*row, i) for i, row in enumerate(locations)]
     asm += ["WorldMapLocationNames::"] + ["\tdb $%02x ; location $%02x" % (v, i) for i, v in enumerate(names)]
@@ -314,6 +315,22 @@ def arrow_tiles():
     return out
 
 
+# behind the name of a level whose DK coin was found (dkc2/coins.asm); 1 black, 2 gold, 3 white
+DK_COIN = """
+.111111.
+12233221
+12322321
+13222231
+12222221
+12322321
+12233221
+.111111."""
+
+
+def coin_tile():
+    return b"".join(sc._pack(np.array([[0 if c == "." else int(c) for c in line] for line in DK_COIN.split()])))
+
+
 def cells(rom, bank, frames, size=(16, 16), scale=2 / 3):
     """Frames side by side, each in a cell of its own, standing on its lower edge."""
     img = Image.new("RGBA", (size[0] * len(frames), size[1]))
@@ -342,4 +359,7 @@ def sprites(rom, base):
     $40 on: arrows, copter, and the still parts of the heads. A frame is 16 x 16."""
     moving, still = shell_icons.tiles(base)
     plane, _ = obj_tiles(cells(rom, GYROCOPTER, (0,), size=(24, 16), scale=0.6), np.array(TEXT_PALETTE, float))
-    return moving + arrow_tiles() + plane + still, shell_icons.palettes(base, TEXT_PALETTE)
+    still = arrow_tiles() + plane + still
+    if len(still) != 0x200:
+        raise SystemExit("the DK coin's tile is not $60 any more (dkc2/objects.inc, MAP_TILE_DKCOIN)")
+    return moving + still + coin_tile(), shell_icons.palettes(base, TEXT_PALETTE)

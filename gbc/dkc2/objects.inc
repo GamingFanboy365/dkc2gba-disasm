@@ -51,6 +51,11 @@ DEF KONGBARREL_DIXIE EQU $2e
 ; level to level and cleared by a new game: these take their place.
 DEF wBananaCoins    EQU wAnimalTokens     ; to spend in the shops
 DEF wKremkoins      EQU wAnimalTokens + 1
+; save RAM (dkc2/coins.asm): per file $40 bytes, a byte per level, the banana coins at $30, a checksum at $3e
+DEF sCoins          EQU $b500
+DEF sCoinsCopy      EQU $b600
+DEF COIN_FLAGS      EQU $3700 ; their bits in wBonusesFound: 8-10 Kremkoins, 12 the DK coin, 13 the feather
+DEF MAP_TILE_DKCOIN EQU $60 ; world map: tile in VRAM (dkc2/tools/shell_maps.py)
 DEF wDkCoins        EQU wAnimalTokens + 2
 DEF wGoldenFeathers EQU wAnimalTokens + 3
 DEF wInvincible     EQU $c33a ; (word) frames of invincibility left

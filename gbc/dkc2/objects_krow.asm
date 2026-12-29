@@ -904,7 +904,7 @@ Dkc2_EndBossLevel:
 	ld a, [wWorld]
 	add a, $29
 	ld [wMapLocation], a
-	rst_farcall Save_MarkLevelCleared
+	rst_farcall Dkc2_MarkLevelCleared
 	rst_farcall Player_WinAndExit
 	ret
 

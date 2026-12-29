@@ -20,7 +20,7 @@ ShellMapObjPalettes::
 	INCBIN "build/gen/shell/map_obj.pal"
 
 ; One bank for these: State_WorldMapInit switches to it once for each
-SECTION "Shell map columns", ROMX, BANK[$af]
+SECTION "Shell map columns", ROMX, BANK[$ae]
 ShellMap0Columns::
 	INCBIN "build/gen/shell/map0.map"
 ShellMap1Columns::
