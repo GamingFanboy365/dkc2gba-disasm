@@ -12,6 +12,7 @@ DEF WATER_KIND EQU 7 ; low digit of wLevelKind in a level under water, 0 = an or
 DEF WATER_SWIM_DEPTH     EQU 24 ; from here on a Kong swims, and nearer to the surface he can jump out
 DEF WATER_TOP_DEPTH      EQU 12 ; a swimming Kong or a fish gets no higher
 DEF WATER_ENGUARDE_DEPTH EQU 14
+DEF LIGHT_FRAMES         EQU 4 ; from one shade of Glimmer's light to the next
 DEF WATER_SOUND_FRAMES   EQU 60 ; length of the sound of moving water
 DEF WATER_COOL_SPEED     EQU 8 ; of 256 per frame, back to hot 1 per frame
 
@@ -36,6 +37,8 @@ Water_Tick::
 	ld a, [wWaterState]
 	or a
 	jp z, Water_Start
+	dec a
+	jp nz, Water_Light
 	call Water_CheckTrigger
 	call Water_Move
 	call Water_Heat
@@ -59,6 +62,10 @@ Water_Start:
 	ld [wWaterHeat], a
 	ld a, [hli]
 	ld [wWaterHeat + 1], a
+	inc hl
+	ld a, [hld]
+	cp HIGH(WATER_IS_LIGHT)
+	jp z, Water_StartLight
 	ld bc, $7fff ; smallest distance yet
 .next_entry:
 	ld a, [hli]
@@ -702,24 +709,8 @@ ENDC
 	jr z, .got_shade
 	ld a, $08
 .got_shade:
-	ld hl, wWaterShade
-	cp [hl]
+	call Water_GetShade
 	ret z
-	ld [hl], a
-	; * 64
-	ld h, $00
-	ld l, a
-	REPT 6
-	add hl, hl
-	ENDR
-	ld a, [wWaterHeat]
-	add a, l
-	ld l, a
-	ld a, [wWaterHeat + 1]
-	adc a, h
-	ld h, a
-	ld d, h
-	ld e, l
 	push de
 	ld hl, wBGPalettes + $40
 	ld bc, $0040
@@ -742,6 +733,28 @@ IF !WATER_WITHOUT_CLAPPER
 ENDC
 
 
+; a = number of the palettes to show. Returns de = their address; z: they are loaded already
+Water_GetShade:
+	ld hl, wWaterShade
+	cp [hl]
+	ret z
+	ld [hl], a
+	; * 64
+	ld h, $00
+	ld l, a
+	REPT 6
+	add hl, hl
+	ENDR
+	ld a, [wWaterHeat]
+	add a, l
+	ld e, a
+	ld a, [wWaterHeat + 1]
+	adc a, h
+	ld d, a
+	or a
+	ret
+
+
 ; hl = depth of the player: hot water hurts from the depth at which one swims
 Water_Hurt:
 	ld a, [wWaterHeat + 1]
@@ -759,6 +772,55 @@ Water_Hurt:
 	ret c
 	ld bc, $0000
 	rst_farcall HurtPlayer
+	ret
+
+
+; ---------------------------------------------------------------------------
+; Glimmer's Galleon: all under water, no surface. It is dark but while there is light: Glimmer sets wRoomLight again and
+; again, to the number of frames that his light lasts. On the GBA his light is a cone; here the whole view gets lighter.
+
+Water_StartLight:
+	ld a, $02
+	ld [wWaterState], a
+	xor a
+	ld [wRoomLight], a
+	ld [wWaterShade], a ; dark, as the room's own palettes
+	ld [wWaterBlend], a
+	ld [wWaterY], a
+	ld a, $e0 ; for the fish: the surface is far above
+	ld [wWaterY + 1], a
+	ret
+
+Water_Light:
+	ld hl, wWaterBlend ; here 0 = dark to 8 * LIGHT_FRAMES = light
+	ld a, [wRoomLight]
+	or a
+	jr z, .darker
+	dec a
+	ld [wRoomLight], a
+	ld a, [hl]
+	cp 8 * LIGHT_FRAMES
+	ret z
+	inc [hl]
+	jr .show
+
+.darker:
+	ld a, [hl]
+	or a
+	ret z
+	dec [hl]
+.show:
+	ld a, [hl]
+	REPT 2
+	srl a
+	ENDR ; / LIGHT_FRAMES
+	call Water_GetShade
+	ret z
+	ld hl, wBGPalettes
+	ld bc, $0040
+	call CopyBytes
+	ld hl, wPaletteUpdate
+	set 0, [hl]
 	ret
 
 

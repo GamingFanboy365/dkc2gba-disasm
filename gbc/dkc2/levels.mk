@@ -20,6 +20,8 @@ $(LEVELS_CONFIG): levels-config
 	@$(if $(LEVELS_8MIB),echo 'DEF LEVELS_8MIB EQU 1' >> $@.new,true)
 	@cmp -s $@.new $@ && rm $@.new || mv $@.new $@
 
+# the stamp has the time of the start: what is edited while this runs is newer
 $(LEVELS_STAMP): $(wildcard dkc2/tools/levels_*.py) dkc2/levels.mk tools/lzcomp.py tools/leveldata.py $(LEVELS_CONFIG) | $(GBA_ROM)
+	@touch $@.new
 	$(PYTHON) dkc2/tools/levels_convert.py $(@D) $(LEVELS_ROOMS) $(if $(LEVELS_8MIB),--8mib)
-	@touch $@
+	@mv $@.new $@

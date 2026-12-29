@@ -70,7 +70,7 @@ DEF WATER_BANK       EQU $57 ; its code and tables: a bank that starts with its 
 ; cannot be crossed. 0: hot, as on the GBA.
 DEF WATER_WITHOUT_CLAPPER EQU 0
 DEF WATER_RESET_LINE EQU 152 ; here the colours for the top of the next picture are loaded
-DEF wWaterState    EQU $c350 ; 0 = the room was only just loaded
+DEF wWaterState    EQU $c350 ; 0 = the room was only just loaded, 1 = water with a surface, 2 = light (wRoomLight)
 DEF wWaterOn       EQU $c351 ; the LCD interrupt loads the BG palettes, UploadBGPalettes doesn't
 DEF wWaterLine     EQU $c352 ; line of the screen where the water starts; 0 = above the screen, $ff = below it
 DEF wWaterNextLine EQU $c353 ; the same for the next picture
@@ -87,6 +87,9 @@ DEF wBubbleLine    EQU $c363 ; OAM Y above which the bubbles are not drawn
 
 DEF wWaterHeat     EQU $c365 ; (2 bytes) palettes for hot to cool water (Lava Lagoon), 0 = the water does not hurt here
 DEF wWaterCool     EQU $c367 ; (2 bytes) so many frames more the water stays cool: the Clapper sets it (GBA: param0 * 15 / 64)
+; Glimmer's Galleon (its table has WATER_IS_LIGHT where others have the first entry point):
+DEF wRoomLight     EQU wWaterCool ; it is light for so many frames more: Glimmer sets it to 2 or more every frame
+DEF WATER_IS_LIGHT EQU $feff
 DEF wWaterBlend    EQU $c369 ; (2 bytes) 0 = hot, it hurts; 256 = cool
 DEF wWaterShade    EQU $c36b ; which of the palettes is loaded, $ff = none yet
 DEF wWaterInside   EQU $c36c ; not 0: the player is in the water. For the splash

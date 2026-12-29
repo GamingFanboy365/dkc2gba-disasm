@@ -19,6 +19,7 @@ sys.path[:0] = [HERE, os.path.join(HERE, "..", "..", "tools")]
 import leveldata  # noqa: E402
 import levels_ground as ground  # noqa: E402
 import levels_picture as picture  # noqa: E402
+from levels_picture import GALLEON_PALETTE  # noqa: E402
 from levels_gba import BG_BLOCKS, REC_SIZE, SCALE, Rom, Room, gbc  # noqa: E402
 from lzcomp import compress  # noqa: E402
 
@@ -29,7 +30,7 @@ RUNS = [(0xCD, 0xDF), (0x76, 0x7D), (0x90, 0x9F), (0x81, 0x8A), (0xB0, 0xCB), (0
 WINDOW = 24, 21                         # tiles kept in VRAM around the screen (levels.inc)
 HIGH = "--8mib"  # option: a ROM of 8 MiB, where rooms that find no place in the lower half are in the upper one
 UPPER_HALF = 0x100, 0x1FF
-LOWER_BANKS = 86                        # of the 96 in RUNS: so much goes there by the estimate, the rest is lost in gaps
+LOWER_BANKS = 90                        # of the 96 in RUNS: so much goes there by the estimate, the rest is lost in gaps
 PLACES = 255                            # VRAM tiles for them in each VRAM bank
 MAX_TILES = 4095
 LIMITS = 0.9, 1.3, 1.9, 2.7, 4          # how much alike two tiles must be to become one; the first that gives few enough
@@ -158,6 +159,10 @@ class Level:
             if e[0] > self.width * 3 // 4 and e[0] > self.width - 160:
                 e[2] = -1
             e[0] = min(max(e[0], 0x11), self.regions[-1][1] - 0x11)
+            # the GBA lets the Kong jump in through a deck from below it (rooms 105, 167, 168): here he stands on it
+            last = max((g[0] for g in self.columns[e[0]].grounds), default=e[1])
+            if last < e[1] - 1 and e[1] - last < 64:
+                e[1] = last - 1
             r = next(r for r in self.regions if r[0] <= e[0] < r[1])
             e[1] = min(max(e[1], r[2] + 1), r[3] - 1)
         return out
@@ -168,7 +173,7 @@ class Level:
         left of x and above y, 1: right and above, 2: left and below, 3: right and below; 4: at once for who starts there.
         See WaterArea_Update in the disassembly."""
         areas = [a for a in self.room.actors if a["class"] == WATER]
-        if not areas:
+        if not areas or self.room.palette_id == GALLEON_PALETTE:        # that is full of it to the top
             return None
         starts = [a for a in areas if a["params"][2] == WATER_AT_START]
         ents = {k: min(starts, key=lambda a: abs(gbc(a["x"]) - v[0]) + abs(gbc(a["y"]) - v[1]))
@@ -359,6 +364,31 @@ HOT_PALETTE = 0x15D
 HOT_WATER = 31, 11, 0        # their average
 HEAT_ROOMS = (9,)
 HEAT_STEPS = 8
+# Water that the GBA lays over the picture as a green colour, measured in pictures of it: per channel the part of the
+# picture that is left and what is added. Slime Climb (WaterFx_DrawIce):
+SLIME_PALETTE = 0x168
+SLIME_WATER = (0.57, 0.45, 0.65), (-2, 6, -2.5)
+# Glimmer's Galleon, where Glimmer is not and in his light (GlimmersGalleonFx_Draw):
+GALLEON_DARK = (0.53, 0.53, 0.53), (0.3, 3.6, 1)
+GALLEON_LIGHT = (0.9, 0.9, 0.9), (1.2, 3, 0.9)
+
+
+def tinted(colour, water):
+    return tuple(min(31, max(0, round(c * part + more))) for c, part, more in zip(colour, *water))
+
+
+def galleon(colour, step):
+    """Step 0: dark, HEAT_STEPS: in Glimmer's light"""
+    a, b = tinted(colour, GALLEON_DARK), tinted(colour, GALLEON_LIGHT)
+    return tuple((x * (HEAT_STEPS - step) + y * step) // HEAT_STEPS for x, y in zip(a, b))
+
+
+def water_colours(room, pals):
+    """The palettes as they are, and as they are under water"""
+    if room.palette_id == GALLEON_PALETTE:
+        return [[galleon(c, 0) for c in p] for p in pals], [[galleon(c, 0) for c in p] for p in pals]
+    below = {HOT_PALETTE: lambda c: heated(c, 0), SLIME_PALETTE: lambda c: tinted(c, SLIME_WATER)}
+    return pals, [[below.get(room.palette_id, under_water)(c) for c in p] for p in pals]
 
 
 def heated(colour, step):
@@ -428,12 +458,12 @@ def main():
         map_bank, map_at = space.put(b"".join(layers), 1, "map of room %d" % lv.n, True, lv.theme.high)
         lv.map_size = sum(map(len, layers))
         text.append("DKC2_Palettes%s::" % name)
-        for p in lv.pals:
+        above, below = water_colours(lv.room, lv.pals)
+        for p in above:
             text.append("\trgb " + ", ".join("%d, %d, %d" % tuple(c) for c in p))
         text.append("\t; the same under water")
-        for p in lv.pals:
-            colours = [heated(c, 0) if lv.room.palette_id == HOT_PALETTE else under_water(c) for c in p]
-            text.append("\trgb " + ", ".join("%d, %d, %d" % c for c in colours))
+        for p in below:
+            text.append("\trgb " + ", ".join("%d, %d, %d" % c for c in p))
         text.append("")
         text.append("DKC2_MapHeader%s::\n\tdb $%02x, $%02x, $%02x ; bank of the blocks, of the terrain, flags" % (
             name, block_bank & 255, where[id(lv.banks[0])] & 255, lv.flags | lv.theme.high << 7))
@@ -443,9 +473,9 @@ def main():
             name, tile_bank & 255, tile_at // 16))
         text.append("\tdb $%02x ; the map's layers: bank, block numbers low, high, terrain\n\tdw $%04x, $%04x, $%04x" % (
             (map_bank & 255,) + tuple(0x4000 + map_at + sum(map(len, layers[:k])) for k in range(3))))
-        water = lv.water()
+        water, light = lv.water(), lv.room.palette_id == GALLEON_PALETTE
         text.append("\tdw %s ; water\n\tdb %d ; columns whose terrain is in the bank after the other's\n" % (
-            "DKC2_Water" + name if water else "0", lv.split))
+            "DKC2_Water" + name if water or light else "0", lv.split))
         text.append("\tds align[4]\nDKC2_CameraRegions%s::" % name)
         for k, (l, r, t, b) in enumerate(lv.regions):
             link = ["DKC2_CameraRegions%s + $%x" % (name, 16 * j + 3) if 0 <= j < len(lv.regions) else "0"
@@ -453,7 +483,13 @@ def main():
             text.append("\tdw %s, %d, %s, %d, 0, %d, 0, %d" % (link[0], l, link[1], r, t, b))
         text.append("")
         ents = lv.entrances()
-        if water:
+        if light:
+            waters.append("DKC2_Water%s::\n\tdw .palettes ; from dark to light\n\tdw WATER_IS_LIGHT\n.palettes:" % name)
+            for step in range(HEAT_STEPS + 1):
+                for p in lv.pals:
+                    waters.append("\trgb " + ", ".join("%d, %d, %d" % galleon(c, step) for c in p))
+            waters.append("")
+        elif water:
             heat = "DKC2_WaterHeat" + name if lv.n in HEAT_ROOMS else "0"
             waters.append("DKC2_Water%s::\n\tdw %s ; palettes for hot to cool water\n\t; x of an entry point, height of the surface when the level starts there, 1 = star barrel" % (name, heat))
             for k, y in water[0].items():
