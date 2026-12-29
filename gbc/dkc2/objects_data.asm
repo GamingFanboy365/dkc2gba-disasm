@@ -275,6 +275,8 @@ Init_BananaCoin::
 
 Init_GoldenFeather::
 	init_item FEATHER, ITEM_GOLDEN_FEATHER
+	obj_handler Dkc2_FlaggedItem
+	obj_byte ENTRANCE_FLAG, 13 ; as objects_convert.py's FLAG_FEATHER
 	obj_end
 
 ; ENTRANCE_FLAG = bit of the level's bonuses

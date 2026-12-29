@@ -35,7 +35,7 @@ full-size levels.
 | 20 Crate | `Init_Crate` | lifted, breaks a wall, seen |
 | 42 Cannonball | `Init_Cannonball` | carried and thrown, seen |
 | 73 KongCannon | `Dkc2_TouchKongCannon` | takes a cannonball, then the Kong, seen |
-| 45 TreasureChest | `Init_Chest` | thrown, opened on a red Zinger, seen |
+| 45 TreasureChest | `Init_Chest` | thrown, opened on a red Zinger, seen; one banana (`Dkc2_ChestBanana`), feather |
 | 16 BonusBarrel | `Dkc2_TouchBonusBarrel` | leads there; time over and Kremkoin lead back, seen |
 | 30 WarpBarrel, 37 exit | `Dkc2_GoToRoom`, DKC1 ReturnExit | seen in rooms 67, 72 and 77 (way back: 67) |
 | 28 RoomWarp28 | `Dkc2_TouchOpenWay` | open to a Kong on the ground or an animal, seen |
@@ -45,7 +45,7 @@ full-size levels.
 | ropes (zones 5, 7) | `Dkc2_Ropes` | both, up, down and sideways, seen |
 | 61 AnimalCrate | DKC1 AnimalCrate; `Dkc2_AnimalWaits` for Squitter, Rattly, Squawks | seen, all five |
 | 68 InvincibilityBarrel | `Dkc2_TouchInvincibility` | seen, Neeks fall at a touch |
-| 85, 86, 87, 88 Kremkoin, BananaCoin, DkCoin, GoldenFeather | `Dkc2_TouchItem` | Kremkoin taken; the others in place |
+| 85, 86, 87, 88 Kremkoin, BananaCoin, DkCoin, GoldenFeather | `Dkc2_TouchItem` | Kremkoin and feather taken, the others in place; a feather found before is gone, out of a chest come bananas |
 | 95 LevelTarget | `Dkc2_LevelTarget` | prize and end of the level, seen in room 1 |
 | bananas | `Dkc2_Bananas` | seen; hidden ones (15) missing |
 | 89-91 Zinger, red Zinger | `Dkc2_Flyer` | hurts, seen; a barrel on the yellow one untried |
@@ -219,7 +219,7 @@ Counters use DKC1's animal tokens: `wBananaCoins`, `wKremkoins`, `wDkCoins`,
 `wKrowEggs` and `wKrowBeaten` at $c33e-$c33f (`wBonusStars` is another name for `wKrowEggs`,
 `wKleeverHooks` and `wKleeverOver` for these two).
 Bits in the level's flags (`wBonusesFound`): 4-6 bonus rooms, 8-10 Kremkoins, 12
-the hero coin.
+the hero coin, 13 the Golden Feather.
 
 ## Trying things out
 

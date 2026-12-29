@@ -35,7 +35,7 @@ ROOMS = LEVELS + tuple(range(65, 96)) + (167, 211)
 UNFINISHED = tuple(range(7, 13)) + tuple(range(81, 96)) + (167, 211)
 
 # bits of the level's flags (wBonusesFound), LevelBonusMasks in src/bank_0f.asm counts the Kremkoins
-FLAG_BONUS, FLAG_KREMKOIN, FLAG_DK_COIN = 4, 8, 12
+FLAG_BONUS, FLAG_KREMKOIN, FLAG_DK_COIN, FLAG_FEATHER = 4, 8, 12, 13
 
 # at most this many objects in one cell of the engine's grid, and in a level
 CELL_TALL, CELL_WIDE, MOST = 7, 15, 253              # 254 and 255 are the bonus room and the ropes
@@ -343,6 +343,8 @@ class Converter:
                     more.append(("obj_byte", "ENTRANCE_FLAG", kremkoin_flag()))
                 elif item == 12:
                     more.append(("obj_byte", "ENTRANCE_FLAG", FLAG_DK_COIN))
+                elif item == 13:
+                    more.append(("obj_byte", "ENTRANCE_FLAG", FLAG_FEATHER))
                 elif item > 14:
                     raise SystemExit("room %d: a chest with the unknown item %d" % (self.room.n, item))
                 self.add(name, x, y, "Init_Chest", *more)
