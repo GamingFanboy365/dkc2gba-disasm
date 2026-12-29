@@ -25,6 +25,7 @@ Dkc2_SpawnRoomThings::
 	call Dkc2_SpawnBonusRoom
 	rst_farcall Dkc2_SpawnRopes
 	rst_farcall W3_SpawnSnapjaw
+	rst_farcall Dkc2_StartAtStarBarrel
 	ret
 
 Dkc2_SpawnBonusRoom:

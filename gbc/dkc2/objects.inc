@@ -57,6 +57,10 @@ DEF CANNON_LIMIT   EQU $25 ; that it starts with
 
 ; Counters. DKC2 has none of DKC1's animal tokens, whose counters are kept from
 ; level to level and cleared by a new game: these take their place.
+; wKongs: the Kong is an animal himself and does not ride one (dkc2/objects_animals.asm)
+DEF KONGS_FORM_BIT EQU 2
+DEF RATTLE_BATTLE_STAR_X EQU 4139 ; where the level starts after its star barrel
+
 DEF wBananaCoins    EQU wAnimalTokens     ; to spend in the shops
 DEF wKremkoins      EQU wAnimalTokens + 1
 ; save RAM (dkc2/coins.asm): per file $40 bytes, a byte per level, the banana coins at $30, a checksum at $3e

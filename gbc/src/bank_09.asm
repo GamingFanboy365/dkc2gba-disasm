@@ -4694,10 +4694,17 @@ HurtPlayer::
 	ld a, [wLevelKind]
 	and $80
 	jp nz, Player_HurtExitToEntrance
+IF DEF(DKC2)
+	rst_farcall Dkc2_HurtAnimal
+	ld a, [wPlayer + PLAYER_ANIMAL]
+	or a
+	jp nz, .lose_animal
+ELSE
 	ld hl, wPlayer + PLAYER_ANIMAL
 	ld a, [hl]
 	or a
 	jp nz, .lose_animal
+ENDC
 	ld hl, wPlayer + PLAYER_HOLD_KIND
 	ld a, [hl]
 	ld [hl], $00
@@ -4889,10 +4896,15 @@ ENDC
 	jp .return_zero
 
 .lose_animal:
+IF DEF(DKC2)
+	rst_farcall Dkc2_LoseAnimal
+	ds 1, $00
+ELSE
 	push bc
 	ld bc, $0000
 	call Player_LeaveAnimal
 	pop bc
+ENDC
 	ld a, $3c
 	ld [wPlayer + PLAYER_BLINK_TIMER], a
 	ld a, $00
