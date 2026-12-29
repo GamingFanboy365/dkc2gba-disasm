@@ -872,7 +872,11 @@ CandysChallengeEntrances::
 
 Shop_SetDestination::
 	ld a, [wWorld]
+IF DEF(DKC2)
+	add a, MAP_WORLDS - 1
+ELSE
 	add a, $29
+ENDC
 	ld [wMapLocation], a
 	ld hl, wMapFlags
 	set 7, [hl]
@@ -936,7 +940,11 @@ NewGame_InitState::
 .got_world_byte:
 	ld a, [hli]
 	ld [wWorld], a
+IF DEF(DKC2)
+	cp LOST_WORLD + 1
+ELSE
 	cp $07
+ENDC
 	jr c, .got_world
 	xor a
 .got_world:
@@ -944,7 +952,11 @@ NewGame_InitState::
 	jr z, .set_location
 	dec a
 .set_location:
+IF DEF(DKC2)
+	add a, MAP_WORLDS
+ELSE
 	add a, $2a
+ENDC
 	ld [wMapLocation], a
 	ld a, [wSaveFile]
 	rrca
@@ -1038,9 +1050,15 @@ Save_MarkLevelCleared::
 	ld b, a
 	ld a, [wLevel]
 	add a, a
+IF DEF(DKC2)
+	add a, LOW(LevelBonusMasks)
+	ld l, a
+	adc a, HIGH(LevelBonusMasks)
+ELSE
 	add a, $f0
 	ld l, a
 	adc a, $46
+ENDC
 	sub l
 	ld h, a
 	ld a, c
@@ -1078,22 +1096,10 @@ Save_MarkLevelCleared::
 	ret
 
 
-LevelBonusMasks::
 IF DEF(DKC2)
-; By level number (DKC2_LevelTable): the Kremkoins of the bonus rooms or of the boss, bits 8-10 (dkc2/tools/objects_convert.py)
-	dw %1111111111111111, %0000011100000000, %0000011100000000, %0000001100000000 ; $00-$03
-	dw %0000001100000000, %0000000100000000, %0000001100000000, %0000001100000000 ; $04-$07
-	dw %0000000100000000, %0000011100000000, %0000001100000000, %0000000000000000 ; $08-$0b
-	dw %0000011100000000, %0000001100000000, %0000001100000000, %0000001100000000 ; $0c-$0f
-	dw %0000011100000000, %0000000100000000, %0000000100000000, %0000000100000000 ; $10-$13
-	dw %0000001100000000, %0000011100000000, %0000001100000000, %0000001100000000 ; $14-$17
-	dw %0000011100000000, %0000001100000000, %0000001100000000, %0000001100000000 ; $18-$1b
-	dw %0000001100000000, %0000001100000000, %0000001100000000, %0000001100000000 ; $1c-$1f
-	dw %0000001100000000, %0000001100000000, %0000000100000000, %0000000100000000 ; $20-$23
-	dw %0000000100000000, %0000000100000000, %0000000100000000, %0000000100000000 ; $24-$27
-	dw %0000000000000000, %0000000000000000, %0000000100000000, %0000000100000000 ; $28-$2b
-	dw %0000000100000000, %0000000100000000, %0000000100000000, %0000000100000000 ; $2c-$2f
+	ds 42 * 2                                  ; LevelBonusMasks is at the end of this bank: there are more levels
 ELSE
+LevelBonusMasks::
 	dw %1111111111111111, %0000000000110000, %0000111111110000, %0000000000110000
 	dw %0000000111110000, %0000000011110000, %0000000111110000, %0000000001110000
 	dw %0000000000110000, %0000000001110000, %0000000001000000, %0000000001110000
@@ -2321,5 +2327,66 @@ WorldTileMap_6::
 	db $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00
 	db $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00
 	db $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00
+IF DEF(DKC2)
+; For each level the flags (wBonusesFound) that make its name red and put "!" behind it: one Kremkoin for each bonus room
+; from bit 8 on (dkc2/tools/objects_convert.py), one for a boss. The Lost World's bonus rooms have a DK Coin, bit 12.
+DEF KREMKOIN_0 EQU $0000
+DEF KREMKOIN_1 EQU $0100
+DEF KREMKOIN_2 EQU $0300
+DEF KREMKOIN_3 EQU $0700
+DEF BONUS_DK_COIN EQU $1000
+LevelBonusMasks::
+	dw $ffff
+	dw KREMKOIN_3    ; $01 Mainbrace Mayhem
+	dw KREMKOIN_3    ; $02 Hornet Hole
+	dw KREMKOIN_2    ; $03 Topsail Trouble
+	dw KREMKOIN_2    ; $04 Gangplank Galley
+	dw KREMKOIN_1    ; $05 Lava Lagoon
+	dw KREMKOIN_2    ; $06 Barrel Bayou
+	dw KREMKOIN_2    ; $07 Glimmer's Galleon
+	dw KREMKOIN_1    ; $08 Krockhead Klamber
+	dw KREMKOIN_3    ; $09 Rattle Battle
+	dw KREMKOIN_2    ; $0a Slime Climb
+	dw KREMKOIN_0    ; $0b Krocodile Kore
+	dw KREMKOIN_3    ; $0c Hot-Head Hop
+	dw KREMKOIN_2    ; $0d Bramble Blast
+	dw KREMKOIN_2    ; $0e Red-Hot Ride
+	dw KREMKOIN_2    ; $0f Target Terror
+	dw KREMKOIN_3    ; $10 Kannon's Klaim
+	dw KREMKOIN_1    ; $11 Bramble Scramble
+	dw KREMKOIN_1    ; $12 Rickety Race
+	dw KREMKOIN_1    ; $13 Lockjaw's Locker
+	dw KREMKOIN_2    ; $14 Mudhole Marsh
+	dw KREMKOIN_3    ; $15 Squawks's Shaft
+	dw KREMKOIN_2    ; $16 Rambi Rumble
+	dw KREMKOIN_2    ; $17 Ghostly Grove
+	dw KREMKOIN_3    ; $18 Haunted Hall
+	dw KREMKOIN_2    ; $19 Gusty Glade
+	dw KREMKOIN_2    ; $1a Parrot Chute Panic
+	dw KREMKOIN_2    ; $1b Web Woods
+	dw KREMKOIN_2    ; $1c Arctic Abyss
+	dw KREMKOIN_2    ; $1d Windy Well
+	dw KREMKOIN_2    ; $1e Castle Crush
+	dw KREMKOIN_2    ; $1f Clapper's Cavern
+	dw KREMKOIN_2    ; $20 Chain Link Chamber
+	dw KREMKOIN_2    ; $21 Pirate Panic
+	dw KREMKOIN_1    ; $22 Toxic Tower
+	dw KREMKOIN_1    ; $23 Krow's Nest
+	dw KREMKOIN_1    ; $24 Kleever's Kiln
+	dw KREMKOIN_1    ; $25 Kudgel's Kontest
+	dw KREMKOIN_1    ; $26 King Zing Sting
+	dw KREMKOIN_1    ; $27 Kreepy Krow
+	dw KREMKOIN_1    ; $28 Stronghold Showdown
+	dw KREMKOIN_1    ; $29 K. Rool Duel
+	dw KREMKOIN_1    ; $2a Screech's Sprint
+	dw BONUS_DK_COIN ; $2b Jungle Jinx
+	dw BONUS_DK_COIN ; $2c Black Ice Battle
+	dw BONUS_DK_COIN ; $2d Klobber Karnage
+	dw BONUS_DK_COIN ; $2e Fiery Furnace
+	dw BONUS_DK_COIN ; $2f Animal Antics
+	ASSERT @ - LevelBonusMasks == 2 * LEVELS
+	ds 1581 - 2 * LEVELS, $00
+ELSE
 	ds 1581, $00 ; $79d3
+ENDC
 

@@ -20,12 +20,14 @@ import shell_gba
 import shell_icons
 import shell_paint as paint
 import shell_screen as sc
+import shell_text
 from shell_title import obj_tiles
 
 ROWS = 18
 NAME_LINES = 20                     # the name of the place stands over the map; its sprites begin below, as in the first game
 STEP = 13                           # pixels between two points of a path (the Kong takes 16 frames for each step)
-LOCATIONS = 79
+# numbers of the places, as in dkc2/shell_places.inc: a level has its own number
+MAP_WORLDS, MAP_FLIGHTS, MAP_SHOPS, LOCATIONS = 0x30, 0x38, 0x40, 0x68
 
 # --- GBA map rooms ----------------------------------------------------------------------------------------------------
 PATH_RECORD = struct.Struct("<8h")  # 0, x, y, node (-1: only a point), up to four linked records
@@ -93,33 +95,31 @@ def island_paths(rom):
 
 # --- the maps ---------------------------------------------------------------------------------------------------------
 LEVEL, WORLD, SHOP, FLIGHT, CLOSED = 1, 2, 4, 5, 6          # WorldMapLocations' types (6: see WorldMap_SetUpMarkers)
-KLUBBA = 10                                                 # his shop type: 8, 9 and so on are the Kongs' sprites
+CRANKY, FUNKY, WRINKLY, SWANKY, KLUBBA = range(5)
+SHOP_TYPES = 0, 1, 2, 3, 10                                 # wLevel in a shop: 4 to 9 are the first game's
 FLY_FROM = "fly"                                            # a place that is not on the source map
+SIDE = True                                                 # a side way is not the one taken by itself after a level
 
-# places, in the order in which they open: node, location, type, argument, number of the name (text group 15), side way
-# (a side way is not the one taken by itself after a level).
+# places, in the order in which they open: node, type, what (a level's number, a world's number, a shop)[, SIDE].
 MAPS = {
     0: dict(picture=island_picture, nodes=island_nodes, paths=island_paths, extra={},
             crop=(0, 6, 1080, 978), columns=20, gamma=1.25, saturation=0.95, detail=5,
-            places=[(0, 0x2A, WORLD, 0x21, 0x22, False),
-                    (1, 0x2B, WORLD, 0x0C, 0x23, False),
-                    (2, 0x2C, WORLD, 0x06, 0x24, False),
-                    (3, 0x2D, CLOSED, 0, 0x25, False)]),
+            places=[(0, WORLD, 1), (1, WORLD, 2), (2, WORLD, 3), (3, WORLD, 4)]),
     1: dict(picture=ship_picture, nodes=gba_nodes(7), paths=gba_paths(7),
             extra={FLY_FROM: (490, 300, 0)},                # beside node 0
             moved={8: (233, 95)},                           # Funky: out from under the name
             crop=(0, 0, 720, 480), columns=27, gamma=1.35, saturation=1.2,
-            places=[(FLY_FROM, 0x30, FLIGHT, 0x2A, 0x22, True),
-                    (0, 0x21, LEVEL, 0x21, 0x21, False),    # Pirate Panic
-                    (1, 0x01, LEVEL, 0x01, 0x01, False),    # Mainbrace Mayhem
-                    (2, 0x3D, SHOP, 0, 0x2F, False),        # Cranky
-                    (3, 0x04, LEVEL, 0x04, 0x04, False),    # Gangplank Galley
-                    (4, 0x3F, SHOP, 2, 0x31, True),         # Wrinkly
-                    (5, 0x13, LEVEL, 0x13, 0x13, False),    # Lockjaw's Locker
-                    (6, 0x40, SHOP, 3, 0x32, True),         # Swanky
-                    (7, 0x03, LEVEL, 0x03, 0x03, False),    # Topsail Trouble
-                    (8, 0x3E, SHOP, 1, 0x30, False),        # Funky
-                    (9, 0x36, LEVEL, 0x23, 0x28, False)]),  # Krow's Nest
+            places=[(FLY_FROM, FLIGHT, 0, SIDE),
+                    (0, LEVEL, 0x21),                       # Pirate Panic
+                    (1, LEVEL, 0x01),                       # Mainbrace Mayhem
+                    (2, SHOP, CRANKY),
+                    (3, LEVEL, 0x04),                       # Gangplank Galley
+                    (4, SHOP, WRINKLY, SIDE),
+                    (5, LEVEL, 0x13),                       # Lockjaw's Locker
+                    (6, SHOP, SWANKY, SIDE),
+                    (7, LEVEL, 0x03),                       # Topsail Trouble
+                    (8, SHOP, FUNKY),
+                    (9, LEVEL, 0x23)]),                     # Krow's Nest
     2: dict(picture=lambda rom: shell_gba.room_picture(rom, 57), nodes=gba_nodes(8), paths=gba_paths(8),
             extra={FLY_FROM: (400, 392, 0)},
             moved={5: (367, 212)},                          # Wrinkly: ten sprites a line
@@ -129,18 +129,18 @@ MAPS = {
                                     (46, 44), (30, 42), (0, 42)]),
                    ((paint.WOOD, paint.ROCK), [(168, 34), (180, 34), (212, 54), (224, 54), (224, 100), (208, 90),
                                                (196, 66), (168, 70)])],
-            places=[(FLY_FROM, 0x31, FLIGHT, 0x2B, 0x23, True),
-                    (0, 0x0C, LEVEL, 0x0C, 0x0C, False),    # Hot-Head Hop
-                    (1, 0x44, SHOP, 3, 0x32, False),        # Swanky
-                    (2, 0x10, LEVEL, 0x10, 0x10, False),    # Kannon's Klaim
-                    (3, 0x42, SHOP, 1, 0x30, False),        # Funky
-                    (4, 0x05, LEVEL, 0x05, 0x05, False),    # Lava Lagoon
-                    (5, 0x43, SHOP, 2, 0x31, True),         # Wrinkly
-                    (6, 0x0E, LEVEL, 0x0E, 0x0E, False),    # Red-Hot Ride
-                    (7, 0x41, SHOP, 0, 0x2F, True),         # Cranky
-                    (8, 0x15, LEVEL, 0x15, 0x15, False),    # Squawks's Shaft
-                    (9, 0x37, LEVEL, 0x24, 0x29, False),    # Kleever's Kiln
-                    (10, 0x45, SHOP, KLUBBA, 0x33, False)]),
+            places=[(FLY_FROM, FLIGHT, 0, SIDE),
+                    (0, LEVEL, 0x0C),                       # Hot-Head Hop
+                    (1, SHOP, SWANKY),
+                    (2, LEVEL, 0x10),                       # Kannon's Klaim
+                    (3, SHOP, FUNKY),
+                    (4, LEVEL, 0x05),                       # Lava Lagoon
+                    (5, SHOP, WRINKLY, SIDE),
+                    (6, LEVEL, 0x0E),                       # Red-Hot Ride
+                    (7, SHOP, CRANKY, SIDE),
+                    (8, LEVEL, 0x15),                       # Squawks's Shaft
+                    (9, LEVEL, 0x24),                       # Kleever's Kiln
+                    (10, SHOP, KLUBBA)]),
     3: dict(picture=lambda rom: shell_gba.room_picture(rom, 58), nodes=gba_nodes(9), paths=gba_paths(9),
             extra={FLY_FROM: (430, 408, 0)},
             moved={2: (42, 240), 3: (337, 105), 10: (228, 181), 11: (428, 208)},
@@ -149,20 +149,42 @@ MAPS = {
             areas=[((paint.MARSH, paint.TREES, paint.WOOD, paint.ROOF), ()),
                    ((paint.MARSH, paint.WOOD), [(97, 72), (124, 72), (124, 110), (97, 110)]),       # Swanky's barrel
                    ((paint.MARSH[1:],), [(0, 132), (26, 132), (26, 144), (0, 144)])],
-            places=[(FLY_FROM, 0x32, FLIGHT, 0x2C, 0x24, True),
-                    (0, 0x06, LEVEL, 0x06, 0x06, False),    # Barrel Bayou
-                    (1, 0x07, LEVEL, 0x07, 0x07, False),    # Glimmer's Galleon
-                    (2, 0x46, SHOP, 2, 0x31, False),        # Wrinkly
-                    (3, 0x47, SHOP, 1, 0x30, False),        # Funky
-                    (4, 0x08, LEVEL, 0x08, 0x08, False),    # Krockhead Klamber
-                    (5, 0x48, SHOP, 0, 0x2F, False),        # Cranky
-                    (6, 0x49, SHOP, KLUBBA, 0x33, False),
-                    (7, 0x09, LEVEL, 0x09, 0x09, False),    # Rattle Battle
-                    (8, 0x0A, LEVEL, 0x0A, 0x0A, False),    # Slime Climb
-                    (9, 0x4A, SHOP, 3, 0x32, False),        # Swanky
-                    (10, 0x0D, LEVEL, 0x0D, 0x0D, False),   # Bramble Blast
-                    (11, 0x38, LEVEL, 0x25, 0x2A, False)]), # Kudgel's Kontest
+            places=[(FLY_FROM, FLIGHT, 0, SIDE),
+                    (0, LEVEL, 0x06),                       # Barrel Bayou
+                    (1, LEVEL, 0x07),                       # Glimmer's Galleon
+                    (2, SHOP, WRINKLY),
+                    (3, SHOP, FUNKY),
+                    (4, LEVEL, 0x08),                       # Krockhead Klamber
+                    (5, SHOP, CRANKY),
+                    (6, SHOP, KLUBBA),
+                    (7, LEVEL, 0x09),                       # Rattle Battle
+                    (8, LEVEL, 0x0A),                       # Slime Climb
+                    (9, SHOP, SWANKY),
+                    (10, LEVEL, 0x0D),                      # Bramble Blast
+                    (11, LEVEL, 0x25)]),                    # Kudgel's Kontest
 }
+
+
+def places(number, open_levels):
+    """[(node, location, type, argument, number of the name, side way)] of a map; what is not open yet is shut."""
+    first = lambda world: next((p[2] for p in MAPS[world]["places"] if p[1] == LEVEL), 0) if world in MAPS else 0
+    out = []
+    for node, kind, what, *side in MAPS[number]["places"]:
+        side = bool(side)
+        if kind == LEVEL:
+            place = what, LEVEL if what in open_levels else CLOSED, what, shell_text.level_name(what, what in open_levels)
+        elif kind == WORLD:
+            is_open = first(what) in open_levels
+            place = (MAP_WORLDS + what - 1, WORLD if is_open else CLOSED, first(what),
+                     shell_text.world_name(what, is_open))
+        elif kind == FLIGHT:
+            place = MAP_FLIGHTS + number - 1, FLIGHT, MAP_WORLDS + number - 1, shell_text.world_name(number, True)
+        else:
+            place = MAP_SHOPS + 5 * (number - 1) + what, SHOP, SHOP_TYPES[what], shell_text.SHOP_NAMES + what
+        out.append((node, *place, side))
+    return out
+
+
 # With the player's Donkey Kong Land 2 its pictures, coloured, take the place of the GBA's; the ways are the same, as
 # straight lines. Its Krem Cauldron is no world of this game: Crocodile Cauldron keeps the picture above.
 def dkl2(world, nodes, ways, crop=(0, 0, 160, 144), extra=None):
@@ -249,7 +271,7 @@ def fit(whole, m):
     return sc.fit(whole, dither=0.35, max_tiles=512, weight=np.where(detail > 22, m.get("detail", 1), 1))
 
 
-def build(rom, base, out):
+def build(rom, base, out, open_levels):
     made = {}
     asm = ["; Made by dkc2/tools/shell_maps.py"]
     locations = [(0, 0, 0, 0)] * LOCATIONS
@@ -261,7 +283,10 @@ def build(rom, base, out):
     for number, m in MAPS.items():
         if rom.dkl2:
             m = {**m, **DKL2_MAPS.get(number, {})}
+        m = {**m, "places": places(number, open_levels)}
         whole, listed, index, routes = convert(rom, number, m)
+        if len(listed) > 63:
+            raise SystemExit("map %d: %d points, the engine counts to 63" % (number, len(listed)))
         if "fit" in m:
             s = m["fit"](whole)
         else:
@@ -314,15 +339,15 @@ def build(rom, base, out):
 
     asm += ["WorldMapList_0::                                  ; below the names the map's own sprites",
             "\tdb %d, 0, HIGH(wObjectFreeList), $ff" % NAME_LINES,
-            "\tds $491e - @", "WorldMapLocations::                               ; map, node, type, argument"]
+            "WorldMapLocations::                               ; map, node, type, argument"]
     asm += ["\tdb %d, %d, %d, $%02x ; location $%02x" % (*row, i) for i, row in enumerate(locations)]
     asm += ["WorldMapLocationNames::"] + ["\tdb $%02x ; location $%02x" % (v, i) for i, v in enumerate(names)]
-    asm += ["\tds $4aa9 - @", "WorldMapTable::", "\tdw " + ", ".join("WorldMap_%d" % n for n in MAPS), "\tds $4ab9 - @",
+    asm += ["WorldMapTable::", "\tdw " + ", ".join("WorldMap_%d" % n for n in MAPS),
             "WorldMapMoves::                                   ; down, up, left, right"]
     asm += ["\tdw %s ; location $%02x" % (", ".join(map(str, row)), i) for i, row in enumerate(moves)]
     asm += ["WorldMapWaysOn::                                  ; walked by itself after a first clear"]
     asm += ["\tdw %s" % v for v in forward]
-    asm += ["\tds $4dcf - @", "WorldMapArrows::                                  ; cleared, not cleared, flying"]
+    asm += ["WorldMapArrows::                                  ; cleared, not cleared, flying"]
     asm += ["\tdb $%02x, $%02x, $%02x, %d ; location $%02x" % (*row, i) for i, row in enumerate(arrows)]
     asm += path_lines
     out("maps.inc", "\n".join(asm) + "\n")
