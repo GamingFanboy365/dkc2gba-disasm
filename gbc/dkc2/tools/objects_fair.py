@@ -34,6 +34,15 @@ CHANGES = [
     # up to the ledge at 106, where the shell for the bonus barrel is: 55 and 41 pixels on the GBA
     (5, HOOK, 10, 120, {"y": 137}, "third of five, which go to and fro 19 pixels apart"),
     (5, 90, 163, 1148, {"speed": 384}, "came over the screen's edge less than half a second before it hit"),
+
+    # Gangplank Galley's second bonus room: to the left and back up to the Kremkoin, 60-80 pixels and up to 60 higher each
+    (74, HOOK, 170, 265, {"x": 180, "y": 263}, "at most 56 pixels to the side and 19 up now"),
+    (74, HOOK, 101, 249, {"x": 124, "y": 247}, "the same"),
+    (74, HOOK, 23, 229, {"x": 68}, "the same"),
+    (74, HOOK, 23, 169, {"x": 30, "y": 209}, "the same"),
+    (74, HOOK, 104, 125, {"x": 106, "y": 172}, "the same, with one before it"),
+    (74, HOOK, 175, 96, {"x": 182, "y": 135}, "the same, with one before it"),
+    (74, HOOK, 238, 71, {"x": 256, "y": 99}, "the same, with one before it"),
 ]
 
 # (room, class number, flags, x, y, parameters, why)
@@ -45,6 +54,9 @@ ADDED = [
     (5, HOOK, 0, 46, 156, (0, -1, -1), "second of five up to the ledge at 106"),
     (5, HOOK, 0, 46, 118, (0, -1, -1), "fourth of five"),
     (5, HOOK, 0, 10, 99, (0, -1, -1), "last of five"),
+    (74, HOOK, 0, 68, 191, (0, -1, -1), "on the way back up"),
+    (74, HOOK, 0, 144, 154, (0, -1, -1), "on the way back up"),
+    (74, HOOK, 0, 220, 117, (0, -1, -1), "on the way back up"),
 ]
 
 
