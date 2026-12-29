@@ -11,26 +11,31 @@ import shell_screen as sc
 
 LOGO_COUNTRY, LOGO_DK2 = 163, 164                       # animation banks TitleScreen_Init loads
 SCALE = 0.9                                             # 240 x 160 becomes 216 x 144; 160 of the 216 are shown
-LOGO_AT = (100, 40)                                     # both halves of the logo hang on this point (GBA: 180, 44)
+LOGO_AT = (104, 44)                                     # both halves of the logo, at full size, hang here (GBA: 180, 44)
 FADE_STEPS = 8
 LETTERS = (0x28, 0x4200, 0x40), (0x28, 0x4300, 0x40), (0x28, 0x45C0, 0x140), (0x07, 0x6000, 0xC0)   # DKC1: bank, address, size
 
 
 def picture(rom):
-    """The picture, and how much each tile counts for the palettes (the logo's more)."""
+    """The picture, how much each tile counts for the palettes (the logo's more), and how much to dither each pixel
+    (the logo not at all)."""
     img = shell_gba.title_picture(rom)
     w = round(160 / SCALE)
     img = sc.prepare(img.crop((0, 0, w, 160)), (160, 144), gamma=1.35, saturation=1.25)
     logo = Image.new("RGBA", img.size)
     for bank in (LOGO_COUNTRY, LOGO_DK2):
         im, (ox, oy) = shell_gba.sprite_frame(rom, bank)
-        im = im.resize((round(im.width * SCALE), round(im.height * SCALE)), Image.LANCZOS)
-        logo.alpha_composite(im, (round(LOGO_AT[0] - ox * SCALE), round(LOGO_AT[1] - oy * SCALE)))
-    solid = logo.getchannel("A").point(lambda v: 255 if v >= 110 else 0)
+        logo.alpha_composite(im, (LOGO_AT[0] - ox, LOGO_AT[1] - oy))
+    # the thin pink seams between the letters of COUNTRY get lost among four colours: dark instead
+    a = np.asarray(logo).astype(int)
+    seam = (a[..., 3] >= 128) & (a[..., 0] - a[..., 1] > 25) & (a[..., 2] > 55) & (np.arange(144)[:, None] > 30)
+    a[seam, :3] = 24, 4, 8
+    logo = Image.fromarray(a.astype("uint8"))
+    solid = logo.getchannel("A").point(lambda v: 255 if v >= 128 else 0)
     img.paste((16, 0, 0), (0, 0), solid.filter(ImageFilter.MaxFilter(3)))       # a thin dark edge
     img.paste(logo.convert("RGB"), (0, 0), solid)
     cover = np.asarray(solid, float).reshape(18, 8, 20, 8).mean((1, 3)) / 255
-    return img, np.where(cover > 0.15, 3, 1)
+    return img, np.where(cover > 0.15, 4, 1), np.where(np.asarray(solid) > 0, 0, 0.4)
 
 
 def screen_map(s):
@@ -57,8 +62,8 @@ def rgb555(c):
 
 
 def build(rom, base, out):
-    img, weight = picture(rom)
-    s = sc.fit_rows(img, dither=0.4, max_tiles=384, weight=weight)
+    img, weight, dither = picture(rom)
+    s = sc.fit_rows(img, dither=dither, max_tiles=384, weight=weight)
     out("title.map", screen_map(s))
     out("title.tiles", s.tile_bytes())
     fade = b""
