@@ -46,7 +46,7 @@ BOSS_ROOMS = (6, 12, 19)
 ROOMS = LEVELS + tuple(range(65, 109)) + (167, 168, 211)
 # what is too much for a cell is left out in these
 WORLDS_1_2 = tuple(range(1, 13)) + tuple(range(65, 96)) + (167, 211) # the others' lists of objects are in a second bank
-SPINNING = (18, 107)            # the barrels of these rooms turn as the GBA's do; the older ones as the first game's
+SPINNING = (18, 37, 107)        # the barrels of these rooms turn as the GBA's do; the older ones as the first game's
 UNFINISHED = tuple(range(7, 20)) + tuple(range(81, 109)) + (167, 168, 211)
 
 # bits of the level's flags (wBonusesFound), LevelBonusMasks in src/bank_0f.asm counts the Kremkoins
@@ -598,7 +598,7 @@ class Converter:
             self.add(name, x, y, "Init_Flotsam", *self.patrol(x, y, right, p[4], ("range", p[2], p[3])), *self.look(right))
         elif cls == 125:
             self.add(name, x, y, "Init_Lockjaw", *self.patrol(x, y, right, p[4], ("range", p[2], p[3])),
-                     ("obj_byte", "D2_THROW", speed(p[4])), *self.look(right))
+                     ("obj_byte", "D2_THROW", min(speed(p[4]), 255)), *self.look(right))
         elif cls == 135:
             vx, vy = speed(p[2] * 85 >> 8), speed(p[2] * 170 >> 8)
             self.add(name, x, y, "Init_Shuri", ("obj_word", "OBJ_TARGET_XVEL", vx if right else -vx),
@@ -729,6 +729,11 @@ class Converter:
             v = speed(p[7])
             move = [("obj_word", "OBJ_TARGET_YVEL", -v if p[3] else v), ("obj_word", "RANGE_MINUS", px(p[6])),
                     ("obj_word", "RANGE_PLUS", px(p[5] - p[6]))]
+        elif p[1] in (1, 5):                          # along X; 5: only once a Kong has been in it
+            options |= 0x03 if p[1] == 1 else 0x02
+            v = speed(p[7])
+            move = [("obj_word", "OBJ_TARGET_XVEL", v if p[2] else -v), ("obj_word", "RANGE_MINUS", px(p[6])),
+                    ("obj_word", "RANGE_PLUS", px(p[4] - p[6]))]
         elif p[1]:
             raise SystemExit("room %d: a barrel that moves in the unknown way %d" % (self.room.n, p[1]))
         assert p[14] & 255 == 0 and p[14] < 0x1000
@@ -975,7 +980,7 @@ def main():
         write(c, out, records if n in WORLDS_1_2 else world_records[WORLD_OF[n]] if n in WORLD_OF else records3,
               world_lists.get(WORLD_OF.get(n), lists))
         done[n] = c
-        ways += [(to, entry, n) for to, entry in c.ways]
+        ways += [(to, entry, n) for to, entry in c.ways if to in levels]
         if c.bonus:
             splashes.append((n, c.bonus[2]))
         report.append("room %d: %d objects, %d bananas, fullest cell %d of %d" % (
