@@ -6,6 +6,9 @@ SECTION "Bank $04", ROMX[$4000], BANK[$04]
 BankNumber_04::
 	db $04 ; bank number
 
+IF DEF(DKC2) ; these scripts are in dkc2/sprites_scripts.asm
+	ds $46d3 - @, $00
+ELSE
 Anim_DK_Idle::
 	anim_hitbox $2a
 	anim_speed 120
@@ -995,6 +998,8 @@ Anim_Player_ExitAfterJingle_8::
 	anim_frame Frame_Player_ExitAfterJingle_33
 	anim_jump Anim_Player_ExitAfterJingle_8
 
+ENDC
+
 Anim_Coconut_1::
 	anim_speed 3
 
@@ -1018,6 +1023,9 @@ Anim_Coconut_4::
 	anim_frame Frame_Coconut_11
 	anim_jump Anim_Coconut_4
 
+IF DEF(DKC2) ; these scripts are in dkc2/sprites_scripts.asm
+	ds $4739 - @, $00
+ELSE
 Anim_PlayerEnguarde_1::
 	anim_speed 4
 
@@ -1057,6 +1065,8 @@ Anim_PlayerEnguarde_3::
 	anim_clear_flag
 	anim_jump Anim_PlayerEnguarde_1
 
+ENDC
+
 Anim_Unused_1::
 	anim_speed 4
 
@@ -1064,6 +1074,9 @@ Anim_Unused_2::
 	anim_frame Frame_Unused_53
 	anim_jump Anim_Unused_2
 
+IF DEF(DKC2) ; these scripts are in dkc2/sprites_scripts.asm
+	ds $47d7 - @, $00
+ELSE
 Anim_PlayerRambi_1::
 	anim_speed 30
 	anim_frame Frame_PlayerRambi_8
@@ -1149,6 +1162,8 @@ Anim_PlayerRambi_Bounce::
 	anim_frame Frame_PlayerRambi_Bounce_5
 	anim_clear_flag
 	anim_jump Anim_PlayerRambi_2
+
+ENDC
 
 Anim_Unused_5::
 	anim_speed 5
