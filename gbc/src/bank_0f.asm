@@ -429,9 +429,9 @@ Shop_Input::
 	call ApplyObjInit
 	ld a, [wKongs]
 	rrca
-	ld de, $40e9
+	ld de, Anim_DK_Jump
 	jr nc, .got_accept_anim
-	ld de, $4467
+	ld de, Anim_Diddy_Jump
 .got_accept_anim:
 	ld hl, wPlayer + OBJ_ANIM
 	ld [hl], e
@@ -442,9 +442,9 @@ Shop_Input::
 .leave:
 	ld a, [wKongs]
 	rrca
-	ld de, $4103
+	ld de, Anim_DK_Turn
 	jr nc, .got_leave_anim
-	ld de, $447f
+	ld de, Anim_Diddy_Turn
 .got_leave_anim:
 	ld hl, wPlayer + OBJ_ANIM
 	ld [hl], e
@@ -490,9 +490,9 @@ Shop_SetKongAnim::
 	jr c, .animate
 	ld a, [wKongs]
 	rrca
-	ld de, $407b
+	ld de, Anim_DK_Walk
 	jr nc, .got_anim
-	ld de, $43f9
+	ld de, Anim_Diddy_Walk
 .got_anim:
 	ld hl, wPlayer + OBJ_ANIM
 	ld [hl], e
