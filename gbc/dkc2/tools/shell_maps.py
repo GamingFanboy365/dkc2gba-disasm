@@ -9,6 +9,7 @@ A map is one row of MAPS with three separate inputs, so that another source can 
 Writes maps.inc (bank 5: records, WorldMapLocations, WorldMapMoves, WorldMapArrows, paths), mapN.pal/.map/.tiles and
 map_obj.tiles/.pal.
 """
+import itertools
 import math
 import struct
 
@@ -203,6 +204,22 @@ MAPS = {
                     (8, SHOP, FUNKY),
                     (9, LEVEL, 0x1B),                       # Web Woods
                     (10, LEVEL, 0x27)]),                    # Kreepy Krow
+    6: dict(picture=lambda rom: shell_gba.room_picture(rom, 61, size=(480, 696)), nodes=gba_nodes(12),
+            paths=gba_paths(12), extra={FLY_FROM: (316, 676, 0)}, moved={11: (311, 90), 10: (230, 128), 5: (113, 330)},
+            crop=(0, 0, 480, 696), columns=20, rows=25, gamma=1.0, saturation=1.1,
+            places=[(FLY_FROM, FLIGHT, 0, SIDE),
+                    (0, LEVEL, 0x1C),                       # Arctic Abyss
+                    (1, SHOP, KLUBBA, SIDE),
+                    (2, SHOP, CRANKY, SIDE),
+                    (3, LEVEL, 0x1E),                       # Castle Crush
+                    (4, LEVEL, 0x1F),                       # Clapper's Cavern
+                    (5, SHOP, WRINKLY, SIDE),
+                    (6, LEVEL, 0x1D),                       # Windy Well
+                    (7, LEVEL, 0x20),                       # Chain Link Chamber
+                    (8, SHOP, FUNKY),
+                    (9, LEVEL, 0x22),                       # Toxic Tower
+                    (11, LEVEL, 0x28),                      # Stronghold Showdown
+                    (10, SHOP, SWANKY, SIDE)]),
 }
 
 
@@ -251,6 +268,11 @@ DKL2_MAPS = {
                 7: (106, 48), 8: (84, 78), 9: (58, 60), 10: (24, 40)},
             [(0, 1), (1, 2), (2, 3), (3, 4), (3, 5), (5, 6), (6, 7), (7, 8), (8, 9), (9, 10)],
             extra={FLY_FROM: (14, 130, 0)}),
+    # up from the sea into the crocodiles' mouths, through the gate and up the tower
+    6: dkl2(5, {0: (28, 224), 1: (10, 196), 2: (36, 174), 3: (98, 242), 4: (136, 224), 5: (150, 194), 6: (110, 204),
+                7: (98, 174), 8: (66, 150), 9: (92, 118), 11: (96, 84), 10: (118, 60)},
+            [(0, 1), (0, 2), (0, 3), (3, 4), (4, 5), (4, 6), (6, 7), (7, 8), (8, 9), (9, 11), (11, 10)],
+            extra={FLY_FROM: (10, 246, 0)}, rows=32),
 }
 BUTTONS = ((4, (3, 4, 5)), (0, (7, 0, 1)), (6, (5, 6, 7)), (2, (1, 2, 3)))   # down, up, left, right: arrow directions
 
@@ -343,6 +365,21 @@ def direction(a, b):
     return round(turn) % 8, turn
 
 
+def buttons(ways):
+    """For down, up, left and right the way that it takes: first one button for each way, as near to its direction as can
+    be, then the buttons that are left take what is near them. ways: (direction, exact angle, label, ...)"""
+    apart = lambda way, button: min(abs(way[1] - BUTTONS[button][0]), 8 - abs(way[1] - BUTTONS[button][0]))
+    own = min(itertools.permutations(range(4), len(ways)),
+              key=lambda got: sum(apart(way, b) ** 2 for way, b in zip(ways, got)))
+    out = [0] * 4
+    for b, (_, near) in enumerate(BUTTONS):
+        best = [(apart(way, b), way[2]) for way in ways if way[0] in near]
+        out[b] = min(best)[1] if best else 0
+    for way, b in zip(ways, own):
+        out[b] = way[2]
+    return out
+
+
 def fit(whole, m):
     detail = np.asarray(whole, float).mean(2).reshape(whole.height // 8, 8, -1, 8).std((1, 3))
     return sc.fit(whole, dither=0.35, max_tiles=512, weight=np.where(detail > 22, m.get("detail", 1), 1))
@@ -399,9 +436,7 @@ def build(rom, base, out, open_levels):
             dirs = [d for d, *_ in ways[node]]
             if len(set(dirs)) != len(dirs):
                 raise SystemExit("map %d: two ways leave location $%02x in the same direction" % (number, location))
-            for b, (middle, near) in enumerate(BUTTONS):
-                best = [(min(abs(a - middle), 8 - abs(a - middle)), label) for d, a, label, *_ in ways[node] if d in near]
-                moves[location][b] = min(best)[1] if best else 0
+            moves[location] = buttons(ways[node])
             bits = lambda ok: sum(1 << d for d, _, label, on, _ in ways[node] if ok(label, on))
             flight = tuple("_%02x" % p[1] for p in m["places"] if p[2] == FLIGHT) or "-"     # only open while flying
             back = bits(lambda label, on: not on and not label.endswith(flight))
