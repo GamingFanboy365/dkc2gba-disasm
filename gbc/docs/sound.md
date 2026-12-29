@@ -98,8 +98,8 @@ No channel held a note longer than the GBA songs do.
 | 45 FunkyMissionFail | 208 | 100% | 100% | 100% | 0.87 | 0.80 | 100% / 100% | ends |
 | 46 FunkysFlights | 2388 | 100% |  99% | 100% | 0.98 | 0.86 | 100% / 100% | ok +0.10% |
 
-Weak spots: single bars of Flight of the Zinger and Intro Story have parts that got no channel. Volume swells and
-pitch bends of the GBA songs are not followed.
+Weak spots: single bars of Flight of the Zinger and Intro Story have parts that got no channel. Volume swells inside
+a note are not followed, and a pitch bend becomes the nearest semitone.
 
 ## Sound effects
 
