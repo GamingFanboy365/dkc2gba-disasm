@@ -81,7 +81,7 @@ def sprite_frame(rom, bank, anim=0, frame=0, palette=None):
     return anims.frame_image(an[anim][frame], pal)
 
 
-# The red and yellow menu font: 8 x 32 cells, four tiles one below the other (third font of GetFont's table is wider)
+# The red and yellow menu font: 8 x 32 cells, four tiles one below the other
 MENU_FONT_TILES, MENU_FONT_WIDTHS = 1, 0x087F977C       # archive type 4 entry; a table of {tile, accent, width, 0}
 YELLOW, RED, DARK_RED = (247, 247, 60), (247, 60, 50), (180, 0, 0)
 

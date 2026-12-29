@@ -1,16 +1,68 @@
 # Title, menus, world maps and shops of the DKC2 build
 
-Files: `dkc2/shell_*.asm`, `dkc2/tools/shell_*.py`, `dkc2/shell.mk`; generated data in `build/gen/shell/`.
+Files: `dkc2/shell_*.asm` and `.inc`, `dkc2/tools/shell_*.py`, `dkc2/shell.mk`. Everything taken from the GBA ROM is
+written to `build/gen/shell/`; `make dkc2-previews` also writes the converted pictures as PNG files.
 
 ## From power-on to the first level
 
-For `tools/emu/gbrun` (keys held for 5 frames; waits measured with an empty save):
+For `tools/emu/gbrun` (keys held for 5 frames; an empty save):
 
 | Frames to wait first | Key | Then on screen |
 |---|---|---|
 | 120 | START | file menu |
 | 120 | A | file 1 opens; overview map |
 | 150 | A | map of World 1, on Pirate Panic |
-| 200 | A | the level |
+| 200 | A | the level (about 200 frames later) |
 
-There are no logos or language question before the title.
+There are no logos and no language question before the title. In a level that is already cleared, START and then SELECT
+go back to the map. On the map of World 1 with everything open: Pirate Panic RIGHT Mainbrace Mayhem RIGHT Cranky UP
+Gangplank Galley (UP Wrinkly, DOWN back) LEFT Lockjaw's Locker (LEFT Swanky, LEFT back) UP Topsail Trouble LEFT Funky
+LEFT Krow's Nest.
+
+## What is where
+
+| Part | Code | Converter |
+|---|---|---|
+| title | `shell_title.asm` | `shell_title.py` |
+| file menu, options | `shell_menu.asm` | `shell_menu.py` |
+| world maps | bank 5 with tables from `maps.inc`, `shell_map.asm`, `shell_map_sprites.inc` | `shell_maps.py` |
+| shops, game over | `shell_shop.asm`, `Shop_Update` | `shell_shops.py` |
+| names and shop lines | bank `$10` | `shell_text.py` |
+| GBA rooms, sprites, menu font | | `shell_gba.py` |
+| picture to GBC screen | `Shell_LoadScreenMap`, `Shell_LoadScreenTiles`, `LoadScreen` | `shell_screen.py` |
+
+**Pictures.** `shell_screen.fit(picture)` gives 8 palettes, a tile map and at most 512 tiles for a picture whose sides
+are multiples of 8; `weight` makes chosen tiles count more. `fit_rows` gives each tile row four palettes of its own; the
+title uses it and loads palettes during the picture. A screen is 64 bytes of palettes, 360 attributes and 360 tile
+numbers row by row, and the tiles in the order of `LoadTileset`.
+
+**Maps.** A map is one row of `MAPS` in `shell_maps.py`: picture, node positions and paths are three separate inputs, so
+that another source (such as the SNES version's maps) can be put in later without touching the engine code. The row also
+gives the crop, the width and the places in the order in which they open. The top two tile rows are kept free for the
+name. A place is a `WorldMapLocations` entry; type 6, the first game's Crosshair Cranky, is a world that is not open yet.
+
+**Text.** Strings are named by their number in the GBA ROM's text bank 0; the text itself is never in the repository.
+DKC2 (USA) has English only: the language stays 0, so every player gets English and banks `$11`-`$14` are not reached.
+Shop lines are wrapped to pages of three lines of 18 letters, names to lines of 10.
+
+**Saves.** The layout is the first game's. `Save_Checksum` starts from another number (`$d2c2`), so a save of the first
+game counts as damaged and its files come up empty.
+
+## Done
+
+* Title, file menu (start, copy, erase with a question, time and percentage), options (sound effects, music test).
+* Overview and World 1 with Diddy's and Dixie's heads and walks, the shopkeepers, the copter; the way to the next place
+  after a first clear; World 2 is shown as not open.
+* Cranky (greeting, then a hint for World 1), Wrinkly, Swanky, Funky (flight), game over.
+* The first game's front end (banks `$F0`-`$FE`: Funky's Fishing, Crosshair Cranky, stickers, printer, link) cannot be
+  reached.
+
+## Not done
+
+* Worlds 2 to 7. The rows of `MAPS`, their names and World 2's type in map 0 are what has to be added.
+* Klubba is not on the map of World 1 on the GBA either; his kiosk belongs to later worlds.
+* Swanky has no quiz, Cranky no coins, and Wrinkly's lessons and Funky's missions are missing. Nothing costs coins.
+* The shopkeepers don't move: they are part of the picture.
+* The percentage is still counted over all of the first game's levels, so World 1 alone stays far below 100.
+* Which of Cranky's hints belong to World 1 was chosen by reading them, not from the GBA's tables.
+* The ending is still the first game's; nothing leads to it. The songs are chosen by the first game's numbers.
