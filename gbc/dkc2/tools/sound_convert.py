@@ -439,7 +439,7 @@ def to_events(song, lines, drums, grid, tempo):
     for n, kind in drums:
         idx, vol, env, rank = arr.DRUMS[kind]
         t = q(n.start)
-        v = max(1, round(0.8 * vol * min(1, n.loud / dpeak) ** 0.4))
+        v = max(2, round(0.8 * vol * min(1, n.loud / dpeak) ** 0.4))
         if t not in hits or rank * v > hits[t][0]:
             hits[t] = (rank * v, idx, v, env)
     evs = [Ev(t, 0, h[1], h[2], h[3]) for t, h in sorted(hits.items())]

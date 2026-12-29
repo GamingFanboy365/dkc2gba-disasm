@@ -3,7 +3,7 @@
 DKC2SongReplacements::
 	db SONG_DKC2_NONE ; $00: silence
 	db SONG_DKC2_SnowboundLand ; $01: not used by the first game
-	db SONG_DKC2_PrimalRave ; $02: jungle
+	db SONG_DKC2_KlompsRomp ; $02: jungle, the first levels
 	db SONG_DKC2_LockjawsSaga ; $03: water
 	db SONG_DKC2_KrooksMarch ; $04: temple
 	db SONG_DKC2_FunkyMissionComplete ; $05: logos (must end)

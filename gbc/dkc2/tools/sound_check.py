@@ -77,8 +77,7 @@ class Played:
         apu.write(0x1A, 0x80)
         m.play_song(song)
         self.notes = [[] for _ in range(4)]
-        cur = [None] * 4
-        self.states, blocks = [], []
+        cur, blocks = [None] * 4, []
         self.ended = None
         for f in range(frames):
             trig = [False] * 4
@@ -86,17 +85,8 @@ class Played:
                 apu.write(r, v)
                 if r in (0x14, 0x19, 0x1E, 0x23) and v & 0x80:
                     trig[(0x14, 0x19, 0x1E, 0x23).index(r)] = True
-            self.states.append(hash(bytes(m.state())))
             if self.ended is None and not m.music_playing():
                 self.ended = f
-            a = []
-            first, last = int(f * 512 / conv.FPS), int((f + 1) * 512 / conv.FPS)
-            for q in range(first, last):        # the 512 Hz sequencer
-                apu.clock()
-                if wav:
-                    a.append(apu.render((q + 1) * RATE // 512 - q * RATE // 512))
-            if wav:
-                blocks += a
             for k in range(4):
                 c = apu.ch[k]
                 vol = c.vol if k != 2 else (0, 15, 8, 4)[apu.reg[0x1C] >> 5 & 3]
@@ -107,6 +97,14 @@ class Played:
                 if on and trig[k]:
                     key = apu.reg[0x22] if k == 3 else se.note_of(k, apu.freq(k))
                     cur[k] = (f, key, vol)
+            a = []
+            first, last = int(f * 512 / conv.FPS), int((f + 1) * 512 / conv.FPS)
+            for q in range(first, last):        # the 512 Hz sequencer
+                apu.clock()
+                if wav:
+                    a.append(apu.render((q + 1) * RATE // 512 - q * RATE // 512))
+            if wav:
+                blocks += a
         for k in range(4):
             if cur[k]:
                 self.notes[k].append((cur[k][0], frames, cur[k][1], cur[k][2]))

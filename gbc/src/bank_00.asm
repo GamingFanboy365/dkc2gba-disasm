@@ -8480,6 +8480,14 @@ PlaySong::
 	ret
 
 .replace:
+	cp $09 ; won: a boss and a bonus room have different songs
+	jr nz, .not_won
+	ld a, [wSong]
+	cp SONG_DKC2_BossBossaNova
+	ld a, SONG_DKC2_LevelComplete
+	ret z
+	ld a, $09
+.not_won:
 	cp $0a ; the last Kong is lost: each Kong has a song
 	jr nz, .look_up
 	ld a, [wKongs]

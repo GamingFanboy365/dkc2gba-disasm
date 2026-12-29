@@ -96,3 +96,5 @@ MACRO dkc2_sfx
 	ld a, SFX_DKC2_\1
 	ld [wSFXQueue + SFX_DKC2_\1_CH - 1], a
 ENDM
+
+	INCLUDE "dkc2/sound_rooms.inc"
