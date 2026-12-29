@@ -23,12 +23,12 @@ def paper(rom):
 def files_picture(rom):
     img = paper(rom)
     text = lambda *a, **k: shell_gba.draw_menu_text(rom, img, *a, **k)
-    text(None, 12, "SELECT SAVE SLOT", spacing=-1)
+    text(None, 10, "SELECT SAVE SLOT", spacing=-1)
     for i in range(3):
-        text(26, 38 + 20 * i, str(i + 1))
-    text(6, 120, "Erase")
-    text(54, 120, "Copy")
-    text(95, 120, "Options", spacing=-1)
+        text(26, 29 + 18 * i, str(i + 1))
+    text(30, 102, "Erase")          # two rows: the three words don't fit side by side with room for the cursor
+    text(102, 102, "Copy")
+    text(None, 121, "Options")
     return img
 
 

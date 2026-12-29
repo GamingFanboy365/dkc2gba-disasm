@@ -2,6 +2,7 @@
 INCLUDE "include/common.inc"
 IF DEF(DKC2)
 INCLUDE "dkc2/levels.inc"
+INCLUDE "dkc2/sprites.inc"
 ELSE
 DEF LEVEL_DATA_BANK    EQU $04
 DEF LEVEL_PALETTE_BANK EQU $80
@@ -2794,10 +2795,15 @@ DrawSpriteFrame::
 	ld e, a
 	ld a, [hli]
 	ld d, a
+IF DEF(DKC2)
+	call Dkc2_ReadTileCount
+	jp z, .done
+ELSE
 	ld a, [hli]
 	or a
 	jp z, .done
 	ld b, a
+ENDC
 	cp c
 	jr c, .got_tile_count
 	ld b, c
@@ -3092,8 +3098,12 @@ DrawSpriteFrame::
 	ld a, c
 	ld [de], a
 	inc e
+IF DEF(DKC2)
+	call Dkc2_GetSpriteAttr
+ELSE
 	ldh a, [hSpriteAttr]
 	add a, [hl]
+ENDC
 	ld [de], a
 	inc e
 .advance_attrs:
@@ -3152,8 +3162,12 @@ DrawSpriteFrame::
 	ld a, c
 	ld [de], a
 	inc e
+IF DEF(DKC2)
+	call Dkc2_GetSpriteAttr
+ELSE
 	ldh a, [hSpriteAttr]
 	add a, [hl]
+ENDC
 	ld [de], a
 	inc e
 .advance_flip_x_attrs:
@@ -3174,6 +3188,11 @@ AnimateObject::
 	ret nz
 	ld a, [$4000]
 	push af
+IF DEF(DKC2)
+	call Dkc2_GetAnimScript
+	jr .next_command
+	ds 7
+ELSE
 	ld a, $04
 	ld [rROMB0], a
 	ld hl, wObjects + OBJ_ANIM
@@ -3181,6 +3200,7 @@ AnimateObject::
 	ld a, [hli]
 	ld h, [hl]
 	ld l, a
+ENDC
 .next_command:
 	ld a, [hli]
 	ld e, a
@@ -3195,9 +3215,14 @@ AnimateObject::
 	ld [hli], a
 	ld [hl], d
 	pop hl
+IF DEF(DKC2)
+	call Dkc2_GetAnimPosition
+	ds 2
+ELSE
 	ld a, l
 	ld d, h
 	ld hl, wObjects + OBJ_ANIM
+ENDC
 	add hl, bc
 	ld [hli], a
 	ld a, d
@@ -3235,10 +3260,15 @@ AnimateObject::
 	jr .next_command
 
 .cmd_jump:
+IF DEF(DKC2)
+	jp Dkc2_JumpAnim
+	ds 2
+ELSE
 	ld a, [hli]
 	ld h, [hl]
 	ld l, a
 	jr .next_command
+ENDC
 
 .cmd_call:
 	ld a, [hli]
@@ -6874,7 +6904,11 @@ SpawnHUD::
 	ld [hl], LOW(HUD_PartnerIcon)
 	inc l
 	ld [hl], HIGH(HUD_PartnerIcon)
+IF DEF(DKC2)
+	ld a, PAL_DKC2_FUR
+ELSE
 	ld a, $02
+ENDC
 	ld hl, wObjects + OBJ_PALETTE
 	add hl, bc
 	ld [hl], a
@@ -10917,7 +10951,13 @@ State_FrontEnd::
 	jp RunFlowScript
 
 ENDC
+
+IF DEF(DKC2)
+INCLUDE "dkc2/sprites_home.inc"
+	ds $3f00 - @, $00
+ELSE
 	ds 366, $00 ; $3d92
+ENDC
 
 
 SFXCommandHandlers::

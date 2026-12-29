@@ -174,8 +174,8 @@ terrain. World 1 leaves about one bank and a half free.
   walls, the gap in the hull and the way behind it.
 - The start and star barrel of rooms 1-5, the start of 6 and of all bonus
   rooms.
-- `levels_check.py` on all twenty rooms: no wrong tile, but for one that came
-  a frame late in Lockjaw's Locker.
+- `levels_check.py` on all twenty rooms: no wrong tile, but in some runs
+  one that came a frame late in Lockjaw's Locker.
 
 ## Not done
 
