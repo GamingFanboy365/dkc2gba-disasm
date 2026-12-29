@@ -8,9 +8,9 @@ DEF TITLE_ROW_PALETTES EQU 32                      ; bytes: 4 palettes of 4 colo
 DEF TITLE_FADE_STEPS   EQU 8
 DEF TITLE_FADE_FRAMES  EQU 3                       ; frames per step
 DEF TITLE_FADE_BYTES   EQU TITLE_ROWS * TITLE_ROW_PALETTES
-DEF TITLE_OBJ_SPRITES  EQU 10                      ; "PRESS START"
-DEF TITLE_OBJ_X        EQU 40 + 8
-DEF TITLE_OBJ_Y        EQU 122 + 16
+DEF TITLE_LETTERS      EQU 5                       ; "PRESS", which turns into "START" and back
+DEF TITLE_LETTER_X     EQU 24 + 8
+DEF TITLE_LETTER_Y     EQU 122 + 16
 
 ; No objects exist on this screen, so their memory is free.
 DEF wShellRowPalettes  EQU wObjects                ; palettes of all rows at the current brightness
@@ -56,7 +56,7 @@ ShellTitle_Init::
 	call HDMACopy
 	ld de, ShellTitleObjPalette
 	ld hl, wOBJPalettesOut
-	ld bc, 8
+	ld bc, 16
 	call CopyBytes
 	call UploadOBJPalettes
 	xor a
@@ -87,9 +87,9 @@ ShellTitle_Init::
 ShellTitle_Update::
 	ld a, [wTitleStep]
 	or a
-	jr z, .fade_in
+	jp z, .fade_in
 	dec a
-	jr z, .wait_button
+	jp z, .wait_button
 ; fade out
 	call .fade_timer
 	ret nz
@@ -119,10 +119,10 @@ ShellTitle_Update::
 	inc a
 	ld [wTitleBrightness], a
 	cp TITLE_FADE_STEPS
-	jr nz, ShellTitle_SetBrightness
+	jp nz, ShellTitle_SetBrightness
 	ld hl, wTitleStep
 	inc [hl]
-	jr ShellTitle_SetBrightness
+	jp ShellTitle_SetBrightness
 
 .fade_timer:
 	ld hl, wTitleTimer
@@ -134,34 +134,95 @@ ShellTitle_Update::
 	ret
 
 .wait_button:
+; As in the first game: 8 steps of 8 frames for each word, 3 to read it and 5 in which the letters turn, while a
+; light passes over them.
 	ld hl, wTitleTimer
 	inc [hl]
-	bit 5, [hl]
-	jr nz, .no_text
+	ld a, [hl]
+	rrca
+	rrca
+	rrca
+	and $0f
+	ld c, a                                    ; bit 3: START
+	and $07
+	sub 3
+	ld b, a                                    ; the letter that shines
+	jr c, .words
+	add a, a
+	ld e, a
+	ld d, 0
+	ld hl, ShellTitleTurning
+	add hl, de
+	ld a, [hli]
+	ld d, a                                    ; tile of the left half
+	ld e, [hl]                                 ; attributes
 	ld hl, wShadowOAM
 	ld c, 0
-.next_sprite:
-	ld a, TITLE_OBJ_Y
+.next_turning:
+	ld a, c
+	cp b
+	ld a, e
+	jr nz, .no_light
+	inc a                                      ; the lighter palette
+.no_light:
+	push de
+	ld e, a
+	call .letter
+	pop de
+	jr nz, .next_turning
+	jp .check_button
+
+.words:
+	ld de, ShellTitleWords
+	bit 3, c
+	jr z, .got_word
+	ld de, ShellTitleWords + TITLE_LETTERS
+.got_word:
+	ld hl, wShadowOAM
+	ld c, 0
+.next_letter:
+	ld a, [de]
+	inc de
+	push de
+	ld d, a
+	ld e, 0
+	call .letter
+	pop de
+	jr nz, .next_letter
+	jp .check_button
+
+; two sprites. c: which letter, counted on; d: tile of the left half, e: attributes; returns z after the last one
+.letter:
+	ld a, TITLE_LETTER_Y
 	ld [hli], a
 	ld a, c
 	add a, a
+	add a, c
 	add a, a
 	add a, a
-	add a, TITLE_OBJ_X
+	add a, a                                   ; 24 pixels each
+	add a, TITLE_LETTER_X
 	ld [hli], a
-	ld a, c
-	add a, a
+	push af
+	ld a, d
 	ld [hli], a
-	xor a
+	ld a, e
+	ld [hli], a
+	ld a, TITLE_LETTER_Y
+	ld [hli], a
+	pop af
+	add a, 8
+	ld [hli], a
+	ld a, d
+	xor 2                                      ; the other half
+	ld [hli], a
+	ld a, e
 	ld [hli], a
 	inc c
 	ld a, c
-	cp TITLE_OBJ_SPRITES
-	jr nz, .next_sprite
-	jr .check_button
+	cp TITLE_LETTERS
+	ret
 
-.no_text:
-	call ClearOAM
 .check_button:
 	ldh a, [hJoyPressed]
 	and $0d                                    ; A, Select or Start
@@ -174,6 +235,13 @@ ShellTitle_Update::
 	xor a
 	ld [wTitleTimer], a
 	ret
+
+ShellTitleTurning:
+	db 28, 0,  32, 0,  36, 0,  34, $20,  30, $20 ; tile, attributes ($20: mirrored)
+
+ShellTitleWords:                                   ; tiles of the letters
+	db 8, 16, 4, 20, 20                        ; PRESS
+	db 20, 24, 0, 16, 24                       ; START
 
 ; a: brightness, 1 to TITLE_FADE_STEPS
 ShellTitle_SetBrightness:

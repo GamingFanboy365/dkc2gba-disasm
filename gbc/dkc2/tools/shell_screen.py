@@ -102,8 +102,9 @@ def _fit_group(t, npal, rng, tries, rounds=10, weight=None):
 
 
 def _draw(a, pal, which, dither):
-    """Colour numbers of every pixel; a is 0..31, which: palette by tile (rows, columns)."""
+    """Colour numbers of every pixel; a is 0..31, which: palette by tile (rows, columns); dither may be an array."""
     h, w = a.shape[:2]
+    dither = np.broadcast_to(dither, (h, w))
     out = np.zeros((h, w), int)
     work = a.astype(float).copy()
     q = np.round(pal)
@@ -113,8 +114,8 @@ def _draw(a, pal, which, dither):
             v = np.clip(work[y, x], 0, 31)
             i = int((((c - v) * WEIGHT) ** 2).sum(1).argmin())
             out[y, x] = i
-            if dither:
-                e = (v - c[i]) * dither
+            if dither[y, x]:
+                e = (v - c[i]) * dither[y, x]
                 s = 1 if y % 2 == 0 else -1
                 for dx, dy, f in ((s, 0, 7 / 16), (-s, 1, 3 / 16), (0, 1, 5 / 16), (s, 1, 1 / 16)):
                     if 0 <= x + dx < w and y + dy < h:

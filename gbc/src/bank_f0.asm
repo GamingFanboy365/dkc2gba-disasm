@@ -2918,7 +2918,11 @@ PictureWidths::
 	db $14, $14, $14, $14, $14
 
 PictureTable::
+IF DEF(DKC2)
+	picture ShellModeMap, ShellModePalettes, ShellModeTiles ; 0
+ELSE
 	picture PictureMap_000, PicturePalettes_00, BGTiles_Picture000 ; 0
+ENDC
 	picture PictureMap_001, PicturePalettes_01, BGTiles_Picture001 ; 1
 	picture PictureMap_002, PicturePalettes_02, BGTiles_Picture002 ; 2
 	picture PictureMap_003, PicturePalettes_03, BGTiles_Picture003 ; 3
@@ -3265,6 +3269,15 @@ SpriteLayoutUnused_SpriteAnim01::
 	db $08, $00
 	db $08, $00
 
+IF DEF(DKC2)
+SpriteAnim00::
+	db (.attr - .pos) / 2, BANK(ShellModeKongTiles), HIGH(ShellModeKongTiles), LOW(ShellModeKongTiles), HIGH(.pos), LOW(.pos), HIGH(.attr), LOW(.attr)
+.pos:
+	INCBIN "build/gen/shell/mode_dk.pos"
+.attr:
+	INCBIN "build/gen/shell/mode_dk.attr"
+	ds $5cc5 - @, $00
+ELSE
 SpriteAnim00::
 	db 17, BANK(FESprites_SpriteAnim00), HIGH(FESprites_SpriteAnim00), LOW(FESprites_SpriteAnim00), HIGH(SpriteLayout_SpriteAnim00), LOW(SpriteLayout_SpriteAnim00), HIGH(SpriteAttrs_SpriteAnim00), LOW(SpriteAttrs_SpriteAnim00) ; sprites, tiles, layout, attributes; variant 0
 
@@ -3290,6 +3303,7 @@ SpriteLayout_SpriteAnim00::
 SpriteAttrs_SpriteAnim00::
 	db $07, $02, $02, $02, $02, $02, $02, $02, $02, $02, $01, $02, $00, $01, $03, $01
 	db $00
+ENDC
 
 SpriteAnim02_FunkyBomberTitle::
 	db 10, BANK(FunkyBomberTitle), HIGH(FunkyBomberTitle), LOW(FunkyBomberTitle), HIGH(SpriteLayout_SpriteAnim02_FunkyBomberTitle_1), LOW(SpriteLayout_SpriteAnim02_FunkyBomberTitle_1) ; sprites, tiles, layout; variant 0 (English)
