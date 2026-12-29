@@ -2,7 +2,7 @@
 """Turns rooms of Donkey Kong Country 2 (GBA) into levels for the GBC engine: levels_convert.py outdir room...
 
 Writes to outdir (docs/levels.md describes the formats):
-  bank_BB.bin, levels_banks.inc                 contents of the ROM banks with tiles, blocks, terrain and packed maps
+  bank_BBB.bin, levels_banks.inc                contents of the ROM banks with tiles, blocks, terrain and packed maps
   levels_rooms.inc                              everything else: palettes, map headers, camera regions, starts
   room_NNN.json                                 the room for other converters: sizes, starts, zones, ground
   check_NNN.png                                 the level as it will look, with its ground drawn in, to look at
@@ -25,8 +25,11 @@ from lzcomp import compress  # noqa: E402
 BANK = 0x4000
 LOOK = "--look"  # option: as if there were 256 more banks, to see what rooms look like and need
 # banks for tiles, blocks, terrain and maps
-RUNS = [(0xCD, 0xDF), (0x76, 0x7D), (0x90, 0x9F), (0x81, 0x8A), (0xB0, 0xCB), (0xA4, 0xAE), (0xE0, 0xEB)]
+RUNS = [(0xCD, 0xDF), (0x76, 0x7D), (0x90, 0x9F), (0x81, 0x8A), (0xB0, 0xCB), (0xA6, 0xAE), (0xE0, 0xEB)]
 WINDOW = 24, 21                         # tiles kept in VRAM around the screen (levels.inc)
+HIGH = "--8mib"  # option: a ROM of 8 MiB, where all rooms but those of LOW_ROOMS are in the upper half
+UPPER_HALF = 0x100, 0x1FF
+LOW_ROOMS = set(range(1, 7)) | set(range(65, 81))
 PLACES = 255                            # VRAM tiles for them in each VRAM bank
 MAX_TILES = 4095
 LIMITS = 0.9, 1.3, 1.9, 2.7, 4          # how much alike two tiles must be to become one; the first that gives few enough
@@ -300,8 +303,10 @@ class Space:
         self.runs = [[a, bytearray(), b + 1 - a] for a, b in RUNS]
         self.names = {}
 
-    def put(self, data, align, what, one_bank=False):
+    def put(self, data, align, what, one_bank=False, high=False):
         for first, buf, banks in self.runs:
+            if high != (first == UPPER_HALF[0]):
+                continue
             at = -(-len(buf) // align) * align
             if one_bank and at % BANK + len(data) > BANK:
                 at = -(-at // BANK) * BANK
@@ -315,7 +320,7 @@ class Space:
         for first, buf, _ in self.runs:
             for k in range(0, len(buf), BANK):
                 b = first + k // BANK
-                name = "bank_%02x.bin" % b
+                name = "bank_%03x.bin" % b
                 open(os.path.join(out, name), "wb").write(bytes(buf[k:k + BANK]))
                 lines.append('SECTION "DKC2 levels %02x", ROMX[$4000], BANK[$%02x]\n\tINCBIN "%s/%s"\n' % (b, b, REL, name))
         return lines
@@ -345,27 +350,32 @@ def heated(colour, step):
 
 
 def main():
-    out, rooms = sys.argv[1], [int(a) for a in sys.argv[2:] if a != LOOK]
-    if LOOK in sys.argv:
-        RUNS[:] = [(0x100, 0x1FF)]
+    out, rooms = sys.argv[1], [int(a) for a in sys.argv[2:] if a not in (LOOK, HIGH)]
+    if HIGH in sys.argv or LOOK in sys.argv:
+        RUNS.append(UPPER_HALF)
     os.makedirs(out, exist_ok=True)
     space = Space()
     text, waters = [], []
     with ProcessPoolExecutor(3) as pool:
         groups = [g for some in pool.map(make_themes, themes(rooms)) for g in some]
     levels = sorted((lv for g in groups for lv in g.levels), key=lambda lv: lv.n)
+    for g in groups:
+        g.high = LOOK in sys.argv or HIGH in sys.argv and not {lv.n for lv in g.levels} & LOW_ROOMS
     # terrain types: as many rooms as fit share a bank. A split room has two, one after the other
-    banks, pairs = [], []
+    banks, pairs, half = [], [], {}
     for lv in sorted(levels, key=lambda lv: not lv.split):
         lv.banks = []
         for types in lv.parts():
             for b in [] if lv.split else banks:
+                if half[id(b)] != lv.theme.high:
+                    continue
                 new = [t for t in types if t not in b]
                 if len(b) + len(new) <= 255:
                     break
             else:
                 b, new = {}, types
                 banks.append(b)
+                half[id(b)] = lv.theme.high
             for t in new:
                 b[t] = len(b)
             lv.banks.append(b)
@@ -374,13 +384,13 @@ def main():
     where = {}
     for some in pairs + [[b] for b in banks if not any(b is c for p in pairs for c in p)]:
         data = b"".join(leveldata.to_rom("terrain", b"".join(b).ljust(BANK, b"\0")) for b in some)
-        first = space.put(data, BANK, "terrain")[0]
+        first = space.put(data, BANK, "terrain", high=half[id(some[0])])[0]
         for k, b in enumerate(some):
             where[id(b)] = first + k
     print("terrain types: %d banks" % len(banks))
     for g in sorted(groups, key=lambda g: -len(g.tiles)):
-        g.tile_at = space.put(g.tiles, 16, "tiles of room %d" % g.levels[0].n)
-        g.block_at = space.put(g.blocks, 32, "blocks of room %d" % g.levels[0].n)
+        g.tile_at = space.put(g.tiles, 16, "tiles of room %d" % g.levels[0].n, high=g.high)
+        g.block_at = space.put(g.blocks, 32, "blocks of room %d" % g.levels[0].n, high=g.high)
         print("rooms %s: %d tiles, %d blocks" % (", ".join(str(lv.n) for lv in g.levels), len(g.tiles) // 16 - 1,
                                                  len(g.blocks) // 32))
     for lv in levels:
@@ -388,7 +398,7 @@ def main():
         lv.block_base = block_at // 32
         name = "Room%03d" % lv.n
         layers = lv.layers(block_at // 32)
-        map_bank, map_at = space.put(b"".join(layers), 1, "map of room %d" % lv.n, True)
+        map_bank, map_at = space.put(b"".join(layers), 1, "map of room %d" % lv.n, True, lv.theme.high)
         lv.map_size = sum(map(len, layers))
         text.append("DKC2_Palettes%s::" % name)
         for p in lv.pals:
@@ -399,13 +409,13 @@ def main():
             text.append("\trgb " + ", ".join("%d, %d, %d" % c for c in colours))
         text.append("")
         text.append("DKC2_MapHeader%s::\n\tdb $%02x, $%02x, $%02x ; bank of the blocks, of the terrain, flags" % (
-            name, block_bank, where[id(lv.banks[0])], lv.flags))
+            name, block_bank & 255, where[id(lv.banks[0])] & 255, lv.flags | lv.theme.high << 7))
         text.append("\tdw %d, wWRAMX + %d * %d ; blocks across, end of a map layer" % (
             lv.width // 32, lv.width // 32, lv.height // 32))
         text.append("\tdw DKC2_CameraRegions%s\n\tdb $%02x ; tiles: bank, number of the first in it\n\tdw %d" % (
-            name, tile_bank, tile_at // 16))
+            name, tile_bank & 255, tile_at // 16))
         text.append("\tdb $%02x ; the map's layers: bank, block numbers low, high, terrain\n\tdw $%04x, $%04x, $%04x" % (
-            (map_bank,) + tuple(0x4000 + map_at + sum(map(len, layers[:k])) for k in range(3))))
+            (map_bank & 255,) + tuple(0x4000 + map_at + sum(map(len, layers[:k])) for k in range(3))))
         water = lv.water()
         text.append("\tdw %s ; water\n\tdb %d ; columns whose terrain is in the bank after the other's\n" % (
             "DKC2_Water" + name if water else "0", lv.split))

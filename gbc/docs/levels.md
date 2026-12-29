@@ -2,8 +2,8 @@
 
 `dkc2/tools/levels_convert.py outdir room...` turns rooms of the GBA game into
 levels for the engine. `dkc2/levels.mk` runs it for the rooms in
-`LEVELS_ROOMS`: World 1's six levels (1-6) and their bonus and warp rooms
-(65-67, 69-79). Everything it makes goes to `build/gen/levels/`.
+`LEVELS_ROOMS`: the levels of worlds 1 and 2 (1-12) and their bonus and warp
+rooms. Everything it makes goes to `build/gen/levels/`.
 
 | File | Holds |
 |---|---|
@@ -195,10 +195,9 @@ Clapper, a seal, cools it. As on the GBA (`LavaLagoonFx_Draw`):
 - The colours follow in 8 steps (`heated` in the converter): 12/16 of the GBA's
   orange over 4/16 of the picture when hot, those of other water when cool.
 
-**The Clapper is not made yet**, and without him the level cannot be crossed. So
-`WATER_WITHOUT_CLAPPER` in `levels.inc` is 1: the water starts cool and stays
-so. Set it to 0 when he is there. The warp room 88 looks hot but does not hurt,
-on the GBA too.
+`WATER_WITHOUT_CLAPPER` in `levels.inc` set to 1 makes the water start cool and
+stay so, to try the level without him. The warp room 88 looks hot but does not
+hurt, on the GBA too.
 
 ## How the picture is made
 
@@ -226,7 +225,10 @@ come near. `UpdateMapScroll` keeps a window of 24x21 tiles around the screen:
   numbers them so that no window needs more than 255 in either, and stops if
   that fails. World 1 needs at most 238.
 - Tiles are copied in VBlank by general DMA, and by HBlank DMA if there are
-  too many or time is left. The map cells follow in the next VBlank.
+  too many or time is left. The map cells follow in the next VBlank. Two tiles
+  of each VRAM bank may wait for that VBlank too, but only once: one with a new
+  row and column has no time left for them, and at full speed that is nearly
+  every one.
 
 The map lies in WRAM banks 1 to 3 (block number low, high, terrain type), row
 after row, as wide as the room is. WRAM bank 7 has the address of every row.
@@ -237,7 +239,7 @@ RAM: $C380-$C3FF, for the water $C350-$C36D, and WRAM banks 5, 6 and 7 while a
 level runs.
 
 Map header, 22 bytes: bank of the blocks, bank of the terrain types, flags
-(bit 0: higher than 512 pixels); blocks across, end of a map layer; camera
+(bit 0: higher than 512 pixels, bit 7: banks $100 and up, see ROM); blocks across, end of a map layer; camera
 regions; bank and first number of the tiles; bank of the packed map, addresses
 of its layers of block numbers low, high, and of terrain; water table (bank
 $57); number of columns with the second terrain bank. A block
@@ -263,6 +265,13 @@ in the next cell, where there is nothing: `GetTerrainUnderObject` then looks at
 the last rows of the cell above too. Without that the Kong fell through some
 rigging and planks, such as Mainbrace Mayhem's at 270,1887.
 
+Where a wall (steeper than `WALL`) goes up from the ground, `clear_feet` lets the
+ground go on flat below its first 13 pixels. With the GBA's slope down to the
+foot a slow Kong was lifted onto the wall's first pixels, where the engine lets
+him neither walk nor jump: at the first wall of Red-Hot Ride he stood fast after
+150 pixels. The height of the walls is unchanged. This concerns rooms 1, 3, 4, 7,
+9, 10, 67, 75 and 76.
+
 ## Camera
 
 How the view follows the Kong is the first game's code, unchanged. The rooms
@@ -285,6 +294,11 @@ Left out, because the first game's camera never does this:
 | 4 | zone at x 1266-1430, y 674-820: the same with the zone's top, he cannot swim back up | the same |
 | 2, 5, 6 | `camera_free` zones, where the camera shapes do not count | nothing is lost: 2 and 5 have no shapes, and 6 is open at the top |
 
+In Squawks's Shaft (11) the GBA holds the view inside the shaft (x 144-410,
+y 1206-2548) with zones of type 22; ours follows the Kong. So the left ends of
+two platforms come into view that the GBA never shows and does not paint:
+`UNPAINTED` in `levels_gba.py` adds them.
+
 Compared with `dkc.gbc` in one run of each game (position of the Kong on the
 screen, frame by frame, away from the limits):
 
@@ -299,8 +313,8 @@ screen, frame by frame, away from the limits):
 ## ROM
 
 Banks: $CC data; part of $57 the water; tiles, blocks, terrain and maps in
-`RUNS` of `levels_convert.py`: $76-$7D, $81-$8A, $90-$9F, $A4-$AE, $B0-$CB,
-$CD-$DF and $E0-$EB, 104 banks. Most of them held the first game's
+`RUNS` of `levels_convert.py`: $76-$7D, $81-$8A, $90-$9F, $A6-$AE, $B0-$CB,
+$CD-$DF and $E0-$EB, 102 banks. Most of them held the first game's
 levels, which are left out of this build (`IF !DEF(DKC2)`), with the part of
 bank $04 that names them: level table, entrances, level descriptions, map
 headers. $EC is kept for the maps, $A2 has the rooms' lists of objects.
@@ -309,31 +323,85 @@ headers. $EC is kept for the maps, $A2 has the rooms' lists of objects.
 looking for space in the ROM; `check_NNN.png` in the directory shows the
 picture with the grounds, the last line how many banks they take.
 
-What each world takes, in banks of 16 KB, main levels with bonus and warp
-rooms:
+### All worlds
 
-| World | Banks | |
+Measured with the converter on the rooms of all worlds (levels, bonus and warp
+rooms; not the shops, maps, race courses and dogfights), in banks of 16 KB:
+
+| World | Tiles | Blocks | Packed maps | Terrain | All |
+|---|---|---|---|---|---|
+| 1 | 17.3 | 15.2 | 1.3 | 3.7 | 37.5 |
+| 2 | 14.9 | 14.2 | 1.4 | 4.2 | 34.7 |
+| 3 | 16.2 | 20.7 | 2.0 | 4.1 | 43.0 |
+| 4 | 9.7 | 21.3 | 2.4 | 3.5 | 36.9 |
+| 5 | 12.2 | 21.0 | 2.3 | 5.0 | 40.5 |
+| 6 | 7.1 | 14.2 | 2.1 | 6.7 | 30.1 |
+| 7 and Lost World | 17.8 | 19.3 | 2.1 | 6.4 | 45.6 |
+| all | 95 | 126 | 14 | 34 | 268 |
+
+Worlds 3 to 7 are without their far backgrounds here. World 2 grew by 38% with
+them; if the others do too (a guess), 74 banks more, about 340. Gaps where
+something does not fit into the rest of a run come on top: worlds 1 and 2 take 74
+banks instead of 72. The levels have 102 banks of the ROM of 4 MiB, and 28 of
+them are free.
+
+What could be saved:
+
+| Way | Saves | Costs |
 |---|---|---|
-| 1 | 38.8 | in the game |
-| 2 | 37 | in the game; 27 without its far backgrounds |
-| 3 | 44 | without; room 16 is a guess |
-| 4 | 52 | without; rooms 20-23 are guesses |
-| 5 | 49 | without; room 28 is a guess |
-| 6 | 32 | without |
-| 7 and Lost World | 53 | without; rooms 40, 44 and 158-161 are guesses |
-| all | 306 | more than the 256 of a 4 MiB ROM |
+| the same tile once for the rooms of a theme | nothing more | done already; 0.3 where a theme had to be split |
+| the same tile once for a world | 7.8 | tile numbers beyond 4095 in a cell |
+| the same tile once for all worlds | 14.8 | the same |
+| tiles that are mirror images of others | 9.4 | 2 bits per cell, and none is free |
+| tiles nearly alike, one step coarser (1.3) | 1% (measured in world 2) | can be seen |
+| blocks of 4 numbers of quarters (16x16 pixels) | 45.3 | one more lookup for every 2 cells of the window: about 6% of a frame while scrolling both ways (estimate) |
+| terrain packed, unpacked when the room starts | 19 | 24-30 KB of RAM in the largest rooms, up to 0.21 s |
+| blocks packed the same way | 24 | 55-91 KB of RAM, 0.35-0.53 s |
+| tiles packed | 17 | up to 64 KB of RAM |
 
-The levels of worlds 3 to 7 will take more with their backgrounds: World 2 grew
-by 38%.
+Terrain cannot go to WRAM: all of its banks are taken while a level runs (1-3
+map, 4 objects, 5-7 tiles and rows). The cartridge has 8 KB of save RAM, in use.
+The maps are packed already; unpacking takes 0.05 s in the largest rooms of
+worlds 1 and 2 and 0.11 s in Rickety Race (counted from the code's cycles at
+double speed, like the other times).
 
-Worlds 1 and 2 leave 28 of the 104 banks ($B6-$CB in part, $A4-$AE, $E0-$EB): a
-part of World 3, if enemies, music and pictures of later worlds need none of it.
+All of this together leaves about 165 banks without the backgrounds (of 102): too
+much for 4 MiB. So the way is **a ROM of 8 MiB**; the quarters are the next thing to
+do if that gets tight too (102 + 256 banks for about 340 and the gaps).
 
-More could be freed: in banks $0B, $0C, $06 and $80 the first game's object lists,
-camera regions and object palettes of levels are named by nothing any more.
+### `make dkc2 LEVELS_8MIB=1`
 
-All worlds need a ROM of 8 MiB, or much plainer pictures. The MBC5 can address
-512 banks, but the engine writes only the low 8 bits of a bank number.
+makes a ROM of 8 MiB with world 2's rooms in banks $100 and up, as a trial.
+Without it the ROM is byte for byte the one from before the switch.
+
+- The bank's ninth bit is a register of its own (`rROMB1`). Bit 7 of the flags in
+  a map header says that the room's tiles, blocks, terrain and maps are all in
+  the upper half; `LoadMap` keeps it in `wLevelHalf`.
+- Only `levels_rom0.inc` and `levels_terrain.inc` read these: the unpacking in
+  `LoadMap`, `GetBlock`, the two that copy tiles and `GetTerrainUnderObject`. They
+  set the bit after mapping the bank (`level_half`) and clear it before they end
+  (`low_half`).
+- So `rst_farcall`, bank numbers of one byte and `ld a, [$4000]` stay as they are
+  everywhere else. The interrupts of a level (OAM, water) map no bank. One that
+  does would have to clear the bit and put it back.
+- Code, objects, sprites, music and the headers in $CC must stay below $100.
+- `rgblink` and `rgbfix` need no options (the header says 8 MiB, $08); `gbrun`
+  (mGBA) runs it. Not tried on a real cartridge: whether the one to be used can
+  take 8 MiB has to be looked up.
+- Checked: rooms 1, 4 and 7 to 12 with `levels_check.py`: no wrong tile, and it
+  names the same steep places for the ground as without the switch (which of them
+  it names in room 7 changes with a single frame's delay, in both). Speed in six
+  levels: at most 1 frame of 1180 lost.
+
+For all worlds change `LOW_ROOMS` in `levels_convert.py`: these rooms stay in the
+lower half. Worlds 1 and 2 fit there and leave 28 banks. It will be tight: with
+backgrounds worlds 3 to 7 want about 270 banks by the guess above, before gaps,
+and 256 + 28 are there. So world 3 may have to be shared out between the halves,
+or the quarters be made.
+
+More could be freed below $100: in banks $0B, $0C, $06 and $80 the first game's
+object lists, camera regions and object palettes of levels are named by nothing
+any more.
 
 Rooms the converter stops at: more than 4096 blocks in Hornet Hole (20),
 Target Terror (21), Bramble Scramble (22), Rickety Race (23), Haunted Hall
@@ -410,9 +478,23 @@ their level numbers are in `port.md`. Checked:
   else in these rooms' own data hurts: zones of type 20, which seem to be the
   brambles of later worlds, do not occur in worlds 1 and 2.
 
-Missing: the objects World 1 does not have (`build/gen/objects/report.txt` lists
-them per room). Hot-Head Hop cannot be crossed without the crocodile heads: its
-star barrel shoots the Kong out over the lava to where the first one swims. The
-sizzle when a Kong falls into the lava is not made. How high the volcano stands
+### Can they be crossed?
+
+Tried on the way from start to goal, piece by piece: a search program puts Diddy
+at one place of the way and looks for keys that take him to the next, blinking,
+so that enemies and hot water do not end the try. That the level can be played
+through in one go is not shown by this. Hot-Head Hop (7) was not part of it.
+
+| Room | Result |
+|---|---|
+| 8 Kannon's Klaim | all 45 pieces, each barrel a piece of its own. From the arrow barrel at 349,1209 LEFT has to be held from the shot on: he then lands 2 pixels inside the end of the platform (196-262,1212) |
+| 9 Lava Lagoon | all pieces, with the water set to the height it has there by then. From one Clapper to the next he has to swim 480 to 1850 pixels (measured along the way that was tried). Holding the run button (2.2 pixels a frame) that is always within the time the water is harmless (cool, then 256 frames warming up). Without it (1.1) the time is too short from 1541,1194 to 1639,824 and from 307,715 to 794,402, and 12 frames short from 1550,427 to the goal. Computed, not swum in one go |
+| 10 Red-Hot Ride | all gaps, on the balloons. Over a steam jet he has to wait until the balloon is up again; between two jets it sinks more than it rises. Sizes and speeds of balloon and steam are the GBA's |
+| 11 Squawks's Shaft | up to the crate at 246,2705 piece by piece; from there Squawks carried him to the sign at 250,232 in 1400 frames and he walked to the goal, in one go (blinking). Without Squawks y 2316 is the highest place. The goal counts only when he lands on it from above |
+
+No place is out of reach because of ground, walls or the height of the first
+game's jump.
+
+The sizzle when a Kong falls into the lava is not made. How high the volcano stands
 behind the levels is a guess (`LAVA_EDGE`), the GBA moves its three layers at
 different speeds.

@@ -65,6 +65,7 @@ WriteScrollEdges::
 	ld e, a
 	or HIGH(wUploads)
 	ld h, a
+	level_half
 	ld d, HIGH(wUploadHead)
 	ld a, LOW(wUploadTail)
 	add a, e
@@ -90,6 +91,7 @@ WriteScrollEdges::
 .uploaded:
 	ld a, l
 	ld [de], a
+	low_half
 	ret
 
 .write_column:
@@ -201,6 +203,7 @@ FlushTiles::
 	ld e, a
 	or HIGH(wUploads)
 	ld h, a
+	level_half
 	ld d, HIGH(wUploadHead)
 	ld a, LOW(wUploadHead)
 	add a, e
@@ -245,6 +248,7 @@ FlushTiles::
 .done:
 	ld a, l
 	ld [de], a
+	low_half
 	ret
 
 
@@ -256,15 +260,29 @@ UpdateMapScroll::
 	jr z, .no_water
 	rst_farcall Water_Tick
 .no_water:
+	; tiles that are still waiting from the frame before: a VBlank with new cells has no time for them
+	ld hl, wUploadHead
+	ld a, [hli]
+	ld b, [hl]
+	inc l                           ; wUploadTail
+	sub [hl]
+	ld c, a
+	inc l
+	ld a, b
+	sub [hl]
+	or c
+	push af
 	call MoveWindow
+	pop af
+	ld c, $01
+	jr nz, FlushTiles.leave_some    ; they would be seen missing if they waited longer
 	; copy the new tiles now if there is time left in the frame, otherwise only those that the next VBlank is too short for
 	ldh a, [rLY]
 	cp $60
-	ld c, $01
 	jr c, .copy
 	ld c, 4 * 2 + 1
 .copy:
-	jp FlushTiles.leave_some
+	jr FlushTiles.leave_some
 
 
 MoveWindow::
@@ -527,7 +545,11 @@ WalkCells::
 	ldh [rSVBK], a
 	ld hl, wWalkCount
 	dec [hl]
+IF DEF(LEVELS_8MIB)
+	jr z, .done
+ELSE
 	ret z
+ENDC
 	ld hl, wWalkStep
 	ld a, e
 	add a, [hl]
@@ -550,6 +572,12 @@ WalkCells::
 	inc [hl]
 	jp WalkCells
 
+IF DEF(LEVELS_8MIB)
+.done:
+	low_half
+	ret
+ENDC
+
 
 ; Points de at the cell wWalkX, wWalkY of its block and maps the block's bank
 GetBlock::
@@ -566,6 +594,7 @@ GetBlock::
 	ldh a, [hMapBlockBank]
 	add a, h
 	ld [rROMB0], a
+	level_half
 	ld a, b                         ; de = $4000 + 32 * (block modulo 512)
 	rrca
 	ld a, c
@@ -816,7 +845,17 @@ GetWindowTarget::
 	ret
 
 
-; hl = map header (in LEVEL_DATA_BANK): block bank, terrain bank, flags, blocks across, end of a layer in WRAM, camera
+IF DEF(LEVELS_8MIB)
+; The end of GetTerrainUnderObject; there is no more room next to it
+EndTerrainUnderObject::
+	low_half
+	pop af
+	ld [rROMB0], a
+	ret
+ENDC
+
+
+; hl = map header (in LEVEL_DATA_BANK): block bank, terrain bank, flags (bit 7: all in banks $100-$1ff), blocks across, end of a layer in WRAM, camera
 ; regions, first tile (bank, number), bank of the map layers, the three layers, water table, terrain split
 LoadMap::
 	push hl
@@ -840,6 +879,14 @@ LoadMap::
 	ld a, [hli]
 	ldh [hMapTerrainBank], a
 	ld a, [hli]
+IF DEF(LEVELS_8MIB)
+	ld b, a
+	rlca
+	and $01
+	ld [wLevelHalf], a
+	ld a, b
+	and $7f
+ENDC
 	ldh [hMapFlags], a
 	ld a, [hli]
 	ld c, a
@@ -898,10 +945,12 @@ LoadMap::
 	ld d, a
 	ld a, c
 	ld [rROMB0], a
+	level_half
 	push hl
 	ld hl, wWRAMX
 	call Decompress
 	pop hl
+	low_half
 	ld a, LEVEL_DATA_BANK
 	ld [rROMB0], a
 	pop bc

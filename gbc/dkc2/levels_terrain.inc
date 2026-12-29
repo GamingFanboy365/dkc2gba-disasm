@@ -8,6 +8,7 @@ GetTerrainUnderObject::
 	push af
 	ldh a, [hMapTerrainBank]
 	ld [rROMB0], a
+	level_half
 	ld a, WRAM_MAP_ROWS
 	ldh [rSVBK], a
 	ld hl, wObjects + OBJ_Y
@@ -201,6 +202,10 @@ GetTerrainUnderObject::
 	add hl, bc
 	ld [hli], a
 	ld [hl], d
+IF DEF(LEVELS_8MIB)
+	jp EndTerrainUnderObject
+ELSE
 	pop af
 	ld [rROMB0], a
 	ret
+ENDC

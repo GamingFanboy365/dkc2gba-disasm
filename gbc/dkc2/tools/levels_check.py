@@ -47,9 +47,10 @@ class Map:
         self.d = rom.d
         h = rom.at(*rom.sym["DKC2_MapHeaderRoom%03d" % n])
         f = self.d[h:h + 19]
-        self.blocks, self.wide = f[0], f[3] | f[4] << 8
-        self.tiles = f[9] * 0x4000 + 16 * (f[10] | f[11] << 8)
-        self.low, self.high = (decompress(self.d, rom.at(f[12], f[k] | f[k + 1] << 8)) for k in (13, 15))
+        half = f[2] >> 7 << 8               # LEVELS_8MIB: banks $100-$1ff
+        self.blocks, self.wide = f[0] | half, f[3] | f[4] << 8
+        self.tiles = (f[9] | half) * 0x4000 + 16 * (f[10] | f[11] << 8)
+        self.low, self.high = (decompress(self.d, rom.at(f[12] | half, f[k] | f[k + 1] << 8)) for k in (13, 15))
         self.low, self.high = (x[0] if isinstance(x, tuple) else x for x in (self.low, self.high))
 
     def cell(self, x, y):
@@ -89,7 +90,7 @@ def check(rom, room, info, seed=0, stops=30, speed=6):
             ty = min(ty, low - 16)
             y = min(y + max(-speed, min(speed, ty - y)), low - 16)
             script.append("poke wPlayer+0x14 %02X%02X\npoke wPlayer+0x1d %02X%02X\nrun 1" % (
-                x & 255, x >> 8, y & 255, y >> 8) + ROOM)
+                x & 255, x >> 8, y & 255, y >> 8))
             count += 1
             if count % 7 == 0:
                 script.append("poke wPlayer+0x30 FF")  # blinking: nothing hurts him
