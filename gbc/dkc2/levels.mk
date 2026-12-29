@@ -1,6 +1,7 @@
 # DKC2's levels: tiles, maps, ground (docs/levels.md)
-# World 1: its six levels, then their bonus and warp rooms
-LEVELS_ROOMS := 1 2 3 4 5 6 65 66 67 68 69 70 71 72 73 74 75 76 77 78 79 80
+# Worlds 1 and 2: six levels each, then their bonus and warp rooms
+LEVELS_ROOMS := 1 2 3 4 5 6 65 66 67 68 69 70 71 72 73 74 75 76 77 78 79 80 \
+	7 8 9 10 11 12 81 82 83 84 85 86 87 88 89 90 91 92 93 94 95 167 211
 LEVELS_STAMP := build/gen/levels/.stamp
 DKC2_STAMPS += $(LEVELS_STAMP)
 
