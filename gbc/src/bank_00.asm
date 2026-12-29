@@ -4483,10 +4483,17 @@ UpdateSpawnWindow::
 	ld [hli], a
 	ld hl, wDespawnRangeY
 	ld a, e
+IF DEF(DKC2) ; the rooms are higher and fuller: 64 pixels above the screen, not 256
+	sub $40
+	ld [hli], a
+	ld a, d
+	sbc a, $00
+ELSE
 	sub $00
 	ld [hli], a
 	ld a, d
 	sbc a, $01
+ENDC
 	ld [hli], a
 	ld a, e
 	add a, $d0
