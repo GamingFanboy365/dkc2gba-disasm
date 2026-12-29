@@ -126,6 +126,8 @@ The number in brackets is how many frames a script has that none before it has.
 | Kleever (348) | **KleeverHand**: `Sway` (4), `Throw` (8) | `ORANGE` | - | the hand of lava, behind him |
 | KleeverShard (347) | **KleeverShard**: `A` (8), `B` (8), `C` (8), `D` (8), `Hilt` (8) | `VIOLET` | - |  |
 | KleeverFireball (350) | **KleeverFire**: `Fly` (4), `Burst` (8) | `ORANGE` | `KLEEVER_FIRE` |  |
+| KleeverPart (352) | **KleeverLava**: `Splash` (8) | `ORANGE` | - | where the hand comes out of the lava |
+| - (375) | **KleeverEmbers**: `Slow` (8), `Fast` | `ORANGE` | - | something comes out of the lava or falls into it |
 | Crate (33) | **Crate**: `Stand` (1), `PickUp` (3), `Held`, `PutDown` | any | `CRATE` |  |
 | TreasureChest (34) | **Chest**: `Stand` (1) | any | `CHEST` |  |
 | BonusBarrel (44) | **BonusBarrel**: `Stand` (1), `LetterBurst` (5) | `BURST` | `CANNON` |  |

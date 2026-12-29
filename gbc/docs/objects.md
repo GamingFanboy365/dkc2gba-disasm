@@ -18,6 +18,7 @@ items only DKC2 has follow the GBA code. The Zinger looks and behaves as in DKC2
 | `dkc2/objects_data.asm`, `_bananas`, `_bonus`, `_ropes` (bank $FA) | lists, bananas, bonus rooms, ropes |
 | `dkc2/objects_gfx.inc` | every script, frame, palette and hitbox used |
 | `dkc2/objects_home.inc` | bank 0: lists from bank $FA, limits, touch dispatch |
+| `dkc2/objects_draw.inc` | bank 0: what is not drawn, tiles used twice |
 
 ## State
 
@@ -34,7 +35,7 @@ full-size levels.
 | 20 Crate | `Init_Crate` | lifted, breaks a wall, seen |
 | 42 Cannonball | `Init_Cannonball` | carried and thrown, seen |
 | 73 KongCannon | `Dkc2_TouchKongCannon` | takes a cannonball, then the Kong, seen |
-| 45 TreasureChest | `Init_Chest` | thrown, opened on a red Zinger, seen |
+| 45 TreasureChest | `Init_Chest` | thrown, opened on a red Zinger, seen; one banana (`Dkc2_ChestBanana`), feather |
 | 16 BonusBarrel | `Dkc2_TouchBonusBarrel` | leads there; time over and Kremkoin lead back, seen |
 | 30 WarpBarrel, 37 exit | `Dkc2_GoToRoom`, DKC1 ReturnExit | seen in rooms 67, 72 and 77 (way back: 67) |
 | 28 RoomWarp28 | `Dkc2_TouchOpenWay` | open to a Kong on the ground or an animal, seen |
@@ -44,7 +45,7 @@ full-size levels.
 | ropes (zones 5, 7) | `Dkc2_Ropes` | both, up, down and sideways, seen |
 | 61 AnimalCrate | DKC1 AnimalCrate; `Dkc2_AnimalWaits` for Squitter, Rattly, Squawks | seen, all five |
 | 68 InvincibilityBarrel | `Dkc2_TouchInvincibility` | seen, Neeks fall at a touch |
-| 85, 86, 87, 88 Kremkoin, BananaCoin, DkCoin, GoldenFeather | `Dkc2_TouchItem` | Kremkoin taken; the others in place |
+| 85, 86, 87, 88 Kremkoin, BananaCoin, DkCoin, GoldenFeather | `Dkc2_TouchItem` | Kremkoin and feather taken, the others in place; a feather found before is gone, out of a chest come bananas |
 | 95 LevelTarget | `Dkc2_LevelTarget` | prize and end of the level, seen in room 1 |
 | bananas | `Dkc2_Bananas` | seen; hidden ones (15) missing |
 | 89-91 Zinger, red Zinger | `Dkc2_Flyer` | hurts, seen; a barrel on the yellow one untried |
@@ -76,7 +77,8 @@ full-size levels.
 | 168 message scroll | - | missing |
 | 203 Krow, 204 KrowEgg | `Dkc2_Krow*`, `Dkc2_Egg*` | won and lost from start to end, seen |
 | 205 Kleever, 206 KleeverFireball, 207 BossHook, 209 KleeverShard | `Dkc2_Kleever*` | won and lost from start to end, seen |
-| 208 KleeverPart, the glow of the shot, embers | - | missing |
+| 208 KleeverPart, embers | `Dkc2_KleeverLava`, `Dkc2_KleeverEmbers` | lava splashes round the hand, spouts when he comes up; seen |
+| the glow behind him while he shoots | - | left out: 7 to 17 sprites more in the fullest frames |
 | what is left to get in a bonus room | `Dkc2_BonusRoom` | seen |
 | stars (room 71) | `objects_bananas.asm` | seen |
 
@@ -152,7 +154,7 @@ Different from the GBA, because of the smaller screen: he begins when the Kong i
 at x 76, where he can be seen; the pieces and the handle fly less far to the
 sides. A shot bursts at the height of the ground without looking at the terrain.
 Kleever's many sprites cost time: standing at his side the game keeps 60 frames
-per second, over the hooks it is mostly 53-58.
+per second, over the hooks it is mostly 50-58.
 
 ## Lists
 
@@ -180,9 +182,13 @@ There are 32 slots. A placed object only appears while more than
 `DKC2_SPARE_SLOTS` (4) are free, and appears later otherwise. Objects go away
 64 pixels above the screen instead of 256.
 
-Frame rate: measured by standing beside the objects of rooms 1-5. Nearly all
-places run at 60; the lowest found were 50 in Lockjaw's Locker near (136, 963),
-30 in room 70 (above), and 56 at two places in rooms 1 and 3. Eight Neeks on one deck of
+Sending a picture's tiles takes a line of the screen per tile, which is most of
+the time a crowded frame needs. A picture that is drawn again in the same frame
+(steam jets, Zingers, hooks) uses the tiles already sent (`objects_draw.inc`).
+
+Frame rate: measured by standing beside the objects of rooms 1-11. Nearly all
+places run at 60; the lowest found were 30 for a moment in
+Red-Hot Ride near (5180, 200), 30 in room 70 (above), and 54 at a place in room 1. Eight Neeks on one deck of
 Mainbrace Mayhem made 45: two are left out.
 
 ## Fairness on the small screen
@@ -214,7 +220,7 @@ Counters use DKC1's animal tokens: `wBananaCoins`, `wKremkoins`, `wDkCoins`,
 `wKrowEggs` and `wKrowBeaten` at $c33e-$c33f (`wBonusStars` is another name for `wKrowEggs`,
 `wKleeverHooks` and `wKleeverOver` for these two).
 Bits in the level's flags (`wBonusesFound`): 4-6 bonus rooms, 8-10 Kremkoins, 12
-the hero coin.
+the hero coin, 13 the Golden Feather.
 
 ## Trying things out
 

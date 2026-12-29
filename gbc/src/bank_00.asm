@@ -2841,6 +2841,11 @@ ENDC
 	jp z, .done
 	ld b, a
 .got_sprite_count:
+IF DEF(DKC2)
+	jp Dkc2_SendTiles
+	ds 24 - 3
+.tiles_sent:
+ELSE
 	ld a, c
 	sub b
 	ld c, a
@@ -2857,6 +2862,7 @@ ENDC
 	or $80
 	ldh [rHDMA5], a
 	push bc
+ENDC
 	srl b
 	ldh a, [hSpriteBufferPhase]
 	and $01
@@ -2929,14 +2935,24 @@ ENDC
 	ldh [hSpriteLayerPos], a
 	ld a, c
 	ldh [hSpriteTileSpace], a
+IF DEF(DKC2)
+	jp Dkc2_KeepTiles
+	ds 2
+ELSE
 .wait_hdma:
 	ldh a, [rHDMA5]
 	rlca
 	jr nc, .wait_hdma
+ENDC
 .done:
 	pop bc
 	ret
 
+IF DEF(DKC2)
+.cancel_hdma:
+	jp Dkc2_CancelTiles
+	ds 11
+ELSE
 .cancel_hdma:
 	ldh a, [rSTAT]
 	and $02
@@ -2947,6 +2963,7 @@ ENDC
 	xor a
 	ldh [rHDMA5], a
 .hdma_over:
+ENDC
 	pop bc
 	ret
 
@@ -10015,6 +10032,7 @@ Song00_Ch1::
 
 IF DEF(DKC2)
 INCLUDE "dkc2/sound_replace.inc"
+INCLUDE "dkc2/objects_draw.inc"
 ; free: DKC2's song table is in bank $f9
 	ds $38c4 - @, $00
 ELSE

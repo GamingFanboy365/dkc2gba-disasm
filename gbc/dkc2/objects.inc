@@ -119,11 +119,18 @@ DEF SIGN_LEFT   EQU D2_A + 1 ; no-animal sign: not 0 = the way leads to the left
 DEF SIGN_TOP    EQU D2_B + 1 ; from this Y on (one byte)
 DEF SIGN_REACH  EQU $2e      ; (word) and so far to the right of it
 DEF RATTLY_CHARGED EQU 40    ; frames SELECT is held for the high jump
-; not used by the first game; dkc2/levels.inc has $c350-$c36d
-DEF wWebDelay         EQU $c378 ; frames until the next web or egg
-DEF wWebPlatformDelay EQU $c379
-DEF wRattlyCharge     EQU $c37a ; frames SELECT has been held
-DEF wRattlyHigh       EQU $c37b ; not 0: rises in the high jump
+; $c34c-$c37f is not used by the first game; dkc2/levels.inc has $c350-$c36d,
+; the bonus rooms (above) $c34c-$c34f and $c37c
+; Pictures drawn in this frame (objects_draw.inc): high and low byte, first tile
+DEF wSentCount        EQU $c36e ; tiles of the picture that is drawn now
+DEF wSentStamp        EQU $c36f ; wFrameCounter of the frame
+DEF wSentNext         EQU $c370 ; low byte of the entry that is written next
+DEF wSentFrames       EQU $c371 ; (9 bytes) three of them
+DEF wSentFramesEnd    EQU $c37a
+DEF wWebDelay         EQU $c37a ; frames until the next web or egg
+DEF wWebPlatformDelay EQU $c37d
+DEF wRattlyCharge     EQU $c37e ; frames SELECT has been held
+DEF wRattlyHigh       EQU $c37f ; not 0: rises in the high jump
 
 ; far_call: call a routine in another bank and keep its answer in carry and
 ; zero. bc is kept, a, de and hl are not. (rst_farcall loses the flags.)
