@@ -265,7 +265,7 @@ GROUPS = [
     # ---- enemies. Frames per step are the GBA game's (docs/sprites.md)
     Group("Neek", 325, ["BROWN"], {
         "Walk": "h:NEEK s:3 | 2:0-7", "Turn": turn(1, 1, 2, "Walk"), "Defeated": "s:7 0:0-5",
-    }, own="GREY", letters=("DDsssWWWbbTTTWW", {1: 0.8}), outline=True, cls="Neek", dy=GROUND),
+    }, own="GREY", letters=("11111111bbTTTTT", {}), scales={"1": ("Gsw", 0.46, 1.0)}, cls="Neek", dy=GROUND),
     Group("Klomp", 317, ["YELLOW"], {
         "Walk": "h:KLOMP s:3 | 2:0-8", "Turn": turn(3, 1, 2, "Walk"), "Defeated": "s:3 0:0-5",
     }, own="GREEN", letters=("111111111ggyy11", {}), scales={"1": ("DnN", 0.44, 0.66)}, cls="Klomp", dy=GROUND),
@@ -366,6 +366,10 @@ GROUPS = [
     }, own="VIOLET", letters=("DDvvvVVVVVVDVVD", {}), cls="KleeverShard"),
     Group("KleeverFire", 350, [], {"Fly": "h:KLEEVER_FIRE s:3 | 0:0-7/2", "Burst": "s:3 b351/0:0-14/2 !"},
           own="ORANGE", letters=("OOOOODODOOOOeee", {}), cls="KleeverFireball"),
+    Group("KleeverLava", 352, [], {"Splash": "s:11 | 0:0-15/2"}, own="ORANGE", letters=("DDDOOOOOOOOeeee", {}),
+          cls="KleeverPart", note="where the hand comes out of the lava"),
+    Group("KleeverEmbers", 375, [], {"Slow": "s:11 0:0-15/2 !", "Fast": "s:5 0:0-15/2 !"}, own="ORANGE",
+          letters=("OOOOOOOOOOeeeee", {}), note="something comes out of the lava or falls into it"),
 
     # ---- barrels and what is made of wood
     Group("Crate", 33, ["BROWN"], {

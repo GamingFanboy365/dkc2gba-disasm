@@ -124,10 +124,14 @@ Dkc2_ReleaseChestItem::
 	call AllocObject
 	jr c, .no_room
 	ldh a, [hScratch2]
+	cp CHEST_FEATHER
+	jr z, .feather
 	cp CHEST_DK_COIN
 	jr nc, .other
 	cp CHEST_K
 	jr nc, .letter
+	or a
+	jp z, .banana
 .other:
 	add a, a
 	add a, a
@@ -167,6 +171,26 @@ Dkc2_ReleaseChestItem::
 	pop bc
 	ret
 
+.banana:
+	ld hl, ObjInit_ChestBanana
+	call ApplyObjInit
+	rst_farcall MoveObjectToSavedPosition
+	pop bc
+	ret
+
+.feather:
+	; as a letter: bananas when it was found before
+	ldh a, [hScratch2 + 1]
+	field ENTRANCE_FLAG
+	ld [hl], a
+	call Dkc2_IsFlagSet
+	ld a, CHEST_FEATHER
+	jr z, .other
+	xor a
+	ldh [hScratch2 + 1], a
+	ld a, CHEST_BUNCH
+	jr .other
+
 .letter:
 	; a letter already found: bananas
 	sub CHEST_K
@@ -197,7 +221,7 @@ MACRO chest_item ; list, 0 to fill up
 	db BANK(\1), 0
 ENDM
 .lists: ; GBA: TreasureItem_Release
-	chest_item ObjInit_BananaBunch_6 ; 0 (one banana on the GBA)
+	chest_item ObjInit_BananaBunch_6 ; 0 is not looked up: .banana
 	chest_item Init_Kremkoin ; 1
 	chest_item Init_BananaCoin ; 2
 	chest_item ObjInit_BananaBunch_6 ; 3
@@ -228,6 +252,82 @@ ObjInit_ChestItem:
 	obj_word OBJ_YACCEL, $0028 SCALED
 	obj_word OBJ_TARGET_YVEL, $0600 SCALED
 	obj_end
+
+; One banana. It has no picture of its own: its tile is always loaded, as for
+; the rows of bananas (dkc2/objects_bananas.asm).
+ObjInit_ChestBanana:
+	obj_byte OBJ_FLAGS, $01
+	obj_handler Dkc2_ChestBanana
+	obj_touch Dkc2_TouchBanana
+	obj_byte OBJ_COLLISION, $02
+	obj_byte OBJ_HITBOX, OBJGFX_BANANACOIN_BOX
+	obj_word OBJ_YVEL, -$0400 SCALED
+	obj_word OBJ_YACCEL, $0028 SCALED
+	obj_word OBJ_TARGET_YVEL, $0600 SCALED
+	obj_end
+
+Dkc2_ChestBanana::
+	field OBJ_CONTACT
+	bit 0, [hl]
+	jr nz, .draw
+	rst_farcall Dkc2_MoveOnTerrain
+.draw:
+	call GetObjectScreenPos_Camera
+	ldh a, [hSpriteX + 1]
+	ld e, a
+	ldh a, [hSpriteY + 1]
+	or e
+	jr nz, .done
+	ldh a, [hSpriteLayerFill]
+	bit 7, a
+	jr nz, .done ; no room
+	ld l, a
+	ld h, HIGH(wSpriteLayer0)
+	ldh a, [hSpriteY]
+	sub 16 ; it stands on its position
+	jr c, .done
+	cp $a0
+	jr nc, .done
+	ld [hli], a
+	ldh a, [hSpriteX]
+	sub 4
+	jr c, .done
+	cp $a8
+	jr nc, .done
+	ld [hli], a
+	ld a, $78
+	ld [hli], a
+	xor a
+	ld [hli], a
+	ld a, l
+	ldh [hSpriteLayerFill], a
+.done:
+	call DespawnIfOutOfRange
+	jp NextObject
+
+Dkc2_TouchBanana::
+	ld hl, hContactObject
+	ld a, [hli]
+	or [hl]
+	ret nz ; only the player collects
+	ld a, $08
+	ld [wSFXQueue + 1], a
+	field OBJ_X
+	ld a, [hli]
+	ldh [hTempX], a
+	ld a, [hl]
+	ldh [hTempX + 1], a
+	field OBJ_Y
+	ld a, [hli]
+	sub 8
+	ldh [hTempY], a
+	ld a, [hl]
+	sbc a, 0
+	ldh [hTempY + 1], a
+	push bc
+	rst_farcall SpawnCollectedBanana
+	pop bc
+	jp DeleteObject
 
 ; Rises, falls, lies on the ground.
 Dkc2_FlyingItem::
@@ -759,6 +859,11 @@ Dkc2_RoomEntrances:
 	INCLUDE "build/gen/objects/ways.inc"
 	db $00
 
+; db bonus room, SPLASH_*
+Dkc2_RoomSplashes:
+	INCLUDE "build/gen/objects/splashes.inc"
+	db $00
+
 Dkc2_TouchBonusBarrel:: ; also the warp barrel
 	ld hl, hContactObject
 	ld a, [hli]
@@ -796,6 +901,17 @@ Dkc2_GoToRoom::
 	ld [wReturnEntrance], a
 	ld a, [hl]
 	ld [wReturnEntrance + 1], a
+	; the picture before a bonus room
+	ld hl, Dkc2_RoomSplashes
+.next_splash:
+	ld a, [hli]
+	or a
+	jr z, .no_splash
+	cp d
+	ld a, [hli]
+	jr nz, .next_splash
+	ld [wBonusSeconds], a
+.no_splash:
 	ld a, $5e
 	ld [wSFXQueue + 3], a
 	field OBJ_COLLISION

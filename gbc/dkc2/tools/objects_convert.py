@@ -35,7 +35,7 @@ ROOMS = LEVELS + tuple(range(65, 96)) + (167, 211)
 UNFINISHED = tuple(range(7, 13)) + tuple(range(81, 96)) + (167, 211)
 
 # bits of the level's flags (wBonusesFound), LevelBonusMasks in src/bank_0f.asm counts the Kremkoins
-FLAG_BONUS, FLAG_KREMKOIN, FLAG_DK_COIN = 4, 8, 12
+FLAG_BONUS, FLAG_KREMKOIN, FLAG_DK_COIN, FLAG_FEATHER = 4, 8, 12, 13
 
 # at most this many objects in one cell of the engine's grid, and in a level
 SPREAD = 80                     # spread_bananas: so far at most, or it would come and go with the wrong part of the view
@@ -54,7 +54,6 @@ OTHERS = {
 }
 # classes without a handler here yet
 KINDS = {2: "BONUS_STARS", 3: "BONUS_DEFEAT", 4: "BONUS_FIND"}     # of bonus rooms
-CROWDED = {70, 73, 78, 81, 87, 90, 92, 94}              # bonus rooms with so many sprites that the two lines of text show one after the other
 MISSING = {168: "message scroll"}
 # parameter 0 of animal crates and signs (4 = the purple parrot, in no room of these worlds)
 CRATES = {0: "ObjInit_AnimalCrate_2", 1: "Init_CrateRattly", 2: "ObjInit_AnimalCrate_4", 3: "Init_CrateSquawks", 5: "Init_CrateSquitter"}
@@ -344,6 +343,8 @@ class Converter:
                     more.append(("obj_byte", "ENTRANCE_FLAG", kremkoin_flag()))
                 elif item == 12:
                     more.append(("obj_byte", "ENTRANCE_FLAG", FLAG_DK_COIN))
+                elif item == 13:
+                    more.append(("obj_byte", "ENTRANCE_FLAG", FLAG_FEATHER))
                 elif item > 14:
                     raise SystemExit("room %d: a chest with the unknown item %d" % (self.room.n, item))
                 self.add(name, x, y, "Init_Chest", *more)
@@ -700,7 +701,7 @@ def write(conv, data, out, lists):
         out.append("\tdb $fe, DKC2_ROPES_STATE\n\tdw 0, 0, DKC2_LevelBonus_Room%03d" % conv.room.n)
     out.append("\tdb 0")
     if conv.bonus:
-        kind = conv.bonus[2] + ("_LINES" if conv.room.n in CROWDED else "")
+        kind = conv.bonus[2]
         data.append("DKC2_LevelBonus_Room%03d::\n\tdb $%d, %d, %s ; seconds, enemies or stars to get, kind"
                     % ((conv.room.n,) + conv.bonus[:2] + (kind,)))
     if conv.rigging or conv.hanging:
@@ -763,7 +764,7 @@ def main():
     SCALE = num / den
     out, lists, report = ["; made by dkc2/tools/objects_convert.py from the GBA ROM"], {}, []
     records = out[:]
-    ways = []
+    ways, splashes = [], []
     for n in ROOMS:
         level = n if n in LEVELS else next((k for k, r in BONUS.items() if n in r), 0)
         c = Converter(Room(rom, n), level)
@@ -772,6 +773,8 @@ def main():
         fullest, most = c.check()
         write(c, out, records, lists)
         ways += [(to, entry, n) for to, entry in c.ways]
+        if c.bonus:
+            splashes.append((n, c.bonus[2]))
         report.append("room %d: %d objects, %d bananas, fullest cell %d of %d" % (
             n, len(c.records), c.count, fullest, most))
         report.append("  " + ", ".join("%s %d" % k for k in sorted(c.kinds.items())))
@@ -792,6 +795,10 @@ def main():
         f.write(head)
         for to, entry, n in ways:
             f.write("\tdb %d, %d\n\tdw DKC2_Entrance_Room%03d_Start, DKC2_Entrance_Room%03d_Back%d\n" % (to, entry, to, n, entry))
+    with open(os.path.join(dest, "splashes.inc"), "w") as f:
+        f.write(head)
+        for n, kind in splashes:
+            f.write("\tdb %d, %s\n" % (n, kind.replace("BONUS", "SPLASH")))
     with open(os.path.join(dest, "ways_back.inc"), "w") as f:
         f.write(head)
         for n, entry in sorted({(n, entry) for _, entry, n in ways}):

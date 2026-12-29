@@ -4,13 +4,13 @@
 OBJECTS_GEN := build/gen/objects
 # the levels part leaves out its empty lists, and starts in the star barrel
 dkc2.gbc: RGBASM += -D DKC2_OBJECTS
-DKC2_STAMPS += $(OBJECTS_GEN)/config.inc $(OBJECTS_GEN)/levels.inc $(OBJECTS_GEN)/lists.inc $(OBJECTS_GEN)/ways.inc $(OBJECTS_GEN)/ways_back.inc $(OBJECTS_GEN)/scale.inc $(OBJECTS_GEN)/krow_paths.inc $(OBJECTS_GEN)/kleever_hooks.inc $(OBJECTS_GEN)/text.inc
+DKC2_STAMPS += $(OBJECTS_GEN)/config.inc $(OBJECTS_GEN)/levels.inc $(OBJECTS_GEN)/lists.inc $(OBJECTS_GEN)/ways.inc $(OBJECTS_GEN)/ways_back.inc $(OBJECTS_GEN)/splashes.inc $(OBJECTS_GEN)/scale.inc $(OBJECTS_GEN)/krow_paths.inc $(OBJECTS_GEN)/kleever_hooks.inc $(OBJECTS_GEN)/text.inc
 
 # after the levels part, whose files tell the scale
 $(OBJECTS_GEN)/levels.inc: dkc2/tools/objects_convert.py dkc2/tools/objects_fair.py ../symbols/us.sym build/gen/levels/.stamp | $(GBA_ROM)
 	$(PYTHON) dkc2/tools/objects_convert.py $(GBA_ROM) $(@D)
 
-$(OBJECTS_GEN)/lists.inc $(OBJECTS_GEN)/ways.inc $(OBJECTS_GEN)/ways_back.inc $(OBJECTS_GEN)/scale.inc $(OBJECTS_GEN)/krow_paths.inc $(OBJECTS_GEN)/kleever_hooks.inc: $(OBJECTS_GEN)/levels.inc ;
+$(OBJECTS_GEN)/lists.inc $(OBJECTS_GEN)/ways.inc $(OBJECTS_GEN)/ways_back.inc $(OBJECTS_GEN)/splashes.inc $(OBJECTS_GEN)/scale.inc $(OBJECTS_GEN)/krow_paths.inc $(OBJECTS_GEN)/kleever_hooks.inc: $(OBJECTS_GEN)/levels.inc ;
 
 # the words and stars of the bonus rooms
 $(OBJECTS_GEN)/text.inc: dkc2/tools/objects_text.py dkc2/tools/sprites_lib.py | $(GBA_ROM) $(BASEROM)

@@ -2841,6 +2841,11 @@ ENDC
 	jp z, .done
 	ld b, a
 .got_sprite_count:
+IF DEF(DKC2)
+	jp Dkc2_SendTiles
+	ds 24 - 3
+.tiles_sent:
+ELSE
 	ld a, c
 	sub b
 	ld c, a
@@ -2857,6 +2862,7 @@ ENDC
 	or $80
 	ldh [rHDMA5], a
 	push bc
+ENDC
 	srl b
 	ldh a, [hSpriteBufferPhase]
 	and $01
@@ -2929,14 +2935,24 @@ ENDC
 	ldh [hSpriteLayerPos], a
 	ld a, c
 	ldh [hSpriteTileSpace], a
+IF DEF(DKC2)
+	jp Dkc2_KeepTiles
+	ds 2
+ELSE
 .wait_hdma:
 	ldh a, [rHDMA5]
 	rlca
 	jr nc, .wait_hdma
+ENDC
 .done:
 	pop bc
 	ret
 
+IF DEF(DKC2)
+.cancel_hdma:
+	jp Dkc2_CancelTiles
+	ds 11
+ELSE
 .cancel_hdma:
 	ldh a, [rSTAT]
 	and $02
@@ -2947,6 +2963,7 @@ ENDC
 	xor a
 	ldh [rHDMA5], a
 .hdma_over:
+ENDC
 	pop bc
 	ret
 
@@ -6342,19 +6359,24 @@ ENDC
 
 
 IF DEF(DKC2)
-; dkc2/shell_title.asm
+; Bank 0 is full of fixed addresses: this has the length of the first game's code.
+; After a room: the picture before a bonus room (SPLASH_*, dkc2/shell_splash.asm), or the next room.
+Dkc2_NextRoom:
+	ld a, [wBonusSeconds]
+	cp SPLASH_FIRST
+	jp c, State_LoadLevel
+; dkc2/shell_title.asm, also for that picture
 State_TitleInit::
+	ld hl, ShellTitle_Init
+.jump:
 	ld a, BANK(ShellTitle_Init)
 	ld [rROMB0], a
-	jp ShellTitle_Init
+	jp hl
 
 
 State_Title::
-	ld a, BANK(ShellTitle_Update)
-	ld [rROMB0], a
-	jp ShellTitle_Update
-
-	ds 6 ; bank 0 is full of fixed addresses: keep the length
+	ld hl, ShellTitle_Update
+	jr State_TitleInit.jump
 ELSE
 State_TitleInit::
 	ld a, $07
@@ -6867,7 +6889,11 @@ ENDC
 	bit 2, a
 	jr nz, .game_over
 	bit 3, a
+IF DEF(DKC2)
+	jp nz, Dkc2_NextRoom
+ELSE
 	jp nz, State_LoadLevel
+ENDC
 	bit 6, a
 	jp nz, State_EnterLevel.enter
 	ld hl, wMapFlags
@@ -10006,6 +10032,7 @@ Song00_Ch1::
 
 IF DEF(DKC2)
 INCLUDE "dkc2/sound_replace.inc"
+INCLUDE "dkc2/objects_draw.inc"
 ; free: DKC2's song table is in bank $f9
 	ds $38c4 - @, $00
 ELSE

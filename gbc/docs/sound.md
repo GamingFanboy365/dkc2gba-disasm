@@ -21,7 +21,7 @@ Song numbers from `$23` (`SONG_DKC2_FIRST`) are GBA song numbers plus `$23`. Num
 go through `DKC2SongReplacements`, so old calls of `PlaySong` play something fitting. Three depend on more than the
 number: the last Kong lost (`$0A`) has a song for each Kong, and a win (`$09`) plays the level fanfare after a boss and
 the bonus fanfare otherwise. The streams take 40 KB in banks `$F9`, `$FB` and `$FC`; `$FD` is empty. The first game's
-songs are left out of this build: bank `$01` is empty and `$02` holds only effects.
+songs are left out of this build: bank `$01` is empty and `$02` holds only effects (and a picture of `shell_splash.asm`).
 
 The arrangement: melody on pulse 1, a second part, chord notes or a quiet echo on pulse 2, bass on the wave channel
 (another part where a song has no bass), one drum at a time on the noise channel. Phrases go to the channels by

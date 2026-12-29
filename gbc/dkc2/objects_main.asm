@@ -1758,7 +1758,17 @@ Dkc2_Shuri::
 	ld [hli], a
 	ld [hl], d
 	call ApplyVelocity
-	rst_farcall Water_KeepFishBelow ; levels_water.asm
+	call Shuri_KeepBelow
+	jr c, .collide
+	; The water is far below. The surface may be inside of the ground here, and
+	; getting out of that takes frames of time: it waits unseen for the water.
+	field OBJ_FLAGS
+	res 4, [hl]
+	set_byte OBJ_COLLISION, $00
+	set_state Dkc2_ShuriWaits
+	jp NextObject
+
+.collide:
 	rst_farcall CollideWithTerrain
 	; the axis on which something stopped it
 	field OBJ_XVEL
@@ -1778,6 +1788,49 @@ Dkc2_Shuri::
 	call AnimateObject
 	call DespawnIfOutOfRange
 	jp NextObject
+
+Dkc2_ShuriWaits::
+	call Shuri_KeepBelow
+	jr nc, .wait
+	field OBJ_FLAGS
+	set 4, [hl]
+	set_byte OBJ_COLLISION, $04 ; as Init_Flyer
+	set_state Dkc2_Shuri
+.wait:
+	call DespawnIfOutOfRange
+	jp NextObject
+
+; Not above the surface. No carry = it would have to go more than 8 pixels down;
+; then it stays where it is.
+Shuri_KeepBelow:
+	field OBJ_Y
+	ld a, [hli]
+	ld h, [hl]
+	ld l, a
+	push hl
+	rst_farcall Water_KeepFishBelow ; levels_water.asm
+	pop de
+	field OBJ_Y
+	ld a, [hli]
+	sub e
+	ld h, [hl]
+	ld l, a
+	ld a, h
+	jr nc, .no_borrow
+	dec a
+.no_borrow:
+	cp d
+	jr nz, .far
+	ld a, l
+	cp 8
+	ret c
+.far:
+	field OBJ_Y
+	ld [hl], e
+	inc l
+	ld [hl], d
+	or a
+	ret
 
 
 ; ---------------------------------------------------------------------------

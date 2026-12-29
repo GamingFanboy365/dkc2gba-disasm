@@ -18,32 +18,6 @@ Dkc2_AllocLevelObject::
 	ret c
 	jp AllocObject
 
-; In DrawObject: leaves it when the object is far off the screen. DKC2's rooms
-; have more objects above and below the screen, and each costs time and tiles.
-Dkc2_GetScreenPos:
-	call GetObjectScreenPos
-	ldh a, [hSpriteX]
-	add a, 40
-	ld l, a
-	ldh a, [hSpriteX + 1]
-	adc a, 0
-	jr nz, .off
-	ld a, l
-	cp 40 + 168 + 40
-	jr nc, .off
-	ldh a, [hSpriteY]
-	add a, 24
-	ld l, a
-	ldh a, [hSpriteY + 1]
-	adc a, 0
-	jr nz, .off
-	ld a, l
-	cp 24 + 160 + 64 ; the picture is above the position
-	ret c
-.off:
-	pop hl
-	jp DrawObject.restore_bank
-
 Dkc2_BuildOAM::
 	rst_farcall Dkc2_TrimSprites
 	call BuildOAM

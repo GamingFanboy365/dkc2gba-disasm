@@ -276,7 +276,6 @@ Dkc2_Steam::
 	field OBJ_FRAME
 	ld [hli], a
 	ld [hl], d
-	call DrawObject
 	call DespawnIfOutOfRange
 	jp NextObject
 

@@ -10,6 +10,7 @@ import shell_gba
 import shell_maps
 import shell_mode
 import shell_shops
+import shell_splash
 import shell_text
 import shell_title
 
@@ -30,6 +31,7 @@ def main():
     rom = shell_gba.Rom(a.rom)
     base = shell_mode.Base(a.base)
     pictures = {"title": shell_title.build(rom, base, out)}
+    pictures.update(shell_splash.build(rom, out))
     pictures.update(shell_mode.build(rom, base, out))
     shell_text.build(rom, out)
     pictures.update(shell_shops.build(rom, out))

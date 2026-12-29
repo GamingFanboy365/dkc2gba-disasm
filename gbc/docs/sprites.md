@@ -126,6 +126,8 @@ The number in brackets is how many frames a script has that none before it has.
 | Kleever (348) | **KleeverHand**: `Sway` (4), `Throw` (8) | `ORANGE` | - | the hand of lava, behind him |
 | KleeverShard (347) | **KleeverShard**: `A` (8), `B` (8), `C` (8), `D` (8), `Hilt` (8) | `VIOLET` | - |  |
 | KleeverFireball (350) | **KleeverFire**: `Fly` (4), `Burst` (8) | `ORANGE` | `KLEEVER_FIRE` |  |
+| KleeverPart (352) | **KleeverLava**: `Splash` (8) | `ORANGE` | - | where the hand comes out of the lava |
+| - (375) | **KleeverEmbers**: `Slow` (8), `Fast` | `ORANGE` | - | something comes out of the lava or falls into it |
 | Crate (33) | **Crate**: `Stand` (1), `PickUp` (3), `Held`, `PutDown` | any | `CRATE` |  |
 | TreasureChest (34) | **Chest**: `Stand` (1) | any | `CHEST` |  |
 | BonusBarrel (44) | **BonusBarrel**: `Stand` (1), `LetterBurst` (5) | `BURST` | `CANNON` |  |
@@ -168,7 +170,7 @@ sprites share a line than the group allows (`line`, mostly 6), the search is rep
   the object's palette. Bit 6: two bytes, in the object's palette. Both: two bytes, always in Diddy's slot; the first
   game's Diddy frames have this, because he is in Donkey Kong's place now.
 * Tiles and sprite lists fill the banks `$16`, `$17`, `$1C`-`$1F`, `$3B`-`$3F`, `$ED`-`$EF`, `$F4`, `$7E`, `$7F`, `$A4`, `$A5`.
-* Klomp, Kaboing and Flitter are shaded the way the first game shades its Kritters (`scales=` in the table, `scaly()` in
+* Neek, Klomp, Kaboing and Flitter are shaded the way the first game shades its Kritters (`scales=` in the table, `scaly()` in
   `sprites_lib.py`): no dark line around them, the edge is the middle colour, the folds are dark, and the light breaks
   up into small specks like scales. So are Rattly, Squitter and Squawks, each with a single palette of three colours as
   the first game's animals have; Rattly and Squawks share one.
