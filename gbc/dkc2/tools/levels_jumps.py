@@ -122,7 +122,7 @@ class Way:
                     cost[j] = c + extra
                     back[j] = k, b
                     heapq.heappush(todo, (c + extra, j))
-        if goal not in back:
+        if goal != start and goal not in back:
             return None
         way, k = [], goal
         while k != start:

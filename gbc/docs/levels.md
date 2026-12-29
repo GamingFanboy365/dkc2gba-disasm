@@ -12,11 +12,16 @@ levels for the engine. `dkc2/levels.mk` runs it for the rooms in
 | `dkc2/tools/levels_ground.py` | polygons to ground heights, slopes, camera regions |
 | `dkc2/tools/levels_convert.py` | puts the parts into ROM banks, writes the files |
 | `dkc2/tools/levels_check.py` | plays a level and compares the screen with the map |
+| `dkc2/tools/levels_jumps.py` | lists the jumps on the way to the goal that are too far |
 | `dkc2/levels_data.asm` | level table, starts, descriptors, songs, empty object lists |
 | `dkc2/levels_rom0.inc` | map loading and scrolling, instead of the first game's in bank 0 |
+| `dkc2/levels_terrain.inc` | finding the ground, for rooms that are higher than the first game's |
+| `dkc2/levels_left_out.inc` | stands in for the first game's level data in banks $90-$9F |
 | `dkc2/levels.inc` | banks and RAM |
 
-Everything is 2/3 of the GBA size, and a room's top left corner is the map's.
+Everything has the GBA's size: one GBA pixel is one GBC pixel, and a room's
+top left corner is the map's. The scale is `SCALE` in `levels_gba.py`, with
+`gbc(v)` to turn a GBA coordinate into ours; other tools import them.
 
 ## Getting into a level fast
 
@@ -47,7 +52,8 @@ run 350
 
 `python3 dkc2/tools/levels_check.py [room...]` does this, leads the Kong
 through the room at 6 pixels a frame and counts tiles on the screen that are
-not those of the map.
+not those of the map. If `make dkc2` misses `levels_maps.inc`, delete
+`build/dkc2/levels_data.d`, which is from an older version.
 
 ## Adding a room
 
@@ -83,9 +89,9 @@ All in GBC pixels from the room's top left corner.
 
 | Field | Holds |
 |---|---|
-| `room`, `name`, `scale` | number, name in the GBA game, 2/3 |
+| `room`, `name`, `scale` | number, name in the GBA game, [numerator, denominator]: [1, 1] |
 | `size`, `used` | the map, in whole blocks; the part that is the room |
-| `blocks`, `vertical_map` | size in blocks of 32 pixels; 64x64 map instead of 256x16 |
+| `blocks`, `vertical_map` | size in blocks of 32 pixels; higher than 512 pixels |
 | `block_map` | rows of block numbers, as `ApplyMapPatch` takes them |
 | `entries` | entry number or `star`: `x`, `y`, `facing` (1 right, -1 left) |
 | `camera_regions` | `left`, `right`, `top`, `bottom`: what may be seen while the Kong is between left and right |
@@ -96,6 +102,10 @@ All in GBC pixels from the room's top left corner.
 
 `check_NNN.png` shows the level with its ground: red is ground, pink a deck
 that can be jumped through, blue a ceiling.
+
+`vertical_map` tells the objects' part how to sort its lists: in such a room
+the engine looks for objects by squares of 128 pixels instead of by columns.
+In World 1 these are 2, 4, 5, 69, 71, 76 and 79.
 
 ## Water with a surface
 
@@ -130,12 +140,17 @@ them. The picture is the same above and below the surface.
 
 ## How the picture is made
 
-Playfield layers and backdrop are painted into one flat picture, scaled down
-in linear light. All tiles together choose 8 palettes of 4 colours; an average
-colour that is off counts three times, because it shows as a square. Tiles
-that look alike are merged. Tiles in front of the Kongs do without colour 0,
-which is transparent there. A room lower than the screen (warp rooms, 128
-lines) is continued by its reflection.
+Playfield layers and backdrop are painted into one flat picture, with the
+GBA's own pixels; nothing is resampled. All tiles together choose 8 palettes
+of 4 colours; an average colour that is off counts three times, because it
+shows as a square. Tiles that look alike are merged. Tiles in front of the
+Kongs do without colour 0, which is transparent there. A room lower than the
+screen is continued by its reflection.
+
+Rooms with the same palette and tiles in the GBA game (Pirate Panic, Gangplank
+Galley and their bonus rooms, for instance) share palettes, tiles and blocks
+in the ROM. If they have more than 4095 tiles together, the largest room gets
+its own.
 
 ## Scrolling
 
@@ -147,50 +162,135 @@ come near. `UpdateMapScroll` keeps a window of 24x21 tiles around the screen:
   which are free, and a ring of tiles still to copy.
 - Odd tile numbers go to VRAM bank 1, even ones to bank 0. The converter
   numbers them so that no window needs more than 255 in either, and stops if
-  that fails.
+  that fails. World 1 needs at most 238.
 - Tiles are copied in VBlank by general DMA, and by HBlank DMA if there are
   too many or time is left. The map cells follow in the next VBlank.
 
-RAM: $C380-$C3FF, and WRAM banks 5 and 6 while a level runs.
+The map lies in WRAM banks 1 to 3 (block number low, high, terrain type), row
+after row, as wide as the room is. WRAM bank 7 has the address of every row.
+So the shape of a room does not matter, only blocks across times (blocks down
++ 1), which may be 4096, and 511 rows.
 
-Map header, 17 bytes: bank of the blocks, bank of the terrain types, flags
-(bit 0: 64x64 map); camera regions; bank and first number of the tiles; bank
-of the packed maps, then the maps of block numbers low, high, and of terrain;
-water table. A block is 16 cells of tile low byte and attributes (bits 0-2
-palette, 3-6 tile high bits, 7 in front of sprites).
+RAM: $C380-$C3FF, and WRAM banks 5, 6 and 7 while a level runs.
+
+Map header, 21 bytes: bank of the blocks, bank of the terrain types, flags
+(bit 0: higher than 512 pixels); blocks across, end of a map layer; camera
+regions; bank and first number of the tiles; bank of the packed map, addresses
+of its layers of block numbers low, high, and of terrain; water table. A block
+is 16 cells of tile low byte and attributes (bits 0-2 palette, 3-6 tile high
+bits, 7 in front of sprites).
 
 `ApplyMapPatch` (hl: address in `LEVEL_DATA_BANK`) replaces blocks in a
 running level: `db column, row, width, height`, then for each block, row by
 row, `dw` block number (as in the JSON's `block_map`) and `db` terrain type
-(as in the packed map's third layer). `SetMapCell` does one block (b row, c column, hl to the three bytes). Both leave WRAM bank 4
-mapped, as objects expect.
+(as in the packed map's third layer). `SetMapCell` does one block (b row, c
+column, hl to the three bytes). Both leave WRAM bank 4 mapped, as objects
+expect. Columns and rows are bytes, so blocks beyond 255 cannot be replaced;
+World 1 has none.
 
-Banks: $CC data, $7F packed maps, $CD-$DF and $76-$7E tiles, blocks and
-terrain. World 1 leaves about one bank and a half free.
+## Camera
+
+How the view follows the Kong is the first game's code, unchanged. The rooms
+only set its limits, in the first game's own form: regions side by side, each
+with a highest and a lowest line that may be seen.
+
+The GBA game has solid shapes that push the corners of its view out instead,
+often with sloping edges. A region allows all that those shapes allow anywhere
+in it, so no limit hides what the GBA shows. Regions are at least 160 pixels
+wide, and neighbours differ by at least 24 pixels. The view itself is smaller,
+160x144 instead of 240x160.
+
+Left out, because the first game's camera never does this:
+
+| Room | GBA | Here |
+|---|---|---|
+| 4 Lockjaw's Locker | a camera shape across the room (x 676-1924, y 412-476) keeps the upper and the lower half apart | the view moves on over it; crates of the other half can be seen |
+| 4 | camera shape along the top (x 362-1988, down to y 44) | the crates of the ceiling can be seen |
+| 4 | zones at x 812-976, y -112-180 and x 1152-1316, y -26-266: the view stays at the zone's left edge, and the Kong cannot get back past it | the view follows him, he can turn back, and what lies ahead (up to x 1052 and 1392) comes into view only as he gets nearer |
+| 4 | zone at x 1266-1430, y 674-820: the same with the zone's top, he cannot swim back up | the same |
+| 2, 5, 6 | `camera_free` zones, where the camera shapes do not count | nothing is lost: 2 and 5 have no shapes, and 6 is open at the top |
+
+Compared with `dkc.gbc` in one run of each game (position of the Kong on the
+screen, frame by frame, away from the limits):
+
+- Standing, walking both ways, running to the right, turning, jumping and
+  running jumps: the same, or 1 pixel off for a moment while his speed's
+  fractions differ.
+- After a roll or run begun to the left with the run button while he looks to
+  the right, the first game keeps the look-ahead to the right (the Kong stays
+  at x 31) until he stops. Here it turns at once (he moves to x 90). This
+  comes from the Kongs' moves (`Kong_SetLook`), not from the levels.
+
+## ROM
+
+Banks: $CC data; $CD-$DF, $76-$7D and $90-$9F tiles, blocks, terrain and maps
+(`RUNS` in `levels_convert.py`). $90-$9F held levels of the first game; their
+files are left out of this build (`IF !DEF(DKC2)`).
+
+World 1 takes 37.7 banks (603 KB) besides $CC; five banks and a third are free.
+The first game's levels take 41 more ($A1, $A2, $A4-$AE, $B0-$CB, some only
+partly), which might be given up in the same way.
+
+All other rooms were converted once to see what they need, with black instead
+of their far backgrounds: about 27 banks for World 2, 44 for 3, 52 for 4, 49
+for 5, 32 for 6, 53 for 7 and the Lost World. That is with guesses for eight
+large rooms the converter stops at, and counts tiles twice that rooms of
+different worlds could share. With World 1 it is about 295 banks, more than
+the 256 of a 4 MiB ROM. As it is there is room for World 2 and a part of 3.
+The MBC5 can address 512 banks (8 MiB), but the engine writes only the low
+8 bits of a bank number.
+
+Rooms the converter stops at: more than 4096 blocks in Hornet Hole (20),
+Target Terror (21), Bramble Scramble (22), Rickety Race (23), Haunted Hall
+(28), Screech's Sprint (40) and Klobber Karnage (44); more than 4095 tiles in
+Rattle Battle (16).
+
+## Jumps
+
+The Kongs jump as in the first game: measured there, a running jump goes 71 to
+74 pixels up and 88 far; the GBA's goes 67 up and 123 far. `levels_jumps.py`
+looks for the way from start to goal (the Kremkoin in a bonus room) that needs
+the least, over ground, ropes, hooks and barrels that shoot, and lists every
+jump on it that takes more than 70 pixels up or 80 far on level ground.
+Enemies, tires, crates and carried barrels are not counted as help. It does not
+play the game: how near he must get to a rope or a hook (16 pixels to the
+side, 24 up) is a guess.
+
+| Room | Too far |
+|---|---|
+| 1, 2, 3, 5 | none |
+| 65, 66, 69, 70, 71, 79 | none |
+| 74 Gangplank Galley, second bonus room | from the hook at 23,169 to the one at 104,125: needs 2 pixels more than the limits; the GBA's jump is enough |
+| 78 Topsail Trouble, first bonus room | from the ground at 284,224 up to 324,150: 74 high. The GBA's jump is too low for it too; Rattly stands at the start |
+
+No way was found in 4 and 76, where he swims. 6, 67, 72, 73, 75 and 77 have no goal of this kind.
+
+Just within the limits, so a place to look at first when the hooks work:
+
+| Room | Jump |
+|---|---|
+| 3 Gangplank Galley | from the ground at 3668,256 to the hook at 3735,188; between the hooks at 5748,241 and 5828,207 |
+| 5 Topsail Trouble | from 52,2554 to the hook at 102,2452; from 508,2186 to the hook at 473,2082; from 100,1978 to the hook at 35,1900 |
 
 ## Checked
 
-- Pirate Panic walked from start to end with jumps: stairs, slopes, barrels,
-  walls, the gap in the hull and the way behind it.
-- The start and star barrel of rooms 1-5, the start of 6 and of all bonus
-  rooms.
-- `levels_check.py` on all twenty rooms: no wrong tile, but in some runs
-  one that came a frame late in Lockjaw's Locker.
+- Pirate Panic played from start to end with running, jumping and turning
+  only, past the target at 5285.
+- Pictures of rooms 1-5 at eight or more places along the way, of the star
+  barrels, and of the start of all twenty rooms.
+- `levels_check.py` on all twenty rooms: no wrong tile.
+
+The other levels were not played through: they need ropes, hooks, barrels or
+the water.
 
 ## Not done
 
 - Water with a surface, see above.
 - No parallax: sky and playfield scroll as one.
-- One camera region for a whole room that is higher than 512 pixels or in a
-  64x64 map: Lockjaw's Locker's inner camera line is missing.
-- Rooms higher than 2048 or wider than 8192 pixels stop the converter, because
-  no map here is that big: Target Terror, Rickety Race, Haunted Hall;
-  Kannon's Klaim, Squawks's Shaft, Slime Climb, Parrot Chute
-  Panic, Windy Well, Castle Crush, Chain Link Chamber, Toxic Tower, Black Ice
-  Battle.
+- Lockjaw's Locker has 381 terrain types, one bank holds 256: some of its
+  heights are off by up to 4 pixels.
 - Ropes, hooks and pits are only in the JSON. Below the picture a Kong dies by
   the engine's own rule.
 - Nothing leads to the bonus rooms or out of the levels yet: those are objects.
-- Other worlds: the converter was run on all rooms and gets through all other
-  levels, but only World 1's were looked at and played. Their far
-  backgrounds have no `BACKDROPS` function yet.
+- Other worlds: only the converter was run, see ROM; nothing of them was looked
+  at or played. Their far backgrounds have no `BACKDROPS` function yet.
