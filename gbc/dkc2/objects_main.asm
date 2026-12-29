@@ -1,6 +1,6 @@
 ; Donkey Kong Country 2: enemies.
 ;
-; Speeds and accelerations are the GBA game's times 2/3 (docs/port.md).
+; Speeds, accelerations and distances are the GBA game's, SCALED to the levels.
 ; Handlers are entered from RunObjects with bc = slot offset and end in
 ; NextObject; touch routines are entered from Dkc2_Touch in bank $09.
 INCLUDE "include/common.inc"
@@ -224,8 +224,8 @@ ObjInit_Dkc2_Defeated:
 	obj_handler Obj_MoveAndAnimate
 	obj_word OBJ_XVEL, $0000
 	obj_word OBJ_TARGET_XVEL, $0000
-	obj_word OBJ_YVEL, -$0200
-	obj_word OBJ_YACCEL, $001b
+	obj_word OBJ_YVEL, -$0300 SCALED
+	obj_word OBJ_YACCEL, $0028 SCALED
 	obj_word OBJ_TARGET_YVEL, $07ff
 	obj_byte OBJ_COLLISION, $00
 	obj_byte OBJ_FLAGS, $13
@@ -462,7 +462,7 @@ Dkc2_TouchKruncha::
 	ret
 
 .calm:
-	knock_player $0155, -$0200
+	knock_player $0200 SCALED, -$0300 SCALED
 	set_byte D2_TIMER, 83 ; 31 animation frames at $60/256 per frame
 	ld de, OBJGFX_KRUNCHA_GETANGRY
 	call Dkc2_SetAnim
@@ -567,10 +567,10 @@ Dkc2_SetXVel::
 	ld [hl], d
 	ret
 
-; The GBA tables (velY, gravity) times 2/3. db velY high, low, gravity; $00
+; The GBA tables (velY, gravity), SCALED. db velY high, low, gravity; $00
 ; and a pointer: go on there.
 MACRO kaboing_jump
-	db HIGH(-(\1) * 2 / 3), LOW(-(\1) * 2 / 3), (\2) * 2 / 3
+	db HIGH(-(\1) SCALED), LOW(-(\1) SCALED), (\2) SCALED
 ENDM
 MACRO kaboing_loop
 	db $00
@@ -616,10 +616,10 @@ Dkc2_TouchClickClack::
 	; the hop onto its back
 	ld de, $0000
 	call Dkc2_SetXVel
-	set_word OBJ_YVEL, -$0200
+	set_word OBJ_YVEL, -$0300 SCALED
 ; Lies on its back from here on (also after it was thrown).
 Dkc2_ClickClackLieDown:
-	set_word OBJ_YACCEL, $001b
+	set_word OBJ_YACCEL, $0028 SCALED
 	set_byte D2_TIMER, 240
 	ld de, OBJGFX_CLICKCLACK_BACK
 	call Dkc2_SetAnim
@@ -640,7 +640,7 @@ Dkc2_ClickClackBack::
 	call Dkc2_Timer
 	jr nz, .draw
 	; it hops back on its feet
-	set_word OBJ_YVEL, -$0200
+	set_word OBJ_YVEL, -$0300 SCALED
 	field OBJ_CONTACT
 	ld [hl], $00
 	xor a
@@ -813,7 +813,7 @@ Dkc2_Thrown::
 	bit 0, e
 	jr z, .draw
 	set_word OBJ_TARGET_XVEL, 0
-	set_word OBJ_XACCEL, $000d
+	set_word OBJ_XACCEL, $0014 SCALED
 	field OBJ_XVEL
 	ld a, [hli]
 	or [hl]
@@ -844,7 +844,7 @@ ObjInit_Throwable_Rest:
 	obj_handler Dkc2_ThrowableIdle
 	obj_touch Dkc2_TouchPickUp
 	obj_byte OBJ_COLLISION, $08
-	obj_word OBJ_YACCEL, $001b
+	obj_word OBJ_YACCEL, $0028 SCALED
 	obj_end
 
 Dkc2_ThrowableIdle::
@@ -946,13 +946,13 @@ ObjInit_Klobber_PopOut:
 	obj_byte OBJ_COLLISION, $04
 	obj_byte OBJ_KIND, $00
 	obj_byte OBJ_HITBOX, OBJGFX_KLOBBER_BOX
-	obj_word OBJ_XACCEL, $0015
+	obj_word OBJ_XACCEL, $0020 SCALED
 	obj_word OBJ_XVEL, $0000
 	obj_end
 
 Dkc2_KlobberRun::
 	call Dkc2_FacePlayer
-	ld de, $02ab
+	ld de, $0400 SCALED
 	call Dkc2_SpeedForward
 	field OBJ_TARGET_XVEL
 	ld a, e
@@ -987,11 +987,11 @@ Dkc2_TouchKlobber::
 	call NegateObjectWord
 	lead_is_dixie
 	jr nc, .diddy
-	knock_player $0155, -$0200
+	knock_player $0200 SCALED, -$0300 SCALED
 	ret
 
 .diddy:
-	knock_player $0055, -$02e0
+	knock_player $0080 SCALED, -$0450 SCALED
 	ret
 
 Dkc2_KlobberWithdraw::
@@ -1019,7 +1019,7 @@ ObjInit_Klobber_InBarrel:
 	obj_byte D2_TIMER, 50
 	obj_end
 
-; carry = the player is within 85 pixels ($80 on the GBA), distances measured
+; carry = the player is within $80 GBA pixels, distances measured
 ; as there: the longer axis plus half the shorter one
 Dkc2_IsPlayerNear::
 	ld de, wPlayer + OBJ_X
@@ -1042,7 +1042,7 @@ Dkc2_IsPlayerNear::
 	srl e
 	add a, e
 	ret c ; cannot happen: both are below 128
-	cp 85
+	cp 128 SCALED
 	ret
 
 ; a = distance of two coordinates, carry set if it is below 128
@@ -1101,7 +1101,7 @@ Dkc2_KlingerSlide::
 	set_byte D2_TIMER, 24
 	set_word OBJ_YVEL, 0
 	set_word OBJ_TARGET_YVEL, 0
-	set_word OBJ_YACCEL, 4
+	set_word OBJ_YACCEL, 6 SCALED
 	set_state Dkc2_KlingerGrab
 .draw:
 	call AnimateObject
@@ -1125,7 +1125,7 @@ Dkc2_KlingerClimb::
 	jr nz, .no_pull
 	; a pull every half of the 16-frame animation at $40/256
 	ld [hl], 32
-	set_word OBJ_YVEL, -$00ab
+	set_word OBJ_YVEL, -$0100 SCALED
 .no_pull:
 	field D2_TIMER
 	dec [hl]
@@ -1145,8 +1145,8 @@ Dkc2_KlingerPause::
 	call Dkc2_Timer
 	jr nz, .draw
 	set_word OBJ_YVEL, 0
-	set_word OBJ_TARGET_YVEL, $0155
-	set_word OBJ_YACCEL, $0010
+	set_word OBJ_TARGET_YVEL, $0200 SCALED
+	set_word OBJ_YACCEL, $0018 SCALED
 	ld de, OBJGFX_KLINGER_SLIDE
 	call Dkc2_SetAnim
 	set_state Dkc2_KlingerSlide
@@ -1245,8 +1245,8 @@ Dkc2_TouchRedZinger::
 
 
 ; ---------------------------------------------------------------------------
-; Lockjaw: swims to and fro. When the player comes within 40 pixels (27 up or
-; down) it turns to him, glides on for 48 frames and then shoots at the place
+; Lockjaw: swims to and fro. When the player comes within 60 GBA pixels (40 up
+; or down) it turns to him, glides on for 48 frames and then shoots at the place
 ; where he was. D2_THROW = its swimming speed.
 ; GBA: Lockjaw_StateSwim, _StateAttackTurn, _StateBackUp, _StateLunge.
 DEF LOCKJAW_SPEED EQU D2_THROW
@@ -1261,13 +1261,13 @@ Dkc2_Lockjaw::
 	field OBJ_X
 	call Dkc2_IsPlayerNear.distance
 	jr nc, .draw
-	cp 41
+	cp 60 SCALED + 1
 	jr nc, .draw
 	ld de, wPlayer + OBJ_Y
 	field OBJ_Y
 	call Dkc2_IsPlayerNear.distance
 	jr nc, .draw
-	cp 28
+	cp 40 SCALED + 1
 	jr nc, .draw
 	; seen: remember where he is
 	ld de, wPlayer + OBJ_X
@@ -1280,12 +1280,12 @@ Dkc2_Lockjaw::
 	res 7, [hl]
 	call Dkc2_FacePlayer
 	jr c, .turned
-	ld de, $0100
+	ld de, $0180 SCALED
 	ld a, 48
 	jr .glide
 
 .turned:
-	ld de, $0155
+	ld de, $0200 SCALED
 	ld a, 28 + 48
 .glide:
 	field D2_TIMER
@@ -1293,7 +1293,7 @@ Dkc2_Lockjaw::
 	call Dkc2_SpeedForward
 	call Dkc2_SetXVel
 	set_word OBJ_TARGET_XVEL, 0
-	set_word OBJ_XACCEL, 5
+	set_word OBJ_XACCEL, 8 SCALED
 	ld de, OBJGFX_LOCKJAW_BACKUP
 	call Dkc2_SetAnim
 	set_state Dkc2_LockjawGlide
@@ -1346,7 +1346,7 @@ Dkc2_LockjawLunge::
 	or e
 	jr nz, .draw
 	; swims on, to the side it faces
-	set_word OBJ_XACCEL, $000b
+	set_word OBJ_XACCEL, $0010 SCALED
 	field LOCKJAW_SPEED
 	ld e, [hl]
 	ld d, $00
@@ -1363,11 +1363,15 @@ Dkc2_LockjawLunge::
 	call DespawnIfOutOfRange
 	jp NextObject
 
-; Moves OBJ_Y back to where the object was placed, a pixel every 8 frames
-; (GBA: $40/256 a frame, which would be every 6).
+; Moves OBJ_Y back to where the object was placed, a pixel every 4 frames
+; (GBA: $40/256 a frame); at a smaller scale every 8.
 Dkc2_ReturnToSpawnY:
 	ld a, [wFrameCounter]
+IF SCALE_NUM == SCALE_DEN
+	and $03
+ELSE
 	and $07
+ENDC
 	ret nz
 	call GetOffsetFromSpawnY ; de = OBJ_Y less that
 	ld a, d
@@ -1390,7 +1394,7 @@ Dkc2_ReturnToSpawnY:
 	dec [hl]
 	ret
 
-; Target speeds and accelerations towards the point in D2_A, D2_B: $155 on the
+; Target speeds and accelerations towards the point in D2_A, D2_B: $200 on the
 ; straight line, reached in 16 frames.
 Dkc2_AimAtTarget:
 	field D2_A
@@ -1547,9 +1551,10 @@ Dkc2_AimAtTarget:
 	pop bc
 	ret
 
-; $155 / sqrt(1 + ratio ^ 2)
+; $200 / sqrt(1 + ratio ^ 2)
 .table:
-	dw 340, 335, 325, 312, 297, 281, 265, 249
+	dw 511 SCALED, 503 SCALED, 489 SCALED, 469 SCALED
+	dw 446 SCALED, 422 SCALED, 397 SCALED, 373 SCALED
 
 
 ; ---------------------------------------------------------------------------

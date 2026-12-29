@@ -201,9 +201,9 @@ ObjInit_ChestItem:
 	obj_byte OBJ_COLLISION, $02
 	obj_word OBJ_XVEL, $0000
 	obj_word OBJ_TARGET_XVEL, $0000
-	obj_word OBJ_YVEL, -$02ab
-	obj_word OBJ_YACCEL, $001b
-	obj_word OBJ_TARGET_YVEL, $0400
+	obj_word OBJ_YVEL, -$0400 SCALED
+	obj_word OBJ_YACCEL, $0028 SCALED
+	obj_word OBJ_TARGET_YVEL, $0600 SCALED
 	obj_end
 
 ; Rises, falls, lies on the ground.
@@ -233,7 +233,7 @@ DEF TARGET_PRIZES EQU D2_A      ; (word) list of four prizes, TARGET_*
 DEF TARGET_CHILD  EQU D2_B      ; (word) slot of the prize
 DEF TARGET_HOME_Y EQU $30       ; (word) where the plate lies
 DEF PRIZE_STEP    EQU D2_THROW  ; number of the prize shown
-DEF PRIZE_HEIGHT  EQU 53        ; GBA: 79
+DEF PRIZE_HEIGHT  EQU 79 SCALED
 
 DEF TARGET_BUNCH       EQU 0
 DEF TARGET_BALLOON     EQU 1
@@ -442,15 +442,15 @@ Dkc2_TouchLevelTarget::
 	and $7f
 	cp $0a ; bouncing off an enemy counts too
 	jr z, .prize
-	set_word OBJ_YVEL, -$02ab
-	set_word OBJ_YACCEL, $001b
+	set_word OBJ_YVEL, -$0400 SCALED
+	set_word OBJ_YACCEL, $0028 SCALED
 	set_word OBJ_TARGET_YVEL, $07ff
 	set_state Dkc2_TargetPlateHit
 	xor a
 	jr .end_level
 
 .prize:
-	set_word OBJ_YVEL, -$0355
+	set_word OBJ_YVEL, -$0500 SCALED
 	set_state Dkc2_TargetPlateLaunched
 	field TARGET_CHILD
 	ld a, [hli]
@@ -617,12 +617,12 @@ Dkc2_TargetPlateLaunched::
 .next:
 	jp NextObject
 
-; The prize: hit after 50 pixels, falls, and is handed over on the ground.
+; The prize: hit after 75 GBA pixels, falls, and is handed over on the ground.
 Dkc2_PrizeWaits::
 	field RANGE_PLUS ; frames since the hit
 	inc [hl]
 	ld a, [hl]
-	cp 15 ; 50 pixels at $355
+	cp 15 ; 75 pixels at $500
 	jr c, .draw
 	rst_farcall SpawnBarrelDebris
 	ld a, $12
@@ -635,8 +635,8 @@ Dkc2_PrizeWaits::
 ObjInit_PrizeFalls:
 	obj_handler Dkc2_PrizeFalls
 	obj_word OBJ_YVEL, $0000
-	obj_word OBJ_YACCEL, $001b
-	obj_word OBJ_TARGET_YVEL, $0355
+	obj_word OBJ_YACCEL, $0028 SCALED
+	obj_word OBJ_TARGET_YVEL, $0500 SCALED
 	obj_byte D2_TIMER, 0
 	obj_end
 
@@ -646,7 +646,7 @@ Dkc2_PrizeFalls::
 	field D2_TIMER
 	inc [hl]
 	ld a, [hl]
-	cp 32 ; 53 pixels at $1b per frame per frame
+	cp 32 ; 79 GBA pixels at $28 per frame per frame
 	jr c, .draw
 	ld hl, wItemsInFlight
 	dec [hl]

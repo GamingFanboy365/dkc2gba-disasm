@@ -3,7 +3,7 @@
 INCLUDE "include/common.inc"
 INCLUDE "dkc2/objects.inc"
 
-; Rigging has a rope every 16 pixels; a hanging rope runs from left to right
+; Rigging has a rope every ROPE_STEP pixels; a hanging rope runs from left to right
 ; and is climbed along hand over hand. One object plays all of a room: it looks
 ; for a rope where the player is, and then behaves as DKC1's Rope there.
 ; Level objects of their own would fill all slots in Mainbrace Mayhem.
@@ -13,12 +13,13 @@ INCLUDE "dkc2/objects.inc"
 ; ROPE_LIST -> dw list of hanging ropes, then the rigging. Both lists:
 ;   db number of entries
 ;   dw left, right, top, bottom    where the player can hold on
-; A piece of rigging has its ropes at left + 8, + 24, + 40...
+; The ropes of a piece of rigging are at left + ROPE_STEP / 2, + ROPE_STEP...
 DEF ROPE_LIST   EQU $2e ; (word)
 DEF ROPE_NEXT_X EQU $30 ; (word) where the rope is that is held or swung to
 DEF HANG_LEFT   EQU $38 ; (word) ends of the hanging rope that is held
 DEF HANG_RIGHT  EQU $3a ; (word)
-DEF HANG_TOP    EQU 15  ; a hanging rope is held 15 to 21 pixels above the feet
+DEF HANG_TOP    EQU 27 SCALED - 3 ; a hanging rope is held 27 pixels above the feet
+DEF ROPE_STEP   EQU 24 SCALED
 
 SECTION "DKC2 ropes", ROMX, BANK[$fa]
 
@@ -207,11 +208,15 @@ Dkc2_HoldClimbRope:
 	inc hl
 	inc hl
 	push hl
-	; left + 8 + a multiple of 16; the rigging is less than 256 pixels wide
+	; the rigging is less than 256 pixels wide
 	ldh a, [hTempX]
 	sub e
-	and $f0
-	add a, $08
+	call Dkc2_ModRopeStep
+	ld h, a
+	ldh a, [hTempX]
+	sub e
+	sub h
+	add a, ROPE_STEP / 2
 	add a, e
 	ld e, a
 	ld a, d
@@ -251,6 +256,13 @@ Dkc2_HoldClimbRope:
 	ld [hl], a
 	set_state Dkc2_ClimbRopeHeld
 	pop de
+	ret
+
+; a = a modulo ROPE_STEP
+Dkc2_ModRopeStep:
+	sub ROPE_STEP
+	jr nc, Dkc2_ModRopeStep
+	add a, ROPE_STEP
 	ret
 
 ; hl = the hanging rope to hold
@@ -340,7 +352,7 @@ Dkc2_ClimbRopeHeld::
 	call Dkc2_HoldHangRope
 	jp NextObject
 
-; The way the Kong is to go: de = -16 or 16. No carry = none: the pad is not
+; The way the Kong is to go: de = -ROPE_STEP or ROPE_STEP. No carry = none: the pad is not
 ; held or he does not look there yet.
 Dkc2_GetWay:
 	ld a, [wPlayer + OBJ_OAM_ATTR]
@@ -352,20 +364,22 @@ Dkc2_GetWay:
 	and $20
 	xor h
 	ret nz
-	ld de, 16
+	ld de, ROPE_STEP
 	bit 5, h
 	jr z, .got_way
-	ld de, -16
+	ld de, -ROPE_STEP
 .got_way:
 	scf
 	ret
 
-; A hanging rope is held: along it with the pad, two pixels in three frames
-; (GBA: $100 a frame). Where rigging crosses it, the Kong holds that.
+; A hanging rope is held: along it with the pad, a pixel a frame as on the GBA,
+; or three in four frames at a smaller scale. Where rigging crosses it, the Kong holds that.
 Dkc2_HangRopeHeld::
+IF SCALE_NUM != SCALE_DEN
 	ld a, [wFrameCounter]
 	and $03
 	jp z, NextObject
+ENDC
 	call Dkc2_GetWay
 	jp nc, NextObject
 	ld e, 1
@@ -404,8 +418,8 @@ Dkc2_HangRopeHeld::
 	ld e, a
 	ldh a, [hTempX]
 	sub e
-	and $0f
-	cp $08 ; exactly at a rope
+	call Dkc2_ModRopeStep
+	cp ROPE_STEP / 2 ; exactly at a rope
 	jp nz, NextObject
 	call Dkc2_HoldClimbRope
 	jp NextObject

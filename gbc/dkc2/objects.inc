@@ -3,6 +3,11 @@
 
 IF !DEF(DKC2_OBJ_STATE)
 
+; GBA value SCALED: distances, speeds and accelerations in the size of the
+; levels (SCALE_NUM / SCALE_DEN, from the levels part through the converter)
+INCLUDE "build/gen/objects/scale.inc"
+DEF SCALED EQUS "* SCALE_NUM / SCALE_DEN"
+
 ; Banks of this part
 DEF DKC2_OBJ_CODE_BANK  EQU $8c ; enemies
 DEF DKC2_OBJ_ITEM_BANK  EQU $8d ; items, barrels, targets

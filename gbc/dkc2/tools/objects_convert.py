@@ -2,8 +2,9 @@
 """Object lists of the World 1 rooms for the GBC engine, from the placements (archive type 6), the banana layouts and the
 rope zones (archive type 5) of the GBA ROM. docs/objects.md describes both formats.
 
-Usage: objects_convert.py <baserom_us.gba> <out dir>       writes levels.inc and report.txt
+Usage: objects_convert.py <baserom_us.gba> <out dir>       writes levels.inc, ways*.inc, scale.inc, report.txt
 """
+import json
 import os
 import re
 import struct
@@ -18,6 +19,9 @@ from actors import class_table                        # noqa: E402
 from common import ROM_BASE, load, u16                # noqa: E402
 from decompress import Archive                        # noqa: E402
 from levels import REC_SIZE, find_table               # noqa: E402
+
+SCALE = 1                                             # size of the levels: main() reads it from the levels part's files
+ROPE_STEP = 24                                        # ropes of the rigging, GBA pixels
 
 LEVELS = (1, 2, 3, 4, 5, 6)
 # bonus rooms of each level in the order of their numbers; the other rooms (warp rooms, the cabin) have no flag
@@ -48,11 +52,10 @@ def s16(d, a):
 
 def px(v):
     """GBA pixels to GBC pixels"""
-    return round(v * 2 / 3)
+    return round(v * SCALE)
 
 
-def speed(v):
-    return round(v * 2 / 3)
+speed = px                                            # 1/256 pixels per frame
 
 
 class Rom:
@@ -402,7 +405,7 @@ class Converter:
 
     def cannon(self, cls, name, x, y, p):
         """AIM: high nibble at rest, low nibble the shot, in 16ths of a turn from upwards"""
-        full = 0x4AB                                  # $700 on the GBA
+        full = speed(0x700)
         move = []
         if cls == 38:                                 # arrow barrel: wait, direction, coast, lock
             rest = aim = p[1] * 2
@@ -440,7 +443,7 @@ class Converter:
 
     def place_bananas(self):
         """Groups of at most 8 that are at most 112 x 48 pixels large"""
-        left = sorted((round(x * 2 / 3) - 4, round(y * 2 / 3) - 8) for x, y, hidden in self.room.bananas if not hidden)
+        left = sorted((px(x) - 4, px(y) - 8) for x, y, hidden in self.room.bananas if not hidden)
         self.missing["hidden banana"] += sum(h for _, _, h in self.room.bananas)
         self.count = len(left)
         while left:
@@ -502,9 +505,12 @@ class Converter:
             else:
                 fields.append([x, x, a, b])
         for x0, x1, a, b in fields:
-            # the game puts the Kong 8 pixels right of the left end + a multiple of 16
-            left, top, bottom = round(x0 * 2 / 3) - 8, max(px(a), 0), px(b)
-            self.rigging.append((left, left + 16 * ((x1 - x0) // 24) + 15, top, bottom))
+            # the game puts the Kong half a step right of the left end + a multiple of the step
+            step = px(ROPE_STEP)
+            left, top, bottom = px(x0) - step // 2, max(px(a), 0), px(b)
+            n = (x1 - x0) // ROPE_STEP + 1
+            for i in range(0, n, 10):                 # less than 256 pixels each
+                self.rigging.append((left + step * i, left + step * min(i + 10, n) - 1, top, bottom))
         self.kinds["rigging"] = len(self.rigging)
         self.kinds["hanging rope"] = len(self.hanging)
 
@@ -565,7 +571,11 @@ def write_lists(lists, out):
 
 
 def main():
+    global SCALE
     rom, dest = Rom(sys.argv[1]), sys.argv[2]
+    with open(os.path.join(dest, "..", "levels", "room_001.json")) as f:
+        num, den = json.load(f)["scale"]
+    SCALE = num / den
     out, lists, report = ["; made by dkc2/tools/objects_convert.py from the GBA ROM"], {}, []
     ways = []
     for n in ROOMS:
@@ -584,6 +594,8 @@ def main():
     os.makedirs(dest, exist_ok=True)
     with open(os.path.join(dest, "levels.inc"), "w") as f:
         f.write("\n".join(out) + "\n")
+    with open(os.path.join(dest, "scale.inc"), "w") as f:
+        f.write("DEF SCALE_NUM EQU %d\nDEF SCALE_DEN EQU %d\n" % (num, den))
     head = "; made by dkc2/tools/objects_convert.py from the GBA ROM\n"
     with open(os.path.join(dest, "ways.inc"), "w") as f:
         f.write(head)

@@ -27,7 +27,7 @@ Init_Walker:
 	obj_byte OBJ_FLAGS, $11
 	obj_byte OBJ_COLLISION, $04
 	obj_byte OBJ_LAYER, $01
-	obj_word OBJ_XACCEL, $0020
+	obj_word OBJ_XACCEL, $0030 SCALED
 	obj_word OBJ_YACCEL, $0080
 	obj_word OBJ_TARGET_YVEL, $07ff
 	obj_end
@@ -91,8 +91,8 @@ Init_Klinger::
 	obj_byte OBJ_FLAGS, $11
 	obj_byte OBJ_COLLISION, $04
 	obj_byte OBJ_LAYER, $01
-	obj_word OBJ_TARGET_YVEL, $0155
-	obj_word OBJ_YACCEL, $0010
+	obj_word OBJ_TARGET_YVEL, $0200 SCALED
+	obj_word OBJ_YACCEL, $0018 SCALED
 	obj_end
 
 ; What flying and swimming enemies have.
@@ -100,8 +100,8 @@ Init_Flyer:
 	obj_byte OBJ_FLAGS, $11
 	obj_byte OBJ_COLLISION, $04
 	obj_byte OBJ_LAYER, $01
-	obj_word OBJ_XACCEL, $000b ; GBA: $10
-	obj_word OBJ_YACCEL, $000b
+	obj_word OBJ_XACCEL, $0010 SCALED
+	obj_word OBJ_YACCEL, $0010 SCALED
 	obj_end
 
 Init_Zinger::
@@ -204,7 +204,7 @@ Init_Throwable:
 	obj_byte OBJ_HITBOX, HITBOX_DKC2_CRATE
 	obj_handler Dkc2_ThrowableIdle
 	obj_touch Dkc2_TouchPickUp
-	obj_word OBJ_YACCEL, $001b
+	obj_word OBJ_YACCEL, $0028 SCALED
 	obj_word OBJ_TARGET_YVEL, $07ff
 	obj_end
 
@@ -289,8 +289,8 @@ Init_Hook::
 	obj_byte OBJ_LAYER, $02
 	obj_word OBJ_FRAME, OBJGFX_HOOK_FRAME
 	obj_byte OBJ_PALETTE, OBJGFX_HOOK_PAL
-	obj_word ROPE_TOP, 15
-	obj_word ROPE_BOTTOM, 21
+	obj_word ROPE_TOP, 27 SCALED - 3 ; the feet are 27 pixels lower
+	obj_word ROPE_BOTTOM, 27 SCALED + 3
 	obj_end
 
 ; ---- DKC1's barrel cannon
