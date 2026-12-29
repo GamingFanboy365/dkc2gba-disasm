@@ -109,7 +109,7 @@ The number in brackets is how many frames a script has that none before it has.
 | Shuri (328) | **Shuri**: `Wait` (8), `Fly` (7), `Defeated` (1) | `ORANGE` | `SHURI` |  |
 | Puftup (326) | **Puftup**: `Swim` (7), `Turn` (6), `Inflate` (7), `Deflate`, `Burst`, `Defeated` (4), `Spine` (8) | `GREY` | `PUFTUP`, `PUFTUP_BIG`, `PUFTUP_SPINE` |  |
 | Kannon (311) | **Kannon**: `Idle` (3), `FireBall` (6), `IdleBarrel` (1), `FireBarrel` (4), `Recoil` (2), `Defeated` (6) | `GREY` | `KANNON` |  |
-| KannonBall (227) | **Cannonball**: `Fly` (8), `Spikes` (7) | `GREY` | `CANNONBALL` |  |
+| KannonBall (227) | **Cannonball**: `Fly` (8), `Spikes` (7), `Lie` | `GREY` | `CANNONBALL` | `Lie` is written by hand in `sprites_scripts.asm`, as is `PrizeLetterG` |
 | Krow (362) | **Krow**: `Fly` (12), `Hold` (3), `Dive` (6), `Lie` (2), `Defeated` | `GREY` | `KROW` |  |
 | KrowEgg (228) | **KrowEgg**: `Turn` (8), `Still`, `Crack` (5), `Shell` (8), `Twigs` (6) | `GREY` | `EGG` |  |
 | Crate (33) | **Crate**: `Stand` (1), `PickUp` (3), `Held`, `PutDown` | any | `CRATE` |  |

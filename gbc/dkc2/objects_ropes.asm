@@ -303,7 +303,7 @@ Dkc2_HoldHangRope:
 	set_state Dkc2_HangRopeHeld
 	ret
 
-; A rope of the rigging is held. Left and right, once the Kong looks there,
+; A rope of the rigging is held. Left and right, once the Kong has turned,
 ; go to the next rope or onto a hanging rope.
 Dkc2_ClimbRopeHeld::
 	; on the way to the next rope?
@@ -353,23 +353,21 @@ Dkc2_ClimbRopeHeld::
 	jp NextObject
 
 ; The way the Kong is to go: de = -ROPE_STEP or ROPE_STEP. No carry = none: the pad is not
-; held or he does not look there yet.
+; held or he is still turning. Which way he looks says nothing here: on a rope
+; the first game turns him to the side he hangs on (Player_OnRope).
 Dkc2_GetWay:
-	ld a, [wPlayer + OBJ_OAM_ATTR]
-	and $20
-	ld h, a ; $20 = to the left
+	ld a, [wPlayer + OBJ_ANIM_FLAGS]
+	rlca
+	ccf
+	ret nc
 	ldh a, [hJoyHeld]
 	and $30
 	ret z
-	and $20
-	xor h
-	ret nz
 	ld de, ROPE_STEP
-	bit 5, h
-	jr z, .got_way
-	ld de, -ROPE_STEP
-.got_way:
+	and $20
 	scf
+	ret z
+	ld de, -ROPE_STEP
 	ret
 
 ; A hanging rope is held: along it with the pad, a pixel a frame as on the GBA,

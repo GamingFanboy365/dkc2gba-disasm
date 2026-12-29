@@ -16,7 +16,7 @@ levels for the engine. `dkc2/levels.mk` runs it for the rooms in
 | `dkc2/levels_rom0.inc` | map loading and scrolling, instead of the first game's in bank 0 |
 | `dkc2/levels.inc` | banks and RAM |
 
-Everything is 2/3 of the GBA size, and a room's top left corner is the map's.
+Everything has the GBA size, and a room's top left corner is the map's.
 
 ## Getting into a level fast
 
@@ -83,7 +83,7 @@ All in GBC pixels from the room's top left corner.
 
 | Field | Holds |
 |---|---|
-| `room`, `name`, `scale` | number, name in the GBA game, 2/3 |
+| `room`, `name`, `scale` | number, name in the GBA game, 1/1 |
 | `size`, `used` | the map, in whole blocks; the part that is the room |
 | `blocks`, `vertical_map` | size in blocks of 32 pixels; 64x64 map instead of 256x16 |
 | `block_map` | rows of block numbers, as `ApplyMapPatch` takes them |
@@ -188,9 +188,8 @@ terrain. World 1 leaves about one bank and a half free.
   Kannon's Klaim, Squawks's Shaft, Slime Climb, Parrot Chute
   Panic, Windy Well, Castle Crush, Chain Link Chamber, Toxic Tower, Black Ice
   Battle.
-- Ropes, hooks and pits are only in the JSON. Below the picture a Kong dies by
+- Pits are only in the JSON (ropes and hooks: docs/objects.md). Below the picture a Kong dies by
   the engine's own rule.
-- Nothing leads to the bonus rooms or out of the levels yet: those are objects.
 - Other worlds: the converter was run on all rooms and gets through all other
   levels, but only World 1's were looked at and played. Their far
   backgrounds have no `BACKDROPS` function yet.

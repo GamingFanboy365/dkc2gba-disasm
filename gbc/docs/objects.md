@@ -1,0 +1,121 @@
+# DKC2 objects and enemies
+
+The things placed in World 1's six levels and their bonus, warp and cabin rooms
+(65-80), made from the player's GBA ROM by `dkc2/tools/objects_convert.py`.
+What the first game has keeps its own handler, art and numbers; enemies and
+items only DKC2 has follow the GBA code. The Zinger looks and behaves as in DKC2.
+
+| File | Contents |
+|---|---|
+| `dkc2/tools/objects_convert.py` | placements, bananas and ropes to `build/gen/objects/` |
+| `dkc2/tools/objects_fair.py` | what is placed differently from the GBA game, and why |
+| `dkc2/objects_main.asm` (bank $8C) | enemies, crates, chests, throwing |
+| `dkc2/objects_items.asm` (bank $8D) | items, level target, ways to other rooms, hooks |
+| `dkc2/objects_data.asm`, `_bananas`, `_bonus`, `_ropes` (bank $FA) | lists, bananas, bonus rooms, ropes |
+| `dkc2/objects_gfx.inc` | every script, frame, palette and hitbox used |
+| `dkc2/objects_home.inc` | bank 0: lists from bank $FA, limits, touch dispatch |
+
+## State
+
+"Seen": played in the emulator. "Untried": made and built, but not tried in the
+full-size levels.
+
+| GBA class | Handler | State |
+|---|---|---|
+| 4-9 ExtraLifeBalloon | DKC1 balloons | stands in its place, seen |
+| 10-13 KongLetter | DKC1 letters | stands in its place, seen |
+| 14 StarBarrel | DKC1 StarBarrel | stands in its place, seen; restart from it untried |
+| 17, 18 DkBarrel | DKC1 barrels (`ObjInit_Barrel_9`, `_DKBarrel_2`) | 17 lifted, carried and thrown, seen; 18 in place |
+| 19 Barrel | DKC1 barrel | lifted and carried, seen |
+| 20 Crate | `Init_Crate` | lifted, seen; hitting something with it untried |
+| 42 Cannonball | `Init_Cannonball` | carried and thrown, seen |
+| 73 KongCannon | `Dkc2_TouchKongCannon` | the Kong gets in, seen; loading it with a cannonball untried |
+| 45 TreasureChest | `Init_Chest` | thrown, seen; opening it on an enemy untried |
+| 16 BonusBarrel | `Dkc2_TouchBonusBarrel` | leads there; time over and Kremkoin lead back, seen |
+| 30 WarpBarrel, 37 exit | `Dkc2_GoToRoom`, DKC1 ReturnExit | seen in rooms 67, 72 and 77 (way back: 67) |
+| 57, 58 BreakableWall | `Dkc2_TouchWall` | untried |
+| 34, 35, 38 barrel cannons | DKC1 BarrelCannon | auto and arrow barrels, seen |
+| 41 Hook | `Init_Hook` | seen |
+| ropes (zones 5, 7) | `Dkc2_Ropes` | both, up, down and sideways, seen |
+| 61 AnimalCrate | DKC1 AnimalCrate | Rambi and Enguarde, seen |
+| 68 InvincibilityBarrel | `Dkc2_TouchInvincibility` | seen, Neeks fall at a touch |
+| 85, 86, 87, 88 Kremkoin, BananaCoin, DkCoin, GoldenFeather | `Dkc2_TouchItem` | Kremkoin taken; the others in place |
+| 95 LevelTarget | `Dkc2_LevelTarget` | prize and end of the level, seen in room 1 |
+| bananas | `Dkc2_Bananas` | seen; hidden ones (15) missing |
+| 89-91 Zinger, red Zinger | `Dkc2_Flyer` | in place and flying; attacks untried |
+| 96, 97 Neek | `Dkc2_Walker` | rolled through, jumped over, hit by a barrel, seen |
+| 98 Klobber | `Dkc2_Klobber*` | wakes and pushes, seen; back into the barrel untried |
+| 102, 103 Klomp | `Dkc2_Klomp` | rolled through, hit by a thrown partner, seen |
+| 104, 105 ClickClack | `Dkc2_TouchClickClack` | walks, falls on its back when stomped, seen; throwing it untried |
+| 106, 107 Kruncha | `Dkc2_Kruncha` | a roll does not defeat it, seen; barrel untried |
+| 112 Klinger | `Dkc2_Klinger*` | seen |
+| 114, 115 Flitter | `Dkc2_Flyer` | stomped, seen |
+| 122, 123 Flotsam, 125 Lockjaw, 135 Shuri | `Dkc2_Flyer`, `Dkc2_Lockjaw`, `Init_Shuri` | swim, Flotsam hurts, seen; the others' contact and Enguarde's stab untried |
+| 133 Kaboing | `Dkc2_Kaboing*` | hops, rolled through, seen |
+| 23 Rattly and his crate, 65 no-animal sign, 168 message scroll | - | missing |
+| 203 Krow | - | missing: a banana ends Krow's Nest as a boss's does |
+| what a bonus room asks for | - | missing: only the time is shown |
+
+Room 78 is built around Rattly; whether it can be won without him was not tried.
+
+On a rope the first game turns the Kong to the side he hangs on, so he looks
+back while he goes along a hanging rope (`Player_OnRope`, bank $09).
+
+## Lists
+
+`DKC2_LevelObjects_RoomNNN` holds DKC1's 8-byte records (index, state, x, y,
+list). State $a0 takes the initialiser list from bank $FA, $b0 from bank $0E as
+in DKC1. State $e0 is not put on the grid: record 255 is the room's ropes, 254
+a bonus room's seconds and the number of enemies or bananas to get.
+
+- Bananas: groups of up to eight, one object each, with a bit per banana taken.
+- Ropes: one object finds the rope where the player is. Rigging has a rope every
+  24 pixels; neighbours with the same ends are one entry.
+- Ways: `ways.inc` has the entrance of each bonus and warp room and the place
+  the Kongs come back to.
+- Distances and speeds in the code are GBA numbers with `SCALED` after them;
+  `scale.inc` has the size of the levels, now 1/1.
+
+## Limits
+
+The engine sorts the objects of a level into cells: 15 for each 128 pixels of
+width, or 7 for each 128 x 128 in the rooms with a 64 x 64 map. The converter
+stops if there are more; the fullest cells have 6 of 15 and 4 of 7. A room has
+at most 253 objects.
+
+There are 32 slots. A placed object only appears while more than
+`DKC2_SPARE_SLOTS` (4) are free, and appears later otherwise. Objects go away
+64 pixels above the screen instead of 256.
+
+Frame rate: measured by standing beside the objects of rooms 1-5. Nearly all
+places run at 60; the lowest found were 50 in Lockjaw's Locker near (136, 963),
+47 in room 70, and 56 at two places in rooms 1 and 3. Eight Neeks on one deck of
+Mainbrace Mayhem made 45: two are left out.
+
+## Fairness on the small screen
+
+The camera and the jumps are the first game's: about 100 pixels are to be seen
+in front of the Kong, 57 below his feet. A running jump is 71 pixels high and 88
+long, one from a rope or hook 27 high. `objects_fair.py` lists every change:
+
+- An enemy can be seen for about half a second before it reaches a running Kong.
+- No enemy walks where the way on leads down from out of sight.
+- Hooks can be reached with those jumps; some were moved and ten added.
+- A Klobber wakes at 96 pixels instead of 128, and Klinger only slides down
+  while he can be seen.
+
+No longer possible, all beside the way: in Mainbrace Mayhem from the rope at
+(224-284, 180) to the ledge at (0-120, 202) without Dixie's spin, and from the
+ledge at 264 to the rigging at 394 without a roll-jump or spin.
+
+## RAM
+
+Counters use DKC1's animal tokens: `wBananaCoins`, `wKremkoins`, `wDkCoins`,
+`wGoldenFeathers`. `wInvincible`, `wBonusRoom` and `wBonusLeft` are at $c33a-$c33d.
+Bits in the level's flags (`wBonusesFound`): 4-6 bonus rooms, 8-10 Kremkoins, 12
+the hero coin.
+
+## Trying things out
+
+`make dkc2 OBJECTS_TEST=n` (1-8) puts a small arrangement at the start of the
+first level (`dkc2/objects_test.inc`).
