@@ -1703,6 +1703,11 @@ W3_TouchTurnBarrel::
 	ld [hl], a
 	set_byte CANNON_TICKS, 60
 	set_byte CANNON_SPIN, 0
+	field CANNON_OPTIONS
+	bit 1, [hl]
+	jr z, .stays
+	set 0, [hl] ; from now on it moves when it is empty too
+.stays:
 	set_state W3_TurnBarrel
 	ret
 

@@ -31,7 +31,16 @@ Dkc2_InitGame::
 	jr z, .read
 	inc h ; the copy
 	call .is_valid
-	jr z, .read
+	jr nz, .clear
+	ld d, h ; put back: the maps read the record itself
+	ld e, l
+	dec h
+	push hl
+	ld bc, $0040
+	call CopyBytes
+	pop hl
+	jr .read
+
 .clear:
 	call .file
 	ld h, HIGH(sCoins)
@@ -77,8 +86,16 @@ Dkc2_InitGame::
 	ld e, a
 	dec c
 	jr nz, .next_level
-	ld a, [hl]
+	ld a, [hli]
 	ld [wBananaCoins], a
+	ld a, [wWorld]
+	cp LOST_WORLD ; not on the overview: he begins where he went there from
+	ret nz
+	inc l ; COINS_KIOSK
+	ld a, [hl]
+	ld [wWorld], a
+	add a, MAP_WORLDS - 1
+	ld [wMapLocation], a
 	ret
 
 ; l = the file's place in a page of save RAM
@@ -165,7 +182,19 @@ Dkc2_SaveCoins::
 	ld l, a
 	ld a, [wBananaCoins]
 	ld [hl], a
+	call Dkc2_SealCoins.file
+	pop bc
+	ret
+
+; After a change in the record of the file that is played: its checksum and its copy
+Dkc2_SealCoins::
+	ld a, [wSaveFile]
+	rrca
+	rrca
+	ld c, a
+.file:                                             ; c = the file's place in a page
 	ld l, c
+	ld h, HIGH(sCoins)
 	push bc
 	call Dkc2_CoinChecksum
 	pop bc
@@ -181,7 +210,6 @@ Dkc2_SaveCoins::
 	dec h
 	dec b
 	jr nz, .copy
-	pop bc
 	ret
 
 

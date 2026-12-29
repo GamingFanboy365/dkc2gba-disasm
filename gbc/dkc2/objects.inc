@@ -72,6 +72,8 @@ DEF wBananaCoins    EQU wAnimalTokens     ; to spend in the shops
 DEF wKremkoins      EQU wAnimalTokens + 1
 ; save RAM (dkc2/coins.asm): per file $40 bytes, a byte per level, the banana coins at $30, a checksum at $3e
 DEF sCoins          EQU $b500
+DEF COINS_PAID      EQU $31 ; Klubba's toll: bit n is paid in world n + 2, 15 Kremkoins each
+DEF COINS_KIOSK     EQU $32 ; the world of the kiosk from where he last went to the Lost World
 DEF sCoinsCopy      EQU $b600
 DEF COIN_FLAGS      EQU $3700 ; their bits in wBonusesFound: 8-10 Kremkoins, 12 the DK coin, 13 the feather
 DEF MAP_TILE_DKCOIN EQU $60 ; world map: tile in VRAM (dkc2/tools/shell_maps.py)
@@ -88,6 +90,9 @@ DEF wSecondPalette  EQU $c47c ; slot of the palette for the skin of a Kutlass or
 DEF wObjMoreBank    EQU $c47d ; bank of the lists marked DKC2_OBJ_MORE in this room
 DEF wWindSlot       EQU $c47e ; where the object is that makes wind (dkc2/wind.asm): high | low byte of its slot, 0 = there is none
 DEF WIND_SIDEWAYS   EQU 0 ; kinds of wind (Wind_Inits)
+DEF WIND_UP         EQU 1 ; updraughts: boxes in which a falling Kong floats
+DEF WIND_FLOOR      EQU 2 ; not a wind: the rising floor of Castle Crush (dkc2/castle_floor.asm)
+DEF WIND_LIST       EQU $2e ; (word) field of that object: its list, after the kind
 DEF wVBlanks        EQU $c34c ; counts the pictures shown, also while the game is too slow for one each
 DEF wBonusSeconds   EQU $c34d ; left in the bonus room (BCD)
 ; Or, on the way to a bonus room, the picture that is shown before it (no BCD number); its first digit is $a.
@@ -133,6 +138,8 @@ DEF KIND_ROPES EQU $10
 DEF KIND_GHOSTROPE EQU $13
 ; of Kleever's hooks (Dkc2_RopeReady)
 DEF KIND_BOSSHOOK EQU $12
+; of the hooks of the levels (Dkc2_RopeReady)
+DEF KIND_HOOK EQU $14
 ; of the steam that carries balloons (Dkc2_IsOverSteam)
 DEF KIND_STEAM EQU $11
 DEF THROW_CRATE      EQU 0 ; breaks on the ground, on a wall, on an enemy
@@ -151,7 +158,17 @@ DEF ANIMAL_OPEN EQU D2_A     ; bit 0: it is in a crate; bit 1: in a barrel; 0: s
 DEF SIGN_LEFT   EQU D2_A + 1 ; no-animal sign: not 0 = the way leads to the left
 DEF SIGN_TOP    EQU D2_B + 1 ; from this Y on (one byte)
 DEF SIGN_REACH  EQU $2e      ; (word) and so far to the right of it
-DEF RATTLY_CHARGED EQU 40    ; frames SELECT is held for the high jump
+DEF RATTLY_CHARGED EQU 36    ; frames SELECT is held for the high jump
+; his jumps in Donkey Kong Land 2 ($af, $8c, $82 and $23, $28 there, in 1/16)
+DEF RATTLY_JUMP_YVEL     EQU -$0510
+DEF RATTLY_HIGH_YVEL     EQU -$0740 ; also thrown up by an enemy
+DEF RATTLY_BOUNCE_A_YVEL EQU -$07e0
+DEF RATTLY_FALL_YVEL     EQU $0460  ; no faster
+DEF RATTLY_JUMP_XVEL     EQU $0230
+DEF RATTLY_JUMP_B_XVEL   EQU $0280
+DEF RATTLY_HOLD_STARTS   EQU 4      ; frames of a jump in which he keeps his speed
+DEF RATTLY_HOLD_ENDS     EQU 17
+DEF RATTLY_HIGH_BIT      EQU 7      ; of wRattlyJump: A need not be held
 ; $c34c-$c37f is not used by the first game; dkc2/levels.inc has $c350-$c36d,
 ; the bonus rooms (above) $c34c-$c34f and $c37c
 ; Pictures drawn in this frame (objects_draw.inc): high and low byte, first tile
@@ -163,7 +180,7 @@ DEF wSentFramesEnd    EQU $c37a
 DEF wWebDelay         EQU $c37a ; frames until the next web or egg
 DEF wWebPlatformDelay EQU $c37d
 DEF wRattlyCharge     EQU $c37e ; frames SELECT has been held
-DEF wRattlyHigh       EQU $c37f ; not 0: rises in the high jump
+DEF wRattlyJump       EQU $c37f ; frames of the jump, up to RATTLY_HOLD_ENDS; 0 = hops, walks or falls
 
 ; far_call: call a routine in another bank and keep its answer in carry and
 ; zero. bc is kept, a, de and hl are not. (rst_farcall loses the flags.)
