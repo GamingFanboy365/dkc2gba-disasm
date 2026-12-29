@@ -35,12 +35,11 @@ DEF KONG_BUFFER_TIME EQU 11                ; a button pressed this long before l
 DEF KONG_BOUNCE_SPEED EQU $700 ; with KONG_GRAVITY_HELD, button or not
 DEF KONG_CARRIED_JUMP_SPEED EQU $630 ; with the partner on the shoulders
 
-; Dixie's helicopter spin
-DEF KONG_SPIN_SPEED EQU $200
-DEF KONG_SPIN_ACCEL EQU $1E
-DEF KONG_SPIN_TURN EQU $3C
-DEF KONG_SPIN_FALL EQU $99
-DEF KONG_SPIN_BUFFER_YVEL EQU $240 ; pressed while rising slower than this: starts at the top
+; Dixie's helicopter spin: Donkey Kong Land 2's (docs/kongs.md)
+DEF KONG_SPIN_SPEED EQU $200     ; sideways, as in a jump; an eighth of what is missing is added each frame
+DEF KONG_SPIN_FALL EQU $A0
+DEF KONG_SPIN_SLOW_DOWN EQU $30  ; a faster fall is slowed by this each frame,
+DEF KONG_SPIN_MAX_FALL EQU $460  ; from this speed on: there nobody falls faster
 
 ; Roll (Dixie) and cartwheel (Diddy)
 DEF KONG_ROLL_SLOW EQU $161     ; no direction held
@@ -191,7 +190,7 @@ DEF KONG_SPIN_SOUND EQU 19 ; frames the spin's sound lasts (0.32 s)
 DEF KONGF_JUMP_CUT   EQU 0 ; the jump button was released, or the Kong falls: full gravity
 DEF KONGF_SPIN       EQU 1 ; spinning
 DEF KONGF_SPIN_USED  EQU 2 ; one spin per jump
-DEF KONGF_SPIN_WAIT  EQU 3 ; the button is held for a spin that starts at the top
+; 3 is free
 DEF KONGF_BOUNCED    EQU 6 ; off an enemy: light gravity without the button
 DEF KONGF_JUMPED     EQU 5 ; with a barrel or the partner: in the air by a jump or a bounce
 

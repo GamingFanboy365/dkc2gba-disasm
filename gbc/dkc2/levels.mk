@@ -5,7 +5,8 @@ LEVELS_ROOMS := 1 2 3 4 5 6 65 66 67 68 69 70 71 72 73 74 75 76 77 78 79 80 \
 LEVELS_STAMP := build/gen/levels/.stamp
 DKC2_STAMPS += $(LEVELS_STAMP)
 
-# make dkc2 LEVELS_8MIB=1: a ROM of 8 MiB, with the rooms of world 2 in the upper half (docs/levels.md, ROM)
+# A ROM of 8 MiB, with the rooms from world 2 on in the upper half (docs/levels.md, ROM); LEVELS_8MIB= makes one of 4 MiB
+LEVELS_8MIB ?= 1
 LEVELS_CONFIG := build/gen/levels_config.inc
 DKC2_STAMPS += $(LEVELS_CONFIG)
 

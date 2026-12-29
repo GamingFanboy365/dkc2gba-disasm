@@ -55,7 +55,6 @@ Diddy's numbers.
 |---|---|
 | Early press of A or B before landing | 11 frames |
 | A ledge still allows a jump for | 3 frames walking, 4 running |
-| Spin: falling, speeding up, turning (sideways: as fast as a jump) | $99, $1E, $3C |
 | Crouching | speed - 1/8 per frame |
 | Hanging rope or hook: jump off it | as high as from the ground (sideways $540, the first game's); with DOWN he only lets go |
 | Partner: thrown aside; upwards; gravity | $450; -$650; $46 |
@@ -72,8 +71,13 @@ They come from the player states of bank $09 and from the GBA disassembly's
 `Diddy_State*`, `Dixie_State*`, `PlayerKong_*` and `Barrel_*` routines.
 
 - **Roll.** With B held, a hit starts it again, faster each time.
-- **Spin.** Once per jump, only while falling; pressed shortly before the top
-  and held, it starts there. It ends when B is let go or at a wall.
+- **Spin.** Donkey Kong Land 2's (its `DixieHelicopter`), the same move on the
+  same screen. It starts when B is pressed, on the way up too, and the jump
+  still gets as high. It sinks at $A0; a faster fall is slowed down by $30 per
+  frame, from $460 at most. Sideways the speed goes to $200 by an eighth of what
+  is missing per frame; against the way she flies she stops at once. Once per
+  jump, until B is let go or she meets a wall. After a fall from a ledge it works
+  too, there it does not. Her pictures are the GBA's.
 - **Weight.** Both Kongs are light: what Donkey Kong alone could defeat by
   jumping on it throws both back.
 - **Hand slap.** Gone; DOWN only crouches.
@@ -96,7 +100,7 @@ this build. Dixie's numbers are the same as Diddy's here.
 | Jump out of a roll: height; whole way | 70; 217 px | 71; 216 px |
 
 The largest difference at any moment is 3 pixels. The strokes and speeds of
-swimming agree exactly. A spin falls at $99, a partner thrown up rises 74 px.
+swimming agree exactly. A spin falls at $A0 (jump held for 35 frames, B from the 35th on, no direction: 5 px above the ground after 95 frames, 16 px with the GBA's numbers), a partner thrown up rises 74 px.
 
 ## The partner
 

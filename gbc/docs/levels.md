@@ -369,10 +369,10 @@ All of this together leaves about 165 banks without the backgrounds (of 102): to
 much for 4 MiB. So the way is **a ROM of 8 MiB**; the quarters are the next thing to
 do if that gets tight too (102 + 256 banks for about 340 and the gaps).
 
-### `make dkc2 LEVELS_8MIB=1`
+### 8 MiB
 
-makes a ROM of 8 MiB with world 2's rooms in banks $100 and up, as a trial.
-Without it the ROM is byte for byte the one from before the switch.
+`make dkc2` makes a ROM of 8 MiB with world 2's rooms in banks $100 and up.
+`make dkc2 LEVELS_8MIB=` still makes one of 4 MiB, as long as the rooms fit.
 
 - The bank's ninth bit is a register of its own (`rROMB1`). Bit 7 of the flags in
   a map header says that the room's tiles, blocks, terrain and maps are all in

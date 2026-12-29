@@ -25,8 +25,6 @@ KongSpeeds_Run::
 	kong_speeds KONG_RUN_SPEED, KONG_RUN_ACCEL, KONG_RUN_TURN, KONG_OVER_BRAKE, KONG_BRAKE
 KongSpeeds_Air::
 	kong_speeds KONG_RUN_SPEED, KONG_AIR_ACCEL, KONG_AIR_ACCEL, KONG_AIR_ACCEL, KONG_AIR_ACCEL
-KongSpeeds_Spin:
-	kong_speeds KONG_SPIN_SPEED, KONG_SPIN_ACCEL, KONG_SPIN_TURN, KONG_OVER_BRAKE, KONG_BRAKE
 KongSpeeds_Swim:
 	kong_speeds KONG_SWIM_SPEED, KONG_SWIM_ACCEL, KONG_SWIM_TURN, KONG_SWIM_ACCEL, KONG_SWIM_BRAKE
 KongSpeeds_SwimFast:
@@ -546,28 +544,110 @@ Kong_InAir::
 	jr .move
 
 .spinning:
-	ld hl, KongSpeeds_Spin
-	call Kong_SteerX
-	kong_set_word OBJ_YACCEL, KONG_GRAVITY
+	push bc                                    ; the object's offset
+	call Kong_SteerSpin
+	pop bc
+	ld a, [wPlayer + OBJ_YVEL + 1]
+	rlca
+	jr nc, .sinking
+	call Kong_JumpGravity                      ; still rising: as high as without it
+	jr .move
+
+.sinking:
+	ld hl, wKongFlags
+	set KONGF_JUMP_CUT, [hl]
 	kong_set_word OBJ_TARGET_YVEL, KONG_SPIN_FALL
-	; slowed down to the spin's falling speed at once
+	ld de, KONG_GRAVITY
 	ld hl, wPlayer + OBJ_YVEL + 1
 	ld a, [hld]
 	or a
 	jr nz, .slow_down
 	ld a, [hl]
 	cp KONG_SPIN_FALL
-	jr c, .move
+	jr c, .set_yaccel
 .slow_down:
-	kong_set_word OBJ_YVEL, KONG_SPIN_FALL
+	ld a, [hli]
+	sub LOW(KONG_SPIN_MAX_FALL)
+	ld a, [hl]
+	sbc a, HIGH(KONG_SPIN_MAX_FALL)
+	jr c, .slow_enough
+	kong_set_word OBJ_YVEL, KONG_SPIN_MAX_FALL
+.slow_enough:
+	ld de, KONG_SPIN_SLOW_DOWN
+.set_yaccel:
+	ld hl, wPlayer + OBJ_YACCEL
+	ld [hl], e
+	inc l
+	ld [hl], d
 .move:
 	rst_farcall Player_Move
 	ret
 
 
-; Dixie's helicopter spin: once per jump, only while falling, as long as the
-; button is held. Pressed shortly before the top of the jump and held, it
-; starts there.
+; Sideways the speed changes by an eighth of what is missing. Against the way he moves he stops at once.
+Kong_SteerSpin:
+	ld bc, $0000
+	ldh a, [hJoyHeld]
+	bit 4, a
+	jr nz, .right
+	bit 5, a
+	jr z, .got_target
+	ld bc, -KONG_SPIN_SPEED
+	jr .got_target
+
+.right:
+	ld bc, KONG_SPIN_SPEED
+.got_target:
+	ld hl, wPlayer + OBJ_TARGET_XVEL
+	ld [hl], c
+	inc l
+	ld [hl], b
+	ld hl, wPlayer + OBJ_XVEL
+	ld a, b
+	or c
+	jr z, .same_way
+	inc l
+	ld a, [hld]
+	xor b
+	rlca
+	jr nc, .same_way
+	xor a
+	ld [hli], a
+	ld [hld], a
+.same_way:
+	; de = target - speed, without its sign
+	ld a, c
+	sub [hl]
+	ld e, a
+	inc l
+	ld a, b
+	sbc a, [hl]
+	ld d, a
+	rlca
+	jr nc, .eighth
+	xor a
+	sub e
+	ld e, a
+	ld a, $00
+	sbc a, d
+	ld d, a
+.eighth:
+REPT 3
+	srl d
+	rr e
+ENDR
+	ld a, e
+	cp $10
+	jr nc, .got_step
+	ld a, $10                                  ; the smallest step there is
+.got_step:
+	ld hl, wPlayer + OBJ_XACCEL
+	ld [hli], a
+	ld [hl], d
+	ret
+
+
+; Dixie's helicopter spin: once per jump, from the moment the button is pressed, on the way up too, as long as it is held
 Kong_UpdateSpin:
 	ld a, [wKongs]
 	rrca
@@ -577,41 +657,12 @@ Kong_UpdateSpin:
 	jr nz, .spinning
 	bit KONGF_SPIN_USED, a
 	ret nz
-	ld hl, wKongFlags
-	ldh a, [hJoyHeld]
-	bit KONG_SPIN_BIT, a
-	jr nz, .held
-	res KONGF_SPIN_WAIT, [hl]
-	ret
-
-.held:
 	ldh a, [hJoyPressed]
 	bit KONG_SPIN_BIT, a
-	jr z, .check_waiting
-	; pressed: is he falling, or nearly?
-	ld de, KONG_SPIN_BUFFER_YVEL
-	ld a, [wPlayer + OBJ_YVEL]
-	add a, e
-	ld a, [wPlayer + OBJ_YVEL + 1]
-	adc a, d
-	rlca
-	ret c
-	set KONGF_SPIN_WAIT, [hl]
-.check_waiting:
-	bit KONGF_SPIN_WAIT, [hl]
 	ret z
-	ld a, [wPlayer + OBJ_YVEL + 1]
-	rlca
-	ret c
-	ld a, [wPlayer + OBJ_YVEL]
-	ld e, a
-	ld a, [wPlayer + OBJ_YVEL + 1]
-	or e
-	ret z
-	res KONGF_SPIN_WAIT, [hl]
+	ld hl, wKongFlags
 	set KONGF_SPIN, [hl]
 	set KONGF_SPIN_USED, [hl]
-	set KONGF_JUMP_CUT, [hl]
 	res KONGF_BOUNCED, [hl]
 	xor a
 	ld [wKongRollBuffer], a ; the button is used up
