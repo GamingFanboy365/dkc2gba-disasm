@@ -1193,7 +1193,7 @@ Kong_OnRope::
 	add hl, de
 	ld a, [hl]
 	or a
-	jr z, .go_on
+	jr z, .climbs
 	ldh a, [hJoyPressed]
 	rrca
 	jr c, .jump
@@ -1256,6 +1256,17 @@ Kong_OnRope::
 	ld d, 1
 	ret
 
+; The plants of Krockhead Klamber are left with a whole jump, too, to one side (GBA: Diddy_StateClimbCattail)
+.climbs:
+	ld a, [wLevel]
+	cp $08
+	jr nz, .go_on
+	ldh a, [hJoyPressed]
+	rrca
+	jr nc, .go_on
+	ldh a, [hJoyHeld]
+	and $30
+	jr nz, .jump
 .go_on:
 	ld d, 0
 	ret

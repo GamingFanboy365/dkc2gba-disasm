@@ -20,7 +20,7 @@ from actors import class_table                        # noqa: E402
 from common import ROM_BASE, load, u16                # noqa: E402
 from decompress import Archive                        # noqa: E402
 from levels import REC_SIZE, find_table               # noqa: E402
-from objects_fair import SECONDS, changed                  # noqa: E402
+from objects_fair import KROCKHEADS_STAY, SECONDS, changed                  # noqa: E402
 
 SCALE = 1                                             # size of the levels: main() reads it from the levels part's files
 ROPE_STEP = 24                                        # ropes of the rigging, GBA pixels
@@ -498,9 +498,9 @@ class Converter:
             self.add(name, x, y, "Init_Glimmer", *self.look(right))
         elif cls == 120:
             time = p[2] if p[2] > 0 else next(b[4][2] for b in self.room.actors if b[0] == 121 and b[4][1] == p[1])
-            self.add(name, x, y - KROCKHEAD_TOP, "Init_KrockheadCalled", ("obj_byte", "D2_A", p[1]), ("obj_byte", "D2_B", time // 2))
+            self.add(name, x, y - KROCKHEAD_TOP, "Init_KrockheadCalled", ("obj_byte", "D2_A", p[1]), ("obj_byte", "D2_B", round(time * KROCKHEADS_STAY / 2)))
         elif cls == 121:
-            self.add(name, x, y, "Init_KrockheadBarrel", ("obj_byte", "D2_A", p[1]), ("obj_byte", "D2_B", p[2] // 2))
+            self.add(name, x, y, "Init_KrockheadBarrel", ("obj_byte", "D2_A", p[1]), ("obj_byte", "D2_B", round(p[2] * KROCKHEADS_STAY / 2)))
         elif cls == 134:                              # there and back in one jump each
             assert p[2:5] == (140, 80, 512)           # Dkc2_KaboingScriptK
             y = self.on_ground(name, x, y)

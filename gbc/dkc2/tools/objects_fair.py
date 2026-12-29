@@ -19,16 +19,27 @@ CHANGES = [
     (13, 38, 6697, 79, {"y": 134}, "shot backwards, and the first game's Kongs cannot turn round in the air to reach the next one as on the "
                                    "GBA: the flight from 6556 now goes over it"),
     (13, 38, 6748, 79, {"y": 100, "lock": 30}, "where that flight ends; the lock takes it over the barrel at 6895 to the ground"),
+    # Krockhead Klamber's last row of heads: 107 to 124 pixels from one to the next, and the first two steps are upwards
+    (15, 120, 7242, 229, {"x": 7232, "y": 238}, "out of a running jump's reach"),
+    (15, 120, 7344, 228, {"x": 7332, "y": 236}, "the same"),
+    (15, 120, 7468, 259, {"x": 7436}, "the same"),
 ]
 
 # (room, class number, flags, x, y, parameters, why)
 ADDED = [
+    # Krockhead Klamber: 100 and 104 pixels of water with only a Kaboing in it to bounce on, and he may be gone. A Krockhead as at 3555
+    (15, 118, 0x1000, 1392, 258, (-1, 1, 1), "wider than these Kongs jump"),
+    (15, 118, 0x1000, 2690, 258, (-1, 1, 1), "the same"),
 ]
 
 # bonus room: (seconds, why)
 SECONDS = {
     71: (45, "35 on the GBA. The first game's Kongs climb sideways at 0.7 pixels a frame (GBA: 1): a sweep without a wrong move took 36"),
 }
+
+# The heads a Krockhead barrel calls stay longer by this: a Kong runs and jumps at 2 pixels a frame here, on the GBA at 2.56, and the
+# last row of Krockhead Klamber leaves him 40 frames for each 100 pixels
+KROCKHEADS_STAY = 2.56 / 2
 
 
 def changed(room, actors):
