@@ -84,7 +84,7 @@ class Look:
     tags: the byte added per sprite for each palette (see encode), or None for plain (dx, dy) lists."""
 
     def __init__(self, colours, palettes, tags=None, threshold=4, scale=1.0, sprite_cost=None, line=6,
-                 outline=False):
+                 outline=False, last=None):
         self.colours = colours
         self.palettes = palettes
         self.tags = tags
@@ -92,6 +92,7 @@ class Look:
         self.scale = scale
         self.sprite_cost = sprite_cost or SPRITE_COST
         self.outline = outline
+        self.last = last                                         # number of a palette whose sprites come last
         self.line = line                                         # how many sprites may share a line, if possible
         # per palette and letter: the colour number to use, and how wrong it is
         self.index = np.zeros((len(palettes), 128), np.uint8)

@@ -81,12 +81,13 @@ class Group:
     """Animations that share a bank, palettes and a name: scripts become Anim_Dkc2_<name>_<script>."""
 
     def __init__(self, name, bank, palettes, scripts, own=None, letters=None, cost=None, threshold=4, scale=1.0,
-                 cls="", note="", dy=0, line=6, outline=False):
+                 cls="", note="", dy=0, line=6, outline=False, last=None):
         self.name, self.bank, self.palettes, self.scripts, self.own = name, bank, palettes, scripts, own
         self.letters = {bank: letters} if letters else {}
         self.cost, self.threshold, self.scale, self.line = cost, threshold, scale, line
         self.dy = dy                                             # pictures are drawn this much lower
         self.outline = outline                                   # a dark line around it, as the first game draws them
+        self.last = last                                         # palette of the part that may go when a line is full
         self.cls, self.note = cls, note                          # actor class on the GBA; a remark for the list
 
     def letters_of(self, bank):
@@ -346,7 +347,7 @@ GROUPS = [
           cls="GoldenFeather"),
     Group("BonusStar", 296, ["YELLOW"], {"Spin": "h:BONUSSTAR s:3 | 0:0-7"}, letters=("DggyyyyyDDDgyyy", {}), cls="BonusStar"),
     Group("LevelTarget", 245, ["RED", "BROWN"], {"Plate": "h:TARGET | 0:0", "Hit": "h:TARGET s:3 | 0:1,0", "Pole": "| 1:0"},
-          own="BLUE", letters=("DDrLTDbbTbbDLll", {}), cost=12, line=10, cls="LevelTarget", dy=GROUND),
+          own="BLUE", letters=("DDrLTDbbTbbDLll", {}), cost=12, line=9, last="BROWN", cls="LevelTarget", dy=GROUND),
     Group("Hook", 45, [], {"Hang": "h:HOOK | 0:0"}, own="GREY", letters=("WWWWWWWWWWWsDDD", {}), cls="Hook"),
 
     # ---- animal friends
