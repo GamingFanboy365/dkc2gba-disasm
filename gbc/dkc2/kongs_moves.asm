@@ -6,6 +6,7 @@
 
 INCLUDE "include/common.inc"
 INCLUDE "dkc2/kongs_consts.inc"
+INCLUDE "dkc2/objects.inc"
 
 SECTION "DKC2 Kong moves", ROMX[$4000], BANK[$57]
 
@@ -25,6 +26,8 @@ KongSpeeds_Run::
 	kong_speeds KONG_RUN_SPEED, KONG_RUN_ACCEL, KONG_RUN_TURN, KONG_OVER_BRAKE, KONG_BRAKE
 KongSpeeds_Air::
 	kong_speeds KONG_RUN_SPEED, KONG_AIR_ACCEL, KONG_AIR_ACCEL, KONG_AIR_ACCEL, KONG_AIR_ACCEL
+KongSpeeds_Float:
+	kong_speeds KONG_FLOAT_SPEED, KONG_FLOAT_ACCEL, KONG_FLOAT_TURN, KONG_AIR_ACCEL, KONG_FLOAT_BRAKE
 KongSpeeds_Swim:
 	kong_speeds KONG_SWIM_SPEED, KONG_SWIM_ACCEL, KONG_SWIM_TURN, KONG_SWIM_ACCEL, KONG_SWIM_BRAKE
 KongSpeeds_SwimFast:
@@ -519,6 +522,8 @@ Kong_InAir::
 
 .in_air:
 	call Kong_FaceInput
+	call Kong_UpdateFloat
+	jp c, .move
 	call Kong_UpdateSpin
 	ld hl, wKongFlags
 	bit KONGF_SPIN, [hl]
@@ -581,6 +586,108 @@ Kong_InAir::
 	ld [hl], d
 .move:
 	rst_farcall Player_Move
+	ret
+
+
+; carry: he falls in an updraught. For the states with something in the hands
+Kong_IsCaughtByUpdraft::
+	ld a, [wKongUpdraft]
+	or a
+	ret z
+	ld a, [wPlayer + OBJ_YVEL + 1]
+	rlca
+	ccf
+	ret
+
+; An updraught carries a Kong who falls into it. carry: speeds and gravity are set for it. GBA: Diddy_StateUpdraft,
+; Diddy_StateUpdraftFall
+Kong_UpdateFloat:
+	ld hl, wKongFlags
+	bit KONGF_FLOAT, [hl]
+	jr nz, .floating
+	call Kong_IsCaughtByUpdraft
+	ret nc
+	ld hl, wKongFlags
+	ld [hl], 1 << KONGF_FLOAT | 1 << KONGF_JUMP_CUT
+	kong_anim KANIM_FLOAT
+	ld a, [wPlayer + OBJ_YVEL + 1]
+	cp HIGH(KONG_FLOAT_DIP)
+	jr nc, .inside
+	kong_set_word OBJ_YVEL, KONG_FLOAT_DIP
+	jr .inside
+
+.floating:
+	ld a, [wKongUpdraft]
+	or a
+	jr nz, .inside
+	; out of it: he gets upright and falls
+	ld a, [wPlayer + OBJ_ANIM_FLAGS]
+	cp KANIM_FLOAT_END | $80
+	jr z, .fall
+	cp KANIM_FLOAT_END
+	jr z, .is_upright
+	kong_anim KANIM_FLOAT_END | $80
+	jr .fall
+
+.is_upright:
+	ld a, [wPlayer + OBJ_YVEL + 1]
+	rlca
+	jr c, .fall
+	ld hl, wKongFlags
+	res KONGF_FLOAT, [hl]
+	kong_anim $07
+	or a
+	ret
+
+.fall:
+	call Kong_Fall
+	jr .steer
+
+.inside:
+	; the change per frame: a tenth of the speed he falls with
+	ld hl, wPlayer + OBJ_YVEL
+	ld a, [hli]
+	ld h, [hl]
+	ld l, a
+	ld a, KONG_FLOAT_YACCEL
+	bit 7, h
+	jr nz, .got_change
+	ASSERT KONG_FLOAT_SLOW_DOWN == 16 + 8 + 2
+	add hl, hl
+	ld d, h
+	ld e, l
+	add hl, hl
+	add hl, hl
+	push hl
+	add hl, hl
+	add hl, de
+	pop de
+	add hl, de
+	ld a, h
+	cp KONG_FLOAT_YACCEL
+	jr nc, .got_change
+	ld a, KONG_FLOAT_YACCEL
+.got_change:
+	ld hl, wPlayer + OBJ_YACCEL
+	ld [hli], a
+	ld [hl], 0
+	ldh a, [hJoyHeld]
+	ld de, -KONG_FLOAT_DOWN
+	bit 7, a
+	jr nz, .got_target
+	ld de, -KONG_FLOAT_UP
+	bit 6, a
+	jr nz, .got_target
+	ld de, -KONG_FLOAT_RISE
+.got_target:
+	ld hl, wPlayer + OBJ_TARGET_YVEL
+	ld a, e
+	ld [hli], a
+	ld [hl], d
+.steer:
+	ld hl, KongSpeeds_Float
+	call Kong_SteerX
+	scf
 	ret
 
 
@@ -916,6 +1023,8 @@ Kong_Roll::
 	jr .check_time
 
 .falling:
+	call Kong_IsCaughtByUpdraft
+	jr c, .updraft
 	call Kong_Fall
 .check_time:
 	pop hl ; at the length
@@ -948,6 +1057,8 @@ Kong_Roll::
 	ld [wPlayer + PLAYER_ROLL_PAUSE], a
 	jp Kong_OnGround
 
+.updraft:
+	pop hl
 .stop_in_air:
 	call Kong_StartFall
 	jp Kong_InAir
@@ -1256,11 +1367,18 @@ Kong_OnRope::
 	ld d, 1
 	ret
 
-; The plants of Krockhead Klamber are left with a whole jump, too, to one side (GBA: Diddy_StateClimbCattail)
+; The plants of Krockhead Klamber are left with a whole jump, too, to one side (GBA: Diddy_StateClimbCattail), and so are
+; the ropes of ghosts
 .climbs:
 	ld a, [wLevel]
 	cp $08
+	jr z, .whole_jump
+	ld hl, wObjects + OBJ_KIND
+	add hl, de
+	ld a, [hl]
+	cp KIND_GHOSTROPE
 	jr nz, .go_on
+.whole_jump:
 	ldh a, [hJoyPressed]
 	rrca
 	jr nc, .go_on
@@ -1299,6 +1417,7 @@ Kong_OnRope::
 	set KONGF_JUMP_CUT, [hl]
 .let_go:
 	rst_farcall Player_LetGoOfRope
+	rst_farcall W5_GhostRopeLeft
 	jr .done
 
 Kong_ClimbUp::

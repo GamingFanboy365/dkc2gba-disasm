@@ -1020,6 +1020,7 @@ DEF KLOAK_BANANAS    EQU 1
 DEF KLOAK_ZINGER_AIR EQU 2 ; a Zinger where it is as high as Kloak again
 DEF KLOAK_ZINGER     EQU 3 ; or where it lands
 DEF KLOAK_ROLLER     EQU 4 ; a barrel that rolls on
+DEF KLOAK_SPINY      EQU 5
 DEF KLOAK_CLICKCLACK EQU 6
 DEF KLOAK_CANNONBALL EQU 7 ; chests
 DEF KLOAK_BALLOON    EQU 8
@@ -1034,6 +1035,8 @@ DEF KLOAK_LEAVEX     EQU 10
 DEF KLOAK_LEAVEUP    EQU 12
 DEF KLOAK_LEAVEDOWN  EQU 14
 DEF KLOAK_AGAIN      EQU 16 ; from the start of the list
+DEF KLOAK_GLIDEUP    EQU 18 ; pixels until it slows down, as many more until it stands
+DEF KLOAK_GLIDEDOWN  EQU 20
 
 W3_KloakPath0::
 	db KLOAK_IDLE, 60, KLOAK_THROW, 0, KLOAK_IDLE, 60, KLOAK_THROW, 0, KLOAK_IDLE, 60
@@ -1064,6 +1067,20 @@ W3_KloakPath9::
 	db KLOAK_IDLE, 30, KLOAK_THROW, KLOAK_ROLLER, KLOAK_IDLE, 30, KLOAK_THROW, KLOAK_ROLLER
 	db KLOAK_IDLE, 30, KLOAK_THROW, KLOAK_ROLLER, KLOAK_IDLE, 30
 	db KLOAK_THROW, KLOAK_ZINGER_AIR, KLOAK_GONE, 0, KLOAK_IDLE, 30, KLOAK_LEAVEUP, 0
+
+; Ghostly Grove's
+W3_KloakPath10::
+	db KLOAK_IDLE, 90, KLOAK_GLIDEDOWN, 40, KLOAK_THROW, KLOAK_BANANAS, KLOAK_GONE, 0, KLOAK_IDLE, 30
+	db KLOAK_GLIDEUP, 40, KLOAK_IDLE, 120, KLOAK_GLIDEDOWN, 40, KLOAK_THROW, KLOAK_BALLOON, KLOAK_IDLE, 30
+	db KLOAK_GLIDEUP, 40, KLOAK_IDLE, 120, KLOAK_GLIDEDOWN, 40, KLOAK_THROW, KLOAK_BALLOON, KLOAK_IDLE, 30, KLOAK_LEAVEUP, 0
+W3_KloakPath11::
+	db KLOAK_IDLE, 30, KLOAK_THROW, 0, KLOAK_GONE, 0, KLOAK_IDLE, 30, KLOAK_GLIDE, 80 / 4, KLOAK_TURN, 0
+	db KLOAK_THROW, 0, KLOAK_IDLE, 20, KLOAK_GLIDE, 80 / 4, KLOAK_TURN, 0
+	db KLOAK_THROW, KLOAK_BANANAS, KLOAK_IDLE, 30, KLOAK_LEAVEUP, 0
+W3_KloakPath12::
+	db KLOAK_IDLE, 30, KLOAK_THROW, KLOAK_SPINY, KLOAK_IDLE, 30, KLOAK_LEAVEUP, 0
+W3_KloakPath13::
+	db KLOAK_IDLE, 10, KLOAK_THROW, KLOAK_ROLLER, KLOAK_IDLE, 10, KLOAK_LEAVEUP, 0
 
 ; Waits unseen until its place is in view: the GBA's screen is larger.
 W3_Kloak::
@@ -1126,7 +1143,7 @@ W3_KloakNextStep:
 	jp hl ; a = the value
 
 .starts:
-	dw .idle, .throw, .glide, .turn, .gone, .leave_x, .leave_up, .leave_down
+	dw .idle, .throw, .glide, .turn, .gone, .leave_x, .leave_up, .leave_down, .idle, .glide_up, .glide_down
 
 .idle:
 	field D2_TIMER
@@ -1201,6 +1218,40 @@ W3_KloakNextStep:
 	set_state W3_KloakLeaves
 	ret
 
+.glide_up:
+	cpl
+	inc a
+	ld e, a
+	ld d, $ff
+	jr .glide_y
+
+.glide_down:
+	ld e, a
+	ld d, 0
+.glide_y:
+	field OBJ_Y
+	ld a, [hli]
+	add a, e
+	ld e, a
+	ld a, [hl]
+	adc a, d
+	bit 7, d
+	ld d, a
+	field KLOAK_WAY
+	ld a, e
+	ld [hli], a
+	ld [hl], d
+	ld de, $0200
+	jr z, .got_way_y
+	ld de, -$0200
+.got_way_y:
+	field OBJ_TARGET_YVEL
+	ld a, e
+	ld [hli], a
+	ld [hl], d
+	set_state W3_KloakGlideY
+	ret
+
 W3_KloakIdle::
 	call W3_Timer
 	call z, W3_KloakNextStep
@@ -1237,6 +1288,33 @@ W3_KloakGlide::
 	ld a, [hli]
 	or [hl]
 	call z, W3_KloakNextStep
+	jp W3_Draw
+
+W3_KloakGlideY::
+	call UpdateVelocity
+	call ApplyVelocity
+	field OBJ_YVEL
+	ld a, [hli]
+	or [hl]
+	jr z, .stands
+	field KLOAK_WAY
+	ld a, [hli]
+	ld d, [hl]
+	ld e, a
+	field OBJ_Y
+	ld a, [hli]
+	sub e
+	ld a, [hl]
+	sbc a, d
+	field OBJ_YVEL + 1
+	xor [hl]
+	rlca
+	jp c, W3_Draw ; not yet there: above it on the way down, below it on the way up
+	set_word OBJ_TARGET_YVEL, 0
+	jp W3_Draw
+
+.stands:
+	call W3_KloakNextStep
 	jp W3_Draw
 
 ; Four frames for a picture. The thing appears with the fifth in its hand behind
@@ -1397,7 +1475,7 @@ ENDM
 	kloak_thing Init_Zinger
 	kloak_thing Init_Zinger
 	kloak_thing ObjInit_KloakBarrel
-	kloak_thing ObjInit_KloakBarrel ; no Spiny in these rooms
+	kloak_thing Init_Spiny
 	kloak_thing Init_ClickClack
 	kloak_thing Init_KloakChestCannonball
 	kloak_thing Init_KloakChestBalloon
@@ -1457,6 +1535,8 @@ W3_KloakThrown::
 	jr z, .becomes_zinger
 	cp KLOAK_CLICKCLACK
 	jr z, .becomes_clickclack
+	cp KLOAK_SPINY
+	jr z, .becomes_clickclack ; walks as well
 	; a chest
 	ld hl, ObjInit_KloakThing_Chest
 	jr .becomes

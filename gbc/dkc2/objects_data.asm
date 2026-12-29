@@ -97,6 +97,24 @@ Init_KlobberBlack::
 	obj_byte KLOBBER_STEALS, 2
 	obj_end
 
+Init_Kaboom::
+	obj_include Init_Klobber
+	obj_byte OBJ_PALETTE, OBJGFX_KABOOM_PAL
+	obj_word OBJ_ANIM, OBJGFX_KABOOM_BARREL
+	obj_byte BARREL_TYPE, $03
+	obj_byte KLOBBER_STEALS, KLOBBER_IS_KABOOM
+	obj_end
+
+; GHOST_TIMER = frames until it comes the first time, GHOST_HIDES, GHOST_HOLDS_FOR
+Init_GhostRope::
+	obj_byte OBJ_FLAGS, $01
+	obj_handler W5_GhostRope
+	obj_byte OBJ_COLLISION, $00
+	obj_byte OBJ_KIND, KIND_GHOSTROPE
+	obj_byte OBJ_LAYER, $02
+	obj_byte OBJ_PALETTE, PAL_DKC2_STEEL
+	obj_end
+
 ; D2_A = top, D2_B = bottom of its way
 Init_Klinger::
 	init_enemy KLINGER, Dkc2_KlingerSlide, Dkc2_TouchSoftEnemy
@@ -195,6 +213,12 @@ Init_Puftup::
 Init_PuftupPatrol::
 	obj_include Init_Puftup
 	obj_handler Dkc2_PuftupPatrol
+	obj_end
+
+; D2_B = 1: large to the right, 0: to the left
+Init_PuftupSwims::
+	obj_include Init_Puftup
+	obj_handler Dkc2_PuftupSwims
 	obj_end
 
 Init_PuftupRise::
@@ -670,6 +694,14 @@ Init_DiddyBarrel::
 Init_DixieBarrel::
 	obj_include Init_DiddyBarrel
 	obj_byte KONGBARREL_DIXIE, 1
+	obj_end
+
+; ---- World 6 (dkc2/objects_world6.asm)
+
+; D2_A = the path
+Init_ShuriPath::
+	obj_include Init_Shuri
+	obj_handler W6_FollowPath
 	obj_end
 
 ; ---- bananas: the word at $34 = the group (objects_bananas.asm)
