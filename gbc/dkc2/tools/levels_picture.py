@@ -11,10 +11,10 @@ def repeat(pic, h, w):
     return pic[np.ix_(np.arange(h) % pic.shape[0], np.arange(w) % pic.shape[1])]
 
 
-def sky_and_sea(layer, h, w):
+def sky_and_sea(layers, h, w):
     """The deck levels' clouds, horizon and sea. On the GBA this picture stands still behind the ship; here it scrolls with
     it. So the clouds go on upwards, mirrored, and the sea downwards. It repeats every 256 pixels."""
-    p = layer.rgb[:160, :256]       # the horizon is row 80
+    p = layers[222].rgb[:160, :256]       # the horizon is row 80
     y = np.arange(h) - SKY_TOP
     y = np.where(y < 0, -1 - y, y)
     last = len(p) - 1
@@ -22,13 +22,14 @@ def sky_and_sea(layer, h, w):
     return repeat(p[y], h, w)
 
 
-def clouds(layer, h, w):
+def clouds(layers, h, w):
     """The rigging levels' sky repeats every 264 pixels both ways."""
-    return repeat(layer.rgb[:264, :264], h, w)
+    return repeat(layers[229].rgb[:264, :264], h, w)
 
 
-def hold(layer, h, w):
+def hold(layers, h, w):
     """The flooded hold: the ship's planks, darker and bluer, as they look through the water."""
+    layer = layers[219]
     p = layer.rgb[:240, :256].astype(float)
     p[~layer.mask[:240, :256]] = 30, 60, 100        # the portholes
     # more contrast than there is, or the planks would be one colour in the end
@@ -36,9 +37,40 @@ def hold(layer, h, w):
     return repeat(np.clip(p, 0, 255).astype(np.uint8), h, w)
 
 
+def crystals(layers, h, w):
+    """The mine shafts' wall repeats every 192 pixels both ways."""
+    return repeat(layers[225].rgb[:192, :192], h, w)
+
+
+def volcano(layers, h, w):
+    """The volcano levels: sky, mountains with lava falls, and rocks with the lake of lava before them. On the GBA the three
+    move at different speeds; here they are one picture that repeats every 256 pixels. How high they stand behind the
+    room is a guess: LAVA_EDGE is how far above the room's bottom the lake begins."""
+    edge = h - LAVA_EDGE
+    y = np.arange(h)
+    out = np.zeros((h, 256, 3), np.uint8)
+    # row of the picture that is at the edge of the lake, last row used
+    for number, row, last in ((228, 207, 167), (202, 174, 287), (214, 188, 335)):
+        if number not in layers:
+            if number == 228:       # the boss has no picture of the sky, only its colour
+                out[:] = SKY
+            continue
+        at = y - edge + row
+        x = np.arange(256)
+        if number == 228:
+            x = np.minimum(x, 239)
+            at = np.where(at < 0, 31 - np.abs((-1 - at) % 64 - 31.5).astype(int), at)   # the sky goes on, mirrored
+        inside = np.clip(at, 0, last)
+        mask = layers[number].mask[inside][:, x] & (at >= 0)[:, None]
+        out[mask] = layers[number].rgb[inside][:, x][mask]
+    return repeat(out, h, w)
+
+
 SKY_TOP = 120   # the line of the room where the first line of the GBA's sky goes
-# what goes behind the playfield, by the number of the layer's map (archive type 3): function to call
-BACKDROPS = {222: sky_and_sea, 229: clouds, 219: hold}
+LAVA_EDGE = 96
+SKY = 189, 90, 41
+# what goes behind the playfield, by the number of a layer's map (archive type 3): function to call with all layers
+BACKDROPS = {222: sky_and_sea, 229: clouds, 219: hold, 225: crystals, 214: volcano}
 
 
 def flat_picture(room):
@@ -47,9 +79,10 @@ def flat_picture(room):
     hh, ww = (room.height + 31) // 32 * 32, (room.width + 31) // 32 * 32
     fields = [x for x in room.layers if x.present and x.ratio == 1 and not x.flags & 0x40]
     out, front = np.zeros((hh, ww, 3), np.uint8), np.zeros((hh, ww), bool)
-    for x in room.layers:
-        if x.present and x not in fields and x.map in BACKDROPS:
-            out = BACKDROPS[x.map](x, hh, ww).copy()
+    behind = {x.map: x for x in room.layers if x.present and x not in fields}
+    for number in behind:
+        if number in BACKDROPS:
+            out = BACKDROPS[number](behind, hh, ww).copy()
     low = max(f.priority for f in fields)
     for lay in sorted(fields, key=lambda x: (-x.priority, -x.index)):
         a, b = min(hh, lay.mask.shape[0]), min(ww, lay.mask.shape[1])

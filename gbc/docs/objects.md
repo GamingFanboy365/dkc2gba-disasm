@@ -26,7 +26,7 @@ full-size levels.
 |---|---|---|
 | 4-9 ExtraLifeBalloon | DKC1 balloons | stands in its place, seen |
 | 10-13 KongLetter | DKC1 letters | stands in its place, seen |
-| 14 StarBarrel | DKC1 StarBarrel | restart from it, seen |
+| 14 StarBarrel | DKC1 StarBarrel | seen, and the start from it after a lost life |
 | 17, 18 DkBarrel | DKC1 barrels (`ObjInit_Barrel_9`, `_DKBarrel_2`) | 17 lifted, carried and thrown, seen; 18 in place |
 | 19 Barrel | DKC1 barrel | lifted and carried, seen |
 | 20 Crate | `Init_Crate` | lifted, breaks a wall, seen |

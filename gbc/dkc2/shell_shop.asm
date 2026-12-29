@@ -1,5 +1,5 @@
 ; Cranky, Funky, Wrinkly and Swanky: a picture of the room and a text box (dkc2/tools/shell_shops.py, shell_text.py).
-; wLevel holds the shop: 0 Cranky, 1 Funky, 2 Wrinkly, 3 Swanky (WorldMapLocations, type 4).
+; wLevel holds the shop: 0 Cranky, 1 Funky, 2 Wrinkly, 3 Swanky, 10 Klubba (WorldMapLocations, type 4).
 ; A goes on (at Funky's: take the copter), B or Start leaves.
 INCLUDE "include/common.inc"
 INCLUDE "build/gen/shell/texts.inc"
@@ -26,10 +26,15 @@ ShellShops:
 	shell_shop ShellFunkyScreen,   $14, %100, 6, 7, 0
 	shell_shop ShellWrinklyScreen, $20, %010, 2, 3, 0
 	shell_shop ShellSwankyScreen,  $11, 0,    5, 5, 0
+	shell_shop ShellKlubbaScreen,  $11, %1000, 4, 14, 0
 
 ; From State_ShopInit, after the interrupts and the split are set up
 ShellShop_Init::
 	ld a, [wLevel]
+	cp 10
+	jr nz, .got_shop
+	ld a, 4                                    ; Klubba
+.got_shop:
 	ld c, a
 	add a, a
 	ld b, a
@@ -92,6 +97,18 @@ ShellShop_Init::
 	inc hl
 .got_text:
 	ld a, [hli]
+	or a
+	jr z, .got_more                            ; Cranky's hints: group 1 for World 1, 8 and on for the others
+	ld b, a
+	ld a, [wWorld]
+	sub 2
+	ld c, a
+	ld a, b
+	jr c, .got_more
+	ld a, c
+	add a, 8
+	add a, a
+.got_more:
 	ld [wShellShopMore], a
 	ld a, [hl]
 	ld [wShellShopMore + 1], a
@@ -115,6 +132,16 @@ ShellFunkyMap:
 	ds ALIGN[4]
 ShellFunkyTiles:
 	INCBIN "build/gen/shell/funky.tiles"
+
+ShellKlubbaScreen:
+	dw ShellKlubbaPalettes, ShellKlubbaMap, ShellKlubbaTiles
+ShellKlubbaPalettes:
+	INCBIN "build/gen/shell/klubba.pal"
+ShellKlubbaMap:
+	INCBIN "build/gen/shell/klubba.map"
+	ds ALIGN[4]
+ShellKlubbaTiles:
+	INCBIN "build/gen/shell/klubba.tiles"
 
 SECTION "Shell shops 2", ROMX, BANK[$a3]
 ShellWrinklyScreen:

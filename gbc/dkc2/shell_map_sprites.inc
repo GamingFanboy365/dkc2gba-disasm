@@ -4,7 +4,7 @@ WorldMapMetasprites::
 	dw .diddy_head, .dixie_head, .kremling_head                     ; level done by Diddy, by Dixie, not done
 	dw .cranky_head, .funky_head, .wrinkly_head, .swanky_head       ; $04 + shop type
 	dw .diddy_right, .diddy_left, .dixie_right, .dixie_left, .plane_right, .plane_left
-	dw 0, 0, 0, 0, 0, 0                                             ; the first game's ship
+	dw .klubba_head, 0, 0, 0, 0, 0                                  ; (the first game's ship)
 	dw .flight
 
 .diddy_head:    db -8, -8, $00, $00, 0, 8, $02, $00, $80
@@ -18,6 +18,7 @@ WorldMapMetasprites::
 .wrinkly_head:  db -8, -8, $18, $06, 0, 8, $1a, $06, $80
 .kremling_head: db -8, -8, $1c, $05, 0, 8, $1e, $05, $80
 .swanky_head:   db -8, -8, $4c, $07, 0, 8, $4e, $07, $80
+.klubba_head:   db -8, -8, $50, $05, 0, 8, $52, $05, $80
 .plane_right:   db -8, -12, $46, $03, 0, 8, $48, $03, 0, 8, $4a, $03, $80
 .plane_left:    db -8, -12, $4a, $23, 0, 8, $48, $23, 0, 8, $46, $23, $80
 .flight:        db -4, -4, $40, $23, $80

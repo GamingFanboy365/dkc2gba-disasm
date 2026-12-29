@@ -141,6 +141,5 @@ Position: `wPlayer+0x13` (x: sub-pixel, low, high), `+0x1C` (y).
   enemies.
 - Ice and swinging ropes, cannons and animals keep the first game's numbers,
   apart from steering after a cannon.
-- Water with a surface: the engine only has levels under water throughout.
 - A barrel thrown upwards rolls out and then stands, to be picked up again.
   What the GBA game does with it then was not looked at.

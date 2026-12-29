@@ -50,7 +50,8 @@ The moves and the behaviour of enemies come from reading the disassembly in `../
 
 | Banks | Used by |
 |---|---|
-| `$CC`-`$DF`, `$76`-`$7D`, `$90`-`$9F` | levels: tiles, blocks, terrain, maps, palettes. `$90`-`$9F` were the first game's levels |
+| `$CC`-`$DF`, `$76`-`$7D`, `$81`-`$8A`, `$90`-`$9F`, `$A1`, `$A2`, `$A4`-`$AE`, `$B0`-`$CB`, `$E0`-`$EB` | levels: tiles, blocks, terrain, maps, palettes. All from `$81` on but `$CC`-`$DF` were the first game's levels |
+| `$EC` | was the first game's levels; kept for the maps |
 | `$15`-`$17`, `$1C`-`$1F`, `$3B`-`$3F`, `$ED`-`$EF`, `$F4`, `$7E`, `$7F` | sprites |
 | `$57`, `$8B` | the Kongs' moves |
 | `$8C`, `$8D`, `$FA` | objects and enemies |

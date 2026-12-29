@@ -23,7 +23,9 @@ from levels_gba import BG_BLOCKS, REC_SIZE, SCALE, Rom, Room, gbc  # noqa: E402
 from lzcomp import compress  # noqa: E402
 
 BANK = 0x4000
-RUNS = [(0xCD, 0xDF), (0x76, 0x7D), (0x90, 0x9F)]     # banks for tiles, blocks, terrain and maps
+LOOK = "--look"  # option: as if there were 256 more banks, to see what rooms look like and need
+# banks for tiles, blocks, terrain and maps
+RUNS = [(0xCD, 0xDF), (0x76, 0x7D), (0x90, 0x9F), (0x81, 0x8A), (0xB0, 0xCB), (0xA4, 0xAE), (0xE0, 0xEB), (0xA1, 0xA2)]
 WINDOW = 24, 21                         # tiles kept in VRAM around the screen (levels.inc)
 PLACES = 255                            # VRAM tiles for them in each VRAM bank
 MAX_TILES = 4095
@@ -100,10 +102,16 @@ class Level:
             rest = [set(self.terrain[:, k:].ravel()) | {0} for k in range(1, min(self.terrain.shape[1], 256))]
             most = [max(len(a), len(b)) for a, b in zip(seen, rest)]
             self.split = int(np.argmin(most)) + 1
-            if min(most) > 255:
-                n, self.split = len(self.types), 0
-                self.terrain, self.types, worst = ground.fewer_types(self.terrain, self.types, 255)
-                print("room %d: %d terrain types made 255, heights off by up to %d" % (self.n, n, worst))
+            types = []
+            for part in (self.terrain[:, :self.split], self.terrain[:, self.split:]) if min(most) > 255 else ():
+                used = [0] + sorted(set(part.ravel()) - {0})
+                some, own, worst = ground.fewer_types(np.searchsorted(used, part), [self.types[k] for k in used], 255)
+                if len(used) > 255:
+                    print("room %d: %d terrain types made 255, heights off by up to %d" % (self.n, len(used), worst))
+                types += [t for t in own if t not in types]
+                part[:] = np.array([types.index(t) for t in own])[some]
+            if types:
+                self.types = types
         size = self.room.height
         if self.flags:
             t = b = 0
@@ -323,7 +331,9 @@ def under_water(colour):
 
 
 def main():
-    out, rooms = sys.argv[1], [int(a) for a in sys.argv[2:]]
+    out, rooms = sys.argv[1], [int(a) for a in sys.argv[2:] if a != LOOK]
+    if LOOK in sys.argv:
+        RUNS[:] = [(0x100, 0x1FF)]
     os.makedirs(out, exist_ok=True)
     space = Space()
     text, waters = [], []
