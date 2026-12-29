@@ -46,7 +46,7 @@ DEF HIT_ROLL   EQU 2 ; rolls or cartwheels into it
 DEF HIT_ANIMAL EQU 3 ; rides an animal friend
 
 ; of the objects of World 2 (dkc2/objects_world2.asm)
-DEF KLOBBER_STEALS EQU D2_B
+DEF KLOBBER_STEALS EQU D2_B ; 1 bananas, 2 a life
 DEF KROOK_RANGE EQU D2_A
 DEF KROOK_WALKS EQU D2_A + 1
 DEF KROOK_AIM   EQU D2_B

@@ -52,7 +52,7 @@ CATTAIL = 137                   # height of the plants one climbs
 OTHERS = {
     3: "entry point, made by the levels part", 21: "entry point, made by the levels part",
     49: "darkness in a hidden place", 56: "darkness in a hidden place", 255: "bubbles in the lava",
-    50: "darkness in a hidden place", 54: "darkness in a hidden place",
+    50: "darkness in a hidden place", 54: "darkness in a hidden place", 51: "darkness in a hidden place", 55: "darkness in a hidden place",
     44: "water, made by the levels part", 170: "stars of the two-player game", 171: "stars of the two-player game",
     254: "decoration", 261: "decoration", 262: "decoration", 263: "decoration", 268: "decoration",
     72: "a plant, in the picture; place_ropes lets one climb it", 169: "camera for the photo album",
@@ -447,9 +447,9 @@ class Converter:
             self.walker(name, {96: "Init_Neek", 102: "Init_Klomp"}[cls], x, y, right, p[2])
         elif cls in (97, 103):
             self.walker(name, {97: "Init_Neek", 103: "Init_Klomp"}[cls], x, y, right, p[4], ("range", p[2], p[3]))
-        elif cls in (98, 99):
+        elif cls in (98, 99, 100):
             y = self.on_ground(name, x, y)
-            self.add(name, x, y, "Init_Klobber" if cls == 98 else "Init_KlobberYellow", *self.look(right))
+            self.add(name, x, y, {98: "Init_Klobber", 99: "Init_KlobberYellow", 100: "Init_KlobberBlack"}[cls], *self.look(right))
         elif cls in (104, 105):
             v, limits = (p[2], None) if cls == 104 else (p[4], ("range", p[2], p[3]))
             self.walker(name, "Init_ClickClack", x, y, right, v, limits, (("obj_word", "D2_A", speed(v)),))
