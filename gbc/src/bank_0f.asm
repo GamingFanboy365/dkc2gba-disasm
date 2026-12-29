@@ -587,6 +587,10 @@ INCLUDE "dkc2/shell_ram.inc"
 	ld a, [wLevel]
 	dec a
 	ret z                                      ; Funky: the Kong jumps to the copter
+	rst_farcall ShellKlubba_Answer
+	ld a, [wShellShopMore + 1]
+	or a
+	jp nz, .next_step                          ; he has an answer
 	jp RunFlowScript
 
 	ds $4456 - @                               ; the rest keeps its place

@@ -4,6 +4,8 @@
 INCLUDE "include/common.inc"
 INCLUDE "build/gen/shell/texts.inc"
 INCLUDE "dkc2/shell_ram.inc"
+INCLUDE "dkc2/objects.inc"
+INCLUDE "dkc2/objects_gfx.inc"
 
 DEF OAM_XFLIP EQU $20
 DEF OAM_BANK1 EQU $08
@@ -105,6 +107,15 @@ ShellShop_Init::
 	inc hl
 	inc hl
 .got_text:
+	call ShellKlubba_Offer
+	ld a, [wLevel]
+	or a
+	jr nz, .got_welcome
+	ld a, [wWorld]
+	cp LOST_WORLD
+	jr nz, .got_welcome
+	ld de, (21 * 2) << 8 | SHELL_TEXTS_21
+.got_welcome:
 	ld a, [hli]
 	or a
 	jr z, .got_more                            ; Cranky's hints: group 1 for World 1, 8 and on for the others
@@ -126,6 +137,114 @@ ShellShop_Init::
 	ld a, [hl]
 	ld [wShellShopMore + 1], a
 	jp LoadRandomText
+
+; Klubba's toll, as on the GBA: in each world he sells one level of the Lost World
+; b = its bit in LOST_OPEN and COINS_PAID, hl = the file's COINS_PAID
+ShellKlubba_Toll:
+	ld a, [wWorld]
+	dec a
+	ld b, a
+	xor a
+	scf
+.next_bit:
+	rla
+	dec b
+	jr nz, .next_bit
+	ld b, a
+	ld a, [wSaveFile]
+	rrca
+	rrca
+	add a, COINS_PAID
+	ld l, a
+	ld h, HIGH(sCoins)
+	ret
+
+; d, e = his texts for the first visit or for later, or those for what he has to sell. Keeps hl
+ShellKlubba_Offer:
+	xor a
+	ld [wShellKlubba], a
+	ld a, [wLevel]
+	cp 10
+	ret nz
+	push hl
+	call ShellKlubba_Toll
+	ld a, LOST_OPEN
+	and b
+	jr z, .done
+	ld a, [hl]
+	and b
+	ld a, 2
+	jr nz, .paid
+	dec a
+	ld [wShellKlubba], a
+	ld a, d
+	cp 4 * 2
+	ld de, (16 * 2) << 8 | SHELL_TEXTS_16
+	jr z, .done
+	ld de, (17 * 2) << 8 | SHELL_TEXTS_17
+	jr .done
+
+.paid:
+	ld [wShellKlubba], a
+	ld de, (18 * 2) << 8 | SHELL_TEXTS_18
+.done:
+	pop hl
+	ret
+
+; From Shop_Update: A after the last text. With more to say wShellShopMore is set
+ShellKlubba_Answer::
+	ld a, [wLevel]
+	cp 10
+	ret nz
+	ld a, [wShellKlubba]
+	or a
+	ret z
+	dec a
+	jr z, .pay
+	call ShellKlubba_Toll
+	inc l                                      ; COINS_KIOSK
+	ld a, [wWorld]
+	ld [hl], a
+	add a, LOST_LEVELS - 2
+	ld [wMapLocation], a
+	rst_farcall Dkc2_SealCoins
+	ret
+
+.pay:
+	call ShellKlubba_Toll
+	ld c, [hl]
+	ld a, [wKremkoins]
+.next_paid:                                        ; less what the others got
+	srl c
+	jr nc, .not_paid
+	sub 15
+.not_paid:
+	inc c
+	dec c
+	jr nz, .next_paid
+	sub 15
+	jr c, .too_few
+	ld a, [hl]
+	or b
+	ld [hl], a
+	rst_farcall Dkc2_SealCoins
+	ld a, OBJGFX_SFX_KREMKOIN
+	ld [wSFXQueue + 1], a
+	ld a, 2
+	ld [wShellKlubba], a
+	ld de, (20 * 2) << 8 | SHELL_TEXTS_20
+	jr .say
+
+.too_few:
+	xor a
+	ld [wShellKlubba], a
+	ld de, (19 * 2) << 8 | SHELL_TEXTS_19
+.say:
+	ld a, d
+	ld [wShellShopMore], a
+	ld a, e
+	ld [wShellShopMore + 1], a
+	ret
 
 ; The Kong who leads, as in the first game's shops: at the left, or at the right where the keeper stands at the left
 RSSET OBJ_VAR_30                               ; Shop_Update writes to SHOP_BUSY, $2f

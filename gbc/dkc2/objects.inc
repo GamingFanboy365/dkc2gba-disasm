@@ -72,6 +72,8 @@ DEF wBananaCoins    EQU wAnimalTokens     ; to spend in the shops
 DEF wKremkoins      EQU wAnimalTokens + 1
 ; save RAM (dkc2/coins.asm): per file $40 bytes, a byte per level, the banana coins at $30, a checksum at $3e
 DEF sCoins          EQU $b500
+DEF COINS_PAID      EQU $31 ; Klubba's toll: bit n is paid in world n + 2, 15 Kremkoins each
+DEF COINS_KIOSK     EQU $32 ; the world of the kiosk from where he last went to the Lost World
 DEF sCoinsCopy      EQU $b600
 DEF COIN_FLAGS      EQU $3700 ; their bits in wBonusesFound: 8-10 Kremkoins, 12 the DK coin, 13 the feather
 DEF MAP_TILE_DKCOIN EQU $60 ; world map: tile in VRAM (dkc2/tools/shell_maps.py)
