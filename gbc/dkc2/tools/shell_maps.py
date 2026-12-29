@@ -4,7 +4,7 @@ A map is one row of MAPS with three separate inputs, so that another source can 
   picture(rom)  a Pillow image
   nodes(rom)    {node number: (x, y)}, the middle of a place, in pixels of that picture
   paths(rom)    [(node a, node b, [(x, y), ...])], the points between the two, from a to b
-`crop` cuts the picture and `columns` is its width on the GBC in tiles; height, positions and steps follow from them.
+`areas`, if there, paints it anew with a few materials (shell_paint.py). `crop` cuts the picture and `columns` is its width on the GBC in tiles; height, positions and steps follow from them.
 
 Writes maps.inc (bank 5: records, WorldMapLocations, WorldMapMoves, WorldMapArrows, paths), mapN.pal/.map/.tiles and
 map_obj.tiles/.pal.
@@ -18,6 +18,7 @@ from PIL import Image
 import shell_dkl2
 import shell_gba
 import shell_icons
+import shell_paint as paint
 import shell_screen as sc
 from shell_title import obj_tiles
 
@@ -102,7 +103,8 @@ MAPS = {
             crop=(0, 6, 1080, 978), columns=20, gamma=1.25, saturation=0.95, detail=5,
             places=[(0, 0x2A, WORLD, 0x21, 0x22, False),
                     (1, 0x2B, WORLD, 0x0C, 0x23, False),
-                    (2, 0x2C, CLOSED, 0, 0x24, False)]),
+                    (2, 0x2C, WORLD, 0x06, 0x24, False),
+                    (3, 0x2D, CLOSED, 0, 0x25, False)]),
     1: dict(picture=ship_picture, nodes=gba_nodes(7), paths=gba_paths(7),
             extra={FLY_FROM: (490, 300, 0)},                # beside node 0
             moved={8: (233, 95)},                           # Funky: out from under the name
@@ -120,7 +122,12 @@ MAPS = {
                     (9, 0x36, LEVEL, 0x23, 0x28, False)]),  # Krow's Nest
     2: dict(picture=lambda rom: shell_gba.room_picture(rom, 57), nodes=gba_nodes(8), paths=gba_paths(8),
             extra={FLY_FROM: (400, 392, 0)},
-            crop=(0, 0, 635, 408), columns=28, gamma=1.3, saturation=1.1,
+            crop=(0, 0, 635, 408), columns=28, gamma=1.3, fit=paint.fit,
+            areas=[((paint.ROCK, paint.LAVA), ()),
+                   ((paint.WALL,), [(0, 0), (224, 0), (224, 75), (195, 60), (176, 34), (166, 62), (82, 62), (50, 58),
+                                    (46, 44), (30, 42), (0, 42)]),
+                   ((paint.WOOD, paint.ROCK), [(168, 34), (180, 34), (212, 54), (224, 54), (224, 100), (208, 90),
+                                               (196, 66), (168, 70)])],
             places=[(FLY_FROM, 0x31, FLIGHT, 0x2B, 0x23, True),
                     (0, 0x0C, LEVEL, 0x0C, 0x0C, False),    # Hot-Head Hop
                     (1, 0x44, SHOP, 3, 0x32, False),        # Swanky
@@ -133,17 +140,39 @@ MAPS = {
                     (8, 0x15, LEVEL, 0x15, 0x15, False),    # Squawks's Shaft
                     (9, 0x37, LEVEL, 0x24, 0x29, False),    # Kleever's Kiln
                     (10, 0x45, SHOP, KLUBBA, 0x33, False)]),
+    3: dict(picture=lambda rom: shell_gba.room_picture(rom, 58), nodes=gba_nodes(9), paths=gba_paths(9),
+            extra={FLY_FROM: (430, 408, 0)},
+            moved={2: (42, 240), 3: (337, 105), 10: (228, 181), 11: (428, 208)},
+                                                            # Funky: out from under the name; the rest: ten sprites a line
+            crop=(0, 0, 672, 432), columns=28, gamma=1.0, fit=paint.fit,
+            areas=[((paint.MARSH, paint.TREES, paint.WOOD, paint.ROOF), ()),
+                   ((paint.MARSH, paint.WOOD), [(97, 72), (124, 72), (124, 110), (97, 110)]),       # Swanky's barrel
+                   ((paint.MARSH[1:],), [(0, 132), (26, 132), (26, 144), (0, 144)])],
+            places=[(FLY_FROM, 0x32, FLIGHT, 0x2C, 0x24, True),
+                    (0, 0x06, LEVEL, 0x06, 0x06, False),    # Barrel Bayou
+                    (1, 0x07, LEVEL, 0x07, 0x07, False),    # Glimmer's Galleon
+                    (2, 0x46, SHOP, 2, 0x31, False),        # Wrinkly
+                    (3, 0x47, SHOP, 1, 0x30, False),        # Funky
+                    (4, 0x08, LEVEL, 0x08, 0x08, False),    # Krockhead Klamber
+                    (5, 0x48, SHOP, 0, 0x2F, False),        # Cranky
+                    (6, 0x49, SHOP, KLUBBA, 0x33, False),
+                    (7, 0x09, LEVEL, 0x09, 0x09, False),    # Rattle Battle
+                    (8, 0x0A, LEVEL, 0x0A, 0x0A, False),    # Slime Climb
+                    (9, 0x4A, SHOP, 3, 0x32, False),        # Swanky
+                    (10, 0x0D, LEVEL, 0x0D, 0x0D, False),   # Bramble Blast
+                    (11, 0x38, LEVEL, 0x25, 0x2A, False)]), # Kudgel's Kontest
 }
 # With the player's Donkey Kong Land 2 its pictures, coloured, take the place of the GBA's; the ways are the same, as
 # straight lines. Its Krem Cauldron is no world of this game: Crocodile Cauldron keeps the picture above.
 def dkl2(world, nodes, ways, crop=(0, 0, 160, 144), extra=None):
-    return dict(picture=lambda rom: shell_dkl2.picture(rom.dkl2, world), fit=shell_dkl2.fit, nodes=lambda rom: nodes,
+    return dict(picture=lambda rom: shell_dkl2.picture(rom.dkl2, world), fit=paint.fit, nodes=lambda rom: nodes,
                 paths=lambda rom: [(a, b, []) for a, b in ways], extra=extra or {}, moved={}, crop=crop, columns=20,
                 gamma=1, saturation=1)
 
 
 DKL2_MAPS = {
-    0: dkl2(0, {0: (143, 182), 1: (116, 222), 2: (68, 230)}, [(0, 1), (1, 2)], crop=(0, 112, 160, 256)),
+    0: dkl2(0, {0: (143, 182), 1: (116, 222), 2: (68, 230), 3: (64, 172)}, [(0, 1), (1, 2), (2, 3)],
+            crop=(0, 112, 160, 256)),
     1: dkl2(1, {0: (19, 79), 1: (63, 42), 2: (64, 76), 3: (64, 109), 4: (24, 128), 5: (110, 130), 6: (144, 120),
                 7: (110, 93), 8: (136, 60), 9: (109, 46)},
             [(0, 1), (1, 2), (2, 3), (3, 4), (3, 5), (5, 6), (5, 7), (7, 8), (8, 9)], extra={FLY_FROM: (20, 102, 0)}),
@@ -156,7 +185,10 @@ def convert(rom, number, m):
     img = m["picture"](rom).crop(m["crop"])
     w = m["columns"] * 8
     kx, ky = w / (x1 - x0), ROWS * 8 / (y1 - y0)
-    small = sc.prepare(img, (w, ROWS * 8), gamma=m["gamma"], saturation=m["saturation"])
+    if "areas" in m:
+        small = paint.snap(img, (w, ROWS * 8), m["gamma"], m["areas"])
+    else:
+        small = sc.prepare(img, (w, ROWS * 8), gamma=m["gamma"], saturation=m["saturation"])
     whole = small.convert("RGB")
     on_map = lambda p: ((p[0] - x0) * kx, (p[1] - y0) * ky)
     nodes = dict(m["nodes"](rom))

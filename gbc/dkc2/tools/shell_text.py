@@ -33,13 +33,16 @@ GROUPS = {
     6: [[(648, 2), FLY]],                                           # Funky: first visit
     7: [[649, FLY], [655, FLY], [656, FLY]],                        # Funky: later
     8: [[(HINT, i)] for i in range(6, 12)],                         # Cranky: World 2's hints, and so on up to group 13
+    9: [[(HINT, i)] for i in range(12, 18)],
     14: [[785, NO_LOST_WORLD], [789], [790]],                       # Klubba: later
 }
 # group 15: names, by the numbers in shell_maps.py's MAPS: (list, line) or text of our own
 NAMES = {
     0x21: (LEVELS, 0), 0x01: (LEVELS, 1), 0x04: (LEVELS, 2), 0x13: (LEVELS, 3), 0x03: (LEVELS, 4), 0x28: (LEVELS, 5),
     0x0C: (LEVELS, 6), 0x10: (LEVELS, 7), 0x05: (LEVELS, 8), 0x0E: (LEVELS, 9), 0x15: (LEVELS, 10), 0x29: (LEVELS, 11),
-    0x22: (WORLDS, 0), 0x23: (WORLDS, 1), 0x24: "World 3:\nnot open yet",
+    0x22: (WORLDS, 0), 0x23: (WORLDS, 1), 0x24: (WORLDS, 2), 0x25: "World 4:\nnot open yet",
+    0x06: (LEVELS, 12), 0x07: (LEVELS, 13), 0x08: (LEVELS, 14), 0x09: (LEVELS, 15), 0x0A: (LEVELS, 16), 0x0D: (LEVELS, 17),
+    0x2A: (LEVELS, 18),
     0x2F: (SHOPS, 0), 0x30: (SHOPS, 4), 0x31: (SHOPS, 1), 0x32: (SHOPS, 2), 0x33: (SHOPS, 3),
 }
 LAST_NAME = 0x3A

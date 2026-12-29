@@ -6,12 +6,9 @@ The colours of the materials follow DKC2's own maps on the GBA, with the few str
 version of the first game has.
 """
 import hashlib
-import itertools
 
 import numpy as np
 from PIL import Image, ImageDraw
-
-import shell_screen as sc
 
 SHA1 = "89cc4f01653a6105ee5c00e10fc65aa1437fd320"
 WORLD_TABLE = 0x02, 0x77AD              # for each map: far pointers (high byte first) to tiles and to the tile map
@@ -140,31 +137,3 @@ def picture(rom, world):
     ramps = np.array([p["material"]] + [m for m, _ in p["areas"]] + [SKY, SEA], np.uint8)
     which = np.where(back, np.where(sky, len(ramps) - 2, len(ramps) - 1), np.asarray(material))
     return Image.fromarray(ramps[which, s])
-
-
-def fit(img):
-    """The best eight sets of four of the picture's own colours, so that nothing is mixed: one set after the other, then
-    each once more against the other seven until nothing gets better."""
-    a = np.asarray(img, int)
-    colours, index = np.unique(a.reshape(-1, 3), axis=0, return_inverse=True)
-    height, width = a.shape[0] // 8, a.shape[1] // 8
-    tiles = index.reshape(height, 8, width, 8).transpose(0, 2, 1, 3).reshape(-1, 64)
-    count = np.stack([(tiles == c).sum(1) for c in range(len(colours))], 1)
-    apart = ((colours[:, None] - colours[None]) ** 2).sum(-1)
-    sets = np.array(list(itertools.combinations(range(len(colours)), 4)))
-    error = count @ apart[:, sets].min(2)                       # tile, set
-    chosen, best = [], np.full(len(tiles), 1 << 40)
-    for _ in range(8):
-        chosen.append(np.minimum(best[:, None], error).sum(0).argmin())
-        best = np.minimum(best, error[:, chosen[-1]])
-    last = None
-    while last != chosen:
-        last = list(chosen)
-        for k in range(8):
-            rest = error[:, chosen[:k] + chosen[k + 1:]].min(1)
-            chosen[k] = np.minimum(rest[:, None], error).sum(0).argmin()
-    which = error[:, chosen].argmin(1).reshape(height, width)
-    pal = colours[sets[chosen]] * 31 / 255
-    order = pal.sum(2).argsort(1)[:, ::-1]
-    pal = np.take_along_axis(pal, order[..., None], 1).round()
-    return sc.Screen(pal, sc._pack(sc._draw(a * 31 / 255, pal, which, 0)), which, (height, width), 512)
