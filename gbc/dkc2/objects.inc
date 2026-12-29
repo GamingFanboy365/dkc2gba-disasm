@@ -151,7 +151,17 @@ DEF ANIMAL_OPEN EQU D2_A     ; bit 0: it is in a crate; bit 1: in a barrel; 0: s
 DEF SIGN_LEFT   EQU D2_A + 1 ; no-animal sign: not 0 = the way leads to the left
 DEF SIGN_TOP    EQU D2_B + 1 ; from this Y on (one byte)
 DEF SIGN_REACH  EQU $2e      ; (word) and so far to the right of it
-DEF RATTLY_CHARGED EQU 40    ; frames SELECT is held for the high jump
+DEF RATTLY_CHARGED EQU 36    ; frames SELECT is held for the high jump
+; his jumps in Donkey Kong Land 2 ($af, $8c, $82 and $23, $28 there, in 1/16)
+DEF RATTLY_JUMP_YVEL     EQU -$0510
+DEF RATTLY_HIGH_YVEL     EQU -$0740 ; also thrown up by an enemy
+DEF RATTLY_BOUNCE_A_YVEL EQU -$07e0
+DEF RATTLY_FALL_YVEL     EQU $0460  ; no faster
+DEF RATTLY_JUMP_XVEL     EQU $0230
+DEF RATTLY_JUMP_B_XVEL   EQU $0280
+DEF RATTLY_HOLD_STARTS   EQU 4      ; frames of a jump in which he keeps his speed
+DEF RATTLY_HOLD_ENDS     EQU 17
+DEF RATTLY_HIGH_BIT      EQU 7      ; of wRattlyJump: A need not be held
 ; $c34c-$c37f is not used by the first game; dkc2/levels.inc has $c350-$c36d,
 ; the bonus rooms (above) $c34c-$c34f and $c37c
 ; Pictures drawn in this frame (objects_draw.inc): high and low byte, first tile
@@ -163,7 +173,7 @@ DEF wSentFramesEnd    EQU $c37a
 DEF wWebDelay         EQU $c37a ; frames until the next web or egg
 DEF wWebPlatformDelay EQU $c37d
 DEF wRattlyCharge     EQU $c37e ; frames SELECT has been held
-DEF wRattlyHigh       EQU $c37f ; not 0: rises in the high jump
+DEF wRattlyJump       EQU $c37f ; frames of the jump, up to RATTLY_HOLD_ENDS; 0 = hops, walks or falls
 
 ; far_call: call a routine in another bank and keep its answer in carry and
 ; zero. bc is kept, a, de and hl are not. (rst_farcall loses the flags.)

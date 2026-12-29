@@ -494,7 +494,7 @@ side, 24 up) is a guess.
 | 78 Topsail Trouble, first bonus room | from the ground at 284,224 up to 324,150: 74 high. The GBA's jump is too low for it too; Rattly stands at the start |
 
 | 13 Barrel Bayou | from the ground at 7924,196 to the barrel that shoots at 8068,234: played by script, a running jump ends 12 pixels short, one out of a roll gets there. The other eight that `levels_jumps.py` names were done with running jumps by script |
-| 101 Rattle Battle, first bonus room | 96 and 194 pixels up: it is Rattly's room |
+| 101 Rattle Battle, first bonus room | 96 and 194 pixels up: it is Rattly's room; as Rattly played by script to the last pillar |
 | 107 Bramble Blast, first bonus room | from the ground at 108,420 to the barrel at 180,352: 10 pixels more than the limits; done by script |
 
 No way was found in 4 and 76, where he swims. In 15, 16, 17, 103 and 108 none was

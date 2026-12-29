@@ -259,12 +259,19 @@ GBA Squawks carries the Kong; here the Kong turns into Squawks as well.
 | Button | Squitter | Rattly | Squawks |
 |---|---|---|---|
 | B | web that defeats enemies; held: faster | - | egg; held: faster |
-| A | jump, 57 pixels | jump, 102 pixels | flap; UP: harder, DOWN: hardly |
-| SELECT (R on the GBA) | web to stand on: shoots, then opens it | held for 40 frames, then let go: jumps 187 pixels | - |
+| A | jump, 57 pixels | jump, 105 pixels, a tap 49 | flap; UP: harder, DOWN: hardly |
+| SELECT (R on the GBA) | web to stand on: shoots, then opens it | held for 36 frames, then let go: jumps 186 pixels | - |
 | DOWN + SELECT | get off | get off | get off |
 
 UP or DOWN held at the shot bends the way of a web. Three webs are open at
 most, each for 300 frames. Rattly defeats what he jumps on, Squitter and
 Squawks only with what they shoot. Speeds are the GBA's (`Diddy_StateSquitter*`,
-`_StateRattly*`, `_StateSquawks`); jumps have its height with DKC1's gravity.
+`_StateRattly*`, `_StateSquawks`); Squitter's jump has
+its height with DKC1's gravity.
+
+Rattly's jumps are those of Donkey Kong Land 2 (its `JumpControl`, `RattlySuperCrouch` and the bounce at `05:4fdd`), measured
+there frame by frame: he rises at one speed as long as A is held, 13 frames at
+most, and an enemy throws him up 101 pixels, or 120 with A held. In a jump he
+moves faster than he hops. Played by script: the first bonus room of Rattle
+Battle, all nine pillars.
 Not made: an egg flies off what it hits on the GBA, here it is gone.
