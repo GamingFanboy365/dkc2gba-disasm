@@ -116,8 +116,15 @@ W6_LostLife::
 ; D2_A = the path, made by objects_world6.py:
 ;   dw x, y               where it begins and ends
 ;   db frames, dw speed along X, dw speed along Y    for each line; frames = 0: the end
+; Under water it is not seen above the surface, but the way goes on there.
 DEF PATH_NEXT EQU D2_B
+DEF PATH_Y    EQU OBJ_TARGET_YVEL ; (word) where it would be without the water
 W6_FollowPath::
+	field PATH_Y
+	ld e, l
+	ld d, h
+	field OBJ_Y
+	call .copy_word
 	field D2_TIMER
 	ld a, [hl]
 	or a
@@ -163,6 +170,12 @@ W6_FollowPath::
 .fly:
 	dec [hl]
 	call ApplyVelocity
+	field OBJ_Y
+	ld e, l
+	ld d, h
+	field PATH_Y
+	call .copy_word
+	rst_farcall Water_KeepFishBelow
 	jp W6_Draw
 
 .copy_word:
