@@ -225,7 +225,7 @@ def paint(tiles, pals):
     return a, np.stack(idx, 1)[np.arange(len(t)), a].astype(np.uint8), e[np.arange(len(t)), a]
 
 
-def merge(a, idx, err, pals, count, limit=0.9):
+def merge(a, idx, pals, count, limit=0.9):
     """Tiles of one palette that look nearly alike become one: the mean squared difference stays below `limit` (a step of
     one in green is about 1) and no pixel changes much. Returns the new colour numbers."""
     look = (pals.astype(np.float32) @ SEE)[a[:, None], idx]
@@ -251,10 +251,10 @@ def merge(a, idx, err, pals, count, limit=0.9):
 def reduce(tiles, count, front):
     """The whole way for the different tiles (n, 64, 3) of a picture, which appear count times each: 8 palettes, the
     colour numbers of each tile and its palette. Sprites behind the tiles marked in `front` still show through colour 0,
-    so that is the one those tiles use least."""
+    so those tiles do without it, and it is the one that they miss least."""
     pals, _ = fit_palettes(tiles, count)
     pals = share_colours(pals)
-    a, idx, err = paint(tiles, pals)
+    a, idx, _ = paint(tiles, pals)
     for k in range(len(pals)):
         used = np.bincount(idx[front & (a == k)].ravel(), minlength=4)
         first = used.argmin()
@@ -263,4 +263,11 @@ def reduce(tiles, count, front):
             swap = np.arange(4)
             swap[[0, first]] = first, 0
             idx[a == k] = swap[idx[a == k]]
-    return pals, merge(a, idx, err, pals, count), a
+        c = pals[k].astype(np.float32) @ SEE
+        other = 1 + ((c[1:] - c[0]) ** 2).sum(1).argmin()
+        own = np.flatnonzero(front & (a == k))
+        idx[own] = np.where(idx[own] == 0, other, idx[own])
+    out = idx.copy()
+    for side in (front, ~front):
+        out[side] = merge(a[side], idx[side], pals, count[side])
+    return pals, out, a

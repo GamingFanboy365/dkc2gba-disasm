@@ -29,7 +29,8 @@ SCALE = 2 / 3
 WINDOW = 24, 21                         # tiles kept in VRAM around the screen (levels.inc)
 PLACES = 255                            # VRAM tiles for them in each VRAM bank
 MAX_TILES = 4095
-ENTRY, STAR_BARREL = 3, 14              # actor classes
+ENTRY, STAR_BARREL, WATER = 3, 14, 44   # actor classes
+WATER_AT_START = 4
 ZONES = {3: "pit", 5: "climb", 6: "climb_drop", 7: "hang", 9: "camera_free", 22: "camera"}
 
 
@@ -103,10 +104,10 @@ class Level:
         t = picture.cut(self.flat)
         h, w = t.shape[:2]
         q = np.round(t.reshape(-1, 64, 3)).astype(np.uint8)
-        u, inv, count = np.unique(q.reshape(len(q), -1), axis=0, return_inverse=True, return_counts=True)
+        q = np.concatenate([q.reshape(len(q), -1), self.front.reshape(-1, 1)], 1)
+        u, inv, count = np.unique(q, axis=0, return_inverse=True, return_counts=True)
         inv = inv.ravel()
-        in_front = np.bincount(inv, self.front.ravel()) > 0
-        pals, idx, pal_of = picture.reduce(u.reshape(-1, 64, 3), count, in_front)
+        pals, idx, pal_of = picture.reduce(u[:, :-1].reshape(-1, 64, 3), count, u[:, -1] > 0)
         full = np.concatenate([pal_of[:, None], idx], 1).astype(np.uint8)
         kinds, first = np.unique(full, axis=0, return_inverse=True)
         self.pals = pals
@@ -176,8 +177,26 @@ class Level:
             e[1] = min(max(e[1], r[2] + 1), r[3] - 1)
         return out
 
+    def water(self):
+        """The water of a flooded room, or None: (surface per entry point, triggers). A trigger is an actor of the GBA
+        room: when the Kong is on its side the surface moves to a new height, and the actor is gone. Type 0: the Kong is
+        left of x and above y, 1: right and above, 2: left and below, 3: right and below; 4: at once for who starts there.
+        See WaterArea_Update in the disassembly."""
+        areas = [a for a in self.room.actors if a["class"] == WATER]
+        if not areas:
+            return None
+        starts = [a for a in areas if a["params"][2] == WATER_AT_START]
+        ents = {k: min(starts, key=lambda a: abs(gbc(a["x"]) - v[0]) + abs(gbc(a["y"]) - v[1]))
+                for k, v in self.entrances().items()} if starts else {}
+        return ({k: gbc(a["params"][0]) for k, a in ents.items()},
+                [{"type": a["params"][2], "x": gbc(a["x"]), "y": gbc(a["y"]), "surface": gbc(a["params"][0]),
+                  "speed": gbc(a["params"][1]), "gone_after_star_barrel": bool(a["params"][3]),
+                  "lockjaw": bool(a["params"][4])}
+                 for a in areas if a["params"][2] != WATER_AT_START])
+
     def info(self):
         ents = self.entrances()
+        water = self.water()
         zones = []
         for z in self.room.zones:
             pts = [[gbc(x), gbc(y)] for x, y in z["points"]]
@@ -191,6 +210,7 @@ class Level:
             "entries": {str(k): {"x": v[0], "y": v[1], "facing": v[2]} for k, v in ents.items()},
             "camera_regions": [dict(zip(("left", "right", "top", "bottom"), r)) for r in self.regions],
             "zones": zones,
+            "water": water and {"start": {str(k): v for k, v in water[0].items()}, "triggers": water[1]},
             "polygons": [{"solid": bool(p["mask"] & 6), "points": [[gbc(x), gbc(y)] for x, y in p["points"]]}
                          for p in self.room.polygons],
             # per pixel column: [y, one way, slope in 1/16 pixel per pixel] of each ground from top to bottom, run lengths
@@ -289,7 +309,9 @@ def main():
             name, block_bank, where[id(lv.bank)], lv.flags))
         text.append("\tdw DKC2_CameraRegions%s\n\tdb $%02x ; tiles: bank, number of the first in it\n\tdw %d" % (
             name, tile_bank, tile_at // 16))
-        text.append("\tdb BANK(DKC2_Map%s_0)\n\tdw DKC2_Map%s_0, DKC2_Map%s_0.high, DKC2_Map%s_0.terrain\n" % ((name,) * 4))
+        text.append("\tdb BANK(DKC2_Map%s_0)\n\tdw DKC2_Map%s_0, DKC2_Map%s_0.high, DKC2_Map%s_0.terrain" % ((name,) * 4))
+        water = lv.water()
+        text.append("\tdw %s ; water\n" % ("DKC2_Water" + name if water else "0"))
         text.append("\tds align[4]\nDKC2_CameraRegions%s::" % name)
         for k, (l, r, t, b) in enumerate(lv.regions):
             link = ["DKC2_CameraRegions%s + $%x" % (name, 16 * j + 3) if 0 <= j < len(lv.regions) else "0"
@@ -297,6 +319,16 @@ def main():
             text.append("\tdw %s, %d, %s, %d, 0, %d, 0, %d" % (link[0], l, link[1], r, t, b))
         text.append("")
         ents = lv.entrances()
+        if water:
+            text.append("DKC2_Water%s:: ; by x of the place where he starts: height of the surface" % name)
+            for k, y in water[0].items():
+                text.append("\tdw %d, %d" % (ents[k][0], y))
+            text.append("\tdw $ffff\n\t; triggers: type and flags, x, y, new height, speed")
+            for t in water[1]:
+                text.append("\tdb $%02x\n\tdw %d, %d, %d, %d" % (
+                    t["type"] | t["gone_after_star_barrel"] << 7 | t["lockjaw"] << 6, t["x"], t["y"], t["surface"],
+                    t["speed"]))
+            text.append("\tdb $ff\n")
         for k, (x, y, facing) in sorted(ents.items(), key=str):
             text.append("DEF Room%03d_ENTRY_%s_X EQU %d\nDEF Room%03d_ENTRY_%s_Y EQU %d\n"
                         "DEF Room%03d_ENTRY_%s_LEFT EQU $%02x" % (

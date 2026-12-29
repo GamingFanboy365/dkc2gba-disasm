@@ -38,6 +38,7 @@ DEF wUploadHead    EQU $c3f4 ; (2 bytes) the same for wUploads
 DEF wUploadTail    EQU $c3f6 ; (2 bytes)
 DEF wWalkCell      EQU $c3f8 ; (3 bytes) SetMapCell: tile position of the block, x (word) and y
 DEF wPatchBlock    EQU $c3fc ; (2 bytes) SetMapCell: new block
+DEF wRoomWater     EQU $c3fe ; (2 bytes) the room's table of water heights (LEVEL_DATA_BANK), 0 = no water with a surface
 
 ; WRAM bank 5
 DEF wTilePlace     EQU $d000 ; (4096 bytes) per tile of the room: its number in VRAM, 0 = not there. Odd tiles are in VRAM
