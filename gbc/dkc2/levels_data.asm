@@ -66,12 +66,12 @@ ENDC
 	level_desc \1, \2, \3
 ENDM
 
-	level Room001, $00, $02
-	level Room002, $00, $02
-	level Room003, $00, $07
-	level Room004, $07, $03
-	level Room005, $00, $02
-	level Room006, $00, $16
+	level Room001, $00, SONG_DKC2_ROOM_1
+	level Room002, $00, SONG_DKC2_ROOM_2
+	level Room003, $00, SONG_DKC2_ROOM_3
+	level Room004, $07, SONG_DKC2_ROOM_4
+	level Room005, $00, SONG_DKC2_ROOM_5
+	level Room006, $00, SONG_DKC2_ROOM_6
 
 
 IF !DEF(DKC2_OBJECTS)

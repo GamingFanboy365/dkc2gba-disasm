@@ -14,10 +14,9 @@ GBC = os.path.join(HERE, "..", "..")
 sys.path[:0] = [os.path.join(GBC, "tools")]
 from lzcomp import decompress  # noqa: E402
 
-START = """run 250
-poke wFlowPointer %s
-until hGameState 01 300
+START = """run 120
 poke wLevelEntrance %s
+poke hGameState 01
 run 150
 """
 
@@ -61,7 +60,7 @@ class Map:
 
 
 def play(rom, room, script):
-    text = START % (rom.word("Flow_CandysChallenge"), rom.word("DKC2_Entrance_Room%03d_Start" % room)) + script
+    text = START % rom.word("DKC2_Entrance_Room%03d_Start" % room) + script
     r = subprocess.run([os.path.join(GBC, "tools/emu/gbrun"), "dkc2.gbc"], input=text, capture_output=True, text=True,
                        cwd=GBC)
     return r.stdout
