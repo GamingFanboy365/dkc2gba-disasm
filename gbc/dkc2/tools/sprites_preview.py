@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """Pictures of the converted sprites beside the GBA originals, to judge them by eye.
 
-Each script of sprites_table.py becomes a strip: above, the GBA frames at 2x; below, the GBC frames at 3x, built from the
-tiles and offset lists that go into the ROM, so both rows have the same size on the picture. The magenta line is the
-ground (y = 0 of the object), the white box the hitbox. The number is the count of 8x16 sprites.
+Each script of sprites_table.py becomes a strip: above, the GBA frames; below, the GBC frames, built from the tiles and
+offset lists that go into the ROM. Both are at 2x. The magenta line is y = 0 of the object, the white box the hitbox (not
+shown where it is one of the first game's). The number is the count of 8x16 sprites. Frames of the first game are left
+out: tools/compose.py shows them.
 
 Usage: sprites_preview.py GENDIR OUTDIR [REGEX]     one PNG per group; REGEX picks <group>_<script> names
 """
@@ -52,16 +53,16 @@ def gbc_pixels(f):
 
 
 def strip(title, cells, boxes):
-    """cells: [(gba pixels, gbc pixels, text)]; GBA at 2x above, GBC at 3x below."""
-    gx = [p[0] for g, c, _ in cells for p in g] + [p[0] * 3 // 2 for g, c, _ in cells for p in c]
-    gy = [p[1] for g, c, _ in cells for p in g] + [p[1] * 3 // 2 for g, c, _ in cells for p in c] + [0]
+    """cells: [(gba pixels, gbc pixels, text)]"""
+    gx = [p[0] for g, c, _ in cells for px in (g, c) for p in px]
+    gy = [p[1] for g, c, _ in cells for px in (g, c) for p in px] + [0]
     left, right, top, bottom = min(gx) - 2, max(gx) + 4, min(gy) - 2, max(gy) + 4
     w, h = (right - left) * 2, (bottom - top) * 2
     im = Image.new("RGB", (w * len(cells), 2 * h + 12), BACK)
     dr = ImageDraw.Draw(im)
     for i, (g, c, text) in enumerate(cells):
         ox = i * w - left * 2
-        for part, px, z in ((0, g, 2), (1, c, 3)):
+        for part, px, z in ((0, g, 2), (1, c, 2)):
             oy = 12 + part * h - top * 2
             dr.line((ox - 6, oy, ox + 6, oy), fill=(255, 0, 255))
             for (x, y), col in px.items():
@@ -69,7 +70,7 @@ def strip(title, cells, boxes):
         if boxes[i]:
             bw, bh, bx, by = boxes[i]
             oy = 12 + h - top * 2
-            dr.rectangle((ox + (bx - bw) * 3, oy + (by - bh) * 3, ox + (bx + bw) * 3, oy + (by + bh) * 3), outline=(255, 255, 255))
+            dr.rectangle((ox + (bx - bw) * 2, oy + (by - bh) * 2, ox + (bx + bw) * 2, oy + (by + bh) * 2), outline=(255, 255, 255))
         dr.text((i * w + 2, 12 + h), text, fill=(255, 255, 0))
     dr.rectangle((0, 0, im.width, 11), fill=(30, 40, 60))
     dr.text((2, 0), title, fill=(255, 255, 255))
@@ -92,8 +93,8 @@ def main():
         cells, boxes, seen, box = [], [], set(), None
         for op, arg in ops:
             if op == "h":
-                box = rows[arg]
-            if op != "frame" or json.dumps(arg) in seen:
+                box = rows.get(arg)
+            if op != "frame" or isinstance(arg, str) or json.dumps(arg) in seen:
                 continue
             seen.add(json.dumps(arg))
             f = frames[group, json.dumps(arg)]

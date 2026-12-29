@@ -107,6 +107,11 @@ Causes, how each fix was checked and what is still open: [`docs/notes.md`](docs/
 works in the code, with the removal of Swanky's rematches step by step: [`docs/fixes.md`](docs/fixes.md). Real GBAs and flash
 carts: [`docs/hardware.md`](docs/hardware.md).
 
+## Game Boy Color version
+
+[`gbc/`](gbc/README.md) is a work in progress: Donkey Kong Country 2 as a Game Boy Color game, built from your own ROMs of
+this game and of Donkey Kong Country (GBC). It has its own Makefile and changes nothing in the GBA build.
+
 ## Documentation
 
 * [`wiki/`](wiki/README.md): an article for every level, enemy, character, item and more, in GitHub and MediaWiki markup

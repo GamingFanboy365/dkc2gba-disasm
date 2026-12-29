@@ -6,8 +6,12 @@ SECTION "Bank $04", ROMX[$4000], BANK[$04]
 BankNumber_04::
 	db $04 ; bank number
 
-IF DEF(DKC2) ; these scripts are in dkc2/sprites_scripts.asm
-	ds $46d3 - @, $00
+IF DEF(DKC2) ; the Kongs' scripts are in dkc2/sprites_scripts.asm; these stay, for Diddy at the end of a bonus level
+	ds $4663 - @, $00
+DEF Anim_Player_ExitAfterJingle_5 EQUS "Anim_Dkc2_Diddy_Lose"
+DEF Anim_Player_ExitAfterJingle_6 EQUS "Anim_Dkc2_Diddy_Lose_Loop"
+DEF Anim_Player_ExitAfterJingle_7 EQUS "Anim_Dkc2_Diddy_Win"
+DEF Anim_Player_ExitAfterJingle_8 EQUS "Anim_Dkc2_Diddy_Win_Loop"
 ELSE
 Anim_DK_Idle::
 	anim_hitbox $2a
@@ -947,6 +951,8 @@ Anim_Diddy_BarrelRide_Loop::
 	anim_frame Frame_Diddy_BarrelRide_6
 	anim_jump Anim_Diddy_BarrelRide_Loop
 
+ENDC
+
 Anim_Player_ExitAfterJingle_5::
 	anim_speed 7
 	anim_frame Frame_Player_ExitAfterJingle_38
@@ -998,6 +1004,10 @@ Anim_Player_ExitAfterJingle_8::
 	anim_frame Frame_Player_ExitAfterJingle_33
 	anim_jump Anim_Player_ExitAfterJingle_8
 
+IF DEF(DKC2) ; Diddy has the place of Donkey Kong
+DEF Anim_Player_ExitAfterJingle_1 EQU Anim_Dkc2_Diddy_Win
+DEF Anim_Player_ExitAfterJingle_3 EQU Anim_Dkc2_Diddy_Lose
+EXPORT Anim_Player_ExitAfterJingle_1, Anim_Player_ExitAfterJingle_3
 ENDC
 
 Anim_Coconut_1::
@@ -1023,9 +1033,6 @@ Anim_Coconut_4::
 	anim_frame Frame_Coconut_11
 	anim_jump Anim_Coconut_4
 
-IF DEF(DKC2) ; these scripts are in dkc2/sprites_scripts.asm
-	ds $4739 - @, $00
-ELSE
 Anim_PlayerEnguarde_1::
 	anim_speed 4
 
@@ -1065,8 +1072,6 @@ Anim_PlayerEnguarde_3::
 	anim_clear_flag
 	anim_jump Anim_PlayerEnguarde_1
 
-ENDC
-
 Anim_Unused_1::
 	anim_speed 4
 
@@ -1074,9 +1079,6 @@ Anim_Unused_2::
 	anim_frame Frame_Unused_53
 	anim_jump Anim_Unused_2
 
-IF DEF(DKC2) ; these scripts are in dkc2/sprites_scripts.asm
-	ds $47d7 - @, $00
-ELSE
 Anim_PlayerRambi_1::
 	anim_speed 30
 	anim_frame Frame_PlayerRambi_8
@@ -1162,8 +1164,6 @@ Anim_PlayerRambi_Bounce::
 	anim_frame Frame_PlayerRambi_Bounce_5
 	anim_clear_flag
 	anim_jump Anim_PlayerRambi_2
-
-ENDC
 
 Anim_Unused_5::
 	anim_speed 5
@@ -2129,10 +2129,6 @@ Anim_Player_EnterInBarrel_1::
 	anim_speed 1
 
 Anim_Player_EnterInBarrel_2::
-IF DEF(DKC2)
-	anim_jump Anim_Dkc2_StarBarrel_Turn
-	ds $4e0b - @
-ELSE
 	anim_frame Frame_Player_EnterInBarrel_1
 	anim_frame Frame_Player_EnterInBarrel_2
 	anim_frame Frame_Player_EnterInBarrel_3
@@ -2142,7 +2138,6 @@ ELSE
 	anim_frame Frame_Player_EnterInBarrel_7
 	anim_frame Frame_Player_EnterInBarrel_8
 	anim_jump Anim_Player_EnterInBarrel_2
-ENDC
 
 Anim_StompBonus_Bananas_1::
 	anim_speed 5
@@ -2452,94 +2447,6 @@ Anim_SteelKeg_Roll_Loop::
 	anim_frame Frame_SteelKeg_Roll_6
 	anim_jump Anim_SteelKeg_Roll_Loop
 
-IF DEF(DKC2) ; the barrels are DKC2's; nothing may move, so each label stays where it was
-Anim_Barrel_Stand::
-	anim_speed 3
-Anim_Barrel_Stand_Loop::
-	anim_jump Anim_Dkc2_Barrel_Stand
-	ds $5019 - @
-
-Anim_MankyBarrel::
-	anim_jump Anim_Dkc2_Barrel_Tumble
-	ds $5027 - @
-
-Anim_Barrel_PickUp::
-	anim_jump Anim_Dkc2_Barrel_PickUp
-	ds $5033 - @
-
-Anim_Barrel_Held::
-	anim_jump Anim_Dkc2_Barrel_Held
-	ds $5039 - @
-
-Anim_Barrel_PutDown::
-	anim_jump Anim_Dkc2_Barrel_PutDown
-	ds $5049 - @
-
-Anim_Barrel_Roll::
-	anim_speed 3
-Anim_Barrel_Roll_Loop::
-	anim_jump Anim_Dkc2_Barrel_Roll
-	ds $505f - @
-
-Anim_DKBarrel_Stand::
-	anim_speed 5
-Anim_DKBarrel_Stand_Loop::
-	anim_jump Anim_Dkc2_DkBarrel_Stand
-	ds $5075 - @
-
-Anim_DKBarrel_PickUp::
-	anim_jump Anim_Dkc2_DkBarrel_PickUp
-	ds $507f - @
-
-Anim_DKBarrel_Held::
-	anim_jump Anim_Dkc2_DkBarrel_Held
-	ds $5085 - @
-
-Anim_DKBarrel_PutDown::
-	anim_jump Anim_Dkc2_DkBarrel_PutDown
-	ds $5095 - @
-
-Anim_TNTBarrel_Stand::
-	anim_speed 3
-Anim_TNTBarrel_Stand_Loop::
-	anim_jump Anim_Dkc2_TntBarrel_Stand
-	ds $509d - @
-
-Anim_TNTBarrel_PickUp::
-	anim_jump Anim_Dkc2_TntBarrel_PickUp
-	ds $50a9 - @
-
-Anim_TNTBarrel_Held::
-	anim_jump Anim_Dkc2_TntBarrel_Held
-	ds $50af - @
-
-Anim_TNTBarrel_PutDown::
-	anim_jump Anim_Dkc2_TntBarrel_PutDown
-	ds $50b9 - @
-
-Anim_TNTBarrel_PutDown_Loop::
-	anim_jump Anim_Dkc2_TntBarrel_Stand
-	ds $50bf - @
-
-Anim_SpawnBarrelDebris_1::
-	anim_speed 3
-Anim_SpawnBarrelDebris_2::
-	anim_jump Anim_Dkc2_Debris_A
-	ds $50d5 - @
-
-Anim_SpawnBarrelDebris_3::
-	anim_speed 3
-Anim_SpawnBarrelDebris_4::
-	anim_jump Anim_Dkc2_Debris_B
-	ds $50eb - @
-
-Anim_BarrelBreak_Effect_1::
-	anim_speed 3
-Anim_BarrelBreak_Effect_2::
-	anim_jump Anim_Dkc2_Dust_Puff
-	ds $5103 - @
-
-ELSE
 Anim_Barrel_Stand::
 	anim_speed 3
 
@@ -2696,7 +2603,6 @@ Anim_BarrelBreak_Effect_2::
 	anim_frame Frame_BarrelBreak_Effect_8
 	anim_clear_flag
 	anim_jump Anim_BarrelBreak_Effect_2
-ENDC
 
 Anim_DKBarrel_Touch_1::
 	anim_speed 5

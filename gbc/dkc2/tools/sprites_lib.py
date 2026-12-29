@@ -3,8 +3,9 @@
 The 15 colours of a GBA palette become the few of the Game Boy Color by way of letters: every GBA colour gets a letter
 (sprites_table.LETTERS), and every object palette holds three letters. A frame then goes through three steps:
 
-  shrink   the picture at 2/3, one letter per pixel. A pixel takes the letter that covers most of it, so edges stay
-           sharp; letters can weigh more (dark lines, eyes) so that small features survive.
+  shrink   the picture in letters, one per pixel, at the size of the GBA's: the first game's own sprites are that big
+           too. A few pictures are made smaller; there a pixel takes the letter that covers most of it, and letters can
+           weigh more (dark lines, eyes) so that small features survive.
   cover    as few 8x16 sprites as possible over the opaque pixels, each in the palette that suits it. Where one palette
            is not enough, a further sprite takes over the pixels it can show better. No pixel is drawn by two sprites:
            the engine reverses the drawing order on every other frame, so overlapping ones would flicker.
@@ -24,7 +25,7 @@ from common import load, u16  # noqa: E402
 from decompress import Archive, decompress  # noqa: E402
 
 # Costs of the cover, in "wrong pixels" (a pixel shown in a neighbouring colour costs about 1).
-SPRITE_COST = 5.0       # what one more sprite must be worth
+SPRITE_COST = 8.0       # what one more sprite must be worth
 LOST_COST = 0.9         # an opaque pixel left out
 
 
@@ -82,13 +83,14 @@ class Look:
     """How a group of frames is drawn. colours: {letter: (r, g, b)}; palettes: three letters each, colours 1-3;
     tags: the byte added per sprite for each palette (see encode), or None for plain (dx, dy) lists."""
 
-    def __init__(self, colours, palettes, tags=None, threshold=4, scale=1.0, sprite_cost=None):
+    def __init__(self, colours, palettes, tags=None, threshold=4, scale=1.0, sprite_cost=None, line=6):
         self.colours = colours
         self.palettes = palettes
         self.tags = tags
         self.threshold = threshold
         self.scale = scale
         self.sprite_cost = sprite_cost or SPRITE_COST
+        self.line = line                                         # how many sprites may share a line, if possible
         # per palette and letter: the colour number to use, and how wrong it is
         self.index = np.zeros((len(palettes), 128), np.uint8)
         self.cost = np.zeros((len(palettes), 128))
@@ -101,26 +103,25 @@ class Look:
 
     def key(self):
         return repr((sorted(self.colours.items()), self.palettes, self.tags, self.threshold, self.scale,
-                     self.sprite_cost))
+                     self.sprite_cost, self.line))
 
 
 def shrink(px, letters, weight, threshold=4, scale=1.0):
-    """{(x, y): letter} of a GBA picture at 2/3 of its size (times scale). letters: what GBA colours 1-15 become."""
+    """{(x, y): letter} of a GBA picture, scale times as big. letters: what GBA colours 1-15 become. At scale 1 every
+    pixel just gets its letter."""
+    if scale == 1.0:
+        return drop_specks({p: letters[v - 1] for p, v in px.items() if letters[v - 1] != "."})
     votes = {}
-    k = 1.5 / scale
-    exact = scale == 1.0
-    n = 2 if exact else 4                                        # samples per GBA pixel and direction
+    k = 1 / scale
+    n = 4                                                        # samples per GBA pixel and direction
     unit = 9.0 / (n * n * k * k)                                 # a GBC pixel that is fully covered gets 9
     for (x, y), v in px.items():
         ch = letters[v - 1]
         if ch == ".":
             continue
         w = weight.get(v, 1.0) * unit
-        if exact:
-            xs, ys = ((2 * x) // 3, (2 * x + 1) // 3), ((2 * y) // 3, (2 * y + 1) // 3)
-        else:
-            xs = [int(np.floor((x + (i + 0.5) / n) / k)) for i in range(n)]
-            ys = [int(np.floor((y + (i + 0.5) / n) / k)) for i in range(n)]
+        xs = [int(np.floor((x + (i + 0.5) / n) / k)) for i in range(n)]
+        ys = [int(np.floor((y + (i + 0.5) / n) / k)) for i in range(n)]
         for a in xs:
             for b in ys:
                 s = votes.setdefault((a, b), [0, {}])
@@ -137,7 +138,11 @@ def shrink(px, letters, weight, threshold=4, scale=1.0):
         on = [(p[0] + dx, p[1] + dy) in out for dx, dy in ring]
         if sum(on) >= 2 and sum(on[i] and not on[i - 1] and not on[i - 2] for i in range(8)) >= 2:
             out[p] = max(sorted(v), key=v.get)
-    # specks of one or two pixels that touch nothing cost a sprite each
+    return drop_specks(out)
+
+
+def drop_specks(out):
+    """Without the specks of one or two pixels that touch nothing: they cost a sprite each."""
     seen = set()
     for start in list(out):
         if start in seen:
@@ -214,7 +219,7 @@ def greedy_cover(mask):
     return tuple(boxes)
 
 
-def cover(pic, look, limit=None):
+def cover(pic, look, limit=None, price=None):
     """[(x, y, palette, {(x, y): colour number})] for a picture of letters."""
     if not pic:
         return []
@@ -227,11 +232,12 @@ def cover(pic, look, limit=None):
         letters[y - y0, x - x0] = ord(ch)
     mask = letters > 0
     cost = np.stack([np.where(mask, look.cost[p][letters], 0) for p in range(len(look.palettes))])
-    price = look.sprite_cost
+    price = price or look.sprite_cost
+    lost = LOST_COST * max(1, price / SPRITE_COST)               # pixels stay worth a sprite when sprites get dear
 
     def assign(boxes, pals):
         """Owner of each pixel: the box that shows it best (the earlier one if equal), and the total cost."""
-        best = np.where(mask, LOST_COST + 0.35, 0.0)
+        best = np.where(mask, lost + 0.35, 0.0)
         owner = np.full((h, w), -1)
         for i, ((x, y), p) in enumerate(zip(boxes, pals)):
             ys = slice(max(0, y), max(0, y + 16))
@@ -263,7 +269,7 @@ def cover(pic, look, limit=None):
             step = None
             if limit is None or len(boxes) < limit:
                 for p in range(len(look.palettes)):
-                    if len(look.palettes) == 1 and best.max() < LOST_COST:
+                    if len(look.palettes) == 1 and best.max() < lost:
                         break
                     g = box_sum(np.maximum(0, best - cost[p]) * mask)
                     k = int(np.argmax(g))

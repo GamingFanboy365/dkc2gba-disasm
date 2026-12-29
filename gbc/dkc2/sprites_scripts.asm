@@ -36,30 +36,9 @@ ENDM
 	DEF Anim_Dkc2_Diddy_CartwheelOn EQU Anim_Dkc2_Diddy_RollOn
 	EXPORT Anim_Dkc2_Diddy_Cartwheel, Anim_Dkc2_Diddy_CartwheelOn
 
-	; the end of a bonus level or stage: 1 and 7 won, 3 and 5 lost
-	same_script Player_ExitAfterJingle_1, Diddy_Win
-	same_script Player_ExitAfterJingle_3, Diddy_Lose
+	; the end of a bonus level or stage: 1 and 7 won, 3 and 5 lost. Diddy's are the first game's, in bank $04
 	same_script Player_ExitAfterJingle_5, Dixie_Lose
 	same_script Player_ExitAfterJingle_7, Dixie_Win
-
-
-; On Rambi and Enguarde the first game has one script for both Kongs: choose here.
-; ridden_script engine name, group, script
-MACRO ridden_script
-	DEF Anim_Player\1 EQU @ + $8000
-	EXPORT Anim_Player\1
-	anim_if_dixie Anim_Dkc2_\2Dixie_\3
-	anim_jump Anim_Dkc2_\2Diddy_\3
-ENDM
-
-	ridden_script Rambi_1, Rambi, Idle
-	ridden_script Rambi_2, Rambi, Walk
-	ridden_script Rambi_InAir_1, Rambi, InAir
-	ridden_script Rambi_Bounce, Rambi, Attack
-	ridden_script Enguarde_1, Enguarde, Swim
-	ridden_script Enguarde_3, Enguarde, Turn
-	ridden_script Enguarde_Stab, Enguarde, Attack
-
 
 ; The cannonball that is carried and thrown does not turn (objects_main.asm).
 AnimData_Dkc2_Cannonball_Lie:

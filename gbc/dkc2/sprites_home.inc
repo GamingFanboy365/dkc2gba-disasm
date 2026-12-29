@@ -3,7 +3,8 @@
 ; as plain numbers.
 
 ; DrawSpriteFrame: read the header's tile count at hl -> a, b, zero flag. DKC2 frames say themselves how long the entries
-; of their sprite list are: bit 7 of the count = three bytes (what bit 4 of the attributes means), bit 6 = two bytes.
+; of their sprite list are: bit 7 of the count = three bytes (what bit 4 of the attributes means), bit 6 = two bytes, both
+; bits = two bytes and always Diddy's palette, slot 2.
 Dkc2_ReadTileCount:
 	ld a, [hli]
 	bit 6, a
@@ -11,6 +12,10 @@ Dkc2_ReadTileCount:
 	ld b, a
 	ldh a, [hSpriteAttr]
 	res 4, a
+	bit 7, b
+	jr z, .set_attr
+	and $f8
+	or $02
 	jr .set_attr
 
 .not_two:
