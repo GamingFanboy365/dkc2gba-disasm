@@ -2100,15 +2100,15 @@ Kong_SetAnimation_E::
 	ld a, e
 	; fallthrough
 
-; SetPlayerAnimation with a second table for the indexes from KANIM_ROLL on
+; SetPlayerAnimation with a second table for the indexes from KANIM_NEW on
 Kong_SetAnimation::
 	push de
 	ld [wPlayer + OBJ_ANIM_FLAGS], a
 	and $7f
 	ld hl, PlayerAnimations
-	cp KANIM_ROLL
+	cp KANIM_NEW
 	jr c, .got_table
-	sub KANIM_ROLL
+	sub KANIM_NEW
 	ld hl, KongAnimations
 .got_table:
 	add a, a
@@ -3542,10 +3542,15 @@ ENDC
 
 
 Player_Hurt::
+IF DEF(DKC2)
+	rst_farcall Kong_Recoiling
+	ds 3 + 1 + 3 + 3 - 4, $00
+ELSE
 	ld hl, wPlayer + PLAYER_LOCK_TIMER
 	dec [hl]
 	call z, Player_SetKongOnLand
 	call Player_Move
+ENDC
 	ld a, $1a
 	call CheckPlayerContact
 	jp HurtKong_RunAway.common_update
@@ -4419,11 +4424,7 @@ CheckPlayerAttack::
 	and $7f
 	cp $0a
 	jr z, .attack_works
-IF DEF(DKC2)
-	cp KANIM_ROLL
-ELSE
 	cp $03
-ENDC
 	jr z, .attack_works
 	cp $04
 	jr z, .attack_works
@@ -4901,11 +4902,7 @@ BouncePlayer::
 	jr z, .done
 	cp $1b
 	jr z, .done
-IF DEF(DKC2)
-	cp KANIM_ROLL
-ELSE
 	cp $03
-ENDC
 	jr z, .rolling
 	cp $04
 	jr z, .rolling
@@ -5086,6 +5083,11 @@ Player_Recoil::
 	jr z, .set_speed
 	ld de, $0200
 .set_speed:
+IF DEF(DKC2)
+	rst_farcall Kong_Recoil
+	ret
+	ds 48 - 5, $00
+ELSE
 	push bc
 	ld bc, $0000
 	ld hl, wPlayer + OBJ_XVEL
@@ -5114,6 +5116,7 @@ Player_Recoil::
 	call ApplyObjInit
 	pop bc
 	ret
+ENDC
 
 
 ObjInit_Player_Hurt::
@@ -6309,7 +6312,11 @@ ENDC
 
 PlayerAnimations::
 	dw Anim_DK_Idle, Anim_Diddy_Idle, Anim_DK_Walk, Anim_Diddy_Walk
+IF DEF(DKC2)
+	dw Anim_DK_Run, Anim_Diddy_Run, KongAnim_Dkc2_Cartwheel_Diddy, KongAnim_Dkc2_Roll_Dixie
+ELSE
 	dw Anim_DK_Run, Anim_Diddy_Run, Anim_DK_Roll, Anim_Diddy_Roll
+ENDC
 	dw Anim_DK_RollOn, Anim_Diddy_RollOn, Anim_DK_ArmsOut, Anim_Diddy_ArmsOut
 	dw Anim_DK_Jump, Anim_Diddy_Jump, Anim_DK_Fall, Anim_Diddy_Fall
 	dw Anim_DK_Turn, Anim_Diddy_Turn, Anim_DK_Hurt, Anim_Diddy_Hurt
@@ -7505,8 +7512,13 @@ Klump_Touch::
 	jr z, .bounce
 	cp $03
 	jr z, .bounce
+IF DEF(DKC2)
+	ds 3, $00
+	scf ; both Kongs are light
+ELSE
 	ld a, [wKongs]
 	rrca
+ENDC
 	jr c, .recoil
 .bounce:
 	call BouncePlayer
@@ -7864,8 +7876,13 @@ Army_Touch::
 	and $7f
 	cp $03
 	jr z, .roll_up
+IF DEF(DKC2)
+	ds 3, $00
+	scf ; both Kongs are light
+ELSE
 	ld a, [wKongs]
 	rrca
+ENDC
 	jr c, .roll_up
 .bounce:
 	call BouncePlayer
@@ -8620,8 +8637,13 @@ Krusha_Touch::
 	add hl, bc
 	bit 0, [hl]
 	jr nz, .recoil
+IF DEF(DKC2)
+	ds 3, $00
+	scf ; both Kongs are light
+ELSE
 	ld a, [wKongs]
 	rrca
+ENDC
 	jr c, .recoil
 .bounce:
 	call BouncePlayer

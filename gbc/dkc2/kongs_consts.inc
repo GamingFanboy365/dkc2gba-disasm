@@ -81,6 +81,11 @@ DEF ROLL_HIT_HANG    EQU 4   ; and this long after a hit
 	kong_scaled KONG_SLIDE_FAST, $240
 	kong_scaled KONG_CLIMB_BRAKE, $50
 
+; Thrown back by something he can't hurt; no steering until he lands
+	kong_scaled KONG_RECOIL_X, $200
+	kong_scaled KONG_RECOIL_Y, $300
+	kong_scaled KONG_RECOIL_GRAVITY, $32
+
 DEF KONG_SAFE_TIME EQU 130 ; frames without harm after a Kong was lost
 
 ; Team-up: the partner on the leader's shoulders
@@ -152,9 +157,11 @@ DEF TEAM_LANDED   RB 1 ; thrown to the side, the partner lies there until the le
 DEF TEAM_FETCH    RB 1 ; the leader flies to the partner
 DEF TEAM_RETURN   RB 1 ; the partner flies back to the leader
 
-; Animation indexes above those of the first game (table in kongs_anims.inc)
+; Animation indexes. The roll keeps the first game's, which enemies ask for;
+; the new ones follow after its last (table in kongs_anims.inc).
+DEF KANIM_ROLL       EQU $03 ; Dixie's roll, Diddy's cartwheel
 	RSSET $1e
-DEF KANIM_ROLL       RB 1 ; Dixie's roll, Diddy's cartwheel
+DEF KANIM_NEW        RB 0
 DEF KANIM_HELISPIN   RB 1
 DEF KANIM_TEAM_IDLE  RB 1
 DEF KANIM_TEAM_WALK  RB 1

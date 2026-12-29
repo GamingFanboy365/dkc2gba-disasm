@@ -471,6 +471,14 @@ Kong_OnGround::
 	jr .move
 
 
+; After a throw: standing, or falling without another jump
+Kong_StandOrFall::
+	rst_farcall Player_SetKongOnLand
+	ld a, [wPlayer + OBJ_CONTACT]
+	rrca
+	ret c
+	; fallthrough
+
 ; Walked off a ledge
 Kong_StartFall:
 	ld hl, wKongFlags
@@ -630,6 +638,69 @@ Kong_Bounce::
 	ld [wPlayer + PLAYER_HOLD_KIND], a
 	kong_state Player_Team
 	kong_anim KANIM_TEAM_JUMP
+	ret
+
+; Thrown back: called by Player_Recoil (bank $09). d = sign of the direction.
+; What he carries falls; the partner stays on the shoulders.
+Kong_Recoil::
+	ld a, [wPlayer + PLAYER_HOLD_KIND]
+	cp $01
+	push de
+	jr nz, .no_barrel
+	push bc
+	ld bc, $0000
+	rst_farcall Player_ThrowCarried
+	pop bc
+.no_barrel:
+	pop de
+	xor a
+	ld [wPlayer + PLAYER_HOLD_KIND], a
+	ld a, 1 << KONGF_JUMP_CUT | 1 << KONGF_JUMPED
+	ld [wKongFlags], a
+	bit 7, d
+	ld de, KONG_RECOIL_X
+	jr z, .set_speed
+	ld de, -KONG_RECOIL_X
+.set_speed:
+	ld hl, wPlayer + OBJ_XVEL
+	ld [hl], e
+	inc l
+	ld [hl], d
+	ld hl, wPlayer + OBJ_TARGET_XVEL
+	ld [hl], e
+	inc l
+	ld [hl], d
+	kong_set_word OBJ_YVEL, -KONG_RECOIL_Y
+	kong_set_word OBJ_YACCEL, KONG_RECOIL_GRAVITY
+	kong_set_word OBJ_TARGET_YVEL, KONG_MAX_FALL
+	kong_state Player_Hurt
+	kong_anim $19
+	ret
+
+
+; Player_Hurt: until he lands
+Kong_Recoiling::
+	ld a, [wPlayer + OBJ_CONTACT]
+	rrca
+	jr nc, .move
+	ld a, [wPlayer + OBJ_YVEL + 1]
+	rlca
+	jr c, .move
+	ld a, [wKongTeam]
+	cp TEAM_ON
+	jr z, .team
+	rst_farcall Player_SetKongOnLand
+	ret
+
+.team:
+	ld a, KONG_HOLD_PARTNER
+	ld [wPlayer + PLAYER_HOLD_KIND], a
+	kong_state Player_Team
+	kong_anim KANIM_TEAM_IDLE
+	ret
+
+.move:
+	rst_farcall Player_Move
 	ret
 
 ; ---------------------------------------------------------------------------

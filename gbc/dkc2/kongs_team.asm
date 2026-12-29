@@ -349,8 +349,7 @@ Kong_TeamThrow::
 	; the throw to the side is over, whatever the partner does
 	xor a
 	ld [wPlayer + PLAYER_HOLD_KIND], a
-	rst_farcall Player_SetKongOnLand
-	ret
+	jp Kong_StandOrFall
 
 .thrown_up:
 	ld a, [wKongTeam]

@@ -26,10 +26,10 @@ DEF KongAnim_Dkc2_Thrown_Dixie      EQUS "Anim_Diddy_RollOn"
 DEF KongAnim_Dkc2_Dazed_Diddy       EQUS "Anim_DK_Crouch"
 DEF KongAnim_Dkc2_Dazed_Dixie       EQUS "Anim_Diddy_Crouch"
 
-; The table SetPlayerAnimation reads for the indexes from KANIM_ROLL on:
+; The table SetPlayerAnimation reads for the indexes from KANIM_NEW on
+; (the roll is entry $03 of PlayerAnimations in bank_09.asm):
 ; Diddy (form 1), Dixie (form 2)
 MACRO kong_animation_table
-	dw KongAnim_Dkc2_Cartwheel_Diddy, KongAnim_Dkc2_Roll_Dixie     ; KANIM_ROLL
 	dw Anim_DK_ArmsOut, KongAnim_Dkc2_HeliSpin_Dixie               ; KANIM_HELISPIN: only Dixie spins
 	dw KongAnim_Dkc2_TeamIdle_Diddy, KongAnim_Dkc2_TeamIdle_Dixie   ; KANIM_TEAM_IDLE
 	dw KongAnim_Dkc2_TeamWalk_Diddy, KongAnim_Dkc2_TeamWalk_Dixie   ; KANIM_TEAM_WALK

@@ -274,8 +274,7 @@ Kong_ThrowBarrel::
 	ret
 
 .over:
-	rst_farcall Player_SetKongOnLand
-	ret
+	jp Kong_StandOrFall
 
 
 ; Player_PutDownBarrel
