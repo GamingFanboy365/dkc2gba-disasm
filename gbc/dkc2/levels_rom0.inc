@@ -968,6 +968,12 @@ ENDC
 	ld [wWaterState], a
 	ld [wWaterOn], a
 	ld [wBubbleLine], a
+	ld hl, wFloorY + 3              ; wWaterSnapjaw, wWaterFrozen
+	ld [hld], a
+	ld [hld], a
+	ld a, $7f
+	ld [hld], a
+	ld [hl], $ff
 	ret
 
 

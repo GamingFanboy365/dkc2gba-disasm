@@ -317,6 +317,13 @@ Water_CheckTrigger:
 	xor c
 	and $02 ; bit 1: below it
 	jr nz, .wrong_side
+	; bit 6: with it comes the Snapjaw
+	ld a, c
+	and $40
+	jr z, .got_snapjaw
+	ld a, $01
+.got_snapjaw:
+	ld [wWaterSnapjaw], a
 	; new height and speed
 	ld de, wWaterTarget
 	ld a, [hli]
