@@ -48,7 +48,7 @@ GROUPS = [
         "Fall": "s:4 " + both("3:0-8") + " s:30 | " + both("3:8"),
         "GetUp": "s:4 " + both("3:7,6-8,8,8-5,6-8,4-0") + " ! >Angry",
         "Tremble": "s:7 | " + both("7:0-2,2-0"),
-        "Fly": "s:15 9:1 9:1r@-28,-28 9:1v@0,-54 9:1l@28,-28 | 9:1l@28,-28",
+        "Fly": "s:15 9:1 9:1r64@-28,28 9:1v@0,-54 9:1r-64@28,28 | 9:1r-64@28,28",
     }, letters=("DuuUDXXzzggyQQQ", {}), slots=SLOTS, cost=14, line=8, cls="KRool", dy=GROUND),
     Group("KRoolFar", 353, ["YELLOW"], {"Fall": "| 5:0v"}, letters=("DuuUDXXzzggyQQQ", {}), slots=SLOTS, scale=0.34, cls="KRool",
           note="far away"),

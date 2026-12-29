@@ -15,6 +15,7 @@ items only DKC2 has follow the GBA code. The Zinger looks and behaves as in DKC2
 | `dkc2/objects_krow.asm` (bank $8C) | Krow and his eggs, the end of a boss level |
 | `dkc2/objects_kleever.asm` (bank $8C) | Kleever, his fire, the hooks over the lava |
 | `dkc2/objects_world3.asm`, `dkc2/objects_kudgel.asm` | what World 3 adds, and Kudgel |
+| `dkc2/objects_world5.asm`, `dkc2/wind.asm` (banks $C2, $C3) | what World 5 adds; wind |
 | `dkc2/objects_world6.asm` (bank $C4) | what World 6 adds |
 | `dkc2/objects_items.asm` (bank $8D) | items, level target, ways to other rooms, hooks |
 | `dkc2/objects_data.asm`, `_bananas`, `_bonus`, `_ropes` (bank $FA) | lists, bananas, bonus rooms, ropes |
@@ -66,7 +67,10 @@ full-size levels.
 | 93 Zinger in a circle | `Dkc2_ZingerCircle` | seen |
 | 99 yellow Klobber | `Dkc2_KlobberSteals` | knocks out ten bananas, seen; they cannot be picked up again |
 | 100 black Klobber | `W6_KlobberTakesLife` | knocks out a life, a balloon that can be caught for two seconds; not the last life; seen |
-| 49-51, 54-56 DarkCover | - | left out: a dark picture over a hidden place |
+| 74 GhostRope | `W5_GhostRope` | comes, can be climbed, blinks, goes; a whole jump to the side off it; seen |
+| 81 WindZone | `dkc2/wind.asm` | pushes a Kong who is in the air to a side, seen; leaves show it |
+| 101 Kaboom | `Dkc2_Klobber*`, `Dkc2_KaboomExplodes` | explodes at a touch (which hurts) or a roll (which does not), stomped he can be carried and thrown as a TNT barrel, seen |
+| 49-56 DarkCover | - | left out: a dark picture over a hidden place |
 | 108, 109 Klampon | `Dkc2_Walker`, `Dkc2_TouchKlampon` | stomped; his jaws hurt a rolling Kong, seen |
 | 113 Flitter that flies on | `Dkc2_Flyer` | seen |
 | 118, 119 Krockhead | `Dkc2_Krockhead*` | rises for a Kong and carries him; the red one throws him up, seen |
@@ -82,6 +86,7 @@ full-size levels.
 | 203 Krow, 204 KrowEgg | `Dkc2_Krow*`, `Dkc2_Egg*` | won and lost from start to end, seen |
 | 205 Kleever, 206 KleeverFireball, 207 BossHook, 209 KleeverShard | `Dkc2_Kleever*` | won and lost from start to end, seen |
 | 208 KleeverPart, embers | `Dkc2_KleeverLava`, `Dkc2_KleeverEmbers` | lava splashes round the hand, spouts when he comes up; seen |
+| 265 AmbientCritter, 269 AmbientFlyer, 271 PathCritter | `Dkc2_Walker`, `Dkc2_Flyer`, `W5_Butterfly` | a spider, small birds and a butterfly that do nothing; the birds 32 lower than on the GBA, or they would pass above the screen; spider and birds seen |
 | the glow behind him while he shoots | - | left out: 7 to 17 sprites more in the fullest frames |
 | what is left to get in a bonus room | `Dkc2_BonusRoom` | seen |
 | stars (room 71) | `objects_bananas.asm` | seen |
@@ -177,6 +182,11 @@ a bonus room's seconds, the number of enemies or stars to get, and what it asks 
   which is $E5 in worlds 1 to 3. A room whose lists are elsewhere says so in record 253:
   state $e0, and the bank in place of the list's address. The groups of bananas of such
   a room are in that bank too, with a copy of their code (`objects_bananas.inc`).
+- From World 4 on each world has a module, `dkc2/tools/objects_world4.py` and so on, which says
+  what its rooms are and places the classes the others do not have (head of `objects_convert.py`);
+  its own files are `lists_4.inc` and so on.
+- Records 252 to 255 of a room (state $e0) are no objects: its wind (`wind.inc`), the bank of
+  its lists, what to win in a bonus room, its ropes. So a room has 252 objects at most.
 - Distances and speeds in the code are GBA numbers with `SCALED` after them;
   `scale.inc` has the size of the levels, now 1/1.
 
@@ -209,6 +219,8 @@ climb 27 high. `objects_fair.py` lists every change:
 
 - An enemy can be seen for about half a second before it reaches a running Kong.
 - No enemy walks where the way on leads down from out of sight.
+- The Zinger of room 120, too, that a chest breaks on is 30 pixels lower, and room 121 has 12
+  seconds instead of 10.
 - Hooks stand where they do on the GBA; their jumps can be made.
 - A Klobber wakes at 96 pixels instead of 128, and Klinger only slides down
   while he can be seen.
@@ -247,12 +259,19 @@ GBA Squawks carries the Kong; here the Kong turns into Squawks as well.
 | Button | Squitter | Rattly | Squawks |
 |---|---|---|---|
 | B | web that defeats enemies; held: faster | - | egg; held: faster |
-| A | jump, 57 pixels | jump, 102 pixels | flap; UP: harder, DOWN: hardly |
-| SELECT (R on the GBA) | web to stand on: shoots, then opens it | held for 40 frames, then let go: jumps 187 pixels | - |
+| A | jump, 57 pixels | jump, 105 pixels, a tap 49 | flap; UP: harder, DOWN: hardly |
+| SELECT (R on the GBA) | web to stand on: shoots, then opens it | held for 36 frames, then let go: jumps 186 pixels | - |
 | DOWN + SELECT | get off | get off | get off |
 
 UP or DOWN held at the shot bends the way of a web. Three webs are open at
 most, each for 300 frames. Rattly defeats what he jumps on, Squitter and
 Squawks only with what they shoot. Speeds are the GBA's (`Diddy_StateSquitter*`,
-`_StateRattly*`, `_StateSquawks`); jumps have its height with DKC1's gravity.
+`_StateRattly*`, `_StateSquawks`); Squitter's jump has
+its height with DKC1's gravity.
+
+Rattly's jumps are those of Donkey Kong Land 2 (its `JumpControl`, `RattlySuperCrouch` and the bounce at `05:4fdd`), measured
+there frame by frame: he rises at one speed as long as A is held, 13 frames at
+most, and an enemy throws him up 101 pixels, or 120 with A held. In a jump he
+moves faster than he hops. Played by script: the first bonus room of Rattle
+Battle, all nine pillars.
 Not made: an egg flies off what it hits on the GBA, here it is gone.

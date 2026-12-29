@@ -38,9 +38,10 @@ def main():
     pictures = {"title": shell_title.build(rom, base, out)}
     pictures.update(shell_splash.build(rom, base, out))
     pictures.update(shell_mode.build(rom, base, out))
-    shell_text.build(rom, out)
+    open_levels = shell_open.EVERY if a.open_all else shell_open.OPEN
+    shell_text.build(rom, out, open_levels)
     pictures.update(shell_shops.build(rom, base, out))
-    pictures.update(shell_maps.build(rom, base, out, shell_open.EVERY if a.open_all else shell_open.OPEN))
+    pictures.update(shell_maps.build(rom, base, out, open_levels))
     if a.preview:
         os.makedirs(a.preview, exist_ok=True)
         for name, (src, made) in pictures.items():

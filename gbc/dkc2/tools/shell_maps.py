@@ -104,6 +104,7 @@ def island_paths(rom):
 # --- the maps ---------------------------------------------------------------------------------------------------------
 LEVEL, WORLD, SHOP, FLIGHT, CLOSED = 1, 2, 4, 5, 6          # WorldMapLocations' types (6: see WorldMap_SetUpMarkers)
 CRANKY, FUNKY, WRINKLY, SWANKY, KLUBBA = range(5)
+LEAVE = 7                                                   # the Lost World's bridge: back to the kiosk where he paid
 SHOP_TYPES = 0, 1, 2, 3, 10                                 # wLevel in a shop: 4 to 9 are the first game's
 FLY_FROM = "fly"                                            # a place that is not on the source map
 SIDE = True                                                 # a side way is not the one taken by itself after a level
@@ -228,6 +229,17 @@ MAPS = {
                     (2, SHOP, FUNKY, SIDE),
                     (1, SHOP, WRINKLY),
                     (3, LEVEL, 0x29)]),                     # K. Rool Duel
+    # Its places are a ring round the island, in no order: each is there when Klubba was paid for it (WorldMap_LostWorld)
+    8: dict(picture=lambda rom: shell_gba.room_picture(rom, 63, size=(648, 384)), nodes=gba_nodes(14), paths=gba_paths(14),
+            extra={}, moved={2: (199, 296)}, crop=(0, 0, 648, 384), columns=28, gamma=1.0, saturation=1.1, ring=(7, 0), off_ring=(1,),
+            places=[(0, LEAVE, 0),
+                    (1, LEVEL, 0x0B, SIDE),                 # Krocodile Kore
+                    (2, SHOP, CRANKY),
+                    (3, LEVEL, 0x2B),                       # Jungle Jinx
+                    (4, LEVEL, 0x2E),                       # Fiery Furnace
+                    (5, LEVEL, 0x2C),                       # Black Ice Battle
+                    (6, LEVEL, 0x2D),                       # Klobber Karnage
+                    (7, LEVEL, 0x2F)]),                     # Animal Antics
 }
 
 
@@ -243,6 +255,8 @@ def places(number, open_levels):
             is_open = first(what) in open_levels
             place = (MAP_WORLDS + what - 1, WORLD if is_open else CLOSED, first(what),
                      shell_text.world_name(what, is_open))
+        elif kind == LEAVE:
+            place = MAP_SHOPS + 5 * (number - 1) + KLUBBA, CLOSED, 0xFF, shell_text.LEAVE_NAME
         elif kind == FLIGHT:
             place = MAP_FLIGHTS + number - 1, FLIGHT, MAP_WORLDS + number - 1, shell_text.world_name(number, True)
         else:
@@ -255,7 +269,7 @@ def places(number, open_levels):
 # straight lines. Its Krem Cauldron is no world of this game: Crocodile Cauldron keeps the picture above.
 def dkl2(world, nodes, ways, rows=ROWS, extra=None):
     return dict(picture=lambda rom: shell_dkl2.picture(rom.dkl2, world), fit=paint.fit, nodes=lambda rom: nodes,
-                paths=lambda rom: [(a, b, []) for a, b in ways], extra=extra or {}, moved={}, crop=(0, 0, 160, rows * 8), columns=20, rows=rows,
+                paths=lambda rom: [(a, b, points) for a, b, *points in ways], extra=extra or {}, moved={}, crop=(0, 0, 160, rows * 8), columns=20, rows=rows,
                 gamma=1, saturation=1)
 
 
@@ -284,6 +298,8 @@ DKL2_MAPS = {
     # from the brambles to the tower and up to the ship
     7: dkl2(7, {0: (100, 130), 1: (24, 92), 2: (146, 130), 3: (98, 72)}, [(0, 1), (0, 2), (1, 3)],
             extra={FLY_FROM: (62, 134, 0)}),
+    8: dkl2(6, {0: (80, 130), 1: (76, 92), 2: (44, 110), 3: (14, 126), 4: (50, 66), 5: (131, 52), 6: (142, 84), 7: (122, 110)},
+            [(0, 1), (0, 2), (2, 3), (3, 4, (16, 92)), (4, 5), (5, 6), (6, 7), (7, 0)]),
 }
 BUTTONS = ((4, (3, 4, 5)), (0, (7, 0, 1)), (6, (5, 6, 7)), (2, (1, 2, 3)))   # down, up, left, right: arrow directions
 
@@ -313,8 +329,10 @@ def convert(rom, number, m):
 
     listed, index, routes = [], {}, []                      # (x, y, location); node -> number in the list
     side = [p[0] for p in m["places"] if p[5]]
+    ring = m.get("ring", ())                                # the way that closes it: last place, first
     for node, location, *_ in m["places"]:
-        parents = [n for n in index if (n, node) in links and (n not in side or n == FLY_FROM)]
+        parents = [n for n in index if (n, node) in links and (n not in side or n == FLY_FROM)
+                   and (node, n) != ring]
         steps = []
         if index:
             if len(parents) != 1:
@@ -327,6 +345,12 @@ def convert(rom, number, m):
         listed.append(nodes[node] + (location,))
         if parents:
             routes.append((parents[0], node, steps))
+    if ring:
+        steps = []
+        for x, y in resample([nodes[ring[0]]] + links[ring] + [nodes[ring[1]]])[1:-1]:
+            steps.append(len(listed))
+            listed.append((x, y, 0))
+        routes.append((*ring, steps))
     return whole, listed, index, routes
 
 
@@ -345,6 +369,32 @@ def resample(line):
     return out
 
 
+PASS = 254                          # in a way: on from here if this place is not there (WorldMap_NextStep)
+
+
+def round_ways(m, routes, index, location):
+    """The ways of a map whose places stand in a ring: twice round, each way, with a label at every place, so that he goes
+    on past those that are not there. The ways off the ring are as elsewhere."""
+    label = lambda a, b: "WorldMapPath_%02x_%02x::" % (location[a], location[b])
+    legs = {(a, b): steps for a, b, steps in routes}
+    legs.update({(b, a): steps[::-1] for a, b, steps in routes})
+    ring = [m["ring"][1]]
+    while ring[-1] != m["ring"][0]:
+        ring.append(next(b for a, b, _ in routes if a == ring[-1] and b not in m["off_ring"]))
+    lines = []
+    for order in ring, ring[::-1]:
+        around = list(zip(order, order[1:] + order[:1]))
+        for i, (a, b) in enumerate(around * 2):
+            if i < len(around):
+                lines.append(label(a, b))
+            lines.append("\tdb " + ", ".join(map(str, legs[a, b] + [index[b], PASS])))
+        lines.append("\tdb 255")
+    for (a, b), steps in legs.items():
+        if a in m["off_ring"] or b in m["off_ring"]:
+            lines.append("%s\n\tdb %s" % (label(a, b), ", ".join(map(str, steps + [index[b], 255]))))
+    return lines
+
+
 HEADS = {CRANKY: ((-8, 2),), FUNKY: ((-8, 2), (0, 2)), WRINKLY: ((-8, 3),), SWANKY: ((-8, 2),), KLUBBA: ((-8, 2),)}
 ARROW_LINES = -16, -12, -4, -4, 0, -4, -4, -12
 
@@ -359,6 +409,8 @@ def check_sprites(number, size, source, listed, index, arrows):
         lines, count = [0] * 400, 0
         put = [(y - 8, 3)] + [(y + ARROW_LINES[d], 1) for d in range(8) if arrows[here] >> d & 1]
         for node, kind, what, *_ in source:
+            if kind == LEAVE:
+                kind, what = SHOP, KLUBBA
             u, v, *_ = listed[index[node]]
             if left - 8 < u < left + 168 and top - 8 < v < top + 152 and kind != FLIGHT and node != here:
                 put += [(v + line, n) for line, n in (HEADS[what] if kind == SHOP else ((-8, 3),))]
@@ -437,10 +489,13 @@ def build(rom, base, out, open_levels):
         for a, b, steps in routes:
             for frm, to, seq, on in ((a, b, steps, True), (b, a, steps[::-1], False)):
                 label = "WorldMapPath_%02x_%02x" % (place[frm][1], place[to][1])
-                path_lines.append("%s::\n\tdb %s" % (label, ", ".join(map(str, seq + [index[to], 255]))))
+                if "ring" not in m:
+                    path_lines.append("%s::\n\tdb %s" % (label, ", ".join(map(str, seq + [index[to], 255]))))
                 first = listed[(seq + [index[to]])[0]]
                 d, angle = direction(listed[index[frm]], first)
                 ways[frm].append((d, angle, label, on, place[to][5]))
+        if "ring" in m:
+            path_lines += round_ways(m, routes, index, {n: p[1] for n, p in place.items()})
         for node, location, kind, arg, name, side in m["places"]:
             locations[location] = number, index[node], kind, arg
             names[location] = name
@@ -453,8 +508,10 @@ def build(rom, base, out, open_levels):
             back = bits(lambda label, on: not on and not label.endswith(flight))
             every = bits(lambda label, on: not label.endswith(flight))
             arrows[location] = every, back if kind != SHOP else every, bits(lambda label, on: True), 0
+            if kind == CLOSED and arg == 0xFF:              # without the way to Krocodile Kore
+                arrows[location] = every, bits(lambda label, on: not label.endswith("_0b")), every, 0
             onward = [label for *_, label, on, s in ways[node] if on and not s]
-            forward[location] = onward[0] if onward and kind in (LEVEL, WORLD) else 0
+            forward[location] = onward[0] if onward and "ring" not in m and kind in (LEVEL, WORLD) else 0
 
         check_sprites(number, whole.size, MAPS[number]["places"], listed, index,
                       {p[0]: arrows[p[1]][0] for p in m["places"]})

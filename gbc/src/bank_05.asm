@@ -429,6 +429,11 @@ WorldMap_SetUpMarkers::
 	adc a, $00
 	ld b, a
 	ld e, $00
+IF DEF(DKC2)
+	ld a, [wWorld]
+	cp LOST_WORLD
+	jp z, WorldMap_LostWorld
+ENDC
 .next_node:
 	ld a, [bc]
 	cp $ff
@@ -474,7 +479,7 @@ ENDC
 
 .last_node:
 	inc e
-.end_list:
+.end_list::
 	ld a, $ff
 	ld d, HIGH(wMapNodeState)
 	ld [de], a

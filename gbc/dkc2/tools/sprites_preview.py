@@ -104,6 +104,9 @@ def main():
                 b = la[0]
                 if b == "art":
                     continue
+                if b == "cut":
+                    g = {k: c for k, c in g.items() if k not in conv.layer_pixels(la)}
+                    continue
                 if b == "land":                                 # Donkey Kong Land 2's have no colours
                     if conv.dkl2 is None:
                         conv.dkl2 = shell_dkl2.Rom(lib.HERE + "/../../baserom_dkl2.gb")

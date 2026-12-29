@@ -201,8 +201,19 @@ W3_Puff::
 ; GBA: Kutlass_StateWalk, _StateCharge, _StateWindUp, _StateSwing; groups $54
 ; and $53; gKutlassSwordHitboxes.
 
-; His skin has a palette of its own beside the steel's: it is loaded when the first
-; one is met, and stays for the room.
+; The green skin of a Kutlass or a Krook has a palette beside his own: it is loaded
+; when the first one is met, and stays for the room.
+Dkc2_LoadGreenSkin::
+	ld a, [wSecondPalette]
+	or a
+	ret nz
+	ld a, PAL_DKC2_GREEN
+	call AllocObjPalette
+	ld [wSecondPalette], a
+	or a
+	ret nz
+	ld a, PAL_DKC2_GREEN ; no slot is free: try again in the next frame
+	jp FreeObjPalette
 
 DEF KUTLASS_SEES   EQU 79
 DEF KUTLASS_STRIKES EQU 39
@@ -211,17 +222,7 @@ DEF KUTLASS_WINDUP EQU 8 * 5 + 6 * 3 ; frames of the script; in the last 18 the 
 DEF KUTLASS_STUCK  EQU 148
 
 W3_Kutlass::
-	ld a, [wSecondPalette]
-	or a
-	jr nz, .got_palette
-	ld a, PAL_DKC2_GREEN
-	call AllocObjPalette
-	ld [wSecondPalette], a
-	or a
-	jr nz, .got_palette
-	ld a, PAL_DKC2_GREEN ; no slot is free: try again in the next frame
-	call FreeObjPalette
-.got_palette:
+	call Dkc2_LoadGreenSkin
 	rst_farcall Dkc2_Patrol
 	field OBJ_ANIM_FLAGS
 	bit 7, [hl]
@@ -1702,6 +1703,11 @@ W3_TouchTurnBarrel::
 	ld [hl], a
 	set_byte CANNON_TICKS, 60
 	set_byte CANNON_SPIN, 0
+	field CANNON_OPTIONS
+	bit 1, [hl]
+	jr z, .stays
+	set 0, [hl] ; from now on it moves when it is empty too
+.stays:
 	set_state W3_TurnBarrel
 	ret
 

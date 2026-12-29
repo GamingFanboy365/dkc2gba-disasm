@@ -1,0 +1,40 @@
+"""Sprites of World 4, Krazy Kremland: what sprites_table.py takes in besides its own (the language is explained there)."""
+from sprites_table import GROUND, Group
+
+COLOURS = {
+    "z": (19, 15, 8), "Z": (31, 30, 19),                         # bone
+}
+
+# name: (colours, first colour as shown, palette number in bank $80)
+PALETTES = {
+    "BONE": ("DzZ", (6, 4, 2), 0x24),                            # the skull carts
+}
+
+HITBOXES = {
+    "CAT": 115, "SKULLCART": 123, "KLANKCART": 124,
+    "CART_RIDER": (13, 25, 0, -25),                              # the Kong's 16 x 34, from 16 above the rail on, and the cart's
+}
+
+
+def cart(rider, at=""):
+    """In a skull cart: the nine ways the rail can lie, in 256ths of a turn; what the skull covers is cut out of the rider"""
+    return "h:SKULLCART | " + " ".join("%sr%d%s" % (rider, a, at) + ("&cut:b2/0:0r%d" % a if at else "") for a in CART_TURNS)
+
+
+CART_TURNS = (-43, -32, -24, -13, 0, 13, 24, 32, 43)
+
+GROUPS = [
+    Group("CatO9Tails", 305, ["BROWN"], {
+        "Sit": "h:CAT | 1:13", "Look": "h:CAT s:8 1:14-19,18-16,17-19,18-16,17-19,18,17,20-24,20-24,15,14 ! >Sit",
+        "SpinUp": "h:CAT s:2 1:12-0/2 !", "SpinUpSlowly": "h:CAT s:4 1:12-0/2 !", "Spin": "h:CAT | 2:0-7",
+        "Slow": "h:CAT s:4 1:0-12/2 ! >Sit", "Turn": "h:CAT 1:13 flip ! >Sit", "Defeated": "s:4 0:0-3",
+    }, own="BLUE", letters=("111111111bbTTTW", {}), scales={"1": ("BlL", 0.30, 0.72)}, cost=9, cls="CatO9Tails", dy=GROUND),
+    # dkc2/objects_cart.asm shows these picture by picture: how the rail lies, from the steepest rise to the steepest fall
+    Group("SkullCart", 2, [], {"Ride": cart("0:0"), "Stand": "h:SKULLCART | 0:0"}, own="BONE", second="GREEN", letters=("DDDzzzZZZZznNNN", {}), line=7,
+          cls="SkullCart", note="and `GREEN`"),
+    # who sits in it; on the GBA the skull hides the legs
+    Group("CartDiddy", 0, ["RED"], {"Ride": cart("34:0", "@2,-21")}, cls="SkullCart"),
+    Group("CartDixie", 1, ["BROWN", "PINK", "YELLOW"], {"Ride": cart("33:0", "@2,-21")}, cls="SkullCart"),
+    Group("CartKlank", 322, [], {"Ride": cart("3:0", "@0,0"), "Flies": "s:4 | 0:0-3"}, own="GREY", second="GREEN",
+          letters=("DGsswWWDnnNnDDW", {}), cls="SkullCartB", note="and `GREEN`"),
+]
