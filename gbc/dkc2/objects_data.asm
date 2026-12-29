@@ -352,6 +352,19 @@ Init_Krow::
 	obj_word OBJ_ANIM, OBJGFX_KROW_FLY
 	obj_end
 
+; Kleever, from the start of the level on (dkc2/objects_kleever.asm)
+Init_Kleever::
+	obj_byte OBJ_FLAGS, $11
+	obj_handler Dkc2_Kleever
+	obj_touch Dkc2_TouchKleever
+	obj_byte OBJ_COLLISION, $04
+	obj_byte OBJ_LAYER, $01
+	obj_byte OBJ_HITBOX, OBJGFX_KLEEVER_BOXES + 5
+	obj_byte OBJ_PALETTE, OBJGFX_KLEEVER_PAL
+	obj_word OBJ_FRAME, OBJGFX_KLEEVER_FRAME
+	obj_byte $3a, $ff ; KL_LAYOUT
+	obj_end
+
 ; TARGET_PRIZES (D2_A) = Dkc2_Prizes_*
 Init_LevelTarget::
 	obj_byte OBJ_FLAGS, $11

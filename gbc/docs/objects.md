@@ -12,7 +12,8 @@ items only DKC2 has follow the GBA code. The Zinger looks and behaves as in DKC2
 | `dkc2/tools/objects_fair.py` | what is placed differently from the GBA game, and why |
 | `dkc2/objects_main.asm` (bank $8C) | enemies, crates, chests, throwing |
 | `dkc2/objects_world2.asm` (bank $8C) | what World 2 adds |
-| `dkc2/objects_krow.asm` (bank $8C) | Krow and his eggs |
+| `dkc2/objects_krow.asm` (bank $8C) | Krow and his eggs, the end of a boss level |
+| `dkc2/objects_kleever.asm` (bank $8C) | Kleever, his fire, the hooks over the lava |
 | `dkc2/objects_items.asm` (bank $8D) | items, level target, ways to other rooms, hooks |
 | `dkc2/objects_data.asm`, `_bananas`, `_bonus`, `_ropes` (bank $FA) | lists, bananas, bonus rooms, ropes |
 | `dkc2/objects_gfx.inc` | every script, frame, palette and hitbox used |
@@ -74,14 +75,36 @@ full-size levels.
 | 65 NoAnimalSign | `Dkc2_NoAnimalSign` | the animal goes, a prize comes (balloon, bunch), seen for Squitter, Rambi, Squawks |
 | 168 message scroll | - | missing |
 | 203 Krow, 204 KrowEgg | `Dkc2_Krow*`, `Dkc2_Egg*` | won and lost from start to end, seen |
+| 205 Kleever, 206 KleeverFireball, 207 BossHook, 209 KleeverShard | `Dkc2_Kleever*` | won and lost from start to end, seen |
+| 208 KleeverPart, the glow of the shot, embers | - | missing |
 | what a bonus room asks for, what is left | `Dkc2_BonusRoom` | seen |
 | stars (room 71) | `objects_bananas.asm` | seen |
 
 
 Bonus rooms: each of World 1's ten (65, 66, 69, 70, 71, 73, 74, 76, 78, 79) was
 won with the buttons alone and also left to run out of time. The clock starts
-when the text has gone. Rooms 70, 73, 81 and 90 show the two lines of the text one
-after the other, because of their many sprites (`BONUS_x_LINES`).
+when the text has gone. The rooms with many sprites (`CROWDED` in `objects_convert.py`)
+show the two lines of the text one after the other (`BONUS_x_LINES`).
+
+The clock counts pictures shown (`wVBlanks`, counted in the VBlank interrupt), not
+passes of the main loop, so a second is 60 pictures even where the game slows down;
+measured in 20 rooms, standing and running about. It stops while the game is paused,
+ticks (`SFX_DKC2_TICK`) and blinks below ten seconds. What is to be got is in the
+top left corner with the number left beside it: the Kremling's head of DKC1's map
+with its mouth open (`KremlingIcon`), or a star. The banana counter moves down for it.
+
+Clock and goal are drawn after `BuildOAM` into the first sprites of all, so the
+hardware never drops them. `Dkc2_TrimSprites` keeps that many free (`wOAMReserve`)
+and `Dkc2_GetFirstOAM` lets the copy that fills from the front start after them.
+
+| Address | Name | |
+|---|---|---|
+| `$c34c` | `wVBlanks` | pictures shown, one byte |
+| `$c34d` | `wBonusSeconds` | seconds left, BCD |
+| `$c34e` | `wBonusGoal` | 0 the Kremkoin, 1 enemies, 2 stars |
+| `$c34f` | `wBonusGoalAttr` | palette of the Kremling's head |
+| `$c37c` | `wOAMReserve` | bytes of OAM kept free in this frame |
+
 Room 78 was won without Rattly, by jumping on the Flitters. Room 70 runs at 30
 frames per second while all five Klingers are on the screen.
 
@@ -109,6 +132,27 @@ Different from the GBA, because the nest's top is above the screen: he waits at
 the start where he can be seen, the places where he drops the egg are inside the
 160 pixels, and eggs out of the nest fall at $200 instead of $400. The screen
 does not shake.
+
+## Kleever
+
+The steps are those of `gKleeverPattern`, places, speeds and times the GBA code's.
+Six hits with a thrown cannonball:
+
+1. Hits 1-3: a hand of lava holds the sword beside the ground at the left, the
+   right and the left again, throws fire and lets a cannonball fall now and then.
+   After hits 1 and 2 hooks come down that lead to the other side; he follows,
+   and the hooks go once he and the Kong are over.
+2. After hit 3 the hand sinks and the sword comes up alone. 15 hooks stay to the
+   end. Beside the lava he comes near, draws back and slashes; after each hit he
+   whirls after the Kong, who has to cross for the next ball.
+3. The sixth hit breaks him. The handle leaps about, the Kremkoin comes down at
+   the Kong's side and ends the level as after Krow.
+
+Different from the GBA, because of the smaller screen: he begins when the Kong is
+at x 76, where he can be seen; the pieces and the handle fly less far to the
+sides. A shot bursts at the height of the ground without looking at the terrain.
+Kleever's many sprites cost time: standing at his side the game keeps 60 frames
+per second, over the hooks it is mostly 53-58.
 
 ## Lists
 
@@ -167,7 +211,8 @@ With more than 40 sprites in a frame the layers of sprites lose some in turn;
 
 Counters use DKC1's animal tokens: `wBananaCoins`, `wKremkoins`, `wDkCoins`,
 `wGoldenFeathers`. `wInvincible`, `wBonusRoom` and `wBonusLeft` are at $c33a-$c33d,
-`wKrowEggs` and `wKrowBeaten` at $c33e-$c33f (`wBonusStars` is another name for `wKrowEggs`).
+`wKrowEggs` and `wKrowBeaten` at $c33e-$c33f (`wBonusStars` is another name for `wKrowEggs`,
+`wKleeverHooks` and `wKleeverOver` for these two).
 Bits in the level's flags (`wBonusesFound`): 4-6 bonus rooms, 8-10 Kremkoins, 12
 the hero coin.
 
@@ -178,10 +223,11 @@ first level (`dkc2/objects_test.inc`).
 
 ## Animal friends
 
-As in DKC1, the Kong becomes the animal; Rambi and Enguarde are DKC1's. The
+As in DKC1, the Kong becomes the animal, with all five, and is a Kong again after
+the no-animal sign; Rambi and Enguarde are DKC1's. The
 others are in `dkc2/objects_animals.asm`. Squitter has the place of DKC1's bird
-(`PLAYER_ANIMAL` $18), Rattly of its frog ($38), Squawks is new ($48) and
-carries the Kong, with DKC1's pictures.
+(`PLAYER_ANIMAL` $18), Rattly of its frog ($38), Squawks is new ($48). On the
+GBA Squawks carries the Kong; here the Kong turns into Squawks as well.
 
 | Button | Squitter | Rattly | Squawks |
 |---|---|---|---|

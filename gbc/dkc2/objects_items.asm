@@ -945,7 +945,13 @@ Dkc2_RopeReady::
 	ld a, [hl]
 	cp KIND_ROPES
 	jr z, .ropes
+	cp KIND_BOSSHOOK
+	jr z, .boss_hook
 	set_state Rope
+	ret
+
+.boss_hook:
+	set_state Dkc2_KleeverHook
 	ret
 
 .ropes:

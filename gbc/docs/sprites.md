@@ -63,12 +63,15 @@ so at most four of the other palettes can be on the screen at once (boss levels 
 
 | Palette | Used by |
 |---|---|
-| `GREY` (the first game's `$03`) | Neek, Puftup, Kannon, cannonball, Krow and egg, Squitter, Kong cannon, hook, splash |
+| `GREY` (the first game's `$03`) | Neek, Puftup, Kannon, cannonball, Krow and egg, Kong cannon, hook, splash |
 | `BRIGHT` (the first game's `$04`) | explosion |
 | `ORANGE` | Kaboing, Klinger, Lockjaw, Shuri |
-| `GREEN` | Klomp, Klobber, Rattly |
+| `GREEN` | Klomp, Klobber |
 | `BLUE` | Zinger's wings, Flitter, Flotsam, level target |
-| `TEAL`, `VIOLET` | Kruncha; Click-Clack |
+| `TEAL`, `VIOLET` | Kruncha; Click-Clack, Kleever |
+| `BURST` | the star on Bonus and Warp Barrels; the wood is `BROWN` |
+| `SQUITTER`, `RATTLY` | Squitter and his web; Rattly and Squawks |
+| `KREMLING` | the Kremling's head beside the number of enemies in bonus rooms |
 
 ## The player
 
@@ -119,10 +122,14 @@ The number in brackets is how many frames a script has that none before it has.
 | KannonBall (227) | **Cannonball**: `Fly` (8), `Spikes` (7) | `GREY` | `CANNONBALL` |  |
 | Krow (362) | **Krow**: `Fly` (12), `Hold` (3), `Dive` (6), `Lie` (2), `Defeated` | `GREY` | `KROW` |  |
 | KrowEgg (228) | **KrowEgg**: `Turn` (8), `Still`, `Crack` (5), `Shell` (8), `Twigs` (6) | `GREY` | `EGG` |  |
+| Kleever (346) | **Kleever**: `Slash` (16), `Turn` (3) | `VIOLET` | - |  |
+| Kleever (348) | **KleeverHand**: `Sway` (4), `Throw` (8) | `ORANGE` | - | the hand of lava, behind him |
+| KleeverShard (347) | **KleeverShard**: `A` (8), `B` (8), `C` (8), `D` (8), `Hilt` (8) | `VIOLET` | - |  |
+| KleeverFireball (350) | **KleeverFire**: `Fly` (4), `Burst` (8) | `ORANGE` | `KLEEVER_FIRE` |  |
 | Crate (33) | **Crate**: `Stand` (1), `PickUp` (3), `Held`, `PutDown` | any | `CRATE` |  |
 | TreasureChest (34) | **Chest**: `Stand` (1) | any | `CHEST` |  |
-| BonusBarrel (44) | **BonusBarrel**: `Stand` (1), `LetterBurst` (5) | any | `CANNON` |  |
-| WarpBarrel (44) | **WarpBarrel**: `Stand` (1) | any | `CANNON` |  |
+| BonusBarrel (44) | **BonusBarrel**: `Stand` (1), `LetterBurst` (5) | `BURST` | `CANNON` |  |
+| WarpBarrel (44) | **WarpBarrel**: `Stand` (1) | `BURST` | `CANNON` |  |
 | ArrowBarrel (259) | **ArrowBarrel**: `Up` (1), `UpRight` (1), `Right` (1), `DownRight` (1), `Down` (1) | any | `ARROW` | flip the object for the directions to the left |
 | DiddyBarrel (44) | **DiddyBarrel**: `Up` (1), `DownRight` (1) | any | `KONGBARREL` |  |
 | DixieBarrel (44) | **DixieBarrel**: `Up` (1), `DownRight` (1) | any | `KONGBARREL` |  |
@@ -138,9 +145,10 @@ The number in brackets is how many frames a script has that none before it has.
 | Hook (45) | **Hook**: `Hang` (1) | `GREY` | `HOOK` |  |
 | AnimalCrate (260) | **AnimalCrate**: `Rattly` (1), `Squitter` (1), `Squawks` (1), `Open` (1) | any | - |  |
 | SquawksEgg (11) | **SquawksEgg**: `Fly` (8) | any | `SQUAWKSEGG` |  |
-| Rattly (8) | **Rattly**: `Idle` (5), `Hop` (2), `Jump` (2), `Land` (1), `Charge` | `GREEN` | `RATTLY` |  |
-| Squitter (12) | **Squitter**: `Walk` (16), `Jump` (7), `Land`, `Stand`, `Shoot` (6), `Hurt` (1) | `GREY` | `SQUITTER` |  |
-| SquitterWeb (13) | **SquitterWeb**: `Fly` (12), `Ball` (3), `Platform` (9), `Vanish` (3) | `GREY` | - |  |
+| Rattly (8) | **Rattly**: `Idle` (5), `Hop` (2), `Jump` (2), `Land` (1), `Charge` | `RATTLY` | `RATTLY` |  |
+| Squitter (12) | **Squitter**: `Walk` (16), `Jump` (7), `Land`, `Stand`, `Shoot` (6), `Hurt` (1) | `SQUITTER` | `SQUITTER` |  |
+| SquitterWeb (13) | **SquitterWeb**: `Fly` (12), `Ball` (3), `Platform` (9), `Vanish` (3) | `SQUITTER` | - |  |
+| Squawks (10) | **Squawks**: `Fly` (7) | `RATTLY` | `SQUAWKS` |  |
 | TntBarrel (38) | **Explosion**: `Burst` (8) | `BRIGHT` | - |  |
 | - (40) | **Hit**: `Burst` (6) | any | - | where a hit lands |
 | - (375) | **Splash**: `Up` (8) | `GREY` | - | water |
@@ -159,10 +167,11 @@ sprites share a line than the group allows (`line`, mostly 6), the search is rep
   say how long the entries of the sprite list are. Bit 7: three bytes, the third is `$80` + a fixed palette slot, or 0 for
   the object's palette. Bit 6: two bytes, in the object's palette. Both: two bytes, always in Diddy's slot; the first
   game's Diddy frames have this, because he is in Donkey Kong's place now.
-* Tiles and sprite lists fill the banks `$16`, `$17`, `$1C`-`$1F`, `$3B`-`$3F`, `$ED`-`$EF`, `$F4`, `$7E`, `$7F`.
-* Klomp and Kaboing are shaded the way the first game shades its Kritters (`scales=` in the table, `scaly()` in
+* Tiles and sprite lists fill the banks `$16`, `$17`, `$1C`-`$1F`, `$3B`-`$3F`, `$ED`-`$EF`, `$F4`, `$7E`, `$7F`, `$A4`, `$A5`.
+* Klomp, Kaboing and Flitter are shaded the way the first game shades its Kritters (`scales=` in the table, `scaly()` in
   `sprites_lib.py`): no dark line around them, the edge is the middle colour, the folds are dark, and the light breaks
-  up into small specks like scales.
+  up into small specks like scales. So are Rattly, Squitter and Squawks, each with a single palette of three colours as
+  the first game's animals have; Rattly and Squawks share one.
 * The other converted enemies and animals get a dark outline of one pixel (`outline=True` in the table, `outline()` in
   `sprites_lib.py`), like the first game's sprites: the GBA drawings have none and would melt into a GBC background. Not
   Krow, who is dark himself; the sprites for his outline would cost his claws their colour.
