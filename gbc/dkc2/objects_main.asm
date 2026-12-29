@@ -356,6 +356,12 @@ Dkc2_GetPlayerHit::
 	ret
 
 
+; For far_call: zero flag = he jumps on it
+Dkc2_IsStomp::
+	call Dkc2_GetPlayerHit
+	cp HIT_STOMP
+	ret
+
 ; Throws the player back, away from the object. de = X speed (positive),
 ; hTempY = Y speed. Nothing happens while the player is already thrown back.
 ; GBA: PlayerKong_ReadContacts, message 3.

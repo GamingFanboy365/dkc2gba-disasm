@@ -1758,6 +1758,11 @@ Player_Stunned::
 	rst_farcall W3_PlayerStunned
 	jp Kong_FinishState
 
+; in K. Rool's cold gas (dkc2/objects_krool.asm)
+Player_Frozen::
+	rst_farcall KRool_PlayerFrozen
+	jp Kong_FinishState
+
 	ds ($4cff - $4aff) - (@ - Player_OnGround), $00
 
 ELSE

@@ -507,6 +507,18 @@ Init_Kudgel::
 	obj_word OBJ_ANIM, OBJGFX_KUDGEL_FALLS
 	obj_end
 
+; K. Rool, from the start of the level on (dkc2/objects_krool.asm)
+Init_KRool::
+	obj_byte OBJ_FLAGS, $01
+	obj_handler KRool_Start
+	obj_touch KRool_Touch
+	obj_byte OBJ_COLLISION, $04
+	obj_byte OBJ_LAYER, $01
+	obj_byte OBJ_HITBOX, HITBOX_DKC2_KROOL
+	obj_byte OBJ_PALETTE, PAL_DKC2_KROOL
+	obj_word OBJ_ANIM, Anim_Dkc2_KRool_Wait
+	obj_end
+
 ; TARGET_PRIZES (D2_A) = Dkc2_Prizes_*
 Init_LevelTarget::
 	obj_byte OBJ_FLAGS, $11

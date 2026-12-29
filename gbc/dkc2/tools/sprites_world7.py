@@ -23,7 +23,7 @@ HITBOXES = {
 }
 
 # The palettes of K. Rool's rooms are always in the same slots (objects_krool.asm, KRool_LoadPalettes)
-SLOTS = {"KROOL": 4, "COAT": 5, "GUN": 6}
+SLOTS = {"KROOL": 7, "COAT": 6, "GUN": 5}
 
 
 def both(*frames):
@@ -38,10 +38,10 @@ GROUPS = [
         "Shoot": "s:1 " + both("4:0-4") + " s:7 4:4&b354/4:4@0,0 s:5 4:3&b354/4:3@0,0 s:3 4:2,1&b354/4:2,1@0,0 ! >Wait",
         "Suck": "s:3 | " + both("8:0-2,1"),
         "Lift": "s:2 " + both("2:0-3") + " s:30 | 2:3&b354/2:3@0,0",             # the gun over his shoulder
-        "Slam": "s:5 " + both("2:3-0,4") + " !", "Poke": "s:3 " + both("2:4,0") + " s:15 2:4&b354/2:4@0,0 !",
+        "Lower": "s:6 " + both("2:3-0") + " ! >Wait", "Slam": "s:3 " + both("2:4,0-3") + " s:20 2:3&b354/2:3@0,0 s:3 " + both("2:3-0") + " ! >Wait", "Poke": "s:3 " + both("2:4,0") + " s:15 2:4&b354/2:4@0,0 s:3 " + both("2:0") + " ! >Wait",
         "Aim": "| " + both("2:4"),
-        "Turn": "s:2 9:0&b354/9:0@0,0 9:1 flip s:4 " + both("1:3-0") + " ! >Wait",
-        "Start": "s:4 " + both("1:0-3") + " s:15 " + both("1:3") + " | " + both("6:0"), "Run": "| " + both("1:3"),
+        "Turn": "s:4 9:0&b354/9:0@0,0 9:1 flip " + both("1:3-0") + " ! >Wait",
+        "Run": "s:5 " + both("1:0-3") + " s:30 " + both("1:3") + " s:40 " + both("6:0") + " | " + both("1:3"),
         "Hit": "s:3 " + both("4:0-4,3-0") + " !", "Shock": "s:1 | " + both("5:0", "4:0", "5:0", "4:0") + " " + both("7:0,2"),
         "Dark": "| 10:0", "Angry": "| " + both("5:0"),
         "Fall": "s:4 " + both("3:0-8") + " s:30 | " + both("3:8"),
@@ -51,15 +51,16 @@ GROUPS = [
     }, letters=("DuuUDXXzzggyQQQ", {}), slots=SLOTS, cost=14, line=8, cls="KRool", dy=GROUND),
     Group("KRoolFar", 353, ["YELLOW"], {"Fall": "| 5:0v"}, letters=("DuuUDXXzzggyQQQ", {}), slots=SLOTS, scale=0.34, cls="KRool",
           note="far away"),
+    Group("KRoolBall", 227, [], {"Roll": "s:2 | 0:0-7", "Spiked": "s:3 | 1:3-6", "Retract": "s:3 1:6-0 !"},
+          letters=("jjjjjjJJJJiiiii", {}), slots={"GUN": 5}, cls="KRoolShot314"),
     Group("KRoolFlame", 358, ["YELLOW", "RED"], {"Burn": "s:3 | 0:0-7/2"}, letters=("rrrrTTTyyyyyyyy", {}), cost=12, cls="KRool",
           note="out of his gun, that he runs with"),
-    Group("KRoolAir", 357, [], {"Blow": "s:3 | 0:0-15/4"}, letters=("iijJjjjJJJiiiij", {}), slots={"GUN": 6}, cls="KRool",
+    Group("KRoolAir", 357, [], {"Blow": "s:3 | 0:0-15/4"}, letters=("iijJjjjJJJiiiij", {}), slots={"GUN": 5}, cls="KRool",
           note="that he draws in"),
-    Group("KRoolBarrel", 31, ["BROWN"], {"Roll": "s:2 | 2:0-7/2"}, letters=("DDbbbbbbTjjjJii", {}), slots={"GUN": 6}, cls="KRoolShot321"),
+    Group("KRoolBarrel", 31, ["BROWN"], {"Roll": "s:2 | 2:0-7/2"}, letters=("DDbbbbbbTjjjJii", {}), slots={"GUN": 5}, cls="KRoolShot321"),
     Group("KRoolGas", 360, [], {"Drift": "s:3 | 0:0-3,2,1"}, own="GAS", letters=("111112222222iii", {}), cost=10, cls="KRoolGas326",
           note="blue, red and violet"),
-    Group("KRoolFish", 356, ["RED", "YELLOW"], {"Fly": "s:2 | 0:0-7/2,5-2/2"}, letters=("DrTTTTTTDDJJJii", {}), slots={"GUN": 6}, cls="KRoolDrop330"),
-    Group("KRoolShard", 355, [], {"Turn": "s:4 | 0:0-9/3"}, letters=("jjjjjjJJJJJJiii", {}), slots={"GUN": 6}, cls="KRoolPart329"),
+    Group("KRoolFish", 356, ["RED", "YELLOW"], {"Fly": "s:2 | 0:0-7/2,5-2/2"}, letters=("DrTTTTTTDDJJJii", {}), slots={"GUN": 5}, cls="KRoolDrop330"),
     Group("Shock", 369, ["YELLOW"], {"Burn": "s:2 0:0-15/2 !"}, letters=("ggggggyyyyyyyyy", {}), cost=10, note="where a cannonball burst in his gun"),
     Group("DonkeyKong", 247, ["BROWN", "RED"], {
         "Hang": "s:9 | 2:0-4/2&b248/2:0-4/2@0,0", "Swing": "s:9 1:8,10,0&b248/1:8,10,0@0,0 ! >Hang",
@@ -67,6 +68,6 @@ GROUPS = [
                  " s:7 0:10,8&b248/0:10,8@0,0 ! >Hang",
         "Drop": "s:5 4:0-4/2 | 4:4", "Stand": "s:7 | 4:5-7,6", "WindUp": "s:3 3:0-5 !", "Punch": "s:3 3:6,7 s:40 3:8 !",
         "Wave": "s:7 5:0-18/3 | 5:15,12,15,18",
-    }, letters=("DDbbbTTRrrTTTTT", {}), slots={"GUN": 6}, cost=12, line=7, cls="CapturedDonkeyKong"),
-    Group("DkRope", 248, [], {"Long": "| 3:0"}, letters=("jjJJJJiiJijjJJJ", {}), slots={"GUN": 6}, cls="CapturedDonkeyKong"),
+    }, letters=("DDbbbTTRrrTTTTT", {}), slots={"GUN": 5}, cost=12, line=7, cls="CapturedDonkeyKong"),
+    Group("DkRope", 248, [], {"Long": "| 3:0"}, letters=("jjJJJJiiJijjJJJ", {}), slots={"GUN": 5}, cls="CapturedDonkeyKong"),
 ]
