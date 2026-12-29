@@ -817,7 +817,7 @@ GetWindowTarget::
 
 
 ; hl = map header (in LEVEL_DATA_BANK): block bank, terrain bank, flags, blocks across, end of a layer in WRAM, camera
-; regions, first tile (bank, number), bank of the map layers, the three layers, water table
+; regions, first tile (bank, number), bank of the map layers, the three layers, water table, terrain split
 LoadMap::
 	push hl
 	ld a, $03
@@ -911,8 +911,10 @@ LoadMap::
 	jr nz, .load_layer
 	ld a, [hli]
 	ld [wRoomWater], a
-	ld a, [hl]
+	ld a, [hli]
 	ld [wRoomWater + 1], a
+	ld a, [hl]
+	ld [wTerrainSplit], a
 	xor a
 	ld [wWaterState], a
 	ld [wWaterOn], a

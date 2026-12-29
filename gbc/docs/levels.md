@@ -52,7 +52,9 @@ run 350
 
 `python3 dkc2/tools/levels_check.py [room...]` does this, leads the Kong
 through the room at 6 pixels a frame and counts tiles on the screen that are
-not those of the map. If `make dkc2` misses `levels_maps.inc`, delete
+not those of the map. Then it puts him just above the ground at up to 200
+places and compares the height the engine finds with the JSON's. Both stop
+early where he leaves the room by an exit, its goal or because time is up. If `make dkc2` misses `levels_maps.inc`, delete
 `build/dkc2/levels_data.d`, which is from an older version.
 
 ## Adding a room
@@ -208,21 +210,32 @@ So the shape of a room does not matter, only blocks across times (blocks down
 RAM: $C380-$C3FF, for the water $C350-$C363, and WRAM banks 5, 6 and 7 while a
 level runs.
 
-Map header, 21 bytes: bank of the blocks, bank of the terrain types, flags
+Map header, 22 bytes: bank of the blocks, bank of the terrain types, flags
 (bit 0: higher than 512 pixels); blocks across, end of a map layer; camera
 regions; bank and first number of the tiles; bank of the packed map, addresses
 of its layers of block numbers low, high, and of terrain; water table (bank
-$57). A block
+$57); number of columns with the second terrain bank. A block
 is 16 cells of tile low byte and attributes (bits 0-2 palette, 3-6 tile high
 bits, 7 in front of sprites).
 
 `ApplyMapPatch` (hl: address in `LEVEL_DATA_BANK`) replaces blocks in a
 running level: `db column, row, width, height`, then for each block, row by
 row, `dw` block number (as in the JSON's `block_map`) and `db` terrain type
-(as in the packed map's third layer). `SetMapCell` does one block (b row, c
+(as in the packed map's third layer; left of the split
+it is a type of the second bank). `SetMapCell` does one block (b row, c
 column, hl to the three bytes). Both leave WRAM bank 4 mapped, as objects
 expect. Columns and rows are bytes, so blocks beyond 255 cannot be replaced;
 World 1 has none.
+
+A terrain bank holds 255 types of 32x32 pixels. A room with more has two: the
+columns of blocks before the split use the bank after the other's
+(`wTerrainSplit`). In World 1 only Lockjaw's Locker needs that (381 types, split
+at column 30), so all heights are now those of the GBA's polygons.
+
+An object that falls one pixel past ground that can be jumped through may land
+in the next cell, where there is nothing: `GetTerrainUnderObject` then looks at
+the last rows of the cell above too. Without that the Kong fell through some
+rigging and planks, such as Mainbrace Mayhem's at 270,1887.
 
 ## Camera
 
@@ -314,9 +327,9 @@ Just within the limits, so a place to look at first when the hooks work:
   only, past the target at 5285.
 - Pictures of rooms 1-5 at eight or more places along the way, of the star
   barrels, and of the start of all twenty rooms.
-- `levels_check.py` on all twenty rooms: no wrong tile.
+- `levels_check.py` on all rooms of World 1: no wrong tile, no wrong height.
 - Water, by script with screenshots: the dry start of Lockjaw's Locker, falling
-  in, swimming, jumping out onto the first crates, six of its nine triggers,
+  in, swimming, jumping out onto the first crates, eight of its nine triggers,
   the water reaching a standing Kong, a Kong with a barrel and one with his
   partner on his shoulders, swapping above and below, Enguarde at the surface,
   pause, a lost life and the game over screen after it, rooms 76 and 77.
@@ -328,8 +341,6 @@ the water.
 
 - Splashes and sounds of the water, see above.
 - No parallax: sky and playfield scroll as one.
-- Lockjaw's Locker has 381 terrain types, one bank holds 256: some of its
-  heights are off by up to 4 pixels.
 - Pits are only in the JSON (ropes and hooks: `objects.md`). Below the picture a
   Kong dies by the engine's own rule.
 - Other worlds: only the converter was run, see ROM; nothing of them was looked

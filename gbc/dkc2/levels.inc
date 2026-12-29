@@ -59,6 +59,8 @@ DEF wWaterGone     EQU $c360 ; (2 bytes) a bit for each that has done its work
 DEF wWaterFromStar EQU $c362 ; not 0: the room was started at the star barrel
 DEF wBubbleLine    EQU $c363 ; OAM Y above which the bubbles are not drawn
 
+DEF wTerrainSplit  EQU $c364 ; the terrain types of so many columns of blocks are in the bank after hMapTerrainBank, 0 = of none
+
 ; WRAM bank 5
 DEF wTilePlace     EQU $d000 ; (4096 bytes) per tile of the room: its number in VRAM, 0 = not there. Odd tiles are in VRAM
                              ; bank 1, even ones in bank 0
