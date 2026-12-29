@@ -255,7 +255,7 @@ UpdateMapScroll::
 	cp $60
 	ld c, $01
 	jr c, .copy
-	ld c, 4 * 5 + 1
+	ld c, 4 * 2 + 1
 .copy:
 	jp FlushTiles.leave_some
 

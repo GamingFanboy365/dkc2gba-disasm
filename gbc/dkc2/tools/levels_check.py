@@ -66,9 +66,9 @@ def play(rom, room, script):
     return r.stdout
 
 
-def check(rom, room, info, stops=30, speed=6):
+def check(rom, room, info, seed=0, stops=30, speed=6):
     """Leads the Kong through the room at `speed` pixels a frame, faster than he runs or falls for long."""
-    rng = random.Random(room)
+    rng = random.Random(room + seed)
     script = []
     w, h = info["size"]
     x, y = info["entries"]["0"]["x"], info["entries"]["0"]["y"]
@@ -79,8 +79,8 @@ def check(rom, room, info, stops=30, speed=6):
             x += max(-speed, min(speed, tx - x))
             # not below the picture, where he would be lost
             low = next(r["bottom"] for r in info["camera_regions"] if x < r["right"])
-            ty = min(ty, low - 1)
-            y += max(-speed, min(speed, ty - y))
+            ty = min(ty, low - 16)
+            y = min(y + max(-speed, min(speed, ty - y)), low - 16)
             script.append("poke wPlayer+0x14 %02X%02X\npoke wPlayer+0x1d %02X%02X\nrun 1" % (
                 x & 255, x >> 8, y & 255, y >> 8))
             count += 1
