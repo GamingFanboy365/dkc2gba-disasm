@@ -40,7 +40,7 @@ The moves and the behaviour of enemies come from reading the disassembly in `../
 | Barrel Cannon Canyon | Topsail Trouble | 5 |
 | Very Gnawty's Lair | Krow's Nest | 6 |
 
-* **New banks.** The base leaves 57 banks empty. They are shared out like this:
+* **New banks.** The base leaves 57 banks empty (`grep "ds \$4000" src/data_banks.asm`). They are shared out like this:
 
 | Banks | Used by |
 |---|---|
@@ -49,7 +49,7 @@ The moves and the behaviour of enemies come from reading the disassembly in `../
 | `$57`, `$8B` | the Kongs' moves |
 | `$8C`, `$8D`, `$FA` | objects and enemies |
 | `$8E`, `$8F`, `$A0`, `$A3`, `$AF` | title, map, menus, text |
-| `$BB`, `$F9`, `$FB`-`$FD` | music and sound effects |
+| `$F9`, `$FB`-`$FD` | music and sound effects |
 
 * Banks of the first game's levels and sprites may be given up later with `IF !DEF(DKC2)` when their data is not used.
 

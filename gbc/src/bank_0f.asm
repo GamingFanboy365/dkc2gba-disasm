@@ -547,6 +547,45 @@ Shop_FlyAwayTimer::
 
 
 Shop_Update::
+IF DEF(DKC2)
+INCLUDE "dkc2/shell_ram.inc"
+	ldh a, [hJoyPressed]
+	and $0a
+	jp nz, RunFlowScript
+	ld a, [wShopExit]
+	or a
+	jr z, .place_box
+	dec a
+	jp z, .open_box
+	dec a
+	jp z, .show_text
+	dec a
+	jr z, .all_shown
+	dec a
+	jp z, .close_box
+	ld hl, wShellShopMore                      ; the box is closed: the second text
+	ld d, [hl]
+	inc l
+	ld e, [hl]
+	xor a
+	ld [hl], a
+	ld [wShopExit], a
+	jp LoadRandomText
+
+.all_shown:
+	ld a, [wShellShopMore + 1]
+	or a
+	jp nz, .next_step
+	ldh a, [hJoyPressed]
+	rrca
+	ret nc
+	ld a, [wLevel]
+	dec a
+	jp z, Shop_SetDestination                  ; Funky: off with the copter
+	jp RunFlowScript
+
+	ds $4456 - @                               ; the rest keeps its place
+ELSE
 	ldh a, [hJoyPressed]
 	and $0a
 	jp nz, RunFlowScript
@@ -614,6 +653,8 @@ Shop_Update::
 	dec a
 	jp z, RunFlowScript
 	ret
+
+ENDC
 
 .place_box:
 	ldh a, [hTextLines]
@@ -1173,7 +1214,11 @@ Save_Checksum::
 	rrca
 	ld l, a
 	ld h, HIGH(sSaveFile0)
+IF DEF(DKC2)
+	ld bc, $d2c2                               ; another seed, so that the first game's files do not pass
+ELSE
 	ld bc, $aa55
+ENDC
 	ld e, $3e
 .next_byte:
 	ld a, [hli]
