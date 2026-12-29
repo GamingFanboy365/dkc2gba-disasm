@@ -63,6 +63,9 @@ also `$33`, `$34` (shopkeepers) and `$37`. Look for `ld a, $xx` before `AllocObj
 | 6 | `$29`, `$2B`, `$2D`, `$2F` |
 | 7, Lost World | `$2A`, `$20`, `$21`, `$3F` |
 
+`$1D` is Krook's coat and hooks (`KROOK`); a Krook also needs `GREEN` for his skin (`Dkc2_LoadGreenSkin`), as a Kutlass does, so he
+takes two of the four.
+
 RAM for new objects: `$C47C` wSecondPalette, `$C47D` wObjMoreBank (world 6), `$C47E` wWindSlot (world 5); `$C0D0`-`$C0DF` levels.
 
 Only four can be loaded at once besides the four fixed ones: Zinger and red Zinger have one each.

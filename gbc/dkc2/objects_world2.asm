@@ -574,6 +574,7 @@ Dkc2_TouchPuftup::
 ; _StateCatch.
 
 Dkc2_Krook::
+	rst_farcall Dkc2_LoadGreenSkin
 	field KROOK_WALKS
 	ld a, [hl]
 	or a

@@ -60,14 +60,44 @@ def layer(text, bank):
     m = re.fullmatch(r"art:(\w+)@(-?\d+),(-?\d+)", text)
     if m:
         return [("art", m[1], 0, int(m[2]), int(m[3]), 0)]
-    m = re.fullmatch(r"land:([\d,-]+)", text)                     # pictures of group.land2
+    m = re.fullmatch(r"land(\d?):([\d,-]+)(?:=(\d+):([\d,-]+))?", text)      # pictures of group.land2
     if m:
-        return [("land", bank, f, 0, 0, 0) for f in numbers(m[1])]
+        group = bank
+        address, shades = group.land2[:2]
+        if isinstance(address[0], tuple):
+            address = address[int(m[1] or 0)]
+        if not m[3]:
+            return [("land", (address, shades), f, 0, 0, 0) for f in numbers(m[2])]
+        kinds = (shades[0], tuple(sorted(shades[1].items())))
+        return [("land", (address, kinds, (group.bank, int(m[3]), g)), f, 0, 0, 0) for f, g in zip(numbers(m[2]), numbers(m[4]), strict=True)]
     m = re.fullmatch(r"(?:b(\d+)/)?(\d+):([\d,/-]+?)(v?)(?:@(-?\d+),(-?\d+))?", text)
     if not m:
         raise ValueError("frame %r" % text)
     b = int(m[1]) if m[1] else bank
     return [(b, int(m[2]), f, int(m[5] or 0), int(m[6] or 0), int(m[4] == "v")) for f in numbers(m[3])]
+
+
+def coloured(land, like, kinds, shades):
+    """A picture of Donkey Kong Land 2 in letters. What a pixel belongs to is looked up at the same place of the GBA's
+    picture of that pose (like); its shade says which letter of that kind it gets."""
+    shades = dict(shades)
+    box = lambda p: (min(x for x, _ in p), max(x for x, _ in p) + 1, min(y for _, y in p), max(y for _, y in p) + 1)
+    a, b = box(land), box(like)
+    out = {}
+    for (x, y), s in land.items():
+        u = b[0] + (x + 0.5 - a[0]) * (b[1] - b[0]) / (a[1] - a[0])
+        v = b[2] + (y + 0.5 - a[2]) * (b[3] - b[2]) / (a[3] - a[2])
+        votes = {}
+        for i in range(int(u) - 3, int(u) + 4):
+            for j in range(int(v) - 3, int(v) + 4):
+                kind = kinds[like[i, j] - 1] if (i, j) in like else "D"
+                if kind != "D":
+                    light = lib.luma(table.COLOURS[shades[kind][0]]) > lib.luma(table.COLOURS["O"])
+                    votes[kind] = votes.get(kind, 0) + (1 if kind == "n" or (s == 1) == light else 0.45) / (
+                        1 + (i + 0.5 - u) ** 2 + (j + 0.5 - v) ** 2)
+        kind = max(sorted(votes), key=votes.get) if votes else sorted(shades)[0]
+        out[x, y] = shades[kind][s - 1]
+    return out
 
 
 def layer_pixels(la):
@@ -78,7 +108,9 @@ def layer_pixels(la):
         rows = table.ART[a]
         return {(x + dx, y + dy): c for y, row in enumerate(rows) for x, c in enumerate(row) if c != "."}
     if b == "land":
-        address, shades = a
+        address, shades = a[:2]
+        if a[2:]:
+            return {(x + dx, y + dy): c for (x, y), c in coloured(dkl2.sprites(*address)[f], gba.pixels(*a[2]), *shades).items()}
         return {(x + dx, y + dy): shades[c - 1] for (x, y), c in dkl2.sprites(*address)[f].items()}
     return {(x + dx, (-1 - y if v else y) + dy): c for (x, y), c in gba.pixels(b, a, f).items()}
 
@@ -106,7 +138,7 @@ def parse(group, text):
         elif tok[:4] in ("pos:", "sfx:"):
             ops.append((tok[:3], [int(v, 0) for v in tok[4:].split(",")]))
         else:
-            layers = [layer(t, group.land2[:2] if t[:5] == "land:" else group.bank) for t in tok.split("&")]
+            layers = [layer(t, group if t[:4] == "land" else group.bank) for t in tok.split("&")]
             n = len(layers[0])
             for k in range(1, len(layers)):
                 if len(layers[k]) == 1:

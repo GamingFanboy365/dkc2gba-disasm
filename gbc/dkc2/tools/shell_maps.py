@@ -220,6 +220,14 @@ MAPS = {
                     (9, LEVEL, 0x22),                       # Toxic Tower
                     (11, LEVEL, 0x28),                      # Stronghold Showdown
                     (10, SHOP, SWANKY, SIDE)]),
+    7: dict(picture=lambda rom: shell_gba.room_picture(rom, 62, skip=(3,), size=(408, 480)), nodes=gba_nodes(13),
+            paths=gba_paths(13), extra={FLY_FROM: (330, 460, 0)}, moved={},
+            crop=(0, 0, 408, 480), columns=20, rows=24, gamma=1.0, saturation=1.1,
+            places=[(FLY_FROM, FLIGHT, 0, SIDE),
+                    (0, LEVEL, 0x2A),                       # Screech's Sprint
+                    (2, SHOP, FUNKY, SIDE),
+                    (1, SHOP, WRINKLY),
+                    (3, LEVEL, 0x29)]),                     # K. Rool Duel
 }
 
 
@@ -273,6 +281,9 @@ DKL2_MAPS = {
                 7: (98, 174), 8: (66, 150), 9: (92, 118), 11: (96, 84), 10: (118, 60)},
             [(0, 1), (0, 2), (0, 3), (3, 4), (4, 5), (4, 6), (6, 7), (7, 8), (8, 9), (9, 11), (11, 10)],
             extra={FLY_FROM: (10, 246, 0)}, rows=32),
+    # from the brambles to the tower and up to the ship
+    7: dkl2(7, {0: (100, 130), 1: (24, 92), 2: (146, 130), 3: (98, 72)}, [(0, 1), (0, 2), (1, 3)],
+            extra={FLY_FROM: (62, 134, 0)}),
 }
 BUTTONS = ((4, (3, 4, 5)), (0, (7, 0, 1)), (6, (5, 6, 7)), (2, (1, 2, 3)))   # down, up, left, right: arrow directions
 
