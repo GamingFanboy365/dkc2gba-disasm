@@ -294,6 +294,12 @@ GOLD = "DDggggggyyyyyyy"
 TURN = "s:%d %d:0-%d flip %d:%d-0 ! >%s"                         # half way to the player, then the same back
 
 
+# (bank, animation, frame) -> x from, x to in GBC pixels: here Dixie's hair, above HAIR_Y, is made blond. While it
+# whirls the GBA draws it in the colours of her skin, which would look like a big hand on the GBC.
+HAIR_Y = -10
+HAIR = {(1, 24, 2): (-17, -6), (1, 24, 3): (-20, -3), (1, 24, 4): (-20, -5), (1, 24, 5): (-22, -5), (1, 24, 6): (-22, -8),
+        (1, 24, 7): (6, 20), (1, 24, 8): (0, 20), (1, 24, 9): (3, 22), (1, 24, 10): (4, 24), (1, 24, 11): (7, 24)}
+
 PARTNER_ICON = (31, "3:0&art:DKSMALL@-5,-11", 0.84)             # DK barrel in the corner when both Kongs are along
 
 

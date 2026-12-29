@@ -108,8 +108,8 @@ def look_of(group):
 
 
 def make_frame(job):
-    """(layers, look, letters) -> {"tiles", "offsets", "three", "sprites"}; layers hold the GBA pixels."""
-    layers, look, letters = job
+    """(layers, look, letters, where hair is) -> {"tiles", "offsets", "three", "sprites"}; layers hold the GBA pixels."""
+    layers, look, letters, hair = job
     pic = {}
     for px, name in layers:
         if name == "art":
@@ -117,6 +117,10 @@ def make_frame(job):
             continue
         s, w = letters[name]
         pic.update(lib.shrink(px, s, w, look.threshold, look.scale))
+    if hair:
+        for (x, y), c in pic.items():
+            if hair[0] <= x <= hair[1] and y <= table.HAIR_Y and c in "Tb":
+                pic[x, y] = "y" if c == "T" else "g"
     sprites = lib.cover(pic, look, 40)
     tiles, offs, three = lib.encode(sprites, look)
     return {"tiles": tiles.hex(), "offsets": offs.hex(), "three": three, "sprites": len(sprites)}
@@ -239,11 +243,12 @@ def main():
                     order.append(rec)
                     layers = [(layer_pixels(la), la[0]) for la in arg]
                     letters = {b: g.letters_of(b) for _, b in layers if b != "art"}
-                    key = hashlib.sha1(code + repr((g.name, look.key(), sorted((b, s, sorted(w.items())) for b, (s, w)
+                    hair = table.HAIR.get(arg[0][:3])
+                    key = hashlib.sha1(code + repr((g.name, hair, look.key(), sorted((b, s, sorted(w.items())) for b, (s, w)
                                        in letters.items()), [(sorted(p.items()), b) for p, b in layers])).encode()).hexdigest()
                     rec["key"] = key
                     if not os.path.exists(os.path.join(cache, key)):
-                        jobs.append((key, (layers, look, letters)))
+                        jobs.append((key, (layers, look, letters, hair)))
     if jobs:
         print("sprites: %d of %d frames to make" % (len(jobs), len(order)), flush=True)
         with multiprocessing.Pool(max(1, min(3, os.cpu_count() or 1))) as pool:
