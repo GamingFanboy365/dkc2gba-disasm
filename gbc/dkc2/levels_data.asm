@@ -44,7 +44,10 @@ DKC2_LevelObjects_Room\1::
 		SHIFT
 	ENDR
 ENDM
-	; no_objects_yet 020, ... (none at the moment)
+	no_objects_yet 020, 021, 022, 023, 024, 025, 026, 110, 109, 111, 113, 112, 114, 115, 117, 116, 118, 119, 169, 170, 166 ; world 4
+	no_objects_yet 027, 028, 029, 030, 031, 032, 120, 121, 123, 124, 122, 125, 126, 127, 128, 130, 131, 172, 129, 173 ; world 5
+	no_objects_yet 033, 034, 035, 036, 037, 038, 039, 133, 132, 134, 135, 137, 136, 138, 139, 140, 141, 157 ; world 6
+	no_objects_yet 040, 041, 042, 043, 044, 045, 046, 146, 158, 159, 160, 161, 162, 163, 047, 048, 049, 050 ; world 7 and the Lost World
 
 SECTION "DKC2 level data", ROMX[$4000], BANK[LEVEL_DATA_BANK]
 
@@ -66,6 +69,7 @@ MACRO level_number
 ENDM
 
 	level_number $01, Room002 ; Mainbrace Mayhem
+	; level_number $02, Room020 ; Hornet Hole: the room is not made yet
 	level_number $03, Room005 ; Topsail Trouble
 	level_number $04, Room003 ; Gangplank Galley
 	level_number $05, Room009 ; Lava Lagoon
@@ -74,17 +78,43 @@ ENDM
 	level_number $08, Room015 ; Krockhead Klamber
 	level_number $09, Room016 ; Rattle Battle
 	level_number $0a, Room017 ; Slime Climb
+	level_number $0b, Room146, "BOSS" ; Krocodile Kore
 	level_number $0c, Room007 ; Hot-Head Hop
 	level_number $0d, Room018 ; Bramble Blast
 	level_number $0e, Room010 ; Red-Hot Ride
+	; level_number $0f, Room021 ; Target Terror: the room is not made yet
 	level_number $10, Room008 ; Kannon's Klaim
+	; level_number $11, Room022 ; Bramble Scramble: the room is not made yet
+	; level_number $12, Room023 ; Rickety Race: the room is not made yet
 	level_number $13, Room004 ; Lockjaw's Locker
+	level_number $14, Room024 ; Mudhole Marsh
 	level_number $15, Room011 ; Squawks's Shaft
+	level_number $16, Room025 ; Rambi Rumble
+	level_number $17, Room027 ; Ghostly Grove
+	; level_number $18, Room028 ; Haunted Hall: the room is not made yet
+	level_number $19, Room029 ; Gusty Glade
+	level_number $1a, Room030 ; Parrot Chute Panic
+	level_number $1b, Room031 ; Web Woods
+	level_number $1c, Room033 ; Arctic Abyss
+	level_number $1d, Room034 ; Windy Well
+	level_number $1e, Room035 ; Castle Crush
+	level_number $1f, Room036 ; Clapper's Cavern
+	level_number $20, Room037 ; Chain Link Chamber
 	level_number $21, Room001 ; Pirate Panic
+	level_number $22, Room038 ; Toxic Tower
 	level_number $23, Room006, "BOSS" ; Krow's Nest
 	level_number $24, Room012, "BOSS" ; Kleever's Kiln
 	level_number $25, Room019, "BOSS" ; Kudgel's Kontest
-	level_number $29, Room001 ; the last number the first game has
+	level_number $26, Room026, "BOSS" ; King Zing Sting
+	level_number $27, Room032, "BOSS" ; Kreepy Krow
+	level_number $28, Room039, "BOSS" ; Stronghold Showdown
+	level_number $29, Room041, "BOSS" ; K. Rool Duel
+	; level_number $2a, Room040 ; Screech's Sprint: the room is not made yet
+	level_number $2b, Room042 ; Jungle Jinx
+	level_number $2c, Room043 ; Black Ice Battle
+	; level_number $2d, Room044 ; Klobber Karnage: the room is not made yet
+	level_number $2e, Room045 ; Fiery Furnace
+	level_number $2f, Room046 ; Animal Antics
 
 INCLUDE "build/gen/levels/levels_rooms.inc"
 
@@ -175,6 +205,88 @@ INCLUDE "dkc2/levels_left_out.inc"
 	level Room168, $00, SONG_DKC2_ROOM_168     ; the deck where Glimmer's Galleon ends
 	level Room167, $80, SONG_DKC2_ROOM_167     ; Hot-Head Hop BR 3
 	level Room211, $80, SONG_DKC2_ROOM_211     ; Kannon's Klaim BR 2
+
+	; World 4, Krazy Kremland: levels, bonus rooms in the order of gBonusRooms, others
+	; level Room020, $00, SONG_DKC2_ROOM_20    ; Hornet Hole
+	; level Room021, $00, SONG_DKC2_ROOM_21    ; Target Terror
+	; level Room022, $00, SONG_DKC2_ROOM_22    ; Bramble Scramble
+	; level Room023, $00, SONG_DKC2_ROOM_23    ; Rickety Race
+	level Room024, $00, SONG_DKC2_ROOM_24      ; Mudhole Marsh
+	level Room025, $00, SONG_DKC2_ROOM_25      ; Rambi Rumble
+	level Room026, $00, SONG_DKC2_ROOM_26, $20 ; King Zing Sting
+	level Room110, $80, SONG_DKC2_ROOM_110     ; Hornet Hole BR 1
+	level Room109, $80, SONG_DKC2_ROOM_109     ; Hornet Hole BR 2
+	level Room111, $80, SONG_DKC2_ROOM_111     ; Hornet Hole BR 3
+	level Room113, $80, SONG_DKC2_ROOM_113     ; Target Terror BR 1
+	level Room112, $80, SONG_DKC2_ROOM_112     ; Target Terror BR 2
+	level Room114, $80, SONG_DKC2_ROOM_114     ; Bramble Scramble BR 1
+	level Room115, $80, SONG_DKC2_ROOM_115     ; Rickety Race BR 1
+	level Room117, $80, SONG_DKC2_ROOM_117     ; Mudhole Marsh BR 1
+	level Room116, $80, SONG_DKC2_ROOM_116     ; Mudhole Marsh BR 2
+	level Room118, $80, SONG_DKC2_ROOM_118     ; Rambi Rumble BR 1
+	level Room119, $80, SONG_DKC2_ROOM_119     ; Rambi Rumble BR 2
+	level Room169, $00, SONG_DKC2_ROOM_169     ; the end of Target Terror
+	level Room170, $00, SONG_DKC2_ROOM_170     ; the end of Rickety Race
+	level Room166, $00, SONG_DKC2_ROOM_166     ; Rambi Rumble, where the Kongs become Rambi
+	; World 5, Gloomy Gulch: levels, bonus rooms in the order of gBonusRooms, others
+	level Room027, $00, SONG_DKC2_ROOM_27      ; Ghostly Grove
+	; level Room028, $00, SONG_DKC2_ROOM_28    ; Haunted Hall
+	level Room029, $00, SONG_DKC2_ROOM_29      ; Gusty Glade
+	level Room030, $00, SONG_DKC2_ROOM_30      ; Parrot Chute Panic
+	level Room031, $00, SONG_DKC2_ROOM_31      ; Web Woods
+	level Room032, $00, SONG_DKC2_ROOM_32, $20 ; Kreepy Krow
+	level Room120, $80, SONG_DKC2_ROOM_120     ; Ghostly Grove BR 1
+	level Room121, $80, SONG_DKC2_ROOM_121     ; Ghostly Grove BR 2
+	level Room123, $80, SONG_DKC2_ROOM_123     ; Haunted Hall BR 1
+	level Room124, $80, SONG_DKC2_ROOM_124     ; Haunted Hall BR 2
+	level Room122, $80, SONG_DKC2_ROOM_122     ; Haunted Hall BR 3
+	level Room125, $80, SONG_DKC2_ROOM_125     ; Gusty Glade BR 1
+	level Room126, $80, SONG_DKC2_ROOM_126     ; Gusty Glade BR 2
+	level Room127, $80, SONG_DKC2_ROOM_127     ; Parrot Chute Panic BR 1
+	level Room128, $80, SONG_DKC2_ROOM_128     ; Parrot Chute Panic BR 2
+	level Room130, $80, SONG_DKC2_ROOM_130     ; Web Woods BR 1
+	level Room131, $80, SONG_DKC2_ROOM_131     ; Web Woods BR 2
+	level Room172, $00, SONG_DKC2_ROOM_172     ; the way out of Haunted Hall
+	level Room129, $00, SONG_DKC2_ROOM_129     ; Parrot Chute Panic, a short cut
+	level Room173, $00, SONG_DKC2_ROOM_173     ; Web Woods, where the Kongs become Squitter
+	; World 6, K. Rool's Keep: levels, bonus rooms in the order of gBonusRooms, others
+	level Room033, $07, SONG_DKC2_ROOM_33      ; Arctic Abyss
+	level Room034, $00, SONG_DKC2_ROOM_34      ; Windy Well
+	level Room035, $00, SONG_DKC2_ROOM_35      ; Castle Crush
+	level Room036, $07, SONG_DKC2_ROOM_36      ; Clapper's Cavern
+	level Room037, $00, SONG_DKC2_ROOM_37      ; Chain Link Chamber
+	level Room038, $00, SONG_DKC2_ROOM_38      ; Toxic Tower
+	level Room039, $00, SONG_DKC2_ROOM_39, $20 ; Stronghold Showdown
+	level Room133, $80, SONG_DKC2_ROOM_133     ; Arctic Abyss BR 1
+	level Room132, $87, SONG_DKC2_ROOM_132     ; Arctic Abyss BR 2
+	level Room134, $80, SONG_DKC2_ROOM_134     ; Windy Well BR 1
+	level Room135, $80, SONG_DKC2_ROOM_135     ; Windy Well BR 2
+	level Room137, $80, SONG_DKC2_ROOM_137     ; Castle Crush BR 1
+	level Room136, $80, SONG_DKC2_ROOM_136     ; Castle Crush BR 2
+	level Room138, $80, SONG_DKC2_ROOM_138     ; Clapper's Cavern BR 1
+	level Room139, $87, SONG_DKC2_ROOM_139     ; Clapper's Cavern BR 2
+	level Room140, $80, SONG_DKC2_ROOM_140     ; Chain Link Chamber BR 1
+	level Room141, $80, SONG_DKC2_ROOM_141     ; Chain Link Chamber BR 2
+	level Room157, $80, SONG_DKC2_ROOM_157     ; Toxic Tower BR 1
+	; World 7, the Flying Krock, and the Lost World: levels, bonus rooms in the order of gBonusRooms, others
+	; level Room040, $00, SONG_DKC2_ROOM_40    ; Screech's Sprint
+	level Room041, $00, SONG_DKC2_ROOM_41, $20 ; K. Rool Duel
+	level Room042, $00, SONG_DKC2_ROOM_42      ; Jungle Jinx
+	level Room043, $00, SONG_DKC2_ROOM_43      ; Black Ice Battle
+	; level Room044, $00, SONG_DKC2_ROOM_44    ; Klobber Karnage
+	level Room045, $00, SONG_DKC2_ROOM_45      ; Fiery Furnace
+	level Room046, $00, SONG_DKC2_ROOM_46      ; Animal Antics
+	level Room146, $00, SONG_DKC2_ROOM_146, $20 ; Krocodile Kore
+	level Room158, $80, SONG_DKC2_ROOM_158     ; Screech's Sprint BR 1
+	level Room159, $80, SONG_DKC2_ROOM_159     ; Jungle Jinx BR 1
+	level Room160, $80, SONG_DKC2_ROOM_160     ; Black Ice Battle BR 1
+	level Room161, $80, SONG_DKC2_ROOM_161     ; Klobber Karnage BR 1
+	level Room162, $80, SONG_DKC2_ROOM_162     ; Fiery Furnace BR 1
+	level Room163, $80, SONG_DKC2_ROOM_163     ; Animal Antics BR 1
+	level Room047, $07, SONG_DKC2_ROOM_47      ; Animal Antics, the second part
+	level Room048, $00, SONG_DKC2_ROOM_48      ; the third
+	level Room049, $00, SONG_DKC2_ROOM_49      ; the fourth
+	level Room050, $00, SONG_DKC2_ROOM_50      ; the fifth
 
 IF DEF(DKC2_OBJECTS)
 ; Where the Kongs come back to from bonus and warp rooms
