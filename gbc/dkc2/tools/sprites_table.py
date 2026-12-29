@@ -41,6 +41,7 @@ COLOURS = {
     "k": (7, 19, 3), "Y": (31, 28, 6), "q": (29, 5, 2), "M": (13, 0, 2),            # DKC2's animals: green, yellow, reds
     "a": (5, 5, 6), "t": (17, 16, 20),                           # steel
     "K": (0, 0, 0), "x": (3, 16, 3),                             # the Kremling of the world map
+    "j": (19, 4, 0),                                             # the first game's Zinger, with K and y
 }
 # name: (colours, first colour as shown, palette number in bank $80)
 PALETTES = {
@@ -62,9 +63,11 @@ PALETTES = {
     "STEAM": ("swW", (17, 17, 19), 0x31),                        # white: only its edges are dark
     "KROCKHEAD": ("DqY", (8, 0, 0), 0x32),                       # the red one, a springboard
     "STEEL": ("atW", (5, 5, 6), 0x33),                           # Kutlass and his swords
+    "ZINGER": ("Kjy", (0, 0, 0), 0x0A),                          # the first game's
+    "ZINGERRED": ("KmR", (0, 0, 0), 0x2C),                       # it has none; Queen B.'s, who is not in this game
     "KREMLING": ("KxW", (0, 0, 0), 0x23),                        # icon in the bonus rooms (objects_text.py)
 }
-OURS = ["PINK", "ORANGE", "GREEN", "BLUE", "TEAL", "VIOLET", "BURST", "SQUITTER", "RATTLY", "KREMLING", "STEAM", "KROCKHEAD", "STEEL"]    # written into bank $80; the others are there
+OURS = ["PINK", "ORANGE", "GREEN", "BLUE", "TEAL", "VIOLET", "BURST", "SQUITTER", "RATTLY", "KREMLING", "STEAM", "KROCKHEAD", "STEEL", "ZINGERRED"]    # written into bank $80; the others are there
 FIXED = ["YELLOW", "BROWN", "RED", "PINK"]      # object palette slots 0-3 of every level
 
 # GBA bank -> what its palette's colours 1-15 become ("." is left out), and weights of colours in the vote.
@@ -278,6 +281,10 @@ def turn(speed, anim, last, then):
     return TURN % (speed, anim, last, anim, last, then)
 
 
+LAND2_NOTE = "with `baserom_dkl2.gb` Donkey Kong Land 2's eleven pictures"
+LAND2_ZINGER = {"Fly": "h:ZINGER s:2 | land:0-7", "Turn": "h:ZINGER s:3 land:8 flip land:8 ! >Fly",
+                "Defeated": "s:8 land:9 s:3 land:10"}
+
 GROUPS = [
     Group("Diddy", 0, ["RED"], DIDDY, cls="PlayerKong", dy=GROUND),
     Group("Dixie", 1, ["YELLOW", "PINK", "BROWN"], DIXIE, cost=14, line=5, strong="py", cls="PlayerKong", dy=GROUND),
@@ -308,13 +315,16 @@ GROUPS = [
     Group("Klinger", 313, [], {
         "Climb": "h:KLINGER s:7 | 0:0-14/2", "SlideDown": "h:KLINGER s:3 2:0-2 | 2:3-7", "Defeated": "s:7 1:0-3",
     }, own="ORANGE", letters=("DDOOOOOeOOeDnne", {}), outline=True, cls="Klinger"),
-    Group("Zinger", 330, ["YELLOW"], {
+    # the first game's colours on the pictures of Donkey Kong Land 2
+    Group("Zinger", 330, [], {
         "Fly": "h:ZINGER s:2 | 1:0-7", "Turn": turn(3, 2, 1, "Fly"), "Defeated": "s:4 0:0-4",
-    }, own="BLUE", letters=("DggLlDLBLgyyyyL", {10: 0.8}), outline=True, cls="Zinger"),
+    }, own="ZINGER", letters=("KjjyjKyKyjyyyyy", {10: 0.8}), cls="Zinger", note=LAND2_NOTE,
+          land2=((0x0D, 0x7580), "yjK", LAND2_ZINGER, 0)),
     # the one that a jump on its back does not defeat: only the colours differ
-    Group("ZingerRed", 330, ["RED"], {
+    Group("ZingerRed", 330, [], {
         "Fly": "h:ZINGER s:2 | 1:0-7", "Turn": turn(3, 2, 1, "Fly"), "Defeated": "s:4 0:0-4",
-    }, own="BLUE", letters=("DrrLlDLBLrrTTTL", {10: 0.8}), outline=True, cls="Zinger"),
+    }, own="ZINGERRED", letters=("KmmRmKRKRmRRRRR", {10: 0.8}), cls="Zinger", note=LAND2_NOTE,
+          land2=((0x0D, 0x7580), "RmK", LAND2_ZINGER, 0)),
     Group("Flitter", 306, [], {
         "Fly": "h:FLITTER s:1 | 0:0-7", "Turn": "h:FLITTER s:2 2:0-7 flip ! >Fly", "Defeated": "s:2 1:0-2 s:5 | 1:3-11/2",
     }, own="BLUE", letters=("BB2222211111111", {}), scales={"1": ("BlL", 0.20, 0.62), "2": ("lLL", 0.40, 0.70)}, cls="Flitter"),

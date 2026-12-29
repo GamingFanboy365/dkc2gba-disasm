@@ -445,10 +445,17 @@ WorldMap_SetUpMarkers::
 	add hl, hl
 	add hl, hl
 	ld a, l
+IF DEF(DKC2)
+	add a, LOW(WorldMapLocations + 2)
+	ld l, a
+	ld a, h
+	adc a, HIGH(WorldMapLocations + 2)
+ELSE
 	add a, $20
 	ld l, a
 	ld a, h
 	adc a, $49
+ENDC
 	ld h, a
 	ld a, [hli]
 	and $7f
@@ -533,13 +540,20 @@ WorldMap_SetUpMarkers::
 	add hl, hl
 	add hl, hl
 	ld a, l
+IF DEF(DKC2)
+	add a, LOW(WorldMapLocations)
+	ld l, a
+	ld a, h
+	adc a, HIGH(WorldMapLocations)
+ELSE
 	add a, $1e
 	ld l, a
 	ld a, h
 	adc a, $49
+ENDC
 	ld h, a
 	ld a, [hl]
-	add a, $22
+	add a, $22 ; the boss of that world
 	ld l, a
 	call WorldMap_GetLevelState
 	ld a, [wGameModeBit]
@@ -750,10 +764,17 @@ WorldMap_GetLevelState::
 
 WorldMap_GetPathBits::
 	ld a, l
+IF DEF(DKC2)
+	add a, LOW(WorldMapArrows)
+	ld l, a
+	ld a, h
+	adc a, HIGH(WorldMapArrows)
+ELSE
 	add a, $cf
 	ld l, a
 	ld a, h
 	adc a, $4d
+ENDC
 	ld h, a
 	ld a, [hl]
 	ld d, HIGH(wMapNodePaths)

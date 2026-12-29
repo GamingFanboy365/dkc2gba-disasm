@@ -44,7 +44,8 @@ Whatever the first game has a sprite for keeps it, with its script and palette. 
 | Rambi, Enguarde, Expresso, Winky | `Anim_PlayerRambi_*`, `Anim_PlayerEnguarde_*`, `Anim_PlayerExpresso_*`, `Anim_PlayerWinky_*` |
 | Squawks, Mini-Necky | `Anim_Squawks_*`, `Anim_SquawksCrate_*`, `Anim_MiniNecky_*` |
 
-The Zinger is the one exception: he is DKC2's (`Zinger`, and `ZingerRed` for the one that cannot be hurt).
+The Zinger is the one exception: with `baserom_dkl2.gb` he has the pictures of Donkey Kong Land 2, without it those of the GBA, in both cases
+in the colours of the first game (`Zinger`). The one that cannot be hurt (`ZingerRed`) is the same in reds; the first game has none.
 The first game draws no rider on Rambi and Enguarde, so neither Kong is seen on them.
 
 ## Size
@@ -70,7 +71,7 @@ code must fill (`W3_Kutlass`).
 | `BRIGHT` (the first game's `$04`) | explosion |
 | `ORANGE` | Kaboing, Klinger, Lockjaw, Shuri |
 | `GREEN` | Klomp, Klobber, the green Krockhead, Kutlass's skin |
-| `BLUE` | Zinger's wings, Flitter, Flotsam, level target |
+| `BLUE` | Flitter, Flotsam, level target |
 | `TEAL`, `VIOLET` | Kruncha; Click-Clack, Kleever |
 | `BURST` | the star on Bonus and Warp Barrels; the wood is `BROWN` |
 | `SQUITTER`, `RATTLY` | Squitter and his web; Rattly and Squawks |
@@ -110,8 +111,8 @@ The number in brackets is how many frames a script has that none before it has.
 | Kruncha (320) | **Kruncha**: `Walk` (11), `Turn` (2), `GetAngry` (10), `Defeated` (6) | `TEAL` | `KRUNCHA` |  |
 | ClickClack (307) | **ClickClack**: `Walk` (8), `Turn` (2), `FlipOver` (8), `Dropped` (8), `Held`, `Defeated` | `VIOLET` | `CLICKCLACK` |  |
 | Klinger (313) | **Klinger**: `Climb` (8), `SlideDown` (8), `Defeated` (4) | `ORANGE` | `KLINGER` |  |
-| Zinger (330) | **Zinger**: `Fly` (8), `Turn` (2), `Defeated` (5) | `BLUE` | `ZINGER` |  |
-| Zinger (330) | **ZingerRed**: `Fly` (8), `Turn` (2), `Defeated` (5) | `BLUE` | `ZINGER` |  |
+| Zinger (330) | **Zinger**: `Fly` (8), `Turn` (2), `Defeated` (5) | `ZINGER` | `ZINGER` | with `baserom_dkl2.gb` Donkey Kong Land 2's eleven pictures |
+| Zinger (330) | **ZingerRed**: `Fly` (8), `Turn` (2), `Defeated` (5) | `ZINGERRED` | `ZINGER` | with `baserom_dkl2.gb` Donkey Kong Land 2's eleven pictures |
 | Flitter (306) | **Flitter**: `Fly` (8), `Turn` (8), `Defeated` (8) | `BLUE` | `FLITTER` |  |
 | Flotsam (308) | **Flotsam**: `Swim` (6), `Turn` (8), `Defeated` (4) | `BLUE` | `FLOTSAM` |  |
 | Lockjaw (323) | **Lockjaw**: `Swim` (6), `Turn` (7), `BackUp` (3), `Lunge` (5), `Defeated` (1) | `ORANGE` | `LOCKJAW` |  |
