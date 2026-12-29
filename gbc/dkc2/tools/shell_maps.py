@@ -16,8 +16,9 @@ import numpy as np
 from PIL import Image
 
 import shell_gba
+import shell_icons
 import shell_screen as sc
-from shell_title import obj_tiles, rgb555
+from shell_title import obj_tiles
 
 BAND = 2                            # tile rows at the top that carry the name
 ROWS = 18 - BAND
@@ -194,7 +195,7 @@ def direction(a, b):
     return round(turn) % 8, turn
 
 
-def build(rom, out):
+def build(rom, base, out):
     made = {}
     asm = ["; Made by dkc2/tools/shell_maps.py"]
     locations = [(0, 0, 0, 0)] * LOCATIONS
@@ -267,15 +268,14 @@ def build(rom, out):
     asm += ["\tdb $%02x, $%02x, $%02x, %d ; location $%02x" % (*row, i) for i, row in enumerate(arrows)]
     asm += path_lines
     out("maps.inc", "\n".join(asm) + "\n")
-    tiles, colours = sprites(rom)
+    tiles, colours = sprites(rom, base)
     out("map_obj.tiles", tiles)
     out("map_obj.pal", colours)
     return made
 
 
 # --- sprites ----------------------------------------------------------------------------------------------------------
-DIDDY, DIXIE, CRANKY, FUNKY, WRINKLY, KREMLING, SWANKY, KLUBBA_HEAD = 174, 175, 176, 178, 180, 181, 182, 177      # animation banks
-DIDDY_WALK, DIXIE_WALK, GYROCOPTER = 89, 90, 81
+GYROCOPTER = 81                      # animation bank
 TEXT_PALETTE = [(0, 0, 0), (31, 22, 0), (31, 31, 31)]        # also the arrows and the gyrocopter
 
 ARROWS = ["""
@@ -337,46 +337,9 @@ def cells(rom, bank, frames, size=(16, 16), scale=2 / 3):
     return img
 
 
-def beside(*pics):
-    img = Image.new("RGBA", (sum(p.width for p in pics), 16))
-    x = 0
-    for p in pics:
-        img.paste(p, (x, 0))
-        x += p.width
-    return img
-
-
-def sprites(rom):
-    """The order that AnimateWorldMapTiles reads: four groups of eight frames, four of four; then the fixed tiles from
-    $40 on. A frame is 16 x 16."""
-    heads = [cells(rom, DIDDY, (0, 1, 2, 3, 2, 1, 4, 5)), cells(rom, DIXIE, (0, 2, 3, 2, 0, 1, 0, 0)),
-             cells(rom, DIDDY_WALK, (0, 1, 2, 1) * 2, scale=1), cells(rom, DIXIE_WALK, (0, 1, 2, 1) * 2, scale=1)]
-    small = [cells(rom, b, (0, 1, 2, 3)) for b in (CRANKY, FUNKY, WRINKLY, KREMLING)]
-    pal = [None] * 8
-    pal[3] = TEXT_PALETTE
-    data = {}
-
-    def fitted(number, *pics):
-        tiles, colours = obj_tiles(beside(*pics))
-        pal[number] = colours[::-1]                          # dark to light, so that the font can use them as well
-        out = bytearray(tiles)
-        for i in range(0, len(out), 2):                      # colours 1 and 3 change places
-            lo, hi = out[i], out[i + 1]
-            out[i + 1] = hi & ~lo | lo & ~hi
-        at = 0
-        for p in pics:
-            n = p.width // 8 * 32
-            data[id(p)] = bytes(out[at:at + n])
-            at += n
-
-    fitted(0, heads[0], heads[2])
-    fitted(1, heads[1], heads[3])
-    swanky = cells(rom, SWANKY, (2,))
-    klubba = cells(rom, KLUBBA_HEAD, (0,))
-    for number, *p in ((2, small[0]), (4, small[1]), (6, small[2]), (5, small[3], klubba), (7, swanky)):
-        fitted(number, *p)
+def sprites(rom, base):
+    """The order that AnimateWorldMapTiles reads: four groups of eight frames, four of four; then the still tiles from
+    $40 on: arrows, copter, and the still parts of the heads. A frame is 16 x 16."""
+    moving, still = shell_icons.tiles(base)
     plane, _ = obj_tiles(cells(rom, GYROCOPTER, (0,), size=(24, 16), scale=0.6), np.array(TEXT_PALETTE, float))
-    tiles = b"".join(data[id(p)] for p in heads + small)
-    fixed = arrow_tiles() + plane + data[id(swanky)] + data[id(klubba)]
-    colours = b"".join(bytes(2) + b"".join(map(rgb555, p)) for p in pal)
-    return tiles + fixed, colours
+    return moving + arrow_tiles() + plane + still, shell_icons.palettes(base, TEXT_PALETTE)

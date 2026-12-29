@@ -33,7 +33,7 @@ def main():
     pictures.update(shell_mode.build(rom, base, out))
     shell_text.build(rom, out)
     pictures.update(shell_shops.build(rom, out))
-    pictures.update(shell_maps.build(rom, out))
+    pictures.update(shell_maps.build(rom, base, out))
     if a.preview:
         os.makedirs(a.preview, exist_ok=True)
         for name, (src, made) in pictures.items():
