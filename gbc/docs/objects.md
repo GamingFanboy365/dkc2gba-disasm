@@ -86,6 +86,7 @@ full-size levels.
 | 203 Krow, 204 KrowEgg | `Dkc2_Krow*`, `Dkc2_Egg*` | won and lost from start to end, seen |
 | 205 Kleever, 206 KleeverFireball, 207 BossHook, 209 KleeverShard | `Dkc2_Kleever*` | won and lost from start to end, seen |
 | 208 KleeverPart, embers | `Dkc2_KleeverLava`, `Dkc2_KleeverEmbers` | lava splashes round the hand, spouts when he comes up; seen |
+| 265 AmbientCritter, 269 AmbientFlyer, 271 PathCritter | `Dkc2_Walker`, `Dkc2_Flyer`, `W5_Butterfly` | a spider, small birds and a butterfly that do nothing; the birds 32 lower than on the GBA, or they would pass above the screen; spider and birds seen |
 | the glow behind him while he shoots | - | left out: 7 to 17 sprites more in the fullest frames |
 | what is left to get in a bonus room | `Dkc2_BonusRoom` | seen |
 | stars (room 71) | `objects_bananas.asm` | seen |
@@ -218,6 +219,8 @@ climb 27 high. `objects_fair.py` lists every change:
 
 - An enemy can be seen for about half a second before it reaches a running Kong.
 - No enemy walks where the way on leads down from out of sight.
+- The Zinger of room 120, too, that a chest breaks on is 30 pixels lower, and room 121 has 12
+  seconds instead of 10.
 - Hooks stand where they do on the GBA; their jumps can be made.
 - A Klobber wakes at 96 pixels instead of 128, and Klinger only slides down
   while he can be seen.
