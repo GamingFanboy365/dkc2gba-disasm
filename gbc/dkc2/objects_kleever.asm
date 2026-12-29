@@ -233,6 +233,55 @@ Kleever_AddSigned:
 	ld [hl], a
 	ret
 
+; The engine works on every sprite of an object, on the screen or not. bc is only
+; drawn when it is at most e (up to 47) pixels to the side of what can be seen,
+; and not far above or below.
+Kleever_DrawIfSeen:
+	ld d, $00
+	field OBJ_X
+	ld a, [hli]
+	ld h, [hl]
+	ld l, a
+	add hl, de
+	ldh a, [hCameraX]
+	ld d, a
+	ld a, l
+	sub d
+	ld l, a
+	ldh a, [hCameraX + 1]
+	ld d, a
+	ld a, h
+	sbc a, d
+	jr nz, .hide
+	ld a, e
+	add a, a
+	add a, 160
+	cp l
+	jr c, .hide
+	ld d, $00
+	field OBJ_Y
+	ld a, [hli]
+	ld h, [hl]
+	ld l, a
+	add hl, de
+	ldh a, [hCameraY]
+	ld d, a
+	ld a, l
+	sub d
+	ldh a, [hCameraY + 1]
+	ld d, a
+	ld a, h
+	sbc a, d
+	jr nz, .hide
+	field OBJ_FLAGS
+	set 4, [hl]
+	ret
+
+.hide:
+	field OBJ_FLAGS
+	res 4, [hl]
+	ret
+
 ; Where and how he and his hand are drawn, and his box.
 Kleever_Show:
 	field KL_PICTURE
@@ -323,7 +372,9 @@ Kleever_Show:
 	pop de
 	ld e, d
 	field OBJ_X
-	jp Kleever_AddSigned
+	call Kleever_AddSigned
+	ld e, 44
+	jp Kleever_DrawIfSeen
 
 .throw: ; gKleeverThrowSpeedA and B: X, Y by picture 0-7
 	db 29, 8, 22, 4, 16, 2, 8, 1, 0, 0, -4, 0, -8, 3, -12, 5
@@ -449,6 +500,8 @@ ObjInit_KleeverHand:
 	obj_end
 
 Dkc2_KleeverHand::
+	ld e, 32
+	call Kleever_DrawIfSeen
 	jp NextObject
 
 ; ---------------------------------------------------------------------------
@@ -1343,6 +1396,7 @@ Kleever_BreakApart:
 	ld a, $01
 	ld [wKleeverOver], a
 	set_byte KL_PICTURE, $ff
+	set_byte OBJ_FLAGS, $11
 	ld de, OBJGFX_KLEEVER_HILT
 	call Dkc2_SetAnim
 	set_byte KL_OFFX, 0
@@ -1771,7 +1825,8 @@ ObjInit_KleeverBall:
 ; side.
 Dkc2_KleeverBall::
 	call Dkc2_MoveOnTerrain
-	call AnimateObject
+	ld e, 16
+	call Kleever_DrawIfSeen
 	jp Kleever_GoneInLava
 
 ; The object at hContactObject has hit him. zero flag = it is a cannonball: it
@@ -2001,6 +2056,15 @@ Dkc2_KleeverHookFalls::
 ; Hangs there. The player holds on to it as to DKC1's Rope, whose own routine
 ; would remove it when it is off the screen.
 Dkc2_KleeverHook::
+	; there are up to 15 of them: each looks every fourth frame whether it is seen
+	ld a, c
+	rlca
+	rlca
+	ld hl, wFrameCounter
+	add a, [hl]
+	and $03
+	ld e, 32
+	call z, Kleever_DrawIfSeen
 	field HOOK_LAYOUT
 	ld a, [wKleeverHooks]
 	and [hl]

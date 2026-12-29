@@ -119,6 +119,10 @@ The number in brackets is how many frames a script has that none before it has.
 | KannonBall (227) | **Cannonball**: `Fly` (8), `Spikes` (7) | `GREY` | `CANNONBALL` |  |
 | Krow (362) | **Krow**: `Fly` (12), `Hold` (3), `Dive` (6), `Lie` (2), `Defeated` | `GREY` | `KROW` |  |
 | KrowEgg (228) | **KrowEgg**: `Turn` (8), `Still`, `Crack` (5), `Shell` (8), `Twigs` (6) | `GREY` | `EGG` |  |
+| Kleever (346) | **Kleever**: `Slash` (16), `Turn` (3) | `VIOLET` | - |  |
+| Kleever (348) | **KleeverHand**: `Sway` (4), `Throw` (8) | `ORANGE` | - | the hand of lava, behind him |
+| KleeverShard (347) | **KleeverShard**: `A` (8), `B` (8), `C` (8), `D` (8), `Hilt` (8) | `VIOLET` | - |  |
+| KleeverFireball (350) | **KleeverFire**: `Fly` (4), `Burst` (8) | `ORANGE` | `KLEEVER_FIRE` |  |
 | Crate (33) | **Crate**: `Stand` (1), `PickUp` (3), `Held`, `PutDown` | any | `CRATE` |  |
 | TreasureChest (34) | **Chest**: `Stand` (1) | any | `CHEST` |  |
 | BonusBarrel (44) | **BonusBarrel**: `Stand` (1), `LetterBurst` (5) | any | `CANNON` |  |
@@ -159,7 +163,7 @@ sprites share a line than the group allows (`line`, mostly 6), the search is rep
   say how long the entries of the sprite list are. Bit 7: three bytes, the third is `$80` + a fixed palette slot, or 0 for
   the object's palette. Bit 6: two bytes, in the object's palette. Both: two bytes, always in Diddy's slot; the first
   game's Diddy frames have this, because he is in Donkey Kong's place now.
-* Tiles and sprite lists fill the banks `$16`, `$17`, `$1C`-`$1F`, `$3B`-`$3F`, `$ED`-`$EF`, `$F4`, `$7E`, `$7F`.
+* Tiles and sprite lists fill the banks `$16`, `$17`, `$1C`-`$1F`, `$3B`-`$3F`, `$ED`-`$EF`, `$F4`, `$7E`, `$7F`, `$A4`, `$A5`.
 * Converted enemies and animals get a dark outline of one pixel (`outline=True` in the table, `outline()` in
   `sprites_lib.py`), like the first game's sprites: the GBA drawings have none and would melt into a GBC background. Not
   Krow, who is dark himself; the sprites for his outline would cost his claws their colour.

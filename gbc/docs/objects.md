@@ -12,7 +12,8 @@ items only DKC2 has follow the GBA code. The Zinger looks and behaves as in DKC2
 | `dkc2/tools/objects_fair.py` | what is placed differently from the GBA game, and why |
 | `dkc2/objects_main.asm` (bank $8C) | enemies, crates, chests, throwing |
 | `dkc2/objects_world2.asm` (bank $8C) | what World 2 adds |
-| `dkc2/objects_krow.asm` (bank $8C) | Krow and his eggs |
+| `dkc2/objects_krow.asm` (bank $8C) | Krow and his eggs, the end of a boss level |
+| `dkc2/objects_kleever.asm` (bank $8C) | Kleever, his fire, the hooks over the lava |
 | `dkc2/objects_items.asm` (bank $8D) | items, level target, ways to other rooms, hooks |
 | `dkc2/objects_data.asm`, `_bananas`, `_bonus`, `_ropes` (bank $FA) | lists, bananas, bonus rooms, ropes |
 | `dkc2/objects_gfx.inc` | every script, frame, palette and hitbox used |
@@ -74,6 +75,8 @@ full-size levels.
 | 65 NoAnimalSign | `Dkc2_NoAnimalSign` | the animal goes, a prize comes (balloon, bunch), seen for Squitter, Rambi, Squawks |
 | 168 message scroll | - | missing |
 | 203 Krow, 204 KrowEgg | `Dkc2_Krow*`, `Dkc2_Egg*` | won and lost from start to end, seen |
+| 205 Kleever, 206 KleeverFireball, 207 BossHook, 209 KleeverShard | `Dkc2_Kleever*` | won and lost from start to end, seen |
+| 208 KleeverPart, the glow of the shot, embers | - | missing |
 | what a bonus room asks for, what is left | `Dkc2_BonusRoom` | seen |
 | stars (room 71) | `objects_bananas.asm` | seen |
 
@@ -109,6 +112,27 @@ Different from the GBA, because the nest's top is above the screen: he waits at
 the start where he can be seen, the places where he drops the egg are inside the
 160 pixels, and eggs out of the nest fall at $200 instead of $400. The screen
 does not shake.
+
+## Kleever
+
+The steps are those of `gKleeverPattern`, places, speeds and times the GBA code's.
+Six hits with a thrown cannonball:
+
+1. Hits 1-3: a hand of lava holds the sword beside the ground at the left, the
+   right and the left again, throws fire and lets a cannonball fall now and then.
+   After hits 1 and 2 hooks come down that lead to the other side; he follows,
+   and the hooks go once he and the Kong are over.
+2. After hit 3 the hand sinks and the sword comes up alone. 15 hooks stay to the
+   end. Beside the lava he comes near, draws back and slashes; after each hit he
+   whirls after the Kong, who has to cross for the next ball.
+3. The sixth hit breaks him. The handle leaps about, the Kremkoin comes down at
+   the Kong's side and ends the level as after Krow.
+
+Different from the GBA, because of the smaller screen: he begins when the Kong is
+at x 76, where he can be seen; the pieces and the handle fly less far to the
+sides. A shot bursts at the height of the ground without looking at the terrain.
+Kleever's many sprites cost time: standing at his side the game keeps 60 frames
+per second, over the hooks it is mostly 53-58.
 
 ## Lists
 
@@ -167,7 +191,8 @@ With more than 40 sprites in a frame the layers of sprites lose some in turn;
 
 Counters use DKC1's animal tokens: `wBananaCoins`, `wKremkoins`, `wDkCoins`,
 `wGoldenFeathers`. `wInvincible`, `wBonusRoom` and `wBonusLeft` are at $c33a-$c33d,
-`wKrowEggs` and `wKrowBeaten` at $c33e-$c33f (`wBonusStars` is another name for `wKrowEggs`).
+`wKrowEggs` and `wKrowBeaten` at $c33e-$c33f (`wBonusStars` is another name for `wKrowEggs`,
+`wKleeverHooks` and `wKleeverOver` for these two).
 Bits in the level's flags (`wBonusesFound`): 4-6 bonus rooms, 8-10 Kremkoins, 12
 the hero coin.
 
