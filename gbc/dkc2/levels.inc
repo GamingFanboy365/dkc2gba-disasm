@@ -7,6 +7,7 @@ DEF DKC2_LEVELS_INC EQU 1
 DEF LEVEL_DATA_BANK    EQU $cc
 DEF LEVEL_PALETTE_BANK EQU LEVEL_DATA_BANK
 DEF CAMERA_REGION_BANK EQU LEVEL_DATA_BANK
+DEF LEVEL_MAP_BANK     EQU $7f              ; the packed block maps
 DEF LEVEL_TABLE        EQUS "DKC2_LevelTable"
 
 ; The part of the map that is loaded: a window of 24x21 tiles around the screen. Every tile in it has its own place in

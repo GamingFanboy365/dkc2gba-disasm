@@ -132,7 +132,7 @@ class Room:
             elif kind == CAMERA_LINE:
                 self.camera.append(pts)
             else:
-                self.zones.append({"type": kind, "param": r[8], "box": r[4:8], "points": pts})
+                self.zones.append({"type": kind, "param": r[8] if len(r) > 8 else None, "box": r[4:8], "points": pts})
         if p > len(x) or p + 4 <= len(x):
             raise ValueError("room %d: object list read to %d of %d bytes" % (self.number, p, len(x)))
 

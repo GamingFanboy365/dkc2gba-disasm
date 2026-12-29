@@ -74,11 +74,14 @@ def hold(layer, h, w):
 BACKDROPS = {222: sky_and_sea, 229: clouds, 219: hold}
 
 
+SCREEN = 144
+
+
 def flat_picture(room):
     """The room at 2/3 size as RGB 0-31 (h, w, 3), and how much of each pixel stands in front of the sprites. The size is
-    rounded up to whole 32-pixel blocks."""
+    rounded up to whole 32-pixel blocks, and to a whole screen (a GBA screen is only 107 lines high here)."""
     h, w = room.height * 2 // 3, room.width * 2 // 3
-    hh, ww = (h + 31) // 32 * 32, (w + 31) // 32 * 32
+    hh, ww = max((h + 31) // 32 * 32, 160), max((w + 31) // 32 * 32, 160)
     fields = [x for x in room.layers if x.present and x.ratio == 1 and not x.flags & 0x40]
     back = None
     for x in room.layers:
@@ -94,6 +97,9 @@ def flat_picture(room):
         out[:a, :b] = out[:a, :b] * (1 - m[:a, :b]) + c[:a, :b]
         if lay.priority < low:
             front[:a, :b] = np.maximum(front[:a, :b], m[:a, :b, 0])
+    if h < SCREEN:      # the room's end is on the screen: what follows is its reflection
+        out[h:] = out[2 * h - hh:h][::-1]
+        front[h:] = 0
     return out ** (1 / GAMMA) * 31, front
 
 

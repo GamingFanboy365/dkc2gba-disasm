@@ -72,17 +72,48 @@ ENDM
 	level Room004, $07, SONG_DKC2_ROOM_4
 	level Room005, $00, SONG_DKC2_ROOM_5
 	level Room006, $00, SONG_DKC2_ROOM_6
-
+	; World 1's bonus rooms (BR) and warp rooms (WR). No level number leads to them: their entrances do
+	level Room065, $00, SONG_DKC2_ROOM_65      ; Pirate Panic BR 1
+	level Room066, $00, SONG_DKC2_ROOM_66      ; BR 2
+	level Room067, $00, SONG_DKC2_ROOM_67      ; WR
+	level Room069, $00, SONG_DKC2_ROOM_69      ; Mainbrace Mayhem BR 1
+	level Room070, $00, SONG_DKC2_ROOM_70      ; BR 2
+	level Room071, $00, SONG_DKC2_ROOM_71      ; BR 3
+	level Room072, $00, SONG_DKC2_ROOM_72      ; WR
+	level Room073, $00, SONG_DKC2_ROOM_73      ; Gangplank Galley BR 1
+	level Room074, $00, SONG_DKC2_ROOM_74      ; BR 2
+	level Room075, $00, SONG_DKC2_ROOM_75      ; WR
+	level Room076, $07, SONG_DKC2_ROOM_76      ; Lockjaw's Locker BR 1
+	level Room077, $07, SONG_DKC2_ROOM_77      ; WR
+	level Room078, $00, SONG_DKC2_ROOM_78      ; Topsail Trouble BR 1
+	level Room079, $00, SONG_DKC2_ROOM_79      ; BR 2
 
 IF !DEF(DKC2_OBJECTS)
-; No objects yet: one list for all rooms
+; No objects yet: one empty list for all rooms
 DKC2_LevelObjects_Room001::
 DKC2_LevelObjects_Room002::
 DKC2_LevelObjects_Room003::
 DKC2_LevelObjects_Room004::
 DKC2_LevelObjects_Room005::
 DKC2_LevelObjects_Room006::
+DKC2_LevelObjects_Room065::
+DKC2_LevelObjects_Room066::
+DKC2_LevelObjects_Room067::
+DKC2_LevelObjects_Room069::
+DKC2_LevelObjects_Room070::
+DKC2_LevelObjects_Room071::
+DKC2_LevelObjects_Room072::
+DKC2_LevelObjects_Room073::
+DKC2_LevelObjects_Room074::
+DKC2_LevelObjects_Room075::
+DKC2_LevelObjects_Room076::
+DKC2_LevelObjects_Room077::
+DKC2_LevelObjects_Room078::
+DKC2_LevelObjects_Room079::
 	db 0
 ENDC
+
+SECTION "DKC2 level maps", ROMX[$4000], BANK[LEVEL_MAP_BANK]
+INCLUDE "build/gen/levels/levels_maps.inc"
 
 INCLUDE "build/gen/levels/levels_banks.inc"

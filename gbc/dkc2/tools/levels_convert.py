@@ -4,7 +4,7 @@
 Writes to outdir (docs/levels.md describes the formats):
   bank_BB.bin                                   contents of the ROM banks with tiles, blocks and terrain
   map_NNN_K.lz                                  map layers: block low byte, block high byte, terrain
-  levels_rooms.inc                              everything else: palettes, map headers, camera regions, entrances
+  levels_rooms.inc, levels_maps.inc             everything else: palettes, map headers, camera regions, starts; packed maps
   room_NNN.json                                 the room for other converters: sizes, starts, zones, ground
   check_NNN.png                                 the level as it will look, with its ground drawn in, to look at
 """
@@ -24,7 +24,7 @@ from levels_gba import Rom, Room  # noqa: E402
 from lzcomp import compress  # noqa: E402
 
 BANK = 0x4000
-RUNS = [(0xCD, 0xDF), (0x76, 0x7F)]     # banks for tiles, blocks and terrain
+RUNS = [(0xCD, 0xDF), (0x76, 0x7E)]     # banks for tiles, blocks and terrain
 SCALE = 2 / 3
 WINDOW = 24, 21                         # tiles kept in VRAM around the screen (levels.inc)
 PLACES = 255                            # VRAM tiles for them in each VRAM bank
@@ -137,7 +137,7 @@ class Level:
             n = len(self.types)
             self.terrain, self.types, worst = ground.fewer_types(self.terrain, self.types, 255)
             print("room %d: %d terrain types made 255, heights off by up to %d" % (self.n, n, worst))
-        size = min(self.height, -(-self.room.height * 2 // 3))
+        size = min(self.height, max(-(-self.room.height * 2 // 3), picture.SCREEN))
         if self.flags:
             t = b = 0
             if self.room.camera:
@@ -206,7 +206,7 @@ class Level:
         return {
             "room": self.n, "name": self.room.name, "scale": [2, 3],
             "size": [self.width, self.height], "used": [gbc(self.room.width), gbc(self.room.height)],
-            "blocks": [self.width // 32, self.height // 32], "vertical_map": bool(self.flags),
+            "blocks": [self.width // 32, self.height // 32], "vertical_map": bool(self.flags), "block_map": (self.block_map + self.block_base).tolist(),
             "entries": {str(k): {"x": v[0], "y": v[1], "facing": v[2]} for k, v in ents.items()},
             "camera_regions": [dict(zip(("left", "right", "top", "bottom"), r)) for r in self.regions],
             "zones": zones,
@@ -296,6 +296,7 @@ def main():
     for lv in levels:
         tile_bank, tile_at = space.put(lv.tiles, 16, "tiles of room %d" % lv.n)
         block_bank, block_at = space.put(lv.blocks, 32, "blocks of room %d" % lv.n)
+        lv.block_base = block_at // 32
         name = "Room%03d" % lv.n
         for k, m in enumerate(lv.layers(block_at // 32, [lv.bank[t] for t in lv.types])):
             open(os.path.join(out, "map_%03d_%d.lz" % (lv.n, k)), "wb").write(m)
@@ -342,7 +343,8 @@ def main():
                                  len(lv.types), len(lv.regions), sum(os.path.getsize(os.path.join(
                                      out, "map_%03d_%d.lz" % (lv.n, k))) for k in range(3))))
     open(os.path.join(out, "levels_banks.inc"), "w").write("\n".join(space.write(out)))
-    open(os.path.join(out, "levels_rooms.inc"), "w").write("\n".join(text + maps))
+    open(os.path.join(out, "levels_rooms.inc"), "w").write("\n".join(text))
+    open(os.path.join(out, "levels_maps.inc"), "w").write("\n".join(maps))
     for first, buf, banks in space.runs:
         print("banks $%02x-: %.1f of %d used" % (first, len(buf) / BANK, banks))
 
