@@ -460,7 +460,7 @@ ShellMenu_IsFileUsed:
 	push hl
 	add a, a
 	add a, a
-	add a, LOW(wFileSummaries + $41)
+	add a, LOW(wFileSummaries + $01)
 	ld l, a
 	ld h, HIGH(wFileSummaries)
 	bit 7, [hl]
@@ -618,7 +618,7 @@ ShellMenu_DrawFiles:
 	ld a, b
 	add a, a
 	add a, a
-	add a, LOW(wFileSummaries + $42)
+	add a, LOW(wFileSummaries + $02)
 	ld c, a
 	ld b, HIGH(wFileSummaries)
 	ld a, [bc]                                 ; hours
