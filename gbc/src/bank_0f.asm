@@ -1401,6 +1401,18 @@ LevelFlagBits::
 	db 0, 0, 1, 7, 15, 2, 8, 0, 0, 3, 4, 11, 14, 12, 9, 0, 0, 5, 13, 17, 6, 16, 10, 0, 201 ; save flag bit by level (Save_ComputeSummaries at $4830 area)
 
 Save_CountCompletion::
+IF DEF(DKC2)
+	push af                                    ; the file, 0 to 2
+	ld e, a
+	rst_farcall Dkc2_CountCompletion
+	pop af
+	rrca
+	rrca
+	ld l, a
+	ld h, HIGH(sSaveFile0)
+	ret
+	ds 70 - (@ - Save_CountCompletion)
+ELSE
 	rrca
 	rrca
 	inc a
@@ -1447,6 +1459,7 @@ Save_CountCompletion::
 	set 7, d
 .return:
 	ret
+ENDC
 
 
 AddCarryBCD::
