@@ -1,0 +1,54 @@
+; Levels made from DKC2's rooms: RAM and constants (docs/levels.md).
+IF !DEF(DKC2_LEVELS_INC)
+DEF DKC2_LEVELS_INC EQU 1
+
+; Level table, entrances, descriptors, map headers, BG palettes and camera regions are all in this bank (levels_data.asm).
+; In the first game they are in banks $04, $80 and $06.
+DEF LEVEL_DATA_BANK    EQU $cc
+DEF LEVEL_PALETTE_BANK EQU LEVEL_DATA_BANK
+DEF CAMERA_REGION_BANK EQU LEVEL_DATA_BANK
+DEF LEVEL_TABLE        EQUS "DKC2_LevelTable"
+
+; The part of the map that is loaded: a window of 24x21 tiles around the screen. Every tile in it has its own place in
+; VRAM, so a room may use up to 4095 tiles.
+DEF WINDOW_W EQU 24
+DEF WINDOW_H EQU 21
+
+; What the engine kept in wMapColumnBuffer and wMapRowBuffer ($c380-$c3ff) is replaced by:
+DEF wEdgeColumn    EQU $c380 ; (42 bytes) tile and attribute of each cell of the column to write in VBlank
+DEF wEdgeRow       EQU $c3ac ; (48 bytes) the same for the row
+DEF wEdgeColumnX   EQU $c3dc ; BG map column to write, $ff = none
+DEF wEdgeColumnY   EQU $c3dd ; BG map row it starts at
+DEF wEdgeRowX      EQU $c3de ; BG map column the row starts at
+DEF wEdgeRowY      EQU $c3df ; BG map row to write, $ff = none
+DEF wWindowX       EQU $c3e0 ; (2 bytes) first tile column of the window
+DEF wWindowY       EQU $c3e2 ; (2 bytes) first tile row
+DEF wWalkX         EQU $c3e4 ; (2 bytes) WalkCells: next cell
+DEF wWalkY         EQU $c3e6 ; (2 bytes)
+DEF wWalkStep      EQU $c3e8 ; 2 = to the right, 8 = down
+DEF wWalkMask      EQU $c3e9 ; bits of the block pointer that show a step left the block: 6 or $18
+DEF wWalkCount     EQU $c3ea ; cells left
+DEF wWalkRelease   EQU $c3eb ; 0 = take tiles into VRAM, 1 = let them go
+DEF wEdgePointer   EQU $c3ec ; low byte of where the next cell goes (page $c3)
+DEF wRoomTileBank  EQU $c3ed ; first ROM bank of the room's tiles
+DEF wRoomTileBase  EQU $c3ee ; (2 bytes) the room's tile 0, counted from the start of that bank (0-1023)
+DEF wFreeHead      EQU $c3f0 ; (2 bytes) per VRAM bank: next entry to take from wFreeTiles
+DEF wFreeTail      EQU $c3f2 ; (2 bytes) next entry to fill
+DEF wUploadHead    EQU $c3f4 ; (2 bytes) the same for wUploads
+DEF wUploadTail    EQU $c3f6 ; (2 bytes)
+DEF wWalkCell      EQU $c3f8 ; (3 bytes) SetMapCell: tile position of the block, x (word) and y
+DEF wPatchBlock    EQU $c3fc ; (2 bytes) SetMapCell: new block
+
+; WRAM bank 5
+DEF wTilePlace     EQU $d000 ; (4096 bytes) per tile of the room: its number in VRAM, 0 = not there. Odd tiles are in VRAM
+                             ; bank 1, even ones in bank 0
+; WRAM bank 6: two pages each, for VRAM bank 0 and 1, one byte per VRAM tile
+DEF wTileUses      EQU $d000 ; cells of the window that show it; stays at $ff once it gets there
+DEF wTileOwnerLow  EQU $d200 ; which tile of the room it holds
+DEF wTileOwnerHigh EQU $d400 ; bits 0-3: high bits of that; bit 7: is in wFreeTiles
+DEF wFreeTiles     EQU $d600 ; ring of VRAM tiles that nothing shows, longest unused first
+DEF wUploads       EQU $d800 ; ring of tiles to copy: ROM bank, source high, source low | target low >> 4, target high
+
+DEF WRAM_TILE_PLACES EQU 5
+DEF WRAM_TILE_LISTS  EQU 6
+ENDC
