@@ -30,6 +30,7 @@ Dkc2_ReadTileCount:
 .got_count:
 	and $3f
 	ld b, a
+	ld [wSentCount], a ; dkc2/objects_draw.inc
 	ret
 
 
