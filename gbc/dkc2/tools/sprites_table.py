@@ -202,6 +202,8 @@ DIDDY = {
     # on a hanging rope, and along it hand over hand
     "HangRope": "h:KONG_ROPE s:6 at:0,3 | 25:0",
     "HangRopeMove": "h:KONG_ROPE s:3 at:0,3 | 26:0-17",
+    # in an updraught
+    "Float": "h:KONG_JUMP s:2 35:0-3 s:3 | 36:0-7", "FloatEnd": "h:KONG_JUMP s:2 35:3-0 ! | 35:0",
     # with Dixie on the shoulders; she is an object of her own, in front of him
     "TeamUp": "h:KONG_TEAM s:5 37:0-2 ! | 38:3",
     "TeamIdle": "h:KONG_TEAM s:9 | 38:3-5,4",
@@ -253,6 +255,7 @@ DIXIE = {
     "RopesClimb": "h:KONG_ROPE s:3 at:1,15 | 16:0-7",
     "HangRope": "h:KONG_ROPE s:6 at:0,3 | 26:0-4,3-1",
     "HangRopeMove": "h:KONG_ROPE s:3 at:0,3 | 27:0-15",
+    "Float": "h:KONG_JUMP s:2 34:0-3 s:3 | 35:0-7", "FloatEnd": "h:KONG_JUMP s:2 34:3-0 ! | 34:0",
     "TeamUp": "h:KONG_TEAM s:5 36:0-2 ! | 37:4",
     "TeamIdle": "h:KONG_TEAM s:9 | 37:4-6,5",
     "TeamWalk": "h:KONG_TEAM s:3 | 37:0-5 ! 37:6-10",

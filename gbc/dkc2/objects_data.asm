@@ -197,6 +197,12 @@ Init_PuftupPatrol::
 	obj_handler Dkc2_PuftupPatrol
 	obj_end
 
+; D2_B = 1: large to the right, 0: to the left
+Init_PuftupSwims::
+	obj_include Init_Puftup
+	obj_handler Dkc2_PuftupSwims
+	obj_end
+
 Init_PuftupRise::
 	obj_include Init_Puftup
 	obj_handler Dkc2_PuftupRise
@@ -670,6 +676,14 @@ Init_DiddyBarrel::
 Init_DixieBarrel::
 	obj_include Init_DiddyBarrel
 	obj_byte KONGBARREL_DIXIE, 1
+	obj_end
+
+; ---- World 6 (dkc2/objects_world6.asm)
+
+; D2_A = the path
+Init_ShuriPath::
+	obj_include Init_Shuri
+	obj_handler W6_FollowPath
 	obj_end
 
 ; ---- bananas: the word at $34 = the group (objects_bananas.asm)

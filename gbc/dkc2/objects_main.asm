@@ -1297,7 +1297,7 @@ Dkc2_FlyerFacingPlayer::
 	call DespawnIfOutOfRange
 	jp NextObject
 
-Dkc2_Fly:
+Dkc2_Fly::
 	field OBJ_TARGET_XVEL
 	ld a, [hli]
 	or [hl]
