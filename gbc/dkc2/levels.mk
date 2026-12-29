@@ -1,7 +1,8 @@
 # DKC2's levels: tiles, maps, ground (docs/levels.md)
-# Worlds 1 and 2: six levels each, then their bonus and warp rooms
+# Worlds 1 to 3: six levels each, seven in world 3, then their bonus and warp rooms
 LEVELS_ROOMS := 1 2 3 4 5 6 65 66 67 68 69 70 71 72 73 74 75 76 77 78 79 80 \
-	7 8 9 10 11 12 81 82 83 84 85 86 87 88 89 90 91 92 93 94 95 167 211
+	7 8 9 10 11 12 81 82 83 84 85 86 87 88 89 90 91 92 93 94 95 167 211 \
+	13 14 15 16 17 18 19 96 97 98 99 100 101 102 103 104 105 106 107 108 168
 LEVELS_STAMP := build/gen/levels/.stamp
 DKC2_STAMPS += $(LEVELS_STAMP)
 
@@ -19,6 +20,8 @@ $(LEVELS_CONFIG): levels-config
 	@$(if $(LEVELS_8MIB),echo 'DEF LEVELS_8MIB EQU 1' >> $@.new,true)
 	@cmp -s $@.new $@ && rm $@.new || mv $@.new $@
 
+# the stamp has the time of the start: what is edited while this runs is newer
 $(LEVELS_STAMP): $(wildcard dkc2/tools/levels_*.py) dkc2/levels.mk tools/lzcomp.py tools/leveldata.py $(LEVELS_CONFIG) | $(GBA_ROM)
+	@touch $@.new
 	$(PYTHON) dkc2/tools/levels_convert.py $(@D) $(LEVELS_ROOMS) $(if $(LEVELS_8MIB),--8mib)
-	@touch $@
+	@mv $@.new $@

@@ -1,6 +1,8 @@
 """Turns GBA rooms into Game Boy Color tiles: one flat picture per room, 8 palettes of 4 colours for it, and 8x8 tiles."""
 import numpy as np
 
+from sprites_lib import Gba
+
 # Colours are compared as brightness and two colour differences (blue, red), with these weights.
 SEE = (np.array([[0.30, 0.59, 0.11], [-0.17, -0.33, 0.50], [0.50, -0.42, -0.08]]) * [[2.0], [1.7], [2.2]]).T.astype(np.float32)
 UNSEE = np.linalg.inv(SEE)
@@ -37,6 +39,54 @@ def hold(layers, h, w):
     return repeat(np.clip(p, 0, 255).astype(np.uint8), h, w)
 
 
+def galleon(layers, h, w):
+    """Glimmer's Galleon: the same planks with lanterns, one every 72 pixels, without the colour of the water (levels_convert.py,
+    galleon)."""
+    layer = layers[219]
+    p = layer.rgb[:240, :288].copy()
+    p[~layer.mask[:240, :288]] = PORTHOLE
+    return repeat(p, h, w)
+
+
+def few_tones(pic, mask, n):
+    """Paints pic with n colours of its own, those that lie best among all in mask"""
+    px = pic[mask].astype(np.float32) @ SEE
+    some = np.random.default_rng(1).choice(len(px), 4000)
+    c = np.percentile(px, np.arange(n) * 100 // max(n - 1, 1), 0).astype(np.float32)
+    for _ in range(20):
+        i = nearest(px[some], c)[0]
+        c = np.stack([px[some][i == k].mean(0) if (i == k).any() else c[k] for k in range(n)])
+    out = pic.copy()
+    out[mask] = np.clip((c @ UNSEE)[nearest(px, c)[0]], 0, 255)
+    return out
+
+
+def forest(layers, h, w):
+    """The bayou: trees in the mist, and dark trunks before them. On the GBA they move at a quarter and at half of the
+    speed; here they are one picture that repeats every 336 pixels. That is the width of the trunks. The far picture is
+    264 wide, so half of that and its reflection are used."""
+    far, near = layers[223], layers[210]
+    x = np.arange(336)
+    x = np.minimum(x, 335 - x)
+    y = np.arange(h) - h
+    # their last lines are at the bottom when the view is, and upwards they go on mirrored
+    at = np.where(y + 216 < 0, -1 - (y + 216), y + 216)
+    # the mist has many soft tones: with only 4 colours in a tile that would show as squares
+    out = few_tones(far.rgb, far.mask, 4)[at][:, x]
+    at = np.where(y + 244 < 0, -1 - (y + 244), y + 244)
+    mask = near.mask[at]
+    out[mask] = near.rgb[at][mask]
+    return repeat(out, h, w)
+
+
+def brambles(layers, h, w):
+    """Sky and a thicket of brambles before it; both repeat every 264 pixels both ways."""
+    out = layers[221].rgb[:264, :264].copy()
+    mask = layers[215].mask
+    out[mask] = layers[215].rgb[mask]
+    return repeat(out, h, w)
+
+
 def crystals(layers, h, w):
     """The mine shafts' wall repeats every 192 pixels both ways."""
     return repeat(layers[225].rgb[:192, :192], h, w)
@@ -70,27 +120,95 @@ SKY_TOP = 120   # the line of the room where the first line of the GBA's sky goe
 LAVA_EDGE = 96
 SKY = 189, 90, 41
 # what goes behind the playfield, by the number of a layer's map (archive type 3): function to call with all layers
-BACKDROPS = {222: sky_and_sea, 229: clouds, 219: hold, 225: crystals, 214: volcano}
+BACKDROPS = {222: sky_and_sea, 229: clouds, 219: hold, 225: crystals, 214: volcano, 210: forest, 215: brambles}
+# actors that are too large to be made of sprites here: they become part of the picture. Class -> their sprite banks,
+# from back to front. 72: the plants of Krockhead Klamber that one climbs
+SCENERY = {72: (335, 334)}
+SPRITES = Gba()
+# the rooms of Glimmer's Galleon have this palette
+GALLEON_PALETTE = 0x165
+PORTHOLE = 100, 215, 160
 
 
 def flat_picture(room):
-    """The room as RGB 0-31 (h, w, 3), and which pixels stand in front of the sprites. The size is rounded up to whole
-    32-pixel blocks."""
+    """The room as RGB 0-31 (h, w, 3), which pixels stand in front of the sprites, and which belong to the playfield, not
+    to the background. The size is rounded up to whole 32-pixel blocks."""
     hh, ww = (room.height + 31) // 32 * 32, (room.width + 31) // 32 * 32
     fields = [x for x in room.layers if x.present and x.ratio == 1 and not x.flags & 0x40]
-    out, front = np.zeros((hh, ww, 3), np.uint8), np.zeros((hh, ww), bool)
+    out, front, own = np.zeros((hh, ww, 3), np.uint8), np.zeros((hh, ww), bool), np.zeros((hh, ww), bool)
     behind = {x.map: x for x in room.layers if x.present and x not in fields}
     for number in behind:
         if number in BACKDROPS:
-            out = BACKDROPS[number](behind, hh, ww).copy()
+            paint_it = galleon if room.palette_id == GALLEON_PALETTE else BACKDROPS[number]
+            low = room.height if number == 210 else hh
+            out[:low] = paint_it(behind, low, ww)
     low = max(f.priority for f in fields)
     for lay in sorted(fields, key=lambda x: (-x.priority, -x.index)):
         a, b = min(hh, lay.mask.shape[0]), min(ww, lay.mask.shape[1])
         m = lay.mask[:a, :b]
         out[:a, :b][m] = lay.rgb[:a, :b][m]
+        own[:a, :b] |= m
         if lay.priority < low:
             front[:a, :b] |= m
-    return np.round(out / 255 * 31).astype(np.uint8), front
+    for actor in room.actors:
+        for bank in SCENERY.get(actor["class"], ()):
+            colours = SPRITES.palette(SPRITES.bank(bank)[1])
+            for (x, y), v in SPRITES.pixels(bank, 0, 0).items():
+                x, y = actor["x"] + x, actor["y"] + y
+                if 0 <= x < ww and 0 <= y < hh:
+                    out[y, x], own[y, x] = [c * 255 // 31 for c in colours[v]], True
+    return np.round(out / 255 * 31).astype(np.uint8), front, own
+
+
+def fewer_edges(cells, own, most):
+    """cells: (n, 64, 3), own: (n, 64), the pixels of the playfield. A tile at the edge of the playfield is there once for
+    every part of the background behind it. This makes them fewer, so that there are at most `most` different cells: of
+    those that show the same of the playfield, some get the background of another one that looks alike. It is an edge
+    already, so that shows less than changing the playfield."""
+    look = cells.astype(np.float32) @ SEE
+    shown = np.where(own[..., None], cells, 255).reshape(len(cells), -1)
+    mixed = own.any(1) & ~own.all(1)
+    rest = len(np.unique(cells[~mixed].reshape(-1, 192), axis=0))
+    at = np.flatnonzero(mixed)
+    kinds, first, number, count = np.unique(np.concatenate([shown[at], cells[at].reshape(len(at), -1)], 1), axis=0,
+                                            return_index=True, return_inverse=True, return_counts=True)
+    first, number = at[first], number.ravel()
+    group = np.unique(kinds[:, :192], axis=0, return_inverse=True)[1].ravel()
+    order = np.lexsort((-count, group))
+    ends = np.flatnonzero(np.diff(group[order])) + 1
+    groups = np.split(order, ends)
+    far = []
+    for g in groups:            # how unlike two of a group are: per pixel of the background, its average counts more
+        v, free = look[first[g]], ~own[first[g[0]]]
+        v = v[:, free].reshape(len(g), -1, 3)
+        d = ((v[:, None] - v[None]) ** 2).sum(-1).mean(-1) if len(g) < 400 else np.stack(
+            [((v - x) ** 2).sum(-1).mean(-1) for x in v])
+        m = v.mean(1)
+        far.append((d + MEAN * ((m[:, None] - m[None]) ** 2).sum(-1)) * free.mean())
+
+    def choose(limit):
+        out = np.arange(len(kinds))
+        for g, d in zip(groups, far):
+            kept = []
+            for i in range(len(g)):
+                j = kept[d[i, kept].argmin()] if kept else i
+                if j != i and d[i, j] < limit:
+                    out[g[i]] = g[j]
+                else:
+                    kept.append(i)
+        return out
+    low, high = 0.0, 1.0
+    while rest + len(np.unique(choose(high))) > most:
+        low, high = high, high * 2
+        if high > 1e6:
+            raise SystemExit("%d different tiles, %d of them at edges: no way to make them %d" % (
+                rest + len(kinds), len(kinds), most))
+    for _ in range(7):
+        mid = (low + high) / 2
+        low, high = (mid, high) if rest + len(np.unique(choose(mid))) > most else (low, mid)
+    out = cells.copy()
+    out[at] = cells[first[choose(high)[number]]]
+    return out, high
 
 
 # ------------------------------------------------------------------ palettes

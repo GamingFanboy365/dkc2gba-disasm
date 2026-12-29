@@ -34,18 +34,6 @@ Dkc2_IsStoodOn:
 	cp $06
 	ret
 
-; YVEL and its target = de
-Dkc2_SetYVel:
-	field OBJ_YVEL
-	ld a, e
-	ld [hli], a
-	ld [hl], d
-	field OBJ_TARGET_YVEL
-	ld a, e
-	ld [hli], a
-	ld [hl], d
-	ret
-
 ; Up and down by 3 pixels in 128 frames. GBA: SineOffset_Apply.
 Dkc2_Sway:
 	ld a, [wFrameCounter]
@@ -91,6 +79,19 @@ Dkc2_TouchKlampon::
 	call Dkc2_GetPlayerHit
 	cp HIT_ROLL
 	jp nz, Dkc2_TouchSoftEnemy
+	rst_farcall HurtPlayer
+	ret
+
+; Spiny: the other way round, a jump on it hurts. GBA: contact group $56.
+Dkc2_TouchSpiny::
+	call Dkc2_IsHitForSure
+	jp nz, Dkc2_HitByObject
+	ld a, [wPlayer + PLAYER_ANIMAL]
+	or a
+	jp nz, Dkc2_TouchSoftEnemy
+	call Dkc2_GetPlayerHit
+	cp HIT_ROLL
+	jp z, Dkc2_TouchSoftEnemy
 	rst_farcall HurtPlayer
 	ret
 
@@ -356,20 +357,6 @@ Dkc2_Balloon::
 	call AnimateObject
 	call DespawnIfOutOfRange
 	jp NextObject
-
-Dkc2_GetX:
-	field OBJ_X
-	ld a, [hli]
-	ld d, [hl]
-	ld e, a
-	ret
-
-Dkc2_SetTargetXVel:
-	field OBJ_TARGET_XVEL
-	ld a, e
-	ld [hli], a
-	ld [hl], d
-	ret
 
 ; carry = the balloon touches the steam of a jet that is there
 Dkc2_IsOverSteam:
@@ -921,6 +908,11 @@ Dkc2_Kannon_Single:: ; one
 .next:
 	db 244
 	kannon_loop .next
+Dkc2_Kannon_Quick:: ; one, sooner
+	db 45
+.next:
+	db 124
+	kannon_loop .next
 Dkc2_Kannon_Three:: ; three quickly
 	db 45
 .next:
@@ -1247,92 +1239,6 @@ Dkc2_NeckyAhead:
 
 
 ; ---------------------------------------------------------------------------
-; Zinger that flies in a circle around its place: D2_A = angle (word, a turn is
-; $10000), D2_B = speed, 32 pixels away from it as the only one there is.
-; GBA: Motion_UpdatePatrol, type 4.
-Dkc2_ZingerCircle::
-	; back to the middle
-	call Dkc2_CircleOffset
-	call Dkc2_SubtractOffset
-	field D2_B
-	ld a, [hli]
-	ld d, [hl]
-	ld e, a
-	field D2_A
-	ld a, [hl]
-	add a, e
-	ld [hli], a
-	ld a, [hl]
-	adc a, d
-	ld [hl], a
-	call Dkc2_CircleOffset
-	field OBJ_X
-	ld a, e
-	call Dkc2_AddSigned
-	field OBJ_Y
-	ld a, d
-	call Dkc2_AddSigned
-	call Dkc2_FacePlayer
-	jp Dkc2_NeckyDraw
-
-Dkc2_SubtractOffset:
-	xor a
-	sub e
-	push de
-	field OBJ_X
-	call Dkc2_AddSigned
-	pop de
-	xor a
-	sub d
-	field OBJ_Y
-; [hl] (word) += a (signed); keeps de
-Dkc2_AddSigned:
-	push de
-	ld e, a
-	rlca
-	sbc a, a
-	ld d, a
-	ld a, [hl]
-	add a, e
-	ld [hli], a
-	ld a, [hl]
-	adc a, d
-	ld [hl], a
-	pop de
-	ret
-
-; e = x, d = y of the point D2_A: 0 is the top, then clockwise
-Dkc2_CircleOffset:
-	field D2_A + 1
-	ld a, [hl]
-	push af
-	call .sine
-	ld e, a
-	pop af
-	sub 64 ; -cos(a) = sin(a - 90 degrees)
-	call .sine
-	ld d, a
-	ret
-
-.sine:
-	rrca
-	rrca
-	and $3f
-	add a, LOW(.table)
-	ld l, a
-	adc a, HIGH(.table)
-	sub l
-	ld h, a
-	ld a, [hl]
-	ret
-
-.table: ; 32 * sin
-FOR I, 64
-	db ROUND(MUL(32.0, SIN(I * 1.0 / 64))) >> 16
-ENDR
-
-
-; ---------------------------------------------------------------------------
 ; Clapper: a seal. When a Kong jumps on him he throws him up and blows the
 ; water cool for D2_A frames (levels_water.asm, wWaterCool).
 ; D2_B = 0: throws to the left, 1: to the right.
@@ -1432,6 +1338,8 @@ Dkc2_TouchKongBarrel::
 	xor [hl]
 	rrca
 	ret c
+; The player gets into barrel cannon bc, which goes on in bank $08.
+Dkc2_EnterCannon::
 	ld a, $5e
 	ld [wSFXQueue + 3], a
 	field OBJ_HANDLER

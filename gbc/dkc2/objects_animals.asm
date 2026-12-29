@@ -821,7 +821,10 @@ Dkc2_TouchAnimal::
 	ld a, [wPlayer + PLAYER_STATE]
 	rlca
 	ret c
-	; from above, and not rolling; Enguarde from any side
+	; from above, and not rolling; Enguarde and barrels from any side
+	field ANIMAL_OPEN
+	bit 1, [hl]
+	jr nz, .open
 	field D2_B
 	ld a, [hl]
 	cp $28
@@ -845,10 +848,19 @@ Dkc2_TouchAnimal::
 	set_byte D2_TIMER, 1
 	field ANIMAL_OPEN
 	ld a, [hl]
-	or a
-	jr z, .frozen
+	bit 1, a
+	jr nz, .in_barrel
+	rrca
+	jr nc, .frozen
 	set_byte D2_TIMER, 24
 	new_anim OBJGFX_CRATE_OPEN
+	jr .frozen
+
+.in_barrel:
+	set_byte D2_TIMER, BARREL_SHAKES
+	ld a, $5e
+	ld [wSFXQueue + 3], a
+
 .frozen:
 	; everything else waits
 	ldh a, [hObjectRunMask]
@@ -867,10 +879,39 @@ Dkc2_TouchAnimal::
 	pop bc
 	ret
 
+DEF BARREL_SHAKES EQU 90 ; GBA: AnimalBarrel_StateShake
+
 Dkc2_AnimalOpens::
 	field D2_TIMER
 	dec [hl]
 	jr z, .opened
+	; a barrel shakes a pixel to both sides
+	field ANIMAL_OPEN
+	bit 1, [hl]
+	jr z, .no_barrel
+	field D2_TIMER
+	ld a, [hl]
+	and $03
+	cp 2 ; 3 and 1: to the right and back
+	jr z, .no_barrel
+	or a
+	jr z, .no_barrel
+	field OBJ_X
+	dec a
+	jr z, .back
+	inc [hl]
+	jr nz, .no_barrel
+	inc l
+	inc [hl]
+	jr .no_barrel
+
+.back:
+	ld a, [hl]
+	sub 1
+	ld [hli], a
+	jr nc, .no_barrel
+	dec [hl]
+.no_barrel:
 	call AnimateObject
 	jp NextObject
 

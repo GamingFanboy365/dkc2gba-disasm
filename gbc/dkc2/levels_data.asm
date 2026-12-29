@@ -30,6 +30,22 @@ ELSE
 DEF STAR_BARREL_ENTRY EQU 0
 ENDC
 
+; The objects of the rooms, DKC2_LevelObjects_RoomNNN. What they point to is in dkc2/objects_data.asm
+SECTION "DKC2 level objects", ROMX, BANK[$a2]
+INCLUDE "build/gen/objects/lists.inc"
+; Rooms whose objects are not made yet (dkc2/tools/objects_convert.py, ROOMS) get a list without any. This stands before all
+; that names the lists, or DEF would take that for the label.
+MACRO no_objects_yet
+	REPT _NARG
+		IF !DEF(DKC2_LevelObjects_Room\1)
+DKC2_LevelObjects_Room\1::
+			db 0
+		ENDC
+		SHIFT
+	ENDR
+ENDM
+	; no_objects_yet 020, ... (none at the moment)
+
 SECTION "DKC2 level data", ROMX[$4000], BANK[LEVEL_DATA_BANK]
 
 ; By level number: where it starts, and where it starts once the star barrel was reached. Levels that are not made yet lead
@@ -53,7 +69,13 @@ ENDM
 	level_number $03, Room005 ; Topsail Trouble
 	level_number $04, Room003 ; Gangplank Galley
 	level_number $05, Room009 ; Lava Lagoon
+	level_number $06, Room013 ; Barrel Bayou
+	level_number $07, Room014 ; Glimmer's Galleon
+	level_number $08, Room015 ; Krockhead Klamber
+	level_number $09, Room016 ; Rattle Battle
+	level_number $0a, Room017 ; Slime Climb
 	level_number $0c, Room007 ; Hot-Head Hop
+	level_number $0d, Room018 ; Bramble Blast
 	level_number $0e, Room010 ; Red-Hot Ride
 	level_number $10, Room008 ; Kannon's Klaim
 	level_number $13, Room004 ; Lockjaw's Locker
@@ -61,6 +83,7 @@ ENDM
 	level_number $21, Room001 ; Pirate Panic
 	level_number $23, Room006, "BOSS" ; Krow's Nest
 	level_number $24, Room012, "BOSS" ; Kleever's Kiln
+	level_number $25, Room019, "BOSS" ; Kudgel's Kontest
 	level_number $29, Room001 ; the last number the first game has
 
 INCLUDE "build/gen/levels/levels_rooms.inc"
@@ -94,6 +117,13 @@ INCLUDE "dkc2/levels_left_out.inc"
 	level Room010, $00, SONG_DKC2_ROOM_10
 	level Room011, $00, SONG_DKC2_ROOM_11
 	level Room012, $00, SONG_DKC2_ROOM_12, $20
+	level Room013, $00, SONG_DKC2_ROOM_13
+	level Room014, $07, SONG_DKC2_ROOM_14
+	level Room015, $00, SONG_DKC2_ROOM_15
+	level Room016, $00, SONG_DKC2_ROOM_16
+	level Room017, $00, SONG_DKC2_ROOM_17
+	level Room018, $00, SONG_DKC2_ROOM_18
+	level Room019, $00, SONG_DKC2_ROOM_19, $20
 	; World 1's bonus rooms (BR) and warp rooms (WR). No level number leads to them: their entrances do.
 	; $80 in the kind of a bonus room: who is hurt or falls out goes back to the level
 	level Room065, $80, SONG_DKC2_ROOM_65      ; Pirate Panic BR 1
@@ -128,6 +158,21 @@ INCLUDE "dkc2/levels_left_out.inc"
 	level Room093, $80, SONG_DKC2_ROOM_93      ; BR 2
 	level Room094, $80, SONG_DKC2_ROOM_94      ; BR 3
 	level Room095, $00, SONG_DKC2_ROOM_95      ; WR
+	; World 3's
+	level Room096, $80, SONG_DKC2_ROOM_96      ; Barrel Bayou BR 2
+	level Room097, $80, SONG_DKC2_ROOM_97      ; BR 1
+	level Room098, $87, SONG_DKC2_ROOM_98      ; Glimmer's Galleon BR 1
+	level Room099, $87, SONG_DKC2_ROOM_99      ; BR 2
+	level Room100, $80, SONG_DKC2_ROOM_100     ; Krockhead Klamber BR 1
+	level Room101, $80, SONG_DKC2_ROOM_101     ; Rattle Battle BR 1
+	level Room102, $00, SONG_DKC2_ROOM_102     ; the room where the Kongs become Rattly
+	level Room103, $80, SONG_DKC2_ROOM_103     ; BR 2
+	level Room104, $80, SONG_DKC2_ROOM_104     ; BR 3
+	level Room105, $80, SONG_DKC2_ROOM_105     ; Slime Climb BR 1
+	level Room106, $80, SONG_DKC2_ROOM_106     ; BR 2
+	level Room107, $80, SONG_DKC2_ROOM_107     ; Bramble Blast BR 1
+	level Room108, $80, SONG_DKC2_ROOM_108     ; BR 2
+	level Room168, $00, SONG_DKC2_ROOM_168     ; the deck where Glimmer's Galleon ends
 	level Room167, $80, SONG_DKC2_ROOM_167     ; Hot-Head Hop BR 3
 	level Room211, $80, SONG_DKC2_ROOM_211     ; Kannon's Klaim BR 2
 
@@ -137,7 +182,3 @@ INCLUDE "build/gen/objects/ways_back.inc"
 ENDC
 
 INCLUDE "build/gen/levels/levels_banks.inc"
-
-; The objects of the rooms, DKC2_LevelObjects_RoomNNN. What they point to is in dkc2/objects_data.asm
-SECTION "DKC2 level objects", ROMX, BANK[$a2]
-INCLUDE "build/gen/objects/lists.inc"

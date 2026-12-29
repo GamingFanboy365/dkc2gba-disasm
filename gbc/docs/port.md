@@ -78,7 +78,7 @@ World 3, Krem Quay:
 
 | Banks | Used by |
 |---|---|
-| `$CC`-`$DF`, `$76`-`$7D`, `$81`-`$8A`, `$90`-`$9F`, `$A4`-`$AE`, `$B0`-`$CB`, `$E0`-`$EB` | levels: tiles, blocks, terrain, maps, palettes. All from `$81` on but `$CC`-`$DF` were the first game's levels |
+| `$CC`-`$DF`, `$76`-`$7D`, `$81`-`$8A`, `$90`-`$9F`, `$A4`-`$AE`, `$B0`-`$CB`, `$E6`-`$EB` | levels: tiles, blocks, terrain, maps, palettes. All from `$81` on but `$CC`-`$DF` were the first game's levels |
 | `$A2` | the rooms' lists of objects |
 | `$EC` | tiles of the maps of World 2 and 3; the rest is kept for more maps |
 | `$A1`, `$8B`, the end of `$02` | the pictures before the bonus rooms |

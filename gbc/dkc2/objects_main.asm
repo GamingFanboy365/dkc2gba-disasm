@@ -39,6 +39,10 @@ ENDM
 	enemy_anims PUFTUP
 	enemy_anims KANNON
 	enemy_anims MININECKY
+	enemy_anims KUTLASS
+	enemy_anims SPINY
+	enemy_anims KLOAK
+	enemy_anims FROG
 
 ; OBJ_ANIM = script a / 2 of the object's class (0 walk, 2 turn, 4 defeated).
 ; Zero flag set if there is none; then nothing changes.
@@ -57,17 +61,11 @@ Dkc2_SetClassAnim::
 	ld e, a
 	or d
 	ret z
-; OBJ_ANIM = de, from its first command on.
-Dkc2_SetAnim::
-	field OBJ_ANIM
-	ld a, e
-	ld [hli], a
-	ld [hl], d
-	field OBJ_ANIM_TIMER
-	xor a
-	ld [hl], a
-	inc a ; zero flag clear
-	ret
+	jp Dkc2_SetAnim
+
+
+DEF OBJ_LIB EQUS "Dkc2"
+INCLUDE "dkc2/objects_helpers.inc"
 
 
 ; An enemy that walks to and fro between RANGE_MINUS and RANGE_PLUS.
@@ -164,6 +162,19 @@ Dkc2_TouchSoftEnemy::
 	ret nc
 	rst_farcall BouncePlayer
 	jr Dkc2_Defeat
+
+; A boss a jump does nothing to but throw the player up again. bc = the boss,
+; the player touches it.
+Dkc2_BounceOrHurt::
+	call Dkc2_GetPlayerHit
+	cp HIT_STOMP
+	jr nz, .hurt
+	rst_farcall BouncePlayer
+	ret
+
+.hurt:
+	rst_farcall HurtPlayer
+	ret
 
 ; Carry = the player defeats the enemy; if not, he may have been hurt.
 ; Enguarde defeats what he faces, as in DKC1 (Fish_HandleContact).
@@ -382,50 +393,6 @@ Dkc2_KnockPlayerBack::
 	ld [hl], a
 	ret
 
-; Flips the object to face the player. Carry = it was turned.
-Dkc2_FacePlayer::
-	field OBJ_X
-	ld a, [wPlayer + OBJ_X]
-	sub [hl]
-	inc l
-	ld a, [wPlayer + OBJ_X + 1]
-	sbc a, [hl]
-	; bit 7 = the player is to the left, as attribute bit 5
-	rra
-	rra
-	ld e, a
-	field OBJ_OAM_ATTR
-	ld a, [hl]
-	xor e
-	and $20
-	ret z
-	xor [hl]
-	ld [hl], a
-	scf
-	ret
-
-; de = speed, made negative if the object faces left
-Dkc2_SpeedForward::
-	field OBJ_OAM_ATTR
-	bit 5, [hl]
-	ret z
-	xor a
-	sub e
-	ld e, a
-	ld a, $00
-	sbc a, d
-	ld d, a
-	ret
-
-; Counts D2_TIMER down. Zero flag set when it has run out.
-Dkc2_Timer::
-	field D2_TIMER
-	ld a, [hl]
-	or a
-	ret z
-	dec [hl]
-	ret
-
 
 ; ---------------------------------------------------------------------------
 ; Kruncha. Walks calmly; a Kong that touches it is thrown back and Kruncha gets
@@ -587,18 +554,6 @@ Dkc2_KaboingAirborne::
 	call DespawnIfOutOfRange
 	jp NextObject
 
-; X speed and target = de, at once
-Dkc2_SetXVel::
-	field OBJ_XVEL
-	ld a, e
-	ld [hli], a
-	ld [hl], d
-	field OBJ_TARGET_XVEL
-	ld a, e
-	ld [hli], a
-	ld [hl], d
-	ret
-
 ; The GBA tables (velY, gravity), SCALED. db velY high, low, gravity; $00
 ; and a pointer: go on there.
 MACRO kaboing_jump
@@ -631,6 +586,9 @@ Dkc2_KaboingScriptJ::
 	kaboing_jump 896, 48
 	kaboing_jump 1344, 56
 	kaboing_loop Dkc2_KaboingScriptJ
+Dkc2_KaboingScriptK:: ; class 134: 140 pixels far, 80 high
+	kaboing_jump 1170, 33
+	kaboing_loop Dkc2_KaboingScriptK
 
 
 ; ---------------------------------------------------------------------------
@@ -1195,45 +1153,6 @@ Dkc2_IsPlayerNear::
 	cp 128 SCALED
 	ret
 
-; a = distance of two coordinates, carry set if it is below 128
-Dkc2_Distance::
-	ld a, [de]
-	sub [hl]
-	inc e
-	inc l
-	push af
-	ld a, [de]
-	ld d, a
-	pop af
-	push af
-	ld a, d
-	sbc a, [hl]
-	ld d, a
-	pop af
-	inc d
-	jr z, .negative
-	dec d
-	dec d
-	bit 7, d
-	jr z, .far ; high byte was 1 or more
-	inc d
-	jr nz, .far
-	cp 128
-	ret
-
-.negative:
-	or a
-	jr z, .far ; exactly 256
-	cpl
-	inc a
-	cp 128
-	ret
-
-.far:
-	or a
-	ret
-
-
 ; ---------------------------------------------------------------------------
 ; Klinger: climbs its rope in pulls, lets go at the top and slides down.
 ; D2_A = top, D2_B = bottom of its way (Y in the level).
@@ -1572,7 +1491,7 @@ ENDC
 
 ; Target speeds and accelerations towards the point in D2_A, D2_B: $200 on the
 ; straight line, reached in 16 frames.
-Dkc2_AimAtTarget:
+Dkc2_AimAtTarget::
 	field D2_A
 	ld d, h
 	ld e, l

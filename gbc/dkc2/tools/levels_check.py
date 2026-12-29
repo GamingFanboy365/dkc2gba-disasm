@@ -78,6 +78,7 @@ def check(rom, room, info, seed=0, stops=30, speed=6):
     """Leads the Kong through the room at `speed` pixels a frame, faster than he runs or falls for long."""
     rng = random.Random(room + seed)
     script = []
+    floor = [[g[0] for g in run] for count, run in info["ground"] for _ in range(count)]
     w, h = info["size"]
     x, y = info["entries"]["0"]["x"], info["entries"]["0"]["y"]
     count = 0
@@ -85,8 +86,11 @@ def check(rom, room, info, seed=0, stops=30, speed=6):
         tx, ty = rng.randrange(40, max(min(w, x + 700) - 40, 41)), rng.randrange(20, h)
         while (x, y) != (tx, ty):
             x += max(-speed, min(speed, tx - x))
-            # not below the picture, where he would be lost
+            # not below the picture, where he would be lost, nor far below the last ground: with none under him the
+            # camera takes the top of the region for its goal
             low = next(r["bottom"] for r in info["camera_regions"] if x < r["right"])
+            if x < len(floor) and floor[x]:
+                low = min(low, floor[x][-1] + 17)
             ty = min(ty, low - 16)
             y = min(y + max(-speed, min(speed, ty - y)), low - 16)
             script.append("poke wPlayer+0x14 %02X%02X\npoke wPlayer+0x1d %02X%02X\nrun 1" % (

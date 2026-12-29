@@ -957,6 +957,13 @@ Dkc2_TouchWall::
 
 ; A way that is open: for a Kong on the ground or an animal.
 ; GBA: RoomWarp28, and a wall once it is broken; PlayerKong_ReadContacts, $19, $1a.
+Dkc2_TouchWayAbove::
+	ld hl, hContactObject
+	ld a, [hli]
+	or [hl]
+	ret nz
+	jp Dkc2_GoToRoom
+
 Dkc2_TouchOpenWay::
 	ld hl, hContactObject
 	ld a, [hli]
@@ -1111,7 +1118,63 @@ Dkc2_SetCannonFrame::
 	ld a, e
 	ld [hli], a
 	ld [hl], d
+	field CANNON_OPTIONS
+	bit 2, [hl]
+	ret z
+; The seconds a barrel that turns still waits, over it. (On it they would
+; flicker: the order of the sprites changes with every frame.)
+DEF SECONDS_ABOVE EQU 27
+	field OBJ_Y
+	ld a, [hl]
+	push af
+	sub SECONDS_ABOVE
+	ld [hli], a
+	ld a, [hl]
+	push af
+	sbc a, 0
+	ld [hl], a
+	field OBJ_OAM_ATTR
+	ld a, [hl]
+	push af
+	and $88 ; palette 0 is always the yellow one
+	ld [hl], a
+	field CANNON_SECONDS
+	ld a, [hl]
+	add a, a
+	add a, LOW(.digits - 2)
+	ld l, a
+	adc a, HIGH(.digits - 2)
+	sub l
+	ld h, a
+	ld a, [hli]
+	ld d, [hl]
+	ld e, a
+	field OBJ_FRAME
+	ld a, [hl]
+	push af
+	ld a, e
+	ld [hli], a
+	ld a, [hl]
+	push af
+	ld [hl], d
+	call DrawObject
+	field OBJ_FRAME + 1
+	pop af
+	ld [hld], a
+	pop af
+	ld [hl], a
+	field OBJ_OAM_ATTR
+	pop af
+	ld [hl], a
+	field OBJ_Y + 1
+	pop af
+	ld [hld], a
+	pop af
+	ld [hl], a
 	ret
+
+.digits:
+	turnbarrel_digits
 
 .frames: ; to aim and fire, then those that fire by themselves
 FOR N, 17, 33
