@@ -4713,7 +4713,11 @@ LevelDesc_JungleHijinxs::
 	dw ObjPalPreload_Levels ; OBJ palettes to preload
 	dw MapHeader_JungleHijinxs, LevelObjects_JungleHijinxs ; map header (LoadMap), level objects (LoadLevelObjects)
 	db BANK(LevelObjects_JungleHijinxs) ; bank of the level objects
+IF DEF(DKC2)
+	db SONG_DKC2_KlompsRomp, $00 ; Pirate Panic
+ELSE
 	db $02, $00
+ENDC
 
 LevelDesc_OrangUtanGang::
 	db $00
@@ -4729,7 +4733,11 @@ LevelDesc_RopeyRampage::
 	dw ObjPalPreload_Levels ; OBJ palettes to preload
 	dw MapHeader_RopeyRampage, LevelObjects_RopeyRampage ; map header (LoadMap), level objects (LoadLevelObjects)
 	db BANK(LevelObjects_RopeyRampage) ; bank of the level objects
+IF DEF(DKC2)
+	db SONG_DKC2_JibJig, $00 ; Mainbrace Mayhem
+ELSE
 	db $02, $00
+ENDC
 
 LevelDesc_BarrelCannonCanyon::
 	db $00
@@ -4737,7 +4745,11 @@ LevelDesc_BarrelCannonCanyon::
 	dw ObjPalPreload_Levels ; OBJ palettes to preload
 	dw MapHeader_BarrelCannonCanyon, LevelObjects_BarrelCannonCanyon ; map header (LoadMap), level objects (LoadLevelObjects)
 	db BANK(LevelObjects_BarrelCannonCanyon) ; bank of the level objects
+IF DEF(DKC2)
+	db SONG_DKC2_JibJig, $00 ; Topsail Trouble
+ELSE
 	db $02, $00
+ENDC
 
 LevelDesc_UnusedRoom1::
 	db $88
@@ -4825,7 +4837,11 @@ LevelDesc_ReptileRumble::
 	dw ObjPalPreload_Levels ; OBJ palettes to preload
 	dw MapHeader_ReptileRumble, LevelObjects_ReptileRumble ; map header (LoadMap), level objects (LoadLevelObjects)
 	db BANK(LevelObjects_ReptileRumble) ; bank of the level objects
+IF DEF(DKC2)
+	db SONG_DKC2_KlompsRomp, $00 ; Gangplank Galley
+ELSE
 	db $07, $00
+ENDC
 
 LevelDesc_BouncyBonanza::
 	db $00
@@ -4985,7 +5001,11 @@ LevelDesc_CoralCapers::
 	dw ObjPalPreload_Levels ; OBJ palettes to preload
 	dw MapHeader_CoralCapers, LevelObjects_CoralCapers ; map header (LoadMap), level objects (LoadLevelObjects)
 	db BANK(LevelObjects_CoralCapers) ; bank of the level objects
+IF DEF(DKC2)
+	db SONG_DKC2_LockjawsSaga, $00 ; Lockjaw's Locker
+ELSE
 	db $03, $00
+ENDC
 
 LevelDesc_ClamCity::
 	db $07
@@ -5561,7 +5581,11 @@ LevelDesc_VeryGnawtysLair::
 	dw ObjPalPreload_VeryGnawtysLair ; OBJ palettes to preload
 	dw MapHeader_VeryGnawtysLair, LevelObjects_VeryGnawtysLair ; map header (LoadMap), level objects (LoadLevelObjects)
 	db BANK(LevelObjects_VeryGnawtysLair) ; bank of the level objects
+IF DEF(DKC2)
+	db SONG_DKC2_BossBossaNova, $00 ; Krow's Nest
+ELSE
 	db $16, $00
+ENDC
 
 LevelDesc_NeckysNuts::
 	db $02

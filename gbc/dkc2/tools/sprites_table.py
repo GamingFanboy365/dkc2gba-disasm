@@ -207,16 +207,16 @@ DIDDY = kong(**{
     "Idle": "h:KONG s:99 0:0 s:9 0:1-15/2 s:60 0:0 s:9 1:0-22/2 1:0-22/2 0:1-15/2 s:119 | 0:0",
     "Walk": "h:KONG s:2 | 2:0-7 ! 2:8-15",
     "Run": "h:KONG s:2 | 5:0-6 ! 5:7-12",
-    "Roll": "h:KONG_ROLL s:2 4:5-17 ! 4:18 >Walk",               # the cartwheel
+    "Roll": "h:KONG_ROLL s:1 4:5-17 ! | 4:6-17",                 # the cartwheel; lengths fit kongs_consts.inc
     "RollOn": "h:KONG_ROLL s:2 | 4:6-17 !",
     "ArmsOut": "s:2 | 9:14",
     "Fall": "h:KONG s:3 3:10 | 3:11,12",
     "Land": "h:KONG s:1 3:0-2 ! >Idle",
     "Teeter": "h:KONG s:6 9:0-4/2 | 9:6-16/2 9:14-8/2",
     "Hurt": "s:4 10:0-6 s:7 10:7-12 sfx:2,0x56 | 10:13-15,14",
-    "PickUp": "h:KONG_CARRY s:3 held 18:0-4 ! | 19:0",
-    "PutDown": "h:KONG_CARRY s:3 held 18:4-0 ! | 18:0",
-    "Throw": "h:KONG_CARRY s:1 held 20:0-3 s:2 20:4,5 ! 20:6-19/2 ! >Idle",
+    "PickUp": "h:KONG_CARRY s:1 held 18:0-4 ! | 19:0",
+    "PutDown": "h:KONG_CARRY s:1 held 18:4-0 ! | 18:0",
+    "Throw": "h:KONG_CARRY s:2 held 20:0-4 ! 20:6-18/3 ! >Idle",
     "CarryWalk": "h:KONG_CARRY s:5 held | 19:3-9/2 ! 19:11-17/2",
     "Carry": "h:KONG_CARRY s:5 held | 19:0,1,2,1",
     "CarryJump": "h:KONG_CARRY s:3 held | 19:8",
@@ -234,22 +234,22 @@ DIDDY = kong(**{
     "Dizzy": "h:KONG s:3 | 34:0-5,4-1",
     "SkullCart": "h:KONG s:5 34:0-5 | 34:4,3",
     "HeldUp": "h:KONG s:3 | 36:0-7",
-    # with Dixie on the shoulders
-    "TeamUp": "h:KONG_TEAM s:5 37:0-2 ! >TeamIdle",
-    "TeamIdle": "h:KONG_TEAM s:9 | 38:3-5&b1/38:4,4,5@0,2 38:4&b1/38:5@0,2",
-    "TeamWalk": "h:KONG_TEAM s:3 | 38:0-5&b1/38:4-9@0,2 ! 38:6-10&b1/38:10,11,12,13,14@0,2",
-    "TeamJump": "h:KONG_TEAM s:3 38:5&b1/38:6@0,1 | 38:3&b1/38:7@0,3",
-    "TeamThrow": "h:KONG_TEAM s:2 20:0-3&b1/38:4@8,0 ! 20:4,5,6-18/2 ! >Idle",
-    # Diddy alone, as the partner who is held or thrown
+    # with Dixie on the shoulders; she is an object of her own, in front of him
+    "TeamUp": "h:KONG_TEAM s:5 37:0-2 ! | 38:3",
+    "TeamIdle": "h:KONG_TEAM s:9 | 38:3-5,4",
+    "TeamWalk": "h:KONG_TEAM s:3 | 38:0-5 ! 38:6-10",
+    "TeamJump": "h:KONG_TEAM s:3 38:5 | 38:3",
+    "TeamThrow": "h:KONG_TEAM s:3 20:0-18/2 ! >Idle",
+    # as the partner. That object is TEAM_HEIGHT above the leader, the GBA's is where he is: 20 and 2 pixels down
     "Thrown": "h:KONG_ROLL s:3 | 7:0-14/2",
-    "OnShoulders": "s:7 | 39:0,4,5,6,5,4,7,8,9,8,7",
+    "OnShoulders": "s:7 | 39:0,4,5,6,5,4,7,8,9,8,7@0,22",
 })
 
 DIXIE = kong(**{
     "Idle": "h:KONG s:12 0:0-3,2,1 0:0-3,2,1 0:0-3,2,1 s:11 1:0-10/2 s:15 1:11 s:11 1:10-0/2 s:12 | 0:0-3,2,1",
     "Walk": "h:KONG s:2 | 2:0-7 ! 2:8-15",
     "Run": "h:KONG s:1 | 5:0-7 ! 5:8-15",
-    "Roll": "h:KONG_ROLL s:2 4:5-17 ! 4:18 >Walk",               # the ponytail twirl along the ground
+    "Roll": "h:KONG_ROLL s:2 4:5-17 ! | 4:6-17",                 # the ponytail twirl along the ground
     "RollOn": "h:KONG_ROLL s:2 | 4:6-17 !",
     "ArmsOut": "s:2 | 9:8",
     "Fall": "h:KONG s:3 3:9-11 | 3:11,12",
@@ -259,7 +259,7 @@ DIXIE = kong(**{
     "HeliSpin": "h:KONG s:1 24:0-2 | 24:3-11",
     "PickUp": "h:KONG_CARRY s:1 held 18:0-18/2 ! | 18:19",
     "PutDown": "h:KONG_CARRY s:1 held 18:18-0/2 ! | 18:0",
-    "Throw": "h:KONG_CARRY s:1 held 21:0-6 ! 21:8-24/2 ! >Idle",
+    "Throw": "h:KONG_CARRY s:3 held 21:0-14/2,17 ! 21:18-22/2 ! >Idle",
     "CarryWalk": "h:KONG_CARRY s:5 held | 20:0-6/2 ! 20:8-14/2",
     "Carry": "h:KONG_CARRY s:20 held | 19:0,1",
     "CarryJump": "h:KONG_CARRY s:3 held | 20:4",
@@ -277,13 +277,13 @@ DIXIE = kong(**{
     "Dizzy": "h:KONG s:5 | 33:0-2,1",
     "SkullCart": "h:KONG s:5 | 33:0-2,1",
     "HeldUp": "h:KONG s:3 | 35:0-7",
-    "TeamUp": "h:KONG_TEAM s:5 36:0-2 ! >TeamIdle",
-    "TeamIdle": "h:KONG_TEAM s:9 | 37:4-6&b0/39:0@0,2 37:5&b0/39:0@0,2",
-    "TeamWalk": "h:KONG_TEAM s:3 | 37:0-5&b0/39:0@0,3 ! 37:6-10&b0/39:0@0,3",
-    "TeamJump": "h:KONG_TEAM s:3 37:6&b0/39:4@0,2 | 37:4&b0/39:5@0,3",
-    "TeamThrow": "h:KONG_TEAM s:2 21:0-6/2&b0/39:0@0,3 ! 21:8-24/2 ! >Idle",
+    "TeamUp": "h:KONG_TEAM s:5 36:0-2 ! | 37:4",
+    "TeamIdle": "h:KONG_TEAM s:9 | 37:4-6,5",
+    "TeamWalk": "h:KONG_TEAM s:3 | 37:0-5 ! 37:6-10",
+    "TeamJump": "h:KONG_TEAM s:3 37:6 | 37:4",
+    "TeamThrow": "h:KONG_TEAM s:3 21:0-14/2,17 ! 21:18-22/2 ! >Idle",
     "Thrown": "h:KONG_ROLL s:3 | 7:0-14/2",
-    "OnShoulders": "s:15 | 38:4-14/2",
+    "OnShoulders": "s:15 | 38:4-14/2@0,22",
 })
 
 # Letters of the wooden things (barrels, crates, the chest)

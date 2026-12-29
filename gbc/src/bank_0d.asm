@@ -3079,6 +3079,11 @@ RareLogoAttributes::
 	db $04, $04, $04, $04, $04, $04, $04, $04
 
 Flow_Boot::
+IF DEF(DKC2)
+; straight to the title: the logos and the language question are the first game's
+	flow_jump Flow_Title
+	ds 44 ; keep Flow_Title at its address
+ELSE
 	flow_fade $08
 	flow_play_song $05
 	db $10
@@ -3106,6 +3111,7 @@ Flow_Boot::
 	flow_fade $08
 	flow_play_song $0e
 	db $28
+ENDC
 
 Flow_Title::
 	flow_play_song $0e
@@ -3137,7 +3143,11 @@ Flow_EnterShop::
 
 Flow_GameOver::
 	flow_play_song $19
+IF DEF(DKC2)
+	flow_load_screen ShellGameOverScreen
+ELSE
 	flow_load_screen Screen_GameOver
+ENDC
 	db FLOW_SCREEN_PALETTES
 	db FLOW_SCREEN_MAP
 	db FLOW_SCREEN_TILES_0

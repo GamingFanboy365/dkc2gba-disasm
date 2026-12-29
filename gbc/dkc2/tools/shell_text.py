@@ -1,0 +1,103 @@
+"""DKC2's names and shop lines, by string number from the GBA ROM, as text bank $10 (English) of the engine.
+
+DKC2 (USA) has English only and the DKC2 build never leaves language 0, so the other language banks are not reached.
+
+A shop's text box shows three lines of 18 letters. LoadTextString writes at most 31 lines, and the box goes on by four
+lines at a time, so a page is three lines and an empty one.
+"""
+import re
+
+import text
+
+NAMES_COLUMNS = 10                  # sprites on one line
+BOX_COLUMNS, BOX_LINES, MAX_PAGES = 18, 3, 7
+
+WORLDS, LEVELS, SHOPS = 0, 1, 2     # string numbers: lists of names, one a line
+
+FLY = "A: Fly!\nB: Go back"
+NO_QUIZ = "(There is no quiz\nin this version.)"
+
+# groups 0 to 14: d for LoadTextString and LoadRandomText is twice the number (dkc2/shell_shop.asm uses them).
+# An entry is a list of string numbers, (number, sentences to take) or text of our own.
+GROUPS = {
+    0: [[296], [297], [298]],                                       # Cranky: welcome
+    1: [[341], [342], [343], [344], [345]],                         # Cranky: hints for World 1 (chosen by their wording)
+    2: [[(698, 3)]],                                                # Wrinkly: first visit
+    3: [[699], [700], [701], [702], [703], [704], [706]],           # Wrinkly: later
+    4: [[(412, 2), NO_QUIZ]],                                       # Swanky: first visit
+    5: [[94, NO_QUIZ]],                                             # Swanky: later
+    6: [[(648, 2), FLY]],                                           # Funky: first visit
+    7: [[649, FLY], [655, FLY], [656, FLY]],                        # Funky: later
+}
+# group 15: names, by the numbers in shell_maps.py's MAPS: (list, line) or text of our own
+NAMES = {
+    0x21: (LEVELS, 0), 0x01: (LEVELS, 1), 0x04: (LEVELS, 2), 0x13: (LEVELS, 3), 0x03: (LEVELS, 4), 0x28: (LEVELS, 5),
+    0x22: (WORLDS, 0), 0x23: "World 2:\nnot open yet",
+    0x2F: (SHOPS, 0), 0x30: (SHOPS, 4), 0x31: (SHOPS, 1), 0x32: (SHOPS, 2),
+}
+LAST_NAME = 0x3A
+
+
+def wrap(s, columns):
+    lines = [""]
+    for word in s.split():
+        if len(word) > columns:
+            raise SystemExit("too long for a line: %r" % word)
+        if lines[-1] and len(lines[-1]) + 1 + len(word) > columns:
+            lines.append("")
+        lines[-1] += (" " if lines[-1] else "") + word
+    return lines
+
+
+def box_text(strings, parts):
+    pages = []
+    for part in parts:
+        if isinstance(part, str):
+            lines = part.split("\n")
+            pages.append(lines + [""] * (BOX_LINES - len(lines)))
+            continue
+        number, take = part if isinstance(part, tuple) else (part, None)
+        sentences = re.split(r"(?<=[.!?])\s+", strings[number])
+        lines = wrap(" ".join(sentences[:take]), BOX_COLUMNS)
+        for i in range(0, len(lines), BOX_LINES):
+            pages.append((lines[i:i + BOX_LINES] + [""] * BOX_LINES)[:BOX_LINES])
+    if len(pages) > MAX_PAGES:
+        raise SystemExit("string %s: %d pages, at most %d fit" % (parts, len(pages), MAX_PAGES))
+    if len(pages) == 1:
+        while not pages[0][-1]:
+            pages[0].pop()
+    return "\n\n".join("\n".join(" " + line if line else "" for line in p) for p in pages)
+
+
+def encoded(s):
+    raw = s.replace("\u2019", "'").replace("\u201c", '"').replace("\u201d", '"').encode("cp850").replace(b"\n", b"\r")
+    raw = raw.replace(b'"', b"\x9c")                                # the font's quotation mark is at the pound sign
+    if any(c < 32 and c != 13 for c in raw):
+        raise SystemExit("a button sign in %r" % s)
+    return raw + b"\0"
+
+
+def build(rom, out):
+    strings = {n: s for n, (_, s) in text.bank_strings(rom.d, rom.ar.types[8][0]).items()}
+    rows = ["; Made by dkc2/tools/shell_text.py from the GBA ROM: do not commit", "ShellTextGroups:"]
+    rows.append("\tdw " + ", ".join(".group%d" % i if i in GROUPS or i == 15 else ".empty" for i in range(16)))
+    body = []
+    count = {}
+    for g, entries in GROUPS.items():
+        rows.append(".group%d: dw " % g + ", ".join(".t%d_%d" % (g, i) for i in range(len(entries))))
+        count[g] = len(entries)
+        for i, parts in enumerate(entries):
+            body.append((".t%d_%d" % (g, i), box_text(strings, parts)))
+    rows.append(".group15:")
+    for n in range(LAST_NAME + 1):
+        rows.append("\tdw " + (".n%d" % n if n in NAMES else ".blank"))
+        if n in NAMES:
+            v = NAMES[n]
+            name = v if isinstance(v, str) else "\n".join(wrap(strings[v[0]].split("\n")[v[1]], NAMES_COLUMNS))
+            body.append((".n%d" % n, name + "\n"))                   # the map centres a line when it ends
+    rows += [".empty:", "\tREPT 32", "\tdw .blank", "\tENDR", ".blank: db 0"]
+    for label, s in body:
+        rows.append("%s: db %s" % (label, ", ".join(map(str, encoded(s)))))
+    out("texts.asm", "\n".join(rows) + "\n")
+    out("texts.inc", "".join("DEF SHELL_TEXTS_%d EQU %d\n" % kv for kv in count.items()))
+    return {}
