@@ -1,7 +1,7 @@
 """Title screen: DKC2's title picture with its logo, 160 x 144, four palettes for every row of tiles.
 
 Writes title.map (360 attributes, 360 tile numbers), title.tiles, title.fade (the rows' palettes in 8 steps from dark
-to full, 576 bytes each), title_obj.tiles, title_obj.pal and title_obj.inc ("PRESS START").
+to full, 576 bytes each), and title_obj.tiles and title_obj.pal: the turning letters of the first game's title.
 """
 import numpy as np
 from PIL import Image, ImageFilter
@@ -9,10 +9,11 @@ from PIL import Image, ImageFilter
 import shell_gba
 import shell_screen as sc
 
-LOGO_COUNTRY, LOGO_DK2, PRESS_START = 163, 164, 169     # animation banks TitleScreen_Init loads
+LOGO_COUNTRY, LOGO_DK2 = 163, 164                       # animation banks TitleScreen_Init loads
 SCALE = 0.9                                             # 240 x 160 becomes 216 x 144; 160 of the 216 are shown
 LOGO_AT = (100, 40)                                     # both halves of the logo hang on this point (GBA: 180, 44)
 FADE_STEPS = 8
+LETTERS = (0x28, 0x4200, 0x40), (0x28, 0x4300, 0x40), (0x28, 0x45C0, 0x140), (0x07, 0x6000, 0xC0)   # DKC1: bank, address, size
 
 
 def picture(rom):
@@ -36,16 +37,6 @@ def screen_map(s):
     return bytes(at | (k >> 8) << 3 for k, at in s.map) + bytes(k & 255 for k, _ in s.map)
 
 
-def press_start(rom):
-    """The words side by side as 8x16 sprites with one palette."""
-    words = [shell_gba.sprite_frame(rom, PRESS_START, a)[0] for a in (0, 1)]
-    w = (words[0].width + words[1].width + 7) // 8 * 8 + 8
-    im = Image.new("RGBA", (w, 16))
-    im.alpha_composite(words[0], (0, 0))
-    im.alpha_composite(words[1], (words[0].width + 6, 0))
-    return obj_tiles(im)
-
-
 def obj_tiles(im, colours=None, seed=1):
     """An RGBA picture, 16 lines high, to 8x16 sprite tiles and the three colours (0..31) they use."""
     a = np.asarray(im.convert("RGBA"), float)
@@ -65,7 +56,7 @@ def rgb555(c):
     return int(int(c[0]) | int(c[1]) << 5 | int(c[2]) << 10).to_bytes(2, "little")
 
 
-def build(rom, out):
+def build(rom, base, out):
     img, weight = picture(rom)
     s = sc.fit_rows(img, dither=0.4, max_tiles=384, weight=weight)
     out("title.map", screen_map(s))
@@ -74,7 +65,7 @@ def build(rom, out):
     for k in range(1, FADE_STEPS + 1):
         fade += b"".join(rgb555(c * k // FADE_STEPS) for c in s.pal.reshape(-1, 3))
     out("title.fade", fade)
-    tiles, col = press_start(rom)
-    out("title_obj.tiles", tiles)
-    out("title_obj.pal", bytes(2) + b"".join(map(rgb555, col)))
+    # A, E, P, R, S, T, then three stages of turning, as Title_Init loads them
+    out("title_obj.tiles", b"".join(base.at(*p) for p in LETTERS))
+    out("title_obj.pal", base.at(0x07, 0x43FE, 16))                                 # TitleObjPalettes: plain, shining
     return img, s.image(lambda y, p: 4 * y + p % 4)
