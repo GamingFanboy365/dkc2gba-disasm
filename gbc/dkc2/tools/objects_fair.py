@@ -1,5 +1,6 @@
 """What is placed differently from the GBA game, because the Game Boy Color shows 160 x 144 pixels of what the GBA shows
-as 240 x 160, and because the Kongs jump as in the first Game Boy Color game (71 pixels high, 88 long; GBA 67 and 123).
+as 240 x 160, and because the Kongs jump as in the first Game Boy Color game: 71 pixels high and 88 long (GBA: 67 and
+123), but from a rope or hook only 27 pixels high; 60 pixels sideways at 20 up, 75 on the same height, 82 at 15 down.
 All numbers are GBA pixels. docs/objects.md has the rules behind it."""
 
 HOOK = 41
@@ -7,27 +8,42 @@ HOOK = 41
 # (room, class number, x, y on the GBA, what changes, why)
 # what changes: x, y; "range": (length, start in it) of a patrol; "speed": 1/256 pixels a frame
 CHANGES = [
-    (3, HOOK, 245, 12, {"x": 270, "y": 26}, "95 pixels from the last hook, 81 can be jumped"),
-    (3, HOOK, 148, -2, {"x": 132, "y": 0}, "with the added hook at 201"),
-    (3, HOOK, 1748, 181, {"y": 187}, "50 pixels above the ledge's jump"),
-    (3, HOOK, 2303, 35, {"y": 43}, "52 pixels up and 63 away from the ledge: out of reach"),
-    (3, HOOK, 2438, 35, {"y": 43}, "the same from the next ledge"),
+    # to the right from the way out of the bonus room: 97 pixels from hook to hook, 82 can be jumped
+    (3, HOOK, 245, 12, {"x": 212, "y": 10}, "with an added hook 64 pixels from one to the next"),
+    # up to the DK barrel
+    (3, HOOK, 1748, 181, {"y": 187}, "50 pixels above the end of the jump from the deck"),
+    (3, HOOK, 1806, 139, {"x": 1808, "y": 172}, "42 pixels higher than the one before, 25 can be jumped"),
+    (3, HOOK, 1865, 104, {"x": 1868, "y": 157}, "35 pixels higher than the one before"),
+    (3, HOOK, 2303, 35, {"y": 43}, "52 pixels up and 63 away from the deck: out of reach"),
+    (3, HOOK, 2438, 35, {"y": 43}, "the same from the next deck"),
+    (3, 35, 3634, 356, {"x": 3684}, "shoots to the right, and the first game's flight ends where the head touches the deck"),
     (3, HOOK, 3735, 188, {"y": 196}, "at the end of the jump from the deck"),
-    (3, 35, 3634, 356, {"x": 3684}, "under the deck; the first game's cannons end their flight at a ceiling"),
-    (3, HOOK, 4342, 188, {"x": 4330, "y": 196}, "at the end of the jump from the deck"),
     (3, 35, 4341, 347, {"x": 4330}, "shoots at the hook above it"),
-    (3, HOOK, 4419, 160, {"x": 4404, "y": 176}, "28 up and 77 away from the hook before"),
-    (3, HOOK, 5657, 216, {"x": 5660, "y": 228}, "57 pixels up from the deck"),
-    (3, HOOK, 5748, 241, {"x": 5730, "y": 236}, "the last pit has five hooks here, 70 pixels apart, instead of four"),
-    (3, HOOK, 5828, 207, {"x": 5798, "y": 222}, "the same"),
+    (3, HOOK, 4342, 188, {"x": 4330, "y": 196}, "at the end of the jump from the deck"),
+    (3, HOOK, 4419, 160, {"x": 4393, "y": 186}, "77 pixels from the one before and 28 higher"),
+    # the last pit has five hooks, 68 pixels apart, instead of four
+    (3, HOOK, 5657, 216, {"x": 5654, "y": 234}, "57 pixels up from the deck"),
+    (3, HOOK, 5748, 241, {"x": 5730, "y": 236}, "91 pixels from the one before"),
+    (3, HOOK, 5828, 207, {"x": 5798, "y": 222}, "80 pixels from the one before and 34 higher"),
+
     (3, 103, 3302, 307, {"range": (125, 80)}, "walked to where the Kongs land, 104 pixels below a deck"),
-    (5, 90, 163, 1148, {"speed": 384}, "came over the screen's edge half a second before it hit"),
+    # up to the ledge at 1878 and on to the deck at 1786: 49 and 69 pixels in one jump on the GBA
+    (5, HOOK, 35, 1900, {"x": 70, "y": 1893}, "first of two up to the ledge"),
+    (5, HOOK, 37, 1782, {"y": 1790}, "first of two up to the deck"),
+    (5, HOOK, 350, 1640, {"y": 1634}, "29 pixels below the deck it leads to"),
+    # up to the ledge at 106, where the shell for the bonus barrel is: 55 and 41 pixels on the GBA
+    (5, HOOK, 10, 120, {"y": 127}, "third of four"),
+    (5, 90, 163, 1148, {"speed": 384}, "came over the screen's edge less than half a second before it hit"),
 ]
 
 # (room, class number, flags, x, y, parameters, why)
 ADDED = [
-    (3, HOOK, 0, 201, 12, (0, -1, -1), "between two hooks that were 97 apart"),
-    (3, HOOK, 0, 5864, 206, (0, -1, -1), "between two hooks that were 103 apart"),
+    (3, HOOK, 0, 276, 25, (0, -1, -1), "between two hooks that were 95 pixels apart"),
+    (3, HOOK, 0, 5864, 206, (0, -1, -1), "between two hooks that were 103 pixels apart"),
+    (5, HOOK, 0, 30, 1872, (0, -1, -1), "second of two up to the ledge at 1878"),
+    (5, HOOK, 0, 75, 1770, (0, -1, -1), "second of two up to the deck at 1786"),
+    (5, HOOK, 0, 54, 151, (0, -1, -1), "second of four up to the ledge at 106"),
+    (5, HOOK, 0, 54, 103, (0, -1, -1), "fourth of four"),
 ]
 
 
