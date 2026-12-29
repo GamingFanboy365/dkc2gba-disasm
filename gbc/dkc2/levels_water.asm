@@ -4,6 +4,7 @@
 INCLUDE "include/common.inc"
 INCLUDE "dkc2/levels.inc"
 INCLUDE "dkc2/kongs_consts.inc"
+INCLUDE "dkc2/sprites.inc"
 
 DEF WATER_KIND EQU 7 ; low digit of wLevelKind in a level under water, 0 = an ordinary one
 
@@ -11,6 +12,8 @@ DEF WATER_KIND EQU 7 ; low digit of wLevelKind in a level under water, 0 = an or
 DEF WATER_SWIM_DEPTH     EQU 24 ; from here on a Kong swims, and nearer to the surface he can jump out
 DEF WATER_TOP_DEPTH      EQU 12 ; a swimming Kong or a fish gets no higher
 DEF WATER_ENGUARDE_DEPTH EQU 14
+DEF WATER_SOUND_FRAMES   EQU 60 ; length of the sound of moving water
+DEF WATER_COOL_SPEED     EQU 8 ; of 256 per frame, back to hot 1 per frame
 
 ; Lines of the screen where the colours can change: nearer to the top or bottom edge there is no time for it
 DEF WATER_FIRST_LINE EQU 4
@@ -35,11 +38,13 @@ Water_Tick::
 	jp z, Water_Start
 	call Water_CheckTrigger
 	call Water_Move
+	call Water_Heat
 	call Water_FindLine
 	ld a, [wWaterOn]
 	or a
 	call z, Water_StartInterrupt
-	jp Water_UpdatePlayer
+	call Water_UpdatePlayer
+	jp Water_Splash
 
 
 ; The height at the start is that of the entry point nearest to the Kong
@@ -50,6 +55,10 @@ Water_Start:
 	ld l, a
 	ld a, [wRoomWater + 1]
 	ld h, a
+	ld a, [hli]
+	ld [wWaterHeat], a
+	ld a, [hli]
+	ld [wWaterHeat + 1], a
 	ld bc, $7fff ; smallest distance yet
 .next_entry:
 	ld a, [hli]
@@ -107,6 +116,17 @@ Water_Start:
 	ld [wWaterSpeed], a
 	ld [wWaterSpeed + 1], a
 	ld [wWaterTrigger], a
+	ld [wWaterCool], a
+	ld [wWaterCool + 1], a
+	ld [wWaterBlend], a
+	ld [wWaterSoundTimer], a
+IF WATER_WITHOUT_CLAPPER
+	inc a
+ENDC
+	ld [wWaterBlend + 1], a
+	ld a, $ff
+	ld [wWaterShade], a
+	xor a
 	ld hl, wWaterAwake
 	ld [hli], a
 	ld [hli], a
@@ -115,6 +135,10 @@ Water_Start:
 	call Water_FindLine
 	; how the Kong starts: Player_EnterLevel and the like look at the kind of the level
 	call Water_GetDepth
+	ld a, h
+	cpl
+	and $80
+	ld [wWaterInside], a
 	call Water_IsSwimDepth
 	jr Water_SetKind
 
@@ -355,6 +379,7 @@ Water_Move:
 	ld b, [hl] ; bc = speed, 1/256 pixel
 	or b
 	ret z
+	call .sound
 	call .get_difference
 	ld a, h
 	or l
@@ -399,6 +424,17 @@ Water_Move:
 	ld [wWaterYSub], a
 	ld [wWaterSpeed], a
 	ld [wWaterSpeed + 1], a
+	ret
+
+; while it moves: the same rush again and again (GBA: effect $139)
+.sound:
+	ld hl, wWaterSoundTimer
+	ld a, [hl]
+	dec [hl]
+	or a
+	ret nz
+	ld [hl], WATER_SOUND_FRAMES - 1
+	dkc2_sfx WATER
 	ret
 
 ; hl = height - target
@@ -523,6 +559,7 @@ Water_UpdatePlayer:
 	dw 0
 
 .enguarde:
+	call Water_Hurt
 	scf
 	call Water_SetKind
 	call Water_GetDepth
@@ -530,6 +567,9 @@ Water_UpdatePlayer:
 	jr Water_KeepPlayerBelow
 
 .swimming:
+	push hl
+	call Water_Hurt
+	pop hl
 	push hl
 	scf
 	call Water_SetKind
@@ -593,6 +633,206 @@ Water_KeepPlayerBelow:
 	ld [hld], a
 	ld [hl], a
 	ret
+
+; ---------------------------------------------------------------------------
+; Lava Lagoon: hot water. A Clapper cools it for some time, wWaterCool; then it warms up again for 256 frames and hurts
+; at the end of them. GBA: LavaLagoonFx_Draw
+
+Water_Heat:
+	ld hl, wWaterHeat + 1
+	ld a, [hl]
+	or a
+	ret z
+IF !WATER_WITHOUT_CLAPPER
+	ld a, [wPlayer + PLAYER_STATE]
+	rlca
+	ret c ; all stands still while a Kong is lost
+	ld hl, wWaterCool
+	ld a, [hli]
+	ld e, a
+	ld d, [hl]
+	or d
+	jr z, .warm_up
+	dec de
+	ld a, d
+	ld [hld], a
+	ld [hl], e
+	ld hl, wWaterBlend + 1
+	bit 0, [hl]
+	jr nz, .load_palettes
+	dec l
+	ld a, [hl]
+	or a
+	call z, .sound
+	add a, WATER_COOL_SPEED
+	ld [hli], a
+	jr nc, .load_palettes
+	ld [hl], $01
+	xor a
+	ld [wWaterBlend], a
+	jr .load_palettes
+
+.warm_up:
+	ld hl, wWaterBlend
+	ld a, [hli]
+	ld e, a
+	ld d, [hl]
+	or d
+	ret z
+	dec de
+	ld a, d
+	ld [hld], a
+	ld [hl], e
+	or a
+	jr nz, .load_palettes
+	ld a, e
+	cp $7f
+	call z, .sound ; soon it hurts
+.load_palettes:
+ENDC
+	; blend / 32 = the palettes to show
+	ld hl, wWaterBlend
+	ld a, [hli]
+	ld h, [hl]
+	and $e0
+	or h
+	swap a
+	srl a
+	bit 3, a
+	jr z, .got_shade
+	ld a, $08
+.got_shade:
+	ld hl, wWaterShade
+	cp [hl]
+	ret z
+	ld [hl], a
+	; * 64
+	ld h, $00
+	ld l, a
+	REPT 6
+	add hl, hl
+	ENDR
+	ld a, [wWaterHeat]
+	add a, l
+	ld l, a
+	ld a, [wWaterHeat + 1]
+	adc a, h
+	ld h, a
+	ld d, h
+	ld e, l
+	push de
+	ld hl, wBGPalettes + $40
+	ld bc, $0040
+	call CopyBytes
+	pop de
+	; a fade makes the colours of wBGPalettesOut anew every frame, otherwise they are the same as these
+	ld a, [wPaletteBrightness]
+	cp $80
+	ret nz
+	ld hl, wBGPalettesOut + $40
+	ld bc, $0040
+	jp CopyBytes
+
+IF !WATER_WITHOUT_CLAPPER
+.sound:
+	push af
+	dkc2_sfx SPLASH
+	pop af
+	ret
+ENDC
+
+
+; hl = depth of the player: hot water hurts from the depth at which one swims
+Water_Hurt:
+	ld a, [wWaterHeat + 1]
+	or a
+	ret z
+	ld a, [wWaterBlend]
+	ld b, a
+	ld a, [wWaterBlend + 1]
+	or b
+	ret nz
+	call Water_IsSwimDepth
+	ret nc
+	ld a, [wPlayer + PLAYER_STATE]
+	rlca
+	ret c
+	ld bc, $0000
+	rst_farcall HurtPlayer
+	ret
+
+
+; ---------------------------------------------------------------------------
+; The splash when the player goes into the water or comes out
+
+Water_Splash:
+	call Water_GetDepth
+	ld a, [wWaterInside]
+	or a
+	jr nz, .inside
+	; in from a depth of WATER_TOP_DEPTH on
+	ld de, WATER_TOP_DEPTH
+	call Water_IsAtLeast
+	ret nc
+	ld a, $80
+	jr .splash
+
+.inside:
+	bit 7, h
+	ret z
+	xor a
+.splash:
+	ld [wWaterInside], a
+	dkc2_sfx SPLASH
+	ld a, [wObjectFreeCount]
+	cp $03
+	ret c
+	call AllocObject
+	ld hl, ObjInit_Water_Splash
+	call InitObject
+	ld a, [wPlayer + OBJ_X]
+	ld e, a
+	ld a, [wPlayer + OBJ_X + 1]
+	ld d, a
+	ld hl, wObjects + OBJ_X
+	add hl, bc
+	ld a, e
+	ld [hli], a
+	ld [hl], d
+	; fallthrough
+
+; bc = splash: at the height of the surface
+Water_MoveSplash:
+	load_surface
+	ld d, h
+	ld e, l
+	ld hl, wObjects + OBJ_Y
+	add hl, bc
+	ld a, e
+	ld [hli], a
+	ld [hl], d
+	ret
+
+Obj_WaterSplash::
+	call Water_MoveSplash
+	call AnimateObject
+	ld hl, wObjects + OBJ_ANIM_FLAGS
+	add hl, bc
+	bit 7, [hl]
+	jp nz, NextObject
+	call DeleteObject
+	jp NextObject
+
+ObjInit_Water_Splash:
+	obj_byte OBJ_FLAGS, $13
+	obj_byte OBJ_BANK, BANK(Obj_WaterSplash)
+	obj_word OBJ_HANDLER, Obj_WaterSplash
+	obj_byte OBJ_ANIM_FLAGS, $80
+	obj_byte OBJ_LAYER, $01
+	obj_byte OBJ_PALETTE, PAL_DKC2_GREY
+	obj_word OBJ_ANIM, Anim_Dkc2_Splash_Up
+	obj_end
+
 
 ; ---------------------------------------------------------------------------
 ; For fish, by rst_farcall once a frame with bc = object (Dkc2_Flyer, Dkc2_Lockjaw, Dkc2_Shuri): in a room with a surface

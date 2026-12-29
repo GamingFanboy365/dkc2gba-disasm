@@ -27,7 +27,7 @@ SFXTable::
 	dw SFX_90, SFX_92, SFX_94, SFX_96 ; effects $90-
 	dw SFX_98, SFX_9A, SFX_9C, SFX_DKC2_Jump ; effects $98-
 	dw SFX_DKC2_Spin, SFX_DKC2_Cartwheel, SFX_DKC2_TeamUp, SFX_DKC2_Kremkoin ; effects $a0-
-	dw SFX_DKC2_DKBarrel, SFX_DKC2_PegLeg ; effects $a8-
+	dw SFX_DKC2_DKBarrel, SFX_DKC2_PegLeg, SFX_DKC2_Splash, SFX_DKC2_Water ; effects $a8-
 	ASSERT @ - SFXTable == SFX_DKC2_END
 
 ; a soft rising hop
@@ -173,6 +173,27 @@ SFX_DKC2_PegLeg::
 	sfx_note 84, 2
 	sfx_regs $00, $51, $80
 	sfx_note 73, 4
+	sfx_end
+
+; into the water or out of it (noise channel)
+SFX_DKC2_Splash::
+	sfx_header 240, $00, $c1, $80 ; speed, NRx1, NRx2, flags
+	sfx_note 87, 2
+	sfx_regs $00, $a2, $80
+	sfx_note 86, 4
+	sfx_regs $00, $72, $80
+	sfx_note 81, 5
+	sfx_regs $00, $42, $80
+	sfx_note 80, 6
+	sfx_end
+
+; the water rises or falls: a low rush that swells and goes, played over and
+; over (noise channel)
+SFX_DKC2_Water::
+	sfx_header 240, $00, $1b, $80 ; speed, NRx1, NRx2, flags
+	sfx_note 73, 20
+	sfx_regs $00, $64, $80
+	sfx_note 73, 24
 	sfx_end
 
 ; a Kong is hit
