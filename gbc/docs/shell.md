@@ -136,11 +136,11 @@ DK Coin is taken. So Wrinkly sells no saves, and her lines about them are left o
 
 * More games on the bonus ring: Bag a Bug and Expresso Racing (no Crosshair Cranky). The coin that leads to it is in the
   options because the ring of files is full: 90 steps and the memory for a ring allow six coins.
-* Worlds 3 to 7. The rows of `MAPS`, their names, Cranky's hints (text groups 9 to 13) and the world's type in map 0 are
+* Worlds 4 to 7. The rows of `MAPS`, their names, Cranky's hints (text groups 9 to 13) and the world's type in map 0 are
   what has to be added.
 * Klubba takes no Kremkoins yet (they are counted and saved), and there is no Lost World.
 * Swanky has no quiz, Cranky no coins, and Wrinkly's homework (the scrapbook) and Funky's missions are missing. Nothing costs coins.
 * Swanky doesn't move: he is part of the picture. So are Klubba and Wrinkly without `baserom_dkl2.gb`.
 * The scrapbook: Wrinkly's homework, with pages like the first game's sticker album.
-* The percentage is still counted over all of the first game's levels, so Worlds 1 and 2 stay far below 100.
+* The percentage is still counted over all of the first game's levels, so Worlds 1 to 3 stay far below 100.
 * The ending is still the first game's; nothing leads to it. The songs are chosen by the first game's numbers.

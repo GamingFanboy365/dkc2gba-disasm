@@ -1,6 +1,6 @@
 # DKC2 objects and enemies
 
-The things placed in the levels of Worlds 1 and 2 (rooms 1-11) and in their bonus,
+The things placed in the levels of Worlds 1 to 3 (rooms 1-19) and in their bonus,
 warp and cabin rooms, made from the player's GBA ROM by `dkc2/tools/objects_convert.py`.
 What the first game has keeps its own handler, art and numbers; enemies and
 items only DKC2 has follow the GBA code. The Zinger looks and behaves as in DKC2.
@@ -14,6 +14,7 @@ items only DKC2 has follow the GBA code. The Zinger looks and behaves as in DKC2
 | `dkc2/objects_world2.asm` (bank $8C) | what World 2 adds |
 | `dkc2/objects_krow.asm` (bank $8C) | Krow and his eggs, the end of a boss level |
 | `dkc2/objects_kleever.asm` (bank $8C) | Kleever, his fire, the hooks over the lava |
+| `dkc2/objects_world3.asm`, `dkc2/objects_kudgel.asm` | what World 3 adds, and Kudgel |
 | `dkc2/objects_items.asm` (bank $8D) | items, level target, ways to other rooms, hooks |
 | `dkc2/objects_data.asm`, `_bananas`, `_bonus`, `_ropes` (bank $FA) | lists, bananas, bonus rooms, ropes |
 | `dkc2/objects_gfx.inc` | every script, frame, palette and hitbox used |
