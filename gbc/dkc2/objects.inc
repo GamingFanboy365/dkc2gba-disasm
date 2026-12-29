@@ -136,6 +136,8 @@ DEF KIND_ROPES EQU $10
 DEF KIND_GHOSTROPE EQU $13
 ; of Kleever's hooks (Dkc2_RopeReady)
 DEF KIND_BOSSHOOK EQU $12
+; of the hooks of the levels (Dkc2_RopeReady)
+DEF KIND_HOOK EQU $14
 ; of the steam that carries balloons (Dkc2_IsOverSteam)
 DEF KIND_STEAM EQU $11
 DEF THROW_CRATE      EQU 0 ; breaks on the ground, on a wall, on an enemy

@@ -640,11 +640,11 @@ Init_Wall::
 
 ; ---- ropes
 
-; Hangs in the air to hold on to. DKC1's Rope, too short to climb.
+; Hangs in the air to hold on to. As DKC1's Rope, too short to climb, but reached from further below.
 Init_Hook::
 	obj_byte OBJ_FLAGS, $11
-	obj_byte OBJ_BANK, BANK(Rope)
-	obj_word OBJ_HANDLER, Rope
+	obj_handler Dkc2_Hook
+	obj_byte OBJ_KIND, KIND_HOOK
 	obj_byte OBJ_LAYER, $02
 	obj_word OBJ_FRAME, OBJGFX_HOOK_FRAME
 	obj_byte OBJ_PALETTE, OBJGFX_HOOK_PAL
