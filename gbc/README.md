@@ -4,12 +4,13 @@
 takes the graphics and levels from that ROM, adapts the moves and enemies from the disassembly in this repository, and
 runs them on the engine of the Game Boy Color version of the first game.
 
-You need both ROMs, [RGBDS](https://rgbds.gbdev.io) 1.0.4, GNU Make and Python 3 with NumPy and Pillow:
+You need the first two ROMs, [RGBDS](https://rgbds.gbdev.io) 1.0.4, GNU Make and Python 3 with NumPy and Pillow:
 
 | Put it here | Game |
 |---|---|
 | `baserom_us.gba` (the folder above) | Donkey Kong Country 2 (GBA, USA) |
 | `gbc/baserom.gbc` | Donkey Kong Country (GBC, USA/Europe) |
+| `gbc/baserom_dkl2.gb` | optional: Donkey Kong Land 2 (Game Boy, USA/Europe), for its world maps, coloured |
 
 ```bash
 make -C gbc dkc2

@@ -15,6 +15,7 @@ import struct
 import numpy as np
 from PIL import Image
 
+import shell_dkl2
 import shell_gba
 import shell_icons
 import shell_screen as sc
@@ -133,6 +134,20 @@ MAPS = {
                     (9, 0x37, LEVEL, 0x24, 0x29, False),    # Kleever's Kiln
                     (10, 0x45, SHOP, KLUBBA, 0x33, False)]),
 }
+# With the player's Donkey Kong Land 2 its pictures, coloured, take the place of the GBA's; the ways are the same, as
+# straight lines. Its Krem Cauldron is no world of this game: Crocodile Cauldron keeps the picture above.
+def dkl2(world, nodes, ways, crop=(0, 0, 160, 144), extra=None):
+    return dict(picture=lambda rom: shell_dkl2.picture(rom.dkl2, world), fit=shell_dkl2.fit, nodes=lambda rom: nodes,
+                paths=lambda rom: [(a, b, []) for a, b in ways], extra=extra or {}, moved={}, crop=crop, columns=20,
+                gamma=1, saturation=1)
+
+
+DKL2_MAPS = {
+    0: dkl2(0, {0: (143, 182), 1: (116, 222), 2: (68, 230)}, [(0, 1), (1, 2)], crop=(0, 112, 160, 256)),
+    1: dkl2(1, {0: (19, 79), 1: (63, 42), 2: (64, 76), 3: (64, 109), 4: (24, 128), 5: (110, 130), 6: (144, 120),
+                7: (110, 93), 8: (136, 60), 9: (109, 46)},
+            [(0, 1), (1, 2), (2, 3), (3, 4), (3, 5), (5, 6), (5, 7), (7, 8), (8, 9)], extra={FLY_FROM: (20, 102, 0)}),
+}
 BUTTONS = ((4, (3, 4, 5)), (0, (7, 0, 1)), (6, (5, 6, 7)), (2, (1, 2, 3)))   # down, up, left, right: arrow directions
 
 
@@ -196,6 +211,11 @@ def direction(a, b):
     return round(turn) % 8, turn
 
 
+def fit(whole, m):
+    detail = np.asarray(whole, float).mean(2).reshape(18, 8, -1, 8).std((1, 3))
+    return sc.fit(whole, dither=0.35, max_tiles=512, weight=np.where(detail > 22, m.get("detail", 1), 1))
+
+
 def build(rom, base, out):
     made = {}
     asm = ["; Made by dkc2/tools/shell_maps.py"]
@@ -206,9 +226,13 @@ def build(rom, base, out):
     arrows = [(0, 0, 0, 0)] * LOCATIONS
     path_lines = []
     for number, m in MAPS.items():
+        if rom.dkl2:
+            m = {**m, **DKL2_MAPS.get(number, {})}
         whole, listed, index, routes = convert(rom, number, m)
-        detail = np.asarray(whole, float).mean(2).reshape(18, 8, -1, 8).std((1, 3))
-        s = sc.fit(whole, dither=0.35, max_tiles=512, weight=np.where(detail > 22, m.get("detail", 1), 1))
+        if "fit" in m:
+            s = m["fit"](whole)
+        else:
+            s = fit(whole, m)
         w = m["columns"]
         cells = [(s.map[y * w + x]) for x in range(w) for y in range(18)]
         columns = bytearray([32])

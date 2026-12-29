@@ -69,6 +69,16 @@ that another source (such as the SNES version's maps) can be put in later withou
 gives the crop, the width and the places in the order in which they open. The picture fills the screen, and the
 name stands over it as in the first game (`NAME_LINES`: other sprites begin below it). A place is a `WorldMapLocations` entry; type 6, the first game's Crosshair Cranky, is a world that is not open yet.
 
+**Donkey Kong Land 2's maps.** With `baserom_dkl2.gb` in place `DKL2_MAPS` puts that game's Gangplank Galleon and Crocodile
+Isle (its lower 18 rows; the engine scrolls sideways only) in place of the GBA's pictures. `shell_dkl2.py` reads them: the
+tiles are Huffman codes with the tree at `$3d00`, the tile maps are steps from one tile number to the next. The game shows
+its tiles inverted (`BGP` `$1b`; `SetBgPalette` turns that round again on a Super Game Boy), so colour 0 is black. The
+colours are ours: sky and sea are filled in from the edges, the rest is wood, rope, rock, green or lava by areas drawn over
+the picture, in hues after the GBA's maps. `fit` then looks for the eight best sets of four of these colours, without mixing
+any. Icons are set so that no more than ten sprites share a line. Krem Cauldron is that game's own mix of two worlds, so
+Crocodile Cauldron keeps the GBA picture. Its other maps (Krazy Kremland, Gloomy Gulch, K. Rool's Keep, the Lost World, the
+Flying Krock) can follow with their worlds; three of them are higher than the screen.
+
 **Marks.** After a level's name `Dkc2_MarkLevelName` (`coins.asm`) puts "!" when each of its bonus rooms' Kremkoins was taken
 and the level cleared after that; the name is then red. A gold coin follows when its DK coin was found.
 

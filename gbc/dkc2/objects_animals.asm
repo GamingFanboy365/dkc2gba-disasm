@@ -51,11 +51,12 @@ Dkc2_StartAnimal:
 	ld [wKongs], a
 	rst_farcall Player_StoreFacing
 	xor a
-	ld hl, wWebDelay ; to wRattlyHigh
-	ld [hli], a
-	ld [hli], a
-	ld [hli], a
+	ld hl, wWebDelay
 	ld [hl], a
+	ld l, LOW(wWebPlatformDelay) ; the two bytes between them are not the animals'
+	ld [hli], a
+	ld [hli], a ; wRattlyCharge
+	ld [hl], a ; wRattlyHigh
 	ld a, [wPlayer + PLAYER_ANIMAL]
 	cp ANIMAL_SQUAWKS
 	ret nz

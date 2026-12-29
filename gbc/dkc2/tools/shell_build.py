@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """Everything the title, the maps, the shops and the texts take from the GBA ROM.
 
-usage: shell_build.py baserom_us.gba baserom.gbc OUTDIR [--preview DIR]
+usage: shell_build.py baserom_us.gba baserom.gbc OUTDIR [--dkl2 baserom_dkl2.gb] [--preview DIR]
 """
 import argparse
 import os
 
+import shell_dkl2
 import shell_gba
 import shell_maps
 import shell_mode
@@ -20,6 +21,7 @@ def main():
     ap.add_argument("rom")
     ap.add_argument("base", help="Donkey Kong Country (GBC): Donkey Kong, the coins' words, PRESS START")
     ap.add_argument("outdir")
+    ap.add_argument("--dkl2", help="Donkey Kong Land 2 (Game Boy): world maps")
     ap.add_argument("--preview", help="also write PNGs of the converted pictures to this folder")
     a = ap.parse_args()
     os.makedirs(a.outdir, exist_ok=True)
@@ -29,6 +31,7 @@ def main():
             f.write(data if isinstance(data, bytes) else data.encode())
 
     rom = shell_gba.Rom(a.rom)
+    rom.dkl2 = shell_dkl2.Rom(a.dkl2) if a.dkl2 else None
     base = shell_mode.Base(a.base)
     pictures = {"title": shell_title.build(rom, base, out)}
     pictures.update(shell_splash.build(rom, base, out))
