@@ -182,18 +182,18 @@ MACRO chest_item ; list, 0 to fill up
 	db BANK(\1), 0
 ENDM
 .lists:
-	chest_item Init_BananaBunch ; 0: not used
+	chest_item ObjInit_BananaBunch_6 ; 0: not used
 	chest_item Init_Kremkoin ; 1
 	chest_item Init_BananaCoin ; 2
-	chest_item Init_BananaBunch ; 3
-	chest_item Init_BalloonRED ; 4 red
-	chest_item Init_BalloonGREEN ; 5 green
-	chest_item Init_BalloonBLUE ; 6 blue
+	chest_item ObjInit_BananaBunch_6 ; 3
+	chest_item ObjInit_ExtraLifeBalloon_12 ; 4 red
+	chest_item ObjInit_ExtraLifeBalloon_14 ; 5 green
+	chest_item ObjInit_ExtraLifeBalloon_15 ; 6 blue
 	chest_item Init_Kremkoin ; 7
-	chest_item Init_LetterK ; 8 K
-	chest_item Init_LetterO ; O
-	chest_item Init_LetterN ; N
-	chest_item Init_LetterG ; G
+	chest_item ObjInit_KongLetter_12 ; 8 K
+	chest_item ObjInit_KongLetter_13 ; O
+	chest_item ObjInit_KongLetter_14 ; N
+	chest_item ObjInit_KongLetter_15 ; G
 
 ObjInit_ChestItem:
 	obj_byte OBJ_CONTACT, $00
@@ -216,28 +216,6 @@ Dkc2_FlyingItem::
 .draw:
 	call AnimateObject
 	call DespawnIfOutOfRange
-	jp NextObject
-
-; KONG letter: only there if it was not found before. DKC1's (KongLetter in
-; bank $0A) has one picture, this one turns.
-Dkc2_Letter::
-	ld a, $04
-	ldh [rSVBK], a
-	ld a, [wLevel]
-	add a, a
-	add a, a
-	ld e, a
-	ld d, HIGH(wBonusesFound)
-	ld a, [de]
-	field LETTER_BIT
-	and [hl]
-	jr nz, .found
-	set_byte OBJ_COLLISION, $02
-	set_state Dkc2_LandedItem
-	jr Dkc2_FlyingItem.draw
-
-.found:
-	call DeleteObject
 	jp NextObject
 
 Dkc2_LandedItem::
@@ -964,10 +942,10 @@ Dkc2_SetCannonFrame::
 	ld [hl], d
 	ret
 
-.frames:
-FOR N, 1, 17
-	dw Frame_Dkc2_BarrelCannon_Turn_{d:N}
+.frames: ; to aim and fire, then those that fire by themselves
+FOR N, 17, 33
+	dw Frame_BarrelCannon_SetFrame_{d:N}
 ENDR
 FOR N, 1, 17
-	dw Frame_Dkc2_AutoBarrel_Turn_{d:N}
+	dw Frame_BarrelCannon_SetFrame_{d:N}
 ENDR

@@ -69,3 +69,11 @@ AnimData_Dkc2_Cannonball_Lie:
 .loop:
 	anim_frame Frame_Dkc2_Cannonball_Fly_1
 	anim_jump .loop + $8000
+
+; The first game's letter G has no script: this one is for the level target.
+AnimData_Dkc2_PrizeLetterG:
+	DEF Anim_Dkc2_PrizeLetterG EQU AnimData_Dkc2_PrizeLetterG + $8000
+	EXPORT Anim_Dkc2_PrizeLetterG
+.loop:
+	anim_frame Frame_Letter_G
+	anim_jump .loop + $8000

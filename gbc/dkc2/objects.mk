@@ -4,16 +4,12 @@
 OBJECTS_GEN := build/gen/objects
 # the levels part leaves out its empty lists, and starts in the star barrel
 dkc2.gbc: RGBASM += -D DKC2_OBJECTS
-DKC2_STAMPS += $(OBJECTS_GEN)/config.inc $(OBJECTS_GEN)/levels.inc $(OBJECTS_GEN)/ways.inc $(OBJECTS_GEN)/ways_back.inc $(OBJECTS_GEN)/banana.2bpp
+DKC2_STAMPS += $(OBJECTS_GEN)/config.inc $(OBJECTS_GEN)/levels.inc $(OBJECTS_GEN)/ways.inc $(OBJECTS_GEN)/ways_back.inc
 
 $(OBJECTS_GEN)/levels.inc: dkc2/tools/objects_convert.py ../symbols/us.sym | $(GBA_ROM)
 	$(PYTHON) dkc2/tools/objects_convert.py $(GBA_ROM) $(@D)
 
 $(OBJECTS_GEN)/ways.inc $(OBJECTS_GEN)/ways_back.inc: $(OBJECTS_GEN)/levels.inc ;
-
-$(OBJECTS_GEN)/banana.2bpp: dkc2/tools/objects_tiles.py build/gen/sprites/.stamp
-	@mkdir -p $(@D)
-	$(PYTHON) dkc2/tools/objects_tiles.py build/gen/sprites/frames.json $@
 
 # config.inc changes only when the setting does
 .PHONY: objects-config

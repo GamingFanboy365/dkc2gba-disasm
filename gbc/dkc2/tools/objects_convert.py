@@ -291,9 +291,10 @@ class Converter:
             return FLAG_KREMKOIN + ({r: k for k, r in enumerate(BONUS.get(self.level, ()))}.get(self.room.n, 0))
 
         if 4 <= cls <= 9:
-            simple("Init_Balloon" + ("RED", "GREEN", "BLUE")[(cls - 4) % 3] + ("_Flying" if cls < 7 else ""))
+            # red, green, blue: those that wait for the player and fly up, then those that stay
+            simple("ObjInit_ExtraLifeBalloon_%d" % (8, 10, 11, 12, 14, 15)[cls - 4])
         elif 10 <= cls <= 13:
-            simple("Init_Letter" + "KONG"[cls - 10])
+            simple("ObjInit_KongLetter_%d" % (cls + 2))
         elif cls == 14:
             simple("ObjInit_StarBarrel")
         elif cls in (17, 19, 20, 42, 45):
@@ -327,7 +328,7 @@ class Converter:
             if p[0] == 1:
                 self.missing["Rattly's crate"] += 1
                 return
-            self.add(name, x, y, "Init_EnguardeCrate" if p[0] == 2 else "Init_RambiCrate")
+            simple("ObjInit_AnimalCrate_4" if p[0] == 2 else "ObjInit_AnimalCrate_2")
         elif cls == 68:
             simple("Init_InvincibilityBarrel")
         elif cls == 85:

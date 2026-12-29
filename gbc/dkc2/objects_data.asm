@@ -183,18 +183,6 @@ Init_DkCoin::
 	obj_handler Dkc2_FlaggedItem
 	obj_end
 
-; Ten bananas.
-Init_BananaBunch::
-	obj_byte OBJ_FLAGS, $11
-	obj_handler Obj_AnimateAndDespawn
-	obj_word OBJ_TOUCH_HANDLER, BananaBunch_Touch
-	obj_word OBJ_ANIM, OBJGFX_BUNCH_ANIM
-	obj_byte OBJ_PALETTE, OBJGFX_BUNCH_PAL
-	obj_byte OBJ_COLLISION, $02
-	obj_byte OBJ_HITBOX, OBJGFX_BUNCH_BOX
-	obj_byte BUNCH_COUNT, $0a
-	obj_end
-
 ; TARGET_PRIZES (D2_A) = Dkc2_Prizes_*
 Init_LevelTarget::
 	obj_byte OBJ_FLAGS, $11
@@ -305,78 +293,7 @@ Init_Hook::
 	obj_word ROPE_BOTTOM, 21
 	obj_end
 
-; ---- DKC1's objects with fields of their own (their lists are in bank $0E)
-
-MACRO init_animal_crate ; name of its picture, CRATE_ANIMAL
-	obj_byte OBJ_FLAGS, $13
-	obj_byte OBJ_BANK, BANK(AnimalCrate)
-	obj_word OBJ_HANDLER, AnimalCrate
-	obj_word OBJ_TOUCH_HANDLER, AnimalCrate_Touch
-	obj_byte OBJ_LAYER, $02
-	obj_word OBJ_FRAME, OBJGFX_CRATE_\1_FRAME
-	obj_word OBJ_ANIM, OBJGFX_CRATE_BREAK ; plays when it opens
-	obj_byte OBJ_PALETTE, OBJGFX_CRATE_\1_PAL
-	obj_byte OBJ_HITBOX, OBJGFX_CRATE_\1_BOX
-	obj_byte OBJ_COLLISION, $08
-	obj_byte CRATE_ANIMAL, \2
-	obj_end
-ENDM
-
-Init_RambiCrate::
-	init_animal_crate RAMBI, 0
-Init_EnguardeCrate::
-	init_animal_crate ENGUARDE, 2
-
-MACRO init_letter
-	obj_byte OBJ_FLAGS, $11
-	obj_byte OBJ_LAYER, $02
-	obj_handler Dkc2_Letter
-	obj_word OBJ_TOUCH_HANDLER, KongLetter_Touch
-	obj_byte OBJ_COLLISION, $00
-	obj_word OBJ_ANIM, OBJGFX_LETTER\1_ANIM
-	obj_byte OBJ_PALETTE, OBJGFX_LETTER\1_PAL
-	obj_byte OBJ_HITBOX, OBJGFX_LETTER\1_BOX
-	obj_byte LETTER_BIT, \2
-	obj_end
-ENDM
-
-Init_LetterK::
-	init_letter K, 1
-Init_LetterO::
-	init_letter O, 2
-Init_LetterN::
-	init_letter N, 4
-Init_LetterG::
-	init_letter G, 8
-
-; FLY_TIMER = frames until it flies up. Without one it stays.
-Init_Balloon:
-	obj_byte OBJ_FLAGS, $11
-	obj_word OBJ_TOUCH_HANDLER, ExtraLifeBalloon_Touch
-	obj_byte OBJ_BANK, BANK(ExtraLifeBalloon)
-	obj_word OBJ_HANDLER, ExtraLifeBalloon
-	obj_byte OBJ_COLLISION, $02
-	obj_byte OBJ_LAYER, $01
-	obj_end
-
-MACRO init_balloon ; colour, lives, first frames when it flies
-Init_Balloon\1::
-	obj_include Init_Balloon
-	obj_word OBJ_ANIM, OBJGFX_BALLOON\1_ANIM
-	obj_byte OBJ_PALETTE, OBJGFX_BALLOON\1_PAL
-	obj_byte OBJ_HITBOX, OBJGFX_BALLOON\1_BOX
-	obj_byte BALLOON_LIVES, \2
-	obj_end
-Init_Balloon\1_Flying::
-	obj_include Init_Balloon\1
-	obj_word OBJ_YACCEL, $0002
-	obj_word OBJ_TARGET_YVEL, $fe00
-	obj_byte FLY_TIMER, \3
-	obj_end
-ENDM
-	init_balloon RED, 1, $50
-	init_balloon GREEN, 2, $46
-	init_balloon BLUE, 3, $6e
+; ---- DKC1's barrel cannon
 
 ; the CANNON_* fields
 Init_BarrelCannon::
@@ -386,7 +303,7 @@ Init_BarrelCannon::
 	obj_word OBJ_TOUCH_HANDLER, BarrelCannon_Touch
 	obj_byte OBJ_PALETTE, OBJGFX_CANNON_PAL
 	obj_byte OBJ_COLLISION, $08
-	obj_byte OBJ_HITBOX, HITBOX_DKC2_CANNON
+	obj_byte OBJ_HITBOX, OBJGFX_CANNON_BOX
 	obj_word OBJ_XACCEL, $0073
 	obj_word OBJ_YACCEL, $0073
 	obj_end

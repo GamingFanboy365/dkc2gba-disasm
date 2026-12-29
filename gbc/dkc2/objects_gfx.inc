@@ -77,14 +77,6 @@ ENDM
 	gfx_item KREMKOIN, Kremkoin_Spin, YELLOW, KREMKOIN
 	gfx_item DKCOIN, DkCoin_Spin, YELLOW, DKCOIN
 	gfx_item FEATHER, GoldenFeather_Float, YELLOW, FEATHER
-	gfx_item BUNCH, BananaBunch_Spin, YELLOW, BUNCH
-	gfx_item BALLOONRED, BalloonRed_Float, YELLOW, BALLOON
-	gfx_item BALLOONGREEN, BalloonGreen_Float, GREEN, BALLOON
-	gfx_item BALLOONBLUE, BalloonBlue_Float, BLUE, BALLOON
-	gfx_item LETTERK, KongLetter_K, YELLOW, LETTER
-	gfx_item LETTERO, KongLetter_O, YELLOW, LETTER
-	gfx_item LETTERN, KongLetter_N, YELLOW, LETTER
-	gfx_item LETTERG, KongLetter_G, YELLOW, LETTER
 	gfx_item TARGET, LevelTarget_Plate, BLUE, TARGET
 	gfx TARGET_HIT, LevelTarget_Hit
 	gfx TARGET_POLE, LevelTarget_Pole
@@ -97,14 +89,19 @@ ENDM
 	gfx_item INVINCIBLE, InvincibilityBarrel_Stand, YELLOW, CANNON
 	gfx_item KONGCANNON, KongCannon_Stand, GREY, KONGCANNON
 	gfx_item HOOK, Hook_Hang, GREY, HOOK
-	gfx_item CRATE_RAMBI, AnimalCrate_Rambi, YELLOW, ANIMALCRATE
-	gfx_item CRATE_ENGUARDE, AnimalCrate_Enguarde, YELLOW, ANIMALCRATE
-DEF OBJGFX_CANNON_PAL EQU PAL_DKC2_YELLOW
 
-; one picture is enough for these
-DEF OBJGFX_CRATE_RAMBI_FRAME    EQUS "Frame_Dkc2_AnimalCrate_Rambi_1"
-DEF OBJGFX_CRATE_ENGUARDE_FRAME EQUS "Frame_Dkc2_AnimalCrate_Enguarde_1"
-DEF OBJGFX_CRATE_BREAK          EQUS "Anim_Dkc2_AnimalCrate_Break"
+; ---- as in the first game: its pictures, palettes and hitboxes. Its letters,
+; balloons, bunches, animal crates and barrels are its own objects altogether.
+DEF OBJGFX_BUNCH_ANIM EQUS "Anim_StompBonus_Bananas_1"
+DEF OBJGFX_BUNCH_PAL EQU $00
+DEF OBJGFX_BALLOONRED_ANIM EQUS "Anim_ExtraLifeBalloon_1"
+DEF OBJGFX_BALLOONRED_PAL EQU $04
+DEF OBJGFX_LETTERG_ANIM EQUS "Anim_Dkc2_PrizeLetterG" ; does not turn
+DEF OBJGFX_LETTERG_PAL EQU $00
+DEF OBJGFX_CANNON_PAL EQU $01
+DEF OBJGFX_CANNON_BOX EQU $45
+
+; one picture is enough
 DEF OBJGFX_HOOK_FRAME           EQUS "Frame_Dkc2_Hook_Hang_1"
 
 ; Sounds for wSFXQueue + 1. BUNCH and TARGET are DKC1's.
