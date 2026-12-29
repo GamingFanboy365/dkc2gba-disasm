@@ -119,7 +119,7 @@ The number in brackets is how many frames a script has that none before it has.
 | Puftup (326) | **Puftup**: `Swim` (7), `Turn` (6), `Inflate` (7), `Deflate`, `Burst`, `Defeated` (4), `Spine` (8) | `GREY` | `PUFTUP`, `PUFTUP_BIG`, `PUFTUP_SPINE` |  |
 | Kannon (311) | **Kannon**: `Idle` (3), `FireBall` (6), `IdleBarrel` (1), `FireBarrel` (4), `Recoil` (2), `Defeated` (6) | `GREY` | `KANNON` |  |
 | Klampon (312) | **Klampon**: `Walk` (11), `Turn` (2), `Defeated` (5) | `BLUE` | `KLAMPON` |  |
-| Krockhead (318) | **Krockhead**: `Wait` (1), `Blink` (1), `Rise` (8), `Sink`, `Snap` (8) | `GREEN` | `KROCKHEAD` |  |
+| Krockhead (318) | **Krockhead**: `Wait` (1), `Blink` (1), `Rise` (8), `Sink`, `Snap` (8) | `GREEN` | `KROCKHEAD` | the red one: `KROCKHEAD`; with `baserom_dkl2.gb` Donkey Kong Land 2's eight pictures |
 | Krook (319) | **Krook**: `Walk` (11), `Turn` (2), `Stand` (2), `Throw` (11), `Empty` (3), `Catch` (3), `Defeated` (5) | `GREY` | `KROOK` |  |
 | KrookHook (319) | **KrookHook**: `Fly` (10) | `GREY` | `KROOKHOOK` |  |
 | Clapper (336) | **Clapper**: `Wait` (1), `Clap` (8), `Hit` (10), `Blow` (7), `Recover` (9) | `GREY` | `CLAPPER` |  |
@@ -128,7 +128,7 @@ The number in brackets is how many frames a script has that none before it has.
 | KannonBall (227) | **Cannonball**: `Fly` (8), `Spikes` (7) | `GREY` | `CANNONBALL` |  |
 | Krow (362) | **Krow**: `Fly` (12), `Hold` (3), `Dive` (6), `Lie` (2), `Defeated` | `GREY` | `KROW` |  |
 | KrowEgg (228) | **KrowEgg**: `Turn` (8), `Still`, `Crack` (5), `Shell` (8), `Twigs` (6) | `GREY` | `EGG` |  |
-| Kutlass (321) | **Kutlass**: `Walk` (8), `Turn` (2), `Charge`, `WindUp` (14), `Swing` (5), `Struggle` (1), `Defeated` (3) | `STEEL` | `KUTLASS` |  |
+| Kutlass (321) | **Kutlass**: `Walk` (8), `Turn` (2), `Charge`, `WindUp` (14), `Swing` (5), `Struggle` (1), `Defeated` (3) | `STEEL` | `KUTLASS` | and `GREEN` |
 | Spiny (329) | **Spiny**: `Walk` (8), `Turn` (2), `Defeated` (5) | `ORANGE` | `SPINY` |  |
 | Kloak (314) | **Kloak**: `Glide` (12), `Throw` (17), `Turn` (2), `Defeated` (5) | `GREEN` | `KLOAK` |  |
 | Glimmer (14) | **Glimmer**: `Follow` (8), `Turn` (8) | `ORANGE` | - |  |

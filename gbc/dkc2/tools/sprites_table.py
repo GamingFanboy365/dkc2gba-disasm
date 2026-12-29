@@ -346,7 +346,8 @@ GROUPS = [
         "Wait": "h:KROCKHEAD | 0:0", "Blink": "h:KROCKHEAD s:4 0:0,1 ! >Wait", "Rise": "h:KROCKHEAD s:4 2:0-7 ! >Wait",
         "Sink": "h:KROCKHEAD s:4 2:7-0 !",
         "Snap": "h:KROCKHEAD s:0 1:0-4 s:1 1:5 s:2 1:6 s:3 1:7 s:2 1:6-1 s:0 1:0 ! >Wait",
-    }, own="GREEN", letters=("DDnnnTTnNNNTnnN", {}), outline=True, cls="Krockhead", dy=6, land2=((0x06, 0x5DC0), "NnD", {
+    }, own="GREEN", letters=("DDnnnTTnNNNTnnN", {}), outline=True, cls="Krockhead", dy=6,
+          note="the red one: `KROCKHEAD`; with `baserom_dkl2.gb` Donkey Kong Land 2's eight pictures", land2=((0x06, 0x5DC0), "NnD", {
         "Wait": "h:KROCKHEAD | land:3", "Blink": "h:KROCKHEAD s:4 land:3 ! >Wait",
         "Rise": "h:KROCKHEAD s:13 land:0-2 ! >Wait", "Sink": "h:KROCKHEAD s:10 land:3-0 !",
         "Snap": "h:KROCKHEAD s:3 land:4-6 s:12 land:7 s:3 land:6-4 ! >Wait",
@@ -386,7 +387,7 @@ GROUPS = [
         "WindUp": "h:KUTLASS s:4 1:0-14/2 s:2 1:15-20", "Swing": "h:KUTLASS s:3 1:21-25 s:15 1:25 s:3 1:25-21 >Struggle",
         "Struggle": "h:KUTLASS s:3 1:21-25 s:15 1:25 s:3 1:25-21,21-23,22,21,21-25,0-2 ! >Walk",
         "Defeated": "s:7 3:0-2 s:3 | 3:2",
-    }, own="STEEL", second="GREEN", letters=("aattWWWnnNNNnrW", {}), cost=9, line=8, outline=True, cls="Kutlass", dy=GROUND),
+    }, own="STEEL", second="GREEN", note="and `GREEN`", letters=("aattWWWnnNNNnrW", {}), cost=9, line=8, outline=True, cls="Kutlass", dy=GROUND),
     Group("Spiny", 329, [], {
         "Walk": "h:SPINY s:3 | 2:0-7", "Turn": turn(4, 1, 1, "Walk"), "Defeated": "s:4 0:0-4",
     }, own="ORANGE", letters=("DDDDOOOOOOeeeDe", {}), cost=9, line=8, outline=True, cls="Spiny", dy=GROUND),
