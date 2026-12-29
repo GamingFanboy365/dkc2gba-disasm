@@ -6,7 +6,6 @@ import numpy as np
 
 AIR, INSIDE = 0x20, 0x21        # column without ground in this cell: look further down, or up
 CEILING, ONE_WAY = 0x40, 0x80
-HEAD = 24                       # a Kong's feet stay this far below a ceiling
 CLOSE = 6                       # solids with a smaller gap between them count as one
 
 
@@ -29,7 +28,8 @@ def crossings(points, x):
 
 
 class Column:
-    """One pixel column: grounds [(y, slope, one way)], from top to bottom, and blocked [(top, lowest place for feet)]."""
+    """One pixel column: grounds [(y, slope, one way)], from top to bottom, and solid [(top, bottom)].
+    The GBA game moves a single point through the terrain, as the GBC engine does, so ceilings need no room for the head."""
 
     def __init__(self, solids, decks, x):
         parts = []
@@ -44,7 +44,6 @@ class Column:
             else:
                 joined.append(p)
         self.grounds = [(round(a), s, False) for a, b, s in joined]
-        self.blocked = [(round(a), round(b) + HEAD) for a, b, s in joined]
         self.solid = [(round(a), round(b)) for a, b, s in joined]
         for p in decks:
             for y, s, way in crossings(p, x):
@@ -98,12 +97,12 @@ def terrain(polygons, width, height, scale=2 / 3):
                 a[r, x] = (y - top) | (ONE_WAY if way else 0)
                 b[r, x] = slope_byte(s)
                 continue
-            for t, limit in c.blocked:
+            for t, limit in c.solid:
                 if t >= bottom or limit <= top:
                     continue
                 if limit < bottom:
                     a[r, x] = CEILING | (limit - top)
-                elif any(s0 <= top + 16 < s1 for s0, s1 in c.solid) and limit >= bottom + 8:
+                elif limit >= bottom + 8:
                     a[r, x] = INSIDE
                 else:
                     a[r, x] = CEILING | 31

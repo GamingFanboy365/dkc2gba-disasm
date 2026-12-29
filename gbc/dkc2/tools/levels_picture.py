@@ -58,9 +58,8 @@ def sky_and_sea(layer, h, w):
 
 
 def clouds(layer, h, w):
-    """The rigging levels' sky repeats every 256 pixels both ways; made 176 here."""
-    p = resample(resample(linear(layer.rgb[:256, :256]), 0, 176), 1, 176)
-    return repeat(p, h, w)
+    """The rigging levels' sky repeats every 264 pixels both ways, 176 here."""
+    return repeat(shrink(shrink(linear(layer.rgb[:264, :264]), 0), 1), h, w)
 
 
 def hold(layer, h, w):
@@ -249,10 +248,19 @@ def merge(a, idx, err, pals, count, limit=0.9):
     return out
 
 
-def reduce(tiles, count):
+def reduce(tiles, count, front):
     """The whole way for the different tiles (n, 64, 3) of a picture, which appear count times each: 8 palettes, the
-    colour numbers of each tile and its palette."""
+    colour numbers of each tile and its palette. Sprites behind the tiles marked in `front` still show through colour 0,
+    so that is the one those tiles use least."""
     pals, _ = fit_palettes(tiles, count)
     pals = share_colours(pals)
     a, idx, err = paint(tiles, pals)
+    for k in range(len(pals)):
+        used = np.bincount(idx[front & (a == k)].ravel(), minlength=4)
+        first = used.argmin()
+        if used[0] > used[first]:
+            pals[k][[0, first]] = pals[k][[first, 0]]
+            swap = np.arange(4)
+            swap[[0, first]] = first, 0
+            idx[a == k] = swap[idx[a == k]]
     return pals, merge(a, idx, err, pals, count), a

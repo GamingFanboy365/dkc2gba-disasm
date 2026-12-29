@@ -105,7 +105,8 @@ class Level:
         q = np.round(t.reshape(-1, 64, 3)).astype(np.uint8)
         u, inv, count = np.unique(q.reshape(len(q), -1), axis=0, return_inverse=True, return_counts=True)
         inv = inv.ravel()
-        pals, idx, pal_of = picture.reduce(u.reshape(-1, 64, 3), count)
+        in_front = np.bincount(inv, self.front.ravel()) > 0
+        pals, idx, pal_of = picture.reduce(u.reshape(-1, 64, 3), count, in_front)
         full = np.concatenate([pal_of[:, None], idx], 1).astype(np.uint8)
         kinds, first = np.unique(full, axis=0, return_inverse=True)
         self.pals = pals
@@ -156,17 +157,20 @@ class Level:
                 for v in (n & 255, n >> 8, np.array(type_numbers)[self.terrain])]
 
     def entrances(self):
-        """number -> (x, y, facing) of the room's entry points, and the star barrel's as "star" """
+        """number -> [x, y, facing] of the room's entry points, and the star barrel's as "star". Who comes in at the right
+        edge looks to the left (-1)."""
         out = {}
         for a in self.room.actors:
             if a["class"] == ENTRY:
                 p = a["params"]
                 x, y = (p[4], p[5]) if p[4] >= 0 else (a["x"], a["y"])
-                out[p[0]] = [gbc(x), gbc(y), p[6]]
+                out[p[0]] = [gbc(x), gbc(y), 1]
             elif a["class"] == STAR_BARREL:
                 out["star"] = [gbc(a["x"]), gbc(a["y"]), 1]
         for e in out.values():
             # inside of a camera region, or the engine finds none
+            if e[0] > self.width * 3 // 4 and e[0] > self.width - 160:
+                e[2] = -1
             e[0] = min(max(e[0], 0x11), self.regions[-1][1] - 0x11)
             r = next(r for r in self.regions if r[0] <= e[0] < r[1])
             e[1] = min(max(e[1], r[2] + 1), r[3] - 1)
@@ -294,8 +298,10 @@ def main():
         text.append("")
         ents = lv.entrances()
         for k, (x, y, facing) in sorted(ents.items(), key=str):
-            text.append("DEF Room%03d_ENTRY_%s_X EQU %d\nDEF Room%03d_ENTRY_%s_Y EQU %d" % (
-                lv.n, str(k).upper(), x, lv.n, str(k).upper(), y))
+            text.append("DEF Room%03d_ENTRY_%s_X EQU %d\nDEF Room%03d_ENTRY_%s_Y EQU %d\n"
+                        "DEF Room%03d_ENTRY_%s_LEFT EQU $%02x" % (
+                            lv.n, str(k).upper(), x, lv.n, str(k).upper(), y,
+                            lv.n, str(k).upper(), 0x40 if facing < 0 else 0))
         text.append("")
         json.dump(lv.info(), open(os.path.join(out, "room_%03d.json" % lv.n), "w"))
         lv.check_picture(os.path.join(out, "check_%03d.png" % lv.n))

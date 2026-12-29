@@ -3,7 +3,7 @@
 INCLUDE "include/common.inc"
 INCLUDE "dkc2/levels.inc"
 
-; entrance kind, x, y, how the Kong arrives: 0 standing, 1 walking in, 2 thrown out of a door, 3 in a barrel
+; entrance kind ($01 start, $02 star barrel; $40 looking to the left), x, y, how the Kong arrives: 0 standing, 1 walking in, 2 thrown out of a door, 3 in a barrel
 MACRO entrance
 	dw DKC2_LevelDesc\1
 	db \2
@@ -58,10 +58,10 @@ INCLUDE "build/gen/levels/levels_rooms.inc"
 ; start of the level, and the place of its star barrel
 MACRO level
 DKC2_Entrance_\1_Start::
-	entrance \1, $01, \1_ENTRY_0_X, \1_ENTRY_0_Y, 0
+	entrance \1, $01 | \1_ENTRY_0_LEFT, \1_ENTRY_0_X, \1_ENTRY_0_Y, 0
 IF DEF(\1_ENTRY_STAR_X)
 DKC2_Entrance_\1_Star::
-	entrance \1, $02, \1_ENTRY_STAR_X, \1_ENTRY_STAR_Y, STAR_BARREL_ENTRY
+	entrance \1, $02 | \1_ENTRY_STAR_LEFT, \1_ENTRY_STAR_X, \1_ENTRY_STAR_Y, STAR_BARREL_ENTRY
 ENDC
 	level_desc \1, \2, \3
 ENDM

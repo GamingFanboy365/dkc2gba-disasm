@@ -173,8 +173,10 @@ SetTileCopy::
 	ret
 
 
-; Copies all waiting tiles, one a line while the picture is drawn
+; Copies the waiting tiles, one a line while the picture is drawn; c = 4 * the number that may stay waiting, + 1
 FlushTiles::
+	ld c, $01
+.leave_some:
 	ld a, WRAM_TILE_LISTS
 	ldh [rSVBK], a
 	xor a
@@ -197,8 +199,9 @@ FlushTiles::
 	ld a, [de]
 	dec e
 	dec e
-	cp l
-	jr z, .done
+	sub l
+	cp c
+	jr c, .done
 	ldh a, [rLY]
 	cp $90
 	jr c, .in_picture
@@ -231,9 +234,16 @@ FlushTiles::
 	ret
 
 
-; Moves the window along with the camera, at most one column and one row a frame. It reaches one tile past the screen at
-; the back and two at the front.
+; Moves the window along with the camera, at most one column and one row a frame. It reaches one tile past the screen,
+; and two on the side that it moves to when that is left or right.
 UpdateMapScroll::
+	call MoveWindow
+	; more tiles than the next VBlank has time for: copy some now
+	ld c, 4 * 5 + 1
+	jp FlushTiles.leave_some
+
+
+MoveWindow::
 	ld hl, hCameraX
 	ld bc, $0102                    ; tiles left of the screen: going right, going left
 	ldh a, [hMapFlags]
@@ -277,9 +287,8 @@ UpdateMapScroll::
 	call WalkWindowColumn
 .rows:
 	ld hl, hCameraY
-	ld bc, $0002                    ; tiles above the screen: going down, going up
-	ldh a, [hMapFlags]
-	and $20
+	ld b, $01
+	xor a
 	call GetWindowTarget
 	ld hl, wWindowY                 ; rooms are less than 256 tiles high
 	ld a, e
