@@ -993,6 +993,17 @@ ShuffleBonus_Spot_Touch::
 	jp CheckPlayerContact.next_object
 
 
+IF DEF(DKC2)
+; DKC2 has none of DKC1's bonus games: the Klap Trap game's touch handler
+; makes room for this one, which passes the contact on to the routine in
+; D2_TOUCH of the touched object (dkc2/objects.inc).
+Dkc2_Touch::
+	call Dkc2_TouchObject
+StompBonus_Klaptrap_Touch::
+	jp CheckPlayerContact.next_object
+	ds $46aa - @, $00 ; the bank has addresses in numbers: nothing may move
+
+ELSE
 StompBonus_Klaptrap_Touch::
 	ld hl, wObjects + BONUS_GAME
 	add hl, bc
@@ -1032,6 +1043,8 @@ StompBonus_Klaptrap_Touch::
 	ld [hl], $02
 	jr .jp_next_object
 
+
+ENDC
 
 ObjInit_StompBonus_Klaptrap_Stomped::
 	obj_byte OBJ_FLAGS, $31
