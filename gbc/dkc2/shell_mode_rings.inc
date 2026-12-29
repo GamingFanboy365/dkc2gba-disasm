@@ -2,7 +2,7 @@
 ; then where B leads (coin and ring, $ff: nowhere) and the steps of a full turn.
 ; What a coin does: up to $0f another ring, $1x an option, $4x play that file, $8x an action (FE_Action_StickerBook...)
 RingTable::
-	dw 0, .files, 0, 0, 0, .options, 0, 0, 0, 0, .erase, .copy_from, .copy_to
+	dw 0, .files, .bonus, 0, 0, .options, 0, 0, 0, 0, .erase, .copy_from, .copy_to
 
 .files:
 	db 6
@@ -15,10 +15,17 @@ RingTable::
 	db $ff, 90
 
 .options:
-	db 2
+	db 3
 	db $03, $10, MODE_LABEL_SFX
 	db $12, $80, MODE_LABEL_MUSIC_TEST
+	db $1d, MODE_RING_BONUS, MODE_LABEL_BONUS
 	db $50 | MODE_RING_FILES, 90
+
+.bonus:
+	db 2
+	db $45, $89, MODE_LABEL_FISHING
+	db $0c, $8c, MODE_LABEL_HI_SCORE
+	db $20 | MODE_RING_OPTIONS, 90
 
 .erase:
 	db 3

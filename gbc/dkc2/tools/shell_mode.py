@@ -27,10 +27,12 @@ FADE = 30                                       # pixels around the words in whi
 
 LABEL_COLUMN, LABEL_WIDTH = 3, 14               # columns of the screen the words stand in
 SAVE, COPY, ERASE, OPTIONS, SFX, ARE_YOU_SURE, COPY_FROM, COPY_TO = 5, 8, 9, 4, 17, 36, 37, 38
+BONUS, HI_SCORE, FISHING = 1, 40, 41
 # "MUSIC TEST" is not in the first game: (label, first and last column) of its letters there, with the gap before each
 MUSIC_TEST = [(16, 36, 44, 0), (18, 57, 65, -1), (18, 41, 49, -1), (3, 76, 80, -1), (8, 64, 72, -1), (18, 85, 120, 4)]
 MUSIC_TEST_AT = 28                              # the song's number stands to the right of it
-LABELS = [SAVE, COPY, ERASE, OPTIONS, SFX, None, ARE_YOU_SURE, COPY_FROM, COPY_TO]      # MODE_LABEL_* in shell_mode.inc
+# MODE_LABEL_* in shell_mode.inc
+LABELS = [SAVE, COPY, ERASE, OPTIONS, SFX, None, ARE_YOU_SURE, COPY_FROM, COPY_TO, BONUS, FISHING, HI_SCORE]
 
 # Donkey Kong and the barrel, roughly: what lies outside is jungle. Inside, what is green goes too.
 OUTLINE = [

@@ -46,7 +46,8 @@ DKC2's treasure map (GBA room 204). `RingTable` in `shell_mode_rings.inc` lists 
 | Wheel | Coins |
 |---|---|
 | first | file 1, 2, 3, copy, erase, options |
-| options | sound effects on or off, music test (LEFT and RIGHT choose, A plays) |
+| options | sound effects on or off, music test (LEFT and RIGHT choose, A plays), bonus |
+| bonus | Funky Fishing and its high scores, both the first game's; `FE_RestartFrontEnd` returns here after them |
 | copy from, copy to, erase | files 1, 2, 3; then a question |
 
 B goes back to the coin one came from. A used file shows its time and percentage, an empty one its name. `FE_Enter`
@@ -81,20 +82,18 @@ game counts as damaged and its files come up empty.
 
 ## Done
 
-* Title, file menu (start, copy, erase with a question, time and percentage), options (sound effects, music test).
+* Title, file menu (start, copy, erase with a question, time and percentage), options (sound effects, music test, bonus).
 * Overview, World 1 and World 2 (Crocodile Cauldron) with Diddy's and Dixie's heads and walks, the shopkeepers, the copter; the way to the next place
   after a first clear; World 3 is shown as not open.
 * Cranky (greeting, then one of the world's six hints with its level's name, by the GBA's own list), Wrinkly, Swanky,
   Funky (flight), Klubba (shop type 10; he only talks), game over.
-* Of the first game's front end (banks `$F0`-`$FE`) only the wheel of coins is used. Funky's Fishing, Crosshair Cranky,
-  stickers, printer and link cannot be reached.
+* Of the first game's front end (banks `$F0`-`$FE`) the wheel of coins, Funky's Fishing and the high scores are used.
+  Crosshair Cranky, stickers, printer and link cannot be reached.
 
 ## Not done
 
-* A BONUS coin in the file menu, for when there are more minigames: Bag a Bug, Expresso Racing and the first game's
-  Funky's Fishing; no Crosshair Cranky. Funky's Fishing still works (action `$89`, its high scores `$8D`). What it lacks is
-  ring 2, to which `FE_RestartFrontEnd` returns after it: as long as `RingTable` has 0 there, the menu crashes then. The
-  ring of files is full: 90 steps and the memory for a ring allow six coins.
+* More games on the bonus ring: Bag a Bug and Expresso Racing (no Crosshair Cranky). The coin that leads to it is in the
+  options because the ring of files is full: 90 steps and the memory for a ring allow six coins.
 * Worlds 3 to 7. The rows of `MAPS`, their names, Cranky's hints (text groups 9 to 13) and the world's type in map 0 are
   what has to be added.
 * Klubba takes no Kremkoins, and there is no Lost World.

@@ -11,12 +11,16 @@ DEF MODE_LABEL_MUSIC_TEST EQU 5
 DEF MODE_LABEL_SURE       EQU 6
 DEF MODE_LABEL_COPY_FROM  EQU 7
 DEF MODE_LABEL_COPY_TO    EQU 8
+DEF MODE_LABEL_BONUS      EQU 9
+DEF MODE_LABEL_FISHING    EQU 10
+DEF MODE_LABEL_HI_SCORE   EQU 11
 
 DEF MODE_LABEL_COLUMN     EQU 3                    ; LABEL_COLUMN and LABEL_WIDTH in shell_mode.py
 DEF MODE_LABEL_WIDTH      EQU 14
 
 ; rings of coins; the numbers are those of the first game, whose code asks for them
 DEF MODE_RING_FILES       EQU 1
+DEF MODE_RING_BONUS       EQU 2                    ; FE_RestartFrontEnd returns to it after a game
 DEF MODE_RING_OPTIONS     EQU 5
 DEF MODE_RING_ERASE       EQU 10
 DEF MODE_RING_COPY_FROM   EQU 11

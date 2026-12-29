@@ -6175,7 +6175,11 @@ ViewItemsPages_Unused::
 	db $20, $03, $b0, $20, $2a, $2b, $2c, $2d, $2e
 
 ByteTable_FE_IsRingItemHidden::
+IF DEF(DKC2)
+	db $ff, $00, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $01, $01, $02, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff ; nothing in the options is hidden
+ELSE
 	db $04, $00, $ff, $05, $07, $03, $ff, $ff, $ff, $ff, $01, $01, $02, $ff, $ff, $06, $ff, $ff, $ff, $ff, $ff ; by [$c96e], $ff for none (FE_IsRingItemHidden)
+ENDC
 
 IF DEF(DKC2)
 INCLUDE "dkc2/shell_mode_rings.inc"
@@ -6365,7 +6369,11 @@ OptionVariables::
 OptionLabelColumns::
 	dw OptionColumns_SFX, $c976
 	dw $0000, $0000
+IF DEF(DKC2)
+	dw $0000, $0000                            ; BONUS
+ELSE
 	dw OptionColumns_StarBarrels, $c978
+ENDC
 	dw OptionColumns_DKBarrels, $c977
 	dw OptionColumns_Title, $c979
 
