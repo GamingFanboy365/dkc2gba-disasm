@@ -4,6 +4,7 @@ rope zones (archive type 5) of the GBA ROM. docs/objects.md describes both forma
 
 Usage: objects_convert.py <baserom_us.gba> <out dir>       writes levels.inc, ways*.inc, scale.inc, report.txt
 """
+import glob
 import json
 import os
 import re
@@ -573,7 +574,7 @@ def write_lists(lists, out):
 def main():
     global SCALE
     rom, dest = Rom(sys.argv[1]), sys.argv[2]
-    with open(os.path.join(dest, "..", "levels", "room_001.json")) as f:
+    with open(glob.glob(os.path.join(dest, "..", "levels", "room_*.json"))[0]) as f:
         num, den = json.load(f)["scale"]
     SCALE = num / den
     out, lists, report = ["; made by dkc2/tools/objects_convert.py from the GBA ROM"], {}, []
