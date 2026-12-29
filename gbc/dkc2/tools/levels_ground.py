@@ -47,7 +47,8 @@ class Column:
                 joined[-1][1] = max(joined[-1][1], p[1])
             else:
                 joined.append(p)
-        self.grounds = [(round(a), s, False) for a, b, s in joined]
+        # nobody stands at the very top of a room: there a solid part is only a ceiling (a cell holds one of the two)
+        self.grounds = [(round(a), s, False) for a, b, s in joined if a > 4 or b > 32]
         self.solid = [(round(a), round(b)) for a, b, s in joined]
         for p in decks:
             for y, s, way in crossings(p, x):

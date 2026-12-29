@@ -897,7 +897,7 @@ ObjInit_Water_Splash:
 
 
 ; ---------------------------------------------------------------------------
-; For fish, by rst_farcall once a frame with bc = object (Dkc2_Flyer, Dkc2_Lockjaw, Dkc2_Shuri): in a room with a surface
+; For fish, by rst_farcall once a frame with bc = object (Dkc2_FlyerInWater, Dkc2_Lockjaw, Dkc2_Shuri): in a room with a surface
 ; they stay below it. The first routine also brings them back up to where they were placed while the water rises, a pixel
 ; every 4 frames as on the GBA.
 Water_ReturnFish::
