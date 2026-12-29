@@ -57,10 +57,15 @@ DKC2_LevelTable::
 
 INCLUDE "build/gen/levels/levels_rooms.inc"
 
-; start of the level, and the place of its star barrel
+; start of the level, and the place of its star barrel. A fourth argument: more bits for the way in, $20 = a boss's level,
+; which is left for the map when its song has ended
 MACRO level
 DKC2_Entrance_\1_Start::
-	entrance \1, $01 | \1_ENTRY_0_LEFT, \1_ENTRY_0_X, \1_ENTRY_0_Y, 0
+	DEF ENTRANCE_BITS = 0
+	IF _NARG > 3
+		DEF ENTRANCE_BITS = \4
+	ENDC
+	entrance \1, $01 | ENTRANCE_BITS | \1_ENTRY_0_LEFT, \1_ENTRY_0_X, \1_ENTRY_0_Y, 0
 IF DEF(\1_ENTRY_STAR_X)
 DKC2_Entrance_\1_Star::
 	entrance \1, $02 | \1_ENTRY_STAR_LEFT, \1_ENTRY_STAR_X, \1_ENTRY_STAR_Y, STAR_BARREL_ENTRY
@@ -73,7 +78,7 @@ ENDM
 	level Room003, $00, SONG_DKC2_ROOM_3
 	level Room004, $07, SONG_DKC2_ROOM_4
 	level Room005, $00, SONG_DKC2_ROOM_5
-	level Room006, $00, SONG_DKC2_ROOM_6
+	level Room006, $00, SONG_DKC2_ROOM_6, $20
 	; World 1's bonus rooms (BR) and warp rooms (WR). No level number leads to them: their entrances do.
 	; $80 in the kind of a bonus room: who is hurt or falls out goes back to the level
 	level Room065, $80, SONG_DKC2_ROOM_65      ; Pirate Panic BR 1

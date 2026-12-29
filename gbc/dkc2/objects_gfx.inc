@@ -90,6 +90,19 @@ ENDM
 	gfx_item KONGCANNON, KongCannon_Stand, GREY, KONGCANNON
 	gfx_item HOOK, Hook_Hang, GREY, HOOK
 
+	gfx KROW_FLY, Krow_Fly
+	gfx KROW_DEFEATED, Krow_Defeated
+	gfx KROW_LIE, Krow_Lie
+	DEF OBJGFX_KROW_PAL EQU PAL_DKC2_GREY
+	DEF OBJGFX_KROW_BOX EQU HITBOX_DKC2_KROW
+	DEF OBJGFX_KROW_LIES EQU 12 ; how far his position is above the ground then
+	gfx_item EGG, KrowEgg_Still, GREY, EGG
+	gfx EGG_STILL, KrowEgg_Still
+	gfx EGG_TURN, KrowEgg_Turn
+	gfx EGG_CRACK, KrowEgg_Crack ; 25 frames
+	gfx EGG_SHELL, KrowEgg_Shell
+	gfx EGG_TWIGS, KrowEgg_Twigs
+
 ; ---- as in the first game: its pictures, palettes and hitboxes. Its letters,
 ; balloons, bunches, animal crates and barrels are its own objects altogether.
 DEF OBJGFX_BUNCH_ANIM EQUS "Anim_StompBonus_Bananas_1"
@@ -109,5 +122,10 @@ DEF OBJGFX_SFX_COIN     EQU SFX_DKC2_COIN + 1
 DEF OBJGFX_SFX_KREMKOIN EQU SFX_DKC2_KREMKOIN
 DEF OBJGFX_SFX_BUNCH    EQU $0a
 DEF OBJGFX_SFX_TARGET   EQU $1d
+DEF OBJGFX_SFX_KROW_HIT   EQU $3c
+DEF OBJGFX_SFX_EGG        EQU $1d
+; for wSFXQueue + 3
+DEF OBJGFX_SFX_EGG_BREAKS EQU $12
+DEF OBJGFX_SFX_THUD       EQU $16
 
 ENDC

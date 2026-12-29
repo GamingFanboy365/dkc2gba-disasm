@@ -739,6 +739,7 @@ Dkc2_ThrowAnims:
 	dw OBJGFX_CHEST_ANIM, OBJGFX_CHEST_ANIM
 	dw OBJGFX_CANNONBALL_ANIM, OBJGFX_CANNONBALL_ANIM
 	dw OBJGFX_CLICKCLACK_BACK, OBJGFX_CLICKCLACK_HELD
+	dw OBJGFX_EGG_STILL, OBJGFX_EGG_STILL
 
 ; OBJ_ANIM = script a / 2 of Dkc2_ThrowAnims
 Dkc2_SetThrowAnim:
@@ -788,7 +789,20 @@ Dkc2_Thrown::
 	field D2_THROW
 	ld a, [hl]
 	or a
+	jr z, .crate
+	cp THROW_EGG
 	jr nz, .no_crate
+	; an egg put down stays whole
+	field OBJ_XVEL
+	ld a, [hli]
+	or [hl]
+	jr nz, .crate
+	bit 0, e
+	jr z, .draw
+	call Dkc2_EggRests
+	jr .draw
+
+.crate:
 	ld a, e
 	and $03
 	jr z, .draw
@@ -859,6 +873,8 @@ Dkc2_ThrowableHit:
 	ld a, [hl]
 	or a
 	jr z, Dkc2_BreakThrowable
+	cp THROW_EGG
+	jp z, Dkc2_BreakEgg
 	cp THROW_CHEST
 	ret nz
 	field D2_A
@@ -866,6 +882,10 @@ Dkc2_ThrowableHit:
 	ret nz
 ; Breaks bc: debris, noise, and out of the player's hands.
 Dkc2_BreakThrowable::
+	field D2_THROW
+	ld a, [hl]
+	cp THROW_EGG
+	jp z, Dkc2_BreakEgg
 	call Dkc2_LeaveHands
 	rst_farcall SpawnBarrelDebris
 	ld a, $12
@@ -883,7 +903,7 @@ Dkc2_TakeAway::
 	call Dkc2_LeaveHands
 	jp DeleteObjectForGood
 
-Dkc2_LeaveHands:
+Dkc2_LeaveHands::
 	ld a, [wPlayer + PLAYER_HOLD_KIND]
 	cp $01
 	ret nz
@@ -1527,11 +1547,36 @@ Dkc2_AimAtTarget:
 ; shorter one
 .speeds:
 	push bc
-	; c = 256 * e / d
+	call Dkc2_GetRatio
+	ld a, c
+	swap a
+	and $0e
+	ld hl, .table
+	add a, l
+	ld l, a
+	adc a, h
+	sub l
+	ld h, a
+	ld a, [hli]
+	ld d, [hl]
+	ld e, a
+	push de
+	call Dkc2_Multiply
+	pop de
+	pop bc
+	ret
+
+; $200 / sqrt(1 + ratio ^ 2)
+.table:
+	dw 511 SCALED, 503 SCALED, 489 SCALED, 469 SCALED
+	dw 446 SCALED, 422 SCALED, 397 SCALED, 373 SCALED
+
+; c = 256 * e / d, at most $ff, for e <= d. a and b are lost too.
+Dkc2_GetRatio::
 	ld a, d
 	cp e
 	ld c, $ff
-	jr z, .got_ratio
+	ret z
 	ld a, e
 	ld b, 8
 .next_bit:
@@ -1549,24 +1594,13 @@ Dkc2_AimAtTarget:
 	rl c
 	dec b
 	jr nz, .next_bit
-.got_ratio:
-	ld a, c
-	swap a
-	and $0e
-	ld hl, .table
-	add a, l
-	ld l, a
-	adc a, h
-	sub l
-	ld h, a
-	ld a, [hli]
-	ld d, [hl]
-	ld e, a
-	; hl = de * c / 256
-	push de
+	ret
+
+; hl = de * c / 256. a is kept, b, c and de are lost.
+Dkc2_Multiply::
 	ld hl, $0000
 	ld b, 8
-.next_product_bit:
+.next_bit:
 	srl d
 	rr e
 	sla c
@@ -1574,15 +1608,8 @@ Dkc2_AimAtTarget:
 	add hl, de
 .skip_add:
 	dec b
-	jr nz, .next_product_bit
-	pop de
-	pop bc
+	jr nz, .next_bit
 	ret
-
-; $200 / sqrt(1 + ratio ^ 2)
-.table:
-	dw 511 SCALED, 503 SCALED, 489 SCALED, 469 SCALED
-	dw 446 SCALED, 422 SCALED, 397 SCALED, 373 SCALED
 
 
 ; ---------------------------------------------------------------------------

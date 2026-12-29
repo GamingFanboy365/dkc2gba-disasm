@@ -28,6 +28,7 @@ ROPE_STEP = 24                                        # ropes of the rigging, GB
 LEVELS = (1, 2, 3, 4, 5, 6)
 # bonus rooms of each level in the order of their numbers; the other rooms (warp rooms, the cabin) have no flag
 BONUS = {1: (65, 66), 2: (69, 70, 71), 3: (73, 74), 4: (76,), 5: (78, 79), 6: ()}
+BOSS_ROOMS = (6,)
 ROOMS = LEVELS + tuple(range(65, 81))
 
 # bits of the level's flags (wBonusesFound), LevelBonusMasks in src/bank_0f.asm counts the Kremkoins
@@ -44,7 +45,7 @@ OTHERS = {
     254: "decoration", 261: "decoration", 262: "decoration", 263: "decoration", 268: "decoration",
 }
 # classes without a handler here yet
-MISSING = {23: "Rattly", 65: "no-animal sign", 168: "message scroll", 203: "Krow"}
+MISSING = {23: "Rattly", 65: "no-animal sign", 168: "message scroll"}
 
 
 def s16(d, a):
@@ -141,6 +142,21 @@ class Room:
             v = struct.unpack_from("<%dh" % ((size - 4) // 2), x, p + 4)
             self.actors.append((cls, u16(x, p), v[0], v[1], v[2:]))
             p += size
+
+    def paths(self, rom):
+        """Points that things fly along: {id: [points of the path that starts there, whether it is a circle]}"""
+        x = rom.ar.load(7, u16(rom.d, rom.table + self.n * REC_SIZE + 14))
+        points = [struct.unpack_from("<6h", x, 2 + 12 * k) for k in range(u16(x, 0))]
+        out = {}
+        for k, (_, _, _, name, _, _) in enumerate(points):
+            if name < 0:
+                continue
+            way, n = [], k
+            while n >= 0 and n not in way:
+                way.append(n)
+                n = points[n][4]
+            out[name] = [points[w][1:3] for w in way], n == k
+        return out
 
     def read_bananas(self, rom):
         """Middle of each banana (x, y) and whether it is hidden"""
@@ -336,6 +352,11 @@ class Converter:
             simple("ObjInit_AnimalCrate_4" if p[0] == 2 else "ObjInit_AnimalCrate_2")
         elif cls == 68:
             simple("Init_InvincibilityBarrel")
+        elif cls == 203:
+            # he waits at (265, 41), too far from the entrance to be there at once: Dkc2_Krow puts him in his place
+            self.add(name, 128, 100, "Init_Krow")
+        elif cls == 85 and self.room.n in BOSS_ROOMS:
+            pass                                      # comes when the boss is beaten
         elif cls == 85:
             self.add(name, x, y, "Init_Kremkoin", ("obj_byte", "ENTRANCE_FLAG", kremkoin_flag()))
         elif cls == 86:
@@ -574,6 +595,18 @@ def write_lists(lists, out):
         out.append("\tobj_end")
 
 
+def write_paths(paths, name):
+    """Krow's paths, for Krow_NextPoint in dkc2/objects_krow.asm"""
+    out = ["; made by dkc2/tools/objects_convert.py from the GBA ROM", "Krow_Paths:"]
+    out += ["\tdw .path_%d" % k for k in sorted(paths)]
+    for k, (way, circle) in sorted(paths.items()):
+        out.append(".path_%d:" % k)
+        out += ["\tdw %d\n\tdb %d" % (px(x), px(y)) for x, y in way]
+        out.append("\tdw $fffe, .path_%d" % k if circle else "\tdw $ffff")
+    with open(name, "w") as f:
+        f.write("\n".join(out) + "\n")
+
+
 def main():
     global SCALE
     rom, dest = Rom(sys.argv[1]), sys.argv[2]
@@ -605,6 +638,7 @@ def main():
         f.write("\n".join(out) + "\n")
     with open(os.path.join(dest, "scale.inc"), "w") as f:
         f.write("DEF SCALE_NUM EQU %d\nDEF SCALE_DEN EQU %d\n" % (num, den))
+    write_paths(Room(rom, 6).paths(rom), os.path.join(dest, "krow_paths.inc"))
     head = "; made by dkc2/tools/objects_convert.py from the GBA ROM\n"
     with open(os.path.join(dest, "ways.inc"), "w") as f:
         f.write(head)
