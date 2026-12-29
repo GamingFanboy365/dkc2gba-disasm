@@ -514,7 +514,7 @@ class Converter:
             rest = aim = p[1] * 2
             turn, options, coast, lock = 7, 0x08, p[2], p[3]
             if aim == 0:                              # rises 78 pixels after that, 112 with the GBA's gravity of $38
-                coast += 5
+                coast += 6
         elif cls == 35:                               # turns to its aim and shoots
             rest, aim, coast, lock = p[10] * 2, p[11] * 2, p[12], p[13]
             turn, options = 2, 0x08                   # GBA: a 16th in |p9| = 10 frames, 1.6 here
@@ -525,6 +525,9 @@ class Converter:
             turn, options = 7, 0
             if p[8] == 2:                             # swings between the two
                 options, turn = 0x40, max(1, p[9] // 16)
+            elif p[8] == 3:                           # turns round and round with a Kong inside, p9 / 256 of a 16th a frame
+                rest = aim = p[10] * 2
+                options, turn = 0x20, round(p[9] / 16) & 255
             if p[1] == 5:                             # moves along X with a Kong inside
                 options |= 0x02
                 move = [("obj_word", "OBJ_TARGET_XVEL", speed(p[7])), ("obj_word", "RANGE_MINUS", 0),
@@ -532,7 +535,7 @@ class Converter:
             elif p[1]:
                 self.report.append("%s at %d,%d: moves in a way not made here (%d)" % (name, x, y, p[1]))
         # the engine gives both axes the whole speed when it shoots at 45 degrees
-        v = round(full * 0.707) if aim % 4 == 2 and options != 0x40 else full
+        v = round(full * 0.707) if aim % 4 == 2 and options not in (0x20, 0x40) else full
         camera = {0: 0x8650, 4: 0x731E, 8: 0x0A50, 12: 0x731E + 0x64}.get(aim, 0x731E if aim < 8 else 0x7381)
         base = "Init_BarrelCannon"
         if cls in (38, 70, 71):                       # pictures to the right are turned round for the left
@@ -543,7 +546,9 @@ class Converter:
         self.add(name, x, y, base,
                  ("obj_byte", "CANNON_OPTIONS", options), ("obj_byte", "CANNON_AIM", (rest << 4 | aim) & 255),
                  ("obj_byte", "CANNON_TURN_SPEED", turn), ("obj_word", "CANNON_LAUNCH_SPEED", v),
-                 ("obj_byte", "CANNON_COAST_TIME", coast), ("obj_byte", "CANNON_LOCK_TIME", lock),
+                 ("obj_byte", "CANNON_COAST_TIME", coast), 
+                 # Player_Launched counts it down before it looks: with 0 he could not be steered in the whole flight
+                 ("obj_byte", "CANNON_LOCK_TIME", max(lock, 1)),
                  ("obj_word", "CANNON_CAMERA", camera), *move)
 
     # ---- bananas
