@@ -1,12 +1,15 @@
 """Sprites of World 5, Gloomy Gulch: what sprites_table.py takes in besides its own (the language is explained there)."""
 from sprites_table import GROUND, Group, turn
 
-COLOURS = {}
+COLOURS = {
+    "P": (1, 1, 17), "Q": (8, 11, 30), "U": (27, 25, 31),        # the blues of the ghosts
+}
 
 # name: (colours, first colour as shown, palette number in bank $80)
 PALETTES = {
     "KABOOM": ("mRW", (13, 0, 0), 0x35),                         # Kaboom, and the white letters on his barrel
     "BIRD": ("Bkl", (1, 1, 12), 0x36),                           # the small birds of the woods
+    "GHOST": ("PQU", (1, 1, 17), 0x38),                          # Kreepy Krow, his Mini-Neckies and eggs
 }
 
 HITBOXES = {}
@@ -31,6 +34,12 @@ ART = {
                   "....DD."],
 }
 
+KREEPY = Group("KreepyKrow", 362, ["PINK"], {
+    "Fly": "h:KROW s:2 | 1:0-11&b363/1:0@0,0", "Laugh": "h:KROW s:2 | 1:0-11&b363/2:0,0,1,1,2,2,1,1,2,2,1,1@0,0",
+    "Turn": "h:KROW s:4 2:0-2&b363/3:0-2@0,0",
+}, own="GHOST", letters=("PPQQQQQUPPQUUUU", {}), cost=11, line=8, cls="KreepyKrow")
+KREEPY.letters[363] = ("pppPQQUPPQQQUUU", {})
+
 GROUPS = [
     # placed by the top, 82 above the GBA's place
     Group("GhostRope", 331, ["RED"], {"Appear": "s:4 0:0-7@0,82", "Solid": "s:6 0:8@0,82 0:9@0,82"}, own="STEEL",
@@ -45,4 +54,7 @@ GROUPS = [
     Group("Bird", 148, [], {"Fly": "s:2 | 0:0-5 0:4-1"}, own="BIRD", letters=("kkkkkklBkBBllll", {}), cls="AmbientFlyer"),
     Group("Spider", 152, ["BROWN"], {"Walk": "s:2 | 0:0-11"}, letters=("DDDDDDDDbbbbbbb", {}), cls="AmbientCritter", dy=GROUND),
     Group("Butterfly", 146, ["YELLOW"], {"Fly": "s:2 | 0:0-5 0:4-1"}, own="VIOLET", letters=("yyygggDvvvvvVVV", {}), cls="PathCritter"),
+    # ---- Kreepy Krow (dkc2/objects_kreepy.asm): wings and body, then the head in front of them
+    KREEPY,
+    Group("Sparkle", 377, [], {"Turn": "s:3 | 0:0-7"}, own="GHOST", letters=("QQQQQQUUUUUUUUU", {}), cls="KreepyKrowPiece"),
 ]

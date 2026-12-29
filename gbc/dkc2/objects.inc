@@ -52,6 +52,7 @@ DEF KROOK_RANGE EQU D2_A
 DEF KROOK_WALKS EQU D2_A + 1
 DEF KROOK_AIM   EQU D2_B
 DEF KROOK_PAUSE EQU D2_B + 1
+DEF KUTLASS_SKIN EQU D2_B ; 0: green, else teal (dkc2/objects_world3.asm)
 DEF KANNON_SHOTS EQU D2_A
 DEF KONGBARREL_DIXIE EQU $2e
 ; of World 5's (dkc2/objects_world5.asm)

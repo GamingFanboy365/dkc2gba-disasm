@@ -499,6 +499,15 @@ Init_RattlyBarrel::
 Init_Enguarde::
 	init_animal $28, Anim_PlayerEnguarde_1, $12, $30, 0
 
+; as ObjInit_ReturnExit, for an animal only
+Init_AnimalExit::
+	obj_word OBJ_TOUCH_HANDLER, ReturnExit_Touch
+	obj_handler W5_AnimalExit
+	obj_byte OBJ_FLAGS, $01
+	obj_byte OBJ_HITBOX, $0e
+	obj_byte RETURN_BUTTONS, $10
+	obj_end
+
 ; no-animal signs. D2_B = the prize, CHEST_*
 MACRO init_sign ; animal, script
 	obj_byte OBJ_FLAGS, $11

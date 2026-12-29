@@ -355,3 +355,16 @@ W5_Butterfly::
 	dw 0, 0
 	db 250
 	dw 384, -96
+
+; ---------------------------------------------------------------------------
+; The way out of a room with an animal's barrel: only for the animal.
+; GBA: BreakableWall37_Update.
+W5_AnimalExit::
+	ld a, [wPlayer + PLAYER_ANIMAL]
+	or a
+	jr z, .closed
+	ld a, $08
+.closed:
+	field OBJ_COLLISION
+	ld [hl], a
+	jp NextObject

@@ -406,7 +406,8 @@ class Converter:
             simple("ObjInit_DKBarrel_2")
         elif cls in (16, 28, 29, 30, 37, 57, 58, 73, 78):
             if cls == 37:
-                simple("ObjInit_ReturnExit")
+                # in these rooms (BreakableWall37_Update) it is open for an animal only
+                self.add(name, x, y, "Init_AnimalExit") if self.room.n in (102, 166, 173) else simple("ObjInit_ReturnExit")
                 return
             base = {16: "Init_BonusBarrel", 28: "Init_OpenWay", 29: "Init_OpenWay", 30: "Init_WarpBarrel", 73: "Init_KongCannon"}.get(cls, "Init_Wall")
             if cls in (28, 29, 57, 58, 78):
