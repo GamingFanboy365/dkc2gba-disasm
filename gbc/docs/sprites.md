@@ -110,8 +110,8 @@ The number in brackets is how many frames a script has that none before it has.
 | Kruncha (320) | **Kruncha**: `Walk` (11), `Turn` (2), `GetAngry` (10), `Defeated` (6) | `TEAL` | `KRUNCHA` |  |
 | ClickClack (307) | **ClickClack**: `Walk` (8), `Turn` (2), `FlipOver` (8), `Dropped` (8), `Held`, `Defeated` | `VIOLET` | `CLICKCLACK` |  |
 | Klinger (313) | **Klinger**: `Climb` (8), `SlideDown` (8), `Defeated` (4) | `ORANGE` | `KLINGER` |  |
-| Zinger (330) | **Zinger**: `Fly` (8), `Turn` (2), `Defeated` (5) | `BLUE` | `ZINGER` |  |
-| Zinger (330) | **ZingerRed**: `Fly` (8), `Turn` (2), `Defeated` (5) | `BLUE` | `ZINGER` |  |
+| Zinger (330) | **Zinger**: `Fly` (8), `Turn` (2), `Defeated` (5) | `ZINGER` | `ZINGER` | with `baserom_dkl2.gb` Donkey Kong Land 2's eleven pictures |
+| Zinger (330) | **ZingerRed**: `Fly` (8), `Turn` (2), `Defeated` (5) | `ZINGERRED` | `ZINGER` | with `baserom_dkl2.gb` Donkey Kong Land 2's eleven pictures |
 | Flitter (306) | **Flitter**: `Fly` (8), `Turn` (8), `Defeated` (8) | `BLUE` | `FLITTER` |  |
 | Flotsam (308) | **Flotsam**: `Swim` (6), `Turn` (8), `Defeated` (4) | `BLUE` | `FLOTSAM` |  |
 | Lockjaw (323) | **Lockjaw**: `Swim` (6), `Turn` (7), `BackUp` (3), `Lunge` (5), `Defeated` (1) | `ORANGE` | `LOCKJAW` |  |
