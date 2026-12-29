@@ -20,7 +20,7 @@ from actors import class_table                        # noqa: E402
 from common import ROM_BASE, load, u16                # noqa: E402
 from decompress import Archive                        # noqa: E402
 from levels import REC_SIZE, find_table               # noqa: E402
-from objects_fair import changed                      # noqa: E402
+from objects_fair import SECONDS, changed                  # noqa: E402
 
 SCALE = 1                                             # size of the levels: main() reads it from the levels part's files
 ROPE_STEP = 24                                        # ropes of the rigging, GBA pixels
@@ -48,6 +48,8 @@ OTHERS = {
     254: "decoration", 261: "decoration", 262: "decoration", 263: "decoration", 268: "decoration",
 }
 # classes without a handler here yet
+KINDS = {2: "BONUS_STARS", 3: "BONUS_DEFEAT", 4: "BONUS_FIND"}     # of bonus rooms
+CROWDED = (70, 73)              # bonus rooms with so many sprites that the two lines of text show one after the other
 MISSING = {23: "Rattly", 65: "no-animal sign", 168: "message scroll"}
 
 
@@ -78,12 +80,12 @@ class Rom:
         self.bonus_rooms = int(re.search(r"^([0-9A-F]{8}) gBonusRooms\b", names, re.M)[1], 16) - ROM_BASE
 
     def bonus(self, n):
-        """(seconds, enemies or bananas to get) in bonus room n, None if there is nothing to win. gBonusRooms: 10 words per
-        room; world, room, kind (1 cabin, 2 bananas, 3 enemies, 4 find the Kremkoin, 5 warp room), ?, ?, seconds, goal..."""
+        """(seconds, enemies or stars to get, name of the kind) in bonus room n, None if there is nothing to win. gBonusRooms: 10 words per
+        room; world, room, kind (1 cabin, 2 stars, 3 enemies, 4 find the Kremkoin, 5 warp room), ?, ?, seconds, goal..."""
         for i in range(0x58):
             r = struct.unpack_from("<7I", self.d, self.bonus_rooms + i * 0x28)
             if r[1] == n:
-                return (r[5], r[6]) if r[2] in (2, 3, 4) else None
+                return (SECONDS.get(n, r[5:])[0], r[6], KINDS[r[2]]) if r[2] in KINDS else None
         return None
 
     def object_sizes(self):
@@ -585,7 +587,10 @@ def write(conv, data, out, lists):
         out.append("\tdb $fe, DKC2_ROPES_STATE\n\tdw 0, 0, DKC2_LevelBonus_Room%03d" % conv.room.n)
     out.append("\tdb 0")
     if conv.bonus:
-        data.append("DKC2_LevelBonus_Room%03d::\n\tdb $%d, %d ; seconds, enemies or bananas to get" % ((conv.room.n,) + conv.bonus))
+        data.append("DKC2_LevelBonus_Room%03d::\n\tdb $%d, %d, %s ; seconds, enemies or stars to get, kind" % (
+            (conv.room.n,) + conv.bonus))
+        if conv.room.n in CROWDED:
+            data[-1] = data[-1].replace(" ;", "_LINES ;")
     if conv.rigging or conv.hanging:
         data.append("DKC2_LevelRopes_Room%03d::\n\tdw .hanging" % conv.room.n)
         for label, ropes in (("", conv.rigging), (".hanging:", conv.hanging)):

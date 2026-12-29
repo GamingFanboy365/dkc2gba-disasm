@@ -44,6 +44,10 @@ Dkc2_GetScreenPos:
 	pop hl
 	jp DrawObject.restore_bank
 
+Dkc2_BuildOAM::
+	rst_farcall Dkc2_TrimSprites
+	jp BuildOAM
+
 ; At the start of a level.
 Dkc2_SpawnHUD::
 	call SpawnHUD

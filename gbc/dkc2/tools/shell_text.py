@@ -17,23 +17,30 @@ WORLDS, LEVELS, SHOPS = 0, 1, 2     # string numbers: lists of names, one a line
 FLY = "A: Fly!\nB: Go back"
 NO_QUIZ = "(There is no quiz\nin this version.)"
 
+NO_LOST_WORLD = "(The Lost World is\nnot open yet.)"
+# The GBA has six hints for every world, from string 340 on; string 405 and on name the levels they are for, a world each.
+HINT = "hint"
+
 # groups 0 to 14: d for LoadTextString and LoadRandomText is twice the number (dkc2/shell_shop.asm uses them).
 # An entry is a list of string numbers, (number, sentences to take) or text of our own.
 GROUPS = {
     0: [[296], [297], [298]],                                       # Cranky: welcome
-    1: [[341], [342], [343], [344], [345]],                         # Cranky: hints for World 1 (chosen by their wording)
+    1: [[(HINT, i)] for i in range(6)],                             # Cranky: World 1's hints
     2: [[(698, 3)]],                                                # Wrinkly: first visit
     3: [[699], [700], [701], [702], [703], [704], [706]],           # Wrinkly: later
-    4: [[(412, 2), NO_QUIZ]],                                       # Swanky: first visit
+    4: [[(783, 2), NO_LOST_WORLD]],                                 # Klubba: first visit
     5: [[94, NO_QUIZ]],                                             # Swanky: later
     6: [[(648, 2), FLY]],                                           # Funky: first visit
     7: [[649, FLY], [655, FLY], [656, FLY]],                        # Funky: later
+    8: [[(HINT, i)] for i in range(6, 12)],                         # Cranky: World 2's hints, and so on up to group 13
+    14: [[785, NO_LOST_WORLD], [789], [790]],                       # Klubba: later
 }
 # group 15: names, by the numbers in shell_maps.py's MAPS: (list, line) or text of our own
 NAMES = {
     0x21: (LEVELS, 0), 0x01: (LEVELS, 1), 0x04: (LEVELS, 2), 0x13: (LEVELS, 3), 0x03: (LEVELS, 4), 0x28: (LEVELS, 5),
-    0x22: (WORLDS, 0), 0x23: "World 2:\nnot open yet",
-    0x2F: (SHOPS, 0), 0x30: (SHOPS, 4), 0x31: (SHOPS, 1), 0x32: (SHOPS, 2),
+    0x0C: (LEVELS, 6), 0x10: (LEVELS, 7), 0x05: (LEVELS, 8), 0x0E: (LEVELS, 9), 0x15: (LEVELS, 10), 0x29: (LEVELS, 11),
+    0x22: (WORLDS, 0), 0x23: (WORLDS, 1), 0x24: "World 3:\nnot open yet",
+    0x2F: (SHOPS, 0), 0x30: (SHOPS, 4), 0x31: (SHOPS, 1), 0x32: (SHOPS, 2), 0x33: (SHOPS, 3),
 }
 LAST_NAME = 0x3A
 
@@ -57,6 +64,12 @@ def box_text(strings, parts):
             pages.append(lines + [""] * (BOX_LINES - len(lines)))
             continue
         number, take = part if isinstance(part, tuple) else (part, None)
+        if number == HINT:
+            level = strings[405 + take // 6].split("\n")[take % 6]
+            lines = wrap("%s: %s" % (level, strings[340 + take]), BOX_COLUMNS)
+            for i in range(0, len(lines), BOX_LINES):
+                pages.append((lines[i:i + BOX_LINES] + [""] * BOX_LINES)[:BOX_LINES])
+            continue
         sentences = re.split(r"(?<=[.!?])\s+", strings[number])
         lines = wrap(" ".join(sentences[:take]), BOX_COLUMNS)
         for i in range(0, len(lines), BOX_LINES):
