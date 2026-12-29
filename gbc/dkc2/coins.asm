@@ -5,7 +5,7 @@
 INCLUDE "include/common.inc"
 INCLUDE "dkc2/objects.inc"
 
-DEF COIN_LEVELS EQU $30 ; levels a file has room for
+DEF COIN_LEVELS EQU LEVELS ; levels a file has room for
 DEF COIN_SEED   EQU $c017
 
 SECTION "DKC2 coins", ROMX, BANK[$8d]
