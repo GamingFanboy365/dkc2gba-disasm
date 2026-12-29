@@ -72,6 +72,7 @@ so at most four of the other palettes can be on the screen at once (boss levels 
 | `TEAL`, `VIOLET` | Kruncha; Click-Clack, Kleever |
 | `BURST` | the star on Bonus and Warp Barrels; the wood is `BROWN` |
 | `SQUITTER`, `RATTLY` | Squitter and his web; Rattly and Squawks |
+| `STEAM` | the jets under the balloons |
 | `KREMLING` | the Kremling's head beside the number of enemies in bonus rooms |
 
 ## The player

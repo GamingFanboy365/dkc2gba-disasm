@@ -365,7 +365,7 @@ Init_Steam::
 	obj_byte OBJ_LAYER, $02
 	obj_byte OBJ_KIND, KIND_STEAM
 	obj_handler Dkc2_Steam
-	obj_byte OBJ_PALETTE, PAL_DKC2_GREY
+	obj_byte OBJ_PALETTE, PAL_DKC2_STEAM
 	obj_end
 
 ; ---- items

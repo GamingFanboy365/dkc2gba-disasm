@@ -1809,7 +1809,7 @@ Dkc2_TrimSprites::
 	ret
 
 .reserves: ; two digits, and what BONUS_FIND, _DEFEAT and _STARS need
-	db 2 * 4, (2 + 5) * 4, (2 + 3) * 4
+	db 2 * 4, (2 + 5) * 4, (2 + 4) * 4
 
 ; The banana counter (HUD_DrawBananas) goes below the goal of the bonus room.
 .lower_bananas:

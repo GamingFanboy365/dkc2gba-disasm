@@ -190,14 +190,20 @@ ENDR
 	jr nc, .wait_hdma
 	ret
 
-; The Kremling's head goes to tiles that nothing uses, $60-$65 of the second
-; bank.
+; The Kremling's head, or the large star, goes to tiles that nothing uses,
+; $60-$65 of the second bank.
 Dkc2_BonusRoom.load_icon:
 	ld a, 1
 	ldh [rVBK], a
-	ld a, HIGH(KremlingIcon)
+	ld hl, KremlingIcon
+	ld a, [wBonusStars]
+	or a
+	jr z, .got_icon
+	ld hl, StarIcon ; the 32 bytes after it are the head's
+.got_icon:
+	ld a, h
 	ldh [rHDMA1], a
-	ld a, LOW(KremlingIcon)
+	ld a, l
 	ldh [rHDMA2], a
 	ld a, HIGH($8600 - $8000)
 	ldh [rHDMA3], a
@@ -252,24 +258,23 @@ Dkc2_DrawBonusCounters::
 	ret z
 	ld d, a
 	ld a, [wBonusGoal]
-	ld bc, $0874 ; one sprite, the star
-	ld e, 14
+	ld bc, $0860 ; the star, in the colours of the digits
+	ld e, 12
 	cp BONUS_STARS
 	jr z, .star
 	ld a, [wBonusGoalAttr]
 	ld b, a
-	ld c, $60
-	ld e, 12
 	call .icon
 	ld e, 20
 	call .icon
 	ld b, $09 ; the brown palette for his mouth: its third colour is pink
-	ld e, 20
+	jr .last
 .star:
 	call .icon
-	ld a, e
-	add a, 10
-	ld e, a
+.last:
+	ld e, 20
+	call .icon
+	ld e, 30
 	ld a, d
 	ld d, -1
 .tens:

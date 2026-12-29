@@ -94,7 +94,7 @@ passes of the main loop, so a second is 60 pictures even where the game slows do
 measured in 20 rooms, standing and running about. It stops while the game is paused,
 ticks (`SFX_DKC2_TICK`) and blinks below ten seconds. What is to be got is in the
 top left corner with the number left beside it: the Kremling's head of DKC1's map
-with its mouth open (`KremlingIcon`), or a star. The banana counter moves down for it.
+with its mouth open (`KremlingIcon`), or a large star (`StarIcon`). The banana counter moves down for it.
 
 Clock and goal are drawn after `BuildOAM` into the first sprites of all, so the
 hardware never drops them. `Dkc2_TrimSprites` keeps that many free (`wOAMReserve`)

@@ -58,9 +58,10 @@ PALETTES = {
     # one palette for a whole animal, as the first game's have
     "SQUITTER": ("DqW", (4, 1, 0), 0x22),
     "RATTLY": ("MkY", (13, 0, 2), 0x28),                         # and Squawks
+    "STEAM": ("swW", (17, 17, 19), 0x31),                        # white: only its edges are dark
     "KREMLING": ("KxW", (0, 0, 0), 0x23),                        # icon in the bonus rooms (objects_text.py)
 }
-OURS = ["PINK", "ORANGE", "GREEN", "BLUE", "TEAL", "VIOLET", "BURST", "SQUITTER", "RATTLY", "KREMLING"]    # written into bank $80; the others are there
+OURS = ["PINK", "ORANGE", "GREEN", "BLUE", "TEAL", "VIOLET", "BURST", "SQUITTER", "RATTLY", "KREMLING", "STEAM"]    # written into bank $80; the others are there
 FIXED = ["YELLOW", "BROWN", "RED", "PINK"]      # object palette slots 0-3 of every level
 
 # GBA bank -> what its palette's colours 1-15 become ("." is left out), and weights of colours in the vote.
@@ -347,7 +348,7 @@ GROUPS = [
     }, own="GREY", letters=("rTTWGssGswGGwsG", {}), cost=9, line=8, outline=True, cls="Clapper", dy=GROUND),
     Group("Balloon", 332, [], {"Float": "h:BALLOON s:3 | 0:0-7,6-1"}, own="BLUE", letters=("BBBBBlllBBlllLL", {}),
           outline=True, cls="HotAirBalloon", dy=24),
-    Group("Steam", 333, [], {"Low": "| 0:0-15/2", "High": "| 1:0-15/2"}, own="GREY", letters=("swwwWWWWWWWWWWW", {}),
+    Group("Steam", 333, [], {"Low": "| 0:0-15/2", "High": "| 1:0-15/2"}, own="STEAM", letters=("swwWWWWWWWWWWWW", {}),
           cls="SteamJet", note="two halves, shown in turn"),
     Group("Cannonball", 227, [], {
         "Fly": "h:CANNONBALL s:2 | 0:0-7", "Spikes": "s:3 1:0-6",

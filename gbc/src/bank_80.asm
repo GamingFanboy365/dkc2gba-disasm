@@ -179,7 +179,11 @@ ObjPalette_30::
 	rgb  0,  0,  0,   4,  1,  0,   0, 21, 14,  31, 12, 12
 
 ObjPalette_31::
+IF DEF(DKC2)
+	dkc2_obj_palette $31
+ELSE
 	rgb  0,  0,  0,  11,  1,  0,  31,  1, 28,  31, 12, 12
+ENDC
 
 ObjPalette_32::
 	rgb  0,  0,  0,  31, 31, 31,  31, 31, 31,  31, 31,  0

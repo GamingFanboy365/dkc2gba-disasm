@@ -5,11 +5,14 @@
 import os
 import sys
 
+from PIL import Image
+
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import sprites_lib  # noqa: E402
 
 STAR_BANK, STAR_LETTERS = 296, "DggyyyyyDDDgyyy"   # GBA colours 1-15 as dark, gold, yellow
 STAR_SCALE = 0.7                                    # 12 pixels wide on the GBA, one sprite here
+STAR_ICON = 12, 12                                  # the one beside the counter, without its outline
 COLOURS = {"D": 1, "g": 2, "y": 3}
 
 
@@ -30,6 +33,27 @@ def star(gba, frame):
     top = min(y for _, y in px)
     left -= (8 - width) // 2
     return sprite({p: COLOURS[c] for p, c in px.items()}, left, top - 4)
+
+
+def star_icon(gba):
+    """The star beside the counter, as two sprites: the GBA's, enlarged to STAR_ICON and with a dark outline"""
+    px = gba.pixels(STAR_BANK, 0, 0)
+    left, top = min(x for x, _ in px), min(y for _, y in px)
+    size = max(x for x, _ in px) - left + 1, max(y for _, y in px) - top + 1
+    shade, shape = Image.new("L", size, 255), Image.new("L", size)
+    for (x, y), v in px.items():
+        shade.putpixel((x - left, y - top), {1: 40, 2: 120, 3: 190}.get(v, 255))
+        shape.putpixel((x - left, y - top), 255)
+    shade, shape = (i.resize(STAR_ICON, Image.BICUBIC) for i in (shade, shape))
+    left, top = (16 - STAR_ICON[0]) // 2, (16 - STAR_ICON[1]) // 2
+    out = {(x + left, y + top): 3 if shade.getpixel((x, y)) > 150 else 2
+           for x in range(STAR_ICON[0]) for y in range(STAR_ICON[1]) if shape.getpixel((x, y)) > 110}
+    around = lambda x, y: ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1))
+    for p in [p for p in out if all(out.get(q) == 3 for q in around(*p))]:
+        out[p] = 3                                              # no single dark dots
+    for q in {q for p in out for q in around(*p)} - set(out):
+        out[q] = 1
+    return sprite(out, 0, 0) + sprite(out, 8, 0)
 
 
 def kremling(rom):
@@ -65,6 +89,7 @@ def main():
     out += ["\tds align[4]", "StarTiles::"]
     for k in range(8):
         out += db(star(gba, k))
+    out += ["StarIcon::"] + db(star_icon(gba))
     out += ["KremlingIcon::"] + db(kremling(rom))
     with open(os.path.join(sys.argv[2], "text.inc"), "w") as f:
         f.write("\n".join(out) + "\n")
