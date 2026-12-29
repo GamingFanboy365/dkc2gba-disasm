@@ -43,6 +43,9 @@ DEF wRoomWater     EQU $c3fe ; (2 bytes) the room's table of water heights (WATE
 
 ; Water with a surface (levels_water.asm). $c34c-$c37f is not used by the first game.
 DEF WATER_BANK       EQU $57 ; its code and tables: a bank that starts with its own number
+; 1: Lava Lagoon's water starts cool and stays so. For as long as there is no Clapper (class 167): without one the level
+; cannot be crossed. 0: hot, as on the GBA.
+DEF WATER_WITHOUT_CLAPPER EQU 1
 DEF WATER_RESET_LINE EQU 152 ; here the colours for the top of the next picture are loaded
 DEF wWaterState    EQU $c350 ; 0 = the room was only just loaded
 DEF wWaterOn       EQU $c351 ; the LCD interrupt loads the BG palettes, UploadBGPalettes doesn't
@@ -58,6 +61,13 @@ DEF wWaterAwake    EQU $c35e ; (2 bytes) a bit for each that the camera has been
 DEF wWaterGone     EQU $c360 ; (2 bytes) a bit for each that has done its work
 DEF wWaterFromStar EQU $c362 ; not 0: the room was started at the star barrel
 DEF wBubbleLine    EQU $c363 ; OAM Y above which the bubbles are not drawn
+
+DEF wWaterHeat     EQU $c365 ; (2 bytes) palettes for hot to cool water (Lava Lagoon), 0 = the water does not hurt here
+DEF wWaterCool     EQU $c367 ; (2 bytes) so many frames more the water stays cool: the Clapper sets it (GBA: param0 * 15 / 64)
+DEF wWaterBlend    EQU $c369 ; (2 bytes) 0 = hot, it hurts; 256 = cool
+DEF wWaterShade    EQU $c36b ; which of the palettes is loaded, $ff = none yet
+DEF wWaterInside   EQU $c36c ; not 0: the player is in the water. For the splash
+DEF wWaterSoundTimer EQU $c36d ; frames until the sound of moving water starts again
 
 DEF wTerrainSplit  EQU $c364 ; the terrain types of so many columns of blocks are in the bank after hMapTerrainBank, 0 = of none
 

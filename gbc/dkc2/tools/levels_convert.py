@@ -330,6 +330,20 @@ def under_water(colour):
     return r * 9 // 16, g * 13 // 16, min(31, b * 15 // 16 + 3)
 
 
+# Lava Lagoon: the GBA lays colours 192-207 of this palette over the picture, 12/16 of them on 4/16 of the picture. While
+# a Clapper has cooled the water it is blue. HEAT_ROOMS: where that can happen (LavaLagoonFx_Draw)
+HOT_PALETTE = 0x15D
+HOT_WATER = 31, 11, 0        # their average
+HEAT_ROOMS = (9,)
+HEAT_STEPS = 8
+
+
+def heated(colour, step):
+    """Step 0: hot, HEAT_STEPS: as cool as other water"""
+    hot = [(w * 12 + c * 4) // 16 for w, c in zip(HOT_WATER, colour)]
+    return tuple((h * (HEAT_STEPS - step) + c * step) // HEAT_STEPS for h, c in zip(hot, under_water(colour)))
+
+
 def main():
     out, rooms = sys.argv[1], [int(a) for a in sys.argv[2:] if a != LOOK]
     if LOOK in sys.argv:
@@ -381,7 +395,8 @@ def main():
             text.append("\trgb " + ", ".join("%d, %d, %d" % tuple(c) for c in p))
         text.append("\t; the same under water")
         for p in lv.pals:
-            text.append("\trgb " + ", ".join("%d, %d, %d" % under_water(c) for c in p))
+            colours = [heated(c, 0) if lv.room.palette_id == HOT_PALETTE else under_water(c) for c in p]
+            text.append("\trgb " + ", ".join("%d, %d, %d" % c for c in colours))
         text.append("")
         text.append("DKC2_MapHeader%s::\n\tdb $%02x, $%02x, $%02x ; bank of the blocks, of the terrain, flags" % (
             name, block_bank, where[id(lv.banks[0])], lv.flags))
@@ -402,7 +417,8 @@ def main():
         text.append("")
         ents = lv.entrances()
         if water:
-            waters.append("DKC2_Water%s::\n\t; x of an entry point, height of the surface when the level starts there, 1 = star barrel" % name)
+            heat = "DKC2_WaterHeat" + name if lv.n in HEAT_ROOMS else "0"
+            waters.append("DKC2_Water%s::\n\tdw %s ; palettes for hot to cool water\n\t; x of an entry point, height of the surface when the level starts there, 1 = star barrel" % (name, heat))
             for k, y in water[0].items():
                 waters.append("\tdw %d, %d\n\tdb %d" % (ents[k][0], y, k == "star"))
             waters.append("\tdw $ffff\n\t; triggers: type and flags, x, y, new height, speed")
@@ -411,6 +427,12 @@ def main():
                     t["type"] | t["gone_after_star_barrel"] << 7 | t["lockjaw"] << 6, t["x"], t["y"], t["surface"],
                     t["speed"]))
             waters.append("\tdb $ff\n")
+            if lv.n in HEAT_ROOMS:
+                waters.append(heat + "::")
+                for step in range(HEAT_STEPS + 1):
+                    for p in lv.pals:
+                        waters.append("\trgb " + ", ".join("%d, %d, %d" % heated(c, step) for c in p))
+                waters.append("")
         for k, (x, y, facing) in sorted(ents.items(), key=str):
             text.append("DEF Room%03d_ENTRY_%s_X EQU %d\nDEF Room%03d_ENTRY_%s_Y EQU %d\n"
                         "DEF Room%03d_ENTRY_%s_LEFT EQU $%02x" % (
