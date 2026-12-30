@@ -21,7 +21,7 @@ The order of a level's bonus rooms is that of `gBonusRooms` in the GBA ROM; chec
 
 | Banks | For |
 |---|---|
-| `$B0`-`$BE` | sprites (`DATA_BANKS` in `sprites_convert.py` has them) |
+| `$B0`-`$BA` | sprites (`DATA_BANKS` in `sprites_convert.py` has them) |
 | `$BF` | headers of the frames that bank `$20` has no room for |
 | `$C0`, `$C1` | code and lists of world 4 |
 | `$C2`, `$C3` | world 5 |

@@ -15,7 +15,7 @@ PALETTES = {
     "GAS": ("12i", (0, 9, 17), 0x3F),                            # blue; objects_krool.asm has the red and the violet one
 }
 LETTERS = {
-    354: ("SSSSJiiJiJSuuuu", {}),                                # K. Rool's gun
+    354: ("SSSSJiiJiJSDDuu", {}),                                # K. Rool's gun
     248: ("SSJJJJiiJiSSJJJ", {}),                                # the rope around Donkey Kong
 }
 HITBOXES = {
@@ -32,7 +32,8 @@ def both(*frames):
 
 
 GROUPS = [
-    # dkc2/objects_krool.asm. The body has the green, gold and red palettes, his gun the grey one
+    # dkc2/objects_krool.asm. The body has the green, gold and red palettes, his gun the grey one. Shaded as in Donkey Kong Land 2:
+    # hat, belt and the folds of his coat are the dark, the rest are lights on it
     Group("KRool", 353, ["YELLOW"], {
         "Wait": "s:4 | " + both("0:0-2,2-0"),
         "Shoot": "s:1 " + both("4:0-4") + " s:7 4:4&b354/4:4@0,0 s:5 4:3&b354/4:3@0,0 s:3 4:2,1&b354/4:2,1@0,0 ! >Wait",
@@ -48,8 +49,8 @@ GROUPS = [
         "GetUp": "s:4 " + both("3:7,6-8,8,8-5,6-8,4-0") + " ! >Angry",
         "Tremble": "s:7 | " + both("7:0-2,2-0"),
         "Fly": "s:15 9:1 9:1r64@-28,28 9:1v@0,-54 9:1r-64@28,28 | 9:1r-64@28,28",
-    }, letters=("DuufDXXAAggyddd", {}), slots=SLOTS, cost=14, line=8, cls="KRool", dy=GROUND),
-    Group("KRoolFar", 353, ["YELLOW"], {"Fall": "| 5:0v"}, letters=("DuufDXXAAggyddd", {}), slots=SLOTS, scale=0.34, cls="KRool",
+    }, letters=("DDufDDXAADgyddd", {}), slots=SLOTS, cost=14, line=8, cls="KRool", dy=GROUND),
+    Group("KRoolFar", 353, ["YELLOW"], {"Fall": "| 5:0v"}, letters=("DDufDDXAADgyddd", {}), slots=SLOTS, scale=0.34, cls="KRool",
           note="far away"),
     Group("KRoolBall", 227, [], {"Roll": "s:2 | 0:0-7", "Spiked": "s:3 | 1:3-6", "Retract": "s:3 1:6-0 !"},
           letters=("SSSSSSJJJJiiiii", {}), slots={"GUN": 5}, cls="KRoolShot314"),
