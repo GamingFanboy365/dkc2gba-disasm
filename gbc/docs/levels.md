@@ -202,11 +202,14 @@ One trigger is looked at per frame. In the JSON the same is in `water`:
 `start` by entry number, `triggers` as a list.
 
 Which start belongs to which WaterArea was guessed from the distance between
-them. Not made: Klomps slowed down under water, the Snapjaw that a trigger calls
-(bit 6). Of worlds 1 to 3 only Slime Climb has him, and there all WaterAreas
-do, those at the start too: he is always there. The GBA makes him an actor of
-class 124 at the leading Kong's x and 180 pixels below the top of the view, and
-moves him up to that line when he is lower (`WaterArea_SpawnLockjaw`).
+them. Not made: Klomps slowed down under water.
+
+A trigger with bit 6 calls the Snapjaw, one without sends him away. In Slime
+Climb all WaterAreas have the bit, those at the start too: he is always there
+(`W3_SpawnSnapjaw`). Clapper's Cavern (36) has both (`wWaterSnapjaw`, `W6_Snapjaw`).
+The GBA makes him an actor of class 124 at the leading Kong's x and 180 pixels
+below the top of the view, and moves him up to that line when he is lower
+(`WaterArea_SpawnLockjaw`).
 
 A table with 16 triggers is the most (`wWaterAwake`); Slime Climb has 15.
 
@@ -225,7 +228,10 @@ Lava Lagoon's water (9) hurts from the surface on, as a touch of an enemy does:
 blinking and invincible Kongs are safe (`Water_Hurt`), floating at the top is
 not. On the GBA the same (`PlayerKong_ReadContacts`), with Enguarde and in every
 state. Toxic Tower's (38) always hurts, Arctic Abyss's (33) never; in Clapper's
-Cavern (36) it is the Snapjaw in it that does. The Clapper, a seal, cools it. As on the GBA (`LavaLagoonFx_Draw`):
+Cavern (36) it is the Snapjaw in it that does. The Clapper, a seal, cools it.
+`Water_Hurt` only sets bit 1 of `wThorns`, and `Level_Tick` hurts him, as with
+thorns. Called from `Water_UpdatePlayer`, `HurtPlayer` went deeper than the stack
+when he lost an animal: it grew down over `hOAMDMA` (`$ffc8`), and the game crashed. As on the GBA (`LavaLagoonFx_Draw`):
 
 - `wWaterCool` (word) is the number of frames the water stays cool. The Clapper
   is to set it to its first parameter * 15 / 64, 300 to 1200 frames.
@@ -444,8 +450,17 @@ headers. $EC is kept for the maps, $A2 has the rooms' lists of objects.
 Rooms with more terrain types than a bank holds (255; in rooms whose map stays in ROM, for each 128 columns)
 have alike ones merged (`fewer_types` in `levels_ground.py`). Air and wall are never merged with each other, nor thorns with
 plain ground, and walked ground counts three times as much as what is only a ceiling or a wall. `check_ground` compares the
-result with the exact ground and stops the conversion if a line is off by more than 8 pixels (`MOST_OFF`), or if
-air, wall or thorns have changed places. Walked ground is off by up to 3 pixels in rooms 20 and 35, 2 in 22 and 40, 1 in 9, 14 and 43.
+result with the exact ground and stops the conversion if a line is off by more than 8 pixels (`MOST_OFF`; the outline of thorns 12, `THORNS_OFF`), or if
+air, wall or thorns have changed places.
+
+A column that goes from air into something solid without a surface is a wall up
+to the top of the room for the engine: the Kong stops in open air. Two things made
+such columns: the steps in the outline of brambles (`coarser_thorns`) and merged
+types. The first gives the inside a surface now; the second merges again without
+the joins that cause one (`fewer_types`, `join_types`), and `check_ground` stops
+the conversion if one is left (`walls_to_the_sky`). 17 rooms had them.
+
+Walked ground is off by up to 3 pixels in rooms 20 and 35, 2 in 22 and 40, 1 in 9, 14 and 43.
 
 `levels_convert.py <directory> --look <rooms>` converts any rooms without
 looking for space in the ROM; `check_NNN.png` in the directory shows the

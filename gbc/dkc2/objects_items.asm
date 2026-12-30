@@ -971,11 +971,30 @@ Dkc2_RoomSplashes:
 	INCLUDE "build/gen/objects/splashes.inc"
 	db $00
 
+DEF ROOMBARREL_REACH EQU 22
+
 Dkc2_TouchBonusBarrel:: ; also the warp barrel
 	ld hl, hContactObject
 	ld a, [hli]
 	or [hl]
 	ret nz
+	; not farther to the side than on the GBA. A Squitter who comes back beside
+	; the barrel would be in it again: Web Woods
+	field OBJ_X
+	ld a, [wPlayer + OBJ_X]
+	sub [hl]
+	ld e, a
+	inc l
+	ld a, [wPlayer + OBJ_X + 1]
+	sbc [hl]
+	jr nc, .right
+	xor a
+	sub e
+	ld e, a
+.right:
+	ld a, e
+	cp ROOMBARREL_REACH + 1
+	ret nc
 Dkc2_GoToRoom::
 	field D2_B
 	ld a, [hli]

@@ -47,6 +47,7 @@ MAX_BLOCKS = 4096                       # a map layer and one row more (BELOW_MA
                                         # leaves its map in ROM, three banks with one layer each
 STRETCH = 128                           # columns of blocks of such a room whose terrain types share a bank
 MOST_OFF = 8                            # so many lines the ground may be off where a bank has no room for all terrain types
+THORNS_OFF = 12                         # the same for the outline of thorns
 FOR_BARRELS = {45: 2}                   # room -> kind of ground that only stops the barrels that the player steers
 MAX_QUARTERS = 8                        # banks they may lie in
 MAX_ROWS = 511                          # wMapRows (levels.inc)
@@ -195,14 +196,18 @@ class Level:
 
     def check_ground(self, terrain, types):
         """What is air must not become solid, nor the other way round, when there are fewer types"""
+        walls = ground.walls_to_the_sky(self.terrain, self.types)
+        if walls:
+            raise SystemExit("room %d: %d pixel columns are solid right below air without a surface, a wall up to the sky" % (self.n, walls))
         off = ground.changed_lines(terrain, types, self.terrain, self.types)
         a, b = (np.frombuffer(b"".join(t), np.uint8).reshape(-1, 64)[c] for t, c in ((types, terrain), (self.types, self.terrain)))
         lost = (a[..., :32] & ground.AIR != b[..., :32] & ground.AIR) & (off > 2)
         hurts = (a[..., 32:] ^ b[..., 32:]) & ground.HURTS > 0
         if off.max() > 2:
             print("room %d: ground of %d pixel columns is off by more than 2 lines, by up to %d" % (self.n, (off > 2).sum(), off.max()))
-        if off.max() > MOST_OFF or lost.any() or hurts.any():
-            r, c, x = [v[0] for v in np.nonzero((off > MOST_OFF) | lost | hurts)]
+        wrong = (off > np.where(b[..., 32:] & ground.HURTS, THORNS_OFF, MOST_OFF)) | lost | hurts
+        if wrong.any():
+            r, c, x = [v[0] for v in np.nonzero(wrong)]
             raise SystemExit("room %d: ground changed at %d, %d: %d lines; air or wall in %d columns, thorns in %d" % (
                 self.n, 32 * c + x, 32 * r, off[r, c, x], lost.sum(), hurts.sum()))
 
@@ -592,6 +597,8 @@ HOT_WATER = 31, 11, 0        # their average
 HEAT_ROOMS = (9,)
 HURTING_ROOMS = (38,)          # water that hurts and stays as it is: the poison of Toxic Tower
 HEAT_STEPS = 8
+ICY_ROOMS = 33, 36, 47, 132, 139    # rooms with water where the ground is slippery: ice
+FREEZING_ROOMS = (36,)              # and where a Clapper makes the water ice (ClappersCavernFx_Draw)
 # Water that the GBA lays over the picture as a green colour, measured in pictures of it: per channel the part of the
 # picture that is left and what is added. Slime Climb (WaterFx_DrawIce):
 SLIME_PALETTE = 0x168
@@ -611,8 +618,56 @@ def galleon(colour, step):
     return tuple((x * (HEAT_STEPS - step) + y * step) // HEAT_STEPS for x, y in zip(a, b))
 
 
+# The floor of Castle Crush, which rises (levels_floor.asm): layer map 203 of the GBA rooms, a picture that repeats every 64
+# pixels. Things stand on its line 32; what is above that is only seen behind the walls there, and is left out.
+FLOOR_ROOMS = 35, 136, 137
+FLOOR_MAP = 203
+FLOOR_LINES = 32, 72
+
+
+def floor_picture():
+    """Its tiles (n, 64, 3) row by row in steps of 0-31, their palettes (3, 4, 3) and the palette of each: the strip on top has the
+    first, since the others are loaded while it is drawn. The first colour of a palette is the rarest: sprites show through it."""
+    layer = next(x for x in Room(Rom(), FLOOR_ROOMS[0]).layers if x.map == FLOOR_MAP)
+    a, b = FLOOR_LINES
+    tiles = (layer.rgb[a:b, :64] / 255 * 31).reshape(-1, 8, 8, 8, 3).transpose(0, 2, 1, 3, 4).reshape(-1, 64, 3)
+    seen = tiles.astype(np.float32) @ picture.SEE
+    of = np.repeat([0, 1], [8, len(tiles) - 8])
+    blue = tiles[8:, :, 2].mean(1) - tiles[8:, :, 0].mean(1)
+    of[8:][blue.argsort()[-6:]] = 2         # the iron rings
+    for _ in range(12):
+        pals = []
+        for k in range(3):
+            px = seen[of == k].reshape(-1, 3)
+            start = px[np.argsort(px[:, 0])[np.linspace(0, len(px) - 1, 6).astype(int)[1:5]]]
+            pals.append(picture.four_colours(px, np.ones(len(px)), start, 12))
+        pals = np.array(pals, np.float32)
+        of[8:] = 1 + picture.cost_of(seen[8:], pals[1:])[0].argmin(1)
+    whole = np.clip(np.round(pals @ picture.UNSEE), 0, 31).astype(int)
+    idx = np.stack([picture.nearest(t, (whole[k] @ picture.SEE).astype(np.float32))[0] for t, k in zip(seen, of)])
+    for k in range(3):
+        order = np.argsort(np.bincount(idx[of == k].ravel(), minlength=4))
+        idx[of == k] = np.argsort(order)[idx[of == k]]
+        whole[k] = whole[k][order]
+    return whole, of, idx
+
+
+def write_floor(out):
+    whole, of, idx = floor_picture()
+    bits = np.unpackbits(idx.astype(np.uint8)[..., None], axis=-1)[..., -2:].reshape(-1, 8, 8, 2)
+    open(os.path.join(out, "levels_floor.bin"), "wb").write(np.packbits(bits.transpose(0, 1, 3, 2)[:, :, ::-1], axis=-1).tobytes())
+    with open(os.path.join(out, "levels_floor.inc"), "w") as f:
+        f.write("DEF FLOOR_TILES EQU %d\nMACRO floor_palettes ; of its tiles, in rows of 8\n" % len(of))
+        for row in of.reshape(-1, 8):
+            f.write("\tdb %s\n" % ", ".join(map(str, row)))
+        f.write("ENDM\n")
+    return whole
+
+
 def water_colours(room, pals):
-    """The palettes as they are, and as they are under water"""
+    """The palettes as they are, and as they are under water. Where the floor rises, its own are first in the second set."""
+    if room.number in FLOOR_ROOMS:
+        return pals, np.concatenate([floor_picture()[0], pals[3:]])
     if room.palette_id == GALLEON_PALETTE:
         return [[galleon(c, 0) for c in p] for p in pals], [[galleon(c, 0) for c in p] for p in pals]
     below = {HOT_PALETTE: lambda c: heated(c, 0), SLIME_PALETTE: lambda c: tinted(c, SLIME_WATER)}
@@ -623,6 +678,15 @@ def heated(colour, step):
     """Step 0: hot, HEAT_STEPS: as cool as other water"""
     hot = [(w * 12 + c * 4) // 16 for w, c in zip(HOT_WATER, colour)]
     return tuple((h * (HEAT_STEPS - step) + c * step) // HEAT_STEPS for h, c in zip(hot, under_water(colour)))
+
+
+def frozen(colour, step):
+    """Step 0: water, HEAT_STEPS: ice. On the GBA the water's layer covers the pink rock behind it and is nearly white
+    then; the ground, which is blue, looks as it does above the water."""
+    r, g, b = colour
+    light = (r + g + b) / 93
+    ice = (21 + 8 * light, 25 + 6 * light, 31) if r > g + 1 else colour
+    return tuple(round((w * (HEAT_STEPS - step) + c * step) / HEAT_STEPS) for w, c in zip(under_water(colour), ice))
 
 
 def choose_half(groups, rooms, lower):
@@ -732,7 +796,7 @@ def lay_out(out, groups, levels):
                 (map_bank & 255,) + tuple(0x4000 + map_at + sum(map(len, layers[:k])) for k in range(3))))
         water, light = lv.water(), lv.room.palette_id == GALLEON_PALETTE
         text.append("\tdw %s ; water\n\tdb %d ; columns whose terrain is in the bank after the other's\n" % (
-            "DKC2_Water" + name if water or light else "0", lv.split))
+            "WATER_IS_FLOOR" if lv.n in FLOOR_ROOMS else "DKC2_Water" + name if water or light else "0", lv.split))
         text.append("\tds align[4]\nDKC2_CameraRegions%s::" % name)
         for k, (l, r, t, b) in enumerate(lv.regions):
             link = ["DKC2_CameraRegions%s + $%x" % (name, 16 * j + 3) if 0 <= j < len(lv.regions) else "0"
@@ -747,10 +811,12 @@ def lay_out(out, groups, levels):
                     waters.append("\trgb " + ", ".join("%d, %d, %d" % galleon(c, step) for c in p))
             waters.append("")
         elif water:
-            heat = "DKC2_WaterHeat" + name if lv.n in HEAT_ROOMS else "WATER_HURTS" if lv.n in HURTING_ROOMS else "0"
+            heat = "DKC2_WaterHeat" + name if lv.n in HEAT_ROOMS else "WATER_HURTS" if lv.n in HURTING_ROOMS else "WATER_IS_ICY" if lv.n in ICY_ROOMS else "0"
+            if lv.n in FREEZING_ROOMS:
+                heat = "DKC2_WaterHeat" + name
             if len(water[1]) > WATER_TRIGGERS:
                 raise SystemExit("room %d: %d places where the water changes, more than %d" % (lv.n, len(water[1]), WATER_TRIGGERS))
-            waters.append("DKC2_Water%s::\n\tdw %s ; palettes for hot to cool water\n\t; x of an entry point, height of the surface when the level starts there, 1 = star barrel" % (name, heat))
+            waters.append("DKC2_Water%s::\n\tdw %s%s ; palettes for hot to cool water\n\t; x of an entry point, height of the surface when the level starts there, 1 = star barrel" % (name, heat, " | WATER_FREEZES" if lv.n in FREEZING_ROOMS else ""))
             for k, y in water[0].items():
                 waters.append("\tdw %d, %d\n\tdb %d" % (ents[k][0], y, k == "star"))
             waters.append("\tdw $ffff\n\t; triggers: type and flags, x, y, new height, speed")
@@ -759,11 +825,11 @@ def lay_out(out, groups, levels):
                     t["type"] | t["gone_after_star_barrel"] << 7 | t["lockjaw"] << 6, t["x"], t["y"], t["surface"],
                     t["speed"]))
             waters.append("\tdb $ff\n")
-            if lv.n in HEAT_ROOMS:
+            if lv.n in HEAT_ROOMS + FREEZING_ROOMS:
                 waters.append(heat + "::")
                 for step in range(HEAT_STEPS + 1):
                     for p in lv.pals:
-                        waters.append("\trgb " + ", ".join("%d, %d, %d" % heated(c, step) for c in p))
+                        waters.append("\trgb " + ", ".join("%d, %d, %d" % (frozen if lv.n in FREEZING_ROOMS else heated)(c, step) for c in p))
                 waters.append("")
         for k, (x, y, facing) in sorted(ents.items(), key=str):
             text.append("DEF Room%03d_ENTRY_%s_X EQU %d\nDEF Room%03d_ENTRY_%s_Y EQU %d\n"
@@ -781,6 +847,7 @@ def lay_out(out, groups, levels):
     open(os.path.join(out, "levels_rooms.inc"), "w").write("\n".join(text))
     open(os.path.join(out, "levels_palettes.inc"), "w").write("\n".join(colours))
     open(os.path.join(out, "levels_water.inc"), "w").write("\n".join(waters))
+    write_floor(out)
     for run in space.used():
         print("banks $%02x-: %.1f of %d used" % run)
 

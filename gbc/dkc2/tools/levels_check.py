@@ -16,6 +16,7 @@ sys.path[:0] = [os.path.join(GBC, "tools")]
 from lzcomp import decompress  # noqa: E402
 
 ALLOWED = 2         # lines
+FLOOR_ROOMS = 35, 136, 137  # as in levels_convert.py
 
 START = """run 120
 poke wLevelEntrance %s
@@ -106,7 +107,7 @@ def check(rom, room, info, seed=0, stops=30, speed=6):
             count += 1
             if count % 7 == 0:
                 script.append("poke wPlayer+0x30 FF")  # blinking: nothing hurts him
-                script.append("echo LOOK\npeek hCameraX 4\npeek rSCY 2\n" + ROOM + "\nvram 0 0x8000 0x2000\nvram 1 0x8000 0x2000")
+                script.append("echo LOOK\npeek hCameraX 4\npeek rSCY 2\npeek 0xC0DD 2\n" + ROOM + "\nvram 0 0x8000 0x2000\nvram 1 0x8000 0x2000")
     out = play(rom, room, "\n".join(script) + "\n").split("LOOK\n")[1:]
     m = Map(rom, room)
     bad = seen = looks = 0
@@ -115,6 +116,9 @@ def check(rom, room, info, seed=0, stops=30, speed=6):
         v = bytes(int(w, 16) for w in part.split() if re.fullmatch("[0-9A-F]{2}", w))
         # what the picture shows is the view of the frame before: only its low bytes are in SCY, SCX
         cx, cy = v[0] | v[1] << 8, v[2] | v[3] << 8
+        if room in FLOOR_ROOMS and v[4] == v[6]:
+            v = v[:4] + v[7:8] + v[5:]      # rSCY is still that of the rising floor; levels_floor.asm keeps the room's
+        v = v[:6] + v[8:]
         cx -= (cx - v[5] + 128) % 256 - 128
         cy -= (cy - v[4] + 128) % 256 - 128
         if v[6:9] != out_room(rom, room):
@@ -132,6 +136,7 @@ def check(rom, room, info, seed=0, stops=30, speed=6):
                 seen += 1
                 if vram[a >> 3 & 1][p:p + 16] != want or a & 0x87 != attr:
                     bad += 1
+                    if os.environ.get("VERBOSE"): print("   ", len(views), count, (cx, cy), (x, y), t, hex(a), hex(attr))
                     if bad < 5:
                         print("  room %d: view %d,%d tile %d,%d differs" % (room, cx, cy, x, y))
     print("room %d: %d looks at %d places, %d tiles, %d wrong" % (room, looks, len(views), seen, bad))

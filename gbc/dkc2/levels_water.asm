@@ -8,6 +8,7 @@ INCLUDE "dkc2/kongs_consts.inc"
 INCLUDE "dkc2/sprites.inc"
 
 DEF WATER_KIND EQU 7 ; low digit of wLevelKind in a level under water, 0 = an ordinary one
+DEF ICE_KIND   EQU 3 ; one where the ground is slippery
 
 ; Distances below the surface, in pixels, as on the GBA
 DEF WATER_SWIM_DEPTH     EQU 24 ; from here on a Kong swims, and nearer to the surface he can jump out
@@ -36,6 +37,15 @@ Level_Tick::
 	ld a, [wRoomWater + 1]
 	or a
 	call nz, Water_Tick
+	; under water a Kong always swims. Without this he would walk on there after he has jumped off an enemy's head
+	ld a, [wLevelKind]
+	and $0f
+	cp WATER_KIND
+	jr nz, .on_land
+	ld a, [wPlayer + PLAYER_ANIMAL]
+	or a
+	call z, Water_UpdatePlayer.on_foot
+.on_land:
 	; the GBA's PlayerKong_HandleContacts: thorns hurt, but who hangs on Squawks may come down on them. Not who is Squawks
 	ld hl, wThorns
 	ld a, [hl]
@@ -69,11 +79,14 @@ Water_Tick::
 	jp z, Water_Start
 	inc a ; WATER_IS_OTHER
 	jr z, .other
-	sub 2
+	inc a ; WATER_IS_FLOOR
+	jp z, Floor_Tick
+	sub 3
 	jp nz, Water_Light
 	call Water_CheckTrigger
 	call Water_Move
 	call Water_Heat
+	call Water_Freeze
 	call Water_FindLine
 	ld a, [wWaterOn]
 	or a
@@ -88,7 +101,14 @@ Water_Tick::
 
 ; The height at the start is that of the entry point nearest to the Kong
 Water_Start:
-	inc a
+	ld a, [wRoomWater + 1]
+	cp HIGH(WATER_IS_FLOOR)
+	jr nz, .is_water
+	ld [wWaterState], a
+	jp Floor_Start
+
+.is_water:
+	ld a, $01
 	ld [wWaterState], a
 	ld a, [wRoomWater]
 	ld l, a
@@ -96,8 +116,23 @@ Water_Start:
 	ld h, a
 	ld a, [hli]
 	ld [wWaterHeat], a
+	ld b, a
 	ld a, [hli]
 	ld [wWaterHeat + 1], a
+	rlca
+	jr c, .icy
+	ld a, b
+	cp WATER_IS_ICY
+	ld a, $00
+	jr nz, .got_land_kind
+	ld a, [wWaterHeat + 1]
+	or a
+	ld a, $00
+	jr nz, .got_land_kind
+.icy:
+	ld a, ICE_KIND
+.got_land_kind:
+	ld [wWaterLandKind], a
 	inc hl
 	ld a, [hld]
 	cp HIGH(WATER_IS_LIGHT)
@@ -204,6 +239,9 @@ Water_SetKind:
 	ld a, [hl]
 	jr c, .under_water
 	and $f0
+	ld [hl], a
+	ld a, [wWaterLandKind]
+	or [hl]
 	ld [hl], a
 	ret
 
@@ -523,11 +561,14 @@ Water_FindLine:
 
 
 Water_StartInterrupt:
+	ld bc, Water_LCDInterrupt
+; bc = the routine
+Water_StartOwnInterrupt::
 	di
 	ld hl, wLCDTrampoline + 1
-	ld a, LOW(Water_LCDInterrupt)
+	ld a, c
 	ld [hli], a
-	ld [hl], HIGH(Water_LCDInterrupt)
+	ld [hl], b
 	ld a, WATER_RESET_LINE
 	ldh [rLYC], a
 	ld a, $40 ; interrupt at rLYC
@@ -547,6 +588,10 @@ Water_LeaveScreen::
 	xor a
 	ldh [rSTAT], a
 	ld [wWaterOn], a
+	ldh a, [rLCDC]
+	res 3, a ; levels_floor.asm
+	ldh [rLCDC], a
+	xor a
 	ld hl, wBGPalettesOut
 	ld bc, $0100
 	jp FillMemory
@@ -578,6 +623,7 @@ Water_UpdatePlayer:
 	ld a, [wPlayer + PLAYER_ANIMAL]
 	or a
 	ret nz ; he stays on the ground
+.on_foot:
 	ld hl, .can_dive
 .next_handler:
 	ld a, [hli]
@@ -631,6 +677,10 @@ Water_UpdatePlayer:
 	pop hl
 	ret c
 	; near the surface: he can jump out, or stand where it is shallow
+	ld bc, WATER_TOP_DEPTH
+	ld a, [wWaterFrozen]
+	or a
+	jp nz, Water_KeepPlayerBelow
 	ldh a, [hJoyPressed]
 	bit KONG_JUMP_BIT, a
 	jr nz, .jump_out
@@ -732,9 +782,20 @@ IF !WATER_WITHOUT_CLAPPER
 	or d
 	ret z
 	dec de
+	ld a, [wWaterLandKind]
+	or a
+	jr z, .got_blend
+	dec de ; ice melts twice as fast
+	ld a, e
+	cp $fe
+	call z, .sound
+.got_blend:
 	ld a, d
 	ld [hld], a
 	ld [hl], e
+	or a
+	jr nz, .load_palettes
+	ld a, [wWaterLandKind]
 	or a
 	jr nz, .load_palettes
 	ld a, e
@@ -778,6 +839,30 @@ IF !WATER_WITHOUT_CLAPPER
 ENDC
 
 
+; Clapper's Cavern: the surface is ground from when a Clapper has blown at it until the ice has melted, but not while the
+; water moves
+Water_Freeze:
+	ld a, [wWaterHeat + 1]
+	rlca
+	ret nc
+	ld hl, wWaterSpeed
+	ld a, [hli]
+	or [hl]
+	ld c, $00
+	jr nz, .got_state
+	ld hl, wWaterBlend
+	ld a, [hli]
+	or [hl]
+	jr z, .got_state
+	inc c
+.got_state:
+	ld a, c
+	ld [wWaterFrozen], a
+	add a, a
+	ld [wLineIsGround], a
+	ret
+
+
 ; a = number of the palettes to show. Returns de = their address; z: they are loaded already
 Water_GetShade:
 	ld hl, wWaterShade
@@ -795,8 +880,8 @@ Water_GetShade:
 	ld e, a
 	ld a, [wWaterHeat + 1]
 	adc a, h
+	and $7f ; without WATER_FREEZES
 	ld d, a
-	or a
 	ret
 
 
@@ -808,6 +893,9 @@ Water_Hurt:
 	ld a, [wPaletteBrightness]
 	cp $80
 	ret nz ; the room is still fading in
+	ld a, [wWaterLandKind]
+	or a
+	ret nz ; icy water
 	ld a, [wWaterHeat]
 	ld b, a
 	ld a, [wWaterHeat + 1]
@@ -818,11 +906,9 @@ Water_Hurt:
 	ld a, [wWaterBlend + 1]
 	or b
 	ret nz
-	ld a, [wPlayer + PLAYER_STATE]
-	rlca
-	ret c
-	ld bc, $0000
-	rst_farcall HurtPlayer
+	; Level_Tick does it as with thorns: from here the calls go deeper than the stack, when he loses an animal
+	ld hl, wThorns
+	set 1, [hl]
 	ret
 
 
@@ -879,6 +965,9 @@ Water_Light:
 ; The splash when the player goes into the water or comes out
 
 Water_Splash:
+	ld a, [wWaterFrozen]
+	or a
+	ret nz
 	call Water_GetDepth
 	ld a, [wWaterInside]
 	or a

@@ -78,16 +78,19 @@ World 3, Krem Quay:
 
 | Banks | Used by |
 |---|---|
-| `$CC`-`$DF`, `$76`-`$7D`, `$81`-`$8A`, `$90`-`$9F`, `$A4`-`$AE`, `$B0`-`$CB`, `$E6`-`$EB` | levels: tiles, blocks, terrain, maps, palettes. All from `$81` on but `$CC`-`$DF` were the first game's levels |
-| `$A2` | the rooms' lists of objects |
-| `$EC` | tiles of the maps of World 2 and 3; the rest is kept for more maps |
-| `$A1`, `$8B`, the end of `$02` | the pictures before the bonus rooms |
-| `$15`-`$17`, `$1C`-`$1F`, `$3B`-`$3F`, `$ED`-`$EF`, `$F4`, `$7E`, `$7F` | sprites |
-| `$46`-`$4E` | pictures of the end; tiles of the maps of World 7 and the Lost World |
+| `$76`-`$7D`, `$81`-`$8A`, `$90`-`$9F`, `$A6`-`$AE`, `$BB`-`$BE`, `$CC`-`$DB`, `$DD`, `$E6`-`$EB`, `$FD` | levels: tiles, blocks, terrain, maps, palettes |
+| `$15`-`$17`, `$1C`-`$1F`, `$3B`-`$3F`, `$7E`, `$7F`, `$A4`, `$A5`, `$B0`-`$B4`, `$BF`, `$E1`-`$E3`, `$ED`-`$EF`, `$F4` | sprites and their scripts |
 | `$57` | the Kongs' moves; also the water with its palettes |
-| `$8C`, `$8D`, `$FA` | objects and enemies |
+| `$8C`, `$8D`, `$A2`, `$E5`, `$FA` | objects and enemies, code and lists |
+| `$E0`, `$E4`; `$C0`, `$C1`, `$DC`; `$C2`, `$C3`; `$C4`, `$C5`; `$C6`-`$C8`, `$DE`, `$DF` | what World 3; 4; 5; 6; 7 and the Lost World add: code and lists |
 | `$8E`, `$8F`, `$A0`, `$A3`, `$AF` | title, map, menus, text |
-| `$F9`, `$FB`-`$FD` | music and sound effects |
+| `$C9`-`$CB`, `$EC`, `$4D`, `$4E` | tiles of the maps |
+| `$46`-`$4D` | pictures of the end |
+| `$8B`, `$A1` | the pictures before the bonus rooms |
+| `$F9`, `$FB`, `$FC` | music and sound effects |
+| `$B5`-`$BA` | free (the sprites may grow into them) |
+
+`dkc2.map` has the exact places.
 
 * Other banks of the first game's levels and sprites may be given up later with `IF !DEF(DKC2)` when their data is not used.
 

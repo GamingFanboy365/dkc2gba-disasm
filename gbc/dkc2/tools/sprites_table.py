@@ -411,7 +411,10 @@ GROUPS = [
     }, own="BLUE", letters=("BB2222211111111", {}), scales={"1": ("BlL", 0.20, 0.62), "2": ("lLL", 0.40, 0.70)}, cls="Flitter"),
     Group("Flotsam", 308, [], {
         "Swim": "h:FLOTSAM s:7 | 1:0-10/2", "Turn": "h:FLOTSAM s:3 2:0-7 flip ! >Swim", "Defeated": "s:3 0:0-3",
-    }, own="BLUE", letters=("BBBBBllllLlLlLL", {}), outline=True, cls="Flotsam"),
+    }, own="BLUE", letters=("BBBBBllllLlLlLL", {}), outline=True, cls="Flotsam",
+          note="with `baserom_dkl2.gb` Donkey Kong Land 2's eleven pictures", land2=((0x09, 0x4EC0), "LlB", {
+        "Swim": "h:FLOTSAM s:7 | land:0-5", "Turn": "h:FLOTSAM s:8 land:8-10 flip ! >Swim", "Defeated": "s:6 land:6 s:3 | land:7",
+    }, 0)),
     Group("Lockjaw", 323, ["RED"], {
         "Swim": "h:LOCKJAW s:7 | 2:0-10/2", "Turn": "h:LOCKJAW s:3 3:0-6 flip ! >Swim",
         "BackUp": "h:LOCKJAW s:3 | 1:1,2,1,0", "Lunge": "h:LOCKJAW s:4 1:0-4 | 1:5-7", "Defeated": "s:3 0:0",

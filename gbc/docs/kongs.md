@@ -123,6 +123,7 @@ he does. He comes from the lower left, as a swapped Kong does.
 - Thrown aside he defeats enemies as a barrel does and comes back; if he hits
   nothing he lies there until the leader touches him, UP + SELECT or SELECT
   calls him, or he is off the screen.
+- Thorns do not harm him while he flies: he comes back (`Partner_Fly`).
 - Thrown upwards the d-pad steers him. On ground above he fetches the leader;
   otherwise he falls back on the shoulders.
 - If the leader is hit, the partner leads, wherever he was.
