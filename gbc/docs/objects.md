@@ -197,8 +197,9 @@ holds him and breaks: the first game's third way in (`PLAYER_ENTRY` 3). Six of t
 do not let him fall but shoot him to where there is ground (`launches.inc`, `Dkc2_Launch`). The
 same list says where he is an animal from there on (16, 25, 31, 47-49); one that walks is shot
 too, not steered until it lands. Animal Antics' bramble room (49) begins that way: Squitter
-flies over the thorns from (17, 613) to 101, on the GBA to 113. For the start of a room the fifth argument of
-`level` says so (49, 50; Slime Climb's bonus room 105 and the deck 168 should begin so, too, and do not yet). All 96 ways were begun
+flies over the thorns from (17, 613) to 101, on the GBA to 113. The ways into Slime Climb's bonus
+room 105 and the deck 168 lead to such barrels, too (`shot_in` in `objects_convert.py`). For the start
+of a level the fifth argument of `level` says so. All 96 ways were begun
 once without touching a button: nobody lands in a pit or a wall (in 28 he steps into a cart, which wants to be driven).
 
 ## The carts
