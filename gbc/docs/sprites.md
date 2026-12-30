@@ -84,6 +84,7 @@ code must fill (`W3_Kutlass`).
 | `SQUITTER`, `RATTLY` | Squitter and his web; Rattly and Squawks |
 | `STEAM` | the jets under the balloons |
 | `STEEL` | Kutlass, with `GREEN` as the second palette for his skin |
+| `KROWHEAD` | Krow's face, his second palette beside `GREY` (`Krow_LoadHead`) |
 | `KROCKHEAD` | the red Krockhead |
 | `KROOL`, `COAT`, `GUN` | K. Rool: skin and gold, his red coat, the gun; always in slots 7, 6 and 5 (`slots`, a boss's own places), with `YELLOW` for the rest. `COAT` is Screech's too, `GUN` the tyres' and `KROOL` the traffic lights' |
 | `GAS` | what he shoots, blue; `objects_krool.asm` puts red and violet in its place, and has the frozen Kong's colours. Also the light of Krocodile Kore |
@@ -136,7 +137,7 @@ The number in brackets is how many frames a script has that none before it has.
 | HotAirBalloon (332) | **Balloon**: `Float` (8) | `BLUE` | `BALLOON` |  |
 | SteamJet (333) | **Steam**: `Low` (8), `High` (8) | `STEAM` | - | two halves, shown in turn |
 | KannonBall (227) | **Cannonball**: `Fly` (8), `Spikes` (7) | `GREY` | `CANNONBALL` |  |
-| Krow (362) | **Krow**: `Fly` (12), `Hold` (3), `Dive` (6), `Lie` (2), `Defeated` | `GREY` | `KROW` |  |
+| Krow (362) | **Krow**: `Fly` (12), `Hold` (3), `Dive` (6), `Lie` (2), `Defeated` | `GREY` | `KROW` | his head, in `KROWHEAD`, is a layer of its own on the GBA (363) |
 | KrowEgg (228) | **KrowEgg**: `Turn` (8), `Still`, `Crack` (5), `Shell` (8), `Twigs` (6) | `GREY` | `EGG` |  |
 | Kutlass (321) | **Kutlass**: `Walk` (8), `Turn` (2), `Charge`, `WindUp` (14), `Swing` (5), `Struggle` (1), `Defeated` (3) | `STEEL` | `KUTLASS` | and `GREEN` |
 | Spiny (329) | **Spiny**: `Walk` (8), `Turn` (2), `Defeated` (5) | `ORANGE` | `SPINY` | with `baserom_dkl2.gb` Donkey Kong Land 2's twelve pictures |
@@ -247,7 +248,7 @@ sprites share a line than the group allows (`line`, mostly 6), the search is rep
 
 * The hardware shows 10 sprites on a line, 40 in all. No frame has more than 10 on a line by itself; two Kongs and an enemy
   together can, and then they flicker, because the engine reverses the order every frame.
-* Sprites per frame: Dixie 4-10, small enemies 4-11, Klomp and Klobber 8-14, Kruncha 7-15, Krow 9-16, Kannon 15-18; the first
+* Sprites per frame: Dixie 4-10, small enemies 4-11, Klomp and Klobber 8-14, Kruncha 7-15, Krow 15-27, Kannon 15-18; the first
   game's Klump has 10-14 and its Krusha 9-12.
 * Space: 203 of 272 KB, 819 of 1383 frame headers.
 * When the 1383 are used up, headers go to bank `$BF` (`HEADER_BANK_2`, `frames_3.inc`): bit 15 of such a frame's address is
