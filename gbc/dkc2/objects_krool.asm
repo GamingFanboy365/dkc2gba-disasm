@@ -2691,6 +2691,44 @@ KRool_TintKong:
 	jp KRool_SetColours
 
 ; ---------------------------------------------------------------------------
+; Looks at the middle between the player and Donkey Kong, or at him if that is too far
+KRool_WatchBoth:
+	push bc
+	field KR_OTHER
+	ld a, [hl]
+	call KRool_UnpackSlot
+	field OBJ_X
+	ld a, [hli]
+	ld d, [hl]
+	ld e, a
+	pop bc
+	ld a, [wPlayer + OBJ_X]
+	ld l, a
+	ld a, [wPlayer + OBJ_X + 1]
+	ld h, a
+	push hl
+	ld a, l
+	sub e
+	ld l, a
+	ld a, h
+	sbc a, d
+	ld h, a
+	; + 144 is less than 288?
+	push de
+	ld de, 144
+	add hl, de
+	ld de, -288
+	add hl, de
+	pop de
+	pop hl
+	jp c, KRool_Watch
+	add hl, de
+	srl h
+	rr l
+	ld d, h
+	ld e, l
+	jp KRool_Watch
+
 ; Donkey Kong, tied to a rope
 
 ; At x = de; y = a: starts up there. KR_OTHER = his slot
@@ -2993,6 +3031,10 @@ KRool_Finale:
 	add hl, de
 	ld d, h
 	ld e, l
+	; the two are what is to be seen, wherever the Kong is
+	push de
+	call KRool_Watch
+	pop de
 	ld a, -20 & $ff
 	call KRool_SpawnDK
 	call KRool_SpawnDKBarrel
@@ -3042,6 +3084,7 @@ KRool_Finale:
 	or a
 	jr nz, .breaks_free
 	set_byte OBJ_COLLISION, KROOL_MASK
+	call KRool_StopWatching
 	call KRool_EndFx
 	jp KRool_NextStep
 
@@ -3153,7 +3196,7 @@ KRool_KnockedOut:
 .gone:
 	call KR_Timer
 	ret nz
-	call KRool_StopWatching
+	call KRool_WatchBoth
 	ld de, Anim_Dkc2_DonkeyKong_Wave
 	ld a, DK_FREE
 	call KRool_TellDK
@@ -3164,6 +3207,7 @@ KRool_KnockedOut:
 .farewell:
 	call KR_Timer
 	ret nz
+	call KRool_StopWatching
 	call KRool_EndFx
 	push bc
 	rst_farcall Dkc2_SpawnKudgelPrize
