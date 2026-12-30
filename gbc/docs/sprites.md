@@ -35,7 +35,7 @@ Whatever the first game has a sprite for keeps it, with its script and palette. 
 | Diddy | `Frame_Diddy_*`, put into scripts by `sprites_table.py` (`f:`). From the GBA are only `Dizzy`, `Team*`, `OnShoulders`, `HangRope*`, `Ropes*`, `HookHang` |
 | Barrel | `Anim_Barrel_Stand`, `_Held`, `_PickUp`, `_PutDown`, `_Roll` |
 | DK barrel | `Anim_DKBarrel_Stand`, `_Held`, `_PickUp`, `_PutDown`, `_Touch_1/2` |
-| TNT barrel | `Anim_TNTBarrel_Stand`, `_Held`, `_PickUp`, `_PutDown` |
+| TNT barrel | `Anim_TNTBarrel_Stand`, `_Held`, `_PickUp`, `_PutDown`; with `baserom_dkl2.gb` they show the pictures of Donkey Kong Land 2 (`TntBarrel`) |
 | Splinters, smoke | `Anim_SpawnBarrelDebris_1`-`4`, `Anim_BarrelBreak_Effect_1/2` |
 | Barrel cannon, also the auto-fire one | `Frame_BarrelCannon_SetFrame_*`: two sets of 16 directions |
 | Star barrel, bananas, bunch, KONG letters | drawn by the engine's own objects, which have no script label |
@@ -46,6 +46,11 @@ Whatever the first game has a sprite for keeps it, with its script and palette. 
 
 The Zinger is the one exception: with `baserom_dkl2.gb` he has the pictures of Donkey Kong Land 2, without it those of the GBA, in both cases
 in the colours of the first game (`Zinger`). The one that cannot be hurt (`ZingerRed`) is the same in reds; the first game has none.
+Spiny, the TNT Barrel and the Bonus Barrel have the pictures of Donkey Kong Land 2, too. That game has two things not at all:
+
+* A Warp Barrel (its warps are entered by barrels with a B, like its bonus rooms): it is the Bonus Barrel with a W drawn by hand.
+* Kaboom: he is its Klobber in Kaboom's reds, with the writing of its TNT Barrel on his own.
+
 Krook has the pictures of Donkey Kong Land 2 in the colours of the GBA (orange coat, yellow hood, green skin): both games draw him in
 the same poses, so `coloured` in `sprites_convert.py` looks up in the GBA's picture what each pixel belongs to.
 The first game draws no rider on Rambi and Enguarde, so neither Kong is seen on them.
@@ -132,12 +137,16 @@ The number in brackets is how many frames a script has that none before it has.
 | Krow (362) | **Krow**: `Fly` (12), `Hold` (3), `Dive` (6), `Lie` (2), `Defeated` | `GREY` | `KROW` |  |
 | KrowEgg (228) | **KrowEgg**: `Turn` (8), `Still`, `Crack` (5), `Shell` (8), `Twigs` (6) | `GREY` | `EGG` |  |
 | Kutlass (321) | **Kutlass**: `Walk` (8), `Turn` (2), `Charge`, `WindUp` (14), `Swing` (5), `Struggle` (1), `Defeated` (3) | `STEEL` | `KUTLASS` | and `GREEN` |
-| Spiny (329) | **Spiny**: `Walk` (8), `Turn` (2), `Defeated` (5) | `ORANGE` | `SPINY` |  |
+| Spiny (329) | **Spiny**: `Walk` (8), `Turn` (2), `Defeated` (5) | `ORANGE` | `SPINY` | with `baserom_dkl2.gb` Donkey Kong Land 2's twelve pictures |
 | Kloak (314) | **Kloak**: `Glide` (12), `Throw` (17), `Turn` (2), `Defeated` (5) | `GREEN` | `KLOAK` |  |
 | Glimmer (14) | **Glimmer**: `Follow` (8), `Turn` (8) | `ORANGE` | - |  |
 | KrockheadBarrel (31) | **KrockheadBarrel**: `Stand` (1), `Lit` (1) | `GREEN` | `CRATE` |  |
 | RotatableBarrel (268) | **BarrelSign**: `Digit` (5) | any | - |  |
 | AnimalBarrel (44) | **RattlyBarrel**: `Stand` (1) | `GREEN` | `CANNON` |  |
+| AnimalBarrel (44) | **RambiBarrel**: `Stand` (1) | `GREY` | `CANNON` |  |
+| AnimalBarrel (44) | **EnguardeBarrel**: `Stand` (1) | `BLUE` | `CANNON` |  |
+| AnimalBarrel (44) | **SquawksBarrel**: `Stand` (1) | `GREEN` | `CANNON` |  |
+| AnimalBarrel (44) | **SquitterBarrel**: `Stand` (1) | `SQUITTER` | `CANNON` |  |
 | AmbientCritter (149) | **Frog**: `Hop` (7), `Turn` (2) | `GREEN` | - | decoration |
 | Kudgel (242) | **Kudgel**: `Raise` (3), `Swing` (11), `Landed` (3), `Hop`, `Drop`, `Knocked` (2), `Fall` (2) | `GREY` | - |  |
 | Kleever (346) | **Kleever**: `Slash` (16), `Turn` (3) | `VIOLET` | - |  |
@@ -148,8 +157,9 @@ The number in brackets is how many frames a script has that none before it has.
 | - (375) | **KleeverEmbers**: `Slow` (8), `Fast` | `ORANGE` | - | something comes out of the lava or falls into it |
 | Crate (33) | **Crate**: `Stand` (1), `PickUp` (3), `Held`, `PutDown` | any | `CRATE` |  |
 | TreasureChest (34) | **Chest**: `Stand` (1) | any | `CHEST` |  |
-| BonusBarrel (44) | **BonusBarrel**: `Stand` (1), `LetterBurst` (5) | `BURST` | `CANNON` |  |
-| WarpBarrel (44) | **WarpBarrel**: `Stand` (1) | `BURST` | `CANNON` |  |
+| BonusBarrel (44) | **BonusBarrel**: `Stand` (1), `LetterBurst` (5) | `BURST` | `CANNON` | with `baserom_dkl2.gb` Donkey Kong Land 2's picture |
+| WarpBarrel (44) | **WarpBarrel**: `Stand` (1) | `BURST` | `CANNON` | with `baserom_dkl2.gb` its Bonus Barrel with a W |
+| TntBarrel (37) | **TntBarrel**:  | any | - | only with `baserom_dkl2.gb`: its pictures |
 | ArrowBarrel (259) | **ArrowBarrel**: `Up` (1), `UpRight` (1), `Right` (1), `DownRight` (1), `Down` (1) | any | `ARROW` | flip the object for the directions to the left |
 | DiddyBarrel (44) | **DiddyBarrel**: `Up` (1), `DownRight` (1) | any | `KONGBARREL` |  |
 | DixieBarrel (44) | **DixieBarrel**: `Up` (1), `DownRight` (1), `Down` (1) | any | `KONGBARREL` |  |
@@ -172,12 +182,19 @@ The number in brackets is how many frames a script has that none before it has.
 | TntBarrel (38) | **Explosion**: `Burst` (8) | `BRIGHT` | - |  |
 | - (40) | **Hit**: `Burst` (6) | any | - | where a hit lands |
 | - (375) | **Splash**: `Up` (8) | `GREY` | - | water |
+| CatO9Tails (305) | **CatO9Tails**: `Sit` (1), `Look` (11), `SpinUp` (7), `SpinUpSlowly`, `Spin` (8), `Slow`, `Turn`, `Defeated` (4) | `BLUE` | `CAT` |  |
+| SkullCart (2) | **SkullCart**: `Ride` (9), `Stand` | `BONE` | `SKULLCART` | and `GREEN` |
+| SkullCart (0) | **CartDiddy**: `Ride` (9) | any | `SKULLCART` |  |
+| SkullCart (1) | **CartDixie**: `Ride` (9) | any | `SKULLCART` |  |
+| SkullCartB (322) | **CartKlank**: `Ride` (9), `Flies` (4) | `GREY` | `SKULLCART` | and `GREEN` |
 | GhostRope (331) | **GhostRope**: `Appear` (8), `Solid` (2) | `STEEL` | - |  |
 | WindZone (148) | **Leaf**: `Turn` (3) | any | - | drawn by hand |
-| Kaboom (316) | **Kaboom**: `Hidden` (1), `PopOut` (11), `Run` (11), `Withdraw`, `Turn` (3), `Defeated` (1) | `KABOOM` | `KLOBBER_HIDDEN`, `KLOBBER` |  |
+| Kaboom (316) | **Kaboom**: `Hidden` (1), `PopOut` (11), `Run` (11), `Withdraw`, `Turn` (3), `Defeated` (1) | `KABOOM` | `KLOBBER_HIDDEN`, `KLOBBER` | with `baserom_dkl2.gb` Donkey Kong Land 2's Klobber in his colours |
 | AmbientFlyer (148) | **Bird**: `Fly` (6) | `BIRD` | - |  |
 | AmbientCritter (152) | **Spider**: `Walk` (12) | any | - |  |
 | PathCritter (146) | **Butterfly**: `Fly` (6) | `VIOLET` | - |  |
+| DecorFlame (138) | **Torch**: `Burn` (6) | any | - |  |
+| AmbientFlyer (145) | **Moth**: `Fly` (12) | any | - | flies far away and does nothing |
 <!-- end of names -->
 
 ## How a picture is made
@@ -214,7 +231,8 @@ sprites share a line than the group allows (`line`, mostly 6), the search is rep
   game's Klump has 10-14 and its Krusha 9-12.
 * Space: 203 of 272 KB, 819 of 1383 frame headers.
 * When the 1383 are used up, headers go to bank `$BF` (`HEADER_BANK_2`, `frames_3.inc`): bit 15 of such a frame's address is
-  set, and `Dkc2_MapHeaderBank` in bank 0 picks the bank. Neither the scripts nor the handlers see a difference.
+  set, and `Dkc2_MapHeaderBank` in bank 0 picks the bank. In a script bit 15 means a command, but none has bit 14 set as well,
+  so `AnimateObject` tells the two apart. Neither the scripts nor the handlers see a difference.
 * Sprites of the worlds from 4 on stand in `dkc2/tools/sprites_world4.py` and so on, which `sprites_table.py` takes in.
 * Guessed hitboxes: Puftup, Squitter and `KONG_TEAM`.
 * Not seen in the game: the palettes of the boss levels, and the star barrel and an opening DK barrel since they

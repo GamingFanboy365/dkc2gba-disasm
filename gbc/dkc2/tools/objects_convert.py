@@ -42,7 +42,7 @@ LEVELS = tuple(range(1, 20))
 BONUS = {1: (65, 66), 2: (69, 70, 71), 3: (73, 74), 4: (76,), 5: (78, 79), 6: (),
          7: (81, 82, 167), 8: (84, 211, 85), 9: (87,), 10: (89, 90), 11: (92, 93, 94), 12: (),
          13: (97, 96), 14: (98, 99), 15: (100,), 16: (101, 103, 104), 17: (106, 105), 18: (107, 108), 19: ()}
-BOSS_ROOMS = (6, 12, 19)
+BOSS_ROOMS = (6, 12, 19, 32)
 ROOMS = LEVELS + tuple(range(65, 109)) + (167, 168, 211)
 # what is too much for a cell is left out in these
 WORLDS_1_2 = tuple(range(1, 13)) + tuple(range(65, 96)) + (167, 211) # the others' lists of objects are in a second bank
@@ -416,7 +416,8 @@ class Converter:
             self.way(name, x, y + 20, "Init_OpenWay", p[0], 0)
         elif cls in (16, 28, 29, 30, 37, 57, 58, 59, 60, 73, 77, 78):
             if cls == 37:
-                simple("ObjInit_ReturnExit")
+                # in these rooms (BreakableWall37_Update) it is open for an animal only
+                self.add(name, x, y, "Init_AnimalExit") if self.room.n in (102, 166, 173) else simple("ObjInit_ReturnExit")
                 return
             base = {16: "Init_BonusBarrel", 28: "Init_OpenWay", 29: "Init_OpenWay", 30: "Init_WarpBarrel", 73: "Init_KongCannon"}.get(cls, "Init_Wall")
             if cls in (28, 29, 57, 58, 59, 60, 77, 78):

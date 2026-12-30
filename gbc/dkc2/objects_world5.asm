@@ -355,3 +355,44 @@ W5_Butterfly::
 	dw 0, 0
 	db 250
 	dw 384, -96
+
+; ---------------------------------------------------------------------------
+; The way out of a room with an animal's barrel: only for the animal.
+; GBA: BreakableWall37_Update.
+W5_AnimalExit::
+	ld a, [wPlayer + PLAYER_ANIMAL]
+	or a
+	jr z, .closed
+	ld a, $08
+.closed:
+	field OBJ_COLLISION
+	ld [hl], a
+	jp NextObject
+
+; ---------------------------------------------------------------------------
+; From here on the violet Squawks is tired: he leaves the Kong a little later.
+; GBA: Marker75_Update, KongData.squawksTired.
+W5_SquawksTires::
+	field OBJ_Y
+	ld a, [wPlayer + OBJ_Y]
+	sub [hl]
+	inc hl
+	ld a, [wPlayer + OBJ_Y + 1]
+	sbc a, [hl]
+	jr nc, .passed
+	call DespawnIfOutOfRange
+	jp NextObject
+
+.passed:
+	ld a, [wPlayer + PLAYER_ANIMAL]
+	cp ANIMAL_SQUAWKS
+	jr nz, .done
+	ld hl, wSquawksPurple
+	ld a, [hl]
+	dec a
+	jr nz, .done
+	ld [hl], SQUAWKS_TIRED + 2
+.done:
+	call MarkObjectSpawnDone
+	call DeleteObject
+	jp NextObject

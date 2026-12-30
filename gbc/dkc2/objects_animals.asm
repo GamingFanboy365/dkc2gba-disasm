@@ -27,7 +27,11 @@ Dkc2_SetRattlyOrSquawks::
 	ld a, [wKongs]
 	and $f0
 	cp ANIMAL_SQUAWKS & $f0 ; into another room
-	jr z, Dkc2_SetSquawks
+	jr nz, Dkc2_SetRattly
+	xor a
+	ld [wSquawksPurple], a
+	jr Dkc2_SetSquawks
+
 Dkc2_SetRattly::
 	ld e, OBJGFX_RATTLY_PAL
 	ld hl, ObjInit_PlayerRattly
@@ -39,6 +43,11 @@ Dkc2_SetAnimal:
 
 Dkc2_SetSquawks::
 	ld e, OBJGFX_SQUAWKS_PAL
+	ld a, [wSquawksPurple]
+	or a
+	jr z, .green
+	ld e, OBJGFX_SQUAWKSPURPLE_PAL
+.green:
 	rst_farcall Dkc2_SetPlayerPalette
 	ld hl, ObjInit_PlayerSquawks
 Dkc2_StartAnimal:
@@ -56,10 +65,13 @@ Dkc2_StartAnimal:
 	ld l, LOW(wWebPlatformDelay) ; the two bytes between them are not the animals'
 	ld [hli], a
 	ld [hli], a ; wRattlyCharge
-	ld [hl], a ; wRattlyJump
 	ld a, [wPlayer + PLAYER_ANIMAL]
 	cp ANIMAL_SQUAWKS
-	ret nz
+	jr z, .squawks
+	ld [hl], 0 ; wRattlyJump
+	ret
+
+.squawks:
 	; the camera follows him up and down
 	ld hl, wPlayer + PLAYER_STATE
 	set 0, [hl]
@@ -758,6 +770,10 @@ Dkc2_Squawks::
 	bit 1, a
 	ld de, $0240
 	call Dkc2_AnimalSteer
+	ld hl, wSquawksPurple
+	ld a, [hl]
+	or a
+	jr nz, .purple
 	; a flap: harder with UP held, hardly with DOWN
 	ldh a, [hJoyPressed]
 	rrca
@@ -823,6 +839,41 @@ Dkc2_Squawks::
 	ld [hl], 20
 	ld hl, ObjInit_SquawksEgg
 	jp Dkc2_SquitterShoots.shoot
+
+; The violet one can only sink, slower with UP and faster with DOWN held, and has
+; no eggs. Some time after he has got tired (W5_SquawksTires) he leaves.
+.purple:
+	dec a
+	jr z, .sinks
+	dec [hl]
+	dec a
+	jr z, .leaves
+.sinks:
+	ldh a, [hJoyHeld]
+	ld de, $00c0
+	bit 6, a
+	jr nz, .sink_speed
+	ld de, $0100
+	bit 7, a
+	jr z, .sink_speed
+	ld de, $0180
+.sink_speed:
+	ld hl, wPlayer + OBJ_YACCEL
+	ld a, $0a
+	ld [hli], a
+	ld [hl], 0
+	ld hl, wPlayer + OBJ_TARGET_YVEL
+	ld a, e
+	ld [hli], a
+	ld [hl], d
+	rst_farcall Player_Move
+	ret
+
+.leaves:
+	ld a, $1e
+	ld [wSFXQueue + 1], a
+	rst_farcall Player_LeaveAnimal
+	ret
 
 ObjInit_SquawksEgg:
 	obj_include ObjInit_Web
@@ -1038,6 +1089,13 @@ Dkc2_AnimalOpens::
 	jr z, .enguarde
 	cp $08
 	jr z, .rambi
+	ldh a, [hScratch2 + 1]
+	cp ANIMAL_PURPLE
+	ld a, 1
+	jr z, .got_colour
+	xor a
+.got_colour:
+	ld [wSquawksPurple], a
 	call Dkc2_SetRattlyOrSquawks
 	jr .mounted
 

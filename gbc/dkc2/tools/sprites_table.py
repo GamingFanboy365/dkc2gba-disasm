@@ -101,6 +101,18 @@ ART = {
               ".DDD.DD....",
               "..DDDD.....",
               "...DD......"],
+    # in place of the B on Donkey Kong Land 2's Bonus Barrel
+    "W": ["RRRRRRRRRR",
+          "WWRRRRRRWW",
+          "WWRRRRRRWW",
+          "WWRRWWRRWW",
+          "WWRRWWRRWW",
+          "WWRWWWWRWW",
+          "WWRWWWWRWW",
+          "WWWWRRWWWW",
+          "WWWRRRRWWW",
+          "RWWRRRRWWR",
+          "RRRRRRRRRR"],
 }
 
 
@@ -295,6 +307,12 @@ def turn(speed, anim, last, then):
     return TURN % (speed, anim, last, anim, last, then)
 
 
+# Donkey Kong Land 2's Bonus Barrel: the letter, the burst around it, the wood and the white hoop
+LAND2_BONUS = {0: ((-2, -5, 6, 6, "WRR"), (-7, -10, 9, 6, "yRD"), (-7, -10, 12, 9, "ybD"), (-12, -14, 12, -10, "WbD")), None: "TbD"}
+# and its TNT Barrel: the writing; the rest is wood
+LAND2_TNT = {0: ((-8, -17, 9, -1, "TbD"),), 1: ((-7, -13, 9, 0, "TbD"),), 4: ((-9, -26, 9, -18, "TbD"),), None: "gbD"}
+
+
 # Krook: coat, hood, green skin, hooks; the shades of each for Donkey Kong Land 2's light, middle and black
 KROOK_KINDS = "DccyyyyDhhhnnnh"
 KROOK_SHADES = {"c": "OOD", "y": "ygD", "n": "NnD", "h": "WWD"}
@@ -426,7 +444,11 @@ GROUPS = [
     }, own="STEEL", second="GREEN", note="and `GREEN`", letters=("aattWWWnnNNNnrW", {}), cost=9, line=8, outline=True, cls="Kutlass", dy=GROUND),
     Group("Spiny", 329, [], {
         "Walk": "h:SPINY s:3 | 2:0-7", "Turn": turn(4, 1, 1, "Walk"), "Defeated": "s:4 0:0-4",
-    }, own="ORANGE", letters=("DDDDOOOOOOeeeDe", {}), cost=9, line=8, outline=True, cls="Spiny", dy=GROUND),
+    }, own="ORANGE", letters=("DDDDOOOOOOeeeDe", {}), cost=9, line=8, outline=True, cls="Spiny", dy=GROUND,
+          note="with `baserom_dkl2.gb` Donkey Kong Land 2's twelve pictures", land2=((0x09, 0x5E20), "eOD", {
+        "Walk": "h:SPINY s:3 | land:0-7", "Turn": "h:SPINY s:4 land:8 s:2 land:9 flip land:9 s:4 land:8 ! >Walk",
+        "Defeated": "s:8 land:10,11",
+    }, 0)),
     Group("Kloak", 314, ["RED"], {
         "Glide": "h:KLOAK s:3 | 1:0-11", "Throw": "h:KLOAK s:3 2:0-16 ! >Glide", "Turn": "h:KLOAK s:5 3:0,1 flip 3:1,0 ! >Glide",
         "Defeated": "s:3 0:0-4",
@@ -475,9 +497,18 @@ GROUPS = [
     Group("Chest", 34, ["BROWN"], {"Stand": "h:CHEST s:3 | 0:0"}, letters=WOOD, cls="TreasureChest", dy=GROUND),
     Group("BonusBarrel", 44, ["BROWN"], {
         "Stand": "h:CANNON s:3 | 0:0&b35/0:0@0,-14", "LetterBurst": "s:5 b35/1:0-8/2 !",
-    }, own="BURST", letters=WOOD, cost=12, cls="BonusBarrel"),
+    }, own="BURST", letters=WOOD, cost=12, cls="BonusBarrel", note="with `baserom_dkl2.gb` Donkey Kong Land 2's picture",
+          land2=((0x06, 0x7620), LAND2_BONUS, {
+        "Stand": "h:CANNON s:3 | land:0", "LetterBurst": "s:5 b35/1:0-8/2@0,14 !",
+    }, -14, True)),
     Group("WarpBarrel", 44, ["BROWN"], {"Stand": "h:CANNON s:3 | 0:0&b36/0:0@0,-14"},
-          own="BURST", letters=WOOD, cost=12, cls="WarpBarrel"),
+          own="BURST", letters=WOOD, cost=12, cls="WarpBarrel", note="with `baserom_dkl2.gb` its Bonus Barrel with a W",
+          land2=((0x06, 0x7620), LAND2_BONUS, {"Stand": "h:CANNON s:3 | land:0&art:W@-3,-6"}, -14, True)),
+    # the first game's barrel stays if there is no Donkey Kong Land 2
+    Group("TntBarrel", 37, ["BROWN", "YELLOW"], {}, cost=9, cls="TntBarrel", note="only with `baserom_dkl2.gb`: its pictures",
+          land2=((0x0C, 0x4900), LAND2_TNT, {
+        "Stand": "s:3 | land:0", "PickUp": "s:3 land:0-3 !", "Held": "s:3 | land:4",
+    }, 0, True)),
     Group("ArrowBarrel", 259, ["BROWN"], {
         "Up": "h:ARROW | 0:0", "UpRight": "h:ARROW | 0:1",
         "Right": "h:ARROW | 0:2",

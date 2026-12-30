@@ -508,6 +508,14 @@ Init_Rattly::
 	init_animal ANIMAL_RATTLY, OBJGFX_RATTLY_IDLE, OBJGFX_RATTLY_PAL, HITBOX_DKC2_RATTLY, 0
 Init_Squawks::
 	init_animal ANIMAL_SQUAWKS, OBJGFX_SQUAWKS_ANIM, OBJGFX_SQUAWKS_PAL, HITBOX_DKC2_SQUAWKS, 0
+; the violet one, who only sinks (class 26)
+Init_SquawksPurple::
+	init_animal ANIMAL_SQUAWKS, OBJGFX_SQUAWKS_ANIM, OBJGFX_SQUAWKSPURPLE_PAL, HITBOX_DKC2_SQUAWKS, ANIMAL_PURPLE
+; where he is tired (class 75)
+Init_SquawksTires::
+	obj_byte OBJ_FLAGS, $01
+	obj_handler W5_SquawksTires
+	obj_end
 ; barrels in which a Kong becomes the animal
 Init_RattlyBarrel::
 	init_animal ANIMAL_RATTLY, OBJGFX_RATTLYBARREL_ANIM, OBJGFX_RATTLYBARREL_PAL, HITBOX_DKC2_CANNON, 2
@@ -521,6 +529,15 @@ Init_SquitterBarrel::
 	init_animal ANIMAL_SQUITTER, OBJGFX_SQUITTERBARREL_ANIM, OBJGFX_SQUITTERBARREL_PAL, HITBOX_DKC2_CANNON, 2
 Init_Enguarde::
 	init_animal $28, Anim_PlayerEnguarde_1, $12, $30, 0
+
+; as ObjInit_ReturnExit, for an animal only
+Init_AnimalExit::
+	obj_word OBJ_TOUCH_HANDLER, ReturnExit_Touch
+	obj_handler W5_AnimalExit
+	obj_byte OBJ_FLAGS, $01
+	obj_byte OBJ_HITBOX, $0e
+	obj_byte RETURN_BUTTONS, $10
+	obj_end
 
 ; no-animal signs. D2_B = the prize, CHEST_*
 MACRO init_sign ; animal, script
@@ -592,6 +609,25 @@ Init_KRool::
 	obj_byte OBJ_HITBOX, HITBOX_DKC2_KROOL
 	obj_byte OBJ_PALETTE, PAL_DKC2_KROOL
 	obj_word OBJ_ANIM, Anim_Dkc2_KRool_Wait
+	obj_end
+
+; Kreepy Krow and the hooks he makes come (dkc2/objects_kreepy.asm)
+Init_KreepyKrow::
+	obj_byte OBJ_FLAGS, $31 ; flickers at first
+	obj_handler W5_Kreepy
+	obj_touch W5_TouchKreepy
+	obj_byte OBJ_COLLISION, 0
+	obj_byte OBJ_LAYER, $01
+	obj_byte OBJ_HITBOX, OBJGFX_KROW_BOX
+	obj_byte OBJ_PALETTE, OBJGFX_KREEPY_PAL
+	obj_word OBJ_ANIM, OBJGFX_KREEPY_FLY
+	obj_end
+
+Init_KreepyHook::
+	obj_include Init_Hook
+	obj_byte OBJ_FLAGS, $01 ; not seen
+	obj_handler W5_KreepyHook
+	obj_byte OBJ_KIND, KIND_BOSSHOOK
 	obj_end
 
 ; TARGET_PRIZES (D2_A) = Dkc2_Prizes_*

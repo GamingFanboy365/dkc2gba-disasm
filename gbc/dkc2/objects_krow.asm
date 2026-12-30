@@ -907,6 +907,17 @@ Dkc2_SpawnKudgelPrize::
 	ld [hl], a
 	ret
 
+; Kreepy Krow's: over the middle of the last nest
+Dkc2_SpawnKreepyPrize::
+	call Dkc2_NewBossPrize
+	ret c
+	set_state Dkc2_KudgelPrize
+	set_word OBJ_X, 131
+	field OBJ_Y
+	ldh a, [hCameraY]
+	ld [hl], a
+	ret
+
 Dkc2_KudgelPrize::
 	field OBJ_Y
 	ld a, [hl]

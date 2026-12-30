@@ -3618,7 +3618,7 @@ ENDC
 	call UpdateVelocity
 .move:
 IF DEF(DKC2) ; with the wind's push
-	rst_farcall Wind_Move
+	rst_farcall Wind_MoveLaunched
 	jr .moved
 	ds 4
 .moved:

@@ -109,6 +109,21 @@ Wind_Inits:
 	obj_end
 
 
+; For Player_Launched, which ends the flight at any contact: a Kong who is shot
+; straight up and passes through a floor flies on.
+Wind_MoveLaunched::
+	call Wind_Move
+	ld hl, wPlayer + OBJ_XVEL
+	ld a, [hli]
+	or [hl]
+	ret nz
+	ld a, [wPlayer + OBJ_YVEL + 1]
+	rlca
+	ret nc
+	ld hl, wPlayer + OBJ_CONTACT
+	res 0, [hl]
+	ret
+
 ; In place of the last calls of Player_Move: moves the player (bc = 0, his slot) by his speed and the wind's
 Wind_Move::
 	ld a, [wWindSlot]
