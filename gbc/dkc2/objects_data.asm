@@ -599,6 +599,18 @@ Init_Kudgel::
 	obj_word OBJ_ANIM, OBJGFX_KUDGEL_FALLS
 	obj_end
 
+; K. Rool, from the start of the level on (dkc2/objects_krool.asm)
+Init_KRool::
+	obj_byte OBJ_FLAGS, $01
+	obj_handler KRool_Start
+	obj_touch KRool_Touch
+	obj_byte OBJ_COLLISION, $04
+	obj_byte OBJ_LAYER, $01
+	obj_byte OBJ_HITBOX, HITBOX_DKC2_KROOL
+	obj_byte OBJ_PALETTE, PAL_DKC2_KROOL
+	obj_word OBJ_ANIM, Anim_Dkc2_KRool_Wait
+	obj_end
+
 ; Kreepy Krow and the hooks he makes come (dkc2/objects_kreepy.asm)
 Init_KreepyKrow::
 	obj_byte OBJ_FLAGS, $31 ; flickers at first
@@ -818,6 +830,76 @@ Init_Moth::
 Init_ShuriPath::
 	obj_include Init_Shuri
 	obj_handler W6_FollowPath
+	obj_end
+
+; ---- World 7 and the Lost World (dkc2/objects_world7.asm)
+
+Init_RollingTire::
+	obj_byte OBJ_FLAGS, $11
+	obj_handler W7_Tire
+	obj_byte OBJ_LAYER, $01
+	obj_byte OBJ_PALETTE, PAL_DKC2_GUN
+	obj_word OBJ_ANIM, Anim_Dkc2_RollingTire_Turn0
+	obj_word OBJ_YACCEL, 64
+	obj_word OBJ_TARGET_YVEL, $0600
+	obj_word OBJ_XACCEL, 16
+	obj_byte TIRE_STAYS, 1
+	obj_end
+
+Init_FallingTire::
+	obj_include Init_RollingTire
+	obj_handler W7_TireFalls
+	obj_byte TIRE_STAYS, 0
+	obj_end
+
+; D2_A: first Y; D2_B: frames from one to the next, their speed / 16 to the left
+Init_TireSpawner::
+	obj_byte OBJ_FLAGS, $01
+	obj_handler W7_TireSpawner
+	obj_end
+
+Init_SteerBarrel::
+	obj_include Init_BarrelCannon
+	obj_touch W7_TouchSteerBarrel
+	obj_end
+
+Init_Screech::
+	obj_byte OBJ_FLAGS, $11
+	obj_handler W7_Screech
+	obj_byte OBJ_LAYER, $01
+	obj_byte OBJ_PALETTE, PAL_DKC2_COAT
+	obj_byte OBJ_OAM_ATTR, $20
+	obj_word OBJ_ANIM, Anim_Dkc2_Screech_Fly
+	obj_end
+
+Init_RaceLights::
+	obj_byte OBJ_FLAGS, $11
+	obj_handler W7_RaceLights
+	obj_byte OBJ_LAYER, $00
+	obj_byte OBJ_PALETTE, PAL_DKC2_KROOL
+	obj_word OBJ_ANIM, Anim_Dkc2_RaceLights_Dark
+	obj_byte D2_A, -14 & $ff ; LIGHT_TOP
+	obj_end
+
+Init_RaceFlag::
+	obj_byte OBJ_FLAGS, $11
+	obj_handler W7_RaceFlag
+	obj_byte OBJ_LAYER, $00
+	obj_byte OBJ_PALETTE, PAL_DKC2_GUN
+	obj_word OBJ_ANIM, Anim_Dkc2_RaceFlag_First
+	obj_byte D2_TIMER, 128
+	obj_end
+
+Init_RaceBalloon::
+	obj_byte OBJ_FLAGS, $11
+	obj_byte OBJ_LAYER, $01
+	obj_byte OBJ_COLLISION, $02
+	obj_byte OBJ_HITBOX, $01
+	obj_word OBJ_TOUCH_HANDLER, ExtraLifeBalloon_Touch
+	obj_handler W7_RaceBalloon
+	obj_byte BALLOON_LIVES, $01
+	obj_word OBJ_ANIM, OBJGFX_BALLOONRED_ANIM
+	obj_byte OBJ_PALETTE, OBJGFX_BALLOONRED_PAL
 	obj_end
 
 ; ---- skull carts (objects_cart.asm). The numbers of each class: SkullCart_Init174 and so on

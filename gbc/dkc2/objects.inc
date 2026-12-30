@@ -116,6 +116,17 @@ DEF BONUS_FIND    EQU 0 ; the Kremkoin
 DEF BONUS_DEFEAT  EQU 1 ; all enemies
 DEF BONUS_STARS   EQU 2 ; stars
 
+; Tyres and steered barrels of the Lost World (dkc2/objects_world7.asm)
+DEF TIRE_SPEED  EQU D2_A     ; (word) that it has or gets
+DEF TIRE_TURNED EQU D2_B     ; (word) 0-767
+DEF TIRE_STAYS  EQU $38      ; not 0: it turns round at walls; else it hops up them
+DEF TIRE_WAIT   EQU $39      ; frames in which it does not throw him up again
+DEF TIRE_YVEL   EQU $3a      ; (word) before it met the ground
+DEF STEER_TICKS   EQU $22 ; frames left of this second
+DEF STEER_PART    EQU $24 ; frames of the first second
+DEF STEER_HOME_X  EQU $2e ; (word)
+DEF STEER_HOME_Y  EQU $30 ; (word)
+
 ; Items to collect (D2_A of Dkc2_TouchItem): number of the counter
 DEF ITEM_BANANA_COIN    EQU 0
 DEF ITEM_KREMKOIN       EQU 1

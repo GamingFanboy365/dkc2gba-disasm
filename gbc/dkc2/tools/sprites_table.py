@@ -123,7 +123,7 @@ class Group:
 
     def __init__(self, name, bank, palettes, scripts, own=None, letters=None, cost=None, threshold=4, scale=1.0,
                  cls="", note="", dy=0, line=6, outline=False, last=None, scales=None, strong="",
-                 land2=None, second=None):
+                 land2=None, second=None, slots=None):
         self.name, self.bank, self.palettes, self.scripts, self.own = name, bank, palettes, scripts, own
         self.letters = {bank: letters} if letters else {}
         self.cost, self.threshold, self.scale, self.line = cost, threshold, scale, line
@@ -140,6 +140,7 @@ class Group:
         # of every pixel from the GBA's picture 5:4, whose colours 1-15 are of these kinds ("D" is no kind).
         self.land2 = land2
         self.second = second                                     # one more palette of its own; its slot is in wSecondPalette
+        self.slots = slots or {}                                 # more palettes, {name: slot}: for a boss, whose code loads them there
 
     def use_land2(self):
         if self.land2:
@@ -550,7 +551,8 @@ GROUPS = [
     # only the Kong whose head is on it gets in
     Group("DiddyBarrel", 44, ["BROWN", "RED", "YELLOW"], {"Up": "h:KONGBARREL | 0:0&b298/0:0@0,-10", "DownRight": "h:KONGBARREL | 0:6&b298/0:0@0,-10"},
           letters=WOOD, cost=12, line=8, cls="DiddyBarrel"),
-    Group("DixieBarrel", 44, ["BROWN", "PINK", "YELLOW"], {"Up": "h:KONGBARREL | 0:0&b299/0:0@0,-10", "DownRight": "h:KONGBARREL | 0:6&b299/0:0@0,-10", "Down": "h:KONGBARREL | 0:8&b299/0:0@0,-10"},
+    Group("DixieBarrel", 44, ["BROWN", "PINK", "YELLOW"], {"Up": "h:KONGBARREL | 0:0&b299/0:0@0,-10", "DownRight": "h:KONGBARREL | 0:6&b299/0:0@0,-10", "Down": "h:KONGBARREL | 0:8&b299/0:0@0,-10",
+        "Right": "h:KONGBARREL | 0:4&b299/0:0@0,-10"},
           letters=WOOD, cost=12, line=8, cls="DixieBarrel"),
     Group("InvincibilityBarrel", 269, ["BROWN"], {"Stand": "h:CANNON | 0:0"}, letters=WOOD,
           cls="InvincibilityBarrel"),

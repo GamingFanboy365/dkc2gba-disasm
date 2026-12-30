@@ -957,7 +957,7 @@ Dkc2_TouchKrowPrize::
 	rst_farcall Dkc2_TouchItem
 ; As DKC1's BossDefeated_Banana does: the level is cleared, the map goes on to
 ; the next world, the Kongs cheer and leave.
-Dkc2_EndBossLevel:
+Dkc2_EndBossLevel::
 	ld hl, wMapFlags
 	set 6, [hl]
 	ld a, [wWorld]
