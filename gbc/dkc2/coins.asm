@@ -147,6 +147,14 @@ Dkc2_MarkLevelCleared::
 	push bc
 	rst_farcall Save_MarkLevelCleared
 	pop bc
+	ld a, [wLevel]
+	cp KROOL_LEVEL
+	jr z, .is_end
+	cp KORE_LEVEL
+	jr nz, Dkc2_SaveCoins
+.is_end:
+	ld hl, wMapFlags
+	set 4, [hl]                                ; ShellEnd_Start after the level
 
 ; Writes the coins of the level that is played, twice. Keeps bc.
 Dkc2_SaveCoins::
