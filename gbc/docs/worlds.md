@@ -60,9 +60,10 @@ also `$33`, `$34` (shopkeepers) and `$37`. Look for `ld a, $xx` before `AllocObj
 |---|---|
 | 4 | `$24`, `$25`, `$26`, `$27` |
 | 5 | `$35`, `$36`, `$38`, `$3A` |
-| 6 | `$29`, `$2B`, `$2D`, `$2F` |
+| 6 | `$29`, `$2B`, `$2D` |
 | 7, Lost World | `$2A`, `$20`, `$21`, `$3F` |
 
+`$2F` is the face of Krow (`KROWHEAD`, his second palette).
 `$1D` is Krook's coat and hooks (`KROOK`); a Krook also needs `GREEN` for his skin (`Dkc2_LoadGreenSkin`), as a Kutlass does, so he
 takes two of the four.
 

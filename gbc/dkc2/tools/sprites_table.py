@@ -71,13 +71,15 @@ PALETTES = {
     "ZINGER": ("Kjy", (0, 0, 0), 0x0A),                          # the first game's
     "ZINGERRED": ("KmR", (0, 0, 0), 0x2C),                       # it has none; Queen B.'s, who is not in this game
     "KROOK": ("DOW", (4, 1, 0), 0x1D),                           # his coat, his hooks
+    "KROWHEAD": ("qOe", (29, 5, 2), 0x2F),                       # his face
     "KREMLING": ("KxW", (0, 0, 0), 0x23),                        # icon in the bonus rooms (objects_text.py)
 }
-OURS = ["PINK", "ORANGE", "GREEN", "BLUE", "TEAL", "VIOLET", "BURST", "SQUITTER", "RATTLY", "KREMLING", "STEAM", "KROCKHEAD", "STEEL", "ZINGERRED", "KROOK"]    # written into bank $80; the others are there
+OURS = ["PINK", "ORANGE", "GREEN", "BLUE", "TEAL", "VIOLET", "BURST", "SQUITTER", "RATTLY", "KREMLING", "STEAM", "KROCKHEAD", "STEEL", "ZINGERRED", "KROOK", "KROWHEAD"]    # written into bank $80; the others are there
 FIXED = ["YELLOW", "BROWN", "RED", "PINK"]      # object palette slots 0-3 of every level
 
 # GBA bank -> what its palette's colours 1-15 become ("." is left out), and weights of colours in the vote.
 LETTERS = {
+    363: ("qqeOOOeGGsssWWW", {1: 1.5, 2: 1.5}),                  # Krow's head
     262: ("DDDDDggggDDDDDD", {}), 264: ("DDDDDggggDDDDDD", {}), 265: ("DDDDDggggDDDDDD", {}),        # pictures on the crates
     0: ("DDDrTTTTTTrrrDT", {}),                                  # Diddy, as the first game has him: his fur is the dark
     1: ("DbbbThhDgypppDh", {}),                                  # Dixie: brown fur, two shades of skin
@@ -425,9 +427,11 @@ GROUPS = [
         "Fly": "h:CANNONBALL s:2 | 0:0-7", "Spikes": "s:3 1:0-6",
     }, own="GREY", letters=("wwwwwwssssGGGGG", {}), cls="KannonBall"),
     Group("Krow", 362, ["YELLOW"], {
-        "Fly": "h:KROW s:2 | 1:0-11", "Hold": "h:KROW s:4 2:0-2", "Dive": "h:KROW s:4 0:0-5", "Lie": "s:5 | 3:0,1",
-        "Defeated": "s:4 2:0-2 0:0-5 s:5 | 3:0,1",
-    }, own="GREY", letters=("GGGGsssWDgggyyy", {4: 0.7}), cost=11, cls="Krow"),
+        "Fly": "h:KROW s:2 | 1:0-11&b363/1:0@0,0", "Hold": "h:KROW s:4 2:0-2&b363/3:0-2@0,0",
+        "Dive": "h:KROW s:4 0:0-5&b363/0:0-5@0,0", "Lie": "s:5 | 3:0,1&b363/4:0,1@0,0",
+        "Defeated": "s:4 2:0-2&b363/3:0-2@0,0 0:0-5&b363/0:0-5@0,0 s:5 | 3:0,1&b363/4:0,1@0,0",
+    }, own="GREY", second="KROWHEAD", letters=("GGGGsssWDgggyyy", {4: 0.7}), cost=6, line=9, strong="Oe", cls="Krow",
+          note="his head, in `KROWHEAD`, is a layer of its own on the GBA (363)"),
     Group("KrowEgg", 228, [], {
         "Turn": "h:EGG s:3 | 0:0-15/2", "Still": "h:EGG | 0:0", "Crack": "h:EGG s:5 1:0-4 !", "Shell": "s:3 | 2:0-7",
         "Twigs": "s:3 | 3:0-5",
