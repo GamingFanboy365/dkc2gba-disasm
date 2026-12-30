@@ -37,7 +37,9 @@ Water_Tick::
 	ld a, [wWaterState]
 	or a
 	jp z, Water_Start
-	dec a
+	inc a ; WATER_IS_OTHER
+	jr z, .other
+	sub 2
 	jp nz, Water_Light
 	call Water_CheckTrigger
 	call Water_Move
@@ -48,6 +50,10 @@ Water_Tick::
 	call z, Water_StartInterrupt
 	call Water_UpdatePlayer
 	jp Water_Splash
+
+.other:
+	rst_farcall Kerozene_UpdateScreen
+	ret
 
 
 ; The height at the start is that of the entry point nearest to the Kong

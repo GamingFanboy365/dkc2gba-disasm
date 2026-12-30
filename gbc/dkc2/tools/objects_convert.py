@@ -42,7 +42,7 @@ LEVELS = tuple(range(1, 20))
 BONUS = {1: (65, 66), 2: (69, 70, 71), 3: (73, 74), 4: (76,), 5: (78, 79), 6: (),
          7: (81, 82, 167), 8: (84, 211, 85), 9: (87,), 10: (89, 90), 11: (92, 93, 94), 12: (),
          13: (97, 96), 14: (98, 99), 15: (100,), 16: (101, 103, 104), 17: (106, 105), 18: (107, 108), 19: ()}
-BOSS_ROOMS = (6, 12, 19, 32)
+BOSS_ROOMS = (6, 12, 19, 32, 39)
 ROOMS = LEVELS + tuple(range(65, 109)) + (167, 168, 211)
 # what is too much for a cell is left out in these
 WORLDS_1_2 = tuple(range(1, 13)) + tuple(range(65, 96)) + (167, 211) # the others' lists of objects are in a second bank
