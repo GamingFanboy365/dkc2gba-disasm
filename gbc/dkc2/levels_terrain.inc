@@ -53,11 +53,12 @@ GetTerrainUnderObject::
 	or $40
 	ldh [hTerrainTemp], a
 	add hl, hl
+	xor a                           ; * 8 has up to 18 bits
 	add hl, hl
+	rla
 	add hl, hl
+	rla
 	ld l, h
-	ld a, $00
-	adc a, a
 	ld h, a
 	call LimitMapColumn
 	call MapTerrainBank
