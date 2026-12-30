@@ -66,6 +66,8 @@ ADDED = [
 SECONDS = {
     71: (45, "35 on the GBA. The first game's Kongs climb sideways at 0.7 pixels a frame (GBA: 1): a sweep without a wrong move took 36"),
     121: (12, "10 on the GBA, whose Kongs run and jump at 2.56 pixels a frame, these at 2: seven went by without a wrong move"),
+    159: (20, "15 on the GBA. The Flitters take four throws of the partner; without a wrong move that took a script 13"),
+    162: (50, "40 on the GBA. The barrel is as fast as there, but one sees half as far, and has to wait for five Zingers; a script took 36"),
 }
 
 # The heads a Krockhead barrel calls stay longer by this: a Kong runs and jumps at 2 pixels a frame here, on the GBA at 2.56, and the

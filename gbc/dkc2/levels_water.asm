@@ -513,6 +513,18 @@ Water_StartInterrupt:
 	reti
 
 
+; LeaveLevelScreen
+Water_LeaveScreen::
+	ld a, $01
+	ldh [rIE], a
+	xor a
+	ldh [rSTAT], a
+	ld [wWaterOn], a
+	ld hl, wBGPalettesOut
+	ld bc, $0100
+	jp FillMemory
+
+
 ; ---------------------------------------------------------------------------
 ; The Kongs
 

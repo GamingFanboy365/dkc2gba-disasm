@@ -1,8 +1,41 @@
 """Turns GBA rooms into Game Boy Color tiles: one flat picture per room, 8 palettes of 4 colours for it, and 8x8 tiles."""
+import functools
+import hashlib
+import inspect
+import os
+import pickle
+
 import numpy as np
 
 from sprites_lib import Gba
 from levels_plants import PLANT, PLANTS
+
+# What takes long is kept from one run to the next, by what goes in and the text of the functions that work on it
+CACHE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "build", "gen", "levels_cache")
+
+
+def kept(*helpers):
+    """Decorator: the results of a function lie in CACHE. helpers: names of the functions that it uses"""
+    def wrap(f):
+        @functools.wraps(f)
+        def call(*args, **named):
+            key = hashlib.sha1(repr([globals()[h] if h.isupper() else inspect.getsource(globals()[h]) for h in helpers]).encode())
+            key.update(inspect.getsource(f).encode())
+            for a in [*args, *sorted(named.items())]:
+                key.update(repr((a.shape, a.dtype)).encode() + np.ascontiguousarray(a).tobytes() if isinstance(a, np.ndarray)
+                           else repr(a).encode())
+            path = os.path.join(CACHE, "%s_%s.pickle" % (f.__name__, key.hexdigest()))
+            if os.path.exists(path):
+                os.utime(path)          # levels_convert.py takes away those that were not used for long
+                return pickle.load(open(path, "rb"))
+            out = f(*args, **named)
+            os.makedirs(CACHE, exist_ok=True)
+            with open(path + ".%d" % os.getpid(), "wb") as new:
+                pickle.dump(out, new, 4)
+            os.replace(new.name, path)
+            return out
+        return call
+    return wrap
 
 # Colours are compared as brightness and two colour differences (blue, red), with these weights.
 SEE = (np.array([[0.30, 0.59, 0.11], [-0.17, -0.33, 0.50], [0.50, -0.42, -0.08]]) * [[2.0], [1.7], [2.2]]).T.astype(np.float32)
@@ -80,12 +113,132 @@ def forest(layers, h, w):
     return repeat(out, h, w)
 
 
+@kept("SEE")
+def squeeze(pic, h, w):
+    """Takes away rows and columns of a picture that repeats every so many pixels, until it is h x w: each time the path
+    that is missed least. The GBA's far pictures are 264 wide; 256 go into whole blocks, so there are fewer of these."""
+    def narrower(p):
+        look = p.astype(np.float32) @ SEE if p.shape[2] == 3 else np.concatenate([p[..., :3].astype(np.float32) @ SEE, p[..., 3:] * 40.0], 2)
+        n = p.shape[1]
+        cost = (np.roll(look, -1, 1) - np.roll(look, 1, 1))
+        cost = (cost ** 2).sum(2) + 1
+        # from every column of the first row at once; a path must end where it began, as the picture repeats downwards, too
+        total = np.full((n, n), 1e12, np.float32)
+        total[np.arange(n), np.arange(n)] = cost[0]
+        steps = []
+        for row in cost[1:]:
+            three = np.stack([np.roll(total, 1, 1), total, np.roll(total, -1, 1)])
+            k = three.argmin(0).astype(np.int8)
+            steps.append(k)
+            total = np.take_along_axis(three, k[None].astype(int), 0)[0] + row
+        ends = np.stack([np.roll(np.diagonal(total), 0)])
+        x0 = int(ends[0].argmin())
+        x, path = x0, [x0]
+        for k in steps[::-1]:
+            x = (x + int(k[x0, x]) - 1) % n
+            path.append(x)
+        keep = np.ones(p.shape[:2], bool)
+        keep[np.arange(len(p)), path[::-1]] = False
+        return p[keep].reshape(len(p), n - 1, -1)
+    while pic.shape[1] > w:
+        pic = narrower(pic)
+    pic = pic.transpose(1, 0, 2)
+    while pic.shape[1] > h:
+        pic = narrower(pic)
+    return pic.transpose(1, 0, 2)
+
+
+def layer(some, h, w, size=None):
+    """The first h x w pixels of a layer as rgb and, as the fourth number, mask; squeezed to size"""
+    p = np.concatenate([some.rgb[:h, :w], some.mask[:h, :w, None]], 2).astype(np.uint8)
+    return squeeze(p, *size) if size else p
+
+
+def over(out, p):
+    """Lays p, which may have a mask, over out"""
+    mask = p[..., 3] > 0
+    out[mask] = p[..., :3][mask]
+    return out
+
+
+def dim(p, part, plus=(0, 0, 0)):
+    """A darker picture stands farther behind the playfield"""
+    out = p.copy()
+    out[..., :3] = np.clip(p[..., :3] * part + plus, 0, 255)
+    return out
+
+
+def rows(p, y):
+    """The rows y of p; there is nothing above its first and below its last"""
+    out = p[np.clip(y, 0, len(p) - 1)].copy()
+    if p.shape[2] == 4:
+        out[(y < 0) | (y >= len(p)), :, 3] = 0
+    return out
+
+
+def mirrored(y, n):
+    """Rows of a picture that goes on mirrored above its first row"""
+    y = np.abs(np.where(y < 0, y + 1, y)) % (2 * n)
+    return np.where(y >= n, 2 * n - 1 - y, y)
+
+
 def brambles(layers, h, w):
     """Sky and a thicket of brambles before it; both repeat every 264 pixels both ways."""
-    out = layers[221].rgb[:264, :264].copy()
-    mask = layers[215].mask
-    out[mask] = layers[215].rgb[mask]
+    return repeat(over(layer(layers[221], 264, 264)[..., :3].copy(), layer(layers[215], 264, 264)), h, w)
+
+
+def sky(layers, h, w):
+    """Clouds, seen from the castle's roof and the airship"""
+    return repeat(layer(layers[221], 264, 264, (256, 256))[..., :3], h, w)
+
+
+def hive(layers, h, w):
+    """The wall of the hive, and before it frames of empty cells"""
+    out = dim(layer(layers[224], 264, 264, (256, 256))[..., :3], 0.58)
+    return repeat(over(out, dim(layer(layers[211], 288, 288, (256, 256)), 0.7)), h, w)
+
+
+def fair(layers, h, w):
+    """The fairground behind the roller coaster, before mountains and a forest"""
+    y = np.arange(h) - h
+    out = rows(layers[232].rgb[:264, :256], y + 236)
+    if 218 in layers:
+        out = over(out, dim(rows(layer(layers[218], 288, 256), y + 264), 0.8))
     return repeat(out, h, w)
+
+
+def library(layers, h, w):
+    """The haunted hall: shelves full of books, a window to the forest. A stretch of 250 columns between two posts, and 6
+    more of plain wall."""
+    x = np.concatenate([np.arange(120, 214), np.arange(208, 370)])
+    out = rows(layers[232].rgb[:264, :256], np.arange(256))
+    return repeat(dim(over(out, layer(layers[231], 256, 504)[:, x]), 0.62), h, w)
+
+
+def ghosts(layers, h, w):
+    """The haunted forest: trees in the mist, and bare ones before them"""
+    y = np.arange(h) - h
+    far, near = layer(layers[230], 240, 264, (240, 256))[..., :3], layer(layers[217], 264, 264, (264, 256))
+    return repeat(over(far[mirrored(y + 224, 240)], dim(rows(near, y + 264), 0.8)), h, w)
+
+
+def ice(layers, h, w):
+    """The wall of the ice caves"""
+    return repeat(dim(layer(layers[227], 264, 264, (256, 256))[..., :3], 0.55), h, w)
+
+
+def castle(layers, h, w):
+    """The castle's wall with barred windows to the sky. 24 rows of its plain ledges are left out."""
+    y = np.r_[8:20, 44:224][:192] % 216
+    out = layer(layers[221], 264, 264, (256, 256))[:192, :192, :3]
+    return repeat(dim(over(out, layer(layers[212], 216, 384)[y][:, 24:216]), 0.55), h, w)
+
+
+def jungle(layers, h, w):
+    """Trees in the haze, and trunks before them"""
+    y = np.arange(h) - h
+    far, near = layer(layers[233], 264, 264, (264, 192))[..., :3], layer(layers[216], 288, 192)
+    return repeat(over(far[mirrored(y + 240, 264)], dim(near[mirrored(y + 280, 288)], 0.8)), h, w)
 
 
 def crystals(layers, h, w):
@@ -121,7 +274,13 @@ SKY_TOP = 120   # the line of the room where the first line of the GBA's sky goe
 LAVA_EDGE = 96
 SKY = 189, 90, 41
 # what goes behind the playfield, by the number of a layer's map (archive type 3): function to call with all layers
-BACKDROPS = {222: sky_and_sea, 229: clouds, 219: hold, 225: crystals, 214: volcano, 210: forest, 215: brambles}
+# The first of them that the room has draws them all.
+BACKDROPS = {222: sky_and_sea, 229: clouds, 219: hold, 225: crystals, 214: volcano, 210: forest, 215: brambles, 224: hive,
+             232: fair, 230: ghosts, 227: ice, 212: castle, 233: jungle, 221: sky}
+# Black behind the playfield for now: with their backgrounds these need more tiles than fit into the ROM with all the others
+PLAIN = {21, 22, 23, 27, 29, 31, 40, 42, 44}
+ALL_BEHIND = {39}         # Stronghold Showdown: the Kongs stand before the battlements
+ON_THE_GROUND = 210, 232, 230, 233       # these end at the room's last row, not at the map's
 # actors that are too large to be made of sprites here: they become part of the picture. Class -> their sprite banks,
 # from back to front. 72: the plants of Krockhead Klamber that one climbs
 SCENERY = {72: (335, 334)}
@@ -138,18 +297,18 @@ def flat_picture(room):
     fields = [x for x in room.layers if x.present and x.ratio == 1 and not x.flags & 0x40]
     out, front, own = np.zeros((hh, ww, 3), np.uint8), np.zeros((hh, ww), bool), np.zeros((hh, ww), bool)
     behind = {x.map: x for x in room.layers if x.present and x not in fields}
-    for number in behind:
-        if number in BACKDROPS:
-            paint_it = galleon if room.palette_id == GALLEON_PALETTE else BACKDROPS[number]
-            low = room.height if number == 210 else hh
-            out[:low] = paint_it(behind, low, ww)
+    number = next((n for n in BACKDROPS if n in behind), None)
+    if number and room.number not in PLAIN:
+        paint_it = galleon if room.palette_id == GALLEON_PALETTE else library if 231 in behind else BACKDROPS[number]
+        low = room.height if number in ON_THE_GROUND else hh
+        out[:low] = paint_it(behind, low, ww)
     low = max(f.priority for f in fields)
     for lay in sorted(fields, key=lambda x: (-x.priority, -x.index)):
         a, b = min(hh, lay.mask.shape[0]), min(ww, lay.mask.shape[1])
         m = lay.mask[:a, :b]
         out[:a, :b][m] = lay.rgb[:a, :b][m]
         own[:a, :b] |= m
-        if lay.priority < low:
+        if lay.priority < low and room.number not in ALL_BEHIND:
             front[:a, :b] |= m
     scenery = [(a["class"], a["x"], a["y"]) for a in room.actors if a["class"] in SCENERY]
     if room.number in PLANTS:
@@ -164,11 +323,12 @@ def flat_picture(room):
     return np.round(out / 255 * 31).astype(np.uint8), front, own
 
 
-def fewer_edges(cells, own, most):
+@kept("SEE", "MEAN")
+def fewer_edges(cells, own, most=None, limit=None):
     """cells: (n, 64, 3), own: (n, 64), the pixels of the playfield. A tile at the edge of the playfield is there once for
     every part of the background behind it. This makes them fewer, so that there are at most `most` different cells: of
     those that show the same of the playfield, some get the background of another one that looks alike. It is an edge
-    already, so that shows less than changing the playfield."""
+    already, so that shows less than changing the playfield. With `limit` instead: all that differ by less become one."""
     look = cells.astype(np.float32) @ SEE
     shown = np.where(own[..., None], cells, 255).reshape(len(cells), -1)
     mixed = own.any(1) & ~own.all(1)
@@ -201,13 +361,13 @@ def fewer_edges(cells, own, most):
                 else:
                     kept.append(i)
         return out
-    low, high = 0.0, 1.0
-    while rest + len(np.unique(choose(high))) > most:
+    low, high = 0.0, limit or 1.0
+    while not limit and rest + len(np.unique(choose(high))) > most:
         low, high = high, high * 2
         if high > 1e6:
             raise SystemExit("%d different tiles, %d of them at edges: no way to make them %d" % (
                 rest + len(kinds), len(kinds), most))
-    for _ in range(7):
+    for _ in range(0 if limit else 7):
         mid = (low + high) / 2
         low, high = (mid, high) if rest + len(np.unique(choose(mid))) > most else (low, mid)
     out = cells.copy()
@@ -370,6 +530,7 @@ def merge(a, idx, pals, count, limit=0.9):
     return out
 
 
+@kept("SEE", "MEAN", "MOST", "nearest", "cost_of", "four_colours", "fit_palettes", "share_colours", "paint", "merge")
 def reduce(tiles, count, front, limits, most):
     """The whole way for the different tiles (n, 64, 3) of a picture, which appear count times each: 8 palettes, the
     colour numbers of each tile, its palette, and which of `limits` was used to get at most `most` different tiles. Sprites behind the tiles marked in `front` still show through colour 0,

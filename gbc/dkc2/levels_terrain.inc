@@ -53,29 +53,23 @@ GetTerrainUnderObject::
 	or $40
 	ldh [hTerrainTemp], a
 	add hl, hl
+	xor a                           ; * 8 has up to 18 bits
 	add hl, hl
+	rla
 	add hl, hl
+	rla
 	ld l, h
-	ld a, $00
-	adc a, a
 	ld h, a
 	call LimitMapColumn
-	ld a, h
-	or a
-	jr nz, .got_bank
-	ld a, [wTerrainSplit]
-	scf
-	sbc a, l
-	jr c, .got_bank
-	ldh a, [hMapTerrainBank]
-	inc a
-	ld [rROMB0], a
-.got_bank:
+	call MapTerrainBank
 	add hl, de                      ; hl = cell, bc = cells in a row
 	ldh a, [hTerrainTemp]
 	ld d, a                         ; d = high byte of the column's height in any terrain type
 	xor a
 	ldh [hTerrainTemp], a           ; rows down from the first cell
+	ld a, [wMapRomBank]
+	or a
+	jr nz, .in_rom
 	ld a, $03
 	ldh [rSVBK], a
 	ld a, [hl]
@@ -135,6 +129,12 @@ GetTerrainUnderObject::
 	ldh [hTerrainTemp], a
 	ld a, l
 	jr .found
+
+.in_rom:
+	call SearchRomTerrain
+	jr nc, .found
+	jr z, .below_map
+	jr .solid_to_top
 
 .search_down:
 	ldh a, [hTerrainTemp]

@@ -164,7 +164,7 @@ The number in brackets is how many frames a script has that none before it has.
 | WarpBarrel (44) | **WarpBarrel**: `Stand` (1) | `BURST` | `CANNON` | with `baserom_dkl2.gb` its Bonus Barrel with a W |
 | TntBarrel (37) | **TntBarrel**:  | any | - | only with `baserom_dkl2.gb`: its pictures |
 | ArrowBarrel (259) | **ArrowBarrel**: `Up` (1), `UpRight` (1), `Right` (1), `DownRight` (1), `Down` (1) | any | `ARROW` | flip the object for the directions to the left |
-| DiddyBarrel (44) | **DiddyBarrel**: `Up` (1), `DownRight` (1) | any | `KONGBARREL` |  |
+| DiddyBarrel (44) | **DiddyBarrel**: `Up` (1), `DownRight` (1), `UpRight` (1), `Right` (1) | any | `KONGBARREL` |  |
 | DixieBarrel (44) | **DixieBarrel**: `Up` (1), `DownRight` (1), `Down` (1), `Right` (1) | any | `KONGBARREL` |  |
 | InvincibilityBarrel (269) | **InvincibilityBarrel**: `Stand` (1) | any | `CANNON` |  |
 | KongCannon (297) | **KongCannon**: `Stand` (1) | `GREY` | `KONGCANNON` |  |

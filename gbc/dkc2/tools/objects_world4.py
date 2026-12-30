@@ -4,6 +4,7 @@ from collections import Counter
 
 LEVELS = (20, 21, 22, 23, 24, 25, 26)
 BONUS = {20: (110, 109, 111), 21: (113, 112), 22: (114,), 23: (115,), 24: (117, 116), 25: (118, 119), 26: ()}
+LISTS_BANK, BANANAS = 0xDC, "Dkc2_Bananas_World4"
 OTHER_ROOMS = (166, 169, 170)
 
 # From these X on a cart does not jump any more (SkullCart_CheckJump), nor in the zones of type 25

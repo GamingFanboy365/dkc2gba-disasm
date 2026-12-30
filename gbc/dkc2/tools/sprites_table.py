@@ -554,7 +554,8 @@ GROUPS = [
         "DownRight": "h:ARROW | 0:1v", "Down": "h:ARROW | 0:0v",
     }, letters=WOOD, cls="ArrowBarrel", note="flip the object for the directions to the left"),
     # only the Kong whose head is on it gets in
-    Group("DiddyBarrel", 44, ["BROWN", "RED", "YELLOW"], {"Up": "h:KONGBARREL | 0:0&b298/0:0@0,-10", "DownRight": "h:KONGBARREL | 0:6&b298/0:0@0,-10"},
+    Group("DiddyBarrel", 44, ["BROWN", "RED", "YELLOW"], {"Up": "h:KONGBARREL | 0:0&b298/0:0@0,-10", "DownRight": "h:KONGBARREL | 0:6&b298/0:0@0,-10",
+        "UpRight": "h:KONGBARREL | 0:2&b298/0:0@0,-10", "Right": "h:KONGBARREL | 0:4&b298/0:0@0,-10"},
           letters=WOOD, cost=12, line=8, cls="DiddyBarrel"),
     Group("DixieBarrel", 44, ["BROWN", "PINK", "YELLOW"], {"Up": "h:KONGBARREL | 0:0&b299/0:0@0,-10", "DownRight": "h:KONGBARREL | 0:6&b299/0:0@0,-10", "Down": "h:KONGBARREL | 0:8&b299/0:0@0,-10",
         "Right": "h:KONGBARREL | 0:4&b299/0:0@0,-10"},
