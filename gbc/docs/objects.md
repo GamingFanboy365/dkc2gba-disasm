@@ -19,6 +19,8 @@ items only DKC2 has follow the GBA code. The Zinger looks and behaves as in DKC2
 | `dkc2/objects_haunted.asm` (bank $C2) | Haunted Hall: Kackle, his clock and its barrels, the gates |
 | `dkc2/objects_kreepy.asm` (bank $C2) | Kreepy Krow, his eggs and hooks |
 | `dkc2/objects_world6.asm` (bank $C4) | what World 6 adds |
+| `dkc2/objects_kerozene.asm`, `_screen.inc` (bank $C5) | Kerozene, his Kleevers and his fire; how he is drawn |
+| `dkc2/tools/kerozene_convert.py` | his pictures, as tiles and maps, to banks $1F8-$1FC |
 | `dkc2/objects_krool.asm` (bank $C6) | K. Rool, his shots and gases, Donkey Kong on his rope |
 | `dkc2/objects_world7.asm` (banks $C7, $C8) | tyres, steered barrels, Screech; the lists of World 7 and the Lost World |
 | `dkc2/objects_items.asm` (bank $8D) | items, level target, ways to other rooms, hooks |
@@ -104,6 +106,7 @@ full-size levels.
 | 203 Krow, 204 KrowEgg | `Dkc2_Krow*`, `Dkc2_Egg*` | won and lost from start to end, seen |
 | 205 Kleever, 206 KleeverFireball, 207 BossHook, 209 KleeverShard | `Dkc2_Kleever*` | won and lost from start to end, seen |
 | 208 KleeverPart, embers | `Dkc2_KleeverLava`, `Dkc2_KleeverEmbers` | lava splashes round the hand, spouts when he comes up; seen |
+| 197 Kerozene, 198-202 his hands, Kleevers, fire, the statues | `Dkc2_Kerozene*` | won and lost from start to end, seen; below |
 | 80 SteerableBarrel | `W7_SteerBarrel*` | flies where the player wants for some seconds, then shoots; seen in Fiery Furnace |
 | 161, 162 RollingTire and what lets them fall | `W7_Tire`, `W7_TireSpawner` | roll, bounce, push and squeeze; who falls on one is thrown up; seen in Jungle Jinx |
 | 147 Screech, 173 the camera behind his finish | `W7_Screech*`, `W7_RaceBalloon` | the race, won and lost by script, seen; below |
@@ -187,6 +190,37 @@ at x 76, where he can be seen; the pieces and the handle fly less far to the
 sides. A shot bursts at the height of the ground without looking at the terrain.
 Kleever's many sprites cost time: standing at his side the game keeps 60 frames
 per second, over the hooks it is mostly 50-58.
+
+## Kerozene
+
+The steps are those of `gKerozenePatterns` (`Kerozene_Pattern`), places, speeds and
+times the GBA code's. Eleven hits with a cannonball:
+
+1. He comes up, and his fists shake the wall: who stands on it cannot move for a
+   while. Twice he lets go of two Kleevers. The left one comes along the wall with
+   one stroke after the other, the right one flies to and fro above, and after the
+   Kong when it is the last. Each takes one hit, and only then he can be hit.
+2. He sinks, comes up glowing and breathes fire from one side to the other. Two
+   hits on his head, two more after his fists have come down, two while they strike
+   in between.
+3. For the last one he pulls himself up and drops a ball of fire that spreads along
+   the wall. The Kremkoin comes down as after Kudgel.
+
+He is wider than the screen, and 40 sprites are not enough for him, so he is part
+of the room's picture. The BG map holds all of the room's width; the wall is below
+it, and an interrupt at line 75 changes the scroll register, so that he moves up and
+down behind the battlements. His head, his fists and the gaps between the
+battlements are lists of cells with a tile of their own each; a new picture is
+compared with the one that is there and the tiles that differ are sent, at most as
+many as the frame has time for. The engine's own drawing is off (`wWaterState` =
+`WATER_IS_OTHER`: `Water_Tick` calls `Kerozene_UpdateScreen`).
+
+Different from the GBA, because of the smaller screen and the 40 sprites: his
+flames are smaller and two at a time; those of the ball of fire burn 36 frames
+instead of 96; a Kleever turns over in 36 frames instead of 32; he pulls himself up
+10 lines instead of 24, which would tear his arms off. K. Rool's words
+before the fight are missing. The barrel with the other Kong that breaks at the
+player's side after them on the GBA hangs over the wall instead, for who comes alone.
 
 ## Kreepy Krow
 
@@ -330,7 +364,8 @@ Counters use DKC1's animal tokens: `wBananaCoins`, `wKremkoins`, `wDkCoins`,
 `wKleeverHooks` and `wKleeverOver` for these two; `wRaceTime`, `wKongFxTime` and `wKongFx` are others:
 the race, and the gas that has the Kong).
 Bits in the level's flags (`wBonusesFound`): 4-6 bonus rooms, 8-10 Kremkoins, 12
-the hero coin, 13 the Golden Feather.
+the hero coin, 13 the Golden Feather. In room 39 Kerozene has his code and variables
+in $c480-$c4f6 and WRAM banks 5 and 6 instead of the engine's lists of tiles.
 
 ## Trying things out
 
