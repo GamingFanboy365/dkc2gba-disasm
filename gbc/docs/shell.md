@@ -109,12 +109,13 @@ beret, hair (Dixie's lock at the cheek too) or glasses; Swanky and Klubba are dr
 **The end.** `Dkc2_MarkLevelCleared` sets bit 4 of `wMapFlags` for K. Rool Duel and Krocodile Kore; after the level
 `ShellEnd_Start` picks the script (`src/bank_0d.asm`). Both end on the title.
 
-* After K. Rool Duel: Donkey Kong in the Flying Krock, K. Rool in his lair, Cranky, then the cast of characters: sixteen
+* After K. Rool Duel: Donkey Kong in the Flying Krock, K. Rool in his lair, Cranky, then the cast of characters: seventeen
   pictures like those of the first game's ending, with the GBA's names, sprites, rooms and song. `PAGES` lists them.
 * After Krocodile Kore: the shore of Donkey Kong Island with K. Rool's ship and Funky, then the sunset with THE END.
 
 The scenes with a text box are shops with a number of their own (`END_*` in `wLevel`). The pictures lie in banks `$46` to
-`$4E`, where the first game's were.
+`$4E`, where the first game's were. Some figures are two layers on the GBA (a Krow and his head, K. Rool and his gun):
+`PAGES` takes a list for them.
 
 **Shopkeepers.** Swanky stands in the picture as on the GBA, and so do Wrinkly and Klubba without Donkey Kong Land 2 (`LAYERS`, `POSE`).
 The GBA mirrors who stands at the right (bit 0 of the placement's flags), so that he looks at the Kong who comes in. `shell_shops.py` puts a dark line around
