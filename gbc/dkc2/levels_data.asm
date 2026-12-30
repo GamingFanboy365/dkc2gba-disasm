@@ -12,7 +12,7 @@ MACRO entrance
 	db \5
 ENDM
 
-; level_desc room, kind of level, song: kinds are the first game's (docs/base/README.md), 7 = under water
+; level_desc room, kind of level, song: kinds are the first game's (docs/base/README.md), 3 = ice, 7 = under water
 MACRO level_desc ; a fourth argument: the room that it stands for
 IF _NARG > 3
 DKC2_LevelDesc\4::
@@ -59,13 +59,17 @@ SECTION "DKC2 level data", ROMX[$4000], BANK[LEVEL_DATA_BANK]
 ; to the first one.
 DKC2_LevelTable::
 DEF NEXT_LEVEL = 0
-; level number, room[, "BOSS"]
+; level number, room[, "BOSS" = no star barrel, or the room where that is]
 MACRO level_number
 	REPT \1 - NEXT_LEVEL ; not made yet
 		dw DKC2_Entrance_Room001_Start, DKC2_Entrance_Room001_Star
 	ENDR
-	IF _NARG > 2 ; no star barrel
-		dw DKC2_Entrance_\2_Start, 0
+	IF _NARG > 2
+		IF !STRCMP("\3", "\"BOSS\"")
+			dw DKC2_Entrance_\2_Start, 0
+		ELSE
+			dw DKC2_Entrance_\2_Start, DKC2_Entrance_\3_Star
+		ENDC
 	ELSE
 		dw DKC2_Entrance_\2_Start, DKC2_Entrance_\2_Star
 	ENDC
@@ -118,7 +122,7 @@ ENDM
 	level_number $2c, Room043 ; Black Ice Battle
 	level_number $2d, Room044 ; Klobber Karnage
 	level_number $2e, Room045 ; Fiery Furnace
-	level_number $2f, Room046 ; Animal Antics
+	level_number $2f, Room046, Room049 ; Animal Antics; the star barrel is in its fourth part
 
 INCLUDE "build/gen/levels/levels_rooms.inc"
 
@@ -273,13 +277,13 @@ INCLUDE "dkc2/levels_left_out.inc"
 	level Room037, $00, SONG_DKC2_ROOM_37      ; Chain Link Chamber
 	level Room038, $00, SONG_DKC2_ROOM_38      ; Toxic Tower
 	level Room039, $00, SONG_DKC2_ROOM_39, $20 ; Stronghold Showdown
-	level Room133, $80, SONG_DKC2_ROOM_133     ; Arctic Abyss BR 1
+	level Room133, $83, SONG_DKC2_ROOM_133     ; Arctic Abyss BR 1
 	level Room132, $87, SONG_DKC2_ROOM_132     ; Arctic Abyss BR 2
 	level Room134, $80, SONG_DKC2_ROOM_134     ; Windy Well BR 1
 	level Room135, $80, SONG_DKC2_ROOM_135     ; Windy Well BR 2
 	level Room137, $80, SONG_DKC2_ROOM_137     ; Castle Crush BR 1
 	level Room136, $80, SONG_DKC2_ROOM_136     ; Castle Crush BR 2
-	level Room138, $80, SONG_DKC2_ROOM_138     ; Clapper's Cavern BR 1
+	level Room138, $83, SONG_DKC2_ROOM_138     ; Clapper's Cavern BR 1
 	level Room139, $87, SONG_DKC2_ROOM_139     ; Clapper's Cavern BR 2
 	level Room140, $80, SONG_DKC2_ROOM_140     ; Chain Link Chamber BR 1
 	level Room141, $80, SONG_DKC2_ROOM_141     ; Chain Link Chamber BR 2
@@ -288,14 +292,14 @@ INCLUDE "dkc2/levels_left_out.inc"
 	level Room040, $00, SONG_DKC2_ROOM_40      ; Screech's Sprint
 	level Room041, $00, SONG_DKC2_ROOM_41, $20 ; K. Rool Duel
 	level Room042, $00, SONG_DKC2_ROOM_42      ; Jungle Jinx
-	level Room043, $00, SONG_DKC2_ROOM_43      ; Black Ice Battle
+	level Room043, $03, SONG_DKC2_ROOM_43      ; Black Ice Battle
 	level Room044, $00, SONG_DKC2_ROOM_44      ; Klobber Karnage
 	level Room045, $00, SONG_DKC2_ROOM_45      ; Fiery Furnace
 	level Room046, $00, SONG_DKC2_ROOM_46      ; Animal Antics
 	level Room146, $00, SONG_DKC2_ROOM_146, $20 ; Krocodile Kore
 	level Room158, $80, SONG_DKC2_ROOM_158     ; Screech's Sprint BR 1
 	level Room159, $80, SONG_DKC2_ROOM_159     ; Jungle Jinx BR 1
-	level Room160, $80, SONG_DKC2_ROOM_160     ; Black Ice Battle BR 1
+	level Room160, $83, SONG_DKC2_ROOM_160     ; Black Ice Battle BR 1
 	level Room161, $80, SONG_DKC2_ROOM_161     ; Klobber Karnage BR 1
 	level Room162, $80, SONG_DKC2_ROOM_162     ; Fiery Furnace BR 1
 	level Room163, $80, SONG_DKC2_ROOM_163     ; Animal Antics BR 1
