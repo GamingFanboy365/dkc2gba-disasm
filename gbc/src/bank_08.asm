@@ -2907,6 +2907,14 @@ BarrelCannon_Idle::
 	bit 0, [hl]
 	call nz, BarrelCannon_Move
 	call BarrelCannon_SetFrame
+IF DEF(DKC2)
+	ld a, [wLevel]
+	cp $2d ; Klobber Karnage
+	jr nz, .check_range
+	rst_farcall W7_BarrelStays
+	jp c, NextObject
+.check_range:
+ENDC
 	call DespawnIfOutOfRange
 	jp NextObject
 

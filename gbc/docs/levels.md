@@ -303,6 +303,15 @@ Galley and their bonus rooms, for instance) share palettes, tiles and blocks
 in the ROM. If they have more than 4095 tiles together, the largest room gets
 its own.
 
+### The light of a room
+
+Rattle Battle has a glaring yellow-green sky and sea on the GBA, and Rattly is
+yellow and green. There his outline and shading keep him apart from them; with
+three colours he was hard to see. `dkc2/tools/room_light.py` makes the sky and the
+sea a deep green and the ship a little paler. It works on the finished palettes
+(`build/gen/room_palettes.inc`), so a change needs no new conversion; another
+room is one line in its table `LIGHT`.
+
 ## Scrolling
 
 A room has up to 4095 tiles, more than VRAM holds, so tiles are loaded as they

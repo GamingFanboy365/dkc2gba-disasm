@@ -156,6 +156,7 @@ Dkc2_LeaveAnimal:
 
 ; At the start of a level or room: at some star barrels and entrances one is an
 ; animal already. GBA: PlayerKongs_Spawn, parameter 7 of the entry points.
+; On the ways back from bonus rooms: Dkc2_SpawnLaunch.
 Dkc2_StartAsAnimal::
 	ld a, [wLevelEntrance]
 	ld e, a
@@ -189,15 +190,10 @@ ENDM
 
 AnimalEntrances:
 	animal_entrance ANIMAL_RATTLY, DKC2_Entrance_Room016_Star
-	animal_entrance ANIMAL_RATTLY, DKC2_Entrance_Room016_Back1
-	animal_entrance $08, DKC2_Entrance_Room025_Back2
 	animal_entrance ANIMAL_SQUITTER, DKC2_Entrance_Room031_Star
-	animal_entrance ANIMAL_SQUITTER, DKC2_Entrance_Room031_Back1
 	animal_entrance $28, DKC2_Entrance_Room033_Star
 	animal_entrance ANIMAL_SQUAWKS, DKC2_Entrance_Room038_Star
 	animal_entrance $08, DKC2_Entrance_Room047_Start
-	animal_entrance ANIMAL_SQUITTER, DKC2_Entrance_Room048_Back1
-	animal_entrance ANIMAL_SQUITTER, DKC2_Entrance_Room049_Start
 	animal_entrance ANIMAL_SQUITTER, DKC2_Entrance_Room049_Star
 	animal_entrance ANIMAL_RATTLY, DKC2_Entrance_Room050_Start
 	db 0

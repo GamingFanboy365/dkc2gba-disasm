@@ -1751,6 +1751,11 @@ W3_TouchTurnBarrel::
 	ld [hl], a
 	set_byte CANNON_TICKS, 60
 	set_byte CANNON_SPIN, 0
+	; it may still have been on its way back from the last shot: by other steps than BARREL_TURNS
+	field OBJ_ANIM_WORD
+	ld a, [hl]
+	and -BARREL_TURNS & $ff
+	ld [hl], a
 	field CANNON_OPTIONS
 	bit 1, [hl]
 	jr z, .stays
@@ -1765,6 +1770,12 @@ W3_TurnBarrel::
 	jr z, .no_move
 	rst_farcall BarrelCannon_Move
 .no_move:
+	field CANNON_OPTIONS
+	bit 2, [hl]
+	jr nz, .rides
+	rst_farcall W7_RideBarrel
+	jp nz, NextObject
+.rides:
 	field CANNON_SPIN
 	bit 0, [hl]
 	jr nz, .turn_on ; about to shoot
@@ -1802,6 +1813,9 @@ W3_TurnBarrel::
 	field CANNON_SPIN
 	bit 0, [hl]
 	jr nz, .check_aim
+	field CANNON_OPTIONS
+	bit 2, [hl]
+	jr z, .check_button ; it has no time
 	field CANNON_TICKS
 	dec [hl]
 	jr nz, .check_button
