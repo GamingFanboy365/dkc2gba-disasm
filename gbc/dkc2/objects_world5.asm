@@ -3,6 +3,8 @@ INCLUDE "include/common.inc"
 INCLUDE "dkc2/levels.inc"
 INCLUDE "dkc2/objects.inc"
 INCLUDE "dkc2/objects_gfx.inc"
+INCLUDE "dkc2/objects_cart.inc"
+INCLUDE "dkc2/kongs_consts.inc"
 
 SECTION "DKC2 World 5 lists bank number", ROMX[$4000], BANK[$c3]
 	db $c3 ; rst_farcall restores the bank from here
