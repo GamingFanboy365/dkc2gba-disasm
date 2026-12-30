@@ -3,6 +3,7 @@
 ; moves the Kong from one to the other. The LCD interrupt that colours the water is in levels_water_rom0.inc.
 INCLUDE "include/common.inc"
 INCLUDE "dkc2/levels.inc"
+INCLUDE "dkc2/objects.inc"
 INCLUDE "dkc2/kongs_consts.inc"
 INCLUDE "dkc2/sprites.inc"
 
@@ -29,6 +30,35 @@ MACRO load_surface
 	ld h, [hl]
 	ld l, a
 ENDM
+
+; Once a frame
+Level_Tick::
+	ld a, [wRoomWater + 1]
+	or a
+	call nz, Water_Tick
+	; the GBA's PlayerKong_HandleContacts: thorns hurt, but who hangs on Squawks may come down on them. Not who is Squawks
+	ld hl, wThorns
+	ld a, [hl]
+	or a
+	ret z
+	ld [hl], $00
+	ld b, a
+	ld a, [wPlayer + PLAYER_ANIMAL]
+	cp ANIMAL_SQUAWKS
+	jr nz, .hurt
+	ld a, [wKongs]
+	bit KONGS_FORM_BIT, a
+	jr nz, .hurt
+	bit 1, b
+	ret z
+.hurt:
+	ld a, [wPlayer + PLAYER_STATE]
+	rlca
+	ret c
+	ld bc, $0000
+	rst_farcall HurtPlayer
+	ret
+
 
 ; Once a frame in a room that has water, and once when it is loaded
 Water_Tick::
@@ -140,7 +170,7 @@ ENDC
 	ld a, $ff
 	ld [wWaterShade], a
 	xor a
-	ld hl, wWaterAwake
+	ld hl, wWaterGone
 	ld [hli], a
 	ld [hli], a
 	ld [hli], a
@@ -236,13 +266,16 @@ Water_CheckTrigger:
 	ld a, b
 	inc a
 	ld [wWaterTrigger], a
-	; de = byte of wWaterAwake, b = its bit
+	; de = byte of wWaterGone, b = its bit
 	ld a, b
-	ld de, wWaterAwake
-	bit 3, a
-	jr z, .got_byte
-	inc e
-.got_byte:
+	rrca
+	rrca
+	rrca
+	and $03
+	add a, LOW(wWaterGone)
+	ld e, a
+	ld d, HIGH(wWaterGone)
+	ld a, b
 	and $07
 	ld b, a
 	ld a, $01
@@ -253,22 +286,16 @@ Water_CheckTrigger:
 	jr nz, .next_bit
 .got_bit:
 	ld b, a
-	inc e ; wWaterGone
-	inc e
 	ld a, [de]
-	dec e
-	dec e
 	and b
 	ret nz
 	bit 7, c
-	jr z, .check_awake
+	jr z, .check_range
 	ld a, [wWaterFromStar]
 	or a
 	ret nz
-.check_awake:
-	ld a, [de]
-	and b
-	jr nz, .awake
+.check_range:
+	; each time: the GBA takes the trigger away when it is out of view, and it comes back
 	; near: the GBA's screen is larger by 40 pixels on both sides and 8 above and below
 	push hl
 	push de
@@ -294,10 +321,6 @@ Water_CheckTrigger:
 	pop de
 	pop hl
 	ret nc
-	ld a, [de]
-	or b
-	ld [de], a
-.awake:
 	push de
 	ld a, [hli]
 	ld e, a
@@ -344,8 +367,6 @@ Water_CheckTrigger:
 	ld a, [hl]
 	ld [de], a
 	pop de
-	inc e
-	inc e
 	ld a, [de]
 	or b
 	ld [de], a
@@ -553,7 +574,11 @@ Water_UpdatePlayer:
 	ret nc
 	ld a, [wPlayer + PLAYER_ANIMAL]
 	or a
-	ret nz
+	jr z, .on_foot
+	call Water_GetDepth ; he stays on the ground, but the water hurts him as it does a Kong
+	jp Water_Hurt
+
+.on_foot:
 	ld hl, .can_dive
 .next_handler:
 	ld a, [hli]
@@ -782,8 +807,10 @@ Water_GetShade:
 
 ; hl = depth of the player: hot water hurts from the depth at which one swims
 Water_Hurt:
+	ld a, [wWaterHeat]
+	ld b, a
 	ld a, [wWaterHeat + 1]
-	or a
+	or b
 	ret z
 	ld a, [wWaterBlend]
 	ld b, a

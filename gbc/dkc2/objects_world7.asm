@@ -499,6 +499,7 @@ W7_SteerBarrel::
 	field OBJ_YVEL
 	call W7_Steer
 	call ApplyVelocity
+	call W7_SteerCeiling
 	rst_farcall CollideWithTerrain
 	field OBJ_CONTACT
 	ld a, [hl]
@@ -521,32 +522,8 @@ W7_SteerBarrel::
 	ld [hl], a
 .no_ground:
 	rst_farcall Dkc2_SetCannonFrame
-	; the Kong's place; what he meets hurts him
-	field OBJ_X
-	ld a, [hli]
-	ld [wPlayer + OBJ_X], a
-	ld a, [hl]
-	ld [wPlayer + OBJ_X + 1], a
-	field OBJ_Y
-	ld a, [hli]
-	ld [wPlayer + OBJ_Y], a
-	ld a, [hl]
-	ld [wPlayer + OBJ_Y + 1], a
-	ld hl, wPlayer + OBJ_FLAGS
-	set 4, [hl]
-	ld a, $06 ; neither rolls nor jumps on something
-	ld [wPlayer + OBJ_ANIM_FLAGS], a
-	ld a, $01
-	ld [wPlayer + OBJ_CONTACT], a
-	push bc
-	ld bc, 0
-	rst_farcall Player_BarrelContact
-	pop bc
-	ld a, [wPlayer + PLAYER_HOLD_KIND]
-	cp $05
+	call W7_MeetInBarrel
 	jr nz, .left
-	ld hl, wPlayer + OBJ_FLAGS
-	res 4, [hl]
 	; the time
 	field CANNON_LIMIT
 	ld a, [hl]
@@ -600,6 +577,66 @@ W7_SteerBarrel::
 	res 2, [hl]
 	call W7_SteerHome
 	jp NextObject
+
+; The Kong in barrel bc is where it is; what he meets there hurts him. z = he is still in it.
+W7_MeetInBarrel:
+	rst_farcall Player_UpdateBlink ; Player_InBarrelCannon leaves it as it is
+	field OBJ_X
+	ld a, [hli]
+	ld [wPlayer + OBJ_X], a
+	ld a, [hl]
+	ld [wPlayer + OBJ_X + 1], a
+	field OBJ_Y
+	ld a, [hli]
+	ld [wPlayer + OBJ_Y], a
+	ld a, [hl]
+	ld [wPlayer + OBJ_Y + 1], a
+	ld hl, wPlayer + OBJ_FLAGS
+	set 4, [hl]
+	ld a, $06 ; neither rolls nor jumps on something
+	ld [wPlayer + OBJ_ANIM_FLAGS], a
+	ld a, $01
+	ld [wPlayer + OBJ_CONTACT], a
+	push bc
+	ld bc, 0
+	rst_farcall Player_BarrelContact
+	pop bc
+	ld a, [wPlayer + PLAYER_HOLD_KIND]
+	cp $05
+	ret nz
+	ld hl, wPlayer + OBJ_FLAGS
+	res 4, [hl]
+	xor a
+	ret
+
+; Klobber Karnage: the two barrels that roll on and on over the thorns (GBA class 39 without a time). Zingers sit in their way:
+; the Kong has to leave the barrel for one that hangs higher and come back to it. z = he is still in it.
+W7_RideBarrel::
+	call W7_MeetInBarrel
+	ret z
+	ld hl, wPlayer + PLAYER_STATE
+	res 0, [hl]
+	res 2, [hl]
+	set_byte OBJ_COLLISION, $08
+	set_state BarrelCannon
+	or 1
+	ret
+
+; It rolls on where nobody sees it (GBA: RotatableBarrel_Update, room 44); the first one is no longer needed at the second one. Carry = it stays.
+W7_BarrelStays::
+	field CANNON_OPTIONS
+	ld a, [hl]
+	and $05
+	xor $01
+	ret nz
+	field OBJ_X + 1
+	ld a, [hl]
+	cp HIGH(6800)
+	ccf
+	ret c
+	ld a, [wPlayer + OBJ_X + 1]
+	cp HIGH(6800)
+	ret
 
 ; Another one waits for its return to where this one was, and this one is gone after its shot.
 W7_SteerCopy:
@@ -708,6 +745,54 @@ W7_SteerReturns::
 	set_byte OBJ_COLLISION, $08
 	set_state BarrelCannon
 	jp NextObject
+
+SteerCeiling:
+INCLUDE "build/gen/objects/steer.inc"
+
+; Fiery Furnace has a ceiling for these barrels, not for a Kong who flies
+W7_SteerCeiling:
+	ld a, [wBonusRoom]
+	or a
+	ret nz
+	field OBJ_X
+	ld a, [hli]
+	ld d, [hl]
+	; / 16
+	and $f0
+	ld e, a
+	ld a, d
+	and $0f
+	or e
+	swap a
+	ld e, a
+	ld a, d
+	swap a
+	and $0f
+	ld d, a
+	ld a, e
+	sub LOW(STEER_CEILINGS)
+	ld a, d
+	sbc HIGH(STEER_CEILINGS)
+	ret nc
+	ld hl, SteerCeiling
+	add hl, de
+	ld d, [hl]
+	field OBJ_Y
+	ld a, [hli]
+	cp d
+	ret nc
+	ld a, [hl]
+	or a
+	ret nz
+	dec l
+	ld [hl], d
+	field OBJ_YVEL + 1
+	bit 7, [hl]
+	ret z
+	xor a
+	ld [hld], a
+	ld [hl], a
+	ret
 
 ; Speed [hl] (word): a bit 0 = to the plus side, bit 1 = to the minus side
 W7_Steer:

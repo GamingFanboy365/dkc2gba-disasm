@@ -257,11 +257,7 @@ FlushTiles::
 ; Moves the window along with the camera, at most one column and one row a frame. It reaches one tile past the screen,
 ; and two on the side that it moves to when that is left or right.
 UpdateMapScroll::
-	ld a, [wRoomWater + 1]
-	or a
-	jr z, .no_water
-	rst_farcall Water_Tick
-.no_water:
+	rst_farcall Level_Tick
 	; tiles that are still waiting from the frame before: a VBlank with new cells has no time for them
 	ld hl, wUploadHead
 	ld a, [hli]

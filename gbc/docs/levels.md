@@ -2,8 +2,8 @@
 
 `dkc2/tools/levels_convert.py outdir room...` turns rooms of the GBA game into
 levels for the engine. `dkc2/levels.mk` runs it for the rooms in
-`LEVELS_ROOMS`: the levels of worlds 1 to 3 (1-19) and their bonus and warp
-rooms. Everything it makes goes to `build/gen/levels/`.
+`LEVELS_ROOMS`: the levels of all worlds (1-50) and their bonus and warp
+rooms, 143 in all. Everything it makes goes to `build/gen/levels/`.
 
 | File | Holds |
 |---|---|
@@ -71,11 +71,17 @@ early where he leaves the room by an exit, its goal or because time is up. If `m
 4. Its number in the lists at the top of `dkc2/tools/objects_convert.py`.
 
 A sky or far background is drawn by the function that `BACKDROPS` in
-`levels_picture.py` names for its map number. Without one it is black; those of
-worlds 1 to 3 are there.
+`levels_picture.py` names for its map number. Without one it is black.
 
-An entry point below a deck, through which the GBA lets the Kong jump in (rooms
-105, 167, 168), is moved up onto the deck.
+An entry point is where the GBA's marker is (`entrances` in `levels_convert.py`).
+Of 77 that are used after a bonus or warp room, 70 throw the Kong downwards on the
+GBA, so he falls from there to the ground. `THROWN` names the three where he would
+fall into a pit, since these throw him sideways or into a barrel: they have the
+place where he lands. In rooms 49, 105 and 168 (`IN_BARREL`) he starts at the marker's place
+too, in a barrel that shoots him up, and that barrel is among the room's objects.
+
+An entry point below a deck, through which the GBA lets the Kong jump in (room
+167), is moved up onto the deck.
 
 ### World 3
 
@@ -275,6 +281,20 @@ then are tiles merged as elsewhere. Two rooms need it:
 The bayou's mist is painted with 4 colours (`few_tones`): its many soft tones
 turned into squares.
 
+The other rooms from world 4 on merge edges earlier (`ALIKE`): the backgrounds behind two equal edges count
+as one if they differ by less than that limit, and the lowest limit that will do is taken.
+
+The largest rooms and their bonus rooms (`FLAT_EDGES`) would have needed two to four times the tiles for the
+edges in front of their backdrops. There the background in an edge tile is a single colour, one of 2 or 3
+that are frequent in the backdrop. With that such a room takes 10 to 20 percent more tiles than before
+black; the brambles of 22, 40 and 158 repeat every 128 pixels for the same reason. The evening sky of the
+fair (21, 23 and their bonus rooms) is four flat bands that begin at tile rows (`flat_bands`), so an edge tile
+in front of it needs one colour only. Beside some posts of room 23 a stripe 8 pixels wide is still a little paler than the
+sky next to it.
+
+K. Rool Duel (41) has nothing in front of the Kongs: `cleared_deck` paints the deck where the GBA has a row
+of junk before it (map 174). Its view ends at line 184, where that picture ends (`VIEW_ENDS`).
+
 Krockhead Klamber's 21 plants (class 72) are part of its picture (`SCENERY`):
 stalk and foot, 137 pixels upwards from the placement. As objects they would
 take 12 sprites each.
@@ -283,6 +303,16 @@ Rooms with the same palette and tiles in the GBA game (Pirate Panic, Gangplank
 Galley and their bonus rooms, for instance) share palettes, tiles and blocks
 in the ROM. If they have more than 4095 tiles together, the largest room gets
 its own.
+
+### The light of a room
+
+Rattle Battle has a glaring yellow-green sky and sea on the GBA, and Rattly is
+yellow and green. There his outline and shading keep him apart from them; with
+three colours he was hard to see. `dkc2/tools/room_light.py` makes the sky and the
+sea a deep green and the ship a little paler, in its bonus rooms, too, and on the
+last deck of Glimmer's Galleon, which has their palettes. It works on the finished palettes
+(`build/gen/room_palettes.inc`), so a change needs no new conversion; another
+room is one line in its table `LIGHT`.
 
 ## Scrolling
 
@@ -306,15 +336,21 @@ after row, as wide as the room is. WRAM bank 7 has the address of every row.
 So the shape of a room does not matter, only blocks across times (blocks down
 + 1), which may be 4096, and 511 rows.
 
+Larger rooms (20, 21, 22, 23, 28, 40, 44) keep their map in ROM, not packed: the three layers at the same
+address in three banks, one after the other (`wMapRomBank`, 0 for the others). `ReadRomTerrain` and
+`SearchRomTerrain` read it for the objects. `ApplyMapPatch` cannot change such a room.
+
 RAM: $C380-$C3FF, for the water $C350-$C36D, and WRAM banks 5, 6 and 7 while a
 level runs.
 
-Map header, 22 bytes: bank of the blocks, bank of the terrain types, flags
-(bit 0: higher than 512 pixels, bit 7: banks $100 and up, see ROM); blocks across, end of a map layer; camera
+Map header: bank of the blocks, bank of the terrain types, flags
+(bit 0: higher than 512 pixels, bit 7: banks $100 and up, see ROM); blocks across, end of the last row;
+first bank of the quarters, first bank of a map in ROM or 0; camera
 regions; bank and first number of the tiles; bank of the packed map, addresses
-of its layers of block numbers low, high, and of terrain; water table (bank
-$57); number of columns with the second terrain bank. A block
-is 16 cells of tile low byte and attributes (bits 0-2 palette, 3-6 tile high
+of its layers of block numbers low, high, and of terrain (a map in ROM: address of its first row); water table (bank
+$57); number of columns with the second terrain bank. A block is four quarters of 16x16 pixels: words
+with the bank in bits 0-2, counted from the first one, and the address in the others. A quarter
+is 4 cells of tile low byte and attributes (bits 0-2 palette, 3-6 tile high
 bits, 7 in front of sprites).
 
 `ApplyMapPatch` (hl: address in `LEVEL_DATA_BANK`) replaces blocks in a
@@ -326,7 +362,8 @@ column, hl to the three bytes). Both leave WRAM bank 4 mapped, as objects
 expect. Columns and rows are bytes, so blocks beyond 255 cannot be replaced;
 World 1 has none.
 
-A terrain bank holds 255 types of 32x32 pixels. A room with more has two: the
+A terrain bank holds 255 types of 32x32 pixels. A room in ROM has one for every 128 columns of blocks
+(`STRETCH`, `MapTerrainBank`). Another room with more than 255 has two: the
 columns of blocks before the split use the bank after the other's
 (`wTerrainSplit`). In World 1 only Lockjaw's Locker needs that (381 types, split
 at column 30), so all heights are now those of the GBA's polygons.
@@ -381,14 +418,32 @@ screen, frame by frame, away from the limits):
   at x 31) until he stops. Here it turns at once (he moves to x 90). This
   comes from the Kongs' moves (`Kong_SetLook`), not from the levels.
 
+## Thorns
+
+Brambles, spikes and the like are records of type 20 in the GBA's lists, polygons as the ground is, with the bit $1000 in
+their mask. `PlayerKong_HandleContacts` hurts a Kong that touches one. Here they are ground of which bit 6
+of the slope says that it hurts (`THORNS`). `TouchThorns` in `CollideWithTerrain` notes that the player
+touched it, `Level_Tick` hurts him, but not while he blinks or is hurt already: they are solid all the
+same. Who hangs on Squawks may come down on them, as on the GBA, but not touch them from the side or
+from below; who is Squawks himself may not touch them at all.
+
+Nobody walks there, so their outline goes in steps of 8 columns and 4 lines (`coarser_thorns`), rather too
+small than too large. With the exact outline Bramble Scramble alone would have 674 terrain types.
+
 ## ROM
 
-Banks: $CC data; part of $57 the water; tiles, blocks, terrain and maps in
-`RUNS` of `levels_convert.py`: $76-$7D, $81-$8A, $90-$9F, $A6-$AE, $B0-$CB,
-$CD-$DF and $E6-$EB, 96 banks ($E0-$E5 are the objects' and sprites'). Most of them held the first game's
+Banks: $CC data, $EB palettes; part of $57 the water; tiles, blocks, terrain and maps in
+`RUNS` of `levels_convert.py`: $76-$7D, $81-$8A, $90-$9F, $A6-$AE, $BB-$BE, $CD-$DB, $DD,
+$E6-$EA and $FD, 69 banks, and $100-$1F9 (`UPPER_HALF`). Most of them held the first game's
 levels, which are left out of this build (`IF !DEF(DKC2)`), with the part of
 bank $04 that names them: level table, entrances, level descriptions, map
 headers. $EC is kept for the maps, $A2 has the rooms' lists of objects.
+
+Rooms with more terrain types than a bank holds (255; in rooms whose map stays in ROM, for each 128 columns)
+have alike ones merged (`fewer_types` in `levels_ground.py`). Air and wall are never merged with each other, nor thorns with
+plain ground, and walked ground counts three times as much as what is only a ceiling or a wall. `check_ground` compares the
+result with the exact ground and stops the conversion if a line is off by more than 8 pixels (`MOST_OFF`), or if
+air, wall or thorns have changed places. Walked ground is off by up to 3 pixels in rooms 20 and 35, 2 in 22 and 40, 1 in 9, 14 and 43.
 
 `levels_convert.py <directory> --look <rooms>` converts any rooms without
 looking for space in the ROM; `check_NNN.png` in the directory shows the
@@ -439,13 +494,16 @@ All of this together leaves far more than the 96 banks of a ROM of 4 MiB. So the
 is **a ROM of 8 MiB**. It has 96 + 256 = 352 banks for about 350 and the gaps: the
 quarters have to be made on the way, at the latest for world 6 or 7.
 
+These numbers were taken before the quarters and the backdrops were made; what the finished rooms
+take is in the next part.
+
 ### 8 MiB
 
 `make dkc2` makes a ROM of 8 MiB. The rooms go to the banks below $100 in the order
 of `LEVELS_ROOMS` until these are full (`choose_half`, `LOWER_BANKS`), themes that
 find no place there to $100 and up. So new worlds go to the upper half by
-themselves. Now 89 of the 96 lower banks are in use and 47 of the 256 upper ones,
-209 of which are free. `make dkc2 LEVELS_8MIB=` makes a ROM of 4 MiB; it stops with
+themselves. Room 39 is always in the upper half (`ALWAYS_UPPER`), where Kerozene's
+code reads it. `make dkc2 LEVELS_8MIB=` makes a ROM of 4 MiB; it stops with
 "no room" since world 3 is there, unless rooms are taken out.
 
 - The bank's ninth bit is a register of its own (`rROMB1`). Bit 7 of the flags in
@@ -459,6 +517,11 @@ themselves. Now 89 of the 96 lower banks are in use and 47 of the 256 upper ones
   everywhere else. The interrupts of a level (OAM, water) map no bank. One that
   does would have to clear the bit and put it back.
 - Code, objects, sprites, music and the headers in $CC must stay below $100.
+- With all 143 rooms the lower runs are full (68.6 of 69 banks), and the upper half has
+  246.4 of its 250 banks for rooms in use: about 3.5 are left. If the rooms or something else need more, this could go
+  plainer, by what is seen least: `FLAT_EDGES` with 1 colour instead of 2 or 3; more rooms in `FLAT_EDGES` (the ice of 33,
+  36 and 47, the castle of 35 and 37, the volcano of 45); backdrops that repeat every 128 pixels in the forest as in the brambles. How
+  much each gives has not been measured; `--look` tells it.
 - $1FA-$1FE are Kerozene's pictures (docs/objects.md), at the end of the upper half
   because the rooms fill it from its start.
 - `rgblink` and `rgbfix` need no options (the header says 8 MiB, $08); `gbrun`
@@ -472,10 +535,6 @@ themselves. Now 89 of the 96 lower banks are in use and 47 of the 256 upper ones
 More could be freed below $100: in banks $0B, $0C, $06 and $80 the first game's
 object lists, camera regions and object palettes of levels are named by nothing
 any more.
-
-Rooms the converter stops at: more than 4096 blocks in Hornet Hole (20),
-Target Terror (21), Bramble Scramble (22), Rickety Race (23), Haunted Hall
-(28), Screech's Sprint (40) and Klobber Karnage (44).
 
 ## Jumps
 
@@ -529,6 +588,17 @@ Just within the limits, so a place to look at first when the hooks work:
   partner on his shoulders, swapping above and below, Enguarde at the surface,
   pause, a lost life and the game over screen after it, rooms 76 and 77.
 
+- `levels_check.py` on all 143 rooms, with thorns, poison and backdrops in: no wrong tile. Room 39 is drawn by Kerozene's code, so the tool
+  names all of its tiles there. The heights that differ are the merged terrain types, a few slopes, and places where the tool drops him beside thorns.
+  After that the sky of the fair changed and the banks were laid out anew; the changed rooms 21, 23, 113, 115, 169, 170 and 41 were checked again.
+- Thorns: hurt from above, from the side and from below in rooms 22 and 44, with one Kong and with two; from above at five places each in 18, 22 and 40.
+- Room 18 can be done from the start to its target by the barrels with thorns hurting, with buttons only. A script searched
+  from barrel to barrel, going on from states saved on the way. On the way to the last but one barrel the enemies did not
+  count; from there to the target they did.
+- Poison of room 38: hurts Kong, Rattly, Squitter and Squawks in the first frame below its surface.
+- Slopes of rooms 1, 3, 9, 14, 20 and 30: 225 walks over them, nobody stuck; bumps of 1 or 2 pixels in 3 and 20.
+- Rooms 9, 14, 20, 35, 43, 18, 22 and 40: the open space has as many separate parts in the ROM as in the GBA's polygons.
+
 The other levels were not played through: they need ropes, hooks, barrels or
 the water.
 
@@ -537,8 +607,8 @@ the water.
 - No parallax: sky and playfield scroll as one.
 - Pits are only in the JSON (ropes and hooks: `objects.md`). Below the picture a
   Kong dies by the engine's own rule.
-- Of worlds 4 to 7 only the converter was run; their far backgrounds have no
-  `BACKDROPS` function yet.
+- Of worlds 4 to 7 no level was played through for this file; `levels_jumps.py` has not been run on them.
+- Floor of Castle Crush, frozen water of Clapper's Cavern as ground, icy water that hurts.
 - Rattle Battle's rigging in the very front, and the dark clouds before Slime Climb's
   bonus rooms, are left out like the rigging of world 1.
 
@@ -558,8 +628,7 @@ their level numbers are in `port.md`. Checked:
   off by at most one pixel.
 - Lava needs no code: every pit zone (type 3) of these rooms lies at the bottom
   of the camera or below it, where a Kong dies by the engine's own rule. Nothing
-  else in these rooms' own data hurts: zones of type 20, which seem to be the
-  brambles of later worlds, do not occur in worlds 1 and 2.
+  else in these rooms' own data hurts (thorns: see there).
 
 ### Can they be crossed?
 

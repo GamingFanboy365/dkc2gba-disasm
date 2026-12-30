@@ -35,6 +35,6 @@ $(LEVELS_MADE_WITH): levels-made-with
 
 # the stamp has the time of the start: what is edited while this runs is newer
 $(LEVELS_STAMP): $(LEVELS_MADE_WITH) $(LEVELS_CONFIG) | $(GBA_ROM)
-	@touch $@.new
+	@mkdir -p $(@D) && touch $@.new
 	$(PYTHON) dkc2/tools/levels_convert.py $(@D) $(LEVELS_ROOMS) $(if $(LEVELS_8MIB),--8mib)
 	@mv $@.new $@

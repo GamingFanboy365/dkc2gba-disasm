@@ -1,6 +1,6 @@
 # DKC2 objects and enemies
 
-The things placed in the levels of Worlds 1 to 3 (rooms 1-19) and in their bonus,
+The things placed in the levels and in their bonus,
 warp and cabin rooms, made from the player's GBA ROM by `dkc2/tools/objects_convert.py`.
 What the first game has keeps its own handler, art and numbers; enemies and
 items only DKC2 has follow the GBA code. The Zinger looks and behaves as in DKC2.
@@ -14,7 +14,10 @@ items only DKC2 has follow the GBA code. The Zinger looks and behaves as in DKC2
 | `dkc2/objects_world2.asm` (bank $8C) | what World 2 adds |
 | `dkc2/objects_krow.asm` (bank $8C) | Krow and his eggs, the end of a boss level |
 | `dkc2/objects_kleever.asm` (bank $8C) | Kleever, his fire, the hooks over the lava |
-| `dkc2/objects_world3.asm`, `dkc2/objects_kudgel.asm` | what World 3 adds, and Kudgel |
+| `dkc2/objects_world3.asm`, `dkc2/objects_kudgel.asm` (bank $E0) | what World 3 adds, and Kudgel |
+| `dkc2/objects_cart.asm`, `dkc2/objects_rails.asm` (bank $C0) | the carts; race, gates, targets and the Klanks who throw |
+| `dkc2/objects_world4.asm` (banks $C0, $C1) | what World 4 adds: honey, Cat O' 9 Tails; its lists |
+| `dkc2/objects_kingzing.asm` (bank $C0) | King Zing, and his chase in Rambi Rumble |
 | `dkc2/objects_world5.asm`, `dkc2/wind.asm` (banks $C2, $C3) | what World 5 adds; wind |
 | `dkc2/objects_haunted.asm` (bank $C2) | Haunted Hall: Kackle, his clock and its barrels, the gates |
 | `dkc2/objects_kreepy.asm` (bank $C2) | Kreepy Krow, his eggs and hooks |
@@ -108,17 +111,54 @@ full-size levels.
 | 208 KleeverPart, embers | `Dkc2_KleeverLava`, `Dkc2_KleeverEmbers` | lava splashes round the hand, spouts when he comes up; seen |
 | 197 Kerozene, 198-202 his hands, Kleevers, fire, the statues | `Dkc2_Kerozene*` | won and lost from start to end, seen; below |
 | 80 SteerableBarrel | `W7_SteerBarrel*` | flies where the player wants for some seconds, then shoots; seen in Fiery Furnace |
+| 39 in Klobber Karnage | `W7_RideBarrel` | the two that roll on and on without a clock, below |
 | 161, 162 RollingTire and what lets them fall | `W7_Tire`, `W7_TireSpawner` | roll, bounce, push and squeeze; who falls on one is thrown up; seen in Jungle Jinx |
 | 147 Screech, 173 the camera behind his finish | `W7_Screech*`, `W7_RaceBalloon` | the race, won and lost by script, seen; below |
 | 211 K. Rool | `KRool_*` | below |
 | 260 what glows in Krocodile Kore | `KRool_Beam` | seen |
 | 265 AmbientCritter, 269 AmbientFlyer, 271 PathCritter | `Dkc2_Walker`, `Dkc2_Flyer`, `W5_Butterfly` | a spider, small birds and a butterfly that do nothing; the birds 32 lower than on the GBA, or they would pass above the screen; spider and birds seen |
 | the glow behind him while he shoots | - | left out: 7 to 17 sprites more in the fullest frames |
+| 25 Squawks | `Dkc2_AnimalWaits` | waits without a crate, seen |
+| 29 way to another room, for an animal | `Dkc2_TouchOpenWay` | seen |
+| 72 plant | a rope of its own (`place_ropes`), its picture is part of the level's | climbed, whole jumps off it, seen |
+| 83 Glimmer | `W3_Glimmer*` | swims along and lights the wreck, seen |
+| 92 Zinger in part of a circle | `Init_ZingerArc` | seen |
+| 111 Spiny | `Dkc2_Walker` | seen |
+| 116 Flitter up and down, 117 in a circle | `Dkc2_Flyer`, `Init_FlitterCircle` | stomped, seen |
+| 120 Krockhead, 121 KrockheadBarrel | `Dkc2_Krockhead*` | the barrel makes the row rise for a time, seen |
+| 124 where a Lockjaw comes | `W3_SpawnSnapjaw` | Snapjaw under Slime Climb's water, seen |
+| 128 Puftup | `W3_Puftup*` | waits, swells, throws spines, seen |
+| 134 Kaboing | `Dkc2_Kaboing*` | one hop there, one back, seen |
+| 137 Shuri | `W3_Shuri*` | waits, spins, darts at the Kong, seen |
+| 152 Kloak | `W3_Kloak*` | his way and what he throws, seen |
+| 210 Kudgel | `Kudgel_*` | won from start to end, seen; losing untried |
+| 174-176 SkullCart | `objects_cart.asm` | boarded, driven, jumped with, seen; below |
+| 184, 186 Klanks in carts | `objects_cart.asm`, `objects_rails.asm` | drive; 186 throw barrels at the places 187, seen |
+| 185 rivals, 189 start light, 190 plus barrel | `objects_rails.asm` | the race of Rickety Race, seen from start to end |
+| 178 gate, 179 tick and cross barrels, 180 light | `objects_rails.asm` | Target Terror, seen: groups 0, 1 and 8 |
+| 59, 60, 77 BreakableWall | as 57 | 59 broken by Rambi, seen; 60 and 77 untried |
+| 9 ExtraLifeBalloon | DKC1's | in place |
+| 21 ReturnBarrel | DKC1's third way into a level, `Dkc2_Launch` | below, "Ways back"; seen |
+| 79 ExitRoomWarp | `Dkc2_TouchOpenWay` | the ends of Target Terror and Rickety Race, seen |
+| 94 Zinger that flies on | `Init_ZingerFlying` | untried |
+| 110 Spiny that waits first | `W4_SpinyWaits` | untried |
+| 140 Cat O' 9 Tails | `W4_Cat*` | whirls after the Kong, over edges too, as on the GBA; seen |
+| 146 King Zing's chase | `W4_*` in `objects_kingzing.asm` | only in Rambi Rumble; hurts who does not run, seen |
+| 212 King Zing | `KingZing_*` | won, without a hit too, and lost, seen; below |
+| 256, 257 grubs and drops in the combs | `W4_HoneyFace`, `W4_HoneyLarva` | one to a cell of the engine's grid where it has places left, seen |
+| honey (zones 21) | `W4_Honey`, `Kong_OnRope` | below |
 | what is left to get in a bonus room | `Dkc2_BonusRoom` | seen |
 | stars (room 71) | `objects_bananas.asm` | seen |
 
 
-Bonus rooms: each of World 1's ten (65, 66, 69, 70, 71, 73, 74, 76, 78, 79) was
+Bonus rooms of Worlds 3 and 4. "Won" is with the buttons alone, from the start of the room:
+
+| Won | Not won |
+|---|---|
+| 97, 98, 99, 102, 103, 104, 108 | 96, 105, 106: not yet; 101: 954 of its 1133 pixels done; 107: its Kremkoin can be reached; 100: not tried |
+| 109-119, 169, 170 (these two: the target) | 112 and 114 were won before their thorns were there |
+
+World 1's: each of the ten (65, 66, 69, 70, 71, 73, 74, 76, 78, 79) was
 won with the buttons alone and also left to run out of time. What to do is said by a
 picture before the room, as on the GBA (docs/shell.md, "Bonus rooms"); the clock starts
 when the room is on the screen.
@@ -148,6 +188,52 @@ frames per second while all five Klingers are on the screen.
 On a hanging rope he turns at once and goes hand over hand
 (`Kong_OnRope`, `dkc2/kongs_moves.asm`); climbing, jumping off and letting go are
 the first game's (`Player_OnRope`, bank $09).
+
+## Ways back
+
+Who comes back from a bonus or warp room is at the entry marker's own place; its parameters 4
+and 5 are where the camera begins. Most markers have a class 21 barrel around them, which
+holds him and breaks: the first game's third way in (`PLAYER_ENTRY` 3). Six of these barrels
+do not let him fall but shoot him to where there is ground (`launches.inc`, `Dkc2_Launch`). The
+same list says where he is an animal from there on (16, 25, 31, 47-49); one that walks is shot
+too, not steered until it lands. Animal Antics' bramble room (49) begins that way: Squitter
+flies over the thorns from (17, 613) to 101, on the GBA to 113. The ways into Slime Climb's bonus
+room 105 and the deck 168 lead to such barrels, too (`shot_in` in `objects_convert.py`). For the start
+of a level the fifth argument of `level` says so. All 96 ways were begun
+once without touching a button: nobody lands in a pit or a wall (in 28 he steps into a cart, which wants to be driven).
+
+## The carts
+
+`objects_cart.asm`. A cart follows the rails (terrain of its own kind, from the GBA's), jumps with its Kong,
+and is left at a gate or a barrel. The race of Rickety Race (`wRace`) has the GBA's rivals, start light and plus
+barrels. Both levels were driven from the start to the target with the buttons
+alone (Target Terror without being hit), at 59 frames per second on average, 42 at the lowest.
+
+Different from the GBA, because less is to be seen ahead: the Klanks throw from 104 pixels, and the second
+of them stands at (9020, 127).
+
+Not made: the rival's laugh at random moments, sparks, a star where carts meet, a colour for each
+rival. Known: with two carts and a Klank on one line sprites flicker (ten to a line).
+
+## Honey
+
+A Kong hangs on a wall of honey, climbs and jumps off it (`Kong_OnRope`, `KONG_HONEY_JUMP_X`). The walls are boxes in
+record 251 of a room (`W4_Honey`).
+
+## King Zing
+
+Path, order and the table by hits (`gKingZingHpTable`) are the GBA's. The same stretches of his path take 712 and
+180 frames, on the GBA 718 and 182. He was beaten from start to end without a single hit, by a search
+that only presses buttons.
+
+Different from the GBA, because of the smaller screen: a spine flies at $200 instead of $300, so that it needs
+as long from the edge to the middle, and he shoots only while he can be seen: from outside of
+the picture some reached the Kong 20 frames after they came into view. 57 frames per second on average, 42 at the lowest.
+
+## Kudgel
+
+Leaps, blows and the barrels are those of the GBA code (`objects_kudgel.asm`). The ground shakes who stands on it when he
+comes down. The Kremkoin ends the level as after Krow.
 
 ## Krow
 
@@ -296,6 +382,19 @@ Kongs costs a life. `wRaceTime` counts frames from the green light on; with fewe
 4800 a balloon comes down at the end where the GBA has a camera for the album.
 Squawks steered along the same path without touching anything needs 4080.
 
+## Barrels of the Lost World
+
+Fiery Furnace has a ceiling along the whole room that only barrels meet: the GBA takes
+it out of the Kong's collisions unless he is in one (`Diddy_Update`, room 45). It is a
+table here, a byte per 16 pixels (`steer.inc`), and no ground of the room.
+
+In Klobber Karnage two barrels roll to and fro along 1000 and 2150 pixels over the
+thorns, 1 pixel a frame, with no clock. A Zinger in their way hits the Kong in them,
+and his partner is in the barrel then; alone he is lost (seen at the same places on the
+GBA). So he has to leave for one of the barrels that hang above or below, wait there until
+the rolling one has passed the Zinger, and drop back into it. It rolls on while nobody sees
+it (`W7_BarrelStays`), as on the GBA.
+
 ## Lists
 
 `DKC2_LevelObjects_RoomNNN` holds DKC1's 8-byte records (index, state, x, y,
@@ -316,9 +415,9 @@ a bonus room's seconds, the number of enemies or stars to get, and what it asks 
 - From World 4 on each world has a module, `dkc2/tools/objects_world4.py` and so on, which says
   what its rooms are and places the classes the others do not have (head of `objects_convert.py`);
   its own files are `lists_4.inc` and so on.
-- Records 252 to 255 of a room (state $e0) are no objects: 252 what moves the Kong in all of it (wind to a
+- Records 251 to 255 of a room (state $e0) are no objects: 251 walls of honey, 252 what moves the Kong in all of it (wind to a
   side, updraughts or the rising floor: the first byte of its list, `WIND_*` in `wind.inc`), the bank of
-  its lists, what to win in a bonus room, its ropes. So a room has 252 objects at most.
+  its lists, what to win in a bonus room, its ropes. So a room has 250 objects at most.
 - Distances and speeds in the code are GBA numbers with `SCALED` after them;
   `scale.inc` has the size of the levels, now 1/1.
 
@@ -327,7 +426,7 @@ a bonus room's seconds, the number of enemies or stars to get, and what it asks 
 The engine sorts the objects of a level into cells: 15 for each 128 pixels of
 width, or 7 for each 128 x 128 in the rooms with a 64 x 64 map. The converter
 stops if there are more; the fullest cells have 6 of 15 and 4 of 7. A room has
-at most 253 objects.
+at most 250 objects.
 
 There are 32 slots. A placed object only appears while more than
 `DKC2_SPARE_SLOTS` (4) are free, and appears later otherwise. Objects go away
@@ -420,7 +519,7 @@ its height with DKC1's gravity.
 
 At some star barrels and entrances he is an animal from the start
 (`AnimalEntrances`): parameter 7 of the GBA's entry points and parameter 2 of
-its star barrels.
+its star barrels. On the ways back `launches.inc` says it.
 
 An animal that comes down on an enemy jumps again at once (`Dkc2_BounceAnimal`),
 Rambi and Rattly also from a red Zinger.
