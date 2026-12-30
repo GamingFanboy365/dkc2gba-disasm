@@ -222,7 +222,9 @@ rival. Known: with two carts and a Klank on one line sprites flicker (ten to a l
 
 A Kong sticks to a wall of honey (`Kong_OnRope`) and gets up it by jumping off and steering back. The jump is higher
 than on the GBA (`KONG_HONEY_JUMP`), because in the air he goes only $200 sideways and not $290: Hornet Hole's last
-one would be too far. The walls are boxes in record 251 of a room (`W4_Honey`).
+one would be too far. The walls are boxes in record 251 of a room (`W4_Honey`). In Parrot Chute
+Panic one gets to the third bonus room (30, at 144, 5414) on foot this way: up the left wall from patch to patch, then
+across to the patch under the shelf, seen.
 
 ## King Zing
 
