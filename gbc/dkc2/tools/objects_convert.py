@@ -656,6 +656,9 @@ class Converter:
                 coast += 5
         else:                                         # waits for the jump button
             rest, aim, coast, lock = p[11] * 2, p[12] * 2, p[13], p[14]
+            if p[11] < 0:                             # BarrelCannonData.aimFrom, aimTo: none, it stays as it is
+                rest = p[10] * 2
+                aim = rest if p[12] < 0 else aim
             turn, options = 7, 0
             if p[8] == 2:                             # swings between the two
                 options, turn = 0x40, max(1, p[9] // 16)
@@ -667,7 +670,12 @@ class Converter:
             elif p[8] == 3:                           # turns round and round with a Kong inside, p9 / 256 of a 16th a frame
                 rest = aim = p[10] * 2
                 options, turn = 0x20, round(p[9] / 16) & 255
-            if p[1] == 5:                             # moves along X with a Kong inside
+            if p[1] == 1:                             # moves along X all the time
+                options |= 0x03
+                v = speed(p[7])
+                move = [("obj_word", "OBJ_TARGET_XVEL", -v if p[2] else v), ("obj_word", "RANGE_MINUS", px(p[6])),
+                        ("obj_word", "RANGE_PLUS", px(p[4] - p[6]))]
+            elif p[1] == 5:                           # moves along X with a Kong inside
                 options |= 0x02
                 move = [("obj_word", "OBJ_TARGET_XVEL", speed(p[7])), ("obj_word", "RANGE_MINUS", 0),
                         ("obj_word", "RANGE_PLUS", px(p[4]))]
