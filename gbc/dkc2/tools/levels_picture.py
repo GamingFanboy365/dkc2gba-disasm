@@ -8,6 +8,7 @@ import pickle
 import numpy as np
 
 from sprites_lib import Gba
+from levels_plants import PLANT, PLANTS
 
 # What takes long is kept from one run to the next, by what goes in and the text of the functions that work on it
 CACHE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "build", "gen", "levels_cache")
@@ -309,11 +310,14 @@ def flat_picture(room):
         own[:a, :b] |= m
         if lay.priority < low and room.number not in ALL_BEHIND:
             front[:a, :b] |= m
-    for actor in room.actors:
-        for bank in SCENERY.get(actor["class"], ()):
+    scenery = [(a["class"], a["x"], a["y"]) for a in room.actors if a["class"] in SCENERY]
+    if room.number in PLANTS:
+        scenery = [a for a in scenery if a[0] != PLANT] + [(PLANT, x, y) for x, y in PLANTS[room.number]]
+    for kind, left, top in scenery:
+        for bank in SCENERY[kind]:
             colours = SPRITES.palette(SPRITES.bank(bank)[1])
             for (x, y), v in SPRITES.pixels(bank, 0, 0).items():
-                x, y = actor["x"] + x, actor["y"] + y
+                x, y = left + x, top + y
                 if 0 <= x < ww and 0 <= y < hh:
                     out[y, x], own[y, x] = [c * 255 // 31 for c in colours[v]], True
     return np.round(out / 255 * 31).astype(np.uint8), front, own

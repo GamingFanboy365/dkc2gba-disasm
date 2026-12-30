@@ -1367,11 +1367,13 @@ Kong_OnRope::
 	ld d, 1
 	ret
 
-; The plants of Krockhead Klamber are left with a whole jump, too, to one side (GBA: Diddy_StateClimbCattail), and so are
+; The plants of Krockhead Klamber and Mudhole Marsh are left with a whole jump, too, to one side (GBA: Diddy_StateClimbCattail), and so are
 ; the ropes of ghosts
 .climbs:
 	ld a, [wLevel]
 	cp $08
+	jr z, .whole_jump
+	cp $14
 	jr z, .whole_jump
 	ld hl, wObjects + OBJ_KIND
 	add hl, de

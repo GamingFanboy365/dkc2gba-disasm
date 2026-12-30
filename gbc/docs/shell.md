@@ -156,7 +156,7 @@ DK Coin is taken. So Wrinkly sells no saves, and her lines about them are left o
 * Title, file menu (start, copy, erase with a question, time and percentage), options (sound effects, music test, bonus).
 * The overview and all eight maps with Diddy's and Dixie's heads and walks, the shopkeepers, the copter; the way to the next
   place after a first clear; the Lost World with Klubba's toll.
-* Percentage, the end after K. Rool Duel and after Krocodile Kore.
+* Percentage, the end after K. Rool Duel and after Krocodile Kore, its names in the first game's menu letters (`LETTERS` in `shell_splash.py`).
 * Cranky (greeting, then one of the world's six hints with its level's name, by the GBA's own list), Wrinkly, Swanky,
   Funky (flight), Klubba (shop type 10), game over.
 * Of the first game's front end (banks `$F0`-`$FE`) the wheel of coins, Funky's Fishing and the high scores are used.

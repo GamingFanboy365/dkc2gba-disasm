@@ -9,6 +9,10 @@
 ; In a bonus room that asks for stars these are the stars (dkc2/objects_bonus.asm).
 DEF D2_LIST EQU $34
 
+; On the GBA a Kong's box is 30 pixels high, in the first game 20, and it takes bananas 16 pixels above it: the top row of
+; stars in Mudhole Marsh's second bonus room is as far up as a thrown partner gets that way.
+DEF BANANA_ABOVE EQU 23
+
 {BANANAS}::
 	call GetObjectScreenPos_Camera
 	field D2_LIST
@@ -50,6 +54,10 @@ DEF D2_LIST EQU $34
 	or a
 	ldh a, [hSpriteY]
 	jr z, .below_edge
+	; Up to 64 pixels above the screen, which is lower than the GBA's, they are not
+	; seen but can be taken: a partner is thrown that high.
+	cp -64
+	jr nc, .on_screen
 	add a, [hl]
 	jr nc, .off
 	jr .on_screen
@@ -67,6 +75,31 @@ DEF D2_LIST EQU $34
 	push bc
 	call Dkc2_GetPlayerHitbox ; hScratch: half width, half height, x, y
 	pop bc
+	; the partner takes them too, on the shoulders and thrown (GBA: Bananas_Draw
+	; has a box for each; here they take turns)
+	ld hl, wPlayer + OBJ_X
+	ld a, [wFrameCounter]
+	rrca
+	jr nc, .got_kong
+	ld a, [wKongTeam]
+	cp TEAM_ON
+	jr z, .partner
+	cp TEAM_THROWN
+	jr nz, .got_kong
+.partner:
+	ld a, [wKongPartner]
+	ld e, a
+	ld a, [wKongPartner + 1]
+	ld d, a
+	ld hl, wObjects + OBJ_X
+	add hl, de
+.got_kong:
+	ld a, [hl]
+	ldh [hTempX2], a
+	ld de, OBJ_Y - OBJ_X
+	add hl, de
+	ld a, [hl]
+	ldh [hScratch2], a
 	; box around the player in OAM coordinates, for the sprites' corners
 	ldh a, [hScratch]
 	add a, 8 + 4          ; a banana is touched from 8 px outside the box
@@ -74,7 +107,7 @@ DEF D2_LIST EQU $34
 	ldh a, [hCameraX]
 	add a, e
 	ld d, a               ; camera + half width
-	ld a, [wPlayer + OBJ_X]
+	ldh a, [hTempX2]
 	add a, 8
 	sub d
 	ldh [hTempX2], a      ; left edge
@@ -88,13 +121,14 @@ DEF D2_LIST EQU $34
 	add a, e
 	ld d, a
 	ldh a, [hScratch + 3]
-	ld hl, wPlayer + OBJ_Y
+	ld hl, hScratch2
 	add a, [hl]
-	add a, 16 - 8 + 2
+	add a, 16 - 8 + 2 - BANANA_ABOVE
 	sub d
 	ldh [hScratch2], a    ; top edge
 	ld a, e
 	add a, e
+	add a, BANANA_ABOVE
 	ldh [hScratch2 + 1], a ; height
 	pop hl
 	push bc
@@ -132,11 +166,11 @@ DEF D2_LIST EQU $34
 	ld h, a
 	ldh a, [hSpriteY + 1]
 	adc a, $00
-	jr nz, .skip
 	ld a, h
+	ldh [hTempY], a
+	jr nz, .above
 	cp $a0
 	jr nc, .skip
-	ldh [hTempY], a
 	ldh a, [hSpriteLayerFill]
 	bit 7, a
 	jr nz, .drawn         ; no room for more sprites
@@ -155,6 +189,11 @@ DEF D2_LIST EQU $34
 	ld [hli], a
 	ld a, l
 	ldh [hSpriteLayerFill], a
+	jr .drawn
+
+.above:
+	cp -64
+	jr c, .skip
 .drawn:
 	ldh a, [hTempX2]
 	ld l, a
