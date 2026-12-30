@@ -9,6 +9,11 @@ bonus room was won; places, ways and shops of its map were tried one by one.
 World 5: every level was played with the buttons only to its target, three of them in several runs; every bonus room was
 won, and its map was tried as that of World 4.
 
+World 6: every level was played with the buttons only from the start to the target with both Kongs unhurt, all but Toxic Tower
+in one piece; Castle Crush with Rambi from his barrel to the wall at 6202. Kerozene was beaten without a hit, in two runs.
+The bonus rooms were won; in 132 and 141, where there are no enemies, and through the wall at 3732 of Castle Crush
+the player could not be hurt during the trial. The ways were searched with saved states as those below.
+
 World 7 and the Lost World: every level and both fights with K. Rool were played with the buttons only from the start to
 the target, in runs that begin where the one before ended; the bonus rooms were won. The ways were searched with saved states, so this
 shows that there is a way, not how hard it is; no level was played in one piece. No way was found for Diddy alone through

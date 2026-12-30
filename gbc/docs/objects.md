@@ -109,7 +109,7 @@ full-size levels.
 | 203 Krow, 204 KrowEgg | `Dkc2_Krow*`, `Dkc2_Egg*` | won and lost from start to end, seen |
 | 205 Kleever, 206 KleeverFireball, 207 BossHook, 209 KleeverShard | `Dkc2_Kleever*` | won and lost from start to end, seen |
 | 208 KleeverPart, embers | `Dkc2_KleeverLava`, `Dkc2_KleeverEmbers` | lava splashes round the hand, spouts when he comes up; seen |
-| 197 Kerozene, 198-202 his hands, Kleevers, fire, the statues | `Dkc2_Kerozene*` | won and lost from start to end, seen; below |
+| 197 Kerozene, 198-202 his hands, Kleevers, fire, the statues | `Dkc2_Kerozene*` | won, also without losing a Kong, and lost from start to end, seen; below |
 | 80 SteerableBarrel | `W7_SteerBarrel*` | flies where the player wants for some seconds, then shoots; seen in Fiery Furnace |
 | 39 in Klobber Karnage | `W7_RideBarrel` | the two that roll on and on without a clock, below |
 | 161, 162 RollingTire and what lets them fall | `W7_Tire`, `W7_TireSpawner` | roll to the Kong, bounce, push and squeeze; who falls on one is thrown up; seen in Jungle Jinx |
@@ -481,6 +481,9 @@ climb 27 high. `objects_fair.py` lists every change:
   fall in the frame before (`Dkc2_TouchLevelTarget`).
 - The Squitter barrel in Toxic Tower has a wide box: the GBA's Squawks gets 5 pixels deeper into the slit
   before it.
+- In Windy Well four Zingers beside updraughts hang 16 pixels higher, one at 5041 and three at 1270: a floating
+  Kong's box is 25 high here, 16 on the GBA. Below the three one still has to be low at the right moments.
+- The floor of Castle Crush crushes a Kong whose head is inside of the ceiling, not one who only touches it.
 - A Klobber wakes at 96 pixels instead of 128, and Klinger only slides down
   while he can be seen.
 - Klobber Karnage's first pit (648-745) wants a jump out of a roll.
