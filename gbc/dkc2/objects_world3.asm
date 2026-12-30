@@ -1765,6 +1765,12 @@ W3_TurnBarrel::
 	jr z, .no_move
 	rst_farcall BarrelCannon_Move
 .no_move:
+	field CANNON_OPTIONS
+	bit 2, [hl]
+	jr nz, .rides
+	rst_farcall W7_RideBarrel
+	jp nz, NextObject
+.rides:
 	field CANNON_SPIN
 	bit 0, [hl]
 	jr nz, .turn_on ; about to shoot
