@@ -71,7 +71,7 @@ full-size levels.
 | 93 Zinger in a circle | `Dkc2_ZingerCircle` | seen |
 | 99 yellow Klobber | `Dkc2_KlobberSteals` | knocks out ten bananas, seen; they cannot be picked up again |
 | 100 black Klobber | `W6_KlobberTakesLife` | knocks out a life, a balloon that can be caught for two seconds; not the last life; seen |
-| 26 violet Squawks, 75 where he gives up | `Dkc2_Squawks`, `W5_SquawksTires` | sinks slowly and cannot rise, the way of Parrot Chute Panic, seen; that he flies off at 75 untried |
+| 26 violet Squawks, 75 where he gives up | `Dkc2_Squawks`, `W5_SquawksTires` | sinks slowly and cannot rise, the way of Parrot Chute Panic, and a Kong again below the marker, seen |
 | 74 GhostRope | `W5_GhostRope` | comes, can be climbed, blinks, goes; a whole jump to the side off it; seen |
 | 81 WindZone | `dkc2/wind.asm` | pushes a Kong who is in the air to a side, also one shot out of a barrel; leaves show it; seen |
 | 141, 142 Kutlass | `W3_Kutlass*` | runs at a Kong, strikes and is stuck with his swords in the ground for a while; 141 is teal; seen |
@@ -106,6 +106,7 @@ full-size levels.
 | 208 KleeverPart, embers | `Dkc2_KleeverLava`, `Dkc2_KleeverEmbers` | lava splashes round the hand, spouts when he comes up; seen |
 | 80 SteerableBarrel | `W7_SteerBarrel*` | flies where the player wants for some seconds, then shoots; seen in Fiery Furnace |
 | 161, 162 RollingTire and what lets them fall | `W7_Tire`, `W7_TireSpawner` | roll, bounce, push and squeeze; who falls on one is thrown up; seen in Jungle Jinx |
+| 147 Screech, 173 the camera behind his finish | `W7_Screech*`, `W7_RaceBalloon` | the race, won and lost by script, seen; below |
 | 211 K. Rool | `KRool_*` | below |
 | 260 what glows in Krocodile Kore | `KRool_Beam` | seen |
 | 265 AmbientCritter, 269 AmbientFlyer, 271 PathCritter | `Dkc2_Walker`, `Dkc2_Flyer`, `W5_Butterfly` | a spider, small birds and a butterfly that do nothing; the birds 32 lower than on the GBA, or they would pass above the screen; spider and birds seen |
@@ -196,7 +197,7 @@ The steps are those of `gKreepyKrowPhases`. Three hits with a barrel:
    it is beaten. After them he sweeps over the ground there and back, and the barrel breaks.
 2. After hits 1 and 2 he flies up to the next nest, hooks come down one by one, and the
    way up goes over hooks and ropes to a barrel that shoots. Meanwhile his eggs fall. Who has been in a nest and falls out of it is lost, both Kongs.
-3. After the third hit he is gone and the Kremkoin comes down.
+3. After the third hit he is gone and the Kremkoin comes down over the nest, or below it if the Kongs have jumped out.
 
 Different from the GBA, because of the smaller screen: he hovers 16 to 44 pixels lower, stops
 at x 50 and 200 instead of 15 and 235, and waits for the Kongs at the side of the nest, not above
@@ -234,6 +235,16 @@ other frame, as is the light, in two halves.
 
 To try a later round, put the address of the step before a label (`.ice`, `.red_gas`,
 `.violet_gas`, `.last_round`) into `KR_STEP` while he waits.
+
+## Screech
+
+He sits in the thorns until Squawks has him on the left part of the screen; then
+traffic lights come down, and at green he flies along his path (zone path 0 of room
+40, made into `screech.inc`) at 413/256 pixels a frame, 5362 frames in all. Squawks,
+with B held, does 576. Whoever comes to the end first gets the flag. A 2 for the
+Kongs costs a life. `wRaceTime` counts frames from the green light on; with fewer than
+4800 a balloon comes down at the end where the GBA has a camera for the album.
+Squawks steered along the same path without touching anything needs 4080.
 
 ## Lists
 
@@ -316,7 +327,8 @@ With more than 40 sprites in a frame the layers of sprites lose some in turn;
 Counters use DKC1's animal tokens: `wBananaCoins`, `wKremkoins`, `wDkCoins`,
 `wGoldenFeathers`. `wInvincible`, `wBonusRoom` and `wBonusLeft` are at $c33a-$c33d,
 `wKrowEggs` and `wKrowBeaten` at $c33e-$c33f (`wBonusStars` is another name for `wKrowEggs`,
-`wKleeverHooks` and `wKleeverOver` for these two).
+`wKleeverHooks` and `wKleeverOver` for these two; `wRaceTime`, `wKongFxTime` and `wKongFx` are others:
+the race, and the gas that has the Kong).
 Bits in the level's flags (`wBonusesFound`): 4-6 bonus rooms, 8-10 Kremkoins, 12
 the hero coin, 13 the Golden Feather.
 

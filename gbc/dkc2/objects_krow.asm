@@ -925,12 +925,35 @@ Dkc2_SpawnKudgelPrize::
 Dkc2_SpawnKreepyPrize::
 	call Dkc2_NewBossPrize
 	ret c
-	set_state Dkc2_KudgelPrize
+	set_state Dkc2_KreepyPrize
 	set_word OBJ_X, 131
 	field OBJ_Y
 	ldh a, [hCameraY]
 	ld [hl], a
 	ret
+
+; It comes down behind who has jumped out of the nest: there is no way back up.
+Dkc2_KreepyPrize::
+	ld hl, wPlayer + OBJ_Y
+	ld a, [hli]
+	sub LOW(224)
+	ld a, [hl]
+	sbc a, HIGH(224)
+	ld de, 136
+	jr c, .in_nest
+	ld de, 258
+.in_nest:
+	field OBJ_Y
+	ld a, [hli]
+	sub e
+	ld a, [hld]
+	sbc a, d
+	jp nc, Krow_Draw
+	inc [hl]
+	jp nz, Krow_Draw
+	inc hl
+	inc [hl]
+	jp Krow_Draw
 
 ; King Zing's: where the room has it
 Dkc2_SpawnKingZingPrize::

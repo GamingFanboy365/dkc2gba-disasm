@@ -3,6 +3,8 @@ as 240 x 160, and because the Kongs jump as in the first Game Boy Color game: 71
 123), from a hanging rope or hook as high and about 110 long, but from a rope they climb only 27 high.
 All numbers are GBA pixels. docs/objects.md has the rules behind it."""
 
+from levels_plants import PLANT, PLANTS
+
 # (room, class number, x, y on the GBA, what changes, why)
 # what changes: None: left out; x, y; "range": (length, start in it) of a patrol; "speed": 1/256 pixels a frame; "radius" of a circle;
 # "lock": frames after a shot from an arrow barrel in which the player cannot steer; "coast": frames that he flies straight on after it
@@ -30,6 +32,12 @@ CHANGES = [
                                       "farther away, a guess)"),
     (15, 92, 3216, 196, None, "circled over the Flitter at 3217. A GBA Kong jumps the 144 pixels between the plants over both, these must "
                               "bounce on the Flitter and were hit"),
+    # Screech's Sprint
+    (40, 152, 917, 1705, {"y": 1738}, "came only when the Kong jumped: its place is above the screen for who stands below it"),
+    # Mudhole Marsh: 97 to 136 pixels to the next thing to hold on to or to bounce on
+    (24, 114, 7672, 232, {"x": 7640}, "116 pixels from the ground, and out of sight"),
+    (24, 114, 7884, 235, {"x": 7816}, "one of two over 184 pixels, it was 136 from the ground"),
+    (24, 114, 8062, 182, {"x": 8016, "y": 205}, "one of two over 152 pixels, it was 98 from the ground"),
     # Rambi Rumble, the room where the Kongs become Rambi
     (166, 67, 121, 59, {"y": 92}, "the barrel hung above what a jump from the ground reaches"),
 ]
@@ -40,6 +48,16 @@ ADDED = [
     (15, 118, 0x1000, 1392, 258, (-1, 1, 1), "wider than these Kongs jump"),
     (15, 118, 0x1000, 2690, 258, (-1, 1, 1), "the same"),
     (17, 41, 0x1000, 275, 2300, (0, -1, -1), "Slime Climb's nets there are 74 pixels apart, which took a jump from the very last pixel"),
+    (24, 114, 0x10a0, 7890, 235, (-1, -1, 5), "the second one"),
+    (24, 114, 0x10a0, 8068, 205, (-1, -1, 5), "the second one"),
+    # Mudhole Marsh: hooks as at its beginning, where the GBA's Kongs jump all the way
+    (24, 41, 0x1000, 3156, 178, (0, -1, -1), "128 pixels"),
+    (24, 41, 0x1000, 3316, 196, (0, -1, -1), "112 pixels"),
+    (24, 41, 0x1000, 8972, 178, (0, -1, -1), "112 pixels"),
+    (24, 41, 0x1000, 9122, 188, (0, -1, -1), "348 pixels without ground: on the GBA one bounces on the barrels that the Kannon at 9430 shoots, but "
+                                             "nothing so far beyond the screen is awake here"),
+    (24, 41, 0x1000, 9219, 188, (0, -1, -1), "the same"),
+    (24, 41, 0x1000, 9316, 188, (0, -1, -1), "the same"),
 ]
 
 # bonus room: (seconds, why)
@@ -76,6 +94,8 @@ def changed(room, actors):
             assert cls == 38
             p[3] = what["lock"]
         out.append((cls, flags, what.get("x", x), what.get("y", y), tuple(p)))
+    if room in PLANTS:
+        out = [a for a in out if a[0] != PLANT] + [(PLANT, 0x1000, x, y, (-1, -1)) for x, y in PLANTS[room]]
     if changes:
         raise SystemExit("room %d: nothing placed at %s" % (room, sorted(changes)))
     return out + [a[1:6] for a in ADDED if a[0] == room]

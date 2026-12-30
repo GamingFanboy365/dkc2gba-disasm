@@ -524,6 +524,10 @@ Partner_Join::
 Partner_Mount:
 	partner_state Partner_OnShoulders
 	partner_anim KongAnim_Dkc2_OnShoulders_Diddy, KongAnim_Dkc2_OnShoulders_Dixie
+	; a throw took bit 1 away, and he could not leave while the others stand still
+	ld hl, wObjects + OBJ_FLAGS
+	add hl, bc
+	ld [hl], $13
 	ld a, TEAM_ON
 	ld [wKongTeam], a
 	ld a, KONG_HOLD_PARTNER

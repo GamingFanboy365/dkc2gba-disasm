@@ -722,6 +722,7 @@ Init_Chest::
 Init_Cannonball::
 	obj_include Init_Throwable
 	obj_byte D2_THROW, THROW_CANNONBALL
+	obj_byte D2_B, 1 ; flies as on the GBA: Dkc2_AfterThrow
 	obj_word OBJ_ANIM, OBJGFX_CANNONBALL_ANIM
 	obj_byte OBJ_PALETTE, OBJGFX_CANNONBALL_PAL
 	obj_end
