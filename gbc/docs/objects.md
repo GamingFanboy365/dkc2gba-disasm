@@ -77,10 +77,10 @@ full-size levels.
 | 74 GhostRope | `W5_GhostRope` | comes, can be climbed, blinks, goes; a whole jump to the side off it; seen |
 | 81 WindZone | `dkc2/wind.asm` | pushes a Kong who is in the air to a side, also one shot out of a barrel; leaves show it; seen |
 | 141, 142 Kutlass | `W3_Kutlass*` | runs at a Kong, strikes and is stuck with his swords in the ground for a while; 141 is teal; seen |
-| 177 HauntedHallGate | `W5_Gate` | two halves, one behind the cart and one in front; slows the cart, then fast on, and Kackle stays behind |
-| 181 Kackle | `W5_Kackle*` | hunts the cart; his clock is that of a bonus room (`BONUS_KACKLE`); at 0 he takes a Kong |
-| 182, 183 barrels with plus and minus | `W5_TouchClockBarrel` | add seconds to Kackle's clock, or take some |
-| 193-196 the carts of Haunted Hall | world 4's cart | `objects_world4.cart` |
+| 177 HauntedHallGate | `W5_Gate` | two halves, one behind the cart and one in front; slows the cart, then fast on, and Kackle stays behind; seen |
+| 181 Kackle | `W5_Kackle*` | hunts the cart; his clock is that of a bonus room (`BONUS_KACKLE`) and only runs while a Kong rides; at 0 he takes one, the other jumps onto the cart and has 15 seconds more; drawn in two halves after all others (`Kackle_Draw`), so that he and not the cart goes short of sprites; seen |
+| 182, 183 barrels with plus and minus | `W5_TouchClockBarrel` | add seconds to Kackle's clock, or take some; seen |
+| 193-196 the carts of Haunted Hall | world 4's cart | `objects_world4.cart`; when it rolls to the left (room 123) the Kong is at the right of the screen, so that he sees where he goes; uphill he is up to 32 pixels further in; seen |
 | 101 Kaboom | `Dkc2_Klobber*`, `Dkc2_KaboomExplodes` | explodes at a touch (which hurts) or a roll (which does not), stomped he can be carried and thrown as a TNT barrel, seen |
 | 49-56 DarkCover | - | left out: a dark picture over a hidden place |
 | 108, 109 Klampon | `Dkc2_Walker`, `Dkc2_TouchKlampon` | stomped; his jaws hurt a rolling Kong, seen |
@@ -327,7 +327,13 @@ There are 32 slots. A placed object only appears while more than
 
 Sending a picture's tiles takes a line of the screen per tile, which is most of
 the time a crowded frame needs. A picture that is drawn again in the same frame
-(steam jets, Zingers, hooks) uses the tiles already sent (`objects_draw.inc`).
+(steam jets, Zingers, hooks) uses the tiles already sent (`objects_draw.inc`). Nor
+is one sent that this VRAM bank got at the same place of the order two frames ago:
+each bank has a list of 24 pictures (`SENT_TILES`, $c6a0 and $c7a0, the ends of
+the sprite layers' pages). Whoever writes tiles for sprites to VRAM in another
+way while a level goes on calls `Dkc2_ForgetTiles`. Steps of the game in 20
+frames, with and without the list: Haunted Hall 19.1 and 17.6 (at worst 14 and 10), two
+Kutlass at (5330, 215) in Gusty Glade 18.1 and 12.9, Bramble Blast 19.7 and 19.5.
 
 Frame rate: measured by standing beside the objects of rooms 1-11. Nearly all
 places run at 60; the lowest found were 30 for a moment in
@@ -348,6 +354,8 @@ climb 27 high. `objects_fair.py` lists every change:
 - What a barrel shoots up goes as high as on the GBA, though the first game's gravity is stronger: it flies on longer first.
 - Hooks stand where they do on the GBA; their jumps can be made. A hook catches at up to 54 pixels, but
   not a Kong less than 8 below it (`HOOK_NEAR`), so that he gets from one to a row above.
+- Haunted Hall's last ride is as short of time as the GBA's: 12 seconds and 22 more from barrels for a way of
+  about 40. It was done with both Kongs, with nearly every plus barrel; else Kackle takes one.
 - A level target is hit on its plate, 32 pixels left of its pole; how hard counts by the speed of the
   fall in the frame before (`Dkc2_TouchLevelTarget`).
 - The Squitter barrel in Toxic Tower has a wide box: the GBA's Squawks gets 5 pixels deeper into the slit
@@ -368,7 +376,7 @@ With more than 40 sprites in a frame the layers of sprites lose some in turn;
 
 Counters use DKC1's animal tokens: `wBananaCoins`, `wKremkoins`, `wDkCoins`,
 `wGoldenFeathers`. `wInvincible`, `wBonusRoom` and `wBonusLeft` are at $c33a-$c33d,
-`wKrowEggs` and `wKrowBeaten` at $c33e-$c33f (`wBonusStars` is another name for `wKrowEggs`,
+`wKrowEggs` and `wKrowBeaten` at $c33e-$c33f (`wBonusStars` and `wKackleAdded` are other names for `wKrowEggs`,
 `wKleeverHooks` and `wKleeverOver` for these two; `wRaceTime`, `wKongFxTime` and `wKongFx` are others:
 the race, and the gas that has the Kong).
 Bits in the level's flags (`wBonusesFound`): 4-6 bonus rooms, 8-10 Kremkoins, 12
