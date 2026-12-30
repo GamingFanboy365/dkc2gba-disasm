@@ -3138,6 +3138,11 @@ ENDC
 	cp $28
 	ld de, Anim_PlayerEnguarde_1
 	jr z, .set_animal_anim
+IF DEF(DKC2)
+	cp $48 ; Squawks
+	ld de, Anim_Dkc2_Squawks_Fly
+	jr z, .set_animal_anim
+ENDC
 	ld de, Anim_PlayerWinky_1
 .set_animal_anim:
 	ld hl, wPlayer + OBJ_ANIM

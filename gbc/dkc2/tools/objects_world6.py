@@ -8,8 +8,6 @@ LISTS_BANK, BANANAS = 0xC5, "Dkc2_Bananas_World6"
 
 OTHERS = {166: "where the rising floor of Castle Crush changes its speed: files()"}
 
-ANIMALS = {0: "$08", 1: "ANIMAL_RATTLY", 2: "$28", 3: "ANIMAL_SQUAWKS", 5: "ANIMAL_SQUITTER"}
-
 
 def place(conv, cls, name, right, flags, x, y, p):
     if cls in (82, 165):
@@ -18,8 +16,6 @@ def place(conv, cls, name, right, flags, x, y, p):
         conv.way(name, x, y + 20, "Init_Wall", p[0], p[1])
     elif cls == 84:
         conv.add(name, x, y, "ObjInit_BananaBunch_6", bank_0e=True)
-    elif cls == 67:
-        conv.add(name, x, y, "Init_RattlyBarrel", ("obj_byte", "D2_B", ANIMALS[p[0]]), *conv.look(right))
     elif cls == 130:
         conv.add(name, x, y, "Init_PuftupSwims", *conv.patrol(x, y, right, p[4], ("range", p[2], p[3])), ("obj_byte", "D2_B", p[5]),
                  *((("obj_word", "OBJ_ANIM", "OBJGFX_PUFTUP_INFLATE"),) if right == bool(p[5]) else ()), *conv.look(right))

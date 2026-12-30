@@ -91,6 +91,14 @@ full-size levels.
 | 163, 164 HotAirBalloon, steam | `Dkc2_Balloon`, `Dkc2_Steam` | rises over steam, sinks without, is pushed by the Kong, seen |
 | 167 Clapper | `Dkc2_Clapper*` | throws the Kong back and cools the water, seen |
 | 23 Rattly, 24 Enguarde, 27 Squitter | `Dkc2_AnimalWaits` | wait without a crate; after a bonus room the Kong is on foot again (a guess), seen |
+| 67 AnimalBarrel | `Dkc2_TouchAnimal`, `Dkc2_AnimalOpens` | turns the Kong into its animal, also when he is another one already, seen: Rattly, Squawks, Squitter in Toxic Tower, Enguarde |
+| 39 RotatableBarrel | `turning_barrel` in the converter | barrel cannons that turn, by themselves (37) or with LEFT and RIGHT (141), seen |
+| 47, 48, 76 BreakableWall | as 57, 58 and 78 | broken with a cannonball or barrel, seen in Windy Well |
+| 82 WindUpdraft | `dkc2/wind.asm`, `Kong_UpdateFloat` | carries a floating Kong up, seen in 34, 134, 135 |
+| 84 BananaBunch | DKC1's bunch | seen |
+| 130 Puftup, 136, 138 Shuri | `Init_PuftupSwims`, `Init_Shuri`, `W6_FollowPath` | seen in Arctic Abyss |
+| 165 CastleFloor, 166 | `dkc2/castle_floor.asm` | moves the height `wFloorY`; the ground for it is the levels' part |
+| 259 DecorFlame, 270 AmbientFlyer | `Init_Torch`, `Init_Moth` | torches and moths, where the cells have a place left, seen |
 | 65 NoAnimalSign | `Dkc2_NoAnimalSign` | the animal goes, a prize comes (balloon, bunch), seen for Squitter, Rambi, Squawks |
 | 168 message scroll | - | missing |
 | 203 Krow, 204 KrowEgg | `Dkc2_Krow*`, `Dkc2_Egg*` | won and lost from start to end, seen |
@@ -247,7 +255,8 @@ a bonus room's seconds, the number of enemies or stars to get, and what it asks 
 - From World 4 on each world has a module, `dkc2/tools/objects_world4.py` and so on, which says
   what its rooms are and places the classes the others do not have (head of `objects_convert.py`);
   its own files are `lists_4.inc` and so on.
-- Records 252 to 255 of a room (state $e0) are no objects: its wind (`wind.inc`), the bank of
+- Records 252 to 255 of a room (state $e0) are no objects: 252 what moves the Kong in all of it (wind to a
+  side, updraughts or the rising floor: the first byte of its list, `WIND_*` in `wind.inc`), the bank of
   its lists, what to win in a bonus room, its ropes. So a room has 252 objects at most.
 - Distances and speeds in the code are GBA numbers with `SCALED` after them;
   `scale.inc` has the size of the levels, now 1/1.
@@ -283,8 +292,13 @@ climb 27 high. `objects_fair.py` lists every change:
 - No enemy walks where the way on leads down from out of sight.
 - The Zinger of room 120, too, that a chest breaks on is 30 pixels lower, and room 121 has 12
   seconds instead of 10.
-- Hooks stand where they do on the GBA; their jumps can be made.
 - What a barrel shoots up goes as high as on the GBA, though the first game's gravity is stronger: it flies on longer first.
+- Hooks stand where they do on the GBA; their jumps can be made. A hook catches at up to 54 pixels, but
+  not a Kong less than 8 below it (`HOOK_NEAR`), so that he gets from one to a row above.
+- A level target is hit on its plate, 32 pixels left of its pole; how hard counts by the speed of the
+  fall in the frame before (`Dkc2_TouchLevelTarget`).
+- The Squitter barrel in Toxic Tower has a wide box: the GBA's Squawks gets 5 pixels deeper into the slit
+  before it.
 - A Klobber wakes at 96 pixels instead of 128, and Klinger only slides down
   while he can be seen.
 - The Zinger in room 73 that the chests break on hangs 30 pixels lower, and room
