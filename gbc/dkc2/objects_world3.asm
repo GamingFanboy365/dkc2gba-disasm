@@ -1751,6 +1751,11 @@ W3_TouchTurnBarrel::
 	ld [hl], a
 	set_byte CANNON_TICKS, 60
 	set_byte CANNON_SPIN, 0
+	; it may still have been on its way back from the last shot: by other steps than BARREL_TURNS
+	field OBJ_ANIM_WORD
+	ld a, [hl]
+	and -BARREL_TURNS & $ff
+	ld [hl], a
 	field CANNON_OPTIONS
 	bit 1, [hl]
 	jr z, .stays

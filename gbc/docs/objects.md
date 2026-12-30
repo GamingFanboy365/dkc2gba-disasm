@@ -108,6 +108,7 @@ full-size levels.
 | 208 KleeverPart, embers | `Dkc2_KleeverLava`, `Dkc2_KleeverEmbers` | lava splashes round the hand, spouts when he comes up; seen |
 | 197 Kerozene, 198-202 his hands, Kleevers, fire, the statues | `Dkc2_Kerozene*` | won and lost from start to end, seen; below |
 | 80 SteerableBarrel | `W7_SteerBarrel*` | flies where the player wants for some seconds, then shoots; seen in Fiery Furnace |
+| 39 in Klobber Karnage | `W7_RideBarrel` | the two that roll on and on without a clock, below |
 | 161, 162 RollingTire and what lets them fall | `W7_Tire`, `W7_TireSpawner` | roll, bounce, push and squeeze; who falls on one is thrown up; seen in Jungle Jinx |
 | 147 Screech, 173 the camera behind his finish | `W7_Screech*`, `W7_RaceBalloon` | the race, won and lost by script, seen; below |
 | 211 K. Rool | `KRool_*` | below |
@@ -295,6 +296,19 @@ with B held, does 576. Whoever comes to the end first gets the flag. A 2 for the
 Kongs costs a life. `wRaceTime` counts frames from the green light on; with fewer than
 4800 a balloon comes down at the end where the GBA has a camera for the album.
 Squawks steered along the same path without touching anything needs 4080.
+
+## Barrels of the Lost World
+
+Fiery Furnace has a ceiling along the whole room that only barrels meet: the GBA takes
+it out of the Kong's collisions unless he is in one (`Diddy_Update`, room 45). It is a
+table here, a byte per 16 pixels (`steer.inc`), and no ground of the room.
+
+In Klobber Karnage two barrels roll to and fro along 1000 and 2150 pixels over the
+thorns, 1 pixel a frame, with no clock. A Zinger in their way hits the Kong in them,
+and his partner is in the barrel then; alone he is lost (seen at the same places on the
+GBA). So he has to leave for one of the barrels that hang above or below, wait there until
+the rolling one has passed the Zinger, and drop back into it. It rolls on while nobody sees
+it (`W7_BarrelStays`), as on the GBA.
 
 ## Lists
 
