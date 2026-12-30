@@ -603,6 +603,7 @@ Water_UpdatePlayer:
 	ld a, [wPlayer + PLAYER_ANIMAL]
 	or a
 	ret nz ; he stays on the ground
+.on_foot:
 	ld hl, .can_dive
 .next_handler:
 	ld a, [hli]
