@@ -220,7 +220,8 @@ rival. Known: with two carts and a Klank on one line sprites flicker (ten to a l
 
 ## Honey
 
-A Kong hangs on a wall of honey, climbs and jumps off it (`Kong_OnRope`, `KONG_HONEY_JUMP_X`). The walls are boxes in
+A Kong hangs on a wall of honey and jumps off it (`Kong_OnRope`), higher than on the GBA (`KONG_HONEY_JUMP`),
+because in the air he goes only $200 sideways and not $290: Hornet Hole's last jump would be too far. The walls are boxes in
 record 251 of a room (`W4_Honey`).
 
 ## King Zing

@@ -92,6 +92,7 @@ DEF KONG_CLIMB_BRAKE EQU $40
 DEF KONG_ROPE_DELAY EQU $0A ; frames until the same rope can be caught again
 DEF KONG_ROPE_JUMP_X EQU $540 ; sideways off any rope
 DEF KONG_HONEY_JUMP_X EQU $180 ; off a wall with honey
+DEF KONG_HONEY_JUMP EQU $780 ; higher than on the GBA, for there he then goes $290 sideways. Hornet Hole's last jump needs it
 
 ; Thrown back by something he can't hurt; no steering until he lands
 DEF KONG_RECOIL_X EQU $200
