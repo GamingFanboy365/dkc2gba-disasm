@@ -289,7 +289,8 @@ its own.
 Rattle Battle has a glaring yellow-green sky and sea on the GBA, and Rattly is
 yellow and green. There his outline and shading keep him apart from them; with
 three colours he was hard to see. `dkc2/tools/room_light.py` makes the sky and the
-sea a deep green and the ship a little paler. It works on the finished palettes
+sea a deep green and the ship a little paler, in its bonus rooms, too, and on the
+last deck of Glimmer's Galleon, which has their palettes. It works on the finished palettes
 (`build/gen/room_palettes.inc`), so a change needs no new conversion; another
 room is one line in its table `LIGHT`.
 
