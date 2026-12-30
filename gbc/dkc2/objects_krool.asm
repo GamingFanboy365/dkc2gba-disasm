@@ -249,6 +249,7 @@ KRool_Airship:
 	kr Wait, 60
 	kr Show, 0
 
+.ice: ; these names are for trying things out
 	kr NextA
 	kr Wait, 30
 	kr Shoot, SHOT_ICE + 1, 432, 35
@@ -270,6 +271,7 @@ KRool_Airship:
 	kr NextB
 	kr Hit, 0, 1152
 
+.red_gas:
 	kr NextA
 	kr_across
 	kr Wait, 15
@@ -287,6 +289,7 @@ KRool_Airship:
 	kr NextB
 	kr Hit, 0, 1152
 
+.violet_gas:
 	kr NextA
 	kr_across
 	kr Wait, 15
@@ -304,6 +307,7 @@ KRool_Airship:
 	kr Vacuum, 240, 672
 	kr GunJammed, 0
 	kr Wait, 30
+.last_round:
 	kr Vacuum, 240, 672
 	kr GunJammed, 1
 	kr Show, 0
