@@ -391,12 +391,12 @@ Dkc2_Krow::
 	jp NextObject
 
 Dkc2_KrowEnter::
+	call Krow_LoadHead
 	call Krow_Fly
 	jr nc, Krow_Draw
 	set_byte D2_TIMER, 60
 	set_state Dkc2_KrowWait
 Krow_Draw:
-	call Krow_LoadHead
 	call AnimateObject
 	jp NextObject
 
@@ -930,6 +930,15 @@ Dkc2_SpawnKreepyPrize::
 	field OBJ_Y
 	ldh a, [hCameraY]
 	ld [hl], a
+	ret
+
+; King Zing's: where the room has it
+Dkc2_SpawnKingZingPrize::
+	call Dkc2_NewBossPrize
+	ret c
+	set_state Dkc2_KrowOver
+	set_word OBJ_X, 235
+	set_word OBJ_Y, 344
 	ret
 
 Dkc2_KudgelPrize::
