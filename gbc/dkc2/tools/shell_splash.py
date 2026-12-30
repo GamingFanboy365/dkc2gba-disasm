@@ -21,7 +21,35 @@ LINE_Y = 106, 122                                       # top of the letters, wh
 # begins. Inside, edge and shadow are the colours 2, 3 and 1 there.
 LETTERS = {"F": (28, 1, 41), "Y": (28, 1, 67), "C": (28, 0, 41), "D": (28, 0, 64), "K": (28, 6, 56), "A": (28, 2, 107),
            "H": (28, 2, 56), "N": (28, 6, 102), "E": (28, 6, 110), "S": (28, 2, 49), "R": (28, 2, 28), "L": (28, 5, 56),
-           "O": (20, 1, 68), "T": (28, 3, 85), "I": (72, 3, 53), "M": (72, 3, 57), "!": (87, 2, 109)}
+           "O": (20, 1, 68), "T": (28, 3, 85), "I": (72, 3, 53), "M": (72, 3, 57), "!": (87, 2, 109),
+           # and for the names in the end (shell_end.py)
+           "B": (20, 1, 61), "G": (30, 4, 30), "J": (81, 3, 91), "P": (20, 6, 81), "U": (20, 1, 85), "V": (20, 5, 74),
+           "W": (30, 2, 57), "Z": (88, 4, 71), "Q": (93, 4, 87), "'": (29, 6, 97), ".": (89, 7, 53), "-": (20, 2, 85)}
+# two that it does not have, drawn in its manner
+DRAWN = {"&": """
+.ooo...
+ooooo..
+oo.oo..
+ooooo..
+.ooo...
+oooo.oo
+oo.oooo
+oo..oo.
+ooooooo
+.ooo.oo
+""", "9": """
+.oooo.
+oooooo
+oo..oo
+oo..oo
+oooooo
+.ooooo
+....oo
+oo..oo
+oooooo
+.oooo.
+"""}
+TOP = 3                                                 # the first line of a letter's inside
 NARROWER = {"H": 4, "T": 6}                             # a column that is left out: the inside is at most 7 wide
 SPACE = 5
 COIN, STAR = (294, 3), (296, 0)                         # animation banks and scripts
@@ -81,6 +109,8 @@ def picture(rom, n):
 
 def inside(base, ch):
     """The pixels {(x, y)} of a letter without its edge"""
+    if ch in DRAWN:
+        return {(x, y) for y, row in enumerate(DRAWN[ch].split()) for x, c in enumerate(row) if c == "o"}
     sheet, line, left = LETTERS[ch]
     m, _, tiles = base.picture(sheet)
     b = base.at(m[0], m[1] + 40 * line, 40)
@@ -94,8 +124,9 @@ def inside(base, ch):
             todo -= new
         if min(x for x, _ in part) == left:
             out |= part
-    top, cut = min(y for _, y in out), NARROWER.get(ch, 99)
-    return {(x - left - (x - left > cut), y - top) for x, y in out if x - left != cut}
+    assert out, ch
+    cut = NARROWER.get(ch, 99)
+    return {(x - left - (x - left > cut), y - TOP) for x, y in out if x - left != cut}
 
 
 def letter(base, ch, last):

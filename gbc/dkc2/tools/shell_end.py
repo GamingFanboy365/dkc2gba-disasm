@@ -1,4 +1,4 @@
-"""The end: still pictures like the first game's, with the GBA's rooms, sprites, names and letters.
+"""The end: still pictures like the first game's, with the GBA's rooms, sprites and names, and the first game's menu letters.
 
 After K. Rool Duel the Kongs find Donkey Kong in the Flying Krock, K. Rool calls from his lair and Cranky has his say; then
 the cast of characters by the GBA's own list. After Krocodile Kore: Donkey Kong Island, and the island goes down.
@@ -10,7 +10,7 @@ from PIL import Image, ImageChops, ImageFilter
 import shell_gba
 import shell_screen as sc
 from shell_shops import HEIGHT, MAX_TILES
-from shell_splash import shrink
+from shell_splash import SPACE, letter, shrink
 from shell_title import screen_map
 
 OUTLINE = 16, 8, 8
@@ -86,42 +86,19 @@ def put(img, cover, im, middle, foot):
     cover.paste(255, (0, 0), mask)
 
 
-# The menu font has no "&": drawn here in its manner. Its core in red above and dark red below, then yellow all round
-AMPERSAND = """
-..........
-..........
-...##.....
-..#..#....
-..#..#....
-...##.....
-..##..#...
-.#..#.#...
-.#...#....
-.#..###...
-..##..#...
-"""
+LETTER_COLOURS = {1: (0, 0, 0), 2: (248, 0, 0), 3: (248, 248, 0)}      # shadow, inside, edge
 
 
-def ampersand(rom, img, x, y):
-    core = {(i, j) for j, row in enumerate(AMPERSAND.split()) for i, c in enumerate(row) if c == "#"}
-    for i, j in sorted((i + dx, j + dy) for i, j in core for dx in (-1, 0, 1) for dy in (-1, 0, 1)):
-        img.putpixel((x + i, y + j + 2), shell_gba.YELLOW)
-    for i, j in core:
-        img.putpixel((x + i, y + j + 2), shell_gba.RED if j < 7 else shell_gba.DARK_RED)
-    return x + 9
-
-
-def write(rom, img, y, text):
-    """The GBA's red and yellow capitals. It has no apostrophe in them: a comma, higher up"""
+def write(base, img, y, text):
+    """The first game's menu letters, as before the bonus rooms"""
     text = text.upper()
-    x = (160 - sum(9 if c == "&" else shell_gba.menu_glyph(rom, "," if c == "'" else c)[1] for c in text)) // 2
-    for c in text:
-        if c == "&":
-            x = ampersand(rom, img, x, y)
-        elif c == "'":
-            x = shell_gba.draw_menu_text(rom, img, x, y - 11, ",")
-        else:
-            x = shell_gba.draw_menu_text(rom, img, x, y, c)
+    row = [None if c == " " else letter(base, c, text[i + 1:i + 2] in ("", " ")) for i, c in enumerate(text)]
+    x = (160 - sum(q[1] if q else SPACE for q in row)) // 2
+    for q in row:
+        if q:
+            for j, i in np.argwhere(q[0]):
+                img.putpixel((int(x + i), int(y + j)), LETTER_COLOURS[q[0][j, i]])
+        x += q[1] if q else SPACE
 
 
 def fit(img, cover, max_tiles=512, letters=0, sprites=12):
@@ -133,13 +110,13 @@ def fit(img, cover, max_tiles=512, letters=0, sprites=12):
     return s
 
 
-def page(rom, names, sky, scene, numbers, sprites):
+def page(rom, base, names, sky, scene, numbers, sprites):
     img, cover = scenery(rom, sky, *scene), Image.new("L", (160, 144))
     for what, mirrored, middle, foot in sprites:
         im = sprite(rom, what)
         put(img, cover, im.transpose(Image.FLIP_LEFT_RIGHT) if mirrored else im, middle, foot)
     for i, n in enumerate(numbers):
-        write(rom, img, 4 + i * LINE + (4 if i else 0), names[n])
+        write(base, img, 4 + i * LINE + (4 if i else 0), names[n])
     return img, cover, 1 + (4 + len(numbers) * LINE + 4) // 8
 
 
@@ -166,7 +143,7 @@ def scene(rom, room, x, y, sprites):
     return img, cover
 
 
-def sunset(rom):
+def sunset(rom, base):
     """The Kongs look on as Krocodile Isle goes down, up to its middle in the sea"""
     img = shell_gba.room_picture(rom, SUNSET).convert("RGB")
     isle, _ = shell_gba.sprite_frame(rom, 385)
@@ -175,23 +152,23 @@ def sunset(rom):
     img.paste(dusk, (44, HORIZON - 74), isle)
     out = sc.prepare(img.crop((27, 0, 240, 192)), (160, 144), gamma=1.1, saturation=1.1)
     words, black = Image.new("RGB", out.size), Image.new("RGB", out.size)
-    write(rom, words, 6, "The End")
+    write(base, words, 6, "The End")
     mask = ImageChops.difference(words, black).convert("L").point(lambda v: 255 if v else 0)
     out.paste(OUTLINE, (0, 0), mask.filter(ImageFilter.MaxFilter(3)))
     out.paste(words, (0, 0), mask)
     return out, mask
 
 
-def build(rom, strings, out):
+def build(rom, base, strings, out):
     """strings: the GBA's texts by number"""
     made, shots = {}, []
     for i, row in enumerate(PAGES):
-        img, cover, letters = page(rom, strings, *row)
+        img, cover, letters = page(rom, base, strings, *row)
         shots.append(("ShellEnd_Page%d" % i, "end_page%d" % i, img, fit(img, cover, letters=letters), bytes(64)))
     for name, row in SCENES.items():
         img, cover = scene(rom, *row)
         shots.append(("ShellEnd_%s" % name.capitalize(), "end_" + name, img, fit(img, cover, MAX_TILES, sprites=50), GREYS))
-    img, cover = sunset(rom)
+    img, cover = sunset(rom, base)
     shots.append(("ShellEnd_Sunset", "end_sunset", img, fit(img, cover), bytes(64)))
     rows, room = ["; Made by dkc2/tools/shell_end.py: do not commit", "DEF SHELL_END_PAGES EQU %d" % len(PAGES)], dict(BANKS)
     share = {b: [] for b in BANKS}
