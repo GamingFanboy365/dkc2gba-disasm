@@ -136,7 +136,7 @@ full-size levels.
 | 184, 186 Klanks in carts | `objects_cart.asm`, `objects_rails.asm` | drive; 186 throw barrels at the places 187, seen |
 | 185 rivals, 189 start light, 190 plus barrel | `objects_rails.asm` | the race of Rickety Race, seen from start to end |
 | 178 gate, 179 tick and cross barrels, 180 light | `objects_rails.asm` | Target Terror, seen: groups 0, 1 and 8 |
-| 59, 60, 77 BreakableWall | as 57 | 59 broken by Rambi's supercharge from (1500, 1618), seen; 60 and 77 untried |
+| 59, 60, 77 BreakableWall | as 57 | 59 broken by Rambi's supercharge from (1500, 1618) and with a crate (30), 77 with a barrel (27), 60 with a Kannon's ball (31), seen; below |
 | 9 ExtraLifeBalloon | DKC1's | in place |
 | 21 ReturnBarrel | DKC1's third way into a level, `Dkc2_Launch` | below, "Ways back"; seen |
 | 79 ExitRoomWarp | `Dkc2_TouchOpenWay` | the ends of Target Terror and Rickety Race, seen |
@@ -528,7 +528,10 @@ its prize. In the first game SELECT did it.
 
 Supercharge (`Rambi_Charge`): SELECT held for 51 frames, as in Donkey Kong Land 2, he runs on the spot; let go, he storms
 ahead at $0380, the GBA's speed, over enemies and also through a jump, until a wall stops him or the other direction
-is pressed. Breakable walls (`Dkc2_TouchWall`) give way to this alone, or to something thrown, as on the GBA. His gallop is
+is pressed. Breakable walls (`Dkc2_TouchWall`) give way to this alone, or to something thrown, as on the GBA: chest,
+crate, barrel, cannonball and a Kannon's ball, but not Squitter's web or Squawks's egg. In Web Woods a Kannon stands far
+to the right of either wall (6819 for the one at 6106, 8453 for 7833): one goes back beside its ball, which flies on as
+long as it is near the screen, until it strikes the wall. Played as Squitter, both. His gallop is
 a script of the first game that it plays nowhere (`Anim_Unused_3`). Played: the second bonus room of Pirate Panic.
 
 Enguarde's dash (`Enguarde_Charge`): SELECT held for 36 frames without a direction, he draws back; let go, he shoots

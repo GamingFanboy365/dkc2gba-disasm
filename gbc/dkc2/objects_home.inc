@@ -119,11 +119,18 @@ Dkc2_BackToBank:
 
 ; A carried or thrown object looks for enemies to hit (as Barrel_Thrown does).
 Dkc2_CheckThrownContact::
+	ld e, $24
+	jr Dkc2_CheckContact
+
+; Kannon's ball looks for walls to break only.
+Dkc2_CheckWallContact::
+	ld e, WALL_CONTACT
+Dkc2_CheckContact:
 	ld a, [$4000]
 	push af
 	ld a, $09
 	ld [rROMB0], a
-	ld a, $24
+	ld a, e
 	call CheckPlayerContact
 	jr Dkc2_BackToBank
 
