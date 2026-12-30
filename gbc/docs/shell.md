@@ -28,6 +28,7 @@ LEFT Krow's Nest.
 | files, copy, erase, options | the first game's front end (`src/bank_f1.asm`), `shell_mode*.asm`/`.inc` | `shell_mode.py` |
 | world maps | bank 5 with tables from `maps.inc`, `shell_map.asm`, `shell_map_sprites.inc` | `shell_maps.py` |
 | shops, game over | `shell_shop.asm`, `Shop_Update` | `shell_shops.py` |
+| the end | `shell_end.asm`, `.inc`, `Flow_Ending` | `shell_end.py` |
 | names and shop lines | bank `$10` | `shell_text.py` |
 | GBA rooms, sprites, menu font | | `shell_gba.py` |
 | picture to GBC screen | `Shell_LoadScreenMap`, `Shell_LoadScreenTiles`, `LoadScreen` | `shell_screen.py` |
@@ -69,15 +70,28 @@ that another source (such as the SNES version's maps) can be put in later withou
 gives the crop, the width and the places in the order in which they open. The picture fills the screen, and the
 name stands over it as in the first game (`NAME_LINES`: other sprites begin below it). A place is a `WorldMapLocations` entry; type 6, the first game's Crosshair Cranky, is a world that is not open yet.
 
-**Donkey Kong Land 2's maps.** With `baserom_dkl2.gb` in place `DKL2_MAPS` puts that game's Gangplank Galleon and Crocodile
-Isle (its lower 18 rows; the engine scrolls sideways only) in place of the GBA's pictures. `shell_dkl2.py` reads them: the
-tiles are Huffman codes with the tree at `$3d00`, the tile maps are steps from one tile number to the next. The game shows
-its tiles inverted (`BGP` `$1b`; `SetBgPalette` turns that round again on a Super Game Boy), so colour 0 is black. The
-colours are ours: sky and sea are filled in from the edges, the rest is wood, rope, rock, green or lava by areas drawn over
-the picture, in hues after the GBA's maps. `fit` then looks for the eight best sets of four of these colours, without mixing
-any. Icons are set so that no more than ten sprites share a line. Krem Cauldron is that game's own mix of two worlds, so
-Crocodile Cauldron and Krem Quay keep the GBA pictures. Its other maps (Krazy Kremland, Gloomy Gulch, K. Rool's Keep, the Lost World, the
-Flying Krock) can follow with their worlds; three of them are higher than the screen.
+**Which levels are open.** `OPEN` in `shell_open.py` lists the levels that are made. The others stand on their map but are
+shut, the way ends at the first of them, and a world whose first level is not in the list is shut on the overview.
+`make dkc2 SHELL_OPEN=all` opens everything.
+
+**Large maps.** A picture may have up to 32 x 32 tiles; the map moves in both directions with the Kong.
+
+**Donkey Kong Land 2's maps.** With `baserom_dkl2.gb` in place `DKL2_MAPS` puts that game's pictures in place of the GBA's:
+the overview, World 1 and Worlds 4 to 8. `shell_dkl2.py` reads them: the tiles are Huffman codes with the tree at `$3d00`,
+the tile maps are steps from one tile number to the next. The game shows its tiles inverted (`BGP` `$1b`; `SetBgPalette`
+turns that round again on a Super Game Boy), so colour 0 is black. The colours are ours: `PICTURES` fills sky and sea from
+the edges and gives the rest its material by areas drawn over the picture, in hues after the GBA's maps (rooms 56 to 63).
+`fit` then looks for the eight best sets of four of these colours, without mixing any. Icons are set so that no more than
+ten sprites share a line; with the Kong beside an icon it can be a few more. Krem Cauldron is that game's own mix of two
+worlds, so Crocodile Cauldron and Krem Quay keep the GBA pictures.
+
+**The Lost World.** Its map is a ring (`ring`, `round_ways`): each level appears when its world's toll is paid, the ways walk
+past those that are missing (`WorldMap_NextStep`), and Krocodile Kore comes when the five others and K. Rool Duel are
+cleared. The place "Leave" goes back to the kiosk one came from.
+
+**Klubba's toll.** As on the GBA he lets the Kongs into one level of the Lost World in each of Worlds 2 to 6, for 15
+Kremkoins each (`ShellKlubba_Toll`, `_Offer`, `_Answer`). What is left is the Kremkoins found less 15 for each toll paid.
+While the level behind his kiosk is not in `OPEN` he says that the Lost World is not open yet.
 
 **The GBA's maps in few colours.** Scaled to a third, the GBA pictures are full of grain, and they looked busy beside the
 others. A row with `areas` is painted anew (`shell_paint.py`): `snap` takes the grain out, sharpens the edges and gives each
@@ -91,6 +105,16 @@ and the level cleared after that; the name is then red. A gold coin follows when
 **Icons.** Diddy's head and walk, Cranky, Funky and the Kremling on the maps are the first game's, from the player's DKC
 GBC ROM. Dixie and Wrinkly are Diddy's face, blinking and talking as Diddy does, under a second layer of sprites with
 beret, hair (Dixie's lock at the cheek too) or glasses; Swanky and Klubba are drawn whole. The drawings are in `shell_icons.py`, as letters for pixels.
+
+**The end.** `Dkc2_MarkLevelCleared` sets bit 4 of `wMapFlags` for K. Rool Duel and Krocodile Kore; after the level
+`ShellEnd_Start` picks the script (`src/bank_0d.asm`). Both end on the title.
+
+* After K. Rool Duel: Donkey Kong in the Flying Krock, K. Rool in his lair, Cranky, then the cast of characters: sixteen
+  pictures like those of the first game's ending, with the GBA's names, sprites, rooms and song. `PAGES` lists them.
+* After Krocodile Kore: the shore of Donkey Kong Island with K. Rool's ship and Funky, then the sunset with THE END.
+
+The scenes with a text box are shops with a number of their own (`END_*` in `wLevel`). The pictures lie in banks `$46` to
+`$4E`, where the first game's were.
 
 **Shopkeepers.** Swanky stands in the picture as on the GBA, and so do Wrinkly and Klubba without Donkey Kong Land 2 (`LAYERS`, `POSE`).
 The GBA mirrors who stands at the right (bit 0 of the placement's flags), so that he looks at the Kong who comes in. `shell_shops.py` puts a dark line around
@@ -116,19 +140,24 @@ Shop lines are wrapped to pages of three lines of 18 letters, names to lines of 
 
 **Saves.** The layout is the first game's. `Save_Checksum` starts from another number (`$d2c2`), so a save of the first
 game counts as damaged and its files come up empty. The first game keeps no coins, so ours lie beside it: `sCoins` (`$b500`,
-$40 bytes for each file: a byte per level with the Kremkoins in bits 0-2 and the DK coin in bit 4, then a checksum) and a
+$40 bytes for each file: a byte per level with the Kremkoins in bits 0-2 and the DK coin in bit 4, `COINS_PAID` with a bit
+for each toll paid, `COINS_KIOSK` with the world of the kiosk one came through, then a checksum) and a
 copy at `sCoinsCopy` (`$b600`). They are written when a coin is taken, read by `Dkc2_InitGame`, copied with the file by
 `Dkc2_CopyFile`. A file without a cleared level starts with none.
+**Percentage.** `Dkc2_CountCompletion` counts as the GBA does: 4 points for a level, 8 for a boss or a level of the Lost
+World, 1 for each Kremkoin, DK coin and golden feather, 15 more for Krocodile Kore; a quarter of the sum is shown, 102% at
+most.
 The game saves by itself, as the first game does: when a level is cleared or a boss beaten, and when a Kremkoin or
 DK Coin is taken. So Wrinkly sells no saves, and her lines about them are left out; she says that it saves and teaches (`LESSONS`).
 
 ## Done
 
 * Title, file menu (start, copy, erase with a question, time and percentage), options (sound effects, music test, bonus).
-* Overview, World 1, World 2 (Crocodile Cauldron) and World 3 (Krem Quay) with Diddy's and Dixie's heads and walks, the shopkeepers, the copter; the way to the next place
-  after a first clear; World 4 is shown as not open.
+* The overview and all eight maps with Diddy's and Dixie's heads and walks, the shopkeepers, the copter; the way to the next
+  place after a first clear; the Lost World with Klubba's toll.
+* Percentage, the end after K. Rool Duel and after Krocodile Kore.
 * Cranky (greeting, then one of the world's six hints with its level's name, by the GBA's own list), Wrinkly, Swanky,
-  Funky (flight), Klubba (shop type 10; he only talks), game over.
+  Funky (flight), Klubba (shop type 10), game over.
 * Of the first game's front end (banks `$F0`-`$FE`) the wheel of coins, Funky's Fishing and the high scores are used.
   Crosshair Cranky, stickers, printer and link cannot be reached.
 
@@ -136,11 +165,8 @@ DK Coin is taken. So Wrinkly sells no saves, and her lines about them are left o
 
 * More games on the bonus ring: Bag a Bug and Expresso Racing (no Crosshair Cranky). The coin that leads to it is in the
   options because the ring of files is full: 90 steps and the memory for a ring allow six coins.
-* Worlds 4 to 7. The rows of `MAPS`, their names, Cranky's hints (text groups 9 to 13) and the world's type in map 0 are
-  what has to be added.
-* Klubba takes no Kremkoins yet (they are counted and saved), and there is no Lost World.
 * Swanky has no quiz, Cranky no coins, and Wrinkly's homework (the scrapbook) and Funky's missions are missing. Nothing costs coins.
 * Swanky doesn't move: he is part of the picture. So are Klubba and Wrinkly without `baserom_dkl2.gb`.
 * The scrapbook: Wrinkly's homework, with pages like the first game's sticker album.
-* The percentage is still counted over all of the first game's levels, so Worlds 1 to 3 stay far below 100.
-* The ending is still the first game's; nothing leads to it. The songs are chosen by the first game's numbers.
+* Of the GBA's ending: the flight of the Krock and its fall into the sea, what moves in the other scenes, Cranky's Video
+  Game Heroes with what he says about them, and the staff's names.
