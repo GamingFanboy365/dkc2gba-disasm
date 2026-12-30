@@ -648,7 +648,7 @@ Just within the limits, so a place to look at first when the hooks work:
 
 - `levels_check.py` on all 143 rooms, with thorns, poison and backdrops in: no wrong tile. Room 39 is drawn by Kerozene's code, so the tool
   names all of its tiles there. The heights that differ are the merged terrain types, a few slopes, and places where the tool drops him beside thorns.
-  After that the sky of the fair changed and the banks were laid out anew; the changed rooms 21, 23, 113, 115, 169, 170 and 41 were checked again.
+  Checked again on all rooms after the last conversion, with the thorns' outline corrected and floor and ice in.
 - Thorns: hurt from above, from the side and from below in rooms 22 and 44, with one Kong and with two; from above at five places each in 18, 22 and 40.
 - Room 18 can be done from the start to its target by the barrels with thorns hurting, with buttons only. A script searched
   from barrel to barrel, going on from states saved on the way. On the way to the last but one barrel the enemies did not
