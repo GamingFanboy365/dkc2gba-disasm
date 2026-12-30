@@ -417,6 +417,13 @@ Squawks only with what they shoot. Speeds are the GBA's (`Diddy_StateSquitter*`,
 `_StateRattly*`, `_StateSquawks`); Squitter's jump has
 its height with DKC1's gravity.
 
+At some star barrels and entrances he is an animal from the start
+(`AnimalEntrances`): parameter 7 of the GBA's entry points and parameter 2 of
+its star barrels.
+
+An animal that comes down on an enemy jumps again at once (`Dkc2_BounceAnimal`),
+Rambi and Rattly also from a red Zinger.
+
 Rattly's jumps are those of Donkey Kong Land 2 (its `JumpControl`, `RattlySuperCrouch` and the bounce just before `05:4ff5`), measured
 there frame by frame: he rises at one speed as long as A is held, 13 frames at
 most, and an enemy throws him up 101 pixels, or 120 with A held. In a jump he
