@@ -32,6 +32,7 @@ from actors import class_table                        # noqa: E402
 from common import ROM_BASE, load, u16                # noqa: E402
 from decompress import Archive                        # noqa: E402
 from levels import REC_SIZE, find_table               # noqa: E402
+import objects_thorns                                  # noqa: E402
 from objects_fair import KROCKHEADS_STAY, SECONDS, changed                  # noqa: E402
 
 SCALE = 1                                             # size of the levels: main() reads it from the levels part's files
@@ -54,7 +55,7 @@ FLAG_BONUS, FLAG_KREMKOIN, FLAG_DK_COIN, FLAG_FEATHER = 4, 8, 12, 13
 
 # at most this many objects in one cell of the engine's grid, and in a level
 SPREAD = 80                     # spread_bananas: so far at most, or it would come and go with the wrong part of the view
-CELL_TALL, CELL_WIDE, MOST = 7, 15, 250              # 251 to 255 are the honey, the wind, the bank of the lists, the bonus room and the ropes
+CELL_TALL, CELL_WIDE, MOST = 7, 15, 249              # 250 to 255 are the thorns, the honey, the wind, the bank of the lists, the bonus room and the ropes
 
 # These are placed by their tops, on which one stands: so far above their place on the GBA
 KROCKHEAD_TOP, BALLOON_TOP = 6, 24
@@ -156,7 +157,7 @@ class Room:
 
     def read_zones(self, rom, i):
         """Polygons of the ground and the rope zones"""
-        self.solids, self.decks, self.ropes, self.stuck, self.honey = [], [], [], [], []
+        self.solids, self.decks, self.ropes, self.stuck, self.honey, self.thorns = [], [], [], [], [], []
         x = rom.ar.load(5, i)
         recs, p = [], 2
         for _ in range(u16(x, 0)):
@@ -179,6 +180,8 @@ class Room:
                 self.ropes.append((kind, r[8], points))
             elif kind == 21:                                         # honey
                 self.honey.append(points)
+            elif kind == 20:
+                self.thorns.append(points)
             elif kind == 25:                                         # a skull cart does not jump here
                 self.stuck.append((min(x for x, _ in points), max(x for x, _ in points)))
 
@@ -998,6 +1001,8 @@ def main():
         c = Converter(Room(rom, n), level)
         c.room.tall = levels[n]["vertical_map"]
         c.run()
+        if c.room.thorns:
+            c.extra.append("\tdb $fa, DKC2_ROPES_STATE\n\tdw 0, 0, ThornsAt_Room%03d" % n)
         fullest, most = c.check()
         write(c, out, records if n in WORLDS_1_2 else world_records[WORLD_OF[n]] if n in WORLD_OF else records3,
               world_lists.get(WORLD_OF.get(n), lists))
@@ -1012,6 +1017,7 @@ def main():
         report += ["  " + r for r in c.report]
     write_lists(lists, out, more)
     os.makedirs(dest, exist_ok=True)
+    report += objects_thorns.files({n: c.room for n, c in done.items()}, {n: levels[n]["size"] for n in done}, dest)
     with open(os.path.join(dest, "levels.inc"), "w") as f:
         f.write("\n".join(out) + "\n")
     with open(os.path.join(dest, "lists.inc"), "w") as f:

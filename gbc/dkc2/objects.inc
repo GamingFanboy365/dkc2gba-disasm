@@ -162,6 +162,7 @@ DEF KIND_BOSSHOOK EQU $12
 DEF KIND_HOOK EQU $14
 ; of the honey on the walls (Dkc2_RopeReady, Kong_OnRope)
 DEF KIND_HONEY EQU $15
+DEF KIND_THORNS EQU $16
 DEF HONEY_LIST EQU $2e ; (word) fields of that object: the room's list,
 DEF HONEY_X    EQU $30 ; (word) where the Kong stands in it,
 DEF HONEY_AWAY EQU $32 ; the direction to press for a jump off the wall,
