@@ -1056,6 +1056,7 @@ DEF KLOAK_SPINY      EQU 5
 DEF KLOAK_CLICKCLACK EQU 6
 DEF KLOAK_CANNONBALL EQU 7 ; chests
 DEF KLOAK_BALLOON    EQU 8
+DEF KLOAK_KABOOM     EQU 9
 
 ; steps: number, value
 DEF KLOAK_IDLE       EQU 0  ; frames
@@ -1113,6 +1114,8 @@ W3_KloakPath12::
 	db KLOAK_IDLE, 30, KLOAK_THROW, KLOAK_SPINY, KLOAK_IDLE, 30, KLOAK_LEAVEUP, 0
 W3_KloakPath13::
 	db KLOAK_IDLE, 10, KLOAK_THROW, KLOAK_ROLLER, KLOAK_IDLE, 10, KLOAK_LEAVEUP, 0
+W3_KloakPath14::
+	db KLOAK_IDLE, 10, KLOAK_THROW, KLOAK_KABOOM, KLOAK_GONE, 0, KLOAK_IDLE, 10, KLOAK_LEAVEUP, 0
 
 ; Waits unseen until its place is in view: the GBA's screen is larger.
 W3_Kloak::
@@ -1511,6 +1514,7 @@ ENDM
 	kloak_thing Init_ClickClack
 	kloak_thing Init_KloakChestCannonball
 	kloak_thing Init_KloakChestBalloon
+	kloak_thing Init_Kaboom
 
 ; Fields of the things while they are held and fly
 DEF THROWN_KIND EQU $3a
@@ -1569,6 +1573,9 @@ W3_KloakThrown::
 	jr z, .becomes_clickclack
 	cp KLOAK_SPINY
 	jr z, .becomes_clickclack ; walks as well
+	cp KLOAK_KABOOM
+	ld hl, ObjInit_KloakThing_Kaboom
+	jr z, .becomes
 	; a chest
 	ld hl, ObjInit_KloakThing_Chest
 	jr .becomes
@@ -1657,6 +1664,16 @@ ObjInit_KloakThing_ClickClack:
 	obj_word OBJ_TARGET_YVEL, $07ff
 	obj_word D2_A, $0100
 	obj_byte OBJ_COLLISION, $04
+	obj_end
+
+ObjInit_KloakThing_Kaboom: ; in his barrel
+	obj_include ObjInit_KloakThing
+	obj_handler Dkc2_KlobberBarrel
+	obj_word OBJ_XACCEL, $0030
+	obj_word OBJ_YACCEL, $0080
+	obj_word OBJ_TARGET_YVEL, $07ff
+	obj_byte D2_TIMER, 1
+	obj_byte OBJ_COLLISION, $08
 	obj_end
 
 ObjInit_KloakThing_Chest:
