@@ -36,6 +36,7 @@ CHANGES = [
     (24, 114, 7672, 232, {"x": 7640}, "116 pixels from the ground, and out of sight"),
     (24, 114, 7884, 235, {"x": 7816}, "one of two over 184 pixels, it was 136 from the ground"),
     (24, 114, 8062, 182, {"x": 8016, "y": 205}, "one of two over 152 pixels, it was 98 from the ground"),
+    (24, 89, 6123, 185, {"x": 6076}, "a Zinger on the very edge of the bank, and 74 pixels of mud behind it: over both it was 122"),
     # Rickety Race, its end
     (170, 41, 18, 86, {"x": 54, "y": 100}, "a jump does not reach 120 pixels up, and the jump from it ended 36 pixels before the plate"),
     # Screech's Sprint
