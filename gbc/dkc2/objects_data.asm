@@ -587,6 +587,15 @@ Init_Kleever::
 	obj_byte $3a, $ff ; KL_LAYOUT
 	obj_end
 
+; Kerozene, from the start of the level on (dkc2/objects_kerozene.asm). He is not
+; made of sprites.
+Init_Kerozene::
+	obj_byte OBJ_FLAGS, $01
+	obj_handler Dkc2_Kerozene
+	obj_touch Dkc2_TouchKerozene
+	obj_byte OBJ_HITBOX, HITBOX_DKC2_KEROZENE
+	obj_end
+
 ; Kudgel, from the start of the level on (dkc2/objects_kudgel.asm)
 Init_Kudgel::
 	obj_byte OBJ_FLAGS, $11
