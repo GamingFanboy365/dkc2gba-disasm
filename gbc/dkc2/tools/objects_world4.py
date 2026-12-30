@@ -9,19 +9,46 @@ OTHER_ROOMS = (166, 169, 170)
 NO_JUMPS = {21: 0x313E, 23: 0x4650, 28: 0x40D5, 124: 0x0E1A, 113: 0x0938, 122: 0x0B7C, 115: 0x05DC, 123: 0x04B0}
 
 
-def cart(conv, cls, name, x, y):
+def cart(conv, cls, name, x, y, base=None):
     """World 5's too: Init_SkullCart193 and so on"""
     more = [("obj_word", "CART2_LAST", conv.px(NO_JUMPS[conv.room.n]))] if conv.room.n in NO_JUMPS else []
     # one such zone a cart, the next ahead of it
     zones = sorted((a, b) for a, b in conv.room.stuck if b > x)
     if zones:
         more += [("obj_word", "CART2_STUCK_FROM", conv.px(zones[0][0])), ("obj_word", "CART2_STUCK_TO", conv.px(zones[0][1]))]
-    conv.add(name, x, y, "Init_SkullCart%d" % cls, *more)
+    conv.add(name, x, y, base or "Init_SkullCart%d" % cls, *more)
 
 
 def place(conv, cls, name, right, flags, x, y, p):
+    def all_of(c):                                    # their X
+        return sorted((e[2] for e in conv.room.actors if e[0] == c))
+
     if cls in (174, 175, 176):
-        cart(conv, cls, name, x, y)
+        cart(conv, cls, name, x, y, "Init_SkullCartStarts" if cls == 175 and x == all_of(cls)[0] else None)
+    elif cls == 178:
+        # down (or up) from the start, as the barrel of its group says
+        kind = next((q[1] for c, _, _, _, q in conv.room.actors if c == 179 and q[2] == p[1]), 0)
+        conv.add(name, x, y, "Init_CartGate", ("obj_byte", "D2_B", p[1] & 0xFF), ("obj_byte", "D2_B + 1", int(kind != 0)))
+    elif cls == 179:
+        conv.add(name, x, y, "Init_TickBarrel" if p[1] else "Init_CrossBarrel", ("obj_byte", "D2_B", p[2]))
+    elif cls == 180:
+        kind = next((q[1] for c, _, _, _, q in conv.room.actors if c == 179 and q[2] == p[1]), 0)
+        conv.add(name, x, y, "Init_TargetLight", ("obj_byte", "D2_B", p[1] & 0xFF), ("obj_byte", "D2_B + 1", int(kind != 0)))
+    elif cls == 185:
+        conv.add(name, x, y, "Init_Rival", ("obj_byte", "RIVAL_NUMBER", all_of(185).index(x)), ("obj_word", "RIVAL_END", conv.px(conv.width)))
+    elif cls == 186:                                  # throws a barrel at each class 187 before the next of his kind
+        end = min((v for v in all_of(186) if v > x), default=1 << 15)
+        at = [v for v in all_of(187) if x < v < end]
+        assert len(at) <= 2
+        if conv.room.n == 21 and x == 8997:        # its rail comes down from above the screen: only objects
+            x, y = 9020, 127                          # near the screen are made, so it starts further down
+        conv.add(name, x, y, "Init_Thrower", *(("obj_word", "THROW_AT + %d" % (2 * i), conv.px(v)) for i, v in enumerate(at)))
+    elif cls == 187:
+        pass
+    elif cls == 189:
+        conv.add(name, x, y, "Init_StartLight")
+    elif cls in (190, 191):
+        conv.add(name, x, y, "Init_PlusBarrel", *((("obj_word", "D2_A", "-$0300"),) if cls == 191 else ()))
     elif cls == 184:
         v = p[0] if right else -p[0]
         conv.add(name, x, y, "Init_KlankCart", *(("obj_word", f, v) for f in ("CART2_MAX", "CART2_CRUISE", "CART2_SPEED")), *conv.look(right))

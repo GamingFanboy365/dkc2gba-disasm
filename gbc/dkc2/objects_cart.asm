@@ -45,7 +45,7 @@ Cart_Slopes:
 	db 9, 126, 223, 8
 
 ; de = row of Cart_Slopes for the ground under the object bc
-Cart_GetSlope:
+Cart_GetSlope::
 	field OBJ_TERRAIN_B
 	ld a, [hl]
 	and $0f
@@ -199,7 +199,7 @@ Cart_Follow:
 	ret
 
 ; carry = bc < de, both signed
-Cart_IsLess:
+Cart_IsLess::
 	ld a, b
 	xor $80
 	push hl
@@ -217,7 +217,7 @@ Cart_IsLess:
 ; After a step: puts the object bc on the rail that is up to 16 pixels above or
 ; below it, sets bit 0 of OBJ_CONTACT; clears it if there is none.
 ; GBA: SkullCart_SnapToTrack
-Cart_Snap:
+Cart_Snap::
 	field OBJ_Y
 	ld a, [hl]
 	sub 16
@@ -278,7 +278,7 @@ Cart_Snap:
 	; fallthrough
 
 ; e = what the object bc falls faster by in a frame
-Cart_SetGravity:
+Cart_SetGravity::
 	field OBJ_YACCEL
 	ld a, e
 	ld [hli], a
@@ -351,6 +351,10 @@ Cart_DixieFrames:
 	frames_of CartDixie
 Cart_KlankFrames:
 	frames_of CartKlank
+	; how he throws (Rail_ThrowPictures)
+	FOR N, 1, 14
+		dw Frame_Dkc2_CartKlank_Throw_{d:N}
+	ENDR
 
 ; ---------------------------------------------------------------------------
 ; A cart without a rider
@@ -376,7 +380,7 @@ Cart_Waits::
 
 ; The eye of the skull and a Klank's skin have the palette of a Kutlass's skin,
 ; which stays for the room once it is loaded.
-Cart_LoadGreen:
+Cart_LoadGreen::
 	ld a, [wSecondPalette]
 	or a
 	ret nz
@@ -389,7 +393,7 @@ Cart_LoadGreen:
 	jp FreeObjPalette
 
 ; It shows how the ground lies.
-Cart_ShowSlope:
+Cart_ShowSlope::
 	call Cart_GetSlope
 	inc de
 	inc de
@@ -488,16 +492,6 @@ Cart_Touch::
 ; With a Kong in it. bc = 0, the player; called by Player_Cart in bank $09.
 ; GBA: SkullCart_StateRide, _StateFall, _StateJump, _LaunchRider
 
-; hl = field \1 of the cart
-MACRO cart_field
-	ld a, [wPlayer + PLAYER_HELD_OBJECT]
-	add a, LOW(wObjects + (\1))
-	ld l, a
-	ld a, [wPlayer + PLAYER_HELD_OBJECT + 1]
-	adc a, HIGH(wObjects + (\1))
-	ld h, a
-ENDM
-
 Cart_Ride::
 	ld hl, wPlayer + OBJ_OAM_ATTR
 	res 5, [hl]
@@ -505,6 +499,9 @@ Cart_Ride::
 	ld [wPlayer + OBJ_HITBOX], a
 	ld a, $14 ; the first game's place for it on the screen
 	ld [wCameraPlayerX], a
+	cart_field CART2_AIR
+	bit CART2_BACK_BIT, [hl]
+	jp nz, Cart_RollsBack
 	call Cart_Jumps
 	jp c, Cart_JumpOut
 	ld a, [wPlayer + OBJ_CONTACT]
@@ -521,6 +518,7 @@ Cart_Ride::
 	call ApplyVelocity
 	rst_farcall Player_ClampToLevel
 	call Cart_Snap
+.rolled:
 	call Cart_GetSlope
 	inc de
 	inc de
@@ -583,6 +581,32 @@ Cart_Ride::
 .got_kong:
 	jp Cart_SetFrame
 
+; A gate threw it back: it soon rolls on. GBA: SkullCart_StateLaunch
+Cart_RollsBack:
+	ld hl, wPlayer + OBJ_XVEL
+	ld a, [hli]
+	ld d, [hl]
+	add a, CART2_BACK_ACCEL
+	ld e, a
+	jr nc, .got_speed
+	inc d
+.got_speed:
+	push bc
+	ld bc, CART2_BACK_SPEED
+	call Cart_IsLess
+	pop bc
+	jr nc, .set
+	ld de, CART2_BACK_SPEED
+	cart_field CART2_AIR
+	res CART2_BACK_BIT, [hl]
+.set:
+	call W4_SetXVel
+	ld de, 0
+	call W4_SetYVel
+	call ApplyVelocity
+	rst_farcall Player_ClampToLevel
+	jp Cart_Ride.rolled
+
 ; Rickety Race: LEFT and RIGHT brake and speed up; what is reached stays, up to
 ; $2ff. GBA: SkullCart_StateRide, class 175
 Cart_Push:
@@ -595,6 +619,13 @@ Cart_Push:
 	ret
 
 Cart_Steer:
+	cart_field CART2_HOW
+	bit CART2_START_BIT, [hl]
+	jr z, .steer
+	ld a, [wRace]
+	or a
+	ret z
+.steer:
 	cart_field CART2_SPEED
 	ld a, [hli]
 	ld d, [hl]
@@ -809,7 +840,7 @@ Cart_RollsAway::
 	jp NextObject
 
 ; The cart bc on its own, on its rail or in the air
-Cart_Roll:
+Cart_Roll::
 	field OBJ_CONTACT
 	bit 0, [hl]
 	jr z, .in_air
@@ -842,14 +873,17 @@ Cart_Roll:
 
 Cart_Klank::
 	call Cart_LoadGreen
+	call Cart_AddRider
+	set_state Cart_KlankRides
+	jp NextObject
+
+; Gives the cart bc a Klank; without a slot it stays empty.
+Cart_AddRider::
 	push bc
 	ld d, b
 	ld e, c
 	call AllocObject
-	jr nc, .got_rider
-	pop bc
-	jp Cart_KlankRides ; no slot: a cart of its own
-.got_rider:
+	jr c, .none
 	ld hl, wObjects + CART2_RIDER
 	add hl, de
 	ld a, c
@@ -857,9 +891,9 @@ Cart_Klank::
 	ld [hl], b
 	ld hl, .rider
 	call InitObject
+.none:
 	pop bc
-	set_state Cart_KlankRides
-	jp NextObject
+	ret
 
 .rider:
 	obj_byte OBJ_LAYER, $02
@@ -883,7 +917,7 @@ Cart_TouchKlank::
 
 ; The cart bc goes on without support and falls; its Klank flies out of it.
 ; GBA: SkullCartB_StateDefeated, Klank_Update
-Cart_DefeatKlank:
+Cart_DefeatKlank::
 	ld hl, wBonusLeft
 	ld a, [hl]
 	or a
@@ -935,7 +969,7 @@ Cart_Falls::
 	jp NextObject
 
 ; With the cart bc its Klank is gone, whose slot has no handler to see to that.
-Cart_DeleteRider:
+Cart_DeleteRider::
 	push bc
 	field CART2_RIDER
 	ld a, [hli]
@@ -947,7 +981,7 @@ Cart_DeleteRider:
 	ret
 
 ; The Klank of the cart bc, a slot without a handler, is shown where it is.
-Cart_DrawRider:
+Cart_DrawRider::
 	field CART2_RIDER
 	ld a, [hli]
 	or [hl]
