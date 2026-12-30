@@ -487,6 +487,7 @@ climb 27 high. `objects_fair.py` lists every change:
 - Jungle Jinx's falling tyres begin no further than 248 pixels from the view's left edge and 56 above it, since an object
   lives no further away: on the GBA they come from up to 1200. They fall as long as the Kong is before them, and he needs
   them to get up the ledges at 5306, 7610 and 7711, which are 77 to 98 pixels high.
+  One that falls into a pit whose far edge is higher than itself drops out of the picture (`W7_TireInPit`).
 - Jungle Jinx's thorns at 698-790 take a jump from the last 13 pixels before them.
 - Screech's Sprint has a hook over the thorns before Squawks's barrel. Its bonus room (158) is Dixie's: 142 pixels from
   one piece of deck to the next, below thorns that a full jump touches. A DK Barrel hangs at its beginning.
