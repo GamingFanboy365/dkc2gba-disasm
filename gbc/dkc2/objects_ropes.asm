@@ -369,9 +369,31 @@ Dkc2_ClimbRopeHeld::
 	rr e ; half as far
 	call Dkc2_LookBeside
 	call Dkc2_FindHangRope
+	jr c, .hang
+	; also a little above or below: the zones of the GBA are 12 pixels high, the entries here 7
+	ld hl, wPlayer + OBJ_Y
+	ld de, 3
+	call Dkc2_LookLower
+	call Dkc2_FindHangRope
+	jr c, .hang
+	ld hl, wPlayer + OBJ_Y
+	ld de, -3
+	call Dkc2_LookLower
+	call Dkc2_FindHangRope
 	jp nc, NextObject
+.hang:
 	call Dkc2_HoldHangRope
 	jp NextObject
+
+; hTempY = [hl] + de
+Dkc2_LookLower:
+	ld a, [hli]
+	add a, e
+	ldh [hTempY], a
+	ld a, [hl]
+	adc a, d
+	ldh [hTempY + 1], a
+	ret
 
 ; The way the Kong is to go: de = -ROPE_STEP or ROPE_STEP. No carry = none: the pad is not
 ; held or he is still turning. Which way he looks says nothing here: on a rope

@@ -31,6 +31,10 @@ Dkc2_TouchItem::
 	call Dkc2_IsFlagSet
 	jp nz, DeleteObjectForGood
 .count:
+	call .count_item
+	jp DeleteObjectForGood
+
+.count_item:
 	field D2_A
 	ld a, [hl]
 	push af
@@ -56,8 +60,7 @@ Dkc2_TouchItem::
 	call Dkc2_SaveCoins
 	field D2_A
 	ld a, [hl]
-	call Dkc2_ShowCoins
-	jp DeleteObjectForGood
+	jp Dkc2_ShowCoins
 
 Dkc2_ItemSounds:
 	db OBJGFX_SFX_COIN, OBJGFX_SFX_KREMKOIN, OBJGFX_SFX_KREMKOIN, OBJGFX_SFX_COIN
@@ -362,6 +365,10 @@ DEF TARGET_CHILD  EQU D2_B      ; (word) slot of the prize
 DEF TARGET_HOME_Y EQU $30       ; (word) where the plate lies
 DEF PRIZE_STEP    EQU D2_THROW  ; number of the prize shown
 DEF PRIZE_HEIGHT  EQU 79 SCALED
+DEF TARGET_NEAR   EQU OBJ_XSUB  ; the player was in the box this frame
+DEF TARGET_SPEED  EQU OBJ_XVEL  ; (word) his falling speed then; on the ground $80xx
+DEF TARGET_HALF   EQU 18        ; half the plate and half a Kong
+DEF TARGET_ABOVE  EQU 12        ; how far above the ground the plate is hit
 
 DEF TARGET_BUNCH       EQU 0
 DEF TARGET_BALLOON     EQU 1
@@ -419,10 +426,18 @@ Dkc2_LevelTarget::
 	ld [hl], b
 .no_prize:
 	pop bc
+	set_word TARGET_SPEED, $8000
 	set_state Dkc2_LevelTargetIdle
 	jp NextObject
 
 Dkc2_LevelTargetIdle::
+	field TARGET_NEAR
+	ld a, [hl]
+	ld [hl], 0
+	or a
+	jr nz, .near
+	set_word TARGET_SPEED, $8000 ; away from it: he lands elsewhere
+.near:
 	call AnimateObject
 	call DespawnIfOutOfRange
 	jp NextObject
@@ -549,29 +564,66 @@ Dkc2_GetPrize:
 	ld a, [hl]
 	ret
 
-; The player touches the target: counts only coming down.
+; The player is near the target. He hits it coming down on the plate, 32 pixels
+; to the left of the pole: the engine knows no boxes beside their objects, so
+; the box is wide and high and the place is looked at here. Often the ground
+; stops him before he has been seen in the air over the plate: then his speed
+; of the frame before counts.
 Dkc2_TouchLevelTarget::
 	ld hl, hContactObject
 	ld a, [hli]
 	or [hl]
 	ret nz
+	field TARGET_NEAR
+	ld [hl], 1
+	field TARGET_SPEED
+	ld a, [hli]
+	ld e, a
+	ld a, [hld]
+	ld d, a
 	ld a, [wPlayer + OBJ_CONTACT]
 	rrca
-	ret c
-	ld a, [wPlayer + OBJ_YVEL + 1]
-	bit 7, a
-	ret nz
+	jr nc, .in_air
+	ld a, $80
+	inc l
+	ld [hl], a
+	jr .got_speed
+
+.in_air:
+	ld a, [wPlayer + OBJ_YVEL]
 	ld e, a
-	field OBJ_COLLISION
-	ld [hl], $00
+	ld [hli], a
+	ld a, [wPlayer + OBJ_YVEL + 1]
+	ld d, a
+	ld [hl], a
+.got_speed:
+	bit 7, d
+	ret nz
+	field OBJ_X
+	ld a, [wPlayer + OBJ_X]
+	sub [hl]
+	add a, 32 + TARGET_HALF ; only the low bytes: the box is narrower than 128
+	cp 2 * TARGET_HALF
+	ret nc
+	field OBJ_Y
+	ld a, [wPlayer + OBJ_Y]
+	sub [hl]
+	add a, TARGET_ABOVE
+	cp TARGET_ABOVE + 4
+	ret nc
 	xor a
+	field TARGET_SPEED ; the plate itself moves up and down only
+	ld [hli], a
+	ld [hl], a
+	field OBJ_COLLISION
+	ld [hl], a
 	ldh [hContactMask], a
 	ld a, OBJGFX_SFX_TARGET
 	ld [wSFXQueue + 1], a
 	; fast enough? $345 = a fall of 44 GBA pixels
-	ld a, [wPlayer + OBJ_YVEL]
-	sub $45
 	ld a, e
+	sub $45
+	ld a, d
 	sbc a, $03
 	jr nc, .prize
 	ld a, [wPlayer + OBJ_ANIM_FLAGS]
@@ -803,30 +855,11 @@ Dkc2_GivePrize:
 	jr z, .balloon
 	dec a
 	jr z, .coin
-	; letter G
-	ld a, $04
-	ldh [rSVBK], a
-	ld a, [wLevel]
-	add a, a
-	add a, a
-	ld l, a
-	ld h, HIGH(wBonusesFound)
-	set 3, [hl]
-	ld a, $07
-	ld [wSFXQueue + 1], a
+	call Dkc2_GiveLetterG
 	jp DeleteObject
 
 .coin:
-	ld hl, wBananaCoins
-	ld a, [hl]
-	cp 99
-	jr nc, .coin_done
-	inc [hl]
-.coin_done:
-	ld a, ITEM_BANANA_COIN
-	call Dkc2_ShowCoins
-	ld a, OBJGFX_SFX_COIN
-	ld [wSFXQueue + 1], a
+	call Dkc2_GiveBananaCoin
 	jp DeleteObject
 
 .balloon:
@@ -838,12 +871,70 @@ Dkc2_GivePrize:
 	jp DeleteObject
 
 .bunch:
+	call Dkc2_GiveBunch
+	jp DeleteObject
+
+Dkc2_GiveLetterG:
+	ld a, $04
+	ldh [rSVBK], a
+	ld a, [wLevel]
+	add a, a
+	add a, a
+	ld l, a
+	ld h, HIGH(wBonusesFound)
+	set 3, [hl]
+	ld a, $07
+	ld [wSFXQueue + 1], a
+	ret
+
+Dkc2_GiveBananaCoin:
+	ld hl, wBananaCoins
+	ld a, [hl]
+	cp 99
+	jr nc, .coin_done
+	inc [hl]
+.coin_done:
+	ld a, ITEM_BANANA_COIN
+	call Dkc2_ShowCoins
+	ld a, OBJGFX_SFX_COIN
+	ld [wSFXQueue + 1], a
+	ret
+
+Dkc2_GiveBunch:
 	ld a, [wBananasPending]
 	add a, 10
 	ld [wBananasPending], a
 	ld a, OBJGFX_SFX_BUNCH
 	ld [wSFXQueue + 1], a
-	jp DeleteObject
+	ret
+
+; A rival of the race is beaten (object bc), when the Kongs were in place e.
+; GBA: SkullCartB_GivePrize
+Dkc2_GiveRacePrize::
+	ld a, e
+	cp 8
+	jr nc, .banana
+	cp 5
+	jr nc, Dkc2_GiveBunch
+	cp 4
+	jr z, Dkc2_GiveBananaCoin
+	cp 3
+	jr z, Dkc2_GiveLetterG
+	cp 2
+	ret nz
+	; the DK coin of this level, once
+	set_byte ENTRANCE_FLAG, FLAG_DK_COIN
+	call Dkc2_IsFlagSet
+	ret nz
+	set_byte D2_A, ITEM_DK_COIN
+	jp Dkc2_TouchItem.count_item
+
+.banana:
+	ld hl, wBananasPending
+	inc [hl]
+	ld a, $0a
+	ld [wSFXQueue + 1], a
+	ret
 
 ; carry = OBJ_Y is above TARGET_HOME_Y
 Dkc2_CompareHomeY:
@@ -1113,8 +1204,9 @@ Dkc2_RopeReady::
 
 ; As the first game's Rope, but the GBA's hooks catch a Kong whose feet are up to 54 pixels under them (his box is 30
 ; high, theirs is 8 to 24 below their place) and pull him up. Windy Well has hooks over the top of an updraught, which
-; can only be reached that way.
+; can only be reached that way. One who jumps up from the hook to a rope over it must not be caught again.
 DEF HOOK_REACH EQU 54 SCALED
+DEF HOOK_NEAR  EQU 8 SCALED
 Dkc2_Hook::
 	ldh a, [hObjectRunMask]
 	and $02
@@ -1152,6 +1244,8 @@ Dkc2_Hook::
 	sbc a, [hl]
 	jr nz, .free
 	ld a, e
+	cp HOOK_NEAR
+	jr c, .free
 	cp HOOK_REACH + 1
 	jr nc, .free
 	field ROPE_BOTTOM

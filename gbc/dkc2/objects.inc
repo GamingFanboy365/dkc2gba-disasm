@@ -94,6 +94,7 @@ DEF wKrockTime      EQU wKrowBeaten ; frames / 2 since then
 DEF wSecondPalette  EQU $c47c ; slot of the palette for the skin of a Kutlass or Krook (GREEN), 0 = not loaded yet. $c47c-$c47f are free in the first game
 DEF wObjMoreBank    EQU $c47d ; bank of the lists marked DKC2_OBJ_MORE in this room
 DEF wWindSlot       EQU $c47e ; where the object is that makes wind (dkc2/wind.asm): high | low byte of its slot, 0 = there is none
+DEF wRace           EQU $c47f ; Rickety Race: rivals + 1 left in this run | the Kongs' place, 0 = it has not begun
 DEF WIND_SIDEWAYS   EQU 0 ; kinds of wind (Wind_Inits)
 DEF WIND_UP         EQU 1 ; updraughts: boxes in which a falling Kong floats
 DEF WIND_FLOOR      EQU 2 ; not a wind: the rising floor of Castle Crush (dkc2/castle_floor.asm)
@@ -122,6 +123,7 @@ DEF ITEM_BANANA_COIN    EQU 0
 DEF ITEM_KREMKOIN       EQU 1
 DEF ITEM_DK_COIN        EQU 2
 DEF ITEM_GOLDEN_FEATHER EQU 3
+DEF FLAG_DK_COIN        EQU 12 ; as objects_convert.py
 
 ; What is in a treasure chest (D2_B)
 DEF CHEST_KREMKOIN    EQU 1
