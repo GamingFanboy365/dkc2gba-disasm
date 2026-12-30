@@ -486,17 +486,19 @@ def main():
     if dkl2:
         text.append("DEF DKC2_LAND2 EQU 1                          ; there are Donkey Kong Land 2's pictures")
     write(os.path.join(out, "sprites.inc"), "\n".join(text) + "\n")
+    shown = {} if dkl2 else table.TWO_ROMS
     text = ["; Made by dkc2/tools/sprites_convert.py", "MACRO dkc2_obj_palette"]
     for i, n in enumerate(table.OURS):
         letters, first, num = table.PALETTES[n]
-        cols = [(0, 0, 0), first] + [table.COLOURS[c] for c in letters[1:]]
+        cols = [(0, 0, 0), first] + [shown.get(c) or table.COLOURS[c] for c in letters[1:]]
         text.append("\t%s \\1 == $%02x ; %s\n\t\trgb %s" % ("IF" if i == 0 else "ELIF", num, n,
                     ", ".join("%d, %d, %d" % c for c in cols)))
     text += ["\tELSE\n\t\tFAIL \"not a DKC2 object palette\"\n\tENDC", "ENDM"]
     write(os.path.join(out, "palettes.inc"), "\n".join(text) + "\n")
 
     with open(os.path.join(out, "frames.json"), "w") as f:
-        json.dump({"frames": order, "scripts": [[g.name, s, [[op, a] for op, a in ops]] for g, s, ops in scripts]}, f)
+        json.dump({"frames": order, "scripts": [[g.name, s, [[op, a] for op, a in ops]] for g, s, ops in scripts],
+                   "colours": shown}, f)
     used = sum(0x4000 - r for r in room.values())
     print("sprites: %d frames, %d headers, %d scripts, %.0f of %d KB" % (len(order), len(same), len(scripts), used / 1024, 16 * len(DATA_BANKS)))
 
