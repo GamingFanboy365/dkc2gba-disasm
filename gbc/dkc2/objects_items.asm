@@ -18,11 +18,14 @@ Dkc2_TouchItem::
 	ld a, [hli]
 	or [hl]
 	ret nz ; only the player collects
-	; the Kremkoin of a bonus room wins it, but counts only once
+	; the Kremkoin of a bonus room wins it, or the DK coin in the Lost World, but counts only once
 	field D2_A
 	ld a, [hl]
 	cp ITEM_KREMKOIN
+	jr z, .wins
+	cp ITEM_DK_COIN
 	jr nz, .count
+.wins:
 	ld hl, wBonusRoom
 	ld a, [hl]
 	or a
