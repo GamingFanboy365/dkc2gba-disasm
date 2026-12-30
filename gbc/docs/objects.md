@@ -192,9 +192,10 @@ the first game's (`Player_OnRope`, bank $09).
 
 Who comes back from a bonus or warp room is at the entry marker's own place; its parameters 4
 and 5 are where the camera begins. Most markers have a class 21 barrel around them, which
-holds him and breaks: the first game's third way in (`PLAYER_ENTRY` 3). Six of these barrels
-do not let him fall but shoot him to where there is ground (`launches.inc`, `Dkc2_Launch`). The
-same list says where he is an animal from there on (16, 25, 31, 47-49). All 96 ways were begun
+holds him and breaks: the first game's third way in (`PLAYER_ENTRY` 3). A few of these barrels
+do not let him fall but shoot him to where there is ground (`launches.inc`, `Dkc2_Launch`). The rooms 49, 50,
+105 and 168 begin so, too (the fifth argument of `level`). Where
+he is an animal from there on: `AnimalEntrances`. All 96 ways were begun
 once without touching a button: nobody lands in a pit or a wall (in 28 he steps into a cart, which wants to be driven).
 
 ## The carts
@@ -302,12 +303,20 @@ tiles of the wall and his chest that differ least are made one (`merge`). The en
 Different from the GBA, because of the smaller screen and the 40 sprites: his
 flames are smaller and two at a time; those of the ball of fire burn 36 frames
 instead of 96; a Kleever turns over in 36 frames instead of 32; he pulls himself up
-10 lines instead of 24, which would tear his arms off. K. Rool's words
-before the fight are missing.
+10 lines instead of 24, which would tear his arms off.
+
+Before that K. Rool runs in, says two sentences and runs off
+(`objects_kerozene_scene.inc`). A button goes on to the next one, and so do three
+seconds. On the GBA the scene comes back until the boss is beaten, here it is shown
+once in a game, as in K. Rool Duel. The words come from the player's GBA ROM when the
+game is built, the letters from the first game's shops; in VRAM they have the places
+of Kerozene's head, which is not to be seen yet, and one of his palettes.
+`wKzScene` stops everybody else meanwhile.
 
 As on the GBA the Kong is led to the middle first, for 159 frames without the
 player's buttons (`Kerozene_KongWalks` in the place of his routine): where he comes in
-a fist would hit him. Who comes alone walks into a barrel with the other Kong.
+a fist would hit him. Who comes alone walks into a barrel with the other Kong, which
+is there when K. Rool is gone: beside him the sprites of a line would not do for it.
 A cannonball that rolls out of the room flies off, and he drops another
 (`Kerozene_FindBall`); before that one missed throw could end the fight for good.
 
@@ -489,6 +498,13 @@ most, each for 300 frames. Rattly defeats what he jumps on, Squitter and
 Squawks only with what they shoot. Speeds are the GBA's (`Diddy_StateSquitter*`,
 `_StateRattly*`, `_StateSquawks`); Squitter's jump has
 its height with DKC1's gravity.
+
+At some star barrels and entrances he is an animal from the start
+(`AnimalEntrances`): parameter 7 of the GBA's entry points and parameter 2 of
+its star barrels.
+
+An animal that comes down on an enemy jumps again at once (`Dkc2_BounceAnimal`),
+Rambi and Rattly also from a red Zinger.
 
 Rattly's jumps are those of Donkey Kong Land 2 (its `JumpControl`, `RattlySuperCrouch` and the bounce just before `05:4ff5`), measured
 there frame by frame: he rises at one speed as long as A is held, 13 frames at

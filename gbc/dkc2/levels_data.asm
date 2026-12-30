@@ -123,7 +123,7 @@ ENDM
 INCLUDE "build/gen/levels/levels_rooms.inc"
 
 ; start of the level, and the place of its star barrel. A fourth argument: more bits for the way in, $20 = a boss's level,
-; which is left for the map when its song has ended
+; which is left for the map when its song has ended. A fifth: 3 = the room begins in a barrel that breaks (Dkc2_Launches)
 MACRO level
 IF DEF(\1_ENTRY_0_X)
 	made_level \#
@@ -142,7 +142,11 @@ DKC2_Entrance_\1_Start::
 	IF _NARG > 3
 		DEF ENTRANCE_BITS = \4
 	ENDC
-	entrance \1, $01 | ENTRANCE_BITS | \1_ENTRY_0_LEFT, \1_ENTRY_0_X, \1_ENTRY_0_Y, 0
+	DEF ENTRANCE_HOW = 0
+	IF _NARG > 4
+		DEF ENTRANCE_HOW = \5
+	ENDC
+	entrance \1, $01 | ENTRANCE_BITS | \1_ENTRY_0_LEFT, \1_ENTRY_0_X, \1_ENTRY_0_Y, ENTRANCE_HOW
 IF DEF(\1_ENTRY_STAR_X)
 DKC2_Entrance_\1_Star::
 	entrance \1, $02 | \1_ENTRY_STAR_LEFT, \1_ENTRY_STAR_X, \1_ENTRY_STAR_Y, STAR_BARREL_ENTRY
@@ -214,11 +218,11 @@ INCLUDE "dkc2/levels_left_out.inc"
 	level Room102, $00, SONG_DKC2_ROOM_102     ; the room where the Kongs become Rattly
 	level Room103, $80, SONG_DKC2_ROOM_103     ; BR 2
 	level Room104, $80, SONG_DKC2_ROOM_104     ; BR 3
-	level Room105, $80, SONG_DKC2_ROOM_105     ; Slime Climb BR 1
+	level Room105, $80, SONG_DKC2_ROOM_105, 0, 3     ; Slime Climb BR 1
 	level Room106, $80, SONG_DKC2_ROOM_106     ; BR 2
 	level Room107, $80, SONG_DKC2_ROOM_107     ; Bramble Blast BR 1
 	level Room108, $80, SONG_DKC2_ROOM_108     ; BR 2
-	level Room168, $00, SONG_DKC2_ROOM_168     ; the deck where Glimmer's Galleon ends
+	level Room168, $00, SONG_DKC2_ROOM_168, 0, 3     ; the deck where Glimmer's Galleon ends
 	level Room167, $80, SONG_DKC2_ROOM_167     ; Hot-Head Hop BR 3
 	level Room211, $80, SONG_DKC2_ROOM_211     ; Kannon's Klaim BR 2
 
@@ -301,8 +305,8 @@ INCLUDE "dkc2/levels_left_out.inc"
 	level Room163, $80, SONG_DKC2_ROOM_163     ; Animal Antics BR 1
 	level Room047, $07, SONG_DKC2_ROOM_47      ; Animal Antics, the second part
 	level Room048, $00, SONG_DKC2_ROOM_48      ; the third
-	level Room049, $00, SONG_DKC2_ROOM_49      ; the fourth
-	level Room050, $00, SONG_DKC2_ROOM_50      ; the fifth
+	level Room049, $00, SONG_DKC2_ROOM_49, 0, 3      ; the fourth
+	level Room050, $00, SONG_DKC2_ROOM_50, 0, 3      ; the fifth
 
 IF DEF(DKC2_OBJECTS)
 ; Where the Kongs come back to from bonus and warp rooms
@@ -312,6 +316,6 @@ ENDC
 INCLUDE "dkc2/levels_load.inc"
 
 SECTION "DKC2 level palettes", ROMX, BANK[LEVEL_PALETTE_BANK]
-INCLUDE "build/gen/levels/levels_palettes.inc"
+INCLUDE "build/gen/room_palettes.inc" ; levels_palettes.inc with the light of some rooms (dkc2/light.mk)
 
 INCLUDE "build/gen/levels/levels_banks.inc"

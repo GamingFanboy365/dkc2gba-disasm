@@ -36,7 +36,7 @@ Dkc2_SpawnRoomThings::
 	rst_farcall Wind_Spawn
 	rst_farcall W4_SpawnHoney
 	rst_farcall Dkc2_SpawnLaunch
-	rst_farcall Dkc2_StartAtStarBarrel
+	rst_farcall Dkc2_StartAsAnimal
 	ret
 
 Dkc2_SpawnBonusRoom:

@@ -163,7 +163,7 @@ Dkc2_TouchSoftEnemy::
 	jr nz, Dkc2_HitByObject
 	call Dkc2_CheckAttack
 	ret nc
-	rst_farcall BouncePlayer
+	call Dkc2_BounceAnimal
 	jp Dkc2_Defeat
 
 ; A boss a jump does nothing to but throw the player up again. bc = the boss,
@@ -1546,13 +1546,36 @@ Dkc2_TouchRedZinger::
 	ld a, d
 	sbc a, [hl]
 	jr nc, .hurt
-	rst_farcall BouncePlayer
+	call Dkc2_BounceAnimal
 	xor a
 	ld [wPlayer + PLAYER_BOUNCES], a ; no extra lives for it
 	ret
 
 .hurt:
 	rst_farcall HurtPlayer
+	ret
+
+
+; BouncePlayer, but Rambi jumps anew from what he comes down on, as high as from the
+; ground (GBA: PlayerKong_HandleContacts, Dixie_StateRambiJump). In the first game the
+; second of two enemies one after the other did not throw him up again.
+Dkc2_BounceAnimal:
+	ld a, [wPlayer + PLAYER_ANIMAL]
+	cp $08
+	jr nz, .bounce
+	ld a, [wPlayer + OBJ_CONTACT]
+	rrca
+	jr c, .bounce ; on the ground
+	ld a, [wPlayer + OBJ_YVEL + 1]
+	rlca
+	jr c, .bounce ; on his way up
+	push bc
+	ld bc, 0
+	rst_farcall PlayerRambi_Jump
+	pop bc
+	ret
+.bounce:
+	rst_farcall BouncePlayer
 	ret
 
 
