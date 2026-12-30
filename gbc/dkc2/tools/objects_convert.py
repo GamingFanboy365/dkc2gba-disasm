@@ -1060,9 +1060,9 @@ def main():
     head = "; made by dkc2/tools/objects_convert.py from the GBA ROM\n"
 
     def shot_in(n):
-        """Whether the way into room n is a barrel that shoots him to a side, as at the ways back: Animal Antics' bramble room"""
+        """Whether the way into room n is a barrel that shoots him, as at some ways back: 49, 105 and 168"""
         barrel = n in done and any(a[0] == 3 and a[4][0] == 0 for a in done[n].room.actors) and done[n].room.way_back(0)[2]
-        return barrel and barrel[1] not in (0, 4)
+        return barrel and barrel[1] != 4
 
     with open(os.path.join(dest, "ways.inc"), "w") as f:
         f.write(head)
