@@ -401,3 +401,222 @@ W4_CatHoldsKong::
 
 .places:
 	db 13, 1, 2, 2, -8, 2, -15, 1, -13, -1, -3, -3, 12, -3, 15, 1
+
+; ---------------------------------------------------------------------------
+; Life in the honeycombs: a face that now and then looks out of its cell, and a
+; larva. Both only for the eye. GBA: DecorHoneyGrub_State*, DecorHoneyDrip_StateAnimate
+W4_HoneyFace::
+	field OBJ_ANIM_FLAGS
+	bit 7, [hl]
+	jr nz, W4_HoneyLarva
+	call Random
+	ld e, a
+	field D2_A ; 1: it is out
+	ld a, [hl]
+	or a
+	ld a, e
+	jr nz, .out
+	cp 256 / 100
+	jr c, .emerge
+	cp 256 / 100 + 256 / 40
+	jr nc, W4_HoneyLarva
+	ld de, OBJGFX_HONEYFACE_PEEK
+	jr .show
+
+.emerge:
+	ld [hl], 1
+	ld de, OBJGFX_HONEYFACE_EMERGE
+	jr .show
+
+.out:
+	cp 256 / 50
+	jr nc, W4_HoneyLarva
+	ld [hl], 0
+	ld de, OBJGFX_HONEYFACE_RETREAT
+.show:
+	set_byte OBJ_ANIM_FLAGS, $80
+	call W4_SetAnim
+	; fallthrough
+
+W4_HoneyLarva::
+	call AnimateObject
+	call DespawnIfOutOfRange
+	jp NextObject
+
+; ---------------------------------------------------------------------------
+; Honey. A Kong who jumps against a wall with it sticks there until he jumps
+; away from the wall; one who stands in it cannot walk, only jump. Animals do not
+; mind it. One object plays all of a room, as with the ropes.
+; GBA: zones of type 21; PlayerKong_UpdateDiddyOnFoot, KongData.stopOnLanding.
+; The list: db number of entries, then of each
+;   dw left, right, top, bottom    where his feet are when it holds him
+;   db key for the jump off the wall, 0 = a floor
+
+; At the start of a level or room
+W4_SpawnHoney::
+	ld a, [sLevelObjState + $fb]
+	cp DKC2_ROPES_STATE
+	ret nz
+	push bc
+	call AllocObject
+	jr c, .none
+	ld hl, .init
+	call ApplyObjInit
+	field HONEY_LIST
+	ld a, [sLevelObjInit + $fb]
+	ld [hli], a
+	ld a, [sLevelObjInit + $1fb]
+	ld [hl], a
+.none:
+	pop bc
+	ret
+
+.init:
+	obj_byte OBJ_FLAGS, $01 ; the map shows the honey
+	obj_handler W4_Honey
+	obj_byte OBJ_KIND, KIND_HONEY
+	obj_end
+
+W4_Honey::
+	ldh a, [hObjectRunMask]
+	and $02
+	jp nz, NextObject
+	ld a, [wPlayer + OBJ_COLLISION]
+	rrca
+	jr nc, .free
+	ld a, [wPlayer + PLAYER_ANIMAL]
+	or a
+	jr nz, .free
+	ld a, [wPlayer + OBJ_CONTACT]
+	rrca
+	jr c, .on_ground
+	rrca
+	jr nc, .free
+	ld a, [wPlayer + PLAYER_HOLD_KIND]
+	or a
+	jr nz, .free
+	call W4_FindHoney
+	jr nc, .free
+	or a
+	jr z, .free
+	field HONEY_AWAY
+	ld [hl], a
+	; he looks at the wall
+	ld hl, wPlayer + OBJ_OAM_ATTR
+	res 5, [hl]
+	cp $20
+	jr z, .looks
+	set 5, [hl]
+.looks:
+	field OBJ_X
+	ld a, [wPlayer + OBJ_X]
+	ld [hli], a
+	ld a, [wPlayer + OBJ_X + 1]
+	ld [hl], a
+	set_state W4_HoneyHolds
+	rst_farcall Player_GrabRope
+.free:
+	set_byte HONEY_FEET, 0
+	jp NextObject
+
+.on_ground:
+	call W4_FindHoney
+	jr nc, .free
+	field HONEY_FEET
+	ld a, [hl]
+	ld [hl], 1
+	field HONEY_X
+	ld de, wPlayer + OBJ_X
+	or a
+	jr nz, .put_back
+	ld a, [de]
+	ld [hli], a
+	inc e
+	ld a, [de]
+	ld [hl], a
+	jr .stop
+
+.put_back:
+	ld a, [hli]
+	ld [de], a
+	inc e
+	ld a, [hl]
+	ld [de], a
+.stop:
+	xor a
+	ld hl, wPlayer + OBJ_XVEL
+	ld [hli], a
+	ld [hl], a
+	jp NextObject
+
+; until he lets go (Rope_Released)
+W4_HoneyHolds::
+	jp NextObject
+
+; Is the player in honey? Carry = yes, a = the key for the jump
+W4_FindHoney:
+	field HONEY_LIST
+	ld a, [hli]
+	ld h, [hl]
+	ld l, a
+	push bc
+	ld a, [wPlayer + OBJ_X]
+	ld e, a
+	ld a, [wPlayer + OBJ_X + 1]
+	ld d, a
+	ld b, [hl]
+	inc hl
+.next:
+	; left <= x
+	ld a, e
+	sub [hl]
+	inc hl
+	ld a, d
+	sbc a, [hl]
+	inc hl
+	jr c, .skip_7
+	; x <= right
+	ld a, [hli]
+	sub e
+	ld a, [hli]
+	sbc a, d
+	jr c, .skip_5
+	ld a, [wPlayer + OBJ_Y]
+	sub [hl]
+	inc hl
+	ld a, [wPlayer + OBJ_Y + 1]
+	sbc a, [hl]
+	inc hl
+	jr c, .skip_3
+	ld a, [wPlayer + OBJ_Y]
+	ld c, a
+	ld a, [hli]
+	sub c
+	ld a, [wPlayer + OBJ_Y + 1]
+	ld c, a
+	ld a, [hli]
+	sbc a, c
+	jr c, .skip_1
+	ld a, [hl]
+	pop bc
+	scf
+	ret
+
+.skip_7:
+	inc hl
+	inc hl
+.skip_5:
+	inc hl
+	inc hl
+.skip_3:
+	inc hl
+	inc hl
+.skip_1:
+	inc hl
+	dec b
+	jr nz, .next
+	pop bc
+	or a
+	ret
+
+INCLUDE "build/gen/objects/honey.inc" ; Honey_RoomNNN

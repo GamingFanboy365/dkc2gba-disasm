@@ -1,11 +1,13 @@
 ; Cranky, Funky, Wrinkly and Swanky: a picture of the room and a text box (dkc2/tools/shell_shops.py, shell_text.py).
-; wLevel holds the shop: 0 Cranky, 1 Funky, 2 Wrinkly, 3 Swanky, 10 Klubba (WorldMapLocations, type 4).
+; wLevel holds the shop: 0 Cranky, 1 Funky, 2 Wrinkly, 3 Swanky, 10 Klubba (WorldMapLocations, type 4), END_* the talking
+; scenes of the end (shell_end.asm).
 ; A goes on (at Funky's: take the copter), B or Start leaves, and so does the way the Kong came in.
 INCLUDE "include/common.inc"
 INCLUDE "build/gen/shell/texts.inc"
 INCLUDE "dkc2/shell_ram.inc"
 INCLUDE "dkc2/objects.inc"
 INCLUDE "dkc2/objects_gfx.inc"
+INCLUDE "dkc2/shell_end.inc"
 
 DEF OAM_XFLIP EQU $20
 DEF OAM_BANK1 EQU $08
@@ -35,13 +37,17 @@ ShellShops:
 	shell_shop ShellWrinklyScreen, $20, %010, 2, 3, 0
 	shell_shop ShellSwankyScreen,  $11, 0,    5, 5, 0
 	shell_shop ShellKlubbaScreen,  $11, %1000, 4, 14, 0
+	shell_shop ShellEnd_Cabin,     SONG_END_TALK, 0, 22, 22, 0
+	shell_shop ShellEnd_Lair,      SONG_END_TALK, 0, 23, 23, 0
+	shell_shop ShellCrankyScreen,  $11, 0, 24, 24, 25
+	shell_shop ShellEnd_Shore,     SONG_END_TALK, 0, 26, 26, 0
 
 ; From State_ShopInit, after the interrupts and the split are set up
 ShellShop_Init::
 	ld a, [wLevel]
 	cp 10
-	jr nz, .got_shop
-	ld a, 4                                    ; Klubba
+	jr c, .got_shop
+	sub 6                                      ; Klubba and the scenes of the end
 .got_shop:
 	ld c, a
 	add a, a
@@ -120,6 +126,10 @@ ShellShop_Init::
 	or a
 	jr z, .got_more                            ; Cranky's hints: group 1 for World 1, 8 and on for the others
 	ld b, a
+	ld a, [wLevel]
+	or a
+	ld a, b
+	jr nz, .got_more                           ; what he says at the end
 	ld a, [wWorld]
 	sub 2
 	ld c, a
@@ -263,6 +273,10 @@ ShellKongPlaces:                               ; X, OBJ_OAM_ATTR
 	db 0, 0
 	db 0, 0
 	db 40, 0                                   ; Klubba
+	db 40, 0                                   ; the end: Donkey Kong
+	db 0, 0                                    ; no Kong
+	db 40, 0                                   ; Cranky
+	db 0, 0
 
 ShellKongPalettes:                             ; the fixed ones of the levels, slots 0-3
 	INCBIN "build/gen/shell/kongs.pal"
@@ -294,6 +308,10 @@ ShellKong_Spawn:
 	add hl, de
 	ld a, [hli]
 	ld [wPlayer + OBJ_X], a
+	or a
+	jr nz, .is_there
+	ld [wPlayer + OBJ_FLAGS], a
+.is_there:
 	xor a
 	ld [wPlayer + OBJ_X + 1], a
 	ld a, [hl]
@@ -343,6 +361,10 @@ ShellOldFunkyPalettes:  INCBIN "build/gen/shell/funky_keeper.pal"
 
 ShellOldKeeper_Spawn:
 	ld a, [wLevel]
+	cp END_CRANKY
+	jr nz, .not_the_end
+	xor a
+.not_the_end:
 	cp 2
 	ret nc
 	or a

@@ -33,6 +33,7 @@ Dkc2_SpawnRoomThings::
 	rst_farcall Dkc2_SpawnRopes
 	rst_farcall W3_SpawnSnapjaw
 	rst_farcall Wind_Spawn
+	rst_farcall W4_SpawnHoney
 	rst_farcall Dkc2_StartAtStarBarrel
 	ret
 
@@ -44,6 +45,7 @@ Dkc2_SpawnBonusRoom:
 	ld [wBonusGoal], a
 	ld [wBonusGoalAttr], a ; also wKrockGroup
 	ld [wSecondPalette], a
+	ld [wRace], a
 	ld a, [sLevelObjState + $fe]
 	cp DKC2_ROPES_STATE
 	ret nz

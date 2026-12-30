@@ -32,6 +32,8 @@ CHANGES = [
                               "bounce on the Flitter and were hit"),
     # Screech's Sprint
     (40, 152, 917, 1705, {"y": 1738}, "came only when the Kong jumped: its place is above the screen for who stands below it"),
+    # Rambi Rumble, the room where the Kongs become Rambi
+    (166, 67, 121, 59, {"y": 92}, "the barrel hung above what a jump from the ground reaches"),
 ]
 
 # (room, class number, flags, x, y, parameters, why)

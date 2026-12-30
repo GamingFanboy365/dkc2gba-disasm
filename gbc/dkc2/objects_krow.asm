@@ -391,12 +391,12 @@ Dkc2_Krow::
 	jp NextObject
 
 Dkc2_KrowEnter::
+	call Krow_LoadHead
 	call Krow_Fly
 	jr nc, Krow_Draw
 	set_byte D2_TIMER, 60
 	set_state Dkc2_KrowWait
 Krow_Draw:
-	call Krow_LoadHead
 	call AnimateObject
 	jp NextObject
 
@@ -932,6 +932,15 @@ Dkc2_SpawnKreepyPrize::
 	ld [hl], a
 	ret
 
+; King Zing's: where the room has it
+Dkc2_SpawnKingZingPrize::
+	call Dkc2_NewBossPrize
+	ret c
+	set_state Dkc2_KrowOver
+	set_word OBJ_X, 235
+	set_word OBJ_Y, 344
+	ret
+
 Dkc2_KudgelPrize::
 	field OBJ_Y
 	ld a, [hl]
@@ -1050,7 +1059,11 @@ Krow_CarryEgg:
 	ret
 
 .claw_x: ; by picture
+IF DEF(DKC2_LAND2) ; Donkey Kong Land 2's Krow holds them still
+	ds 12, 3
+ELSE
 	db 4, 3, 2, 1, 0, 0, 0, 1, 2, 3, 4, 4
+ENDC
 
 ObjInit_KrowEgg_Carried:
 	obj_byte OBJ_FLAGS, $11

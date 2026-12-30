@@ -46,7 +46,7 @@ Whatever the first game has a sprite for keeps it, with its script and palette. 
 
 The Zinger is the one exception: with `baserom_dkl2.gb` he has the pictures of Donkey Kong Land 2, without it those of the GBA, in both cases
 in the colours of the first game (`Zinger`). The one that cannot be hurt (`ZingerRed`) is the same in reds; the first game has none.
-Spiny, the TNT Barrel and the Bonus Barrel have the pictures of Donkey Kong Land 2, too. That game has two things not at all:
+Krow, Klobber, Kaboing, Spiny, the TNT Barrel and the Bonus Barrel have the pictures of Donkey Kong Land 2, too. That game has two things not at all:
 
 * A Warp Barrel (its warps are entered by barrels with a B, like its bonus rooms): it is the Bonus Barrel with a W drawn by hand.
 * Kaboom: he is its Klobber in Kaboom's reds, with the writing of its TNT Barrel on his own.
@@ -116,8 +116,8 @@ The number in brackets is how many frames a script has that none before it has.
 | PlayerKong (1) | **Dixie**: `Idle` (11), `Walk` (8), `Run` (8), `Roll` (13), `RollOn`, `ArmsOut` (1), `Jump` (5), `Fall` (2), `Turn` (2), `Hurt` (13), `Recoil`, `Bounce` (8), `HeliSpin` (12), `PickUp` (11), `PutDown`, `Throw` (12), `CarryWalk` (8), `Carry` (2), `CarryJump`, `RopeHang` (1), `RopeTurn` (3), `RopeClimbUp` (6), `RopeSlideDown`, `Crouch` (7), `StandUp`, `Swim` (8), `SwimStroke`, `Crawl`, `CrawlStop`, `BarrelRide` (8), `HandSlap`, `Win` (14), `Lose` (3), `Dizzy` (3), `HookHang` (10), `RopesTurn` (6), `RopesHang` (1), `RopesClimb` (7), `HangRope` (5), `HangRopeMove` (16), `Float` (12), `FloatEnd`, `TeamUp` (4), `TeamIdle` (2), `TeamWalk` (8), `TeamJump`, `TeamThrow`, `Thrown`, `OnShoulders` (6) | any | `KONG`, `KONG_RUN`, `KONG_ROLL`, `KONG_JUMP`, `KONG_BOUNCE`, `KONG_LIFT`, `KONG_THROW`, `KONG_CARRY`, `KONG_ROPE`, `KONG_CROUCH`, `KONG_SWIM`, `KONG_CRAWL`, `KONG_RIDE`, `KONG_TEAM` |  |
 | Neek (325) | **Neek**: `Walk` (8), `Turn` (3), `Defeated` (6) | `GREY` | `NEEK` |  |
 | Klomp (317) | **Klomp**: `Walk` (9), `Turn` (3), `Defeated` (6) | `GREEN` | `KLOMP` |  |
-| Klobber (315) | **Klobber**: `Hidden` (1), `PopOut` (11), `Run` (11), `Withdraw`, `Turn` (3), `Defeated` (1) | `GREEN` | `KLOBBER_HIDDEN`, `KLOBBER` |  |
-| Kaboing (309) | **Kaboing**: `Wait` (3), `Launch` (8), `Airborne`, `Land` (5), `Turn` (2), `Defeated` (5) | `ORANGE` | `KABOING` |  |
+| Klobber (315) | **Klobber**: `Hidden` (1), `PopOut` (11), `Run` (11), `Withdraw`, `Turn` (3), `Defeated` (1) | `GREEN` | `KLOBBER_HIDDEN`, `KLOBBER` | with `baserom_dkl2.gb` Donkey Kong Land 2's fifteen pictures |
+| Kaboing (309) | **Kaboing**: `Wait` (3), `Launch` (8), `Airborne`, `Land` (5), `Turn` (2), `Defeated` (5) | `ORANGE` | `KABOING` | with `baserom_dkl2.gb` Donkey Kong Land 2's eight pictures |
 | Kruncha (320) | **Kruncha**: `Walk` (11), `Turn` (2), `GetAngry` (10), `Defeated` (6) | `TEAL` | `KRUNCHA` |  |
 | ClickClack (307) | **ClickClack**: `Walk` (8), `Turn` (2), `FlipOver` (8), `Dropped` (8), `Held`, `Defeated` | `VIOLET` | `CLICKCLACK` |  |
 | Klinger (313) | **Klinger**: `Climb` (8), `SlideDown` (8), `Defeated` (4) | `ORANGE` | `KLINGER` |  |
@@ -137,7 +137,7 @@ The number in brackets is how many frames a script has that none before it has.
 | HotAirBalloon (332) | **Balloon**: `Float` (8) | `BLUE` | `BALLOON` |  |
 | SteamJet (333) | **Steam**: `Low` (8), `High` (8) | `STEAM` | - | two halves, shown in turn |
 | KannonBall (227) | **Cannonball**: `Fly` (8), `Spikes` (7) | `GREY` | `CANNONBALL` |  |
-| Krow (362) | **Krow**: `Fly` (12), `Hold` (3), `Dive` (6), `Lie` (2), `Defeated` | `GREY` | `KROW` | his head, in `KROWHEAD`, is a layer of its own on the GBA (363) |
+| Krow (362) | **Krow**: `Fly` (12), `Hold` (3), `Dive` (6), `Lie` (2), `Defeated` | `GREY` | `KROW` | his head, in `KROWHEAD`, is a layer of its own on the GBA (363); with `baserom_dkl2.gb` Donkey Kong Land 2's six pictures |
 | KrowEgg (228) | **KrowEgg**: `Turn` (8), `Still`, `Crack` (5), `Shell` (8), `Twigs` (6) | `GREY` | `EGG` |  |
 | Kutlass (321) | **Kutlass**: `Walk` (8), `Turn` (2), `Charge`, `WindUp` (14), `Swing` (5), `Struggle` (1), `Defeated` (3) | `STEEL` | `KUTLASS` | and `GREEN` |
 | Spiny (329) | **Spiny**: `Walk` (8), `Turn` (2), `Defeated` (5) | `ORANGE` | `SPINY` | with `baserom_dkl2.gb` Donkey Kong Land 2's twelve pictures |
@@ -189,7 +189,16 @@ The number in brackets is how many frames a script has that none before it has.
 | SkullCart (2) | **SkullCart**: `Ride` (9), `Stand` | `BONE` | `SKULLCART` | and `GREEN` |
 | SkullCart (0) | **CartDiddy**: `Ride` (9) | any | `SKULLCART` |  |
 | SkullCart (1) | **CartDixie**: `Ride` (9) | any | `SKULLCART` |  |
-| SkullCartB (322) | **CartKlank**: `Ride` (9), `Flies` (4) | `GREY` | `SKULLCART` | and `GREEN` |
+| SkullCartB (322) | **CartKlank**: `Ride` (9), `Throw` (13), `Flies` (4) | `GREY` | `SKULLCART` | and `GREEN` |
+| CartObstacle (301) | **PlusCrate**: `Stand` (1) | `GREEN` | `CRATE` |  |
+| TickBarrel (303) | **CrossBarrel**: `Stand` (1) | any | `CRATE` |  |
+| TickBarrel (304) | **TickBarrel**: `Stand` (1) | `GREEN` | `CRATE` |  |
+| TargetTerrorGate (371) | **CartGate**: `Stand` (1) | any | `CARTGATE` |  |
+| TargetLight (372) | **TargetLight**: `On` (1) | any | - |  |
+| StartLight (188) | **StartLight**: `Off` (1), `One` (1), `Two` (1), `Go` (1) | `GREY` | - | and `GREEN` |
+| StartLight (153) | **RacePlace**: `Place` (9) | `GREY` | - | and 24, the numbers |
+| KingZing (345) | **KingZing**: `Fly` (8), `Turn` (2), `Hit` (4), `Recover` | `ZINGER` | `KINGZING` | with `baserom_dkl2.gb` Donkey Kong Land 2's four pictures |
+| KingZingStinger (326) | **KingZingShot**: `Fly` (8) | `GREY` | `KINGZING_SHOT` |  |
 | GhostRope (331) | **GhostRope**: `Appear` (8), `Solid` (2) | `STEEL` | - |  |
 | WindZone (148) | **Leaf**: `Turn` (3) | any | - | drawn by hand |
 | Kaboom (316) | **Kaboom**: `Hidden` (1), `PopOut` (11), `Run` (11), `Withdraw`, `Turn` (3), `Defeated` (1) | `KABOOM` | `KLOBBER_HIDDEN`, `KLOBBER` | with `baserom_dkl2.gb` Donkey Kong Land 2's Klobber in his colours |
@@ -197,6 +206,10 @@ The number in brackets is how many frames a script has that none before it has.
 | AmbientCritter (152) | **Spider**: `Walk` (12) | any | - |  |
 | PathCritter (146) | **Butterfly**: `Fly` (6) | `VIOLET` | - |  |
 | KreepyKrow (362) | **KreepyKrow**: `Fly` (12), `Laugh` (12), `Turn` (3) | `GHOST` | `KROW` |  |
+| Kackle (310) | **Kackle**: `Float` (4), `Laugh` (3) | `BONE` | - |  |
+| Kackle (310) | **KackleCap**: `Stay` (1) | `BLUE` | - |  |
+| HauntedHallGate (370) | **Gate**: `FrontStay` (1), `FrontSwing` (5), `BackStay` (1), `BackSwing` (4) | any | - |  |
+| MinusBarrel (302) | **MinusCrate**: `Stand` (1) | `BRIGHT` | `CRATE` |  |
 | KreepyKrowPiece (377) | **Sparkle**: `Turn` (8) | `GHOST` | - |  |
 | DecorFlame (138) | **Torch**: `Burn` (6) | any | - |  |
 | AmbientFlyer (145) | **Moth**: `Fly` (12) | any | - | flies far away and does nothing |
@@ -248,7 +261,7 @@ sprites share a line than the group allows (`line`, mostly 6), the search is rep
 
 * The hardware shows 10 sprites on a line, 40 in all. No frame has more than 10 on a line by itself; two Kongs and an enemy
   together can, and then they flicker, because the engine reverses the order every frame.
-* Sprites per frame: Dixie 4-10, small enemies 4-11, Klomp and Klobber 8-14, Kruncha 7-15, Krow 15-27, Kannon 15-18; the first
+* Sprites per frame: Dixie 4-10, small enemies 4-11, Klomp and Klobber 8-14, Kruncha 7-15, Krow 14-18, Kannon 15-18; the first
   game's Klump has 10-14 and its Krusha 9-12.
 * Space: 203 of 272 KB, 819 of 1383 frame headers.
 * When the 1383 are used up, headers go to bank `$BF` (`HEADER_BANK_2`, `frames_3.inc`): bit 15 of such a frame's address is

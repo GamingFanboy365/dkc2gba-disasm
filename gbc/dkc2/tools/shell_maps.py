@@ -191,7 +191,7 @@ MAPS = {
                     (10, LEVEL, 0x16),                      # Rambi Rumble
                     (11, LEVEL, 0x26)]),                    # King Zing Sting
     5: dict(picture=lambda rom: shell_gba.room_picture(rom, 60, skip=(3,)), nodes=gba_nodes(11), paths=gba_paths(11),
-            extra={FLY_FROM: (640, 280, 0)}, moved={10: (17, 110), 8: (310, 100)},      # out from under the name
+            extra={FLY_FROM: (660, 150, 0)}, moved={10: (17, 110), 8: (310, 100)},      # out from under the name
             crop=(0, 0, 696, 408), columns=28, gamma=1.0, saturation=1.1, name_lines=28,     # Parrot Chute Panic: three
             places=[(FLY_FROM, FLIGHT, 0, SIDE),
                     (0, LEVEL, 0x17),                       # Ghostly Grove
@@ -206,7 +206,7 @@ MAPS = {
                     (9, LEVEL, 0x1B),                       # Web Woods
                     (10, LEVEL, 0x27)]),                    # Kreepy Krow
     6: dict(picture=lambda rom: shell_gba.room_picture(rom, 61, size=(480, 696)), nodes=gba_nodes(12),
-            paths=gba_paths(12), extra={FLY_FROM: (316, 676, 0)}, moved={11: (311, 90), 10: (230, 128), 5: (113, 330)},
+            paths=gba_paths(12), extra={FLY_FROM: (316, 676, 0)}, moved={11: (311, 90), 10: (230, 128), 5: (113, 330), 7: (190, 226)},
             crop=(0, 0, 480, 696), columns=20, rows=25, gamma=1.0, saturation=1.1,
             places=[(FLY_FROM, FLIGHT, 0, SIDE),
                     (0, LEVEL, 0x1C),                       # Arctic Abyss
@@ -222,7 +222,7 @@ MAPS = {
                     (11, LEVEL, 0x28),                      # Stronghold Showdown
                     (10, SHOP, SWANKY, SIDE)]),
     7: dict(picture=lambda rom: shell_gba.room_picture(rom, 62, skip=(3,), size=(408, 480)), nodes=gba_nodes(13),
-            paths=gba_paths(13), extra={FLY_FROM: (330, 460, 0)}, moved={},
+            paths=gba_paths(13), extra={FLY_FROM: (268, 474, 0)}, moved={},
             crop=(0, 0, 408, 480), columns=20, rows=24, gamma=1.0, saturation=1.1,
             places=[(FLY_FROM, FLIGHT, 0, SIDE),
                     (0, LEVEL, 0x2A),                       # Screech's Sprint

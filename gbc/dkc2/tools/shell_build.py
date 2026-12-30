@@ -7,6 +7,7 @@ import argparse
 import os
 
 import shell_dkl2
+import shell_end
 import shell_gba
 import shell_maps
 import shell_mode
@@ -41,6 +42,7 @@ def main():
     open_levels = shell_open.EVERY if a.open_all else shell_open.OPEN
     shell_text.build(rom, out, open_levels)
     pictures.update(shell_shops.build(rom, base, out))
+    pictures.update(shell_end.build(rom, shell_text.strings_of(rom), out))
     pictures.update(shell_maps.build(rom, base, out, open_levels))
     if a.preview:
         os.makedirs(a.preview, exist_ok=True)

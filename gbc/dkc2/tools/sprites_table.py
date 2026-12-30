@@ -168,6 +168,8 @@ HITBOXES = {
     "KANNON": 121, "CANNONBALL": 46, "KANNONSHOT": (6, 6, 0, 0), "KROW": 120, "EGG": 48,
     "KLAMPON": 102, "KROCKHEAD": 106, "KROOK": 117, "KROOKHOOK": 118, "CLAPPER": 141, "KONGBARREL": 63, "BALLOON": 139,
     "CRATE": 45, "CHEST": 47, "CANNON": 52, "ARROW": 54, "KONGCANNON": 71,
+    # the only one is behind a slit (Toxic Tower) into which the GBA's Squawks gets 5 pixels deeper
+    "SQUITTERBARREL": (22, 14, 0, -11),
     "BANANACOIN": 97, "KREMKOIN": 96, "DKCOIN": 95, "FEATHER": 98, "BONUSSTAR": 100, "TARGET": (46, 20, 0, -8), "HOOK": 70,
     "SQUAWKSEGG": 60, "RATTLY": 85, "SQUITTER": (14, 9, 0, -9), "SQUAWKS": (8, 10, 0, -12),
     # Kleever: gKleeverSwingHitboxes by picture, 0-13 (14 and 15 are as 13)
@@ -315,9 +317,29 @@ LAND2_BONUS = {0: ((-2, -5, 6, 6, "WRR"), (-7, -10, 9, 6, "yRD"), (-7, -10, 12, 
 LAND2_TNT = {0: ((-8, -17, 9, -1, "TbD"),), 1: ((-7, -13, 9, 0, "TbD"),), 4: ((-9, -26, 9, -18, "TbD"),), None: "gbD"}
 
 
+# Donkey Kong Land 2's Krow: beak, face, claws; the rest, hat and feathers, is grey. Its six pictures: four of the wings,
+# falling, lying
+KROW_FACE = ((15, -19, 22, -15, "eqq"), (18, -15, 21, -11, "qqq"), (12, -26, 17, -20, "eOG"), (1, -25, 17, -15, "eOG"),
+             (4, -15, 12, -13, "wOG"))
+KROW_CLAWS = ((-9, -1, 13, 14, "ygG"),)
+LAND2_KROW = {
+    0: KROW_FACE + KROW_CLAWS, 1: ((17, -24, 24, -19, "wsG"),) + KROW_FACE + KROW_CLAWS,
+    2: KROW_FACE + ((-6, -1, 13, 6, "ygG"), (-9, 6, 13, 14, "ygG")), 3: KROW_FACE + ((-6, -1, 8, 4, "ygG"), (-9, 4, 10, 14, "ygG")),
+    4: ((-23, -14, -17, -7, "eqG"), (-24, -20, -8, -10, "eOG"), (-22, -10, -8, -7, "eOG"), (-15, -7, -8, -5, "eOG"),
+        (1, -18, 12, 4, "ygG")),
+    5: ((-27, 4, -20, 8, "qqG"), (-25, -6, -12, -4, "eOG"), (-31, -4, -12, 4, "eOG"), (-16, -11, 14, -2, "ygG")),
+    None: "wsG"}
+
 # Krook: coat, hood, green skin, hooks; the shades of each for Donkey Kong Land 2's light, middle and black
 KROOK_KINDS = "DccyyyyDhhhnnnh"
 KROOK_SHADES = {"c": "OOD", "y": "ygD", "n": "NnD", "h": "WWD"}
+# Klobber and Kaboom: walking, coming out of the barrel; the GBA's pictures of the same poses tell what is wood and what is he
+LAND2_KLOBBER = {
+    "Hidden": "h:KLOBBER_HIDDEN | land1:0=0:0",
+    "PopOut": "h:KLOBBER s:6 land1:0-3=0:0,3,5,7 s:3 land1:4,5=0:9,11 ! >Run",
+    "Run": "h:KLOBBER s:1 | land:0-8=1:0,1,2,3,5,6,7,9,10",
+    "Withdraw": "h:KLOBBER s:3 land1:5,4=0:11,9 s:6 land1:3-0=0:7,5,3,0 ! >Hidden",
+    "Turn": "h:KLOBBER s:4 land:0=3:0 flip land:0=3:0 ! >Run", "Defeated": "s:3 | land1:1=0:3"}
 LAND2_NOTE = "with `baserom_dkl2.gb` Donkey Kong Land 2's eleven pictures"
 LAND2_ZINGER = {"Fly": "h:ZINGER s:2 | land:0-7", "Turn": "h:ZINGER s:3 land:8 flip land:8 ! >Fly",
                 "Defeated": "s:8 land:9 s:3 land:10"}
@@ -336,11 +358,17 @@ GROUPS = [
     Group("Klobber", 315, ["BROWN"], {
         "Hidden": "h:KLOBBER_HIDDEN | 0:0", "PopOut": "h:KLOBBER s:3 0:0-11 ! >Run", "Run": "h:KLOBBER s:1 | 1:0-10",
         "Withdraw": "h:KLOBBER s:3 0:11-0 ! >Hidden", "Turn": turn(3, 3, 2, "Run"), "Defeated": "s:3 | 2:0",
-    }, own="GREEN", letters=("TbbbDDbbTDNnnNn", {6: 1.4, 10: 0.7}), cost=9, outline=True, cls="Klobber", dy=GROUND),
+    }, own="GREEN", letters=("TbbbDDbbTDNnnNn", {6: 1.4, 10: 0.7}), cost=9, outline=True, cls="Klobber", dy=GROUND,
+          note="with `baserom_dkl2.gb` Donkey Kong Land 2's fifteen pictures",
+          land2=(((0x07, 0x4680), (0x07, 0x4F60)), ("ttttDDttnDnnnnn", {"t": "TbD", "n": "NnD"}), LAND2_KLOBBER, 0, True)),
     Group("Kaboing", 309, [], {
         "Wait": "h:KABOING s:5 | 2:0-2,1", "Launch": "h:KABOING s:1 1:5-12", "Airborne": "h:KABOING s:1 1:12-8",
         "Land": "h:KABOING s:1 1:0-4 ! >Wait", "Turn": turn(4, 3, 1, "Wait"), "Defeated": "s:4 0:0-4",
-    }, own="ORANGE", letters=("1" * 15, {}), scales={"1": ("DOe", 0.52, 0.74)}, cls="Kaboing", dy=GROUND),
+    }, own="ORANGE", letters=("1" * 15, {}), scales={"1": ("DOe", 0.52, 0.74)}, cls="Kaboing", dy=GROUND,
+          note="with `baserom_dkl2.gb` Donkey Kong Land 2's eight pictures", land2=((0x06, 0x419C), "eOD", {
+        "Wait": "h:KABOING s:10 | land:1,2", "Launch": "h:KABOING s:2 land:3-6", "Airborne": "h:KABOING s:2 land:6-4",
+        "Land": "h:KABOING s:2 land:0 s:3 land:1 ! >Wait", "Turn": "h:KABOING s:4 land:1 flip land:1 ! >Wait", "Defeated": "s:3 | land:7",
+    }, 0)),
     Group("Kruncha", 320, ["YELLOW"], {
         "Walk": "h:KRUNCHA s:3 | 3:0-10", "Turn": turn(2, 2, 1, "Walk"),
         "GetAngry": "h:KRUNCHA s:2 0:0-9 0:8,7-9 0:8,7-0 ! >Walk", "Defeated": "s:4 0:0 1:0-5",
@@ -431,8 +459,12 @@ GROUPS = [
         "Fly": "h:KROW s:2 | 1:0-11&b363/1:0@0,0", "Hold": "h:KROW s:4 2:0-2&b363/3:0-2@0,0",
         "Dive": "h:KROW s:4 0:0-5&b363/0:0-5@0,0", "Lie": "s:5 | 3:0,1&b363/4:0,1@0,0",
         "Defeated": "s:4 2:0-2&b363/3:0-2@0,0 0:0-5&b363/0:0-5@0,0 s:5 | 3:0,1&b363/4:0,1@0,0",
-    }, own="GREY", second="KROWHEAD", letters=("GGGGsssWDgggyyy", {4: 0.7}), cost=6, line=9, strong="Oe", cls="Krow",
-          note="his head, in `KROWHEAD`, is a layer of its own on the GBA (363)"),
+    }, own="GREY", second="KROWHEAD", letters=("GGGGsssWDgggyyy", {4: 0.7}), cost=4, line=9, strong="OeG", cls="Krow",
+          note="his head, in `KROWHEAD`, is a layer of its own on the GBA (363); with `baserom_dkl2.gb` Donkey Kong Land 2's six pictures",
+          # as many steps as on the GBA: the egg in his claws goes by them (Krow_CarryEgg)
+          land2=((0x1E, 0x7520), LAND2_KROW, {
+        "Fly": "h:KROW s:2 | land:0,0,1,1,2,2,3,3,2,2,1,1", "Defeated": "s:12 land:4 s:6 | land:4,5", "Lie": "s:5 | land:5",
+    }, -6, True)),
     Group("KrowEgg", 228, [], {
         "Turn": "h:EGG s:3 | 0:0-15/2", "Still": "h:EGG | 0:0", "Crack": "h:EGG s:5 1:0-4 !", "Shell": "s:3 | 2:0-7",
         "Twigs": "s:3 | 3:0-5",
@@ -468,7 +500,7 @@ GROUPS = [
     Group("RambiBarrel", 44, ["BROWN"], {"Stand": "h:CANNON | 0:0&b271/0:0@0,-12"}, own="GREY", letters=WOOD, cost=6, cls="AnimalBarrel"),
     Group("EnguardeBarrel", 44, ["BROWN"], {"Stand": "h:CANNON | 0:0&b274/0:0@0,-12"}, own="BLUE", letters=WOOD, cost=6, cls="AnimalBarrel"),
     Group("SquawksBarrel", 44, ["BROWN"], {"Stand": "h:CANNON | 0:0&b270/0:0@0,-12"}, own="GREEN", letters=WOOD, cost=6, cls="AnimalBarrel"),
-    Group("SquitterBarrel", 44, ["BROWN"], {"Stand": "h:CANNON | 0:0&b273/0:0@0,-12"}, own="SQUITTER", letters=WOOD, cost=6, cls="AnimalBarrel"),
+    Group("SquitterBarrel", 44, ["BROWN"], {"Stand": "h:SQUITTERBARREL | 0:0&b273/0:0@0,-12"}, own="SQUITTER", letters=WOOD, cost=6, cls="AnimalBarrel"),
     Group("Frog", 149, [], {"Hop": "s:7 | 0:0,3-13/2", "Turn": "s:3 1:0,1 flip ! >Hop"}, own="GREEN", letters=("DnnnNNWWWWWWWWW", {}),
           cls="AmbientCritter", note="decoration", dy=GROUND),
     Group("Kudgel", 242, ["BROWN"], {

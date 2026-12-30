@@ -1,6 +1,8 @@
 """What stands and moves in World 5, Gloomy Gulch (objects_convert.py takes this in and says what a module can have)"""
 import os
 
+import objects_world4
+
 LEVELS = (27, 28, 29, 30, 31, 32)
 BONUS = {27: (120, 121), 28: (122, 123, 124), 29: (125, 126), 30: (127, 128), 31: (130, 131)}
 OTHER_ROOMS = (129, 172, 173)
@@ -40,6 +42,17 @@ def place(conv, cls, name, right, flags, x, y, p):
         conv.add(name, 128, 2100, "Init_KreepyKrow")
     elif cls == 207:
         conv.add(name, x, y, "Init_KreepyHook", ("obj_byte", "KREEPY_HOOK_GROUP", 1 << p[0]))
+    elif cls in (193, 194, 195, 196):
+        objects_world4.cart(conv, cls, name, x, y)
+    elif cls == 177:
+        for half in ("Front", "Back"):
+            conv.add(name, x, y, "Init_Gate" + half)
+    elif cls == 181:
+        conv.add(name, x, y, "Init_Kackle", ("obj_byte", "$35", "$%02d" % p[0]))    # KACKLE_TIME, BCD
+    elif cls in (182, 183):
+        conv.add(name, x, y, "Init_ClockPlus" if cls == 182 else "Init_ClockMinus", ("obj_byte", "D2_A", p[0] if cls == 182 else -p[0]))
+    elif cls == 191:                                  # sends the cart back
+        conv.add(name, x, y, "Init_PlusBarrel", ("obj_word", "D2_A", "-$0300"))
     else:
         return False
     return True

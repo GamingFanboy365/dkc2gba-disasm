@@ -122,13 +122,14 @@ Kreepy_Pattern:
 	kk Kreepy_KnockedBack
 	kk Kreepy_LowerHooks, 1
 	kk Kreepy_Speed, $0380
-	kk Kreepy_Fly, 130, KK_Y_2
+	; view: at 130 on the GBA, then to this side. Here that is in the way of who is
+	; shot up from the barrel under the nest
+	kk Kreepy_Fly, KK_RIGHT, KK_Y_2
 	kk Kreepy_Eggs, Kreepy_EggsFromAbove
 	kk Kreepy_RemoveHooks, 1
 	kk Kreepy_Speed, $01c0
 	kk Kreepy_Wait
 	kk Kreepy_Laugh
-	kk Kreepy_Fly, KK_RIGHT, KK_Y_2
 	kk Kreepy_Turn
 	kk Kreepy_Laugh
 	kk_neckies 6, 5, 90
@@ -150,13 +151,12 @@ Kreepy_Pattern:
 	kk Kreepy_KnockedBack
 	kk Kreepy_LowerHooks, 2
 	kk Kreepy_Speed, $0380
-	kk Kreepy_Fly, 130, KK_Y_3
+	kk Kreepy_Fly, KK_LEFT, KK_Y_3
 	kk Kreepy_Eggs, Kreepy_EggsAllRound
 	kk Kreepy_RemoveHooks, 2
 	kk Kreepy_Speed, $0280
 	kk Kreepy_Wait
 	kk Kreepy_Laugh
-	kk Kreepy_Fly, KK_LEFT, KK_Y_3
 	kk Kreepy_Turn
 	kk Kreepy_Laugh
 	kk_neckies 6, 5, 60
