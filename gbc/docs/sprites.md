@@ -84,6 +84,7 @@ code must fill (`W3_Kutlass`).
 | `SQUITTER`, `RATTLY` | Squitter and his web; Rattly and Squawks |
 | `STEAM` | the jets under the balloons |
 | `STEEL` | Kutlass, with `GREEN` as the second palette for his skin |
+| `KROWHEAD` | Krow's face, his second palette beside `GREY` (`Krow_LoadHead`) |
 | `KROCKHEAD` | the red Krockhead |
 | `KREMLING` | the Kremling's head beside the number of enemies in bonus rooms |
 
@@ -134,7 +135,7 @@ The number in brackets is how many frames a script has that none before it has.
 | HotAirBalloon (332) | **Balloon**: `Float` (8) | `BLUE` | `BALLOON` |  |
 | SteamJet (333) | **Steam**: `Low` (8), `High` (8) | `STEAM` | - | two halves, shown in turn |
 | KannonBall (227) | **Cannonball**: `Fly` (8), `Spikes` (7) | `GREY` | `CANNONBALL` |  |
-| Krow (362) | **Krow**: `Fly` (12), `Hold` (3), `Dive` (6), `Lie` (2), `Defeated` | `GREY` | `KROW` |  |
+| Krow (362) | **Krow**: `Fly` (12), `Hold` (3), `Dive` (6), `Lie` (2), `Defeated` | `GREY` | `KROW` | his head, in `KROWHEAD`, is a layer of its own on the GBA (363) |
 | KrowEgg (228) | **KrowEgg**: `Turn` (8), `Still`, `Crack` (5), `Shell` (8), `Twigs` (6) | `GREY` | `EGG` |  |
 | Kutlass (321) | **Kutlass**: `Walk` (8), `Turn` (2), `Charge`, `WindUp` (14), `Swing` (5), `Struggle` (1), `Defeated` (3) | `STEEL` | `KUTLASS` | and `GREEN` |
 | Spiny (329) | **Spiny**: `Walk` (8), `Turn` (2), `Defeated` (5) | `ORANGE` | `SPINY` | with `baserom_dkl2.gb` Donkey Kong Land 2's twelve pictures |
@@ -193,6 +194,8 @@ The number in brackets is how many frames a script has that none before it has.
 | AmbientFlyer (148) | **Bird**: `Fly` (6) | `BIRD` | - |  |
 | AmbientCritter (152) | **Spider**: `Walk` (12) | any | - |  |
 | PathCritter (146) | **Butterfly**: `Fly` (6) | `VIOLET` | - |  |
+| KreepyKrow (362) | **KreepyKrow**: `Fly` (12), `Laugh` (12), `Turn` (3) | `GHOST` | `KROW` |  |
+| KreepyKrowPiece (377) | **Sparkle**: `Turn` (8) | `GHOST` | - |  |
 | DecorFlame (138) | **Torch**: `Burn` (6) | any | - |  |
 | AmbientFlyer (145) | **Moth**: `Fly` (12) | any | - | flies far away and does nothing |
 <!-- end of names -->
@@ -227,11 +230,12 @@ sprites share a line than the group allows (`line`, mostly 6), the search is rep
 
 * The hardware shows 10 sprites on a line, 40 in all. No frame has more than 10 on a line by itself; two Kongs and an enemy
   together can, and then they flicker, because the engine reverses the order every frame.
-* Sprites per frame: Dixie 4-10, small enemies 4-11, Klomp and Klobber 8-14, Kruncha 7-15, Krow 9-16, Kannon 15-18; the first
+* Sprites per frame: Dixie 4-10, small enemies 4-11, Klomp and Klobber 8-14, Kruncha 7-15, Krow 15-27, Kannon 15-18; the first
   game's Klump has 10-14 and its Krusha 9-12.
 * Space: 203 of 272 KB, 819 of 1383 frame headers.
 * When the 1383 are used up, headers go to bank `$BF` (`HEADER_BANK_2`, `frames_3.inc`): bit 15 of such a frame's address is
-  set, and `Dkc2_MapHeaderBank` in bank 0 picks the bank. Neither the scripts nor the handlers see a difference.
+  set, and `Dkc2_MapHeaderBank` in bank 0 picks the bank. In a script bit 15 means a command, but none has bit 14 set as well,
+  so `AnimateObject` tells the two apart. Neither the scripts nor the handlers see a difference.
 * Sprites of the worlds from 4 on stand in `dkc2/tools/sprites_world4.py` and so on, which `sprites_table.py` takes in.
 * Guessed hitboxes: Puftup, Squitter and `KONG_TEAM`.
 * Not seen in the game: the palettes of the boss levels, and the star barrel and an opening DK barrel since they

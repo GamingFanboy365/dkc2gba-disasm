@@ -365,6 +365,10 @@ DEF TARGET_CHILD  EQU D2_B      ; (word) slot of the prize
 DEF TARGET_HOME_Y EQU $30       ; (word) where the plate lies
 DEF PRIZE_STEP    EQU D2_THROW  ; number of the prize shown
 DEF PRIZE_HEIGHT  EQU 79 SCALED
+DEF TARGET_NEAR   EQU OBJ_XSUB  ; the player was in the box this frame
+DEF TARGET_SPEED  EQU OBJ_XVEL  ; (word) his falling speed then; on the ground $80xx
+DEF TARGET_HALF   EQU 18        ; half the plate and half a Kong
+DEF TARGET_ABOVE  EQU 12        ; how far above the ground the plate is hit
 
 DEF TARGET_BUNCH       EQU 0
 DEF TARGET_BALLOON     EQU 1
@@ -422,10 +426,18 @@ Dkc2_LevelTarget::
 	ld [hl], b
 .no_prize:
 	pop bc
+	set_word TARGET_SPEED, $8000
 	set_state Dkc2_LevelTargetIdle
 	jp NextObject
 
 Dkc2_LevelTargetIdle::
+	field TARGET_NEAR
+	ld a, [hl]
+	ld [hl], 0
+	or a
+	jr nz, .near
+	set_word TARGET_SPEED, $8000 ; away from it: he lands elsewhere
+.near:
 	call AnimateObject
 	call DespawnIfOutOfRange
 	jp NextObject
@@ -552,29 +564,66 @@ Dkc2_GetPrize:
 	ld a, [hl]
 	ret
 
-; The player touches the target: counts only coming down.
+; The player is near the target. He hits it coming down on the plate, 32 pixels
+; to the left of the pole: the engine knows no boxes beside their objects, so
+; the box is wide and high and the place is looked at here. Often the ground
+; stops him before he has been seen in the air over the plate: then his speed
+; of the frame before counts.
 Dkc2_TouchLevelTarget::
 	ld hl, hContactObject
 	ld a, [hli]
 	or [hl]
 	ret nz
+	field TARGET_NEAR
+	ld [hl], 1
+	field TARGET_SPEED
+	ld a, [hli]
+	ld e, a
+	ld a, [hld]
+	ld d, a
 	ld a, [wPlayer + OBJ_CONTACT]
 	rrca
-	ret c
-	ld a, [wPlayer + OBJ_YVEL + 1]
-	bit 7, a
-	ret nz
+	jr nc, .in_air
+	ld a, $80
+	inc l
+	ld [hl], a
+	jr .got_speed
+
+.in_air:
+	ld a, [wPlayer + OBJ_YVEL]
 	ld e, a
-	field OBJ_COLLISION
-	ld [hl], $00
+	ld [hli], a
+	ld a, [wPlayer + OBJ_YVEL + 1]
+	ld d, a
+	ld [hl], a
+.got_speed:
+	bit 7, d
+	ret nz
+	field OBJ_X
+	ld a, [wPlayer + OBJ_X]
+	sub [hl]
+	add a, 32 + TARGET_HALF ; only the low bytes: the box is narrower than 128
+	cp 2 * TARGET_HALF
+	ret nc
+	field OBJ_Y
+	ld a, [wPlayer + OBJ_Y]
+	sub [hl]
+	add a, TARGET_ABOVE
+	cp TARGET_ABOVE + 4
+	ret nc
 	xor a
+	field TARGET_SPEED ; the plate itself moves up and down only
+	ld [hli], a
+	ld [hl], a
+	field OBJ_COLLISION
+	ld [hl], a
 	ldh [hContactMask], a
 	ld a, OBJGFX_SFX_TARGET
 	ld [wSFXQueue + 1], a
 	; fast enough? $345 = a fall of 44 GBA pixels
-	ld a, [wPlayer + OBJ_YVEL]
-	sub $45
 	ld a, e
+	sub $45
+	ld a, d
 	sbc a, $03
 	jr nc, .prize
 	ld a, [wPlayer + OBJ_ANIM_FLAGS]
@@ -1155,8 +1204,9 @@ Dkc2_RopeReady::
 
 ; As the first game's Rope, but the GBA's hooks catch a Kong whose feet are up to 54 pixels under them (his box is 30
 ; high, theirs is 8 to 24 below their place) and pull him up. Windy Well has hooks over the top of an updraught, which
-; can only be reached that way.
+; can only be reached that way. One who jumps up from the hook to a rope over it must not be caught again.
 DEF HOOK_REACH EQU 54 SCALED
+DEF HOOK_NEAR  EQU 8 SCALED
 Dkc2_Hook::
 	ldh a, [hObjectRunMask]
 	and $02
@@ -1194,6 +1244,8 @@ Dkc2_Hook::
 	sbc a, [hl]
 	jr nz, .free
 	ld a, e
+	cp HOOK_NEAR
+	jr c, .free
 	cp HOOK_REACH + 1
 	jr nc, .free
 	field ROPE_BOTTOM

@@ -185,7 +185,11 @@ ObjPalette_2E::
 	rgb  0,  0,  0,   8,  2,  0,  11, 11,  0,  30, 30,  0
 
 ObjPalette_2F::
+IF DEF(DKC2)
+	dkc2_obj_palette $2f
+ELSE
 	rgb  0,  0,  0,  29,  0,  0,  11, 11, 11,  30, 30, 30
+ENDC
 
 ObjPalette_30::
 	rgb  0,  0,  0,   4,  1,  0,   0, 21, 14,  31, 12, 12
@@ -232,13 +236,21 @@ ObjPalette_37::
 	rgb  0,  0,  0,  26,  0,  0,   8,  8,  8,  31, 31, 31
 
 ObjPalette_38::
+IF DEF(DKC2)
+	dkc2_obj_palette $38
+ELSE
 	rgb  0,  0,  0,   0,  0,  0,   8,  8,  8,  31, 31, 31
+ENDC
 
 ObjPalette_39::
 	rgb  0,  0,  0,   0,  7,  5,   5, 18, 16,  13, 30, 28
 
 ObjPalette_3A::
+IF DEF(DKC2)
+	dkc2_obj_palette $3a
+ELSE
 	rgb  0,  0,  0,   0,  0,  0,   0,  0, 31,  13, 13, 31
+ENDC
 
 ObjPalette_3B::
 IF DEF(DKC2)

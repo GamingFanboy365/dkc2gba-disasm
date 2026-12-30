@@ -3259,6 +3259,7 @@ ENDC
 	ld d, a
 	bit 7, d
 	jr nz, .command
+.frame:
 	push hl
 	ld hl, wObjects + OBJ_FRAME
 	add hl, bc
@@ -3308,7 +3309,11 @@ ENDC
 	jr z, .cmd_sfx_3
 	dec a
 	jr z, .cmd_sfx_4
+IF DEF(DKC2)
+	jr .frame ; bit 14 is set too: a frame whose header is in the second bank
+ELSE
 	jr .next_command
+ENDC
 
 .cmd_jump:
 IF DEF(DKC2)

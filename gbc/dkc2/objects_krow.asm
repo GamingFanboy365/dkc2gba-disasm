@@ -396,8 +396,22 @@ Dkc2_KrowEnter::
 	set_byte D2_TIMER, 60
 	set_state Dkc2_KrowWait
 Krow_Draw:
+	call Krow_LoadHead
 	call AnimateObject
 	jp NextObject
+
+; The palette of his face, beside the grey one that his eggs have too: it stays for the room once it is loaded.
+Krow_LoadHead:
+	ld a, [wSecondPalette]
+	or a
+	ret nz
+	ld a, PAL_DKC2_KROWHEAD
+	call AllocObjPalette
+	ld [wSecondPalette], a
+	or a
+	ret nz
+	ld a, PAL_DKC2_KROWHEAD ; no slot is free: try again in the next frame
+	jp FreeObjPalette
 
 Dkc2_KrowWait::
 	call Dkc2_Timer
@@ -417,14 +431,14 @@ Krow_StartAttack:
 
 Dkc2_KrowToNest::
 	call Krow_Fly
-	jr nc, Krow_Draw
+	jp nc, Krow_Draw
 	set_word OBJ_XVEL, 0
 	set_word OBJ_TARGET_XVEL, 0
 	set_word OBJ_YVEL, 0
 	set_word OBJ_TARGET_YVEL, $0180
 	set_word OBJ_YACCEL, $0010
 	set_state Dkc2_KrowDive
-	jr Krow_Draw
+	jp Krow_Draw
 
 ; Into the nest for an egg...
 Dkc2_KrowDive::
@@ -914,6 +928,17 @@ Dkc2_SpawnKingZingPrize::
 	set_state Dkc2_KrowOver
 	set_word OBJ_X, 235
 	set_word OBJ_Y, 344
+	ret
+
+; Kreepy Krow's: over the middle of the last nest
+Dkc2_SpawnKreepyPrize::
+	call Dkc2_NewBossPrize
+	ret c
+	set_state Dkc2_KudgelPrize
+	set_word OBJ_X, 131
+	field OBJ_Y
+	ldh a, [hCameraY]
+	ld [hl], a
 	ret
 
 Dkc2_KudgelPrize::
