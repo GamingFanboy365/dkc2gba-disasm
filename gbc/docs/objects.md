@@ -219,8 +219,13 @@ Different from the GBA, because of the smaller screen and the 40 sprites: his
 flames are smaller and two at a time; those of the ball of fire burn 36 frames
 instead of 96; a Kleever turns over in 36 frames instead of 32; he pulls himself up
 10 lines instead of 24, which would tear his arms off. K. Rool's words
-before the fight are missing. The barrel with the other Kong that breaks at the
-player's side after them on the GBA hangs over the wall instead, for who comes alone.
+before the fight are missing.
+
+As on the GBA the Kong is led to the middle first, for 159 frames without the
+player's buttons (`Kerozene_KongWalks` in the place of his routine): where he comes in
+a fist would hit him. Who comes alone walks into a barrel with the other Kong.
+A cannonball that rolls out of the room flies off, and he drops another
+(`Kerozene_FindBall`); before that one missed throw could end the fight for good.
 
 ## Kreepy Krow
 

@@ -28,11 +28,16 @@ INCLUDE "dkc2/objects_kerozene_screen.inc"
 
 DEF KZ_X      EQU 120
 DEF KZ_BELOW  EQU 264 ; Y of the head when he is gone: the lower end of the room
+DEF KZ_FIRST_FRAMES EQU 10 ; enough for all cells of the wall
 DEF KZ_FIRE   EQU KZ_REST_Y + $41 ; Y where it burns
 DEF KZ_LEFT_X  EQU 40 ; his fists
 DEF KZ_RIGHT_X EQU 198
 DEF KZ_HANDS_Y EQU 126
 DEF KZ_STUN_TIME EQU 90 ; as Kudgel's
+DEF KZ_BALL_LEFT  EQU 4 ; farther out nobody reaches a cannonball
+DEF KZ_BALL_RIGHT EQU 236
+DEF KZ_WALK_TIME EQU 159 ; so long the Kong is led at the beginning,
+DEF KZ_WALK_X    EQU 124 ; to here, away from his fists
 DEF KZ_DEFEATED EQU 11 ; hits, the four Kleevers among them
 
 ; Fields of the head. $06-$0c are for the terrain, which he does not touch.
@@ -86,6 +91,8 @@ DEF wKzMerlons   RB 2 ; not 0: the outer one still stands
 DEF wKzHits      RB 1
 DEF wKzKleevers  RB 1 ; that are not knocked out
 DEF wKzShake     RB 1 ; frames
+DEF wKzWalk      RB 1 ; frames of the beginning, in which the player does not steer
+DEF wKzKong      RB 3 ; the player's routine meanwhile: bank, address
 DEF wKzFightEnd  RB 0
 ASSERT wKzFightEnd <= $c500
 
@@ -237,8 +244,27 @@ Dkc2_Kerozene::
 	ld de, Kerozene_Pattern
 	call Kerozene_EnterStep
 	set_state Dkc2_KerozeneFights
-	; who comes alone gets the other Kong. (On the GBA a barrel with him breaks
-	; beside the player, after K. Rool's words.)
+	; the picture is there before anything can be seen
+	call Kerozene_Show
+	push bc
+	ld b, KZ_FIRST_FRAMES
+.next_frame:
+	push bc
+	call Kerozene_UpdateScreen
+.wait_vblank:
+	ldh a, [rLY]
+	cp 144
+	jr c, .wait_vblank
+.wait_picture:
+	ldh a, [rLY]
+	cp 144
+	jr nc, .wait_picture
+	pop bc
+	dec b
+	jr nz, .next_frame
+	pop bc
+	call Kerozene_LeadKong
+	; who comes alone walks into a barrel with the other Kong
 	ld a, [wKongs]
 	bit 1, a
 	jp nz, NextObject
@@ -247,10 +273,63 @@ Dkc2_Kerozene::
 	ld hl, ObjInit_DKBarrel_2
 	ld a, BANK(ObjInit_DKBarrel_2)
 	call Dkc2_InitFromBank
-	set_word OBJ_X, 144
-	set_word OBJ_Y, 128
+	set_word OBJ_X, 160
+	set_word OBJ_Y, 145
 	pop bc
 	jp NextObject
+
+; PlayerKong_UpdateBossRoomSpawns: at the beginning the Kong goes to the middle.
+; Kerozene_KongWalks runs in the place of his routine.
+Kerozene_LeadKong:
+	ld hl, wKzWalk
+	ld a, [hl]
+	cp KZ_WALK_TIME
+	ret nc
+	inc [hl]
+	ld hl, wPlayer + OBJ_BANK
+	ld de, wKzKong
+	ld a, [hli]
+	ld [de], a
+	inc e
+	ld a, [hli]
+	ld [de], a
+	inc e
+	ld a, [hl]
+	ld [de], a
+	ld a, HIGH(Kerozene_KongWalks)
+	ld [hld], a
+	ld a, LOW(Kerozene_KongWalks)
+	ld [hld], a
+	ld [hl], BANK(Kerozene_KongWalks)
+	ret
+
+; bc = 0
+Kerozene_KongWalks::
+	ld hl, wKzKong
+	ld de, wPlayer + OBJ_BANK
+	ld a, [hli]
+	ld [de], a
+	inc e
+	ld a, [hli]
+	ld [de], a
+	inc e
+	ld a, [hl]
+	ld [de], a
+	ld hl, wPlayer + OBJ_X + 1
+	ld a, [hld]
+	or a
+	ld a, $20 ; left
+	jr nz, .got_buttons
+	ld a, [hl]
+	cp KZ_WALK_X + 1
+	ld a, $20
+	jr nc, .got_buttons
+	xor a
+.got_buttons:
+	ldh [hJoyHeld], a
+	xor a
+	ldh [hJoyPressed], a
+	jp RunObjects
 
 Dkc2_KerozeneFights::
 	; the view stays as high as it is
@@ -258,6 +337,7 @@ Dkc2_KerozeneFights::
 	ld a, KZ_CAMERA_Y
 	ld [hli], a
 	ld [hl], 0
+	call Kerozene_LeadKong
 	call Kerozene_RunPattern
 	call Kerozene_Move
 	call Kerozene_MoveHead
@@ -1456,7 +1536,23 @@ Kerozene_FindBall:
 	jr nz, .no
 	ld a, [hl]
 	cp BANK(Dkc2_TouchPickUp)
-	ret z
+	jr nz, .no
+	; one that has rolled out of the room is lost, and he drops another
+	field OBJ_X
+	ld a, [hli]
+	ld e, a
+	ld a, [hl]
+	or a
+	jr nz, .lost
+	ld a, e
+	sub KZ_BALL_LEFT
+	cp KZ_BALL_RIGHT - KZ_BALL_LEFT
+	jr nc, .lost
+	xor a
+	ret
+
+.lost:
+	call Kerozene_ThrowOff
 .no:
 	ld hl, OBJ_SIZE
 	add hl, bc
