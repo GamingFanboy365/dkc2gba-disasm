@@ -669,7 +669,9 @@ Zing_Chase:
 	cp 1
 	jr nz, Zing_CountChase
 .fire:
-	call Zing_FireStings
+	; not from outside of the picture, which is smaller than the GBA's: they came 20 to 30 frames after they could be seen
+	far_call Dkc2_IsOnScreen
+	call c, Zing_FireStings
 	jr Zing_CountChase
 
 ; ...or until he is hit
