@@ -371,7 +371,8 @@ climb 27 high. `objects_fair.py` lists every change:
 - A Klobber wakes at 96 pixels instead of 128, and Klinger only slides down
   while he can be seen.
 - The Zinger in room 73 that the chests break on hangs 30 pixels lower, and room
-  71 has 45 seconds instead of 35: these Kongs climb sideways more slowly.
+  71 has 45 seconds instead of 35: these Kongs climb sideways more slowly. For the same
+  reason Chain Link Chamber's room 140 has 26 instead of 20.
 
 No longer possible, all beside the way: in Mainbrace Mayhem from the rope at
 (224-284, 180) to the ledge at (0-120, 202) without Dixie's spin, and from the
