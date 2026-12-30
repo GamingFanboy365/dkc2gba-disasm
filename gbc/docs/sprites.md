@@ -149,7 +149,7 @@ The number in brackets is how many frames a script has that none before it has.
 | AnimalBarrel (44) | **RambiBarrel**: `Stand` (1) | `GREY` | `CANNON` |  |
 | AnimalBarrel (44) | **EnguardeBarrel**: `Stand` (1) | `BLUE` | `CANNON` |  |
 | AnimalBarrel (44) | **SquawksBarrel**: `Stand` (1) | `GREEN` | `CANNON` |  |
-| AnimalBarrel (44) | **SquitterBarrel**: `Stand` (1) | `SQUITTER` | `CANNON` |  |
+| AnimalBarrel (44) | **SquitterBarrel**: `Stand` (1) | `SQUITTER` | `SQUITTERBARREL` |  |
 | AmbientCritter (149) | **Frog**: `Hop` (7), `Turn` (2) | `GREEN` | - | decoration |
 | Kudgel (242) | **Kudgel**: `Raise` (3), `Swing` (11), `Landed` (3), `Hop`, `Drop`, `Knocked` (2), `Fall` (2) | `GREY` | - |  |
 | Kleever (346) | **Kleever**: `Slash` (16), `Turn` (3) | `VIOLET` | - |  |
@@ -197,6 +197,8 @@ The number in brackets is how many frames a script has that none before it has.
 | TargetLight (372) | **TargetLight**: `On` (1) | any | - |  |
 | StartLight (188) | **StartLight**: `Off` (1), `One` (1), `Two` (1), `Go` (1) | `GREY` | - | and `GREEN` |
 | StartLight (153) | **RacePlace**: `Place` (9) | `GREY` | - | and 24, the numbers |
+| DecorHoneyGrub (134) | **HoneyFace**: `Hidden` (1), `Peek` (3), `Out` (1), `Emerge` (2), `Retreat` | any | - |  |
+| DecorHoneyDrip (135) | **HoneyLarva**: `Wriggle` (4) | any | - |  |
 | KingZing (345) | **KingZing**: `Fly` (8), `Turn` (2), `Hit` (4), `Recover` | `ZINGER` | `KINGZING` | with `baserom_dkl2.gb` Donkey Kong Land 2's four pictures |
 | KingZingStinger (326) | **KingZingShot**: `Fly` (8) | `GREY` | `KINGZING_SHOT` |  |
 | GhostRope (331) | **GhostRope**: `Appear` (8), `Solid` (2) | `STEEL` | - |  |
@@ -205,7 +207,7 @@ The number in brackets is how many frames a script has that none before it has.
 | AmbientFlyer (148) | **Bird**: `Fly` (6) | `BIRD` | - |  |
 | AmbientCritter (152) | **Spider**: `Walk` (12) | any | - |  |
 | PathCritter (146) | **Butterfly**: `Fly` (6) | `VIOLET` | - |  |
-| KreepyKrow (362) | **KreepyKrow**: `Fly` (12), `Laugh` (12), `Turn` (3) | `GHOST` | `KROW` |  |
+| KreepyKrow (362) | **KreepyKrow**: `Fly` (12), `Laugh` (12), `Turn` (3) | `GHOST` | `KROW` | his head is a layer of its own on the GBA (363); with `baserom_dkl2.gb` Donkey Kong Land 2's Krow in his colours |
 | Kackle (310) | **Kackle**: `Float` (4), `Laugh` (3) | `BONE` | - |  |
 | Kackle (310) | **KackleCap**: `Stay` (1) | `BLUE` | - |  |
 | HauntedHallGate (370) | **Gate**: `FrontStay` (1), `FrontSwing` (5), `BackStay` (1), `BackSwing` (4) | any | - |  |

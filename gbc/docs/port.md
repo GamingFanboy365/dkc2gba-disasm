@@ -83,7 +83,7 @@ World 3, Krem Quay:
 | `$EC` | tiles of the maps of World 2 and 3; the rest is kept for more maps |
 | `$A1`, `$8B`, the end of `$02` | the pictures before the bonus rooms |
 | `$15`-`$17`, `$1C`-`$1F`, `$3B`-`$3F`, `$ED`-`$EF`, `$F4`, `$7E`, `$7F` | sprites |
-| `$46`-`$4E` | pictures of the end |
+| `$46`-`$4E` | pictures of the end; tiles of the maps of World 7 and the Lost World |
 | `$57` | the Kongs' moves; also the water with its palettes |
 | `$8C`, `$8D`, `$FA` | objects and enemies |
 | `$8E`, `$8F`, `$A0`, `$A3`, `$AF` | title, map, menus, text |
