@@ -171,7 +171,7 @@ HITBOXES = {
     "PUFTUP": (10, 7, 0, -7), "PUFTUP_BIG": (15, 15, 0, 0), "PUFTUP_SPINE": 111,
     "KANNON": 121, "CANNONBALL": 46, "KANNONSHOT": (6, 6, 0, 0), "KROW": 120, "EGG": 48,
     "KLAMPON": 102, "KROCKHEAD": 106, "KROOK": 117, "KROOKHOOK": 118, "CLAPPER": 141, "KONGBARREL": 63, "BALLOON": 139,
-    "CRATE": 45, "CHEST": 47, "CANNON": 52, "ARROW": 54, "KONGCANNON": 71,
+    "CRATE": 45, "CHEST": 47, "CANNON": 52, "ROOMBARREL": (16, 16, 0, 0), "ARROW": 54, "KONGCANNON": 71,
     # the only one is behind a slit (Toxic Tower) into which the GBA's Squawks gets 5 pixels deeper
     "SQUITTERBARREL": (22, 14, 0, -11),
     "BANANACOIN": 97, "KREMKOIN": 96, "DKCOIN": 95, "FEATHER": 98, "BONUSSTAR": 100, "TARGET": (46, 20, 0, -8), "HOOK": 70,
@@ -536,14 +536,14 @@ GROUPS = [
     }, letters=CRATE, cls="Crate", dy=GROUND),
     Group("Chest", 34, ["BROWN"], {"Stand": "h:CHEST s:3 | 0:0"}, letters=WOOD, cls="TreasureChest", dy=GROUND),
     Group("BonusBarrel", 44, ["BROWN"], {
-        "Stand": "h:CANNON s:3 | 0:0&b35/0:0@0,-14", "LetterBurst": "s:5 b35/1:0-8/2 !",
+        "Stand": "h:ROOMBARREL s:3 | 0:0&b35/0:0@0,-14", "LetterBurst": "s:5 b35/1:0-8/2 !",
     }, own="BURST", letters=WOOD, cost=12, cls="BonusBarrel", note="with `baserom_dkl2.gb` Donkey Kong Land 2's picture",
           land2=((0x06, 0x7620), LAND2_BONUS, {
-        "Stand": "h:CANNON s:3 | land:0", "LetterBurst": "s:5 b35/1:0-8/2@0,14 !",
+        "Stand": "h:ROOMBARREL s:3 | land:0", "LetterBurst": "s:5 b35/1:0-8/2@0,14 !",
     }, -14, True)),
-    Group("WarpBarrel", 44, ["BROWN"], {"Stand": "h:CANNON s:3 | 0:0&b36/0:0@0,-14"},
+    Group("WarpBarrel", 44, ["BROWN"], {"Stand": "h:ROOMBARREL s:3 | 0:0&b36/0:0@0,-14"},
           own="BURST", letters=WOOD, cost=12, cls="WarpBarrel", note="with `baserom_dkl2.gb` its Bonus Barrel with a W",
-          land2=((0x06, 0x7620), LAND2_BONUS, {"Stand": "h:CANNON s:3 | land:0&art:W@-3,-6"}, -14, True)),
+          land2=((0x06, 0x7620), LAND2_BONUS, {"Stand": "h:ROOMBARREL s:3 | land:0&art:W@-3,-6"}, -14, True)),
     # the first game's barrel stays if there is no Donkey Kong Land 2
     Group("TntBarrel", 37, ["BROWN", "YELLOW"], {}, cost=9, cls="TntBarrel", note="only with `baserom_dkl2.gb`: its pictures",
           land2=((0x0C, 0x4900), LAND2_TNT, {
@@ -561,7 +561,7 @@ GROUPS = [
     Group("DixieBarrel", 44, ["BROWN", "PINK", "YELLOW"], {"Up": "h:KONGBARREL | 0:0&b299/0:0@0,-10", "DownRight": "h:KONGBARREL | 0:6&b299/0:0@0,-10", "Down": "h:KONGBARREL | 0:8&b299/0:0@0,-10",
         "Right": "h:KONGBARREL | 0:4&b299/0:0@0,-10"},
           letters=WOOD, cost=12, line=8, cls="DixieBarrel"),
-    Group("InvincibilityBarrel", 269, ["BROWN"], {"Stand": "h:CANNON | 0:0"}, letters=WOOD,
+    Group("InvincibilityBarrel", 269, ["BROWN"], {"Stand": "h:ROOMBARREL | 0:0"}, letters=WOOD,
           cls="InvincibilityBarrel"),
     Group("KongCannon", 297, ["BROWN"], {"Stand": "h:KONGCANNON | 0:0"}, own="GREY",
           letters=("DDDsbbbTssDWWTW", {}), cost=12, cls="KongCannon", dy=GROUND),
