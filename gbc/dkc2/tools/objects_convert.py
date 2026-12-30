@@ -427,9 +427,9 @@ class Converter:
             self.way(name, x, y, base, p[0], p[1])
         elif cls in (34, 35, 38, 70, 71):
             self.cannon(cls, name, x, y, p)
-            if cls == 38 and p[7] >= 0:               # leads to another room: the way is in the air above it
-                assert p[1] == 0
-                self.way(name, x, 28, "Init_WayAbove", p[7], 0)
+            if cls == 38 and p[7] >= 0:               # leads to another room: the way is in the air above or below it
+                assert p[1] in (0, 4)
+                self.way(name, x, y + 45 if p[1] else 28, "Init_WayAbove", p[7], 0)
         elif cls == 39:
             self.turning_barrel(name, x, y, p)
         elif cls == 41:
