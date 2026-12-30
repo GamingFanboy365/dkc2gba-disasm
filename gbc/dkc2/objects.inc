@@ -179,7 +179,7 @@ DEF THROW_WEB        EQU 5 ; Squitter's web, Squawks's egg: gone after a hit
 DEF ANIMAL_SQUITTER EQU $18
 DEF ANIMAL_RATTLY   EQU $38
 DEF ANIMAL_SQUAWKS  EQU $48
-DEF ANIMAL_OPEN EQU D2_A     ; bit 0: it is in a crate; bit 1: in a barrel; 0: stays in this room; $80: does not
+DEF ANIMAL_OPEN EQU D2_A     ; bit 0: it is in a crate; bit 1: in a barrel
 DEF ANIMAL_PURPLE EQU 4      ; ... and it is the violet Squawks
 DEF SIGN_LEFT   EQU D2_A + 1 ; no-animal sign: not 0 = the way leads to the left
 DEF SIGN_TOP    EQU D2_B + 1 ; from this Y on (one byte)
