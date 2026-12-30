@@ -190,6 +190,7 @@ MACRO animal_entrance
 ENDM
 
 AnimalEntrances:
+	animal_entrance ANIMAL_SQUAWKS, DKC2_Entrance_Room011_Back3 ; from room 94. GBA: Player_SaveRiddenAnimal
 	animal_entrance ANIMAL_RATTLY, DKC2_Entrance_Room016_Star
 	animal_entrance ANIMAL_SQUITTER, DKC2_Entrance_Room031_Star
 	animal_entrance $28, DKC2_Entrance_Room033_Star
