@@ -31,9 +31,9 @@ DEF TIRE_BOUNCE EQU $0750
 
 W7_TireSpawner::
 	call DespawnIfOutOfRange
-	jr c, .next
-	; the Kong is past the place 42 before it?
-	field OBJ_X
+	jp c, .next
+	; the Kong is past the place 42 where they fall: no more
+	field TIRE_X
 	ld a, [hli]
 	ld h, [hl]
 	ld l, a
@@ -44,9 +44,9 @@ W7_TireSpawner::
 	ld a, [wPlayer + OBJ_X + 1]
 	sbc a, h
 	rlca
-	jr c, .next
+	jp nc, .next
 	call W7_Timer
-	jr nz, .next
+	jp nz, .next
 	field D2_B
 	ld a, [hli]
 	ld e, a
@@ -58,13 +58,50 @@ W7_TireSpawner::
 	ld a, [hli]
 	ld d, [hl]
 	ld e, a
-	field OBJ_X
+	; not from higher than an object may be above the view
+	ld hl, wDespawnRangeY
 	ld a, [hli]
 	ld h, [hl]
+	add a, 8
 	ld l, a
+	jr nc, .no_carry
+	inc h
+.no_carry:
+	ld a, e
+	sub l
+	ld a, d
+	sbc a, h
+	rlca
+	jr nc, .got_y
+	ld d, h
+	ld e, l
+.got_y:
+	; the first that comes is not further away than one can live
+	push de
+	field TIRE_X
+	ld a, [hli]
+	ld d, [hl]
+	ld e, a
+	ld hl, wDespawnRangeX + 2
+	ld a, [hli]
+	ld h, [hl]
+	sub 8
+	ld l, a
+	jr nc, .no_borrow
+	dec h
+.no_borrow:
+	ld a, e
+	sub l
+	ld a, d
+	sbc a, h
+	jr nc, .got_x
+	ld h, d
+	ld l, e
+.got_x:
+	pop de
 	ld a, [wObjectFreeCount]
 	cp 6 ; something else may need one more
-	jr c, .next
+	jp c, .next
 	push bc
 	push hl
 	push de
@@ -105,7 +142,7 @@ W7_TireFalls::
 	call W7_MoveTire
 	field OBJ_CONTACT
 	bit 0, [hl]
-	jr z, W7_DrawTire
+	jp z, W7_DrawTire
 	; up with 640 less than it came down with
 	field TIRE_YVEL
 	ld a, [hli]
@@ -145,8 +182,10 @@ W7_Tire::
 	ld [hli], a
 	ld [hl], d
 	call W7_MoveTire
+	call W7_TireInPit
+	jp c, W7_DrawTire
 	call W7_TireMeetsWall
-	jr nc, W7_DrawTire
+	jp nc, W7_DrawTire
 	field TIRE_STAYS
 	ld a, [hl]
 	or a
@@ -221,6 +260,71 @@ W7_DrawTire:
 	call W7_TireMeetsKong
 	call DespawnIfOutOfRange
 	jp NextObject
+
+W7_TireSinks::
+	call UpdateVelocity
+	call ApplyVelocity
+	jr W7_DrawTire
+
+; Carry = it falls into a pit, and the edge before it is higher than the whole tyre: from now on down out of the picture, for it
+; would roll on through the earth. (Those that fall all roll to the left.)
+W7_TireInPit:
+	field TIRE_STAYS
+	ld a, [hl]
+	or a
+	ret nz
+	field OBJ_GROUND_Y + 1
+	ld a, [hl]
+	cp $3f
+	ccf
+	ret nc ; there is ground below it
+	field TIRE_YVEL + 1
+	bit 7, [hl]
+	jr nz, .no
+	; the ground 20 pixels further on, from 80 above it
+	ld a, -20
+	field OBJ_X
+	call W7_AddSigned
+	ld a, -80
+	field OBJ_Y
+	call W7_AddSigned
+	call GetTerrainUnderObject
+	ld a, 80
+	field OBJ_Y
+	call W7_AddSigned
+	ld a, 20
+	field OBJ_X
+	call W7_AddSigned
+	field OBJ_GROUND_Y
+	ld a, [hli]
+	ld d, [hl]
+	ld e, a
+	ld [hl], $3f
+	field OBJ_Y
+	ld a, [hli]
+	sub e
+	ld e, a
+	ld a, [hl]
+	sbc a, d
+	jr nz, .no
+	ld a, e
+	cp TIRE_RADIUS * 2
+	ccf
+	ret nc
+	xor a
+	field OBJ_XVEL
+	ld [hli], a
+	ld [hl], a
+	field OBJ_TARGET_XVEL
+	ld [hli], a
+	ld [hl], a
+	set_state W7_TireSinks
+	scf
+	ret
+
+.no:
+	or a
+	ret
 
 W7_MoveTire:
 	call UpdateVelocity

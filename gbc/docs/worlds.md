@@ -1,9 +1,19 @@
 # Worlds 4 to 7 and the Lost World: who has what
 
-Worlds 1 to 4 are open on the map. This is the plan for the others, so that several people can work side by side.
+Worlds 1 to 5, World 7 and the Lost World are open on the map (`OPEN` in `shell_open.py`); World 7 is reached when
+World 6 is, too. This was the plan for the worlds from 4 on, so that several people could work side by side.
 
 World 4: every level was played with the buttons only to its target, most of them in several runs that overlap; every
 bonus room was won; places, ways and shops of its map were tried one by one.
+
+World 5: every level was played with the buttons only to its target, three of them in several runs; every bonus room was
+won, and its map was tried as that of World 4.
+
+World 7 and the Lost World: every level and both fights with K. Rool were played with the buttons only from the start to
+the target, in runs that begin where the one before ended; the bonus rooms were won. The ways were searched with saved states, so this
+shows that there is a way, not how hard it is; no level was played in one piece. No way was found for Diddy alone through
+bonus room 158, where a DK Barrel hangs at the start. Tried on their maps: every place and way, the
+way in through Klubba's kiosks in Worlds 2, 3 and 4 with enough Kremkoins and with too few, and out again; both endings.
 
 ## Level numbers
 

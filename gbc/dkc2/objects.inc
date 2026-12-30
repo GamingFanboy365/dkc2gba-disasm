@@ -124,6 +124,7 @@ DEF TIRE_TURNED EQU D2_B     ; (word) 0-767
 DEF TIRE_STAYS  EQU $38      ; not 0: it turns round at walls; else it hops up them
 DEF TIRE_WAIT   EQU $39      ; frames in which it does not throw him up again
 DEF TIRE_YVEL   EQU $3a      ; (word) before it met the ground
+DEF TIRE_X      EQU $38      ; (word) of W7_TireSpawner: where they fall
 DEF STEER_TICKS   EQU $22 ; frames left of this second
 DEF STEER_PART    EQU $24 ; frames of the first second
 DEF STEER_HOME_X  EQU $2e ; (word)

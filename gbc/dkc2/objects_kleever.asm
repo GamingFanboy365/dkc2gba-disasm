@@ -1583,7 +1583,7 @@ Kleever_BreakApart:
 	push bc
 	call Kleever_SpawnPrize
 	pop bc
-	jp DeleteObject
+	jp DeleteObjectForGood ; or he would be back when his place comes into view
 
 ; frame / 2, field, the speed it goes to. view: across it is $180, $c0 and $600
 ; on the GBA

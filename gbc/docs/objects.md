@@ -56,7 +56,7 @@ full-size levels.
 | 41 Hook | `Init_Hook` | seen |
 | ropes (zones 5, 7) | `Dkc2_Ropes` | both, up, down and sideways, seen |
 | 61 AnimalCrate | DKC1 AnimalCrate; `Dkc2_AnimalWaits` for Squitter, Rattly, Squawks | seen, all five |
-| 68 InvincibilityBarrel | `Dkc2_TouchInvincibility` | seen, Neeks fall at a touch |
+| 68 InvincibilityBarrel | `Dkc2_TouchInvincibility` | seen, Neeks fall at a touch; taken in Mudhole Marsh, too, at (2974, 113) |
 | 85, 86, 87, 88 Kremkoin, BananaCoin, DkCoin, GoldenFeather | `Dkc2_TouchItem` | in the Lost World's bonus rooms the DK coin is what is won; Kremkoin and feather taken, the others in place; a feather found before is gone, out of a chest come bananas |
 | 95 LevelTarget | `Dkc2_LevelTarget` | prize and end of the level, seen in room 1 |
 | bananas | `Dkc2_Bananas` | seen; hidden ones (15) missing |
@@ -112,7 +112,7 @@ full-size levels.
 | 197 Kerozene, 198-202 his hands, Kleevers, fire, the statues | `Dkc2_Kerozene*` | won and lost from start to end, seen; below |
 | 80 SteerableBarrel | `W7_SteerBarrel*` | flies where the player wants for some seconds, then shoots; seen in Fiery Furnace |
 | 39 in Klobber Karnage | `W7_RideBarrel` | the two that roll on and on without a clock, below |
-| 161, 162 RollingTire and what lets them fall | `W7_Tire`, `W7_TireSpawner` | roll, bounce, push and squeeze; who falls on one is thrown up; seen in Jungle Jinx |
+| 161, 162 RollingTire and what lets them fall | `W7_Tire`, `W7_TireSpawner` | roll to the Kong, bounce, push and squeeze; who falls on one is thrown up; seen in Jungle Jinx |
 | 147 Screech, 173 the camera behind his finish | `W7_Screech*`, `W7_RaceBalloon` | the race, won and lost by script, seen; below |
 | 211 K. Rool | `KRool_*` | below |
 | 260 what glows in Krocodile Kore | `KRool_Beam` | seen |
@@ -137,7 +137,7 @@ full-size levels.
 | 185 rivals, 189 start light, 190 plus barrel | `objects_rails.asm` | the race of Rickety Race, seen from start to end |
 | 178 gate, 179 tick and cross barrels, 180 light | `objects_rails.asm` | Target Terror, seen: groups 0, 1 and 8 |
 | 59, 60, 77 BreakableWall | as 57 | 59 broken by Rambi's supercharge from (1500, 1618) and with a crate (30), 77 with a barrel (27), 60 with a Kannon's ball (31), seen; below |
-| 9 ExtraLifeBalloon | DKC1's | in place |
+| 9 ExtraLifeBalloon | DKC1's blue one, three lives | taken in Bramble Scramble, seen |
 | 21 ReturnBarrel | DKC1's third way into a level, `Dkc2_Launch` | below, "Ways back"; seen |
 | 79 ExitRoomWarp | `Dkc2_TouchOpenWay` | the ends of Target Terror and Rickety Race, seen |
 | 94 Zinger that flies on | `Init_ZingerFlying` | seen in Bramble Scramble |
@@ -222,7 +222,10 @@ rival. Known: with two carts and a Klank on one line sprites flicker (ten to a l
 
 A Kong sticks to a wall of honey (`Kong_OnRope`) and gets up it by jumping off and steering back. The jump is higher
 than on the GBA (`KONG_HONEY_JUMP`), because in the air he goes only $200 sideways and not $290: Hornet Hole's last
-one would be too far. The walls are boxes in record 251 of a room (`W4_Honey`).
+one and Rambi Rumble's second would be too far for Diddy. Rambi Rumble was played up to Rambi's barrel by each of
+the two alone. The walls are boxes in record 251 of a room (`W4_Honey`). In Parrot Chute
+Panic one gets to the third bonus room (30, at 144, 5414) on foot this way: up the left wall from patch to patch, then
+across to the patch under the shelf, seen.
 
 ## King Zing
 
@@ -385,6 +388,8 @@ with B held, does 576. Whoever comes to the end first gets the flag. A 2 for the
 Kongs costs a life. `wRaceTime` counts frames from the green light on; with fewer than
 4800 a balloon comes down at the end where the GBA has a camera for the album.
 Squawks steered along the same path without touching anything needs 4080.
+Two columns of four Zingers close his way at 566 and 798: between them there is a hole of 3 pixels, so shoot one.
+A shot meets the one 20 pixels above or below the height it is shot from, for 40 to 80 pixels.
 
 ## Barrels of the Lost World
 
@@ -479,6 +484,13 @@ climb 27 high. `objects_fair.py` lists every change:
 - A Klobber wakes at 96 pixels instead of 128, and Klinger only slides down
   while he can be seen.
 - Klobber Karnage's first pit (648-745) wants a jump out of a roll.
+- Jungle Jinx's falling tyres begin no further than 248 pixels from the view's left edge and 56 above it, since an object
+  lives no further away: on the GBA they come from up to 1200. They fall as long as the Kong is before them, and he needs
+  them to get up the ledges at 5306, 7610 and 7711, which are 77 to 98 pixels high.
+  One that falls into a pit whose far edge is higher than itself drops out of the picture (`W7_TireInPit`).
+- Jungle Jinx's thorns at 698-790 take a jump from the last 13 pixels before them.
+- Screech's Sprint has a hook over the thorns before Squawks's barrel. Its bonus room (158) is Dixie's: 142 pixels from
+  one piece of deck to the next, below thorns that a full jump touches. A DK Barrel hangs at its beginning.
 - In Fiery Furnace the last barrel that is steered runs out of time 20 pixels before the island, as on the GBA: who
   keeps to the right all the way and only goes up and down between the Zingers comes down on the Flitter at
   the island's edge, and on from there.
