@@ -157,7 +157,7 @@ Bonus rooms of Worlds 3 and 4. "Won" is with the buttons alone, from the start o
 | 97, 98, 99, 102, 103, 104, 108 | 96, 105, 106: not yet; 101: 954 of its 1133 pixels done; 107: its Kremkoin can be reached; 100: not tried |
 | 109-119, 169, 170 (these two: the target) | 112 and 114 were won before their thorns were there |
 
-In World 1 each of World 1's ten (65, 66, 69, 70, 71, 73, 74, 76, 78, 79) was
+World 1's: each of the ten (65, 66, 69, 70, 71, 73, 74, 76, 78, 79) was
 won with the buttons alone and also left to run out of time. What to do is said by a
 picture before the room, as on the GBA (docs/shell.md, "Bonus rooms"); the clock starts
 when the room is on the screen.
@@ -195,14 +195,14 @@ and 5 are where the camera begins. Most markers have a class 21 barrel around th
 holds him and breaks: the first game's third way in (`PLAYER_ENTRY` 3). Six of these barrels
 do not let him fall but shoot him to where there is ground (`launches.inc`, `Dkc2_Launch`). The
 same list says where he is an animal from there on (16, 25, 31, 47-49). All 96 ways were begun
-once without touching a button: nobody falls out of a level.
+once without touching a button: nobody lands in a pit or a wall (in 28 he steps into a cart, which wants to be driven).
 
 ## The carts
 
 `objects_cart.asm`. A cart follows the rails (terrain of its own kind, from the GBA's), jumps with its Kong,
 and is left at a gate or a barrel. The race of Rickety Race (`wRace`) has the GBA's rivals, start light and plus
 barrels. Both levels were driven from the start to the target with the buttons
-alone and without being hit, at 59 frames per second on average, 42 at the lowest.
+alone (Target Terror without being hit), at 59 frames per second on average, 42 at the lowest.
 
 Different from the GBA, because less is to be seen ahead: the Klanks throw from 104 pixels, and the second
 of them stands at (9020, 127).
