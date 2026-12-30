@@ -136,12 +136,12 @@ full-size levels.
 | 184, 186 Klanks in carts | `objects_cart.asm`, `objects_rails.asm` | drive; 186 throw barrels at the places 187, seen |
 | 185 rivals, 189 start light, 190 plus barrel | `objects_rails.asm` | the race of Rickety Race, seen from start to end |
 | 178 gate, 179 tick and cross barrels, 180 light | `objects_rails.asm` | Target Terror, seen: groups 0, 1 and 8 |
-| 59, 60, 77 BreakableWall | as 57 | 59 broken by Rambi's supercharge from (1500, 1618), seen; 60 and 77 untried |
+| 59, 60, 77 BreakableWall | as 57 | 59 broken by Rambi's supercharge from (1500, 1618) and with a crate (30), 77 with a barrel (27), 60 with a Kannon's ball (31), seen; below |
 | 9 ExtraLifeBalloon | DKC1's | in place |
 | 21 ReturnBarrel | DKC1's third way into a level, `Dkc2_Launch` | below, "Ways back"; seen |
 | 79 ExitRoomWarp | `Dkc2_TouchOpenWay` | the ends of Target Terror and Rickety Race, seen |
-| 94 Zinger that flies on | `Init_ZingerFlying` | untried |
-| 110 Spiny that waits first | `W4_SpinyWaits` | untried |
+| 94 Zinger that flies on | `Init_ZingerFlying` | seen in Bramble Scramble |
+| 110 Spiny that waits first | `W4_SpinyWaits` | seen in Hornet Hole |
 | 140 Cat O' 9 Tails | `W4_Cat*` | whirls after the Kong, over edges too, as on the GBA; seen |
 | 146 King Zing's chase | `W4_*` in `objects_kingzing.asm` | only in Rambi Rumble; hurts who does not run, seen |
 | 212 King Zing | `KingZing_*` | won, without a hit too, and lost, seen; below |
@@ -151,11 +151,11 @@ full-size levels.
 | stars (room 71) | `objects_bananas.asm` | seen |
 
 
-Bonus rooms of Worlds 3 and 4. "Won" is with the buttons alone, from the start of the room:
+Bonus rooms of Worlds 3 and 4, all won. "Won" is with the buttons alone, from the start of the room:
 
 | Won | Not won |
 |---|---|
-| 97, 98, 99, 102, 103, 104 | 96, 105, 106: not yet; 101: 954 of its 1133 pixels done; 107: half of the way; 108: won only by a Kong on foot when its thorns were harmless, not yet as Squawks; 100: not tried |
+| 96-107; 108 as Squawks, 2 seconds left. In 100 two Zingers hang so high that Squitter needs a web to stand on | |
 | 109-119, 169, 170 (these two: the target); 112 and 114 as Squawks between their thorns | |
 
 World 1's: each of the ten (65, 66, 69, 70, 71, 73, 74, 76, 78, 79) was
@@ -203,7 +203,7 @@ of a level the fifth argument of `level` says so. All 96 ways were begun
 once without touching a button: nobody lands in a pit or a wall (in 28 he steps into a cart, which wants to be driven).
 
 Who leaves a bonus room as an animal is one in the level too, as on the GBA (`Player_SaveRiddenAnimal`);
-only room 108 gives him back on foot. Seen for 78, 82, 100, 127, 135, 167.
+only room 108 gives him back on foot, and out of room 94 he comes as Squawks whatever he was in there. Seen for 78, 82, 100, 127, 135, 167.
 
 ## The carts
 
@@ -449,7 +449,8 @@ Kutlass at (5330, 215) in Gusty Glade 18.1 and 12.9, Bramble Blast 19.7 and 19.5
 Frame rate: measured by standing beside the objects of rooms 1-11. Nearly all
 places run at 60; the lowest found were 30 for a moment in
 Red-Hot Ride near (5180, 200), 30 in room 70 (above), and 54 at a place in room 1. Two Cats O' 9 Tails and a Zinger
-in Mudhole Marsh (6064) make 45. Eight Neeks on one deck of
+in Mudhole Marsh (6064) make 45, two Kloaks and what they throw at the end of Bramble Scramble 34. About a third of such
+a frame waits for tiles. Not tried: all Zingers of a room beating their wings in step, so that one picture does for all. Eight Neeks on one deck of
 Mainbrace Mayhem made 45: two are left out.
 
 ## Fairness on the small screen
@@ -466,6 +467,7 @@ climb 27 high. `objects_fair.py` lists every change:
 - What a barrel shoots up goes as high as on the GBA, though the first game's gravity is stronger: it flies on longer first.
 - Hooks stand where they do on the GBA; their jumps can be made. A hook catches at up to 54 pixels, but
   not a Kong less than 8 below it (`HOOK_NEAR`), so that he gets from one to a row above.
+- In Hornet Hole a hook at (1246, 1722) leads from honey on the ground, where nobody can run up, to honey on a wall.
 - In Mudhole Marsh a Zinger hangs 47 pixels further from the edge of the bank at 6128: over it and the mud
   behind it was further than a jump. Five hooks more hang over its widest gaps.
 - Haunted Hall's last ride is as short of time as the GBA's: 12 seconds and 22 more from barrels for a way of
@@ -526,7 +528,10 @@ its prize. In the first game SELECT did it.
 
 Supercharge (`Rambi_Charge`): SELECT held for 51 frames, as in Donkey Kong Land 2, he runs on the spot; let go, he storms
 ahead at $0380, the GBA's speed, over enemies and also through a jump, until a wall stops him or the other direction
-is pressed. Breakable walls (`Dkc2_TouchWall`) give way to this alone, or to something thrown, as on the GBA. His gallop is
+is pressed. Breakable walls (`Dkc2_TouchWall`) give way to this alone, or to something thrown, as on the GBA: chest,
+crate, barrel, cannonball and a Kannon's ball, but not Squitter's web or Squawks's egg. In Web Woods a Kannon stands far
+to the right of either wall (6819 for the one at 6106, 8453 for 7833): one goes back beside its ball, which flies on as
+long as it is near the screen, until it strikes the wall. Played as Squitter, both. His gallop is
 a script of the first game that it plays nowhere (`Anim_Unused_3`). Played: the second bonus room of Pirate Panic.
 
 Enguarde's dash (`Enguarde_Charge`): SELECT held for 36 frames without a direction, he draws back; let go, he shoots
