@@ -964,9 +964,14 @@ Dkc2_TouchAnimal::
 	ld a, [hli]
 	or [hl]
 	ret nz
+	; an animal can become another one, but only in a barrel: Toxic Tower
+	field ANIMAL_OPEN
+	bit 1, [hl]
+	jr nz, .not_riding
 	ld a, [wPlayer + PLAYER_ANIMAL]
 	or a
 	ret nz
+.not_riding:
 	ld a, [wPlayer + PLAYER_STATE]
 	rlca
 	ret c

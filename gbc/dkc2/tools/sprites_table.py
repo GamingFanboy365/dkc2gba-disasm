@@ -165,6 +165,8 @@ HITBOXES = {
     "KANNON": 121, "CANNONBALL": 46, "KANNONSHOT": (6, 6, 0, 0), "KROW": 120, "EGG": 48,
     "KLAMPON": 102, "KROCKHEAD": 106, "KROOK": 117, "KROOKHOOK": 118, "CLAPPER": 141, "KONGBARREL": 63, "BALLOON": 139,
     "CRATE": 45, "CHEST": 47, "CANNON": 52, "ARROW": 54, "KONGCANNON": 71,
+    # the only one is behind a slit (Toxic Tower) into which the GBA's Squawks gets 5 pixels deeper
+    "SQUITTERBARREL": (22, 14, 0, -11),
     "BANANACOIN": 97, "KREMKOIN": 96, "DKCOIN": 95, "FEATHER": 98, "BONUSSTAR": 100, "TARGET": (46, 20, 0, -8), "HOOK": 70,
     "SQUAWKSEGG": 60, "RATTLY": 85, "SQUITTER": (14, 9, 0, -9), "SQUAWKS": (8, 10, 0, -12),
     # Kleever: gKleeverSwingHitboxes by picture, 0-13 (14 and 15 are as 13)
@@ -463,7 +465,7 @@ GROUPS = [
     Group("RambiBarrel", 44, ["BROWN"], {"Stand": "h:CANNON | 0:0&b271/0:0@0,-12"}, own="GREY", letters=WOOD, cost=6, cls="AnimalBarrel"),
     Group("EnguardeBarrel", 44, ["BROWN"], {"Stand": "h:CANNON | 0:0&b274/0:0@0,-12"}, own="BLUE", letters=WOOD, cost=6, cls="AnimalBarrel"),
     Group("SquawksBarrel", 44, ["BROWN"], {"Stand": "h:CANNON | 0:0&b270/0:0@0,-12"}, own="GREEN", letters=WOOD, cost=6, cls="AnimalBarrel"),
-    Group("SquitterBarrel", 44, ["BROWN"], {"Stand": "h:CANNON | 0:0&b273/0:0@0,-12"}, own="SQUITTER", letters=WOOD, cost=6, cls="AnimalBarrel"),
+    Group("SquitterBarrel", 44, ["BROWN"], {"Stand": "h:SQUITTERBARREL | 0:0&b273/0:0@0,-12"}, own="SQUITTER", letters=WOOD, cost=6, cls="AnimalBarrel"),
     Group("Frog", 149, [], {"Hop": "s:7 | 0:0,3-13/2", "Turn": "s:3 1:0,1 flip ! >Hop"}, own="GREEN", letters=("DnnnNNWWWWWWWWW", {}),
           cls="AmbientCritter", note="decoration", dy=GROUND),
     Group("Kudgel", 242, ["BROWN"], {
