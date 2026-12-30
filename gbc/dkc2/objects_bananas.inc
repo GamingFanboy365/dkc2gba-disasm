@@ -202,6 +202,10 @@ DEF D2_LIST EQU $34
 	ldh a, [hSpriteAttr]
 	or c
 	ld c, a
+	; where enemies are to be beaten, bananas are just bananas
+	ld a, [wBonusStars]
+	or a
+	jr z, .counted
 	ld hl, wBonusLeft
 	ld a, [hl]
 	or a

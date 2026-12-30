@@ -157,6 +157,12 @@ DEF KIND_GHOSTROPE EQU $13
 DEF KIND_BOSSHOOK EQU $12
 ; of the hooks of the levels (Dkc2_RopeReady)
 DEF KIND_HOOK EQU $14
+; of the honey on the walls (Dkc2_RopeReady, Kong_OnRope)
+DEF KIND_HONEY EQU $15
+DEF HONEY_LIST EQU $2e ; (word) fields of that object: the room's list,
+DEF HONEY_X    EQU $30 ; (word) where the Kong stands in it,
+DEF HONEY_AWAY EQU $32 ; the direction to press for a jump off the wall,
+DEF HONEY_FEET EQU $33 ; 1: he stands in honey
 ; of the steam that carries balloons (Dkc2_IsOverSteam)
 DEF KIND_STEAM EQU $11
 DEF THROW_CRATE      EQU 0 ; breaks on the ground, on a wall, on an enemy
