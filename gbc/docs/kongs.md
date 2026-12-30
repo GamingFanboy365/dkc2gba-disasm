@@ -102,6 +102,15 @@ this build. Dixie's numbers are the same as Diddy's here.
 The largest difference at any moment is 3 pixels. The strokes and speeds of
 swimming agree exactly. A spin falls at $A0 (jump held for 35 frames, B from the 35th on, no direction: 5 px above the ground after 95 frames, 16 px with the GBA's numbers), a partner thrown up rises 74 px.
 
+## In an updraught
+
+`wKongUpdraft` is not 0 while he is in one (`Wind_Updrafts` in `wind.asm`). A Kong who falls in it, out of a jump, a
+bounce or a roll, but not in Dixie's spin, begins to float (`KONGF_FLOAT`, `Kong_UpdateFloat`): he dips with at least
+$300 a frame and then rises with $80, $100 with UP and $70 with DOWN; sideways he goes at most $100. A barrel is
+dropped and a partner on the shoulders is along again. Above it he gets upright (`KANIM_FLOAT_END`), falls, and is
+caught again when he comes into one. The numbers are those of the GBA's `Diddy_StateUpdraft`. The state stays `Player_InAir`,
+so all that hits a jumping Kong hits a floating one.
+
 ## The partner
 
 The engine knows the second Kong only as a bit of `wKongs` and an icon in the

@@ -7,7 +7,7 @@ game. Two ROMs of your own are needed, a third is optional, and nothing from the
 |---|---|
 | `gbc/baserom.gbc` | Donkey Kong Country (GBC), SHA-1 `32522dfce902d564e69348541348afc054307f65`: the engine's graphics, sounds and data |
 | `baserom_us.gba` | Donkey Kong Country 2 (GBA, USA), SHA-1 `b0a4d59447c8d7c321bea4dc7253b0f581129ede`: DKC2's graphics, levels, placements, text and music |
-| `gbc/baserom_dkl2.gb` | optional: Donkey Kong Land 2 (Game Boy), SHA-1 `89cc4f01653a6105ee5c00e10fc65aa1437fd320`: the overview's and World 1's map pictures, Klubba's Kiosk and Kong Kollege with their keepers ([shell.md](shell.md)), and the Krockheads ([sprites.md](sprites.md)). Without it they come from the GBA ROM |
+| `gbc/baserom_dkl2.gb` | optional: Donkey Kong Land 2 (Game Boy), SHA-1 `89cc4f01653a6105ee5c00e10fc65aa1437fd320`: the overview's and World 1's map pictures, Klubba's Kiosk and Kong Kollege with their keepers ([shell.md](shell.md)), and the Krockheads, Krooks, Zingers, Spinies and Kabooms and the Bonus, Warp and TNT Barrels ([sprites.md](sprites.md)). Without it they come from the GBA ROM |
 
 The moves and the behaviour of enemies come from reading the disassembly in `../asm/us` and are written anew for the GBC.
 

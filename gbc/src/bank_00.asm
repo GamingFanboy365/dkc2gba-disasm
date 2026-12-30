@@ -2799,8 +2799,13 @@ DrawSpriteFrame::
 	ld l, a
 	ldh a, [hSpriteFrame + 1]
 	ld h, a
+IF DEF(DKC2)
+	call Dkc2_MapHeaderBank
+	ds 2
+ELSE
 	ld a, $20
 	ld [rROMB0], a
+ENDC
 	ld a, [hli]
 	ldh [rHDMA2], a
 	ld a, [hli]
@@ -11278,5 +11283,19 @@ RestoreBankAndReturn::
 	ld [rROMB0], a
 	ret
 
+IF DEF(DKC2)
+; DrawSpriteFrame: maps the bank of the frame header hl. Bit 15 of a frame's address stands for the second one (docs/sprites.md)
+Dkc2_MapHeaderBank:
+	ld a, $20
+	bit 7, h
+	jr z, .got_bank
+	res 7, h
+	ld a, HEADER_BANK_2
+.got_bank:
+	ld [rROMB0], a
+	ret
+	ds 30 - (@ - Dkc2_MapHeaderBank), $00
+ELSE
 	ds 30, $00 ; $3fe2
+ENDC
 

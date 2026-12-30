@@ -14,6 +14,7 @@ CHANGES = [
     (5, 90, 163, 1148, {"speed": 384}, "came over the screen's edge less than half a second before it hit"),
     # Gangplank Galley's first bonus room: the chests break on this Zinger
     (73, 89, 212, 50, {"y": 80}, "over the screen's edge, and hit on the GBA by throwing upwards, which these Kongs cannot"),
+    (120, 90, 75, 56, {"y": 86}, "the same in Ghostly Grove's first bonus room"),
     # Barrel Bayou. In the first game a Kong who is not steered stops in the air, on the GBA he flies on
     (13, 38, 5727, 173, {"lock": 30}, "without the pad held he fell into the water beyond it"),
     (13, 38, 6697, 79, {"y": 134}, "shot backwards, and the first game's Kongs cannot turn round in the air to reach the next one as on the "
@@ -42,6 +43,7 @@ ADDED = [
 # bonus room: (seconds, why)
 SECONDS = {
     71: (45, "35 on the GBA. The first game's Kongs climb sideways at 0.7 pixels a frame (GBA: 1): a sweep without a wrong move took 36"),
+    121: (12, "10 on the GBA, whose Kongs run and jump at 2.56 pixels a frame, these at 2: seven went by without a wrong move"),
 }
 
 # The heads a Krockhead barrel calls stay longer by this: a Kong runs and jumps at 2 pixels a frame here, on the GBA at 2.56, and the

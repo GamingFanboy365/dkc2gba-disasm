@@ -197,6 +197,8 @@ Kong_HoldBarrel::
 	call Kong_StartCarryJump
 	kong_set_word OBJ_YVEL, -KONG_JUMP_SPEED
 .in_air:
+	call Kong_IsCaughtByUpdraft
+	jr c, .updraft
 	call Kong_FaceInput
 	ld hl, KongSpeeds_Air
 	call Kong_SteerX
@@ -205,6 +207,14 @@ Kong_HoldBarrel::
 	call Kong_SetAnimOnce
 	rst_farcall Player_Move
 	ret
+
+; An updraught takes him: he needs his hands
+.updraft:
+	xor a
+	ld [wPlayer + PLAYER_HOLD_KIND], a
+	call Kong_DropCarried
+	kong_state Player_InAir
+	jp Kong_InAir
 
 
 ; nz: the jump button was pressed in the first moments after a ledge

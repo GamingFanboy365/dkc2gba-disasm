@@ -56,7 +56,7 @@ Dkc2_StartAnimal:
 	ld l, LOW(wWebPlatformDelay) ; the two bytes between them are not the animals'
 	ld [hli], a
 	ld [hli], a ; wRattlyCharge
-	ld [hl], a ; wRattlyHigh
+	ld [hl], a ; wRattlyJump
 	ld a, [wPlayer + PLAYER_ANIMAL]
 	cp ANIMAL_SQUAWKS
 	ret nz
@@ -95,6 +95,7 @@ ObjInit_PlayerRattly:
 	obj_handler Player_Rattly
 	obj_byte OBJ_HITBOX, HITBOX_DKC2_RATTLY
 	obj_word OBJ_ANIM, OBJGFX_RATTLY_IDLE
+	obj_word OBJ_TARGET_YVEL, RATTLY_FALL_YVEL
 	obj_byte PLAYER_ANIMAL, ANIMAL_RATTLY
 	obj_end
 
@@ -585,21 +586,35 @@ Dkc2_WebPlatform::
 
 
 ; ---------------------------------------------------------------------------
-; Rattly. GBA: Diddy_StateRattly*; he hops along, 16 pixels high ($0300,
-; gravity $46), jumps 102 pixels high ($0600, $2d), and 187 when he has
-; coiled himself up for long enough ($0A20, $46).
+; Rattly. He hops along as on the GBA (Diddy_StateRattly*), 16 pixels high
+; ($0300, gravity $46). His jumps are Donkey Kong Land 2's, frame by frame: he
+; rises at one speed while A is held, 13 frames at most, then slows down by a
+; quarter of a pixel. A tap makes 49 pixels, A held 105, and 186 when he has
+; coiled himself up for 36 frames, held or not. An enemy throws him up 101, or 120
+; with A held.
 
 Dkc2_RattlyJump::
 	ld a, $10
 	ld [wSFXQueue + 1], a
-	ld hl, -$0800
-	call Dkc2_AnimalLeap
+	ld hl, RATTLY_JUMP_YVEL
+	ld a, 1
+	jr Dkc2_RattlyLeaps
+
 Dkc2_RattlyBounced::
+	ldh a, [hJoyHeld]
+	rrca
+	ld hl, RATTLY_HIGH_YVEL
+	jr nc, .got_speed
+	ld hl, RATTLY_BOUNCE_A_YVEL
+.got_speed:
+	ld a, RATTLY_HOLD_ENDS
+; hl = Y speed, a = wRattlyJump
+Dkc2_RattlyLeaps:
+	ld [wRattlyJump], a
+	call Dkc2_AnimalLeap
 	xor a
 	ld [wPlayer + OBJ_ANIM_TIMER], a
-	ld hl, wPlayer + OBJ_YVEL
-	ld [hli], a
-	ld [hl], HIGH(-$0800)
+	ld [wRattlyCharge], a
 	ld a, $5c
 	ld [wSFXQueue + 1], a
 	ld a, $06
@@ -609,11 +624,32 @@ Dkc2_RattlyBounced::
 Dkc2_Rattly::
 	call Dkc2_AnimalGetsOff
 	ret c
-	ld de, $0200
-	call Dkc2_AnimalSteer
 	ld a, [wPlayer + OBJ_CONTACT]
 	rrca
-	jr nc, .in_air
+	jr c, .lands
+	ld a, [wRattlyJump]
+	or a
+	jr nz, .steer_jump
+	ld de, $0200
+	call Dkc2_AnimalSteer
+	jp .in_air
+
+; a jump goes further than he hops
+.steer_jump:
+	ld de, RATTLY_JUMP_XVEL
+	ldh a, [hJoyHeld]
+	bit 1, a
+	jr z, .got_speed
+	ld de, RATTLY_JUMP_B_XVEL
+.got_speed:
+	rst_farcall Player_SteerX
+	jp .in_air
+
+.lands:
+	xor a
+	ld [wRattlyJump], a
+	ld de, $0200
+	call Dkc2_AnimalSteer
 	call Dkc2_AnimalJumps
 	jr c, .jump
 	ld hl, wRattlyCharge
@@ -634,7 +670,7 @@ Dkc2_Rattly::
 	call Dkc2_AnimalAnim
 	xor a
 	ld [wPlayer + OBJ_ANIM_TIMER], a
-	ld hl, -$0400
+	ld hl, -$0300
 	call Dkc2_AnimalLeap
 	jr .in_air
 
@@ -667,36 +703,46 @@ Dkc2_Rattly::
 	jr .on_ground
 
 .high_jump:
-	call Dkc2_RattlyJump
-	ld hl, -$0ad0
-	call Dkc2_AnimalLeap
-	ld a, 1
-	ld [wRattlyHigh], a
+	ld a, $10
+	ld [wSFXQueue + 1], a
+	ld hl, RATTLY_HIGH_YVEL
+	ld a, 1 << RATTLY_HIGH_BIT | 1
+	call Dkc2_RattlyLeaps
 	jr .in_air
 
 .jump:
-	xor a
-	ld [wRattlyCharge], a
 	call Dkc2_RattlyJump
 .in_air:
-	; the high jump does not end when a button is let go
-	ld a, [wPlayer + OBJ_YVEL + 1]
-	rlca
-	ld hl, wRattlyHigh
-	jr c, .rising
-	ld [hl], 0
-.rising:
+	ld hl, wRattlyJump
+	ld de, $0046
 	ld a, [hl]
 	or a
-	jr z, .gravity
-	ld hl, wPlayer + OBJ_YACCEL
-	ld a, $50
-	ld [hli], a
-	ld [hl], $00
-	jr .move
-
+	jr z, .gravity ; a hop, or he walked off a ledge
+	ld e, $40
+	and $ff ^ 1 << RATTLY_HIGH_BIT
+	cp RATTLY_HOLD_ENDS
+	jr nc, .gravity
+	inc [hl]
+	cp RATTLY_HOLD_STARTS
+	jr c, .gravity
+	; not when something else, a barrel or a ceiling, has given him another speed
+	ld a, HIGH(RATTLY_HIGH_YVEL + 3 * $40)
+	bit RATTLY_HIGH_BIT, [hl]
+	jr nz, .compare
+	ldh a, [hJoyUsed]
+	rrca
+	jr nc, .gravity
+	ld a, HIGH(RATTLY_JUMP_YVEL + 3 * $40)
+.compare:
+	ld hl, wPlayer + OBJ_YVEL + 1
+	cp [hl]
+	jr nz, .gravity
+	ld e, d ; 0
 .gravity:
-	rst_farcall Player_SetGravity
+	ld hl, wPlayer + OBJ_YACCEL
+	ld a, e
+	ld [hli], a
+	ld [hl], d
 .move:
 	rst_farcall Player_Move
 	ret
@@ -990,6 +1036,8 @@ Dkc2_AnimalOpens::
 	jr z, .squitter
 	cp $28
 	jr z, .enguarde
+	cp $08
+	jr z, .rambi
 	call Dkc2_SetRattlyOrSquawks
 	jr .mounted
 
@@ -1003,6 +1051,14 @@ Dkc2_AnimalOpens::
 	or $28
 	ld [wKongs], a
 	rst_farcall Player_SetEnguarde
+	jr .mounted
+
+.rambi:
+	ld a, [wKongs]
+	and $03
+	or $08
+	ld [wKongs], a
+	rst_farcall Player_SetRambi
 .mounted:
 	pop bc
 	; an animal of a bonus room does not come along to the level (a guess:

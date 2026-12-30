@@ -159,7 +159,7 @@ Dkc2_ReleaseChestItem::
 	cp CHEST_CANNONBALL
 	jr z, .fly
 	cp CHEST_DK_BARREL
-	jr z, .fly
+	jr nc, .fly
 	ld hl, ObjInit_ChestItem
 .fly:
 	call ApplyObjInit
@@ -167,7 +167,7 @@ Dkc2_ReleaseChestItem::
 	cp CHEST_CANNONBALL
 	jr z, .no_room
 	cp CHEST_DK_BARREL
-	jr z, .no_room
+	jr nc, .no_room
 	ldh a, [hScratch2 + 1]
 	field ENTRANCE_FLAG
 	ld [hl], a
@@ -240,6 +240,7 @@ ENDM
 	chest_item Init_DkCoin ; 12
 	chest_item Init_GoldenFeather ; 13
 	chest_item ObjInit_Barrel_9 ; 14
+	chest_item ObjInit_Barrel_10 ; 15
 
 ObjInit_ChestThing:
 	obj_byte OBJ_CONTACT, $00
@@ -499,6 +500,11 @@ Dkc2_NextPrize:
 	field OBJ_ANIM_TIMER
 	ld [hl], $00
 	pop af
+; Gives the object the TNT barrel's palette in place of the one it has.
+Dkc2_SetTNTPalette::
+	ld a, $01
+	jr Dkc2_SetPalette
+
 ; Gives the object the wooden barrel's palette in place of the one it has.
 Dkc2_SetBarrelPalette::
 	ld a, OBJGFX_BARREL_PAL
@@ -1082,7 +1088,19 @@ Dkc2_RopeReady::
 	jr z, .ropes
 	cp KIND_BOSSHOOK
 	jr z, .boss_hook
+	cp KIND_GHOSTROPE
+	jr z, .ghost_rope
+	cp KIND_HOOK
+	jr z, .hook
 	set_state Rope
+	ret
+
+.hook:
+	set_state Dkc2_Hook
+	ret
+
+.ghost_rope:
+	set_state W5_GhostRope
 	ret
 
 .boss_hook:
@@ -1092,6 +1110,72 @@ Dkc2_RopeReady::
 .ropes:
 	set_state Dkc2_Ropes
 	ret
+
+; As the first game's Rope, but the GBA's hooks catch a Kong whose feet are up to 54 pixels under them (his box is 30
+; high, theirs is 8 to 24 below their place) and pull him up. Windy Well has hooks over the top of an updraught, which
+; can only be reached that way.
+DEF HOOK_REACH EQU 54 SCALED
+Dkc2_Hook::
+	ldh a, [hObjectRunMask]
+	and $02
+	jp nz, NextObject
+	ld a, [wPlayer + OBJ_COLLISION]
+	and $01
+	jr z, .free
+	ld a, [wPlayer + PLAYER_ANIMAL]
+	ld hl, wPlayer + PLAYER_HOLD_KIND
+	or [hl]
+	jr nz, .free
+	; at most 8 pixels to the side
+	field OBJ_X
+	ld a, [wPlayer + OBJ_X]
+	sub [hl]
+	ld e, a
+	inc l
+	ld a, [wPlayer + OBJ_X + 1]
+	sbc a, [hl]
+	ld d, a
+	ld hl, 8
+	add hl, de
+	ld a, h
+	or a
+	jr nz, .free
+	ld a, l
+	cp 17
+	jr nc, .free
+	field OBJ_Y
+	ld a, [wPlayer + OBJ_Y]
+	sub [hl]
+	ld e, a
+	inc l
+	ld a, [wPlayer + OBJ_Y + 1]
+	sbc a, [hl]
+	jr nz, .free
+	ld a, e
+	cp HOOK_REACH + 1
+	jr nc, .free
+	field ROPE_BOTTOM
+	ld a, [hl]
+	cp e
+	jr nc, .hold
+	field OBJ_Y
+	ld a, [hli]
+	ld h, [hl]
+	ld l, a
+	ld de, 27 SCALED
+	add hl, de
+	ld a, l
+	ld [wPlayer + OBJ_Y], a
+	ld a, h
+	ld [wPlayer + OBJ_Y + 1], a
+.hold:
+	set_state Rope_Held
+	rst_farcall Player_GrabRope
+	jp NextObject
+
+.free:
+	call DespawnIfOutOfRange
+	jp NextObject
 
 
 ; ---------------------------------------------------------------------------

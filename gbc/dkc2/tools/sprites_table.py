@@ -12,6 +12,7 @@ Scripts are strings of
     3:0-15       frames of GBA animation 3 of the group's bank; 0-15/2 every second one, 5-0 backwards, 1,2,7 a list
     b32/0:3      a frame of another bank
     f:Diddy_Walk:1-6    Frame_Diddy_Walk_1 to _6 of the first game; without the last part Frame_Diddy_Walk
+    land:0-7     pictures of Donkey Kong Land 2 (Group.land2)
     art:CHECK@x,y   a drawing from ART, at (x, y), only after a &
     A&B@x,y      frame A with frame B in front of it, moved by (x, y); B may be a list as long as A
     s:3          frames per step, less one (OBJ_ANIM_SPEED): 3 shows each picture for 4 frames
@@ -19,10 +20,14 @@ Scripts are strings of
     h:NAME       hitbox            |        the loop starts here
     !            anim_clear_flag   >Name    go on with that script of the group (>=Label: any label)
     3:0v         the frame upside down
+    3:0r24@x,y   moved by (x, y), then turned clockwise by 24 / 256 about the object's position
+    A&cut:B      frame A without what B covers
     flip         turn round        held     from here on, the held object follows the Kong's hands
     pos:x,y      anim_var38        sfx:c,n  sound effect n on channel c
 A script without `|` or `>` keeps its last picture.
 """
+import importlib
+import os
 
 # Letters of the colours. A palette is a string of three letters: colours 1-3.
 COLOURS = {
@@ -41,6 +46,7 @@ COLOURS = {
     "k": (7, 19, 3), "Y": (31, 28, 6), "q": (29, 5, 2), "M": (13, 0, 2),            # DKC2's animals: green, yellow, reds
     "a": (5, 5, 6), "t": (17, 16, 20),                           # steel
     "K": (0, 0, 0), "x": (3, 16, 3),                             # the Kremling of the world map
+    "j": (19, 4, 0),                                             # the first game's Zinger, with K and y
 }
 # name: (colours, first colour as shown, palette number in bank $80)
 PALETTES = {
@@ -62,9 +68,12 @@ PALETTES = {
     "STEAM": ("swW", (17, 17, 19), 0x31),                        # white: only its edges are dark
     "KROCKHEAD": ("DqY", (8, 0, 0), 0x32),                       # the red one, a springboard
     "STEEL": ("atW", (5, 5, 6), 0x33),                           # Kutlass and his swords
+    "ZINGER": ("Kjy", (0, 0, 0), 0x0A),                          # the first game's
+    "ZINGERRED": ("KmR", (0, 0, 0), 0x2C),                       # it has none; Queen B.'s, who is not in this game
+    "KROOK": ("DOW", (4, 1, 0), 0x1D),                           # his coat, his hooks
     "KREMLING": ("KxW", (0, 0, 0), 0x23),                        # icon in the bonus rooms (objects_text.py)
 }
-OURS = ["PINK", "ORANGE", "GREEN", "BLUE", "TEAL", "VIOLET", "BURST", "SQUITTER", "RATTLY", "KREMLING", "STEAM", "KROCKHEAD", "STEEL"]    # written into bank $80; the others are there
+OURS = ["PINK", "ORANGE", "GREEN", "BLUE", "TEAL", "VIOLET", "BURST", "SQUITTER", "RATTLY", "KREMLING", "STEAM", "KROCKHEAD", "STEEL", "ZINGERRED", "KROOK"]    # written into bank $80; the others are there
 FIXED = ["YELLOW", "BROWN", "RED", "PINK"]      # object palette slots 0-3 of every level
 
 # GBA bank -> what its palette's colours 1-15 become ("." is left out), and weights of colours in the vote.
@@ -76,6 +85,7 @@ LETTERS = {
     267: ("DDbbbbbRmmDTTTT", {}),
     351: ("DDDOOOOOOeeeeee", {}),                                # where Kleever's fire bursts
     243: ("DDbbbTTDbbTDbTT", {}),                                # Kudgel's club
+    271: ("GGssswwwwwwRRww", {}), 273: ("DqqqqqqqqqqWWWW", {}), 274: ("BBllLLLLLlLLLlL", {}), 270: ("DnnnNNbTTTTTbTN", {}),
     300: ("DDnnNNNNNNNDDDN", {}), 272: ("DnnnNNDDDNDnNNN", {}),  # Krockhead and Rattly on barrels
     275: ("GGGGGGGGGGswwWW", {}),
     298: ("DrrrTTTTTTrTTDT", {}), 299: ("DbbTTTTgyypppDy", {}),  # the Kongs' heads on their barrels
@@ -91,6 +101,18 @@ ART = {
               ".DDD.DD....",
               "..DDDD.....",
               "...DD......"],
+    # in place of the B on Donkey Kong Land 2's Bonus Barrel
+    "W": ["RRRRRRRRRR",
+          "WWRRRRRRWW",
+          "WWRRRRRRWW",
+          "WWRRWWRRWW",
+          "WWRRWWRRWW",
+          "WWRWWWWRWW",
+          "WWRWWWWRWW",
+          "WWWWRRWWWW",
+          "WWWRRRRWWW",
+          "RWWRRRRWWR",
+          "RRRRRRRRRR"],
 }
 
 
@@ -110,14 +132,18 @@ class Group:
         self.strong = strong                                     # letters whose colour matters most when sprites are few
         self.cls, self.note = cls, note                          # actor class on the GBA; a remark for the list
 
-        # from Donkey Kong Land 2, if there is that ROM: (bank, address of the set), its three shades, scripts, dy
+        # from Donkey Kong Land 2, if there is that ROM: (bank, address of the set), its three shades, scripts, dy, and
+        # True if palettes and outline stay as they are. There may be several addresses: land: is the first, land1: the
+        # second. The shades may also be (kinds, {kind: three shades}): then a picture written land:4=5:4 takes the kind
+        # of every pixel from the GBA's picture 5:4, whose colours 1-15 are of these kinds ("D" is no kind).
         self.land2 = land2
         self.second = second                                     # one more palette of its own; its slot is in wSecondPalette
 
     def use_land2(self):
         if self.land2:
-            self.scripts, self.dy = self.land2[2:]
-            self.palettes, self.outline, self.scales = [], False, None
+            self.scripts, self.dy = self.land2[2:4]
+            if not self.land2[4:]:
+                self.palettes, self.outline, self.scales = [], False, None
 
     def letters_of(self, bank):
         return self.letters.get(bank) or LETTERS[bank]
@@ -199,6 +225,8 @@ DIDDY = {
     # on a hanging rope, and along it hand over hand
     "HangRope": "h:KONG_ROPE s:6 at:0,3 | 25:0",
     "HangRopeMove": "h:KONG_ROPE s:3 at:0,3 | 26:0-17",
+    # in an updraught
+    "Float": "h:KONG_JUMP s:2 35:0-3 s:3 | 36:0-7", "FloatEnd": "h:KONG_JUMP s:2 35:3-0 ! | 35:0",
     # with Dixie on the shoulders; she is an object of her own, in front of him
     "TeamUp": "h:KONG_TEAM s:5 37:0-2 ! | 38:3",
     "TeamIdle": "h:KONG_TEAM s:9 | 38:3-5,4",
@@ -250,6 +278,7 @@ DIXIE = {
     "RopesClimb": "h:KONG_ROPE s:3 at:1,15 | 16:0-7",
     "HangRope": "h:KONG_ROPE s:6 at:0,3 | 26:0-4,3-1",
     "HangRopeMove": "h:KONG_ROPE s:3 at:0,3 | 27:0-15",
+    "Float": "h:KONG_JUMP s:2 34:0-3 s:3 | 35:0-7", "FloatEnd": "h:KONG_JUMP s:2 34:3-0 ! | 34:0",
     "TeamUp": "h:KONG_TEAM s:5 36:0-2 ! | 37:4",
     "TeamIdle": "h:KONG_TEAM s:9 | 37:4-6,5",
     "TeamWalk": "h:KONG_TEAM s:3 | 37:0-5 ! 37:6-10",
@@ -276,6 +305,19 @@ HAIR = {(1, 24, 2): (-26, -9), (1, 24, 3): (-30, -5), (1, 24, 4): (-30, -8), (1,
 def turn(speed, anim, last, then):
     return TURN % (speed, anim, last, anim, last, then)
 
+
+# Donkey Kong Land 2's Bonus Barrel: the letter, the burst around it, the wood and the white hoop
+LAND2_BONUS = {0: ((-2, -5, 6, 6, "WRR"), (-7, -10, 9, 6, "yRD"), (-7, -10, 12, 9, "ybD"), (-12, -14, 12, -10, "WbD")), None: "TbD"}
+# and its TNT Barrel: the writing; the rest is wood
+LAND2_TNT = {0: ((-8, -17, 9, -1, "TbD"),), 1: ((-7, -13, 9, 0, "TbD"),), 4: ((-9, -26, 9, -18, "TbD"),), None: "gbD"}
+
+
+# Krook: coat, hood, green skin, hooks; the shades of each for Donkey Kong Land 2's light, middle and black
+KROOK_KINDS = "DccyyyyDhhhnnnh"
+KROOK_SHADES = {"c": "OOD", "y": "ygD", "n": "NnD", "h": "WWD"}
+LAND2_NOTE = "with `baserom_dkl2.gb` Donkey Kong Land 2's eleven pictures"
+LAND2_ZINGER = {"Fly": "h:ZINGER s:2 | land:0-7", "Turn": "h:ZINGER s:3 land:8 flip land:8 ! >Fly",
+                "Defeated": "s:8 land:9 s:3 land:10"}
 
 GROUPS = [
     Group("Diddy", 0, ["RED"], DIDDY, cls="PlayerKong", dy=GROUND),
@@ -307,13 +349,16 @@ GROUPS = [
     Group("Klinger", 313, [], {
         "Climb": "h:KLINGER s:7 | 0:0-14/2", "SlideDown": "h:KLINGER s:3 2:0-2 | 2:3-7", "Defeated": "s:7 1:0-3",
     }, own="ORANGE", letters=("DDOOOOOeOOeDnne", {}), outline=True, cls="Klinger"),
-    Group("Zinger", 330, ["YELLOW"], {
+    # the first game's colours on the pictures of Donkey Kong Land 2
+    Group("Zinger", 330, [], {
         "Fly": "h:ZINGER s:2 | 1:0-7", "Turn": turn(3, 2, 1, "Fly"), "Defeated": "s:4 0:0-4",
-    }, own="BLUE", letters=("DggLlDLBLgyyyyL", {10: 0.8}), outline=True, cls="Zinger"),
+    }, own="ZINGER", letters=("KjjyjKyKyjyyyyy", {10: 0.8}), cls="Zinger", note=LAND2_NOTE,
+          land2=((0x0D, 0x7580), "yjK", LAND2_ZINGER, 0)),
     # the one that a jump on its back does not defeat: only the colours differ
-    Group("ZingerRed", 330, ["RED"], {
+    Group("ZingerRed", 330, [], {
         "Fly": "h:ZINGER s:2 | 1:0-7", "Turn": turn(3, 2, 1, "Fly"), "Defeated": "s:4 0:0-4",
-    }, own="BLUE", letters=("DrrLlDLBLrrTTTL", {10: 0.8}), outline=True, cls="Zinger"),
+    }, own="ZINGERRED", letters=("KmmRmKRKRmRRRRR", {10: 0.8}), cls="Zinger", note=LAND2_NOTE,
+          land2=((0x0D, 0x7580), "RmK", LAND2_ZINGER, 0)),
     Group("Flitter", 306, [], {
         "Fly": "h:FLITTER s:1 | 0:0-7", "Turn": "h:FLITTER s:2 2:0-7 flip ! >Fly", "Defeated": "s:2 1:0-2 s:5 | 1:3-11/2",
     }, own="BLUE", letters=("BB2222211111111", {}), scales={"1": ("BlL", 0.20, 0.62), "2": ("lLL", 0.40, 0.70)}, cls="Flitter"),
@@ -352,13 +397,21 @@ GROUPS = [
         "Rise": "h:KROCKHEAD s:13 land:0-2 ! >Wait", "Sink": "h:KROCKHEAD s:10 land:3-0 !",
         "Snap": "h:KROCKHEAD s:3 land:4-6 s:12 land:7 s:3 land:6-4 ! >Wait",
     }, 0)),                                                      # the red ones have the palette KROCKHEAD
-    Group("Krook", 319, ["BROWN", "YELLOW"], {
+    Group("Krook", 319, ["YELLOW"], {
         "Walk": "h:KROOK s:3 | 5:0-10", "Turn": turn(4, 4, 1, "Walk"), "Stand": "h:KROOK s:6 | 6:0,1",
         "Throw": "h:KROOK s:9 3:0 s:2 3:3-12 !", "Empty": "h:KROOK s:4 | 2:0-2,1", "Catch": "h:KROOK s:4 3:14-16 ! >Stand",
         "Defeated": "s:7 0:0-4",
-    }, own="GREY", letters=("Dbbgyyy"+"DsswDggw", {}), cost=9, line=8, outline=True, cls="Krook", dy=GROUND),
-    Group("KrookHook", 319, [], {"Fly": "h:KROOKHOOK s:2 | 1:0-9"}, own="GREY",
-          letters=("wwwwwwwGsWWGwwW", {}), cls="KrookHook"),
+    }, own="KROOK", second="GREEN", letters=("DOOOyyy"+"DDWWDnNW", {}), cost=9, line=8, outline=True, strong="nN", cls="Krook", dy=GROUND,
+          note="and `GREEN`; with `baserom_dkl2.gb` Donkey Kong Land 2's pictures in the GBA's colours",
+          land2=(((0x06, 0x4920), (0x06, 0x53C0)), (KROOK_KINDS, KROOK_SHADES), {
+        "Walk": "h:KROOK s:3 | land:0-10=5:0-10", "Turn": "h:KROOK s:4 land1:2=3:3 flip land1:2=3:3 ! >Walk",
+        "Stand": "h:KROOK s:6 | land1:0,1=3:0,0", "Throw": "h:KROOK s:9 land1:0=3:0 s:4 land1:2-7=3:3,4,6,8,10,12 !",
+        "Empty": "h:KROOK | land1:8=2:0", "Catch": "h:KROOK s:6 land1:9,10=3:15,0 ! >Stand",
+        "Defeated": "s:7 land:11=0:4",
+    }, 0, True)),
+    Group("KrookHook", 319, [], {"Fly": "h:KROOKHOOK s:2 | 1:0-9"}, own="KROOK",
+          letters=("WWWWWWWDDWWDWWW", {}), outline=True, cls="KrookHook", land2=((0x0C, 0x7B00), "WWD", {
+        "Fly": "h:KROOKHOOK s:4 | land:0-4"}, 0)),
     Group("Clapper", 336, ["RED"], {
         "Wait": "h:CLAPPER s:3 | 2:0", "Clap": "h:CLAPPER s:3 2:0-8,7-5,6-8,7-5,6-8,7-0 ! >Wait",
         "Hit": "h:CLAPPER s:3 0:0-9 !", "Blow": "h:CLAPPER s:3 0:10-16 !",
@@ -390,7 +443,11 @@ GROUPS = [
     }, own="STEEL", second="GREEN", note="and `GREEN`", letters=("aattWWWnnNNNnrW", {}), cost=9, line=8, outline=True, cls="Kutlass", dy=GROUND),
     Group("Spiny", 329, [], {
         "Walk": "h:SPINY s:3 | 2:0-7", "Turn": turn(4, 1, 1, "Walk"), "Defeated": "s:4 0:0-4",
-    }, own="ORANGE", letters=("DDDDOOOOOOeeeDe", {}), cost=9, line=8, outline=True, cls="Spiny", dy=GROUND),
+    }, own="ORANGE", letters=("DDDDOOOOOOeeeDe", {}), cost=9, line=8, outline=True, cls="Spiny", dy=GROUND,
+          note="with `baserom_dkl2.gb` Donkey Kong Land 2's twelve pictures", land2=((0x09, 0x5E20), "eOD", {
+        "Walk": "h:SPINY s:3 | land:0-7", "Turn": "h:SPINY s:4 land:8 s:2 land:9 flip land:9 s:4 land:8 ! >Walk",
+        "Defeated": "s:8 land:10,11",
+    }, 0)),
     Group("Kloak", 314, ["RED"], {
         "Glide": "h:KLOAK s:3 | 1:0-11", "Throw": "h:KLOAK s:3 2:0-16 ! >Glide", "Turn": "h:KLOAK s:5 3:0,1 flip 3:1,0 ! >Glide",
         "Defeated": "s:3 0:0-4",
@@ -403,6 +460,10 @@ GROUPS = [
           own="GREEN", letters=WOOD, cost=6, cls="KrockheadBarrel", dy=GROUND),
     Group("BarrelSign", 268, ["YELLOW"], {"Digit": "0:0-4"}, letters=("DDDDggggggyyyyy", {}), outline=True, cls="RotatableBarrel"),
     Group("RattlyBarrel", 44, ["BROWN"], {"Stand": "h:CANNON | 0:0&b272/0:0@0,-12"}, own="GREEN", letters=WOOD, cost=6, cls="AnimalBarrel"),
+    Group("RambiBarrel", 44, ["BROWN"], {"Stand": "h:CANNON | 0:0&b271/0:0@0,-12"}, own="GREY", letters=WOOD, cost=6, cls="AnimalBarrel"),
+    Group("EnguardeBarrel", 44, ["BROWN"], {"Stand": "h:CANNON | 0:0&b274/0:0@0,-12"}, own="BLUE", letters=WOOD, cost=6, cls="AnimalBarrel"),
+    Group("SquawksBarrel", 44, ["BROWN"], {"Stand": "h:CANNON | 0:0&b270/0:0@0,-12"}, own="GREEN", letters=WOOD, cost=6, cls="AnimalBarrel"),
+    Group("SquitterBarrel", 44, ["BROWN"], {"Stand": "h:CANNON | 0:0&b273/0:0@0,-12"}, own="SQUITTER", letters=WOOD, cost=6, cls="AnimalBarrel"),
     Group("Frog", 149, [], {"Hop": "s:7 | 0:0,3-13/2", "Turn": "s:3 1:0,1 flip ! >Hop"}, own="GREEN", letters=("DnnnNNWWWWWWWWW", {}),
           cls="AmbientCritter", note="decoration", dy=GROUND),
     Group("Kudgel", 242, ["BROWN"], {
@@ -435,9 +496,18 @@ GROUPS = [
     Group("Chest", 34, ["BROWN"], {"Stand": "h:CHEST s:3 | 0:0"}, letters=WOOD, cls="TreasureChest", dy=GROUND),
     Group("BonusBarrel", 44, ["BROWN"], {
         "Stand": "h:CANNON s:3 | 0:0&b35/0:0@0,-14", "LetterBurst": "s:5 b35/1:0-8/2 !",
-    }, own="BURST", letters=WOOD, cost=12, cls="BonusBarrel"),
+    }, own="BURST", letters=WOOD, cost=12, cls="BonusBarrel", note="with `baserom_dkl2.gb` Donkey Kong Land 2's picture",
+          land2=((0x06, 0x7620), LAND2_BONUS, {
+        "Stand": "h:CANNON s:3 | land:0", "LetterBurst": "s:5 b35/1:0-8/2@0,14 !",
+    }, -14, True)),
     Group("WarpBarrel", 44, ["BROWN"], {"Stand": "h:CANNON s:3 | 0:0&b36/0:0@0,-14"},
-          own="BURST", letters=WOOD, cost=12, cls="WarpBarrel"),
+          own="BURST", letters=WOOD, cost=12, cls="WarpBarrel", note="with `baserom_dkl2.gb` its Bonus Barrel with a W",
+          land2=((0x06, 0x7620), LAND2_BONUS, {"Stand": "h:CANNON s:3 | land:0&art:W@-3,-6"}, -14, True)),
+    # the first game's barrel stays if there is no Donkey Kong Land 2
+    Group("TntBarrel", 37, ["BROWN", "YELLOW"], {}, cost=9, cls="TntBarrel", note="only with `baserom_dkl2.gb`: its pictures",
+          land2=((0x0C, 0x4900), LAND2_TNT, {
+        "Stand": "s:3 | land:0", "PickUp": "s:3 land:0-3 !", "Held": "s:3 | land:4",
+    }, 0, True)),
     Group("ArrowBarrel", 259, ["BROWN"], {
         "Up": "h:ARROW | 0:0", "UpRight": "h:ARROW | 0:1",
         "Right": "h:ARROW | 0:2",
@@ -501,3 +571,16 @@ GROUPS = [
     Group("Splash", 375, [], {"Up": "s:2 0:0-14/2 !"}, own="GREY", letters=("ssssssssWWWWWWW", {}), threshold=3, cost=7,
           note="water"),
 ]
+
+
+# What belongs to one world stands in a file of its own
+for world in (4, 5, 6, 7):
+    if os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)), "sprites_world%d.py" % world)):
+        more = importlib.import_module("sprites_world%d" % world)
+        COLOURS.update(getattr(more, "COLOURS", {}))
+        PALETTES.update(getattr(more, "PALETTES", {}))
+        OURS += getattr(more, "PALETTES", {})
+        HITBOXES.update(getattr(more, "HITBOXES", {}))
+        LETTERS.update(getattr(more, "LETTERS", {}))
+        ART.update(getattr(more, "ART", {}))
+        GROUPS += more.GROUPS

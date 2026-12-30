@@ -22,9 +22,17 @@ SECTION "DKC2 bonus rooms", ROMX, BANK[$fa]
 
 ; At the start of a level, from Dkc2_SpawnHUD.
 Dkc2_SpawnRoomThings::
+	ld a, [sLevelObjState + $fd]
+	cp DKC2_ROPES_STATE
+	ld a, DKC2_OBJ_MORE_BANK
+	jr nz, .got_bank
+	ld a, [sLevelObjInit + $fd]
+.got_bank:
+	ld [wObjMoreBank], a
 	call Dkc2_SpawnBonusRoom
 	rst_farcall Dkc2_SpawnRopes
 	rst_farcall W3_SpawnSnapjaw
+	rst_farcall Wind_Spawn
 	rst_farcall Dkc2_StartAtStarBarrel
 	ret
 
@@ -139,22 +147,58 @@ Dkc2_BonusRoom::
 	push bc
 	call PlaySong
 	pop bc
-	ld hl, wPlayer + OBJ_BANK
-	ld [hl], BANK(Player_ExitAfterJingle)
-	inc l
-	ld [hl], LOW(Player_ExitAfterJingle)
-	inc l
-	ld [hl], HIGH(Player_ExitAfterJingle)
 	xor a
 	ld [wPlayer + OBJ_COLLISION], a
 	ld [wPlayer + OBJ_TARGET_XVEL], a
 	ld [wPlayer + OBJ_TARGET_XVEL + 1], a
 	set_state Dkc2_BonusRoomOver
+	ld a, [wPlayer + PLAYER_HOLD_KIND]
+	cp 4
+	jr z, .in_cart
+	call Dkc2_GoesBack
+	jp NextObject
+
+.in_cart: ; the cart rides on until then
+	set_state Dkc2_BonusRoomOverInCart
 	jp NextObject
 
 Dkc2_BonusRoomOver::
 	call Dkc2_BonusRoom.spin_stars
 	jp NextObject
+
+Dkc2_BonusRoomOverInCart::
+	call Dkc2_BonusRoom.spin_stars
+	call IsMusicPlaying
+	jp nz, NextObject
+	set_state Dkc2_BonusRoomOver
+	; unless he has fallen out of the room and is on his way already
+	ld hl, wPlayer + OBJ_HANDLER
+	ld a, [hli]
+	cp LOW(Player_ExitWait)
+	jr nz, .goes
+	ld a, [hl]
+	cp HIGH(Player_ExitWait)
+	jp z, NextObject
+.goes:
+	ld hl, wPlayer + OBJ_HANDLER
+	ld a, [hli]
+	cp LOW(Player_ExitFade)
+	jr nz, .goes_now
+	ld a, [hl]
+	cp HIGH(Player_ExitFade)
+	jp z, NextObject
+.goes_now:
+	call Dkc2_GoesBack
+	jp NextObject
+
+Dkc2_GoesBack:
+	ld hl, wPlayer + OBJ_BANK
+	ld a, BANK(Player_ExitAfterJingle)
+	ld [hli], a
+	ld a, LOW(Player_ExitAfterJingle)
+	ld [hli], a
+	ld [hl], HIGH(Player_ExitAfterJingle)
+	ret
 
 ; The stars to collect take the place of DKC1's air bubbles (tile $74 of the
 ; second bank): no such room is under water. 8 pictures, a new one every four
