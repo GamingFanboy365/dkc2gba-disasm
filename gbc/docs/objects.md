@@ -71,7 +71,7 @@ full-size levels.
 | 93 Zinger in a circle | `Dkc2_ZingerCircle` | seen |
 | 99 yellow Klobber | `Dkc2_KlobberSteals` | knocks out ten bananas, seen; they cannot be picked up again |
 | 100 black Klobber | `W6_KlobberTakesLife` | knocks out a life, a balloon that can be caught for two seconds; not the last life; seen |
-| 26 violet Squawks, 75 where he gives up | `Dkc2_Squawks`, `W5_SquawksTires` | sinks slowly and cannot rise, the way of Parrot Chute Panic, seen; that he flies off at 75 untried |
+| 26 violet Squawks, 75 where he gives up | `Dkc2_Squawks`, `W5_SquawksTires` | sinks slowly and cannot rise, the way of Parrot Chute Panic, and a Kong again below the marker, seen |
 | 74 GhostRope | `W5_GhostRope` | comes, can be climbed, blinks, goes; a whole jump to the side off it; seen |
 | 81 WindZone | `dkc2/wind.asm` | pushes a Kong who is in the air to a side, also one shot out of a barrel; leaves show it; seen |
 | 141, 142 Kutlass | `W3_Kutlass*` | runs at a Kong, strikes and is stuck with his swords in the ground for a while; 141 is teal; seen |
@@ -196,7 +196,7 @@ The steps are those of `gKreepyKrowPhases`. Three hits with a barrel:
    it is beaten. After them he sweeps over the ground there and back, and the barrel breaks.
 2. After hits 1 and 2 he flies up to the next nest, hooks come down one by one, and the
    way up goes over hooks and ropes to a barrel that shoots. Meanwhile his eggs fall. Who has been in a nest and falls out of it is lost, both Kongs.
-3. After the third hit he is gone and the Kremkoin comes down.
+3. After the third hit he is gone and the Kremkoin comes down over the nest, or below it if the Kongs have jumped out.
 
 Different from the GBA, because of the smaller screen: he hovers 16 to 44 pixels lower, stops
 at x 50 and 200 instead of 15 and 235, and waits for the Kongs at the side of the nest, not above
