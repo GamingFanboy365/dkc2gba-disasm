@@ -98,7 +98,7 @@ full-size levels.
 | 23 Rattly, 24 Enguarde, 27 Squitter | `Dkc2_AnimalWaits` | wait without a crate; after a bonus room the Kong is on foot again (a guess), seen |
 | 67 AnimalBarrel | `Dkc2_TouchAnimal`, `Dkc2_AnimalOpens` | turns the Kong into its animal, also when he is another one already, seen: Rattly, Squawks, Squitter in Toxic Tower, Enguarde |
 | 39 RotatableBarrel | `turning_barrel` in the converter | barrel cannons that turn, by themselves (37) or with LEFT and RIGHT (141), seen |
-| 47, 48, 76 BreakableWall | as 57, 58 and 78 | broken with a cannonball or barrel, seen in Windy Well |
+| 47, 48, 76 BreakableWall | as 57, 58 and 78 | broken with a cannonball or barrel in Windy Well, by Enguarde's dash in Arctic Abyss and Clapper's Cavern, by Rambi's supercharge and by the TNT barrel of the no-Squawks sign in Castle Crush, all seen; Enguarde only swimming into them does nothing |
 | 82 WindUpdraft | `dkc2/wind.asm`, `Kong_UpdateFloat` | carries a floating Kong up, seen in 34, 134, 135 |
 | 84 BananaBunch | DKC1's bunch | seen |
 | 130 Puftup, 136, 138 Shuri | `Init_PuftupSwims`, `Init_Shuri`, `W6_FollowPath` | seen in Arctic Abyss |

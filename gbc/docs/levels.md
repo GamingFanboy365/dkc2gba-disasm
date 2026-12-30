@@ -202,11 +202,14 @@ One trigger is looked at per frame. In the JSON the same is in `water`:
 `start` by entry number, `triggers` as a list.
 
 Which start belongs to which WaterArea was guessed from the distance between
-them. Not made: Klomps slowed down under water, the Snapjaw that a trigger calls
-(bit 6). Of worlds 1 to 3 only Slime Climb has him, and there all WaterAreas
-do, those at the start too: he is always there. The GBA makes him an actor of
-class 124 at the leading Kong's x and 180 pixels below the top of the view, and
-moves him up to that line when he is lower (`WaterArea_SpawnLockjaw`).
+them. Not made: Klomps slowed down under water.
+
+A trigger with bit 6 calls the Snapjaw, one without sends him away. In Slime
+Climb all WaterAreas have the bit, those at the start too: he is always there
+(`W3_SpawnSnapjaw`). Clapper's Cavern (36) has both (`wWaterSnapjaw`, `W6_Snapjaw`).
+The GBA makes him an actor of class 124 at the leading Kong's x and 180 pixels
+below the top of the view, and moves him up to that line when he is lower
+(`WaterArea_SpawnLockjaw`).
 
 A table with 16 triggers is the most (`wWaterAwake`); Slime Climb has 15.
 
