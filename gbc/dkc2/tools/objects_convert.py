@@ -156,7 +156,7 @@ class Room:
 
     def read_zones(self, rom, i):
         """Polygons of the ground and the rope zones"""
-        self.solids, self.decks, self.ropes, self.stuck, self.honey = [], [], [], [], []
+        self.solids, self.decks, self.ropes, self.stuck, self.honey, self.ceilings = [], [], [], [], [], []
         x = rom.ar.load(5, i)
         recs, p = [], 2
         for _ in range(u16(x, 0)):
@@ -175,6 +175,8 @@ class Room:
                 points.append((a, b))
             if kind in (1, 2, 4, 11):                                # 11: rails
                 (self.solids if r[4] & 6 else self.decks).append(points)
+                if kind == 2:
+                    self.ceilings.append(points)
             elif kind in (5, 7):
                 self.ropes.append((kind, r[8], points))
             elif kind == 21:                                         # honey
@@ -743,9 +745,9 @@ class Converter:
         return ("obj_byte", "CANNON_COAST_TIME", self.longer(coast)), ("obj_byte", "CANNON_LOCK_TIME", min(max(lock, 1), 255))
 
     def turning_barrel(self, name, x, y, p):
-        """Class 39, W3_TurnBarrel: the player turns it. p8 its time, p9 where it starts, p14 its speed"""
+        """Class 39, W3_TurnBarrel: the player turns it. p8 its time (0: it waits as long as he likes), p9 where it starts, p14 its speed"""
         seconds = min(p[8] // 60 + 1, 5)
-        move, options = [], 0x04
+        move, options = [], 0x04 if p[8] else 0
         if p[1] == 2:                                 # moves along Y all the time
             options |= 0x03
             v = speed(p[7])

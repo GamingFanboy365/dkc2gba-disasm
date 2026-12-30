@@ -499,6 +499,7 @@ W7_SteerBarrel::
 	field OBJ_YVEL
 	call W7_Steer
 	call ApplyVelocity
+	call W7_SteerCeiling
 	rst_farcall CollideWithTerrain
 	field OBJ_CONTACT
 	ld a, [hl]
@@ -708,6 +709,54 @@ W7_SteerReturns::
 	set_byte OBJ_COLLISION, $08
 	set_state BarrelCannon
 	jp NextObject
+
+SteerCeiling:
+INCLUDE "build/gen/objects/steer.inc"
+
+; Fiery Furnace has a ceiling for these barrels, not for a Kong who flies
+W7_SteerCeiling:
+	ld a, [wBonusRoom]
+	or a
+	ret nz
+	field OBJ_X
+	ld a, [hli]
+	ld d, [hl]
+	; / 16
+	and $f0
+	ld e, a
+	ld a, d
+	and $0f
+	or e
+	swap a
+	ld e, a
+	ld a, d
+	swap a
+	and $0f
+	ld d, a
+	ld a, e
+	sub LOW(STEER_CEILINGS)
+	ld a, d
+	sbc HIGH(STEER_CEILINGS)
+	ret nc
+	ld hl, SteerCeiling
+	add hl, de
+	ld d, [hl]
+	field OBJ_Y
+	ld a, [hli]
+	cp d
+	ret nc
+	ld a, [hl]
+	or a
+	ret nz
+	dec l
+	ld [hl], d
+	field OBJ_YVEL + 1
+	bit 7, [hl]
+	ret z
+	xor a
+	ld [hld], a
+	ld [hl], a
+	ret
 
 ; Speed [hl] (word): a bit 0 = to the plus side, bit 1 = to the minus side
 W7_Steer:

@@ -1802,6 +1802,9 @@ W3_TurnBarrel::
 	field CANNON_SPIN
 	bit 0, [hl]
 	jr nz, .check_aim
+	field CANNON_OPTIONS
+	bit 2, [hl]
+	jr z, .check_button ; it has no time
 	field CANNON_TICKS
 	dec [hl]
 	jr nz, .check_button
