@@ -272,6 +272,9 @@ W6_Snapjaw::
 	set_byte OBJ_COLLISION, 0
 	field OBJ_FLAGS
 	res 4, [hl]
+	; his colours are free for others: Enguarde found no place for his by the crate
+	xor a
+	call .set_palette
 .draw:
 	call ApplyVelocity
 	call AnimateObject
@@ -295,8 +298,31 @@ W6_Snapjaw::
 	set_byte OBJ_COLLISION, $04
 	field OBJ_FLAGS
 	set 4, [hl]
+	ld a, OBJGFX_LOCKJAW_PAL
+	call .set_palette
 .swims:
 	rst_farcall W3_SnapjawSwims
 	jp NextObject
+
+; as SetObjectPalette in bank $08
+.set_palette:
+	ld e, a
+	field OBJ_PALETTE
+	ld a, [hl]
+	cp e
+	ret z
+	ld [hl], e
+	push de
+	call FreeObjPalette
+	pop de
+	ld a, e
+	call AllocObjPalette
+	ld e, a
+	field OBJ_OAM_ATTR
+	ld a, [hl]
+	and $f8
+	or e
+	ld [hl], a
+	ret
 
 INCLUDE "build/gen/objects/shuri_paths.inc"

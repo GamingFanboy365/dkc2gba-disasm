@@ -39,6 +39,9 @@ CHANGES = [
     (24, 89, 6123, 185, {"x": 6076}, "a Zinger on the very edge of the bank, and 74 pixels of mud behind it: over both it was 122"),
     # Rickety Race, its end
     (170, 41, 18, 86, {"x": 54, "y": 100}, "a jump does not reach 120 pixels up, and the jump from it ended 36 pixels before the plate"),
+    # Windy Well. Who floats rises with 0.44 pixels a frame at least and falls 29 into the wind again, as on the GBA. Two pairs of Zingers
+    # 97 apart leave gaps of 25 for his feet: too low in the second one if he is above the sting in the first
+    (34, 89, 269, 5041, {"y": 5025}, "no way between the two without being hit"),
     # Screech's Sprint
     (40, 152, 917, 1705, {"y": 1738}, "came only when the Kong jumped: its place is above the screen for who stands below it"),
     # Rambi Rumble, the room where the Kongs become Rambi

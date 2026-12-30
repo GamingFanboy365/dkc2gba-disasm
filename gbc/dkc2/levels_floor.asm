@@ -218,16 +218,16 @@ Floor_UnderObject::
 	dec a
 	jr nz, .ice
 	ld hl, wFloorY
-	ld a, [hli]
-	ld d, [hl]
-	ld e, a
-	jr .got_line
+	jr .get_line
 
 .ice:
 	ld hl, wWaterY
+.get_line:
 	ld a, [hli]
 	ld d, [hl]
 	ld e, a
+	; An enemy left on a ledge far below the rising floor stays there: in its search for a way out of the floor CollideWithTerrain
+	; would look at the ground 250 times a frame, and the game ran at a fifth of its speed
 	ld hl, wObjects + OBJ_Y
 	add hl, bc
 	ld a, [hli]
@@ -243,7 +243,6 @@ Floor_UnderObject::
 	sbc a, d
 	rlca
 	ret nc                          ; deeper
-.got_line:
 	ld hl, wObjects + OBJ_GROUND_Y
 	add hl, bc
 	ld a, [hli]
