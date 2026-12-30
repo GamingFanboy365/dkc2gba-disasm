@@ -7,7 +7,7 @@ game. Two ROMs of your own are needed, a third is optional, and nothing from the
 |---|---|
 | `gbc/baserom.gbc` | Donkey Kong Country (GBC), SHA-1 `32522dfce902d564e69348541348afc054307f65`: the engine's graphics, sounds and data |
 | `baserom_us.gba` | Donkey Kong Country 2 (GBA, USA), SHA-1 `b0a4d59447c8d7c321bea4dc7253b0f581129ede`: DKC2's graphics, levels, placements, text and music |
-| `gbc/baserom_dkl2.gb` | optional: Donkey Kong Land 2 (Game Boy), SHA-1 `89cc4f01653a6105ee5c00e10fc65aa1437fd320`: the overview's and World 1's map pictures, Klubba's Kiosk and Kong Kollege with their keepers ([shell.md](shell.md)), and the Krockheads ([sprites.md](sprites.md)). Without it they come from the GBA ROM |
+| `gbc/baserom_dkl2.gb` | optional: Donkey Kong Land 2 (Game Boy), SHA-1 `89cc4f01653a6105ee5c00e10fc65aa1437fd320`: the overview's and World 1's map pictures, Klubba's Kiosk and Kong Kollege with their keepers ([shell.md](shell.md)), and the Krockheads, Krooks, Zingers, Spinies and Kabooms and the Bonus, Warp and TNT Barrels ([sprites.md](sprites.md)). Without it they come from the GBA ROM |
 
 The moves and the behaviour of enemies come from reading the disassembly in `../asm/us` and are written anew for the GBC.
 
@@ -70,7 +70,7 @@ World 3, Krem Quay:
 | `$0D` | Bramble Blast | 18 | 107, 108 |
 | `$25` | Kudgel's Kontest (boss) | 19 | |
 
-  Do not use `$0B`: `SpawnMineCart` treats that number in its own way. Numbers go up to `$29`. World 1 has `$21`, `$01`,
+  Numbers go up to `$2F` ([worlds.md](worlds.md)). World 1 has `$21`, `$01`,
   `$04`, `$13`, `$03` and `$23`, in the order of the table above. `LevelBonusMasks` in `src/bank_0f.asm` says which bonus
   flags a level number has.
 
@@ -83,6 +83,7 @@ World 3, Krem Quay:
 | `$EC` | tiles of the maps of World 2 and 3; the rest is kept for more maps |
 | `$A1`, `$8B`, the end of `$02` | the pictures before the bonus rooms |
 | `$15`-`$17`, `$1C`-`$1F`, `$3B`-`$3F`, `$ED`-`$EF`, `$F4`, `$7E`, `$7F` | sprites |
+| `$46`-`$4E` | pictures of the end |
 | `$57` | the Kongs' moves; also the water with its palettes |
 | `$8C`, `$8D`, `$FA` | objects and enemies |
 | `$8E`, `$8F`, `$A0`, `$A3`, `$AF` | title, map, menus, text |

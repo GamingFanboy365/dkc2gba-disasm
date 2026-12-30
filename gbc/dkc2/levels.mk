@@ -24,8 +24,17 @@ $(LEVELS_CONFIG): levels-config
 	@$(if $(LEVELS_8MIB),echo 'DEF LEVELS_8MIB EQU 1' >> $@.new,true)
 	@cmp -s $@.new $@ && rm $@.new || mv $@.new $@
 
+# What the levels are made with, by contents: a merge or a checkout that only gives files a new date converts nothing
+LEVELS_MADE_WITH := build/gen/levels_made_with.sha1
+.PHONY: levels-made-with
+levels-made-with:
+$(LEVELS_MADE_WITH): levels-made-with
+	@mkdir -p $(@D)
+	@{ cat dkc2/tools/levels_*.py tools/lzcomp.py tools/leveldata.py; echo $(LEVELS_ROOMS); } | sha1sum > $@.new
+	@cmp -s $@.new $@ && rm $@.new || mv $@.new $@
+
 # the stamp has the time of the start: what is edited while this runs is newer
-$(LEVELS_STAMP): $(wildcard dkc2/tools/levels_*.py) dkc2/levels.mk tools/lzcomp.py tools/leveldata.py $(LEVELS_CONFIG) | $(GBA_ROM)
+$(LEVELS_STAMP): $(LEVELS_MADE_WITH) $(LEVELS_CONFIG) | $(GBA_ROM)
 	@touch $@.new
 	$(PYTHON) dkc2/tools/levels_convert.py $(@D) $(LEVELS_ROOMS) $(if $(LEVELS_8MIB),--8mib)
 	@mv $@.new $@

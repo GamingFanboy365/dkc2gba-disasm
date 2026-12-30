@@ -1,9 +1,13 @@
 ; Cranky, Funky, Wrinkly and Swanky: a picture of the room and a text box (dkc2/tools/shell_shops.py, shell_text.py).
-; wLevel holds the shop: 0 Cranky, 1 Funky, 2 Wrinkly, 3 Swanky, 10 Klubba (WorldMapLocations, type 4).
+; wLevel holds the shop: 0 Cranky, 1 Funky, 2 Wrinkly, 3 Swanky, 10 Klubba (WorldMapLocations, type 4), END_* the talking
+; scenes of the end (shell_end.asm).
 ; A goes on (at Funky's: take the copter), B or Start leaves, and so does the way the Kong came in.
 INCLUDE "include/common.inc"
 INCLUDE "build/gen/shell/texts.inc"
 INCLUDE "dkc2/shell_ram.inc"
+INCLUDE "dkc2/objects.inc"
+INCLUDE "dkc2/objects_gfx.inc"
+INCLUDE "dkc2/shell_end.inc"
 
 DEF OAM_XFLIP EQU $20
 DEF OAM_BANK1 EQU $08
@@ -33,13 +37,17 @@ ShellShops:
 	shell_shop ShellWrinklyScreen, $20, %010, 2, 3, 0
 	shell_shop ShellSwankyScreen,  $11, 0,    5, 5, 0
 	shell_shop ShellKlubbaScreen,  $11, %1000, 4, 14, 0
+	shell_shop ShellEnd_Cabin,     SONG_END_TALK, 0, 22, 22, 0
+	shell_shop ShellEnd_Lair,      SONG_END_TALK, 0, 23, 23, 0
+	shell_shop ShellCrankyScreen,  $11, 0, 24, 24, 25
+	shell_shop ShellEnd_Shore,     SONG_END_TALK, 0, 26, 26, 0
 
 ; From State_ShopInit, after the interrupts and the split are set up
 ShellShop_Init::
 	ld a, [wLevel]
 	cp 10
-	jr nz, .got_shop
-	ld a, 4                                    ; Klubba
+	jr c, .got_shop
+	sub 6                                      ; Klubba and the scenes of the end
 .got_shop:
 	ld c, a
 	add a, a
@@ -105,16 +113,33 @@ ShellShop_Init::
 	inc hl
 	inc hl
 .got_text:
+	call ShellKlubba_Offer
+	ld a, [wLevel]
+	or a
+	jr nz, .got_welcome
+	ld a, [wWorld]
+	cp LOST_WORLD
+	jr nz, .got_welcome
+	ld de, (21 * 2) << 8 | SHELL_TEXTS_21
+.got_welcome:
 	ld a, [hli]
 	or a
 	jr z, .got_more                            ; Cranky's hints: group 1 for World 1, 8 and on for the others
 	ld b, a
+	ld a, [wLevel]
+	or a
+	ld a, b
+	jr nz, .got_more                           ; what he says at the end
 	ld a, [wWorld]
 	sub 2
 	ld c, a
 	ld a, b
 	jr c, .got_more
 	ld a, c
+	cp LOST_WORLD - 2                          ; group 13: World 7 has no Cranky
+	jr nz, .got_group
+	dec a
+.got_group:
 	add a, 8
 	add a, a
 .got_more:
@@ -122,6 +147,114 @@ ShellShop_Init::
 	ld a, [hl]
 	ld [wShellShopMore + 1], a
 	jp LoadRandomText
+
+; Klubba's toll, as on the GBA: in each world he sells one level of the Lost World
+; b = its bit in LOST_OPEN and COINS_PAID, hl = the file's COINS_PAID
+ShellKlubba_Toll:
+	ld a, [wWorld]
+	dec a
+	ld b, a
+	xor a
+	scf
+.next_bit:
+	rla
+	dec b
+	jr nz, .next_bit
+	ld b, a
+	ld a, [wSaveFile]
+	rrca
+	rrca
+	add a, COINS_PAID
+	ld l, a
+	ld h, HIGH(sCoins)
+	ret
+
+; d, e = his texts for the first visit or for later, or those for what he has to sell. Keeps hl
+ShellKlubba_Offer:
+	xor a
+	ld [wShellKlubba], a
+	ld a, [wLevel]
+	cp 10
+	ret nz
+	push hl
+	call ShellKlubba_Toll
+	ld a, LOST_OPEN
+	and b
+	jr z, .done
+	ld a, [hl]
+	and b
+	ld a, 2
+	jr nz, .paid
+	dec a
+	ld [wShellKlubba], a
+	ld a, d
+	cp 4 * 2
+	ld de, (16 * 2) << 8 | SHELL_TEXTS_16
+	jr z, .done
+	ld de, (17 * 2) << 8 | SHELL_TEXTS_17
+	jr .done
+
+.paid:
+	ld [wShellKlubba], a
+	ld de, (18 * 2) << 8 | SHELL_TEXTS_18
+.done:
+	pop hl
+	ret
+
+; From Shop_Update: A after the last text. With more to say wShellShopMore is set
+ShellKlubba_Answer::
+	ld a, [wLevel]
+	cp 10
+	ret nz
+	ld a, [wShellKlubba]
+	or a
+	ret z
+	dec a
+	jr z, .pay
+	call ShellKlubba_Toll
+	inc l                                      ; COINS_KIOSK
+	ld a, [wWorld]
+	ld [hl], a
+	add a, LOST_LEVELS - 2
+	ld [wMapLocation], a
+	rst_farcall Dkc2_SealCoins
+	ret
+
+.pay:
+	call ShellKlubba_Toll
+	ld c, [hl]
+	ld a, [wKremkoins]
+.next_paid:                                        ; less what the others got
+	srl c
+	jr nc, .not_paid
+	sub 15
+.not_paid:
+	inc c
+	dec c
+	jr nz, .next_paid
+	sub 15
+	jr c, .too_few
+	ld a, [hl]
+	or b
+	ld [hl], a
+	rst_farcall Dkc2_SealCoins
+	ld a, OBJGFX_SFX_KREMKOIN
+	ld [wSFXQueue + 1], a
+	ld a, 2
+	ld [wShellKlubba], a
+	ld de, (20 * 2) << 8 | SHELL_TEXTS_20
+	jr .say
+
+.too_few:
+	xor a
+	ld [wShellKlubba], a
+	ld de, (19 * 2) << 8 | SHELL_TEXTS_19
+.say:
+	ld a, d
+	ld [wShellShopMore], a
+	ld a, e
+	ld [wShellShopMore + 1], a
+	ret
 
 ; The Kong who leads, as in the first game's shops: at the left, or at the right where the keeper stands at the left
 RSSET OBJ_VAR_30                               ; Shop_Update writes to SHOP_BUSY, $2f
@@ -140,6 +273,10 @@ ShellKongPlaces:                               ; X, OBJ_OAM_ATTR
 	db 0, 0
 	db 0, 0
 	db 40, 0                                   ; Klubba
+	db 40, 0                                   ; the end: Donkey Kong
+	db 0, 0                                    ; no Kong
+	db 40, 0                                   ; Cranky
+	db 0, 0
 
 ShellKongPalettes:                             ; the fixed ones of the levels, slots 0-3
 	INCBIN "build/gen/shell/kongs.pal"
@@ -171,6 +308,10 @@ ShellKong_Spawn:
 	add hl, de
 	ld a, [hli]
 	ld [wPlayer + OBJ_X], a
+	or a
+	jr nz, .is_there
+	ld [wPlayer + OBJ_FLAGS], a
+.is_there:
 	xor a
 	ld [wPlayer + OBJ_X + 1], a
 	ld a, [hl]
@@ -220,6 +361,10 @@ ShellOldFunkyPalettes:  INCBIN "build/gen/shell/funky_keeper.pal"
 
 ShellOldKeeper_Spawn:
 	ld a, [wLevel]
+	cp END_CRANKY
+	jr nz, .not_the_end
+	xor a
+.not_the_end:
 	cp 2
 	ret nc
 	or a

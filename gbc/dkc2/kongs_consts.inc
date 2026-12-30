@@ -41,6 +41,18 @@ DEF KONG_SPIN_FALL EQU $A0
 DEF KONG_SPIN_SLOW_DOWN EQU $30  ; a faster fall is slowed by this each frame,
 DEF KONG_SPIN_MAX_FALL EQU $460  ; from this speed on: there nobody falls faster
 
+; Floating in an updraught (Diddy_StateUpdraft): sideways, then upwards with UP, with nothing, with DOWN
+DEF KONG_FLOAT_SPEED EQU $100
+DEF KONG_FLOAT_ACCEL EQU $21
+DEF KONG_FLOAT_TURN EQU $3C
+DEF KONG_FLOAT_BRAKE EQU $14
+DEF KONG_FLOAT_UP EQU $100
+DEF KONG_FLOAT_RISE EQU $80
+DEF KONG_FLOAT_DOWN EQU $70
+DEF KONG_FLOAT_DIP EQU $300      ; he falls into it at least so fast, and is slowed by a tenth of that per frame
+DEF KONG_FLOAT_SLOW_DOWN EQU $1A ; / 256 of the speed,
+DEF KONG_FLOAT_YACCEL EQU $0A    ; or this
+
 ; Roll (Dixie) and cartwheel (Diddy)
 DEF KONG_ROLL_SLOW EQU $161     ; no direction held
 DEF DIXIE_ROLL_SPEED EQU $2C2
@@ -79,6 +91,7 @@ DEF KONG_SLIDE_FAST EQU $1C2
 DEF KONG_CLIMB_BRAKE EQU $40
 DEF KONG_ROPE_DELAY EQU $0A ; frames until the same rope can be caught again
 DEF KONG_ROPE_JUMP_X EQU $540 ; sideways off any rope
+DEF KONG_HONEY_JUMP_X EQU $180 ; off a wall with honey
 
 ; Thrown back by something he can't hurt; no steering until he lands
 DEF KONG_RECOIL_X EQU $200
@@ -165,6 +178,8 @@ DEF KANIM_TEAM_THROW RB 1
 DEF KANIM_TEAM_FLY   RB 1 ; the leader flies to the partner, rolled up
 DEF KANIM_HANG       RB 1 ; on a hanging rope
 DEF KANIM_HANG_MOVE  RB 1 ; along it hand over hand
+DEF KANIM_FLOAT      RB 1 ; in an updraught
+DEF KANIM_FLOAT_END  RB 1 ; upright again
 DEF KANIM_END        RB 0
 
 ; Variables, in a stretch of WRAM bank 0 that the first game leaves unused
@@ -182,6 +197,7 @@ DEF wKongPartner     RW 1 ; slot of the partner object while there is one
 DEF wKongThrowUp     RB 1 ; the partner is thrown upwards
 DEF wKongBarrelTimer RB 1 ; frames since lifting, throwing or putting down began
 DEF wKongSpinSound   RB 1 ; frames until the spin's sound starts again
+DEF wKongUpdraft     RB 1 ; not 0: he is in an updraught in this frame (Wind_Updrafts writes it)
 DEF wKongVarsEnd     RB 0
 DEF KONG_VARS_SIZE EQU wKongVarsEnd - wKongFlags
 
@@ -190,7 +206,7 @@ DEF KONG_SPIN_SOUND EQU 19 ; frames the spin's sound lasts (0.32 s)
 DEF KONGF_JUMP_CUT   EQU 0 ; the jump button was released, or the Kong falls: full gravity
 DEF KONGF_SPIN       EQU 1 ; spinning
 DEF KONGF_SPIN_USED  EQU 2 ; one spin per jump
-; 3 is free
+DEF KONGF_FLOAT      EQU 3 ; floating in an updraught
 DEF KONGF_BOUNCED    EQU 6 ; off an enemy: light gravity without the button
 DEF KONGF_JUMPED     EQU 5 ; with a barrel or the partner: in the air by a jump or a bounce
 

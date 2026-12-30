@@ -3168,6 +3168,49 @@ Flow_CrosshairCranky::
 	flow_fade $0c
 	db FLOW_RUN_SECOND_PROGRAM
 
+IF DEF(DKC2)
+; dkc2/shell_end.asm
+INCLUDE "dkc2/shell_end.inc"
+MACRO flow_end_picture
+	flow_load_screen \1
+	db FLOW_SCREEN_PALETTES
+	db FLOW_SCREEN_MAP
+	db FLOW_SCREEN_TILES_0
+	db FLOW_SCREEN_TILES_1
+	flow_fade $01
+ENDM
+
+; a talking scene: the next one, in, until A or B, out
+MACRO flow_end_talk
+	db $2b
+	flow_fade $0d
+	db $34
+	flow_fade $08
+ENDM
+
+Flow_Ending::
+	REPT 3
+	flow_end_talk
+	ENDR
+	db $16
+	flow_play_song SONG_END_CAST
+FOR N, END_PAGES
+	flow_end_picture ShellEnd_Page{d:N}
+	flow_wait 300
+	flow_fade $00
+ENDR
+	flow_jump Flow_Title
+
+Flow_EndingKore::
+	flow_end_talk
+	db $16
+	flow_play_song SONG_END_CAST
+	flow_end_picture ShellEnd_Sunset
+	db FLOW_WAIT_BUTTON
+	flow_fade $00
+	flow_jump Flow_Title
+	ds Flow_Ending + 451 - @           ; the rest keeps its place
+ELSE
 Flow_Ending::
 	db $2b
 	flow_fade $0d
@@ -3412,6 +3455,7 @@ Flow_Ending::
 	flow_wait 360
 	flow_fade $00
 	db FLOW_PICK_ENDING_MESSAGE
+ENDC
 
 Flow_EndingHoard::
 	flow_load_screen Screen_EndingHoard

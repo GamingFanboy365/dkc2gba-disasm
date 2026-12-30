@@ -31,7 +31,16 @@ Dkc2_InitGame::
 	jr z, .read
 	inc h ; the copy
 	call .is_valid
-	jr z, .read
+	jr nz, .clear
+	ld d, h ; put back: the maps read the record itself
+	ld e, l
+	dec h
+	push hl
+	ld bc, $0040
+	call CopyBytes
+	pop hl
+	jr .read
+
 .clear:
 	call .file
 	ld h, HIGH(sCoins)
@@ -77,8 +86,16 @@ Dkc2_InitGame::
 	ld e, a
 	dec c
 	jr nz, .next_level
-	ld a, [hl]
+	ld a, [hli]
 	ld [wBananaCoins], a
+	ld a, [wWorld]
+	cp LOST_WORLD ; not on the overview: he begins where he went there from
+	ret nz
+	inc l ; COINS_KIOSK
+	ld a, [hl]
+	ld [wWorld], a
+	add a, MAP_WORLDS - 1
+	ld [wMapLocation], a
 	ret
 
 ; l = the file's place in a page of save RAM
@@ -130,6 +147,14 @@ Dkc2_MarkLevelCleared::
 	push bc
 	rst_farcall Save_MarkLevelCleared
 	pop bc
+	ld a, [wLevel]
+	cp KROOL_LEVEL
+	jr z, .is_end
+	cp KORE_LEVEL
+	jr nz, Dkc2_SaveCoins
+.is_end:
+	ld hl, wMapFlags
+	set 4, [hl]                                ; ShellEnd_Start after the level
 
 ; Writes the coins of the level that is played, twice. Keeps bc.
 Dkc2_SaveCoins::
@@ -165,7 +190,19 @@ Dkc2_SaveCoins::
 	ld l, a
 	ld a, [wBananaCoins]
 	ld [hl], a
+	call Dkc2_SealCoins.file
+	pop bc
+	ret
+
+; After a change in the record of the file that is played: its checksum and its copy
+Dkc2_SealCoins::
+	ld a, [wSaveFile]
+	rrca
+	rrca
+	ld c, a
+.file:                                             ; c = the file's place in a page
 	ld l, c
+	ld h, HIGH(sCoins)
 	push bc
 	call Dkc2_CoinChecksum
 	pop bc
@@ -181,6 +218,112 @@ Dkc2_SaveCoins::
 	dec h
 	dec b
 	jr nz, .copy
+	ret
+
+
+; e = a file, 0 to 2. de = its percentage in BCD, bit 7 of d: it is in use, bit 6: K. Rool was beaten. Keeps bc.
+; As on the GBA (SaveGame_GetPercent): 34 levels for 4 points, the Lost World's five and the eight bosses for 8, each
+; Kremkoin and DK coin 1, and a quarter of the sum. The GBA's other 53 points are for feathers, photographs and prizes
+; that are not all here: a level's feather is 1, and Krocodile Kore, the end of it all, 15 more. Again 408 / 4 = 102.
+DEF KORE_POINTS EQU 8 + 15
+Dkc2_CountCompletion::
+	push bc
+	ld a, e
+	rrca
+	rrca
+	ld l, a
+	ld h, HIGH(sSaveFile0)
+	ld de, 0
+	ld b, LEVELS
+	xor a
+.any_cleared:
+	or [hl]
+	inc l
+	dec b
+	jr nz, .any_cleared
+	and $07
+	jr z, .done ; not in use
+	ld a, l
+	and $c0
+	inc a
+	ld l, a
+	ld c, 1
+.next_level:
+	ld a, [hl]
+	and $07
+	jr z, .coins
+	ld a, c
+	ld b, KORE_POINTS
+	cp KORE_LEVEL
+	jr z, .got_points
+	ld b, 4
+	cp FIRST_BOSS
+	jr c, .got_points
+	ld b, 8
+	cp KROOL_LEVEL + 1
+	jr c, .got_points
+	cp LOST_LEVELS
+	jr nc, .got_points
+	ld b, 4
+.got_points:
+	ld a, e
+	add a, b
+	ld e, a
+	jr nc, .coins
+	inc d
+.coins:
+	ld h, HIGH(sCoins)
+	ld a, [hl]
+	ld h, HIGH(sSaveFile0)
+	and HIGH(COIN_FLAGS)
+.next_coin:
+	jr z, .advance
+	srl a
+	jr nc, .no_coin
+	inc de
+.no_coin:
+	or a
+	jr .next_coin
+
+.advance:
+	inc l
+	inc c
+	ld a, c
+	cp LEVELS
+	jr nz, .next_level
+	srl d
+	rr e
+	srl d
+	rr e
+	ld a, e
+	ld de, $8000
+	sub 100
+	jr nc, .hundred
+	add a, 100
+	jr .next_ten
+
+.hundred:
+	inc d
+.next_ten:
+	sub 10
+	jr c, .got_tens
+	inc e
+	jr .next_ten
+
+.got_tens:
+	add a, 10
+	swap e
+	or e
+	ld e, a
+	ld a, l
+	and $c0
+	add a, KROOL_LEVEL
+	ld l, a
+	ld a, [hl]
+	and $07
+	jr z, .done
+	set 6, d
+.done:
 	pop bc
 	ret
 

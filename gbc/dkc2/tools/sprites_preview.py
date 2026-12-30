@@ -15,6 +15,7 @@ import sys
 
 from PIL import Image, ImageDraw
 
+import shell_dkl2
 import sprites_convert as conv
 import sprites_lib as lib
 import sprites_table as table
@@ -32,12 +33,10 @@ def gbc_pixels(f):
     for name in f["palettes"]:
         letters, first, _ = table.PALETTES[name]
         pals.append([None, rgb(first)] + [rgb(table.COLOURS[c]) for c in letters[1:]])
-    tags = {0x80 | i: k for i, n in enumerate(table.FIXED) for k, m in enumerate(f["palettes"]) if m == n}
+    group = next(g for g in table.GROUPS if g.name == f["group"])
+    tags = {t: k for k, t in enumerate(conv.look_of(group).tags)}
     t, o = bytes.fromhex(f["tiles"]), bytes.fromhex(f["offsets"])
     step = 3 if f["three"] else 2
-    second = any(g.name == f["group"] and g.second for g in table.GROUPS)
-    tags[0] = len(pals) - 1 - second
-    tags[0x40] = len(pals) - 1
     out = {}
     x = y = 0
     for k in range(len(o) // step):
@@ -104,6 +103,15 @@ def main():
             for la in arg:
                 b = la[0]
                 if b == "art":
+                    continue
+                if b == "cut":
+                    g = {k: c for k, c in g.items() if k not in conv.layer_pixels(la)}
+                    continue
+                if b == "land":                                 # Donkey Kong Land 2's have no colours
+                    if conv.dkl2 is None:
+                        conv.dkl2 = shell_dkl2.Rom(lib.HERE + "/../../baserom_dkl2.gb")
+                    for p, v in conv.dkl2.sprites(*la[1][0])[la[2]].items():
+                        g[p[0] + la[3], p[1] + la[4]] = ((248,) * 3, (140,) * 3, (0,) * 3)[v - 1]
                     continue
                 if b not in pals:
                     pals[b] = [rgb(c) for c in conv.gba.palette(conv.gba.bank(b)[1])]

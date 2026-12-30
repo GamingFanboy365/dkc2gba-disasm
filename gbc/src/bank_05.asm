@@ -6,6 +6,9 @@ SECTION "Bank $05", ROMX[$4000], BANK[$05]
 BankNumber_05::
 	db $05 ; bank number
 
+IF DEF(DKC2)
+INCLUDE "dkc2/shell_map_sprites.inc"
+ELSE
 WorldMap_DrawMetasprite::
 	push hl
 	ld d, $00
@@ -38,9 +41,6 @@ WorldMap_DrawMetasprite::
 	jr .next_sprite
 
 
-IF DEF(DKC2)
-INCLUDE "dkc2/shell_map_sprites.inc"
-ELSE
 WorldMapMetasprites::
 	dw 0
 	dw WorldMapMetasprite_DKHead
@@ -185,7 +185,6 @@ WorldMapMetasprite_Galleon1::
 WorldMapMetasprite_Arrow::
 	db -4, -4, $40, $23 ; dy, dx, tile, attributes
 	db $80 ; end
-ENDC
 
 WorldMap_DrawKong::
 	ld a, [wMapFlags]
@@ -278,12 +277,7 @@ WorldMap_DrawLevelMarkers::
 
 
 WorldMap_DrawGalleon::
-IF DEF(DKC2)
-	ret
-	ds 2
-ELSE
 	ld a, [wWorld]
-ENDC
 	cp $07
 	jr z, .has_galleon
 	or a
@@ -382,6 +376,7 @@ WorldMapSpriteOffsets::
 	db $fc, $f4, $42, $63
 	db $fc, $f0, $44, $23
 	db $f4, $f4, $42, $23
+ENDC
 
 WorldMap_LoadGalleonTiles::
 IF DEF(DKC2)
@@ -434,6 +429,11 @@ WorldMap_SetUpMarkers::
 	adc a, $00
 	ld b, a
 	ld e, $00
+IF DEF(DKC2)
+	ld a, [wWorld]
+	cp LOST_WORLD
+	jp z, WorldMap_LostWorld
+ENDC
 .next_node:
 	ld a, [bc]
 	cp $ff
@@ -479,7 +479,7 @@ ENDC
 
 .last_node:
 	inc e
-.end_list:
+.end_list::
 	ld a, $ff
 	ld d, HIGH(wMapNodeState)
 	ld [de], a
@@ -633,7 +633,6 @@ IF DEF(DKC2)
 	inc hl
 	call WorldMap_GetPathBits
 	jp .last_node
-	ds $4432 - @
 ELSE
 .cranky_node:
 	ld a, [hl]

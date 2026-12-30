@@ -20,10 +20,12 @@ DEF DKC2_OBJ_STATE EQU $a0
 ; Added to the list's address in such a record: the list is in bank $E5 and
 ; starts with the address of another one in bank $FA that is applied before it.
 DEF DKC2_OBJ_MORE EQU $8000
-DEF DKC2_OBJ_MORE_BANK EQU $e5
+DEF DKC2_OBJ_MORE_BANK EQU $e5 ; of worlds 1 to 3; the others' is in record 253, below
 ; State byte of the ropes of a room, level object 255 (objects_ropes.asm), and
 ; of the record of a bonus room, 254 (objects_bonus.asm)
 DEF DKC2_ROPES_STATE EQU $e0
+; Record 253, with the same state byte, has a bank in the place of the list:
+; the one with the room's lists that are marked DKC2_OBJ_MORE.
 ; Slots that level objects leave free, for what appears while playing: the fade,
 ; coins out of chests, collected bananas, splinters
 DEF DKC2_SPARE_SLOTS EQU 4
@@ -44,13 +46,21 @@ DEF HIT_ROLL   EQU 2 ; rolls or cartwheels into it
 DEF HIT_ANIMAL EQU 3 ; rides an animal friend
 
 ; of the objects of World 2 (dkc2/objects_world2.asm)
-DEF KLOBBER_STEALS EQU D2_B
+DEF KLOBBER_STEALS EQU D2_B ; what a Klobber does besides pushing: 1 = knocks bananas out of the Kong, 2 = a life
+DEF KLOBBER_IS_KABOOM EQU 3 ; he explodes
 DEF KROOK_RANGE EQU D2_A
 DEF KROOK_WALKS EQU D2_A + 1
 DEF KROOK_AIM   EQU D2_B
 DEF KROOK_PAUSE EQU D2_B + 1
+DEF KUTLASS_SKIN EQU D2_B ; 0: green, else teal (dkc2/objects_world3.asm)
 DEF KANNON_SHOTS EQU D2_A
 DEF KONGBARREL_DIXIE EQU $2e
+; of World 5's (dkc2/objects_world5.asm)
+DEF GHOST_TIMER     EQU $2f ; frames left of what it does
+DEF GHOST_HIDES     EQU $3a ; for how many frames it is gone
+DEF GHOST_HOLDS_FOR EQU $3b ; and holds before it blinks
+DEF KREEPY_HOOK_Y     EQU $2e ; (word) where a hook of Kreepy Krow's room hangs
+DEF KREEPY_HOOK_GROUP EQU $31 ; its bit in wKreepyHooks
 ; barrels that turn (dkc2/objects_world3.asm), in the place of the animation
 DEF CANNON_SECONDS EQU $23 ; left, shown above it
 DEF CANNON_LIMIT   EQU $25 ; that it starts with
@@ -65,6 +75,8 @@ DEF wBananaCoins    EQU wAnimalTokens     ; to spend in the shops
 DEF wKremkoins      EQU wAnimalTokens + 1
 ; save RAM (dkc2/coins.asm): per file $40 bytes, a byte per level, the banana coins at $30, a checksum at $3e
 DEF sCoins          EQU $b500
+DEF COINS_PAID      EQU $31 ; Klubba's toll: bit n is paid in world n + 2, 15 Kremkoins each
+DEF COINS_KIOSK     EQU $32 ; the world of the kiosk from where he last went to the Lost World
 DEF sCoinsCopy      EQU $b600
 DEF COIN_FLAGS      EQU $3700 ; their bits in wBonusesFound: 8-10 Kremkoins, 12 the DK coin, 13 the feather
 DEF MAP_TILE_DKCOIN EQU $60 ; world map: tile in VRAM (dkc2/tools/shell_maps.py)
@@ -75,9 +87,18 @@ DEF wBonusRoom      EQU $c33c ; in a bonus room: BONUS_*, else 0
 DEF wBonusLeft      EQU $c33d ; enemies or stars to get before the Kremkoin shows
 DEF wKrowEggs       EQU $c33e ; Krow's eggs that fall or roll
 DEF wKrowBeaten     EQU $c33f ; not 0: the fight is over
+DEF wKackleAdded      EQU wKrowEggs ; Haunted Hall: seconds from barrels that the clock has not got yet, signed
+DEF wKreepyHooks    EQU wKrowEggs ; Kreepy Krow: groups of hooks that have come down
 DEF wBonusStars     EQU wKrowEggs ; attributes of a star's sprite in a room full of them, else 0
 DEF wKrockTime      EQU wKrowBeaten ; frames / 2 since then
-DEF wSecondPalette  EQU $c47c ; slot of the palette for the skin of a Kutlass (GREEN), 0 = not loaded yet. $c47c-$c47f are free in the first game
+DEF wSecondPalette  EQU $c47c ; slot of the palette for the skin of a Kutlass or Krook (GREEN), 0 = not loaded yet. $c47c-$c47f are free in the first game
+DEF wObjMoreBank    EQU $c47d ; bank of the lists marked DKC2_OBJ_MORE in this room
+DEF wWindSlot       EQU $c47e ; where the object is that makes wind (dkc2/wind.asm): high | low byte of its slot, 0 = there is none
+DEF wRace           EQU $c47f ; Rickety Race: rivals + 1 left in this run | the Kongs' place, 0 = it has not begun
+DEF WIND_SIDEWAYS   EQU 0 ; kinds of wind (Wind_Inits)
+DEF WIND_UP         EQU 1 ; updraughts: boxes in which a falling Kong floats
+DEF WIND_FLOOR      EQU 2 ; not a wind: the rising floor of Castle Crush (dkc2/castle_floor.asm)
+DEF WIND_LIST       EQU $2e ; (word) field of that object: its list, after the kind
 DEF wVBlanks        EQU $c34c ; counts the pictures shown, also while the game is too slow for one each
 DEF wBonusSeconds   EQU $c34d ; left in the bonus room (BCD)
 ; Or, on the way to a bonus room, the picture that is shown before it (no BCD number); its first digit is $a.
@@ -91,16 +112,29 @@ DEF wKrockGroup     EQU wBonusGoalAttr ; Krockhead Klamber, no bonus room: the g
 DEF wOAMReserve     EQU $c37c ; bytes at the start of the OAM kept for the counters of a bonus room
 DEF BONUS_RUNNING EQU 1
 DEF BONUS_WON     EQU 2 ; the Kremkoin was taken
+DEF BONUS_KACKLE  EQU 3 ; no bonus room, but the clock runs: Haunted Hall
 ; what a bonus room asks for (GBA: kinds 4, 3, 2)
 DEF BONUS_FIND    EQU 0 ; the Kremkoin
 DEF BONUS_DEFEAT  EQU 1 ; all enemies
 DEF BONUS_STARS   EQU 2 ; stars
+
+; Tyres and steered barrels of the Lost World (dkc2/objects_world7.asm)
+DEF TIRE_SPEED  EQU D2_A     ; (word) that it has or gets
+DEF TIRE_TURNED EQU D2_B     ; (word) 0-767
+DEF TIRE_STAYS  EQU $38      ; not 0: it turns round at walls; else it hops up them
+DEF TIRE_WAIT   EQU $39      ; frames in which it does not throw him up again
+DEF TIRE_YVEL   EQU $3a      ; (word) before it met the ground
+DEF STEER_TICKS   EQU $22 ; frames left of this second
+DEF STEER_PART    EQU $24 ; frames of the first second
+DEF STEER_HOME_X  EQU $2e ; (word)
+DEF STEER_HOME_Y  EQU $30 ; (word)
 
 ; Items to collect (D2_A of Dkc2_TouchItem): number of the counter
 DEF ITEM_BANANA_COIN    EQU 0
 DEF ITEM_KREMKOIN       EQU 1
 DEF ITEM_DK_COIN        EQU 2
 DEF ITEM_GOLDEN_FEATHER EQU 3
+DEF FLAG_DK_COIN        EQU 12 ; as objects_convert.py
 
 ; What is in a treasure chest (D2_B)
 DEF CHEST_KREMKOIN    EQU 1
@@ -113,13 +147,24 @@ DEF CHEST_K           EQU 8 ; then O, N, G
 DEF CHEST_DK_COIN     EQU 12
 DEF CHEST_FEATHER     EQU 13
 DEF CHEST_DK_BARREL   EQU 14
+DEF CHEST_TNT_BARREL  EQU 15
 
 ; OBJ_KIND of the things to carry that are not DKC1 barrels
 DEF KIND_THROWABLE EQU $0f
 ; of the ropes with a handler of their own (Dkc2_RopeReady)
 DEF KIND_ROPES EQU $10
+; of the ropes of ghosts (Dkc2_RopeReady, Kong_OnRope)
+DEF KIND_GHOSTROPE EQU $13
 ; of Kleever's hooks (Dkc2_RopeReady)
 DEF KIND_BOSSHOOK EQU $12
+; of the hooks of the levels (Dkc2_RopeReady)
+DEF KIND_HOOK EQU $14
+; of the honey on the walls (Dkc2_RopeReady, Kong_OnRope)
+DEF KIND_HONEY EQU $15
+DEF HONEY_LIST EQU $2e ; (word) fields of that object: the room's list,
+DEF HONEY_X    EQU $30 ; (word) where the Kong stands in it,
+DEF HONEY_AWAY EQU $32 ; the direction to press for a jump off the wall,
+DEF HONEY_FEET EQU $33 ; 1: he stands in honey
 ; of the steam that carries balloons (Dkc2_IsOverSteam)
 DEF KIND_STEAM EQU $11
 DEF THROW_CRATE      EQU 0 ; breaks on the ground, on a wall, on an enemy
@@ -135,10 +180,21 @@ DEF ANIMAL_SQUITTER EQU $18
 DEF ANIMAL_RATTLY   EQU $38
 DEF ANIMAL_SQUAWKS  EQU $48
 DEF ANIMAL_OPEN EQU D2_A     ; bit 0: it is in a crate; bit 1: in a barrel; 0: stays in this room; $80: does not
+DEF ANIMAL_PURPLE EQU 4      ; ... and it is the violet Squawks
 DEF SIGN_LEFT   EQU D2_A + 1 ; no-animal sign: not 0 = the way leads to the left
 DEF SIGN_TOP    EQU D2_B + 1 ; from this Y on (one byte)
 DEF SIGN_REACH  EQU $2e      ; (word) and so far to the right of it
-DEF RATTLY_CHARGED EQU 40    ; frames SELECT is held for the high jump
+DEF RATTLY_CHARGED EQU 36    ; frames SELECT is held for the high jump
+; his jumps in Donkey Kong Land 2 ($af, $8c, $82 and $23, $28 there, in 1/16)
+DEF RATTLY_JUMP_YVEL     EQU -$0510
+DEF RATTLY_HIGH_YVEL     EQU -$0740 ; also thrown up by an enemy
+DEF RATTLY_BOUNCE_A_YVEL EQU -$07e0
+DEF RATTLY_FALL_YVEL     EQU $0460  ; no faster
+DEF RATTLY_JUMP_XVEL     EQU $0230
+DEF RATTLY_JUMP_B_XVEL   EQU $0280
+DEF RATTLY_HOLD_STARTS   EQU 4      ; frames of a jump in which he keeps his speed
+DEF RATTLY_HOLD_ENDS     EQU 17
+DEF RATTLY_HIGH_BIT      EQU 7      ; of wRattlyJump: A need not be held
 ; $c34c-$c37f is not used by the first game; dkc2/levels.inc has $c350-$c36d,
 ; the bonus rooms (above) $c34c-$c34f and $c37c
 ; Pictures drawn in this frame (objects_draw.inc): high and low byte, first tile
@@ -150,7 +206,9 @@ DEF wSentFramesEnd    EQU $c37a
 DEF wWebDelay         EQU $c37a ; frames until the next web or egg
 DEF wWebPlatformDelay EQU $c37d
 DEF wRattlyCharge     EQU $c37e ; frames SELECT has been held
-DEF wRattlyHigh       EQU $c37f ; not 0: rises in the high jump
+DEF wRattlyJump       EQU $c37f ; frames of the jump, up to RATTLY_HOLD_ENDS; 0 = hops, walks or falls
+DEF wSquawksPurple    EQU wRattlyJump ; Squawks: 0 = the green one, 1 = the violet one, more = frames he has left, + 1
+DEF SQUAWKS_TIRED     EQU 80
 
 ; far_call: call a routine in another bank and keep its answer in carry and
 ; zero. bc is kept, a, de and hl are not. (rst_farcall loses the flags.)

@@ -3,6 +3,7 @@
 INCLUDE "include/common.inc"
 INCLUDE "dkc2/objects.inc"
 INCLUDE "dkc2/objects_gfx.inc"
+INCLUDE "dkc2/objects_cart.inc"
 INCLUDE "build/gen/objects/config.inc"
 
 SECTION "DKC2 object data bank number", ROMX[$4000], BANK[$fa]
@@ -89,6 +90,58 @@ Init_KlobberYellow::
 	obj_include Init_Klobber
 	obj_byte OBJ_PALETTE, PAL_DKC2_YELLOW
 	obj_byte KLOBBER_STEALS, 1
+	obj_end
+
+Init_KlobberBlack::
+	obj_include Init_Klobber
+	obj_byte OBJ_PALETTE, PAL_DKC2_GREY
+	obj_byte KLOBBER_STEALS, 2
+	obj_end
+
+Init_Kaboom::
+	obj_include Init_Klobber
+	obj_byte OBJ_PALETTE, OBJGFX_KABOOM_PAL
+	obj_word OBJ_ANIM, OBJGFX_KABOOM_BARREL
+	obj_byte BARREL_TYPE, $03
+	obj_byte KLOBBER_STEALS, KLOBBER_IS_KABOOM
+	obj_end
+
+; small animals of World 5 that nothing happens to
+Init_Bird::
+	obj_include Init_Flyer
+	obj_handler Dkc2_Flyer
+	obj_byte OBJ_COLLISION, $00
+	obj_byte OBJ_LAYER, $02
+	obj_byte OBJ_PALETTE, PAL_DKC2_BIRD
+	obj_word OBJ_ANIM, OBJGFX_BIRD_ANIM
+	obj_end
+
+Init_Spider::
+	obj_include Init_Walker
+	obj_handler Dkc2_Walker
+	obj_byte OBJ_COLLISION, $00
+	obj_byte OBJ_LAYER, $02
+	obj_byte OBJ_PALETTE, PAL_DKC2_BROWN
+	obj_word OBJ_ANIM, OBJGFX_SPIDER_ANIM
+	obj_end
+
+Init_Butterfly::
+	obj_byte OBJ_FLAGS, $11
+	obj_handler W5_Butterfly
+	obj_byte OBJ_COLLISION, $00
+	obj_byte OBJ_LAYER, $02
+	obj_byte OBJ_PALETTE, PAL_DKC2_VIOLET
+	obj_word OBJ_ANIM, OBJGFX_BUTTERFLY_ANIM
+	obj_end
+
+; GHOST_TIMER = frames until it comes the first time, GHOST_HIDES, GHOST_HOLDS_FOR
+Init_GhostRope::
+	obj_byte OBJ_FLAGS, $01
+	obj_handler W5_GhostRope
+	obj_byte OBJ_COLLISION, $00
+	obj_byte OBJ_KIND, KIND_GHOSTROPE
+	obj_byte OBJ_LAYER, $02
+	obj_byte OBJ_PALETTE, PAL_DKC2_STEEL
 	obj_end
 
 ; D2_A = top, D2_B = bottom of its way
@@ -191,6 +244,12 @@ Init_PuftupPatrol::
 	obj_handler Dkc2_PuftupPatrol
 	obj_end
 
+; D2_B = 1: large to the right, 0: to the left
+Init_PuftupSwims::
+	obj_include Init_Puftup
+	obj_handler Dkc2_PuftupSwims
+	obj_end
+
 Init_PuftupRise::
 	obj_include Init_Puftup
 	obj_handler Dkc2_PuftupRise
@@ -243,6 +302,19 @@ Init_Kutlass::
 Init_Spiny::
 	obj_include Init_Walker
 	init_enemy SPINY, Dkc2_Walker, Dkc2_TouchSpiny
+	obj_end
+
+; D2_A = frames until it walks
+Init_SpinyWaits::
+	obj_include Init_Spiny
+	obj_handler W4_SpinyWaits
+	obj_end
+
+Init_CatO9Tails::
+	obj_include Init_Walker
+	init_enemy CAT, W4_Cat, W4_TouchCat
+	obj_word OBJ_XACCEL, $0020
+	obj_word OBJ_YACCEL, $0020
 	obj_end
 
 ; D2_A = W3_KloakPath*
@@ -436,10 +508,36 @@ Init_Rattly::
 	init_animal ANIMAL_RATTLY, OBJGFX_RATTLY_IDLE, OBJGFX_RATTLY_PAL, HITBOX_DKC2_RATTLY, 0
 Init_Squawks::
 	init_animal ANIMAL_SQUAWKS, OBJGFX_SQUAWKS_ANIM, OBJGFX_SQUAWKS_PAL, HITBOX_DKC2_SQUAWKS, 0
+; the violet one, who only sinks (class 26)
+Init_SquawksPurple::
+	init_animal ANIMAL_SQUAWKS, OBJGFX_SQUAWKS_ANIM, OBJGFX_SQUAWKSPURPLE_PAL, HITBOX_DKC2_SQUAWKS, ANIMAL_PURPLE
+; where he is tired (class 75)
+Init_SquawksTires::
+	obj_byte OBJ_FLAGS, $01
+	obj_handler W5_SquawksTires
+	obj_end
+; barrels in which a Kong becomes the animal
 Init_RattlyBarrel::
 	init_animal ANIMAL_RATTLY, OBJGFX_RATTLYBARREL_ANIM, OBJGFX_RATTLYBARREL_PAL, HITBOX_DKC2_CANNON, 2
+Init_RambiBarrel::
+	init_animal $08, OBJGFX_RAMBIBARREL_ANIM, OBJGFX_RAMBIBARREL_PAL, HITBOX_DKC2_CANNON, 2
+Init_EnguardeBarrel::
+	init_animal $28, OBJGFX_ENGUARDEBARREL_ANIM, OBJGFX_ENGUARDEBARREL_PAL, HITBOX_DKC2_CANNON, 2
+Init_SquawksBarrel::
+	init_animal ANIMAL_SQUAWKS, OBJGFX_SQUAWKSBARREL_ANIM, OBJGFX_SQUAWKSBARREL_PAL, HITBOX_DKC2_CANNON, 2
+Init_SquitterBarrel::
+	init_animal ANIMAL_SQUITTER, OBJGFX_SQUITTERBARREL_ANIM, OBJGFX_SQUITTERBARREL_PAL, HITBOX_DKC2_SQUITTERBARREL, 2
 Init_Enguarde::
 	init_animal $28, Anim_PlayerEnguarde_1, $12, $30, 0
+
+; as ObjInit_ReturnExit, for an animal only
+Init_AnimalExit::
+	obj_word OBJ_TOUCH_HANDLER, ReturnExit_Touch
+	obj_handler W5_AnimalExit
+	obj_byte OBJ_FLAGS, $01
+	obj_byte OBJ_HITBOX, $0e
+	obj_byte RETURN_BUTTONS, $10
+	obj_end
 
 ; no-animal signs. D2_B = the prize, CHEST_*
 MACRO init_sign ; animal, script
@@ -499,6 +597,77 @@ Init_Kudgel::
 	obj_byte OBJ_HITBOX, OBJGFX_KUDGEL_BOX
 	obj_byte OBJ_PALETTE, OBJGFX_KUDGEL_PAL
 	obj_word OBJ_ANIM, OBJGFX_KUDGEL_FALLS
+	obj_end
+
+; K. Rool, from the start of the level on (dkc2/objects_krool.asm)
+Init_KRool::
+	obj_byte OBJ_FLAGS, $01
+	obj_handler KRool_Start
+	obj_touch KRool_Touch
+	obj_byte OBJ_COLLISION, $04
+	obj_byte OBJ_LAYER, $01
+	obj_byte OBJ_HITBOX, HITBOX_DKC2_KROOL
+	obj_byte OBJ_PALETTE, PAL_DKC2_KROOL
+	obj_word OBJ_ANIM, Anim_Dkc2_KRool_Wait
+	obj_end
+
+; King Zing, from the start of the level on (dkc2/objects_kingzing.asm)
+Init_KingZing::
+	obj_byte OBJ_FLAGS, $11
+	obj_handler W4_KingZing
+	obj_touch W4_TouchKingZing
+	obj_byte OBJ_COLLISION, $04
+	obj_byte OBJ_LAYER, $01
+	obj_byte OBJ_HITBOX, HITBOX_DKC2_KINGZING
+	obj_byte OBJ_PALETTE, OBJGFX_ZINGER_PAL
+	obj_word OBJ_ANIM, OBJGFX_KINGZING_FLY
+	obj_end
+
+; in the walls of the hives (dkc2/objects_world4.asm)
+Init_HoneyFace::
+	obj_byte OBJ_FLAGS, $11
+	obj_handler W4_HoneyFace
+	obj_byte OBJ_LAYER, $02
+	obj_byte OBJ_PALETTE, OBJGFX_HONEYFACE_PAL
+	obj_word OBJ_ANIM, OBJGFX_HONEYFACE_HIDDEN
+	obj_end
+
+Init_HoneyLarva::
+	obj_byte OBJ_FLAGS, $11
+	obj_handler W4_HoneyLarva
+	obj_byte OBJ_LAYER, $02
+	obj_byte OBJ_PALETTE, OBJGFX_HONEYLARVA_PAL
+	obj_word OBJ_ANIM, OBJGFX_HONEYLARVA
+	obj_end
+
+Init_KingZingChase::
+	obj_byte OBJ_FLAGS, $11
+	obj_handler W4_KingZingWaits
+	obj_touch W4_TouchKingZingChase
+	obj_byte OBJ_COLLISION, $04
+	obj_byte OBJ_LAYER, $01
+	obj_byte OBJ_HITBOX, HITBOX_DKC2_KINGZING
+	obj_byte OBJ_PALETTE, OBJGFX_ZINGER_PAL
+	obj_word OBJ_ANIM, OBJGFX_KINGZING_FLY
+	obj_end
+
+; Kreepy Krow and the hooks he makes come (dkc2/objects_kreepy.asm)
+Init_KreepyKrow::
+	obj_byte OBJ_FLAGS, $31 ; flickers at first
+	obj_handler W5_Kreepy
+	obj_touch W5_TouchKreepy
+	obj_byte OBJ_COLLISION, 0
+	obj_byte OBJ_LAYER, $01
+	obj_byte OBJ_HITBOX, OBJGFX_KROW_BOX
+	obj_byte OBJ_PALETTE, OBJGFX_KREEPY_PAL
+	obj_word OBJ_ANIM, OBJGFX_KREEPY_FLY
+	obj_end
+
+Init_KreepyHook::
+	obj_include Init_Hook
+	obj_byte OBJ_FLAGS, $01 ; not seen
+	obj_handler W5_KreepyHook
+	obj_byte OBJ_KIND, KIND_BOSSHOOK
 	obj_end
 
 ; TARGET_PRIZES (D2_A) = Dkc2_Prizes_*
@@ -610,11 +779,11 @@ Init_Wall::
 
 ; ---- ropes
 
-; Hangs in the air to hold on to. DKC1's Rope, too short to climb.
+; Hangs in the air to hold on to. As DKC1's Rope, too short to climb, but reached from further below.
 Init_Hook::
 	obj_byte OBJ_FLAGS, $11
-	obj_byte OBJ_BANK, BANK(Rope)
-	obj_word OBJ_HANDLER, Rope
+	obj_handler Dkc2_Hook
+	obj_byte OBJ_KIND, KIND_HOOK
 	obj_byte OBJ_LAYER, $02
 	obj_word OBJ_FRAME, OBJGFX_HOOK_FRAME
 	obj_byte OBJ_PALETTE, OBJGFX_HOOK_PAL
@@ -664,6 +833,259 @@ Init_DiddyBarrel::
 Init_DixieBarrel::
 	obj_include Init_DiddyBarrel
 	obj_byte KONGBARREL_DIXIE, 1
+	obj_end
+
+; ---- World 6 (dkc2/objects_world6.asm)
+
+; What the castle is decorated with
+Init_Torch::
+	obj_byte OBJ_FLAGS, $11
+	obj_handler W6_Draw
+	obj_byte OBJ_LAYER, $02
+	obj_byte OBJ_PALETTE, OBJGFX_TORCH_PAL
+	obj_word OBJ_ANIM, OBJGFX_TORCH_BURN
+	obj_end
+
+Init_Moth::
+	obj_byte OBJ_FLAGS, $11
+	obj_handler W6_Moth
+	obj_byte OBJ_LAYER, $02
+	obj_byte OBJ_PALETTE, OBJGFX_MOTH_PAL
+	obj_word OBJ_ANIM, OBJGFX_MOTH_FLY
+	obj_end
+
+; D2_A = the path
+Init_ShuriPath::
+	obj_include Init_Shuri
+	obj_handler W6_FollowPath
+	obj_end
+
+; ---- World 7 and the Lost World (dkc2/objects_world7.asm)
+
+Init_RollingTire::
+	obj_byte OBJ_FLAGS, $11
+	obj_handler W7_Tire
+	obj_byte OBJ_LAYER, $01
+	obj_byte OBJ_PALETTE, PAL_DKC2_GUN
+	obj_word OBJ_ANIM, Anim_Dkc2_RollingTire_Turn0
+	obj_word OBJ_YACCEL, 64
+	obj_word OBJ_TARGET_YVEL, $0600
+	obj_word OBJ_XACCEL, 16
+	obj_byte TIRE_STAYS, 1
+	obj_end
+
+Init_FallingTire::
+	obj_include Init_RollingTire
+	obj_handler W7_TireFalls
+	obj_byte TIRE_STAYS, 0
+	obj_end
+
+; D2_A: first Y; D2_B: frames from one to the next, their speed / 16 to the left
+Init_TireSpawner::
+	obj_byte OBJ_FLAGS, $01
+	obj_handler W7_TireSpawner
+	obj_end
+
+Init_SteerBarrel::
+	obj_include Init_BarrelCannon
+	obj_touch W7_TouchSteerBarrel
+	obj_end
+
+Init_Screech::
+	obj_byte OBJ_FLAGS, $11
+	obj_handler W7_Screech
+	obj_byte OBJ_LAYER, $01
+	obj_byte OBJ_PALETTE, PAL_DKC2_COAT
+	obj_byte OBJ_OAM_ATTR, $20
+	obj_word OBJ_ANIM, Anim_Dkc2_Screech_Fly
+	obj_end
+
+Init_RaceLights::
+	obj_byte OBJ_FLAGS, $11
+	obj_handler W7_RaceLights
+	obj_byte OBJ_LAYER, $00
+	obj_byte OBJ_PALETTE, PAL_DKC2_KROOL
+	obj_word OBJ_ANIM, Anim_Dkc2_RaceLights_Dark
+	obj_byte D2_A, -14 & $ff ; LIGHT_TOP
+	obj_end
+
+Init_RaceFlag::
+	obj_byte OBJ_FLAGS, $11
+	obj_handler W7_RaceFlag
+	obj_byte OBJ_LAYER, $00
+	obj_byte OBJ_PALETTE, PAL_DKC2_GUN
+	obj_word OBJ_ANIM, Anim_Dkc2_RaceFlag_First
+	obj_byte D2_TIMER, 128
+	obj_end
+
+Init_RaceBalloon::
+	obj_byte OBJ_FLAGS, $11
+	obj_byte OBJ_LAYER, $01
+	obj_byte OBJ_COLLISION, $02
+	obj_byte OBJ_HITBOX, $01
+	obj_word OBJ_TOUCH_HANDLER, ExtraLifeBalloon_Touch
+	obj_handler W7_RaceBalloon
+	obj_byte BALLOON_LIVES, $01
+	obj_word OBJ_ANIM, OBJGFX_BALLOONRED_ANIM
+	obj_byte OBJ_PALETTE, OBJGFX_BALLOONRED_PAL
+	obj_end
+
+; ---- skull carts (objects_cart.asm). The numbers of each class: SkullCart_Init174 and so on
+
+Init_SkullCart:
+	obj_byte OBJ_FLAGS, $11
+	obj_handler Cart_Wait
+	obj_touch Cart_Touch
+	obj_byte OBJ_COLLISION, $08
+	obj_byte OBJ_HITBOX, HITBOX_DKC2_SKULLCART
+	obj_byte OBJ_LAYER, $02
+	obj_byte OBJ_PALETTE, PAL_DKC2_BONE
+	obj_word OBJ_ANIM, Anim_Dkc2_SkullCart_Stand ; after a hit: DKC1's Player_LetGoWhenHurt
+	obj_byte OBJ_ANIM_TIMER, $ff
+	obj_word OBJ_YACCEL, CART2_GRAVITY
+	obj_word OBJ_TARGET_YVEL, CART2_FALL
+	obj_word CART2_LAST, $7fff
+	obj_end
+
+; init_cart max, lowest, first speed, CART2_HOW
+MACRO init_cart
+	obj_include Init_SkullCart
+	obj_word CART2_MAX, \1
+	obj_word CART2_CRUISE, \2
+	obj_word CART2_SPEED, \3
+	obj_byte CART2_HOW, \4
+	obj_end
+ENDM
+
+Init_SkullCart174:: ; Target Terror: the Kong jumps out
+	init_cart $0350, $0260, $0260, 0
+Init_SkullCart175:: ; Rickety Race
+	init_cart $0480, $0300, $0300, 1 << CART2_JUMPS_BIT | 1 << CART2_STEER_BIT
+Init_SkullCart176:: ; bonus rooms
+	init_cart $0350, $0260, $0260, 1 << CART2_JUMPS_BIT
+; World 5
+Init_SkullCart193::
+	init_cart $0800, $0300, $0800, 1 << CART2_JUMPS_BIT
+Init_SkullCart194::
+	init_cart $0300, $0100, $0300, 1 << CART2_JUMPS_BIT
+Init_SkullCart195:: ; backwards at first, faster by $0a a frame
+	init_cart $0400, -$0400, -$0400, 1 << CART2_PUSHED_BIT
+Init_SkullCart196::
+	init_cart $0500, $0400, $0500, 1 << CART2_JUMPS_BIT
+
+; ---- Haunted Hall (objects_haunted.asm)
+
+Init_Kackle:: ; KACKLE_TIME, $35
+	obj_byte OBJ_FLAGS, $11
+	obj_handler W5_Kackle
+	obj_byte OBJ_COLLISION, $00
+	obj_byte OBJ_LAYER, $02
+	obj_byte OBJ_PALETTE, PAL_DKC2_BONE
+	obj_word OBJ_ANIM, OBJGFX_KACKLE_FLOAT
+	obj_end
+
+Init_Gate:
+	obj_byte OBJ_FLAGS, $11
+	obj_handler W5_Gate
+	obj_byte OBJ_COLLISION, $00
+	obj_end
+
+Init_GateFront::
+	obj_include Init_Gate
+	obj_byte OBJ_LAYER, $00
+	obj_word OBJ_ANIM, Anim_Dkc2_Gate_FrontStay
+	obj_end
+
+Init_GateBack::
+	obj_include Init_Gate
+	obj_byte OBJ_LAYER, $02
+	obj_word OBJ_ANIM, Anim_Dkc2_Gate_BackStay
+	obj_byte $33, 1 ; GATE_BACK
+	obj_end
+
+; D2_A = seconds
+Init_ClockBarrel:
+	obj_include Init_RoomBarrel
+	obj_touch W5_TouchClockBarrel
+	obj_end
+
+Init_ClockPlus::
+	obj_include Init_ClockBarrel
+	obj_word OBJ_ANIM, Anim_Dkc2_PlusCrate_Stand
+	obj_byte OBJ_PALETTE, PAL_DKC2_GREEN
+	obj_end
+
+Init_ClockMinus::
+	obj_include Init_ClockBarrel
+	obj_word OBJ_ANIM, Anim_Dkc2_MinusCrate_Stand
+	obj_byte OBJ_PALETTE, PAL_DKC2_BRIGHT
+	obj_end
+
+; a Klank in his cart; CART2_MAX, _CRUISE and _SPEED = his speed
+Init_KlankCart::
+	obj_include Init_SkullCart
+	obj_handler Cart_Klank
+	obj_touch Cart_TouchKlank
+	obj_byte OBJ_HITBOX, HITBOX_DKC2_KLANKCART
+	obj_word CART2_RIDER, 0
+	obj_end
+
+; ---- on the rails (objects_rails.asm)
+
+Init_SkullCartStarts:: ; the first one of the race: rolls to the left until it hits the plus
+	init_cart $0480, -$0300, 0, 1 << CART2_JUMPS_BIT | 1 << CART2_STEER_BIT | 1 << CART2_START_BIT
+Init_Rival:: ; RIVAL_NUMBER, RIVAL_END
+	obj_include Init_KlankCart
+	obj_handler Rail_Rival
+	obj_touch Rail_TouchRival
+	obj_end
+Init_Thrower:: ; THROW_AT
+	obj_include Init_KlankCart
+	obj_handler Rail_Thrower
+	obj_end
+Init_StartLight::
+	obj_byte OBJ_FLAGS, $01
+	obj_handler Rail_StartLight
+	obj_byte OBJ_LAYER, $00
+	obj_byte OBJ_PALETTE, PAL_DKC2_GREY
+	obj_word OBJ_FRAME, Frame_Dkc2_StartLight_Off_1
+	obj_end
+
+; what stands still: picture, palette, box, collision
+MACRO init_rail
+	obj_byte OBJ_FLAGS, $11
+	obj_handler Obj_AnimateAndDespawn
+	obj_byte OBJ_LAYER, $01
+	obj_word OBJ_ANIM, Anim_Dkc2_\1
+	obj_byte OBJ_PALETTE, \2
+	obj_byte OBJ_HITBOX, \3
+	obj_byte OBJ_COLLISION, \4
+ENDM
+
+Init_PlusBarrel::
+	init_rail PlusCrate_Stand, PAL_DKC2_GREEN, HITBOX_DKC2_CRATE, $08
+	obj_touch Rail_TouchSign
+	obj_word D2_A, $0300
+	obj_end
+Init_TickBarrel:: ; D2_B = group
+	init_rail TickBarrel_Stand, PAL_DKC2_GREEN, HITBOX_DKC2_CRATE, $08
+	obj_handler Rail_Tick
+	obj_touch Rail_TouchTick
+	obj_byte D2_A, 1
+	obj_end
+Init_CrossBarrel::
+	init_rail CrossBarrel_Stand, PAL_DKC2_BROWN, HITBOX_DKC2_CRATE, $08
+	obj_handler Rail_Tick
+	obj_touch Rail_TouchTick
+	obj_end
+Init_CartGate:: ; D2_B = group, and in its high byte 1 = it is down
+	init_rail CartGate_Stand, PAL_DKC2_YELLOW, HITBOX_DKC2_CARTGATE, $08
+	obj_handler Rail_Gate
+	obj_touch Rail_TouchGate
+	obj_end
+Init_TargetLight::
+	init_rail TargetLight_On, PAL_DKC2_RED, 0, 0
+	obj_handler Rail_TargetLight
 	obj_end
 
 ; ---- bananas: the word at $34 = the group (objects_bananas.asm)

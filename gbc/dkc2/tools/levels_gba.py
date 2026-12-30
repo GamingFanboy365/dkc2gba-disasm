@@ -21,8 +21,8 @@ SCALE = 1
 
 NONE = 0xFFFF
 # kinds of record in a room's object list (archive type 5)
-DECK, GROUND, CAMERA_LINE = 1, 4, 8
-KNOWN_DECKS = (1, 2, 4)
+DECK, GROUND, CAMERA_LINE, RAIL = 1, 4, 8, 11               # rails of the skull carts
+KNOWN_DECKS = (1, 2, 4, RAIL)
 
 
 def gbc(v):

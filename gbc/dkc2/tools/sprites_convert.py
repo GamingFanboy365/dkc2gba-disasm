@@ -2,7 +2,7 @@
 """Makes the sprites of DKC2 for the GBC build (sprites_table.py says which) from baserom_us.gba.
 
 Writes to the output folder (build/gen/sprites/):
-  frames_1-2.inc      frame headers, for bank $20: Frame_Dkc2_<group>_<script>_<n>
+  frames_1-2.inc      frame headers, for bank $20: Frame_Dkc2_<group>_<script>_<n>; _3: for bank $BF
   anims.inc           animation scripts, for the DKC2 script bank: Anim_Dkc2_<group>_<script>
   data.asm            the banks of tiles and sprite offset lists, from bank_XX.bin
   hitboxes.inc        rows added to Hitboxes in bank $09
@@ -16,6 +16,7 @@ Usage: sprites_convert.py OUTDIR
 """
 import hashlib
 import json
+import math
 import multiprocessing
 import os
 import re
@@ -28,11 +29,13 @@ import sprites_table as table
 
 SCRIPT_BANK = 0x15
 DATA_BANKS = [0x16, 0x17, 0x1C, 0x1D, 0x1E, 0x1F, 0x3B, 0x3C, 0x3D, 0x3E, 0x3F, 0xED, 0xEE, 0xEF, 0xF4, 0x7E, 0x7F, 0xA4, 0xA5,
-              0xE1, 0xE2, 0xE3] + list(range(0xB0, 0xC0))        # $B0-$BF: for worlds 4 to 7
+              0xE1, 0xE2, 0xE3] + list(range(0xB0, 0xBF))        # $B0-$BE: for worlds 4 to 7
 FIRST_HITBOX = 83                   # the engine has 0-82
 # Room for frame headers in bank $20: in place of the first game's Donkey Kong and behind everything else. The number of
 # headers in the first spot is that of src/bank_20.asm, since nothing behind it may move.
 HEADER_SPOTS = [68, 7894 // 6]
+# When they are full: bank $BF, HEADER_BANK_2 in dkc2/sprites.inc. Bit 15 of a frame's address stands for it.
+MORE_HEADERS = 0x4000 // 6
 FIRST_HAND = -2                     # the first game's barrels are drawn 4 pixels lower than the GBA's, a Kong 2
 
 gba = None
@@ -54,31 +57,109 @@ def numbers(text):
 
 
 def layer(text, bank):
-    """"b1/38:4,5@0,2" -> [(bank, anim, frame, x, y, upside down), ...]"""
+    """"b1/38:4,5@0,2" -> [(bank, anim, frame, x, y, turn), ...]; turn: bit 0 upside down, from bit 1 on the angle"""
     m = re.fullmatch(r"art:(\w+)@(-?\d+),(-?\d+)", text)
     if m:
         return [("art", m[1], 0, int(m[2]), int(m[3]), 0)]
-    m = re.fullmatch(r"land:([\d,-]+)", text)                     # pictures of group.land2
+    m = re.fullmatch(r"land(\d?):([\d,-]+)(?:=(\d+):([\d,-]+))?", text)      # pictures of group.land2
     if m:
-        return [("land", bank, f, 0, 0, 0) for f in numbers(m[1])]
-    m = re.fullmatch(r"(?:b(\d+)/)?(\d+):([\d,/-]+?)(v?)(?:@(-?\d+),(-?\d+))?", text)
+        group = bank
+        address, shades = group.land2[:2]
+        if isinstance(address[0], tuple):
+            address = address[int(m[1] or 0)]
+        if not m[3]:
+            if isinstance(shades, dict):
+                shades = tuple(shades.items())
+            return [("land", (address, shades), f, 0, 0, 0) for f in numbers(m[2])]
+        kinds = (shades[0], tuple(sorted(shades[1].items())))
+        return [("land", (address, kinds, (group.bank, int(m[3]), g)), f, 0, 0, 0) for f, g in zip(numbers(m[2]), numbers(m[4]), strict=True)]
+    if text[:4] == "cut:":
+        return [("cut", la[:2]) + la[2:] for la in layer(text[4:], bank)]
+    m = re.fullmatch(r"(?:b(\d+)/)?(\d+):([\d,/-]+?)(v?)(?:r(-?\d+))?(?:@(-?\d+),(-?\d+))?", text)
     if not m:
         raise ValueError("frame %r" % text)
     b = int(m[1]) if m[1] else bank
-    return [(b, int(m[2]), f, int(m[5] or 0), int(m[6] or 0), int(m[4] == "v")) for f in numbers(m[3])]
+    turn = int(m[4] == "v") | (int(m[5] or 0) & 255) << 1
+    return [(b, int(m[2]), f, int(m[6] or 0), int(m[7] or 0), turn) for f in numbers(m[3])]
+
+
+def turned(px, angle):
+    """px turned clockwise about the object's position, angle in 256ths of a turn"""
+    s, c = math.sin(angle * math.pi / 128), math.cos(angle * math.pi / 128)
+    r = int(max(math.hypot(x, y) for x, y in px)) + 2
+    out = {}
+    for y in range(-r, r):
+        for x in range(-r, r):
+            u, v = x + 0.5, y + 0.5
+            k = px.get((math.floor(u * c + v * s), math.floor(v * c - u * s)))
+            if k is not None:
+                out[x, y] = k
+    return out
+
+
+def coloured(land, like, kinds, shades):
+    """A picture of Donkey Kong Land 2 in letters. What a pixel belongs to is looked up at the same place of the GBA's
+    picture of that pose (like); its shade says which letter of that kind it gets. A kind with (address, picture, box,
+    kind) instead of three shades is writing: what is white and black in that box of another picture of Donkey Kong Land 2 is
+    drawn onto the middle of what is of that other kind. The kind "^" counts
+    only in the top quarter of the picture, elsewhere its pixels are of no kind."""
+    shades = dict(shades)
+    box = lambda p: (min(x for x, _ in p), max(x for x, _ in p) + 1, min(y for _, y in p), max(y for _, y in p) + 1)
+    a, b = box(land), box(like)
+    out, places = {}, {}
+    for (x, y), s in land.items():
+        u = b[0] + (x + 0.5 - a[0]) * (b[1] - b[0]) / (a[1] - a[0])
+        v = b[2] + (y + 0.5 - a[2]) * (b[3] - b[2]) / (a[3] - a[2])
+        votes = {}
+        for i in range(int(u) - 3, int(u) + 4):
+            for j in range(int(v) - 3, int(v) + 4):
+                kind = kinds[like[i, j] - 1] if (i, j) in like else "D"
+                if kind != "D" and isinstance(shades[kind], str) and not (kind == "^" and 4 * (j - b[2]) >= b[3] - b[2]):
+                    light = lib.luma(table.COLOURS[shades[kind][0]]) > lib.luma(table.COLOURS["O"])
+                    votes[kind] = votes.get(kind, 0) + (1 if kind == "n" or (s == 1) == light else 0.45) / (
+                        1 + (i + 0.5 - u) ** 2 + (j + 0.5 - v) ** 2)
+        kind = max(sorted(votes), key=votes.get) if votes else min(k for k in shades if k != "^" and isinstance(shades[k], str))
+        out[x, y] = shades[kind][s - 1]
+        places.setdefault(kind, []).append((x, y))
+    for address, f, (x0, y0, x1, y1), kind in (v for v in shades.values() if isinstance(v, tuple)):
+        text = {(x, y): c for (x, y), c in dkl2.sprites(*address)[f].items() if x0 <= x < x1 and y0 <= y < y1 and c != 2}
+        on = sorted(places[kind])
+        ys = sorted(y for _, y in on)
+        # its middle, without what sticks out
+        left = (on[len(on) // 20][0] + on[-len(on) // 20][0] + 1 - x0 - x1) // 2
+        top = (ys[len(ys) // 20] + ys[-len(ys) // 20] + 1 - y0 - y1) // 2
+        for (x, y), c in text.items():
+            if c == 1:
+                out[left + x, top + y] = "W"
+            elif any(text.get((x + i, y + j)) == 1 for i, j in ((-1, 0), (1, 0), (0, -1), (0, 1))) and (left + x, top + y) in out:
+                out[left + x, top + y] = "D"
+    return out
+
+
+def shade_of(shades, f, x, y):
+    """The letters of the three shades at a place: always the same ones, or {picture: ((x0, y0, x1, y1, letters), ...),
+    None: letters elsewhere}; the first box that fits counts."""
+    if isinstance(shades, str):
+        return shades
+    return next((b[4] for b in shades.get(f, ()) if b[0] <= x < b[2] and b[1] <= y < b[3]), shades[None])
 
 
 def layer_pixels(la):
     """The GBA pixels of one layer, moved into place. Upside down means mirrored at the object's position, as the GBA
     does it."""
     b, a, f, dx, dy, v = la
+    if b == "cut":
+        return layer_pixels(a + la[2:])
     if b == "art":                                               # drawn by hand
         rows = table.ART[a]
         return {(x + dx, y + dy): c for y, row in enumerate(rows) for x, c in enumerate(row) if c != "."}
     if b == "land":
-        address, shades = a
-        return {(x + dx, y + dy): shades[c - 1] for (x, y), c in dkl2.sprites(*address)[f].items()}
-    return {(x + dx, (-1 - y if v else y) + dy): c for (x, y), c in gba.pixels(b, a, f).items()}
+        address, shades = a[:2]
+        if a[2:]:
+            return {(x + dx, y + dy): c for (x, y), c in coloured(dkl2.sprites(*address)[f], gba.pixels(*a[2]), *shades).items()}
+        return {(x + dx, y + dy): shade_of(dict(shades) if isinstance(shades, tuple) else shades, f, x, y)[c - 1] for (x, y), c in dkl2.sprites(*address)[f].items()}
+    px = {(x + dx, (-1 - y if v & 1 else y) + dy): c for (x, y), c in gba.pixels(b, a, f).items()}
+    return turned(px, v >> 1) if v > 1 else px
 
 
 def parse(group, text):
@@ -104,7 +185,7 @@ def parse(group, text):
         elif tok[:4] in ("pos:", "sfx:"):
             ops.append((tok[:3], [int(v, 0) for v in tok[4:].split(",")]))
         else:
-            layers = [layer(t, group.land2[:2] if t[:5] == "land:" else group.bank) for t in tok.split("&")]
+            layers = [layer(t, group if t[:4] == "land" else group.bank) for t in tok.split("&")]
             n = len(layers[0])
             for k in range(1, len(layers)):
                 if len(layers[k]) == 1:
@@ -117,7 +198,7 @@ def parse(group, text):
 
 
 def names_of(group):
-    return list(group.palettes) + [p for p in (group.own, group.second) if p]
+    return list(group.palettes) + [p for p in (group.own, group.second) if p] + list(group.slots)
 
 
 def key_of(look, layers, letters):
@@ -132,6 +213,7 @@ def key_of(look, layers, letters):
 def look_of(group):
     names = names_of(group)
     tags = [0x80 | table.FIXED.index(p) for p in group.palettes] + ([0] if group.own else []) + ([0x40] if group.second else [])
+    tags += [0x80 | slot for slot in group.slots.values()]
     return lib.Look(table.COLOURS, [table.PALETTES[p][0] for p in names], tags, group.threshold, group.scale,
                     group.cost, group.line, group.outline, names.index(group.last) if group.last else None,
                     group.scales,
@@ -145,6 +227,9 @@ def make_frame(job):
     for px, name in layers:
         if name in ("art", "land"):
             pic.update(px)
+            continue
+        if name == "cut":
+            pic = {k: c for k, c in pic.items() if k not in px}
             continue
         s, w = letters[name]
         pic.update(lib.scaly(px, s, look) if look.scales else lib.shrink(px, s, w, look.threshold, look.scale))
@@ -266,7 +351,7 @@ def main():
                     frames[g.name, arg] = rec
                     order.append(rec)
                     layers = [(layer_pixels(la), la[0]) for la in arg]
-                    letters = {b: g.letters_of(b) for _, b in layers if b not in ("art", "land")}
+                    letters = {b: g.letters_of(b) for _, b in layers if b not in ("art", "land", "cut")}
                     hair = table.HAIR.get(arg[0][:3])
                     key = hashlib.sha1(code + repr((g.name, hair, key_of(look, layers, letters), sorted((b, s, sorted(w.items())) for b, (s, w)
                                        in letters.items()), [(sorted(p.items()), b) for p, b in layers])).encode()).hexdigest()
@@ -316,21 +401,27 @@ def main():
     same = {}                                                    # frames that came out alike share a header
     for f in order:
         same.setdefault((f["tiles"], f["offsets"], f["three"]), []).append(f)
-    if len(same) > sum(HEADER_SPOTS):
-        sys.exit("sprites: %d frames, but bank $20 has room for %d headers" % (len(same), sum(HEADER_SPOTS)))
+    if len(same) > sum(HEADER_SPOTS) + MORE_HEADERS:
+        sys.exit("sprites: %d frames, but there is room for %d headers" % (len(same), sum(HEADER_SPOTS) + MORE_HEADERS))
     heads = []
     for alike in same.values():
         f = alike[0]
         b, t, o = data[f["tiles"], f["offsets"]]
         n = len(f["tiles"]) // 32
         assert n, f["label"]
-        heads.append("".join("%s::\n" % g["label"] for g in alike) + "\tdw $%04x, $%04x\n\tdb $%02x, $%02x\n" % (
+        if len(heads) < sum(HEADER_SPOTS):
+            names = "".join("%s::\n" % g["label"] for g in alike)
+        else:
+            names = ".h%d:\n" % len(heads) + "".join("\tDEF %s EQU .h%d + $8000\n\tEXPORT %s\n" % (g["label"], len(heads), g["label"])
+                                                    for g in alike)
+        heads.append(names + "\tdw $%04x, $%04x\n\tdb $%02x, $%02x\n" % (
                      0x4000 + t, 0x4000 + o, n | (0x80 if f["three"] else 0x40), b))
     for i, spot in enumerate(HEADER_SPOTS):
         part, heads = heads[:spot], heads[spot:]
         if i == 0:
             part += ["\tds 6\n"] * (spot - len(part))
         write(os.path.join(out, "frames_%d.inc" % (i + 1)), "; Made by dkc2/tools/sprites_convert.py\n" + "".join(part))
+    write(os.path.join(out, "frames_3.inc"), "; Made by dkc2/tools/sprites_convert.py\nDkc2_MoreFrames:\n" + "".join(heads))
 
     # 4. scripts
     text = ["; Made by dkc2/tools/sprites_convert.py"]
@@ -392,6 +483,8 @@ def main():
     text += ["DEF HITBOX_DKC2_%-20s EQU %s" % (n, v[1:]) for n, v in table.HITBOXES.items() if isinstance(v, str)]
     text.append("DEF FIRST_HITBOX_DKC2 EQU %d" % FIRST_HITBOX)
     text += ["DEF PAL_DKC2_%-23s EQU $%02x" % (n, p[2]) for n, p in table.PALETTES.items()]
+    if dkl2:
+        text.append("DEF DKC2_LAND2 EQU 1                          ; there are Donkey Kong Land 2's pictures")
     write(os.path.join(out, "sprites.inc"), "\n".join(text) + "\n")
     text = ["; Made by dkc2/tools/sprites_convert.py", "MACRO dkc2_obj_palette"]
     for i, n in enumerate(table.OURS):

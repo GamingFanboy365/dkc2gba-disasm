@@ -1758,6 +1758,16 @@ Player_Stunned::
 	rst_farcall W3_PlayerStunned
 	jp Kong_FinishState
 
+; in K. Rool's cold gas (dkc2/objects_krool.asm)
+Player_Frozen::
+	rst_farcall KRool_PlayerFrozen
+	jp Kong_FinishState
+
+; what enemies do to a Kong in a barrel that he steers. bc = 0
+Player_BarrelContact::
+	ld a, $04
+	jp CheckPlayerContact
+
 	ds ($4cff - $4aff) - (@ - Player_OnGround), $00
 
 ELSE
@@ -2864,6 +2874,19 @@ Animal_FinishState:
 	call CheckPlayerContact
 	jp HurtKong_RunAway.common_update
 
+; in a skull cart: dkc2/objects_cart.asm
+Player_Cart::
+	rst_farcall Cart_Ride
+	ld a, $4e
+	call CheckPlayerContact
+	call Player_UpdateBlink
+	jp NextObject
+
+; held by an enemy, who sees to all else: W4_CatHoldsKong
+Player_Held::
+	call Player_UpdateBlink
+	jp NextObject
+
 ; a routine called from another bank cannot be given a
 Dkc2_SetPlayerPalette:: ; e = palette number
 	ld a, e
@@ -3594,9 +3617,16 @@ ENDC
 	ld [hl], a
 	call UpdateVelocity
 .move:
+IF DEF(DKC2) ; with the wind's push
+	rst_farcall Wind_MoveLaunched
+	jr .moved
+	ds 4
+.moved:
+ELSE
 	call ApplyVelocity
 	call Player_ClampToLevel
 	rst_farcall CollideWithTerrain
+ENDC
 	ld a, $1e
 	call CheckPlayerContact
 	jp HurtKong_RunAway.common_update
@@ -6469,9 +6499,15 @@ Player_ApplySlope_Entry::
 
 Player_Move::
 	call UpdateVelocity
+IF DEF(DKC2) ; the same three calls, with the wind's push (dkc2/wind.asm)
+	rst_farcall Wind_Move
+	ret
+	ds 5
+ELSE
 	call ApplyVelocity
 	call Player_ClampToLevel
 	rst_farcall CollideWithTerrain
+ENDC
 	ret
 
 

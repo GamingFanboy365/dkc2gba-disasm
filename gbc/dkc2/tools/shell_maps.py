@@ -9,6 +9,7 @@ A map is one row of MAPS with three separate inputs, so that another source can 
 Writes maps.inc (bank 5: records, WorldMapLocations, WorldMapMoves, WorldMapArrows, paths), mapN.pal/.map/.tiles and
 map_obj.tiles/.pal.
 """
+import itertools
 import math
 import struct
 
@@ -23,7 +24,7 @@ import shell_screen as sc
 import shell_text
 from shell_title import obj_tiles
 
-ROWS = 18
+ROWS = 18                           # of a picture that is as high as the screen; 32 at most, the background has no more
 NAME_LINES = 20                     # the name of the place stands over the map; its sprites begin below, as in the first game
 STEP = 13                           # pixels between two points of a path (the Kong takes 16 frames for each step)
 # numbers of the places, as in dkc2/shell_places.inc: a level has its own number
@@ -36,7 +37,14 @@ PATH_RECORD = struct.Struct("<8h")  # 0, x, y, node (-1: only a point), up to fo
 def gba_records(rom, resource):
     raw = rom.ar.load(7, resource)
     n, = struct.unpack_from("<H", raw)
-    return [PATH_RECORD.unpack_from(raw, 2 + 16 * i) for i in range(n)]
+    out, at = [], 2
+    for _ in range(n):
+        if raw[at]:                                     # 12 bytes: the way that the roller coaster takes; not counted
+            at += 12
+        else:
+            out.append(PATH_RECORD.unpack_from(raw, at))
+            at += 16
+    return out
 
 
 def gba_nodes(resource):
@@ -96,6 +104,7 @@ def island_paths(rom):
 # --- the maps ---------------------------------------------------------------------------------------------------------
 LEVEL, WORLD, SHOP, FLIGHT, CLOSED = 1, 2, 4, 5, 6          # WorldMapLocations' types (6: see WorldMap_SetUpMarkers)
 CRANKY, FUNKY, WRINKLY, SWANKY, KLUBBA = range(5)
+LEAVE = 7                                                   # the Lost World's bridge: back to the kiosk where he paid
 SHOP_TYPES = 0, 1, 2, 3, 10                                 # wLevel in a shop: 4 to 9 are the first game's
 FLY_FROM = "fly"                                            # a place that is not on the source map
 SIDE = True                                                 # a side way is not the one taken by itself after a level
@@ -103,8 +112,10 @@ SIDE = True                                                 # a side way is not 
 # places, in the order in which they open: node, type, what (a level's number, a world's number, a shop)[, SIDE].
 MAPS = {
     0: dict(picture=island_picture, nodes=island_nodes, paths=island_paths, extra={},
-            crop=(0, 6, 1080, 978), columns=20, gamma=1.25, saturation=0.95, detail=5,
-            places=[(0, WORLD, 1), (1, WORLD, 2), (2, WORLD, 3), (3, WORLD, 4)]),
+            moved={6: (ISLAND_X + 233, 110)},               # out from under the name
+            crop=(212, 6, 812, 966), columns=20, rows=32, gamma=1.25, saturation=0.95, detail=5,
+            places=[(0, WORLD, 1), (1, WORLD, 2), (2, WORLD, 3), (3, WORLD, 4), (4, WORLD, 5), (5, WORLD, 6),
+                    (6, WORLD, 7)]),
     1: dict(picture=ship_picture, nodes=gba_nodes(7), paths=gba_paths(7),
             extra={FLY_FROM: (490, 300, 0)},                # beside node 0
             moved={8: (233, 95)},                           # Funky: out from under the name
@@ -162,6 +173,73 @@ MAPS = {
                     (9, SHOP, SWANKY),
                     (10, LEVEL, 0x0D),                      # Bramble Blast
                     (11, LEVEL, 0x25)]),                    # Kudgel's Kontest
+    4: dict(picture=lambda rom: shell_gba.room_picture(rom, 59), nodes=gba_nodes(10), paths=gba_paths(10),
+            extra={FLY_FROM: (70, 250, 0)},
+            moved={4: (322, 84), 5: (538, 116), 9: (457, 330)},          # out from under the name; Klubba: ten sprites a line
+            crop=(0, 0, 600, 408), columns=27, gamma=1.0, saturation=1.1,
+            places=[(FLY_FROM, FLIGHT, 0, SIDE),
+                    (0, LEVEL, 0x02),                       # Hornet Hole
+                    (1, SHOP, WRINKLY),
+                    (2, LEVEL, 0x0F),                       # Target Terror
+                    (3, LEVEL, 0x11),                       # Bramble Scramble
+                    (4, SHOP, FUNKY),
+                    (5, LEVEL, 0x12),                       # Rickety Race
+                    (6, SHOP, CRANKY),
+                    (7, SHOP, SWANKY),
+                    (8, LEVEL, 0x14),                       # Mudhole Marsh
+                    (9, SHOP, KLUBBA, SIDE),
+                    (10, LEVEL, 0x16),                      # Rambi Rumble
+                    (11, LEVEL, 0x26)]),                    # King Zing Sting
+    5: dict(picture=lambda rom: shell_gba.room_picture(rom, 60, skip=(3,)), nodes=gba_nodes(11), paths=gba_paths(11),
+            extra={FLY_FROM: (660, 150, 0)}, moved={10: (17, 110), 8: (310, 100)},      # out from under the name
+            crop=(0, 0, 696, 408), columns=28, gamma=1.0, saturation=1.1, name_lines=28,     # Parrot Chute Panic: three
+            places=[(FLY_FROM, FLIGHT, 0, SIDE),
+                    (0, LEVEL, 0x17),                       # Ghostly Grove
+                    (1, SHOP, CRANKY),
+                    (2, LEVEL, 0x18),                       # Haunted Hall
+                    (3, LEVEL, 0x19),                       # Gusty Glade
+                    (4, SHOP, WRINKLY, SIDE),
+                    (5, SHOP, SWANKY),
+                    (6, LEVEL, 0x1A),                       # Parrot Chute Panic
+                    (7, SHOP, KLUBBA),
+                    (8, SHOP, FUNKY),
+                    (9, LEVEL, 0x1B),                       # Web Woods
+                    (10, LEVEL, 0x27)]),                    # Kreepy Krow
+    6: dict(picture=lambda rom: shell_gba.room_picture(rom, 61, size=(480, 696)), nodes=gba_nodes(12),
+            paths=gba_paths(12), extra={FLY_FROM: (316, 676, 0)}, moved={11: (311, 90), 10: (230, 128), 5: (113, 330), 7: (190, 226)},
+            crop=(0, 0, 480, 696), columns=20, rows=25, gamma=1.0, saturation=1.1,
+            places=[(FLY_FROM, FLIGHT, 0, SIDE),
+                    (0, LEVEL, 0x1C),                       # Arctic Abyss
+                    (1, SHOP, KLUBBA, SIDE),
+                    (2, SHOP, CRANKY, SIDE),
+                    (3, LEVEL, 0x1E),                       # Castle Crush
+                    (4, LEVEL, 0x1F),                       # Clapper's Cavern
+                    (5, SHOP, WRINKLY, SIDE),
+                    (6, LEVEL, 0x1D),                       # Windy Well
+                    (7, LEVEL, 0x20),                       # Chain Link Chamber
+                    (8, SHOP, FUNKY),
+                    (9, LEVEL, 0x22),                       # Toxic Tower
+                    (11, LEVEL, 0x28),                      # Stronghold Showdown
+                    (10, SHOP, SWANKY, SIDE)]),
+    7: dict(picture=lambda rom: shell_gba.room_picture(rom, 62, skip=(3,), size=(408, 480)), nodes=gba_nodes(13),
+            paths=gba_paths(13), extra={FLY_FROM: (268, 474, 0)}, moved={},
+            crop=(0, 0, 408, 480), columns=20, rows=24, gamma=1.0, saturation=1.1,
+            places=[(FLY_FROM, FLIGHT, 0, SIDE),
+                    (0, LEVEL, 0x2A),                       # Screech's Sprint
+                    (2, SHOP, FUNKY, SIDE),
+                    (1, SHOP, WRINKLY),
+                    (3, LEVEL, 0x29)]),                     # K. Rool Duel
+    # Its places are a ring round the island, in no order: each is there when Klubba was paid for it (WorldMap_LostWorld)
+    8: dict(picture=lambda rom: shell_gba.room_picture(rom, 63, size=(648, 384)), nodes=gba_nodes(14), paths=gba_paths(14),
+            extra={}, moved={2: (199, 296)}, crop=(0, 0, 648, 384), columns=28, gamma=1.0, saturation=1.1, ring=(7, 0), off_ring=(1,),
+            places=[(0, LEAVE, 0),
+                    (1, LEVEL, 0x0B, SIDE),                 # Krocodile Kore
+                    (2, SHOP, CRANKY),
+                    (3, LEVEL, 0x2B),                       # Jungle Jinx
+                    (4, LEVEL, 0x2E),                       # Fiery Furnace
+                    (5, LEVEL, 0x2C),                       # Black Ice Battle
+                    (6, LEVEL, 0x2D),                       # Klobber Karnage
+                    (7, LEVEL, 0x2F)]),                     # Animal Antics
 }
 
 
@@ -177,6 +255,8 @@ def places(number, open_levels):
             is_open = first(what) in open_levels
             place = (MAP_WORLDS + what - 1, WORLD if is_open else CLOSED, first(what),
                      shell_text.world_name(what, is_open))
+        elif kind == LEAVE:
+            place = MAP_SHOPS + 5 * (number - 1) + KLUBBA, CLOSED, 0xFF, shell_text.LEAVE_NAME
         elif kind == FLIGHT:
             place = MAP_FLIGHTS + number - 1, FLIGHT, MAP_WORLDS + number - 1, shell_text.world_name(number, True)
         else:
@@ -187,18 +267,39 @@ def places(number, open_levels):
 
 # With the player's Donkey Kong Land 2 its pictures, coloured, take the place of the GBA's; the ways are the same, as
 # straight lines. Its Krem Cauldron is no world of this game: Crocodile Cauldron keeps the picture above.
-def dkl2(world, nodes, ways, crop=(0, 0, 160, 144), extra=None):
+def dkl2(world, nodes, ways, rows=ROWS, extra=None):
     return dict(picture=lambda rom: shell_dkl2.picture(rom.dkl2, world), fit=paint.fit, nodes=lambda rom: nodes,
-                paths=lambda rom: [(a, b, []) for a, b in ways], extra=extra or {}, moved={}, crop=crop, columns=20,
+                paths=lambda rom: [(a, b, points) for a, b, *points in ways], extra=extra or {}, moved={}, crop=(0, 0, 160, rows * 8), columns=20, rows=rows,
                 gamma=1, saturation=1)
 
 
 DKL2_MAPS = {
-    0: dkl2(0, {0: (143, 182), 1: (116, 222), 2: (68, 230), 3: (64, 172)}, [(0, 1), (1, 2), (2, 3)],
-            crop=(0, 112, 160, 256)),
+    0: dkl2(0, {0: (143, 182), 1: (116, 222), 2: (68, 230), 3: (64, 172), 4: (74, 126), 5: (76, 84), 6: (75, 32)},
+            [(0, 1), (1, 2), (2, 3), (3, 4), (4, 5), (5, 6)], rows=32),
     1: dkl2(1, {0: (19, 79), 1: (63, 42), 2: (64, 76), 3: (64, 109), 4: (24, 128), 5: (110, 130), 6: (144, 120),
                 7: (110, 93), 8: (136, 60), 9: (109, 46)},
             [(0, 1), (1, 2), (2, 3), (3, 4), (3, 5), (5, 6), (5, 7), (7, 8), (8, 9)], extra={FLY_FROM: (20, 102, 0)}),
+    # up at the hives, along the roller coaster, down over the ponds and back to the hives; three rows less than there are,
+    # or the names would stand over the sign's letters
+    4: dkl2(3, {0: (138, 166), 1: (142, 128), 2: (122, 92), 3: (72, 54), 4: (28, 36), 5: (20, 84), 6: (24, 128),
+                7: (48, 142), 8: (40, 164), 9: (16, 184), 10: (70, 184), 11: (92, 154)},
+            [(0, 1), (1, 2), (2, 3), (3, 4), (4, 5), (5, 6), (6, 7), (7, 8), (8, 9), (8, 10), (10, 11)],
+            extra={FLY_FROM: (112, 184, 0)}, rows=24),
+    # along the lower way to the right, up to the hives and back through the trees to the crow's nest
+    5: dkl2(4, {0: (14, 98), 1: (40, 130), 2: (62, 110), 3: (90, 130), 4: (106, 100), 5: (130, 124), 6: (134, 68),
+                7: (106, 48), 8: (84, 78), 9: (58, 60), 10: (24, 40)},
+            [(0, 1), (1, 2), (2, 3), (3, 4), (3, 5), (5, 6), (6, 7), (7, 8), (8, 9), (9, 10)],
+            extra={FLY_FROM: (14, 130, 0)}),
+    # up from the sea into the crocodiles' mouths, through the gate and up the tower
+    6: dkl2(5, {0: (28, 224), 1: (10, 196), 2: (36, 174), 3: (98, 242), 4: (136, 224), 5: (150, 194), 6: (110, 204),
+                7: (98, 174), 8: (66, 150), 9: (92, 118), 11: (96, 84), 10: (118, 60)},
+            [(0, 1), (0, 2), (0, 3), (3, 4), (4, 5), (4, 6), (6, 7), (7, 8), (8, 9), (9, 11), (11, 10)],
+            extra={FLY_FROM: (10, 246, 0)}, rows=32),
+    # from the brambles to the tower and up to the ship
+    7: dkl2(7, {0: (100, 130), 1: (24, 92), 2: (146, 130), 3: (98, 72)}, [(0, 1), (0, 2), (1, 3)],
+            extra={FLY_FROM: (62, 134, 0)}),
+    8: dkl2(6, {0: (80, 130), 1: (76, 92), 2: (44, 110), 3: (14, 126), 4: (50, 66), 5: (131, 52), 6: (142, 84), 7: (122, 110)},
+            [(0, 1), (0, 2), (2, 3), (3, 4, (16, 92)), (4, 5), (5, 6), (6, 7), (7, 0)]),
 }
 BUTTONS = ((4, (3, 4, 5)), (0, (7, 0, 1)), (6, (5, 6, 7)), (2, (1, 2, 3)))   # down, up, left, right: arrow directions
 
@@ -206,12 +307,12 @@ BUTTONS = ((4, (3, 4, 5)), (0, (7, 0, 1)), (6, (5, 6, 7)), (2, (1, 2, 3)))   # d
 def convert(rom, number, m):
     x0, y0, x1, y1 = m["crop"]
     img = m["picture"](rom).crop(m["crop"])
-    w = m["columns"] * 8
-    kx, ky = w / (x1 - x0), ROWS * 8 / (y1 - y0)
+    size = m["columns"] * 8, m.get("rows", ROWS) * 8
+    kx, ky = size[0] / (x1 - x0), size[1] / (y1 - y0)
     if "areas" in m:
-        small = paint.snap(img, (w, ROWS * 8), m["gamma"], m["areas"])
+        small = paint.snap(img, size, m["gamma"], m["areas"])
     else:
-        small = sc.prepare(img, (w, ROWS * 8), gamma=m["gamma"], saturation=m["saturation"])
+        small = sc.prepare(img, size, gamma=m["gamma"], saturation=m["saturation"])
     whole = small.convert("RGB")
     on_map = lambda p: ((p[0] - x0) * kx, (p[1] - y0) * ky)
     nodes = dict(m["nodes"](rom))
@@ -228,8 +329,10 @@ def convert(rom, number, m):
 
     listed, index, routes = [], {}, []                      # (x, y, location); node -> number in the list
     side = [p[0] for p in m["places"] if p[5]]
+    ring = m.get("ring", ())                                # the way that closes it: last place, first
     for node, location, *_ in m["places"]:
-        parents = [n for n in index if (n, node) in links and (n not in side or n == FLY_FROM)]
+        parents = [n for n in index if (n, node) in links and (n not in side or n == FLY_FROM)
+                   and (node, n) != ring]
         steps = []
         if index:
             if len(parents) != 1:
@@ -242,6 +345,12 @@ def convert(rom, number, m):
         listed.append(nodes[node] + (location,))
         if parents:
             routes.append((parents[0], node, steps))
+    if ring:
+        steps = []
+        for x, y in resample([nodes[ring[0]]] + links[ring] + [nodes[ring[1]]])[1:-1]:
+            steps.append(len(listed))
+            listed.append((x, y, 0))
+        routes.append((*ring, steps))
     return whole, listed, index, routes
 
 
@@ -260,14 +369,82 @@ def resample(line):
     return out
 
 
+PASS = 254                          # in a way: on from here if this place is not there (WorldMap_NextStep)
+
+
+def round_ways(m, routes, index, location):
+    """The ways of a map whose places stand in a ring: twice round, each way, with a label at every place, so that he goes
+    on past those that are not there. The ways off the ring are as elsewhere."""
+    label = lambda a, b: "WorldMapPath_%02x_%02x::" % (location[a], location[b])
+    legs = {(a, b): steps for a, b, steps in routes}
+    legs.update({(b, a): steps[::-1] for a, b, steps in routes})
+    ring = [m["ring"][1]]
+    while ring[-1] != m["ring"][0]:
+        ring.append(next(b for a, b, _ in routes if a == ring[-1] and b not in m["off_ring"]))
+    lines = []
+    for order in ring, ring[::-1]:
+        around = list(zip(order, order[1:] + order[:1]))
+        for i, (a, b) in enumerate(around * 2):
+            if i < len(around):
+                lines.append(label(a, b))
+            lines.append("\tdb " + ", ".join(map(str, legs[a, b] + [index[b], PASS])))
+        lines.append("\tdb 255")
+    for (a, b), steps in legs.items():
+        if a in m["off_ring"] or b in m["off_ring"]:
+            lines.append("%s\n\tdb %s" % (label(a, b), ", ".join(map(str, steps + [index[b], 255]))))
+    return lines
+
+
+HEADS = {CRANKY: ((-8, 2),), FUNKY: ((-8, 2), (0, 2)), WRINKLY: ((-8, 3),), SWANKY: ((-8, 2),), KLUBBA: ((-8, 2),)}
+ARROW_LINES = -16, -12, -4, -4, 0, -4, -4, -12
+
+
+def check_sprites(number, size, source, listed, index, arrows):
+    """What the Game Boy shows: ten sprites on a line and forty in all, wherever the Kong stands (the names are apart from
+    them). As WorldMap_DrawSprites draws them: (first line from the middle of the place, sprites side by side)."""
+    for here, *_ in source:
+        x, y, *_ = listed[index[here]]
+        left = min(max(x - 80, 0), size[0] - 160)
+        top = min(max(y - 76, 0), size[1] - 144)
+        lines, count = [0] * 400, 0
+        put = [(y - 8, 3)] + [(y + ARROW_LINES[d], 1) for d in range(8) if arrows[here] >> d & 1]
+        for node, kind, what, *_ in source:
+            if kind == LEAVE:
+                kind, what = SHOP, KLUBBA
+            u, v, *_ = listed[index[node]]
+            if left - 8 < u < left + 168 and top - 8 < v < top + 152 and kind != FLIGHT and node != here:
+                put += [(v + line, n) for line, n in (HEADS[what] if kind == SHOP else ((-8, 3),))]
+        for first, n in put:
+            count += n
+            for line in range(round(first) + 20, round(first) + 36):
+                lines[line] += n
+        if max(lines) > 10 or count > 40:
+            print("map %d, node %s: %d sprites, %d on line %d" % (number, here, count, max(lines), lines.index(max(lines)) - 20))
+
+
 def direction(a, b):
     """0 up, then clockwise in eighths; and the exact angle in the same unit."""
     turn = math.atan2(b[0] - a[0], a[1] - b[1]) / (math.pi / 4) % 8
     return round(turn) % 8, turn
 
 
+def buttons(ways):
+    """For down, up, left and right the way that it takes: first one button for each way, as near to its direction as can
+    be, then the buttons that are left take what is near them. ways: (direction, exact angle, label, ...)"""
+    apart = lambda way, button: min(abs(way[1] - BUTTONS[button][0]), 8 - abs(way[1] - BUTTONS[button][0]))
+    own = min(itertools.permutations(range(4), len(ways)),
+              key=lambda got: sum(apart(way, b) ** 2 for way, b in zip(ways, got)))
+    out = [0] * 4
+    for b, (_, near) in enumerate(BUTTONS):
+        best = [(apart(way, b), way[2]) for way in ways if way[0] in near]
+        out[b] = min(best)[1] if best else 0
+    for way, b in zip(ways, own):
+        out[b] = way[2]
+    return out
+
+
 def fit(whole, m):
-    detail = np.asarray(whole, float).mean(2).reshape(18, 8, -1, 8).std((1, 3))
+    detail = np.asarray(whole, float).mean(2).reshape(whole.height // 8, 8, -1, 8).std((1, 3))
     return sc.fit(whole, dither=0.35, max_tiles=512, weight=np.where(detail > 22, m.get("detail", 1), 1))
 
 
@@ -291,24 +468,20 @@ def build(rom, base, out, open_levels):
             s = m["fit"](whole)
         else:
             s = fit(whole, m)
-        w = m["columns"]
-        cells = [(s.map[y * w + x]) for x in range(w) for y in range(18)]
-        columns = bytearray([32])
-        for x in range(32):
-            c = cells[min(x, w - 1) * 18:][:18]
-            columns += bytes(k & 255 for k, _ in c) + bytes(at | (k >> 8) << 3 for k, at in c)
-        out("map%d.map" % number, bytes(columns))
+        rows, w = s.shape
+        out("map%d.map" % number, bytes([w, rows]) + bytes(k & 255 for k, _ in s.map)
+            + bytes(at | (k >> 8) << 3 for k, at in s.map))
         out("map%d.pal" % number, s.palette_bytes())
         out("map%d.tiles" % number, s.tile_bytes())
         made["map%d" % number] = whole, s.image()
 
-        asm += ["WorldMap_%d::" % number, "\tdb %d, 0" % (w * 8 - 160),
-                "\tdw WorldMapMarkers_%d, ShellMap%dColumns, WorldMapList_0, ShellMap%dPalettes, ShellMap%dTiles"
-                % ((number,) * 4),
+        asm += ["WorldMap_%d::" % number, "\tdb %d, %d" % (w * 8 - 160, rows * 8 - 144),
+                "\tdw WorldMapMarkers_%d, ShellMap%dColumns, WorldMapList_%d, ShellMap%dPalettes, ShellMap%dTiles"
+                % (number, number, m.get("name_lines", NAME_LINES), number, number),
                 "\tdb BANK(ShellMap%dTiles)" % number,
-                "WorldMapMarkers_%d::                              ; x, y, location" % number]
+                "WorldMapMarkers_%d::                              ; x + 8, y, location" % number]
         for x, y, location in listed:
-            asm.append("\tdb LOW(%d), HIGH(%d), %d, $%02x" % (round(x) + 8, round(x) + 8, round(y) + 16, location))
+            asm.append("\tdb LOW(%d), HIGH(%d), %d, $%02x" % (round(x) + 8, round(x) + 8, round(y), location))
         asm.append("\tdb $ff, $ff, $ff, $ff")
 
         place = {p[0]: p for p in m["places"]}
@@ -316,30 +489,37 @@ def build(rom, base, out, open_levels):
         for a, b, steps in routes:
             for frm, to, seq, on in ((a, b, steps, True), (b, a, steps[::-1], False)):
                 label = "WorldMapPath_%02x_%02x" % (place[frm][1], place[to][1])
-                path_lines.append("%s::\n\tdb %s" % (label, ", ".join(map(str, seq + [index[to], 255]))))
+                if "ring" not in m:
+                    path_lines.append("%s::\n\tdb %s" % (label, ", ".join(map(str, seq + [index[to], 255]))))
                 first = listed[(seq + [index[to]])[0]]
                 d, angle = direction(listed[index[frm]], first)
                 ways[frm].append((d, angle, label, on, place[to][5]))
+        if "ring" in m:
+            path_lines += round_ways(m, routes, index, {n: p[1] for n, p in place.items()})
         for node, location, kind, arg, name, side in m["places"]:
             locations[location] = number, index[node], kind, arg
             names[location] = name
             dirs = [d for d, *_ in ways[node]]
             if len(set(dirs)) != len(dirs):
                 raise SystemExit("map %d: two ways leave location $%02x in the same direction" % (number, location))
-            for b, (middle, near) in enumerate(BUTTONS):
-                best = [(min(abs(a - middle), 8 - abs(a - middle)), label) for d, a, label, *_ in ways[node] if d in near]
-                moves[location][b] = min(best)[1] if best else 0
+            moves[location] = buttons(ways[node])
             bits = lambda ok: sum(1 << d for d, _, label, on, _ in ways[node] if ok(label, on))
             flight = tuple("_%02x" % p[1] for p in m["places"] if p[2] == FLIGHT) or "-"     # only open while flying
             back = bits(lambda label, on: not on and not label.endswith(flight))
             every = bits(lambda label, on: not label.endswith(flight))
             arrows[location] = every, back if kind != SHOP else every, bits(lambda label, on: True), 0
+            if kind == CLOSED and arg == 0xFF:              # without the way to Krocodile Kore
+                arrows[location] = every, bits(lambda label, on: not label.endswith("_0b")), every, 0
             onward = [label for *_, label, on, s in ways[node] if on and not s]
-            forward[location] = onward[0] if onward and kind in (LEVEL, WORLD) else 0
+            forward[location] = onward[0] if onward and "ring" not in m and kind in (LEVEL, WORLD) else 0
 
-    asm += ["WorldMapList_0::                                  ; below the names the map's own sprites",
-            "\tdb %d, 0, HIGH(wObjectFreeList), $ff" % NAME_LINES,
-            "WorldMapLocations::                               ; map, node, type, argument"]
+        check_sprites(number, whole.size, MAPS[number]["places"], listed, index,
+                      {p[0]: arrows[p[1]][0] for p in m["places"]})
+
+    asm += ["; below the names the map's own sprites"]
+    asm += ["WorldMapList_%d::\n\tdb %d, 0, HIGH(wObjectFreeList), $ff" % (n, n)
+            for n in sorted({m.get("name_lines", NAME_LINES) for m in MAPS.values()})]
+    asm += ["WorldMapLocations::                               ; map, node, type, argument"]
     asm += ["\tdb %d, %d, %d, $%02x ; location $%02x" % (*row, i) for i, row in enumerate(locations)]
     asm += ["WorldMapLocationNames::"] + ["\tdb $%02x ; location $%02x" % (v, i) for i, v in enumerate(names)]
     asm += ["WorldMapTable::", "\tdw " + ", ".join("WorldMap_%d" % n for n in MAPS),
