@@ -68,8 +68,10 @@ GROUPS = [
     # ---- Kreepy Krow (dkc2/objects_kreepy.asm): wings and body, then the head in front of them
     KREEPY,
     # ---- Haunted Hall (dkc2/objects_haunted.asm): body, arm, head; his cap is an object of its own because of the palette
-    Group("Kackle", 310, [], {"Float": "s:5 | 0:0,0,0,0,0,0&1:0-3,2,1&2:0", "Laugh": "s:4 0:0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0&1:0-3,2,1,0-3,2,1,0-3,2,1&2:0-3,2,1,0-3,2,1,0-3,2,1 ! >Float"},
-          own="BONE", letters=("ZZZzzDD.....ZZz", {5: 1.2, 4: 1.2}), cost=9, line=8, cls="Kackle"),
+    *(Group(name, 310, [], {"Float": "s:5 | 0:0,0,0,0,0,0&1:0-3,2,1&2:0", "Laugh": "s:4 0:0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0&1:0-3,2,1,0-3,2,1,0-3,2,1&2:0-3,2,1,0-3,2,1,0-3,2,1 ! >Float"},
+          own="BONE", letters=("ZZZzzDD.....ZZz", {5: 1.2, 4: 1.2}), cost=9, line=8, cls="Kackle",
+          part=part, note=note) for name, part, note in (
+          ("Kackle", (-4, 99), "he is so large that the half with the tail is a picture of its own"), ("KackleTail", (-99, -4), ""))),
     Group("KackleCap", 310, [], {"Stay": "2:0"}, own="BLUE", letters=(".......LLllB...", {}), cost=6, cls="Kackle"),
     # the half in front of the cart and the one behind it; one picture of that is empty on the GBA
     Group("Gate", 370, ["BROWN", "RED"], {

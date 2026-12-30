@@ -1949,6 +1949,33 @@ Shuri_KeepBelow:
 ; the layers are copied the other way round and other objects lose, so nothing
 ; stays invisible.
 Dkc2_TrimSprites::
+	ld a, [wFrameCounter]
+	ld [wSentLevel], a
+	; One entry of SENT_TILES each time, all of a bank's in 64 frames: it goes when it is old, or it would look like a new
+	; one after 256 frames
+	ld e, a
+	add a, a
+	and $7c
+	add a, LOW(SENT_TILES)
+	jr c, .entry_done
+	ld l, a
+	ldh a, [hSpriteBufferPhase]
+	and $01
+	add a, HIGH(SENT_TILES)
+	ld h, a
+	ld a, [hl]
+	cp e
+	jr z, .entry_done
+	inc l
+	inc l
+	ld [hl], 0 ; no frame has this address
+.entry_done:
+	; Kackle comes after all the others, and gives way to them himself
+	ld a, [wKackle]
+	or a
+	jr z, .no_kackle
+	rst_farcall Kackle_Draw
+.no_kackle:
 	; the first sprites are kept for Dkc2_DrawBonusCounters
 	ld a, [wBonusRoom]
 	or a

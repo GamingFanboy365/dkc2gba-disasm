@@ -39,6 +39,7 @@ Dkc2_SpawnRoomThings::
 	ret
 
 Dkc2_SpawnBonusRoom:
+	call Dkc2_ForgetTiles
 	xor a
 	ld [wBonusRoom], a
 	ld [wBonusLeft], a
@@ -47,6 +48,7 @@ Dkc2_SpawnBonusRoom:
 	ld [wBonusGoalAttr], a ; also wKrockGroup
 	ld [wSecondPalette], a
 	ld [wRace], a
+	ld [wKackle], a
 	ld a, [sLevelObjState + $fe]
 	cp DKC2_ROPES_STATE
 	ret nz

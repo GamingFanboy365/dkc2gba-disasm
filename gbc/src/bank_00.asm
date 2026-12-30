@@ -7602,7 +7602,11 @@ GetCameraTargetY::
 
 
 DrawPauseScreen::
+IF DEF(DKC2)
+	call Dkc2_ClearOAMForPause
+ELSE
 	call ClearOAM
+ENDC
 	ld a, $50
 	ldh [hSpriteTileSpace], a
 	ld a, [wFrameCounter]
