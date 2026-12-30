@@ -242,7 +242,7 @@ W6_Snapjaw::
 	jr nz, .leaves
 	ld a, [wWaterSnapjaw]
 	or a
-	jr nz, .swims
+	jp nz, .swims
 	inc [hl]
 .leaves:
 	; down, until nothing of him is to be seen
