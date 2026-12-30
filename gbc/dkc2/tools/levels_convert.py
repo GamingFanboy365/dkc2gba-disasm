@@ -247,9 +247,9 @@ class Level:
             if e[0] > self.width * 3 // 4 and e[0] > self.width - 160:
                 e[2] = -1
             e[0] = min(max(e[0], 0x11), self.regions[-1][1] - 0x11)
-            # the GBA lets the Kong jump in through a deck from below it (rooms 105, 167, 168): here he stands on it
+            # the GBA lets the Kong jump in through a deck from below it (room 167): here he stands on it
             last = max((g[0] for g in self.columns[e[0]].grounds), default=e[1])
-            if last < e[1] - 1 and e[1] - last < 64:
+            if last < e[1] - 1 and e[1] - last < 64 and self.n not in IN_BARREL:
                 e[1] = last - 1
             r = next(r for r in self.regions if r[0] <= e[0] < r[1])
             e[1] = min(max(e[1], r[2] + 1), r[3] - 1)
@@ -321,8 +321,9 @@ class TooMany(Exception):
 
 
 # Most entries that are in the air have a ReturnBarrel (class 21), which throws him out downwards: here he falls. These throw him
-# elsewhere: (room, entry) -> where he comes to. 8, 18: into the barrel above; 24: onto the bank; 49: up to the right, as a spider
-THROWN = {(8, 1): (318, 3464), (18, 1): (86, 1312), (24, 2): (6892, 180), (49, 0): (100, 530)}
+# elsewhere: (room, entry) -> where he comes to. 8, 18: into the barrel above; 24: onto the bank
+THROWN = {(8, 1): (318, 3464), (18, 1): (86, 1312), (24, 2): (6892, 180)}
+IN_BARREL = {49, 105, 168}   # who starts here is in a barrel at the marker's place, which shoots him up; the objects have it
 
 
 class FullWindow(Exception):

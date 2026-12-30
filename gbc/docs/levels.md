@@ -75,12 +75,13 @@ A sky or far background is drawn by the function that `BACKDROPS` in
 
 An entry point is where the GBA's marker is (`entrances` in `levels_convert.py`).
 Of 77 that are used after a bonus or warp room, 70 throw the Kong downwards on the
-GBA, so he falls from there to the ground. `THROWN` names the four where he would
+GBA, so he falls from there to the ground. `THROWN` names the three where he would
 fall into a pit, since these throw him sideways or into a barrel: they have the
-place where he lands.
+place where he lands. In rooms 49, 105 and 168 (`IN_BARREL`) he starts at the marker's place
+too, in a barrel that shoots him up, and that barrel is among the room's objects.
 
-An entry point below a deck, through which the GBA lets the Kong jump in (rooms
-105, 167, 168), is moved up onto the deck.
+An entry point below a deck, through which the GBA lets the Kong jump in (room
+167), is moved up onto the deck.
 
 ### World 3
 
@@ -586,8 +587,10 @@ Just within the limits, so a place to look at first when the hooks work:
   partner on his shoulders, swapping above and below, Enguarde at the surface,
   pause, a lost life and the game over screen after it, rooms 76 and 77.
 
-- `levels_check.py` on all 143 rooms, with thorns, poison and backdrops in: see below.
-- Thorns: hurt from above, from the side and from below in rooms 22 and 44, with one Kong and with two.
+- `levels_check.py` on all 143 rooms, with thorns, poison and backdrops in: no wrong tile. Room 39 is drawn by Kerozene's code, so the tool
+  names all of its tiles there. The heights that differ are the merged terrain types, a few slopes, and places where the tool drops him beside thorns.
+  After that the sky of the fair changed and the banks were laid out anew; the changed rooms 21, 23, 113, 115, 169, 170 and 41 were checked again.
+- Thorns: hurt from above, from the side and from below in rooms 22 and 44, with one Kong and with two; from above at five places each in 18, 22 and 40.
 - Room 18 can be done from the start to its target by the barrels with thorns hurting, with buttons only. A script searched
   from barrel to barrel, going on from states saved on the way. On the way to the last but one barrel the enemies did not
   count; from there to the target they did.
