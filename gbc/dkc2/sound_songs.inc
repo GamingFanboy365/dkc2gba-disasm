@@ -64,30 +64,22 @@ ENDC
 ; in an animation script:
 ;	anim_sfx SFX_DKC2_JUMP_CH, SFX_DKC2_JUMP
 ; Add 1 to the number to start it over an effect that is still playing.
-; The first five replace effects of the first game that the engine plays for the
-; same event.
+; Barrels, hits and jumps on enemies sound as in the first game. Only the coin
+; replaces one of its effects.
 DEF SFX_DKC2_COIN            EQU $06
 DEF SFX_DKC2_COIN_CH         EQU 2
-DEF SFX_DKC2_BARREL_BREAK    EQU $12 ; and $14
-DEF SFX_DKC2_BARREL_BREAK_CH EQU 4
-DEF SFX_DKC2_THROW           EQU $32
-DEF SFX_DKC2_THROW_CH        EQU 2
-DEF SFX_DKC2_HIT             EQU $3c ; and $36
-DEF SFX_DKC2_HIT_CH          EQU 2
-DEF SFX_DKC2_STOMP           EQU $5c
-DEF SFX_DKC2_STOMP_CH        EQU 2
 DEF SFX_DKC2_JUMP            EQU $9e
 DEF SFX_DKC2_JUMP_CH         EQU 2
 DEF SFX_DKC2_SPIN            EQU $a0
 DEF SFX_DKC2_SPIN_CH         EQU 4
-DEF SFX_DKC2_CARTWHEEL       EQU $a2
-DEF SFX_DKC2_CARTWHEEL_CH    EQU 4
+DEF SFX_DKC2_TWIRL           EQU $a2
+DEF SFX_DKC2_TWIRL_CH        EQU 4
 DEF SFX_DKC2_TEAM_UP         EQU $a4
 DEF SFX_DKC2_TEAM_UP_CH      EQU 2
 DEF SFX_DKC2_KREMKOIN        EQU $a6
 DEF SFX_DKC2_KREMKOIN_CH     EQU 2
-DEF SFX_DKC2_DK_BARREL       EQU $a8
-DEF SFX_DKC2_DK_BARREL_CH    EQU 2
+DEF SFX_DKC2_THROW           EQU $a8
+DEF SFX_DKC2_THROW_CH        EQU 2
 DEF SFX_DKC2_PEG_LEG         EQU $aa
 DEF SFX_DKC2_PEG_LEG_CH      EQU 4
 DEF SFX_DKC2_SPLASH          EQU $ac
@@ -96,7 +88,9 @@ DEF SFX_DKC2_WATER           EQU $ae
 DEF SFX_DKC2_WATER_CH        EQU 4
 DEF SFX_DKC2_TICK            EQU $b0
 DEF SFX_DKC2_TICK_CH         EQU 4
-DEF SFX_DKC2_END             EQU $b2
+DEF SFX_DKC2_CALL            EQU $b2
+DEF SFX_DKC2_CALL_CH         EQU 2
+DEF SFX_DKC2_END             EQU $b4
 
 MACRO dkc2_sfx
 	ld a, SFX_DKC2_\1

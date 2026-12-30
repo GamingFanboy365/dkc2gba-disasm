@@ -51,13 +51,13 @@ full-size levels.
 | 16 BonusBarrel | `Dkc2_TouchBonusBarrel` | leads there; time over and Kremkoin lead back, seen |
 | 30 WarpBarrel, 37 exit | `Dkc2_GoToRoom`, DKC1 ReturnExit | seen in rooms 67, 72 and 77 (way back: 67) |
 | 28 RoomWarp28 | `Dkc2_TouchOpenWay` | open to a Kong on the ground or an animal, seen |
-| 57, 58 BreakableWall | `Dkc2_TouchWall` | Rambi, Enguarde or a thrown thing breaks it, then an open way, seen |
+| 57, 58 BreakableWall | `Dkc2_TouchWall` | Rambi's supercharge, Enguarde's dash or a thrown thing breaks it, then an open way, seen |
 | 34, 35, 38 barrel cannons | DKC1 BarrelCannon | auto and arrow barrels, seen |
 | 41 Hook | `Init_Hook` | seen |
 | ropes (zones 5, 7) | `Dkc2_Ropes` | both, up, down and sideways, seen |
 | 61 AnimalCrate | DKC1 AnimalCrate; `Dkc2_AnimalWaits` for Squitter, Rattly, Squawks | seen, all five |
 | 68 InvincibilityBarrel | `Dkc2_TouchInvincibility` | seen, Neeks fall at a touch |
-| 85, 86, 87, 88 Kremkoin, BananaCoin, DkCoin, GoldenFeather | `Dkc2_TouchItem` | Kremkoin and feather taken, the others in place; a feather found before is gone, out of a chest come bananas |
+| 85, 86, 87, 88 Kremkoin, BananaCoin, DkCoin, GoldenFeather | `Dkc2_TouchItem` | in the Lost World's bonus rooms the DK coin is what is won; Kremkoin and feather taken, the others in place; a feather found before is gone, out of a chest come bananas |
 | 95 LevelTarget | `Dkc2_LevelTarget` | prize and end of the level, seen in room 1 |
 | bananas | `Dkc2_Bananas` | seen; hidden ones (15) missing |
 | 89-91 Zinger, red Zinger | `Dkc2_Flyer` | hurts, seen; a barrel on the yellow one untried |
@@ -506,12 +506,25 @@ others are in `dkc2/objects_animals.asm`. Squitter has the place of DKC1's bird
 (`PLAYER_ANIMAL` $18), Rattly of its frog ($38), Squawks is new ($48). On the
 GBA Squawks carries the Kong; here the Kong turns into Squawks as well.
 
-| Button | Squitter | Rattly | Squawks |
-|---|---|---|---|
-| B | web that defeats enemies; held: faster | - | egg; held: faster |
-| A | jump, 57 pixels | jump, 105 pixels, a tap 49 | flap; UP: harder, DOWN: hardly |
-| SELECT (R on the GBA) | web to stand on: shoots, then opens it | held for 36 frames, then let go: jumps 186 pixels | - |
-| DOWN + SELECT | get off | get off | get off |
+No button makes him a Kong again, in a crate's animal as little as in a barrel's; only the sign does, and it leaves
+its prize. In the first game SELECT did it.
+
+| Button | Squitter | Rattly | Squawks | Rambi |
+|---|---|---|---|---|
+| B | web that defeats enemies; held: faster | - | egg; held: faster | horn; held: faster |
+| A | jump, 57 pixels | jump, 105 pixels, a tap 49 | flap; UP: harder, DOWN: hardly | jump |
+| SELECT (R on the GBA) | web to stand on: shoots, then opens it | held for 36 frames, then let go: jumps 186 pixels | - | supercharge |
+
+Supercharge (`Rambi_Charge`): SELECT held for 51 frames, as in Donkey Kong Land 2, he runs on the spot; let go, he storms
+ahead at $0380, the GBA's speed, over enemies and also through a jump, until a wall stops him or the other direction
+is pressed. Breakable walls (`Dkc2_TouchWall`) give way to this alone, or to something thrown, as on the GBA. His gallop is
+a script of the first game that it plays nowhere (`Anim_Unused_3`). Played: the second bonus room of Pirate Panic.
+
+Enguarde's dash (`Enguarde_Charge`): SELECT held for 36 frames without a direction, he draws back; let go, he shoots
+ahead at $03f0 for 57 frames, or until a wall or the other direction stops him. The times and the speed are Donkey Kong
+Land 2's; on the GBA (`Diddy_StateEnguardeSuperDash`) only a wall ends it. It breaks walls, swimming into them does not
+any more. Played: the wall in Lockjaw's Locker. The pictures are the first game's stab and swim, in Donkey Kong Land 2's
+order.
 
 UP or DOWN held at the shot bends the way of a web. Three webs are open at
 most, each for 300 frames. Rattly defeats what he jumps on, Squitter and

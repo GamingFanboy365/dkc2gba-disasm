@@ -221,9 +221,11 @@ and over; it takes the noise channel from the music for that time.
 
 ### Hot water
 
-Lava Lagoon's water (9) hurts from the depth at which a Kong swims, as a touch
-of an enemy does: blinking and invincible Kongs are safe (`Water_Hurt`). The
-Clapper, a seal, cools it. As on the GBA (`LavaLagoonFx_Draw`):
+Lava Lagoon's water (9) hurts from the surface on, as a touch of an enemy does:
+blinking and invincible Kongs are safe (`Water_Hurt`), floating at the top is
+not. On the GBA the same (`PlayerKong_ReadContacts`), with Enguarde and in every
+state. Toxic Tower's (38) always hurts, Arctic Abyss's (33) never; in Clapper's
+Cavern (36) it is the Snapjaw in it that does. The Clapper, a seal, cools it. As on the GBA (`LavaLagoonFx_Draw`):
 
 - `wWaterCool` (word) is the number of frames the water stays cool. The Clapper
   is to set it to its first parameter * 15 / 64, 300 to 1200 frames.

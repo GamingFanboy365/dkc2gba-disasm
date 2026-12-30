@@ -1137,7 +1137,8 @@ Dkc2_KannonShotEnds:
 	cp OBJGFX_KANNONBALL_PAL
 	jr z, .ball
 	rst_farcall SpawnBarrelDebris
-	dkc2_sfx BARREL_BREAK
+	ld a, $12
+	ld [wSFXQueue + 3], a
 	jp DeleteObject
 
 .ball:

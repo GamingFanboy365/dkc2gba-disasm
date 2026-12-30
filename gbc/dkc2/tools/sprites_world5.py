@@ -11,7 +11,7 @@ PALETTES = {
     "KABOOM": ("mRW", (13, 0, 0), 0x35),                         # Kaboom, and the white letters on his barrel
     "BIRD": ("Bkl", (1, 1, 12), 0x36),                           # the small birds of the woods
     "GHOST": ("PFH", (1, 1, 17), 0x38),                          # Kreepy Krow, his Mini-Neckies and eggs
-    "PURPLE": ("EIY", (9, 0, 13), 0x3A),                         # Squawks of Parrot Chute Panic, in the pictures of the green one
+    "PURPLE": ("EIL", (9, 0, 13), 0x3A),                         # Squawks of Parrot Chute Panic, in the pictures of the green one
 }
 
 HITBOXES = {}
