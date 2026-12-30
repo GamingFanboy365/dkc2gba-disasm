@@ -5,6 +5,9 @@ Worlds 1 to 4 are open on the map. This is the plan for the others, so that seve
 World 4: every level was played with the buttons only to its target, most of them in several runs that overlap; every
 bonus room was won; places, ways and shops of its map were tried one by one.
 
+World 7 and the Lost World: every level and both fights with K. Rool were played with the buttons only from the start to
+the target, in runs that begin where the one before ended; the bonus rooms were won. Their maps were not tried yet.
+
 ## Level numbers
 
 The first game has numbers up to `$29`. DKC2 has 47 levels and bosses, which is every number from `$01` to `$2F`.
