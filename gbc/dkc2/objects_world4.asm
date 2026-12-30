@@ -3,6 +3,7 @@
 INCLUDE "include/common.inc"
 INCLUDE "dkc2/objects.inc"
 INCLUDE "dkc2/objects_gfx.inc"
+INCLUDE "dkc2/kongs_consts.inc"
 INCLUDE "dkc2/objects_cart.inc"
 INCLUDE "dkc2/levels.inc"
 
