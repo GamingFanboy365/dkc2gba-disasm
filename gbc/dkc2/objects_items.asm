@@ -1031,6 +1031,141 @@ Dkc2_GoToRoom::
 	pop bc
 	ret
 
+; Who comes back from a bonus or warp room is in a barrel that breaks (the first game's third way in). A few barrels do not
+; drop him but shoot him to where there is ground: an object without a picture waits for that moment. And at some places he
+; is an animal. GBA: ReturnBarrel, Diddy_StateInBonusBarrel, PlayerKongs_Spawn.
+DEF LAUNCH_DATA EQU D2_A ; (word) behind his place in Dkc2_Launches
+
+Dkc2_SpawnLaunch::
+	ld hl, Dkc2_Launches
+.next:
+	ld de, wPlayer + OBJ_X
+	ld a, [hli]
+	ld b, [hl]
+	inc hl
+	ld c, a
+	or b
+	ret z
+	ld a, [de]
+	cp c
+	jr nz, .skip
+	inc e
+	ld a, [de]
+	cp b
+	jr nz, .skip
+	ld de, wPlayer + OBJ_Y
+	ld a, [de]
+	cp [hl]
+	jr z, .found
+.skip:
+	ld de, 9
+	add hl, de
+	jr .next
+
+.found:
+	inc hl
+	ld a, [hli]
+	inc e
+	ld b, a
+	ld a, [de]
+	cp b
+	ret nz
+	ld a, [hli]
+	or a
+	jr z, .no_animal
+	or 1 << KONGS_FORM_BIT
+	ld b, a
+	ld a, [wKongs]
+	and $03
+	or b
+	ld [wKongs], a
+.no_animal:
+	ld de, 5
+	add hl, de
+	ld a, [hld]
+	or a
+	ret z ; he just falls
+	ld de, -4
+	add hl, de
+	push hl
+	call AllocObject
+	pop de
+	ret c
+	push de
+	ld hl, .init
+	call ApplyObjInit
+	pop de
+	field LAUNCH_DATA
+	ld a, e
+	ld [hli], a
+	ld [hl], d
+	ret
+
+.init:
+	obj_byte OBJ_FLAGS, $01
+	obj_handler Dkc2_Launch
+	obj_end
+
+Dkc2_Launch::
+	ld a, [wPlayer + OBJ_COLLISION] ; set when he is out
+	rrca
+	jp nc, NextObject
+	field LAUNCH_DATA
+	ld a, [hli]
+	ld h, [hl]
+	ld l, a
+	ld de, wPlayer + OBJ_XVEL
+	ld a, [hli]
+	ld [de], a
+	inc e
+	ld a, [hli]
+	ld [de], a
+	ld de, wPlayer + OBJ_YVEL
+	ld a, [hli]
+	ld [de], a
+	inc e
+	ld a, [hli]
+	ld [de], a
+	ld a, [hli]
+	ld [wPlayer + PLAYER_COAST_TIMER], a
+	ld a, [hl]
+	ld [wPlayer + PLAYER_LOCK_TIMER], a
+	ld a, [wPlayer + PLAYER_ANIMAL]
+	or a
+	jr nz, .sound ; flies on by himself
+	; the rest as in BarrelCannon_Fire
+	xor a
+	ld hl, wPlayer + OBJ_TARGET_XVEL
+	ld [hli], a
+	ld [hl], a
+	ld hl, wPlayer + OBJ_TARGET_YVEL
+	ld [hl], LOW($07ff)
+	inc l
+	ld [hl], HIGH($07ff)
+	ld hl, wPlayer + OBJ_YACCEL
+	ld [hl], $50
+	inc l
+	ld [hl], a
+	ld hl, wPlayer + OBJ_XACCEL
+	ld [hl], $02
+	inc l
+	ld [hl], a
+	ld [wPlayer + OBJ_CONTACT], a
+	ld [wPlayer + PLAYER_HOLD_KIND], a
+	ld hl, wPlayer + OBJ_HANDLER
+	ld [hl], LOW(Player_Launched)
+	inc l
+	ld [hl], HIGH(Player_Launched)
+	rst_farcall Player_ResetAnim
+.sound:
+	ld a, $16
+	ld [wSFXQueue + 3], a
+	call DeleteObject
+	jp NextObject
+
+Dkc2_Launches: ; dw X, Y; db animal; dw speeds along X, Y; db frames without weight, frames that he cannot be steered; 0 = the end
+INCLUDE "build/gen/objects/launches.inc"
+
 ; A wall: a thrown or carried object breaks it, or an animal friend.
 ; GBA: BreakableWall_StateSolid28, _HandleMessage.
 Dkc2_TouchWall::
