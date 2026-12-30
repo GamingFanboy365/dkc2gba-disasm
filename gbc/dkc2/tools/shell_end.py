@@ -22,8 +22,12 @@ SHIP, HOLD, NEST, LAVA, SWAMP = (1, (0,), 0, 0), (3, (0,), 20, 10), (6, (0,), 60
 FOREST, LIBRARY, KEEP, JUNGLE = (27, (2, 0), 40, 20), (28, (0,), 0, 0), (35, (0,), 60, 0), (42, (0,), 0, 0)
 FAIR, BRAMBLES, CAVERN, BEACH = (21, (2,), 0, 40), (40, (0,), 60, 0), (33, (0,), 120, 100), (184, (0,), 0, 0)
 
-# sprites: (bank, animation, frame), mirrored, middle, foot; a list of the first is drawn as one
+# sprites: (bank, animation, frame[, palette]), mirrored, middle, foot; a list of the first is drawn as one, from the back
 DIDDY, DIXIE, DONKEY = (0, 0, 0), (1, 0, 0), (247, 4, 0)
+# what the GBA draws in two layers: the Krows and their heads, King Zing and his sting, K. Rool and his blunderbuss, clubs
+KROW, KREEPY_KROW = [(362, 1, 3), (363, 1, 0)], [(362, 1, 0, 166), (363, 1, 0, 167)]
+KING_ZING, KROOL = [(345, 1, 0), (345, 0, 0)], [(353, 6, 0), (354, 6, 0)]
+KUDGEL, KLUBBA = [(243, 1, 0), (242, 1, 0, 169)], [(243, 1, 0), (242, 1, 0)]
 # the numbers of the names in the GBA's text bank; the first of a group is its heading
 PAGES = [
     ((120, 128, 248), SHIP, [3], [(DIDDY, False, 58, 138), (DIXIE, False, 96, 138)]),
@@ -35,10 +39,11 @@ PAGES = [
     ((120, 128, 248), SHIP, [18, 19, 20, 21], [((317, 1, 0), True, 28, 138), ((313, 0, 0), True, 80, 134), ((309, 0, 0), True, 130, 138)]),
     ((48, 0, 0), LAVA, [22, 23, 24], [((312, 0, 0), True, 20, 138), ((315, 1, 0), True, 58, 138), ((316, 1, 0), True, 92, 138), ((319, 0, 0), True, 136, 138)]),
     ((24, 16, 80), FAIR, [25, 26, 27], [((321, 0, 0), True, 30, 138), ((314, 0, 0), True, 80, 134), ((311, 0, 0), True, 132, 138)]),
-    ((40, 40, 80), LIBRARY, [28, 29, 30, 31], [((320, 0, 0), True, 28, 138), ((322, 0, 0), True, 72, 138), ([(243, 1, 0), (242, 1, 0)], True, 128, 138)]),
-    ((112, 160, 248), NEST, [32, 33, 34, 35], [((362, 0, 0), True, 34, 132), ((346, 0, 0), True, 82, 118), ((344, 0, 0), True, 134, 138)]),
-    ((56, 24, 24), LAVA, [36, 49, 37], [((345, 0, 0), True, 36, 122), ((365, 0, 0), False, 122, 140)]),
-    ((40, 8, 64), KEEP, [38], [((353, 6, 0), True, 80, 138)]),
+    ((40, 40, 80), LIBRARY, [28, 29, 30, 31], [((320, 0, 0), True, 28, 138), ((322, 0, 0), True, 72, 138), (KLUBBA, True, 128, 138)]),
+    ((112, 160, 248), NEST, [32, 33, 34], [(KROW, False, 38, 138), ((346, 0, 0), True, 120, 128)]),
+    ((88, 152, 176), SWAMP, [35, 36], [(KUDGEL, True, 38, 140), (KING_ZING, True, 120, 118)]),
+    ((56, 24, 24), LAVA, [49, 37], [(KREEPY_KROW, False, 40, 128), ((365, 0, 0), False, 116, 140)]),
+    ((40, 8, 64), KEEP, [38], [(KROOL, True, 80, 138)]),
     ((72, 168, 248), JUNGLE, [39, 40, 41, 42], [((7, 2, 0), False, 28, 138), ((9, 0, 0), False, 82, 128), ((8, 0, 0), False, 134, 138)]),
     ((32, 72, 136), BRAMBLES, [43, 44, 45, 46], [((12, 0, 0), False, 34, 138), ((336, 0, 0), False, 88, 138), ((10, 0, 0), False, 132, 118),
                                                  ((14, 0, 0), False, 72, 104)]),
@@ -141,13 +146,14 @@ def page(rom, names, sky, scene, numbers, sprites):
 # The talking scenes, above the shops' text box: room, left and top edge of the 240 x 156 of it at 2/3, sprites as above
 SCENES = {
     "cabin": (0xD8, 0, 52, [(DONKEY, False, 104, 98)]),
-    "lair": (0x92, 0, 12, [((353, 6, 0), True, 126, 100)]),
+    "lair": (0x92, 0, 12, [(KROOL, True, 122, 100)]),
     "shore": (0xB8, 190, 170, [((226, 0, 0), False, 20, 98), (DIDDY, False, 52, 92), (DIXIE, False, 82, 94),
                                ((361, 0, 0), True, 136, 66), ((81, 0, 0), True, 126, 34)]),
 }
 SUNSET, HORIZON = 0xCD, 88
 PICTURES = 18 * 40 + 128                        # bytes of a picture without its tiles
-BANKS = range(0x46, 0x4F)                       # the first game's pages were there
+BANKS = {bank: 0x4000 for bank in range(0x46, 0x4D)}            # bytes for them: the first game's pages were there
+BANKS.update({0x4D: 0x2000, 0x4E: 0x2000})      # with the tiles of a map (shell_map.asm)
 
 
 def scene(rom, room, x, y, sprites):
@@ -187,7 +193,7 @@ def build(rom, strings, out):
         shots.append(("ShellEnd_%s" % name.capitalize(), "end_" + name, img, fit(img, cover, MAX_TILES, sprites=50), GREYS))
     img, cover = sunset(rom)
     shots.append(("ShellEnd_Sunset", "end_sunset", img, fit(img, cover), bytes(64)))
-    rows, room = ["; Made by dkc2/tools/shell_end.py: do not commit", "DEF SHELL_END_PAGES EQU %d" % len(PAGES)], {b: 0x4000 for b in BANKS}
+    rows, room = ["; Made by dkc2/tools/shell_end.py: do not commit", "DEF SHELL_END_PAGES EQU %d" % len(PAGES)], dict(BANKS)
     share = {b: [] for b in BANKS}
     for shot in sorted(shots, key=lambda s: -len(s[3].tiles)):
         size = 6 + PICTURES + 720 + 15 + 16 * len(shot[3].tiles)

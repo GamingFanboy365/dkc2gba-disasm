@@ -7,4 +7,4 @@ DEF END_SHORE     RB 1                         ; after Krocodile Kore
 
 DEF SONG_END_TALK EQU $23 + 39                 ; the GBA's songs there (Ending_Init, Parade_Init)
 DEF SONG_END_CAST EQU $23 + 38
-DEF END_PAGES     EQU 16                       ; pictures of the cast
+DEF END_PAGES     EQU 17                       ; pictures of the cast
