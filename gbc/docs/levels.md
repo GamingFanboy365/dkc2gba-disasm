@@ -660,7 +660,8 @@ Just within the limits, so a place to look at first when the hooks work:
 - Rising floor: standing, running, jumping, being crushed, pause and a lost life in 35; its
   line in 35, 136 and 137 looked at in 350 to 550 frames each, always in place; full speed in
   35, 1 to 2 % slower in 137.
-- Ice: standing, sliding, jumping, melting and swimming below it in 36, with `wWaterCool` set by hand.
+- Ice: standing, sliding, jumping, melting and swimming below it in 36, with `wWaterCool` set by hand; and with
+  the Clapper at 475,1374: 270 frames, his parameter * 15 / 64.
 - Slopes of rooms 1, 3, 9, 14, 20 and 30: 225 walks over them, nobody stuck; bumps of 1 or 2 pixels in 3 and 20.
 - Rooms 9, 14, 20, 35, 43, 18, 22 and 40: the open space has as many separate parts in the ROM as in the GBA's polygons.
 
