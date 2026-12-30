@@ -162,6 +162,21 @@ def coarser_thorns(a, b, across=8, down=4):
             y = int(np.median(col[kinds == kind] & 31))
             y = y // down * down if kind & CEILING else min(-(-y // down) * down, 31)
             col[:], slopes[r] = kind | y, HURTS
+    # A step can hide the surface of a few of its columns. What is solid right below air, without one, is a wall up to the
+    # sky for the engine: give the inside a surface, and leave out a ceiling
+    for r in range(1, a.shape[0]):
+        slab = (a[r - 1] == AIR) & (a[r] & (AIR | CEILING) == CEILING)
+        a[r, slab], b[r, slab] = AIR, 0
+        top = (a[r - 1] == AIR) & (a[r] == INSIDE)
+        for x in sorted(set(np.flatnonzero(top) // across * across)):       # the same for the whole step: fewer types
+            part = a[r, x:x + across] == INSIDE
+            b[r, x:x + across][part], a[r, x:x + across][part] = HURTS, 0
+
+
+def walls_to_the_sky(cells, types):
+    """How many columns go from air into something solid without a surface"""
+    v = np.frombuffer(b"".join(types), np.uint8).reshape(-1, 64)[cells][..., :32]
+    return int(((v[:-1] == AIR) & massive(v[1:])).sum())
 
 
 def terrain(polygons, width, height):
@@ -251,7 +266,33 @@ def changed_lines(cells, types, now, now_types):
     return b0 - t0 + b1 - t1 - 2 * np.maximum(np.minimum(b0, b1) - np.maximum(t0, t1), 0)
 
 
+def massive(v):
+    """Solid, but without a surface on top"""
+    return (v == INSIDE) | (v & (AIR | CEILING) == CEILING)
+
+
 def fewer_types(cells, types, most):
+    """join_types, again and again until no surface goes where that leaves a wall up to the sky (walls_to_the_sky): what has
+    something solid right below it must not become air there, nor what has air above it something without a surface. And
+    what hurts must go on hurting, and nothing else may"""
+    before, slopes = np.hsplit(np.frombuffer(b"".join(types), np.uint8).reshape(-1, 64), 2)
+    no_air, no_mass, as_sharp = np.zeros((3,) + before.shape, bool)
+    while True:
+        out, own, worst = join_types(cells, types, most, no_air, no_mass, as_sharp)
+        after, sharp = np.split(np.frombuffer(b"".join(own), np.uint8).reshape(-1, 64)[out], 2, 2)
+        walls = np.argwhere((after[:-1] == AIR) & massive(after[1:]))
+        thorns = np.argwhere((sharp ^ slopes[cells]) & HURTS)
+        if not len(walls) and not len(thorns):
+            return out, own, worst
+        for r, c, x in walls:
+            upper, lower = cells[r, c], cells[r + 1, c]
+            no_air[upper, x] |= before[upper, x] != AIR
+            no_mass[lower, x] |= not massive(before[lower, x])
+        for r, c, x in thorns:
+            as_sharp[cells[r, c], x] = True
+
+
+def join_types(cells, types, most, no_air, no_mass, as_sharp):
     """Joins the terrain types that differ least, but not the first, until there are no more than `most`. Returns them and the largest
     difference, in lines of a column, that came of it."""
     t = np.frombuffer(b"".join(types), np.uint8).reshape(-1, 64).astype(int)
@@ -271,6 +312,15 @@ def fewer_types(cells, types, most):
     cost += 12 * (thorny[:, None] != thorny[None]).sum(2)          # neither may a plank hurt nor may thorns be harmless
     cost[np.arange(len(t)), np.arange(len(t))] = 1e9
     cost[0] = cost[:, 0] = 1e9      # number 0 stays what it is: the engine takes it for air
+    empty, mass = t[:, :32] == AIR, massive(t[:, :32])
+    no_air, no_mass, as_sharp = no_air.copy(), no_mass.copy(), as_sharp.copy()
+
+    def forbidden(k):
+        return ((no_air[k] & empty) | (no_air & empty[k]) | (no_mass[k] & mass) | (no_mass & mass[k])
+                | (as_sharp[k] | as_sharp) & (thorny[k] != thorny)).any(1)
+
+    for k in np.flatnonzero((no_air | no_mass | as_sharp).any(1)):
+        cost[k, forbidden(k)] = cost[forbidden(k), k] = 1e9
     while alive.sum() > most:
         i, j = np.unravel_index(cost.argmin(), cost.shape)
         if uses[i] < uses[j]:
@@ -279,6 +329,10 @@ def fewer_types(cells, types, most):
         to[to == j] = i
         alive[j] = False
         cost[j] = cost[:, j] = 1e9
+        no_air[i] |= no_air[j]
+        no_mass[i] |= no_mass[j]
+        as_sharp[i] |= as_sharp[j]
+        cost[i, forbidden(i)] = cost[forbidden(i), i] = 1e9
     keep = np.flatnonzero(alive)
     place = {k: i for i, k in enumerate(keep)}
     out = np.vectorize(lambda c: place[to[c]])(cells)

@@ -818,11 +818,9 @@ Water_Hurt:
 	ld a, [wWaterBlend + 1]
 	or b
 	ret nz
-	ld a, [wPlayer + PLAYER_STATE]
-	rlca
-	ret c
-	ld bc, $0000
-	rst_farcall HurtPlayer
+	; Level_Tick does it as with thorns: from here the calls go deeper than the stack, when he loses an animal
+	ld hl, wThorns
+	set 1, [hl]
 	ret
 
 

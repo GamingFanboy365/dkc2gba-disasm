@@ -47,6 +47,7 @@ MAX_BLOCKS = 4096                       # a map layer and one row more (BELOW_MA
                                         # leaves its map in ROM, three banks with one layer each
 STRETCH = 128                           # columns of blocks of such a room whose terrain types share a bank
 MOST_OFF = 8                            # so many lines the ground may be off where a bank has no room for all terrain types
+THORNS_OFF = 12                         # the same for the outline of thorns
 FOR_BARRELS = {45: 2}                   # room -> kind of ground that only stops the barrels that the player steers
 MAX_QUARTERS = 8                        # banks they may lie in
 MAX_ROWS = 511                          # wMapRows (levels.inc)
@@ -195,14 +196,18 @@ class Level:
 
     def check_ground(self, terrain, types):
         """What is air must not become solid, nor the other way round, when there are fewer types"""
+        walls = ground.walls_to_the_sky(self.terrain, self.types)
+        if walls:
+            raise SystemExit("room %d: %d pixel columns are solid right below air without a surface, a wall up to the sky" % (self.n, walls))
         off = ground.changed_lines(terrain, types, self.terrain, self.types)
         a, b = (np.frombuffer(b"".join(t), np.uint8).reshape(-1, 64)[c] for t, c in ((types, terrain), (self.types, self.terrain)))
         lost = (a[..., :32] & ground.AIR != b[..., :32] & ground.AIR) & (off > 2)
         hurts = (a[..., 32:] ^ b[..., 32:]) & ground.HURTS > 0
         if off.max() > 2:
             print("room %d: ground of %d pixel columns is off by more than 2 lines, by up to %d" % (self.n, (off > 2).sum(), off.max()))
-        if off.max() > MOST_OFF or lost.any() or hurts.any():
-            r, c, x = [v[0] for v in np.nonzero((off > MOST_OFF) | lost | hurts)]
+        wrong = (off > np.where(b[..., 32:] & ground.HURTS, THORNS_OFF, MOST_OFF)) | lost | hurts
+        if wrong.any():
+            r, c, x = [v[0] for v in np.nonzero(wrong)]
             raise SystemExit("room %d: ground changed at %d, %d: %d lines; air or wall in %d columns, thorns in %d" % (
                 self.n, 32 * c + x, 32 * r, off[r, c, x], lost.sum(), hurts.sum()))
 
