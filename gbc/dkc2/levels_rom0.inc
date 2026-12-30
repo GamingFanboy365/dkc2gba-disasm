@@ -3,8 +3,10 @@
 ; The first game loads one set of 512 tiles per level. Here every tile of the room is numbered (1-4095) and copied into
 ; VRAM when it comes into the window around the screen; when no cell of the window shows it any more, its place is free
 ; for another. The map layers in WRAM banks 1 and 2 hold the low and high byte of each cell's block number, bank 3 the
-; terrain as before. A block is 32 bytes in ROM: 16 pairs of (low byte of the tile, attribute); bits 3-6 of the
-; attribute are the tile's high bits, bits 0-2 the palette and bit 7 the priority.
+; terrain as before. A room with more than 4096 blocks has the same three layers in three banks of ROM. A block is 32x32 pixels, 8 bytes in ROM: its four quarters (top left, top right, bottom left, bottom
+; right), each a word: address of the quarter in its bank, and in the low 3 bits the bank, counted from the room's first. A
+; quarter is 16x16 pixels, 8 bytes: 4 pairs of (low byte of the tile, attribute); bits 3-6 of the attribute are the tile's
+; high bits, bits 0-2 the palette and bit 7 the priority.
 
 ; Called at the start of VBlank, or later if a frame took too long. Then new cells wait for the next VBlank, because
 ; writes during the picture would be lost.
@@ -55,7 +57,7 @@ WriteScrollEdges::
 	ld [wEdgeRowY], a
 .no_row:
 	; then as many tiles as fit
-	ld a, WRAM_TILE_LISTS
+	ld a, WRAM_UPLOADS
 	ldh [rSVBK], a
 	xor a
 	call .upload_tiles
@@ -193,7 +195,7 @@ SetTileCopy::
 FlushTiles::
 	ld c, $01
 .leave_some:
-	ld a, WRAM_TILE_LISTS
+	ld a, WRAM_UPLOADS
 	ldh [rSVBK], a
 	xor a
 	call .one_bank
@@ -390,9 +392,15 @@ WalkWindowRow::
 	inc e
 	ld a, [hl]
 	ld [de], a
-	ld a, c
-	or a
-	jr nz, .no_buffer
+	ld hl, wWalkStep
+	ld a, $02
+	ld [hli], a
+	inc l
+	ld a, WINDOW_W
+	ld [hli], a
+	ld [hl], c
+	dec c
+	jr z, ReleaseCells
 	ld a, b
 	and $1f
 	ld [wEdgeRowY], a
@@ -401,16 +409,7 @@ WalkWindowRow::
 	ld [wEdgeRowX], a
 	ld a, LOW(wEdgeRow)
 	ld [wEdgePointer], a
-.no_buffer:
-	ld hl, wWalkStep
-	ld a, $02
-	ld [hli], a
-	ld a, $06
-	ld [hli], a
-	ld a, WINDOW_W
-	ld [hli], a
-	ld [hl], c
-	jr WalkCells
+	jp WalkCells
 
 
 ; a = column of the window
@@ -429,13 +428,22 @@ WalkWindowColumn::
 	ld a, $00
 	adc a, [hl]
 	ld [wWalkX + 1], a
-	ld a, [wWindowY]
-	ld [wWalkY], a
-	ld a, [wWindowY + 1]
-	ld [wWalkY + 1], a
-	ld a, c
-	or a
-	jr nz, .no_buffer
+	ld hl, wWindowY
+	ld de, wWalkY
+	ld a, [hli]
+	ld [de], a
+	inc e
+	ld a, [hl]
+	ld [de], a
+	ld hl, wWalkStep
+	ld a, $04
+	ld [hli], a
+	inc l
+	ld a, WINDOW_H
+	ld [hli], a
+	ld [hl], c
+	dec c
+	jr z, ReleaseCells
 	ld a, b
 	and $1f
 	ld [wEdgeColumnX], a
@@ -444,22 +452,125 @@ WalkWindowColumn::
 	ld [wEdgeColumnY], a
 	ld a, LOW(wEdgeColumn)
 	ld [wEdgePointer], a
-.no_buffer:
-	ld hl, wWalkStep
-	ld a, $08
-	ld [hli], a
-	ld a, $18
-	ld [hli], a
-	ld a, WINDOW_H
-	ld [hli], a
-	ld [hl], c
+	jr WalkCells
 
-; Goes along cells of the map from wWalkX, wWalkY. With wWalkRelease 0 it takes their tiles into VRAM and writes their
-; numbers and attributes at wEdgePointer, otherwise it lets the tiles go.
+
+; Lets the tiles of wWalkCount cells go, from wWalkX, wWalkY on. Which they are is in wShownTiles.
+ReleaseCells::
+	call GetShownCell
+	ld a, [wWalkCount]
+	ld b, a
+.next_cell:
+	ld a, [de]
+	or a
+	jr z, .advance
+	ld l, a
+	set 2, d
+	ld a, [de]
+	res 2, d
+	rrca
+	rrca
+	rrca
+	and $01
+	or HIGH(wTileUses)
+	ld h, a
+	ld a, [hl]
+	cp $ff
+	jr z, .advance
+	dec a
+	ld [hl], a
+	jr nz, .advance
+	; nothing shows it any more: put it at the end of the free ones
+	set 2, h                        ; wTileOwnerHigh
+	bit 7, [hl]
+	jr nz, .advance
+	set 7, [hl]
+	set 1, h                        ; wFreeTiles
+	ld a, [de]
+	ld c, a
+	push de
+	ld d, HIGH(wFreeTail)
+	ld a, h
+	and $01
+	add a, LOW(wFreeTail)
+	ld e, a
+	ld a, [de]
+	ld l, a
+	inc a
+	ld [de], a
+	ld [hl], c
+	pop de
+.advance:
+	ld a, [wWalkStep]
+	bit 1, a
+	jr z, .down
+	ld a, e
+	inc a
+	xor e
+	and $1f
+	xor e
+	ld e, a
+	dec b
+	jp nz, .next_cell
+	ret
+
+.down:
+	ld a, e
+	add a, $20
+	ld e, a
+	jr nc, .same_page
+	inc d
+	res 2, d
+.same_page:
+	dec b
+	jp nz, .next_cell
+	ret
+
+
+; de = the place of the cell wWalkX, wWalkY in wShownTiles, whose bank is mapped
+GetShownCell::
+	ld a, WRAM_TILE_LISTS
+	ldh [rSVBK], a
+	ld a, [wWalkX]
+	and $1f
+	ld b, a
+	ld hl, wWalkY
+	call GetBGMapAddress
+	set 6, h                        ; HIGH(wShownTiles) instead of $98
+	ld d, h
+	ld e, l
+	ret
+
+
+; Goes along wWalkCount cells of the map from wWalkX, wWalkY: takes their tiles into VRAM, and writes their numbers and
+; attributes at wEdgePointer and into wShownTiles.
 WalkCells::
+	call GetShownCell
+	ld hl, wShownPointer
+	ld a, e
+	ld [hli], a
+	ld [hl], d
+	ld a, [wWalkCount]
+	ld [wWalkTotal], a
+.next_block:
 	call GetBlock
 	ld a, WRAM_TILE_PLACES
 	ldh [rSVBK], a
+.next_quarter:
+	ld a, [hli]                     ; de = the cell in the quarter
+	ld d, [hl]
+	ld e, a
+	and $07
+	ld hl, wQuarterBank
+	add a, [hl]
+	ld [rROMB0], a
+	inc l                           ; wQuarterNow
+	ld [hl], a
+	ld a, e
+	and $f8
+	ld hl, wQuarterCell
+	or [hl]
+	ld e, a
 .next_cell:
 	ld a, [de]                      ; hl = place of the cell's tile
 	inc e
@@ -473,10 +584,7 @@ WalkCells::
 	rrca
 	or HIGH(wTilePlace)
 	ld h, a
-	ld a, [wWalkRelease]
-	or a
 	ld a, [hl]
-	jr nz, .release
 	or a
 	call z, PlaceTile
 	ld c, a                         ; c = VRAM tile, l = tile
@@ -504,121 +612,182 @@ WalkCells::
 	ld [hli], a
 	ld a, l
 	ld [wEdgePointer], a
-	jr .advance
-
-.release:
-	or a
-	jr z, .advance
-	ld c, a
-	ld a, WRAM_TILE_LISTS
-	ldh [rSVBK], a
-	ld a, l
-	and $01
-	or HIGH(wTileUses)
-	ld h, a
-	ld l, c
-	ld a, [hl]
-	cp $ff
-	jr z, .advance
-	dec a
-	ld [hl], a
-	jr nz, .advance
-	; nothing shows it any more: put it at the end of the free ones
-	set 2, h                        ; wTileOwnerHigh
-	bit 7, [hl]
-	jr nz, .advance
-	set 7, [hl]
-	set 1, h                        ; wFreeTiles
-	ld a, h
-	and $01
-	add a, LOW(wFreeTail)
-	ld l, a
-	ld b, h
-	ld h, HIGH(wFreeTail)
-	ld a, [hl]
-	inc [hl]
-	ld h, b
-	ld l, a
-	ld [hl], c
-.advance:
 	ld a, WRAM_TILE_PLACES
 	ldh [rSVBK], a
 	ld hl, wWalkCount
 	dec [hl]
-IF DEF(LEVELS_8MIB)
 	jr z, .done
-ELSE
-	ret z
-ENDC
 	ld hl, wWalkStep
 	ld a, e
 	add a, [hl]
 	ld e, a
-	inc l
 	and [hl]
 	jp nz, .next_cell
-	dec l
+	; the next quarter, from its first cell in this direction
+	ld a, [hli]
+	ld c, a
+	cpl
+	and [hl]                        ; wQuarterCell
+	ld [hl], a
+	ld hl, wBlockPointer
 	ld a, [hl]
+	add a, c
+	ld [hli], a
+	ld h, [hl]
+	ld l, a
+	and c
+	jr z, .leave_block
+	ld a, [wBlockBankNow]
+	ld [rROMB0], a
+	jr .next_quarter
+
+.leave_block:
 	ld hl, wWalkX
-	cp $02
-	jr z, .to_next_block
+	bit 1, c
+	jr nz, .to_next_block
 	ld l, LOW(wWalkY)
 .to_next_block:
 	ld a, [hl]
 	and $fc
 	add a, $04
 	ld [hli], a
-	jp nc, WalkCells
+	jp nc, .next_block
 	inc [hl]
-	jp WalkCells
+	jp .next_block
 
-IF DEF(LEVELS_8MIB)
 .done:
 	low_half
+	; what the BG map shows there from the next VBlank on
+	ld a, WRAM_TILE_LISTS
+	ldh [rSVBK], a
+	ld a, [wWalkTotal]
+	ld b, a
+	add a, a
+	ld c, a
+	ld a, [wEdgePointer]
+	sub c
+	ld e, a
+	ld d, HIGH(wEdgeColumn)
+	ld a, [wWalkStep]
+	ld hl, wShownPointer
+	bit 1, a
+	ld a, [hli]
+	ld h, [hl]
+	ld l, a
+	jr z, .next_shown_down
+.next_shown:
+	ld a, [de]
+	inc e
+	ld [hl], a
+	set 2, h
+	ld a, [de]
+	inc e
+	ld [hl], a
+	res 2, h
+	ld a, l
+	inc a
+	xor l
+	and $1f
+	xor l
+	ld l, a
+	dec b
+	jr nz, .next_shown
 	ret
-ENDC
+
+.next_shown_down:
+	ld a, [de]
+	inc e
+	ld [hl], a
+	set 2, h
+	ld a, [de]
+	inc e
+	ld [hl], a
+	res 2, h
+	ld a, l
+	add a, $20
+	ld l, a
+	jr nc, .same_page
+	inc h
+	res 2, h
+.same_page:
+	dec b
+	jr nz, .next_shown_down
+	ret
 
 
-; Points de at the cell wWalkX, wWalkY of its block and maps the block's bank
+; Points hl at the quarter of the block at wWalkX, wWalkY, and maps the block's bank. wQuarterCell becomes the place of the
+; cell in the quarter
 GetBlock::
 	call GetMapCell
-	ld a, $01
+	level_half
+	ld a, [wMapRomBank]
+	or a
+	jr nz, .in_rom
+	inc a
 	ldh [rSVBK], a
 	ld c, [hl]
 	inc a
 	ldh [rSVBK], a
 	ld b, [hl]                      ; bc = block number
-	ld a, b
-	srl a
-	ld h, a
-	ldh a, [hMapBlockBank]
-	add a, h
+	jr .got_number
+
+.in_rom:
 	ld [rROMB0], a
-	level_half
-	ld a, b                         ; de = $4000 + 32 * (block modulo 512)
-	rrca
-	ld a, c
-	rra
-	srl a
-	srl a
-	or $40
-	ld d, a
-	ld a, c
-	and $07
-	swap a
-	rlca
-	ld e, a
+	ld c, [hl]
+	inc a
+	ld [rROMB0], a
+	ld b, [hl]
+.got_number:
 	ld a, [wWalkY]
-	and $03
-	add a, a
-	add a, a
-	ld h, a
-	ld a, [wWalkX]
-	and $03
-	add a, h
-	add a, a
-	or e
 	ld e, a
+	ld a, [wWalkX]
+	ld d, a
+	and $01                         ; cell in the quarter: bit 0 of x * 2, bit 0 of y * 4
+	add a, a
+	bit 0, e
+	jr z, .got_cell
+	or $04
+.got_cell:
+	ld [wQuarterCell], a
+	ld a, d
+	and $02                         ; quarter: bit 1 of x * 2, bit 1 of y * 4
+	bit 1, e
+	jr z, .got_quarter
+	or $04
+.got_quarter:
+	ld e, a
+	ld a, b                         ; hl = $4000 + 8 * (block modulo 2048)
+	and $f8
+	rrca
+	rrca
+	rrca
+	ld d, a
+	ldh a, [hMapBlockBank]
+	add a, d
+	ld [wBlockBankNow], a
+	ld [rROMB0], a
+	ld a, c
+	rlca
+	rlca
+	rlca
+	ld c, a
+	and $07
+	ld d, a
+	ld a, b
+	and $07
+	add a, a
+	add a, a
+	add a, a
+	or d
+	or $40
+	ld h, a
+	ld a, c
+	and $f8
+	or e
+	ld l, a
+	ld [wBlockPointer], a
+	ld a, h
+	ld [wBlockPointer + 1], a
 	ret
 
 
@@ -743,9 +912,9 @@ PlaceTile::
 	ld [hl], $00                    ; the tile that was there is gone
 	ld a, c
 	ld [de], a
-	ld a, WRAM_TILE_LISTS
-	ldh [rSVBK], a
 	; entry in wUploads
+	ld a, WRAM_UPLOADS
+	ldh [rSVBK], a
 	ld h, HIGH(wUploadTail)
 	ld a, e
 	and $01
@@ -813,7 +982,9 @@ PlaceTile::
 	jr nz, .placed
 	push bc
 	call FlushTiles
-	call GetBlock                   ; maps the block's bank again
+	level_half
+	ld a, [wQuarterNow]
+	ld [rROMB0], a
 	pop bc
 .placed:
 	ld a, WRAM_TILE_PLACES
@@ -845,6 +1016,102 @@ GetWindowTarget::
 	ret
 
 
+; For GetTerrainUnderObject in a room whose map stays in ROM: a = type of ground of the cell hl. Maps the bank of the types
+; again. Keeps bc, d and hl; z: nothing is there. ReadRomTerrainAbove: first hl goes up a row
+ReadRomTerrainAbove::
+	ld a, l
+	sub c
+	ld l, a
+	ld a, h
+	sbc a, b
+	ld h, a
+ReadRomTerrain::
+	ld a, [wMapRomBank]
+	inc a
+	inc a
+	ld [rROMB0], a
+	ld e, [hl]
+	ldh a, [hMapTerrainBank] ; such a room has only one
+	ld [rROMB0], a
+	ld a, e
+	or a
+	ret
+
+
+; The part of GetTerrainUnderObject that goes along a column of the map, for a map in ROM. hl = the object's cell, bc = cells
+; in a row, d = high byte of the column in a terrain type. Returns the ground's height and flags in a, its type in e and
+; carry clear, or carry: z = nothing below, nz = solid up to the top
+SearchRomTerrain::
+	call ReadRomTerrain
+	jr z, .none_here
+	ld a, [de]
+	bit 5, a
+	ret z
+	rrca
+	jr nc, .none_here
+.rom_up:
+	ldh a, [hTerrainTemp]
+	dec a
+	ldh [hTerrainTemp], a
+	call ReadRomTerrainAbove
+	jr z, .rom_up
+	inc a
+	jr z, .solid_to_top
+	ld a, [de]
+	bit 5, a
+	jr nz, .rom_up
+	ret
+
+.none_here:
+	push hl
+	call ReadRomTerrainAbove
+	inc a
+	jr z, .none_above
+	ldh a, [hTerrainTemp + 1]
+	and $1f
+	add a, $80 + 32 - 12 + 1
+	ld l, a
+	ld a, [de]
+	cp l
+	jr nc, .rom_above
+.none_above:
+	pop hl
+	jr .rom_down
+
+.rom_above:
+	pop hl
+	ld l, a
+	ld a, $ff
+	ldh [hTerrainTemp], a
+	ld a, l
+	ret
+
+.rom_down:
+	ldh a, [hTerrainTemp]
+	inc a
+	ldh [hTerrainTemp], a
+	add hl, bc
+	call ReadRomTerrain
+	jr z, .rom_down
+	inc a
+	jr z, .below_map
+	ld a, [de]
+	bit 5, a
+	jr nz, .rom_down
+	ret
+
+; z: not found
+.below_map:
+	scf
+	ret
+
+; nz
+.solid_to_top:
+	dec a
+	scf
+	ret
+
+
 IF DEF(LEVELS_8MIB)
 ; The end of GetTerrainUnderObject; there is no more room next to it
 EndTerrainUnderObject::
@@ -855,176 +1122,24 @@ EndTerrainUnderObject::
 ENDC
 
 
-; hl = map header (in LEVEL_DATA_BANK): block bank, terrain bank, flags (bit 7: all in banks $100-$1ff), blocks across, end of a layer in WRAM, camera
-; regions, first tile (bank, number), bank of the map layers, the three layers, water table, terrain split
-LoadMap::
-	push hl
-	ld a, $03
+; For LoadMap, which is in LEVEL_DATA_BANK: unpacks de in the room's bank c to hl in WRAM bank a
+UnpackLayer::
 	ldh [rSVBK], a
-	ld a, BELOW_MAP
-	ld hl, wWRAMX
-	ld bc, $1000
-	call FillMemory
-	ld a, WRAM_MAP_ROWS
-	ldh [rSVBK], a
-	xor a
-	ld hl, wMapRows
-	ld bc, $0400
-	call FillMemory
-	pop hl
-	ld a, LEVEL_DATA_BANK
-	ld [rROMB0], a
-	ld a, [hli]
-	ldh [hMapBlockBank], a
-	ld a, [hli]
-	ldh [hMapTerrainBank], a
-	ld a, [hli]
-IF DEF(LEVELS_8MIB)
-	ld b, a
-	rlca
-	and $01
-	ld [wLevelHalf], a
-	ld a, b
-	and $7f
-ENDC
-	ldh [hMapFlags], a
-	ld a, [hli]
-	ld c, a
-	ld [wMapWidth], a
-	ld a, [hli]
-	ld b, a
-	ld [wMapWidth + 1], a
-	ld a, [hli]
-	ld [wWalkX], a                  ; end of a map layer
-	ld a, [hli]
-	ld [wWalkX + 1], a
-	push hl
-	ld hl, wMapRows
-	ld de, wWRAMX
-.next_row:
-	ld [hl], e
-	set 1, h
-	ld [hl], d
-	res 1, h
-	inc hl
-	ld a, e
-	add a, c
-	ld e, a
-	ld a, d
-	adc a, b
-	ld d, a
-	ld a, [wWalkX]
-	cp e
-	jr nz, .next_row
-	ld a, [wWalkX + 1]
-	cp d
-	jr nz, .next_row
-	pop hl
-	ld a, [hli]
-	ld [wCameraRegion], a
-	ld a, [hli]
-	ld [wCameraRegion + 1], a
-	ld de, wRoomTileBank
-	ld c, $03
-.copy_tile_base:
-	ld a, [hli]
-	ld [de], a
-	inc e
-	dec c
-	jr nz, .copy_tile_base
-	ld a, [hli]
-	ld c, a
-	ld b, $01
-.load_layer:
-	push bc
-	ld a, b
-	ldh [rSVBK], a
-	ld a, [hli]
-	ld e, a
-	ld a, [hli]
-	ld d, a
 	ld a, c
 	ld [rROMB0], a
 	level_half
-	push hl
-	ld hl, wWRAMX
 	call Decompress
-	pop hl
 	low_half
 	ld a, LEVEL_DATA_BANK
 	ld [rROMB0], a
-	pop bc
-	inc b
-	ld a, $04
-	cp b
-	jr nz, .load_layer
-	ld a, [hli]
-	ld [wRoomWater], a
-	ld a, [hli]
-	ld [wRoomWater + 1], a
-	ld a, [hl]
-	ld [wTerrainSplit], a
-	xor a
-	ld [wWaterState], a
-	ld [wWaterOn], a
-	ld [wBubbleLine], a
-	ld hl, wFloorY + 3              ; wWaterSnapjaw, wWaterFrozen
-	ld [hld], a
-	ld [hld], a
-	ld a, $7f
-	ld [hld], a
-	ld [hl], $ff
 	ret
 
 
 ; Loads the window around the camera and draws it. The picture is on, but black.
 DrawMapScreen::
-	ld a, WRAM_TILE_PLACES
-	ldh [rSVBK], a
-	xor a
-	ld hl, wTilePlace
-	ld bc, $1000
-	call FillMemory
-	ld a, WRAM_TILE_LISTS
-	ldh [rSVBK], a
-	xor a
-	ld hl, wTileUses
-	ld bc, $0600
-	call FillMemory
-	ld hl, wFreeTiles               ; places 1-255 of both VRAM banks are free, place 0 stays unused
-.fill_free:
-	ld a, l
-	inc a
-	ld [hli], a
-	or a
-	jr nz, .fill_free
-	bit 0, h
-	jr nz, .fill_free
-	ld hl, wFreeHead
-	xor a
-	ld [hli], a
-	ld [hli], a
-	dec a
-	ld [hli], a
-	ld [hli], a
-	inc a
-	ld [hli], a
-	ld [hli], a
-	ld [hli], a
-	ld [hli], a
-	ld hl, hCameraX
-	ld bc, $0101
-	call GetWindowTarget
-	ld hl, wWindowX
-	ld a, e
-	ld [hli], a
-	ld [hl], d
-	ld hl, hCameraY
-	call GetWindowTarget
-	ld hl, wWindowY
-	ld a, e
-	ld [hli], a
-	ld [hl], d
+	ld a, LEVEL_DATA_BANK
+	ld [rROMB0], a
+	call InitWindow
 	xor a
 .next_column:
 	push af
@@ -1044,7 +1159,7 @@ DrawMapScreen::
 	res 2, h
 	pop af
 	dec a
-	jr nz, .next_cell
+	jp nz, .next_cell
 	pop af
 	inc a
 	cp WINDOW_W
@@ -1072,38 +1187,14 @@ WriteCellSafely::
 	ret
 
 
-; Changes a rectangle of blocks. hl points to the data in LEVEL_DATA_BANK: column, row, width, height, then for each block
+; Changes a rectangle of blocks, but not in a room whose map stays in ROM. hl points to the data in LEVEL_DATA_BANK: column, row, width, height, then for each block
 ; its number (word) and terrain
 ApplyMapPatch::
 	ld a, [$4000]
 	push af
 	ld a, LEVEL_DATA_BANK
 	ld [rROMB0], a
-	ld a, [hli]
-	ld c, a
-	ld a, [hli]
-	ld b, a
-	ld a, [hli]
-	ld e, a
-	ld a, [hli]
-	ld d, a
-.next_row:
-	push de
-	push bc
-.next_cell:
-	push de
-	push bc
-	call SetMapCell
-	pop bc
-	inc c
-	pop de
-	dec e
-	jr nz, .next_cell
-	pop bc
-	inc b
-	pop de
-	dec d
-	jr nz, .next_row
+	call PatchMap
 	pop af
 	ld [rROMB0], a
 	ret
@@ -1112,6 +1203,9 @@ ApplyMapPatch::
 ; b = row, c = column of a block (up to 255), hl = its new number (word) and terrain, in the bank that is mapped. Returns hl after them,
 ; and leaves WRAM bank 4 mapped as RunObjects needs it
 SetMapCell::
+	ld a, [wMapRomBank]
+	or a
+	ret nz
 	ld a, [$4000]
 	push af
 	ldh a, [rVBK]
@@ -1213,10 +1307,14 @@ SetMapCell::
 	ld [wWalkCount], a
 	ld a, LOW(wEdgeColumn)
 	ld [wEdgePointer], a
-	call WalkCells
 	ld a, [wWalkRelease]
 	or a
-	jr nz, .not_shown
+	jr z, .take
+	call ReleaseCells
+	jr .not_shown
+
+.take:
+	call WalkCells
 	call FlushTiles
 	ld a, [wWalkX]
 	and $1f

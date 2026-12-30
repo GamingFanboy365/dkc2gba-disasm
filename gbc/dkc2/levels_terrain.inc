@@ -76,6 +76,9 @@ GetTerrainUnderObject::
 	ld d, a                         ; d = high byte of the column's height in any terrain type
 	xor a
 	ldh [hTerrainTemp], a           ; rows down from the first cell
+	ld a, [wMapRomBank]
+	or a
+	jr nz, .in_rom
 	ld a, $03
 	ldh [rSVBK], a
 	ld a, [hl]
@@ -135,6 +138,12 @@ GetTerrainUnderObject::
 	ldh [hTerrainTemp], a
 	ld a, l
 	jr .found
+
+.in_rom:
+	call SearchRomTerrain
+	jr nc, .found
+	jr z, .below_map
+	jr .solid_to_top
 
 .search_down:
 	ldh a, [hTerrainTemp]

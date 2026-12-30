@@ -2,10 +2,10 @@
 IF !DEF(DKC2_LEVELS_INC)
 DEF DKC2_LEVELS_INC EQU 1
 
-; Level table, entrances, descriptors, map headers, BG palettes and camera regions are all in this bank (levels_data.asm).
+; Level table, entrances, descriptors, map headers and camera regions are all in this bank (levels_data.asm).
 ; In the first game they are in banks $04, $80 and $06.
 DEF LEVEL_DATA_BANK    EQU $cc
-DEF LEVEL_PALETTE_BANK EQU LEVEL_DATA_BANK
+DEF LEVEL_PALETTE_BANK EQU $eb
 DEF CAMERA_REGION_BANK EQU LEVEL_DATA_BANK
 DEF LEVEL_TABLE        EQUS "DKC2_LevelTable"
 
@@ -49,8 +49,8 @@ DEF wWindowX       EQU $c3e0 ; (2 bytes) first tile column of the window
 DEF wWindowY       EQU $c3e2 ; (2 bytes) first tile row
 DEF wWalkX         EQU $c3e4 ; (2 bytes) WalkCells: next cell
 DEF wWalkY         EQU $c3e6 ; (2 bytes)
-DEF wWalkStep      EQU $c3e8 ; 2 = to the right, 8 = down
-DEF wWalkMask      EQU $c3e9 ; bits of the block pointer that show a step left the block: 6 or $18
+DEF wWalkStep      EQU $c3e8 ; 2 = to the right, 4 = down
+DEF wQuarterCell   EQU $c3e9 ; WalkCells: the cell in the quarter, 2 * bit 0 of x + 4 * bit 0 of y
 DEF wWalkCount     EQU $c3ea ; cells left
 DEF wWalkRelease   EQU $c3eb ; 0 = take tiles into VRAM, 1 = let them go
 DEF wEdgePointer   EQU $c3ec ; low byte of where the next cell goes (page $c3)
@@ -100,7 +100,16 @@ DEF wFloorY        EQU $c0d0 ; (2 bytes) Castle Crush: line of the room where th
                              ; object writes it every frame; the levels part draws the floor and holds the view above it
 DEF wWaterFrozen   EQU $c0d2 ; 1 = the water's surface is solid ground (Clapper's Cavern while wWaterCool lasts)
 DEF wWaterSnapjaw  EQU $c0d3 ; the last trigger of the water that was used calls the Snapjaw (its bit 6): 1 = he is to come
-; $c0d4-$c0df are kept for the levels, too
+; For the map (levels_rom0.inc):
+DEF wQuarterBank   EQU $c0d4 ; first bank of the room's quarters
+DEF wQuarterNow    EQU $c0d5 ; bank of the quarter that WalkCells is at
+DEF wBlockBankNow  EQU $c0d6 ; bank of the block
+DEF wBlockPointer  EQU $c0d7 ; (2 bytes) the quarter's word in the block
+DEF wMapRomBank    EQU $c0d9 ; 0 = the map layers are in WRAM banks 1-3; else in this ROM bank and the next two
+; $c0da-$c0df are kept for the levels, too
+; $c458-$c45b were wMapRowDest and wMapColumnDest
+DEF wShownPointer  EQU $c458 ; (2 bytes) WalkCells: where in wShownTiles it began
+DEF wWalkTotal     EQU $c45a ; how many cells it was to do
 
 DEF wTerrainSplit  EQU $c364 ; the terrain types of so many columns of blocks are in the bank after hMapTerrainBank, 0 = of none
 
@@ -112,16 +121,20 @@ DEF wTileUses      EQU $d000 ; cells of the window that show it; stays at $ff on
 DEF wTileOwnerLow  EQU $d200 ; which tile of the room it holds
 DEF wTileOwnerHigh EQU $d400 ; bits 0-3: high bits of that; bit 7: is in wFreeTiles
 DEF wFreeTiles     EQU $d600 ; ring of VRAM tiles that nothing shows, longest unused first
-DEF wUploads       EQU $d800 ; ring of tiles to copy: ROM bank, source high, source low | target low >> 4, target high
+DEF wShownTiles    EQU $d800 ; (1024 bytes) what the BG map shows: the VRAM tiles; 1024 bytes on the attributes, whose bit 3
+                             ; is the VRAM bank. As in VRAM, 32 rows of 32
 
 ; WRAM bank 7
+DEF wUploads       EQU $d400 ; (2 pages, for VRAM bank 0 and 1) ring of tiles to copy: ROM bank, source high, source low | target low >> 4, target high
 DEF wMapRows       EQU $d000 ; (2 x 512 bytes) low, then high byte of the address where each row of blocks starts in the
-                             ; map layers (WRAM banks 1-3); high byte 0 = below the map
+                             ; map layers (WRAM banks 1-3, or in ROM: wMapRomBank); high byte 0 = below the map
 
-; A map layer holds the rows one after another, as wide as the room is. Behind the last one bank 3 has this:
+; A map layer holds the rows one after another, as wide as the room is. Behind the last one bank 3 has this, and in ROM the
+; row before the first one, too:
 DEF BELOW_MAP        EQU $ff
 
 DEF WRAM_TILE_PLACES EQU 5
 DEF WRAM_TILE_LISTS  EQU 6
 DEF WRAM_MAP_ROWS    EQU 7
+DEF WRAM_UPLOADS     EQU 7
 ENDC
