@@ -665,7 +665,7 @@ Kudgel_Fall:
 	push bc
 	rst_farcall Dkc2_SpawnKudgelPrize
 	pop bc
-	jp DeleteObject
+	jp DeleteObjectForGood ; or he would be back when his place comes into view
 
 ; ---------------------------------------------------------------------------
 ; Contact. A jump on him throws the player up again (GBA group $54), everything
