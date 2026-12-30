@@ -1,6 +1,9 @@
 # Worlds 4 to 7 and the Lost World: who has what
 
-Worlds 1 to 3 are done. This is the plan for the others, so that several people can work side by side.
+Worlds 1 to 4 are open on the map. This is the plan for the others, so that several people can work side by side.
+
+World 4: every level was played with the buttons only to its target, most of them in several runs that overlap; every
+bonus room was won; places, ways and shops of its map were tried one by one.
 
 ## Level numbers
 
