@@ -151,11 +151,11 @@ full-size levels.
 | stars (room 71) | `objects_bananas.asm` | seen |
 
 
-Bonus rooms of Worlds 3 and 4. "Won" is with the buttons alone, from the start of the room:
+Bonus rooms of Worlds 3 and 4, all won. "Won" is with the buttons alone, from the start of the room:
 
 | Won | Not won |
 |---|---|
-| 96, 97, 98, 99, 101-105, 107; 108 as Squawks, 2 seconds left | 106: not yet; 100: not yet |
+| 96-107; 108 as Squawks, 2 seconds left. In 100 two Zingers hang so high that Squitter needs a web to stand on | |
 | 109-119, 169, 170 (these two: the target); 112 and 114 as Squawks between their thorns | |
 
 World 1's: each of the ten (65, 66, 69, 70, 71, 73, 74, 76, 78, 79) was
