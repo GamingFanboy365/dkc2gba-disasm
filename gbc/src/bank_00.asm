@@ -789,6 +789,12 @@ State_EnterBananaHoard::
 
 
 State_EnterCrankysCabin::
+IF DEF(DKC2)
+	ld hl, wLevel                              ; the next scene of the end (dkc2/shell_end.asm)
+	inc [hl]
+	jr State_EnterShop
+	ds State_EnterCrankysCabin + 33 - @        ; State_EnterShop keeps its place
+ELSE
 	ld a, $0f
 	ld [rROMB0], a
 	ld a, [wSaveFile]
@@ -805,6 +811,7 @@ State_EnterCrankysCabin::
 .enter:
 	ld a, $03
 	ld [wLevel], a
+ENDC
 
 State_EnterShop::
 	di
@@ -7065,9 +7072,15 @@ ENDC
 	jp SetFlowPointer
 
 .ending:
+IF DEF(DKC2)
+	rst_farcall ShellEnd_Start
+	jp SetFlowPointer
+	nop
+ELSE
 	res 4, [hl]
 	ld de, Flow_Ending
 	jp SetFlowPointer
+ENDC
 
 
 InitPlayerObject::

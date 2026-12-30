@@ -1529,3 +1529,92 @@ Init_KingZingPuff:
 	obj_word OBJ_ANIM, OBJGFX_PUFF_ANIM
 	obj_byte D2_TIMER, 18
 	obj_end
+
+; ---------------------------------------------------------------------------
+; Rambi Rumble: King Zing comes after the Kong from the start of the lower half of
+; the level on, along lines, until its last wall. Nothing hurts him.
+; GBA: class 146, KingZingChase_Init, _StateChase, MapNav_Step
+
+INCLUDE "build/gen/objects/kingzing_chase.inc" ; KingZing_Chase
+
+DEF CHASE_NEXT EQU D2_A   ; (word) the next line
+DEF CHASE_NEAR EQU 48     ; he waits until the Kong is not further above him
+
+W4_KingZingWaits::
+	ld de, wPlayer + OBJ_Y
+	field OBJ_Y
+	call W4_Distance
+	jr nc, .far
+	cp CHASE_NEAR
+	jr nc, .far
+	call MarkObjectSpawnDone
+	set_word CHASE_NEXT, KingZing_Chase
+	set_byte D2_TIMER, 0
+	set_state W4_KingZingChase
+	ld a, SONG_DKC2_BadBirdRag
+	call PlaySong
+	jp NextObject
+
+.far:
+	call DespawnIfOutOfRange
+	jp NextObject
+
+W4_KingZingChase::
+	field D2_TIMER
+	ld a, [hl]
+	or a
+	jr nz, .fly
+	field CHASE_NEXT
+	ld a, [hli]
+	ld d, [hl]
+	ld e, a
+	ld a, [de]
+	or a
+	jr z, .hover ; the last line is done
+	inc de
+	field D2_TIMER
+	ld [hl], a
+	field OBJ_XVEL
+	call .copy_word
+	field OBJ_YVEL
+	call .copy_word
+	field CHASE_NEXT
+	ld a, e
+	ld [hli], a
+	ld [hl], d
+	field D2_TIMER
+.fly:
+	dec [hl]
+	call ApplyVelocity
+.hover:
+	field OBJ_ANIM_FLAGS
+	bit 7, [hl]
+	call z, Zing_ShowFlight
+	; he looks where he flies
+	field OBJ_XVEL
+	ld a, [hli]
+	or [hl]
+	jr z, .draw
+	ld a, [hl]
+	rlca
+	sbc a, a
+	and $20
+	call Zing_Face
+.draw:
+	call AnimateObject
+	jp NextObject
+
+.copy_word:
+	ld a, [de]
+	inc de
+	ld [hli], a
+	ld a, [de]
+	inc de
+	ld [hl], a
+	ret
+
+; An egg or a barrel is gone and does nothing to him.
+W4_TouchKingZingChase::
+	call Zing_WhatTouches
+	jp z, Zing_HurtPlayer
+	ret

@@ -120,10 +120,18 @@ ObjPalette_1F::
 	rgb  0,  0,  0,   5,  5,  5,  11, 11, 11,   0, 25,  0
 
 ObjPalette_20::
+IF DEF(DKC2)
+	dkc2_obj_palette $20
+ELSE
 	rgb  0,  0,  0,   4,  6,  0,  14, 13,  0,  30, 30,  0
+ENDC
 
 ObjPalette_21::
+IF DEF(DKC2)
+	dkc2_obj_palette $21
+ELSE
 	rgb  0,  0,  0,   4,  6,  0,  14, 13,  0,  31, 31, 31
+ENDC
 
 ObjPalette_22::
 IF DEF(DKC2)
@@ -166,7 +174,11 @@ ObjPalette_29::
 	rgb  0,  0,  0,   8,  0,  8,  20,  0, 20,  31, 31, 31
 
 ObjPalette_2A::
+IF DEF(DKC2)
+	dkc2_obj_palette $2a
+ELSE
 	rgb  0,  0,  0,   0,  5,  0,   0, 14,  0,  31, 24,  0
+ENDC
 
 ObjPalette_2B::
 	rgb  0,  0,  0,   0,  5,  0,   0, 14,  0,  31,  0,  0
@@ -281,7 +293,11 @@ ELSE
 ENDC
 
 ObjPalette_3F::
+IF DEF(DKC2)
+	dkc2_obj_palette $3f
+ELSE
 	rgb  0,  0,  0,  31, 31, 31,  31, 31, 31,  31, 31, 31
+ENDC
 
 IF DEF(DKC2) ; one longer each, at the end of the bank
 	ds $423c - @, $00

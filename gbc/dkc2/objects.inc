@@ -118,6 +118,17 @@ DEF BONUS_FIND    EQU 0 ; the Kremkoin
 DEF BONUS_DEFEAT  EQU 1 ; all enemies
 DEF BONUS_STARS   EQU 2 ; stars
 
+; Tyres and steered barrels of the Lost World (dkc2/objects_world7.asm)
+DEF TIRE_SPEED  EQU D2_A     ; (word) that it has or gets
+DEF TIRE_TURNED EQU D2_B     ; (word) 0-767
+DEF TIRE_STAYS  EQU $38      ; not 0: it turns round at walls; else it hops up them
+DEF TIRE_WAIT   EQU $39      ; frames in which it does not throw him up again
+DEF TIRE_YVEL   EQU $3a      ; (word) before it met the ground
+DEF STEER_TICKS   EQU $22 ; frames left of this second
+DEF STEER_PART    EQU $24 ; frames of the first second
+DEF STEER_HOME_X  EQU $2e ; (word)
+DEF STEER_HOME_Y  EQU $30 ; (word)
+
 ; Items to collect (D2_A of Dkc2_TouchItem): number of the counter
 DEF ITEM_BANANA_COIN    EQU 0
 DEF ITEM_KREMKOIN       EQU 1
@@ -148,6 +159,12 @@ DEF KIND_GHOSTROPE EQU $13
 DEF KIND_BOSSHOOK EQU $12
 ; of the hooks of the levels (Dkc2_RopeReady)
 DEF KIND_HOOK EQU $14
+; of the honey on the walls (Dkc2_RopeReady, Kong_OnRope)
+DEF KIND_HONEY EQU $15
+DEF HONEY_LIST EQU $2e ; (word) fields of that object: the room's list,
+DEF HONEY_X    EQU $30 ; (word) where the Kong stands in it,
+DEF HONEY_AWAY EQU $32 ; the direction to press for a jump off the wall,
+DEF HONEY_FEET EQU $33 ; 1: he stands in honey
 ; of the steam that carries balloons (Dkc2_IsOverSteam)
 DEF KIND_STEAM EQU $11
 DEF THROW_CRATE      EQU 0 ; breaks on the ground, on a wall, on an enemy

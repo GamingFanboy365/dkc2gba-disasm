@@ -1183,11 +1183,17 @@ Dkc2_RopeReady::
 	jr z, .ghost_rope
 	cp KIND_HOOK
 	jr z, .hook
+	cp KIND_HONEY
+	jr z, .honey
 	set_state Rope
 	ret
 
 .hook:
 	set_state Dkc2_Hook
+	ret
+
+.honey:
+	set_state W4_Honey
 	ret
 
 .ghost_rope:

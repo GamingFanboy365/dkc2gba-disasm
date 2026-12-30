@@ -54,7 +54,7 @@ FLAG_BONUS, FLAG_KREMKOIN, FLAG_DK_COIN, FLAG_FEATHER = 4, 8, 12, 13
 
 # at most this many objects in one cell of the engine's grid, and in a level
 SPREAD = 80                     # spread_bananas: so far at most, or it would come and go with the wrong part of the view
-CELL_TALL, CELL_WIDE, MOST = 7, 15, 251              # 252 to 255 are the wind, the bank of the lists, the bonus room and the ropes
+CELL_TALL, CELL_WIDE, MOST = 7, 15, 250              # 251 to 255 are the honey, the wind, the bank of the lists, the bonus room and the ropes
 
 # These are placed by their tops, on which one stands: so far above their place on the GBA
 KROCKHEAD_TOP, BALLOON_TOP = 6, 24
@@ -156,7 +156,7 @@ class Room:
 
     def read_zones(self, rom, i):
         """Polygons of the ground and the rope zones"""
-        self.solids, self.decks, self.ropes, self.stuck = [], [], [], []
+        self.solids, self.decks, self.ropes, self.stuck, self.honey = [], [], [], [], []
         x = rom.ar.load(5, i)
         recs, p = [], 2
         for _ in range(u16(x, 0)):
@@ -177,6 +177,8 @@ class Room:
                 (self.solids if r[4] & 6 else self.decks).append(points)
             elif kind in (5, 7):
                 self.ropes.append((kind, r[8], points))
+            elif kind == 21:                                         # honey
+                self.honey.append(points)
             elif kind == 25:                                         # a skull cart does not jump here
                 self.stuck.append((min(x for x, _ in points), max(x for x, _ in points)))
 
@@ -425,9 +427,9 @@ class Converter:
             self.way(name, x, y, base, p[0], p[1])
         elif cls in (34, 35, 38, 70, 71):
             self.cannon(cls, name, x, y, p)
-            if cls == 38 and p[7] >= 0:               # leads to another room: the way is in the air above it
-                assert p[1] == 0
-                self.way(name, x, 28, "Init_WayAbove", p[7], 0)
+            if cls == 38 and p[7] >= 0:               # leads to another room: the way is in the air above or below it
+                assert p[1] in (0, 4)
+                self.way(name, x, y + 45 if p[1] else 28, "Init_WayAbove", p[7], 0)
         elif cls == 39:
             self.turning_barrel(name, x, y, p)
         elif cls == 41:

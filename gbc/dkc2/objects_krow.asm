@@ -980,7 +980,7 @@ Dkc2_TouchKrowPrize::
 	rst_farcall Dkc2_TouchItem
 ; As DKC1's BossDefeated_Banana does: the level is cleared, the map goes on to
 ; the next world, the Kongs cheer and leave.
-Dkc2_EndBossLevel:
+Dkc2_EndBossLevel::
 	ld hl, wMapFlags
 	set 6, [hl]
 	ld a, [wWorld]
@@ -1082,7 +1082,11 @@ Krow_CarryEgg:
 	ret
 
 .claw_x: ; by picture
+IF DEF(DKC2_LAND2) ; Donkey Kong Land 2's Krow holds them still
+	ds 12, 3
+ELSE
 	db 4, 3, 2, 1, 0, 0, 0, 1, 2, 3, 4, 4
+ENDC
 
 ObjInit_KrowEgg_Carried:
 	obj_byte OBJ_FLAGS, $11

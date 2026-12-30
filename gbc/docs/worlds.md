@@ -5,8 +5,7 @@ Worlds 1 to 3 are done. This is the plan for the others, so that several people 
 ## Level numbers
 
 The first game has numbers up to `$29`. DKC2 has 47 levels and bosses, which is every number from `$01` to `$2F`.
-`$2A` and up are places on the first game's maps (`WorldMapLocations`) and `$0B` is a mine cart level there: both have to
-give way.
+The places on the maps that are no levels start at `$30` (`WorldMapLocations`), and `$0B` is no mine cart level here.
 
 | World | Number, level, GBA room (bonus rooms) |
 |---|---|

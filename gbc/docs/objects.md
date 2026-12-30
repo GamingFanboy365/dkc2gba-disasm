@@ -19,6 +19,8 @@ items only DKC2 has follow the GBA code. The Zinger looks and behaves as in DKC2
 | `dkc2/objects_haunted.asm` (bank $C2) | Haunted Hall: Kackle, his clock and its barrels, the gates |
 | `dkc2/objects_kreepy.asm` (bank $C2) | Kreepy Krow, his eggs and hooks |
 | `dkc2/objects_world6.asm` (bank $C4) | what World 6 adds |
+| `dkc2/objects_krool.asm` (bank $C6) | K. Rool, his shots and gases, Donkey Kong on his rope |
+| `dkc2/objects_world7.asm` (banks $C7, $C8) | tyres, steered barrels, Screech; the lists of World 7 and the Lost World |
 | `dkc2/objects_items.asm` (bank $8D) | items, level target, ways to other rooms, hooks |
 | `dkc2/objects_data.asm`, `_bananas`, `_bonus`, `_ropes` (bank $FA) | lists, bananas, bonus rooms, ropes |
 | `dkc2/objects_gfx.inc` | every script, frame, palette and hitbox used |
@@ -89,11 +91,23 @@ full-size levels.
 | 163, 164 HotAirBalloon, steam | `Dkc2_Balloon`, `Dkc2_Steam` | rises over steam, sinks without, is pushed by the Kong, seen |
 | 167 Clapper | `Dkc2_Clapper*` | throws the Kong back and cools the water, seen |
 | 23 Rattly, 24 Enguarde, 27 Squitter | `Dkc2_AnimalWaits` | wait without a crate; after a bonus room the Kong is on foot again (a guess), seen |
+| 67 AnimalBarrel | `Dkc2_TouchAnimal`, `Dkc2_AnimalOpens` | turns the Kong into its animal, also when he is another one already, seen: Rattly, Squawks, Squitter in Toxic Tower, Enguarde |
+| 39 RotatableBarrel | `turning_barrel` in the converter | barrel cannons that turn, by themselves (37) or with LEFT and RIGHT (141), seen |
+| 47, 48, 76 BreakableWall | as 57, 58 and 78 | broken with a cannonball or barrel, seen in Windy Well |
+| 82 WindUpdraft | `dkc2/wind.asm`, `Kong_UpdateFloat` | carries a floating Kong up, seen in 34, 134, 135 |
+| 84 BananaBunch | DKC1's bunch | seen |
+| 130 Puftup, 136, 138 Shuri | `Init_PuftupSwims`, `Init_Shuri`, `W6_FollowPath` | seen in Arctic Abyss |
+| 165 CastleFloor, 166 | `dkc2/castle_floor.asm` | moves the height `wFloorY`; the ground for it is the levels' part |
+| 259 DecorFlame, 270 AmbientFlyer | `Init_Torch`, `Init_Moth` | torches and moths, where the cells have a place left, seen |
 | 65 NoAnimalSign | `Dkc2_NoAnimalSign` | the animal goes, a prize comes (balloon, bunch), seen for Squitter, Rambi, Squawks |
 | 168 message scroll | - | missing |
 | 203 Krow, 204 KrowEgg | `Dkc2_Krow*`, `Dkc2_Egg*` | won and lost from start to end, seen |
 | 205 Kleever, 206 KleeverFireball, 207 BossHook, 209 KleeverShard | `Dkc2_Kleever*` | won and lost from start to end, seen |
 | 208 KleeverPart, embers | `Dkc2_KleeverLava`, `Dkc2_KleeverEmbers` | lava splashes round the hand, spouts when he comes up; seen |
+| 80 SteerableBarrel | `W7_SteerBarrel*` | flies where the player wants for some seconds, then shoots; seen in Fiery Furnace |
+| 161, 162 RollingTire and what lets them fall | `W7_Tire`, `W7_TireSpawner` | roll, bounce, push and squeeze; who falls on one is thrown up; seen in Jungle Jinx |
+| 211 K. Rool | `KRool_*` | below |
+| 260 what glows in Krocodile Kore | `KRool_Beam` | seen |
 | 265 AmbientCritter, 269 AmbientFlyer, 271 PathCritter | `Dkc2_Walker`, `Dkc2_Flyer`, `W5_Butterfly` | a spider, small birds and a butterfly that do nothing; the birds 32 lower than on the GBA, or they would pass above the screen; spider and birds seen |
 | the glow behind him while he shoots | - | left out: 7 to 17 sprites more in the fullest frames |
 | what is left to get in a bonus room | `Dkc2_BonusRoom` | seen |
@@ -188,6 +202,39 @@ Different from the GBA, because of the smaller screen: he hovers 16 to 44 pixels
 at x 50 and 200 instead of 15 and 235, and waits for the Kongs at the side of the nest, not above
 it, where who is shot up would fly into him.
 
+## K. Rool
+
+One object and one list of steps per fight (`KRool_Airship`, `KRool_Kore`), the
+order, speeds and times those of the GBA's `gKRoolAttacks`. A step is a state and
+three numbers. In K. Rool Duel he takes nine hits, in three parts of three; after each
+part he lies there while Donkey Kong comes down on his rope.
+
+- After his shots the gun draws in air, and the Kong with it. A cannonball thrown at
+  him in that time jams the gun, which is a hit. If it is missed he goes back to
+  `NextA`, the beginning of the round.
+- Spiked balls hurt until they lie still and lose their spikes. Barrels break and
+  leave the ball in them.
+- The gases take the Kong's handler away for a time (`KRool_PlayerHeld`): blue
+  freezes him until he has pressed 30 buttons, red makes him run every other frame,
+  violet changes left and right. His palettes become the gas's and blink back
+  shortly before the end.
+- In the last round the gun jams four times by itself; only the fourth lets a ball
+  fall into the middle.
+- Donkey Kong breaks free and strikes him through the wall. The level ends as after
+  the other bosses.
+
+Krocodile Kore has one round: 62 shots to jump over or to run under, 11 of
+them ice, a barrel with the ball, one hit. Then he flies far away into the lagoon,
+comes down in the light at the top of the stairs, and the Kongs cheer.
+
+His pictures are the largest of the game. They are cut to 8 x 16 sprites in four
+palettes that always sit in the same slots (`slots` in `sprites_world7.py`), which he
+shares with the Kong's hair. When he crosses the room half seen he is drawn in every
+other frame, as is the light, in two halves.
+
+To try a later round, put the address of the step before a label (`.ice`, `.red_gas`,
+`.violet_gas`, `.last_round`) into `KR_STEP` while he waits.
+
 ## Lists
 
 `DKC2_LevelObjects_RoomNNN` holds DKC1's 8-byte records (index, state, x, y,
@@ -208,7 +255,8 @@ a bonus room's seconds, the number of enemies or stars to get, and what it asks 
 - From World 4 on each world has a module, `dkc2/tools/objects_world4.py` and so on, which says
   what its rooms are and places the classes the others do not have (head of `objects_convert.py`);
   its own files are `lists_4.inc` and so on.
-- Records 252 to 255 of a room (state $e0) are no objects: its wind (`wind.inc`), the bank of
+- Records 252 to 255 of a room (state $e0) are no objects: 252 what moves the Kong in all of it (wind to a
+  side, updraughts or the rising floor: the first byte of its list, `WIND_*` in `wind.inc`), the bank of
   its lists, what to win in a bonus room, its ropes. So a room has 252 objects at most.
 - Distances and speeds in the code are GBA numbers with `SCALED` after them;
   `scale.inc` has the size of the levels, now 1/1.
@@ -244,8 +292,13 @@ climb 27 high. `objects_fair.py` lists every change:
 - No enemy walks where the way on leads down from out of sight.
 - The Zinger of room 120, too, that a chest breaks on is 30 pixels lower, and room 121 has 12
   seconds instead of 10.
-- Hooks stand where they do on the GBA; their jumps can be made.
 - What a barrel shoots up goes as high as on the GBA, though the first game's gravity is stronger: it flies on longer first.
+- Hooks stand where they do on the GBA; their jumps can be made. A hook catches at up to 54 pixels, but
+  not a Kong less than 8 below it (`HOOK_NEAR`), so that he gets from one to a row above.
+- A level target is hit on its plate, 32 pixels left of its pole; how hard counts by the speed of the
+  fall in the frame before (`Dkc2_TouchLevelTarget`).
+- The Squitter barrel in Toxic Tower has a wide box: the GBA's Squawks gets 5 pixels deeper into the slit
+  before it.
 - A Klobber wakes at 96 pixels instead of 128, and Klinger only slides down
   while he can be seen.
 - The Zinger in room 73 that the chests break on hangs 30 pixels lower, and room
