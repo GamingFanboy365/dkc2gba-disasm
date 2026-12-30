@@ -611,6 +611,34 @@ Init_KingZing::
 	obj_word OBJ_ANIM, OBJGFX_KINGZING_FLY
 	obj_end
 
+; in the walls of the hives (dkc2/objects_world4.asm)
+Init_HoneyFace::
+	obj_byte OBJ_FLAGS, $11
+	obj_handler W4_HoneyFace
+	obj_byte OBJ_LAYER, $02
+	obj_byte OBJ_PALETTE, OBJGFX_HONEYFACE_PAL
+	obj_word OBJ_ANIM, OBJGFX_HONEYFACE_HIDDEN
+	obj_end
+
+Init_HoneyLarva::
+	obj_byte OBJ_FLAGS, $11
+	obj_handler W4_HoneyLarva
+	obj_byte OBJ_LAYER, $02
+	obj_byte OBJ_PALETTE, OBJGFX_HONEYLARVA_PAL
+	obj_word OBJ_ANIM, OBJGFX_HONEYLARVA
+	obj_end
+
+Init_KingZingChase::
+	obj_byte OBJ_FLAGS, $11
+	obj_handler W4_KingZingWaits
+	obj_touch W4_TouchKingZingChase
+	obj_byte OBJ_COLLISION, $04
+	obj_byte OBJ_LAYER, $01
+	obj_byte OBJ_HITBOX, HITBOX_DKC2_KINGZING
+	obj_byte OBJ_PALETTE, OBJGFX_ZINGER_PAL
+	obj_word OBJ_ANIM, OBJGFX_KINGZING_FLY
+	obj_end
+
 ; Kreepy Krow and the hooks he makes come (dkc2/objects_kreepy.asm)
 Init_KreepyKrow::
 	obj_byte OBJ_FLAGS, $31 ; flickers at first

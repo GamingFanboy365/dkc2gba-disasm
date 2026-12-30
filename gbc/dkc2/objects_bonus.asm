@@ -33,6 +33,7 @@ Dkc2_SpawnRoomThings::
 	rst_farcall Dkc2_SpawnRopes
 	rst_farcall W3_SpawnSnapjaw
 	rst_farcall Wind_Spawn
+	rst_farcall W4_SpawnHoney
 	rst_farcall Dkc2_StartAtStarBarrel
 	ret
 

@@ -30,6 +30,8 @@ CHANGES = [
                                       "farther away, a guess)"),
     (15, 92, 3216, 196, None, "circled over the Flitter at 3217. A GBA Kong jumps the 144 pixels between the plants over both, these must "
                               "bounce on the Flitter and were hit"),
+    # Rambi Rumble, the room where the Kongs become Rambi
+    (166, 67, 121, 59, {"y": 92}, "the barrel hung above what a jump from the ground reaches"),
 ]
 
 # (room, class number, flags, x, y, parameters, why)
