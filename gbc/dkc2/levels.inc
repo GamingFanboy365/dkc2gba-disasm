@@ -87,6 +87,8 @@ DEF wBubbleLine    EQU $c363 ; OAM Y above which the bubbles are not drawn
 
 DEF wWaterHeat     EQU $c365 ; (2 bytes) palettes for hot to cool water (Lava Lagoon), 0 = the water does not hurt here, WATER_HURTS = it does, and nothing cools it
 DEF WATER_HURTS    EQU 1
+DEF WATER_IS_ICY   EQU 2     ; it does not hurt, and the ground is slippery
+DEF WATER_FREEZES  EQU $8000 ; with the address of palettes for water to ice: the same, and a Clapper makes the water ice
 DEF wWaterCool     EQU $c367 ; (2 bytes) so many frames more the water stays cool: the Clapper sets it (GBA: param0 * 15 / 64)
 ; Glimmer's Galleon (its table has WATER_IS_LIGHT where others have the first entry point):
 DEF wRoomLight     EQU wWaterCool ; it is light for so many frames more: Glimmer sets it to 2 or more every frame
@@ -105,7 +107,7 @@ DEF wWaterSoundTimer EQU $c36d ; frames until the sound of moving water starts a
 ; $c0d0-$c0ff is not used by the first game either
 DEF wFloorY        EQU $c0d0 ; (2 bytes) Castle Crush: line of the room on which one stands on the rising floor, $7fff = none. The
                              ; object writes it every frame; levels_floor.asm draws the floor and holds the view above it
-DEF wWaterFrozen   EQU $c0d2 ; 1 = the water's surface is solid ground (Clapper's Cavern while wWaterCool lasts)
+DEF wWaterFrozen   EQU $c0d2 ; 1 = the water's surface is solid ground (Clapper's Cavern while wWaterCool lasts and until the ice has melted)
 DEF wWaterSnapjaw  EQU $c0d3 ; the last trigger of the water that was used calls the Snapjaw (its bit 6): 1 = he is to come
 ; For the map (levels_rom0.inc):
 DEF wQuarterBank   EQU $c0d4 ; first bank of the room's quarters
@@ -118,7 +120,8 @@ DEF wThorns        EQU $c0db ; what the player has touched since the last frame:
 DEF THORNS         EQU $40 ; bit of a slope in the terrain types: brambles, thorns or spikes
 DEF wLineIsGround  EQU $c0dc ; Floor_UnderObject: 1 = wFloorY is ground, 2 = the water's surface is
 DEF wFloorScroll   EQU $c0dd ; rSCY for the picture of a rising floor
-; $c0de belongs to levels_floor.asm, $c0df is kept for the levels, too
+; $c0de belongs to levels_floor.asm
+DEF wWaterLandKind EQU $c0df ; low digit of wLevelKind in a room with water while the Kong is not in it: 0, or 3 = slippery
 ; $c458-$c45b were wMapRowDest and wMapColumnDest
 DEF wShownPointer  EQU $c458 ; (2 bytes) WalkCells: where in wShownTiles it began
 DEF wWalkTotal     EQU $c45a ; how many cells it was to do
