@@ -119,6 +119,7 @@ ENDC
 	xor a
 	ld [wWaterState], a
 	ld [wWaterOn], a
+	ld [wThorns], a
 	ld [wBubbleLine], a
 	ld hl, wFloorY + 3              ; wWaterSnapjaw, wWaterFrozen
 	ld [hld], a
