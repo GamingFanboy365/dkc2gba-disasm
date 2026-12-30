@@ -3,7 +3,7 @@ from sprites_table import GROUND, LAND2_KLOBBER, Group, turn
 
 COLOURS = {
     "P": (1, 1, 17), "Q": (8, 11, 30), "U": (27, 25, 31),        # the blues of the ghosts
-    "z": (9, 0, 13), "Z": (19, 8, 26),                           # the violet Squawks
+    "E": (9, 0, 13), "I": (19, 8, 26),                           # the violet Squawks
 }
 
 # name: (colours, first colour as shown, palette number in bank $80)
@@ -11,7 +11,7 @@ PALETTES = {
     "KABOOM": ("mRW", (13, 0, 0), 0x35),                         # Kaboom, and the white letters on his barrel
     "BIRD": ("Bkl", (1, 1, 12), 0x36),                           # the small birds of the woods
     "GHOST": ("PQU", (1, 1, 17), 0x38),                          # Kreepy Krow, his Mini-Neckies and eggs
-    "PURPLE": ("zZY", (9, 0, 13), 0x3A),                         # Squawks of Parrot Chute Panic, in the pictures of the green one
+    "PURPLE": ("EIY", (9, 0, 13), 0x3A),                         # Squawks of Parrot Chute Panic, in the pictures of the green one
 }
 
 HITBOXES = {}
@@ -60,5 +60,16 @@ GROUPS = [
     Group("Butterfly", 146, ["YELLOW"], {"Fly": "s:2 | 0:0-5 0:4-1"}, own="VIOLET", letters=("yyygggDvvvvvVVV", {}), cls="PathCritter"),
     # ---- Kreepy Krow (dkc2/objects_kreepy.asm): wings and body, then the head in front of them
     KREEPY,
+    # ---- Haunted Hall (dkc2/objects_haunted.asm): body, arm, head; his cap is an object of its own because of the palette
+    Group("Kackle", 310, [], {"Float": "s:5 | 0:0,0,0,0,0,0&1:0-3,2,1&2:0", "Laugh": "s:4 0:0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0&1:0-3,2,1,0-3,2,1,0-3,2,1&2:0-3,2,1,0-3,2,1,0-3,2,1 ! >Float"},
+          own="BONE", letters=("ZZZzzDD.....ZZz", {5: 1.2, 4: 1.2}), cost=9, line=8, cls="Kackle"),
+    Group("KackleCap", 310, [], {"Stay": "2:0"}, own="BLUE", letters=(".......LLllB...", {}), cost=6, cls="Kackle"),
+    # the half in front of the cart and the one behind it; one picture of that is empty on the GBA
+    Group("Gate", 370, ["BROWN", "RED"], {
+        "FrontStay": "0:2", "FrontSwing": "s:5 0:3-5,4-0,1,2 !",
+        "BackStay": "1:2", "BackSwing": "s:5 1:2,4,5,4,2-0,1,2 !",
+    }, letters=("TbbbbbrDDDDDbDr", {}), cost=9, cls="HauntedHallGate"),
+    # as World 4's PlusCrate, which is the one with a plus here too
+    Group("MinusCrate", 302, ["BROWN"], {"Stand": "h:CRATE | 0:0"}, own="BRIGHT", letters=("DDbbbbTDDDTRRRR", {n: 3.0 for n in range(3, 8)}), cost=1, cls="MinusBarrel", dy=GROUND),
     Group("Sparkle", 377, [], {"Turn": "s:3 | 0:0-7"}, own="GHOST", letters=("QQQQQQUUUUUUUUU", {}), cls="KreepyKrowPiece"),
 ]

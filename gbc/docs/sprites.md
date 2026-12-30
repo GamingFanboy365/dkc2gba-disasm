@@ -206,6 +206,10 @@ The number in brackets is how many frames a script has that none before it has.
 | AmbientCritter (152) | **Spider**: `Walk` (12) | any | - |  |
 | PathCritter (146) | **Butterfly**: `Fly` (6) | `VIOLET` | - |  |
 | KreepyKrow (362) | **KreepyKrow**: `Fly` (12), `Laugh` (12), `Turn` (3) | `GHOST` | `KROW` |  |
+| Kackle (310) | **Kackle**: `Float` (4), `Laugh` (3) | `BONE` | - |  |
+| Kackle (310) | **KackleCap**: `Stay` (1) | `BLUE` | - |  |
+| HauntedHallGate (370) | **Gate**: `FrontStay` (1), `FrontSwing` (5), `BackStay` (1), `BackSwing` (4) | any | - |  |
+| MinusBarrel (302) | **MinusCrate**: `Stand` (1) | `BRIGHT` | `CRATE` |  |
 | KreepyKrowPiece (377) | **Sparkle**: `Turn` (8) | `GHOST` | - |  |
 | DecorFlame (138) | **Torch**: `Burn` (6) | any | - |  |
 | AmbientFlyer (145) | **Moth**: `Fly` (12) | any | - | flies far away and does nothing |

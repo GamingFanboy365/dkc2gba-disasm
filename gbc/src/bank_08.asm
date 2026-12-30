@@ -3138,6 +3138,11 @@ ENDC
 	cp $28
 	ld de, Anim_PlayerEnguarde_1
 	jr z, .set_animal_anim
+IF DEF(DKC2)
+	cp $48 ; Squawks
+	ld de, Anim_Dkc2_Squawks_Fly
+	jr z, .set_animal_anim
+ENDC
 	ld de, Anim_PlayerWinky_1
 .set_animal_anim:
 	ld hl, wPlayer + OBJ_ANIM
@@ -3996,7 +4001,7 @@ ObjInit_Barrel_4::
 	obj_byte OBJ_BANK, BANK(Obj_FallThenIdle)
 	obj_word OBJ_HANDLER, Obj_FallThenIdle
 	obj_byte OBJ_PALETTE, $01
-IF DEF(DKC2_LAND2_TNT)
+IF DEF(DKC2_LAND2)
 	obj_word OBJ_FRAME, Frame_Dkc2_TntBarrel_Stand_1
 ELSE
 	obj_word OBJ_FRAME, Frame_TNTBarrel_1

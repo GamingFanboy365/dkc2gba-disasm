@@ -526,7 +526,7 @@ Init_EnguardeBarrel::
 Init_SquawksBarrel::
 	init_animal ANIMAL_SQUAWKS, OBJGFX_SQUAWKSBARREL_ANIM, OBJGFX_SQUAWKSBARREL_PAL, HITBOX_DKC2_CANNON, 2
 Init_SquitterBarrel::
-	init_animal ANIMAL_SQUITTER, OBJGFX_SQUITTERBARREL_ANIM, OBJGFX_SQUITTERBARREL_PAL, HITBOX_DKC2_CANNON, 2
+	init_animal ANIMAL_SQUITTER, OBJGFX_SQUITTERBARREL_ANIM, OBJGFX_SQUITTERBARREL_PAL, HITBOX_DKC2_SQUITTERBARREL, 2
 Init_Enguarde::
 	init_animal $28, Anim_PlayerEnguarde_1, $12, $30, 0
 
@@ -599,6 +599,18 @@ Init_Kudgel::
 	obj_word OBJ_ANIM, OBJGFX_KUDGEL_FALLS
 	obj_end
 
+; K. Rool, from the start of the level on (dkc2/objects_krool.asm)
+Init_KRool::
+	obj_byte OBJ_FLAGS, $01
+	obj_handler KRool_Start
+	obj_touch KRool_Touch
+	obj_byte OBJ_COLLISION, $04
+	obj_byte OBJ_LAYER, $01
+	obj_byte OBJ_HITBOX, HITBOX_DKC2_KROOL
+	obj_byte OBJ_PALETTE, PAL_DKC2_KROOL
+	obj_word OBJ_ANIM, Anim_Dkc2_KRool_Wait
+	obj_end
+
 ; King Zing, from the start of the level on (dkc2/objects_kingzing.asm)
 Init_KingZing::
 	obj_byte OBJ_FLAGS, $11
@@ -637,18 +649,6 @@ Init_KingZingChase::
 	obj_byte OBJ_HITBOX, HITBOX_DKC2_KINGZING
 	obj_byte OBJ_PALETTE, OBJGFX_ZINGER_PAL
 	obj_word OBJ_ANIM, OBJGFX_KINGZING_FLY
-	obj_end
-
-; K. Rool, from the start of the level on (dkc2/objects_krool.asm)
-Init_KRool::
-	obj_byte OBJ_FLAGS, $01
-	obj_handler KRool_Start
-	obj_touch KRool_Touch
-	obj_byte OBJ_COLLISION, $04
-	obj_byte OBJ_LAYER, $01
-	obj_byte OBJ_HITBOX, HITBOX_DKC2_KROOL
-	obj_byte OBJ_PALETTE, PAL_DKC2_KROOL
-	obj_word OBJ_ANIM, Anim_Dkc2_KRool_Wait
 	obj_end
 
 ; Kreepy Krow and the hooks he makes come (dkc2/objects_kreepy.asm)
@@ -972,6 +972,54 @@ Init_SkullCart195:: ; backwards at first, faster by $0a a frame
 	init_cart $0400, -$0400, -$0400, 1 << CART2_PUSHED_BIT
 Init_SkullCart196::
 	init_cart $0500, $0400, $0500, 1 << CART2_JUMPS_BIT
+
+; ---- Haunted Hall (objects_haunted.asm)
+
+Init_Kackle:: ; KACKLE_TIME, $35
+	obj_byte OBJ_FLAGS, $11
+	obj_handler W5_Kackle
+	obj_byte OBJ_COLLISION, $00
+	obj_byte OBJ_LAYER, $02
+	obj_byte OBJ_PALETTE, PAL_DKC2_BONE
+	obj_word OBJ_ANIM, OBJGFX_KACKLE_FLOAT
+	obj_end
+
+Init_Gate:
+	obj_byte OBJ_FLAGS, $11
+	obj_handler W5_Gate
+	obj_byte OBJ_COLLISION, $00
+	obj_end
+
+Init_GateFront::
+	obj_include Init_Gate
+	obj_byte OBJ_LAYER, $00
+	obj_word OBJ_ANIM, Anim_Dkc2_Gate_FrontStay
+	obj_end
+
+Init_GateBack::
+	obj_include Init_Gate
+	obj_byte OBJ_LAYER, $02
+	obj_word OBJ_ANIM, Anim_Dkc2_Gate_BackStay
+	obj_byte $33, 1 ; GATE_BACK
+	obj_end
+
+; D2_A = seconds
+Init_ClockBarrel:
+	obj_include Init_RoomBarrel
+	obj_touch W5_TouchClockBarrel
+	obj_end
+
+Init_ClockPlus::
+	obj_include Init_ClockBarrel
+	obj_word OBJ_ANIM, Anim_Dkc2_PlusCrate_Stand
+	obj_byte OBJ_PALETTE, PAL_DKC2_GREEN
+	obj_end
+
+Init_ClockMinus::
+	obj_include Init_ClockBarrel
+	obj_word OBJ_ANIM, Anim_Dkc2_MinusCrate_Stand
+	obj_byte OBJ_PALETTE, PAL_DKC2_BRIGHT
+	obj_end
 
 ; a Klank in his cart; CART2_MAX, _CRUISE and _SPEED = his speed
 Init_KlankCart::
