@@ -1412,7 +1412,7 @@ Kreepy_Vanish:
 	push bc
 	rst_farcall Dkc2_SpawnKreepyPrize
 	pop bc
-	jp DeleteObject
+	jp DeleteObjectForGood ; or he would be back when his place comes into view
 
 .speeds:
 	dw $0180, 0, $0110, $0110, 0, $0180, -$0110, $0110

@@ -1123,7 +1123,7 @@ Zing_Defeated:
 	rst_farcall Player_LeaveAnimal
 .on_foot:
 	pop bc
-	jp DeleteObject
+	jp DeleteObjectForGood ; or he would be back when his place comes into view
 
 .get_swing:
 	field ZING_RATIO
