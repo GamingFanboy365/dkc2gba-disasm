@@ -557,6 +557,9 @@ Water_LeaveScreen::
 
 Water_UpdatePlayer:
 	call Water_GetDepth
+	push hl
+	call Water_Hurt
+	pop hl
 	ld a, [wPlayer + PLAYER_ANIMAL]
 	cp $28
 	jr z, .enguarde
@@ -574,11 +577,7 @@ Water_UpdatePlayer:
 	ret nc
 	ld a, [wPlayer + PLAYER_ANIMAL]
 	or a
-	jr z, .on_foot
-	call Water_GetDepth ; he stays on the ground, but the water hurts him as it does a Kong
-	jp Water_Hurt
-
-.on_foot:
+	ret nz ; he stays on the ground
 	ld hl, .can_dive
 .next_handler:
 	ld a, [hli]
@@ -616,7 +615,6 @@ Water_UpdatePlayer:
 	dw 0
 
 .enguarde:
-	call Water_Hurt
 	scf
 	call Water_SetKind
 	call Water_GetDepth
@@ -624,9 +622,6 @@ Water_UpdatePlayer:
 	jr Water_KeepPlayerBelow
 
 .swimming:
-	push hl
-	call Water_Hurt
-	pop hl
 	push hl
 	scf
 	call Water_SetKind
@@ -805,8 +800,14 @@ Water_GetShade:
 	ret
 
 
-; hl = depth of the player: hot water hurts from the depth at which one swims
+; hl = depth of the player: hot water hurts from the surface on, at any depth and in any state.
+; GBA: PlayerKong_ReadContacts, Water_IsBelowSurface with 24 pixels added
 Water_Hurt:
+	bit 7, h
+	ret nz
+	ld a, [wPaletteBrightness]
+	cp $80
+	ret nz ; the room is still fading in
 	ld a, [wWaterHeat]
 	ld b, a
 	ld a, [wWaterHeat + 1]
@@ -817,8 +818,6 @@ Water_Hurt:
 	ld a, [wWaterBlend + 1]
 	or b
 	ret nz
-	call Water_IsSwimDepth
-	ret nc
 	ld a, [wPlayer + PLAYER_STATE]
 	rlca
 	ret c

@@ -200,6 +200,9 @@ DEF wKongSpinSound   RB 1 ; frames until the spin's sound starts again
 DEF wKongUpdraft     RB 1 ; not 0: he is in an updraught in this frame (Wind_Updrafts writes it)
 DEF wKongVarsEnd     RB 0
 DEF KONG_VARS_SIZE EQU wKongVarsEnd - wKongFlags
+; Rambi and Enguarde have two of them
+DEF wRambiCharge EQU wKongSpinSound ; frames SELECT has been held; RAMBI_RUNS and more = the supercharge or dash
+DEF wRambiFrame  EQU wKongRollTime  ; low byte of wFrameCounter when wRambiCharge last counted
 
 DEF KONG_SPIN_SOUND EQU 19 ; frames the spin's sound lasts (0.32 s)
 

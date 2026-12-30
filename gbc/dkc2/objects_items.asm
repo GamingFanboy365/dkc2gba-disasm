@@ -3,6 +3,7 @@
 INCLUDE "include/common.inc"
 INCLUDE "dkc2/objects.inc"
 INCLUDE "dkc2/objects_gfx.inc"
+INCLUDE "dkc2/kongs_consts.inc"
 
 SECTION "DKC2 items bank number", ROMX[$4000], BANK[$8d]
 	db $8d ; rst_farcall restores the bank from here
@@ -18,11 +19,14 @@ Dkc2_TouchItem::
 	ld a, [hli]
 	or [hl]
 	ret nz ; only the player collects
-	; the Kremkoin of a bonus room wins it, but counts only once
+	; the Kremkoin of a bonus room wins it, or the DK coin in the Lost World, but counts only once
 	field D2_A
 	ld a, [hl]
 	cp ITEM_KREMKOIN
+	jr z, .wins
+	cp ITEM_DK_COIN
 	jr nz, .count
+.wins:
 	ld hl, wBonusRoom
 	ld a, [hl]
 	or a
@@ -1178,9 +1182,13 @@ Dkc2_TouchWall::
 	ld a, [hli]
 	or [hl]
 	jr nz, .object
+	; only to Rambi's supercharge and Enguarde's dash. GBA: PlayerKong_ReadContacts, group $18
 	ld a, [wPlayer + PLAYER_ANIMAL]
 	or a
 	ret z
+	ld a, [wRambiCharge]
+	rlca
+	ret nc
 	jr .break
 
 .object:

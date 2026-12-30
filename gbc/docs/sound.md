@@ -103,23 +103,24 @@ a note are not followed, and a pitch bend becomes the nearest semitone.
 
 ## Sound effects
 
-| Constant | Channel | Event | Played by the engine already |
-|---|---|---|---|
-| `SFX_DKC2_COIN` | 2 | banana coin | yes, for its bonus coins and KONG letters |
-| `SFX_DKC2_BARREL_BREAK` | 4 | barrel breaks | yes |
-| `SFX_DKC2_THROW` | 2 | a barrel or the other Kong is thrown | barrels |
-| `SFX_DKC2_HIT` | 2 | a Kong is hit | yes |
-| `SFX_DKC2_STOMP` | 2 | bounce on an enemy | yes |
-| `SFX_DKC2_JUMP` | 2 | jump | no |
-| `SFX_DKC2_SPIN` | 4 | Dixie's helicopter spin: 0.32 s, start it again while she spins | no |
-| `SFX_DKC2_CARTWHEEL` | 4 | cartwheel | no |
-| `SFX_DKC2_TEAM_UP` | 2 | team-up | no |
-| `SFX_DKC2_KREMKOIN` | 2 | Kremkoin | no |
-| `SFX_DKC2_DK_BARREL` | 2 | the other Kong is freed | no |
-| `SFX_DKC2_PEG_LEG` | 4 | Klomp's step | no |
-| `SFX_DKC2_SPLASH` | 4 | into the water or out of it (`levels_water.asm`) | no |
-| `SFX_DKC2_WATER` | 4 | the water rises or falls: about a second, started again while it moves | no |
-| `SFX_DKC2_TICK` | 4 | a second of a bonus room's clock (`objects_bonus.asm`) | no |
+Barrels that break, the DK barrel, hits and jumps on enemies, Diddy's silent cartwheel and the menus sound as in the first
+game: those are its own effects ($12, $14, $32, $36, $3C, $5C). A crate that breaks plays the barrel's $12 as well. The
+new ones:
+
+| Constant | Channel | Event |
+|---|---|---|
+| `SFX_DKC2_COIN` | 2 | banana coin; in the place of the first game's $06 (bonus coins, KONG letters) |
+| `SFX_DKC2_THROW` | 2 | the other Kong is thrown; webs, thrown eggs, blades |
+| `SFX_DKC2_JUMP` | 2 | jump |
+| `SFX_DKC2_SPIN` | 4 | Dixie's helicopter spin: 0.32 s, start it again while she spins |
+| `SFX_DKC2_TWIRL` | 4 | Dixie's roll |
+| `SFX_DKC2_TEAM_UP` | 2 | team-up |
+| `SFX_DKC2_KREMKOIN` | 2 | Kremkoin |
+| `SFX_DKC2_PEG_LEG` | 4 | Klomp's step |
+| `SFX_DKC2_SPLASH` | 4 | into the water or out of it (`levels_water.asm`) |
+| `SFX_DKC2_WATER` | 4 | the water rises or falls: about a second, started again while it moves |
+| `SFX_DKC2_TICK` | 4 | a second of a bonus room's clock (`objects_bonus.asm`) |
+| `SFX_DKC2_CALL` | 2 | ghosts laugh, enemies call |
 
 The code for a move or an object plays one with `dkc2_sfx JUMP`, an animation with
 `anim_sfx SFX_DKC2_JUMP_CH, SFX_DKC2_JUMP`. All other effects are the first game's.

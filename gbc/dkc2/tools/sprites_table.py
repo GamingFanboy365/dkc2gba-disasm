@@ -46,11 +46,12 @@ COLOURS = {
     "k": (7, 19, 3), "Y": (31, 28, 6), "q": (29, 5, 2), "M": (13, 0, 2),            # DKC2's animals: green, yellow, reds
     "a": (5, 5, 6), "t": (17, 16, 20),                           # steel
     "K": (0, 0, 0), "x": (3, 16, 3),                             # the Kremling of the world map
+    "+": (15, 28, 4),                                            # Squawks's light green
     "j": (19, 4, 0),                                             # the first game's Zinger, with K and y
 }
 # Without Donkey Kong Land 2's ROM the greens and oranges are shown as the first game's artists chose them: a deeper middle, and yellow
 # or orange as the light, not a paler shade of the same colour (docs/style.md). Which pixel gets which is the same
-TWO_ROMS = {"n": (9, 16, 1), "N": (30, 30, 0), "O": (23, 9, 0), "e": (31, 24, 0)}
+TWO_ROMS = {"n": (9, 16, 1), "N": (30, 30, 0), "O": (23, 9, 0), "e": (31, 24, 0), "+": (24, 30, 0)}
 # name: (colours, first colour as shown, palette number in bank $80)
 PALETTES = {
     "YELLOW": ("Dgy", (7, 2, 0), 0x00),                          # the first game's; so are BROWN, RED, GREY, BRIGHT
@@ -67,7 +68,8 @@ PALETTES = {
     "BURST": ("RyW", (26, 0, 0), 0x16),                          # the letter on a Bonus Barrel
     # one palette for a whole animal, as the first game's have
     "SQUITTER": ("DqW", (4, 1, 0), 0x22),
-    "RATTLY": ("MkY", (13, 0, 2), 0x28),                         # and Squawks
+    "RATTLY": ("MkY", (13, 0, 2), 0x28),
+    "SQUAWKS": ("Dk+", (2, 5, 0), 0x2D),
     "STEAM": ("swW", (17, 17, 19), 0x31),                        # white: only its edges are dark
     "KROCKHEAD": ("DqY", (8, 0, 0), 0x32),                       # the red one, a springboard
     "STEEL": ("atW", (5, 5, 6), 0x33),                           # Kutlass and his swords
@@ -77,7 +79,7 @@ PALETTES = {
     "KROWHEAD": ("qOe", (29, 5, 2), 0x2F),                       # his face
     "KREMLING": ("KxW", (0, 0, 0), 0x23),                        # icon in the bonus rooms (objects_text.py)
 }
-OURS = ["PINK", "ORANGE", "GREEN", "BLUE", "TEAL", "VIOLET", "BURST", "SQUITTER", "RATTLY", "KREMLING", "STEAM", "KROCKHEAD", "STEEL", "ZINGERRED", "KROOK", "KROWHEAD"]    # written into bank $80; the others are there
+OURS = ["PINK", "ORANGE", "GREEN", "BLUE", "TEAL", "VIOLET", "BURST", "SQUITTER", "RATTLY", "SQUAWKS", "KREMLING", "STEAM", "KROCKHEAD", "STEEL", "ZINGERRED", "KROOK", "KROWHEAD"]    # written into bank $80; the others are there
 FIXED = ["YELLOW", "BROWN", "RED", "PINK"]      # object palette slots 0-3 of every level
 
 # GBA bank -> what its palette's colours 1-15 become ("." is left out), and weights of colours in the vote.
@@ -171,7 +173,7 @@ HITBOXES = {
     "PUFTUP": (10, 7, 0, -7), "PUFTUP_BIG": (15, 15, 0, 0), "PUFTUP_SPINE": 111,
     "KANNON": 121, "CANNONBALL": 46, "KANNONSHOT": (6, 6, 0, 0), "KROW": 120, "EGG": 48,
     "KLAMPON": 102, "KROCKHEAD": 106, "KROOK": 117, "KROOKHOOK": 118, "CLAPPER": 141, "KONGBARREL": 63, "BALLOON": 139,
-    "CRATE": 45, "CHEST": 47, "CANNON": 52, "ARROW": 54, "KONGCANNON": 71,
+    "CRATE": 45, "CHEST": 47, "CANNON": 52, "ROOMBARREL": (16, 16, 0, 0), "ARROW": 54, "KONGCANNON": 71,
     # the only one is behind a slit (Toxic Tower) into which the GBA's Squawks gets 5 pixels deeper
     "SQUITTERBARREL": (22, 14, 0, -11),
     "BANANACOIN": 97, "KREMKOIN": 96, "DKCOIN": 95, "FEATHER": 98, "BONUSSTAR": 100, "TARGET": (46, 20, 0, -8), "HOOK": 70,
@@ -194,8 +196,8 @@ DIDDY = {
             " s:5 f:Diddy_Idle:3-10 s:8 f:Diddy_Idle:11,12,11,12,11,12,11,12 s:5 f:Diddy_Idle:10-3 s:120 | f:Diddy_Idle:1",
     "Walk": "h:KONG s:5 | f:Diddy_Idle:1,2 f:Diddy_Walk:1-3 ! f:Diddy_Walk:4-6",
     "Run": "h:KONG_RUN s:4 | f:Diddy_Run:1-4 ! f:Diddy_Run:5-7",
-    "Roll": "h:KONG_ROLL s:1 f:Diddy_Roll:1-10 ! | f:Diddy_Roll:2-10",      # the cartwheel; lengths fit kongs_consts.inc
-    "RollOn": "h:KONG_ROLL s:1 | f:Diddy_Roll:1-10 !",
+    "Roll": "h:KONG_ROLL s:4 f:Diddy_Roll:1-9 ! s:6 | f:Diddy_Roll:4-9",     # the cartwheel, as fast as in the first game
+    "RollOn": "h:KONG_ROLL s:6 | f:Diddy_Roll:4-9 !",
     "ArmsOut": "s:2 | f:Diddy_ArmsOut",
     "Jump": "h:KONG_JUMP s:2 f:Diddy_Jump:2 | f:Diddy_Jump:1",
     "Fall": "h:KONG_JUMP s:10 f:Diddy_Jump:1 | f:Diddy_Jump:2",
@@ -333,6 +335,16 @@ LAND2_KROW = {
         (1, -18, 12, 4, "ygG")),
     5: ((-27, 4, -20, 8, "qqG"), (-25, -6, -12, -4, "eOG"), (-31, -4, -12, 4, "eOG"), (-16, -11, 14, -2, "ygG")),
     None: "wsG"}
+
+# Donkey Kong Land 2's Squawks: face, beak and feet are golden, the rest is green. Its fourteen pictures: seven of the wings,
+# six of him spitting an egg, hurt
+LAND2_SQUAWKS = {None: "+kD", **{f: tuple(b + ("ygD",) for b in boxes) for f, boxes in enumerate((
+    ((6, -20, 11, -14), (5, -17, 16, -7), (-7, -3, 3, 2)), ((5, -21, 16, -9), (-4, -2, 3, 1)),
+    ((5, -21, 11, -15), (5, -18, 16, -9), (-2, -1, 2, 1), (5, -2, 8, 0)), ((5, -22, 16, -9), (-5, -3, 2, 1)),
+    ((5, -22, 16, -8), (-4, -3, 3, 1)), ((5, -21, 16, -8), (-6, -3, 4, 1)), ((5, -21, 16, -7), (-7, -2, 4, 2)),
+    ((5, -21, 16, -8), (-3, -2, 3, 1)), ((3, -22, 14, -13), (-3, -2, 3, 1)), ((0, -26, 10, -16), (-4, -3, 3, 1)),
+    ((2, -25, 13, -14), (-6, -3, 3, 1)), ((4, -24, 15, -13), (-3, -2, 3, 1)), ((6, -22, 17, -13), (-7, -2, 3, 1)),
+    ((6, -19, 12, -13), (4, -16, 16, -6), (-4, -4, 0, 1))))}}
 
 # Krook: coat, hood, green skin, hooks; the shades of each for Donkey Kong Land 2's light, middle and black
 KROOK_KINDS = "DccyyyyDhhhnnnh"
@@ -536,14 +548,14 @@ GROUPS = [
     }, letters=CRATE, cls="Crate", dy=GROUND),
     Group("Chest", 34, ["BROWN"], {"Stand": "h:CHEST s:3 | 0:0"}, letters=WOOD, cls="TreasureChest", dy=GROUND),
     Group("BonusBarrel", 44, ["BROWN"], {
-        "Stand": "h:CANNON s:3 | 0:0&b35/0:0@0,-14", "LetterBurst": "s:5 b35/1:0-8/2 !",
+        "Stand": "h:ROOMBARREL s:3 | 0:0&b35/0:0@0,-14", "LetterBurst": "s:5 b35/1:0-8/2 !",
     }, own="BURST", letters=WOOD, cost=12, cls="BonusBarrel", note="with `baserom_dkl2.gb` Donkey Kong Land 2's picture",
           land2=((0x06, 0x7620), LAND2_BONUS, {
-        "Stand": "h:CANNON s:3 | land:0", "LetterBurst": "s:5 b35/1:0-8/2@0,14 !",
+        "Stand": "h:ROOMBARREL s:3 | land:0", "LetterBurst": "s:5 b35/1:0-8/2@0,14 !",
     }, -14, True)),
-    Group("WarpBarrel", 44, ["BROWN"], {"Stand": "h:CANNON s:3 | 0:0&b36/0:0@0,-14"},
+    Group("WarpBarrel", 44, ["BROWN"], {"Stand": "h:ROOMBARREL s:3 | 0:0&b36/0:0@0,-14"},
           own="BURST", letters=WOOD, cost=12, cls="WarpBarrel", note="with `baserom_dkl2.gb` its Bonus Barrel with a W",
-          land2=((0x06, 0x7620), LAND2_BONUS, {"Stand": "h:CANNON s:3 | land:0&art:W@-3,-6"}, -14, True)),
+          land2=((0x06, 0x7620), LAND2_BONUS, {"Stand": "h:ROOMBARREL s:3 | land:0&art:W@-3,-6"}, -14, True)),
     # the first game's barrel stays if there is no Donkey Kong Land 2
     Group("TntBarrel", 37, ["BROWN", "YELLOW"], {}, cost=9, cls="TntBarrel", note="only with `baserom_dkl2.gb`: its pictures",
           land2=((0x0C, 0x4900), LAND2_TNT, {
@@ -561,7 +573,7 @@ GROUPS = [
     Group("DixieBarrel", 44, ["BROWN", "PINK", "YELLOW"], {"Up": "h:KONGBARREL | 0:0&b299/0:0@0,-10", "DownRight": "h:KONGBARREL | 0:6&b299/0:0@0,-10", "Down": "h:KONGBARREL | 0:8&b299/0:0@0,-10",
         "Right": "h:KONGBARREL | 0:4&b299/0:0@0,-10"},
           letters=WOOD, cost=12, line=8, cls="DixieBarrel"),
-    Group("InvincibilityBarrel", 269, ["BROWN"], {"Stand": "h:CANNON | 0:0"}, letters=WOOD,
+    Group("InvincibilityBarrel", 269, ["BROWN"], {"Stand": "h:ROOMBARREL | 0:0"}, letters=WOOD,
           cls="InvincibilityBarrel"),
     Group("KongCannon", 297, ["BROWN"], {"Stand": "h:KONGCANNON | 0:0"}, own="GREY",
           letters=("DDDsbbbTssDWWTW", {}), cost=12, cls="KongCannon", dy=GROUND),
@@ -604,8 +616,11 @@ GROUPS = [
         "Fly": "s:2 2:0-6 1:0-4 | 1:3-0,1-4", "Ball": "s:3 | 0:0-2,1", "Platform": "s:3 3:0-7 | 4:0",
         "Vanish": "s:3 4:1,0-3,2-0 3:7-0 !",
     }, own="SQUITTER", letters=("W" * 15, {}), cls="SquitterWeb"),
-    Group("Squawks", 10, [], {"Fly": "h:SQUAWKS s:2 | 0:0-12/2"}, own="RATTLY", letters=("111111MM2222MMY", {}),
-          scales={"1": ("MkY", 0.16, 0.99), "2": ("MYY", 0.42, 0.95), "eye": (15, "M")}, cls="Squawks", dy=-3),
+    Group("Squawks", 10, ["YELLOW"], {"Fly": "h:SQUAWKS s:2 | 0:0-12/2", "Shoot": "h:SQUAWKS s:2 1:2 s:5 1:3,4 ! >Fly"}, own="SQUAWKS",
+          letters=("111111DD2222ggy", {}), scales={"1": ("Dk+", 0.16, 0.99), "2": ("gyy", 0.42, 0.95), "eye": (15, "D")},
+          cls="Squawks", dy=-3, note="with `baserom_dkl2.gb` Donkey Kong Land 2's pictures of him",
+          land2=((0x0F, 0x4001), LAND2_SQUAWKS, {
+        "Fly": "h:SQUAWKS s:2 | land:0-6", "Shoot": "h:SQUAWKS s:2 land:10 s:5 land:11,12 ! >Fly"}, 0, True)),
 
     # ---- effects
     Group("Explosion", 38, ["YELLOW"], {"Burst": "s:2 0:0-14/2 !"}, own="BRIGHT", letters=("RmmRRmRmRRyyyyy", {}), scale=0.6,

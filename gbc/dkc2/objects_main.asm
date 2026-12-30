@@ -7,6 +7,7 @@ INCLUDE "include/common.inc"
 INCLUDE "dkc2/objects.inc"
 INCLUDE "dkc2/objects_gfx.inc"
 INCLUDE "dkc2/kongs_consts.inc"
+INCLUDE "dkc2/levels.inc"
 
 SECTION "DKC2 objects bank number", ROMX[$4000], BANK[$8c]
 	db $8c ; rst_farcall restores the bank from here
@@ -1149,9 +1150,26 @@ Dkc2_KlobberRun::
 	ld [hli], a
 	ld [hl], d
 	call Dkc2_MoveOnTerrain
+	call Dkc2_OnThorns
+	jr nz, .thorns
 	call AnimateObject
 	call DespawnIfOutOfRange
 	jp NextObject
+
+.thorns: ; he runs into them. GBA: Klobber_HandleContacts
+	call Dkc2_Defeat
+	jp NextObject
+
+; nz: the object touches ground or a wall that has thorns
+Dkc2_OnThorns::
+	field OBJ_CONTACT
+	ld a, [hl]
+	and $03
+	ret z
+	field OBJ_TERRAIN_B
+	ld a, [hl]
+	and THORNS
+	ret
 
 Dkc2_TouchKlobber::
 	call Dkc2_IsHitForSure

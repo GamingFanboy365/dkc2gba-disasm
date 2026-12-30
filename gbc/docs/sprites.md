@@ -81,7 +81,8 @@ code must fill (`W3_Kutlass`).
 | `BLUE` | Flitter, Flotsam, level target |
 | `TEAL`, `VIOLET` | Kruncha; Click-Clack, Kleever |
 | `BURST` | the star on Bonus and Warp Barrels; the wood is `BROWN` |
-| `SQUITTER`, `RATTLY` | Squitter and his web; Rattly and Squawks |
+| `SQUITTER`, `RATTLY` | Squitter and his web; Rattly |
+| `SQUAWKS` | Squawks, with `YELLOW` for his beak and feet |
 | `STEAM` | the jets under the balloons |
 | `STEEL` | Kutlass, with `GREEN` as the second palette for his skin |
 | `KROWHEAD` | Krow's face, his second palette beside `GREY` (`Krow_LoadHead`) |
@@ -112,7 +113,7 @@ The number in brackets is how many frames a script has that none before it has.
 <!-- names -->
 | GBA class (bank) | Group: scripts (frames) | Palette | Hitbox | Notes |
 |---|---|---|---|---|
-| PlayerKong (0) | **Diddy**: `Idle` (12), `Walk` (6), `Run` (7), `Roll` (10), `RollOn`, `ArmsOut` (1), `Jump` (2), `Fall`, `Turn` (2), `Hurt` (10), `Recoil`, `Bounce` (5), `PickUp` (6), `PutDown`, `Throw` (6), `CarryWalk` (8), `Carry`, `CarryJump`, `RopeHang` (1), `RopeTurn` (2), `RopeClimbUp` (6), `RopeSlideDown`, `Crouch` (8), `StandUp`, `Swim` (8), `SwimStroke`, `Crawl` (7), `CrawlStop`, `BarrelRide` (6), `HandSlap`, `Thrown`, `Dizzy` (6), `HookHang` (10), `RopesTurn` (6), `RopesHang` (1), `RopesClimb` (7), `HangRope` (1), `HangRopeMove` (18), `Float` (12), `FloatEnd`, `TeamUp` (4), `TeamIdle` (2), `TeamWalk` (8), `TeamJump`, `TeamThrow`, `OnShoulders` (7) | any | `KONG`, `KONG_RUN`, `KONG_ROLL`, `KONG_JUMP`, `KONG_BOUNCE`, `KONG_LIFT`, `KONG_THROW`, `KONG_CARRY`, `KONG_ROPE`, `KONG_CROUCH`, `KONG_SWIM`, `KONG_CRAWL`, `KONG_RIDE`, `KONG_TEAM` |  |
+| PlayerKong (0) | **Diddy**: `Idle` (12), `Walk` (6), `Run` (7), `Roll` (9), `RollOn`, `ArmsOut` (1), `Jump` (2), `Fall`, `Turn` (2), `Hurt` (10), `Recoil`, `Bounce` (5), `PickUp` (6), `PutDown`, `Throw` (6), `CarryWalk` (8), `Carry`, `CarryJump`, `RopeHang` (1), `RopeTurn` (2), `RopeClimbUp` (6), `RopeSlideDown`, `Crouch` (8), `StandUp`, `Swim` (8), `SwimStroke`, `Crawl` (7), `CrawlStop`, `BarrelRide` (6), `HandSlap`, `Thrown`, `Dizzy` (6), `HookHang` (10), `RopesTurn` (6), `RopesHang` (1), `RopesClimb` (7), `HangRope` (1), `HangRopeMove` (18), `Float` (12), `FloatEnd`, `TeamUp` (4), `TeamIdle` (2), `TeamWalk` (8), `TeamJump`, `TeamThrow`, `OnShoulders` (7) | any | `KONG`, `KONG_RUN`, `KONG_ROLL`, `KONG_JUMP`, `KONG_BOUNCE`, `KONG_LIFT`, `KONG_THROW`, `KONG_CARRY`, `KONG_ROPE`, `KONG_CROUCH`, `KONG_SWIM`, `KONG_CRAWL`, `KONG_RIDE`, `KONG_TEAM` |  |
 | PlayerKong (1) | **Dixie**: `Idle` (11), `Walk` (8), `Run` (8), `Roll` (13), `RollOn`, `ArmsOut` (1), `Jump` (5), `Fall` (2), `Turn` (2), `Hurt` (13), `Recoil`, `Bounce` (8), `HeliSpin` (12), `PickUp` (11), `PutDown`, `Throw` (12), `CarryWalk` (8), `Carry` (2), `CarryJump`, `RopeHang` (1), `RopeTurn` (3), `RopeClimbUp` (6), `RopeSlideDown`, `Crouch` (7), `StandUp`, `Swim` (8), `SwimStroke`, `Crawl`, `CrawlStop`, `BarrelRide` (8), `HandSlap`, `Win` (14), `Lose` (3), `Dizzy` (3), `HookHang` (10), `RopesTurn` (6), `RopesHang` (1), `RopesClimb` (7), `HangRope` (5), `HangRopeMove` (16), `Float` (12), `FloatEnd`, `TeamUp` (4), `TeamIdle` (2), `TeamWalk` (8), `TeamJump`, `TeamThrow`, `Thrown`, `OnShoulders` (6) | any | `KONG`, `KONG_RUN`, `KONG_ROLL`, `KONG_JUMP`, `KONG_BOUNCE`, `KONG_LIFT`, `KONG_THROW`, `KONG_CARRY`, `KONG_ROPE`, `KONG_CROUCH`, `KONG_SWIM`, `KONG_CRAWL`, `KONG_RIDE`, `KONG_TEAM` |  |
 | Neek (325) | **Neek**: `Walk` (8), `Turn` (3), `Defeated` (6) | `GREY` | `NEEK` |  |
 | Klomp (317) | **Klomp**: `Walk` (9), `Turn` (3), `Defeated` (6) | `GREEN` | `KLOMP` |  |
@@ -181,7 +182,7 @@ The number in brackets is how many frames a script has that none before it has.
 | Rattly (8) | **Rattly**: `Idle` (5), `Hop` (2), `Jump` (2), `Land` (1), `Charge` | `RATTLY` | `RATTLY` |  |
 | Squitter (12) | **Squitter**: `Walk` (16), `Jump` (7), `Land`, `Stand`, `Shoot` (6), `Hurt` (1) | `SQUITTER` | `SQUITTER` |  |
 | SquitterWeb (13) | **SquitterWeb**: `Fly` (12), `Ball` (3), `Platform` (9), `Vanish` (3) | `SQUITTER` | - |  |
-| Squawks (10) | **Squawks**: `Fly` (7) | `RATTLY` | `SQUAWKS` |  |
+| Squawks (10) | **Squawks**: `Fly` (7), `Shoot` (3) | `SQUAWKS` | `SQUAWKS` | with `baserom_dkl2.gb` Donkey Kong Land 2's pictures of him |
 | TntBarrel (38) | **Explosion**: `Burst` (8) | `BRIGHT` | - |  |
 | - (40) | **Hit**: `Burst` (6) | any | - | where a hit lands |
 | - (375) | **Splash**: `Up` (8) | `GREY` | - | water |
@@ -254,8 +255,8 @@ sprites share a line than the group allows (`line`, mostly 6), the search is rep
 * Tiles and sprite lists fill the banks `$16`, `$17`, `$1C`-`$1F`, `$3B`-`$3F`, `$ED`-`$EF`, `$F4`, `$7E`, `$7F`, `$A4`, `$A5`.
 * Neek, Klomp, Kaboing and Flitter are shaded the way the first game shades its Kritters (`scales=` in the table, `scaly()` in
   `sprites_lib.py`): no dark line around them, the edge is the middle colour, the folds are dark, and the light breaks
-  up into small specks like scales. So are Rattly, Squitter and Squawks, each with a single palette of three colours as
-  the first game's animals have; Rattly and Squawks share one.
+  up into small specks like scales. So are Rattly and Squitter, each with a single palette of three colours as
+  the first game's animals have. Squawks has two: golden beak and feet, green for the rest.
 * The other converted enemies and animals get a dark outline of one pixel (`outline=True` in the table, `outline()` in
   `sprites_lib.py`), like the first game's sprites: the GBA drawings have none and would melt into a GBC background. Not
   Krow, who is dark himself; the sprites for his outline would cost his claws their colour.
