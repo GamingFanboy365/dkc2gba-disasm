@@ -140,8 +140,8 @@ full-size levels.
 | 9 ExtraLifeBalloon | DKC1's | in place |
 | 21 ReturnBarrel | DKC1's third way into a level, `Dkc2_Launch` | below, "Ways back"; seen |
 | 79 ExitRoomWarp | `Dkc2_TouchOpenWay` | the ends of Target Terror and Rickety Race, seen |
-| 94 Zinger that flies on | `Init_ZingerFlying` | untried |
-| 110 Spiny that waits first | `W4_SpinyWaits` | untried |
+| 94 Zinger that flies on | `Init_ZingerFlying` | seen in Bramble Scramble |
+| 110 Spiny that waits first | `W4_SpinyWaits` | seen in Hornet Hole |
 | 140 Cat O' 9 Tails | `W4_Cat*` | whirls after the Kong, over edges too, as on the GBA; seen |
 | 146 King Zing's chase | `W4_*` in `objects_kingzing.asm` | only in Rambi Rumble; hurts who does not run, seen |
 | 212 King Zing | `KingZing_*` | won, without a hit too, and lost, seen; below |
@@ -449,7 +449,8 @@ Kutlass at (5330, 215) in Gusty Glade 18.1 and 12.9, Bramble Blast 19.7 and 19.5
 Frame rate: measured by standing beside the objects of rooms 1-11. Nearly all
 places run at 60; the lowest found were 30 for a moment in
 Red-Hot Ride near (5180, 200), 30 in room 70 (above), and 54 at a place in room 1. Two Cats O' 9 Tails and a Zinger
-in Mudhole Marsh (6064) make 45. Eight Neeks on one deck of
+in Mudhole Marsh (6064) make 45, two Kloaks and what they throw at the end of Bramble Scramble 34. About a third of such
+a frame waits for tiles. Not tried: all Zingers of a room beating their wings in step, so that one picture does for all. Eight Neeks on one deck of
 Mainbrace Mayhem made 45: two are left out.
 
 ## Fairness on the small screen
