@@ -6,6 +6,7 @@ import objects_world4
 LEVELS = (27, 28, 29, 30, 31, 32)
 BONUS = {27: (120, 121), 28: (122, 123, 124), 29: (125, 126), 30: (127, 128), 31: (130, 131)}
 OTHER_ROOMS = (129, 172, 173)
+LISTS_BANK, BANANAS = 0xC3, "Dkc2_Bananas_World5"
 
 OTHERS = {
     52: "darkness in a hidden place", 53: "darkness in a hidden place",
