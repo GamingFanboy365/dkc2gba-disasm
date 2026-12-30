@@ -21,6 +21,7 @@ DEF FLOOR_RISES  RB 1
 DEF FLOOR_JOLTS  RB 1 ; down again after somebody was crushed
 DEF FLOOR_WAITS  RB 1
 
+DEF FLOOR_STAND       EQU 31 ; one stands so far below the GBA's height of the floor (measured there)
 DEF FLOOR_JOLT_SPEED  EQU $0180
 DEF FLOOR_JOLT_FRAMES EQU $20
 DEF FLOOR_WAIT_FRAMES EQU $3c
@@ -102,8 +103,10 @@ CastleFloor_Rise::
 .set_line:
 	field OBJ_Y
 	ld a, [hli]
+	add a, FLOOR_STAND
 	ld [wFloorY], a
 	ld a, [hl]
+	adc a, 0
 	ld [wFloorY + 1], a
 .next:
 	jp NextObject
