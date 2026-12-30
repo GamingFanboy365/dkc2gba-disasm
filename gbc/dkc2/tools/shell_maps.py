@@ -223,7 +223,7 @@ MAPS = {
                     (10, SHOP, SWANKY, SIDE)]),
     7: dict(picture=lambda rom: shell_gba.room_picture(rom, 62, skip=(3,), size=(408, 480)), nodes=gba_nodes(13),
             paths=gba_paths(13), extra={FLY_FROM: (268, 474, 0)}, moved={},
-            crop=(0, 0, 408, 480), columns=20, rows=24, gamma=1.0, saturation=1.1,
+            crop=(0, 0, 408, 480), columns=20, rows=24, gamma=0.8, saturation=0.6,      # the haze that dims it is left out
             places=[(FLY_FROM, FLIGHT, 0, SIDE),
                     (0, LEVEL, 0x2A),                       # Screech's Sprint
                     (2, SHOP, FUNKY, SIDE),

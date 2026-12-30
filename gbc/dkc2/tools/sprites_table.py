@@ -615,10 +615,10 @@ GROUPS = [
 for world in (4, 5, 6, 7):
     if os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)), "sprites_world%d.py" % world)):
         more = importlib.import_module("sprites_world%d" % world)
-        COLOURS.update(getattr(more, "COLOURS", {}))
-        PALETTES.update(getattr(more, "PALETTES", {}))
+        for name in ("COLOURS", "PALETTES", "HITBOXES", "LETTERS"):
+            for key, value in getattr(more, name, {}).items():
+                if globals()[name].setdefault(key, value) != value:      # one table for all: a second meaning would change the first
+                    raise SystemExit("sprites_world%d.py: %s has %r already, as something else" % (world, name, key))
         OURS += getattr(more, "PALETTES", {})
-        HITBOXES.update(getattr(more, "HITBOXES", {}))
-        LETTERS.update(getattr(more, "LETTERS", {}))
         ART.update(getattr(more, "ART", {}))
         GROUPS += more.GROUPS

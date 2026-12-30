@@ -2,22 +2,21 @@
 from sprites_table import GROUND, Group
 
 COLOURS = {
-    "u": (18, 1, 1), "U": (31, 4, 3),                            # K. Rool's coat
-    "X": (10, 17, 0), "z": (19, 30, 3),                          # his skin
-    "Q": (26, 31, 2),                                            # his white teeth, nails and buttons: only looked for
-    "j": (3, 3, 5), "J": (14, 15, 19), "i": (29, 30, 31),        # steel of his gun, cannonballs, chains
+    "u": (18, 1, 1), "f": (31, 4, 3),                            # K. Rool's coat
+    "X": (10, 17, 0), "A": (19, 30, 3),                          # his skin
+    "d": (26, 31, 2),                                            # his white teeth, nails and buttons: only looked for
+    "S": (3, 3, 5), "J": (14, 15, 19), "i": (29, 30, 31),        # steel of his gun, cannonballs, chains
     "1": (0, 9, 17), "2": (4, 21, 31),                           # the gas that freezes
 }
 PALETTES = {
-    "KROOL": ("DXz", (2, 5, 0), 0x2A),
-    "COAT": ("DuU", (4, 0, 0), 0x20),
-    "GUN": ("jJi", (3, 3, 5), 0x21),
+    "KROOL": ("DXA", (2, 5, 0), 0x2A),
+    "COAT": ("Duf", (4, 0, 0), 0x20),
+    "GUN": ("SJi", (3, 3, 5), 0x21),
     "GAS": ("12i", (0, 9, 17), 0x3F),                            # blue; objects_krool.asm has the red and the violet one
 }
 LETTERS = {
-    24: ("DgyyyyygDDDDgyy", {}),                                 # digits
-    354: ("jjjjJiiJiJjuuuu", {}),                                # K. Rool's gun
-    248: ("jjJJJJiiJijjJJJ", {}),                                # the rope around Donkey Kong
+    354: ("SSSSJiiJiJSuuuu", {}),                                # K. Rool's gun
+    248: ("SSJJJJiiJiSSJJJ", {}),                                # the rope around Donkey Kong
 }
 HITBOXES = {
     "KROOL": 171, "KROOL_SPIKES": 173, "KROOL_GAS": 176, "KROOL_FISH": 174,
@@ -49,16 +48,16 @@ GROUPS = [
         "GetUp": "s:4 " + both("3:7,6-8,8,8-5,6-8,4-0") + " ! >Angry",
         "Tremble": "s:7 | " + both("7:0-2,2-0"),
         "Fly": "s:15 9:1 9:1r64@-28,28 9:1v@0,-54 9:1r-64@28,28 | 9:1r-64@28,28",
-    }, letters=("DuuUDXXzzggyQQQ", {}), slots=SLOTS, cost=14, line=8, cls="KRool", dy=GROUND),
-    Group("KRoolFar", 353, ["YELLOW"], {"Fall": "| 5:0v"}, letters=("DuuUDXXzzggyQQQ", {}), slots=SLOTS, scale=0.34, cls="KRool",
+    }, letters=("DuufDXXAAggyddd", {}), slots=SLOTS, cost=14, line=8, cls="KRool", dy=GROUND),
+    Group("KRoolFar", 353, ["YELLOW"], {"Fall": "| 5:0v"}, letters=("DuufDXXAAggyddd", {}), slots=SLOTS, scale=0.34, cls="KRool",
           note="far away"),
     Group("KRoolBall", 227, [], {"Roll": "s:2 | 0:0-7", "Spiked": "s:3 | 1:3-6", "Retract": "s:3 1:6-0 !"},
-          letters=("jjjjjjJJJJiiiii", {}), slots={"GUN": 5}, cls="KRoolShot314"),
+          letters=("SSSSSSJJJJiiiii", {}), slots={"GUN": 5}, cls="KRoolShot314"),
     Group("KRoolFlame", 358, ["YELLOW", "RED"], {"Burn": "s:3 | 0:0-7/2"}, letters=("rrrrTTTyyyyyyyy", {}), cost=12, cls="KRool",
           note="out of his gun, that he runs with"),
-    Group("KRoolAir", 357, [], {"Blow": "s:3 | 0:0-15/4"}, letters=("iijJjjjJJJiiiij", {}), slots={"GUN": 5}, cls="KRool",
+    Group("KRoolAir", 357, [], {"Blow": "s:3 | 0:0-15/4"}, letters=("iiSJSSSJJJiiiiS", {}), slots={"GUN": 5}, cls="KRool",
           note="that he draws in"),
-    Group("KRoolBarrel", 31, ["BROWN"], {"Roll": "s:2 | 2:0-7/2"}, letters=("DDbbbbbbTjjjJii", {}), slots={"GUN": 5}, cls="KRoolShot321"),
+    Group("KRoolBarrel", 31, ["BROWN"], {"Roll": "s:2 | 2:0-7/2"}, letters=("DDbbbbbbTSSSJii", {}), slots={"GUN": 5}, cls="KRoolShot321"),
     Group("KRoolGas", 360, [], {"Drift": "s:3 | 0:0-3,2,1"}, own="GAS", letters=("111112222222iii", {}), cost=10, cls="KRoolGas326",
           note="blue, red and violet"),
     Group("KoreBeam", 140, ["PINK"], {"Rise": "s:4 | 0:0-7", "RiseLater": "s:4 | 0:4-7,0-3"}, own="GAS", letters=("11111ihpi222211", {}),
@@ -72,14 +71,14 @@ GROUPS = [
         "Drop": "s:5 4:0-4/2 | 4:4", "Stand": "s:7 | 4:5-7,6", "WindUp": "s:3 3:0-5 !", "Punch": "s:3 3:6,7 s:40 3:8 !",
         "Wave": "s:7 5:0-18/3 | 5:15,12,15,18",
     }, letters=("DDbbbTTRrrTTTTT", {}), slots={"GUN": 5}, cost=12, line=7, cls="CapturedDonkeyKong"),
-    Group("DkRope", 248, [], {"Long": "| 3:0"}, letters=("jjJJJJiiJijjJJJ", {}), slots={"GUN": 5}, cls="CapturedDonkeyKong"),
+    Group("DkRope", 248, [], {"Long": "| 3:0"}, letters=("SSJJJJiiJiSSJJJ", {}), slots={"GUN": 5}, cls="CapturedDonkeyKong"),
     # dkc2/objects_world7.asm. 48 pixels wide: a hardware sprite less in every line than with 49
     Group("RollingTire", 373, [], {"Turn0": "| 0:0", "Turn1": "| 0:1", "Turn2": "| 0:2"}, own="GUN",
-          letters=("jjjjjjJJJJJJiii", {}), scale=0.96, cost=8, cls="RollingTire", dy=GROUND),
+          letters=("SSSSSSJJJJJJiii", {}), scale=0.96, cost=8, cls="RollingTire", dy=GROUND),
     Group("Screech", 327, ["YELLOW"], {"Fly": "h:SQUAWKS s:2 | 0:0-11", "Turn": "h:SQUAWKS s:3 1:0,1 flip 1:1,0 ! >Fly"}, own="COAT",
-          letters=("DuuUUUyggyyggyy", {}), cls="Screech", dy=-3),
+          letters=("Duufffyggyyggyy", {}), cls="Screech", dy=-3),
     Group("RaceLights", 188, ["RED"], {"Dark": "| 0:0", "One": "| 0:1", "Two": "| 0:2", "Go": "| 0:3"}, own="KROOL",
-          letters=("DDDDXXrTTDDXXzz", {}), cls="Screech", note="traffic lights"),
+          letters=("DDDDXXrTTDDXXAA", {}), cls="Screech", note="traffic lights"),
     Group("RaceFlag", 153, ["YELLOW", "BROWN"], {"First": "| 0:0&b24/0:1@14,0", "Second": "| 0:0&b24/0:2@14,0"}, own="GUN",
-          letters=("bbbbjjJJJJiiiii", {}), cls="Screech", note="which place"),
+          letters=("bbbbSSJJJJiiiii", {}), cls="Screech", note="which place"),
 ]

@@ -166,6 +166,15 @@ Dkc2_BonusRoom::
 
 Dkc2_BonusRoomOver::
 	call Dkc2_BonusRoom.spin_stars
+	; a barrel he was in when the time was over still shoots him
+	ld hl, wPlayer + OBJ_HANDLER
+	ld a, [hli]
+	cp LOW(Player_Launched)
+	jp nz, NextObject
+	ld a, [hl]
+	cp HIGH(Player_Launched)
+	jp nz, NextObject
+	call Dkc2_GoesBack
 	jp NextObject
 
 Dkc2_BonusRoomOverInCart::

@@ -77,7 +77,7 @@ def place(conv, cls, name, right, flags, x, y, p):
     return True
 
 
-HONEY_ROOMS = 20, 25, 109, 111, 118, 166
+HONEY_ROOMS = 20, 25, 30, 109, 111, 118, 166
 
 
 def finish(conv):

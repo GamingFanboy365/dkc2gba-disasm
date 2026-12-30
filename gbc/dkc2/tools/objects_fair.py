@@ -36,6 +36,8 @@ CHANGES = [
     (24, 114, 7672, 232, {"x": 7640}, "116 pixels from the ground, and out of sight"),
     (24, 114, 7884, 235, {"x": 7816}, "one of two over 184 pixels, it was 136 from the ground"),
     (24, 114, 8062, 182, {"x": 8016, "y": 205}, "one of two over 152 pixels, it was 98 from the ground"),
+    # Screech's Sprint
+    (40, 152, 917, 1705, {"y": 1738}, "came only when the Kong jumped: its place is above the screen for who stands below it"),
     # Rambi Rumble, the room where the Kongs become Rambi
     (166, 67, 121, 59, {"y": 92}, "the barrel hung above what a jump from the ground reaches"),
 ]
