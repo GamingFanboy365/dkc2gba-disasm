@@ -18,7 +18,7 @@ import levels_gba  # noqa: E402
 import sprites_lib  # noqa: E402
 
 ROOM = 39
-FIRST_BANK, BANKS = 0xF8, 6             # in the upper half of the ROM, where the room is, too
+FIRST_BANK, BANKS = 0xFA, 5             # in the upper half of the ROM, where the room is, too
 W, H = 256, 264
 TOP, SPLIT, BOTTOM = 30, 110, 182       # lines of the room: his first row, the first row of the wall, the end
 BODY_ROWS = 13                          # rows of his in the BG map, down to line TOP + 8 * 13

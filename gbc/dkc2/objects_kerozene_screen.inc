@@ -41,9 +41,9 @@ DEF KZ_MAP_HI   RB 1 ; bit 6: VRAM bank of its tile
 DEF KZ_PLACE    RB 1
 DEF KZ_GROUP    RB 0
 
-; WRAM bank 6, in place of the lists of an ordinary room
-DEF wKzAttributes EQU $d000 ; (1024 bytes) as in the BG map
-DEF wKzNumbers    EQU $d400 ; (1024 bytes) of the tiles, only at the start
+; WRAM bank 7, behind wUploads
+DEF wKzAttributes EQU $d800 ; (1024 bytes) as in the BG map
+DEF wKzNumbers    EQU $dc00 ; (1024 bytes) of the tiles, only at the start
 
 ; Pieces of him
 	RSRESET
@@ -163,7 +163,7 @@ Kerozene_SetUpScreen:
 	ld [hl], a
 
 	; the BG map
-	ld a, WRAM_TILE_LISTS
+	ld a, WRAM_UPLOADS
 	ldh [rSVBK], a
 	ld de, Kerozene_Map
 	ld hl, wKzNumbers
@@ -200,7 +200,7 @@ Kerozene_SetUpScreen:
 	ld [wKzWall], a
 
 	; the tiles that stay, each at its own number
-	ld a, WRAM_TILE_LISTS
+	ld a, WRAM_UPLOADS
 	ldh [rSVBK], a
 	ld de, 0
 .next_tile:
@@ -315,7 +315,7 @@ Kerozene_SetUpScreen:
 	ret
 
 
-; de = tile, to place wKzPlace of VRAM bank wKzBank. WRAM bank 6 is there. Keeps bc.
+; de = tile, to place wKzPlace of VRAM bank wKzBank. WRAM_UPLOADS is there. Keeps bc.
 Kerozene_QueueTile:
 	ld a, [wKzBank]
 	add a, LOW(wUploadTail)
@@ -645,7 +645,7 @@ Kerozene_UpdatePiece:
 	inc h
 	ld a, [hl]
 	ld [wKzPlace], a
-	ld a, WRAM_TILE_LISTS
+	ld a, WRAM_UPLOADS
 	ldh [rSVBK], a
 	; is it in the same row of 16 cells as the last?
 	ldh a, [hTempX]
@@ -665,7 +665,7 @@ Kerozene_UpdatePiece:
 	push de
 	push bc
 	call .end_row
-	ld a, WRAM_TILE_LISTS
+	ld a, WRAM_UPLOADS
 	ldh [rSVBK], a
 	pop bc
 	pop de
@@ -732,7 +732,7 @@ Kerozene_UpdatePiece:
 	ld d, a
 	ld hl, wKzWaiting
 	inc [hl]
-	ld a, WRAM_TILE_LISTS
+	ld a, WRAM_UPLOADS
 	ldh [rSVBK], a
 	ld hl, 0
 	ld c, 1

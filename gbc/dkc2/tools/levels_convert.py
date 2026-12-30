@@ -434,7 +434,7 @@ LOOK = "--look"  # option: as if there were 256 more banks, to see what rooms lo
 # banks for tiles, blocks, terrain and maps
 RUNS = [(0xCD, 0xDF), (0x76, 0x7D), (0x90, 0x9F), (0x81, 0x8A), (0xA6, 0xAE), (0xE6, 0xEA)]
 HIGH = "--8mib"  # option: a ROM of 8 MiB, where rooms that find no place in the lower half are in the upper one
-UPPER_HALF = 0x100, 0x1FF
+UPPER_HALF = 0x100, 0x1F9
 LOWER_BANKS = 61                        # of the 67 in RUNS: so much goes there by the estimate, less if gaps take too much
 
 

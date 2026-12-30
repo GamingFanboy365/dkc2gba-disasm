@@ -459,7 +459,7 @@ themselves. Now 89 of the 96 lower banks are in use and 47 of the 256 upper ones
   everywhere else. The interrupts of a level (OAM, water) map no bank. One that
   does would have to clear the bit and put it back.
 - Code, objects, sprites, music and the headers in $CC must stay below $100.
-- $1F8-$1FC are Kerozene's pictures (docs/objects.md), at the end of the upper half
+- $1FA-$1FE are Kerozene's pictures (docs/objects.md), at the end of the upper half
   because the rooms fill it from its start.
 - `rgblink` and `rgbfix` need no options (the header says 8 MiB, $08); `gbrun`
   (mGBA) runs it. Not tried on a real cartridge: whether the one to be used can

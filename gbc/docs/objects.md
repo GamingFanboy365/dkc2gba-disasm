@@ -20,7 +20,7 @@ items only DKC2 has follow the GBA code. The Zinger looks and behaves as in DKC2
 | `dkc2/objects_kreepy.asm` (bank $C2) | Kreepy Krow, his eggs and hooks |
 | `dkc2/objects_world6.asm` (bank $C4) | what World 6 adds |
 | `dkc2/objects_kerozene.asm`, `_screen.inc` (bank $C5) | Kerozene, his Kleevers and his fire; how he is drawn |
-| `dkc2/tools/kerozene_convert.py` | his pictures, as tiles and maps, to banks $1F8-$1FC |
+| `dkc2/tools/kerozene_convert.py` | his pictures, as tiles and maps, to banks $1FA-$1FE |
 | `dkc2/objects_krool.asm` (bank $C6) | K. Rool, his shots and gases, Donkey Kong on his rope |
 | `dkc2/objects_world7.asm` (banks $C7, $C8) | tyres, steered barrels, Screech; the lists of World 7 and the Lost World |
 | `dkc2/objects_items.asm` (bank $8D) | items, level target, ways to other rooms, hooks |
