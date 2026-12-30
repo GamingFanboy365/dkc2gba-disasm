@@ -203,7 +203,7 @@ of a level the fifth argument of `level` says so. All 96 ways were begun
 once without touching a button: nobody lands in a pit or a wall (in 28 he steps into a cart, which wants to be driven).
 
 Who leaves a bonus room as an animal is one in the level too, as on the GBA (`Player_SaveRiddenAnimal`);
-only room 108 gives him back on foot. Seen for 78, 82, 100, 127, 135, 167.
+only room 108 gives him back on foot, and out of room 94 he comes as Squawks whatever he was in there. Seen for 78, 82, 100, 127, 135, 167.
 
 ## The carts
 

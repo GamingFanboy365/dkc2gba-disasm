@@ -696,14 +696,10 @@ the water.
 - No parallax: sky and playfield scroll as one.
 - Pits are only in the JSON (ropes and hooks: `objects.md`). Below the picture a
   Kong dies by the engine's own rule.
-<<<<<<< HEAD
-- Of worlds 4 to 7 no level was played through for this file; `levels_jumps.py` has not been run on them.
-=======
 - Of worlds 4 to 7 no level was played through for this file.
 - In 23 pale stripes stand beside some posts, and in 21 and 23 brown blocks beside the tall
   posts in the sky: cells of the sky that take the post's palette. In 23 the icon at the lower left goes behind the
   dark gaps between the planks.
->>>>>>> worktree-agent-ab43c0bc2a02839dc
 - Rattle Battle's rigging in the very front, and the dark clouds before Slime Climb's
   bonus rooms, are left out like the rigging of world 1.
 
