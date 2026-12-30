@@ -5,6 +5,7 @@
 
 INCLUDE "include/common.inc"
 INCLUDE "dkc2/kongs_consts.inc"
+INCLUDE "dkc2/levels.inc"
 INCLUDE "dkc2/kongs_anims.inc"
 
 SECTION "DKC2 Kong team", ROMX, BANK[$57]
@@ -687,11 +688,27 @@ Partner_Release:
 	ret
 
 
-; Move, and see what he hits. nz: an enemy (it is beaten by that)
+; Move, and see what he hits. nz: an enemy (it is beaten by that) or thorns
 Partner_Fly:
 	call UpdateVelocity
 	call ApplyVelocity
 	rst_farcall CollideWithTerrain
+	; nor does he stay in thorns
+	ld hl, wObjects + OBJ_CONTACT
+	add hl, bc
+	ld a, [hl]
+	and $03
+	jr z, .no_thorns
+	ld hl, wObjects + OBJ_TERRAIN_B
+	add hl, bc
+	ld a, [hl]
+	and THORNS
+	jr z, .no_thorns
+	call AnimateObject
+	or 1 ; nz
+	ret
+
+.no_thorns:
 	call AnimateObject
 	rst_farcall Partner_HitEnemies ; bank $09; leaves what is left of the mask
 	ldh a, [hContactMask]

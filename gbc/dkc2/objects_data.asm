@@ -734,7 +734,7 @@ Init_RoomBarrel:
 	obj_byte OBJ_FLAGS, $11
 	obj_byte OBJ_COLLISION, $08
 	obj_byte OBJ_LAYER, $02
-	obj_byte OBJ_HITBOX, HITBOX_DKC2_CANNON
+	obj_byte OBJ_HITBOX, HITBOX_DKC2_ROOMBARREL ; from below a jumping Kong gets in at 34 pixels, as on the GBA
 	obj_handler Obj_AnimateAndDespawn
 	obj_touch Dkc2_TouchBonusBarrel
 	obj_end
@@ -760,6 +760,7 @@ Init_InvincibilityBarrel::
 
 Init_KongCannon::
 	obj_include Init_RoomBarrel
+	obj_byte OBJ_HITBOX, HITBOX_DKC2_CANNON
 	obj_word OBJ_ANIM, OBJGFX_KONGCANNON_ANIM
 	obj_byte OBJ_PALETTE, OBJGFX_KONGCANNON_PAL
 	obj_byte OBJ_COLLISION, $28
@@ -1016,6 +1017,7 @@ Init_GateBack::
 ; D2_A = seconds
 Init_ClockBarrel:
 	obj_include Init_RoomBarrel
+	obj_byte OBJ_HITBOX, HITBOX_DKC2_CANNON
 	obj_touch W5_TouchClockBarrel
 	obj_end
 
