@@ -87,6 +87,7 @@ DEF wBonusRoom      EQU $c33c ; in a bonus room: BONUS_*, else 0
 DEF wBonusLeft      EQU $c33d ; enemies or stars to get before the Kremkoin shows
 DEF wKrowEggs       EQU $c33e ; Krow's eggs that fall or roll
 DEF wKrowBeaten     EQU $c33f ; not 0: the fight is over
+DEF wKackleAdded      EQU wKrowEggs ; Haunted Hall: seconds from barrels that the clock has not got yet, signed
 DEF wKreepyHooks    EQU wKrowEggs ; Kreepy Krow: groups of hooks that have come down
 DEF wBonusStars     EQU wKrowEggs ; attributes of a star's sprite in a room full of them, else 0
 DEF wKrockTime      EQU wKrowBeaten ; frames / 2 since then
@@ -111,6 +112,7 @@ DEF wKrockGroup     EQU wBonusGoalAttr ; Krockhead Klamber, no bonus room: the g
 DEF wOAMReserve     EQU $c37c ; bytes at the start of the OAM kept for the counters of a bonus room
 DEF BONUS_RUNNING EQU 1
 DEF BONUS_WON     EQU 2 ; the Kremkoin was taken
+DEF BONUS_KACKLE  EQU 3 ; no bonus room, but the clock runs: Haunted Hall
 ; what a bonus room asks for (GBA: kinds 4, 3, 2)
 DEF BONUS_FIND    EQU 0 ; the Kremkoin
 DEF BONUS_DEFEAT  EQU 1 ; all enemies
@@ -157,6 +159,12 @@ DEF KIND_GHOSTROPE EQU $13
 DEF KIND_BOSSHOOK EQU $12
 ; of the hooks of the levels (Dkc2_RopeReady)
 DEF KIND_HOOK EQU $14
+; of the honey on the walls (Dkc2_RopeReady, Kong_OnRope)
+DEF KIND_HONEY EQU $15
+DEF HONEY_LIST EQU $2e ; (word) fields of that object: the room's list,
+DEF HONEY_X    EQU $30 ; (word) where the Kong stands in it,
+DEF HONEY_AWAY EQU $32 ; the direction to press for a jump off the wall,
+DEF HONEY_FEET EQU $33 ; 1: he stands in honey
 ; of the steam that carries balloons (Dkc2_IsOverSteam)
 DEF KIND_STEAM EQU $11
 DEF THROW_CRATE      EQU 0 ; breaks on the ground, on a wall, on an enemy

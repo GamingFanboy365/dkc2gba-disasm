@@ -54,7 +54,7 @@ FLAG_BONUS, FLAG_KREMKOIN, FLAG_DK_COIN, FLAG_FEATHER = 4, 8, 12, 13
 
 # at most this many objects in one cell of the engine's grid, and in a level
 SPREAD = 80                     # spread_bananas: so far at most, or it would come and go with the wrong part of the view
-CELL_TALL, CELL_WIDE, MOST = 7, 15, 251              # 252 to 255 are the wind, the bank of the lists, the bonus room and the ropes
+CELL_TALL, CELL_WIDE, MOST = 7, 15, 250              # 251 to 255 are the honey, the wind, the bank of the lists, the bonus room and the ropes
 
 # These are placed by their tops, on which one stands: so far above their place on the GBA
 KROCKHEAD_TOP, BALLOON_TOP = 6, 24
@@ -156,7 +156,7 @@ class Room:
 
     def read_zones(self, rom, i):
         """Polygons of the ground and the rope zones"""
-        self.solids, self.decks, self.ropes, self.stuck = [], [], [], []
+        self.solids, self.decks, self.ropes, self.stuck, self.honey = [], [], [], [], []
         x = rom.ar.load(5, i)
         recs, p = [], 2
         for _ in range(u16(x, 0)):
@@ -177,6 +177,8 @@ class Room:
                 (self.solids if r[4] & 6 else self.decks).append(points)
             elif kind in (5, 7):
                 self.ropes.append((kind, r[8], points))
+            elif kind == 21:                                         # honey
+                self.honey.append(points)
             elif kind == 25:                                         # a skull cart does not jump here
                 self.stuck.append((min(x for x, _ in points), max(x for x, _ in points)))
 
@@ -654,6 +656,9 @@ class Converter:
                 coast += 5
         else:                                         # waits for the jump button
             rest, aim, coast, lock = p[11] * 2, p[12] * 2, p[13], p[14]
+            if p[11] < 0:                             # BarrelCannonData.aimFrom, aimTo: none, it stays as it is
+                rest = p[10] * 2
+                aim = rest if p[12] < 0 else aim
             turn, options = 7, 0
             if p[8] == 2:                             # swings between the two
                 options, turn = 0x40, max(1, p[9] // 16)
@@ -665,7 +670,12 @@ class Converter:
             elif p[8] == 3:                           # turns round and round with a Kong inside, p9 / 256 of a 16th a frame
                 rest = aim = p[10] * 2
                 options, turn = 0x20, round(p[9] / 16) & 255
-            if p[1] == 5:                             # moves along X with a Kong inside
+            if p[1] == 1:                             # moves along X all the time
+                options |= 0x03
+                v = speed(p[7])
+                move = [("obj_word", "OBJ_TARGET_XVEL", -v if p[2] else v), ("obj_word", "RANGE_MINUS", px(p[6])),
+                        ("obj_word", "RANGE_PLUS", px(p[4] - p[6]))]
+            elif p[1] == 5:                           # moves along X with a Kong inside
                 options |= 0x02
                 move = [("obj_word", "OBJ_TARGET_XVEL", speed(p[7])), ("obj_word", "RANGE_MINUS", 0),
                         ("obj_word", "RANGE_PLUS", px(p[4]))]

@@ -1,5 +1,6 @@
 """What stands and moves in World 4, Krazy Kremland (objects_convert.py takes this in and says what a module can have)"""
 import os
+from collections import Counter
 
 LEVELS = (20, 21, 22, 23, 24, 25, 26)
 BONUS = {20: (110, 109, 111), 21: (113, 112), 22: (114,), 23: (115,), 24: (117, 116), 25: (118, 119), 26: ()}
@@ -7,6 +8,8 @@ OTHER_ROOMS = (166, 169, 170)
 
 # From these X on a cart does not jump any more (SkullCart_CheckJump), nor in the zones of type 25
 NO_JUMPS = {21: 0x313E, 23: 0x4650, 28: 0x40D5, 124: 0x0E1A, 113: 0x0938, 122: 0x0B7C, 115: 0x05DC, 123: 0x04B0}
+
+CHASE_SPEED = 0x220                                   # King Zing's in Rambi Rumble (KingZingChase_StateChase)
 
 
 def cart(conv, cls, name, x, y, base=None):
@@ -60,13 +63,40 @@ def place(conv, cls, name, right, flags, x, y, p):
                     (("obj_word", "D2_A", p[3] * 15 >> 6),) if p[3] else ())
     elif cls == 140:
         conv.add(name, x, conv.on_ground(name, x, y), "Init_CatO9Tails", *conv.look(right))
+    elif cls == 146:                                  # starts where his way does
+        (x, y), = conv.room.paths(conv.room.rom)[p[0]][0][:1]
+        conv.add(name, x, y, "Init_KingZingChase")
     elif cls == 212:
         conv.add(name, x, y, "Init_KingZing")         # W4_KingZing brings his sting, the stings he shoots and the four round him
     elif cls == 85 and conv.room.n == 26:
         pass                                          # he leaves the Kremkoin when he is beaten: Dkc2_SpawnKingZingPrize
+    elif cls in (256, 257):
+        pass                                          # finish(): where there is room for them
     else:
         return False
     return True
+
+
+HONEY_ROOMS = 20, 25, 109, 111, 118, 166
+
+
+def finish(conv):
+    """Life in the honeycombs, one to a cell of the engine's list and only where it has places left"""
+    def cell(x, y):
+        return (x >> 7, y >> 7 & 15 if conv.room.tall else 0)
+
+    if conv.room.honey:
+        conv.extra.append("\tdb $fb, DKC2_ROPES_STATE\n\tdw 0, 0, Honey_Room%03d" % conv.room.n)
+    most, taken = 7 if conv.room.tall else 15, set()
+    used = Counter(cell(r[0], r[1]) for r in conv.records)
+    for cls, flags, x, y, p in conv.room.actors:
+        if cls not in (256, 257):
+            continue
+        name = "DecorHoneyGrub" if cls == 256 else "DecorHoneyDrip"
+        at = cell(conv.px(x), conv.px(y))
+        if used[at] < most and at not in taken and len(conv.records) < 250:
+            taken.add(at)
+            conv.add(name, x, y, "Init_HoneyFace" if cls == 256 else "Init_HoneyLarva", *conv.look(flags & 1))
 
 
 def files(rom, rooms, dest):
@@ -77,3 +107,27 @@ def files(rom, rooms, dest):
         f.write("; made by dkc2/tools/objects_world4.py from the GBA ROM\nKingZing_Path:\n")
         f.writelines("\tdw %d, %d\n" % (px(x), px(y)) for x, y in way)
         f.write(".end:\n")
+    way, circle = Room(rom, 25).paths(rom)[0]
+    assert not circle
+    with open(os.path.join(dest, "kingzing_chase.inc"), "w") as f:
+        f.write("; made by dkc2/tools/objects_world4.py from the GBA ROM: frames, speeds\nKingZing_Chase:\n")
+        for (x0, y0), (x1, y1) in zip(way, way[1:]):
+            x0, y0, x1, y1 = px(x0), px(y0), px(x1), px(y1)
+            frames = round(((x1 - x0) ** 2 + (y1 - y0) ** 2) ** 0.5 * 256 / CHASE_SPEED)
+            assert 0 < frames < 256
+            f.write("\tdb %d\n\tdw %d, %d\n" % (frames, round((x1 - x0) * 256 / frames), round((y1 - y0) * 256 / frames)))
+        f.write("\tdb 0\n")
+    with open(os.path.join(dest, "honey.inc"), "w") as f:
+        f.write("; made by dkc2/tools/objects_world4.py from the GBA ROM: left, right, top, bottom; key for a jump off the wall\n")
+        for n in sorted(set(HONEY_ROOMS) & set(rooms)):
+            room = Room(rom, n)
+            f.write("Honey_Room%03d::\n\tdb %d\n" % (n, len(room.honey)))
+            for points in room.honey:
+                x0, x1 = min(x for x, _ in points), max(x for x, _ in points)
+                y0, y1 = min(y for _, y in points), max(y for _, y in points)
+                left, right = (any(a <= (y0 + y1) / 2 <= b for a, b in room.column(x)[1]) for x in (x0 - 4, x1 + 4))
+                away = 0
+                if y1 - y0 > x1 - x0:                   # a wall
+                    assert left != right, (n, points)
+                    away = 0x10 if left else 0x20
+                f.write("\tdw %d, %d, %d, %d\n\tdb $%02x\n" % (px(x0), px(x1), px(y0), px(y1), away))

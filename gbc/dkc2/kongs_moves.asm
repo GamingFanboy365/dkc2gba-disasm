@@ -1307,7 +1307,7 @@ Kong_OnRope::
 	jr z, .climbs
 	ldh a, [hJoyPressed]
 	rrca
-	jr c, .jump
+	jp c, .jump
 	ldh a, [hJoyHeld]
 	rlca
 	jr c, .go_on
@@ -1376,6 +1376,8 @@ Kong_OnRope::
 	ld hl, wObjects + OBJ_KIND
 	add hl, de
 	ld a, [hl]
+	cp KIND_HONEY
+	jr z, .honey
 	cp KIND_GHOSTROPE
 	jr nz, .go_on
 .whole_jump:
@@ -1387,6 +1389,37 @@ Kong_OnRope::
 	jr nz, .jump
 .go_on:
 	ld d, 0
+	ret
+
+; He sticks to a wall with honey: only a jump away from it helps (GBA: Diddy_StateSkullCart, which is not about carts)
+.honey:
+	ldh a, [hJoyPressed]
+	rrca
+	jr nc, .sticks
+	ld hl, wObjects + HONEY_AWAY
+	add hl, de
+	ldh a, [hJoyHeld]
+	and [hl]
+	jr z, .sticks
+	ld hl, hJoyUsed
+	set KONG_JUMP_BIT, [hl]
+	ld de, KONG_HONEY_JUMP_X
+	and $10
+	jr nz, .set_speed
+	ld de, -KONG_HONEY_JUMP_X
+	jr .set_speed
+
+.sticks:
+	xor a
+	ld hl, wPlayer + OBJ_YVEL
+	ld [hli], a
+	ld [hl], a
+	ld hl, wPlayer + OBJ_TARGET_YVEL
+	ld [hli], a
+	ld [hl], a
+	ld a, $64 ; as on every rope
+	ld [wCameraPlayerY], a
+	ld d, 1
 	ret
 
 ; Off a hanging rope or hook with a whole jump, or with DOWN by just letting go, as on the GBA. Sideways as from the
@@ -1418,7 +1451,7 @@ Kong_OnRope::
 .let_go:
 	rst_farcall Player_LetGoOfRope
 	rst_farcall W5_GhostRopeLeft
-	jr .done
+	jp .done
 
 Kong_ClimbUp::
 	ld de, -KONG_CLIMB_SPEED

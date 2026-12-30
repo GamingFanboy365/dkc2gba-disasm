@@ -484,7 +484,7 @@ def main():
     text.append("DEF FIRST_HITBOX_DKC2 EQU %d" % FIRST_HITBOX)
     text += ["DEF PAL_DKC2_%-23s EQU $%02x" % (n, p[2]) for n, p in table.PALETTES.items()]
     if dkl2:
-        text.append("DEF DKC2_LAND2_TNT EQU 1                          ; there are Donkey Kong Land 2's pictures of the TNT barrel")
+        text.append("DEF DKC2_LAND2 EQU 1                          ; there are Donkey Kong Land 2's pictures")
     write(os.path.join(out, "sprites.inc"), "\n".join(text) + "\n")
     text = ["; Made by dkc2/tools/sprites_convert.py", "MACRO dkc2_obj_palette"]
     for i, n in enumerate(table.OURS):

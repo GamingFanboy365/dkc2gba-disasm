@@ -5411,7 +5411,7 @@ ObjInit_FuelBarrel_5::
 ObjInit_Barrel_10::
 	obj_include ObjInit_Barrel_8
 	obj_byte OBJ_PALETTE, $01
-IF DEF(DKC2_LAND2_TNT)
+IF DEF(DKC2_LAND2)
 	obj_word OBJ_FRAME, Frame_Dkc2_TntBarrel_Stand_1
 ELSE
 	obj_word OBJ_FRAME, Frame_TNTBarrel_1

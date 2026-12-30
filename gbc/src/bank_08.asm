@@ -4001,7 +4001,7 @@ ObjInit_Barrel_4::
 	obj_byte OBJ_BANK, BANK(Obj_FallThenIdle)
 	obj_word OBJ_HANDLER, Obj_FallThenIdle
 	obj_byte OBJ_PALETTE, $01
-IF DEF(DKC2_LAND2_TNT)
+IF DEF(DKC2_LAND2)
 	obj_word OBJ_FRAME, Frame_Dkc2_TntBarrel_Stand_1
 ELSE
 	obj_word OBJ_FRAME, Frame_TNTBarrel_1

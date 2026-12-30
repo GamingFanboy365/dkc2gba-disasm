@@ -54,6 +54,11 @@ GROUPS = [
     # a flag and the place, 1 to 9
     Group("RacePlace", 153, ["YELLOW", "BROWN"], {"Place": " ".join("0:0&b24/0:%d@30,6" % n for n in range(1, 10))}, own="GREY",
           letters=("GbbbGGswwwwwwww", {}), cost=8, scale=0.85, cls="StartLight", note="and 24, the numbers"),
+    # in the honeycombs: a hornet's face that looks out of a cell, and a larva
+    Group("HoneyFace", 134, ["YELLOW"], {
+        "Hidden": "0:0", "Peek": "s:5 0:4,5,6,5,4,0 ! >Hidden", "Out": "0:3", "Emerge": "s:5 0:0-3 ! >Out", "Retreat": "s:5 0:3-0 ! >Hidden",
+    }, letters=("DgyDyggDDgyyggy", {}), cost=9, cls="DecorHoneyGrub"),
+    Group("HoneyLarva", 135, ["BROWN"], {"Wriggle": "s:5 | 0:0-3"}, letters=("TTbTTTbbbbTTTTT", {}), cost=9, cls="DecorHoneyDrip"),
     # Donkey Kong Land 2 has three pictures of him flying and one of him hit
     Group("KingZing", 345, [], {
         "Fly": "h:KINGZING s:2 | 0:0-7&1:0-7@0,0", "Turn": "h:KINGZING s:3 4:0,1&5:0,1@0,0 flip 4:0&5:0@0,0 ! >Fly",
