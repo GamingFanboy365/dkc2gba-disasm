@@ -877,7 +877,7 @@ KRool_Run:
 	ret nz
 	jp KRool_NextStep
 
-Init_KRoolDust:
+Init_KRoolDust::
 	obj_include Init_KRoolPuff
 	obj_byte OBJ_LAYER, $02
 	obj_end

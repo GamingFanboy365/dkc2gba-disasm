@@ -221,12 +221,20 @@ tiles of the wall and his chest that differ least are made one (`merge`). The en
 Different from the GBA, because of the smaller screen and the 40 sprites: his
 flames are smaller and two at a time; those of the ball of fire burn 36 frames
 instead of 96; a Kleever turns over in 36 frames instead of 32; he pulls himself up
-10 lines instead of 24, which would tear his arms off. K. Rool's words
-before the fight are missing.
+10 lines instead of 24, which would tear his arms off.
+
+Before that K. Rool runs in, says two sentences and runs off
+(`objects_kerozene_scene.inc`). A button goes on to the next one, and so do three
+seconds. On the GBA the scene comes back until the boss is beaten, here it is shown
+once in a game, as in K. Rool Duel. The words come from the player's GBA ROM when the
+game is built, the letters from the first game's shops; in VRAM they have the places
+of Kerozene's head, which is not to be seen yet, and one of his palettes.
+`wKzScene` stops everybody else meanwhile.
 
 As on the GBA the Kong is led to the middle first, for 159 frames without the
 player's buttons (`Kerozene_KongWalks` in the place of his routine): where he comes in
-a fist would hit him. Who comes alone walks into a barrel with the other Kong.
+a fist would hit him. Who comes alone walks into a barrel with the other Kong, which
+is there when K. Rool is gone: beside him the sprites of a line would not do for it.
 A cannonball that rolls out of the room flies off, and he drops another
 (`Kerozene_FindBall`); before that one missed throw could end the fight for good.
 

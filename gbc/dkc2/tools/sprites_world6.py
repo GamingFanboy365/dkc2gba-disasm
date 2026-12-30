@@ -1,8 +1,8 @@
 """Sprites of World 6, K. Rool's Keep: what sprites_table.py takes in besides its own (the language is explained there)."""
 from sprites_table import GROUND, Group
 
-COLOURS = {}
-PALETTES = {}
+COLOURS = {"5": (18, 11, 16), "6": (25, 16, 21), "7": (31, 27, 30)}     # the stronghold's stones, as kerozene_convert.py has them
+PALETTES = {"STONE": ("567", (18, 11, 16), 0x29)}
 HITBOXES = {
     # Kleever on his head, as he turns over in the air: 1, 3, ... 13 of "Over"
     "KLEEVEROVER_1": (4, 28, 12, 12), "KLEEVEROVER_3": (4, 28, 4, 12), "KLEEVEROVER_5": (4, 28, 0, 12), "KLEEVEROVER_7": (8, 28, -5, 12),
@@ -23,7 +23,7 @@ GROUPS = [
           letters=("eDDODOODOeOeeey", {}), scale=0.7, cost=12, cls="KerozeneFlame", dy=GROUND),
     Group("KerozeneBreath", 368, ["YELLOW"], {"Side": "s:2 | 0:14-0/2 0:2-14/2 !", "Middle": "s:2 | 1:14-0/2 1:2-14/2 !"}, own="ORANGE",
           letters=("eeOOOeODeyyeeyy", {}), scale=0.75, cost=12, cls="KerozeneHead", note="out of his mouth"),
-    Group("KerozeneMerlon", 136, [], {"Fly": "| 0:0"}, own="VIOLET", letters=("VvvVvvvvVVVvDvV", {}), cost=12, cls="StrongholdStatue"),
+    Group("KerozeneMerlon", 136, [], {"Fly": "| 0:0"}, own="STONE", letters=("766766667776567", {}), cost=12, cls="StrongholdStatue"),
     Group("KleeverOver", 346, [], {"Over": "| 0:1v 0:3v 0:5v 0:7v 0:9v 0:11v 0:13v"}, own="VIOLET",
           letters=("DDvvvVVVVVVDVVD", {}), cost=12, line=8, cls="KerozeneKleever", note="**Kleever** upside down"),
 ]

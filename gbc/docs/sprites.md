@@ -218,7 +218,7 @@ The number in brackets is how many frames a script has that none before it has.
 | AmbientFlyer (145) | **Moth**: `Fly` (12) | any | - | flies far away and does nothing |
 | KerozeneFlame (367) | **KerozeneFlame**: `Burn` (12) | `ORANGE` | `KEROZENEFLAME` |  |
 | KerozeneHead (368) | **KerozeneBreath**: `Side` (8), `Middle` (8) | `ORANGE` | - | out of his mouth |
-| StrongholdStatue (136) | **KerozeneMerlon**: `Fly` (1) | `VIOLET` | - |  |
+| StrongholdStatue (136) | **KerozeneMerlon**: `Fly` (1) | `STONE` | - |  |
 | KerozeneKleever (346) | **KleeverOver**: `Over` (7) | `VIOLET` | - | **Kleever** upside down |
 | KRool (353) | **KRool**: `Wait` (3), `Shoot` (5), `Suck` (3), `Lift` (4), `Lower`, `Slam` (1), `Poke`, `Aim`, `Turn` (6), `Run` (1), `Hit`, `Shock` (3), `Dark` (1), `Angry`, `Fall` (9), `GetUp`, `Tremble` (1), `Fly` (3) | any | - |  |
 | KRool (353) | **KRoolFar**: `Fall` (1) | any | - | far away |
