@@ -6,6 +6,7 @@
 INCLUDE "include/common.inc"
 INCLUDE "dkc2/objects.inc"
 INCLUDE "dkc2/objects_gfx.inc"
+INCLUDE "dkc2/kongs_consts.inc"
 
 SECTION "DKC2 objects bank number", ROMX[$4000], BANK[$8c]
 	db $8c ; rst_farcall restores the bank from here
@@ -829,11 +830,61 @@ Dkc2_AfterThrow::
 	cp KIND_THROWABLE
 	ret nz
 	set_state Dkc2_Thrown
+	field D2_THROW
+	ld a, [hl]
+	cp THROW_CANNONBALL
+	ret nz
+	field D2_B
+	ld a, [hl]
+	or a
+	ret z ; a boss's
+	ld a, [wKongThrowUp]
+	or a
+	ret nz
+	; Cannonballs fly faster and flatter than the first game's barrels: one goes
+	; through several enemies. GBA: Cannonball_StateThrown.
+	set_byte D2_TIMER, 10
+	set_word OBJ_YVEL, 0
+	set_word OBJ_YACCEL, 0
+	set_word OBJ_TARGET_YVEL, $0400
+	set_word OBJ_TARGET_XVEL, 0
+	set_word OBJ_XACCEL, BALL_BRAKE
+	ld de, BALL_SPEED_DIDDY
+	ld a, [wKongs]
+	rrca
+	jr nc, .got_speed
+	ld de, BALL_SPEED_DIXIE
+.got_speed:
+	field OBJ_XVEL + 1
+	bit 7, [hl]
+	jr z, .right
+	xor a
+	sub e
+	ld e, a
+	ld a, 0
+	sbc a, d
+	ld d, a
+.right:
+	ld a, d
+	ld [hld], a
+	ld [hl], e
 	ret
+
+DEF BALL_SPEED_DIDDY EQU $0880
+DEF BALL_SPEED_DIXIE EQU $0600
+DEF BALL_BRAKE       EQU $32
 
 ; Thrown, with the speeds of a thrown barrel (dkc2/kongs_barrels.asm). D2_TIMER
 ; = BARREL_BOUNCES, frames of level flight.
 Dkc2_Thrown::
+	field D2_TIMER
+	ld a, [hl]
+	or a
+	jr z, .fly
+	dec [hl]
+	jr nz, .fly
+	set_word OBJ_YACCEL, $005a
+.fly:
 	rst_farcall Barrel_Fly
 	call Dkc2_CheckThrownContact
 	field OBJ_FLAGS
@@ -883,7 +934,14 @@ Dkc2_Thrown::
 	bit 0, e
 	jr z, .draw
 	set_word OBJ_TARGET_XVEL, 0
-	set_word OBJ_XACCEL, $0014 SCALED
+	field OBJ_XACCEL
+	ld a, [hl]
+	cp BALL_BRAKE
+	jr z, .brakes
+	ld a, $14 SCALED
+	ld [hli], a
+	ld [hl], 0
+.brakes:
 	field OBJ_XVEL
 	ld a, [hli]
 	or [hl]

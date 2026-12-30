@@ -2,6 +2,7 @@
 ; positions are read every frame.
 INCLUDE "include/common.inc"
 INCLUDE "dkc2/objects.inc"
+INCLUDE "dkc2/kongs_consts.inc"
 
 SECTION "DKC2 bananas", ROMX, BANK[$fa]
 DEF BANANAS EQUS "Dkc2_Bananas"
