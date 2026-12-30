@@ -56,7 +56,7 @@ full-size levels.
 | 41 Hook | `Init_Hook` | seen |
 | ropes (zones 5, 7) | `Dkc2_Ropes` | both, up, down and sideways, seen |
 | 61 AnimalCrate | DKC1 AnimalCrate; `Dkc2_AnimalWaits` for Squitter, Rattly, Squawks | seen, all five |
-| 68 InvincibilityBarrel | `Dkc2_TouchInvincibility` | seen, Neeks fall at a touch |
+| 68 InvincibilityBarrel | `Dkc2_TouchInvincibility` | seen, Neeks fall at a touch; taken in Mudhole Marsh, too, at (2974, 113) |
 | 85, 86, 87, 88 Kremkoin, BananaCoin, DkCoin, GoldenFeather | `Dkc2_TouchItem` | in the Lost World's bonus rooms the DK coin is what is won; Kremkoin and feather taken, the others in place; a feather found before is gone, out of a chest come bananas |
 | 95 LevelTarget | `Dkc2_LevelTarget` | prize and end of the level, seen in room 1 |
 | bananas | `Dkc2_Bananas` | seen; hidden ones (15) missing |
@@ -137,7 +137,7 @@ full-size levels.
 | 185 rivals, 189 start light, 190 plus barrel | `objects_rails.asm` | the race of Rickety Race, seen from start to end |
 | 178 gate, 179 tick and cross barrels, 180 light | `objects_rails.asm` | Target Terror, seen: groups 0, 1 and 8 |
 | 59, 60, 77 BreakableWall | as 57 | 59 broken by Rambi's supercharge from (1500, 1618) and with a crate (30), 77 with a barrel (27), 60 with a Kannon's ball (31), seen; below |
-| 9 ExtraLifeBalloon | DKC1's | in place |
+| 9 ExtraLifeBalloon | DKC1's blue one, three lives | taken in Bramble Scramble, seen |
 | 21 ReturnBarrel | DKC1's third way into a level, `Dkc2_Launch` | below, "Ways back"; seen |
 | 79 ExitRoomWarp | `Dkc2_TouchOpenWay` | the ends of Target Terror and Rickety Race, seen |
 | 94 Zinger that flies on | `Init_ZingerFlying` | seen in Bramble Scramble |
@@ -222,7 +222,8 @@ rival. Known: with two carts and a Klank on one line sprites flicker (ten to a l
 
 A Kong sticks to a wall of honey (`Kong_OnRope`) and gets up it by jumping off and steering back. The jump is higher
 than on the GBA (`KONG_HONEY_JUMP`), because in the air he goes only $200 sideways and not $290: Hornet Hole's last
-one would be too far. The walls are boxes in record 251 of a room (`W4_Honey`).
+one and Rambi Rumble's second would be too far for Diddy. Rambi Rumble was played up to Rambi's barrel by each of
+the two alone. The walls are boxes in record 251 of a room (`W4_Honey`).
 
 ## King Zing
 

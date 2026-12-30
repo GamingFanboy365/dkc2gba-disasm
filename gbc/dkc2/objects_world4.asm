@@ -289,11 +289,7 @@ W4_TouchCat::
 	ld a, [wPlayer + PLAYER_ANIMAL]
 	ld hl, wPlayer + PLAYER_HOLD_KIND
 	or [hl]
-	ld hl, wPlayer + PLAYER_BLINK_TIMER
-	or [hl]
-	ld hl, wInvincible
-	or [hl]
-	inc hl
+	ld hl, wPlayer + PLAYER_BLINK_TIMER ; not 0 while he is invincible, either (wInvincible itself outlives the room)
 	or [hl]
 	jr nz, .spiky
 	ld a, [wPlayer + OBJ_CONTACT]
