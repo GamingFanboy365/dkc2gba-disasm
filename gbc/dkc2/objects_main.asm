@@ -1487,6 +1487,36 @@ Dkc2_TouchRedZinger::
 	ld a, [hli]
 	or [hl]
 	jp nz, Dkc2_UseUpObject
+	; Rambi and Rattly bounce on it as on the yellow one, but it stays (GBA: messages $16 and $17)
+	ld a, [wPlayer + PLAYER_ANIMAL]
+	cp ANIMAL_RATTLY
+	jr z, .jumper
+	cp $08 ; Rambi
+	jr nz, .hurt
+.jumper:
+	ld a, [wPlayer + OBJ_CONTACT]
+	rrca
+	jr c, .hurt ; on the ground
+	; more than 4 pixels above it?
+	field OBJ_Y
+	ld a, [wPlayer + OBJ_Y]
+	add a, $04
+	ld e, a
+	ld a, [wPlayer + OBJ_Y + 1]
+	adc a, $00
+	ld d, a
+	ld a, e
+	sub [hl]
+	inc l
+	ld a, d
+	sbc a, [hl]
+	jr nc, .hurt
+	rst_farcall BouncePlayer
+	xor a
+	ld [wPlayer + PLAYER_BOUNCES], a ; no extra lives for it
+	ret
+
+.hurt:
 	rst_farcall HurtPlayer
 	ret
 
