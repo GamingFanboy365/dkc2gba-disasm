@@ -2550,7 +2550,7 @@ Anim_TNTBarrel_Stand::
 	anim_speed 3
 
 Anim_TNTBarrel_Stand_Loop::
-IF DEF(DKC2_LAND2_TNT)
+IF DEF(DKC2_LAND2)
 	anim_frame Frame_Dkc2_TntBarrel_Stand_1
 ELSE
 	anim_frame Frame_TNTBarrel_1
@@ -2560,7 +2560,7 @@ ENDC
 Anim_TNTBarrel_PickUp::
 	anim_hitbox $46
 	anim_speed 3
-IF DEF(DKC2_LAND2_TNT)
+IF DEF(DKC2_LAND2)
 	anim_frame Frame_Dkc2_TntBarrel_Stand_1
 	anim_frame Frame_Dkc2_TntBarrel_PickUp_1
 	anim_frame Frame_Dkc2_TntBarrel_PickUp_2
@@ -2573,7 +2573,7 @@ ELSE
 ENDC
 
 Anim_TNTBarrel_Held::
-IF DEF(DKC2_LAND2_TNT)
+IF DEF(DKC2_LAND2)
 	anim_frame Frame_Dkc2_TntBarrel_Held_1
 ELSE
 	anim_frame Frame_TNTBarrel_5
@@ -2582,7 +2582,7 @@ ENDC
 
 Anim_TNTBarrel_PutDown::
 	anim_speed 3
-IF DEF(DKC2_LAND2_TNT)
+IF DEF(DKC2_LAND2)
 	anim_frame Frame_Dkc2_TntBarrel_Held_1
 	anim_frame Frame_Dkc2_TntBarrel_PickUp_3
 	anim_frame Frame_Dkc2_TntBarrel_PickUp_2
@@ -2595,7 +2595,7 @@ ELSE
 ENDC
 
 Anim_TNTBarrel_PutDown_Loop::
-IF DEF(DKC2_LAND2_TNT)
+IF DEF(DKC2_LAND2)
 	anim_frame Frame_Dkc2_TntBarrel_Stand_1
 ELSE
 	anim_frame Frame_TNTBarrel_1

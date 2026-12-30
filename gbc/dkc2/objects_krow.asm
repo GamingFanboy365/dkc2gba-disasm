@@ -1059,7 +1059,7 @@ Krow_CarryEgg:
 	ret
 
 .claw_x: ; by picture
-IF DEF(DKC2_LAND2_TNT) ; Donkey Kong Land 2's Krow holds them still
+IF DEF(DKC2_LAND2) ; Donkey Kong Land 2's Krow holds them still
 	ds 12, 3
 ELSE
 	db 4, 3, 2, 1, 0, 0, 0, 1, 2, 3, 4, 4
