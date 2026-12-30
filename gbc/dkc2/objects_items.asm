@@ -1211,7 +1211,32 @@ Dkc2_TouchWall::
 	jr .break
 
 .object:
+	ld a, [hld]
+	ld e, [hl]
+	ld d, a
+	ldh a, [hContactMask]
+	cp WALL_CONTACT
+	jr z, .kannonball
+	; Squitter's web and Squawks's egg do nothing to it. GBA: SquitterWeb_HandleContacts
+	ld hl, wObjects + OBJ_KIND
+	add hl, de
+	ld a, [hl]
+	cp KIND_THROWABLE
+	jr nz, .use_up
+	ld hl, wObjects + D2_THROW
+	add hl, de
+	ld a, [hl]
+	cp THROW_WEB
+	ret z
+.use_up:
 	rst_farcall Dkc2_UseUpObject
+	jr .break
+
+	; it bounces off as from the ground's walls. GBA: KannonBall_HandleContacts
+.kannonball:
+	ld hl, wObjects + OBJ_CONTACT
+	add hl, de
+	set 1, [hl]
 .break:
 	ld a, $2b
 	ld [wSFXQueue + 1], a

@@ -53,6 +53,8 @@ ADDED = [
     (17, 41, 0x1000, 275, 2300, (0, -1, -1), "Slime Climb's nets there are 74 pixels apart, which took a jump from the very last pixel"),
     (24, 114, 0x10a0, 7890, 235, (-1, -1, 5), "the second one"),
     (24, 114, 0x10a0, 8068, 205, (-1, -1, 5), "the second one"),
+    # Hornet Hole: 75 pixels from the honey on the ground, where nobody can run up, to the honey on the wall, with a Zinger under it
+    (20, 41, 0x1000, 1246, 1722, (0, -1, -1), "the jump had to begin on the last 7 pixels"),
     # Mudhole Marsh: hooks as at its beginning, where the GBA's Kongs jump all the way
     (24, 41, 0x1000, 3156, 178, (0, -1, -1), "128 pixels"),
     (24, 41, 0x1000, 3316, 196, (0, -1, -1), "112 pixels"),
