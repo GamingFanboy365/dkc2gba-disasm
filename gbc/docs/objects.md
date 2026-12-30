@@ -212,7 +212,10 @@ it, and an interrupt at line 75 changes the scroll register, so that he moves up
 down behind the battlements. His head, his fists and the gaps between the
 battlements are lists of cells with a tile of their own each; a new picture is
 compared with the one that is there and the tiles that differ are sent, at most as
-many as the frame has time for. The engine's own drawing is off (`wWaterState` =
+many as the frame has time for. The sky is the GBA's green, darker, so that he stands
+out, with two of its clouds, flat and at half their size; they move with him. A cell with
+him in it is plain green behind him, as it has one palette. All 512 tiles are taken:
+tiles of the wall and his chest that differ least are made one (`merge`). The engine's own drawing is off (`wWaterState` =
 `WATER_IS_OTHER`: `Water_Tick` calls `Kerozene_UpdateScreen`).
 
 Different from the GBA, because of the smaller screen and the 40 sprites: his

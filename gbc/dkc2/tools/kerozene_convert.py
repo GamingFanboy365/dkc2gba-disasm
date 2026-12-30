@@ -1,7 +1,7 @@
 """Kerozene, the boss of Stronghold Showdown, as background tiles (dkc2/objects_kerozene.asm).
 
 He is as wide as the screen: far more than 40 sprites. So the room's picture is made anew, with him in it. From its top the
-BG map holds ten black rows, 13 rows with his chest and head and nine with the wall; the LCD interrupt puts the first two
+BG map holds ten rows of sky, 13 rows with his chest and head and nine with the wall; the LCD interrupt puts the first two
 parts together above the top of the battlements, so that he can come up behind them. What moves are four pieces, each a list
 of cells of the BG map that have a tile of their own in VRAM: his head, his hands and what is seen between the battlements.
 
@@ -12,6 +12,7 @@ import os
 import sys
 
 import numpy as np
+from PIL import Image, ImageFilter
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import levels_gba  # noqa: E402
@@ -35,17 +36,24 @@ STEP, STEPS = 8, 12                     # pictures of him on the way up: every 8
 # columns of the battlements that would share a tile with what is behind them
 MERLON_EDGES = (56, 64), (88, 96), (104, 112), (136, 144), (152, 160), (184, 192)
 
+SKY = 2, 16, 2                           # the GBA's green, a little darker, so that he stands out
 PALETTES = [
-    ((0, 0, 0), (16, 3, 0), (26, 6, 0), (31, 12, 3)),               # skin before the sky
-    ((0, 0, 0), (16, 5, 0), (24, 19, 1), (29, 29, 3)),              # belly before it
+    (SKY, (13, 2, 0), (26, 6, 0), (31, 12, 3)),                     # skin before the sky
+    (SKY, (16, 5, 0), (24, 19, 1), (29, 29, 3)),                    # belly before it
     ((18, 4, 0), (30, 9, 1), (30, 17, 7), (31, 25, 12)),            # skin in the light
     ((13, 3, 0), (29, 8, 1), (27, 16, 9), (28, 25, 24)),            # teeth and horn
     ((11, 2, 0), (30, 13, 3), (29, 27, 3), (31, 28, 12)),           # belly and eyes
-    ((0, 0, 0), (19, 12, 13), (25, 19, 21), (31, 29, 30)),          # wall
-    ((30, 27, 29), (26, 18, 20), (18, 12, 14), (16, 3, 0)),
-    ((27, 18, 20), (21, 13, 18), (18, 10, 18), (15, 11, 13)),
+    (SKY, (18, 11, 16), (25, 16, 21), (31, 27, 30)),                # wall
+    ((31, 27, 30), (25, 16, 21), (18, 11, 16), (16, 3, 0)),
+    (SKY, (10, 21, 5), (20, 27, 11), (20, 27, 11)),                 # clouds
 ]
 WALL, HIS_IN_WALL = (5, 6), (6, 3)       # palettes of the wall, and a colour in them that is his
+CLOUDS = 7                               # their palette
+# Two clouds of the sky's layer: where they are there, x, y, width, height; how many tiles they get here
+SWOOSH, ARC = (208, 134, 232, 84, 10, 3), (30, 232, 160, 72, 8, 2)
+# where they are in the BG map: row, column, cloud, mirrored. The last two are beside his horn when he is up.
+CLOUDS_AT = [(1, 2, SWOOSH, False), (0, 18, ARC, False), (4, 15, SWOOSH, True), (6, 3, ARC, True), (10, 3, ARC, False),
+             (10, 19, ARC, True)]
 GLOWING, GLOWS = 7, 8                    # palettes with colours of his; steps from these colours to grey light
 WEIGHTS = np.array([2, 4, 3.])
 
@@ -68,6 +76,13 @@ def over(*pictures):
     return out
 
 
+def before_sky(picture):
+    """Its colours, with the sky's green where it has none"""
+    out = picture[..., :3].copy()
+    out[picture[..., 3] == 0] = [round(c * 255 / 31) for c in SKY]
+    return out
+
+
 def layer(room, k, up):
     ly, out = room.layers[k], canvas()
     n = min(H, ly.mask.shape[0] - up)
@@ -78,10 +93,37 @@ def layer(room, k, up):
     return out
 
 
+def cloud(pale, x, y, w, h, columns, rows):
+    """Colours 1 and 2 of palette CLOUDS where the cloud is, flat; without the small ones around it"""
+    size = 8 * columns - 2, 8 * rows - 2
+    c = pale.crop((x, y, x + w, y + h)).filter(ImageFilter.GaussianBlur(3)).resize(size, Image.BICUBIC)
+    c = np.pad(np.array(c).astype(int), 1)
+    c = np.where(c > 150, 2, np.where(c > 85, 1, 0))
+    todo, left = [tuple(np.argwhere(c == 2)[len(np.argwhere(c == 2)) // 2])], np.zeros_like(c)
+    while todo:
+        y, x = todo.pop()
+        if c[y, x] and not left[y, x]:
+            left[y, x] = c[y, x]
+            todo += [(y + 1, x), (y - 1, x), (y, x + 1), (y, x - 1)]
+    return left
+
+
+def sky(room):
+    """The sky of the BG map's rows down to his last one: number of the colour in palette CLOUDS, one byte a pixel"""
+    pale = np.array(room.layers[2].rgb)[:528, :528, 0].astype(int)
+    pale = Image.fromarray(((pale - pale.min()) * 255 // (pale.max() - pale.min())).astype(np.uint8))
+    out = np.zeros((8 * MAP_WALL, W), int)
+    for row, column, which, mirrored in CLOUDS_AT:
+        c = cloud(pale, *which)
+        out[8 * row:8 * row + c.shape[0], 8 * column:8 * column + c.shape[1]] = c[:, ::-1] if mirrored else c
+    return out
+
+
 class Scene:
     def __init__(self, path):
         room = levels_gba.Room(levels_gba.Rom(path), ROOM)
         self.gba, self.cache = sprites_lib.Gba(), {}
+        self.sky = sky(room)
         self.wall = layer(room, 0, 0)
         for a, b in MERLON_EDGES:
             self.wall[100:131, a:b] = 0
@@ -113,7 +155,17 @@ class Scene:
         n = SPLIT - TOP                 # farther down: seen when he is higher than usual, and then he holds on to the wall
         top[n:] = self.chest[SPLIT:SPLIT + len(top) - n]
         low = over(*(() if absent else (np.roll(back, down, 0),)), self.wall, *((self.statues,) if statues else ()), front)
-        return np.concatenate([top, low[SPLIT:BOTTOM]])[..., :3]
+        whole = np.concatenate([top, low[SPLIT:BOTTOM]])
+        out = before_sky(whole)
+        # a cell with him in it has no colours for clouds
+        for y in range(0, n, 8):
+            for x in range(0, W, 8):
+                if not whole[y:y + 8, x:x + 8, 3].any():
+                    out[y:y + 8, x:x + 8] = self.clouds(MAP_BODY * 8 + y, x)
+        return out
+
+    def clouds(self, y, x):
+        return (np.array(PALETTES[CLOUDS]) * 255 / 31).round().astype(int)[self.sky[y:y + 8, x:x + 8]]
 
 
 class Tiles:
@@ -137,7 +189,7 @@ class Tiles:
         return self.known[key]
 
     def number(self, px, p):
-        if not px.any() and not any(PALETTES[p][0]):
+        if not px.any() and PALETTES[p][0] == SKY:
             p = 0
         a, b = px.tobytes(), px[:, ::-1].tobytes()
         if a in self.numbers:
@@ -160,9 +212,39 @@ class Tiles:
         return bytes(out)
 
 
+def merge(cells, t, too_many, keep=()):
+    """Makes `too_many` tiles of the cells (row, column): number fewer. The ones that differ least become one."""
+    def draw(n, p):
+        return t.pal[p][t.data[n]]
+
+    uses = {}
+    for v in cells.values():
+        uses.setdefault(v & 0xFFF, []).append(v >> 12 & 7)
+    found = []
+    for a in uses:
+        for b in uses:
+            if a != b and a not in keep and uses[a][0] == uses[b][0]:
+                for mirrored in (0, 0x8000):
+                    p = uses[a][0]
+                    o = draw(b, p)[:, ::-1] if mirrored else draw(b, p)
+                    found.append((len(uses[a]) * float(((draw(a, p) - o) ** 2 * WEIGHTS).sum()), a, b, mirrored))
+    gone, kept = {}, set()
+    for error, a, b, mirrored in sorted(found):
+        if len(gone) >= too_many:
+            break
+        if a not in gone and b not in gone and a not in kept:
+            gone[a] = b, mirrored
+            kept.add(b)
+    for k, v in cells.items():
+        if v & 0xFFF in gone:
+            b, mirrored = gone[v & 0xFFF]
+            cells[k] = b | v & 0xF000 ^ mirrored
+    return len(gone)
+
+
 def make(path):
     s, t = Scene(path), Tiles()
-    t.number(np.zeros((8, 8), int), 0)  # tile 0 is black
+    t.number(np.zeros((8, 8), int), 0)  # tile 0 is the sky
     names, scenes = [], []
 
     def scene(name, *a, **k):
@@ -198,8 +280,15 @@ def main(path, out, picture=None):
     s, t, heads, scenes, names, pieces = make(path)
     own = {k for _, cells, _ in pieces for k in cells}
     base = scenes[names.index("STATUE_GONE")]
-    # the tiles that stay come first, so that a tile's number is also its place in VRAM: odd ones in VRAM bank 1
-    first = dict.fromkeys([0] + [int(base[r, c]) & 0xFFF for r in range(ROWS) for c in range(32) if (r, c) not in own])
+    # what stays: the sky over him, and the cells that no piece has
+    above = {(r - MAP_BODY, c): t.add(s.clouds(r * 8, c * 8)) for r in range(MAP_BODY) for c in range(32)}
+    still = {(r, c): int(base[r, c]) for r in range(ROWS) for c in range(32) if (r, c) not in own}
+    clouds = {v & 0xFFF for v in [*above.values(), *still.values()] if v >> 12 & 7 in (0, CLOUDS)}
+    still.update(above)
+    count = len({v & 0xFFF for v in still.values()} | {0})
+    merged = merge(still, t, max(0, count + len(own) - 512), clouds)
+    # these tiles come first, so that a tile's number is also its place in VRAM: odd ones in VRAM bank 1
+    first = dict.fromkeys([0] + [v & 0xFFF for v in still.values()])
     order = {n: i for i, n in enumerate([*first, *(n for n in range(len(t.data)) if n not in first)])}
     t.data = [t.data[n] for n in order]
     renumber = np.vectorize(lambda v: order[int(v) & 0xFFF] | int(v) & 0xF000)
@@ -209,13 +298,10 @@ def main(path, out, picture=None):
 
     # the BG map as it is before the fight, and the cells of the pieces
     numbers, attributes = np.zeros((32, 32), np.uint8), np.zeros((32, 32), np.uint8)
-    for r in range(ROWS):
-        row = r + MAP_BODY
-        for c in range(32):
-            if (r, c) not in own:
-                v = int(renumber(base[r, c]))
-                numbers[row, c] = (v & 0xFFF) >> 1
-                attributes[row, c] = v >> 12 & 7 | (v & 1) << 3 | v >> 15 << 5
+    for (r, c), v in still.items():
+        v = int(renumber(v))
+        numbers[r + MAP_BODY, c] = (v & 0xFFF) >> 1
+        attributes[r + MAP_BODY, c] = v >> 12 & 7 | (v & 1) << 3 | v >> 15 << 5
     place = len(first)
     groups = [bytearray(3 * 256), bytearray(3 * 256)]
     text = ["; made by dkc2/tools/kerozene_convert.py", ""]
@@ -265,7 +351,7 @@ def main(path, out, picture=None):
             colours = []
             for k, c in enumerate(p):
                 grey = max(c), max(c) * 27 // 32, max(c) * 26 // 32
-                if n not in WALL or (n, k) == HIS_IN_WALL:
+                if c != SKY and (n not in WALL or (n, k) == HIS_IN_WALL):
                     c = [round(v + (w - v) * i / GLOWS) for v, w in zip(c, grey)]
                 colours += map(str, c)
             text.append("\trgb " + ", ".join(colours))
@@ -286,23 +372,27 @@ def main(path, out, picture=None):
             open(os.path.join(out, "kerozene_%02x.bin" % (FIRST_BANK + i)), "wb").write(b)
             f.write('SECTION "DKC2 Kerozene tiles %d", ROMX[$4000], BANK[$1%02x]\n\tINCBIN "build/gen/objects/kerozene_%02x.bin"\n'
                     % (i, FIRST_BANK + i, FIRST_BANK + i))
-    print("kerozene: %d tiles, %d places in VRAM (%d of them stay), %d banks" % (len(t.data), places, len(first), len(banks)))
+    print("kerozene: %d tiles, %d places in VRAM (%d of them stay, %d merged), %d banks" % (
+        len(t.data), places, len(first), merged, len(banks)))
     if picture:
-        show(t, [heads[0]] + [scenes[i] for i in (0, 3, 6, 7, 12, 17, 18, 20, 23, 30, 31, 33, 40, 50)], order, picture)
+        show(t, still, [heads[0]] + [scenes[i] for i in (0, 3, 6, 7, 12, 17, 18, 20, 23, 30, 31, 33, 40, 50)], order, picture)
 
 
-def show(t, pictures, order, path):
-    from PIL import Image
+def show(t, still, pictures, order, path):
+    def cell(v):
+        px = t.data[order[int(v) & 0xFFF]]
+        return t.pal[int(v) >> 12 & 7][px[:, ::-1] if int(v) & 0x8000 else px]
 
-    def draw(cells):
-        out = np.zeros((ROWS * 8, W, 3), np.uint8)
-        for y in range(ROWS):
-            for x in range(32):
-                v = int(cells[y, x])
-                px = t.data[order[v & 0xFFF]]
-                out[y * 8:y * 8 + 8, x * 8:x * 8 + 8] = t.pal[v >> 12 & 7][px[:, ::-1] if v & 0x8000 else px]
-        return np.concatenate([out[:SPLIT - TOP], out[BODY_ROWS * 8:]])
-    Image.fromarray(np.vstack([np.hstack([draw(c) for c in pictures[i:i + 5]]) for i in range(0, 15, 5)])).save(path)
+    def draw(cells, down=False):
+        out = np.zeros(((MAP_BODY + ROWS) * 8, W, 3), np.uint8)
+        for r in range(-MAP_BODY, ROWS):
+            for c in range(32):
+                y = (r + MAP_BODY) * 8
+                out[y:y + 8, c * 8:c * 8 + 8] = cell(still.get((r, c), cells[r, c] if r >= 0 else 0))
+        top = 0 if down else MAP_BODY * 8
+        return np.concatenate([out[top:top + SPLIT - TOP], out[MAP_WALL * 8:]])
+    pictures = [draw(c, i == 10) for i, c in enumerate(pictures)]      # the eleventh with him gone
+    Image.fromarray(np.vstack([np.hstack(pictures[i:i + 5]) for i in range(0, 15, 5)])).save(path)
 
 
 if __name__ == "__main__":
