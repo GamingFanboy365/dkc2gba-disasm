@@ -473,6 +473,10 @@ climb 27 high. `objects_fair.py` lists every change:
   before it.
 - A Klobber wakes at 96 pixels instead of 128, and Klinger only slides down
   while he can be seen.
+- Klobber Karnage's first pit (648-745) wants a jump out of a roll.
+- In Fiery Furnace the last barrel that is steered runs out of time 20 pixels before the island, as on the GBA: who
+  keeps to the right all the way and only goes up and down between the Zingers comes down on the Flitter at
+  the island's edge, and on from there.
 - The Zinger in room 73 that the chests break on hangs 30 pixels lower, and room
   71 has 45 seconds instead of 35: these Kongs climb sideways more slowly. For the same
   reason Chain Link Chamber's room 140 has 26 instead of 20.
