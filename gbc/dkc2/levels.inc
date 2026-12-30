@@ -93,14 +93,18 @@ DEF wRoomLight     EQU wWaterCool ; it is light for so many frames more: Glimmer
 DEF WATER_IS_LIGHT EQU $feff
 ; wWaterState, if the room is drawn by code of its own (Kerozene_UpdateScreen):
 DEF WATER_IS_OTHER EQU $ff
+; For the rooms where a floor rises (levels_floor.asm): wRoomWater, and with its high byte wWaterState
+DEF WATER_IS_FLOOR EQU $fe00
+DEF FLOOR_PLACES   EQU 40  ; tiles of its picture
+DEF FLOOR_PLACE    EQU 256 - FLOOR_PLACES ; the first one's place in VRAM bank 0
 DEF wWaterBlend    EQU $c369 ; (2 bytes) 0 = hot, it hurts; 256 = cool
 DEF wWaterShade    EQU $c36b ; which of the palettes is loaded, $ff = none yet
 DEF wWaterInside   EQU $c36c ; not 0: the player is in the water. For the splash
 DEF wWaterSoundTimer EQU $c36d ; frames until the sound of moving water starts again
 
 ; $c0d0-$c0ff is not used by the first game either
-DEF wFloorY        EQU $c0d0 ; (2 bytes) Castle Crush: line of the room where the top of the rising floor is, $7fff = none. The
-                             ; object writes it every frame; the levels part draws the floor and holds the view above it
+DEF wFloorY        EQU $c0d0 ; (2 bytes) Castle Crush: line of the room on which one stands on the rising floor, $7fff = none. The
+                             ; object writes it every frame; levels_floor.asm draws the floor and holds the view above it
 DEF wWaterFrozen   EQU $c0d2 ; 1 = the water's surface is solid ground (Clapper's Cavern while wWaterCool lasts)
 DEF wWaterSnapjaw  EQU $c0d3 ; the last trigger of the water that was used calls the Snapjaw (its bit 6): 1 = he is to come
 ; For the map (levels_rom0.inc):
@@ -112,7 +116,9 @@ DEF wMapRomBank    EQU $c0d9 ; 0 = the map layers are in WRAM banks 1-3; else in
 DEF wTerrainBankNow EQU $c0da ; bank of the terrain types of the column that an object is in
 DEF wThorns        EQU $c0db ; what the player has touched since the last frame: bit 0 thorns he is on, bit 1 thorns at a wall or ceiling
 DEF THORNS         EQU $40 ; bit of a slope in the terrain types: brambles, thorns or spikes
-; $c0dc-$c0df are kept for the levels, too
+DEF wLineIsGround  EQU $c0dc ; Floor_UnderObject: 1 = wFloorY is ground, 2 = the water's surface is
+DEF wFloorScroll   EQU $c0dd ; rSCY for the picture of a rising floor
+; $c0de belongs to levels_floor.asm, $c0df is kept for the levels, too
 ; $c458-$c45b were wMapRowDest and wMapColumnDest
 DEF wShownPointer  EQU $c458 ; (2 bytes) WalkCells: where in wShownTiles it began
 DEF wWalkTotal     EQU $c45a ; how many cells it was to do

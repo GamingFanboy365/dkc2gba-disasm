@@ -15,7 +15,13 @@ WriteScrollEdges::
 	ld hl, wEdgeRowY
 	and [hl]
 	inc a
-	jr z, .in_time
+	jr nz, .wait_vblank
+	; a rising floor (levels_floor.asm) has another position than the room, which must not be lost while it is drawn. In
+	; other rooms the two may be alike by chance: that costs a frame, and only when the frame is late
+	ldh a, [rSCY]
+	ld hl, wFloorScroll
+	cp [hl]
+	jr nz, .in_time
 .wait_vblank:
 	ldh a, [rLY]
 	sub $90
@@ -1090,6 +1096,13 @@ IF DEF(LEVELS_8MIB)
 ; The end of GetTerrainUnderObject; there is no more room next to it
 EndTerrainUnderObject::
 	low_half
+	ld a, [wLineIsGround]
+	or a
+	jr z, .end
+	ld a, WATER_BANK
+	ld [rROMB0], a
+	call Floor_UnderObject
+.end:
 	pop af
 	ld [rROMB0], a
 	ret

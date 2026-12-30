@@ -611,8 +611,56 @@ def galleon(colour, step):
     return tuple((x * (HEAT_STEPS - step) + y * step) // HEAT_STEPS for x, y in zip(a, b))
 
 
+# The floor of Castle Crush, which rises (levels_floor.asm): layer map 203 of the GBA rooms, a picture that repeats every 64
+# pixels. Things stand on its line 32; what is above that is only seen behind the walls there, and is left out.
+FLOOR_ROOMS = 35, 136, 137
+FLOOR_MAP = 203
+FLOOR_LINES = 32, 72
+
+
+def floor_picture():
+    """Its tiles (n, 64, 3) row by row in steps of 0-31, their palettes (3, 4, 3) and the palette of each: the strip on top has the
+    first, since the others are loaded while it is drawn. The first colour of a palette is the rarest: sprites show through it."""
+    layer = next(x for x in Room(Rom(), FLOOR_ROOMS[0]).layers if x.map == FLOOR_MAP)
+    a, b = FLOOR_LINES
+    tiles = (layer.rgb[a:b, :64] / 255 * 31).reshape(-1, 8, 8, 8, 3).transpose(0, 2, 1, 3, 4).reshape(-1, 64, 3)
+    seen = tiles.astype(np.float32) @ picture.SEE
+    of = np.repeat([0, 1], [8, len(tiles) - 8])
+    blue = tiles[8:, :, 2].mean(1) - tiles[8:, :, 0].mean(1)
+    of[8:][blue.argsort()[-6:]] = 2         # the iron rings
+    for _ in range(12):
+        pals = []
+        for k in range(3):
+            px = seen[of == k].reshape(-1, 3)
+            start = px[np.argsort(px[:, 0])[np.linspace(0, len(px) - 1, 6).astype(int)[1:5]]]
+            pals.append(picture.four_colours(px, np.ones(len(px)), start, 12))
+        pals = np.array(pals, np.float32)
+        of[8:] = 1 + picture.cost_of(seen[8:], pals[1:])[0].argmin(1)
+    whole = np.clip(np.round(pals @ picture.UNSEE), 0, 31).astype(int)
+    idx = np.stack([picture.nearest(t, (whole[k] @ picture.SEE).astype(np.float32))[0] for t, k in zip(seen, of)])
+    for k in range(3):
+        order = np.argsort(np.bincount(idx[of == k].ravel(), minlength=4))
+        idx[of == k] = np.argsort(order)[idx[of == k]]
+        whole[k] = whole[k][order]
+    return whole, of, idx
+
+
+def write_floor(out):
+    whole, of, idx = floor_picture()
+    bits = np.unpackbits(idx.astype(np.uint8)[..., None], axis=-1)[..., -2:].reshape(-1, 8, 8, 2)
+    open(os.path.join(out, "levels_floor.bin"), "wb").write(np.packbits(bits.transpose(0, 1, 3, 2)[:, :, ::-1], axis=-1).tobytes())
+    with open(os.path.join(out, "levels_floor.inc"), "w") as f:
+        f.write("DEF FLOOR_TILES EQU %d\nMACRO floor_palettes ; of its tiles, in rows of 8\n" % len(of))
+        for row in of.reshape(-1, 8):
+            f.write("\tdb %s\n" % ", ".join(map(str, row)))
+        f.write("ENDM\n")
+    return whole
+
+
 def water_colours(room, pals):
-    """The palettes as they are, and as they are under water"""
+    """The palettes as they are, and as they are under water. Where the floor rises, its own are first in the second set."""
+    if room.number in FLOOR_ROOMS:
+        return pals, np.concatenate([floor_picture()[0], pals[3:]])
     if room.palette_id == GALLEON_PALETTE:
         return [[galleon(c, 0) for c in p] for p in pals], [[galleon(c, 0) for c in p] for p in pals]
     below = {HOT_PALETTE: lambda c: heated(c, 0), SLIME_PALETTE: lambda c: tinted(c, SLIME_WATER)}
@@ -732,7 +780,7 @@ def lay_out(out, groups, levels):
                 (map_bank & 255,) + tuple(0x4000 + map_at + sum(map(len, layers[:k])) for k in range(3))))
         water, light = lv.water(), lv.room.palette_id == GALLEON_PALETTE
         text.append("\tdw %s ; water\n\tdb %d ; columns whose terrain is in the bank after the other's\n" % (
-            "DKC2_Water" + name if water or light else "0", lv.split))
+            "WATER_IS_FLOOR" if lv.n in FLOOR_ROOMS else "DKC2_Water" + name if water or light else "0", lv.split))
         text.append("\tds align[4]\nDKC2_CameraRegions%s::" % name)
         for k, (l, r, t, b) in enumerate(lv.regions):
             link = ["DKC2_CameraRegions%s + $%x" % (name, 16 * j + 3) if 0 <= j < len(lv.regions) else "0"
@@ -781,6 +829,7 @@ def lay_out(out, groups, levels):
     open(os.path.join(out, "levels_rooms.inc"), "w").write("\n".join(text))
     open(os.path.join(out, "levels_palettes.inc"), "w").write("\n".join(colours))
     open(os.path.join(out, "levels_water.inc"), "w").write("\n".join(waters))
+    write_floor(out)
     for run in space.used():
         print("banks $%02x-: %.1f of %d used" % run)
 

@@ -120,6 +120,7 @@ ENDC
 	ld [wWaterState], a
 	ld [wWaterOn], a
 	ld [wThorns], a
+	ld [wLineIsGround], a
 	ld [wBubbleLine], a
 	ld hl, wFloorY + 3              ; wWaterSnapjaw, wWaterFrozen
 	ld [hld], a
@@ -160,7 +161,16 @@ InitWindow::
 	dec a
 	ld [hli], a
 	ld [hli], a
-	inc a
+	ld a, [wRoomWater + 1]
+	cp HIGH(WATER_IS_FLOOR)
+	jr nz, .all_free
+	dec l
+	dec l
+	ld [hl], 255 - FLOOR_PLACES     ; the others are for the floor's picture: levels_floor.asm
+	inc l
+	inc l
+.all_free:
+	xor a
 	ld [hli], a
 	ld [hli], a
 	ld [hli], a

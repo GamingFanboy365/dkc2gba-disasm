@@ -58,7 +58,7 @@ DEF KZ_NO_PICTURE EQU $ff
 ; What an own level has here (snowflakes) is free: a little code, because bank 0
 ; is full, and the variables.
 Kerozene_RamCode:
-LOAD "DKC2 Kerozene RAM code", WRAM0[$c480]
+LOAD UNION "DKC2 room RAM code", WRAM0[$c480]
 wKzLCD:
 	push af
 	ldh a, [rLYC]

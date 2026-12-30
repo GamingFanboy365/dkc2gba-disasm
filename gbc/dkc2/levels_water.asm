@@ -36,6 +36,15 @@ Level_Tick::
 	ld a, [wRoomWater + 1]
 	or a
 	call nz, Water_Tick
+	; under water a Kong always swims. Without this he would walk on there after he has jumped off an enemy's head
+	ld a, [wLevelKind]
+	and $0f
+	cp WATER_KIND
+	jr nz, .on_land
+	ld a, [wPlayer + PLAYER_ANIMAL]
+	or a
+	call z, Water_UpdatePlayer.on_foot
+.on_land:
 	; the GBA's PlayerKong_HandleContacts: thorns hurt, but who hangs on Squawks may come down on them. Not who is Squawks
 	ld hl, wThorns
 	ld a, [hl]
@@ -69,7 +78,9 @@ Water_Tick::
 	jp z, Water_Start
 	inc a ; WATER_IS_OTHER
 	jr z, .other
-	sub 2
+	inc a ; WATER_IS_FLOOR
+	jp z, Floor_Tick
+	sub 3
 	jp nz, Water_Light
 	call Water_CheckTrigger
 	call Water_Move
@@ -88,7 +99,14 @@ Water_Tick::
 
 ; The height at the start is that of the entry point nearest to the Kong
 Water_Start:
-	inc a
+	ld a, [wRoomWater + 1]
+	cp HIGH(WATER_IS_FLOOR)
+	jr nz, .is_water
+	ld [wWaterState], a
+	jp Floor_Start
+
+.is_water:
+	ld a, $01
 	ld [wWaterState], a
 	ld a, [wRoomWater]
 	ld l, a
@@ -523,11 +541,14 @@ Water_FindLine:
 
 
 Water_StartInterrupt:
+	ld bc, Water_LCDInterrupt
+; bc = the routine
+Water_StartOwnInterrupt::
 	di
 	ld hl, wLCDTrampoline + 1
-	ld a, LOW(Water_LCDInterrupt)
+	ld a, c
 	ld [hli], a
-	ld [hl], HIGH(Water_LCDInterrupt)
+	ld [hl], b
 	ld a, WATER_RESET_LINE
 	ldh [rLYC], a
 	ld a, $40 ; interrupt at rLYC
@@ -547,6 +568,10 @@ Water_LeaveScreen::
 	xor a
 	ldh [rSTAT], a
 	ld [wWaterOn], a
+	ldh a, [rLCDC]
+	res 3, a ; levels_floor.asm
+	ldh [rLCDC], a
+	xor a
 	ld hl, wBGPalettesOut
 	ld bc, $0100
 	jp FillMemory
