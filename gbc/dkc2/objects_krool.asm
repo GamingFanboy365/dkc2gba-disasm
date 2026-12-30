@@ -17,6 +17,7 @@ DEF KORE_GROUND   EQU 143
 DEF KROOL_LEFT    EQU 99  ; running, he begins to stop here
 DEF KROOL_RIGHT   EQU 300
 DEF KROOL_NEAR    EQU 39  ; so near he strikes when he draws in air
+DEF KROOL_ROOM    EQU 480 ; both rooms are so wide
 DEF KROOL_OUT     EQU 470 ; through the wall
 DEF KORE_WATER_X  EQU 240 ; where he comes down in the end
 DEF KORE_WATER_Y  EQU 67
@@ -695,17 +696,44 @@ KRool_MoveCamera:
 .watch:
 	ld a, 80
 	ld [wCameraPlayerX], a
+	; the shift is added to where the view stands by itself, and that is never past the
+	; room's ends
 	field KR_X
-	ld a, [wPlayer + OBJ_X]
-	ld e, a
 	ld a, [hli]
-	sub e
-	ld [wCameraShiftX], a
+	ld h, [hl]
+	ld l, a
+	call .view
+	push hl
+	ld a, [wPlayer + OBJ_X]
+	ld l, a
 	ld a, [wPlayer + OBJ_X + 1]
-	ld e, a
-	ld a, [hl]
-	sbc a, e
+	ld h, a
+	call .view
+	pop de
+	ld a, e
+	sub l
+	ld [wCameraShiftX], a
+	ld a, d
+	sbc a, h
 	ld [wCameraShiftX + 1], a
+	ret
+
+; hl = the view's left edge with hl in its middle
+.view:
+	ld de, -80
+	add hl, de
+	bit 7, h
+	jr z, .not_left
+	ld hl, 0
+.not_left:
+	ld de, -(KROOL_ROOM - 160)
+	add hl, de
+	bit 7, h
+	jr nz, .not_right
+	ld hl, 0
+.not_right:
+	ld de, KROOL_ROOM - 160
+	add hl, de
 	ret
 
 KRool_StopWatching:
@@ -3212,7 +3240,7 @@ KRool_KnockedOut:
 	push bc
 	rst_farcall Dkc2_SpawnKudgelPrize
 	pop bc
-	jp DeleteObject
+	jp DeleteObjectForGood ; or he would be back when his place comes into view
 
 ; ---------------------------------------------------------------------------
 ; Krocodile Kore: up out of the picture, and far away into the lagoon.
@@ -3300,4 +3328,4 @@ KRool_FallsInWater:
 	push bc
 	rst_farcall Dkc2_EndBossLevel
 	pop bc
-	jp DeleteObject
+	jp DeleteObjectForGood ; or he would be back when his place comes into view
