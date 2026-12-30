@@ -3,6 +3,7 @@
 INCLUDE "include/common.inc"
 INCLUDE "dkc2/objects.inc"
 INCLUDE "dkc2/objects_gfx.inc"
+INCLUDE "dkc2/kongs_consts.inc"
 
 SECTION "DKC2 items bank number", ROMX[$4000], BANK[$8d]
 	db $8d ; rst_farcall restores the bank from here
@@ -1181,9 +1182,15 @@ Dkc2_TouchWall::
 	ld a, [hli]
 	or [hl]
 	jr nz, .object
+	; Rambi only with his supercharge. GBA: PlayerKong_ReadContacts, group $18
 	ld a, [wPlayer + PLAYER_ANIMAL]
-	or a
-	ret z
+	cp $28 ; Enguarde
+	jr z, .break
+	cp $08
+	ret nz
+	ld a, [wRambiCharge]
+	rlca
+	ret nc
 	jr .break
 
 .object:

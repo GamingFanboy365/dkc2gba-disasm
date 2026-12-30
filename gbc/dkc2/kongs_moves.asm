@@ -917,7 +917,7 @@ Kong_StartRoll:
 	ld [wKongRollCap + 1], a
 	kong_state Player_Roll
 	kong_anim KANIM_ROLL | $80
-	dkc2_sfx CARTWHEEL
+	call Kong_RollSound
 Kong_Roll::
 	call Kong_JumpPressed
 	jr z, .no_jump
@@ -1124,7 +1124,12 @@ Kong_RollHit::
 	ld [hl], a
 .fast_enough:
 	kong_anim KANIM_ROLL | $80
-	dkc2_sfx CARTWHEEL
+; Dixie's twirl swishes. Diddy's cartwheel makes no sound, as in the first game.
+Kong_RollSound:
+	ld a, [wKongs]
+	rrca
+	ret nc
+	dkc2_sfx TWIRL
 	ret
 
 ; ---------------------------------------------------------------------------

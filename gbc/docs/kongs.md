@@ -81,8 +81,10 @@ They come from the player states of bank $09 and from the GBA disassembly's
 - **Weight.** Both Kongs are light: what Donkey Kong alone could defeat by
   jumping on it throws both back.
 - **Hand slap.** Gone; DOWN only crouches.
+- **Cartwheel.** Diddy's pictures change every 5 frames and it makes no sound, both as in the first game (compared frame by
+  frame in Jungle Hijinxs).
 - **Sounds.** `JUMP` in `Player_Jump` and for the jump with the partner,
-  `CARTWHEEL` at the start of a roll and after each hit, `SPIN` again every 19
+  `TWIRL` at the start of Dixie's roll and after each hit, `SPIN` again every 19
   frames, `TEAM_UP` when the partner comes, `THROW` when he is let go.
 
 ## Measured

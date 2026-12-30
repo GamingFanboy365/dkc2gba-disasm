@@ -3,7 +3,8 @@
 ; becomes the animal, and himself again at the sign.
 ;
 ; Buttons: A jump, or flap; B faster, and shoot; SELECT what R does on the GBA
-; (Squitter's web to stand on, Rattly's high jump); DOWN + SELECT get off.
+; (Squitter's web to stand on, Rattly's high jump, Rambi's supercharge). No button
+; makes him a Kong again; only the sign does.
 INCLUDE "include/common.inc"
 INCLUDE "dkc2/objects.inc"
 INCLUDE "dkc2/objects_gfx.inc"
@@ -198,23 +199,6 @@ AnimalEntrances:
 	animal_entrance ANIMAL_RATTLY, DKC2_Entrance_Room050_Start
 	db 0
 
-; Carry: DOWN + SELECT, and the Kong is on foot again.
-Dkc2_AnimalGetsOff:
-	ld a, [wKongs]
-	bit KONGS_FORM_BIT, a
-	ret nz ; no carry
-	ldh a, [hJoyPressed]
-	and $04
-	ret z
-	ldh a, [hJoyHeld]
-	and $80
-	ret z
-	ld a, $1e
-	ld [wSFXQueue + 1], a
-	rst_farcall Player_LeaveAnimal
-	scf
-	ret
-
 ; Plays script de as number a, unless it does.
 Dkc2_AnimalAnim:
 	ld hl, wPlayer + OBJ_ANIM_FLAGS
@@ -283,8 +267,6 @@ Dkc2_SquitterJump::
 	jr Dkc2_AnimalAnim
 
 Dkc2_Squitter::
-	call Dkc2_AnimalGetsOff
-	ret c
 	call Dkc2_SquitterShoots
 	ld de, $0260
 	call Dkc2_AnimalSteer
@@ -657,8 +639,6 @@ Dkc2_RattlyLeaps:
 	jp Dkc2_AnimalAnim
 
 Dkc2_Rattly::
-	call Dkc2_AnimalGetsOff
-	ret c
 	ld a, [wPlayer + OBJ_CONTACT]
 	rrca
 	jr c, .lands
@@ -784,11 +764,186 @@ Dkc2_Rattly::
 
 
 ; ---------------------------------------------------------------------------
+; Rambi's supercharge; all else about him is the first game's (PlayerRambi).
+; SELECT held: he runs on the spot. Let go after RAMBI_CHARGED frames he storms
+; ahead until he meets a wall or the other direction is pressed, also over a jump.
+; Breakable walls give way only to this (Dkc2_TouchWall).
+; GBA: Diddy_StateRambiChargeUp, _StateRambiCharge, _StateRambiChargeJump.
+; Donkey Kong Land 2: RambiChargeUp, RambiChargeSpeed; the time is from there.
+DEF RAMBI_CHARGED     EQU 51
+DEF RAMBI_RUNS        EQU $80
+DEF RAMBI_CHARGE_XVEL EQU $0380
+
+; For PlayerRambi, which goes on by itself if wRambiCharge is 0 then
+Rambi_Charge::
+	call Rambi_IsCharging
+	jr c, .runs
+	ldh a, [hJoyHeld]
+	bit 2, a
+	jr z, .let_go
+	ld a, [wPlayer + OBJ_CONTACT]
+	rrca
+	jr nc, .stop
+	ld a, [wPlayer + OBJ_ANIM_FLAGS]
+	cp $83 ; his butt with the horn
+	jr z, .stop
+	ld a, [hl]
+	cp RAMBI_CHARGED
+	jr nc, .full
+	inc [hl]
+.full:
+	ld de, 0
+	call Rambi_SetTarget
+	jr Rambi_Gallop
+
+.let_go:
+	ld a, [hl]
+	cp RAMBI_CHARGED
+	jr c, .stop
+	ld [hl], RAMBI_RUNS
+	ld a, $64
+	ld [wSFXQueue + 1], a
+	jr .go_on
+
+.stop:
+	ld [hl], 0
+	ret
+
+.runs:
+	call Rambi_MeetsWall
+	jr c, Rambi_HitsWall
+	call Rambi_HeldBack
+	jr c, .stop
+	; up a slope that is too steep to walk
+	ld a, [wPlayer + OBJ_TERRAIN_B]
+	ld e, a
+	and $07
+	cp $06
+	jr c, .check_jump
+	ld a, [wPlayer + OBJ_OAM_ATTR]
+	rrca
+	rrca
+	xor e ; bit 3: rises to the left
+	bit 3, a
+	jr z, .stop
+	jr .go_on
+
+.check_jump:
+	call Dkc2_AnimalJumps
+	jr nc, .go_on
+	ld a, $68
+	ld [wSFXQueue + 1], a
+	rst_farcall PlayerRambi_Jump
+	ret
+
+.go_on:
+	call Rambi_Storm
+	; fall through
+
+; The gallop: the first game has this script, twice as fast as his walk, but
+; plays it nowhere
+Rambi_Gallop:
+	ld a, $02
+	ld de, Anim_Unused_3
+	call Dkc2_AnimalAnim
+	ld a, [wFrameCounter]
+	and $07
+	ret nz
+	ld a, $60
+	ld [wSFXQueue + 3], a
+	ret
+
+Rambi_HitsWall:
+	xor a
+	ld [wRambiCharge], a
+	ld hl, wPlayer + OBJ_XVEL
+	ld [hli], a
+	ld [hl], a
+	ld a, $5a
+	ld [wSFXQueue + 3], a
+	ret
+
+; For PlayerRambi_InAir
+Rambi_SteerInAir::
+	call Rambi_IsCharging
+	jr nc, .steer
+	call Rambi_MeetsWall
+	jr c, Rambi_HitsWall
+	call Rambi_HeldBack
+	jr nc, Rambi_Storm
+	xor a
+	ld [wRambiCharge], a
+.steer:
+	ld de, $0200
+	rst_farcall Player_SteerX
+	ret
+
+; At full speed at once
+Rambi_Storm:
+	ld de, RAMBI_CHARGE_XVEL
+	ld a, [wPlayer + OBJ_OAM_ATTR]
+	bit 5, a
+	jr z, .got_speed
+	ld de, -RAMBI_CHARGE_XVEL
+.got_speed:
+	ld hl, wPlayer + OBJ_XVEL
+	ld a, e
+	ld [hli], a
+	ld [hl], d
+Rambi_SetTarget:
+	ld hl, wPlayer + OBJ_TARGET_XVEL
+	ld a, e
+	ld [hli], a
+	ld [hl], d
+	ret
+
+; hl = wRambiCharge, carry = he storms. Whatever took him out of it (a hit, a cannon,
+; another room) ends it: then some frames are missing.
+Rambi_IsCharging:
+	ld hl, wRambiFrame
+	ld a, [wFrameCounter]
+	ld e, a
+	sub [hl]
+	ld [hl], e
+	ld hl, wRambiCharge
+	cp 8
+	jr c, .goes_on
+	ld [hl], 0
+.goes_on:
+	ld a, [hl]
+	rlca
+	ret
+
+; Carry = there is a wall
+Rambi_MeetsWall:
+	ld a, [wPlayer + OBJ_CONTACT]
+	rrca
+	rrca
+	ret
+
+; Carry = the other direction is held
+Rambi_HeldBack:
+	ldh a, [hJoyHeld]
+	ld e, a
+	ld a, [wPlayer + OBJ_OAM_ATTR]
+	bit 5, a
+	ld a, e
+	jr z, .right
+	swap a ; bit 4 to bit 0
+	rrca
+	ret
+
+.right:
+	swap a ; bit 5 to bit 1
+	rrca
+	rrca
+	ret
+
+
+; ---------------------------------------------------------------------------
 ; Squawks. GBA: Diddy_StateSquawks with class $19.
 
 Dkc2_Squawks::
-	call Dkc2_AnimalGetsOff
-	ret c
 	ldh a, [hJoyHeld]
 	bit 1, a
 	ld de, $0240
@@ -860,6 +1015,12 @@ Dkc2_Squawks::
 	bit 1, a
 	ret z
 	ld [hl], 20
+	ld hl, wPlayer + OBJ_ANIM
+	ld [hl], LOW(OBJGFX_SQUAWKS_SHOOT)
+	inc l
+	ld [hl], HIGH(OBJGFX_SQUAWKS_SHOOT)
+	xor a
+	ld [wPlayer + OBJ_ANIM_TIMER], a
 	ld hl, ObjInit_SquawksEgg
 	jp Dkc2_SquitterShoots.shoot
 

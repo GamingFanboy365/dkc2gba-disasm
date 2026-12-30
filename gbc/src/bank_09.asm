@@ -2626,12 +2626,20 @@ ObjInit_PlayerRambi::
 	obj_end
 
 PlayerRambi::
+IF DEF(DKC2)
+	rst_farcall Rambi_Charge ; SELECT; it never makes him a Kong again
+	ld a, [wRambiCharge]
+	or a
+	jp nz, .update
+	ds 14 - 11, $00
+ELSE
 	ld a, [wLevelKind]
 	and $70
 	jr nz, .check_b
 	ldh a, [hJoyPressed]
 	bit 2, a
 	jp nz, .dismount
+ENDC
 .check_b:
 	ldh a, [hJoyHeld]
 	bit 1, a
@@ -2802,8 +2810,13 @@ PlayerRambi_InAir::
 	rrca
 	call c, Player_SetRambi
 .move:
+IF DEF(DKC2)
+	rst_farcall Rambi_SteerInAir
+	ds 6 - 4, $00
+ELSE
 	ld de, $0200
 	call Player_SteerX
+ENDC
 	call Player_SetGravity
 	call Player_Move
 	ld a, $5e
@@ -3165,7 +3178,11 @@ PlayerEnguarde::
 	jr nz, .check_stab
 	ldh a, [hJoyPressed]
 	bit 2, a
+IF DEF(DKC2)
+	ds 3, $00 ; only a no-animal sign makes him a Kong again
+ELSE
 	jp nz, .dismount
+ENDC
 .check_stab:
 	ld a, [wPlayer + OBJ_ANIM_FLAGS]
 	rlca
@@ -7454,12 +7471,8 @@ BreakBarrel::
 	ld a, [wKongs]
 	bit 1, a
 	jr nz, .delete
-IF DEF(DKC2)
-	dkc2_sfx DK_BARREL
-ELSE
 	ld a, $12
 	ld [wSFXQueue + 3], a
-ENDC
 	ldh a, [hObjectRunMask]
 	and $fc
 	or $02
