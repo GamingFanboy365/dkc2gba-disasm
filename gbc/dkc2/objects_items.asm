@@ -31,6 +31,10 @@ Dkc2_TouchItem::
 	call Dkc2_IsFlagSet
 	jp nz, DeleteObjectForGood
 .count:
+	call .count_item
+	jp DeleteObjectForGood
+
+.count_item:
 	field D2_A
 	ld a, [hl]
 	push af
@@ -56,8 +60,7 @@ Dkc2_TouchItem::
 	call Dkc2_SaveCoins
 	field D2_A
 	ld a, [hl]
-	call Dkc2_ShowCoins
-	jp DeleteObjectForGood
+	jp Dkc2_ShowCoins
 
 Dkc2_ItemSounds:
 	db OBJGFX_SFX_COIN, OBJGFX_SFX_KREMKOIN, OBJGFX_SFX_KREMKOIN, OBJGFX_SFX_COIN
@@ -852,30 +855,11 @@ Dkc2_GivePrize:
 	jr z, .balloon
 	dec a
 	jr z, .coin
-	; letter G
-	ld a, $04
-	ldh [rSVBK], a
-	ld a, [wLevel]
-	add a, a
-	add a, a
-	ld l, a
-	ld h, HIGH(wBonusesFound)
-	set 3, [hl]
-	ld a, $07
-	ld [wSFXQueue + 1], a
+	call Dkc2_GiveLetterG
 	jp DeleteObject
 
 .coin:
-	ld hl, wBananaCoins
-	ld a, [hl]
-	cp 99
-	jr nc, .coin_done
-	inc [hl]
-.coin_done:
-	ld a, ITEM_BANANA_COIN
-	call Dkc2_ShowCoins
-	ld a, OBJGFX_SFX_COIN
-	ld [wSFXQueue + 1], a
+	call Dkc2_GiveBananaCoin
 	jp DeleteObject
 
 .balloon:
@@ -887,12 +871,70 @@ Dkc2_GivePrize:
 	jp DeleteObject
 
 .bunch:
+	call Dkc2_GiveBunch
+	jp DeleteObject
+
+Dkc2_GiveLetterG:
+	ld a, $04
+	ldh [rSVBK], a
+	ld a, [wLevel]
+	add a, a
+	add a, a
+	ld l, a
+	ld h, HIGH(wBonusesFound)
+	set 3, [hl]
+	ld a, $07
+	ld [wSFXQueue + 1], a
+	ret
+
+Dkc2_GiveBananaCoin:
+	ld hl, wBananaCoins
+	ld a, [hl]
+	cp 99
+	jr nc, .coin_done
+	inc [hl]
+.coin_done:
+	ld a, ITEM_BANANA_COIN
+	call Dkc2_ShowCoins
+	ld a, OBJGFX_SFX_COIN
+	ld [wSFXQueue + 1], a
+	ret
+
+Dkc2_GiveBunch:
 	ld a, [wBananasPending]
 	add a, 10
 	ld [wBananasPending], a
 	ld a, OBJGFX_SFX_BUNCH
 	ld [wSFXQueue + 1], a
-	jp DeleteObject
+	ret
+
+; A rival of the race is beaten (object bc), when the Kongs were in place e.
+; GBA: SkullCartB_GivePrize
+Dkc2_GiveRacePrize::
+	ld a, e
+	cp 8
+	jr nc, .banana
+	cp 5
+	jr nc, Dkc2_GiveBunch
+	cp 4
+	jr z, Dkc2_GiveBananaCoin
+	cp 3
+	jr z, Dkc2_GiveLetterG
+	cp 2
+	ret nz
+	; the DK coin of this level, once
+	set_byte ENTRANCE_FLAG, FLAG_DK_COIN
+	call Dkc2_IsFlagSet
+	ret nz
+	set_byte D2_A, ITEM_DK_COIN
+	jp Dkc2_TouchItem.count_item
+
+.banana:
+	ld hl, wBananasPending
+	inc [hl]
+	ld a, $0a
+	ld [wSFXQueue + 1], a
+	ret
 
 ; carry = OBJ_Y is above TARGET_HOME_Y
 Dkc2_CompareHomeY:

@@ -29,7 +29,7 @@ LESSONS = [(777, 2, 739), (777, 4, 742), (778, 0, 743), (778, 2, 745), (778, 4, 
 BUTTONS = {"\x01": "A", "\x02": "B"}
 
 # groups 0 to 14 and 16 on: d for LoadTextString and LoadRandomText is twice the number (dkc2/shell_shop.asm uses them).
-# An entry is a list of string numbers, (number, sentences to take) or text of our own.
+# An entry is a list of string numbers, (number, sentences to take), (who says it, number) or text of our own.
 GROUPS = {
     0: [[296], [297], [298]],                                       # Cranky: welcome
     1: [[(HINT, i)] for i in range(6)],                             # Cranky: World 1's hints
@@ -53,6 +53,11 @@ GROUPS = {
     19: [[n] for n in range(792, 800)],                             # not enough
     20: [[n] for n in range(808, 816)],                             # paid now
     21: [[(381, 3), 382], [382], [383]],                              # Cranky's welcome in the Lost World
+    22: [[385]],                                                    # the end: Donkey Kong
+    23: [[386]],                                                    # K. Rool calls
+    24: [[(387, slice(0, 3))]],                                     # Cranky; what follows it on the GBA, his awards, is left out
+    25: [[(387, slice(3, 6))]],
+    26: [[("K. Rool: ", 388), ("Funky: ", 389), ("K. Rool: ", 390)]],
 }
 # group 15: names. A level's is its number, then the worlds, the shops, and the worlds that are not open yet
 WORLD_NAMES, SHOP_NAMES, SHUT_WORLDS, SHUT_LEVEL, LEAVE_NAME = 0x30, 0x38, 0x3D, 0x45, 0x46
@@ -110,8 +115,11 @@ def box_text(strings, parts):
             for i in range(0, len(lines), BOX_LINES):
                 pages.append((lines[i:i + BOX_LINES] + [""] * BOX_LINES)[:BOX_LINES])
             continue
-        sentences = re.split(r"(?<=[.!?])\s+", strings[number])
-        lines = wrap(" ".join(sentences[:take]), BOX_COLUMNS)
+        speaker = ""
+        if isinstance(number, str):
+            speaker, number, take = number, take, None
+        sentences = re.split(r"(?<=[.!?])(?<!\bK\.)\s+", strings[number].strip())
+        lines = wrap(speaker + " ".join(sentences[take if isinstance(take, slice) else slice(take)]), BOX_COLUMNS)
         for i in range(0, len(lines), BOX_LINES):
             pages.append((lines[i:i + BOX_LINES] + [""] * BOX_LINES)[:BOX_LINES])
     if len(pages) > MAX_PAGES:
@@ -130,8 +138,12 @@ def encoded(s):
     return raw + b"\0"
 
 
+def strings_of(rom):
+    return {n: s.translate(str.maketrans(BUTTONS)) for n, (_, s) in text.bank_strings(rom.d, rom.ar.types[8][0]).items()}
+
+
 def build(rom, out, open_levels):
-    strings = {n: s.translate(str.maketrans(BUTTONS)) for n, (_, s) in text.bank_strings(rom.d, rom.ar.types[8][0]).items()}
+    strings = strings_of(rom)
     rows = ["; Made by dkc2/tools/shell_text.py from the GBA ROM: do not commit", "ShellTextGroups:"]
     rows.append("\tdw " + ", ".join(".group%d" % i if i in GROUPS or i == 15 else ".empty" for i in range(max(GROUPS) + 1)))
     body = []

@@ -599,6 +599,18 @@ Init_Kudgel::
 	obj_word OBJ_ANIM, OBJGFX_KUDGEL_FALLS
 	obj_end
 
+; K. Rool, from the start of the level on (dkc2/objects_krool.asm)
+Init_KRool::
+	obj_byte OBJ_FLAGS, $01
+	obj_handler KRool_Start
+	obj_touch KRool_Touch
+	obj_byte OBJ_COLLISION, $04
+	obj_byte OBJ_LAYER, $01
+	obj_byte OBJ_HITBOX, HITBOX_DKC2_KROOL
+	obj_byte OBJ_PALETTE, PAL_DKC2_KROOL
+	obj_word OBJ_ANIM, Anim_Dkc2_KRool_Wait
+	obj_end
+
 ; Kreepy Krow and the hooks he makes come (dkc2/objects_kreepy.asm)
 Init_KreepyKrow::
 	obj_byte OBJ_FLAGS, $31 ; flickers at first
@@ -616,6 +628,18 @@ Init_KreepyHook::
 	obj_byte OBJ_FLAGS, $01 ; not seen
 	obj_handler W5_KreepyHook
 	obj_byte OBJ_KIND, KIND_BOSSHOOK
+	obj_end
+
+; King Zing, from the start of the level on (dkc2/objects_kingzing.asm)
+Init_KingZing::
+	obj_byte OBJ_FLAGS, $11
+	obj_handler W4_KingZing
+	obj_touch W4_TouchKingZing
+	obj_byte OBJ_COLLISION, $04
+	obj_byte OBJ_LAYER, $01
+	obj_byte OBJ_HITBOX, HITBOX_DKC2_KINGZING
+	obj_byte OBJ_PALETTE, OBJGFX_ZINGER_PAL
+	obj_word OBJ_ANIM, OBJGFX_KINGZING_FLY
 	obj_end
 
 ; TARGET_PRIZES (D2_A) = Dkc2_Prizes_*
@@ -808,6 +832,76 @@ Init_ShuriPath::
 	obj_handler W6_FollowPath
 	obj_end
 
+; ---- World 7 and the Lost World (dkc2/objects_world7.asm)
+
+Init_RollingTire::
+	obj_byte OBJ_FLAGS, $11
+	obj_handler W7_Tire
+	obj_byte OBJ_LAYER, $01
+	obj_byte OBJ_PALETTE, PAL_DKC2_GUN
+	obj_word OBJ_ANIM, Anim_Dkc2_RollingTire_Turn0
+	obj_word OBJ_YACCEL, 64
+	obj_word OBJ_TARGET_YVEL, $0600
+	obj_word OBJ_XACCEL, 16
+	obj_byte TIRE_STAYS, 1
+	obj_end
+
+Init_FallingTire::
+	obj_include Init_RollingTire
+	obj_handler W7_TireFalls
+	obj_byte TIRE_STAYS, 0
+	obj_end
+
+; D2_A: first Y; D2_B: frames from one to the next, their speed / 16 to the left
+Init_TireSpawner::
+	obj_byte OBJ_FLAGS, $01
+	obj_handler W7_TireSpawner
+	obj_end
+
+Init_SteerBarrel::
+	obj_include Init_BarrelCannon
+	obj_touch W7_TouchSteerBarrel
+	obj_end
+
+Init_Screech::
+	obj_byte OBJ_FLAGS, $11
+	obj_handler W7_Screech
+	obj_byte OBJ_LAYER, $01
+	obj_byte OBJ_PALETTE, PAL_DKC2_COAT
+	obj_byte OBJ_OAM_ATTR, $20
+	obj_word OBJ_ANIM, Anim_Dkc2_Screech_Fly
+	obj_end
+
+Init_RaceLights::
+	obj_byte OBJ_FLAGS, $11
+	obj_handler W7_RaceLights
+	obj_byte OBJ_LAYER, $00
+	obj_byte OBJ_PALETTE, PAL_DKC2_KROOL
+	obj_word OBJ_ANIM, Anim_Dkc2_RaceLights_Dark
+	obj_byte D2_A, -14 & $ff ; LIGHT_TOP
+	obj_end
+
+Init_RaceFlag::
+	obj_byte OBJ_FLAGS, $11
+	obj_handler W7_RaceFlag
+	obj_byte OBJ_LAYER, $00
+	obj_byte OBJ_PALETTE, PAL_DKC2_GUN
+	obj_word OBJ_ANIM, Anim_Dkc2_RaceFlag_First
+	obj_byte D2_TIMER, 128
+	obj_end
+
+Init_RaceBalloon::
+	obj_byte OBJ_FLAGS, $11
+	obj_byte OBJ_LAYER, $01
+	obj_byte OBJ_COLLISION, $02
+	obj_byte OBJ_HITBOX, $01
+	obj_word OBJ_TOUCH_HANDLER, ExtraLifeBalloon_Touch
+	obj_handler W7_RaceBalloon
+	obj_byte BALLOON_LIVES, $01
+	obj_word OBJ_ANIM, OBJGFX_BALLOONRED_ANIM
+	obj_byte OBJ_PALETTE, OBJGFX_BALLOONRED_PAL
+	obj_end
+
 ; ---- skull carts (objects_cart.asm). The numbers of each class: SkullCart_Init174 and so on
 
 Init_SkullCart:
@@ -858,6 +952,64 @@ Init_KlankCart::
 	obj_touch Cart_TouchKlank
 	obj_byte OBJ_HITBOX, HITBOX_DKC2_KLANKCART
 	obj_word CART2_RIDER, 0
+	obj_end
+
+; ---- on the rails (objects_rails.asm)
+
+Init_SkullCartStarts:: ; the first one of the race: rolls to the left until it hits the plus
+	init_cart $0480, -$0300, 0, 1 << CART2_JUMPS_BIT | 1 << CART2_STEER_BIT | 1 << CART2_START_BIT
+Init_Rival:: ; RIVAL_NUMBER, RIVAL_END
+	obj_include Init_KlankCart
+	obj_handler Rail_Rival
+	obj_touch Rail_TouchRival
+	obj_end
+Init_Thrower:: ; THROW_AT
+	obj_include Init_KlankCart
+	obj_handler Rail_Thrower
+	obj_end
+Init_StartLight::
+	obj_byte OBJ_FLAGS, $01
+	obj_handler Rail_StartLight
+	obj_byte OBJ_LAYER, $00
+	obj_byte OBJ_PALETTE, PAL_DKC2_GREY
+	obj_word OBJ_FRAME, Frame_Dkc2_StartLight_Off_1
+	obj_end
+
+; what stands still: picture, palette, box, collision
+MACRO init_rail
+	obj_byte OBJ_FLAGS, $11
+	obj_handler Obj_AnimateAndDespawn
+	obj_byte OBJ_LAYER, $01
+	obj_word OBJ_ANIM, Anim_Dkc2_\1
+	obj_byte OBJ_PALETTE, \2
+	obj_byte OBJ_HITBOX, \3
+	obj_byte OBJ_COLLISION, \4
+ENDM
+
+Init_PlusBarrel::
+	init_rail PlusCrate_Stand, PAL_DKC2_GREEN, HITBOX_DKC2_CRATE, $08
+	obj_touch Rail_TouchSign
+	obj_word D2_A, $0300
+	obj_end
+Init_TickBarrel:: ; D2_B = group
+	init_rail TickBarrel_Stand, PAL_DKC2_GREEN, HITBOX_DKC2_CRATE, $08
+	obj_handler Rail_Tick
+	obj_touch Rail_TouchTick
+	obj_byte D2_A, 1
+	obj_end
+Init_CrossBarrel::
+	init_rail CrossBarrel_Stand, PAL_DKC2_BROWN, HITBOX_DKC2_CRATE, $08
+	obj_handler Rail_Tick
+	obj_touch Rail_TouchTick
+	obj_end
+Init_CartGate:: ; D2_B = group, and in its high byte 1 = it is down
+	init_rail CartGate_Stand, PAL_DKC2_YELLOW, HITBOX_DKC2_CARTGATE, $08
+	obj_handler Rail_Gate
+	obj_touch Rail_TouchGate
+	obj_end
+Init_TargetLight::
+	init_rail TargetLight_On, PAL_DKC2_RED, 0, 0
+	obj_handler Rail_TargetLight
 	obj_end
 
 ; ---- bananas: the word at $34 = the group (objects_bananas.asm)

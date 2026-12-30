@@ -93,6 +93,7 @@ DEF wKrockTime      EQU wKrowBeaten ; frames / 2 since then
 DEF wSecondPalette  EQU $c47c ; slot of the palette for the skin of a Kutlass or Krook (GREEN), 0 = not loaded yet. $c47c-$c47f are free in the first game
 DEF wObjMoreBank    EQU $c47d ; bank of the lists marked DKC2_OBJ_MORE in this room
 DEF wWindSlot       EQU $c47e ; where the object is that makes wind (dkc2/wind.asm): high | low byte of its slot, 0 = there is none
+DEF wRace           EQU $c47f ; Rickety Race: rivals + 1 left in this run | the Kongs' place, 0 = it has not begun
 DEF WIND_SIDEWAYS   EQU 0 ; kinds of wind (Wind_Inits)
 DEF WIND_UP         EQU 1 ; updraughts: boxes in which a falling Kong floats
 DEF WIND_FLOOR      EQU 2 ; not a wind: the rising floor of Castle Crush (dkc2/castle_floor.asm)
@@ -115,11 +116,23 @@ DEF BONUS_FIND    EQU 0 ; the Kremkoin
 DEF BONUS_DEFEAT  EQU 1 ; all enemies
 DEF BONUS_STARS   EQU 2 ; stars
 
+; Tyres and steered barrels of the Lost World (dkc2/objects_world7.asm)
+DEF TIRE_SPEED  EQU D2_A     ; (word) that it has or gets
+DEF TIRE_TURNED EQU D2_B     ; (word) 0-767
+DEF TIRE_STAYS  EQU $38      ; not 0: it turns round at walls; else it hops up them
+DEF TIRE_WAIT   EQU $39      ; frames in which it does not throw him up again
+DEF TIRE_YVEL   EQU $3a      ; (word) before it met the ground
+DEF STEER_TICKS   EQU $22 ; frames left of this second
+DEF STEER_PART    EQU $24 ; frames of the first second
+DEF STEER_HOME_X  EQU $2e ; (word)
+DEF STEER_HOME_Y  EQU $30 ; (word)
+
 ; Items to collect (D2_A of Dkc2_TouchItem): number of the counter
 DEF ITEM_BANANA_COIN    EQU 0
 DEF ITEM_KREMKOIN       EQU 1
 DEF ITEM_DK_COIN        EQU 2
 DEF ITEM_GOLDEN_FEATHER EQU 3
+DEF FLAG_DK_COIN        EQU 12 ; as objects_convert.py
 
 ; What is in a treasure chest (D2_B)
 DEF CHEST_KREMKOIN    EQU 1

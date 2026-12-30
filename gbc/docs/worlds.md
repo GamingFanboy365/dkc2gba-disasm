@@ -5,8 +5,7 @@ Worlds 1 to 3 are done. This is the plan for the others, so that several people 
 ## Level numbers
 
 The first game has numbers up to `$29`. DKC2 has 47 levels and bosses, which is every number from `$01` to `$2F`.
-`$2A` and up are places on the first game's maps (`WorldMapLocations`) and `$0B` is a mine cart level there: both have to
-give way.
+The places on the maps that are no levels start at `$30` (`WorldMapLocations`), and `$0B` is no mine cart level here.
 
 | World | Number, level, GBA room (bonus rooms) |
 |---|---|
@@ -60,9 +59,10 @@ also `$33`, `$34` (shopkeepers) and `$37`. Look for `ld a, $xx` before `AllocObj
 |---|---|
 | 4 | `$24`, `$25`, `$26`, `$27` |
 | 5 | `$35`, `$36`, `$38`, `$3A` |
-| 6 | `$29`, `$2B`, `$2D`, `$2F` |
+| 6 | `$29`, `$2B`, `$2D` |
 | 7, Lost World | `$2A`, `$20`, `$21`, `$3F` |
 
+`$2F` is the face of Krow (`KROWHEAD`, his second palette).
 `$1D` is Krook's coat and hooks (`KROOK`); a Krook also needs `GREEN` for his skin (`Dkc2_LoadGreenSkin`), as a Kutlass does, so he
 takes two of the four.
 
