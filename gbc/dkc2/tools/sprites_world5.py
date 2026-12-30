@@ -2,7 +2,7 @@
 from sprites_table import GROUND, LAND2_KLOBBER, Group, turn
 
 COLOURS = {
-    "P": (1, 1, 17), "Q": (8, 11, 30), "U": (27, 25, 31),        # the blues of the ghosts
+    "P": (1, 1, 17), "F": (8, 11, 30), "H": (27, 25, 31),        # the blues of the ghosts
     "E": (9, 0, 13), "I": (19, 8, 26),                           # the violet Squawks
 }
 
@@ -10,7 +10,7 @@ COLOURS = {
 PALETTES = {
     "KABOOM": ("mRW", (13, 0, 0), 0x35),                         # Kaboom, and the white letters on his barrel
     "BIRD": ("Bkl", (1, 1, 12), 0x36),                           # the small birds of the woods
-    "GHOST": ("PQU", (1, 1, 17), 0x38),                          # Kreepy Krow, his Mini-Neckies and eggs
+    "GHOST": ("PFH", (1, 1, 17), 0x38),                          # Kreepy Krow, his Mini-Neckies and eggs
     "PURPLE": ("EIY", (9, 0, 13), 0x3A),                         # Squawks of Parrot Chute Panic, in the pictures of the green one
 }
 
@@ -36,11 +36,18 @@ ART = {
                   "....DD."],
 }
 
+# Donkey Kong Land 2's Krow as a ghost: the beak pink as on the GBA, the rest in blues. Pictures 0 to 3: the wings
+LAND2_KREEPY = {n: ((15, -19, 22, -15, "ppP"), (18, -15, 21, -11, "ppP")) for n in range(4)} | {None: "HFP"}
+
 KREEPY = Group("KreepyKrow", 362, ["PINK"], {
     "Fly": "h:KROW s:2 | 1:0-11&b363/1:0@0,0", "Laugh": "h:KROW s:2 | 1:0-11&b363/2:0,0,1,1,2,2,1,1,2,2,1,1@0,0",
     "Turn": "h:KROW s:4 2:0-2&b363/3:0-2@0,0",
-}, own="GHOST", letters=("PPQQQQQUPPQUUUU", {}), cost=11, line=8, cls="KreepyKrow")
-KREEPY.letters[363] = ("pppPQQUPPQQQUUU", {})
+}, own="GHOST", letters=("PPFFFFFHPPFHHHH", {}), cost=11, line=8, cls="KreepyKrow",
+    note="his head is a layer of its own on the GBA (363); with `baserom_dkl2.gb` Donkey Kong Land 2's Krow in his colours",
+    land2=((0x1E, 0x7520), LAND2_KREEPY, {
+        "Fly": "h:KROW s:2 | land:0,0,1,1,2,2,3,3,2,2,1,1", "Laugh": "h:KROW s:2 | land:0,0,1,1,2,2,3,3,2,2,1,1", "Turn": "h:KROW s:12 land:0",
+    }, -6, True))
+KREEPY.letters[363] = ("pppPFFHPPFFFHHH", {})
 
 GROUPS = [
     # placed by the top, 82 above the GBA's place
@@ -71,5 +78,5 @@ GROUPS = [
     }, letters=("TbbbbbrDDDDDbDr", {}), cost=9, cls="HauntedHallGate"),
     # as World 4's PlusCrate, which is the one with a plus here too
     Group("MinusCrate", 302, ["BROWN"], {"Stand": "h:CRATE | 0:0"}, own="BRIGHT", letters=("DDbbbbTDDDTRRRR", {n: 3.0 for n in range(3, 8)}), cost=1, cls="MinusBarrel", dy=GROUND),
-    Group("Sparkle", 377, [], {"Turn": "s:3 | 0:0-7"}, own="GHOST", letters=("QQQQQQUUUUUUUUU", {}), cls="KreepyKrowPiece"),
+    Group("Sparkle", 377, [], {"Turn": "s:3 | 0:0-7"}, own="GHOST", letters=("FFFFFFHHHHHHHHH", {}), cls="KreepyKrowPiece"),
 ]

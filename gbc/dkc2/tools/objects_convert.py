@@ -681,6 +681,8 @@ class Converter:
                         ("obj_word", "RANGE_PLUS", px(p[4]))]
             elif p[1]:
                 self.report.append("%s at %d,%d: moves in a way not made here (%d)" % (name, x, y, p[1]))
+            if self.room.n not in WORLDS_1_2 and not options & 0x60:
+                coast = self.longer(coast, aim)
         # the engine gives both axes the whole speed when it shoots at 45 degrees
         # and between those, one of them the whole and one the half
         v = round(full * (1, 0.9, 0.707, 0.9)[aim % 4]) if options not in (0x20, 0x40) else full
