@@ -155,7 +155,7 @@ Bonus rooms of Worlds 3 and 4. "Won" is with the buttons alone, from the start o
 
 | Won | Not won |
 |---|---|
-| 97, 98, 99, 102, 103, 104 | 96, 105, 106: not yet; 101: 954 of its 1133 pixels done; 107: half of the way; 108: won only by a Kong on foot when its thorns were harmless, not yet as Squawks; 100: not tried |
+| 96, 97, 98, 99, 101-105, 107; 108 as Squawks, 2 seconds left | 106: not yet; 100: not yet |
 | 109-119, 169, 170 (these two: the target); 112 and 114 as Squawks between their thorns | |
 
 World 1's: each of the ten (65, 66, 69, 70, 71, 73, 74, 76, 78, 79) was
@@ -466,6 +466,7 @@ climb 27 high. `objects_fair.py` lists every change:
 - What a barrel shoots up goes as high as on the GBA, though the first game's gravity is stronger: it flies on longer first.
 - Hooks stand where they do on the GBA; their jumps can be made. A hook catches at up to 54 pixels, but
   not a Kong less than 8 below it (`HOOK_NEAR`), so that he gets from one to a row above.
+- In Hornet Hole a hook at (1246, 1722) leads from honey on the ground, where nobody can run up, to honey on a wall.
 - In Mudhole Marsh a Zinger hangs 47 pixels further from the edge of the bank at 6128: over it and the mud
   behind it was further than a jump. Five hooks more hang over its widest gaps.
 - Haunted Hall's last ride is as short of time as the GBA's: 12 seconds and 22 more from barrels for a way of
