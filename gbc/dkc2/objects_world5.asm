@@ -3,9 +3,22 @@ INCLUDE "include/common.inc"
 INCLUDE "dkc2/levels.inc"
 INCLUDE "dkc2/objects.inc"
 INCLUDE "dkc2/objects_gfx.inc"
+INCLUDE "dkc2/objects_cart.inc"
+INCLUDE "dkc2/kongs_consts.inc"
+
+SECTION "DKC2 World 5 lists bank number", ROMX[$4000], BANK[$c3]
+	db $c3 ; rst_farcall restores the bank from here
 
 SECTION "DKC2 level objects of World 5", ROMX, BANK[$c3]
 INCLUDE "build/gen/objects/lists_5.inc"
+
+; What the objects' records point to (record 253 of the rooms), with a copy of the bananas' code
+SECTION "DKC2 World 5 lists", ROMX, BANK[$c3]
+INCLUDE "build/gen/objects/more_5.inc"
+
+DEF BANANAS EQUS "Dkc2_Bananas_World5"
+INCLUDE "dkc2/objects_bananas.inc"
+PURGE BANANAS
 
 SECTION "DKC2 World 5 objects", ROMX, BANK[$c2]
 

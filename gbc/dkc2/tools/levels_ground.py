@@ -125,6 +125,16 @@ def clear_feet(columns):
     return feet
 
 
+def walks_up_from(columns, x, t, top):
+    """Does the surface of a solid, at t in column x, come up from below the line `top` (between two cells) just beside x?"""
+    if not (top and top - 8 <= t < top):
+        return False
+    if not any(abs(y - t) <= 1 and abs(s) < WALL for y, s, way in columns[x].grounds):
+        return False
+    return any(top <= y < top + 8 and not way and abs(s) < WALL
+               for c in columns[max(x - 6, 0):x + 7] for y, s, way in c.grounds)
+
+
 def terrain(polygons, width, height):
     """Returns (cells, types, columns, lost): cells is a rows x columns array of indices into types (64 bytes each)."""
     solids = [[(x * SCALE, y * SCALE) for x, y in p["points"]] for p in polygons if p["mask"] & 6]
@@ -149,7 +159,9 @@ def terrain(polygons, width, height):
             for t, limit in c.solid:
                 if t >= bottom or limit <= top:
                     continue
-                if limit < bottom:
+                if limit < bottom + 8 and walks_up_from(columns, x, t, top):
+                    a[r, x] = INSIDE    # as a ceiling it would stop who comes walking up the slope
+                elif limit < bottom:
                     a[r, x] = CEILING | (limit - top)
                 elif limit >= bottom + 8:
                     a[r, x] = INSIDE

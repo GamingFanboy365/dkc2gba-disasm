@@ -4,6 +4,7 @@ import os
 
 LEVELS = (40, 41)
 BONUS = {40: (158,), 41: ()}
+LISTS_BANK, BANANAS = 0xDE, "Dkc2_Bananas_World7"
 KROOL_ROOMS = (41, 146)
 
 

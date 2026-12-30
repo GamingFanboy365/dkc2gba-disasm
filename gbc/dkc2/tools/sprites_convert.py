@@ -351,6 +351,8 @@ def main():
                     frames[g.name, arg] = rec
                     order.append(rec)
                     layers = [(layer_pixels(la), la[0]) for la in arg]
+                    if g.part:
+                        layers = [({k: v for k, v in px.items() if g.part[0] <= k[0] < g.part[1]}, name) for px, name in layers]
                     letters = {b: g.letters_of(b) for _, b in layers if b not in ("art", "land", "cut")}
                     hair = table.HAIR.get(arg[0][:3])
                     key = hashlib.sha1(code + repr((g.name, hair, key_of(look, layers, letters), sorted((b, s, sorted(w.items())) for b, (s, w)
@@ -486,17 +488,19 @@ def main():
     if dkl2:
         text.append("DEF DKC2_LAND2 EQU 1                          ; there are Donkey Kong Land 2's pictures")
     write(os.path.join(out, "sprites.inc"), "\n".join(text) + "\n")
+    shown = {} if dkl2 else table.TWO_ROMS
     text = ["; Made by dkc2/tools/sprites_convert.py", "MACRO dkc2_obj_palette"]
     for i, n in enumerate(table.OURS):
         letters, first, num = table.PALETTES[n]
-        cols = [(0, 0, 0), first] + [table.COLOURS[c] for c in letters[1:]]
+        cols = [(0, 0, 0), first] + [shown.get(c) or table.COLOURS[c] for c in letters[1:]]
         text.append("\t%s \\1 == $%02x ; %s\n\t\trgb %s" % ("IF" if i == 0 else "ELIF", num, n,
                     ", ".join("%d, %d, %d" % c for c in cols)))
     text += ["\tELSE\n\t\tFAIL \"not a DKC2 object palette\"\n\tENDC", "ENDM"]
     write(os.path.join(out, "palettes.inc"), "\n".join(text) + "\n")
 
     with open(os.path.join(out, "frames.json"), "w") as f:
-        json.dump({"frames": order, "scripts": [[g.name, s, [[op, a] for op, a in ops]] for g, s, ops in scripts]}, f)
+        json.dump({"frames": order, "scripts": [[g.name, s, [[op, a] for op, a in ops]] for g, s, ops in scripts],
+                   "colours": shown}, f)
     used = sum(0x4000 - r for r in room.values())
     print("sprites: %d frames, %d headers, %d scripts, %.0f of %d KB" % (len(order), len(same), len(scripts), used / 1024, 16 * len(DATA_BANKS)))
 

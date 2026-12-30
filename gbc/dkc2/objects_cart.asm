@@ -569,8 +569,7 @@ Cart_Ride::
 	call Cart_Turn
 	push af
 	ld de, Cart_Frames
-	call Cart_SetFrame
-	call DrawObject
+	call Cart_SetFrame ; NextObject draws it when its slot has its turn
 	pop af
 	pop bc
 	ld de, Cart_DiddyFrames
@@ -918,12 +917,7 @@ Cart_TouchKlank::
 ; The cart bc goes on without support and falls; its Klank flies out of it.
 ; GBA: SkullCartB_StateDefeated, Klank_Update
 Cart_DefeatKlank::
-	ld hl, wBonusLeft
-	ld a, [hl]
-	or a
-	jr z, .counted
-	dec [hl]
-.counted:
+	rst_farcall Dkc2_CountEnemy
 	call MarkObjectSpawnDone
 	ld hl, .falls
 	call ApplyObjInit

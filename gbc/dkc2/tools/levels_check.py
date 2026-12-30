@@ -46,17 +46,23 @@ class Map:
     def __init__(self, rom, n):
         self.d = rom.d
         h = rom.at(*rom.sym["DKC2_MapHeaderRoom%03d" % n])
-        f = self.d[h:h + 19]
+        f = self.d[h:h + 30]
         half = f[2] >> 7 << 8               # LEVELS_8MIB: banks $100-$1ff
         self.blocks, self.wide = f[0] | half, f[3] | f[4] << 8
-        self.tiles = (f[9] | half) * 0x4000 + 16 * (f[10] | f[11] << 8)
-        self.low, self.high = (decompress(self.d, rom.at(f[12] | half, f[k] | f[k + 1] << 8)) for k in (13, 15))
+        self.quarters, in_rom = f[7] | half, f[8] and f[8] | half
+        self.tiles = (f[11] | half) * 0x4000 + 16 * (f[12] | f[13] << 8)
+        if in_rom:
+            self.low, self.high = (self.d[rom.at(in_rom + k, f[14] | f[15] << 8):] for k in (0, 1))
+        else:
+            self.low, self.high = (decompress(self.d, rom.at(f[14] | half, f[k] | f[k + 1] << 8)) for k in (15, 17))
         self.low, self.high = (x[0] if isinstance(x, tuple) else x for x in (self.low, self.high))
 
     def cell(self, x, y):
         k = (y >> 2) * self.wide + (x >> 2)
         n = self.low[k] | self.high[k] << 8
-        b = self.blocks * 0x4000 + 32 * n + 8 * (y & 3) + 2 * (x & 3)
+        b = self.blocks * 0x4000 + 8 * n + 4 * (y >> 1 & 1) + 2 * (x >> 1 & 1)
+        q = self.d[b] | self.d[b + 1] << 8
+        b = (self.quarters + (q & 7)) * 0x4000 + (q & 0x3FF8) + 4 * (y & 1) + 2 * (x & 1)
         tile, attr = self.d[b], self.d[b + 1]
         t = self.tiles + 16 * (tile | (attr >> 3 & 15) << 8)
         return self.d[t:t + 16], attr & 0x87

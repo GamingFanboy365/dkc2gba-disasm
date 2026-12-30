@@ -5432,6 +5432,7 @@ ENDC
 DrawWorldMapColumn::
 IF DEF(DKC2)
 	ret                                         ; the whole map is in VRAM (dkc2/shell_map.asm)
+	INCLUDE "dkc2/levels_terrain_bank.inc"
 	ds $1e83 - @
 ELSE
 	ld a, [wMapColumnToDraw]
@@ -7601,7 +7602,11 @@ GetCameraTargetY::
 
 
 DrawPauseScreen::
+IF DEF(DKC2)
+	call Dkc2_ClearOAMForPause
+ELSE
 	call ClearOAM
+ENDC
 	ld a, $50
 	ldh [hSpriteTileSpace], a
 	ld a, [wFrameCounter]

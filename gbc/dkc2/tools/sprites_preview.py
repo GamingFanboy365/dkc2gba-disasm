@@ -85,6 +85,7 @@ def main():
     conv.gba = lib.Gba()
     rows = {r[0]: r[1:] for r in conv.hitbox_rows()}
     d = json.load(open(os.path.join(gen, "frames.json")))
+    table.COLOURS.update(d.get("colours", {}))
     frames = {(f["group"], json.dumps(f["layers"])): f for f in d["frames"]}
     pals = {}
     groups = {}

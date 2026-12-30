@@ -2,14 +2,8 @@
 
 ; The level is left: no more interrupts for the water, and all colours black
 LeaveLevelScreen::
-	ld a, $01
-	ldh [rIE], a
-	xor a
-	ldh [rSTAT], a
-	ld [wWaterOn], a
-	ld hl, wBGPalettesOut
-	ld bc, $0100
-	jp FillMemory
+	rst_farcall Water_LeaveScreen
+	ret
 
 
 ; Water with a surface: at the line above it the palettes for under water are loaded, two lines before the end of VBlank

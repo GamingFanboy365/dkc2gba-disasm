@@ -48,6 +48,9 @@ COLOURS = {
     "K": (0, 0, 0), "x": (3, 16, 3),                             # the Kremling of the world map
     "j": (19, 4, 0),                                             # the first game's Zinger, with K and y
 }
+# Without Donkey Kong Land 2's ROM the greens and oranges are shown as the first game's artists chose them: a deeper middle, and yellow
+# or orange as the light, not a paler shade of the same colour (docs/style.md). Which pixel gets which is the same
+TWO_ROMS = {"n": (9, 16, 1), "N": (30, 30, 0), "O": (23, 9, 0), "e": (31, 24, 0)}
 # name: (colours, first colour as shown, palette number in bank $80)
 PALETTES = {
     "YELLOW": ("Dgy", (7, 2, 0), 0x00),                          # the first game's; so are BROWN, RED, GREY, BRIGHT
@@ -123,7 +126,7 @@ class Group:
 
     def __init__(self, name, bank, palettes, scripts, own=None, letters=None, cost=None, threshold=4, scale=1.0,
                  cls="", note="", dy=0, line=6, outline=False, last=None, scales=None, strong="",
-                 land2=None, second=None, slots=None):
+                 land2=None, second=None, slots=None, part=None):
         self.name, self.bank, self.palettes, self.scripts, self.own = name, bank, palettes, scripts, own
         self.letters = {bank: letters} if letters else {}
         self.cost, self.threshold, self.scale, self.line = cost, threshold, scale, line
@@ -140,6 +143,7 @@ class Group:
         # of every pixel from the GBA's picture 5:4, whose colours 1-15 are of these kinds ("D" is no kind).
         self.land2 = land2
         self.second = second                                     # one more palette of its own; its slot is in wSecondPalette
+        self.part = part                                         # (from, to): only so much of the width, for a large picture in two objects
         self.slots = slots or {}                                 # more palettes, {name: slot}: for a boss, whose code loads them there
 
     def use_land2(self):
@@ -383,12 +387,12 @@ GROUPS = [
     # the first game's colours on the pictures of Donkey Kong Land 2
     Group("Zinger", 330, [], {
         "Fly": "h:ZINGER s:2 | 1:0-7", "Turn": turn(3, 2, 1, "Fly"), "Defeated": "s:4 0:0-4",
-    }, own="ZINGER", letters=("KjjyjKyKyjyyyyy", {10: 0.8}), cls="Zinger", note=LAND2_NOTE,
+    }, own="ZINGER", letters=("KKjjKKyKyKyyyyy", {}), cls="Zinger", note=LAND2_NOTE,
           land2=((0x0D, 0x7580), "yjK", LAND2_ZINGER, 0)),
     # the one that a jump on its back does not defeat: only the colours differ
     Group("ZingerRed", 330, [], {
         "Fly": "h:ZINGER s:2 | 1:0-7", "Turn": turn(3, 2, 1, "Fly"), "Defeated": "s:4 0:0-4",
-    }, own="ZINGERRED", letters=("KmmRmKRKRmRRRRR", {10: 0.8}), cls="Zinger", note=LAND2_NOTE,
+    }, own="ZINGERRED", letters=("KKmmKKRKRKRRRRR", {}), cls="Zinger", note=LAND2_NOTE,
           land2=((0x0D, 0x7580), "RmK", LAND2_ZINGER, 0)),
     Group("Flitter", 306, [], {
         "Fly": "h:FLITTER s:1 | 0:0-7", "Turn": "h:FLITTER s:2 2:0-7 flip ! >Fly", "Defeated": "s:2 1:0-2 s:5 | 1:3-11/2",

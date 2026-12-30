@@ -4,6 +4,7 @@ INCLUDE "include/common.inc"
 INCLUDE "dkc2/levels.inc"
 INCLUDE "dkc2/objects.inc"
 INCLUDE "dkc2/objects_gfx.inc"
+INCLUDE "dkc2/kongs_consts.inc"
 
 SECTION "DKC2 level objects of World 7 and the Lost World", ROMX, BANK[$c8]
 INCLUDE "build/gen/objects/lists_7.inc"
@@ -1156,3 +1157,20 @@ W7_RaceBalloon::
 	call DeleteObjectForGood
 	jp NextObject
 
+; What the objects' records point to (record 253 of the rooms), with a copy of the bananas' code
+SECTION "DKC2 World 7 lists bank number", ROMX[$4000], BANK[$de]
+	db $de
+SECTION "DKC2 World 7 lists", ROMX, BANK[$de]
+INCLUDE "build/gen/objects/more_7.inc"
+DEF BANANAS EQUS "Dkc2_Bananas_World7"
+INCLUDE "dkc2/objects_bananas.inc"
+PURGE BANANAS, D2_LIST, BANANA_ABOVE
+
+; What the objects' records point to (record 253 of the rooms), with a copy of the bananas' code
+SECTION "DKC2 World 8 lists bank number", ROMX[$4000], BANK[$df]
+	db $df
+SECTION "DKC2 World 8 lists", ROMX, BANK[$df]
+INCLUDE "build/gen/objects/more_8.inc"
+DEF BANANAS EQUS "Dkc2_Bananas_World8"
+INCLUDE "dkc2/objects_bananas.inc"
+PURGE BANANAS

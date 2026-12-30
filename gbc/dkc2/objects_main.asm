@@ -164,7 +164,7 @@ Dkc2_TouchSoftEnemy::
 	call Dkc2_CheckAttack
 	ret nc
 	rst_farcall BouncePlayer
-	jr Dkc2_Defeat
+	jp Dkc2_Defeat
 
 ; A boss a jump does nothing to but throw the player up again. bc = the boss,
 ; the player touches it.
@@ -258,15 +258,22 @@ Dkc2_UseUpObject::
 	pop bc
 	ret
 
-; The enemy is beaten: it hops and falls off the screen.
-; GBA: velY -$300, gravity $28, velX 0 in every *_StateDefeated.
-Dkc2_Defeat::
+; One enemy less where all are to be beaten. Among stars only these count.
+Dkc2_CountEnemy::
+	ld a, [wBonusGoal]
+	cp BONUS_DEFEAT
+	ret nz
 	ld hl, wBonusLeft
 	ld a, [hl]
 	or a
-	jr z, .counted
+	ret z
 	dec [hl]
-.counted:
+	ret
+
+; The enemy is beaten: it hops and falls off the screen.
+; GBA: velY -$300, gravity $28, velX 0 in every *_StateDefeated.
+Dkc2_Defeat::
+	call Dkc2_CountEnemy
 	call MarkObjectSpawnDone
 	ld hl, ObjInit_Dkc2_Defeated
 	call ApplyObjInit
@@ -832,17 +839,21 @@ Dkc2_AfterThrow::
 	set_state Dkc2_Thrown
 	field D2_THROW
 	ld a, [hl]
+	cp THROW_CHEST
+	jr z, .fast
 	cp THROW_CANNONBALL
 	ret nz
 	field D2_B
 	ld a, [hl]
 	or a
 	ret z ; a boss's
+.fast:
 	ld a, [wKongThrowUp]
 	or a
 	ret nz
-	; Cannonballs fly faster and flatter than the first game's barrels: one goes
-	; through several enemies. GBA: Cannonball_StateThrown.
+	; Cannonballs and chests fly faster and flatter than the first game's
+	; barrels: one goes through several enemies. GBA: Cannonball_StateThrown,
+	; TreasureChest_StateThrown.
 	set_byte D2_TIMER, 10
 	set_word OBJ_YVEL, 0
 	set_word OBJ_YACCEL, 0
@@ -886,7 +897,20 @@ Dkc2_Thrown::
 	set_word OBJ_YACCEL, $005a
 .fly:
 	rst_farcall Barrel_Fly
+	field D2_THROW
+	ld a, [hl]
+	cp THROW_CHEST
+	jr nz, .contact
+	field CHEST_PAUSE
+	ld a, [hl]
+	or a
+	jr z, .contact
+	dec [hl]
+	jr .no_contact
+
+.contact:
 	call Dkc2_CheckThrownContact
+.no_contact:
 	field OBJ_FLAGS
 	ld a, [hl]
 	or a
@@ -995,7 +1019,23 @@ Dkc2_ThrowableHit:
 	ret nz
 	field D2_A
 	dec [hl]
-	ret nz
+	jr z, Dkc2_BreakThrowable
+	; not yet: it stops, hops and falls, also out of the hands, and hits nothing
+	; for half a second. GBA: TreasureChest_StateBreak.
+	call Dkc2_LeaveHands
+	set_byte OBJ_COLLISION, 0
+	set_word OBJ_XVEL, 0
+	set_word OBJ_TARGET_XVEL, 0
+	set_word OBJ_YVEL, -$0400
+	set_word OBJ_YACCEL, $005a
+	set_word OBJ_TARGET_YVEL, $0400
+	set_byte D2_TIMER, 0
+	set_byte CHEST_PAUSE, 30
+	set_state Dkc2_Thrown
+	ret
+
+DEF CHEST_PAUSE EQU D2_B + 1
+
 ; Breaks bc: debris, noise, and out of the player's hands.
 Dkc2_BreakThrowable::
 	field D2_THROW
@@ -1171,12 +1211,7 @@ Dkc2_TouchKlobber::
 
 ; Kaboom is a Klobber in a TNT barrel. GBA: Kaboom_*, contact group $53
 Dkc2_KaboomExplodes:
-	ld hl, wBonusLeft
-	ld a, [hl]
-	or a
-	jr z, .counted
-	dec [hl]
-.counted:
+	call Dkc2_CountEnemy
 	set_byte OBJ_COLLISION, $00
 	set_byte OBJ_KIND, $0c
 	set_byte BARREL_TYPE, $03
@@ -1944,6 +1979,33 @@ Shuri_KeepBelow:
 ; the layers are copied the other way round and other objects lose, so nothing
 ; stays invisible.
 Dkc2_TrimSprites::
+	ld a, [wFrameCounter]
+	ld [wSentLevel], a
+	; One entry of SENT_TILES each time, all of a bank's in 64 frames: it goes when it is old, or it would look like a new
+	; one after 256 frames
+	ld e, a
+	add a, a
+	and $7c
+	add a, LOW(SENT_TILES)
+	jr c, .entry_done
+	ld l, a
+	ldh a, [hSpriteBufferPhase]
+	and $01
+	add a, HIGH(SENT_TILES)
+	ld h, a
+	ld a, [hl]
+	cp e
+	jr z, .entry_done
+	inc l
+	inc l
+	ld [hl], 0 ; no frame has this address
+.entry_done:
+	; Kackle comes after all the others, and gives way to them himself
+	ld a, [wKackle]
+	or a
+	jr z, .no_kackle
+	rst_farcall Kackle_Draw
+.no_kackle:
 	; the first sprites are kept for Dkc2_DrawBonusCounters
 	ld a, [wBonusRoom]
 	or a

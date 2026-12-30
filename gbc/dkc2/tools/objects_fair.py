@@ -32,12 +32,14 @@ CHANGES = [
                                       "farther away, a guess)"),
     (15, 92, 3216, 196, None, "circled over the Flitter at 3217. A GBA Kong jumps the 144 pixels between the plants over both, these must "
                               "bounce on the Flitter and were hit"),
-    # Screech's Sprint
-    (40, 152, 917, 1705, {"y": 1738}, "came only when the Kong jumped: its place is above the screen for who stands below it"),
     # Mudhole Marsh: 97 to 136 pixels to the next thing to hold on to or to bounce on
     (24, 114, 7672, 232, {"x": 7640}, "116 pixels from the ground, and out of sight"),
     (24, 114, 7884, 235, {"x": 7816}, "one of two over 184 pixels, it was 136 from the ground"),
     (24, 114, 8062, 182, {"x": 8016, "y": 205}, "one of two over 152 pixels, it was 98 from the ground"),
+    # Rickety Race, its end
+    (170, 41, 18, 86, {"x": 54, "y": 100}, "a jump does not reach 120 pixels up, and the jump from it ended 36 pixels before the plate"),
+    # Screech's Sprint
+    (40, 152, 917, 1705, {"y": 1738}, "came only when the Kong jumped: its place is above the screen for who stands below it"),
     # Rambi Rumble, the room where the Kongs become Rambi
     (166, 67, 121, 59, {"y": 92}, "the barrel hung above what a jump from the ground reaches"),
 ]

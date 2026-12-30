@@ -1127,6 +1127,186 @@ Dkc2_TouchKongCannon::
 
 
 ; ---------------------------------------------------------------------------
+; Is the thrown partner bc at a barrel that takes a Kong? [hTempY] = 1: yes, the
+; leader flies after him and gets in. GBA: Partner_HandleContacts, throwTarget.
+
+DEF BARREL_REACH_X     EQU 20 ; pixels from the barrel's middle to the partner's
+DEF BARREL_REACH_ABOVE EQU 14 ; his feet above the middle
+DEF BARREL_REACH_BELOW EQU 36
+
+Dkc2_PartnerAtBarrel::
+	ld de, OBJ_SIZE
+.next:
+	ld hl, wObjects + OBJ_FLAGS
+	add hl, de
+	bit 0, [hl]
+	jr z, .skip
+	ld hl, wObjects + OBJ_COLLISION
+	add hl, de
+	ld a, [hl]
+	or a
+	jr z, .skip
+	call .takes_kong
+	jr nz, .skip
+	ld hl, wObjects + OBJ_X
+	call .distance
+	ld a, h
+	or a
+	jr nz, .skip
+	ld a, l
+	cp BARREL_REACH_X * 2
+	jr nc, .skip
+	ld hl, wObjects + OBJ_Y
+	call .distance_y
+	ld a, h
+	or a
+	jr nz, .skip
+	ld a, l
+	cp BARREL_REACH_ABOVE + BARREL_REACH_BELOW
+	jr c, .in_barrel
+.skip:
+	ld hl, OBJ_SIZE
+	add hl, de
+	ld d, h
+	ld e, l
+	ld a, d
+	cp HIGH(OBJ_SIZE * 32)
+	jr c, .next
+	xor a
+.done:
+	ldh [hTempY], a
+	ret
+
+.in_barrel:
+	; into its middle, so that the leader touches it when he comes
+	ld hl, wObjects + OBJ_X
+	xor a
+	call .move_there
+	ld hl, wObjects + OBJ_Y
+	ld a, 8
+	call .move_there
+	ld a, 1
+	jr .done
+
+; [hl + bc] = [hl + de] + a
+.move_there:
+	push hl
+	add hl, de
+	add a, [hl]
+	ldh [hTempY], a
+	inc hl
+	ld a, 0
+	adc a, [hl]
+	pop hl
+	add hl, bc
+	inc hl
+	ld [hld], a
+	ldh a, [hTempY]
+	ld [hl], a
+	ret
+
+; hl = [hl + bc] - [hl + de] + reach
+.distance:
+	call .subtract
+	ld a, BARREL_REACH_X
+	jr .add
+
+.distance_y:
+	call .subtract
+	ld a, BARREL_REACH_ABOVE
+.add:
+	add a, l
+	ld l, a
+	ret nc
+	inc h
+	ret
+
+.subtract:
+	push hl
+	add hl, de
+	ld a, [hli]
+	ldh [hTempY], a
+	ld a, [hl]
+	ldh [hTempY + 1], a
+	pop hl
+	add hl, bc
+	ld a, [hli]
+	ld h, [hl]
+	ld l, a
+	ldh a, [hTempY]
+	push de
+	ld e, a
+	ldh a, [hTempY + 1]
+	ld d, a
+	ld a, l
+	sub e
+	ld l, a
+	ld a, h
+	sbc a, d
+	ld h, a
+	pop de
+	ret
+
+; zero flag = object de is a barrel the leader may get into
+.takes_kong:
+	ld hl, wObjects + OBJ_TOUCH_HANDLER
+	add hl, de
+	ld a, [hli]
+	ld h, [hl]
+	ld l, a
+	ld a, l
+	cp LOW(BarrelCannon_Touch)
+	jr nz, .no_cannon
+	ld a, h
+	cp HIGH(BarrelCannon_Touch)
+	ret z
+.no_cannon:
+	ld a, l
+	cp LOW(Dkc2_Touch)
+	ret nz
+	ld a, h
+	cp HIGH(Dkc2_Touch)
+	ret nz
+	ld hl, wObjects + D2_TOUCH
+	add hl, de
+	ld a, [hli]
+	ld h, [hl]
+	ld l, a
+	cp LOW(Dkc2_TouchBonusBarrel)
+	jr nz, .no_bonus
+	ld a, h
+	cp HIGH(Dkc2_TouchBonusBarrel)
+	ret z
+.no_bonus:
+	ld a, l
+	cp LOW(Dkc2_TouchKongCannon)
+	jr nz, .no_kong_cannon
+	ld a, h
+	cp HIGH(Dkc2_TouchKongCannon)
+	jr nz, .no_kong_cannon
+	; loaded?
+	ld hl, wObjects + D2_TIMER
+	add hl, de
+	ld a, [hl]
+	dec a
+	ret
+.no_kong_cannon:
+	ld a, l
+	cp LOW(Dkc2_TouchKongBarrel)
+	ret nz
+	ld a, h
+	cp HIGH(Dkc2_TouchKongBarrel)
+	ret nz
+	; his own? (Dkc2_TouchKongBarrel)
+	ld hl, wObjects + KONGBARREL_DIXIE
+	add hl, de
+	ld a, [wKongs]
+	xor [hl]
+	and $01
+	ret
+
+
+; ---------------------------------------------------------------------------
 ; Invincibility barrel: 800 frames in which nothing hurts and every touch
 ; defeats. An object without a picture counts them (wInvincible) and keeps the
 ; player blinking. GBA: InvincibilityBarrel_HandleMessage,

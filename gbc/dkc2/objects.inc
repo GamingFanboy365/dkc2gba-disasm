@@ -87,6 +87,7 @@ DEF wBonusRoom      EQU $c33c ; in a bonus room: BONUS_*, else 0
 DEF wBonusLeft      EQU $c33d ; enemies or stars to get before the Kremkoin shows
 DEF wKrowEggs       EQU $c33e ; Krow's eggs that fall or roll
 DEF wKrowBeaten     EQU $c33f ; not 0: the fight is over
+DEF wKackle          EQU $c0e0 ; high | low byte of his slot, in a frame in which he is seen ($c0d0-$c0ff is free in the first game)
 DEF wKackleAdded      EQU wKrowEggs ; Haunted Hall: seconds from barrels that the clock has not got yet, signed
 DEF wKreepyHooks    EQU wKrowEggs ; Kreepy Krow: groups of hooks that have come down
 DEF wBonusStars     EQU wKrowEggs ; attributes of a star's sprite in a room full of them, else 0
@@ -197,12 +198,15 @@ DEF RATTLY_HOLD_ENDS     EQU 17
 DEF RATTLY_HIGH_BIT      EQU 7      ; of wRattlyJump: A need not be held
 ; $c34c-$c37f is not used by the first game; dkc2/levels.inc has $c350-$c36d,
 ; the bonus rooms (above) $c34c-$c34f and $c37c
-; Pictures drawn in this frame (objects_draw.inc): high and low byte, first tile
+; Pictures whose tiles are in VRAM (objects_draw.inc)
 DEF wSentCount        EQU $c36e ; tiles of the picture that is drawn now
 DEF wSentStamp        EQU $c36f ; wFrameCounter of the frame
-DEF wSentNext         EQU $c370 ; low byte of the entry that is written next
-DEF wSentFrames       EQU $c371 ; (9 bytes) three of them
-DEF wSentFramesEnd    EQU $c37a
+DEF wSentNext         EQU $c370 ; low byte of the entry of SENT_TILES that is written next, 0 = it is full
+DEF wSentLevel        EQU $c371 ; wFrameCounter of the last frame of a level
+DEF wSentOld          EQU $c372 ; what stands in entries that are still good: wFrameCounter two frames ago
+DEF wSentSending      EQU $c373 ; not 0: a transfer goes on
+; $c374-$c379 are free
+DEF SENT_TILES        EQU $c6a0 ; to the end of the page; for the second VRAM bank $c7a0. A sprite layer needs only $a0 bytes
 DEF wWebDelay         EQU $c37a ; frames until the next web or egg
 DEF wWebPlatformDelay EQU $c37d
 DEF wRattlyCharge     EQU $c37e ; frames SELECT has been held
