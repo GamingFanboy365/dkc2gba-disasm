@@ -38,13 +38,14 @@ WorldMap_DrawSprites::
 ; The icons of the places, but for the one that he stands on
 	ld c, 0
 .next_node:
+	ld b, HIGH(wMapNodeState)
+	ld a, [bc]
+	cp $ff                                     ; the end, even if he should stand there
+	ret z
 	ld a, [wMapNode]
 	cp c
 	jr z, .advance
-	ld b, HIGH(wMapNodeState)
 	ld a, [bc]
-	cp $ff
-	ret z
 	or a
 	jr z, .advance
 	push bc
