@@ -715,6 +715,10 @@ Partner_ThrownAside::
 .fly:
 	call Partner_Fly
 	jr nz, Partner_Returns
+	rst_farcall Dkc2_PartnerAtBarrel
+	ldh a, [hTempY]
+	or a
+	jr nz, Partner_AtBarrel
 	call Partner_OutOfSight
 	jr c, Partner_Returns
 	ld hl, wObjects + OBJ_CONTACT
@@ -735,6 +739,11 @@ Partner_ThrownAside::
 	jp NextObject
 
 
+; In a barrel: the leader flies after him and gets in.
+Partner_AtBarrel:
+	call Partner_CallLeader
+	jp NextObject
+
 Partner_Returns:
 	call Partner_StartReturn
 	jp NextObject
@@ -752,6 +761,10 @@ Partner_ThrownUp::
 	call Partner_Steer
 	call Partner_Fly
 	jr nz, Partner_Returns
+	rst_farcall Dkc2_PartnerAtBarrel
+	ldh a, [hTempY]
+	or a
+	jr nz, Partner_AtBarrel
 	call Partner_OutOfSight
 	jr c, Partner_Returns
 	ld hl, wObjects + OBJ_YVEL + 1
