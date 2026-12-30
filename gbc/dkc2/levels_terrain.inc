@@ -60,17 +60,7 @@ GetTerrainUnderObject::
 	adc a, a
 	ld h, a
 	call LimitMapColumn
-	ld a, h
-	or a
-	jr nz, .got_bank
-	ld a, [wTerrainSplit]
-	scf
-	sbc a, l
-	jr c, .got_bank
-	ldh a, [hMapTerrainBank]
-	inc a
-	ld [rROMB0], a
-.got_bank:
+	call MapTerrainBank
 	add hl, de                      ; hl = cell, bc = cells in a row
 	ldh a, [hTerrainTemp]
 	ld d, a                         ; d = high byte of the column's height in any terrain type

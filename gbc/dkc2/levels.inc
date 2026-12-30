@@ -106,7 +106,8 @@ DEF wQuarterNow    EQU $c0d5 ; bank of the quarter that WalkCells is at
 DEF wBlockBankNow  EQU $c0d6 ; bank of the block
 DEF wBlockPointer  EQU $c0d7 ; (2 bytes) the quarter's word in the block
 DEF wMapRomBank    EQU $c0d9 ; 0 = the map layers are in WRAM banks 1-3; else in this ROM bank and the next two
-; $c0da-$c0df are kept for the levels, too
+DEF wTerrainBankNow EQU $c0da ; bank of the terrain types of the column that an object is in
+; $c0db-$c0df are kept for the levels, too
 ; $c458-$c45b were wMapRowDest and wMapColumnDest
 DEF wShownPointer  EQU $c458 ; (2 bytes) WalkCells: where in wShownTiles it began
 DEF wWalkTotal     EQU $c45a ; how many cells it was to do

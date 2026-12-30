@@ -278,7 +278,7 @@ SKY = 189, 90, 41
 BACKDROPS = {222: sky_and_sea, 229: clouds, 219: hold, 225: crystals, 214: volcano, 210: forest, 215: brambles, 224: hive,
              232: fair, 230: ghosts, 227: ice, 212: castle, 233: jungle, 221: sky}
 # Black behind the playfield for now: with their backgrounds these need more tiles than fit into the ROM with all the others
-PLAIN = {21, 22, 23, 27, 28, 29, 31, 40, 42, 44}
+PLAIN = {21, 22, 23, 27, 29, 31, 40, 42, 44}
 ALL_BEHIND = {39}         # Stronghold Showdown: the Kongs stand before the battlements
 ON_THE_GROUND = 210, 232, 230, 233       # these end at the room's last row, not at the map's
 # actors that are too large to be made of sprites here: they become part of the picture. Class -> their sprite banks,

@@ -1016,28 +1016,6 @@ GetWindowTarget::
 	ret
 
 
-; For GetTerrainUnderObject in a room whose map stays in ROM: a = type of ground of the cell hl. Maps the bank of the types
-; again. Keeps bc, d and hl; z: nothing is there. ReadRomTerrainAbove: first hl goes up a row
-ReadRomTerrainAbove::
-	ld a, l
-	sub c
-	ld l, a
-	ld a, h
-	sbc a, b
-	ld h, a
-ReadRomTerrain::
-	ld a, [wMapRomBank]
-	inc a
-	inc a
-	ld [rROMB0], a
-	ld e, [hl]
-	ldh a, [hMapTerrainBank] ; such a room has only one
-	ld [rROMB0], a
-	ld a, e
-	or a
-	ret
-
-
 ; The part of GetTerrainUnderObject that goes along a column of the map, for a map in ROM. hl = the object's cell, bc = cells
 ; in a row, d = high byte of the column in a terrain type. Returns the ground's height and flags in a, its type in e and
 ; carry clear, or carry: z = nothing below, nz = solid up to the top

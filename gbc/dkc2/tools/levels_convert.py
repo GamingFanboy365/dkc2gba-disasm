@@ -43,6 +43,7 @@ LIMITS = 0.9, 1.3, 1.9, 2.7, 4          # how much alike two tiles must be to be
 EDGES = 5000, 4600, 4200, 3800, 3400    # too many tiles: so many are left before that, if they can be merged into few enough
 MAX_BLOCKS = 4096                       # a map layer and one row more (BELOW_MAP) fill one bank of WRAM. A room with more
                                         # leaves its map in ROM, three banks with one layer each
+STRETCH = 128                           # columns of blocks of such a room whose terrain types share a bank
 MAX_QUARTERS = 8                        # banks they may lie in
 MAX_ROWS = 511                          # wMapRows (levels.inc)
 ENTRY, STAR_BARREL, WATER = 3, 14, 44   # actor classes
@@ -141,11 +142,21 @@ class Level:
                 self.n, some[0][0], some[-1][0], some[0][1], some[0][2]))
         # a bank holds 255 types. A room with more gets two: one for its left part and one for the rest
         self.split = 0
-        if len(self.types) > 255 and self.in_rom:       # one bank must do
-            some, self.types, worst = ground.fewer_types(self.terrain, self.types, 255)
-            self.terrain[:] = some
-            print("room %d: terrain types made 255, heights off by up to %d" % (self.n, worst))
-        if len(self.types) > 255:
+        if self.in_rom:                                 # here each STRETCH of columns has a bank
+            types = self.types[:1]
+            for x in range(0, self.terrain.shape[1], STRETCH):
+                part = self.terrain[:, x:x + STRETCH]
+                used = [0] + sorted(set(part.ravel()) - {0})
+                some, own, worst = ground.fewer_types(np.searchsorted(used, part), [self.types[k] for k in used], 255)
+                if len(used) > 255:
+                    print("room %d: %d terrain types from column %d on made 255, heights off by up to %d" % (
+                        self.n, len(used), x, worst))
+                known = {t: k for k, t in enumerate(types)}
+                types += [t for t in own if t not in known]
+                known = {t: k for k, t in enumerate(types)}
+                part[:] = np.array([known[t] for t in own])[some]
+            self.types = types
+        elif len(self.types) > 255:
             seen = [set(self.terrain[:, :k].ravel()) | {0} for k in range(1, min(self.terrain.shape[1], 256))]
             rest = [set(self.terrain[:, k:].ravel()) | {0} for k in range(1, min(self.terrain.shape[1], 256))]
             most = [max(len(a), len(b)) for a, b in zip(seen, rest)]
@@ -172,7 +183,10 @@ class Level:
         self.regions[-1][1] = self.room.width
 
     def parts(self):
-        """The terrain types of the columns from the split on, and of those before it"""
+        """The terrain types for each bank: of the columns from the split on, and of those before it; or of each stretch"""
+        if self.in_rom:
+            return [[self.types[k] for k in sorted(set(self.terrain[:, x:x + STRETCH].ravel()) | {0})]
+                    for x in range(0, self.terrain.shape[1], STRETCH)]
         return [[self.types[k] for k in sorted(set(part.ravel()) | {0})]
                 for part in (self.terrain[:, self.split:], self.terrain[:, :self.split]) if part.size]
 
@@ -181,6 +195,9 @@ class Level:
         n = self.block_map + block_base
         numbers = [np.array([b.get(t, 0) for t in self.types]) for b in self.banks]
         terrain = numbers[0][self.terrain]
+        for k in range(1, len(numbers) if self.in_rom else 1):
+            x = STRETCH * k
+            terrain[:, x:x + STRETCH] = numbers[k][self.terrain[:, x:x + STRETCH]]
         if self.split:
             terrain[:, :self.split] = numbers[1][self.terrain[:, :self.split]]
         layers = [v.astype(np.uint8).tobytes() for v in (n & 255, n >> 8, terrain)]
@@ -381,8 +398,9 @@ def kept_themes(rooms):
     """make_themes, or its results from the last time if these rooms, the ROM and the code up to this line are the same. Later
     steps (where things lie in ROM, texts) are always made anew."""
     key = hashlib.sha1(repr(rooms).encode() + hashlib.sha1(Rom().d).digest())
-    for name in ("levels_gba.py", "levels_ground.py", "levels_picture.py"):
-        key.update(open(os.path.join(HERE, name), "rb").read())
+    for name in sorted(glob.glob(os.path.join(HERE, "levels_*.py"))):
+        if os.path.basename(name) not in ("levels_convert.py", "levels_check.py", "levels_jumps.py"):
+            key.update(open(name, "rb").read())
     key.update(open(__file__, "rb").read().split(b"def kept_themes")[0])
     path = os.path.join(picture.CACHE, "theme_%s.pickle.gz" % key.hexdigest())
     if os.path.exists(path):
@@ -578,12 +596,12 @@ def lay_out(out, groups, levels):
     """Gives everything its place in ROM and writes the files"""
     space = Space()
     text, waters, colours = [], [], []
-    # terrain types: as many rooms as fit share a bank. A split room has two, one after the other
+    # terrain types: as many rooms as fit share a bank. A split room has two, one after the other, one in ROM up to five
     banks, pairs, half = [], [], {}
-    for lv in sorted(levels, key=lambda lv: not lv.split):
+    for lv in sorted(levels, key=lambda lv: not (lv.split or lv.in_rom)):
         lv.banks = []
         for types in lv.parts():
-            for b in [] if lv.split else banks:
+            for b in [] if lv.split or lv.in_rom else banks:
                 if half[id(b)] != lv.theme.high:
                     continue
                 new = [t for t in types if t not in b]
@@ -596,7 +614,7 @@ def lay_out(out, groups, levels):
             for t in new:
                 b[t] = len(b)
             lv.banks.append(b)
-        if len(lv.banks) == 2:
+        if len(lv.banks) > 1:
             pairs.append(lv.banks)
     where = {}
     for some in pairs + [[b] for b in banks if not any(b is c for p in pairs for c in p)]:
