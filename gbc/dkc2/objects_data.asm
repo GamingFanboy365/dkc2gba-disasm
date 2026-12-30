@@ -975,7 +975,7 @@ Init_SkullCart176:: ; bonus rooms
 	init_cart $0350, $0260, $0260, 1 << CART2_JUMPS_BIT
 ; World 5
 Init_SkullCart193::
-	init_cart $0800, $0300, $0800, 1 << CART2_JUMPS_BIT
+	init_cart $0400, $0300, $0400, 1 << CART2_JUMPS_BIT
 Init_SkullCart194::
 	init_cart $0300, $0100, $0300, 1 << CART2_JUMPS_BIT
 Init_SkullCart195:: ; backwards at first, faster by $0a a frame

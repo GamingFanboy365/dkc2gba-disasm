@@ -143,14 +143,19 @@ W5_KackleHunts::
 	call Kackle_Follow
 	call Kackle_Bob
 	; so that he is seen the Kong is nearer to the middle; Cart_Ride has set it anew
-	ld a, [wPlayer + PLAYER_HOLD_KIND]
-	cp $04
-	jr nz, .clock
+	; Only as long as he rides: not when he has fallen into a gap or is on his way out
+	ld hl, wPlayer + OBJ_HANDLER
+	ld a, [hli]
+	cp LOW(Player_Cart)
+	jr nz, .no_ride
+	ld a, [hl]
+	cp HIGH(Player_Cart)
+	jr nz, .no_ride
 	ld a, KACKLE_CAMERA
 	ld [wCameraPlayerX], a
-.clock:
 	call Kackle_Clock
 	call z, Kackle_Takes
+.no_ride:
 	ld a, [wFrameCounter]
 	cp $40
 	call z, Kackle_Laugh
@@ -367,9 +372,6 @@ Kackle_Takes:
 	ld a, [wPlayer + PLAYER_BLINK_TIMER]
 	or a
 	ret nz
-	ld a, [wPlayer + PLAYER_HOLD_KIND]
-	cp $04
-	ret nz ; not in the cart
 	push bc
 	rst_farcall HurtPlayer
 	pop bc
