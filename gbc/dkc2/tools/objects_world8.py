@@ -1,5 +1,7 @@
 """What stands and moves in the Lost World (objects_convert.py takes this in and says what a module can have)"""
 
+import os
+
 LEVELS = (42, 43, 44, 45, 46, 146)
 BONUS = {42: (159,), 43: (160,), 44: (161,), 45: (162,), 46: (163,), 146: ()}
 LISTS_BANK, BANANAS = 0xDF, "Dkc2_Bananas_World8"
@@ -25,3 +27,19 @@ def place(conv, cls, name, right, flags, x, y, p):
     else:
         return False
     return True
+
+
+def files(rom, rooms, dest):
+    """Fiery Furnace's ceiling. On the GBA it is there for barrels only, Diddy_Update takes it out of the Kong's collisions (collisionMask
+    bit 1): its lower edge per 16 pixels"""
+    row = []
+    if 45 in rooms:
+        polygons = rooms[45].room.ceilings
+        for x in range(8, max(a for p in polygons for a, _ in p), 16):
+            ys = [y0 + (y1 - y0) * (x - x0) / (x1 - x0) for p in polygons for (x0, y0), (x1, y1) in zip(p, p[1:] + p[:1])
+                  if min(x0, x1) <= x < max(x0, x1)]
+            row.append(min(max(round(max(ys, default=0)), 0), 255))
+    with open(os.path.join(dest, "steer.inc"), "w") as f:
+        f.write("; made by dkc2/tools/objects_world8.py from the GBA ROM\nDEF STEER_CEILINGS EQU %d\n" % len(row))
+        for i in range(0, len(row), 16):
+            f.write("\tdb %s\n" % ", ".join(map(str, row[i:i + 16])))

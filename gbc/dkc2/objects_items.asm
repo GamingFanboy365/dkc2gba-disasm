@@ -1031,36 +1031,62 @@ Dkc2_GoToRoom::
 	pop bc
 	ret
 
-; Who comes back from a bonus or warp room, or begins a room in a few, is in a barrel that breaks (the first game's third way in). A few barrels do not
-; drop him but shoot him to where there is ground: an object without a picture waits for that moment.
-; GBA: ReturnBarrel, Diddy_StateInBonusBarrel.
-DEF LAUNCH_DATA EQU D2_A ; (word) behind the entrance in Dkc2_Launches
+; Who comes back from a bonus or warp room is in a barrel that breaks (the first game's third way in). A few barrels do not
+; drop him but shoot him to where there is ground: an object without a picture waits for that moment. And at some places he
+; is an animal. GBA: ReturnBarrel, Diddy_StateInBonusBarrel, PlayerKongs_Spawn.
+DEF LAUNCH_DATA EQU D2_A ; (word) behind his place in Dkc2_Launches
 
 Dkc2_SpawnLaunch::
-	ld a, [wLevelEntrance]
-	ld e, a
-	ld a, [wLevelEntrance + 1]
-	ld d, a
 	ld hl, Dkc2_Launches
 .next:
+	ld de, wPlayer + OBJ_X
 	ld a, [hli]
+	ld b, [hl]
+	inc hl
 	ld c, a
-	ld a, [hli]
-	or c
+	or b
 	ret z
-	dec hl
-	ld a, [hli]
-	cp d
+	ld a, [de]
+	cp c
 	jr nz, .skip
-	ld a, c
-	cp e
+	inc e
+	ld a, [de]
+	cp b
+	jr nz, .skip
+	ld de, wPlayer + OBJ_Y
+	ld a, [de]
+	cp [hl]
 	jr z, .found
 .skip:
-	ld bc, 6
-	add hl, bc
+	ld de, 9
+	add hl, de
 	jr .next
 
 .found:
+	inc hl
+	ld a, [hli]
+	inc e
+	ld b, a
+	ld a, [de]
+	cp b
+	ret nz
+	ld a, [hli]
+	or a
+	jr z, .no_animal
+	or 1 << KONGS_FORM_BIT
+	ld b, a
+	ld a, [wKongs]
+	and $03
+	or b
+	ld [wKongs], a
+.no_animal:
+	ld de, 5
+	add hl, de
+	ld a, [hld]
+	or a
+	ret z ; he just falls
+	ld de, -4
+	add hl, de
 	push hl
 	call AllocObject
 	pop de
@@ -1104,6 +1130,11 @@ Dkc2_Launch::
 	ld [wPlayer + PLAYER_COAST_TIMER], a
 	ld a, [hl]
 	ld [wPlayer + PLAYER_LOCK_TIMER], a
+	ld a, [wPlayer + PLAYER_ANIMAL]
+	cp ANIMAL_SQUAWKS
+	jr z, .sound ; flies on by himself
+	cp $28 ; Enguarde swims on
+	jr z, .sound
 	; the rest as in BarrelCannon_Fire
 	xor a
 	ld hl, wPlayer + OBJ_TARGET_XVEL
@@ -1129,15 +1160,15 @@ Dkc2_Launch::
 	ld [hl], HIGH(Player_Launched)
 	ld a, [wPlayer + PLAYER_ANIMAL]
 	or a
-	jr nz, .animal
+	jr nz, .sound ; an animal does not roll up
 	rst_farcall Player_ResetAnim
-.animal:
+.sound:
 	ld a, $16
 	ld [wSFXQueue + 3], a
 	call DeleteObject
 	jp NextObject
 
-Dkc2_Launches: ; dw entrance, speeds along X, Y; db frames without weight, frames that he cannot be steered; 0 = the end
+Dkc2_Launches: ; dw X, Y; db animal; dw speeds along X, Y; db frames without weight, frames that he cannot be steered; 0 = the end
 INCLUDE "build/gen/objects/launches.inc"
 
 ; A wall: a thrown or carried object breaks it, or an animal friend.

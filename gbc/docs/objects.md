@@ -111,6 +111,7 @@ full-size levels.
 | 208 KleeverPart, embers | `Dkc2_KleeverLava`, `Dkc2_KleeverEmbers` | lava splashes round the hand, spouts when he comes up; seen |
 | 197 Kerozene, 198-202 his hands, Kleevers, fire, the statues | `Dkc2_Kerozene*` | won and lost from start to end, seen; below |
 | 80 SteerableBarrel | `W7_SteerBarrel*` | flies where the player wants for some seconds, then shoots; seen in Fiery Furnace |
+| 39 in Klobber Karnage | `W7_RideBarrel` | the two that roll on and on without a clock, below |
 | 161, 162 RollingTire and what lets them fall | `W7_Tire`, `W7_TireSpawner` | roll, bounce, push and squeeze; who falls on one is thrown up; seen in Jungle Jinx |
 | 147 Screech, 173 the camera behind his finish | `W7_Screech*`, `W7_RaceBalloon` | the race, won and lost by script, seen; below |
 | 211 K. Rool | `KRool_*` | below |
@@ -192,10 +193,12 @@ the first game's (`Player_OnRope`, bank $09).
 
 Who comes back from a bonus or warp room is at the entry marker's own place; its parameters 4
 and 5 are where the camera begins. Most markers have a class 21 barrel around them, which
-holds him and breaks: the first game's third way in (`PLAYER_ENTRY` 3). A few of these barrels
-do not let him fall but shoot him to where there is ground (`launches.inc`, `Dkc2_Launch`). The rooms 49, 50,
-105 and 168 begin so, too (the fifth argument of `level`). Where
-he is an animal from there on: `AnimalEntrances`. All 96 ways were begun
+holds him and breaks: the first game's third way in (`PLAYER_ENTRY` 3). Six of these barrels
+do not let him fall but shoot him to where there is ground (`launches.inc`, `Dkc2_Launch`). The
+same list says where he is an animal from there on (16, 25, 31, 47-49); one that walks is shot
+too, not steered until it lands. Animal Antics' bramble room (49) begins that way: Squitter
+flies over the thorns from (17, 613) to 101, on the GBA to 113. For the start of a room the fifth argument of
+`level` says so (49, 50; Slime Climb's bonus room 105 and the deck 168 should begin so, too, and do not yet). All 96 ways were begun
 once without touching a button: nobody lands in a pit or a wall (in 28 he steps into a cart, which wants to be driven).
 
 ## The carts
@@ -378,6 +381,19 @@ Kongs costs a life. `wRaceTime` counts frames from the green light on; with fewe
 4800 a balloon comes down at the end where the GBA has a camera for the album.
 Squawks steered along the same path without touching anything needs 4080.
 
+## Barrels of the Lost World
+
+Fiery Furnace has a ceiling along the whole room that only barrels meet: the GBA takes
+it out of the Kong's collisions unless he is in one (`Diddy_Update`, room 45). It is a
+table here, a byte per 16 pixels (`steer.inc`), and no ground of the room.
+
+In Klobber Karnage two barrels roll to and fro along 1000 and 2150 pixels over the
+thorns, 1 pixel a frame, with no clock. A Zinger in their way hits the Kong in them,
+and his partner is in the barrel then; alone he is lost (seen at the same places on the
+GBA). So he has to leave for one of the barrels that hang above or below, wait there until
+the rolling one has passed the Zinger, and drop back into it. It rolls on while nobody sees
+it (`W7_BarrelStays`), as on the GBA.
+
 ## Lists
 
 `DKC2_LevelObjects_RoomNNN` holds DKC1's 8-byte records (index, state, x, y,
@@ -501,7 +517,7 @@ its height with DKC1's gravity.
 
 At some star barrels and entrances he is an animal from the start
 (`AnimalEntrances`): parameter 7 of the GBA's entry points and parameter 2 of
-its star barrels.
+its star barrels. On the ways back `launches.inc` says it.
 
 An animal that comes down on an enemy jumps again at once (`Dkc2_BounceAnimal`),
 Rambi and Rattly also from a red Zinger.

@@ -218,11 +218,11 @@ INCLUDE "dkc2/levels_left_out.inc"
 	level Room102, $00, SONG_DKC2_ROOM_102     ; the room where the Kongs become Rattly
 	level Room103, $80, SONG_DKC2_ROOM_103     ; BR 2
 	level Room104, $80, SONG_DKC2_ROOM_104     ; BR 3
-	level Room105, $80, SONG_DKC2_ROOM_105, 0, 3     ; Slime Climb BR 1
+	level Room105, $80, SONG_DKC2_ROOM_105     ; Slime Climb BR 1
 	level Room106, $80, SONG_DKC2_ROOM_106     ; BR 2
 	level Room107, $80, SONG_DKC2_ROOM_107     ; Bramble Blast BR 1
 	level Room108, $80, SONG_DKC2_ROOM_108     ; BR 2
-	level Room168, $00, SONG_DKC2_ROOM_168, 0, 3     ; the deck where Glimmer's Galleon ends
+	level Room168, $00, SONG_DKC2_ROOM_168     ; the deck where Glimmer's Galleon ends
 	level Room167, $80, SONG_DKC2_ROOM_167     ; Hot-Head Hop BR 3
 	level Room211, $80, SONG_DKC2_ROOM_211     ; Kannon's Klaim BR 2
 
