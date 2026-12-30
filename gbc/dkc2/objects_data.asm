@@ -899,25 +899,16 @@ Init_ClockBarrel:
 	obj_touch W5_TouchClockBarrel
 	obj_end
 
-Init_PlusBarrel::
+Init_ClockPlus::
 	obj_include Init_ClockBarrel
-	obj_word OBJ_ANIM, Anim_Dkc2_PlusBarrel_Stand
+	obj_word OBJ_ANIM, Anim_Dkc2_PlusCrate_Stand
 	obj_byte OBJ_PALETTE, PAL_DKC2_GREEN
 	obj_end
 
-Init_MinusBarrel::
+Init_ClockMinus::
 	obj_include Init_ClockBarrel
-	obj_word OBJ_ANIM, Anim_Dkc2_MinusBarrel_Stand
+	obj_word OBJ_ANIM, Anim_Dkc2_MinusCrate_Stand
 	obj_byte OBJ_PALETTE, PAL_DKC2_BRIGHT
-	obj_end
-
-; D2_A = the speed a cart has that runs into it; class 191: back
-Init_CartObstacle::
-	obj_include Init_ClockBarrel
-	obj_touch W5_TouchCartObstacle
-	obj_word OBJ_ANIM, Anim_Dkc2_PlusBarrel_Stand
-	obj_byte OBJ_PALETTE, PAL_DKC2_GREEN
-	obj_word D2_A, -$0300
 	obj_end
 
 ; a Klank in his cart; CART2_MAX, _CRUISE and _SPEED = his speed

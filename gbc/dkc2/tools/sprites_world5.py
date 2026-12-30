@@ -75,7 +75,7 @@ GROUPS = [
         "FrontStay": "0:2", "FrontSwing": "s:5 0:3-5,4-0,1,2 !",
         "BackStay": "1:2", "BackSwing": "s:5 1:2,4,5,4,2-0,1,2 !",
     }, letters=("TbbbbbrDDDDDbDr", {}), cost=9, cls="HauntedHallGate"),
-    Group("PlusBarrel", 301, ["BROWN"], {"Stand": "h:CANNON | 0:0"}, own="GREEN", letters=("DbbbbbTDDDDnN..", {}), cost=9, strong="nN", cls="PlusBarrel"),
-    Group("MinusBarrel", 302, ["BROWN"], {"Stand": "h:CANNON | 0:0"}, own="BRIGHT", letters=("DbbbbbTDDDD..mR", {}), cost=9, strong="mR", cls="MinusBarrel"),
+    # as World 4's PlusCrate, which is the one with a plus here too
+    Group("MinusCrate", 302, ["BROWN"], {"Stand": "h:CRATE | 0:0"}, own="BRIGHT", letters=("DDbbbbTDDDTRRRR", {n: 3.0 for n in range(3, 8)}), cost=1, cls="MinusBarrel", dy=GROUND),
     Group("Sparkle", 377, [], {"Turn": "s:3 | 0:0-7"}, own="GHOST", letters=("QQQQQQUUUUUUUUU", {}), cls="KreepyKrowPiece"),
 ]

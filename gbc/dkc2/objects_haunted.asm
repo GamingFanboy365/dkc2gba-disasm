@@ -2,7 +2,7 @@
 ; (dkc2/objects_cart.asm); between two gates Kackle hunts him, as long as his
 ; clock runs: when it is at 0 he takes a Kong. Barrels with a plus give time,
 ; those with a minus take some. GBA: Kackle_*, HauntedHallGate_*, PlusBarrel_*,
-; MinusBarrel_*, CartObstacle_*.
+; MinusBarrel_*.
 INCLUDE "include/common.inc"
 INCLUDE "dkc2/objects.inc"
 INCLUDE "dkc2/objects_gfx.inc"
@@ -526,33 +526,3 @@ Haunted_Smash:
 	ld [wSFXQueue + OBJGFX_SFX_BURST_CH], a
 	call MarkObjectSpawnDone
 	jp DeleteObject
-
-; Dkc2_Touch: a barrel on the rails; from it on a cart has the speed D2_A.
-W5_TouchCartObstacle::
-	ldh a, [hContactObject]
-	ld hl, hContactObject + 1
-	or [hl]
-	ret nz
-	ld a, [wPlayer + PLAYER_HOLD_KIND]
-	cp $04
-	jr nz, Haunted_Smash
-	field D2_A
-	ld a, [hli]
-	ld d, [hl]
-	ld e, a
-	ld hl, wPlayer + PLAYER_HELD_OBJECT
-	ld a, [hli]
-	ld h, [hl]
-	ld l, a
-	push de
-	ld de, wObjects + CART2_CRUISE
-	add hl, de
-	pop de
-	ld a, e
-	ld [hli], a
-	ld a, d
-	ld [hli], a
-	ld a, e ; CART2_SPEED
-	ld [hli], a
-	ld [hl], d
-	jr Haunted_Smash

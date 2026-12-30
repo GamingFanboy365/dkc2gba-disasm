@@ -50,9 +50,9 @@ def place(conv, cls, name, right, flags, x, y, p):
     elif cls == 181:
         conv.add(name, x, y, "Init_Kackle", ("obj_byte", "$35", "$%02d" % p[0]))    # KACKLE_TIME, BCD
     elif cls in (182, 183):
-        conv.add(name, x, y, "Init_PlusBarrel" if cls == 182 else "Init_MinusBarrel", ("obj_byte", "D2_A", p[0] if cls == 182 else -p[0]))
-    elif cls == 191:
-        conv.add(name, x, y, "Init_CartObstacle")
+        conv.add(name, x, y, "Init_ClockPlus" if cls == 182 else "Init_ClockMinus", ("obj_byte", "D2_A", p[0] if cls == 182 else -p[0]))
+    elif cls == 191:                                  # sends the cart back
+        conv.add(name, x, y, "Init_PlusBarrel", ("obj_word", "D2_A", "-$0300"))
     else:
         return False
     return True
