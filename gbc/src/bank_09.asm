@@ -9322,7 +9322,7 @@ ObjInit_MiniAnimalToken_Collected_2::
 	obj_end
 IF DEF(DKC2)
 ; de = hitbox number -> hl = its row; a and the flags are kept. The DKC2 rows follow number 82.
-GetHitbox:
+GetHitbox::
 	push af
 	ld a, e
 	cp FIRST_HITBOX_DKC2

@@ -153,12 +153,9 @@ Dkc2_GetPlayerHitbox::
 	ld a, BANK(Hitboxes)
 	ld [rROMB0], a
 	ld a, [wPlayer + OBJ_HITBOX]
-	ld l, a
-	ld h, $00
-	add hl, hl
-	add hl, hl
-	ld de, Hitboxes
-	add hl, de
+	ld e, a
+	ld d, $00
+	call GetHitbox ; also knows those of dkc2/
 	ld a, [hli]
 	ldh [hScratch], a
 	ld a, [hli]
