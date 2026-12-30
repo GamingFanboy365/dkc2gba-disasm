@@ -15,6 +15,7 @@ rooms, 143 in all. Everything it makes goes to `build/gen/levels/`.
 | `dkc2/tools/levels_jumps.py` | lists the jumps on the way to the goal that are too far |
 | `dkc2/levels_data.asm` | level table, starts, descriptors, songs, empty object lists |
 | `dkc2/levels_rom0.inc` | map loading and scrolling, instead of the first game's in bank 0 |
+| `dkc2/levels_water.asm`, `dkc2/levels_floor.asm` | water with a surface; the rising floor and ice |
 | `dkc2/levels_terrain.inc` | finding the ground, for rooms that are higher than the first game's |
 | `dkc2/levels_left_out.inc` | stands in for the entrances of the first game's levels, which are left out |
 | `dkc2/levels.inc` | banks and RAM |
@@ -244,15 +245,27 @@ when he lost an animal: it grew down over `hOAMDMA` (`$ffc8`), and the game cras
 stay so, to try the level without him. The warp room 88 looks hot but does not
 hurt, on the GBA too.
 
-### Ice in Clapper's Cavern
+### Ice
 
-The same two variables in room 36: a Kong has to jump on a Clapper, who blows at
-the water, and its surface is ground (`Water_Freeze`, `wWaterFrozen`) until
-`wWaterBlend` is back at 0. Then he drops into the water and swims. The first
-Clapper gives 270 frames, and 256 more in which the ice melts under him. While
-the water rises or sinks there is no ice.
+Beside water in the rooms 33, 36, 47, 132 and 139 (`ICY_ROOMS`) the ground is
+slippery: the low digit of `wLevelKind` is 3 there while the Kong is not in the
+water (`wWaterLandKind`). The first word of their table is `WATER_IS_ICY`.
 
-The Clapper throws the Kong with the GBA's speed and gravity (`CLAPPER_GRAVITY`,
+In Clapper's Cavern (36) a Clapper makes the water ice (`ClappersCavernFx_Draw`).
+Its table has `WATER_FREEZES` with the address of 9 sets of palettes (`frozen` in
+the converter: the rock behind the water turns nearly white, the ground keeps the
+colours it has above). `wWaterCool` is used as in Lava Lagoon; the ice comes in 32
+frames and melts in 128. From its first frame to the last `wWaterFrozen` is 1,
+but not while the water moves, and then
+
+- the surface is ground for everything that stands less than 12 pixels below it
+  (`Floor_UnderObject`, called at the end of `GetTerrainUnderObject` while
+  `wLineIsGround` is not 0);
+- a swimming Kong stays below it and cannot jump out.
+
+A Kong has to jump on a Clapper to get it. The first one gives 270 frames, and
+the 128 in which the ice melts under him; then he drops into the water and swims.
+The Clapper throws him with the GBA's speed and gravity (`CLAPPER_GRAVITY`,
 52 frames in the air, measured in the GBA game). With the gravity of a hit he
 was in the water before it froze, and shut in under the ice with the Snapjaw.
 
@@ -282,6 +295,26 @@ above the room there, so fish are never held back by a surface.
 
 A cone would need other palettes within a line of the screen, for which there is
 no time, or 4 palettes for the dark and 4 for the light in place of 8.
+
+## The rising floor of Castle Crush
+
+In the rooms 35, 136 and 137 (`FLOOR_ROOMS`) `castle_floor.asm` moves the floor and
+writes the line on which one stands to `wFloorY`, 31 pixels below the height that the
+GBA keeps for it (measured there). `levels_floor.asm` does the rest:
+
+- That line is ground, if the room's own ground is not higher (`Floor_UnderObject`).
+- The view goes no lower than 29 lines below it, as on the GBA.
+- The floor is a picture of its own, 64 pixels wide and repeated, in the second BG
+  map. From its line on an LCD interrupt shows that map, with 3 palettes that
+  take the first 3 places of the second palette set. It has priority, so
+  whatever is behind the floor is hidden, but for sprites behind its rarest colour.
+  40 tiles at the end of VRAM bank 0 are kept for it (`FLOOR_PLACES`).
+- It is drawn where it was a frame before, because the view and the Kong follow it
+  that late; otherwise it trembled by a line.
+- `rSCY` is the floor's from its line to line 152. A frame that comes late must not
+  write the room's position then, so `WriteScrollEdges` waits for the next picture.
+
+The dark strip that the GBA shows behind the floor's edge is left out.
 
 ## How the picture is made
 
@@ -596,6 +629,20 @@ No way was found in 4 and 76, where he swims. In 15, 16, 17, 103 and 108 none wa
 found either: `levels_jumps.py` does not know the plants, Rattly, water that rises
 and flights that change their direction. 14, 98 and 99 are swum. 6, 67, 72, 73, 75 and 77 have no goal of this kind.
 
+Worlds 4 to 7 and the Lost World:
+
+| Room | Too far |
+|---|---|
+| 30, 37, 41, 43 | none |
+| 42 Jungle Jinx | from 7220,242 to 7324,290 and from 8156,221 to 8284,292: done by script with a running jump |
+| 44 Klobber Karnage | from 1412,218 to 1516,214: done by script with a running jump |
+
+No way was found in 20, 22, 24, 25, 27, 31, 32, 34, 35, 36, 38 and 40, where animals, moving ropes,
+wind, water or the floor carry him; 21, 23, 28, 46, 47 and 48 have no goal of this kind. For
+35, 136 and 137 it was computed from the polygons that the rising floor always leaves a
+way to the goal: running 2 pixels a frame it is enough to stay on the floor or up to 60
+pixels above it, in 137 up to 70. Enemies were not counted.
+
 Just within the limits, so a place to look at first when the hooks work:
 
 | Room | Jump |
@@ -624,12 +671,20 @@ Just within the limits, so a place to look at first when the hooks work:
 
 - `levels_check.py` on all 143 rooms, with thorns, poison and backdrops in: no wrong tile. Room 39 is drawn by Kerozene's code, so the tool
   names all of its tiles there. The heights that differ are the merged terrain types, a few slopes, and places where the tool drops him beside thorns.
-  After that the sky of the fair changed and the banks were laid out anew; the changed rooms 21, 23, 113, 115, 169, 170 and 41 were checked again.
+  Checked again on all rooms after the last conversion, with the thorns' outline corrected and floor and ice in.
 - Thorns: hurt from above, from the side and from below in rooms 22 and 44, with one Kong and with two; from above at five places each in 18, 22 and 40.
 - Room 18 can be done from the start to its target by the barrels with thorns hurting, with buttons only. A script searched
   from barrel to barrel, going on from states saved on the way. On the way to the last but one barrel the enemies did not
   count; from there to the target they did.
 - Poison of room 38: hurts Kong, Rattly, Squitter and Squawks in the first frame below its surface.
+- Rooms 9 and 14 swum from start to target with the buttons only, blinking: 10926 and 7454
+  frames. Before that a Kong who had jumped off an enemy's head under water walked on there
+  (`Level_Tick` makes him swim now).
+- Rising floor: standing, running, jumping, being crushed, pause and a lost life in 35; its
+  line in 35, 136 and 137 looked at in 350 to 550 frames each, always in place; full speed in
+  35, 1 to 2 % slower in 137.
+- Ice: standing, sliding, jumping, melting and swimming below it in 36, with `wWaterCool` set by hand; and with
+  the Clapper at 475,1374: 270 frames, his parameter * 15 / 64.
 - Slopes of rooms 1, 3, 9, 14, 20 and 30: 225 walks over them, nobody stuck; bumps of 1 or 2 pixels in 3 and 20.
 - Rooms 9, 14, 20, 35, 43, 18, 22 and 40: the open space has as many separate parts in the ROM as in the GBA's polygons.
 
@@ -641,7 +696,14 @@ the water.
 - No parallax: sky and playfield scroll as one.
 - Pits are only in the JSON (ropes and hooks: `objects.md`). Below the picture a
   Kong dies by the engine's own rule.
+<<<<<<< HEAD
 - Of worlds 4 to 7 no level was played through for this file; `levels_jumps.py` has not been run on them.
+=======
+- Of worlds 4 to 7 no level was played through for this file.
+- In 23 pale stripes stand beside some posts, and in 21 and 23 brown blocks beside the tall
+  posts in the sky: cells of the sky that take the post's palette. In 23 the icon at the lower left goes behind the
+  dark gaps between the planks.
+>>>>>>> worktree-agent-ab43c0bc2a02839dc
 - Rattle Battle's rigging in the very front, and the dark clouds before Slime Climb's
   bonus rooms, are left out like the rigging of world 1.
 
