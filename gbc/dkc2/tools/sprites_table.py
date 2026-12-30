@@ -123,7 +123,7 @@ class Group:
 
     def __init__(self, name, bank, palettes, scripts, own=None, letters=None, cost=None, threshold=4, scale=1.0,
                  cls="", note="", dy=0, line=6, outline=False, last=None, scales=None, strong="",
-                 land2=None, second=None, slots=None):
+                 land2=None, second=None, slots=None, part=None):
         self.name, self.bank, self.palettes, self.scripts, self.own = name, bank, palettes, scripts, own
         self.letters = {bank: letters} if letters else {}
         self.cost, self.threshold, self.scale, self.line = cost, threshold, scale, line
@@ -140,6 +140,7 @@ class Group:
         # of every pixel from the GBA's picture 5:4, whose colours 1-15 are of these kinds ("D" is no kind).
         self.land2 = land2
         self.second = second                                     # one more palette of its own; its slot is in wSecondPalette
+        self.part = part                                         # (from, to): only so much of the width, for a large picture in two objects
         self.slots = slots or {}                                 # more palettes, {name: slot}: for a boss, whose code loads them there
 
     def use_land2(self):

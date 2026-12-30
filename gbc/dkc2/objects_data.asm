@@ -977,7 +977,7 @@ Init_SkullCart196::
 ; ---- Haunted Hall (objects_haunted.asm)
 
 Init_Kackle:: ; KACKLE_TIME, $35
-	obj_byte OBJ_FLAGS, $11
+	obj_byte OBJ_FLAGS, $01 ; Kackle_Draw draws him
 	obj_handler W5_Kackle
 	obj_byte OBJ_COLLISION, $00
 	obj_byte OBJ_LAYER, $02

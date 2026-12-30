@@ -351,6 +351,8 @@ def main():
                     frames[g.name, arg] = rec
                     order.append(rec)
                     layers = [(layer_pixels(la), la[0]) for la in arg]
+                    if g.part:
+                        layers = [({k: v for k, v in px.items() if g.part[0] <= k[0] < g.part[1]}, name) for px, name in layers]
                     letters = {b: g.letters_of(b) for _, b in layers if b not in ("art", "land", "cut")}
                     hair = table.HAIR.get(arg[0][:3])
                     key = hashlib.sha1(code + repr((g.name, hair, key_of(look, layers, letters), sorted((b, s, sorted(w.items())) for b, (s, w)

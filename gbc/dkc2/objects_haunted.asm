@@ -16,15 +16,19 @@ DEF KACKLE_CAP  EQU $36 ; (word) slot with his cap, which has another palette
 DEF KACKLE_TICK EQU $38 ; frames of the second that are left
 DEF KACKLE_STEP EQU $39 ; frames until the clock takes the next second of a barrel
 
+DEF KACKLE_TAIL EQU $3a ; (word) slot with the half of him behind his back
+DEF KACKLE_BACK EQU 20 ; so far right of the edge he is before some of that is drawn
+
 DEF KACKLE_SECOND  EQU 44
 DEF KACKLE_BEHIND  EQU 40 ; so far he is behind the Kong
+DEF KACKLE_CAMERA  EQU $24 ; the carts have $14
 DEF KACKLE_SPEED   EQU $e0 ; up and down
 DEF KACKLE_FAR     EQU 40 ; no farther above or below: he stays in the picture
 DEF KACKLE_AGAIN   EQU $15 ; seconds after a Kong was taken
 
 SECTION "DKC2 Haunted Hall", ROMX, BANK[$c2]
 
-; Level object: gets his cap.
+; Level object: gets his cap and his tail.
 W5_Kackle::
 	field OBJ_Y
 	ld a, [hli]
@@ -32,27 +36,52 @@ W5_Kackle::
 	field KACKLE_Y
 	ld [hli], a
 	ld [hl], d
-	push bc
-	ld d, b
-	ld e, c
-	call AllocObject
-	jr c, .no_cap
-	ld hl, wObjects + KACKLE_CAP
-	add hl, de
-	ld a, c
-	ld [hli], a
-	ld [hl], b
+	ld e, KACKLE_CAP
 	ld hl, .cap
-	call InitObject
-.no_cap:
-	pop bc
+	call .add
+	ld e, KACKLE_TAIL
+	ld hl, .tail
+	call .add
 	set_state W5_KackleWaits
 	jp NextObject
 
-.cap: ; without a handler: Kackle_Show draws it
+; An object with the list hl, whose slot is kept in field e
+.add:
+	push hl
+	ld d, 0
+	ld hl, wObjects
+	add hl, bc
+	add hl, de
+	ld d, h
+	ld e, l
+	pop hl
+	push bc
+	push hl
+	push de
+	call AllocObject
+	pop de
+	pop hl
+	jr c, .no_slot
+	ld a, c
+	ld [de], a
+	inc e
+	ld a, b
+	ld [de], a
+	call InitObject
+.no_slot:
+	pop bc
+	ret
+
+; without handlers: Kackle_Draw draws them
+.cap:
 	obj_byte OBJ_LAYER, $02
 	obj_byte OBJ_PALETTE, OBJGFX_KACKLECAP_PAL
 	obj_word OBJ_FRAME, OBJGFX_KACKLECAP_FRAME
+	obj_end
+.tail:
+	obj_byte OBJ_LAYER, $02
+	obj_byte OBJ_PALETTE, PAL_DKC2_BONE
+	obj_word OBJ_ANIM, OBJGFX_KACKLETAIL_FLOAT
 	obj_end
 
 ; He waits until the Kong has gone by. GBA: Kackle_StateWait
@@ -97,8 +126,6 @@ W5_KackleHunts::
 	cp BONUS_KACKLE
 	jr z, .hunts
 	; the cart has reached the gate
-	field OBJ_FLAGS
-	set 4, [hl]
 	set_state W5_KackleStays
 	jr W5_KackleStays
 
@@ -115,28 +142,43 @@ W5_KackleHunts::
 	ld [hl], d
 	call Kackle_Follow
 	call Kackle_Bob
+	; so that he is seen the Kong is nearer to the middle; Cart_Ride has set it anew
+	ld a, [wPlayer + PLAYER_HOLD_KIND]
+	cp $04
+	jr nz, .clock
+	ld a, KACKLE_CAMERA
+	ld [wCameraPlayerX], a
+.clock:
 	call Kackle_Clock
 	call z, Kackle_Takes
-	; he flickers when it is nearly over
-	field OBJ_FLAGS
-	set 4, [hl]
-	ld a, [wBonusSeconds]
-	cp 5
-	jr nc, .show
-	ld a, [wFrameCounter]
-	bit 3, a
-	jr z, .show
-	res 4, [hl]
-.show:
 	ld a, [wFrameCounter]
 	cp $40
 	call z, Kackle_Laugh
 	call Kackle_Show
+	; he flickers when it is nearly over
+	ld a, [wBonusSeconds]
+	cp 5
+	jr nc, .done
+	ld a, [wFrameCounter]
+	bit 3, a
+	jr z, .done
+	xor a
+	ld [wKackle], a
+.done:
 	jp NextObject
 
 Kackle_Laugh:
 	ld de, OBJGFX_KACKLE_LAUGH
 	call W5_SetAnim
+	call Kackle_GetTail
+	jr z, .no_tail
+	push bc
+	ld b, d
+	ld c, e
+	ld de, OBJGFX_KACKLETAIL_LAUGH
+	call W5_SetAnim
+	pop bc
+.no_tail:
 	ld a, OBJGFX_SFX_LAUGH
 	ld [wSFXQueue + OBJGFX_SFX_LAUGH_CH], a
 	ret
@@ -339,39 +381,139 @@ Kackle_Takes:
 	ld [hl], KACKLE_SECOND
 	ret
 
-; Animates and draws him with his cap, which goes when he goes.
+; de = the slot with his tail, zero flag = he has none
+Kackle_GetTail:
+	field KACKLE_TAIL
+	ld a, [hli]
+	ld e, a
+	ld d, [hl]
+	or d
+	ret
+
+; Animates him; Kackle_Draw draws him later. His cap and tail go when he goes.
 Kackle_Show:
 	call AnimateObject
+	call Kackle_GetTail
+	jr z, .no_tail
+	push bc
+	ld b, d
+	ld c, e
+	call AnimateObject
+	pop bc
+.no_tail:
 	call DespawnIfOutOfRange
-	field KACKLE_CAP
-	ld a, [hli]
-	or [hl]
-	ret z
 	field OBJ_FLAGS
 	bit 0, [hl]
 	jr z, .gone
-	bit 4, [hl]
-	ret z
-	rst_farcall SaveObjectPosition
-	push bc
+	ld a, b
+	or c
+	ld [wKackle], a
+	ret
+
+.gone:
+	call Kackle_GetTail
+	call nz, .delete
 	field KACKLE_CAP
 	ld a, [hli]
-	ld b, [hl]
+	ld e, a
+	ld d, [hl]
+	or d
+	ret z
+.delete:
+	push bc
+	ld b, d
+	ld c, e
+	call DeleteObject
+	pop bc
+	ret
+
+; From Dkc2_TrimSprites, when all others have been drawn. A frame has room for 96
+; tiles and 40 sprites; he has 33 of these, the cart with a Kong 20, a gate 12. So
+; he is the last one who gets some: first his cap, then his front, except in every
+; other frame while he waits, and his tail only when it can be seen.
+Kackle_Draw::
+	ldh a, [hSpriteLayerFill + 2]
+	push af
+	ld a, [wKackle]
 	ld c, a
+	and $07
+	ld b, a
+	ld a, c
+	and $c0
+	ld c, a
+	xor a
+	ld [wKackle], a
+	rst_farcall SaveObjectPosition
+	call .cap
+	ld a, [wBonusRoom]
+	or a
+	jr nz, .front_first ; behind the Kong his tail is at the edge
+	ldh a, [hSpriteBufferPhase]
+	rrca
+	jr c, .tail_first
+.front_first:
+	call DrawObject
+	call .tail
+	jr .trim
+
+.tail_first:
+	call .tail
+	call DrawObject
+.trim:
+	pop af
+	ld d, a ; so much is the others'
+	ld hl, hSpriteLayerFill
+	ld a, [hli]
+	add a, [hl]
+	inc l
+	ld e, a
+	ld a, 160
+	sub e
+	jr c, .full
+	sub 2 * 4 ; the clock
+	jr c, .full
+	cp d
+	jr nc, .got_room
+.full:
+	ld a, d
+.got_room:
+	cp [hl]
+	ret nc
+	ld [hl], a
+	ret
+
+.cap:
+	field KACKLE_CAP
+	ld a, [hli]
+	ld e, a
+	ld d, [hl]
+	or d
+	ret z
+.draw_there: ; de, at his place
+	push bc
+	ld b, d
+	ld c, e
 	rst_farcall MoveObjectToSavedPosition
 	call DrawObject
 	pop bc
 	ret
 
-.gone:
-	push bc
-	field KACKLE_CAP
+.tail:
+	field OBJ_X
+	ldh a, [hCameraX]
+	add a, KACKLE_BACK
+	ld e, a
+	ldh a, [hCameraX + 1]
+	adc a, 0
+	ld d, a
 	ld a, [hli]
-	ld b, [hl]
-	ld c, a
-	call DeleteObject
-	pop bc
-	ret
+	sub e
+	ld a, [hl]
+	sbc a, d
+	ret c ; left of the screen
+	call Kackle_GetTail
+	ret z
+	jr .draw_there
 
 ; ---------------------------------------------------------------------------
 ; A gate across the rails: its halves swing when a cart comes, which goes through
