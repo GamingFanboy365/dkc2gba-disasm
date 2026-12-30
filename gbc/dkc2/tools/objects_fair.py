@@ -42,6 +42,9 @@ CHANGES = [
     # Windy Well. Who floats rises with 0.44 pixels a frame at least and falls 29 into the wind again, as on the GBA. Two pairs of Zingers
     # 97 apart leave gaps of 25 for his feet: too low in the second one if he is above the sting in the first
     (34, 89, 269, 5041, {"y": 5025}, "no way between the two without being hit"),
+    (34, 89, 250, 1268, {"y": 1252}, "one floats through below the three; the first game's box is 25 high there, the GBA's 16"),
+    (34, 89, 332, 1270, {"y": 1254}, "the same"),
+    (34, 89, 409, 1270, {"y": 1254}, "the same"),
     # Screech's Sprint
     (40, 152, 917, 1705, {"y": 1738}, "came only when the Kong jumped: its place is above the screen for who stands below it"),
     # Rambi Rumble, the room where the Kongs become Rambi
