@@ -1,7 +1,6 @@
 # Worlds 4 to 7 and the Lost World: who has what
 
-Worlds 1 to 5, World 7 and the Lost World are open on the map (`OPEN` in `shell_open.py`); World 7 is reached when
-World 6 is, too. This was the plan for the worlds from 4 on, so that several people could work side by side.
+All worlds are open on the map (`OPEN` in `shell_open.py`). This was the plan for the worlds from 4 on, so that several people could work side by side.
 
 World 4: every level was played with the buttons only to its target, most of them in several runs that overlap; every
 bonus room was won; places, ways and shops of its map were tried one by one.
@@ -13,6 +12,8 @@ World 6: every level was played with the buttons only from the start to the targ
 in one piece; Castle Crush with Rambi from his barrel to the wall at 6202. Kerozene was beaten without a hit, in two runs.
 The bonus rooms were won; in 132 and 141, where there are no enemies, and through the wall at 3732 of Castle Crush
 the player could not be hurt during the trial. The ways were searched with saved states as those below.
+Every place, way and shop of its map was tried, the order in which its levels open (as in the GBA's own list: Castle Crush
+comes before Windy Well), the way in after Kreepy Krow and out to World 7 after Kerozene.
 
 World 7 and the Lost World: every level and both fights with K. Rool were played with the buttons only from the start to
 the target, in runs that begin where the one before ended; the bonus rooms were won. The ways were searched with saved states, so this
