@@ -20,5 +20,6 @@ That makes `gbc/dkc2.gbc`. No ROM and no graphics, music or maps from one are in
 ROM you build.
 
 * [`docs/port.md`](docs/port.md): how it is made, and the rules the parts share
+* [`docs/speed.md`](docs/speed.md): slowdown and flickering sprites
 * [`docs/base/README.md`](docs/base/README.md): the disassembly of the first game that it is built on. `make -C gbc`
   without `dkc2` still rebuilds that game exactly.

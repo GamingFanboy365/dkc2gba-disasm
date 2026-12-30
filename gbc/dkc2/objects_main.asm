@@ -2013,6 +2013,51 @@ Shuri_KeepBelow:
 	ret
 
 
+; The main loop waits here for the next picture. The first game waits for a VBlank even
+; when one has come while the game was still busy, so a step that takes a line too long
+; takes two pictures. In a level the next step begins at once here, unless the next
+; VBlank is near: then a room that takes 1.2 pictures for a step has 5 steps in 6.
+DEF STEP_LAST_LINE EQU 112
+Dkc2_WaitForStep::
+	ldh a, [hGameState]
+	cp $40 ; State_Level
+	jr nz, .wait
+	di
+	ldh a, [hVBlankDone]
+	or a
+	jr z, .wait
+	ldh a, [rLY]
+	cp $90
+	jr nc, .begin
+	cp STEP_LAST_LINE
+	jr nc, .too_late
+	; The next step writes over the tiles of the pictures that are on the screen now,
+	; so those that are ready must be shown first.
+	ld a, HIGH(wShadowOAM)
+	call hOAMDMA
+	jr .begin
+
+.too_late:
+	xor a
+	ldh [hVBlankDone], a
+.wait:
+	; with di: a VBlank that comes after the look at hVBlankDone still ends the halt
+	di
+	ldh a, [hVBlankDone]
+	or a
+	jr nz, .begin
+	halt
+	nop
+	ei
+	nop
+	jr .wait
+
+.begin:
+	xor a
+	ldh [hVBlankDone], a
+	ei
+	ret
+
 ; ---------------------------------------------------------------------------
 ; More than 40 sprites in a frame: the layer copied last loses some. That can
 ; be the start of layer 1, and there the Kong is. So layer 1 is cut at its end
@@ -2088,9 +2133,55 @@ Dkc2_TrimSprites::
 	ld e, a
 	ldh a, [hSpriteLayerFill + 1]
 	cp e
-	ret c
+	jr c, .kong_first
 	ld a, e
 	ldh [hSpriteLayerFill + 1], a
+.kong_first:
+; Of more than ten sprites on a line the first ten are seen. So the first game turns the
+; order in each layer round every other frame, and those that are too many flicker. The
+; Kong is the first in his layer, and would be the last then: he is put at its end before
+; it is turned round, and so always is the first. The others have what is left in turn.
+	ld hl, wKongSprites
+	ld b, [hl]
+	ld [hl], 0
+	ld a, b
+	or a
+	ret z
+	cp $100 - LOW(wKongSpritesCopy) + 1
+	ret nc
+	ldh a, [hSpriteBufferPhase]
+	rrca
+	ret c ; not turned round in this frame
+	ld a, [wPlayer + OBJ_LAYER]
+	dec a
+	ret nz
+	ldh a, [hSpriteLayerFill + 1]
+	sub b
+	ret c
+	ret z
+	ld c, a ; bytes of the others
+	push bc
+	ld hl, wSpriteLayer1
+	ld de, wKongSpritesCopy
+	ld c, b
+	call .copy
+	ld de, wSpriteLayer1
+	pop bc
+	push bc
+	call .copy
+	pop bc
+	ld c, b
+	ld hl, wKongSpritesCopy
+.copy: ; c bytes, a multiple of 4
+	REPT 4
+	ld a, [hli]
+	ld [de], a
+	inc e
+	ENDR
+	ld a, c
+	sub 4
+	ld c, a
+	jr nz, .copy
 	ret
 
 .reserves: ; two digits, and what BONUS_FIND, _DEFEAT and _STARS need

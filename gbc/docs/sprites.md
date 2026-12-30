@@ -268,7 +268,8 @@ sprites share a line than the group allows (`line`, mostly 6), the search is rep
 ## Limits
 
 * The hardware shows 10 sprites on a line, 40 in all. No frame has more than 10 on a line by itself; two Kongs and an enemy
-  together can, and then they flicker, because the engine reverses the order every frame.
+  together can, and then they flicker, because the engine reverses the order every frame. The Kong himself does not
+  ([`speed.md`](speed.md)).
 * Sprites per frame: Dixie 4-10, small enemies 4-11, Klomp and Klobber 8-14, Kruncha 7-15, Krow 14-18, Kannon 15-18; the first
   game's Klump has 10-14 and its Krusha 9-12.
 * Space: 203 of 272 KB, 819 of 1383 frame headers.

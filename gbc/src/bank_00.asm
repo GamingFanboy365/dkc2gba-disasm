@@ -375,6 +375,10 @@ Init::
 	jr c, .wait_vblank
 	ld [hl], a
 .wait_vblank:
+IF DEF(DKC2)
+	rst_farcall Dkc2_WaitForStep
+	ds 10 - 4, $00
+ELSE
 	halt
 	nop
 	ldh a, [hVBlankDone]
@@ -382,6 +386,7 @@ Init::
 	jr z, .wait_vblank
 	xor a
 	ldh [hVBlankDone], a
+ENDC
 	ldh a, [hGameState]
 	ld l, a
 	ld h, $03
@@ -464,7 +469,12 @@ NotGBC::
 	nop
 	jr .hang
 
+IF DEF(DKC2)
+INCLUDE "dkc2/objects_send.inc"
+	ds $0301 - @, $00
+ELSE
 	ds 51, $00 ; $02ce
+ENDC
 
 
 GameState_01::
@@ -2977,8 +2987,20 @@ ENDC
 
 IF DEF(DKC2)
 .cancel_hdma:
-	jp Dkc2_CancelTiles
-	ds 11
+	pop bc                                      ; its tiles are not needed
+	ret
+	ds 1
+; Waits until a line is being drawn; interrupts are off then.
+.wait_for_line:
+	ei
+	nop                                         ; here they may come
+	di
+	ldh a, [rSTAT]
+	cpl
+	and $03
+	jr nz, .wait_for_line
+	ret
+	ds 11 - (@ - .wait_for_line)
 ELSE
 .cancel_hdma:
 	ldh a, [rSTAT]
@@ -4697,7 +4719,11 @@ SpawnObjectsOnScroll::
 	ld a, l
 	and $f0
 	ld l, a
+IF DEF(DKC2)
+	ld c, $04 ; the area is 352 wide, a column 128: it is in four at most
+ELSE
 	ld c, $05
+ENDC
 .next_column:
 	push bc
 	push hl
@@ -4727,7 +4753,11 @@ SpawnObjectsOnScroll::
 	swap a
 	and $f0
 	ld l, a
+IF DEF(DKC2)
+	ld bc, $0404 ; and 272 or 336 high now, not 464
+ELSE
 	ld bc, $0504
+ENDC
 .next_row:
 	push bc
 	push hl

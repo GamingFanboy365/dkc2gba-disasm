@@ -16,12 +16,11 @@ WriteScrollEdges::
 	and [hl]
 	inc a
 	jr nz, .wait_vblank
-	; a rising floor (levels_floor.asm) has another position than the room, which must not be lost while it is drawn. In
-	; other rooms the two may be alike by chance: that costs a frame, and only when the frame is late
-	ldh a, [rSCY]
-	ld hl, wFloorScroll
-	cp [hl]
-	jr nz, .in_time
+	; a rising floor (levels_floor.asm) has another position than the room, which must not be lost while it is drawn: from
+	; the second BG map
+	ldh a, [rLCDC]
+	bit 3, a
+	jr z, .in_time
 .wait_vblank:
 	ldh a, [rLY]
 	sub $90

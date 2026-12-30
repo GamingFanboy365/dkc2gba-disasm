@@ -182,8 +182,7 @@ and `Dkc2_GetFirstOAM` lets the copy that fills from the front start after them.
 | `$c34f` | `wBonusGoalAttr` | palette of the Kremling's head |
 | `$c37c` | `wOAMReserve` | bytes of OAM kept free in this frame |
 
-Room 78 was won without Rattly, by jumping on the Flitters. Room 70 runs at 30
-frames per second while all five Klingers are on the screen.
+Room 78 was won without Rattly, by jumping on the Flitters. 
 
 On a hanging rope he turns at once and goes hand over hand
 (`Kong_OnRope`, `dkc2/kongs_moves.asm`); climbing, jumping off and letting go are
@@ -441,8 +440,7 @@ There are 32 slots. A placed object only appears while more than
 `DKC2_SPARE_SLOTS` (4) are free, and appears later otherwise. Objects go away
 64 pixels above the screen instead of 256.
 
-Sending a picture's tiles takes a line of the screen per tile, which is most of
-the time a crowded frame needs. A picture that is drawn again in the same frame
+How fast all this runs, and what flickers: [`speed.md`](speed.md). A picture that is drawn again in the same frame
 (steam jets, Zingers, hooks) uses the tiles already sent (`objects_draw.inc`). Nor
 is one sent that this VRAM bank got at the same place of the order two frames ago:
 each bank has a list of 24 pictures (`SENT_TILES`, $c6a0 and $c7a0, the ends of
@@ -451,11 +449,7 @@ way while a level goes on calls `Dkc2_ForgetTiles`. Steps of the game in 20
 frames, with and without the list: Haunted Hall 19.1 and 17.6 (at worst 14 and 10), two
 Kutlass at (5330, 215) in Gusty Glade 18.1 and 12.9, Bramble Blast 19.7 and 19.5.
 
-Frame rate: measured by standing beside the objects of rooms 1-11. Nearly all
-places run at 60; the lowest found were 30 for a moment in
-Red-Hot Ride near (5180, 200), 30 in room 70 (above), and 54 at a place in room 1. Two Cats O' 9 Tails and a Zinger
-in Mudhole Marsh (6064) make 45, two Kloaks and what they throw at the end of Bramble Scramble 34. About a third of such
-a frame waits for tiles. Not tried: all Zingers of a room beating their wings in step, so that one picture does for all. Eight Neeks on one deck of
+Eight Neeks on one deck of
 Mainbrace Mayhem made 45: two are left out.
 
 ## Fairness on the small screen
@@ -506,7 +500,7 @@ No longer possible, all beside the way: in Mainbrace Mayhem from the rope at
 ledge at 264 to the rigging at 394 without a roll-jump or spin.
 
 With more than 40 sprites in a frame the layers of sprites lose some in turn;
-`Dkc2_TrimSprites` keeps the Kong from being the one.
+`Dkc2_TrimSprites` keeps the Kong from being the one, and puts him first in his layer ([`speed.md`](speed.md)).
 
 ## RAM
 

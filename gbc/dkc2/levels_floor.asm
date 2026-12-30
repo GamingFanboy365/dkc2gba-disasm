@@ -202,12 +202,6 @@ Floor_Tick::
 .got_line:
 	ld a, b
 	ld [wWaterNextLine], a
-	inc a
-	ret nz
-	; not on the screen: the room's position must not look like the floor's by chance
-	ldh a, [hCameraY]
-	xor $80
-	ld [wFloorScroll], a
 	ret
 
 

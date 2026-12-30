@@ -28,7 +28,7 @@ Dkc2_GetScreenPos:
 	jp DrawObject.restore_bank
 
 ; Each picture sends its tiles to VRAM, and that takes one line of the screen for
-; every 8x8 tile: four steam jets of 14 tiles take a third of a frame. So nothing
+; every three 8x8 tiles (objects_send.inc). So nothing
 ; is sent again that is there already: a picture that was drawn before in the same
 ; frame, or one that this VRAM bank got at the same place two frames ago, when it
 ; had its turn last. Each bank has a list of what it got (SENT_TILES, four bytes:
@@ -120,26 +120,16 @@ Dkc2_SendTiles:
 	swap a
 	and $07
 	ldh [rHDMA3], a
-	ld a, b
-	dec a
-	or $80
-	ldh [rHDMA5], a
+	ld a, b ; to be sent when its sprites are done
 .nothing_sent: ; a = 0
 	ld [wSentSending], a
 	jp DrawSpriteFrame.tiles_sent
 
-; The picture is drawn. b = tiles sent, c = the first
+; The picture's sprites are done: now its tiles. b = how many, c = the first
 Dkc2_KeepTiles:
-	; rHDMA5 is only looked at when something was sent: after a transfer that was
-	; stopped, bit 7 is not to be trusted
 	ld a, [wSentSending]
 	or a
-	jr z, .waited
-.wait:
-	ldh a, [rHDMA5]
-	rlca
-	jr nc, .wait
-.waited:
+	call nz, Dkc2_SendToVRAM
 	; not kept when there was no room for all of them
 	ld a, [wSentCount]
 	cp b
@@ -161,6 +151,12 @@ Dkc2_KeepTiles:
 	ld [wSentNext], a
 .done:
 	pop bc
+	ld a, b
+	or c
+	ret nz
+	; the Kong himself: Dkc2_TrimSprites keeps his sprites from flickering
+	ldh a, [hSpriteLayerPos]
+	ld [wKongSprites], a
 	ret
 
 ; hl = the list of the VRAM bank that has its turn
@@ -170,28 +166,6 @@ Dkc2_GetSentTiles:
 	add a, HIGH(SENT_TILES)
 	ld h, a
 	ld l, LOW(SENT_TILES)
-	ret
-
-; Nothing of the picture is on the screen: stop sending. (The first game's code,
-; but not when nothing is being sent: it would start a transfer.)
-Dkc2_CancelTiles:
-	ld a, [wSentSending]
-	or a
-	jr z, .over
-	; it has written over tiles of the pictures after it
-	ld a, [wFrameCounter]
-	ld [wSentOld], a
-.wait:
-	ldh a, [rSTAT]
-	and $02
-	jr nz, .wait
-	ldh a, [rHDMA5]
-	rlca
-	jr c, .over
-	xor a
-	ldh [rHDMA5], a
-.over:
-	pop bc
 	ret
 
 ; For the pause: its picture takes tiles of the others

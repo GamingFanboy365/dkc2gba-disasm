@@ -206,8 +206,11 @@ DEF wSentStamp        EQU $c36f ; wFrameCounter of the frame
 DEF wSentNext         EQU $c370 ; low byte of the entry of SENT_TILES that is written next, 0 = it is full
 DEF wSentLevel        EQU $c371 ; wFrameCounter of the last frame of a level
 DEF wSentOld          EQU $c372 ; what stands in entries that are still good: wFrameCounter two frames ago
-DEF wSentSending      EQU $c373 ; not 0: a transfer goes on
-; $c374-$c379 are free
+DEF wSentSending      EQU $c373 ; tiles to send when the picture's sprites are done
+; bytes of wSpriteLayer1 with the Kong's sprites, which are the first in it
+DEF wKongSprites      EQU $c374
+; $c375-$c379 are free
+DEF wKongSpritesCopy  EQU $c5a0 ; to the end of the page: the end of wSpriteLayer0, which needs only $a0 bytes
 DEF SENT_TILES        EQU $c6a0 ; to the end of the page; for the second VRAM bank $c7a0. A sprite layer needs only $a0 bytes
 DEF wWebDelay         EQU $c37a ; frames until the next web or egg
 DEF wWebPlatformDelay EQU $c37d
