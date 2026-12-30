@@ -56,3 +56,26 @@ AnimData_Dkc2_PrizeLetterG:
 .loop:
 	anim_frame Frame_Letter_G
 	anim_jump .loop + $8000
+
+; Enguarde draws back and shoots ahead: the first game's pictures in Donkey Kong Land 2's order
+AnimData_Dkc2_Enguarde_Charge:
+	DEF Anim_Dkc2_Enguarde_Charge EQU AnimData_Dkc2_Enguarde_Charge + $8000
+	EXPORT Anim_Dkc2_Enguarde_Charge
+	anim_speed 3
+.loop:
+	anim_frame Frame_PlayerEnguarde_Stab_1
+	anim_frame Frame_PlayerEnguarde_Stab_2
+	anim_frame Frame_PlayerEnguarde_Stab_3
+	anim_frame Frame_PlayerEnguarde_Stab_2
+	anim_jump .loop + $8000
+
+AnimData_Dkc2_Enguarde_Dash:
+	DEF Anim_Dkc2_Enguarde_Dash EQU AnimData_Dkc2_Enguarde_Dash + $8000
+	EXPORT Anim_Dkc2_Enguarde_Dash
+	anim_speed 2
+	anim_frame Frame_PlayerEnguarde_Stab_6
+.loop:
+	anim_frame Frame_PlayerEnguarde_1
+	anim_frame Frame_PlayerEnguarde_3
+	anim_frame Frame_PlayerEnguarde_5
+	anim_jump .loop + $8000

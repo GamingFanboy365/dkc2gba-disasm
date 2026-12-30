@@ -3,8 +3,8 @@
 ; becomes the animal, and himself again at the sign.
 ;
 ; Buttons: A jump, or flap; B faster, and shoot; SELECT what R does on the GBA
-; (Squitter's web to stand on, Rattly's high jump, Rambi's supercharge). No button
-; makes him a Kong again; only the sign does.
+; (Squitter's web to stand on, Rattly's high jump, Rambi's supercharge,
+; Enguarde's dash). No button makes him a Kong again; only the sign does.
 INCLUDE "include/common.inc"
 INCLUDE "dkc2/objects.inc"
 INCLUDE "dkc2/objects_gfx.inc"
@@ -883,9 +883,9 @@ Rambi_Storm:
 	ld de, RAMBI_CHARGE_XVEL
 	ld a, [wPlayer + OBJ_OAM_ATTR]
 	bit 5, a
-	jr z, .got_speed
+	jr z, Rambi_SetSpeed
 	ld de, -RAMBI_CHARGE_XVEL
-.got_speed:
+Rambi_SetSpeed:
 	ld hl, wPlayer + OBJ_XVEL
 	ld a, e
 	ld [hli], a
@@ -938,6 +938,87 @@ Rambi_HeldBack:
 	rrca
 	rrca
 	ret
+
+
+; ---------------------------------------------------------------------------
+; Enguarde's dash. SELECT held without a direction: he draws back. Let go after
+; ENGUARDE_CHARGED frames he shoots ahead for ENGUARDE_DASHES frames, or until he
+; meets a wall or the other direction is pressed.
+; Donkey Kong Land 2: EnguardeChargeUp, Anim_Enguarde_Dash; times and speed are from
+; there. GBA: Diddy_StateEnguardeCharge, _StateEnguardeSuperDash (no end but a wall).
+DEF ENGUARDE_CHARGED   EQU 36
+DEF ENGUARDE_DASHES    EQU 57
+DEF ENGUARDE_DASH_XVEL EQU $03f0
+
+; For PlayerEnguarde, which only sees to up and down if wRambiCharge is not 0 then
+Enguarde_Charge::
+	call Rambi_IsCharging
+	jr c, .dashes
+	ldh a, [hJoyHeld]
+	bit 2, a
+	jr z, .let_go
+	ld e, a
+	ld a, [wPlayer + OBJ_ANIM_FLAGS]
+	rlca
+	ret c ; he stabs or turns
+	ld a, [hl]
+	or a
+	jr nz, .draws_back
+	ld a, e
+	and $f0
+	ret nz
+	ld a, [hl]
+.draws_back:
+	cp ENGUARDE_CHARGED
+	jr nc, .full
+	inc [hl]
+.full:
+	ld de, 0
+	call Rambi_SetTarget
+	ld a, $16
+	ld de, Anim_Dkc2_Enguarde_Charge
+	jp Dkc2_AnimalAnim
+
+.let_go:
+	ld a, [hl]
+	or a
+	ret z
+	cp ENGUARDE_CHARGED
+	jr c, .over
+	ld [hl], RAMBI_RUNS
+	ld a, $62
+	ld [wSFXQueue + 1], a
+	ld a, $17
+	ld de, Anim_Dkc2_Enguarde_Dash
+	call Dkc2_AnimalAnim
+	jr .go_on
+
+.dashes:
+	call Rambi_MeetsWall
+	jr c, .wall
+	call Rambi_HeldBack
+	jr c, .over
+	inc [hl]
+	ld a, [hl]
+	cp RAMBI_RUNS + ENGUARDE_DASHES
+	jr nc, .over
+.go_on:
+	ld de, ENGUARDE_DASH_XVEL
+	ld a, [wPlayer + OBJ_OAM_ATTR]
+	bit 5, a
+	jr z, .got_speed
+	ld de, -ENGUARDE_DASH_XVEL
+.got_speed:
+	jp Rambi_SetSpeed
+
+.wall:
+	call Rambi_HitsWall
+.over:
+	xor a
+	ld [wRambiCharge], a
+	ld a, $15
+	ld de, Anim_PlayerEnguarde_1
+	jp Dkc2_AnimalAnim
 
 
 ; ---------------------------------------------------------------------------

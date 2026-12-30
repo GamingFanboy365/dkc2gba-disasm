@@ -1182,12 +1182,10 @@ Dkc2_TouchWall::
 	ld a, [hli]
 	or [hl]
 	jr nz, .object
-	; Rambi only with his supercharge. GBA: PlayerKong_ReadContacts, group $18
+	; only to Rambi's supercharge and Enguarde's dash. GBA: PlayerKong_ReadContacts, group $18
 	ld a, [wPlayer + PLAYER_ANIMAL]
-	cp $28 ; Enguarde
-	jr z, .break
-	cp $08
-	ret nz
+	or a
+	ret z
 	ld a, [wRambiCharge]
 	rlca
 	ret nc

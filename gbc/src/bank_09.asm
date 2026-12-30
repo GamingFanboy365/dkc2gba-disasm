@@ -3173,14 +3173,18 @@ ObjInit_PlayerEnguarde::
 	obj_end
 
 PlayerEnguarde::
+IF DEF(DKC2)
+	rst_farcall Enguarde_Charge ; SELECT; it never makes him a Kong again
+	ld a, [wRambiCharge]
+	or a
+	jr nz, .up_down
+	ds 14 - 10, $00
+ELSE
 	ld a, [wLevelKind]
 	and $70
 	jr nz, .check_stab
 	ldh a, [hJoyPressed]
 	bit 2, a
-IF DEF(DKC2)
-	ds 3, $00 ; only a no-animal sign makes him a Kong again
-ELSE
 	jp nz, .dismount
 ENDC
 .check_stab:

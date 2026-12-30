@@ -51,7 +51,7 @@ full-size levels.
 | 16 BonusBarrel | `Dkc2_TouchBonusBarrel` | leads there; time over and Kremkoin lead back, seen |
 | 30 WarpBarrel, 37 exit | `Dkc2_GoToRoom`, DKC1 ReturnExit | seen in rooms 67, 72 and 77 (way back: 67) |
 | 28 RoomWarp28 | `Dkc2_TouchOpenWay` | open to a Kong on the ground or an animal, seen |
-| 57, 58 BreakableWall | `Dkc2_TouchWall` | Rambi's supercharge, Enguarde or a thrown thing breaks it, then an open way, seen |
+| 57, 58 BreakableWall | `Dkc2_TouchWall` | Rambi's supercharge, Enguarde's dash or a thrown thing breaks it, then an open way, seen |
 | 34, 35, 38 barrel cannons | DKC1 BarrelCannon | auto and arrow barrels, seen |
 | 41 Hook | `Init_Hook` | seen |
 | ropes (zones 5, 7) | `Dkc2_Ropes` | both, up, down and sideways, seen |
@@ -516,7 +516,12 @@ Supercharge (`Rambi_Charge`): SELECT held for 51 frames, as in Donkey Kong Land 
 ahead at $0380, the GBA's speed, over enemies and also through a jump, until a wall stops him or the other direction
 is pressed. Breakable walls (`Dkc2_TouchWall`) give way to this alone, or to something thrown, as on the GBA. His gallop is
 a script of the first game that it plays nowhere (`Anim_Unused_3`). Played: the second bonus room of Pirate Panic.
-Enguarde breaks walls by swimming into them, because he has no dash yet (GBA: `Diddy_StateEnguardeSuperDash`).
+
+Enguarde's dash (`Enguarde_Charge`): SELECT held for 36 frames without a direction, he draws back; let go, he shoots
+ahead at $03f0 for 57 frames, or until a wall or the other direction stops him. The times and the speed are Donkey Kong
+Land 2's; on the GBA (`Diddy_StateEnguardeSuperDash`) only a wall ends it. It breaks walls, swimming into them does not
+any more. Played: the wall in Lockjaw's Locker. The pictures are the first game's stab and swim, in Donkey Kong Land 2's
+order.
 
 UP or DOWN held at the shot bends the way of a web. Three webs are open at
 most, each for 300 frames. Rattly defeats what he jumps on, Squitter and
