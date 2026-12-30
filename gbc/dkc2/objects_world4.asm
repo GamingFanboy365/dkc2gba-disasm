@@ -620,3 +620,12 @@ W4_FindHoney:
 	ret
 
 INCLUDE "build/gen/objects/honey.inc" ; Honey_RoomNNN
+
+; What the objects' records point to (record 253 of the rooms), with a copy of the bananas' code
+SECTION "DKC2 World 4 lists bank number", ROMX[$4000], BANK[$dc]
+	db $dc
+SECTION "DKC2 World 4 lists", ROMX, BANK[$dc]
+INCLUDE "build/gen/objects/more_4.inc"
+DEF BANANAS EQUS "Dkc2_Bananas_World4"
+INCLUDE "dkc2/objects_bananas.inc"
+PURGE BANANAS
