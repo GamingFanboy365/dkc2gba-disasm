@@ -13,7 +13,7 @@ def place(conv, cls, name, right, flags, x, y, p):
     if cls == 161:
         conv.add(name, x, conv.on_ground(name, x, y), "Init_RollingTire", ("obj_word", "TIRE_SPEED", p[1] if right else -p[1]))
     elif cls == 162:                                  # all of them roll to the left
-        ground = conv.room.ground_near(x, y, 24, 9999) or y
+        ground = round(conv.room.ground_near(x, y, 24, 9999) or y)
         conv.add(name, x, ground, "Init_TireSpawner", ("obj_word", "D2_A", max(y, ground - TIRE_FROM)),
                  ("obj_byte", "D2_B", p[2] * 15 >> 6), ("obj_byte", "D2_B + 1", p[1] >> 4))
     elif cls == 80:                                   # flies as the player wants. p0 frames until it shoots, p1 where to, in eighths

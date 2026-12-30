@@ -700,7 +700,7 @@ class Converter:
                  ("obj_byte", "CANNON_TURN_SPEED", turn), ("obj_word", "CANNON_LAUNCH_SPEED", v),
                  ("obj_byte", "CANNON_COAST_TIME", min(coast, 255)),
                  # Player_Launched counts it down before it looks: with 0 he could not be steered in the whole flight
-                 ("obj_byte", "CANNON_LOCK_TIME", max(lock, 1)),
+                 ("obj_byte", "CANNON_LOCK_TIME", min(max(lock, 1), 255)),
                  ("obj_word", "CANNON_CAMERA", camera), *move)
 
     @staticmethod
@@ -740,7 +740,7 @@ class Converter:
 
     def shot(self, coast, lock):
         # Player_Launched counts it down before it looks: with 0 he could not be steered in the whole flight
-        return ("obj_byte", "CANNON_COAST_TIME", self.longer(coast)), ("obj_byte", "CANNON_LOCK_TIME", max(lock, 1))
+        return ("obj_byte", "CANNON_COAST_TIME", self.longer(coast)), ("obj_byte", "CANNON_LOCK_TIME", min(max(lock, 1), 255))
 
     def turning_barrel(self, name, x, y, p):
         """Class 39, W3_TurnBarrel: the player turns it. p8 its time, p9 where it starts, p14 its speed"""
