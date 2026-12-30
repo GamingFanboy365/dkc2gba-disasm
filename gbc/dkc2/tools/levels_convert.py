@@ -597,6 +597,8 @@ HOT_WATER = 31, 11, 0        # their average
 HEAT_ROOMS = (9,)
 HURTING_ROOMS = (38,)          # water that hurts and stays as it is: the poison of Toxic Tower
 HEAT_STEPS = 8
+ICY_ROOMS = 33, 36, 47, 132, 139    # rooms with water where the ground is slippery: ice
+FREEZING_ROOMS = (36,)              # and where a Clapper makes the water ice (ClappersCavernFx_Draw)
 # Water that the GBA lays over the picture as a green colour, measured in pictures of it: per channel the part of the
 # picture that is left and what is added. Slime Climb (WaterFx_DrawIce):
 SLIME_PALETTE = 0x168
@@ -676,6 +678,15 @@ def heated(colour, step):
     """Step 0: hot, HEAT_STEPS: as cool as other water"""
     hot = [(w * 12 + c * 4) // 16 for w, c in zip(HOT_WATER, colour)]
     return tuple((h * (HEAT_STEPS - step) + c * step) // HEAT_STEPS for h, c in zip(hot, under_water(colour)))
+
+
+def frozen(colour, step):
+    """Step 0: water, HEAT_STEPS: ice. On the GBA the water's layer covers the pink rock behind it and is nearly white
+    then; the ground, which is blue, looks as it does above the water."""
+    r, g, b = colour
+    light = (r + g + b) / 93
+    ice = (21 + 8 * light, 25 + 6 * light, 31) if r > g + 1 else colour
+    return tuple(round((w * (HEAT_STEPS - step) + c * step) / HEAT_STEPS) for w, c in zip(under_water(colour), ice))
 
 
 def choose_half(groups, rooms, lower):
@@ -800,10 +811,12 @@ def lay_out(out, groups, levels):
                     waters.append("\trgb " + ", ".join("%d, %d, %d" % galleon(c, step) for c in p))
             waters.append("")
         elif water:
-            heat = "DKC2_WaterHeat" + name if lv.n in HEAT_ROOMS else "WATER_HURTS" if lv.n in HURTING_ROOMS else "0"
+            heat = "DKC2_WaterHeat" + name if lv.n in HEAT_ROOMS else "WATER_HURTS" if lv.n in HURTING_ROOMS else "WATER_IS_ICY" if lv.n in ICY_ROOMS else "0"
+            if lv.n in FREEZING_ROOMS:
+                heat = "DKC2_WaterHeat" + name
             if len(water[1]) > WATER_TRIGGERS:
                 raise SystemExit("room %d: %d places where the water changes, more than %d" % (lv.n, len(water[1]), WATER_TRIGGERS))
-            waters.append("DKC2_Water%s::\n\tdw %s ; palettes for hot to cool water\n\t; x of an entry point, height of the surface when the level starts there, 1 = star barrel" % (name, heat))
+            waters.append("DKC2_Water%s::\n\tdw %s%s ; palettes for hot to cool water\n\t; x of an entry point, height of the surface when the level starts there, 1 = star barrel" % (name, heat, " | WATER_FREEZES" if lv.n in FREEZING_ROOMS else ""))
             for k, y in water[0].items():
                 waters.append("\tdw %d, %d\n\tdb %d" % (ents[k][0], y, k == "star"))
             waters.append("\tdw $ffff\n\t; triggers: type and flags, x, y, new height, speed")
@@ -812,11 +825,11 @@ def lay_out(out, groups, levels):
                     t["type"] | t["gone_after_star_barrel"] << 7 | t["lockjaw"] << 6, t["x"], t["y"], t["surface"],
                     t["speed"]))
             waters.append("\tdb $ff\n")
-            if lv.n in HEAT_ROOMS:
+            if lv.n in HEAT_ROOMS + FREEZING_ROOMS:
                 waters.append(heat + "::")
                 for step in range(HEAT_STEPS + 1):
                     for p in lv.pals:
-                        waters.append("\trgb " + ", ".join("%d, %d, %d" % heated(c, step) for c in p))
+                        waters.append("\trgb " + ", ".join("%d, %d, %d" % (frozen if lv.n in FREEZING_ROOMS else heated)(c, step) for c in p))
                 waters.append("")
         for k, (x, y, facing) in sorted(ents.items(), key=str):
             text.append("DEF Room%03d_ENTRY_%s_X EQU %d\nDEF Room%03d_ENTRY_%s_Y EQU %d\n"
