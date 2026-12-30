@@ -62,7 +62,7 @@ full-size levels.
 | bananas | `Dkc2_Bananas` | seen; hidden ones (15) missing |
 | 89-91 Zinger, red Zinger | `Dkc2_Flyer` | hurts, seen; a barrel on the yellow one untried |
 | 96, 97 Neek | `Dkc2_Walker` | rolled through, jumped over, hit by a barrel, seen |
-| 98 Klobber | `Dkc2_Klobber*` | wakes, pushes, back into the barrel, thrown in it, seen |
+| 98 Klobber | `Dkc2_Klobber*` | wakes, pushes, back into the barrel, thrown in it, seen; thorns defeat him |
 | 102, 103 Klomp | `Dkc2_Klomp` | rolled through, hit by a thrown partner, seen |
 | 104, 105 ClickClack | `Dkc2_TouchClickClack` | walks, falls on its back when stomped, thrown, seen |
 | 106, 107 Kruncha | `Dkc2_Kruncha` | a roll does not defeat it, a chest does, seen |
@@ -136,7 +136,7 @@ full-size levels.
 | 184, 186 Klanks in carts | `objects_cart.asm`, `objects_rails.asm` | drive; 186 throw barrels at the places 187, seen |
 | 185 rivals, 189 start light, 190 plus barrel | `objects_rails.asm` | the race of Rickety Race, seen from start to end |
 | 178 gate, 179 tick and cross barrels, 180 light | `objects_rails.asm` | Target Terror, seen: groups 0, 1 and 8 |
-| 59, 60, 77 BreakableWall | as 57 | 59 broken by Rambi, seen; 60 and 77 untried |
+| 59, 60, 77 BreakableWall | as 57 | 59 broken by Rambi's supercharge from (1500, 1618), seen; 60 and 77 untried |
 | 9 ExtraLifeBalloon | DKC1's | in place |
 | 21 ReturnBarrel | DKC1's third way into a level, `Dkc2_Launch` | below, "Ways back"; seen |
 | 79 ExitRoomWarp | `Dkc2_TouchOpenWay` | the ends of Target Terror and Rickety Race, seen |
@@ -155,8 +155,8 @@ Bonus rooms of Worlds 3 and 4. "Won" is with the buttons alone, from the start o
 
 | Won | Not won |
 |---|---|
-| 97, 98, 99, 102, 103, 104, 108 | 96, 105, 106: not yet; 101: 954 of its 1133 pixels done; 107: its Kremkoin can be reached; 100: not tried |
-| 109-119, 169, 170 (these two: the target) | 112 and 114 were won before their thorns were there |
+| 97, 98, 99, 102, 103, 104 | 96, 105, 106: not yet; 101: 954 of its 1133 pixels done; 107: half of the way; 108: won only by a Kong on foot when its thorns were harmless, not yet as Squawks; 100: not tried |
+| 109-119, 169, 170 (these two: the target); 112 and 114 as Squawks between their thorns | |
 
 World 1's: each of the ten (65, 66, 69, 70, 71, 73, 74, 76, 78, 79) was
 won with the buttons alone and also left to run out of time. What to do is said by a
@@ -220,9 +220,9 @@ rival. Known: with two carts and a Klank on one line sprites flicker (ten to a l
 
 ## Honey
 
-A Kong hangs on a wall of honey and jumps off it (`Kong_OnRope`), higher than on the GBA (`KONG_HONEY_JUMP`),
-because in the air he goes only $200 sideways and not $290: Hornet Hole's last jump would be too far. The walls are boxes in
-record 251 of a room (`W4_Honey`).
+A Kong sticks to a wall of honey (`Kong_OnRope`) and gets up it by jumping off and steering back. The jump is higher
+than on the GBA (`KONG_HONEY_JUMP`), because in the air he goes only $200 sideways and not $290: Hornet Hole's last
+one would be too far. The walls are boxes in record 251 of a room (`W4_Honey`).
 
 ## King Zing
 
@@ -448,7 +448,8 @@ Kutlass at (5330, 215) in Gusty Glade 18.1 and 12.9, Bramble Blast 19.7 and 19.5
 
 Frame rate: measured by standing beside the objects of rooms 1-11. Nearly all
 places run at 60; the lowest found were 30 for a moment in
-Red-Hot Ride near (5180, 200), 30 in room 70 (above), and 54 at a place in room 1. Eight Neeks on one deck of
+Red-Hot Ride near (5180, 200), 30 in room 70 (above), and 54 at a place in room 1. Two Cats O' 9 Tails and a Zinger
+in Mudhole Marsh (6064) make 45. Eight Neeks on one deck of
 Mainbrace Mayhem made 45: two are left out.
 
 ## Fairness on the small screen
@@ -465,6 +466,8 @@ climb 27 high. `objects_fair.py` lists every change:
 - What a barrel shoots up goes as high as on the GBA, though the first game's gravity is stronger: it flies on longer first.
 - Hooks stand where they do on the GBA; their jumps can be made. A hook catches at up to 54 pixels, but
   not a Kong less than 8 below it (`HOOK_NEAR`), so that he gets from one to a row above.
+- In Mudhole Marsh a Zinger hangs 47 pixels further from the edge of the bank at 6128: over it and the mud
+  behind it was further than a jump. Five hooks more hang over its widest gaps.
 - Haunted Hall's last ride is as short of time as the GBA's: 12 seconds and 22 more from barrels for a way of
   about 40. It was done with both Kongs, with nearly every plus barrel; else Kackle takes one.
 - A level target is hit on its plate, 32 pixels left of its pole; how hard counts by the speed of the
