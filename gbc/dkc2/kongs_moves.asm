@@ -1412,9 +1412,17 @@ Kong_OnRope::
 	set KONG_JUMP_BIT, [hl]
 	ld de, KONG_HONEY_JUMP_X
 	and $10
-	jr nz, .set_speed
+	jr nz, .set_honey_speed
 	ld de, -KONG_HONEY_JUMP_X
-	jr .set_speed
+.set_honey_speed:
+	ld hl, wPlayer + OBJ_XVEL
+	ld a, e
+	ld [hli], a
+	ld [hl], d
+	rst_farcall Player_Jump
+	kong_set_word OBJ_YACCEL, KONG_GRAVITY
+	kong_set_word OBJ_YVEL, -KONG_HONEY_JUMP
+	jr .let_go
 
 .sticks:
 	xor a
