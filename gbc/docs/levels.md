@@ -244,6 +244,23 @@ when he lost an animal: it grew down over `hOAMDMA` (`$ffc8`), and the game cras
 stay so, to try the level without him. The warp room 88 looks hot but does not
 hurt, on the GBA too.
 
+### Ice in Clapper's Cavern
+
+The same two variables in room 36: a Kong has to jump on a Clapper, who blows at
+the water, and its surface is ground (`Water_Freeze`, `wWaterFrozen`) until
+`wWaterBlend` is back at 0. Then he drops into the water and swims. The first
+Clapper gives 270 frames, and 256 more in which the ice melts under him. While
+the water rises or sinks there is no ice.
+
+The Clapper throws the Kong with the GBA's speed and gravity (`CLAPPER_GRAVITY`,
+52 frames in the air, measured in the GBA game). With the gravity of a hit he
+was in the water before it froze, and shut in under the ice with the Snapjaw.
+
+Seen: a jump on each of the six Clappers of the room, the ice, the way across
+from the first one, the melting and the swimming after it; and in Lava Lagoon
+that water warming up again hurts at 0 and not at the step before. Not seen: the
+whole level in one go.
+
 ### Glimmer's Galleon: dark and light
 
 Rooms 14, 98 and 99 are under water up to the top, so they have no surface but
@@ -625,7 +642,6 @@ the water.
 - Pits are only in the JSON (ropes and hooks: `objects.md`). Below the picture a
   Kong dies by the engine's own rule.
 - Of worlds 4 to 7 no level was played through for this file; `levels_jumps.py` has not been run on them.
-- Floor of Castle Crush, frozen water of Clapper's Cavern as ground, icy water that hurts.
 - Rattle Battle's rigging in the very front, and the dark clouds before Slime Climb's
   bonus rooms, are left out like the rigging of world 1.
 

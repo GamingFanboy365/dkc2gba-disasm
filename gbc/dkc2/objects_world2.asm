@@ -1291,6 +1291,8 @@ Dkc2_NeckyAhead:
 ; GBA: Clapper_StateIdle, _StateHit, _StateFreezeWater, _StateRecover; contact
 ; groups $4B and $4C.
 
+DEF CLAPPER_GRAVITY EQU 50
+
 Dkc2_Clapper::
 	field OBJ_ANIM_FLAGS
 	bit 7, [hl]
@@ -1316,6 +1318,11 @@ Dkc2_TouchClapper::
 	cp HIT_STOMP
 	ret nz
 	knock_player $00c0, -$0450
+	; the GBA's gravity for it: 52 frames in the air, so that he comes down on ice and not in the water
+	ld hl, wPlayer + OBJ_YACCEL
+	ld a, CLAPPER_GRAVITY
+	ld [hli], a
+	ld [hl], $00
 	field D2_B
 	bit 0, [hl]
 	ld de, $00c0
