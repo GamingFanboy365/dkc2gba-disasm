@@ -811,7 +811,7 @@ class Converter:
                         spans = [(a, b) for a, b in zip(c[::2], c[1::2]) if b - a > 8]
                         break
                 ropes[x] += spans
-        for cls, _, x, y, _ in self.room.actors:
+        for cls, _, x, y, _ in changed(self.room.n, self.room.actors):
             if cls == 72:                             # plants: a rope of their own, as high as their box on the GBA
                 self.rigging.append((px(x) - 12, px(x) + 11, px(y - 98), px(y)))
         ends = []
