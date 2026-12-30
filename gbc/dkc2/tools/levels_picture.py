@@ -2,6 +2,7 @@
 import functools
 import hashlib
 import inspect
+import itertools
 import os
 import pickle
 
@@ -210,7 +211,25 @@ def fair(layers, h, w):
     out = rows(layers[232].rgb[:264, :256], y + 236)
     if 218 in layers:
         out = over(out, dim(rows(layer(layers[218], 288, 256), y + 264), 0.8))
-    return repeat(out, h, w)
+    return repeat(flat_bands(out, 4), h, w)
+
+
+def flat_bands(pic, n):
+    """The evening sky in n bands of one colour each, that change with the rows of tiles: then flat_edges can give what is
+    behind a post just the colour that is beside it"""
+    out = pic.copy()
+    sky = (pic[..., 0] > 200) & (pic[..., 1] > 140) & (pic[..., 2] < 190)
+    at = [y for y in range(0, len(pic), 8) if sky[y:y + 8].mean() > 0.12]
+    c = np.array([np.median(pic[y:y + 8][sky[y:y + 8]], 0) for y in at])
+
+    def off(cuts):
+        return sum(((c[a:b] - np.median(c[a:b], 0)) ** 2).sum() for a, b in zip((0,) + cuts, cuts + (len(c),)))
+
+    cuts = min(itertools.combinations(range(1, len(c)), n - 1), key=off)
+    for a, b in zip((0,) + cuts, cuts + (len(c),)):
+        for y in at[a:b]:
+            out[y:y + 8][sky[y:y + 8]] = np.median(c[a:b], 0)
+    return out
 
 
 def library(layers, h, w):
@@ -287,7 +306,7 @@ BACKDROPS = {222: sky_and_sea, 229: clouds, 219: hold, 225: crystals, 214: volca
 # every edge would need a tile for each part of the backdrop, two to four times as many for the room.
 # Room -> number of colours to choose from
 FLAT_EDGES = {**dict.fromkeys((22, 40, 158, 27, 120, 121, 29, 125, 126, 31, 131, 173, 42, 159, 44, 161, 34, 134), 2),
-              **dict.fromkeys((28, 122, 123, 124, 172), 3), **dict.fromkeys((21, 113, 169, 23, 115, 170), 4)}
+              **dict.fromkeys((28, 122, 123, 124, 172), 3), **dict.fromkeys((21, 113, 169, 23, 115, 170), 2)}
 CLOSE_BRAMBLES = {22, 40, 158}
 ALL_BEHIND = {39}         # Stronghold Showdown: the Kongs stand before the battlements
 PLAIN = {39: (2, 16, 2)}  # there Kerozene's own code draws the sky (kerozene_convert.py, SKY); this is its green
@@ -368,18 +387,24 @@ def flat_picture(room):
                     out[y, x], own[y, x] = [c * 255 // 31 for c in colours[v]], True
     out = np.round(out / 255 * 31).astype(np.uint8)
     if room.number in FLAT_EDGES:
-        out = flat_edges(out, own, FLAT_EDGES[room.number])
+        out = flat_edges(out, own, FLAT_EDGES[room.number], BACKDROPS.get(number) is fair)
     return out, front, own
 
 
 @kept("SEE")
-def flat_edges(pic, own, n):
+def flat_edges(pic, own, n, bands=False):
     """Gives the background in each tile at the edge of the playfield one colour, the most like it of n that are frequent there"""
     h, w = pic.shape[:2]
     c = pic.reshape(h // 8, 8, w // 8, 8, 3).transpose(0, 2, 1, 3, 4).reshape(-1, 64, 3).copy()
     m = own.reshape(h // 8, 8, w // 8, 8).transpose(0, 2, 1, 3).reshape(-1, 64)
     edge = np.flatnonzero(m.any(1) & ~m.all(1))
     free = ~m[edge]
+    if bands:       # one of the colours that make up a large part of the background stays where there is no other
+        first = c[edge][np.arange(len(edge)), free.argmax(1)]
+        colours, count = np.unique(c[~m], axis=0, return_counts=True)
+        large = (first[:, None] == colours[count > 0.05 * count.sum()][None]).all(2).any(1)
+        mixed = ((c[edge] != first[:, None]).any(2) & free).any(1) | ~large
+        edge, free = edge[mixed], free[mixed]
     look = c[edge].astype(np.float32) @ SEE
     mean = (look * free[..., None]).sum(1) / free.sum(1)[:, None]
     centre = np.median(mean, 0)[None]

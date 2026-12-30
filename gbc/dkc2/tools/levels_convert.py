@@ -498,6 +498,7 @@ LOOK = "--look"  # option: as if there were 256 more banks, to see what rooms lo
 RUNS = [(0xCD, 0xDB), (0xDD, 0xDD), (0xBB, 0xBE), (0xFD, 0xFD), (0x76, 0x7D), (0x90, 0x9F), (0x81, 0x8A), (0xA6, 0xAE), (0xE6, 0xEA)]
 HIGH = "--8mib"  # option: a ROM of 8 MiB, where rooms that find no place in the lower half are in the upper one
 UPPER_HALF = 0x100, 0x1F9               # after it: pictures of Kerozene
+ALWAYS_UPPER = {39}                     # objects_kerozene_screen.inc reads his room there
 LOWER_BANKS = 71                        # goes to the 69 in RUNS by the estimate, which is too high; less if it does not fit
 
 
@@ -629,7 +630,7 @@ def choose_half(groups, rooms, lower):
     for g in sorted(groups, key=lambda g: min(rooms.index(lv.n) for lv in g.levels)):
         size = len(g.tiles) + len(g.quarters) + 2 * g.blocks.size + 2 * sum(lv.block_map.size for lv in g.levels)     # packed maps are smaller
         size = size / BANK + sum(len(p) for lv in g.levels for p in lv.parts()) / 255
-        g.high = LOOK in sys.argv or HIGH in sys.argv and used + size > lower
+        g.high = LOOK in sys.argv or HIGH in sys.argv and (used + size > lower or any(lv.n in ALWAYS_UPPER for lv in g.levels))
         used += 0 if g.high else size
 
 

@@ -2,8 +2,8 @@
 
 `dkc2/tools/levels_convert.py outdir room...` turns rooms of the GBA game into
 levels for the engine. `dkc2/levels.mk` runs it for the rooms in
-`LEVELS_ROOMS`: the levels of worlds 1 to 3 (1-19) and their bonus and warp
-rooms. Everything it makes goes to `build/gen/levels/`.
+`LEVELS_ROOMS`: the levels of all worlds (1-50) and their bonus and warp
+rooms, 143 in all. Everything it makes goes to `build/gen/levels/`.
 
 | File | Holds |
 |---|---|
@@ -71,8 +71,13 @@ early where he leaves the room by an exit, its goal or because time is up. If `m
 4. Its number in the lists at the top of `dkc2/tools/objects_convert.py`.
 
 A sky or far background is drawn by the function that `BACKDROPS` in
-`levels_picture.py` names for its map number. Without one it is black; those of
-worlds 1 to 3 are there.
+`levels_picture.py` names for its map number. Without one it is black.
+
+An entry point is where the GBA's marker is (`entrances` in `levels_convert.py`).
+Of 77 that are used after a bonus or warp room, 70 throw the Kong downwards on the
+GBA, so he falls from there to the ground. `THROWN` names the four where he would
+fall into a pit, since these throw him sideways or into a barrel: they have the
+place where he lands.
 
 An entry point below a deck, through which the GBA lets the Kong jump in (rooms
 105, 167, 168), is moved up onto the deck.
@@ -278,10 +283,13 @@ turned into squares.
 The other rooms from world 4 on merge edges earlier (`ALIKE`): the backgrounds behind two equal edges count
 as one if they differ by less than that limit, and the lowest limit that will do is taken.
 
-Nine rooms (`FLAT_EDGES`: 21, 22, 23, 27, 29, 31, 40, 42, 44) are so large that their backdrops would
-have needed two to four times the tiles for the edges. There the background in an edge tile is a single
-colour, one of 2 to 4 that are frequent in the backdrop. With that such a room takes 10 to 20 percent more
-tiles than before black; the brambles of 22 and 40 (and 158) repeat every 128 pixels for the same reason.
+The largest rooms and their bonus rooms (`FLAT_EDGES`) would have needed two to four times the tiles for the
+edges in front of their backdrops. There the background in an edge tile is a single colour, one of 2 or 3
+that are frequent in the backdrop. With that such a room takes 10 to 20 percent more tiles than before
+black; the brambles of 22, 40 and 158 repeat every 128 pixels for the same reason. The evening sky of the
+fair (21, 23 and their bonus rooms) is four flat bands that begin at tile rows (`flat_bands`), so an edge tile
+in front of it needs one colour only. Beside some posts of room 23 a stripe 8 pixels wide is still a little paler than the
+sky next to it.
 
 K. Rool Duel (41) has nothing in front of the Kongs: `cleared_deck` paints the deck where the GBA has a row
 of junk before it (map 174). Its view ends at line 184, where that picture ends (`VIEW_ENDS`).
@@ -420,6 +428,12 @@ levels, which are left out of this build (`IF !DEF(DKC2)`), with the part of
 bank $04 that names them: level table, entrances, level descriptions, map
 headers. $EC is kept for the maps, $A2 has the rooms' lists of objects.
 
+Rooms with more terrain types than a bank holds (255; in rooms whose map stays in ROM, for each 128 columns)
+have alike ones merged (`fewer_types` in `levels_ground.py`). Air and wall are never merged with each other, nor thorns with
+plain ground, and walked ground counts three times as much as what is only a ceiling or a wall. `check_ground` compares the
+result with the exact ground and stops the conversion if a line is off by more than 8 pixels (`MOST_OFF`), or if
+air, wall or thorns have changed places. Walked ground is off by up to 3 pixels in rooms 20 and 35, 2 in 22 and 40, 1 in 9, 14 and 43.
+
 `levels_convert.py <directory> --look <rooms>` converts any rooms without
 looking for space in the ROM; `check_NNN.png` in the directory shows the
 picture with the grounds, the last line how many banks they take.
@@ -469,13 +483,16 @@ All of this together leaves far more than the 96 banks of a ROM of 4 MiB. So the
 is **a ROM of 8 MiB**. It has 96 + 256 = 352 banks for about 350 and the gaps: the
 quarters have to be made on the way, at the latest for world 6 or 7.
 
+These numbers were taken before the quarters and the backdrops were made; what the finished rooms
+take is in the next part.
+
 ### 8 MiB
 
 `make dkc2` makes a ROM of 8 MiB. The rooms go to the banks below $100 in the order
 of `LEVELS_ROOMS` until these are full (`choose_half`, `LOWER_BANKS`), themes that
 find no place there to $100 and up. So new worlds go to the upper half by
-themselves. Now 89 of the 96 lower banks are in use and 47 of the 256 upper ones,
-209 of which are free. `make dkc2 LEVELS_8MIB=` makes a ROM of 4 MiB; it stops with
+themselves. Room 39 is always in the upper half (`ALWAYS_UPPER`), where Kerozene's
+code reads it. `make dkc2 LEVELS_8MIB=` makes a ROM of 4 MiB; it stops with
 "no room" since world 3 is there, unless rooms are taken out.
 
 - The bank's ninth bit is a register of its own (`rROMB1`). Bit 7 of the flags in
@@ -489,6 +506,11 @@ themselves. Now 89 of the 96 lower banks are in use and 47 of the 256 upper ones
   everywhere else. The interrupts of a level (OAM, water) map no bank. One that
   does would have to clear the bit and put it back.
 - Code, objects, sprites, music and the headers in $CC must stay below $100.
+- With all 143 rooms the lower runs are full (68.6 of 69 banks), and the upper half has
+  246.4 of its 250 banks for rooms in use: about 3.5 are left. If the rooms or something else need more, this could go
+  plainer, by what is seen least: `FLAT_EDGES` with 1 colour instead of 2 or 3; more rooms in `FLAT_EDGES` (the ice of 33,
+  36 and 47, the castle of 35 and 37, the volcano of 45); backdrops that repeat every 128 pixels in the forest as in the brambles. How
+  much each gives has not been measured; `--look` tells it.
 - $1FA-$1FE are Kerozene's pictures (docs/objects.md), at the end of the upper half
   because the rooms fill it from its start.
 - `rgblink` and `rgbfix` need no options (the header says 8 MiB, $08); `gbrun`
@@ -555,6 +577,15 @@ Just within the limits, so a place to look at first when the hooks work:
   partner on his shoulders, swapping above and below, Enguarde at the surface,
   pause, a lost life and the game over screen after it, rooms 76 and 77.
 
+- `levels_check.py` on all 143 rooms, with thorns, poison and backdrops in: see below.
+- Thorns: hurt from above, from the side and from below in rooms 22 and 44, with one Kong and with two.
+- Room 18 can be done from the start to its target by the barrels with thorns hurting, with buttons only. A script searched
+  from barrel to barrel, going on from states saved on the way. On the way to the last but one barrel the enemies did not
+  count; from there to the target they did.
+- Poison of room 38: hurts Kong, Rattly, Squitter and Squawks in the first frame below its surface.
+- Slopes of rooms 1, 3, 9, 14, 20 and 30: 225 walks over them, nobody stuck; bumps of 1 or 2 pixels in 3 and 20.
+- Rooms 9, 14, 20, 35, 43, 18, 22 and 40: the open space has as many separate parts in the ROM as in the GBA's polygons.
+
 The other levels were not played through: they need ropes, hooks, barrels or
 the water.
 
@@ -563,8 +594,8 @@ the water.
 - No parallax: sky and playfield scroll as one.
 - Pits are only in the JSON (ropes and hooks: `objects.md`). Below the picture a
   Kong dies by the engine's own rule.
-- Of worlds 4 to 7 only the converter was run; their far backgrounds have no
-  `BACKDROPS` function yet.
+- Of worlds 4 to 7 no level was played through for this file; `levels_jumps.py` has not been run on them.
+- Floor of Castle Crush, frozen water of Clapper's Cavern as ground, icy water that hurts.
 - Rattle Battle's rigging in the very front, and the dark clouds before Slime Climb's
   bonus rooms, are left out like the rigging of world 1.
 
