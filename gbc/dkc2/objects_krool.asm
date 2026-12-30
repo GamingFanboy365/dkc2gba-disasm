@@ -82,7 +82,7 @@ DEF wKongHandler  EQU wBonusSeconds     ; (3 bytes) the player's bank and routin
 DEF wKongJoy      EQU wWebPlatformDelay ; buttons while a scene holds him: held, pressed
 DEF wKongPresses  EQU wWebPlatformDelay ; in the ice: how often he has struggled
 DEF wKongShift    EQU wRattlyCharge     ; and where that has moved him to
-DEF wKRoolLife    EQU wRattlyHigh       ; frames / 4 that the cannonball has left
+DEF wKRoolLife    EQU wRattlyJump       ; frames / 4 that the cannonball has left
 DEF FX_NONE   EQU 0
 DEF FX_ICE    EQU 1 ; frozen
 DEF FX_SLOW   EQU 2 ; half as fast
@@ -447,7 +447,7 @@ KRool_SpawnBeam:
 Init_KoreBeam:
 	obj_byte OBJ_FLAGS, $01
 	obj_handler KRool_Beam
-	obj_byte OBJ_LAYER, $03
+	obj_byte OBJ_LAYER, $02
 	obj_byte OBJ_PALETTE, PAL_DKC2_GAS
 	obj_word OBJ_X, KORE_WATER_X
 	obj_word OBJ_Y, 56

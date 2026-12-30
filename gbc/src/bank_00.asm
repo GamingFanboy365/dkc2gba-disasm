@@ -3242,7 +3242,7 @@ AnimateObject::
 IF DEF(DKC2)
 	call Dkc2_GetAnimScript
 	jr .next_command
-	ds 7
+	ds 5
 ELSE
 	ld a, $04
 	ld [rROMB0], a
@@ -3257,8 +3257,14 @@ ENDC
 	ld e, a
 	ld a, [hli]
 	ld d, a
+IF DEF(DKC2)
+	sub $80 ; $c0 and up: a frame whose header is in the other bank
+	cp $40
+	jr c, .command
+ELSE
 	bit 7, d
 	jr nz, .command
+ENDC
 	push hl
 	ld hl, wObjects + OBJ_FRAME
 	add hl, bc
