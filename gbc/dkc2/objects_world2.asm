@@ -1119,6 +1119,10 @@ Dkc2_KannonShot::
 	field OBJ_CONTACT
 	ld [hl], 0
 	rst_farcall CollideWithTerrain
+	field OBJ_PALETTE
+	ld a, [hl]
+	cp OBJGFX_KANNONBALL_PAL
+	call z, Dkc2_CheckWallContact
 	field OBJ_CONTACT
 	bit 1, [hl]
 	jr nz, .wall

@@ -174,6 +174,8 @@ DEF THROW_CLICKCLACK EQU 3 ; slides until it stops, then lies on its back
 DEF THROW_EGG        EQU 4 ; Krow's: breaks on the ground, on a wall, on Krow
 DEF THROW_WEB        EQU 5 ; Squitter's web, Squawks's egg: gone after a hit
 
+DEF WALL_CONTACT EQU $20 ; the bit of OBJ_COLLISION that only breakable walls have
+
 ; Animal friends (dkc2/objects_animals.asm). PLAYER_ANIMAL has the first game's
 ; $08 Rambi and $28 Enguarde; its bird and frog are Squitter and Rattly here.
 DEF ANIMAL_SQUITTER EQU $18
