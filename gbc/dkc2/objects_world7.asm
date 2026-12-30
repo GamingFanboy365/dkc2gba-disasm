@@ -31,8 +31,8 @@ DEF TIRE_BOUNCE EQU $0750
 
 W7_TireSpawner::
 	call DespawnIfOutOfRange
-	jr c, .next
-	; the Kong is past the place 42 before it?
+	jp c, .next
+	; the Kong is past the place 42 before it: no more
 	field OBJ_X
 	ld a, [hli]
 	ld h, [hl]
@@ -44,9 +44,9 @@ W7_TireSpawner::
 	ld a, [wPlayer + OBJ_X + 1]
 	sbc a, h
 	rlca
-	jr c, .next
+	jp nc, .next
 	call W7_Timer
-	jr nz, .next
+	jp nz, .next
 	field D2_B
 	ld a, [hli]
 	ld e, a
@@ -58,13 +58,31 @@ W7_TireSpawner::
 	ld a, [hli]
 	ld d, [hl]
 	ld e, a
+	; not from higher than an object may be above the view
+	ld hl, wDespawnRangeY
+	ld a, [hli]
+	ld h, [hl]
+	add a, 8
+	ld l, a
+	jr nc, .no_carry
+	inc h
+.no_carry:
+	ld a, e
+	sub l
+	ld a, d
+	sbc a, h
+	rlca
+	jr nc, .got_y
+	ld d, h
+	ld e, l
+.got_y:
 	field OBJ_X
 	ld a, [hli]
 	ld h, [hl]
 	ld l, a
 	ld a, [wObjectFreeCount]
 	cp 6 ; something else may need one more
-	jr c, .next
+	jp c, .next
 	push bc
 	push hl
 	push de

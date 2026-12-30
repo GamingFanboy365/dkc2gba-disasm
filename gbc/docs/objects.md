@@ -112,7 +112,7 @@ full-size levels.
 | 197 Kerozene, 198-202 his hands, Kleevers, fire, the statues | `Dkc2_Kerozene*` | won and lost from start to end, seen; below |
 | 80 SteerableBarrel | `W7_SteerBarrel*` | flies where the player wants for some seconds, then shoots; seen in Fiery Furnace |
 | 39 in Klobber Karnage | `W7_RideBarrel` | the two that roll on and on without a clock, below |
-| 161, 162 RollingTire and what lets them fall | `W7_Tire`, `W7_TireSpawner` | roll, bounce, push and squeeze; who falls on one is thrown up; seen in Jungle Jinx |
+| 161, 162 RollingTire and what lets them fall | `W7_Tire`, `W7_TireSpawner` | roll to the Kong, bounce, push and squeeze; who falls on one is thrown up; seen in Jungle Jinx |
 | 147 Screech, 173 the camera behind his finish | `W7_Screech*`, `W7_RaceBalloon` | the race, won and lost by script, seen; below |
 | 211 K. Rool | `KRool_*` | below |
 | 260 what glows in Krocodile Kore | `KRool_Beam` | seen |
@@ -385,6 +385,8 @@ with B held, does 576. Whoever comes to the end first gets the flag. A 2 for the
 Kongs costs a life. `wRaceTime` counts frames from the green light on; with fewer than
 4800 a balloon comes down at the end where the GBA has a camera for the album.
 Squawks steered along the same path without touching anything needs 4080.
+Two columns of four Zingers close his way at 566 and 798: between them there is a hole of 3 pixels, so shoot one.
+A shot meets the one 20 pixels above or below the height it is shot from, for 40 to 80 pixels.
 
 ## Barrels of the Lost World
 
@@ -477,6 +479,11 @@ climb 27 high. `objects_fair.py` lists every change:
 - A Klobber wakes at 96 pixels instead of 128, and Klinger only slides down
   while he can be seen.
 - Klobber Karnage's first pit (648-745) wants a jump out of a roll.
+- Jungle Jinx's falling tyres begin 80 pixels nearer than on the GBA and not from higher than 56 above the view: an object
+  lives no further away. They fall as long as the Kong is before them, and one takes him up the 98 pixels at 5306.
+- Jungle Jinx's thorns at 698-790 take a jump from the last 13 pixels before them.
+- Screech's Sprint has a hook over the thorns before Squawks's barrel. Its bonus room (158) is Dixie's: 142 pixels from
+  one piece of deck to the next, below thorns that a full jump touches. A DK Barrel hangs at its beginning.
 - In Fiery Furnace the last barrel that is steered runs out of time 20 pixels before the island, as on the GBA: who
   keeps to the right all the way and only goes up and down between the Zingers comes down on the Flitter at
   the island's edge, and on from there.

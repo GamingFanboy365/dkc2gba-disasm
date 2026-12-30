@@ -61,6 +61,8 @@ ADDED = [
                                              "nothing so far beyond the screen is awake here"),
     (24, 41, 0x1000, 9219, 188, (0, -1, -1), "the same"),
     (24, 41, 0x1000, 9316, 188, (0, -1, -1), "the same"),
+    # Screech's Sprint: 130 pixels from one piece of deck to the next, over a post of thorns that is 30 higher
+    (40, 41, 0x1000, 1572, 1336, (0, -1, -1), "farther than these Kongs jump"),
 ]
 
 # bonus room: (seconds, why)

@@ -9,13 +9,16 @@ OTHER_ROOMS = (47, 48, 49, 50)                        # the rest of Animal Antic
 
 
 TIRE_FROM = 170                                       # so far above the ground the tyres begin to fall
+TIRE_NEARER = 80                                      # and so much nearer to the Kong than on the GBA, where they come from out of sight as well:
+                                                      # an object lives no further than 256 pixels from the left edge of the view
 
 
 def place(conv, cls, name, right, flags, x, y, p):
     if cls == 161:
         conv.add(name, x, conv.on_ground(name, x, y), "Init_RollingTire", ("obj_word", "TIRE_SPEED", p[1] if right else -p[1]))
     elif cls == 162:                                  # all of them roll to the left
-        ground = round(conv.room.ground_near(x, y, 24, 9999) or y)
+        x -= TIRE_NEARER
+        ground = round(conv.room.ground_near(x, y, 24, 9999))
         conv.add(name, x, ground, "Init_TireSpawner", ("obj_word", "D2_A", max(y, ground - TIRE_FROM)),
                  ("obj_byte", "D2_B", p[2] * 15 >> 6), ("obj_byte", "D2_B + 1", p[1] >> 4))
     elif cls == 80:                                   # flies as the player wants. p0 frames until it shoots, p1 where to, in eighths
