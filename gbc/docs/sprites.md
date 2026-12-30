@@ -207,7 +207,7 @@ The number in brackets is how many frames a script has that none before it has.
 | AmbientFlyer (148) | **Bird**: `Fly` (6) | `BIRD` | - |  |
 | AmbientCritter (152) | **Spider**: `Walk` (12) | any | - |  |
 | PathCritter (146) | **Butterfly**: `Fly` (6) | `VIOLET` | - |  |
-| KreepyKrow (362) | **KreepyKrow**: `Fly` (12), `Laugh` (12), `Turn` (3) | `GHOST` | `KROW` |  |
+| KreepyKrow (362) | **KreepyKrow**: `Fly` (12), `Laugh` (12), `Turn` (3) | `GHOST` | `KROW` | his head is a layer of its own on the GBA (363); with `baserom_dkl2.gb` Donkey Kong Land 2's Krow in his colours |
 | Kackle (310) | **Kackle**: `Float` (4), `Laugh` (3) | `BONE` | - |  |
 | Kackle (310) | **KackleCap**: `Stay` (1) | `BLUE` | - |  |
 | HauntedHallGate (370) | **Gate**: `FrontStay` (1), `FrontSwing` (5), `BackStay` (1), `BackSwing` (4) | any | - |  |

@@ -681,6 +681,8 @@ class Converter:
                         ("obj_word", "RANGE_PLUS", px(p[4]))]
             elif p[1]:
                 self.report.append("%s at %d,%d: moves in a way not made here (%d)" % (name, x, y, p[1]))
+            if self.room.n not in WORLDS_1_2 and not options & 0x60:
+                coast = self.longer(coast, aim)
         # the engine gives both axes the whole speed when it shoots at 45 degrees
         # and between those, one of them the whole and one the half
         v = round(full * (1, 0.9, 0.707, 0.9)[aim % 4]) if options not in (0x20, 0x40) else full
@@ -809,7 +811,7 @@ class Converter:
                         spans = [(a, b) for a, b in zip(c[::2], c[1::2]) if b - a > 8]
                         break
                 ropes[x] += spans
-        for cls, _, x, y, _ in self.room.actors:
+        for cls, _, x, y, _ in changed(self.room.n, self.room.actors):
             if cls == 72:                             # plants: a rope of their own, as high as their box on the GBA
                 self.rigging.append((px(x) - 12, px(x) + 11, px(y - 98), px(y)))
         ends = []

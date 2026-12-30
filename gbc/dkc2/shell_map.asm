@@ -30,11 +30,11 @@ SECTION "Shell map tiles 6", ROMX, BANK[$cb], ALIGN[4]
 ShellMap6Tiles::
 	INCBIN "build/gen/shell/map6.tiles"
 
-SECTION "Shell map tiles 7", ROMX, BANK[$c9], ALIGN[4]
+SECTION "Shell map tiles 7", ROMX, BANK[$4e], ALIGN[4]
 ShellMap7Tiles::
 	INCBIN "build/gen/shell/map7.tiles"
 
-SECTION "Shell map tiles 8", ROMX, BANK[$a3], ALIGN[4]
+SECTION "Shell map tiles 8", ROMX, BANK[$4d], ALIGN[4]
 ShellMap8Tiles::
 	INCBIN "build/gen/shell/map8.tiles"
 
