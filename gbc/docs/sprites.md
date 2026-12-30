@@ -85,6 +85,8 @@ code must fill (`W3_Kutlass`).
 | `STEAM` | the jets under the balloons |
 | `STEEL` | Kutlass, with `GREEN` as the second palette for his skin |
 | `KROCKHEAD` | the red Krockhead |
+| `KROOL`, `COAT`, `GUN` | K. Rool: skin and gold, his red coat, the gun; always in slots 7, 6 and 5 (`slots`, a boss's own places), with `YELLOW` for the rest. `COAT` is Screech's too, `GUN` the tyres' and `KROOL` the traffic lights' |
+| `GAS` | what he shoots, blue; `objects_krool.asm` puts red and violet in its place, and has the frozen Kong's colours. Also the light of Krocodile Kore |
 | `KREMLING` | the Kremling's head beside the number of enemies in bonus rooms |
 
 ## The player
@@ -162,7 +164,7 @@ The number in brackets is how many frames a script has that none before it has.
 | TntBarrel (37) | **TntBarrel**:  | any | - | only with `baserom_dkl2.gb`: its pictures |
 | ArrowBarrel (259) | **ArrowBarrel**: `Up` (1), `UpRight` (1), `Right` (1), `DownRight` (1), `Down` (1) | any | `ARROW` | flip the object for the directions to the left |
 | DiddyBarrel (44) | **DiddyBarrel**: `Up` (1), `DownRight` (1) | any | `KONGBARREL` |  |
-| DixieBarrel (44) | **DixieBarrel**: `Up` (1), `DownRight` (1), `Down` (1) | any | `KONGBARREL` |  |
+| DixieBarrel (44) | **DixieBarrel**: `Up` (1), `DownRight` (1), `Down` (1), `Right` (1) | any | `KONGBARREL` |  |
 | InvincibilityBarrel (269) | **InvincibilityBarrel**: `Stand` (1) | any | `CANNON` |  |
 | KongCannon (297) | **KongCannon**: `Stand` (1) | `GREY` | `KONGCANNON` |  |
 | NoAnimalSign (266) | **NoAnimalSign**: `Rambi` (1), `Enguarde` (1), `Squawks` (1), `Rattly` (1), `Squitter` (1) | `BRIGHT` | - |  |
@@ -193,8 +195,26 @@ The number in brackets is how many frames a script has that none before it has.
 | AmbientFlyer (148) | **Bird**: `Fly` (6) | `BIRD` | - |  |
 | AmbientCritter (152) | **Spider**: `Walk` (12) | any | - |  |
 | PathCritter (146) | **Butterfly**: `Fly` (6) | `VIOLET` | - |  |
+| KreepyKrow (362) | **KreepyKrow**: `Fly` (12), `Laugh` (12), `Turn` (3) | `GHOST` | `KROW` |  |
+| KreepyKrowPiece (377) | **Sparkle**: `Turn` (8) | `GHOST` | - |  |
 | DecorFlame (138) | **Torch**: `Burn` (6) | any | - |  |
 | AmbientFlyer (145) | **Moth**: `Fly` (12) | any | - | flies far away and does nothing |
+| KRool (353) | **KRool**: `Wait` (3), `Shoot` (5), `Suck` (3), `Lift` (4), `Lower`, `Slam` (1), `Poke`, `Aim`, `Turn` (6), `Run` (1), `Hit`, `Shock` (3), `Dark` (1), `Angry`, `Fall` (9), `GetUp`, `Tremble` (1), `Fly` (3) | any | - |  |
+| KRool (353) | **KRoolFar**: `Fall` (1) | any | - | far away |
+| KRoolShot314 (227) | **KRoolBall**: `Roll` (8), `Spiked` (4), `Retract` (3) | any | - |  |
+| KRool (358) | **KRoolFlame**: `Burn` (4) | any | - | out of his gun, that he runs with |
+| KRool (357) | **KRoolAir**: `Blow` (4) | any | - | that he draws in |
+| KRoolShot321 (31) | **KRoolBarrel**: `Roll` (4) | any | - |  |
+| KRoolGas326 (360) | **KRoolGas**: `Drift` (4) | `GAS` | - | blue, red and violet |
+| DecorKroctreeSpray (140) | **KoreBeam**: `Rise` (8), `RiseLater` | `GAS` | - | half of it, seen in every other frame |
+| KRoolDrop330 (356) | **KRoolFish**: `Fly` (6) | any | - |  |
+| - (369) | **Shock**: `Burn` (8) | any | - | where a cannonball burst in his gun |
+| CapturedDonkeyKong (247) | **DonkeyKong**: `Hang` (3), `Swing` (3), `Cheer` (7), `Drop` (3), `Stand` (3), `WindUp` (6), `Punch` (3), `Wave` (7) | any | - |  |
+| CapturedDonkeyKong (248) | **DkRope**: `Long` (1) | any | - |  |
+| RollingTire (373) | **RollingTire**: `Turn0` (1), `Turn1` (1), `Turn2` (1) | `GUN` | - |  |
+| Screech (327) | **Screech**: `Fly` (12), `Turn` (2) | `COAT` | `SQUAWKS` |  |
+| Screech (188) | **RaceLights**: `Dark` (1), `One` (1), `Two` (1), `Go` (1) | `KROOL` | - | traffic lights |
+| Screech (153) | **RaceFlag**: `First` (1), `Second` (1) | `GUN` | - | which place |
 <!-- end of names -->
 
 ## How a picture is made
