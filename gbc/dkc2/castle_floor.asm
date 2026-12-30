@@ -367,11 +367,24 @@ CastleFloor_IsHeadInCeiling:
 	ld a, [hli]
 	ld d, [hl]
 	ld e, a
+	field OBJ_TERRAIN_A
+	bit 6, [hl]
+	jr nz, .ceiling
 	field OBJ_GROUND_Y
 	ld a, [hli]
 	sub e
 	ld a, [hl]
 	sbc a, d
+	jr .restore
+
+.ceiling:
+	; that is the ceiling's lower edge, up to 31 pixels above the head: inside is who is higher
+	field OBJ_GROUND_Y
+	ld a, e
+	sub [hl]
+	inc hl
+	ld a, d
+	sbc a, [hl]
 	jr .restore
 
 .free:
