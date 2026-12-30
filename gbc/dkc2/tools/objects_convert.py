@@ -530,7 +530,7 @@ class Converter:
         elif cls == 111:
             self.walker(name, "Init_Spiny", x, y, right, p[4], ("range", p[2], p[3]))
         elif cls == 152:
-            assert 0 <= p[2] < 14                     # the lists in dkc2/objects_world3.asm
+            assert 0 <= p[2] < 15                     # the lists in dkc2/objects_world3.asm
             self.add(name, x, y, "Init_Kloak", ("obj_word", "D2_A", "W3_KloakPath%d" % p[2]), *self.look(right))
         elif cls == 128:
             self.add(name, x, y, "Init_PuftupBurst", ("obj_byte", "D2_A", p[2]), *self.look(right))

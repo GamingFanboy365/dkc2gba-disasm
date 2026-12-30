@@ -106,6 +106,7 @@ full-size levels.
 | 208 KleeverPart, embers | `Dkc2_KleeverLava`, `Dkc2_KleeverEmbers` | lava splashes round the hand, spouts when he comes up; seen |
 | 80 SteerableBarrel | `W7_SteerBarrel*` | flies where the player wants for some seconds, then shoots; seen in Fiery Furnace |
 | 161, 162 RollingTire and what lets them fall | `W7_Tire`, `W7_TireSpawner` | roll, bounce, push and squeeze; who falls on one is thrown up; seen in Jungle Jinx |
+| 147 Screech, 173 the camera behind his finish | `W7_Screech*`, `W7_RaceBalloon` | the race, won and lost by script, seen; below |
 | 211 K. Rool | `KRool_*` | below |
 | 260 what glows in Krocodile Kore | `KRool_Beam` | seen |
 | 265 AmbientCritter, 269 AmbientFlyer, 271 PathCritter | `Dkc2_Walker`, `Dkc2_Flyer`, `W5_Butterfly` | a spider, small birds and a butterfly that do nothing; the birds 32 lower than on the GBA, or they would pass above the screen; spider and birds seen |
@@ -235,6 +236,16 @@ other frame, as is the light, in two halves.
 To try a later round, put the address of the step before a label (`.ice`, `.red_gas`,
 `.violet_gas`, `.last_round`) into `KR_STEP` while he waits.
 
+## Screech
+
+He sits in the thorns until Squawks has him on the left part of the screen; then
+traffic lights come down, and at green he flies along his path (zone path 0 of room
+40, made into `screech.inc`) at 413/256 pixels a frame, 5362 frames in all. Squawks,
+with B held, does 576. Whoever comes to the end first gets the flag. A 2 for the
+Kongs costs a life. `wRaceTime` counts frames from the green light on; with fewer than
+4800 a balloon comes down at the end where the GBA has a camera for the album.
+Squawks steered along the same path without touching anything needs 4080.
+
 ## Lists
 
 `DKC2_LevelObjects_RoomNNN` holds DKC1's 8-byte records (index, state, x, y,
@@ -316,7 +327,8 @@ With more than 40 sprites in a frame the layers of sprites lose some in turn;
 Counters use DKC1's animal tokens: `wBananaCoins`, `wKremkoins`, `wDkCoins`,
 `wGoldenFeathers`. `wInvincible`, `wBonusRoom` and `wBonusLeft` are at $c33a-$c33d,
 `wKrowEggs` and `wKrowBeaten` at $c33e-$c33f (`wBonusStars` is another name for `wKrowEggs`,
-`wKleeverHooks` and `wKleeverOver` for these two).
+`wKleeverHooks` and `wKleeverOver` for these two; `wRaceTime`, `wKongFxTime` and `wKongFx` are others:
+the race, and the gas that has the Kong).
 Bits in the level's flags (`wBonusesFound`): 4-6 bonus rooms, 8-10 Kremkoins, 12
 the hero coin, 13 the Golden Feather.
 
