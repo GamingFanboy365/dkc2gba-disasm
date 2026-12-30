@@ -187,7 +187,16 @@ The number in brackets is how many frames a script has that none before it has.
 | SkullCart (2) | **SkullCart**: `Ride` (9), `Stand` | `BONE` | `SKULLCART` | and `GREEN` |
 | SkullCart (0) | **CartDiddy**: `Ride` (9) | any | `SKULLCART` |  |
 | SkullCart (1) | **CartDixie**: `Ride` (9) | any | `SKULLCART` |  |
-| SkullCartB (322) | **CartKlank**: `Ride` (9), `Flies` (4) | `GREY` | `SKULLCART` | and `GREEN` |
+| SkullCartB (322) | **CartKlank**: `Ride` (9), `Throw` (13), `Flies` (4) | `GREY` | `SKULLCART` | and `GREEN` |
+| CartObstacle (301) | **PlusCrate**: `Stand` (1) | `GREEN` | `CRATE` |  |
+| TickBarrel (303) | **CrossBarrel**: `Stand` (1) | any | `CRATE` |  |
+| TickBarrel (304) | **TickBarrel**: `Stand` (1) | `GREEN` | `CRATE` |  |
+| TargetTerrorGate (371) | **CartGate**: `Stand` (1) | any | `CARTGATE` |  |
+| TargetLight (372) | **TargetLight**: `On` (1) | any | - |  |
+| StartLight (188) | **StartLight**: `Off` (1), `One` (1), `Two` (1), `Go` (1) | `GREY` | - | and `GREEN` |
+| StartLight (153) | **RacePlace**: `Place` (9) | `GREY` | - | and 24, the numbers |
+| KingZing (345) | **KingZing**: `Fly` (8), `Turn` (2), `Hit` (4), `Recover` | `ZINGER` | `KINGZING` | with `baserom_dkl2.gb` Donkey Kong Land 2's four pictures |
+| KingZingStinger (326) | **KingZingShot**: `Fly` (8) | `GREY` | `KINGZING_SHOT` |  |
 | GhostRope (331) | **GhostRope**: `Appear` (8), `Solid` (2) | `STEEL` | - |  |
 | WindZone (148) | **Leaf**: `Turn` (3) | any | - | drawn by hand |
 | Kaboom (316) | **Kaboom**: `Hidden` (1), `PopOut` (11), `Run` (11), `Withdraw`, `Turn` (3), `Defeated` (1) | `KABOOM` | `KLOBBER_HIDDEN`, `KLOBBER` | with `baserom_dkl2.gb` Donkey Kong Land 2's Klobber in his colours |
@@ -195,6 +204,10 @@ The number in brackets is how many frames a script has that none before it has.
 | AmbientCritter (152) | **Spider**: `Walk` (12) | any | - |  |
 | PathCritter (146) | **Butterfly**: `Fly` (6) | `VIOLET` | - |  |
 | KreepyKrow (362) | **KreepyKrow**: `Fly` (12), `Laugh` (12), `Turn` (3) | `GHOST` | `KROW` |  |
+| Kackle (310) | **Kackle**: `Float` (4), `Laugh` (3) | `BONE` | - |  |
+| Kackle (310) | **KackleCap**: `Stay` (1) | `BLUE` | - |  |
+| HauntedHallGate (370) | **Gate**: `FrontStay` (1), `FrontSwing` (5), `BackStay` (1), `BackSwing` (4) | any | - |  |
+| MinusBarrel (302) | **MinusCrate**: `Stand` (1) | `BRIGHT` | `CRATE` |  |
 | KreepyKrowPiece (377) | **Sparkle**: `Turn` (8) | `GHOST` | - |  |
 | DecorFlame (138) | **Torch**: `Burn` (6) | any | - |  |
 | AmbientFlyer (145) | **Moth**: `Fly` (12) | any | - | flies far away and does nothing |

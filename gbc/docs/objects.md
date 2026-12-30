@@ -16,6 +16,8 @@ items only DKC2 has follow the GBA code. The Zinger looks and behaves as in DKC2
 | `dkc2/objects_kleever.asm` (bank $8C) | Kleever, his fire, the hooks over the lava |
 | `dkc2/objects_world3.asm`, `dkc2/objects_kudgel.asm` | what World 3 adds, and Kudgel |
 | `dkc2/objects_world5.asm`, `dkc2/wind.asm` (banks $C2, $C3) | what World 5 adds; wind |
+| `dkc2/objects_haunted.asm` (bank $C2) | Haunted Hall: Kackle, his clock and its barrels, the gates |
+| `dkc2/objects_kreepy.asm` (bank $C2) | Kreepy Krow, his eggs and hooks |
 | `dkc2/objects_world6.asm` (bank $C4) | what World 6 adds |
 | `dkc2/objects_items.asm` (bank $8D) | items, level target, ways to other rooms, hooks |
 | `dkc2/objects_data.asm`, `_bananas`, `_bonus`, `_ropes` (bank $FA) | lists, bananas, bonus rooms, ropes |
@@ -67,8 +69,14 @@ full-size levels.
 | 93 Zinger in a circle | `Dkc2_ZingerCircle` | seen |
 | 99 yellow Klobber | `Dkc2_KlobberSteals` | knocks out ten bananas, seen; they cannot be picked up again |
 | 100 black Klobber | `W6_KlobberTakesLife` | knocks out a life, a balloon that can be caught for two seconds; not the last life; seen |
+| 26 violet Squawks, 75 where he gives up | `Dkc2_Squawks`, `W5_SquawksTires` | sinks slowly and cannot rise, the way of Parrot Chute Panic, seen; that he flies off at 75 untried |
 | 74 GhostRope | `W5_GhostRope` | comes, can be climbed, blinks, goes; a whole jump to the side off it; seen |
-| 81 WindZone | `dkc2/wind.asm` | pushes a Kong who is in the air to a side, seen; leaves show it |
+| 81 WindZone | `dkc2/wind.asm` | pushes a Kong who is in the air to a side, also one shot out of a barrel; leaves show it; seen |
+| 141, 142 Kutlass | `W3_Kutlass*` | runs at a Kong, strikes and is stuck with his swords in the ground for a while; 141 is teal; seen |
+| 177 HauntedHallGate | `W5_Gate` | two halves, one behind the cart and one in front; slows the cart, then fast on, and Kackle stays behind |
+| 181 Kackle | `W5_Kackle*` | hunts the cart; his clock is that of a bonus room (`BONUS_KACKLE`); at 0 he takes a Kong |
+| 182, 183 barrels with plus and minus | `W5_TouchClockBarrel` | add seconds to Kackle's clock, or take some |
+| 193-196 the carts of Haunted Hall | world 4's cart | `objects_world4.cart` |
 | 101 Kaboom | `Dkc2_Klobber*`, `Dkc2_KaboomExplodes` | explodes at a touch (which hurts) or a roll (which does not), stomped he can be carried and thrown as a TNT barrel, seen |
 | 49-56 DarkCover | - | left out: a dark picture over a hidden place |
 | 108, 109 Klampon | `Dkc2_Walker`, `Dkc2_TouchKlampon` | stomped; his jaws hurt a rolling Kong, seen |
@@ -165,6 +173,21 @@ sides. A shot bursts at the height of the ground without looking at the terrain.
 Kleever's many sprites cost time: standing at his side the game keeps 60 frames
 per second, over the hooks it is mostly 50-58.
 
+## Kreepy Krow
+
+The steps are those of `gKreepyKrowPhases`. Three hits with a barrel:
+
+1. From both sides in turn come Mini-Neckies, four, then six in the second and third
+   nest. All but one are ghosts and hurt nobody; the one that is not leaves a barrel where
+   it is beaten. After them he sweeps over the ground there and back, and the barrel breaks.
+2. After hits 1 and 2 he flies up to the next nest, hooks come down one by one, and the
+   way up goes over hooks and ropes to a barrel that shoots. Meanwhile his eggs fall. Who has been in a nest and falls out of it is lost, both Kongs.
+3. After the third hit he is gone and the Kremkoin comes down.
+
+Different from the GBA, because of the smaller screen: he hovers 16 to 44 pixels lower, stops
+at x 50 and 200 instead of 15 and 235, and waits for the Kongs at the side of the nest, not above
+it, where who is shot up would fly into him.
+
 ## Lists
 
 `DKC2_LevelObjects_RoomNNN` holds DKC1's 8-byte records (index, state, x, y,
@@ -222,6 +245,7 @@ climb 27 high. `objects_fair.py` lists every change:
 - The Zinger of room 120, too, that a chest breaks on is 30 pixels lower, and room 121 has 12
   seconds instead of 10.
 - Hooks stand where they do on the GBA; their jumps can be made.
+- What a barrel shoots up goes as high as on the GBA, though the first game's gravity is stronger: it flies on longer first.
 - A Klobber wakes at 96 pixels instead of 128, and Klinger only slides down
   while he can be seen.
 - The Zinger in room 73 that the chests break on hangs 30 pixels lower, and room
