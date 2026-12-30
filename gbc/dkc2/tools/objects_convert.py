@@ -18,6 +18,7 @@ Usage: objects_convert.py <baserom_us.gba> <out dir>       writes levels.inc, li
 import glob
 import importlib
 import json
+import math
 import os
 import re
 import struct
@@ -269,6 +270,13 @@ class Room:
         while 0 <= x + step < width and not any(a <= y <= b for a, b in self.column(x + step)[1]):
             x += step
         return x
+
+    def way_back(self, entry):
+        """Where a Kong comes back to: x, y, and the parameters of the barrel that he is in there, if there is one. The marker's own place;
+        its parameters 4 and 5 are where the camera begins. And the animal that he is from there on, or 6. GBA: EnterLevel, PlayerKongs_Spawn, Player_EnterBonusRoom"""
+        a = next(a for a in self.actors if a[0] == 3 and a[4][0] == entry)
+        near = [b for b in self.actors if b[0] == 21 and abs(b[2] - a[2]) + abs(b[3] - a[3]) < 16]
+        return a[2], a[3], near[0][4] if near else None, a[4][7] if 0 <= a[4][7] < 6 else 6
 
 
 def crossings(points, x):
@@ -897,6 +905,20 @@ class Converter:
         return max(cells.values(), default=0), most
 
 
+FORMS = {0: "$08", 1: "ANIMAL_RATTLY", 5: "ANIMAL_SQUITTER", 6: "0"}      # GBA: PlayerKongs_Spawn
+
+
+def launch(p, form):
+    """How a barrel shoots out a Kong who comes back: speed along X and Y, frames without weight, frames without steering.
+    GBA: ReturnBarrel_ReadPlacement, Diddy_StateInBonusBarrel. p1 = direction in eighths of a turn from upwards"""
+    if not p or p[1] == 4:                            # downwards: he just falls
+        return 0, 0, 0, 0
+    assert p[4] == 0 and p[6] < 0 and 0 <= p[1] < 8, p
+    v, turn = p[5] or 0x380, p[1] * math.pi / 4        # $200 for one who rides; who has become the animal does not
+    # nobody steers an animal before it is on the ground
+    return speed(round(v * math.sin(turn))), speed(round(-v * math.cos(turn))), min(p[2], 255), 255 if form != 6 else min(max(p[3], 1), 255)
+
+
 def write(conv, data, out, lists):
     """out: the records, in any bank; data: what they point to, in the bank of the initialiser lists. lists: what single objects have.
     Those with bananas are in that bank too, the others in one of their own (Init_More_*, + $8000 in the record). In a world with a
@@ -992,7 +1014,7 @@ def main():
     world_records = {w: out[:] for w in WORLDS}
     world_lists = {w: {} for w, m in WORLDS.items() if hasattr(m, "LISTS_BANK")}
     done = {}
-    ways, splashes = [], []
+    ways, splashes, launches = [], [], []
     for n in ROOMS:
         if n not in levels:                           # a build of a few rooms (LEVELS_ROOMS), or not converted yet
             continue
@@ -1036,19 +1058,39 @@ def main():
     write_paths(Room(rom, 6).paths(rom), os.path.join(dest, "krow_paths.inc"))
     write_hooks(Room(rom, 12).actors, os.path.join(dest, "kleever_hooks.inc"))
     head = "; made by dkc2/tools/objects_convert.py from the GBA ROM\n"
+
+    def shot_in(n):
+        """Whether the way into room n is a barrel that shoots him to a side, as at the ways back: Animal Antics' bramble room"""
+        barrel = n in done and any(a[0] == 3 and a[4][0] == 0 for a in done[n].room.actors) and done[n].room.way_back(0)[2]
+        return barrel and barrel[1] not in (0, 4)
+
     with open(os.path.join(dest, "ways.inc"), "w") as f:
         f.write(head)
         for to, entry, n in ways:
-            f.write("\tdb %d, %d\n\tdw DKC2_Entrance_Room%03d_Start, DKC2_Entrance_Room%03d_Back%d\n" % (to, entry, to, n, entry))
+            way_in = "Back0" if shot_in(to) else "Start"
+            f.write("\tdb %d, %d\n\tdw DKC2_Entrance_Room%03d_%s, DKC2_Entrance_Room%03d_Back%d\n" % (to, entry, to, way_in, n, entry))
     with open(os.path.join(dest, "splashes.inc"), "w") as f:
         f.write(head)
         for n, kind in splashes:
             f.write("\tdb %d, %s\n" % (n, kind.replace("BONUS", "SPLASH")))
     with open(os.path.join(dest, "ways_back.inc"), "w") as f:
         f.write(head)
-        for n, entry in sorted({(n, entry) for _, entry, n in ways}):
+        for n, entry in sorted({(n, entry) for _, entry, n in ways} | {(to, 0) for to, _, _ in ways if shot_in(to)}):
             at = "Room%03d_ENTRY_%d" % (n, entry)
-            f.write("DKC2_Entrance_Room%03d_Back%d::\n\tentrance Room%03d, $01 | %s_LEFT, %s_X, %s_Y, 0\n" % (n, entry, n, at, at, at))
+            x, y, barrel, form = done[n].room.way_back(entry)
+            regions = levels[n]["camera_regions"]     # the engine looks for the one that he is in
+            x = min(max(px(x), 17), regions[-1]["right"] - 17)
+            r = next(r for r in regions if r["left"] <= x < r["right"])
+            y = min(max(px(y), r["top"] + 1), r["bottom"] - 1)
+            f.write("DKC2_Entrance_Room%03d_Back%d::\n\tentrance Room%03d, $01 | %s_LEFT, %d, %d, %d\n" % (
+                n, entry, n, at, x, y, 3 if barrel else 0))
+            if barrel and barrel[1] != 4 or form != 6:
+                launches.append((x, y, FORMS[form]) + launch(barrel, form))
+    with open(os.path.join(dest, "launches.inc"), "w") as f:
+        f.write(head)
+        for r in launches:
+            f.write("\tdw %d, %d\n\tdb %s\n\tdw %d, %d\n\tdb %d, %d\n" % r)
+        f.write("\tdw 0\n")
     with open(os.path.join(dest, "report.txt"), "w") as f:
         f.write("\n".join(report) + "\n")
 

@@ -312,6 +312,6 @@ ENDC
 INCLUDE "dkc2/levels_load.inc"
 
 SECTION "DKC2 level palettes", ROMX, BANK[LEVEL_PALETTE_BANK]
-INCLUDE "build/gen/levels/levels_palettes.inc"
+INCLUDE "build/gen/room_palettes.inc" ; levels_palettes.inc with the light of some rooms (dkc2/light.mk)
 
 INCLUDE "build/gen/levels/levels_banks.inc"
