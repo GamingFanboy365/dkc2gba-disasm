@@ -202,17 +202,41 @@ W3_Puff::
 ; and $53; gKutlassSwordHitboxes.
 
 ; The green skin of a Kutlass or a Krook has a palette beside his own: it is loaded
-; when the first one is met, and stays for the room.
+; when the first one is met, and stays for the room, or until one of the other
+; colour is met: the Kutlass of Web Woods is teal.
+
+
 Dkc2_LoadGreenSkin::
+	ld de, PAL_DKC2_GREEN << 8 | PAL_DKC2_TEAL
+; d = palette, e = the other one
+Dkc2_LoadSkin:
 	ld a, [wSecondPalette]
 	or a
-	ret nz
-	ld a, PAL_DKC2_GREEN
+	jr z, .load
+	; is that slot d's?
+	ld h, HIGH(wObjPaletteSlots)
+	ld l, d
+	sla l
+	ld a, $04
+	ldh [rSVBK], a
+	ld a, [hli]
+	or a
+	jr z, .change
+	ld a, [wSecondPalette]
+	cp [hl]
+	ret z
+.change:
+	ld a, e
+	call FreeObjPalette
+.load:
+	push de
+	ld a, d
 	call AllocObjPalette
+	pop de
 	ld [wSecondPalette], a
 	or a
 	ret nz
-	ld a, PAL_DKC2_GREEN ; no slot is free: try again in the next frame
+	ld a, d ; no slot is free: try again in the next frame
 	jp FreeObjPalette
 
 DEF KUTLASS_SEES   EQU 79
@@ -222,7 +246,14 @@ DEF KUTLASS_WINDUP EQU 8 * 5 + 6 * 3 ; frames of the script; in the last 18 the 
 DEF KUTLASS_STUCK  EQU 148
 
 W3_Kutlass::
-	call Dkc2_LoadGreenSkin
+	ld de, PAL_DKC2_GREEN << 8 | PAL_DKC2_TEAL
+	field KUTLASS_SKIN
+	ld a, [hl]
+	or a
+	jr z, .green
+	ld de, PAL_DKC2_TEAL << 8 | PAL_DKC2_GREEN
+.green:
+	call Dkc2_LoadSkin
 	rst_farcall Dkc2_Patrol
 	field OBJ_ANIM_FLAGS
 	bit 7, [hl]

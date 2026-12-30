@@ -52,12 +52,15 @@ DEF KROOK_RANGE EQU D2_A
 DEF KROOK_WALKS EQU D2_A + 1
 DEF KROOK_AIM   EQU D2_B
 DEF KROOK_PAUSE EQU D2_B + 1
+DEF KUTLASS_SKIN EQU D2_B ; 0: green, else teal (dkc2/objects_world3.asm)
 DEF KANNON_SHOTS EQU D2_A
 DEF KONGBARREL_DIXIE EQU $2e
 ; of World 5's (dkc2/objects_world5.asm)
 DEF GHOST_TIMER     EQU $2f ; frames left of what it does
 DEF GHOST_HIDES     EQU $3a ; for how many frames it is gone
 DEF GHOST_HOLDS_FOR EQU $3b ; and holds before it blinks
+DEF KREEPY_HOOK_Y     EQU $2e ; (word) where a hook of Kreepy Krow's room hangs
+DEF KREEPY_HOOK_GROUP EQU $31 ; its bit in wKreepyHooks
 ; barrels that turn (dkc2/objects_world3.asm), in the place of the animation
 DEF CANNON_SECONDS EQU $23 ; left, shown above it
 DEF CANNON_LIMIT   EQU $25 ; that it starts with
@@ -84,6 +87,7 @@ DEF wBonusRoom      EQU $c33c ; in a bonus room: BONUS_*, else 0
 DEF wBonusLeft      EQU $c33d ; enemies or stars to get before the Kremkoin shows
 DEF wKrowEggs       EQU $c33e ; Krow's eggs that fall or roll
 DEF wKrowBeaten     EQU $c33f ; not 0: the fight is over
+DEF wKreepyHooks    EQU wKrowEggs ; Kreepy Krow: groups of hooks that have come down
 DEF wBonusStars     EQU wKrowEggs ; attributes of a star's sprite in a room full of them, else 0
 DEF wKrockTime      EQU wKrowBeaten ; frames / 2 since then
 DEF wSecondPalette  EQU $c47c ; slot of the palette for the skin of a Kutlass or Krook (GREEN), 0 = not loaded yet. $c47c-$c47f are free in the first game
@@ -155,6 +159,7 @@ DEF ANIMAL_SQUITTER EQU $18
 DEF ANIMAL_RATTLY   EQU $38
 DEF ANIMAL_SQUAWKS  EQU $48
 DEF ANIMAL_OPEN EQU D2_A     ; bit 0: it is in a crate; bit 1: in a barrel; 0: stays in this room; $80: does not
+DEF ANIMAL_PURPLE EQU 4      ; ... and it is the violet Squawks
 DEF SIGN_LEFT   EQU D2_A + 1 ; no-animal sign: not 0 = the way leads to the left
 DEF SIGN_TOP    EQU D2_B + 1 ; from this Y on (one byte)
 DEF SIGN_REACH  EQU $2e      ; (word) and so far to the right of it
@@ -181,6 +186,8 @@ DEF wWebDelay         EQU $c37a ; frames until the next web or egg
 DEF wWebPlatformDelay EQU $c37d
 DEF wRattlyCharge     EQU $c37e ; frames SELECT has been held
 DEF wRattlyJump       EQU $c37f ; frames of the jump, up to RATTLY_HOLD_ENDS; 0 = hops, walks or falls
+DEF wSquawksPurple    EQU wRattlyJump ; Squawks: 0 = the green one, 1 = the violet one, more = frames he has left, + 1
+DEF SQUAWKS_TIRED     EQU 80
 
 ; far_call: call a routine in another bank and keep its answer in carry and
 ; zero. bc is kept, a, de and hl are not. (rst_farcall loses the flags.)
