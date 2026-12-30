@@ -38,7 +38,8 @@ MAX_TILES = 4095
 ALIKE = 130, 190, 270, 400, 600         # other rooms than MANY_TILES: how unlike two backgrounds behind the same edge may be and still
                                         # become one (picture.fewer_edges), so that all worlds fit into the ROM; more if needed
 MANY_TILES = {*range(1, 20), *range(65, 109), 167, 168, 211}   # worlds 1 to 3
-KEEP = 3 * 86400                        # seconds: results that were not used for so long are made anew (picture.CACHE)
+VIEW_ENDS = {41: 184}           # K. Rool Duel: the sky would show below the floor, whose picture is lower than the room
+KEEP = 12 * 3600                        # seconds: results that were not used for so long are made anew (picture.CACHE)
 LIMITS = 0.9, 1.3, 1.9, 2.7, 4          # how much alike two tiles must be to become one; the first that gives few enough
 EDGES = 5000, 4600, 4200, 3800, 3400    # too many tiles: so many are left before that, if they can be merged into few enough
 MAX_BLOCKS = 4096                       # a map layer and one row more (BELOW_MAP) fill one bank of WRAM. A room with more
@@ -48,6 +49,7 @@ MAX_QUARTERS = 8                        # banks they may lie in
 MAX_ROWS = 511                          # wMapRows (levels.inc)
 ENTRY, STAR_BARREL, WATER = 3, 14, 44   # actor classes
 WATER_AT_START = 4
+WATER_TRIGGERS = 32             # places where a room's water changes (levels.inc)
 ZONES = {3: "pit", 5: "climb", 6: "climb_drop", 7: "hang", 9: "camera_free", 22: "camera"}
 
 
@@ -136,6 +138,7 @@ class Level:
 
     def make_ground(self):
         self.terrain, self.types, self.columns, lost = ground.terrain(self.room.polygons, self.width, self.height)
+        self.terrain, self.types = ground.alike_types(self.terrain, self.types)
         for x in sorted({x // 32 for x, _, _ in lost}):
             some = [(k, a, b) for k, a, b in lost if k // 32 == x]
             print("room %d: columns %d-%d: ground at y %d left out, too close to %d" % (
@@ -181,6 +184,8 @@ class Level:
         else:
             self.regions = ground.camera_regions(ground.camera_limits(self.room.camera, self.width, size), self.width, size)
         self.regions[-1][1] = self.room.width
+        for r in self.regions:
+            r[3] = min(r[3], VIEW_ENDS.get(self.n, r[3]))
 
     def parts(self):
         """The terrain types for each bank: of the columns from the split on, and of those before it; or of each stretch"""
@@ -213,7 +218,8 @@ class Level:
         for a in self.room.actors:
             if a["class"] == ENTRY:
                 p = a["params"]
-                x, y = (p[4], p[5]) if p[4] >= 0 else (a["x"], a["y"])
+                # parameters 4 and 5 are where the camera looks at first
+                x, y = THROWN.get((self.n, p[0]), (a["x"], a["y"]))
                 out[p[0]] = [gbc(x), gbc(y), 1]
             elif a["class"] == STAR_BARREL:
                 out["star"] = [gbc(a["x"]), gbc(a["y"]), 1]
@@ -295,6 +301,15 @@ class TooMany(Exception):
     pass
 
 
+# Most entries that are in the air have a ReturnBarrel (class 21), which throws him out downwards: here he falls. These throw him
+# elsewhere: (room, entry) -> where he comes to. 8, 18: into the barrel above; 24: onto the bank; 49: up to the right, as a spider
+THROWN = {(8, 1): (318, 3464), (18, 1): (86, 1312), (24, 2): (6892, 180), (49, 0): (100, 530)}
+
+
+class FullWindow(Exception):
+    pass
+
+
 class Theme:
     """Rooms that the GBA game draws with the same tiles and palettes. Here they share palettes, tiles and blocks."""
 
@@ -330,7 +345,7 @@ class Theme:
             cell = number[look_of.ravel()[kind]]
             lv.count, lv.worst = len(np.unique(cell)), max(n[0] for n in most_tiles(cell))
             if lv.worst > PLACES:
-                raise SystemExit("room %d: a window needs %d tiles in one VRAM bank, the most is %d" % (
+                raise FullWindow("room %d: a window needs %d tiles in one VRAM bank, the most is %d" % (
                     lv.n, lv.worst, PLACES))
             lv.shown = pals[pal_of[kind][..., None], idx[kind]]
             c = np.stack([cell & 255, pal_of[kind] | (cell >> 8 << 3) | (lv.front << 7)], 2).astype(np.uint8)
@@ -374,8 +389,9 @@ def fewer(levels):
     for most in EDGES if levels[0].n in MANY_TILES else ALIKE[1:]:
         try:
             return Theme(levels, most)
-        except TooMany as e:
+        except (TooMany, FullWindow) as e:
             why = str(e)
+            print(why)
     raise SystemExit(why)
 
 
@@ -391,6 +407,9 @@ def make_themes(rooms):
                 out.append(fewer(levels))
                 continue
             todo += [levels[:-1], levels[-1:]]
+        except FullWindow as e:
+            print("%s; next try with fewer backgrounds behind the edges" % e)
+            out.append(fewer(levels))
     return out
 
 
@@ -432,10 +451,11 @@ def themes(rooms):
 # Nothing above this line depends on where things lie in ROM (kept_themes)
 LOOK = "--look"  # option: as if there were 256 more banks, to see what rooms look like and need
 # banks for tiles, blocks, terrain and maps
-RUNS = [(0xCD, 0xDF), (0x76, 0x7D), (0x90, 0x9F), (0x81, 0x8A), (0xA6, 0xAE), (0xE6, 0xEA)]
+# ($dc, $de and $df have the lists of worlds 4, 7 and 8)
+RUNS = [(0xCD, 0xDB), (0xDD, 0xDD), (0xBB, 0xBE), (0xFD, 0xFD), (0x76, 0x7D), (0x90, 0x9F), (0x81, 0x8A), (0xA6, 0xAE), (0xE6, 0xEA)]
 HIGH = "--8mib"  # option: a ROM of 8 MiB, where rooms that find no place in the lower half are in the upper one
-UPPER_HALF = 0x100, 0x1FF
-LOWER_BANKS = 61                        # of the 67 in RUNS: so much goes there by the estimate, less if gaps take too much
+UPPER_HALF = 0x100, 0x1F9               # after it: pictures of Kerozene
+LOWER_BANKS = 71                        # goes to the 69 in RUNS by the estimate, which is too high; less if it does not fit
 
 
 class NoRoom(Exception):
@@ -525,6 +545,7 @@ def under_water(colour):
 HOT_PALETTE = 0x15D
 HOT_WATER = 31, 11, 0        # their average
 HEAT_ROOMS = (9,)
+HURTING_ROOMS = (38,)          # water that hurts and stays as it is: the poison of Toxic Tower
 HEAT_STEPS = 8
 # Water that the GBA lays over the picture as a green colour, measured in pictures of it: per channel the part of the
 # picture that is left and what is added. Slime Climb (WaterFx_DrawIce):
@@ -589,7 +610,7 @@ def main():
             if lower < LOWER_BANKS // 2 or HIGH not in sys.argv:
                 raise SystemExit(e)
             print("%s; next try with less in the lower half" % e)
-            lower -= 1
+            lower -= 0.25       # there is hardly a bank to spare in both halves together
 
 
 def lay_out(out, groups, levels):
@@ -598,16 +619,16 @@ def lay_out(out, groups, levels):
     text, waters, colours = [], [], []
     # terrain types: as many rooms as fit share a bank. A split room has two, one after the other, one in ROM up to five
     banks, pairs, half = [], [], {}
-    for lv in sorted(levels, key=lambda lv: not (lv.split or lv.in_rom)):
+    for lv in sorted(levels, key=lambda lv: (not (lv.split or lv.in_rom), -len(lv.types))):
         lv.banks = []
         for types in lv.parts():
-            for b in [] if lv.split or lv.in_rom else banks:
-                if half[id(b)] != lv.theme.high:
-                    continue
-                new = [t for t in types if t not in b]
-                if len(b) + len(new) <= 255:
-                    break
-            else:
+            b, new = None, types                # the bank that has the most of them already
+            for some in [] if lv.split or lv.in_rom else banks:
+                if half[id(some)] == lv.theme.high:
+                    more = [t for t in types if t not in some]
+                    if len(some) + len(more) <= 255 and (b is None or len(more) < len(new)):
+                        b, new = some, more
+            if b is None:
                 b, new = {}, types
                 banks.append(b)
                 half[id(b)] = lv.theme.high
@@ -679,7 +700,9 @@ def lay_out(out, groups, levels):
                     waters.append("\trgb " + ", ".join("%d, %d, %d" % galleon(c, step) for c in p))
             waters.append("")
         elif water:
-            heat = "DKC2_WaterHeat" + name if lv.n in HEAT_ROOMS else "0"
+            heat = "DKC2_WaterHeat" + name if lv.n in HEAT_ROOMS else "WATER_HURTS" if lv.n in HURTING_ROOMS else "0"
+            if len(water[1]) > WATER_TRIGGERS:
+                raise SystemExit("room %d: %d places where the water changes, more than %d" % (lv.n, len(water[1]), WATER_TRIGGERS))
             waters.append("DKC2_Water%s::\n\tdw %s ; palettes for hot to cool water\n\t; x of an entry point, height of the surface when the level starts there, 1 = star barrel" % (name, heat))
             for k, y in water[0].items():
                 waters.append("\tdw %d, %d\n\tdb %d" % (ents[k][0], y, k == "star"))

@@ -275,6 +275,17 @@ then are tiles merged as elsewhere. Two rooms need it:
 The bayou's mist is painted with 4 colours (`few_tones`): its many soft tones
 turned into squares.
 
+The other rooms from world 4 on merge edges earlier (`ALIKE`): the backgrounds behind two equal edges count
+as one if they differ by less than that limit, and the lowest limit that will do is taken.
+
+Nine rooms (`FLAT_EDGES`: 21, 22, 23, 27, 29, 31, 40, 42, 44) are so large that their backdrops would
+have needed two to four times the tiles for the edges. There the background in an edge tile is a single
+colour, one of 2 to 4 that are frequent in the backdrop. With that such a room takes 10 to 20 percent more
+tiles than before black; the brambles of 22 and 40 (and 158) repeat every 128 pixels for the same reason.
+
+K. Rool Duel (41) has nothing in front of the Kongs: `cleared_deck` paints the deck where the GBA has a row
+of junk before it (map 174). Its view ends at line 184, where that picture ends (`VIEW_ENDS`).
+
 Krockhead Klamber's 21 plants (class 72) are part of its picture (`SCENERY`):
 stalk and foot, 137 pixels upwards from the placement. As objects they would
 take 12 sprites each.
@@ -306,15 +317,21 @@ after row, as wide as the room is. WRAM bank 7 has the address of every row.
 So the shape of a room does not matter, only blocks across times (blocks down
 + 1), which may be 4096, and 511 rows.
 
+Larger rooms (20, 21, 22, 23, 28, 40, 44) keep their map in ROM, not packed: the three layers at the same
+address in three banks, one after the other (`wMapRomBank`, 0 for the others). `ReadRomTerrain` and
+`SearchRomTerrain` read it for the objects. `ApplyMapPatch` cannot change such a room.
+
 RAM: $C380-$C3FF, for the water $C350-$C36D, and WRAM banks 5, 6 and 7 while a
 level runs.
 
-Map header, 22 bytes: bank of the blocks, bank of the terrain types, flags
-(bit 0: higher than 512 pixels, bit 7: banks $100 and up, see ROM); blocks across, end of a map layer; camera
+Map header: bank of the blocks, bank of the terrain types, flags
+(bit 0: higher than 512 pixels, bit 7: banks $100 and up, see ROM); blocks across, end of the last row;
+first bank of the quarters, first bank of a map in ROM or 0; camera
 regions; bank and first number of the tiles; bank of the packed map, addresses
-of its layers of block numbers low, high, and of terrain; water table (bank
-$57); number of columns with the second terrain bank. A block
-is 16 cells of tile low byte and attributes (bits 0-2 palette, 3-6 tile high
+of its layers of block numbers low, high, and of terrain (a map in ROM: address of its first row); water table (bank
+$57); number of columns with the second terrain bank. A block is four quarters of 16x16 pixels: words
+with the bank in bits 0-2, counted from the first one, and the address in the others. A quarter
+is 4 cells of tile low byte and attributes (bits 0-2 palette, 3-6 tile high
 bits, 7 in front of sprites).
 
 `ApplyMapPatch` (hl: address in `LEVEL_DATA_BANK`) replaces blocks in a
@@ -326,7 +343,8 @@ column, hl to the three bytes). Both leave WRAM bank 4 mapped, as objects
 expect. Columns and rows are bytes, so blocks beyond 255 cannot be replaced;
 World 1 has none.
 
-A terrain bank holds 255 types of 32x32 pixels. A room with more has two: the
+A terrain bank holds 255 types of 32x32 pixels. A room in ROM has one for every 128 columns of blocks
+(`STRETCH`, `MapTerrainBank`). Another room with more than 255 has two: the
 columns of blocks before the split use the bank after the other's
 (`wTerrainSplit`). In World 1 only Lockjaw's Locker needs that (381 types, split
 at column 30), so all heights are now those of the GBA's polygons.
@@ -381,11 +399,23 @@ screen, frame by frame, away from the limits):
   at x 31) until he stops. Here it turns at once (he moves to x 90). This
   comes from the Kongs' moves (`Kong_SetLook`), not from the levels.
 
+## Thorns
+
+Brambles, spikes and the like are records of type 20 in the GBA's lists, polygons as the ground is, with the bit $1000 in
+their mask. `PlayerKong_HandleContacts` hurts a Kong that touches one. Here they are ground of which bit 6
+of the slope says that it hurts (`THORNS`). `TouchThorns` in `CollideWithTerrain` notes that the player
+touched it, `Level_Tick` hurts him, but not while he blinks or is hurt already: they are solid all the
+same. Who hangs on Squawks may come down on them, as on the GBA, but not touch them from the side or
+from below; who is Squawks himself may not touch them at all.
+
+Nobody walks there, so their outline goes in steps of 8 columns and 4 lines (`coarser_thorns`), rather too
+small than too large. With the exact outline Bramble Scramble alone would have 674 terrain types.
+
 ## ROM
 
-Banks: $CC data; part of $57 the water; tiles, blocks, terrain and maps in
-`RUNS` of `levels_convert.py`: $76-$7D, $81-$8A, $90-$9F, $A6-$AE, $B0-$CB,
-$CD-$DF and $E6-$EB, 96 banks ($E0-$E5 are the objects' and sprites'). Most of them held the first game's
+Banks: $CC data, $EB palettes; part of $57 the water; tiles, blocks, terrain and maps in
+`RUNS` of `levels_convert.py`: $76-$7D, $81-$8A, $90-$9F, $A6-$AE, $BB-$BE, $CD-$DB, $DD,
+$E6-$EA and $FD, 69 banks, and $100-$1F9 (`UPPER_HALF`). Most of them held the first game's
 levels, which are left out of this build (`IF !DEF(DKC2)`), with the part of
 bank $04 that names them: level table, entrances, level descriptions, map
 headers. $EC is kept for the maps, $A2 has the rooms' lists of objects.
@@ -471,10 +501,6 @@ More could be freed below $100: in banks $0B, $0C, $06 and $80 the first game's
 object lists, camera regions and object palettes of levels are named by nothing
 any more.
 
-Rooms the converter stops at: more than 4096 blocks in Hornet Hole (20),
-Target Terror (21), Bramble Scramble (22), Rickety Race (23), Haunted Hall
-(28), Screech's Sprint (40) and Klobber Karnage (44).
-
 ## Jumps
 
 The Kongs jump as in the first game: measured there, a running jump goes 71 to
@@ -556,8 +582,7 @@ their level numbers are in `port.md`. Checked:
   off by at most one pixel.
 - Lava needs no code: every pit zone (type 3) of these rooms lies at the bottom
   of the camera or below it, where a Kong dies by the engine's own rule. Nothing
-  else in these rooms' own data hurts: zones of type 20, which seem to be the
-  brambles of later worlds, do not occur in worlds 1 and 2.
+  else in these rooms' own data hurts (thorns: see there).
 
 ### Can they be crossed?
 

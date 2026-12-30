@@ -80,12 +80,13 @@ DEF wWaterTarget   EQU $c357 ; (2 bytes) where it moves
 DEF wWaterSpeed    EQU $c359 ; (2 bytes) how fast, 1/256 pixel per frame
 DEF wWaterTriggers EQU $c35b ; (2 bytes) the room's triggers
 DEF wWaterTrigger  EQU $c35d ; the one to look at next
-DEF wWaterAwake    EQU $c35e ; (2 bytes) a bit for each that the camera has been near
-DEF wWaterGone     EQU $c360 ; (2 bytes) a bit for each that has done its work
+DEF wWaterGone     EQU $c35e ; (4 bytes) a bit for each trigger that has done its work
+DEF WATER_TRIGGERS EQU 32 ; as many as a room can have
 DEF wWaterFromStar EQU $c362 ; not 0: the room was started at the star barrel
 DEF wBubbleLine    EQU $c363 ; OAM Y above which the bubbles are not drawn
 
-DEF wWaterHeat     EQU $c365 ; (2 bytes) palettes for hot to cool water (Lava Lagoon), 0 = the water does not hurt here
+DEF wWaterHeat     EQU $c365 ; (2 bytes) palettes for hot to cool water (Lava Lagoon), 0 = the water does not hurt here, WATER_HURTS = it does, and nothing cools it
+DEF WATER_HURTS    EQU 1
 DEF wWaterCool     EQU $c367 ; (2 bytes) so many frames more the water stays cool: the Clapper sets it (GBA: param0 * 15 / 64)
 ; Glimmer's Galleon (its table has WATER_IS_LIGHT where others have the first entry point):
 DEF wRoomLight     EQU wWaterCool ; it is light for so many frames more: Glimmer sets it to 2 or more every frame
@@ -107,7 +108,9 @@ DEF wBlockBankNow  EQU $c0d6 ; bank of the block
 DEF wBlockPointer  EQU $c0d7 ; (2 bytes) the quarter's word in the block
 DEF wMapRomBank    EQU $c0d9 ; 0 = the map layers are in WRAM banks 1-3; else in this ROM bank and the next two
 DEF wTerrainBankNow EQU $c0da ; bank of the terrain types of the column that an object is in
-; $c0db-$c0df are kept for the levels, too
+DEF wThorns        EQU $c0db ; what the player has touched since the last frame: bit 0 thorns he is on, bit 1 thorns at a wall or ceiling
+DEF THORNS         EQU $40 ; bit of a slope in the terrain types: brambles, thorns or spikes
+; $c0dc-$c0df are kept for the levels, too
 ; $c458-$c45b were wMapRowDest and wMapColumnDest
 DEF wShownPointer  EQU $c458 ; (2 bytes) WalkCells: where in wShownTiles it began
 DEF wWalkTotal     EQU $c45a ; how many cells it was to do

@@ -4,8 +4,9 @@ import math
 
 import numpy as np
 
-from levels_gba import RAIL, SCALE
+from levels_gba import RAIL, SCALE, THORNS
 
+HURTS = 0x40                    # bit of a column's slope: thorns (THORNS in levels.inc)
 AIR, INSIDE = 0x20, 0x21        # column without ground in this cell: look further down, or up
 CEILING, ONE_WAY = 0x40, 0x80
 CLOSE = 9                       # solids with a smaller gap between them count as one
@@ -36,6 +37,10 @@ class Rail(list):
     """The points of a rail among the decks"""
 
 
+class Thorns(list):
+    """The points of brambles among the solids"""
+
+
 class Column:
     """One pixel column: grounds [(y, slope, one way)], from top to bottom, and solid [(top, bottom)].
     The GBA game moves a single point through the terrain, as the GBC engine does, so ceilings need no room for the head."""
@@ -44,17 +49,21 @@ class Column:
         parts = []
         for p in solids:
             c = crossings(p, x)
-            parts += [[a[0], b[0], a[1]] for a, b in zip(c[::2], c[1::2])]
+            hurts = isinstance(p, Thorns)
+            parts += [[a[0], b[0], a[1], hurts, hurts] for a, b in zip(c[::2], c[1::2])]
         parts.sort()
         joined = []
         for p in parts:
             if joined and p[0] <= joined[-1][1] + CLOSE:
-                joined[-1][1] = max(joined[-1][1], p[1])
+                if p[1] > joined[-1][1]:
+                    joined[-1][1], joined[-1][4] = p[1], p[4]
             else:
                 joined.append(p)
         # nobody stands at the very top of a room: there a solid part is only a ceiling (a cell holds one of the two)
-        self.grounds = [(round(a), s, False) for a, b, s in joined if a > 4 or b > 32]
-        self.solid = [(round(a), round(b)) for a, b, s in joined]
+        self.grounds = [(round(a), s, False) for a, b, s, _, _ in joined if a > 4 or b > 32]
+        self.solid = [(round(a), round(b)) for a, b, s, _, _ in joined]
+        self.thorny_tops = {round(a) for a, _, _, top, _ in joined if top}
+        self.thorny_ends = {round(b) for _, b, _, _, end in joined if end}
         for p in decks:
             for y, s, way in crossings(p, x):
                 if way > 0 and not any(a - 2 <= y < b for a, b in self.solid):
@@ -135,9 +144,29 @@ def walks_up_from(columns, x, t, top):
                for c in columns[max(x - 6, 0):x + 7] for y, s, way in c.grounds)
 
 
+def coarser_thorns(a, b, across=8, down=4):
+    """Nobody walks on thorns, so their outline goes in steps, which makes far fewer terrain types of it. They get smaller
+    rather than larger. Cells with other ground in them stay as they are."""
+    for x in range(0, a.shape[1], across):
+        some, slopes = a[:, x:x + across], b[:, x:x + across]
+        thorny = slopes & HURTS > 0
+        for r in np.flatnonzero(thorny.any(1)):
+            col = some[r]
+            if not np.isin(col[~thorny[r]], (AIR, INSIDE)).all():
+                continue
+            kinds = np.where(np.isin(col, (AIR, INSIDE)), col, col & 0xE0)
+            kind = int(np.bincount(kinds).argmax())
+            if kind in (AIR, INSIDE):
+                col[:], slopes[r] = kind, 0
+                continue
+            y = int(np.median(col[kinds == kind] & 31))
+            y = y // down * down if kind & CEILING else min(-(-y // down) * down, 31)
+            col[:], slopes[r] = kind | y, HURTS
+
+
 def terrain(polygons, width, height):
     """Returns (cells, types, columns, lost): cells is a rows x columns array of indices into types (64 bytes each)."""
-    solids = [[(x * SCALE, y * SCALE) for x, y in p["points"]] for p in polygons if p["mask"] & 6]
+    solids = [(Thorns if p["kind"] == THORNS else list)((x * SCALE, y * SCALE) for x, y in p["points"]) for p in polygons if p["mask"] & 6]
     decks = [(Rail if p["kind"] == RAIL else list)((x * SCALE, y * SCALE) for x, y in p["points"]) for p in polygons if not p["mask"] & 6]
     rows, cols = height // 32, width // 32
     a = np.full((rows, width), AIR, np.uint8)
@@ -155,6 +184,8 @@ def terrain(polygons, width, height):
                 y, s, way = cells[r]
                 a[r, x] = (y - top) | (ONE_WAY if way else 0)
                 b[r, x] = slope_byte(s)
+                if not way and any(abs(y - t) <= 6 for t in c.thorny_tops):         # 6: fit_cells
+                    b[r, x] |= HURTS
                 continue
             for t, limit in c.solid:
                 if t >= bottom or limit <= top:
@@ -167,12 +198,41 @@ def terrain(polygons, width, height):
                     a[r, x] = INSIDE
                 else:
                     a[r, x] = CEILING | 31
+                if a[r, x] != INSIDE and limit in c.thorny_ends:
+                    b[r, x] = HURTS
+    coarser_thorns(a, b)
     types, cells = {bytes(np.full(32, AIR, np.uint8)) + bytes(32): 0}, np.zeros((rows, cols), int)
     for r in range(rows):
         for k in range(cols):
             t = a[r, 32 * k:32 * k + 32].tobytes() + b[r, 32 * k:32 * k + 32].tobytes()
             cells[r, k] = types.setdefault(t, len(types))
     return cells, list(types), columns, lost
+
+
+def alike_types(cells, types):
+    """Types that are nowhere more than a pixel apart become one, the one that is used more: a slope has as many types as
+    there are heights where it enters a cell. Walls and thorns stay exact. Returns cells, types."""
+    t = np.frombuffer(b"".join(types), np.uint8).reshape(-1, 64).astype(int)
+    kind, slope = t[:, :32] & 0xE0, t[:, 32:]
+    height = np.where(kind & AIR, t[:, :32], t[:, :32] & 31)
+    steep = slope & 7
+    may = ((steep < 6) & (slope & HURTS == 0) & (kind & AIR == 0)).astype(int)
+    uses = np.bincount(cells.ravel(), minlength=len(t))
+    kept, to = [0], np.zeros(len(t), int)
+    for k in np.argsort(-uses, kind="stable"):
+        if k == 0:
+            continue
+        q = np.array(kept[1:], int)
+        both = np.minimum(may[q], may[k])
+        same = (kind[q] == kind[k]) & (np.abs(height[q] - height[k]) <= both) & (np.abs(steep[q] - steep[k]) <= both) & (
+            (slope[q] & ~7 == slope[k] & ~7) | (both > 0) & (np.minimum(steep[q], steep[k]) == 0))      # bit 3 says nothing at 0
+        fits = q[same.all(1)]
+        if len(fits):
+            to[k] = to[fits[np.abs(height[fits] - height[k]).sum(1).argmin()]]
+        else:
+            to[k] = len(kept)
+            kept.append(k)
+    return to[cells], [types[k] for k in kept]
 
 
 def fewer_types(cells, types, most):
@@ -183,7 +243,10 @@ def fewer_types(cells, types, most):
     uses = np.bincount(cells.ravel(), minlength=len(t))
     alive = np.ones(len(t), bool)
     to = np.arange(len(t))
-    cost = np.abs(h[:, None] - h[None]).max(2) * 4 + 12 * (f[:, None] != f[None]).sum(2) + (t[:, None, 32:] != t[None, :, 32:]).mean(2)
+    walked = np.where(t[:, 32:] & HURTS, 1, 3)       # thorns may be off three times as far as ground
+    cost = (np.abs(h[:, None] - h[None]) * np.maximum(walked[:, None], walked[None])).max(2) * 4 / 3 + 12 * (f[:, None] != f[None]).sum(2) + (t[:, None, 32:] != t[None, :, 32:]).mean(2)
+    thorny = t[:, 32:] & HURTS
+    cost += 12 * (thorny[:, None] != thorny[None]).sum(2)          # neither may a plank hurt nor may thorns be harmless
     cost[np.arange(len(t)), np.arange(len(t))] = 1e9
     cost[0] = cost[:, 0] = 1e9      # number 0 stays what it is: the engine takes it for air
     worst = 0

@@ -21,7 +21,8 @@ The order of a level's bonus rooms is that of `gBonusRooms` in the GBA ROM; chec
 
 | Banks | For |
 |---|---|
-| `$B0`-`$BE` | sprites (`DATA_BANKS` in `sprites_convert.py` has them) |
+| `$B0`-`$BA` | sprites (`DATA_BANKS` in `sprites_convert.py` has them; the edition without DKL2's ROM needs them) |
+| `$BB`-`$BE`, `$DA`, `$DB`, `$DD`, `$FD` | rooms (`RUNS` in `levels_convert.py`) |
 | `$BF` | headers of the frames that bank `$20` has no room for |
 | `$C0`, `$C1` | code and lists of world 4 |
 | `$C2`, `$C3` | world 5 |
@@ -29,9 +30,10 @@ The order of a level's bonus rooms is that of `gBonusRooms` in the GBA ROM; chec
 | `$C6`, `$C7`, `$C8` | world 7 and the Lost World |
 | `$C9`, `$CA`, `$EC` | maps, shops, texts |
 | `$CB` | in reserve |
+| `$DC`, `$DE`, `$DF` | lists of objects of world 4, world 7, the Lost World |
+| `$1FA`-`$1FE` | pictures of Kerozene |
 
-Rooms (tiles, blocks, terrain, maps) go to `$100` and up. All rooms together only fit there with blocks of 16x16 pixels made
-of quarters (`levels.md`, "All worlds").
+Rooms (tiles, blocks, terrain, maps) also have `$100`-`$1F9` and what is named in `levels.md`, "ROM".
 
 ## Files
 
