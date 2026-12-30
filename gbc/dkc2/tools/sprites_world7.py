@@ -9,7 +9,7 @@ COLOURS = {
     "1": (0, 9, 17), "2": (4, 21, 31),                           # the gas that freezes
 }
 PALETTES = {
-    "KROOL": ("DXA", (2, 5, 0), 0x2A),
+    "KROOL": ("DXA", (1, 3, 0), 0x2A),
     "COAT": ("Duf", (4, 0, 0), 0x20),
     "GUN": ("SJi", (3, 3, 5), 0x21),
     "GAS": ("12i", (0, 9, 17), 0x3F),                            # blue; objects_krool.asm has the red and the violet one

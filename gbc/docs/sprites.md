@@ -86,7 +86,7 @@ code must fill (`W3_Kutlass`).
 | `STEEL` | Kutlass, with `GREEN` as the second palette for his skin |
 | `KROWHEAD` | Krow's face, his second palette beside `GREY` (`Krow_LoadHead`) |
 | `KROCKHEAD` | the red Krockhead |
-| `KROOL`, `COAT`, `GUN` | K. Rool: skin and gold, his red coat, the gun; always in slots 7, 6 and 5 (`slots`, a boss's own places), with `YELLOW` for the rest. `COAT` is Screech's too, `GUN` the tyres' and `KROOL` the traffic lights' |
+| `KROOL`, `COAT`, `GUN` | K. Rool: skin and hat, his red coat, the gun; shaded as in Donkey Kong Land 2 (hat, belt and folds in the dark, the colours as lights); always in slots 7, 6 and 5 (`slots`, a boss's own places), with `YELLOW` for the rest. `COAT` is Screech's too, `GUN` the tyres' and `KROOL` the traffic lights' |
 | `GAS` | what he shoots, blue; `objects_krool.asm` puts red and violet in its place, and has the frozen Kong's colours. Also the light of Krocodile Kore |
 | `KREMLING` | the Kremling's head beside the number of enemies in bonus rooms |
 
