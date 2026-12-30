@@ -93,6 +93,10 @@ DEF wKzKleevers  RB 1 ; that are not knocked out
 DEF wKzShake     RB 1 ; frames
 DEF wKzWalk      RB 1 ; frames of the beginning, in which the player does not steer
 DEF wKzKong      RB 3 ; the player's routine meanwhile: bank, address
+DEF wKzScene     RB 1 ; not 0: K. Rool is there, and nobody else moves
+DEF wKzLetter    RB 1 ; the one he says next
+DEF wKzPressed   RB 1 ; buttons meanwhile
+DEF wKzKRool     RB 2 ; his slot
 DEF wKzFightEnd  RB 0
 ASSERT wKzFightEnd <= $c500
 
@@ -263,11 +267,18 @@ Dkc2_Kerozene::
 	dec b
 	jr nz, .next_frame
 	pop bc
+	call Kerozene_StartScene
 	call Kerozene_LeadKong
-	; who comes alone walks into a barrel with the other Kong
+	ld a, [wKzScene]
+	or a
+	call z, Kerozene_SpawnBarrel
+	jp NextObject
+
+; who comes alone walks into a barrel with the other Kong
+Kerozene_SpawnBarrel:
 	ld a, [wKongs]
 	bit 1, a
-	jp nz, NextObject
+	ret nz
 	push bc
 	call AllocObject
 	ld hl, ObjInit_DKBarrel_2
@@ -276,16 +287,20 @@ Dkc2_Kerozene::
 	set_word OBJ_X, 160
 	set_word OBJ_Y, 145
 	pop bc
-	jp NextObject
+	ret
 
 ; PlayerKong_UpdateBossRoomSpawns: at the beginning the Kong goes to the middle.
 ; Kerozene_KongWalks runs in the place of his routine.
 Kerozene_LeadKong:
+	ld a, [wKzScene]
+	or a
+	jr nz, .wrap
 	ld hl, wKzWalk
 	ld a, [hl]
 	cp KZ_WALK_TIME
 	ret nc
 	inc [hl]
+.wrap:
 	ld hl, wPlayer + OBJ_BANK
 	ld de, wKzKong
 	ld a, [hli]
@@ -315,6 +330,11 @@ Kerozene_KongWalks::
 	inc e
 	ld a, [hl]
 	ld [de], a
+	ldh a, [hJoyPressed]
+	ld [wKzPressed], a
+	ld a, [wKzScene]
+	or a
+	jr nz, .stand
 	ld hl, wPlayer + OBJ_X + 1
 	ld a, [hld]
 	or a
@@ -324,6 +344,7 @@ Kerozene_KongWalks::
 	cp KZ_WALK_X + 1
 	ld a, $20
 	jr nc, .got_buttons
+.stand:
 	xor a
 .got_buttons:
 	ldh [hJoyHeld], a
@@ -338,6 +359,9 @@ Dkc2_KerozeneFights::
 	ld [hli], a
 	ld [hl], 0
 	call Kerozene_LeadKong
+	ld a, [wKzScene]
+	or a
+	jp nz, NextObject
 	call Kerozene_RunPattern
 	call Kerozene_Move
 	call Kerozene_MoveHead
@@ -1451,7 +1475,7 @@ ObjInit_KerozeneMerlon:
 	obj_byte OBJ_FLAGS, $11
 	obj_handler Dkc2_KerozeneFliesOff
 	obj_byte OBJ_LAYER, $01
-	obj_byte OBJ_PALETTE, PAL_DKC2_VIOLET
+	obj_byte OBJ_PALETTE, PAL_DKC2_STONE
 	obj_word OBJ_ANIM, Anim_Dkc2_KerozeneMerlon_Fly
 	obj_word OBJ_XVEL, -$0200
 	obj_word OBJ_TARGET_XVEL, -$0200
@@ -2538,5 +2562,7 @@ Kerozene_Show:
 	ld [hli], a
 	ret
 ASSERT KZH_GONE == KZH_RISE_12 + 1 && KZH_STATUE_GONE == KZH_STATUE_RISE_12 + 1 && KZH_HAND_0_0 == 0
+
+INCLUDE "dkc2/objects_kerozene_scene.inc"
 
 INCLUDE "build/gen/objects/kerozene_banks.inc"

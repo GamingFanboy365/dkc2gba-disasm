@@ -21,9 +21,9 @@ $(OBJECTS_GEN)/lists.inc $(OBJECTS_GEN)/lists_3.inc $(OBJECTS_GEN)/more.inc $(OB
 ifneq ($(wildcard dkc2/objects_kerozene.asm),)
 DKC2_STAMPS += $(OBJECTS_GEN)/kerozene.inc
 endif
-$(OBJECTS_GEN)/kerozene.inc: dkc2/tools/kerozene_convert.py dkc2/tools/levels_gba.py dkc2/tools/sprites_lib.py | $(GBA_ROM)
+$(OBJECTS_GEN)/kerozene.inc: dkc2/tools/kerozene_convert.py dkc2/tools/levels_gba.py dkc2/tools/sprites_lib.py | $(GBA_ROM) $(BASEROM)
 	@mkdir -p $(@D)
-	$(PYTHON) dkc2/tools/kerozene_convert.py $(GBA_ROM) $(@D)
+	$(PYTHON) dkc2/tools/kerozene_convert.py $(GBA_ROM) $(BASEROM) $(@D)
 
 # the words and stars of the bonus rooms
 $(OBJECTS_GEN)/text.inc: dkc2/tools/objects_text.py dkc2/tools/sprites_lib.py | $(GBA_ROM) $(BASEROM)

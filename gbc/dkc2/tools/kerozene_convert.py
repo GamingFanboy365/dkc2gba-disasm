@@ -5,10 +5,11 @@ BG map holds ten rows of sky, 13 rows with his chest and head and nine with the 
 parts together above the top of the battlements, so that he can come up behind them. What moves are four pieces, each a list
 of cells of the BG map that have a tile of their own in VRAM: his head, his hands and what is seen between the battlements.
 
-  kerozene_convert.py <GBA ROM> <output directory> [picture.png]
+  kerozene_convert.py <GBA ROM> <ROM of Donkey Kong Country (GBC)> <output directory> [picture.png]
 
 Writes kerozene.inc (numbers, and the table of the pictures), kerozene_banks.inc and the banks themselves."""
 import os
+import re
 import sys
 
 import numpy as np
@@ -16,6 +17,8 @@ from PIL import Image, ImageFilter
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import levels_gba  # noqa: E402
+import shell_gba  # noqa: E402
+import shell_text  # noqa: E402
 import sprites_lib  # noqa: E402
 
 ROOM = 39
@@ -51,9 +54,13 @@ WALL, HIS_IN_WALL = (5, 6), (6, 3)       # palettes of the wall, and a colour in
 CLOUDS = 7                               # their palette
 # Two clouds of the sky's layer: where they are there, x, y, width, height; how many tiles they get here
 SWOOSH, ARC = (208, 134, 232, 84, 10, 3), (30, 232, 160, 72, 8, 2)
-# where they are in the BG map: row, column, cloud, mirrored. The last two are beside his horn when he is up.
-CLOUDS_AT = [(1, 2, SWOOSH, False), (0, 18, ARC, False), (4, 15, SWOOSH, True), (6, 3, ARC, True), (10, 3, ARC, False),
-             (10, 19, ARC, True)]
+# where they are in the BG map: row, column, cloud, mirrored; none in the rows of K. Rool's words. The last two are beside
+# Kerozene's horn when he is up.
+CLOUDS_AT = [(4, 1, SWOOSH, False), (4, 20, SWOOSH, True), (6, 11, ARC, True), (10, 3, ARC, False), (10, 19, ARC, True)]
+# K. Rool's words: their string, where the font of Donkey Kong Country's shops is in its ROM, its signs from the first on
+WORDS, WORDS_COLUMNS, WORDS_LINES = 73, 20, 3
+FONT = 0x40 * 0x4000
+SIGNS = {0: " ABCDEFGHIJKLMNO", 20: "PQRSTUVWXYZ", 44: ".,!?", 52: "'-", 61: "abcdefghijklmno", 80: "pqrstuvwxyz"}
 GLOWING, GLOWS = 7, 8                    # palettes with colours of his; steps from these colours to grey light
 WEIGHTS = np.array([2, 4, 3.])
 
@@ -276,7 +283,7 @@ def make(path):
     return s, t, heads, scenes, names, pieces
 
 
-def main(path, out, picture=None):
+def main(path, base_rom, out, picture=None):
     s, t, heads, scenes, names, pieces = make(path)
     own = {k for _, cells, _ in pieces for k in cells}
     base = scenes[names.index("STATUE_GONE")]
@@ -322,7 +329,8 @@ def main(path, out, picture=None):
             raise SystemExit("kerozene: too many cells")
 
     # what goes into the banks: the tiles, then the rest where it finds room
-    tiles = t.encode()
+    said, letters = speech(path, base_rom, len(t.data), len(first))
+    tiles = t.encode() + letters
     tile_banks = -(-len(tiles) // 0x4000)
     banks = [bytearray(tiles[i * 0x4000:(i + 1) * 0x4000]) for i in range(tile_banks)]
     known = {}
@@ -364,6 +372,7 @@ def main(path, out, picture=None):
         table("Kerozene_%sPictures" % name.capitalize(), [bytes([*(w & 255), *(w >> 8)]) for w in words])
     text += [""] + ["DEF KZH_%s EQU %d" % (n, i) for i, n in enumerate(names)]
     text += [""] + ["DEF KZF_%d_%d EQU %d" % (*h, i) for i, h in enumerate(HEADS)]
+    text += said
     with open(os.path.join(out, "kerozene.inc"), "w") as f:
         f.write("\n".join(text) + "\n")
     with open(os.path.join(out, "kerozene_banks.inc"), "w") as f:
@@ -376,6 +385,27 @@ def main(path, out, picture=None):
         len(t.data), places, len(first), merged, len(banks)))
     if picture:
         show(t, still, [heads[0]] + [scenes[i] for i in (0, 3, 6, 7, 12, 17, 18, 20, 23, 30, 31, 33, 40, 50)], order, picture)
+
+
+def speech(path, base, first_tile, first_place):
+    """K. Rool's sentences, a page for each: (lines of the include file, the letters' tiles, which follow `first_tile`). They
+    borrow the places of Kerozene's head, which nobody sees then, and his palette 4."""
+    said = shell_text.strings_of(shell_gba.Rom(path))[WORDS]
+    pages = [shell_text.wrap(p, WORDS_COLUMNS - 2) for p in re.split(r"(?<=[.!?])\s+", said)]
+    letters = sorted(set("".join("".join(p) for p in pages)) - {" "})
+    numbers = {c: n + i for n, row in SIGNS.items() for i, c in enumerate(row)}
+    font = open(base, "rb").read()[FONT:FONT + 0x800]
+    text = ["", "DEF KZ_LETTERS EQU %d" % len(letters), "DEF KZ_LETTER_TILE EQU %d" % first_tile,
+            "DEF KZ_LETTER_PLACE EQU %d" % first_place, "DEF KZ_WORDS_COLUMNS EQU %d" % WORDS_COLUMNS,
+            "DEF KZ_WORDS_LINES EQU %d" % WORDS_LINES, "DEF KZ_PAGES EQU %d" % len(pages),
+            "Kerozene_Words: ; the letters, $ff = a space"]
+    for page in pages:
+        if len(page) > WORDS_LINES:
+            raise SystemExit("kerozene: K. Rool says too much: %s" % page)
+        for line in page + [""] * (WORDS_LINES - len(page)):
+            line = line.center(WORDS_COLUMNS)
+            text.append("\tdb " + ", ".join("$ff" if c == " " else str(letters.index(c)) for c in line))
+    return text, b"".join(font[16 * numbers[c]:16 * numbers[c] + 16] for c in letters)
 
 
 def show(t, still, pictures, order, path):

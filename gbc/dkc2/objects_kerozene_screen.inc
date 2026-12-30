@@ -3,10 +3,10 @@
 ;
 ; He is wider than the screen, too much for 40 sprites, so he is part of the
 ; room's picture, made by dkc2/tools/kerozene_convert.py. The room fits into the
-; BG map from side to side: nothing is loaded while the view moves, and the 510
+; BG map from side to side: nothing is loaded while the view moves, and the 512
 ; places for tiles are his alone.
 ;
-;   rows 0-9    black
+;   rows 0-9    the sky
 ;   rows 10-22  he, from line 30 of the room on while he stands up
 ;   rows 23-31  the wall, lines 110-181 of the room
 ;
@@ -455,6 +455,9 @@ Kerozene_UpdateScreen::
 	ld [hl], 0
 	cp 2
 	jr nc, .wait_vblank
+	ldh a, [hVBlankDone] ; the next one has come already
+	or a
+	jr nz, .wait_vblank
 	ldh a, [rLY]
 	cp 138
 	ret c
