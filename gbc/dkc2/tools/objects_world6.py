@@ -26,6 +26,10 @@ def place(conv, cls, name, right, flags, x, y, p):
     elif cls == 138:
         a, b = conv.room.paths(conv.room.rom)[p[2]][0][0]
         conv.add(name, a, b, "Init_ShuriPath", ("obj_word", "D2_A", "W6_Path_Room%03d_%d" % (conv.room.n, p[2])))
+    elif cls == 197:
+        conv.add(name, 120, 100, "Init_Kerozene")     # Dkc2_Kerozene puts him in his place
+    elif cls == 202:
+        conv.kinds[name] += 1                         # part of the room's picture: kerozene_convert.py
     elif cls in (259, 270):
         pass                                          # finish(): where there is room for them
     else:

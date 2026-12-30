@@ -86,7 +86,7 @@ code must fill (`W3_Kutlass`).
 | `STEEL` | Kutlass, with `GREEN` as the second palette for his skin |
 | `KROWHEAD` | Krow's face, his second palette beside `GREY` (`Krow_LoadHead`) |
 | `KROCKHEAD` | the red Krockhead |
-| `KROOL`, `COAT`, `GUN` | K. Rool: skin and gold, his red coat, the gun; always in slots 7, 6 and 5 (`slots`, a boss's own places), with `YELLOW` for the rest. `COAT` is Screech's too, `GUN` the tyres' and `KROOL` the traffic lights' |
+| `KROOL`, `COAT`, `GUN` | K. Rool: skin and hat, his red coat, the gun; shaded as in Donkey Kong Land 2 (hat, belt and folds in the dark, the colours as lights); always in slots 7, 6 and 5 (`slots`, a boss's own places), with `YELLOW` for the rest. `COAT` is Screech's too, `GUN` the tyres' and `KROOL` the traffic lights' |
 | `GAS` | what he shoots, blue; `objects_krool.asm` puts red and violet in its place, and has the frozen Kong's colours. Also the light of Krocodile Kore |
 | `KREMLING` | the Kremling's head beside the number of enemies in bonus rooms |
 
@@ -208,13 +208,18 @@ The number in brackets is how many frames a script has that none before it has.
 | AmbientCritter (152) | **Spider**: `Walk` (12) | any | - |  |
 | PathCritter (146) | **Butterfly**: `Fly` (6) | `VIOLET` | - |  |
 | KreepyKrow (362) | **KreepyKrow**: `Fly` (12), `Laugh` (12), `Turn` (3) | `GHOST` | `KROW` | his head is a layer of its own on the GBA (363); with `baserom_dkl2.gb` Donkey Kong Land 2's Krow in his colours |
-| Kackle (310) | **Kackle**: `Float` (4), `Laugh` (3) | `BONE` | - |  |
+| Kackle (310) | **Kackle**: `Float` (4), `Laugh` (3) | `BONE` | - | he is so large that the half with the tail is a picture of its own |
+| Kackle (310) | **KackleTail**: `Float` (4), `Laugh` (3) | `BONE` | - |  |
 | Kackle (310) | **KackleCap**: `Stay` (1) | `BLUE` | - |  |
 | HauntedHallGate (370) | **Gate**: `FrontStay` (1), `FrontSwing` (5), `BackStay` (1), `BackSwing` (4) | any | - |  |
 | MinusBarrel (302) | **MinusCrate**: `Stand` (1) | `BRIGHT` | `CRATE` |  |
 | KreepyKrowPiece (377) | **Sparkle**: `Turn` (8) | `GHOST` | - |  |
 | DecorFlame (138) | **Torch**: `Burn` (6) | any | - |  |
 | AmbientFlyer (145) | **Moth**: `Fly` (12) | any | - | flies far away and does nothing |
+| KerozeneFlame (367) | **KerozeneFlame**: `Burn` (12) | `ORANGE` | `KEROZENEFLAME` |  |
+| KerozeneHead (368) | **KerozeneBreath**: `Side` (8), `Middle` (8) | `ORANGE` | - | out of his mouth |
+| StrongholdStatue (136) | **KerozeneMerlon**: `Fly` (1) | `STONE` | - |  |
+| KerozeneKleever (346) | **KleeverOver**: `Over` (7) | `VIOLET` | - | **Kleever** upside down |
 | KRool (353) | **KRool**: `Wait` (3), `Shoot` (5), `Suck` (3), `Lift` (4), `Lower`, `Slam` (1), `Poke`, `Aim`, `Turn` (6), `Run` (1), `Hit`, `Shock` (3), `Dark` (1), `Angry`, `Fall` (9), `GetUp`, `Tremble` (1), `Fly` (3) | any | - |  |
 | KRool (353) | **KRoolFar**: `Fall` (1) | any | - | far away |
 | KRoolShot314 (227) | **KRoolBall**: `Roll` (8), `Spiked` (4), `Retract` (3) | any | - |  |

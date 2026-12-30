@@ -154,26 +154,53 @@ Dkc2_LeaveAnimal:
 	pop bc
 	ret
 
-; At the start of a level: there are star barrels at which one is an animal
-Dkc2_StartAtStarBarrel::
-	ld a, [wBonusRoom]
-	or a
-	ret nz
-	ld a, [wLevel]
-	cp $09 ; Rattle Battle
-	ret nz
-	ld hl, wPlayer + OBJ_X
+; At the start of a level or room: at some star barrels and entrances one is an
+; animal already. GBA: PlayerKongs_Spawn, parameter 7 of the entry points.
+Dkc2_StartAsAnimal::
+	ld a, [wLevelEntrance]
+	ld e, a
+	ld a, [wLevelEntrance + 1]
+	ld d, a
+	ld hl, AnimalEntrances
+.next:
 	ld a, [hli]
-	cp LOW(RATTLE_BATTLE_STAR_X)
-	ret nz
-	ld a, [hl]
-	cp HIGH(RATTLE_BATTLE_STAR_X)
-	ret nz
+	or a
+	ret z
+	ld c, a
+	ld a, [hli]
+	cp e
+	ld a, [hli]
+	jr nz, .next
+	cp d
+	jr nz, .next
 	ld hl, wKongs
 	ld a, [hl]
-	or ANIMAL_RATTLY | 1 << KONGS_FORM_BIT
+	and $03
+	or c
+	set KONGS_FORM_BIT, a
 	ld [hl], a
 	ret
+
+; animal as in PLAYER_ANIMAL, entrance; 0 ends the list
+MACRO animal_entrance
+	db \1
+	dw \2
+ENDM
+
+AnimalEntrances:
+	animal_entrance ANIMAL_RATTLY, DKC2_Entrance_Room016_Star
+	animal_entrance ANIMAL_RATTLY, DKC2_Entrance_Room016_Back1
+	animal_entrance $08, DKC2_Entrance_Room025_Back2
+	animal_entrance ANIMAL_SQUITTER, DKC2_Entrance_Room031_Star
+	animal_entrance ANIMAL_SQUITTER, DKC2_Entrance_Room031_Back1
+	animal_entrance $28, DKC2_Entrance_Room033_Star
+	animal_entrance ANIMAL_SQUAWKS, DKC2_Entrance_Room038_Star
+	animal_entrance $08, DKC2_Entrance_Room047_Start
+	animal_entrance ANIMAL_SQUITTER, DKC2_Entrance_Room048_Back1
+	animal_entrance ANIMAL_SQUITTER, DKC2_Entrance_Room049_Start
+	animal_entrance ANIMAL_SQUITTER, DKC2_Entrance_Room049_Star
+	animal_entrance ANIMAL_RATTLY, DKC2_Entrance_Room050_Start
+	db 0
 
 ; Carry: DOWN + SELECT, and the Kong is on foot again.
 Dkc2_AnimalGetsOff:

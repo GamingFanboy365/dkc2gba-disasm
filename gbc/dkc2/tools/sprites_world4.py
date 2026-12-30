@@ -63,7 +63,7 @@ GROUPS = [
     Group("KingZing", 345, [], {
         "Fly": "h:KINGZING s:2 | 0:0-7&1:0-7@0,0", "Turn": "h:KINGZING s:3 4:0,1&5:0,1@0,0 flip 4:0&5:0@0,0 ! >Fly",
         "Hit": "s:5 2:0-3&3:0-3@0,0", "Recover": "s:4 2:2,1,0&3:2,1,0@0,0",
-    }, own="ZINGER", letters=("KjjyjKyKyjyyyyy", {10: 0.8}), cost=12, line=8, cls="KingZing", note="with `baserom_dkl2.gb` Donkey Kong Land 2's four pictures",
+    }, own="ZINGER", letters=("KKjjKKyKyKyyyyy", {}), cost=12, line=8, cls="KingZing", note="with `baserom_dkl2.gb` Donkey Kong Land 2's four pictures",
           land2=((0x08, 0x4D60), "yjK", {
               "Fly": "h:KINGZING s:2 | land:0-2,1", "Turn": "h:KINGZING s:5 land:0 flip land:0 ! >Fly",
               "Hit": "s:3 land:0 | land:3", "Recover": "s:7 land:3 | land:0",

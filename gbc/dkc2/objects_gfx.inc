@@ -308,6 +308,8 @@ DEF OBJGFX_KUDGEL_DUST_TIME EQU 18
 ; Kreepy Krow
 	gfx KACKLE_FLOAT, Kackle_Float
 	gfx KACKLE_LAUGH, Kackle_Laugh
+	gfx KACKLETAIL_FLOAT, KackleTail_Float
+	gfx KACKLETAIL_LAUGH, KackleTail_Laugh
 	gfx GATE_FRONT, Gate_FrontSwing
 	gfx GATE_BACK, Gate_BackSwing
 DEF OBJGFX_KACKLECAP_PAL EQU PAL_DKC2_BLUE

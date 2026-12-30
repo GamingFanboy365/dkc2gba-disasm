@@ -187,4 +187,116 @@ W6_FollowPath::
 	ld [hl], a
 	ret
 
+; ---------------------------------------------------------------------------
+; Snapjaw in Clapper's Cavern, where some of the places that change the water
+; call him and others send him away (wWaterSnapjaw). He swims as in Slime Climb.
+; GBA: WaterArea_SpawnLockjaw, WaterArea_CheckLockjawGone, Lockjaw124_StateLeave.
+DEF SNAPJAW_STATE EQU D2_B
+	RSRESET
+DEF SNAPJAW_AWAY   RB 1
+DEF SNAPJAW_SWIMS  RB 1
+DEF SNAPJAW_LEAVES RB 1
+
+; At the start of a level.
+W6_SpawnSnapjaw::
+	ld a, [wLevel]
+	cp $1f
+	ret nz
+	ld a, [wBonusRoom]
+	or a
+	ret nz
+	push bc
+	call AllocObject
+	jr c, .none
+	ld hl, .init
+	call InitObject
+	; he is there at each start but the one after the second bonus room
+	ld a, [wPlayer + OBJ_X + 1]
+	cp HIGH(1536)
+	ld a, 0
+	jr nc, .got_state
+	inc a
+.got_state:
+	ld [wWaterSnapjaw], a
+.none:
+	pop bc
+	ret
+
+.init:
+	obj_byte OBJ_FLAGS, $01
+	obj_byte OBJ_LAYER, $01
+	obj_handler W6_Snapjaw
+	obj_touch Dkc2_TouchRedZinger
+	obj_byte OBJ_HITBOX, OBJGFX_LOCKJAW_BOX
+	obj_byte OBJ_PALETTE, OBJGFX_LOCKJAW_PAL
+	obj_byte D2_CLASS, D2CLASS_LOCKJAW
+	obj_word OBJ_ANIM, OBJGFX_LOCKJAW_WALK
+	obj_end
+
+W6_Snapjaw::
+	field SNAPJAW_STATE
+	ld a, [hl]
+	or a ; SNAPJAW_AWAY
+	jr z, .away
+	dec a
+	jr nz, .leaves
+	ld a, [wWaterSnapjaw]
+	or a
+	jp nz, .swims
+	inc [hl]
+.leaves:
+	; down, until nothing of him is to be seen
+	ld de, 2
+	field OBJ_Y
+	ld a, [hl]
+	add a, e
+	ld [hli], a
+	ld e, a
+	ld a, [hl]
+	adc a, d
+	ld [hl], a
+	ld d, a
+	ldh a, [hCameraY]
+	add a, 144 + 24
+	ld l, a
+	ldh a, [hCameraY + 1]
+	adc a, 0
+	ld h, a
+	ld a, l
+	sub e
+	ld a, h
+	sbc a, d
+	rlca
+	jr nc, .draw
+	set_byte SNAPJAW_STATE, SNAPJAW_AWAY
+	set_byte OBJ_COLLISION, 0
+	field OBJ_FLAGS
+	res 4, [hl]
+.draw:
+	call ApplyVelocity
+	call AnimateObject
+	jp NextObject
+
+.away:
+	ld a, [wWaterSnapjaw]
+	or a
+	jp z, NextObject
+	inc [hl]
+	ld a, [wPlayer + OBJ_X]
+	field OBJ_X
+	ld [hli], a
+	ld a, [wPlayer + OBJ_X + 1]
+	ld [hl], a
+	set_word OBJ_Y, 32000 ; the first frame moves him up
+	set_word OBJ_XVEL, $0200
+	set_word OBJ_TARGET_XVEL, $0200
+	set_word OBJ_XACCEL, $0010
+	set_word OBJ_YVEL, 0
+	set_byte OBJ_COLLISION, $04
+	field OBJ_FLAGS
+	set 4, [hl]
+.swims:
+	rst_farcall W3_SnapjawSwims
+	jp NextObject
+
 INCLUDE "build/gen/objects/shuri_paths.inc"

@@ -78,7 +78,39 @@ def ship_picture(rom):
     return shell_gba.room_picture(rom, 56).crop((0, 0, 720, 480))
 
 
+# The GBA paints this sky and sea green, with clouds and waves that are paler the more red they have. Here they are blue, as over
+# the levels and in the pictures of Donkey Kong Land 2: colours for shares of red in green
+SKY = (0.29, (112, 184, 255)), (0.95, (255, 255, 255))
+SEA = (0.40, (16, 120, 184)), (0.67, (48, 184, 216)), (0.80, (184, 244, 255))
+COLD_SKY = (0.10, (40, 80, 160)), (0.72, (176, 208, 240))
+
+
+def blue(img, sky, sea=None, horizon=None):
+    a = np.asarray(img).astype(float)
+    share = a[..., 0] / np.maximum(a[..., 1], 1)
+    out = a.copy()
+    lines = np.arange(a.shape[0])[:, None] < (a.shape[0] if horizon is None else horizon)
+    for where, ramp in ((lines, sky), (~lines, sea)):
+        if ramp:
+            for k in range(3):
+                made = np.interp(share, [r for r, _ in ramp], [c[k] for _, c in ramp])
+                out[..., k] = np.where(where, made, out[..., k])
+    return Image.fromarray(out.astype(np.uint8), "RGBA")
+
+
+def castle_picture(rom, room, size, sky, skip=()):
+    layers, back = shell_gba.room_layers(rom, room)
+    img = Image.new("RGBA", size, back + (255,))
+    for _, n, im in reversed(layers):
+        if n not in skip:
+            img.alpha_composite((blue(im, sky) if n == 2 else im).crop((0, 0) + size))
+    return img.convert("RGB")
+
+
 ISLAND_X = 252                      # sea to the left of the island, so that it stands in the middle
+
+
+HORIZON = 640
 
 
 def island_picture(rom):
@@ -86,6 +118,7 @@ def island_picture(rom):
     img = Image.new("RGBA", (1080, 984), back + (255,))
     for _, n, im in reversed(layers):
         if n == 3:                                          # sky and sea, repeating every 256 pixels
+            im = blue(im, SKY, SEA, HORIZON)
             for x in range(0, img.width, 256):
                 img.alpha_composite(im.crop((0, 0, 256, im.height)), (x, 0))
         elif n != 2:                                        # layer 2: clouds in front
@@ -205,7 +238,7 @@ MAPS = {
                     (8, SHOP, FUNKY),
                     (9, LEVEL, 0x1B),                       # Web Woods
                     (10, LEVEL, 0x27)]),                    # Kreepy Krow
-    6: dict(picture=lambda rom: shell_gba.room_picture(rom, 61, size=(480, 696)), nodes=gba_nodes(12),
+    6: dict(picture=lambda rom: castle_picture(rom, 61, (480, 696), COLD_SKY), nodes=gba_nodes(12),
             paths=gba_paths(12), extra={FLY_FROM: (316, 676, 0)}, moved={11: (311, 90), 10: (230, 128), 5: (113, 330), 7: (190, 226)},
             crop=(0, 0, 480, 696), columns=20, rows=25, gamma=1.0, saturation=1.1,
             places=[(FLY_FROM, FLIGHT, 0, SIDE),
@@ -221,9 +254,9 @@ MAPS = {
                     (9, LEVEL, 0x22),                       # Toxic Tower
                     (11, LEVEL, 0x28),                      # Stronghold Showdown
                     (10, SHOP, SWANKY, SIDE)]),
-    7: dict(picture=lambda rom: shell_gba.room_picture(rom, 62, skip=(3,), size=(408, 480)), nodes=gba_nodes(13),
+    7: dict(picture=lambda rom: castle_picture(rom, 62, (408, 480), SKY, skip=(3,)), nodes=gba_nodes(13),
             paths=gba_paths(13), extra={FLY_FROM: (268, 474, 0)}, moved={},
-            crop=(0, 0, 408, 480), columns=20, rows=24, gamma=0.8, saturation=0.6,      # the haze that dims it is left out
+            crop=(0, 0, 408, 480), columns=20, rows=24, gamma=1.0, saturation=1.1,      # the haze that dims it is left out
             places=[(FLY_FROM, FLIGHT, 0, SIDE),
                     (0, LEVEL, 0x2A),                       # Screech's Sprint
                     (2, SHOP, FUNKY, SIDE),

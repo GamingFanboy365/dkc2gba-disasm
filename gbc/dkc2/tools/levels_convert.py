@@ -12,6 +12,7 @@ import functools
 import glob
 import gzip
 import hashlib
+import inspect
 import json
 import os
 import pickle
@@ -45,6 +46,8 @@ EDGES = 5000, 4600, 4200, 3800, 3400    # too many tiles: so many are left befor
 MAX_BLOCKS = 4096                       # a map layer and one row more (BELOW_MAP) fill one bank of WRAM. A room with more
                                         # leaves its map in ROM, three banks with one layer each
 STRETCH = 128                           # columns of blocks of such a room whose terrain types share a bank
+MOST_OFF = 8                            # so many lines the ground may be off where a bank has no room for all terrain types
+FOR_BARRELS = {45: 2}                   # room -> kind of ground that only stops the barrels that the player steers
 MAX_QUARTERS = 8                        # banks they may lie in
 MAX_ROWS = 511                          # wMapRows (levels.inc)
 ENTRY, STAR_BARREL, WATER = 3, 14, 44   # actor classes
@@ -134,10 +137,12 @@ class Level:
         self.in_rom = (self.height // 32 + 1) * (self.width // 32) > MAX_BLOCKS
         # the engine sorts the objects of a tall room into squares of 128 pixels, of others into columns of 64
         self.flags = int(self.height > 512)
-        self.make_ground()
 
+    # The rest of this class is not for the pictures: kept_ground, not kept_themes, looks whether it changed
     def make_ground(self):
-        self.terrain, self.types, self.columns, lost = ground.terrain(self.room.polygons, self.width, self.height)
+        polygons = [p for p in self.room.polygons if p["kind"] != FOR_BARRELS.get(self.n)]
+        self.terrain, self.types, self.columns, lost = ground.terrain(polygons, self.width, self.height)
+        exact = self.terrain, self.types
         self.terrain, self.types = ground.alike_types(self.terrain, self.types)
         for x in sorted({x // 32 for x, _, _ in lost}):
             some = [(k, a, b) for k, a, b in lost if k // 32 == x]
@@ -174,6 +179,7 @@ class Level:
                 part[:] = np.array([types.index(t) for t in own])[some]
             if types:
                 self.types = types
+        self.check_ground(*exact)
         size = self.room.height
         if self.flags:
             t = b = 0
@@ -186,6 +192,19 @@ class Level:
         self.regions[-1][1] = self.room.width
         for r in self.regions:
             r[3] = min(r[3], VIEW_ENDS.get(self.n, r[3]))
+
+    def check_ground(self, terrain, types):
+        """What is air must not become solid, nor the other way round, when there are fewer types"""
+        off = ground.changed_lines(terrain, types, self.terrain, self.types)
+        a, b = (np.frombuffer(b"".join(t), np.uint8).reshape(-1, 64)[c] for t, c in ((types, terrain), (self.types, self.terrain)))
+        lost = (a[..., :32] & ground.AIR != b[..., :32] & ground.AIR) & (off > 2)
+        hurts = (a[..., 32:] ^ b[..., 32:]) & ground.HURTS > 0
+        if off.max() > 2:
+            print("room %d: ground of %d pixel columns is off by more than 2 lines, by up to %d" % (self.n, (off > 2).sum(), off.max()))
+        if off.max() > MOST_OFF or lost.any() or hurts.any():
+            r, c, x = [v[0] for v in np.nonzero((off > MOST_OFF) | lost | hurts)]
+            raise SystemExit("room %d: ground changed at %d, %d: %d lines; air or wall in %d columns, thorns in %d" % (
+                self.n, 32 * c + x, 32 * r, off[r, c, x], lost.sum(), hurts.sum()))
 
     def parts(self):
         """The terrain types for each bank: of the columns from the split on, and of those before it; or of each stretch"""
@@ -310,6 +329,7 @@ class FullWindow(Exception):
     pass
 
 
+# (the pictures again)
 class Theme:
     """Rooms that the GBA game draws with the same tiles and palettes. Here they share palettes, tiles and blocks."""
 
@@ -418,9 +438,10 @@ def kept_themes(rooms):
     steps (where things lie in ROM, texts) are always made anew."""
     key = hashlib.sha1(repr(rooms).encode() + hashlib.sha1(Rom().d).digest())
     for name in sorted(glob.glob(os.path.join(HERE, "levels_*.py"))):
-        if os.path.basename(name) not in ("levels_convert.py", "levels_check.py", "levels_jumps.py"):
+        if os.path.basename(name) not in ("levels_convert.py", "levels_check.py", "levels_jumps.py", "levels_ground.py"):
             key.update(open(name, "rb").read())
-    key.update(open(__file__, "rb").read().split(b"def kept_themes")[0])
+    before, later = open(__file__, "rb").read().split(b"def kept_themes")[0].split(b"    # The rest of this class")
+    key.update(before + later.split(b"# (the pictures again)")[1])
     path = os.path.join(picture.CACHE, "theme_%s.pickle.gz" % key.hexdigest())
     if os.path.exists(path):
         os.utime(path)
@@ -432,6 +453,28 @@ def kept_themes(rooms):
             del lv.flat, lv.own
             lv.room.layers = lv.room.rom = None
     os.makedirs(picture.CACHE, exist_ok=True)
+    new = path + ".%d" % os.getpid()
+    with gzip.open(new, "wb", 1) as f:
+        pickle.dump(out, f, 4)
+    os.replace(new, path)
+    return out
+
+
+def kept_ground(lv):
+    """Level.make_ground, or its results from the last time in the same way"""
+    key = hashlib.sha1(repr((lv.n, lv.width, lv.height, lv.in_rom, lv.flags)).encode() + hashlib.sha1(Rom().d).digest())
+    for name in "levels_ground.py", "levels_gba.py":
+        key.update(open(os.path.join(HERE, name), "rb").read())
+    key.update(inspect.getsource(Level.make_ground).encode() + inspect.getsource(Level.check_ground).encode())
+    key.update(repr((STRETCH, MOST_OFF, VIEW_ENDS, FOR_BARRELS)).encode())
+    path = os.path.join(picture.CACHE, "ground_%s.pickle.gz" % key.hexdigest())
+    what = "terrain", "types", "columns", "split", "regions"
+    if os.path.exists(path):
+        os.utime(path)
+        with gzip.open(path) as f:
+            return pickle.load(f)
+    lv.make_ground()
+    out = {k: getattr(lv, k) for k in what}
     new = path + ".%d" % os.getpid()
     with gzip.open(new, "wb", 1) as f:
         pickle.dump(out, f, 4)
@@ -600,7 +643,9 @@ def main():
             os.remove(old)
     with ProcessPoolExecutor(3) as pool:
         groups = [g for some in pool.map(kept_themes, themes(rooms)) for g in some]
-    levels = sorted((lv for g in groups for lv in g.levels), key=lambda lv: lv.n)
+        levels = sorted((lv for g in groups for lv in g.levels), key=lambda lv: lv.n)
+        for lv, some in zip(levels, pool.map(kept_ground, levels)):
+            lv.__dict__.update(some)
     lower = LOWER_BANKS
     while True:
         choose_half(groups, rooms, lower)

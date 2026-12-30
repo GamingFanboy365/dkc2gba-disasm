@@ -163,7 +163,7 @@ Dkc2_TouchSoftEnemy::
 	jr nz, Dkc2_HitByObject
 	call Dkc2_CheckAttack
 	ret nc
-	rst_farcall BouncePlayer
+	call Dkc2_BounceAnimal
 	jp Dkc2_Defeat
 
 ; A boss a jump does nothing to but throw the player up again. bc = the boss,
@@ -1522,7 +1522,60 @@ Dkc2_TouchRedZinger::
 	ld a, [hli]
 	or [hl]
 	jp nz, Dkc2_UseUpObject
+	; Rambi and Rattly bounce on it as on the yellow one, but it stays (GBA: messages $16 and $17)
+	ld a, [wPlayer + PLAYER_ANIMAL]
+	cp ANIMAL_RATTLY
+	jr z, .jumper
+	cp $08 ; Rambi
+	jr nz, .hurt
+.jumper:
+	ld a, [wPlayer + OBJ_CONTACT]
+	rrca
+	jr c, .hurt ; on the ground
+	; more than 4 pixels above it?
+	field OBJ_Y
+	ld a, [wPlayer + OBJ_Y]
+	add a, $04
+	ld e, a
+	ld a, [wPlayer + OBJ_Y + 1]
+	adc a, $00
+	ld d, a
+	ld a, e
+	sub [hl]
+	inc l
+	ld a, d
+	sbc a, [hl]
+	jr nc, .hurt
+	call Dkc2_BounceAnimal
+	xor a
+	ld [wPlayer + PLAYER_BOUNCES], a ; no extra lives for it
+	ret
+
+.hurt:
 	rst_farcall HurtPlayer
+	ret
+
+
+; BouncePlayer, but Rambi jumps anew from what he comes down on, as high as from the
+; ground (GBA: PlayerKong_HandleContacts, Dixie_StateRambiJump). In the first game the
+; second of two enemies one after the other did not throw him up again.
+Dkc2_BounceAnimal:
+	ld a, [wPlayer + PLAYER_ANIMAL]
+	cp $08
+	jr nz, .bounce
+	ld a, [wPlayer + OBJ_CONTACT]
+	rrca
+	jr c, .bounce ; on the ground
+	ld a, [wPlayer + OBJ_YVEL + 1]
+	rlca
+	jr c, .bounce ; on his way up
+	push bc
+	ld bc, 0
+	rst_farcall PlayerRambi_Jump
+	pop bc
+	ret
+.bounce:
+	rst_farcall BouncePlayer
 	ret
 
 
@@ -1949,6 +2002,33 @@ Shuri_KeepBelow:
 ; the layers are copied the other way round and other objects lose, so nothing
 ; stays invisible.
 Dkc2_TrimSprites::
+	ld a, [wFrameCounter]
+	ld [wSentLevel], a
+	; One entry of SENT_TILES each time, all of a bank's in 64 frames: it goes when it is old, or it would look like a new
+	; one after 256 frames
+	ld e, a
+	add a, a
+	and $7c
+	add a, LOW(SENT_TILES)
+	jr c, .entry_done
+	ld l, a
+	ldh a, [hSpriteBufferPhase]
+	and $01
+	add a, HIGH(SENT_TILES)
+	ld h, a
+	ld a, [hl]
+	cp e
+	jr z, .entry_done
+	inc l
+	inc l
+	ld [hl], 0 ; no frame has this address
+.entry_done:
+	; Kackle comes after all the others, and gives way to them himself
+	ld a, [wKackle]
+	or a
+	jr z, .no_kackle
+	rst_farcall Kackle_Draw
+.no_kackle:
 	; the first sprites are kept for Dkc2_DrawBonusCounters
 	ld a, [wBonusRoom]
 	or a

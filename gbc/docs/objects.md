@@ -19,6 +19,8 @@ items only DKC2 has follow the GBA code. The Zinger looks and behaves as in DKC2
 | `dkc2/objects_haunted.asm` (bank $C2) | Haunted Hall: Kackle, his clock and its barrels, the gates |
 | `dkc2/objects_kreepy.asm` (bank $C2) | Kreepy Krow, his eggs and hooks |
 | `dkc2/objects_world6.asm` (bank $C4) | what World 6 adds |
+| `dkc2/objects_kerozene.asm`, `_screen.inc` (bank $C5) | Kerozene, his Kleevers and his fire; how he is drawn |
+| `dkc2/tools/kerozene_convert.py` | his pictures, as tiles and maps, to banks $1FA-$1FE |
 | `dkc2/objects_krool.asm` (bank $C6) | K. Rool, his shots and gases, Donkey Kong on his rope |
 | `dkc2/objects_world7.asm` (banks $C7, $C8) | tyres, steered barrels, Screech; the lists of World 7 and the Lost World |
 | `dkc2/objects_items.asm` (bank $8D) | items, level target, ways to other rooms, hooks |
@@ -75,10 +77,10 @@ full-size levels.
 | 74 GhostRope | `W5_GhostRope` | comes, can be climbed, blinks, goes; a whole jump to the side off it; seen |
 | 81 WindZone | `dkc2/wind.asm` | pushes a Kong who is in the air to a side, also one shot out of a barrel; leaves show it; seen |
 | 141, 142 Kutlass | `W3_Kutlass*` | runs at a Kong, strikes and is stuck with his swords in the ground for a while; 141 is teal; seen |
-| 177 HauntedHallGate | `W5_Gate` | two halves, one behind the cart and one in front; slows the cart, then fast on, and Kackle stays behind |
-| 181 Kackle | `W5_Kackle*` | hunts the cart; his clock is that of a bonus room (`BONUS_KACKLE`); at 0 he takes a Kong |
-| 182, 183 barrels with plus and minus | `W5_TouchClockBarrel` | add seconds to Kackle's clock, or take some |
-| 193-196 the carts of Haunted Hall | world 4's cart | `objects_world4.cart` |
+| 177 HauntedHallGate | `W5_Gate` | two halves, one behind the cart and one in front; slows the cart, then fast on, and Kackle stays behind; seen |
+| 181 Kackle | `W5_Kackle*` | hunts the cart; his clock is that of a bonus room (`BONUS_KACKLE`) and only runs while a Kong rides; at 0 he takes one, the other jumps onto the cart and has 15 seconds more; drawn in two halves after all others (`Kackle_Draw`), so that he and not the cart goes short of sprites; seen |
+| 182, 183 barrels with plus and minus | `W5_TouchClockBarrel` | add seconds to Kackle's clock, or take some; seen |
+| 193-196 the carts of Haunted Hall | world 4's cart | `objects_world4.cart`; when it rolls to the left (room 123) the Kong is at the right of the screen, so that he sees where he goes; uphill he is up to 32 pixels further in; seen |
 | 101 Kaboom | `Dkc2_Klobber*`, `Dkc2_KaboomExplodes` | explodes at a touch (which hurts) or a roll (which does not), stomped he can be carried and thrown as a TNT barrel, seen |
 | 49-56 DarkCover | - | left out: a dark picture over a hidden place |
 | 108, 109 Klampon | `Dkc2_Walker`, `Dkc2_TouchKlampon` | stomped; his jaws hurt a rolling Kong, seen |
@@ -104,6 +106,7 @@ full-size levels.
 | 203 Krow, 204 KrowEgg | `Dkc2_Krow*`, `Dkc2_Egg*` | won and lost from start to end, seen |
 | 205 Kleever, 206 KleeverFireball, 207 BossHook, 209 KleeverShard | `Dkc2_Kleever*` | won and lost from start to end, seen |
 | 208 KleeverPart, embers | `Dkc2_KleeverLava`, `Dkc2_KleeverEmbers` | lava splashes round the hand, spouts when he comes up; seen |
+| 197 Kerozene, 198-202 his hands, Kleevers, fire, the statues | `Dkc2_Kerozene*` | won and lost from start to end, seen; below |
 | 80 SteerableBarrel | `W7_SteerBarrel*` | flies where the player wants for some seconds, then shoots; seen in Fiery Furnace |
 | 161, 162 RollingTire and what lets them fall | `W7_Tire`, `W7_TireSpawner` | roll, bounce, push and squeeze; who falls on one is thrown up; seen in Jungle Jinx |
 | 147 Screech, 173 the camera behind his finish | `W7_Screech*`, `W7_RaceBalloon` | the race, won and lost by script, seen; below |
@@ -187,6 +190,53 @@ at x 76, where he can be seen; the pieces and the handle fly less far to the
 sides. A shot bursts at the height of the ground without looking at the terrain.
 Kleever's many sprites cost time: standing at his side the game keeps 60 frames
 per second, over the hooks it is mostly 50-58.
+
+## Kerozene
+
+The steps are those of `gKerozenePatterns` (`Kerozene_Pattern`), places, speeds and
+times the GBA code's. Eleven hits with a cannonball:
+
+1. He comes up, and his fists shake the wall: who stands on it cannot move for a
+   while. Twice he lets go of two Kleevers. The left one comes along the wall with
+   one stroke after the other, the right one flies to and fro above, and after the
+   Kong when it is the last. Each takes one hit, and only then he can be hit.
+2. He sinks, comes up glowing and breathes fire from one side to the other. Two
+   hits on his head, two more after his fists have come down, two while they strike
+   in between.
+3. For the last one he pulls himself up and drops a ball of fire that spreads along
+   the wall. The Kremkoin comes down as after Kudgel.
+
+He is wider than the screen, and 40 sprites are not enough for him, so he is part
+of the room's picture. The BG map holds all of the room's width; the wall is below
+it, and an interrupt at line 75 changes the scroll register, so that he moves up and
+down behind the battlements. His head, his fists and the gaps between the
+battlements are lists of cells with a tile of their own each; a new picture is
+compared with the one that is there and the tiles that differ are sent, at most as
+many as the frame has time for. The sky is the GBA's green, darker, so that he stands
+out, with two of its clouds, flat and at half their size; they move with him. A cell with
+him in it is plain green behind him, as it has one palette. All 512 tiles are taken:
+tiles of the wall and his chest that differ least are made one (`merge`). The engine's own drawing is off (`wWaterState` =
+`WATER_IS_OTHER`: `Water_Tick` calls `Kerozene_UpdateScreen`).
+
+Different from the GBA, because of the smaller screen and the 40 sprites: his
+flames are smaller and two at a time; those of the ball of fire burn 36 frames
+instead of 96; a Kleever turns over in 36 frames instead of 32; he pulls himself up
+10 lines instead of 24, which would tear his arms off.
+
+Before that K. Rool runs in, says two sentences and runs off
+(`objects_kerozene_scene.inc`). A button goes on to the next one, and so do three
+seconds. On the GBA the scene comes back until the boss is beaten, here it is shown
+once in a game, as in K. Rool Duel. The words come from the player's GBA ROM when the
+game is built, the letters from the first game's shops; in VRAM they have the places
+of Kerozene's head, which is not to be seen yet, and one of his palettes.
+`wKzScene` stops everybody else meanwhile.
+
+As on the GBA the Kong is led to the middle first, for 159 frames without the
+player's buttons (`Kerozene_KongWalks` in the place of his routine): where he comes in
+a fist would hit him. Who comes alone walks into a barrel with the other Kong, which
+is there when K. Rool is gone: beside him the sprites of a line would not do for it.
+A cannonball that rolls out of the room flies off, and he drops another
+(`Kerozene_FindBall`); before that one missed throw could end the fight for good.
 
 ## Kreepy Krow
 
@@ -285,7 +335,13 @@ There are 32 slots. A placed object only appears while more than
 
 Sending a picture's tiles takes a line of the screen per tile, which is most of
 the time a crowded frame needs. A picture that is drawn again in the same frame
-(steam jets, Zingers, hooks) uses the tiles already sent (`objects_draw.inc`).
+(steam jets, Zingers, hooks) uses the tiles already sent (`objects_draw.inc`). Nor
+is one sent that this VRAM bank got at the same place of the order two frames ago:
+each bank has a list of 24 pictures (`SENT_TILES`, $c6a0 and $c7a0, the ends of
+the sprite layers' pages). Whoever writes tiles for sprites to VRAM in another
+way while a level goes on calls `Dkc2_ForgetTiles`. Steps of the game in 20
+frames, with and without the list: Haunted Hall 19.1 and 17.6 (at worst 14 and 10), two
+Kutlass at (5330, 215) in Gusty Glade 18.1 and 12.9, Bramble Blast 19.7 and 19.5.
 
 Frame rate: measured by standing beside the objects of rooms 1-11. Nearly all
 places run at 60; the lowest found were 30 for a moment in
@@ -306,6 +362,8 @@ climb 27 high. `objects_fair.py` lists every change:
 - What a barrel shoots up goes as high as on the GBA, though the first game's gravity is stronger: it flies on longer first.
 - Hooks stand where they do on the GBA; their jumps can be made. A hook catches at up to 54 pixels, but
   not a Kong less than 8 below it (`HOOK_NEAR`), so that he gets from one to a row above.
+- Haunted Hall's last ride is as short of time as the GBA's: 12 seconds and 22 more from barrels for a way of
+  about 40. It was done with both Kongs, with nearly every plus barrel; else Kackle takes one.
 - A level target is hit on its plate, 32 pixels left of its pole; how hard counts by the speed of the
   fall in the frame before (`Dkc2_TouchLevelTarget`).
 - The Squitter barrel in Toxic Tower has a wide box: the GBA's Squawks gets 5 pixels deeper into the slit
@@ -326,11 +384,12 @@ With more than 40 sprites in a frame the layers of sprites lose some in turn;
 
 Counters use DKC1's animal tokens: `wBananaCoins`, `wKremkoins`, `wDkCoins`,
 `wGoldenFeathers`. `wInvincible`, `wBonusRoom` and `wBonusLeft` are at $c33a-$c33d,
-`wKrowEggs` and `wKrowBeaten` at $c33e-$c33f (`wBonusStars` is another name for `wKrowEggs`,
+`wKrowEggs` and `wKrowBeaten` at $c33e-$c33f (`wBonusStars` and `wKackleAdded` are other names for `wKrowEggs`,
 `wKleeverHooks` and `wKleeverOver` for these two; `wRaceTime`, `wKongFxTime` and `wKongFx` are others:
 the race, and the gas that has the Kong).
 Bits in the level's flags (`wBonusesFound`): 4-6 bonus rooms, 8-10 Kremkoins, 12
-the hero coin, 13 the Golden Feather.
+the hero coin, 13 the Golden Feather. In room 39 Kerozene has his code and variables
+in $c480-$c4f6 and WRAM banks 5 and 6 instead of the engine's lists of tiles.
 
 ## Trying things out
 
@@ -357,6 +416,13 @@ most, each for 300 frames. Rattly defeats what he jumps on, Squitter and
 Squawks only with what they shoot. Speeds are the GBA's (`Diddy_StateSquitter*`,
 `_StateRattly*`, `_StateSquawks`); Squitter's jump has
 its height with DKC1's gravity.
+
+At some star barrels and entrances he is an animal from the start
+(`AnimalEntrances`): parameter 7 of the GBA's entry points and parameter 2 of
+its star barrels.
+
+An animal that comes down on an enemy jumps again at once (`Dkc2_BounceAnimal`),
+Rambi and Rattly also from a red Zinger.
 
 Rattly's jumps are those of Donkey Kong Land 2 (its `JumpControl`, `RattlySuperCrouch` and the bounce just before `05:4ff5`), measured
 there frame by frame: he rises at one speed as long as A is held, 13 frames at

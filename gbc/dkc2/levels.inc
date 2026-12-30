@@ -91,6 +91,8 @@ DEF wWaterCool     EQU $c367 ; (2 bytes) so many frames more the water stays coo
 ; Glimmer's Galleon (its table has WATER_IS_LIGHT where others have the first entry point):
 DEF wRoomLight     EQU wWaterCool ; it is light for so many frames more: Glimmer sets it to 2 or more every frame
 DEF WATER_IS_LIGHT EQU $feff
+; wWaterState, if the room is drawn by code of its own (Kerozene_UpdateScreen):
+DEF WATER_IS_OTHER EQU $ff
 DEF wWaterBlend    EQU $c369 ; (2 bytes) 0 = hot, it hurts; 256 = cool
 DEF wWaterShade    EQU $c36b ; which of the palettes is loaded, $ff = none yet
 DEF wWaterInside   EQU $c36c ; not 0: the player is in the water. For the splash

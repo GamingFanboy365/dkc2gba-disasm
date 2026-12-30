@@ -235,24 +235,44 @@ def alike_types(cells, types):
     return to[cells], [types[k] for k in kept]
 
 
+def solid_lines(t):
+    """First and last line + 1 of what is solid, or below a deck, in each column of terrain types: two arrays (n, 32)"""
+    v = t[:, :32].astype(int)
+    air, ceiling = v & AIR > 0, v & (AIR | CEILING) == CEILING
+    top = np.where(air | ceiling, 0, v & 31)
+    bottom = np.where(air, np.where(v == INSIDE, 32, 0), np.where(ceiling, v & 31, 32))
+    return top, bottom
+
+
+def changed_lines(cells, types, now, now_types):
+    """How many lines of each column (rows, columns, 32) are solid in one version of the ground and not in the other"""
+    a, b = (np.frombuffer(b"".join(t), np.uint8).reshape(-1, 64) for t in (types, now_types))
+    (t0, b0), (t1, b1) = ([v[c] for v in solid_lines(t)] for t, c in ((a, cells), (b, now)))
+    return b0 - t0 + b1 - t1 - 2 * np.maximum(np.minimum(b0, b1) - np.maximum(t0, t1), 0)
+
+
 def fewer_types(cells, types, most):
     """Joins the terrain types that differ least, but not the first, until there are no more than `most`. Returns them and the largest
-    difference in height that came of it."""
+    difference, in lines of a column, that came of it."""
     t = np.frombuffer(b"".join(types), np.uint8).reshape(-1, 64).astype(int)
-    h, f = t[:, :32] & 31, t[:, :32] & 0xE0
+    air = t[:, :32] & AIR > 0                        # AIR and INSIDE are kinds of their own, not heights
+    f = np.where(air, t[:, :32], t[:, :32] & 0xE0)
+    top, bottom = solid_lines(t)
     uses = np.bincount(cells.ravel(), minlength=len(t))
     alive = np.ones(len(t), bool)
     to = np.arange(len(t))
-    walked = np.where(t[:, 32:] & HURTS, 1, 3)       # thorns may be off three times as far as ground
-    cost = (np.abs(h[:, None] - h[None]) * np.maximum(walked[:, None], walked[None])).max(2) * 4 / 3 + 12 * (f[:, None] != f[None]).sum(2) + (t[:, None, 32:] != t[None, :, 32:]).mean(2)
+    # thorns, ceilings and walls may be off three times as far as what one walks on
+    walked = np.where((t[:, 32:] & HURTS > 0) | air | (f == CEILING) | (t[:, 32:] & 7 >= 6), 1, 3)
+    both = np.maximum(np.minimum(bottom[:, None], bottom[None]) - np.maximum(top[:, None], top[None]), 0)
+    off = (bottom - top)[:, None] + (bottom - top)[None] - 2 * both         # so many lines of a column change
+    off += 3 * np.maximum(off - 3, 0)
+    cost = (off * np.maximum(walked[:, None], walked[None])).max(2) * 4 / 3 + 12 * (f[:, None] != f[None]).sum(2) + (t[:, None, 32:] != t[None, :, 32:]).mean(2)
     thorny = t[:, 32:] & HURTS
     cost += 12 * (thorny[:, None] != thorny[None]).sum(2)          # neither may a plank hurt nor may thorns be harmless
     cost[np.arange(len(t)), np.arange(len(t))] = 1e9
     cost[0] = cost[:, 0] = 1e9      # number 0 stays what it is: the engine takes it for air
-    worst = 0
     while alive.sum() > most:
         i, j = np.unravel_index(cost.argmin(), cost.shape)
-        worst = max(worst, cost[i, j] / 4)
         if uses[i] < uses[j]:
             i, j = j, i
         uses[i] += uses[j]
@@ -261,7 +281,8 @@ def fewer_types(cells, types, most):
         cost[j] = cost[:, j] = 1e9
     keep = np.flatnonzero(alive)
     place = {k: i for i, k in enumerate(keep)}
-    return np.vectorize(lambda c: place[to[c]])(cells), [types[k] for k in keep], worst
+    out = np.vectorize(lambda c: place[to[c]])(cells)
+    return out, [types[k] for k in keep], int(changed_lines(cells, types, out, [types[k] for k in keep]).max())
 
 
 def heights(cells, types):

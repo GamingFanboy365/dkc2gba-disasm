@@ -1967,7 +1967,7 @@ W3_SpinBarrel::
 ; ---------------------------------------------------------------------------
 ; Snapjaw, who follows the Kongs under the slime all the way up Slime Climb. He
 ; swims to and fro below them, faster while they are in it, and stays 40 pixels
-; under its surface. Nothing defeats him.
+; under its surface. Nothing defeats him. In Clapper's Cavern: W6_Snapjaw.
 ; GBA: WaterArea_SpawnLockjaw, class 124.
 DEF SNAPJAW_BELOW EQU 144 + 20 ; as far below the top of the picture, at most
 DEF SNAPJAW_DEPTH EQU 40
@@ -2011,6 +2011,10 @@ W3_SpawnSnapjaw::
 	obj_end
 
 W3_Snapjaw::
+	call W3_SnapjawSwims
+	jp NextObject
+
+W3_SnapjawSwims::
 	; in the slime: faster. Carry = the player is above it.
 	ld hl, wWaterY
 	ld a, [wPlayer + OBJ_Y]
@@ -2093,8 +2097,7 @@ W3_Snapjaw::
 	call UpdateVelocity
 	call ApplyVelocity
 	rst_farcall Dkc2_FaceMovement
-	call AnimateObject
-	jp NextObject
+	jp AnimateObject
 
 ; de = de + word [hl]; carry = that is above the object
 .get_limit:

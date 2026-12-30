@@ -502,6 +502,22 @@ Cart_Ride::
 	cart_field CART2_AIR
 	bit CART2_BACK_BIT, [hl]
 	jp nz, Cart_RollsBack
+	ld a, [wPlayer + OBJ_XVEL + 1]
+	rlca
+	ld a, $a0 - $14 ; room 123: it goes to the left after a wall
+	jr c, .looks_ahead
+	; Uphill the Kong leans back, out of the screen if it were not for up to 32 pixels more
+	cart_field CART2_SHOWN
+	ld a, 4
+	sub [hl]
+	jr c, .looked
+	add a, a
+	add a, a
+	add a, a
+	add a, $14
+.looks_ahead:
+	ld [wCameraPlayerX], a
+.looked:
 	call Cart_Jumps
 	jp c, Cart_JumpOut
 	ld a, [wPlayer + OBJ_CONTACT]
@@ -569,8 +585,7 @@ Cart_Ride::
 	call Cart_Turn
 	push af
 	ld de, Cart_Frames
-	call Cart_SetFrame
-	call DrawObject
+	call Cart_SetFrame ; NextObject draws it when its slot has its turn
 	pop af
 	pop bc
 	ld de, Cart_DiddyFrames
