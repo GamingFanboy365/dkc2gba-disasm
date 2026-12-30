@@ -661,7 +661,9 @@ class Converter:
                 aim = rest if p[12] < 0 else aim
             turn, options = 7, 0
             if p[8] == 2:                             # swings between the two
-                options, turn = 0x40, max(1, p[9] // 16)
+                options, turn = 0x40, max(1, abs(p[9]) // 16)
+                if p[9] < 0:                          # begins with the way back
+                    rest, aim = aim, rest
             elif p[8] == 3 and self.room.n in SPINNING:
                 self.spinning_barrel(name, x, y, p)
                 return

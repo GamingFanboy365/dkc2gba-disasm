@@ -99,6 +99,27 @@ def finish(conv):
             conv.add(name, x, y, "Init_HoneyFace" if cls == 256 else "Init_HoneyLarva", *conv.look(flags & 1))
 
 
+def honey_boxes(points):
+    """The upright boxes (x0, x1, y0, y1) that make up a honey zone: a wall, a floor, or a corner of both"""
+    edges = [(a, b) for a, b in zip(points, points[1:] + points[:1]) if a[1] != b[1]]
+    levels = sorted({y for _, y in points})
+    boxes = []
+    for y0, y1 in zip(levels, levels[1:]):
+        def ends(y):
+            xs = [a[0] + (b[0] - a[0]) * (y - a[1]) / (b[1] - a[1]) for a, b in edges if min(a[1], b[1]) < y < max(a[1], b[1])]
+            assert len(xs) == 2, points
+            return min(xs), max(xs)
+        top, end = ends(y0 + 0.01), ends(y1 - 0.01)
+        if y1 - y0 <= 16 and end[1] - end[0] <= 32 and max(abs(top[0] - end[0]), abs(top[1] - end[1])) > 8 and (y0 == levels[0] or y1 == levels[-1]):
+            continue                                    # the slanted end of a wall
+        x0, x1 = ends((y0 + y1) / 2)
+        if boxes and max(abs(x0 - boxes[-1][0]), abs(x1 - boxes[-1][1])) <= 8:
+            old = boxes.pop()
+            x0, x1, y0 = min(x0, old[0]), max(x1, old[1]), old[2]
+        boxes.append((x0, x1, y0, y1))
+    return boxes
+
+
 def files(rom, rooms, dest):
     from objects_convert import Room, px
     way, circle = Room(rom, 26).paths(rom)[0]
@@ -121,13 +142,14 @@ def files(rom, rooms, dest):
         f.write("; made by dkc2/tools/objects_world4.py from the GBA ROM: left, right, top, bottom; key for a jump off the wall\n")
         for n in sorted(set(HONEY_ROOMS) & set(rooms)):
             room = Room(rom, n)
-            f.write("Honey_Room%03d::\n\tdb %d\n" % (n, len(room.honey)))
-            for points in room.honey:
-                x0, x1 = min(x for x, _ in points), max(x for x, _ in points)
-                y0, y1 = min(y for _, y in points), max(y for _, y in points)
-                left, right = (any(a <= (y0 + y1) / 2 <= b for a, b in room.column(x)[1]) for x in (x0 - 4, x1 + 4))
+            boxes = [box for points in room.honey for box in honey_boxes(points)]
+            f.write("Honey_Room%03d::\n\tdb %d\n" % (n, len(boxes)))
+            for x0, x1, y0, y1 in boxes:
                 away = 0
                 if y1 - y0 > x1 - x0:                   # a wall
-                    assert left != right, (n, points)
+                    left, right = (any(a <= (y0 + y1) / 2 <= b for a, b in room.column(x)[1]) for x in (x0 - 4, x1 + 4))
+                    assert left != right, (n, x0, x1, y0, y1)
                     away = 0x10 if left else 0x20
+                    if any(abs(g - y0) <= 1 for x in (x0, (x0 + x1) / 2, x1) for g in room.column(x)[0]):
+                        y0 += 2                         # who stands on top of the wall is free
                 f.write("\tdw %d, %d, %d, %d\n\tdb $%02x\n" % (px(x0), px(x1), px(y0), px(y1), away))
