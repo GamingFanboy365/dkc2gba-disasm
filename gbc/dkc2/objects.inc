@@ -87,6 +87,7 @@ DEF wBonusRoom      EQU $c33c ; in a bonus room: BONUS_*, else 0
 DEF wBonusLeft      EQU $c33d ; enemies or stars to get before the Kremkoin shows
 DEF wKrowEggs       EQU $c33e ; Krow's eggs that fall or roll
 DEF wKrowBeaten     EQU $c33f ; not 0: the fight is over
+DEF wKackleAdded      EQU wKrowEggs ; Haunted Hall: seconds from barrels that the clock has not got yet, signed
 DEF wKreepyHooks    EQU wKrowEggs ; Kreepy Krow: groups of hooks that have come down
 DEF wBonusStars     EQU wKrowEggs ; attributes of a star's sprite in a room full of them, else 0
 DEF wKrockTime      EQU wKrowBeaten ; frames / 2 since then
@@ -110,6 +111,7 @@ DEF wKrockGroup     EQU wBonusGoalAttr ; Krockhead Klamber, no bonus room: the g
 DEF wOAMReserve     EQU $c37c ; bytes at the start of the OAM kept for the counters of a bonus room
 DEF BONUS_RUNNING EQU 1
 DEF BONUS_WON     EQU 2 ; the Kremkoin was taken
+DEF BONUS_KACKLE  EQU 3 ; no bonus room, but the clock runs: Haunted Hall
 ; what a bonus room asks for (GBA: kinds 4, 3, 2)
 DEF BONUS_FIND    EQU 0 ; the Kremkoin
 DEF BONUS_DEFEAT  EQU 1 ; all enemies

@@ -851,6 +851,63 @@ Init_SkullCart195:: ; backwards at first, faster by $0a a frame
 Init_SkullCart196::
 	init_cart $0500, $0400, $0500, 1 << CART2_JUMPS_BIT
 
+; ---- Haunted Hall (objects_haunted.asm)
+
+Init_Kackle:: ; KACKLE_TIME, $35
+	obj_byte OBJ_FLAGS, $11
+	obj_handler W5_Kackle
+	obj_byte OBJ_COLLISION, $00
+	obj_byte OBJ_LAYER, $02
+	obj_byte OBJ_PALETTE, PAL_DKC2_BONE
+	obj_word OBJ_ANIM, OBJGFX_KACKLE_FLOAT
+	obj_end
+
+Init_Gate:
+	obj_byte OBJ_FLAGS, $11
+	obj_handler W5_Gate
+	obj_byte OBJ_COLLISION, $00
+	obj_end
+
+Init_GateFront::
+	obj_include Init_Gate
+	obj_byte OBJ_LAYER, $00
+	obj_word OBJ_ANIM, Anim_Dkc2_Gate_FrontStay
+	obj_end
+
+Init_GateBack::
+	obj_include Init_Gate
+	obj_byte OBJ_LAYER, $02
+	obj_word OBJ_ANIM, Anim_Dkc2_Gate_BackStay
+	obj_byte $33, 1 ; GATE_BACK
+	obj_end
+
+; D2_A = seconds
+Init_ClockBarrel:
+	obj_include Init_RoomBarrel
+	obj_touch W5_TouchClockBarrel
+	obj_end
+
+Init_PlusBarrel::
+	obj_include Init_ClockBarrel
+	obj_word OBJ_ANIM, Anim_Dkc2_PlusBarrel_Stand
+	obj_byte OBJ_PALETTE, PAL_DKC2_GREEN
+	obj_end
+
+Init_MinusBarrel::
+	obj_include Init_ClockBarrel
+	obj_word OBJ_ANIM, Anim_Dkc2_MinusBarrel_Stand
+	obj_byte OBJ_PALETTE, PAL_DKC2_BRIGHT
+	obj_end
+
+; D2_A = the speed a cart has that runs into it; class 191: back
+Init_CartObstacle::
+	obj_include Init_ClockBarrel
+	obj_touch W5_TouchCartObstacle
+	obj_word OBJ_ANIM, Anim_Dkc2_PlusBarrel_Stand
+	obj_byte OBJ_PALETTE, PAL_DKC2_GREEN
+	obj_word D2_A, -$0300
+	obj_end
+
 ; a Klank in his cart; CART2_MAX, _CRUISE and _SPEED = his speed
 Init_KlankCart::
 	obj_include Init_SkullCart
