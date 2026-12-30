@@ -1196,7 +1196,7 @@ Dkc2_SquawksCamera::
 
 
 ; ---------------------------------------------------------------------------
-; Crates, and animals that wait without one (ANIMAL_OPEN = 0). D2_B = the
+; Crates, and animals that wait without one (ANIMAL_OPEN bits 0 and 1 = 0). D2_B = the
 ; animal, as in PLAYER_ANIMAL. As the first game's AnimalCrate: they are back
 ; when the player has lost the animal, or got off.
 
@@ -1389,16 +1389,8 @@ Dkc2_AnimalOpens::
 	rst_farcall Player_SetRambi
 .mounted:
 	pop bc
-	; an animal of a bonus room does not come along to the level (a guess:
-	; not checked in the GBA game)
-	ldh a, [hScratch2 + 1]
-	or a
-	jr nz, .comes_along
-	ld hl, wKongs
-	ld a, [hl]
-	and $03
-	ld [hl], a
-.comes_along:
+	; he stays an animal in a bonus room and on the way back to the level, but for
+	; room 108 (Dkc2_GoesBack). GBA: Player_SaveRiddenAnimal
 	; a barrel, not an animal: he stays one
 	ldh a, [hScratch2 + 1]
 	cp 2

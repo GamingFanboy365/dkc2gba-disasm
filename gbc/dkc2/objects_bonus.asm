@@ -219,6 +219,19 @@ Dkc2_BonusRoomOverInCart::
 	jp NextObject
 
 Dkc2_GoesBack:
+	; the animal comes along to the level, except from Bramble Blast's second
+	; room. GBA: EnterGameMode3
+	ld a, [wLevelEntrance]
+	cp LOW(DKC2_Entrance_Room108_Start)
+	jr nz, .comes_along
+	ld a, [wLevelEntrance + 1]
+	cp HIGH(DKC2_Entrance_Room108_Start)
+	jr nz, .comes_along
+	ld hl, wKongs
+	ld a, [hl]
+	and $03
+	ld [hl], a
+.comes_along:
 	ld hl, wPlayer + OBJ_BANK
 	ld a, BANK(Player_ExitAfterJingle)
 	ld [hli], a

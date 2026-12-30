@@ -360,10 +360,6 @@ class Converter:
             more.append(("obj_byte", "ENTRANCE_FLAG", FLAG_BONUS + self.bonuses[to]))
         self.add(name, x, y, base, *more)
 
-    def comes_along(self):
-        """Animals that wait in a level also go into its bonus rooms"""
-        return (("obj_byte", "ANIMAL_OPEN", 0x80),) if self.room.n in LEVELS else ()
-
     @staticmethod
     def px(v):
         return px(v)
@@ -452,7 +448,7 @@ class Converter:
             if cls in (23, 27):                       # the others float
                 y = self.on_ground(name, x, y)
             self.add(name, x, y, {23: "Init_Rattly", 24: "Init_Enguarde", 25: "Init_Squawks", 27: "Init_Squitter"}[cls],
-                     *self.comes_along(), *self.look(right))
+                     *self.look(right))
         elif cls == 65:
             # NoAnimalSign_Update has limits for room 87, where there are other ways above and to the right of the sign
             limits = [("obj_byte", "SIGN_TOP", 153), ("obj_word", "SIGN_REACH", 369 - x)] if self.room.n == 87 else []

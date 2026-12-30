@@ -202,6 +202,9 @@ room 105 and the deck 168 lead to such barrels, too (`shot_in` in `objects_conve
 of a level the fifth argument of `level` says so. All 96 ways were begun
 once without touching a button: nobody lands in a pit or a wall (in 28 he steps into a cart, which wants to be driven).
 
+Who leaves a bonus room as an animal is one in the level too, as on the GBA (`Player_SaveRiddenAnimal`);
+only room 108 gives him back on foot. Seen for 78, 82, 100, 127, 135, 167.
+
 ## The carts
 
 `objects_cart.asm`. A cart follows the rails (terrain of its own kind, from the GBA's), jumps with its Kong,
